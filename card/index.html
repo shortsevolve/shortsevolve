@@ -94,7 +94,7 @@ h1 em{font-style:normal;color:var(--gold)}
   transition:transform .16s ease,border-color .16s ease;
 }
 .reel img{width:100%;height:100%;object-fit:cover;opacity:.92}
-.reel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,24,.18) 0%,rgba(6,11,24,.05) 38%,rgba(6,11,24,.92) 100%)}
+.reel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,24,.10) 0%,rgba(6,11,24,.22) 36%,rgba(6,11,24,.86) 58%,rgba(6,11,24,.97) 76%,#060B18 100%)}
 .reel-meta{position:absolute;left:9px;right:8px;bottom:8px;z-index:2}
 .reel-ep{display:block;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.13em}
 .reel-cap{display:block;margin-top:2px;font-size:11.5px;font-weight:750;line-height:1.3;letter-spacing:-.03em;word-break:keep-all;text-shadow:0 1px 6px rgba(0,0,0,.6)}
@@ -133,11 +133,12 @@ h1 em{font-style:normal;color:var(--gold)}
 .tiers{margin:22px 0 0;border-top:1px solid var(--line);padding-top:18px}
 .sec-kicker{margin:0 0 4px;color:var(--gold);font-size:9.5px;font-weight:800;letter-spacing:.2em}
 h2{margin:0;font-size:17px;font-weight:820;letter-spacing:-.04em;line-height:1.3}
-.tier{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid rgba(169,180,204,.14)}
+.tier{padding:13px 0;border-bottom:1px solid rgba(169,180,204,.14)}
 .tier:last-of-type{border-bottom:0}
-.tier-name{flex:none;min-width:96px;font-size:14px;font-weight:800;letter-spacing:-.04em}
-.tier-name small{display:block;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.12em;margin-top:1px}
-.tier-desc{color:var(--muted);font-size:11.5px;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
+.tier-head{display:flex;align-items:baseline;gap:8px}
+.tier-name{font-size:14.5px;font-weight:800;letter-spacing:-.04em}
+.tier-tag{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.12em}
+.tier-desc{display:block;margin:3px 0 0;color:var(--muted);font-size:11.5px;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
 .tier.is-free .tier-name{color:var(--gold)}
 .perk{
   margin:14px 0 0;padding:10px 12px;border:1px solid rgba(216,195,155,.22);border-radius:10px;
@@ -221,15 +222,15 @@ footer b{color:#DCE3F2;font-weight:700}
     <p class="sec-kicker">SERVICE</p>
     <h2>세 가지 길이, 하나의 브랜드 톤</h2>
     <div class="tier is-free">
-      <span class="tier-name">17초 샘플<small>FREE</small></span>
+      <span class="tier-head"><span class="tier-name">17초 샘플</span><span class="tier-tag">FREE</span></span>
       <span class="tier-desc">귀사 브랜드로 먼저 만들어 보여드리는 1편. 비용 없이 확인하세요.</span>
     </div>
     <div class="tier">
-      <span class="tier-name">30초 스탠다드<small>STANDARD</small></span>
+      <span class="tier-head"><span class="tier-name">30초 스탠다드</span><span class="tier-tag">STANDARD</span></span>
       <span class="tier-desc">핵심 메시지 하나를 30초에 담는 기본 광고 영상.</span>
     </div>
     <div class="tier">
-      <span class="tier-name">45~50초 프리미엄<small>PREMIUM</small></span>
+      <span class="tier-head"><span class="tier-name">45~50초 프리미엄</span><span class="tier-tag">PREMIUM</span></span>
       <span class="tier-desc">브랜드 스토리와 신뢰를 함께 쌓는 확장형 영상.</span>
     </div>
     <p class="perk"><span aria-hidden="true">＋</span>30초 이상 제작 계약 시, 모바일 랜딩페이지 1페이지 무료 제공</p>
