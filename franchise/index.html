@@ -176,7 +176,10 @@
         linear-gradient(150deg,#101D3B,#0B142C 72%);
     }
     .soon-thumb::after { content: ""; position: absolute; inset: 13px; border: 1px solid rgba(212,175,55,.16); border-radius: 10px; pointer-events: none; }
+    .soon-stack { display: grid; justify-items: center; gap: 12px; }
     .soon-num { color: rgba(212,175,55,.34); font-size: clamp(46px, 6vw, 62px); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
+    .soon-sub { color: #93A3C2; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    .soon-sub::before { content: ""; display: block; width: 34px; height: 1px; margin: 0 auto 10px; background: rgba(212,175,55,.45); }
     .soon-label { position: absolute; left: 22px; bottom: 24px; color: rgba(212,175,55,.82); font-size: 9px; font-weight: 800; letter-spacing: .2em; }
     .refs { margin-top: 26px; padding: 22px 24px; border: 1px solid rgba(246,248,255,.09); border-radius: 16px; background: rgba(16,28,56,.6); }
     .refs-title { margin: 0 0 14px; color: #93A3C2; font-size: 11px; font-weight: 700; letter-spacing: .1em; }
@@ -463,7 +466,7 @@
 
           <article class="portfolio-card">
             <div class="soon-thumb" role="img" aria-label="프랜차이즈 2탄 점주 홍보 지원 샘플 제작 예정">
-              <span class="soon-num" aria-hidden="true">02</span>
+              <span class="soon-stack"><span class="soon-num" aria-hidden="true">02</span><span class="soon-sub" aria-hidden="true">17초 샘플 제작 중</span></span>
               <span class="soon-label">COMING SOON</span>
             </div>
             <div class="card-copy">
@@ -475,7 +478,7 @@
 
           <article class="portfolio-card">
             <div class="soon-thumb" role="img" aria-label="프랜차이즈 3탄 광고비 절감 5채널 배포 샘플 제작 예정">
-              <span class="soon-num" aria-hidden="true">03</span>
+              <span class="soon-stack"><span class="soon-num" aria-hidden="true">03</span><span class="soon-sub" aria-hidden="true">17초 샘플 제작 중</span></span>
               <span class="soon-label">COMING SOON</span>
             </div>
             <div class="card-copy">
@@ -487,7 +490,7 @@
 
           <article class="portfolio-card">
             <div class="soon-thumb" role="img" aria-label="프랜차이즈 4탄 메뉴·주력 제품 판매 샘플 제작 예정">
-              <span class="soon-num" aria-hidden="true">04</span>
+              <span class="soon-stack"><span class="soon-num" aria-hidden="true">04</span><span class="soon-sub" aria-hidden="true">17초 샘플 제작 중</span></span>
               <span class="soon-label">COMING SOON</span>
             </div>
             <div class="card-copy">
@@ -499,7 +502,7 @@
 
           <article class="portfolio-card">
             <div class="soon-thumb" role="img" aria-label="프랜차이즈 5탄 본사 통합 브랜딩 샘플 제작 예정">
-              <span class="soon-num" aria-hidden="true">05</span>
+              <span class="soon-stack"><span class="soon-num" aria-hidden="true">05</span><span class="soon-sub" aria-hidden="true">17초 샘플 제작 중</span></span>
               <span class="soon-label">COMING SOON</span>
             </div>
             <div class="card-copy">
