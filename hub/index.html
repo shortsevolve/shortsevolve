@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0A1128">
+  <meta name="description" content="브랜드의 상담, 포트폴리오와 공식 채널을 한곳에서 확인하세요.">
+  <title>브랜드 링크 허브</title>
+
+  <!-- 이 CONFIG만 수정하세요. 따옴표와 쉼표를 유지해 주세요. -->
+  <script>
+    const CONFIG = {
+      brandName: "SHORTS EVOLVE · HUB",
+      brandTag: "MOBILE LINK DESK",
+      slogan: "한눈에 보는 쇼츠 에볼브 모바일 안내 데스크",
+      description: "업종별 17초 대표 샘플과 5대 공식 채널, 무료 맞춤 샘플 신청을 한곳에 모았습니다.",
+      logo: "",                    // 예: "logo.png". 비우면 아래 글자 로고 표시
+      logoText: "S/E",             // 이미지가 없거나 불러오지 못할 때 표시할 이니셜
+      colors: {
+        background: "#0A1128",    // 페이지 바탕 (다크 네이비)
+        surface: "#101C38",       // 카드 바탕
+        accent: "#2563EB",        // 대표 버튼 (로열 블루)
+        accentText: "#FFFFFF",    // 대표 버튼 글자
+        text: "#F6F8FF",          // 기본 글자
+        muted: "#AEBAD3"          // 보조 글자
+      },
+      phone: "01033580158",       // tel: 뒤에 들어갈 번호 (숫자와 +만)
+      phoneDisplay: "010-3358-0158",
+      email: "shortsevolve.ai@gmail.com",
+      ctaLabel: "📞 17초 무료 맞춤 샘플 신청",
+      ctaNote: "전화 연결로 간편하게 신청하세요",
+      samplesTitle: "대표 샘플 6선",
+      samplesDescription: "우리 업종의 쇼츠를 먼저 확인해 보세요.",
+      samples: [
+        { label: "치과", subtitle: "DENTAL", url: "https://www.youtube.com/shorts/e8UD6UoC7Eo" },
+        { label: "피부과", subtitle: "DERMATOLOGY", url: "https://www.youtube.com/shorts/dkvMaIgvhDM" },
+        { label: "한의원", subtitle: "ORIENTAL MEDICINE", url: "https://www.youtube.com/shorts/QzH2mz7NI8s" },
+        { label: "안과", subtitle: "OPHTHALMOLOGY", url: "https://www.youtube.com/shorts/1QNn1qDgPJQ" },
+        { label: "성형외과", subtitle: "PLASTIC SURGERY", url: "https://www.youtube.com/shorts/Z4na9WlPiEA" },
+        { label: "프랜차이즈", subtitle: "FRANCHISE", url: "https://www.youtube.com/shorts/x7gwPrXckE4" }
+      ],
+      channelsTitle: "공식 채널",
+      channelsDescription: "더 많은 소식과 작업을 만나보세요.",
+      channels: [
+        { label: "쇼츠 에볼브 공식 홈페이지", detail: "Official Studio", url: "https://shortsevolve.github.io/shortsevolve/" },
+        { label: "유튜브", detail: "YouTube", url: "https://www.youtube.com/@shortsevolvekr" },
+        { label: "인스타그램", detail: "Instagram", url: "https://www.instagram.com/shortsevolve" },
+        { label: "스레드", detail: "Threads", url: "https://www.threads.com/@shortsevolve" },
+        { label: "틱톡", detail: "TikTok", url: "https://www.tiktok.com/@shortsevolve" },
+        { label: "네이버 블로그", detail: "Blog", url: "https://blog.naver.com/gjstlwkd" }
+      ],
+      contactTitle: "직접 문의하기",
+      contactDescription: "편한 방법으로 연락해 주세요.",
+      copyrightName: "SHORTS EVOLVE"
+    };
+  </script>
+  <style>
+    :root{--bg:#0A1128;--surface:#101C38;--accent:#2563EB;--gold:#D4AF37;--accent-text:#FFFFFF;--text:#F6F8FF;--muted:#AEBAD3}
+    *{box-sizing:border-box}
+    html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    body{margin:0;color:var(--text);background:radial-gradient(ellipse 90% 440px at 50% 0%,rgba(37,99,235,.22),transparent 75%),var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
+    a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+    a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+    .page{width:min(100%,480px);min-height:100vh;margin:auto;padding:0 20px max(30px,env(safe-area-inset-bottom));overflow:hidden}
+    .topline{height:4px;width:42px;margin:0 auto;background:var(--gold);border-radius:0 0 8px 8px}
+    header{padding:30px 0 27px}
+    .identity{display:flex;align-items:center;gap:13px}
+    .logo{width:52px;height:52px;flex:none;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(212,175,55,.45);border-radius:17px;background:linear-gradient(145deg,rgba(37,99,235,.28),#0c192d);color:var(--gold);font-size:14px;font-weight:850;letter-spacing:-.06em}
+    .logo img{display:block;width:100%;height:100%;object-fit:cover}
+    .tag{margin:0 0 2px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.16em}
+    h1{margin:0;font-size:20px;line-height:1.2;letter-spacing:.01em;font-weight:850}
+    .hero{padding:30px 0 0}
+    .eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.15em}
+    .eyebrow:before{content:"";width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 14px var(--gold)}
+    .slogan{margin:0;max-width:410px;font-size:clamp(25px,6.5vw,31px);line-height:1.34;letter-spacing:-.055em;word-break:keep-all;font-weight:800}
+    .intro{margin:11px 0 22px;color:var(--muted);font-size:13px;line-height:1.65;word-break:keep-all}
+    .cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:62px;padding:15px 12px;border-radius:15px;background:var(--accent);color:var(--accent-text);border:1px solid rgba(212,175,55,.35);font-size:16px;font-weight:850;letter-spacing:-.04em;text-align:center;box-shadow:0 12px 30px rgba(37,99,235,.28);transition:transform .15s,filter .15s}
+    .cta:hover{filter:brightness(1.07)}.cta:active{transform:scale(.985)}
+    .cta-note{margin:9px 0 0;color:var(--muted);font-size:11px;text-align:center}
+    .divider{height:1px;background:rgba(212,175,55,.18)}
+    section{padding:27px 0 28px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:16px}
+    .section-kicker{margin:0 0 5px;color:var(--gold);font-size:10px;letter-spacing:.14em;font-weight:800}
+    h2{margin:0;font-size:21px;letter-spacing:-.05em;line-height:1.25}
+    .section-desc{margin:6px 0 0;color:var(--muted);font-size:12px;word-break:keep-all}
+    .count{flex:none;padding:4px 8px;border:1px solid rgba(212,175,55,.3);border-radius:20px;color:var(--gold);font-size:10px;letter-spacing:.04em}
+    .samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .sample{position:relative;display:flex;min-height:116px;flex-direction:column;justify-content:space-between;gap:16px;padding:15px;border:1px solid rgba(209,226,255,.10);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.035),transparent),var(--surface);transition:border-color .15s,transform .15s}
+    .sample:hover,.channel:hover,.contact:hover{border-color:var(--gold)}
+    .sample:active,.channel:active,.contact:active{transform:scale(.985)}
+    .sample-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .sample-num{color:var(--muted);font-size:10px;letter-spacing:.08em;font-weight:700}
+    .play{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(37,99,235,.22);color:var(--gold);border:1px solid rgba(212,175,55,.35);font-size:10px;padding-left:2px}
+    .sample-label{display:block;font-size:16px;font-weight:800;letter-spacing:-.04em;line-height:1.2}
+    .sample-sub{display:block;margin-top:5px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.07em;overflow-wrap:anywhere}
+    .channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .channel{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px;padding:11px 13px;border:1px solid rgba(209,226,255,.1);border-radius:13px;background:var(--surface);transition:border-color .15s,transform .15s}
+    .channel:last-child:nth-child(odd){grid-column:1/-1}
+    .channel-label{display:block;font-size:14px;font-weight:750;letter-spacing:-.03em}
+    .channel-detail{display:block;margin-top:2px;color:var(--muted);font-size:10px}
+    .arrow{flex:none;color:var(--gold);font-size:17px;line-height:1}
+    .contacts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .contact{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:68px;padding:12px 13px;border:1px solid rgba(209,226,255,.12);border-radius:13px;transition:border-color .15s,transform .15s}
+    .contact-label{display:block;color:var(--muted);font-size:11px}
+    .contact-value{display:block;overflow-wrap:anywhere;font-size:12px;font-weight:750;margin-top:4px}
+    footer{padding:0 0 2px;color:var(--muted);font-size:10px;letter-spacing:.05em;opacity:.7}
+    [hidden]{display:none!important}
+    @media(max-width:350px){.page{padding-left:16px;padding-right:16px}.contacts{grid-template-columns:1fr}.slogan{font-size:25px}.cta{font-size:14px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline" aria-hidden="true"></div>
+    <header>
+      <div class="identity">
+        <div class="logo" id="logo" aria-hidden="true"></div>
+        <div><p class="tag" id="brandTag"></p><h1 id="brandName"></h1></div>
+      </div>
+      <div class="hero">
+        <p class="eyebrow">WELCOME</p>
+        <p class="slogan" id="slogan"></p>
+        <p class="intro" id="description"></p>
+        <a class="cta" id="cta"></a>
+        <p class="cta-note" id="ctaNote"></p>
+      </div>
+    </header>
+    <div class="divider" aria-hidden="true"></div>
+    <section id="samplesSection" aria-labelledby="samplesTitle">
+      <div class="section-head"><div><p class="section-kicker">PORTFOLIO</p><h2 id="samplesTitle"></h2><p class="section-desc" id="samplesDescription"></p></div><span class="count" id="sampleCount"></span></div>
+      <div class="samples" id="samples"></div>
+    </section>
+    <div class="divider" aria-hidden="true"></div>
+    <section id="channelsSection" aria-labelledby="channelsTitle">
+      <div class="section-head"><div><p class="section-kicker">CONNECT</p><h2 id="channelsTitle"></h2><p class="section-desc" id="channelsDescription"></p></div></div>
+      <div class="channels" id="channels"></div>
+    </section>
+    <div class="divider" aria-hidden="true"></div>
+    <section id="contactSection" aria-labelledby="contactTitle">
+      <div class="section-head"><div><p class="section-kicker">CONTACT</p><h2 id="contactTitle"></h2><p class="section-desc" id="contactDescription"></p></div></div>
+      <div class="contacts" id="contacts"></div>
+    </section>
+    <footer id="footer"></footer>
+    <noscript>이 페이지를 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const $ = id => document.getElementById(id);
+      const text = (id, value) => { $(id).textContent = value || ''; };
+      const node = (tag, cls, value) => { const el = document.createElement(tag); if (cls) el.className = cls; if (value != null) el.textContent = value; return el; };
+      const cleanWebUrl = value => {
+        try { const u = new URL(value); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : ''; }
+        catch { return ''; }
+      };
+      const addArrow = el => { const a = node('span', 'arrow', '↗'); a.setAttribute('aria-hidden', 'true'); el.append(a); };
+      const styleMap = { background:'--bg', surface:'--surface', accent:'--accent', accentText:'--accent-text', text:'--text', muted:'--muted' };
+      Object.entries(styleMap).forEach(([key, name]) => { const value = CONFIG.colors?.[key]; if (typeof value === 'string' && CSS.supports('color', value)) document.documentElement.style.setProperty(name, value); });
+      if (CONFIG.colors?.background && CSS.supports('color', CONFIG.colors.background)) document.querySelector('meta[name="theme-color"]').content = CONFIG.colors.background;
+      document.title = CONFIG.brandName || '브랜드 링크 허브';
+      document.querySelector('meta[name="description"]').content = [CONFIG.slogan, CONFIG.description].filter(Boolean).join(' ');
+      ['brandName','brandTag','slogan','description','ctaNote','samplesTitle','samplesDescription','channelsTitle','channelsDescription','contactTitle','contactDescription'].forEach(id => text(id, CONFIG[id]));
+      const logo = $('logo');
+      logo.textContent = CONFIG.logoText || (CONFIG.brandName || '').slice(0, 2);
+      if (CONFIG.logo && /^(?!\/\/)(?![a-z]+:)[^\\]+$/i.test(CONFIG.logo) || /^https:\/\//i.test(CONFIG.logo || '')) {
+        const image = document.createElement('img'); image.alt = ''; image.decoding = 'async';
+        image.addEventListener('load', () => { logo.replaceChildren(image); }, { once:true });
+        image.src = CONFIG.logo;
+      }
+      const phone = String(CONFIG.phone || '').replace(/[^0-9+]/g, '');
+      const email = String(CONFIG.email || '').trim();
+      if (phone && CONFIG.ctaLabel) { $('cta').href = 'tel:' + phone; text('cta', CONFIG.ctaLabel); }
+      else { $('cta').hidden = true; $('ctaNote').hidden = true; }
+      const samples = Array.isArray(CONFIG.samples) ? CONFIG.samples.filter(item => item && item.label && cleanWebUrl(item.url)) : [];
+      samples.forEach((item, index) => {
+        const a = node('a','sample'); a.href = cleanWebUrl(item.url); a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.setAttribute('aria-label', item.label + ' 샘플 바로보기 (새 창)');
+        const top = node('span','sample-top'); top.append(node('span','sample-num', String(index + 1).padStart(2,'0')));
+        const play = node('span','play','▶'); play.setAttribute('aria-hidden','true'); top.append(play);
+        const bottom = node('span'); bottom.append(node('span','sample-label',item.label),node('span','sample-sub',item.subtitle || '바로보기'));
+        a.append(top,bottom); $('samples').append(a);
+      });
+      text('sampleCount', String(samples.length).padStart(2,'0') + ' SAMPLES');
+      $('samplesSection').hidden = samples.length === 0;
+      const channels = Array.isArray(CONFIG.channels) ? CONFIG.channels.filter(item => item && item.label && cleanWebUrl(item.url)) : [];
+      channels.forEach(item => {
+        const a = node('a','channel'); a.href = cleanWebUrl(item.url); a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.setAttribute('aria-label', item.label + ' 공식 채널 (새 창)');
+        const label = node('span'); label.append(node('span','channel-label',item.label),node('span','channel-detail',item.detail || '공식 채널'));
+        a.append(label); addArrow(a); $('channels').append(a);
+      });
+      $('channelsSection').hidden = channels.length === 0;
+      const contact = (title, value, href) => {
+        const a = node('a','contact'); a.href = href; const label = node('span');
+        label.append(node('span','contact-label',title),node('span','contact-value',value)); a.append(label); addArrow(a); $('contacts').append(a);
+      };
+      if (phone) contact('전화', CONFIG.phoneDisplay || phone, 'tel:' + phone);
+      if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) contact('이메일', email, 'mailto:' + email);
+      $('contactSection').hidden = !$('contacts').children.length;
+      text('footer', CONFIG.copyrightName ? '© ' + CONFIG.copyrightName : '');
+    })();
+  </script>
+</body>
+</html>
