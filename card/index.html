@@ -104,6 +104,22 @@ h1 em{font-style:normal;color:var(--gold)}
   color:var(--gold);font-size:8px;padding-left:1px;
 }
 .reels-note{margin:8px 0 0;color:var(--muted);font-size:10.5px;letter-spacing:-.01em}
+/* promo (개업 기념 10일 한정) */
+.promo{
+  position:relative;margin:16px 0 0;overflow:hidden;
+  padding:14px 15px 13px 17px;border:1px solid rgba(216,195,155,.42);border-radius:14px;
+  background:
+    linear-gradient(135deg,rgba(216,195,155,.15) 0%,rgba(199,169,113,.06) 44%,rgba(16,27,51,.9) 100%),
+    var(--surface);
+  box-shadow:0 8px 22px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.promo:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#E4D2AE,var(--gold-strong))}
+.promo-kicker{margin:0;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.18em;line-height:1.2}
+.promo-title{margin:5px 0 0;font-size:15.5px;font-weight:860;letter-spacing:-.045em;line-height:1.28;word-break:keep-all}
+.promo-title b{color:var(--gold);font-weight:860}
+.promo-line{margin:3px 0 0;color:#EDE4D2;font-size:12.5px;font-weight:760;letter-spacing:-.03em;line-height:1.4;word-break:keep-all}
+.promo-line b{color:#F0E2C4;font-weight:820}
+.promo-date{margin:8px 0 0;padding-top:7px;border-top:1px solid rgba(216,195,155,.22);color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.01em;word-break:keep-all}
 /* cta */
 .cta{margin:18px 0 0}
 .cta-main{
@@ -175,6 +191,10 @@ footer b{color:#DCE3F2;font-weight:700}
   .reel-ep{font-size:8px;letter-spacing:.06em}
   .cta-title{font-size:18px}
   .cta-alt{font-size:11.5px}
+  .promo{padding-left:15px;padding-right:12px}
+  .promo-title{font-size:14.5px}
+  .promo-line{font-size:11.5px}
+  .promo-date{font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -211,6 +231,13 @@ footer b{color:#DCE3F2;font-weight:700}
     </a>
   </section>
   <p class="reels-note">실제 공개된 17초 쇼츠입니다 · 눌러서 바로 보기</p>
+
+  <section class="promo" aria-label="개업 기념 10일 한정 이벤트">
+    <p class="promo-kicker">OPEN EVENT · 개업 기념</p>
+    <p class="promo-title">개업 기념 · <b>10일 한정</b></p>
+    <p class="promo-line">8편 320만 원에 <b>5채널 구축까지 올인</b></p>
+    <p class="promo-date">2026.12.08 ~ 12.18 등록 고객 한정</p>
+  </section>
 
   <section class="cta" aria-label="무료 샘플 신청">
     <a class="cta-main" href="tel:+821033580158">
