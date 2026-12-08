@@ -505,7 +505,7 @@ body.consult-open{overflow:hidden}
       '업종': sector || '-',
       '연락 받으실 곳': contact,
       '남기실 말씀': memo || '-',
-      '신청 페이지': location.href.split('#')[0]
+      '신청 위치': location.pathname.indexOf('/card') >= 0 ? '명함 페이지(/card/)' : '허브 페이지(/hub/)'
     };
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.email = contact;
     submit.disabled = true;
