@@ -48,6 +48,7 @@
       color: var(--gold); border: 1px solid var(--line); background: linear-gradient(145deg, rgba(37,99,235,.28), rgba(16,28,56,.9));
       font-size: 13px; font-weight: 800; letter-spacing: -.08em;
     }
+    .brand-logo { object-fit: cover; background: #0A1128; }
     .brand-name { display: grid; gap: 1px; line-height: 1.1; }
     .brand-name strong { font-size: 14px; letter-spacing: .035em; }
     .brand-name span { color: var(--muted); font-size: 9px; letter-spacing: .22em; }
@@ -164,7 +165,6 @@
     .channel:hover { border-color: var(--line); background: rgba(16,28,56,1); }
     .channel span:first-child { font-size: 13px; font-weight: 750; }
     .channel span:last-child { color: var(--gold); font-size: 13px; }
-    .channel-blog { grid-column: 1 / -1; }
     .contact-small { margin: 16px 0 0; color: #9EABC4; font-size: 12px; }
     footer { padding: 32px 0 38px; border-top: 1px solid rgba(246,248,255,.08); color: #AAB6CD; font-size: 11px; letter-spacing: .08em; text-align: center; }
     @media (max-width: 900px) {
@@ -225,6 +225,44 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+[hidden]{display:none!important}
+    /* 간편 상담 모달 */
+    body.consult-open{overflow:hidden}
+    .consult{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
+    .consult-backdrop{position:absolute;inset:0;background:rgba(4,8,18,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+    .consult-panel{position:relative;width:100%;max-width:480px;max-height:94vh;overflow-y:auto;padding:22px 20px calc(20px + env(safe-area-inset-bottom));border:1px solid rgba(212,175,55,.32);border-bottom:0;border-radius:22px 22px 0 0;background:linear-gradient(180deg,#13213F 0%,#0B1428 100%);box-shadow:0 -22px 60px rgba(0,0,0,.6);animation:consult-up .22s ease-out}
+    @keyframes consult-up{from{transform:translateY(20px);opacity:.55}to{transform:none;opacity:1}}
+    @media(min-width:640px){.consult{align-items:center;padding:24px}.consult-panel{border-radius:20px;border-bottom:1px solid rgba(212,175,55,.32);max-height:88vh}}
+    .consult-x{position:absolute;top:12px;right:12px;width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(209,226,255,.18);border-radius:50%;background:rgba(255,255,255,.05);color:var(--muted);font-family:inherit;font-size:13px;cursor:pointer}
+    .consult-kicker{margin:0;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.16em}
+    .consult-title{margin:6px 0 0;font-size:22px;line-height:1.25;letter-spacing:-.05em;font-weight:850}
+    .consult-desc{margin:8px 0 16px;color:var(--muted);font-size:12.5px;line-height:1.6;word-break:keep-all}
+    .cfield{display:block;margin:0 0 12px}
+    .cfield-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+    .cfield-label{font-size:12px;font-weight:750;letter-spacing:-.02em}
+    .cfield-req{color:var(--gold);font-size:9.5px;font-weight:800;letter-spacing:.06em}
+    .cfield-opt{color:var(--muted);font-size:9.5px;font-weight:700}
+    .cfield input,.cfield textarea{display:block;width:100%;padding:13px 14px;border:1px solid rgba(209,226,255,.18);border-radius:12px;background:#0A1528;color:var(--text);font-family:inherit;font-size:14px;line-height:1.45;-webkit-appearance:none;appearance:none}
+    .cfield input::placeholder,.cfield textarea::placeholder{color:#6C7A96;opacity:1}
+    .cfield input:focus,.cfield textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.16)}
+    .cfield textarea{min-height:80px;resize:vertical}
+    .cfield.has-error input,.cfield.has-error textarea{border-color:#E36A6A;box-shadow:0 0 0 3px rgba(227,106,106,.14)}
+    .consult-error{margin:0 0 10px;color:#FF9E9E;font-size:11.5px;line-height:1.55;word-break:keep-all}
+    .consult-error a{color:#FFD9A0;text-decoration:underline;text-underline-offset:2px}
+    .consult-fallback{margin:0 0 12px;padding:12px 13px;border:1px solid rgba(212,175,55,.34);border-radius:12px;background:rgba(212,175,55,.08)}
+    .fb-note{margin:0 0 10px;color:#F3E4C4;font-size:11.5px;line-height:1.55;word-break:keep-all}
+    .fb-btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 10px;border:1px solid rgba(209,226,255,.22);border-radius:11px;background:rgba(10,21,40,.75);color:var(--text);font-size:12.5px;font-weight:750;letter-spacing:-.02em}
+    .fb-mail{background:rgba(212,175,55,.16);border-color:rgba(212,175,55,.45);color:#FBEED2;margin-bottom:8px}
+    .fb-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .consult-submit{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--blue);color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:850;letter-spacing:-.03em;cursor:pointer;box-shadow:0 12px 26px rgba(37,99,235,.3)}
+    .consult-submit:disabled{opacity:.62;cursor:progress}
+    .consult-privacy{margin:9px 0 0;color:var(--muted);font-size:10.5px;line-height:1.5;text-align:center;word-break:keep-all}
+    .consult-done{padding:16px 0 4px;text-align:center}
+    .done-mark{width:54px;height:54px;margin:0 auto 13px;display:grid;place-items:center;border:1px solid rgba(212,175,55,.55);border-radius:50%;background:rgba(212,175,55,.16);color:var(--gold);font-size:24px;font-weight:800}
+    .done-title{margin:0;font-size:20px;font-weight:860;letter-spacing:-.04em}
+    .done-desc{margin:7px 0 18px;color:var(--muted);font-size:12.5px;line-height:1.6;word-break:keep-all}
+    .done-mail{display:inline-block;padding:11px 16px;border:1px solid rgba(209,226,255,.22);border-radius:12px;color:var(--text);font-size:12.5px;font-weight:750}
+    .done-close{display:block;width:100%;min-height:50px;margin-top:10px;border:0;border-radius:13px;background:rgba(255,255,255,.07);color:var(--text);font-family:inherit;font-size:14px;font-weight:750;cursor:pointer}
   </style>
   <script type="application/ld+json">
   {
@@ -250,14 +288,14 @@
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="쇼츠 에볼브 홈">
-        <span class="brand-mark" aria-hidden="true">S/E</span>
+        <img class="brand-mark brand-logo" src="./hub/logo.jpg" alt="" width="38" height="38" decoding="async">
         <span class="brand-name"><strong>쇼츠 에볼브</strong><span>SHORTS EVOLVE</span></span>
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#portfolio">포트폴리오</a>
         <a href="#system">제작 시스템</a>
         <a href="#vip">전용 혜택</a>
-        <a class="nav-cta" href="mailto:shortsevolve.ai@gmail.com?subject=%5B%EC%83%98%ED%94%8C%20%EC%8B%A0%EC%B2%AD%5D%20%EA%B7%80%EC%82%AC%20%EC%A0%84%EC%9A%A9%2017%EC%B4%88%20%EB%A7%9E%EC%B6%A4%20%EC%83%98%ED%94%8C&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%0A%EA%B7%80%EC%82%AC%20%EC%A0%84%EC%9A%A9%2017%EC%B4%88%20%EB%A7%9E%EC%B6%A4%20%EC%83%98%ED%94%8C%20%EC%A0%9C%EC%9E%91%EC%9D%84%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A%EA%B8%B0%EC%97%85%2F%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85%3A%0A%EC%97%85%EC%A2%85%3A%0A%EC%9B%B9%EC%82%AC%EC%9D%B4%ED%8A%B8%2F%EC%B0%B8%EA%B3%A0%20%EB%A7%81%ED%81%AC%3A%0A%EC%97%B0%EB%9D%BD%20%EA%B0%80%EB%8A%A5%ED%95%9C%20%EB%B0%A9%EB%B2%95%3A">샘플 제작 신청</a>
+        <a class="nav-cta" href="#consult" data-consult-open aria-haspopup="dialog">샘플 제작 신청</a>
       </nav>
     </div>
   </header>
@@ -271,7 +309,7 @@
           <p class="hero-sub">촬영 부담 없는 고전환 17초 AI 광고 쇼츠</p>
           <p class="hero-note">브랜드의 핵심을 짧고 선명하게. 기획부터 제작·품질 검수, 채널별 배포와 SEO까지 한 흐름으로 설계합니다. (직접 촬영 영상과의 병행 제작도 맞춤 협의 가능)</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:shortsevolve.ai@gmail.com?subject=%5B%EC%83%98%ED%94%8C%20%EC%8B%A0%EC%B2%AD%5D%20%EA%B7%80%EC%82%AC%20%EC%A0%84%EC%9A%A9%2017%EC%B4%88%20%EB%A7%9E%EC%B6%A4%20%EC%83%98%ED%94%8C&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%0A%EA%B7%80%EC%82%AC%20%EC%A0%84%EC%9A%A9%2017%EC%B4%88%20%EB%A7%9E%EC%B6%A4%20%EC%83%98%ED%94%8C%20%EC%A0%9C%EC%9E%91%EC%9D%84%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A%EA%B8%B0%EC%97%85%2F%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85%3A%0A%EC%97%85%EC%A2%85%3A%0A%EC%9B%B9%EC%82%AC%EC%9D%B4%ED%8A%B8%2F%EC%B0%B8%EA%B3%A0%20%EB%A7%81%ED%81%AC%3A%0A%EC%97%B0%EB%9D%BD%20%EA%B0%80%EB%8A%A5%ED%95%9C%20%EB%B0%A9%EB%B2%95%3A">17초 무료 맞춤 샘플 제작 신청 <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-primary" href="#consult" data-consult-open aria-haspopup="dialog">17초 무료 맞춤 샘플 제작 신청 <span aria-hidden="true">↗</span></a>
             <a class="btn btn-outline" href="#portfolio">포트폴리오 보기 <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-proof"><span class="proof-dot" aria-hidden="true"></span><span>귀사 전용 17초 맞춤 샘플을 무료로 제작해 드립니다.</span></div>
@@ -406,5 +444,142 @@
   </main>
 
   <footer><div class="wrap">© 2026 SHORTS EVOLVE</div></footer>
+  <!-- 간편 상담 모달 -->
+  <div class="consult" id="consult" role="dialog" aria-modal="true" aria-labelledby="consultTitle" hidden>
+    <div class="consult-backdrop" data-consult-close></div>
+    <div class="consult-panel" role="document">
+      <button class="consult-x" type="button" aria-label="상담 창 닫기" data-consult-close>✕</button>
+      <p class="consult-kicker">FREE 17-SEC SAMPLE</p>
+      <h2 class="consult-title" id="consultTitle">간편 상담 신청</h2>
+      <p class="consult-desc">업체명과 연락 받으실 곳만 남겨 주시면, 확인 후 17초 맞춤 샘플 1편을 무료로 제작해 드립니다.</p>
+      <form id="consultForm" novalidate>
+        <label class="cfield" id="cf-brand">
+          <span class="cfield-top"><span class="cfield-label">업체명 / 브랜드명</span><span class="cfield-req">필수</span></span>
+          <input name="brand" type="text" maxlength="80" autocomplete="organization" placeholder="예: OO치과, OO프랜차이즈">
+        </label>
+        <label class="cfield" id="cf-sector">
+          <span class="cfield-top"><span class="cfield-label">업종</span><span class="cfield-opt">선택</span></span>
+          <input name="sector" type="text" maxlength="60" placeholder="예: 치과 · 피부과 · 한의원 · 프랜차이즈">
+        </label>
+        <label class="cfield" id="cf-contact">
+          <span class="cfield-top"><span class="cfield-label">연락 받으실 곳 (이메일 또는 전화번호)</span><span class="cfield-req">필수</span></span>
+          <input name="contact" type="text" maxlength="100" inputmode="email" autocomplete="email" placeholder="예: hong@example.com / 010-0000-0000">
+        </label>
+        <label class="cfield" id="cf-memo">
+          <span class="cfield-top"><span class="cfield-label">남기실 말씀</span><span class="cfield-opt">선택</span></span>
+          <textarea name="memo" rows="3" maxlength="600" placeholder="참고할 홈페이지·채널 주소나 원하시는 내용을 적어 주세요."></textarea>
+        </label>
+        <p class="consult-error" id="consultError" role="alert" hidden></p>
+        <button class="consult-submit" id="consultSubmit" type="submit">무료 샘플 신청하기</button>
+        <div class="consult-fallback" id="consultFallback" hidden>
+          <p class="fb-note">아래 방법으로 바로 연락 주시면 더 빠르게 도와드리겠습니다. 적어 주신 내용은 메일 버튼을 누르면 그대로 담깁니다.</p>
+          <a class="fb-btn fb-mail" id="consultMailLink" href="mailto:shortsevolve.ai@gmail.com">✉ 적은 내용으로 메일 보내기</a>
+          <div class="fb-pair">
+            <a class="fb-btn" href="tel:+821033580158">☎ 전화 상담</a>
+            <a class="fb-btn" href="https://pf.kakao.com/_xahqxmX/chat" target="_blank" rel="noopener noreferrer">💬 카톡 1:1</a>
+          </div>
+        </div>
+        <p class="consult-privacy">남겨 주신 정보는 상담과 맞춤 샘플 제작 안내에만 사용합니다.</p>
+      </form>
+      <div class="consult-done" id="consultDone" hidden>
+        <p class="done-mark" aria-hidden="true">✓</p>
+        <p class="done-title">접수되었습니다!</p>
+        <p class="done-desc">확인 후 빠르게 연락드리겠습니다.</p>
+        <a class="done-mail" id="consultMail" href="mailto:shortsevolve.ai@gmail.com?subject=%5B%EC%83%98%ED%94%8C%20%EC%8B%A0%EC%B2%AD%5D%20%EA%B7%80%EC%82%AC%20%EC%A0%84%EC%9A%A9%2017%EC%B4%88%20%EB%A7%9E%EC%B6%A4%20%EC%83%98%ED%94%8C">이메일로 직접 보내기</a>
+        <button class="done-close" type="button" data-consult-close>닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const modal = document.getElementById('consult');
+      if (!modal) return;
+      const LEAD_ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
+      const form = document.getElementById('consultForm');
+      const done = document.getElementById('consultDone');
+      const submit = document.getElementById('consultSubmit');
+      const errorBox = document.getElementById('consultError');
+      const fallback = document.getElementById('consultFallback');
+      const mailLink = document.getElementById('consultMailLink');
+      const fields = { brand: form.elements.namedItem('brand'), sector: form.elements.namedItem('sector'), contact: form.elements.namedItem('contact'), memo: form.elements.namedItem('memo') };
+      let lastFocus = null;
+      const resetForm = () => {
+        form.hidden = false; done.hidden = true; errorBox.hidden = true; fallback.hidden = true;
+        form.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
+        submit.disabled = false; submit.textContent = '무료 샘플 신청하기';
+      };
+      const open = () => {
+        lastFocus = document.activeElement;
+        resetForm();
+        modal.hidden = false;
+        document.body.classList.add('consult-open');
+        if (location.hash !== '#consult' && history.replaceState) history.replaceState(null, '', '#consult');
+        setTimeout(() => { try { fields.brand.focus({ preventScroll: true }); } catch (e) {} }, 80);
+      };
+      const close = () => {
+        modal.hidden = true;
+        document.body.classList.remove('consult-open');
+        if (location.hash === '#consult' && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+        if (lastFocus && typeof lastFocus.focus === 'function') { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+      };
+      document.addEventListener('click', event => {
+        if (event.target.closest('[data-consult-open]')) { event.preventDefault(); open(); return; }
+        if (event.target.closest('[data-consult-close]')) { event.preventDefault(); close(); }
+      });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) close(); });
+      if (location.hash === '#consult') open();
+      window.addEventListener('hashchange', () => { if (location.hash === '#consult' && modal.hidden) open(); });
+      form.addEventListener('input', event => { const box = event.target.closest('.cfield'); if (box) box.classList.remove('has-error'); });
+      const warn = (field, message) => {
+        field.closest('.cfield').classList.add('has-error');
+        errorBox.textContent = message; errorBox.hidden = false;
+        try { field.focus({ preventScroll: false }); } catch (e) {}
+      };
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        errorBox.hidden = true;
+        const brand = fields.brand.value.trim();
+        const sector = fields.sector.value.trim();
+        const contact = fields.contact.value.trim();
+        const memo = fields.memo.value.trim();
+        if (!brand) return warn(fields.brand, '업체명(브랜드명)을 입력해 주세요.');
+        if (!contact) return warn(fields.contact, '연락 받으실 이메일이나 전화번호를 입력해 주세요.');
+        const payload = {
+          _subject: '[쇼츠 에볼브] 간편 상담 신청 · ' + brand,
+          _gotcha: '',
+          '업체명/브랜드명': brand,
+          '업종': sector || '-',
+          '연락 받으실 곳': contact,
+          '남기실 말씀': memo || '-',
+          '신청 위치': '공식 홈 페이지'
+        };
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.email = contact;
+        submit.disabled = true;
+        submit.textContent = '보내는 중…';
+        try {
+          const response = await fetch(LEAD_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || String(result.success) === 'false') throw new Error(result.message || 'send failed');
+          form.hidden = true;
+          done.hidden = false;
+        } catch (error) {
+          submit.disabled = false;
+          submit.textContent = '무료 샘플 신청하기';
+          errorBox.textContent = '지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.';
+          errorBox.hidden = false;
+          const subject = '[샘플 신청] ' + (brand || '귀사 전용 17초 맞춤 샘플');
+          const body = '업체명/브랜드명: ' + brand + '\n업종: ' + (sector || '-') + '\n연락 받으실 곳: ' + contact + '\n남기실 말씀: ' + (memo || '-');
+          mailLink.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          fallback.hidden = false;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
