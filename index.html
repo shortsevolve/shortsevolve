@@ -280,13 +280,31 @@
     .done-desc{margin:7px 0 18px;color:var(--muted);font-size:12.5px;line-height:1.6;word-break:keep-all}
     .done-mail{display:inline-block;padding:11px 16px;border:1px solid rgba(209,226,255,.22);border-radius:12px;color:var(--text);font-size:12.5px;font-weight:750}
     .done-close{display:block;width:100%;min-height:50px;margin-top:10px;border:0;border-radius:13px;background:rgba(255,255,255,.07);color:var(--text);font-family:inherit;font-size:14px;font-weight:750;cursor:pointer}
+    /* AI 검색·백과사전 섹션 */
+    .ai-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+    @media(max-width:860px){.ai-links{grid-template-columns:1fr}}
+    .ai-link{display:block;padding:18px 20px;border:1px solid rgba(212,175,55,.28);border-radius:14px;background:rgba(16,28,56,.6);transition:border-color .2s ease,transform .2s ease}
+    .ai-link:hover{border-color:rgba(212,175,55,.62);transform:translateY(-2px)}
+    .ai-link strong{display:block;font-size:14.5px;line-height:1.5;letter-spacing:-.02em}
+    .ai-link span{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.6}
+    .faq-list{display:grid;gap:10px;margin-top:6px}
+    .faq-item{border:1px solid rgba(212,175,55,.22);border-radius:14px;background:rgba(16,28,56,.72);padding:0 20px}
+    .faq-item summary{cursor:pointer;list-style:none;padding:17px 0;font-size:15.5px;font-weight:750;letter-spacing:-.02em;display:flex;gap:12px;align-items:flex-start;line-height:1.5}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::before{content:"Q";color:var(--gold);font-weight:900;font-size:13px;margin-top:3px}
+    .faq-item summary::after{content:"+";margin-left:auto;color:var(--gold);font-weight:800;font-size:17px;line-height:1.2}
+    .faq-item[open] summary::after{content:"–"}
+    .faq-item p{margin:0 0 18px;color:#C7D2E6;font-size:14px;line-height:1.78;word-break:keep-all}
+    .faq-item p a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
+    .faq-more{margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+    .faq-more a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
-    "url": "https://shortsevolve.com/",
+    "url": "https://shortsevolve.github.io/shortsevolve/",
     "email": "shortsevolve.ai@gmail.com",
     "telephone": "+82-10-3358-0158",
     "sameAs": [
@@ -299,6 +317,70 @@
     ]
   }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "쇼츠 에볼브는 어떤 일을 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "병원·클리닉과 프랜차이즈 본사를 위한 17초 AI 광고 쇼츠를 기획·제작·검수하고, 유튜브·인스타그램·스레드·틱톡·페이스북 5개 채널 규격에 맞춰 배포합니다. 여기에 ChatGPT·클로드·네이버 AI가 귀사를 답변의 근거로 인용할 수 있도록 공식 홈페이지의 검색 구조까지 함께 세팅합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료 샘플은 정말 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 업체명과 연락 받으실 곳만 남겨 주시면 17초 맞춤 샘플 1편을 무료로 제작해 드립니다. 샘플을 보고 진행 여부를 정하시면 되고, 샘플 제작만으로 비용이 청구되지는 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "비용은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 400만 원(본편 10편 + 서비스 2편, 총 12편)과 프리미엄 800만 원(영상 400만 원 + 운영·브랜딩 400만 원) 두 가지입니다. 지금은 창업 멤버 조건으로 7일 한정·선착순 10명에게 프리미엄급 혜택을 업그레이드로 제공합니다. 자세한 구성은 백과사전의 제작 기준·비용 글에 정리해 두었습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "촬영을 꼭 해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. AI로 제작하며, 병원·매장에서 찍은 사진과 짧은 영상만으로도 만들 수 있습니다. 직접 촬영한 영상과 병행하는 제작도 맞춤 협의가 가능합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어느 채널에 올려 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "유튜브·인스타그램·스레드·틱톡·페이스북 5개 채널을 기준으로 규격에 맞춰 배포합니다. 채널 세팅과 프로필·소개 정리도 함께 진행합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI 검색 구조는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공식 홈페이지에 질문형 콘텐츠·FAQ·구조화 데이터를 갖추고, 모든 채널의 정보를 같게 맞추는 작업입니다. 그래야 ChatGPT·클로드·네이버 AI가 귀사를 답변의 근거로 인용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "의료광고 기준은 어떻게 지키나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "의료법 제56조가 제한하는 치료 효과 보장·시술 전후 비교·체험담 형식은 기획 단계에서 배제하고, 제57조 사전심의 절차는 병원과 함께 확인합니다. 최종 승인과 심의 접수는 병원이 합니다."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
   <header class="topbar">
@@ -311,6 +393,7 @@
         <a href="#portfolio">포트폴리오</a>
         <a href="#system">제작 시스템</a>
         <a href="#vip">전용 혜택</a>
+        <a href="./guide/">AI 검색 백과사전</a>
         <a class="nav-cta" href="#consult" data-consult-open aria-haspopup="dialog">샘플 제작 신청</a>
       </nav>
     </div>
@@ -323,7 +406,7 @@
           <span class="eyebrow">OFFICIAL BRAND STUDIO</span>
           <h1>개원 병원·프랜차이즈<br><span class="accent">전담 제작 스튜디오</span><br>쇼츠 에볼브</h1>
           <p class="hero-sub">촬영 부담 없는 고전환 17초 AI 광고 쇼츠</p>
-          <p class="hero-note">브랜드의 핵심을 짧고 선명하게. 기획부터 제작·품질 검수, 채널별 배포와 SEO까지 한 흐름으로 설계합니다. (직접 촬영 영상과의 병행 제작도 맞춤 협의 가능)</p>
+          <p class="hero-note">브랜드의 핵심을 짧고 선명하게. 기획부터 제작·품질 검수, 채널별 배포와 SEO까지 한 흐름으로 설계합니다. (직접 촬영 영상과의 병행 제작도 맞춤 협의 가능)<br><strong style="color:#F0DCA8">영상만 찍어 드리는 것이 아니라, ChatGPT·클로드·네이버 AI가 귀사를 먼저 추천하도록 검색 구조까지 함께 세팅합니다.</strong></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#consult" data-consult-open aria-haspopup="dialog">17초 무료 맞춤 샘플 제작 신청 <span aria-hidden="true">↗</span></a>
             <a class="btn btn-outline" href="#portfolio">포트폴리오 보기 <span aria-hidden="true">↓</span></a>
@@ -459,6 +542,26 @@
       </div>
     </section>
 
+    <section class="section" id="ai-search">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">AI SEARCH STRUCTURE</p>
+          <h2>영상만으로는 부족합니다.<br>AI가 먼저 추천하는 구조까지.</h2>
+          <p class="section-intro">쇼츠 에볼브는 영상만 찍어 드리지 않습니다. ChatGPT·클로드·네이버 AI가 귀사를 먼저 추천하도록 <strong>영상 + 검색 구조</strong>까지 함께 세팅합니다.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number"><span>STEP 01</span><span>01</span></div><h3>17초 영상</h3><p>첫 3초에 진료과목·업종과 지역, 마지막 3초에 상호와 예약 동선을 고정해 5개 채널에서 반복 노출합니다.</p></article>
+          <article class="step"><div class="step-number"><span>STEP 02</span><span>02</span></div><h3>공식 페이지 백과사전화</h3><p>진료시간·비용 기준·절차·FAQ를 질문형 소제목과 표로 정리해, AI가 인용할 근거를 페이지에 남깁니다.</p></article>
+          <article class="step"><div class="step-number"><span>STEP 03</span><span>03</span></div><h3>5채널 정보 일치화</h3><p>홈페이지·SNS·지도의 상호·연락처·가격을 같게 맞추고 구조화 데이터를 넣어 추천에서 빠지지 않게 합니다.</p></article>
+        </div>
+        <div class="ai-links">
+          <a class="ai-link" href="./guide/"><strong>AI 검색·숏폼 백과사전</strong><span>병원·프랜차이즈 질문에 대한 실전 가이드 4편</span></a>
+          <a class="ai-link" href="./guide/ai-search-homepage.html"><strong>AI가 병원을 추천하는 조건</strong><span>ChatGPT·클로드가 읽는 공식 홈페이지 구조</span></a>
+          <a class="ai-link" href="./guide/production-standard-price.html"><strong>제작 기준·비용·절차</strong><span>기본 400만 원 vs 프리미엄 800만 원 비교</span></a>
+        </div>
+      </div>
+    </section>
+
     <section class="vip" id="vip">
       <div class="wrap">
         <div class="vip-panel">
@@ -470,6 +573,26 @@
           </div>
           <div class="vip-seal" aria-label="VVIP 전용 혜택"><div><span>VVIP</span>MADE<br>FOR YOU</div></div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">FAQ</p>
+          <h2>자주 묻는 질문</h2>
+          <p class="section-intro">상담 전에 가장 많이 확인하시는 내용을 정리했습니다.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>쇼츠 에볼브는 어떤 일을 하나요?</summary><p>병원·클리닉과 프랜차이즈 본사를 위한 17초 AI 광고 쇼츠를 기획·제작·검수하고, 유튜브·인스타그램·스레드·틱톡·페이스북 5개 채널 규격에 맞춰 배포합니다. 여기에 ChatGPT·클로드·네이버 AI가 귀사를 답변의 근거로 인용할 수 있도록 공식 홈페이지의 검색 구조까지 함께 세팅합니다.</p></details>
+          <details class="faq-item"><summary>무료 샘플은 정말 무료인가요?</summary><p>네. 업체명과 연락 받으실 곳만 남겨 주시면 17초 맞춤 샘플 1편을 무료로 제작해 드립니다. 샘플을 보고 진행 여부를 정하시면 되고, 샘플 제작만으로 비용이 청구되지는 않습니다.</p></details>
+          <details class="faq-item"><summary>비용은 어떻게 되나요?</summary><p>기본 400만 원(본편 10편 + 서비스 2편, 총 12편)과 프리미엄 800만 원(영상 400만 원 + 운영·브랜딩 400만 원) 두 가지입니다. 지금은 창업 멤버 조건으로 7일 한정·선착순 10명에게 프리미엄급 혜택을 업그레이드로 제공합니다. 자세한 구성은 백과사전의 제작 기준·비용 글에 정리해 두었습니다.</p></details>
+          <details class="faq-item"><summary>촬영을 꼭 해야 하나요?</summary><p>아닙니다. AI로 제작하며, 병원·매장에서 찍은 사진과 짧은 영상만으로도 만들 수 있습니다. 직접 촬영한 영상과 병행하는 제작도 맞춤 협의가 가능합니다.</p></details>
+          <details class="faq-item"><summary>어느 채널에 올려 주나요?</summary><p>유튜브·인스타그램·스레드·틱톡·페이스북 5개 채널을 기준으로 규격에 맞춰 배포합니다. 채널 세팅과 프로필·소개 정리도 함께 진행합니다.</p></details>
+          <details class="faq-item"><summary>AI 검색 구조는 무엇인가요?</summary><p>공식 홈페이지에 질문형 콘텐츠·FAQ·구조화 데이터를 갖추고, 모든 채널의 정보를 같게 맞추는 작업입니다. 그래야 ChatGPT·클로드·네이버 AI가 귀사를 답변의 근거로 인용합니다.</p></details>
+          <details class="faq-item"><summary>의료광고 기준은 어떻게 지키나요?</summary><p>의료법 제56조가 제한하는 치료 효과 보장·시술 전후 비교·체험담 형식은 기획 단계에서 배제하고, 제57조 사전심의 절차는 병원과 함께 확인합니다. 최종 승인과 심의 접수는 병원이 합니다.</p></details>
+        </div>
+        <p class="faq-more">더 자세한 기준은 <a href="./guide/">AI 검색 백과사전</a>에서 확인하실 수 있습니다.</p>
       </div>
     </section>
 
@@ -494,6 +617,7 @@
             <a class="channel" href="https://www.facebook.com/profile.php?id=61597298396840" target="_blank" rel="noopener noreferrer"><span>페이스북</span><span aria-hidden="true">↗</span></a>
             <a class="channel" href="https://pf.kakao.com/_xahqxmX" target="_blank" rel="noopener noreferrer"><span>카카오톡 채널</span><span aria-hidden="true">↗</span></a>
             <a class="channel" href="./hospital/"><span>병원·클리닉 포트폴리오</span><span aria-hidden="true">↗</span></a>
+            <a class="channel" href="./guide/"><span>AI 검색 백과사전</span><span aria-hidden="true">↗</span></a>
             <a class="channel" href="./hub/"><span>모바일 링크 허브</span><span aria-hidden="true">↗</span></a>
           </div>
         </div>
