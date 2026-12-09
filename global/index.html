@@ -174,6 +174,37 @@
       .mock-cap { display: block; margin: 14px auto 0; max-width: 30em; text-align: center; color: var(--muted); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
     }
 
+
+    /* ---------- play affordances (hero + film cards) ---------- */
+    .phone-link { display: block; position: relative; width: 100%; height: 100%; border-radius: 32px; }
+    .phone-link .phone-play span { transition: transform .18s ease, background .18s ease; }
+    .phone-link:hover .phone-play span { transform: scale(1.08); background: rgba(10,17,40,.8); }
+    .play-hint { position: absolute; z-index: 2; left: 0; right: 0; bottom: 40px; text-align: center; font-size: 9px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: rgba(246,248,255,.9); text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+    .strip-card { display: block; border-radius: 14px; overflow: hidden; background: #0B1428; border: 1px solid rgba(246,248,255,.08); transition: border-color .16s ease, transform .16s ease; }
+    .strip-card:hover, .strip-card:focus-visible { border-color: rgba(212,175,55,.65); transform: translateY(-2px); }
+    .strip-media { position: relative; display: block; aspect-ratio: 9 / 14; overflow: hidden; }
+    .strip-media img { width: 100%; height: 100%; object-fit: cover; }
+    .strip-play { position: absolute; inset: 0; display: grid; place-items: center; }
+    .strip-play i { display: grid; place-items: center; width: 40px; height: 40px; padding-left: 3px; border-radius: 50%; background: rgba(10,17,40,.58); border: 1px solid rgba(246,248,255,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-size: 12px; font-style: normal; }
+    .strip-cap { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border-top: 1px solid rgba(212,175,55,.22); }
+    .strip-cap strong { font-size: 8.5px; font-weight: 800; letter-spacing: .11em; color: var(--gold-soft); }
+    .strip-cap small { font-size: 9px; font-weight: 650; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+    @media (max-width: 620px) {
+      .strip-cap { flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 8px; }
+      .strip-cap small { font-size: 8px; }
+      .strip-play i { width: 32px; height: 32px; font-size: 10px; }
+    }
+
+    /* ---------- youtube modal player ---------- */
+    .yt-modal { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; padding: 18px 16px; background: rgba(4,8,18,.9); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+    .yt-modal[hidden] { display: none; }
+    .yt-panel { position: relative; width: min(400px, 100%); display: grid; justify-items: center; gap: 12px; }
+    .yt-frame { position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: calc(100svh - 110px); border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.65); }
+    .yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .yt-close { position: absolute; top: -12px; right: -6px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(246,248,255,.45); background: rgba(10,17,40,.92); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; }
+    .yt-open { font-size: 12px; font-weight: 650; color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
+    body.yt-lock { overflow: hidden; }
+
     /* ---------- stat band ---------- */
     .band { border-top: 1px solid rgba(246,248,255,.08); border-bottom: 1px solid rgba(246,248,255,.08); background: rgba(16,28,56,.5); }
     .band-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; }
@@ -229,9 +260,7 @@
     /* filmstrip */
     .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 34px; }
     @media (max-width: 620px) { .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
-    .strip figure { position: relative; margin: 0; border-radius: 14px; overflow: hidden; aspect-ratio: 9 / 14; background: #0B1428; border: 1px solid rgba(246,248,255,.08); }
     .strip img { width: 100%; height: 100%; object-fit: cover; }
-    .strip figcaption { position: absolute; left: 8px; bottom: 8px; padding: 4px 8px; border-radius: 999px; background: rgba(6,11,24,.78); border: 1px solid rgba(212,175,55,.3); color: var(--gold-soft); font-size: 8.5px; font-weight: 750; letter-spacing: .1em; }
 
     .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 720px) { .work { grid-template-columns: 1fr; } }
@@ -429,9 +458,9 @@
 
   <header class="topbar">
     <div class="wrap nav">
-      <a class="brand" href="./" aria-label="Shorts Evolve — worldwide studio">
+      <a class="brand" href="./" aria-label="Shorts Evolve — worldwide studio" translate="no">
         <img class="brand-logo" src="../hub/logo.jpg" alt="" width="36" height="36" decoding="async">
-        <span class="brand-name"><strong>SHORTS EVOLVE</strong><span>WORLDWIDE STUDIO</span></span>
+        <span class="brand-name"><strong class="notranslate" translate="no">SHORTS EVOLVE</strong><span translate="no">WORLDWIDE STUDIO</span></span>
       </a>
       <nav class="nav-links" aria-label="Main">
         <a href="#work">Work</a>
@@ -450,7 +479,7 @@
         <div>
           <p class="eyebrow">Worldwide AI short-form video studio</p>
           <h1>One Photo In.<span class="line2">One 17-Second Film&nbsp;Out.</span></h1>
-          <p class="lead">Shorts Evolve turns a single product photo or a one-line brief into a finished vertical ad film — 4K or 1080p, subtitled in the languages your buyers read, and ready for all five short-form channels at once.</p>
+          <p class="lead"><span translate="no">Shorts Evolve</span> turns a single product photo or a one-line brief into a finished vertical ad film — 4K or 1080p, subtitled in the languages your buyers read, and ready for all five short-form channels at once.</p>
           <p class="lead-sub">No shoot day. No actors. No crew. Made in Seoul, delivered worldwide.</p>
           <div class="actions">
             <a class="btn btn-primary" href="#sample">Request a free 17-second sample <span aria-hidden="true">→</span></a>
@@ -460,12 +489,15 @@
         </div>
         <div class="mock">
           <div class="phone">
-            <div class="phone-screen">
-              <img src="./poster-hero.jpg" alt="Frame from a 17-second vertical ad film produced by Shorts Evolve" width="720" height="1280" fetchpriority="high">
-              <div class="phone-top"><span>SHORTS EVOLVE</span><span class="phone-time">17.00s</span></div>
-              <div class="phone-play" aria-hidden="true"><span>▶</span></div>
-              <div class="phone-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
+            <a class="phone-link" href="https://www.youtube.com/shorts/npArMShpvU4" target="_blank" rel="noopener noreferrer" data-yt="npArMShpvU4" aria-label="Play a 17-second Shorts Evolve film on YouTube">
+              <div class="phone-screen">
+                <img src="./poster-hero.jpg" alt="Frame from a 17-second vertical ad film produced by Shorts Evolve" width="720" height="1280" fetchpriority="high">
+                <div class="phone-top"><span translate="no">SHORTS EVOLVE</span><span class="phone-time">17.00s</span></div>
+                <div class="phone-play" aria-hidden="true"><span>▶</span></div>
+                <p class="play-hint" aria-hidden="true">Tap to play · 17.00s</p>
+                <div class="phone-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </a>
           </div>
           <div class="float float-in"><span>📷</span><span>PHOTO IN<small>one still or one line</small></span></div>
           <div class="float float-out"><span>✦</span><span><b>FILM OUT</b><small>17s · 5 channels</small></span></div>
@@ -579,9 +611,27 @@
           <p class="sub">Our first films were made for clinics and franchise brands in Seoul. Each runs exactly 17.00 seconds and carries subtitles on the film itself.</p>
         </div>
         <div class="strip">
-          <figure><img src="./still-clinic.jpg" alt="A foreign patient being greeted at a Seoul clinic in a 17-second film" width="720" height="1280" loading="lazy"><figcaption>CLINIC · EN/KO</figcaption></figure>
-          <figure><img src="./still-doctor.jpg" alt="A clinic director looking at his phone in a 17-second film" width="720" height="1280" loading="lazy"><figcaption>CLINIC · EN/KO</figcaption></figure>
-          <figure><img src="./still-franchise.jpg" alt="A busy restaurant counter in a 17-second franchise film" width="720" height="1280" loading="lazy"><figcaption>FRANCHISE · EN/KO</figcaption></figure>
+          <a class="strip-card" href="https://www.youtube.com/shorts/sg07kikbSNc" target="_blank" rel="noopener noreferrer" data-yt="sg07kikbSNc" aria-label="Play the clinic film on YouTube — 17.00 seconds">
+            <span class="strip-media">
+              <img src="./still-clinic.jpg" alt="A foreign patient being greeted at a Seoul clinic in a 17-second film" width="720" height="1280" loading="lazy">
+              <span class="strip-play" aria-hidden="true"><i>▶</i></span>
+            </span>
+            <span class="strip-cap"><strong>CLINIC · EN/KO</strong><small>17.00s ↗</small></span>
+          </a>
+          <a class="strip-card" href="https://www.youtube.com/shorts/dkvMaIgvhDM" target="_blank" rel="noopener noreferrer" data-yt="dkvMaIgvhDM" aria-label="Play the skin clinic film on YouTube — 17.00 seconds">
+            <span class="strip-media">
+              <img src="./still-doctor.jpg" alt="A clinic director looking at his phone in a 17-second film" width="720" height="1280" loading="lazy">
+              <span class="strip-play" aria-hidden="true"><i>▶</i></span>
+            </span>
+            <span class="strip-cap"><strong>SKIN CLINIC · EN/KO</strong><small>17.00s ↗</small></span>
+          </a>
+          <a class="strip-card" href="https://www.youtube.com/shorts/92_QlQR4mIg" target="_blank" rel="noopener noreferrer" data-yt="92_QlQR4mIg" aria-label="Play the franchise film on YouTube — 17.00 seconds">
+            <span class="strip-media">
+              <img src="./still-franchise.jpg" alt="A busy restaurant counter in a 17-second franchise film" width="720" height="1280" loading="lazy">
+              <span class="strip-play" aria-hidden="true"><i>▶</i></span>
+            </span>
+            <span class="strip-cap"><strong>FRANCHISE · EN/KO</strong><small>17.00s ↗</small></span>
+          </a>
         </div>
         <div class="work">
           <a href="https://www.youtube.com/shorts/e8UD6UoC7Eo" target="_blank" rel="noopener noreferrer"><span><strong>Dental clinic</strong><small>17.00s · 9:16 · free sample format</small></span><span class="arrow" aria-hidden="true">↗</span></a>
@@ -722,10 +772,20 @@
     </section>
   </main>
 
+  <div class="yt-modal" id="ytModal" hidden>
+    <div class="yt-panel">
+      <button class="yt-close" type="button" data-close aria-label="Close the player">✕</button>
+      <div class="yt-frame">
+        <iframe id="ytFrame" title="Shorts Evolve film — YouTube player" src="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <a class="yt-open" id="ytOpen" href="https://www.youtube.com/@shortsevolvekr/shorts" target="_blank" rel="noopener noreferrer">If the player does not start, open it on YouTube ↗</a>
+    </div>
+  </div>
+
   <footer>
     <div class="wrap">
       <div class="foot">
-        <p>© 2026 Shorts Evolve · Worldwide AI short-form video studio · Seoul, Republic of Korea</p>
+        <p>© 2026 <span translate="no">Shorts Evolve</span> · Worldwide AI short-form video studio · Seoul, Republic of Korea</p>
         <nav class="foot-links" aria-label="Channels">
           <a href="https://www.youtube.com/@shortsevolvekr" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://www.instagram.com/shortsevolve" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -737,9 +797,53 @@
           <a href="../" hreflang="ko" lang="ko">한국어 사이트</a>
         </nav>
       </div>
-      <p class="foot-note">Shorts Evolve produces AI-generated advertising films. Every film is reviewed frame by frame before delivery.</p>
+      <p class="foot-note"><span translate="no">Shorts Evolve</span> produces AI-generated advertising films. Every film is reviewed frame by frame before delivery.</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('ytModal');
+      if (!modal) return;
+      var frame = document.getElementById('ytFrame');
+      var openLink = document.getElementById('ytOpen');
+      var closeBtn = modal.querySelector('.yt-close');
+      var lastFocus = null;
+
+      function openPlayer(id, href) {
+        lastFocus = document.activeElement;
+        frame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+        openLink.href = href || ('https://www.youtube.com/shorts/' + id);
+        modal.hidden = false;
+        document.body.classList.add('yt-lock');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closePlayer() {
+        modal.hidden = true;
+        frame.src = '';
+        document.body.classList.remove('yt-lock');
+        if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+      }
+
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+        var trigger = target.closest('[data-yt]');
+        if (trigger) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button === 1) return;
+          event.preventDefault();
+          openPlayer(trigger.getAttribute('data-yt'), trigger.getAttribute('href'));
+          return;
+        }
+        if (target.closest('[data-close]')) closePlayer();
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !modal.hidden) closePlayer();
+      });
+    })();
+  </script>
 
   <script>
     (function () {
