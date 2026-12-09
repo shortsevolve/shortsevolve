@@ -1006,6 +1006,7 @@
             <p class="co-fine" id="sbFine">A deposit is held by the escrow provider named on the invoice. The balance is released only after you approve delivery.</p>
             <p class="co-fine">Not included: paid media budget, actors or influencers, travel, product shipping, languages beyond the standard five, VAT and withholding tax.</p>
             <p class="co-fine">Invoices are issued from Seoul, Republic of Korea, in USD or KRW.</p>
+            <p class="co-fine" id="coBizLine">Business details, the registration number and the receiving account are printed on the invoice before payment.</p>
           </aside>
         </div>
       </div>
@@ -1593,6 +1594,17 @@
         else if (preset === 'premium') setPkg('premium');
         else if (preset === 'founding') setPkg('founding');
       } catch (err) {}
+
+      (function bizLine() {
+        var b = CFG.business || {};
+        var el = document.getElementById('coBizLine');
+        if (!el) return;
+        if (b.legalName || b.registrationNumber) {
+          el.textContent = (b.legalName ? b.legalName : 'Shorts Evolve') +
+            (b.registrationNumber ? ' · business registration ' + b.registrationNumber : '') +
+            ' · Seoul, Republic of Korea · invoices in USD or KRW';
+        }
+      })();
 
       refresh();
     })();
