@@ -421,6 +421,64 @@
     .apx-note { margin: 10px 0 0; font-size: 11px; color: #8E9AB4; line-height: 1.65; }
     @media (max-width: 620px) { .apx-two { grid-template-columns: 1fr; } }
   </style>
+
+  <style>
+    /* ---------- order · safe checkout ---------- */
+    .co-grid { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, .88fr); gap: 20px; align-items: start; }
+    @media (max-width: 980px) { .co-grid { grid-template-columns: 1fr; } }
+    .co-panel { border: 1px solid rgba(246,248,255,.1); border-radius: 18px; background: rgba(16,28,56,.62); padding: 24px 22px; }
+    .co-lab { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 800; }
+    .co-lab span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(212,175,55,.45); font-size: 10px; letter-spacing: 0; }
+    .co-step + .co-step { margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(246,248,255,.08); }
+    .co-pkgs, .co-rails { display: grid; gap: 9px; }
+    .co-rails { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 640px) { .co-rails { grid-template-columns: 1fr; } }
+    .co-pkg, .co-rail { display: flex; gap: 11px; align-items: flex-start; border: 1px solid rgba(246,248,255,.14); border-radius: 12px; padding: 13px 14px; cursor: pointer; background: rgba(10,17,40,.35); transition: border-color .16s, background .16s; }
+    .co-pkg:hover, .co-rail:hover { border-color: rgba(212,175,55,.55); }
+    .co-pkg.is-on, .co-rail.is-on { border-color: rgba(212,175,55,.8); background: linear-gradient(120deg, rgba(212,175,55,.13), rgba(10,17,40,.4)); }
+    .co-pkg input, .co-rail input { margin: 3px 0 0; accent-color: #D4AF37; flex: none; }
+    .co-pkg-body, .co-rail-body { display: grid; gap: 3px; flex: 1; min-width: 0; }
+    .co-pkg-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 14px; }
+    .co-pkg-top b { font-weight: 800; letter-spacing: -.01em; }
+    .co-amt { color: var(--gold-soft); font-weight: 800; font-size: 14px; white-space: nowrap; }
+    .co-pkg-note, .co-rail-note { color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+    .co-badge { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: rgba(212,175,55,.18); color: var(--gold-soft); font-size: 9px; letter-spacing: .07em; font-weight: 800; vertical-align: middle; white-space: nowrap; }
+    .co-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    @media (max-width: 640px) { .co-fields { grid-template-columns: 1fr; } }
+    .co-fields label { display: block; margin-bottom: 12px; }
+    .co-fields span.lab { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
+    .co-fields input, .co-fields select, .co-fields textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(246,248,255,.18); background: rgba(10,17,40,.5); color: var(--text); font: inherit; font-size: 13.5px; }
+    .co-fields input:focus, .co-fields select:focus, .co-fields textarea:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 1px rgba(212,175,55,.5); }
+    .co-fields .full { grid-column: 1 / -1; }
+    .co-fields .has-error input, .co-fields .has-error select { border-color: #E4776A; }
+    .co-err { color: #FFB4A8; font-size: 12px; margin: 0 0 10px; }
+    .co-sum { border: 1px solid rgba(212,175,55,.4); border-radius: 18px; padding: 22px; background: linear-gradient(175deg, rgba(38,31,12,.5), rgba(16,28,56,.7)); position: sticky; top: 96px; }
+    @media (max-width: 980px) { .co-sum { position: static; } }
+    .co-sum h3 { margin: 0 0 4px; font-size: 17px; }
+    .co-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(246,248,255,.08); font-size: 12.5px; color: var(--muted); }
+    .co-row b { color: var(--text); font-weight: 700; text-align: right; }
+    .co-fine { margin: 12px 0 0; font-size: 11px; color: var(--muted); line-height: 1.6; }
+    .co-submit { width: 100%; margin-top: 16px; justify-content: center; }
+    .co-link { color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
+    .co-sheet { display: grid; gap: 0; }
+    .co-back { border: 0; background: transparent; color: var(--muted); font-size: 11.5px; text-decoration: underline; padding: 0; margin: 0 0 14px; cursor: pointer; }
+    .co-mark { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold-soft); display: grid; place-items: center; font-size: 20px; margin-bottom: 14px; }
+    .co-done h3 { margin: 0 0 8px; font-size: 22px; }
+    .co-done p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+    .co-done ol { margin: 0 0 14px; padding-left: 18px; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+    .co-ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; color: var(--gold-soft); font-weight: 700; }
+    .way .way-cta { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 16px; padding: 11px 14px; border-radius: 999px; border: 1px solid rgba(212,175,55,.5); color: var(--gold-soft); font-size: 12.5px; font-weight: 800; letter-spacing: .02em; }
+    .way .way-cta:hover { background: rgba(212,175,55,.12); }
+    .way.featured .way-cta { background: linear-gradient(160deg, #E8C55F, var(--gold)); color: #221A05; border-color: transparent; }
+    .way.featured .way-cta:hover { background: linear-gradient(160deg, #F2D275, #DFBB45); }
+    @media (max-width: 640px) { .nav-links a[href="./showroom/"] { display: none; } }
+    .tier3 { border-top: 1px solid rgba(212,175,55,.28); border-bottom: 1px solid rgba(212,175,55,.28); background: linear-gradient(100deg, rgba(212,175,55,.10), rgba(37,99,235,.08) 60%, rgba(10,17,40,0)); }
+    .tier3 .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 0; }
+    .tier3 p { margin: 0; font-size: 13px; color: #DCE4F5; max-width: 74ch; }
+    .tier3 .tag { display: inline-block; margin-right: 9px; padding: 2px 8px; border-radius: 999px; background: rgba(212,175,55,.18); color: var(--gold-soft); font-size: 9.5px; letter-spacing: .12em; font-weight: 800; text-transform: uppercase; }
+    .tier3 a.go { flex: none; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(212,175,55,.55); color: var(--gold-soft); font-size: 12.5px; font-weight: 800; }
+    .tier3 a.go:hover { background: rgba(212,175,55,.14); }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -493,6 +551,23 @@
         ]
       },
       {
+        "@type": "Service",
+        "name": "AI-discoverable global mini showroom (third tier)",
+        "serviceType": "Product showroom, product film and checkout build",
+        "provider": { "@id": "https://shortsevolve.github.io/shortsevolve/#org" },
+        "areaServed": "Worldwide",
+        "availableLanguage": ["en", "ko"],
+        "description": "One to five products, each carried by a 24.5-second vertical film, published as a structured listing that search engines and AI assistants can read (Product, Offer and VideoObject data, sitemap and llms.txt entries), with an escrow or hosted-card checkout. Quoted to the number of products and languages. A live demonstration is published at /global/showroom/.",
+        "url": "https://shortsevolve.github.io/shortsevolve/global/showroom/",
+        "offers": {
+          "@type": "Offer",
+          "name": "Mini showroom build · quoted to scope",
+          "url": "https://shortsevolve.github.io/shortsevolve/global/#order-checkout",
+          "availability": "https://schema.org/InStock",
+          "description": "Quoted to the number of products (one to five), the languages, and the payment rails required. Starts with a free 17-second sample."
+        }
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -540,6 +615,7 @@
         <a href="#spec">Specs</a>
         <a href="#ways">Pricing</a>
         <a href="./guide/">Guide</a>
+        <a href="./showroom/">Showroom</a>
         <a class="nav-lang" href="../" hreflang="ko" lang="ko">한국어</a>
         <a class="nav-cta" href="#sample">Free <span class="cta-17">17s </span>sample</a>
       </nav>
@@ -728,6 +804,13 @@
       </div>
     </section>
 
+    <div class="tier3">
+      <div class="wrap">
+        <p><span class="tag">Third tier</span><strong>AI-discoverable global mini showroom.</strong> One to five products, a 24.5-second film each, a listing written for answer engines, and a checkout that closes — escrow or card. A working demo is live.</p>
+        <a class="go" href="./showroom/">See the live showroom ↗</a>
+      </div>
+    </div>
+
     <section class="block" id="guide">
       <div class="wrap">
         <div class="head">
@@ -757,7 +840,7 @@
             <p><strong>Founding Member · 7-Day Offer</strong> <span class="opening-meta">(Dec 10 – Dec 17, 2026 · first 10 brands only)</span></p>
             <p style="margin-top:8px">Register at <strong>Basic ($2,900)</strong> and receive the full <strong>Premium ($5,800)</strong> scope at no additional cost: mobile homepage, five-channel setup and publishing, search and AI-answer optimization, and ongoing channel management.</p>
             <p class="opening-fine">Closes 17 Dec 2026, 00:05 KST (16 Dec 2026, 15:05 UTC) or when the tenth brand registers, whichever comes first. The Korean-language launch of the same offer closes 15 Dec 2026, 00:05 KST.</p>
-            <p class="opening-fine"><a href="./guide/pricing-founding-member-offer.html">Read the full launch terms</a></p>
+            <p class="opening-fine"><a href="./guide/pricing-founding-member-offer.html">Read the full launch terms</a> · <a href="#order-checkout" data-pkg="founding">Order with Safe Checkout</a></p>
           </div>
         </aside>
         <div class="ways">
@@ -770,6 +853,7 @@
               <li>Burned-in subtitles and subtitle file</li>
               <li>Publishing kit for your channels</li>
             </ul>
+            <a class="way-cta" href="#order-checkout" data-pkg="custom">Request a quotation <span aria-hidden="true">→</span></a>
           </article>
           <article class="way featured">
             <h3>Basic · 12 films</h3>
@@ -780,6 +864,7 @@
               <li>Multilingual subtitles</li>
               <li>One master, five-channel delivery</li>
             </ul>
+            <a class="way-cta" href="#order-checkout" data-pkg="basic">Order with Safe Checkout <span aria-hidden="true">→</span></a>
           </article>
           <article class="way">
             <h3>Premium · films + channels</h3>
@@ -790,9 +875,139 @@
               <li>Search and AI-answer optimization</li>
               <li>Ongoing channel management</li>
             </ul>
+            <a class="way-cta" href="#order-checkout" data-pkg="premium">Order with Safe Checkout <span aria-hidden="true">→</span></a>
           </article>
         </div>
         <p class="way-note">Not sure which fits? Send the sample request and tell us what you sell — the quotation comes with a recommendation.</p>
+      </div>
+    </section>
+
+
+    <section class="block" id="order-checkout">
+      <div class="wrap">
+        <div class="head">
+          <p class="kicker">Order · safe checkout</p>
+          <h2>Start the work with the money protected.</h2>
+          <p class="sub">Pick the package, pick how you pay, and the order sheet appears before anything is sent. Escrow holds the deposit with a named provider until you approve delivery; card and PayPal are handled on the provider's own page. Nothing is charged on this page.</p>
+        </div>
+
+        <div class="co-grid">
+          <div class="co-panel">
+
+            <div id="coForm">
+              <div class="co-step">
+                <p class="co-lab"><span>1</span>Package</p>
+                <div class="co-pkgs" role="radiogroup" aria-label="Package">
+                  <label class="co-pkg is-on">
+                    <input type="radio" name="coPackage" value="basic" checked>
+                    <span class="co-pkg-body">
+                      <span class="co-pkg-top"><b>Basic</b><span class="co-amt">US$2,900</span></span>
+                      <span class="co-pkg-note">Twelve 17-second films — ten films plus two service films — subtitles and the publishing kit.</span>
+                    </span>
+                  </label>
+                  <label class="co-pkg">
+                    <input type="radio" name="coPackage" value="founding">
+                    <span class="co-pkg-body">
+                      <span class="co-pkg-top"><b>Founding Member <span class="co-badge">7-day offer</span></b><span class="co-amt">US$2,900</span></span>
+                      <span class="co-pkg-note">Register at Basic and the full Premium scope is applied at no additional cost. First 10 brands; closes 17 Dec 2026, 00:05 KST.</span>
+                    </span>
+                  </label>
+                  <label class="co-pkg">
+                    <input type="radio" name="coPackage" value="premium">
+                    <span class="co-pkg-body">
+                      <span class="co-pkg-top"><b>Premium</b><span class="co-amt">US$5,800</span></span>
+                      <span class="co-pkg-note">The twelve films plus five-channel setup and operation, search and AI-answer visibility, and ongoing management.</span>
+                    </span>
+                  </label>
+                  <label class="co-pkg">
+                    <input type="radio" name="coPackage" value="custom">
+                    <span class="co-pkg-body">
+                      <span class="co-pkg-top"><b>Single film or another scope</b><span class="co-amt">Quoted</span></span>
+                      <span class="co-pkg-note">One film, a smaller scope or something not listed — quoted to its scope on one page, in USD or KRW.</span>
+                    </span>
+                  </label>
+                  <label class="co-pkg">
+                    <input type="radio" name="coPackage" value="showroom">
+                    <span class="co-pkg-body">
+                      <span class="co-pkg-top"><b>Third tier · mini showroom</b><span class="co-amt">Quoted to scope</span></span>
+                      <span class="co-pkg-note">One to five products, a 24.5-second film each, the structured listing and the escrow or card checkout. See the <a class="co-link" href="./showroom/">live demo</a>.</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="co-step">
+                <p class="co-lab"><span>2</span>How you pay</p>
+                <div class="co-rails" role="radiogroup" aria-label="Payment method">
+                  <label class="co-rail is-on">
+                    <input type="radio" name="coMethod" value="escrow" checked>
+                    <span class="co-rail-body"><b>Escrow · safe trade order</b><span class="co-rail-note">A deposit is held by the escrow provider, released to us at start and the balance on your approval of delivery.</span></span>
+                  </label>
+                  <label class="co-rail">
+                    <input type="radio" name="coMethod" value="card">
+                    <span class="co-rail-body"><b>Card or PayPal</b><span class="co-rail-note">You are sent to the provider's hosted checkout and return with the same order number.</span></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="co-step">
+                <p class="co-lab"><span>3</span>Who is ordering</p>
+                <div class="co-fields">
+                  <label><span class="lab">Your name</span><input name="coName" autocomplete="name" maxlength="80" placeholder="Jane Miller"></label>
+                  <label><span class="lab">Brand / company</span><input name="coBrand" autocomplete="organization" maxlength="90" placeholder="Your brand"></label>
+                  <label><span class="lab">Email</span><input name="coEmail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="you@brand.com"></label>
+                  <label><span class="lab">Country</span><input name="coCountry" autocomplete="country-name" maxlength="60" placeholder="Republic of Korea"></label>
+                  <label class="full"><span class="lab">What are we making? (one line)</span><textarea name="coBrief" rows="2" maxlength="400" placeholder="The product, the market, and what the film should do."></textarea></label>
+                </div>
+                <button class="btn btn-primary co-submit" type="button" id="coReviewBtn">Review the order sheet →</button>
+                <p class="co-fine">Next screen: the order sheet, exactly as it will be filed. Nothing is sent until you press send on that screen.</p>
+              </div>
+            </div>
+
+            <div id="coReview" hidden>
+              <button class="co-back" type="button" id="coEdit">← Edit the order</button>
+              <p class="co-lab"><span>4</span>Order sheet</p>
+              <div class="co-sheet">
+                <div class="co-row"><span>Order reference</span><b class="co-ref" id="rvRef">—</b></div>
+                <div class="co-row"><span>Package</span><b id="rvPkg">—</b></div>
+                <div class="co-row"><span>Amount</span><b id="rvAmt">—</b></div>
+                <div class="co-row"><span>Payment</span><b id="rvPay">—</b></div>
+                <div class="co-row"><span>Ordered by</span><b id="rvWho">—</b></div>
+                <div class="co-row"><span>Brief</span><b id="rvBrief">—</b></div>
+              </div>
+              <p class="co-fine" id="rvFine"></p>
+              <button class="btn btn-primary co-submit" type="button" id="coSend">Send the order request</button>
+              <p class="co-fine" id="coSendMsg"></p>
+            </div>
+
+            <div id="coDone" hidden class="co-done">
+              <div class="co-mark" aria-hidden="true">✓</div>
+              <h3>Order request received.</h3>
+              <p>Reference <span class="co-ref" id="dnRef">—</span>. We reply from Seoul (GMT+9), usually within one business day, with the invoice and the exact next step.</p>
+              <ol id="dnSteps">
+                <li>We confirm the slot and send the invoice, with the escrow link or the secure card link on the same page.</li>
+                <li>Escrow: the deposit is held by the provider and released to us when production starts; the balance only after you approve delivery.</li>
+                <li>Storyboard approval comes before anything is rendered.</li>
+              </ol>
+              <p class="co-fine" id="dnNote">Nothing has been charged.</p>
+              <a class="btn btn-ghost co-submit" id="dnPay" href="#" hidden target="_blank" rel="noopener noreferrer">Continue to secure payment ↗</a>
+              <p class="co-fine">If you would like anything added, write to <a class="co-link" href="mailto:shortsevolve.ai@gmail.com">shortsevolve.ai@gmail.com</a> with the reference above.</p>
+            </div>
+
+          </div>
+
+          <aside class="co-sum">
+            <p class="co-lab">Summary</p>
+            <h3 id="sbPkg">Basic</h3>
+            <div class="co-row"><span>Amount</span><b id="sbAmt">US$2,900</b></div>
+            <div class="co-row"><span>Due at start · escrow (50%)</span><b id="sbDep">US$1,450</b></div>
+            <div class="co-row"><span>Balance · on your approval</span><b id="sbBal">US$1,450</b></div>
+            <div class="co-row"><span>Payment</span><b id="sbPay">Escrow · safe trade</b></div>
+            <p class="co-fine" id="sbFine">A deposit is held by the escrow provider named on the invoice. The balance is released only after you approve delivery.</p>
+            <p class="co-fine">Not included: paid media budget, actors or influencers, travel, product shipping, languages beyond the standard five, VAT and withholding tax.</p>
+            <p class="co-fine">Invoices are issued from Seoul, Republic of Korea, in USD or KRW.</p>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -1101,5 +1316,287 @@
       });
     })();
   </script>
+<script src="../config/payment-config.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var CFG = window.SE_PAYMENT || {};
+      var ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
+
+      var PKGS = {
+        basic:    { label: 'Basic', amount: 2900, scope: 'Twelve 17-second films, subtitles and the publishing kit' },
+        founding: { label: 'Founding Member 7-Day Offer', amount: 2900, scope: 'Basic registered; full Premium scope applied at no additional cost' },
+        premium:  { label: 'Premium', amount: 5800, scope: 'Twelve films plus five-channel setup, search and AI visibility, ongoing management' },
+        showroom: { label: 'Third tier · AI mini showroom', amount: null, scope: 'One to five products, films, structured listing and checkout — quoted to scope' },
+        custom:   { label: 'Single film or another scope', amount: null, scope: 'Quoted to its scope on one page, in USD or KRW' }
+      };
+
+      function $(id) { return document.getElementById(id); }
+      function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+      function usd(n) { return 'US$' + n.toLocaleString('en-US'); }
+
+      function pkgValue() {
+        var r = document.querySelector('input[name="coPackage"]:checked');
+        return (r && PKGS[r.value]) ? r.value : 'basic';
+      }
+      function methodValue() {
+        var r = document.querySelector('input[name="coMethod"]:checked');
+        return r ? r.value : 'escrow';
+      }
+      function payName(m) { return m === 'card' ? 'Card or PayPal' : 'Escrow · safe trade'; }
+      function bankLinks() {
+        var out = {};
+        if (CFG.card && CFG.card.paymentLink) out.card = CFG.card.paymentLink;
+        else if (CFG.paypalMe) out.card = 'https://paypal.me/' + String(CFG.paypalMe).replace(/^@/, '');
+        if (CFG.escrow && CFG.escrow.orderUrl) out.escrow = CFG.escrow.orderUrl;
+        return out;
+      }
+      function depositShare() {
+        var d = Number(CFG.depositPercent);
+        return (isFinite(d) && d > 0 && d < 100) ? d : 50;
+      }
+
+      function refresh() {
+        var key = pkgValue();
+        var p = PKGS[key];
+        var m = methodValue();
+        var pct = depositShare();
+
+        [].forEach.call(document.querySelectorAll('.co-pkg'), function (l) {
+          var i = l.querySelector('input'); l.classList.toggle('is-on', !!(i && i.checked));
+        });
+        [].forEach.call(document.querySelectorAll('.co-rail'), function (l) {
+          var i = l.querySelector('input'); l.classList.toggle('is-on', !!(i && i.checked));
+        });
+
+        $('sbPkg').textContent = p.label;
+        $('sbPay').textContent = payName(m);
+
+        if (p.amount) {
+          $('sbAmt').textContent = usd(p.amount);
+          $('sbDep').textContent = pct + '% · ' + usd(Math.round(p.amount * pct / 100));
+          $('sbBal').textContent = usd(p.amount - Math.round(p.amount * pct / 100));
+        } else {
+          $('sbAmt').textContent = 'Quoted to scope';
+          $('sbDep').textContent = '—';
+          $('sbBal').textContent = '—';
+        }
+        $('sbFine').textContent = m === 'card'
+          ? 'Card details are entered on the provider\'s hosted page, never on this site. The invoice and the secure link arrive by email.'
+          : 'A deposit is held by the escrow provider named on the invoice. The balance is released only after you approve delivery.';
+      }
+
+      function setPkg(key) {
+        var r = document.querySelector('input[name="coPackage"][value="' + key + '"]');
+        if (r) { r.checked = true; refresh(); }
+      }
+
+      function validate() {
+        var f = $('coForm');
+        var fields = ['coName', 'coBrand', 'coEmail'];
+        var bad = null;
+        [].forEach.call(f.querySelectorAll('.co-fields label'), function (l) { l.classList.remove('has-error'); });
+        function fail(name, msg) {
+          var el = f.querySelector('[name="' + name + '"]');
+          if (el) el.closest('label').classList.add('has-error');
+          bad = msg;
+        }
+        var name = f.querySelector('[name="coName"]').value.trim();
+        var brand = f.querySelector('[name="coBrand"]').value.trim();
+        var email = f.querySelector('[name="coEmail"]').value.trim();
+        var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!name) fail('coName', 'Please tell us your name.');
+        else if (!brand) fail('coBrand', 'Please tell us your brand or company.');
+        else if (!EMAIL.test(email)) fail('coEmail', 'Please enter a valid email so the invoice can reach you.');
+        var box = $('coErr');
+        if (bad) {
+          if (!box) {
+            box = document.createElement('p');
+            box.className = 'co-err'; box.id = 'coErr';
+            $('coForm').appendChild(box);
+          }
+          box.textContent = bad;
+          box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          return null;
+        }
+        if (box) box.hidden = true;
+        return {
+          name: name, brand: brand, email: email,
+          country: f.querySelector('[name="coCountry"]').value.trim(),
+          brief: f.querySelector('[name="coBrief"]').value.trim()
+        };
+      }
+
+      function orderRef() {
+        var d = new Date();
+        var ymd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+        return 'SE-' + ymd + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+      }
+
+      var current = null;
+
+      function review() {
+        var data = validate();
+        if (!data) return;
+        var key = pkgValue(), p = PKGS[key], m = methodValue(), pct = depositShare();
+        var ref = orderRef();
+        current = { key: key, pkg: p, method: m, data: data, ref: ref, pct: pct };
+
+        $('rvRef').textContent = ref;
+        $('rvPkg').textContent = p.label;
+        $('rvAmt').textContent = p.amount ? usd(p.amount) : 'Quoted to scope';
+        $('rvPay').textContent = payName(m);
+        $('rvWho').textContent = data.name + ' · ' + data.brand + (data.country ? ' · ' + data.country : '');
+        $('rvBrief').textContent = data.brief || '—';
+
+        if (p.amount && m === 'escrow') {
+          $('rvFine').textContent = 'A deposit of ' + usd(Math.round(p.amount * pct / 100)) + ' (' + pct + '%) is held by the escrow provider named on the invoice. The balance of ' + usd(p.amount - Math.round(p.amount * pct / 100)) + ' is released only after you approve delivery.';
+        } else if (p.amount) {
+          $('rvFine').textContent = 'The invoice and a secure checkout link arrive by email after we confirm the slot. Card details are never entered on this site.';
+        } else {
+          $('rvFine').textContent = 'A showroom is quoted to its scope: number of products, languages and payment rails. This request starts the quotation; nothing is committed.';
+        }
+
+        var live = bankLinks()[m];
+        $('coSendMsg').textContent = live
+          ? 'The secure ' + (m === 'card' ? 'card checkout' : 'escrow payment') + ' page opens after the request is sent.'
+          : 'No payment rail is connected to this deployment, so the request goes to us as an order form and the invoice follows by email.';
+
+        $('coForm').hidden = true;
+        $('coReview').hidden = false;
+        $('coDone').hidden = true;
+        $('coReview').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+
+      function payloadFor(c) {
+        var d = c.data;
+        var amount = c.pkg.amount ? usd(c.pkg.amount) : 'Quoted to scope';
+        var dep = c.pkg.amount ? usd(Math.round(c.pkg.amount * c.pct / 100)) : '—';
+        return {
+          _subject: '[Shorts Evolve · GLOBAL] Order request ' + c.ref + ' — ' + c.pkg.label + ' — ' + d.brand,
+          _gotcha: '',
+          'Order reference': c.ref,
+          'Package': c.pkg.label + ' — ' + c.pkg.scope,
+          'Amount': amount,
+          'Payment method': c.method === 'card' ? 'Card or PayPal (hosted checkout)' : 'Escrow / Safe Trade Order',
+          'Due at start (' + c.pct + '%)': dep,
+          'Name': d.name,
+          'Brand / Company': d.brand,
+          'Email': d.email,
+          'Country': d.country || '-',
+          'Brief': d.brief || '-',
+          'Request from': 'Global landing (/global/#order-checkout)',
+          email: d.email
+        };
+      }
+
+      function send() {
+        if (!current) return;
+        var btn = $('coSend');
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        $('coSendMsg').textContent = '';
+
+        var c = current;
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payloadFor(c))
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || String(j.success) === 'false') throw new Error('send failed');
+          });
+        }).then(function () {
+          done(c, true);
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Send the order request';
+          $('coSendMsg').innerHTML = 'We could not send that just now. Please press send once more, or email the same sheet to ' +
+            '<a class="co-link" href="mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent('Order request ' + c.ref + ' — ' + c.pkg.label) + '">shortsevolve.ai@gmail.com</a>.';
+        });
+      }
+
+      function done(c, sent) {
+        $('coForm').hidden = true;
+        $('coReview').hidden = true;
+        $('coDone').hidden = false;
+        $('dnRef').textContent = c.ref;
+        var steps = $('dnSteps');
+        if (c.method === 'escrow' && c.pkg.amount) {
+          steps.innerHTML = '<li>We confirm the slot and send the invoice with the escrow link, usually within one business day (Seoul, GMT+9).</li>' +
+            '<li>The deposit of ' + usd(Math.round(c.pkg.amount * c.pct / 100)) + ' is held by the provider, not by us, and released when production starts.</li>' +
+            '<li>The balance is released only after you approve delivery. Storyboard approval comes before anything is rendered.</li>';
+        } else if (c.pkg.amount) {
+          steps.innerHTML = '<li>We confirm the slot and send the invoice with a secure checkout link.</li>' +
+            '<li>Payment is taken once, on the provider\'s page, in USD. Card details never touch this site.</li>' +
+            '<li>Storyboard approval comes before anything is rendered; delivery follows the published schedule.</li>';
+        } else {
+          steps.innerHTML = '<li>We reply with one page: the scope, the number of products, the languages and the price.</li>' +
+            '<li>A free 17-second sample of your own product comes first, with storyboard approval before production.</li>' +
+            '<li>You choose escrow or card when the quotation is signed.</li>';
+        }
+        var link = bankLinks()[c.method];
+        var pay = $('dnPay');
+        if (sent && link) {
+          pay.href = link;
+          pay.hidden = false;
+          pay.textContent = c.method === 'card' ? 'Continue to secure payment ↗' : 'Open the escrow page ↗';
+          $('dnNote').textContent = 'The order request is recorded. Payment is completed on the provider\'s page.';
+        } else {
+          pay.hidden = true;
+          $('dnNote').textContent = 'Nothing has been charged. The invoice and the payment link follow by email.';
+        }
+        var biz = CFG.business || {};
+        if (biz.legalName || biz.registrationNumber) {
+          $('dnNote').textContent += ' Invoice issued by ' + (biz.legalName || 'Shorts Evolve') + (biz.registrationNumber ? ' · ' + biz.registrationNumber : '') + '.';
+        }
+        $('coDone').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+
+      /* ---- events ---- */
+      document.addEventListener('change', function (e) {
+        if (e.target.name === 'coPackage' || e.target.name === 'coMethod') refresh();
+      });
+      var reviewBtn = $('coReviewBtn');
+      if (reviewBtn) reviewBtn.addEventListener('click', review);
+
+      var edit = $('coEdit');
+      if (edit) edit.addEventListener('click', function () {
+        $('coReview').hidden = true;
+        $('coForm').hidden = false;
+        $('coForm').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
+      var sendBtn = $('coSend');
+      if (sendBtn) sendBtn.addEventListener('click', send);
+
+      /* package links elsewhere on the page */
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('[data-pkg]');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('#order-checkout') !== 0) return;
+        e.preventDefault();
+        setPkg(a.getAttribute('data-pkg'));
+        $('coForm').hidden = false;
+        $('coReview').hidden = true;
+        $('coDone').hidden = true;
+        document.getElementById('order-checkout').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
+
+      /* ?preset= from the showroom page */
+      try {
+        var u = new URLSearchParams(location.search);
+        var preset = u.get('preset');
+        if (preset === 'showroom') setPkg('showroom');
+        else if (preset === 'premium') setPkg('premium');
+        else if (preset === 'founding') setPkg('founding');
+      } catch (err) {}
+
+      refresh();
+    })();
+  </script>
 </body>
 </html>
+
