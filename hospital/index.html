@@ -362,6 +362,24 @@ body.consult-open{overflow:hidden}
     button.btn { border: 0; font-family: inherit; cursor: pointer; }
     .hero-actions a.btn-outline { border: 1px solid rgba(246,248,255,.2); }
     .contact-grid .hero-actions { margin-top: 24px; }
+    /* AI 검색·백과사전 섹션 */
+    .ai-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+    @media(max-width:860px){.ai-links{grid-template-columns:1fr}}
+    .ai-link{display:block;padding:18px 20px;border:1px solid rgba(212,175,55,.28);border-radius:14px;background:rgba(16,28,56,.6);transition:border-color .2s ease,transform .2s ease}
+    .ai-link:hover{border-color:rgba(212,175,55,.62);transform:translateY(-2px)}
+    .ai-link strong{display:block;font-size:14.5px;line-height:1.5;letter-spacing:-.02em}
+    .ai-link span{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.6}
+    .faq-list{display:grid;gap:10px;margin-top:6px}
+    .faq-item{border:1px solid rgba(212,175,55,.22);border-radius:14px;background:rgba(16,28,56,.72);padding:0 20px}
+    .faq-item summary{cursor:pointer;list-style:none;padding:17px 0;font-size:15.5px;font-weight:750;letter-spacing:-.02em;display:flex;gap:12px;align-items:flex-start;line-height:1.5}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::before{content:"Q";color:var(--gold);font-weight:900;font-size:13px;margin-top:3px}
+    .faq-item summary::after{content:"+";margin-left:auto;color:var(--gold);font-weight:800;font-size:17px;line-height:1.2}
+    .faq-item[open] summary::after{content:"–"}
+    .faq-item p{margin:0 0 18px;color:#C7D2E6;font-size:14px;line-height:1.78;word-break:keep-all}
+    .faq-item p a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
+    .faq-more{margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+    .faq-more a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
   </style>
   <script type="application/ld+json">
   {
@@ -398,6 +416,62 @@ body.consult-open{overflow:hidden}
     }
   }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "개원 전인데 미리 만들 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가능합니다. 개원 3~4주 전에 17초 맞춤 샘플을 만들고, 개원일에 맞춰 5개 채널에 배포하는 일정이 가장 안정적입니다. 인테리어·장비 사진과 원장님 인사말만 있으면 촬영 없이 제작할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원장님이 영상에 꼭 나와야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "필수는 아닙니다. 진료 장면과 병원 공간 중심으로 제작할 수 있습니다. 다만 '누가 진료하는가'는 환자 신뢰에 크게 작용하므로, 얼굴을 내세우지 않더라도 인터뷰형 17초 한 편을 함께 두는 것을 권합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "의료광고 심의는 누가 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "심의 대상 여부 판단과 접수·승인은 의료기관인 병원이 합니다. 쇼츠 에볼브는 제작 단계에서 위험 표현을 1차 점검해 알리고, 병원이 승인한 내용으로 최종본을 만듭니다. 심의 통과를 보장하지는 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "병원 쇼츠 비용은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 400만 원(본편 10편 + 서비스 2편, 총 12편)과 프리미엄 800만 원(영상 + 운영·브랜딩)이 있습니다. 17초 맞춤 샘플 1편은 무료로 제작해 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5개 채널을 운영할 인력이 없습니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "프리미엄 구성에서 채널 세팅·업로드·프로필 정리·지속 관리를 대행합니다. 기본 계약도 창업 멤버 기간에는 5채널 배포가 업그레이드로 포함됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "효과는 언제부터 나타나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "검색 노출은 보통 2~4주, AI 답변 인용은 1~3개월, 예약 문의의 체감 변화는 2~3개월 뒤부터 나타나는 경우가 많습니다. 지역·과목·경쟁 강도에 따라 차이가 큽니다."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
   <header class="topbar">
@@ -411,6 +485,7 @@ body.consult-open{overflow:hidden}
         <a href="#portfolio">포트폴리오</a>
         <a href="#system">제작 시스템</a>
         <a href="#medical">의료광고 안내</a>
+        <a href="../guide/">AI 검색 백과사전</a>
         <button class="nav-cta" type="button" data-consult-open>무료 샘플 신청</button>
       </nav>
     </div>
@@ -423,7 +498,7 @@ body.consult-open{overflow:hidden}
           <span class="eyebrow">HOSPITAL &amp; CLINIC BRAND STUDIO</span>
           <h1>병원의 17초를<br><span class="accent">의료 브랜딩</span>으로<br>만드는 스튜디오</h1>
           <p class="hero-sub">치과 · 피부과 · 한의원 · 안과 · 성형외과 5과목 17초 쇼츠</p>
-          <p class="hero-note">원장님 얼굴과 병원 이름을 넣은 17초 쇼츠를, 촬영·배우·스튜디오 없이 제작합니다. 5대 채널 동시 배포와 검색 노출까지 한 팀이 맡고, 의료법상 제한되는 표현은 처음부터 쓰지 않습니다.</p>
+          <p class="hero-note">원장님 얼굴과 병원 이름을 넣은 17초 쇼츠를, 촬영·배우·스튜디오 없이 제작합니다. 5대 채널 동시 배포와 검색 노출까지 한 팀이 맡고, 의료법상 제한되는 표현은 처음부터 쓰지 않습니다.<br><strong style="color:#F0DCA8">ChatGPT·클로드·네이버 AI가 귀원을 먼저 추천하도록 영상 + 검색 구조까지 함께 세팅합니다.</strong></p>
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" data-consult-open>병원 전용 17초 샘플 신청 <span aria-hidden="true">↗</span></button>
             <a class="btn btn-outline" href="#portfolio">병원 샘플 5편 보기 <span aria-hidden="true">↓</span></a>
@@ -623,6 +698,26 @@ body.consult-open{overflow:hidden}
       </div>
     </section>
 
+    <section class="section" id="ai-search">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">AI SEARCH STRUCTURE</p>
+          <h2>환자가 AI에게 묻는 시대,<br>공식 페이지가 답해야 합니다</h2>
+          <p class="section-intro">"○○동 치과 추천해 줘"를 ChatGPT에 묻는 환자가 늘고 있습니다. AI는 공식 페이지의 글과 모든 채널에서 일치하는 정보를 근거로 병원을 추천합니다. 쇼츠 에볼브는 영상과 함께 그 구조를 세팅합니다.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number"><span>STEP 01</span><span>01</span></div><h3>환자 질문 설계</h3><p>과목별로 환자가 실제로 검색하는 질문을 뽑아 영상 첫 3초와 페이지 소제목에 같은 말로 배치합니다.</p></article>
+          <article class="step"><div class="step-number"><span>STEP 02</span><span>02</span></div><h3>공식 페이지 백과사전화</h3><p>진료시간·오시는 길·비용 기준·FAQ를 글로 정리하고, FAQ·Article·Organization 구조화 데이터를 넣습니다.</p></article>
+          <article class="step"><div class="step-number"><span>STEP 03</span><span>03</span></div><h3>5채널 정보 일치화</h3><p>홈페이지·지도·SNS의 상호·전화·진료시간을 같게 맞춰 AI가 같은 병원으로 인식하게 합니다.</p></article>
+        </div>
+        <div class="ai-links">
+          <a class="ai-link" href="../guide/hospital-opening-shorts.html"><strong>개원 후 예약을 만드는 3단계</strong><span>17초 타임라인과 의료법 준수 기준</span></a>
+          <a class="ai-link" href="../guide/ai-search-homepage.html"><strong>AI가 병원을 추천하는 조건</strong><span>ChatGPT·클로드가 읽는 공식 홈페이지 구조</span></a>
+          <a class="ai-link" href="../guide/production-standard-price.html"><strong>병원 쇼츠 비용과 절차</strong><span>기본 400만 원·프리미엄 800만 원 구성</span></a>
+        </div>
+      </div>
+    </section>
+
     <section class="vip" id="clinic">
       <div class="wrap">
         <div class="vip-panel">
@@ -640,6 +735,25 @@ body.consult-open{overflow:hidden}
           </div>
           <div class="vip-seal" aria-label="병원 전용 파트너십"><div><span>CLINIC</span>ONLY<br>17 SEC</div></div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">FAQ</p>
+          <h2>자주 묻는 질문</h2>
+          <p class="section-intro">상담 전에 가장 많이 확인하시는 내용을 정리했습니다.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>개원 전인데 미리 만들 수 있나요?</summary><p>가능합니다. 개원 3~4주 전에 17초 맞춤 샘플을 만들고, 개원일에 맞춰 5개 채널에 배포하는 일정이 가장 안정적입니다. 인테리어·장비 사진과 원장님 인사말만 있으면 촬영 없이 제작할 수 있습니다.</p></details>
+          <details class="faq-item"><summary>원장님이 영상에 꼭 나와야 하나요?</summary><p>필수는 아닙니다. 진료 장면과 병원 공간 중심으로 제작할 수 있습니다. 다만 '누가 진료하는가'는 환자 신뢰에 크게 작용하므로, 얼굴을 내세우지 않더라도 인터뷰형 17초 한 편을 함께 두는 것을 권합니다.</p></details>
+          <details class="faq-item"><summary>의료광고 심의는 누가 받나요?</summary><p>심의 대상 여부 판단과 접수·승인은 의료기관인 병원이 합니다. 쇼츠 에볼브는 제작 단계에서 위험 표현을 1차 점검해 알리고, 병원이 승인한 내용으로 최종본을 만듭니다. 심의 통과를 보장하지는 않습니다.</p></details>
+          <details class="faq-item"><summary>병원 쇼츠 비용은 얼마인가요?</summary><p>기본 400만 원(본편 10편 + 서비스 2편, 총 12편)과 프리미엄 800만 원(영상 + 운영·브랜딩)이 있습니다. 17초 맞춤 샘플 1편은 무료로 제작해 드립니다.</p></details>
+          <details class="faq-item"><summary>5개 채널을 운영할 인력이 없습니다.</summary><p>프리미엄 구성에서 채널 세팅·업로드·프로필 정리·지속 관리를 대행합니다. 기본 계약도 창업 멤버 기간에는 5채널 배포가 업그레이드로 포함됩니다.</p></details>
+          <details class="faq-item"><summary>효과는 언제부터 나타나나요?</summary><p>검색 노출은 보통 2~4주, AI 답변 인용은 1~3개월, 예약 문의의 체감 변화는 2~3개월 뒤부터 나타나는 경우가 많습니다. 지역·과목·경쟁 강도에 따라 차이가 큽니다.</p></details>
+        </div>
+        <p class="faq-more">더 자세한 기준은 <a href="../guide/hospital-opening-shorts.html">개원 후 예약을 만드는 3단계</a>에서 확인하실 수 있습니다.</p>
       </div>
     </section>
 
@@ -671,6 +785,7 @@ body.consult-open{overflow:hidden}
           </div>
           <div class="site-links" aria-label="쇼츠 에볼브 사이트 바로가기">
             <a class="site-link" href="../"><span><strong>공식 홈페이지</strong><small>SHORTS EVOLVE STUDIO</small></span><span aria-hidden="true">↗</span></a>
+            <a class="site-link" href="../guide/"><span><strong>AI 검색 백과사전</strong><small>AI SEARCH GUIDE</small></span><span aria-hidden="true">↗</span></a>
             <a class="site-link" href="../hub/"><span><strong>모바일 링크 허브</strong><small>MOBILE LINK HUB</small></span><span aria-hidden="true">↗</span></a>
           </div>
         </div>
