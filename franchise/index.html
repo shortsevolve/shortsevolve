@@ -355,6 +355,24 @@
     .done-desc{margin:7px 0 18px;color:var(--muted);font-size:12.5px;line-height:1.6;word-break:keep-all}
     .done-mail{display:inline-block;padding:11px 16px;border:1px solid rgba(209,226,255,.22);border-radius:12px;color:var(--text);font-size:12.5px;font-weight:750}
     .done-close{display:block;width:100%;min-height:50px;margin-top:10px;border:0;border-radius:13px;background:rgba(255,255,255,.07);color:var(--text);font-family:inherit;font-size:14px;font-weight:750;cursor:pointer}
+    /* AI 검색·백과사전 섹션 */
+    .ai-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+    @media(max-width:860px){.ai-links{grid-template-columns:1fr}}
+    .ai-link{display:block;padding:18px 20px;border:1px solid rgba(212,175,55,.28);border-radius:14px;background:rgba(16,28,56,.6);transition:border-color .2s ease,transform .2s ease}
+    .ai-link:hover{border-color:rgba(212,175,55,.62);transform:translateY(-2px)}
+    .ai-link strong{display:block;font-size:14.5px;line-height:1.5;letter-spacing:-.02em}
+    .ai-link span{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.6}
+    .faq-list{display:grid;gap:10px;margin-top:6px}
+    .faq-item{border:1px solid rgba(212,175,55,.22);border-radius:14px;background:rgba(16,28,56,.72);padding:0 20px}
+    .faq-item summary{cursor:pointer;list-style:none;padding:17px 0;font-size:15.5px;font-weight:750;letter-spacing:-.02em;display:flex;gap:12px;align-items:flex-start;line-height:1.5}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::before{content:"Q";color:var(--gold);font-weight:900;font-size:13px;margin-top:3px}
+    .faq-item summary::after{content:"+";margin-left:auto;color:var(--gold);font-weight:800;font-size:17px;line-height:1.2}
+    .faq-item[open] summary::after{content:"–"}
+    .faq-item p{margin:0 0 18px;color:#C7D2E6;font-size:14px;line-height:1.78;word-break:keep-all}
+    .faq-item p a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
+    .faq-more{margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+    .faq-more a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
   </style>
   <script type="application/ld+json">
   {
@@ -391,6 +409,62 @@
     }
   }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "가맹 문의가 오는데 계약으로 이어지지 않습니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대부분 비교 단계의 정보 부족입니다. 투자 범위·개설 절차·점주 지원이 공식 페이지에 정리되어 있어야 예비 점주의 비교표에 남습니다. 원인과 처방은 백과사전의 가맹 문의 글에 정리해 두었습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가맹 모집 영상에 예상 수익을 넣어도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가맹사업법상 예상 매출·수익을 보장하는 표현은 사용할 수 없습니다. 영상과 페이지에는 정보공개서에 기재된 사실과 점주 지원 내용을 담고, 본사가 확정한 정보와 다른 수치를 쓰지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "영상은 몇 편부터 시작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 12편(본편 10편 + 서비스 2편)부터입니다. 가맹 모집·점주 홍보 지원·주력 제품·해외 수출 트랙으로 나눠 구성합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "점주가 직접 올릴 수 있는 템플릿도 만들 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가능합니다. 본사 톤을 유지한 17초 템플릿과 자막·캡션 가이드를 만들어 배포하면, 점주는 매장 사진과 문구만 바꿔 올릴 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5개 채널 운영까지 맡길 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "프리미엄 구성에서 채널 세팅·업로드·프로필 정리·지속 관리를 대행합니다. 기본 계약도 창업 멤버 기간에는 5채널 배포가 업그레이드로 포함됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "본사 홈페이지가 없습니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "프리미엄 구성에 모바일 랜딩·링크 허브 제작이 포함되어 있습니다. 여기에 검색·AI에 인용될 백과사전 구조와 FAQ를 함께 만듭니다."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
   <header class="topbar">
@@ -404,6 +478,7 @@
         <a href="#portfolio">포트폴리오</a>
         <a href="#system">제작 시스템</a>
         <a href="#vip">본사 전용 혜택</a>
+        <a href="../guide/">AI 검색 백과사전</a>
         <a class="nav-cta" href="#consult" data-consult-open aria-haspopup="dialog">본사 샘플 신청</a>
       </nav>
     </div>
@@ -416,7 +491,7 @@
           <span class="eyebrow">FRANCHISE HQ BRAND STUDIO</span>
           <h1>프랜차이즈 본사<br><span class="accent">가맹 확장 전담</span><br>브랜딩 스튜디오</h1>
           <p class="hero-sub">가맹점 모집부터 오픈 매장·신메뉴·주력 제품 홍보까지</p>
-          <p class="hero-note">17초 AI 쇼츠 제작과 5대 채널 동시 배포, SEO·GEO 최적화를 한 팀으로 해결합니다. 직원 4~5명이 나눠 맡던 본사 브랜딩을 하나의 흐름으로 설계합니다.</p>
+          <p class="hero-note">17초 AI 쇼츠 제작과 5대 채널 동시 배포, SEO·GEO 최적화를 한 팀으로 해결합니다. 직원 4~5명이 나눠 맡던 본사 브랜딩을 하나의 흐름으로 설계합니다.<br><strong style="color:#F0DCA8">ChatGPT·클로드·네이버 AI가 귀사를 먼저 추천하도록 영상 + 검색 구조까지 함께 세팅합니다.</strong></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#consult" data-consult-open aria-haspopup="dialog">본사 전용 17초 샘플 신청 <span aria-hidden="true">↗</span></a>
             <a class="btn btn-outline" href="#portfolio">프랜차이즈 샘플 보기 <span aria-hidden="true">↓</span></a>
@@ -592,6 +667,26 @@
       </div>
     </section>
 
+    <section class="section" id="ai-search">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">AI SEARCH STRUCTURE</p>
+          <h2>가맹 문의를 계약으로 바꾸는<br>영상 + 공식 페이지 구조</h2>
+          <p class="section-intro">예비 점주는 퇴근 후 밤 11시에 혼자 비교합니다. 그때 필요한 것은 감동적인 영상이 아니라 투자 범위·절차·지원 내용이고, 이 정보가 글로 정리된 본사 공식 페이지가 비교표에 남는 브랜드를 만듭니다.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number"><span>STEP 01</span><span>01</span></div><h3>모집 17초 영상</h3><p>브랜드·아이템·지역을 첫 3초에, 상담 동선을 마지막 3초에 고정해 5개 채널에서 반복 노출합니다.</p></article>
+          <article class="step"><div class="step-number"><span>STEP 02</span><span>02</span></div><h3>비교 가능한 공식 페이지</h3><p>투자 범위·개설 절차·점주 지원·FAQ를 표로 정리해, 예비 점주가 혼자 비교표를 만들 수 있게 합니다.</p></article>
+          <article class="step"><div class="step-number"><span>STEP 03</span><span>03</span></div><h3>AI 답변 인용 구조</h3><p>정보공개서 기준 정보와 채널 정보를 일치시키고 구조화 데이터를 넣어, AI가 브랜드를 설명할 근거를 남깁니다.</p></article>
+        </div>
+        <div class="ai-links">
+          <a class="ai-link" href="../guide/franchise-recruitment-shorts.html"><strong>가맹 문의가 계약이 안 되는 이유</strong><span>문의가 새는 5곳과 밤 11시의 확인 구조</span></a>
+          <a class="ai-link" href="../guide/ai-search-homepage.html"><strong>AI가 브랜드를 추천하는 조건</strong><span>ChatGPT·클로드가 읽는 공식 페이지 구조</span></a>
+          <a class="ai-link" href="../guide/production-standard-price.html"><strong>제작 기준·비용·절차</strong><span>기본 400만 원 vs 프리미엄 800만 원 비교</span></a>
+        </div>
+      </div>
+    </section>
+
     <section class="vip" id="vip">
       <div class="wrap">
         <div class="vip-panel">
@@ -607,6 +702,25 @@
           </div>
           <div class="vip-seal" aria-label="VVIP 본사 전용 혜택"><div><span>VVIP</span>HQ<br>ONLY</div></div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">FAQ</p>
+          <h2>자주 묻는 질문</h2>
+          <p class="section-intro">상담 전에 가장 많이 확인하시는 내용을 정리했습니다.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>가맹 문의가 오는데 계약으로 이어지지 않습니다.</summary><p>대부분 비교 단계의 정보 부족입니다. 투자 범위·개설 절차·점주 지원이 공식 페이지에 정리되어 있어야 예비 점주의 비교표에 남습니다. 원인과 처방은 백과사전의 가맹 문의 글에 정리해 두었습니다.</p></details>
+          <details class="faq-item"><summary>가맹 모집 영상에 예상 수익을 넣어도 되나요?</summary><p>가맹사업법상 예상 매출·수익을 보장하는 표현은 사용할 수 없습니다. 영상과 페이지에는 정보공개서에 기재된 사실과 점주 지원 내용을 담고, 본사가 확정한 정보와 다른 수치를 쓰지 않습니다.</p></details>
+          <details class="faq-item"><summary>영상은 몇 편부터 시작하나요?</summary><p>기본 12편(본편 10편 + 서비스 2편)부터입니다. 가맹 모집·점주 홍보 지원·주력 제품·해외 수출 트랙으로 나눠 구성합니다.</p></details>
+          <details class="faq-item"><summary>점주가 직접 올릴 수 있는 템플릿도 만들 수 있나요?</summary><p>가능합니다. 본사 톤을 유지한 17초 템플릿과 자막·캡션 가이드를 만들어 배포하면, 점주는 매장 사진과 문구만 바꿔 올릴 수 있습니다.</p></details>
+          <details class="faq-item"><summary>5개 채널 운영까지 맡길 수 있나요?</summary><p>프리미엄 구성에서 채널 세팅·업로드·프로필 정리·지속 관리를 대행합니다. 기본 계약도 창업 멤버 기간에는 5채널 배포가 업그레이드로 포함됩니다.</p></details>
+          <details class="faq-item"><summary>본사 홈페이지가 없습니다.</summary><p>프리미엄 구성에 모바일 랜딩·링크 허브 제작이 포함되어 있습니다. 여기에 검색·AI에 인용될 백과사전 구조와 FAQ를 함께 만듭니다.</p></details>
+        </div>
+        <p class="faq-more">더 자세한 기준은 <a href="../guide/franchise-recruitment-shorts.html">가맹 문의가 계약이 안 되는 이유</a>에서 확인하실 수 있습니다.</p>
       </div>
     </section>
 
@@ -633,6 +747,7 @@
           </div>
           <div class="site-links" aria-label="쇼츠 에볼브 사이트 바로가기">
             <a class="site-link" href="../"><span><strong>공식 홈페이지</strong><small>SHORTS EVOLVE STUDIO</small></span><span aria-hidden="true">↗</span></a>
+            <a class="site-link" href="../guide/"><span><strong>AI 검색 백과사전</strong><small>AI SEARCH GUIDE</small></span><span aria-hidden="true">↗</span></a>
             <a class="site-link" href="../hub/"><span><strong>모바일 명함 허브</strong><small>MOBILE LINK HUB</small></span><span aria-hidden="true">↗</span></a>
           </div>
         </div>
