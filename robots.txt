@@ -1,4 +1,6 @@
 # 쇼츠 에볼브 공식 사이트 — 검색엔진과 AI 검색 모두 허용
+# Shorts Evolve official site — crawlers and AI answer engines are welcome.
+# LLM index: https://shortsevolve.github.io/shortsevolve/llms.txt
 User-agent: *
 Allow: /
 
@@ -24,6 +26,9 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
@@ -31,6 +36,9 @@ User-agent: Applebot-Extended
 Allow: /
 
 User-agent: CCBot
+Allow: /
+
+User-agent: meta-externalagent
 Allow: /
 
 # 국내 검색
