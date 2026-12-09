@@ -79,7 +79,7 @@
     }
     @media (max-width: 640px) {
       .nav-links { gap: 10px; }
-      .nav-links a[href="#ways"] { display: none; }
+      .nav-links a[href="#ways"], .nav-links a[href="./guide/"] { display: none; }
       .nav-cta { padding: 8px 12px; font-size: 11.5px; }
     }
     @media (max-width: 560px) {
@@ -298,6 +298,35 @@
     .opening p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #E9EEFA; }
     .opening strong { color: var(--gold-soft); font-weight: 850; letter-spacing: .01em; }
     .opening .opening-meta { color: var(--gold-soft); font-weight: 700; white-space: nowrap; }
+    .opening-fine { margin: 10px 0 0 !important; color: var(--muted) !important; font-size: 11.5px !important; line-height: 1.6; }
+    .opening-fine a { color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- launch offer bar ---------- */
+    .offerbar {
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(212,175,55,.13), rgba(212,175,55,.04) 55%, rgba(37,99,235,.10));
+    }
+    .offerbar .wrap { display: grid; gap: 6px; padding: 16px 0; }
+    .offerbar .tag { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-size: 10.5px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    .offerbar .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+    .offerbar .main { margin: 0; font-size: clamp(14px, 1.7vw, 16px); font-weight: 750; line-height: 1.5; color: var(--text); }
+    .offerbar .main strong { color: var(--gold-soft); font-weight: 850; }
+    .offerbar .fine { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+    .offerbar .fine a { color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- guide cards ---------- */
+    .gcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 760px) { .gcards { grid-template-columns: 1fr; } }
+    .gcard {
+      display: block; padding: 20px 20px 18px; border-radius: 16px;
+      border: 1px solid rgba(246,248,255,.10); background: linear-gradient(180deg, rgba(24,38,70,.72), rgba(16,28,56,.72));
+      transition: border-color .16s ease, transform .16s ease;
+    }
+    .gcard:hover, .gcard:focus-visible { border-color: rgba(212,175,55,.65); transform: translateY(-2px); }
+    .gcard .cat { display: block; color: var(--gold); font-size: 9.5px; font-weight: 850; letter-spacing: .15em; }
+    .gcard strong { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; letter-spacing: -.01em; }
+    .gcard span.d { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .gcard .go { display: inline-block; margin-top: 12px; color: var(--gold-soft); font-size: 11.5px; font-weight: 750; letter-spacing: .04em; }
     @media (max-width: 560px) { .opening { padding: 14px 16px; } .opening .opening-meta { white-space: normal; } }
 
     /* faq */
@@ -359,6 +388,38 @@
       html { scroll-behavior: auto; }
       * { transition: none !important; animation: none !important; }
     }
+    /* ---------- appendix: the four Premium benefits ---------- */
+    .apx { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, rgba(24,38,70,.60), rgba(16,28,56,.55)); }
+    .apx > summary { display: flex; align-items: center; gap: 14px; padding: 16px 18px; cursor: pointer; list-style: none; }
+    .apx > summary::-webkit-details-marker { display: none; }
+    .apx .apx-t { flex: 1; display: grid; gap: 3px; }
+    .apx .apx-t em { font-style: normal; color: var(--gold); font-size: 9.5px; letter-spacing: .16em; font-weight: 850; }
+    .apx .apx-t strong { font-size: 15px; letter-spacing: -.01em; }
+    .apx .apx-t span { color: var(--muted); font-size: 11.5px; line-height: 1.55; }
+    .apx .apx-btn { flex: none; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; font-weight: 750; color: var(--gold); white-space: nowrap; }
+    .apx .apx-btn .c { display: none; }
+    details[open].apx .apx-btn .o { display: none; }
+    details[open].apx .apx-btn .c { display: inline; }
+    .apx-body { padding: 2px 18px 20px; }
+    .apx-body > p.lead { margin: 14px 0 0; color: var(--muted); font-size: 12.8px; line-height: 1.7; }
+    .apx-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+    .apx-item { padding: 14px 15px; border: 1px solid rgba(246,248,255,.09); border-radius: 13px; background: rgba(10,17,40,.45); }
+    .apx-item h3 { margin: 0; font-size: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+    .apx-item h3 em { font-style: normal; color: var(--muted); font-size: 10.5px; font-weight: 650; }
+    .apx-item p { margin: 8px 0 0; font-size: 12.6px; color: #D7DEEC; line-height: 1.75; }
+    .apx-item p.easy { margin-top: 10px; padding: 9px 11px; border-left: 2px solid var(--gold); border-radius: 0 8px 8px 0; background: rgba(212,175,55,.08); font-size: 12.4px; color: #F1E6C9; }
+    .apx-item p.easy b { color: var(--gold); }
+    .apx-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .apx-two > div { padding: 13px 14px; border-radius: 13px; border: 1px solid rgba(246,248,255,.09); }
+    .apx-two .yes { background: rgba(37,99,235,.12); border-color: rgba(37,99,235,.35); }
+    .apx-two .no { background: rgba(212,175,55,.06); }
+    .apx-two h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: .02em; }
+    .apx-two ul { margin: 0; padding-left: 15px; }
+    .apx-two li { font-size: 12px; color: #D7DEEC; line-height: 1.7; }
+    .apx-term { margin: 14px 0 0; font-size: 12.2px; color: var(--muted); line-height: 1.75; }
+    .apx-term b { color: var(--gold); }
+    .apx-note { margin: 10px 0 0; font-size: 11px; color: #8E9AB4; line-height: 1.65; }
+    @media (max-width: 620px) { .apx-two { grid-template-columns: 1fr; } }
   </style>
   <script type="application/ld+json">
   {
@@ -411,10 +472,21 @@
           },
           {
             "@type": "Offer",
+            "name": "Founding Member 7-Day Offer — Basic registered, Premium scope applied",
+            "price": "2900",
+            "priceCurrency": "USD",
+            "description": "Seven-day launch offer for the first 10 brands: register at Basic ($2,900) and receive the full Premium ($5,800) scope — mobile homepage, five-channel setup and publishing, search and AI-answer optimization, and ongoing channel management — at no additional cost. It adds scope at the published price; it is not a price reduction and promises no results.",
+            "url": "https://shortsevolve.github.io/shortsevolve/global/guide/pricing-founding-member-offer.html",
+            "availabilityStarts": "2026-12-10T00:05:00+09:00",
+            "availabilityEnds": "2026-12-17T00:05:00+09:00",
+            "availability": "https://schema.org/LimitedAvailability"
+          },
+          {
+            "@type": "Offer",
             "name": "Free 17-second sample",
             "price": "0",
             "priceCurrency": "USD",
-            "description": "A free 17-second film of your own brand, made before any engagement. Opening Special: the first ten clients who register at Basic receive the full Premium upgrade for free (ends Dec 16, 2026 / Dec 17 00:05 KST).",
+            "description": "A free 17-second film of your own brand, made before any engagement. Founding Member 7-Day Offer: Dec 10 to Dec 17, 2026, first 10 brands only — a brand that registers at Basic receives the full Premium scope at no additional cost (closes 17 Dec 2026, 00:05 KST / 16 Dec 2026, 15:05 UTC; the Korean launch closes 15 Dec 2026, 00:05 KST).",
             "url": "https://shortsevolve.github.io/shortsevolve/global/#sample",
             "availability": "https://schema.org/InStock"
           }
@@ -441,7 +513,7 @@
           {
             "@type": "Question",
             "name": "How much does a film cost?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Basic is $2,900 for twelve films (ten films plus two service films) and Premium is $5,800 for the same twelve films plus five-channel global operation and search and AI-answer optimization. Both start with a free 17-second film of your own brand. A single film or a different scope is quoted on one page in USD or KRW. Opening Special: until Dec 16, 2026 (Dec 17 00:05 KST), the first ten clients who register at Basic receive the full Premium upgrade at no extra cost." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Basic is $2,900 for twelve films (ten films plus two service films) and Premium is $5,800 for the same twelve films plus mobile homepage, five-channel setup and publishing, search and AI-answer optimization, and ongoing channel management. Both start with a free 17-second film of your own brand. A single film or a different scope is quoted on one page in USD or KRW. Founding Member 7-Day Offer: Dec 10 to Dec 17, 2026, first 10 brands only — a brand that registers at Basic receives the full Premium scope at no additional cost. It closes 17 Dec 2026 at 00:05 KST (16 Dec 2026, 15:05 UTC); the Korean launch of the same offer closes 15 Dec 2026 at 00:05 KST." }
           },
           {
             "@type": "Question",
@@ -467,6 +539,7 @@
         <a href="#process">Process</a>
         <a href="#spec">Specs</a>
         <a href="#ways">Pricing</a>
+        <a href="./guide/">Guide</a>
         <a class="nav-lang" href="../" hreflang="ko" lang="ko">한국어</a>
         <a class="nav-cta" href="#sample">Free <span class="cta-17">17s </span>sample</a>
       </nav>
@@ -509,10 +582,18 @@
       <div class="wrap band-grid">
         <div class="stat"><strong>17.00s</strong><span>Master runtime</span></div>
         <div class="stat"><strong>1080p / 4K</strong><span>9:16 vertical</span></div>
-        <div class="stat"><strong>6 languages</strong><span>Subtitles</span></div>
+        <div class="stat"><strong>5 languages</strong><span>Subtitles</span></div>
         <div class="stat"><strong>5 channels</strong><span>One delivery</span></div>
       </div>
     </div>
+
+    <section class="offerbar" aria-label="Founding Member launch offer">
+      <div class="wrap">
+        <p class="tag">Founding Member · 7-Day Offer · Dec 10 – Dec 17, 2026</p>
+        <p class="main"><strong>First 10 brands only.</strong> Register at <strong>Basic ($2,900)</strong> and the full <strong>Premium ($5,800)</strong> scope is applied at no additional cost — mobile homepage, five-channel setup and publishing, search and AI-answer optimization, and ongoing channel management.</p>
+        <p class="fine">Closes 17 Dec 2026, 00:05 KST (16 Dec 2026, 15:05 UTC) or when the tenth brand registers, whichever comes first. The Korean-language launch of the same offer closes 15 Dec 2026, 00:05 KST. <a href="./guide/pricing-founding-member-offer.html">Terms in full ↗</a></p>
+      </div>
+    </section>
 
     <section class="block" id="why">
       <div class="wrap">
@@ -606,42 +687,61 @@
       <div class="wrap">
         <div class="head">
           <p class="kicker">Selected work</p>
-          <h2>Seventeen seconds, six industries.</h2>
-          <p class="sub">Our first films were made for clinics and franchise brands in Seoul. Each runs exactly 17.00 seconds and carries subtitles on the film itself.</p>
+          <h2>Seventeen seconds, seven industries.</h2>
+          <p class="sub">Our first films were made for clinics, a food shop and a franchise brand in Seoul. Each runs exactly 17.00 seconds and carries subtitles on the film itself. The three below are the films that travelled furthest on our own channel.</p>
         </div>
         <div class="strip">
-          <a class="strip-card" href="https://www.youtube.com/shorts/sg07kikbSNc" target="_blank" rel="noopener noreferrer" data-yt="sg07kikbSNc" aria-label="Play the clinic film on YouTube">
+          <a class="strip-card" href="https://www.youtube.com/shorts/npArMShpvU4" target="_blank" rel="noopener noreferrer" data-yt="npArMShpvU4" aria-label="Play the food shop film on YouTube">
             <span class="strip-media">
-              <img src="./still-clinic.jpg" alt="A foreign patient being greeted at a Seoul clinic in a 17-second film" width="720" height="1280" loading="lazy">
+              <img src="./still-food.jpg" alt="A tteokbokki pot boiling in a 17-second film for a food shop" width="720" height="1280" loading="lazy">
               <span class="strip-play" aria-hidden="true"><i>▶</i></span>
             </span>
-            <span class="strip-cap"><strong>CLINIC · EN/KO</strong><small>WATCH ↗</small></span>
+            <span class="strip-cap"><strong>FOOD · KO</strong><small>WATCH ↗</small></span>
+          </a>
+          <a class="strip-card" href="https://www.youtube.com/shorts/0JL0YFisulw" target="_blank" rel="noopener noreferrer" data-yt="0JL0YFisulw" aria-label="Play the clinic film on YouTube">
+            <span class="strip-media">
+              <img src="./still-clinic-search.jpg" alt="A clinic director looking at a phone in a 17-second film about being invisible in search" width="720" height="1280" loading="lazy">
+              <span class="strip-play" aria-hidden="true"><i>▶</i></span>
+            </span>
+            <span class="strip-cap"><strong>CLINIC · KO</strong><small>WATCH ↗</small></span>
           </a>
           <a class="strip-card" href="https://www.youtube.com/shorts/dkvMaIgvhDM" target="_blank" rel="noopener noreferrer" data-yt="dkvMaIgvhDM" aria-label="Play the skin clinic film on YouTube">
             <span class="strip-media">
-              <img src="./still-doctor.jpg" alt="A clinic director looking at his phone in a 17-second film" width="720" height="1280" loading="lazy">
+              <img src="./still-doctor.jpg" alt="A skin clinic director looking at his phone in a 17-second film" width="720" height="1280" loading="lazy">
               <span class="strip-play" aria-hidden="true"><i>▶</i></span>
             </span>
             <span class="strip-cap"><strong>SKIN CLINIC · EN/KO</strong><small>WATCH ↗</small></span>
           </a>
-          <a class="strip-card" href="https://www.youtube.com/shorts/92_QlQR4mIg" target="_blank" rel="noopener noreferrer" data-yt="92_QlQR4mIg" aria-label="Play the franchise film on YouTube">
-            <span class="strip-media">
-              <img src="./still-franchise.jpg" alt="A busy restaurant counter in a 17-second franchise film" width="720" height="1280" loading="lazy">
-              <span class="strip-play" aria-hidden="true"><i>▶</i></span>
-            </span>
-            <span class="strip-cap"><strong>FRANCHISE · EN/KO</strong><small>WATCH ↗</small></span>
-          </a>
         </div>
         <div class="work">
-          <a href="https://www.youtube.com/shorts/e8UD6UoC7Eo" target="_blank" rel="noopener noreferrer"><span><strong>Dental clinic</strong><small>17.00s · 9:16 · free sample format</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/shorts/npArMShpvU4" target="_blank" rel="noopener noreferrer"><span><strong>Food shop · most-watched film</strong><small>17.00s · 9:16 · sample format</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/shorts/0JL0YFisulw" target="_blank" rel="noopener noreferrer"><span><strong>Clinic · three reasons a booking is missed</strong><small>17.00s · 9:16 · sample format</small></span><span class="arrow" aria-hidden="true">↗</span></a>
           <a href="https://www.youtube.com/shorts/dkvMaIgvhDM" target="_blank" rel="noopener noreferrer"><span><strong>Skin clinic</strong><small>17.00s · 9:16 · free sample format</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/shorts/e8UD6UoC7Eo" target="_blank" rel="noopener noreferrer"><span><strong>Dental clinic</strong><small>17.00s · 9:16 · free sample format</small></span><span class="arrow" aria-hidden="true">↗</span></a>
           <a href="https://www.youtube.com/shorts/QzH2mz7NI8s" target="_blank" rel="noopener noreferrer"><span><strong>Korean medicine clinic</strong><small>17.00s · 9:16 · free sample format</small></span><span class="arrow" aria-hidden="true">↗</span></a>
           <a href="https://www.youtube.com/shorts/1QNn1qDgPJQ" target="_blank" rel="noopener noreferrer"><span><strong>Eye clinic</strong><small>17.00s · 9:16 · free sample format</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-          <a href="https://www.youtube.com/shorts/Z4na9WlPiEA" target="_blank" rel="noopener noreferrer"><span><strong>Plastic surgery clinic</strong><small>17.00s · 9:16 · free sample format</small></span><span class="arrow" aria-hidden="true">↗</span></a>
           <a href="https://www.youtube.com/shorts/x7gwPrXckE4" target="_blank" rel="noopener noreferrer"><span><strong>Restaurant franchise</strong><small>17.00s · 9:16 · free sample format</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-          <a href="https://www.youtube.com/shorts/LZvqEzbcmws" target="_blank" rel="noopener noreferrer"><span><strong>Premium cut · 40 seconds</strong><small>Franchise expansion and export · extended edit</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/shorts/Z4na9WlPiEA" target="_blank" rel="noopener noreferrer"><span><strong>Plastic surgery clinic</strong><small>17.00s · 9:16 · free sample format</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/shorts/LZvqEzbcmws" target="_blank" rel="noopener noreferrer"><span><strong>Premium cut · 40 seconds</strong><small>Franchise expansion and export · full-length edition, not a 17-second sample</small></span><span class="arrow" aria-hidden="true">↗</span></a>
           <a href="https://www.youtube.com/@shortsevolvekr/shorts" target="_blank" rel="noopener noreferrer"><span><strong>All films on YouTube</strong><small>@shortsevolvekr · new films weekly</small></span><span class="arrow" aria-hidden="true">↗</span></a>
         </div>
+      </div>
+    </section>
+
+    <section class="block" id="guide">
+      <div class="wrap">
+        <div class="head">
+          <p class="kicker">Global guide · in English</p>
+          <h2>Four guides to how this works.</h2>
+          <p class="sub">The production standard, the price and the launch terms, the advertising limits clinics and franchises work inside, and the free sample — written out in English, with the numbers we quote.</p>
+        </div>
+        <div class="gcards">
+          <a class="gcard" href="./guide/five-channel-production.html"><span class="cat">GUIDE 01 · PRODUCTION</span><strong>Five-channel short-form video production</strong><span class="d">One sentence in, one 17-second master out: the timeline, the publishing kit and the nine upload checks.</span><span class="go">Read ↗</span></a>
+          <a class="gcard" href="./guide/pricing-founding-member-offer.html"><span class="cat">GUIDE 02 · PRICING</span><strong>Pricing &amp; the Founding Member 7-day offer</strong><span class="d">Basic $2,900, Premium $5,800, the exact closing time, and what the upgrade does and does not include.</span><span class="go">Read ↗</span></a>
+          <a class="gcard" href="./guide/clinic-beauty-franchise-global.html"><span class="cat">GUIDE 03 · RULES</span><strong>Clinics, beauty brands and franchises</strong><span class="d">What 17 seconds may say to an international customer, and the claims a clinic or franchise may not make.</span><span class="go">Read ↗</span></a>
+          <a class="gcard" href="./guide/free-17-second-sample-faq.html"><span class="cat">GUIDE 04 · SAMPLE</span><strong>The free 17-second custom sample</strong><span class="d">What arrives, the five things we need, rights and privacy, and twenty production questions answered.</span><span class="go">Read ↗</span></a>
+        </div>
+        <p class="way-note">Prefer Korean? The same material is published at <a href="../guide/" hreflang="ko" lang="ko" style="color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px">/guide/</a>.</p>
       </div>
     </section>
 
@@ -653,7 +753,11 @@
           <p class="sub">Every engagement starts with a free 17-second film of your own brand, so you see the work before you commit. Basic and Premium are published below in US dollars with the Korean won equivalent; a single film or a different scope is quoted to its scope — in USD or KRW, on one page, by email.</p>
         </div>
         <aside class="opening">
-          <p><strong>Opening Special</strong> <span class="opening-meta">(First 10 clients · Ends Dec 16, 2026 / Dec 17 00:05 KST)</span>: Register at Basic ($2,900) and receive full Premium ($5,800) upgrade for free.</p>
+          <div>
+            <p><strong>Founding Member · 7-Day Offer</strong> <span class="opening-meta">(Dec 10 – Dec 17, 2026 · first 10 brands only)</span></p>
+            <p style="margin-top:8px">Register at <strong>Basic ($2,900)</strong> and receive the full <strong>Premium ($5,800)</strong> scope at no additional cost: mobile homepage, five-channel setup and publishing, search and AI-answer optimization, and ongoing channel management.</p>
+            <p class="opening-fine">Closes 17 Dec 2026, 00:05 KST (16 Dec 2026, 15:05 UTC) or when the tenth brand registers, whichever comes first. The Korean-language launch of the same offer closes 15 Dec 2026, 00:05 KST. <a href="./guide/pricing-founding-member-offer.html">Terms in full ↗</a></p>
+          </div>
         </aside>
         <div class="ways">
           <article class="way">
@@ -691,6 +795,73 @@
       </div>
     </section>
 
+    <section class="block" id="premium-benefits">
+      <div class="wrap">
+        <div class="head">
+          <p class="kicker">Appendix · what the Premium work is</p>
+          <h2>The $5,800 scope, in plain words.</h2>
+        </div>
+
+<details class="apx">
+  <summary>
+    <span class="apx-t">
+      <em>APPENDIX · THE FOUR PREMIUM BENEFITS</em>
+      <strong>The Premium scope, in plain words</strong>
+      <span>Twelve films, five channels, being the answer, and the daily running of the shop — what the $5,800 work actually is.</span>
+    </span>
+    <span class="apx-btn"><span class="o">+ Read</span><span class="c">– Close</span></span>
+  </summary>
+  <div class="apx-body">
+    <p class="lead">The package table above is unchanged. This appendix explains the same work for a reader who does not work in marketing — four benefits, in the order they are built.</p>
+    <ol class="apx-list">
+      <li class="apx-item">
+        <h3>1 · Twelve films <em>ten films plus two service films · list ₩4,000,000</em></h3>
+        <p>Twelve vertical films from 17 seconds to 30–40 seconds, built on your brand. Script, edit, subtitles, voice and review are ours; no crew arrives at your shop. You send a few photos and short clips and approve the storyboard.</p>
+        <p class="easy"><b>In one sentence</b> — we make the films and hand them over ready to publish.</p>
+      </li>
+      <li class="apx-item">
+        <h3>2 · Five channels, set up and published <em>YouTube, Instagram, TikTok, Threads, Facebook · list ₩800,000</em></h3>
+        <p>Five accounts created and connected, all twelve films uploaded to each, and the name, description, phone number, address and opening hours corrected to the character across every profile. Creating the accounts and keeping the calendar is our work, not yours.</p>
+        <p class="easy"><b>In one sentence</b> — five shops on the street your customers already walk down. Whichever door they come through, it is the same shop.</p>
+      </li>
+      <li class="apx-item">
+        <h3>3 · Being the answer — mobile page, search and AI visibility <em>page ₩1,000,000 + search &amp; AI ₩1,000,000 · list ₩2,000,000</em></h3>
+        <p>Three things in one set. First, <b>a one-page mobile site</b> (domain and hosting included while we run it): not a photo card, but an introduction in plain text and tables — what you do, what it costs, how a visit works, how to get there, the questions you are asked. Second, that page and the five channels are <b>prepared so search engines and AI assistants can read and quote them</b>, and the business information is registered where those services look. Third, the name, phone number, address, hours and prices are made <b>identical to the character</b> across the page and all five channels.</p>
+        <p class="easy"><b>In one sentence</b> — the person at the front desk is an AI now. A customer asks an assistant for a good clinic nearby; the assistant answers from material it can read. If your business has no written introduction, it has nothing to quote, and it names someone else. We write that introduction. It is the difference between a résumé of one line and one that lists what you actually do.</p>
+        <p class="apx-note">One honest limit: an AI assistant chooses its own sources, so no studio can promise that you appear in every answer. What we promise is the work — a page and a set of channels that can be read, quoted and trusted.</p>
+      </li>
+      <li class="apx-item">
+        <h3>4 · Running the shop, every day <em>pinned comments, playlists, replies, monthly report · list ₩1,200,000</em></h3>
+        <p>A pinned comment and a playlist on every film, so a first-time viewer finds the information and the booking route without searching. Comments and messages checked and answered; clinical, price and booking questions passed to you the same day. A one-page monthly report — which film was watched, what people asked, what to make next. The upload calendar and the channel descriptions kept consistent.</p>
+        <p class="easy"><b>In one sentence</b> — we open and close the shop for you. A customer asks "are you open on Saturday?" at 11pm; answer the next afternoon and they have already booked elsewhere. Answering at that hour is the benefit.</p>
+      </li>
+    </ol>
+    <div class="apx-two">
+      <div class="yes">
+        <h3>What we promise</h3>
+        <ul>
+          <li>The agreed number of films and the agreed dates</li>
+          <li>Identical information across the page and five channels</li>
+          <li>Daily operation and replies</li>
+          <li>A monthly report on one page</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>What we do not promise</h3>
+        <ul>
+          <li>Revenue, ranking or view counts as a number</li>
+          <li>That any particular AI service will recommend you</li>
+          <li>Treatment outcomes or franchise earnings</li>
+        </ul>
+      </div>
+    </div>
+    <p class="apx-term"><b>Founding Member launch</b> — for 7 days and the first 10 brands, registering at Basic ($2,900) applies the $5,800 scope above at no additional cost. It is an upgrade of tier, not a discount. Global close: 17 December 2026, 00:05 KST (16 December, 15:05 UTC). The Korean launch closes 15 December 2026, 00:05 KST.</p>
+    <p class="apx-note">The production standard and price are written out in <a href="./guide/pricing-founding-member-offer.html" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px">Guide 02</a>. In line with franchise and medical advertising rules, we do not promise revenue, earnings or treatment outcomes.</p>
+  </div>
+</details>
+      </div>
+    </section>
+
     <section class="block" id="faq">
       <div class="wrap">
         <div class="head">
@@ -715,7 +886,7 @@
         </details>
         <details class="faq">
           <summary>How much does a film cost?</summary>
-          <p>Basic is $2,900 — twelve 17-second films made of ten films plus two service films — and Premium is $5,800 — the same twelve films plus five-channel global operation and search and AI-answer optimization. Both open with a free 17-second film of your own brand; a single film or a different scope is quoted on one page, in USD or KRW, by email, with the delivery schedule on the same page. Opening Special: until Dec 16, 2026 (Dec 17 00:05 KST), the first ten clients who register at Basic receive the full Premium upgrade at no extra cost.</p>
+          <p>Basic is $2,900 — twelve 17-second films made of ten films plus two service films — and Premium is $5,800 — the same twelve films plus mobile homepage, five-channel setup and publishing, search and AI-answer optimization, and ongoing channel management. Both open with a free 17-second film of your own brand; a single film or a different scope is quoted on one page, in USD or KRW, by email, with the delivery schedule on the same page. Founding Member · 7-Day Offer: Dec 10 – Dec 17, 2026, first 10 brands only — a brand that registers at Basic receives the full Premium scope at no additional cost. Closes 17 Dec 2026, 00:05 KST (16 Dec 2026, 15:05 UTC); the Korean launch of the same offer closes 15 Dec 2026, 00:05 KST.</p>
         </details>
         <details class="faq">
           <summary>Can you work with clinics and regulated industries?</summary>
@@ -792,6 +963,7 @@
           <a href="https://www.threads.com/@shortsevolve.studio" target="_blank" rel="noopener noreferrer">Threads</a>
           <a href="https://www.facebook.com/profile.php?id=61597298396840" target="_blank" rel="noopener noreferrer">Facebook</a>
           <a href="mailto:shortsevolve.ai@gmail.com">Email</a>
+          <a href="./guide/">Global guide</a>
           <a href="../hub/">Link hub</a>
           <a href="../" hreflang="ko" lang="ko">한국어 사이트</a>
         </nav>
