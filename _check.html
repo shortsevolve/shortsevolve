@@ -5,14 +5,16 @@
 <meta name="robots" content="noindex">
 <title>Temporary layout check</title>
 <style>
-  body{margin:0;background:#20242c;font-family:system-ui,sans-serif;padding:16px;display:flex;gap:20px;align-items:flex-start}
+  body{margin:0;background:#20242c;font-family:system-ui,sans-serif;padding:16px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
   .col{display:grid;gap:6px}
   .col span{color:#9aa4b2;font-size:12px;letter-spacing:.08em}
-  iframe{border:1px solid #444;background:#0A1128;border-radius:14px;display:block}
+  .win{height:900px;overflow:hidden;border:1px solid #444;border-radius:14px;background:#0A1128}
+  iframe{border:0;display:block}
 </style>
 </head>
 <body>
-  <div class="col"><span>390 · form section</span><iframe src="./global/?m=5#sample" width="390" height="900" scrolling="no"></iframe></div>
-  <div class="col"><span>360 · ways + FAQ</span><iframe src="./global/?m=6#ways" width="360" height="900" scrolling="no"></iframe></div>
+  <div class="col"><span>390 · ways (offset 5300)</span><div class="win"><iframe src="./global/?m=11" width="390" height="11000" scrolling="no" style="margin-top:-5300px"></iframe></div></div>
+  <div class="col"><span>390 · form (offset 7250)</span><div class="win"><iframe src="./global/?m=12" width="390" height="11000" scrolling="no" style="margin-top:-7250px"></iframe></div></div>
+  <div class="col"><span>360 · form + footer (offset 7600)</span><div class="win"><iframe src="./global/?m=13" width="360" height="11000" scrolling="no" style="margin-top:-7600px"></iframe></div></div>
 </body>
 </html>
