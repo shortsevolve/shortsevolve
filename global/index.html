@@ -71,16 +71,26 @@
     .brand-name span { color: var(--muted); font-size: 8.5px; letter-spacing: .22em; }
     .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); color: #D3DBEC; font-size: 12.5px; }
     .nav-links a:not(.nav-cta):hover { color: var(--gold-soft); }
-    .nav-lang { padding: 6px 10px; border: 1px solid rgba(246,248,255,.16); border-radius: 999px; font-size: 11.5px; color: var(--muted); }
+    .nav-lang { padding: 6px 10px; border: 1px solid rgba(246,248,255,.16); border-radius: 999px; font-size: 11.5px; color: var(--muted); white-space: nowrap; flex: none; }
     .nav-cta { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 700; white-space: nowrap; }
     .nav-cta:hover { background: rgba(212,175,55,.12); }
     @media (max-width: 880px) {
       .nav-links a[href="#work"], .nav-links a[href="#process"], .nav-links a[href="#spec"] { display: none; }
     }
+    @media (max-width: 640px) {
+      .nav-links { gap: 10px; }
+      .nav-links a[href="#ways"] { display: none; }
+      .nav-cta { padding: 8px 12px; font-size: 11.5px; }
+    }
     @media (max-width: 560px) {
-      .nav { min-height: 64px; }
+      .nav { min-height: 64px; gap: 12px; }
       .brand-name span { display: none; }
       .nav-cta { padding: 9px 13px; font-size: 12px; }
+    }
+    @media (max-width: 430px) {
+      .brand-name { display: none; }
+      .nav { min-height: 58px; }
+      .nav-cta .cta-17 { display: none; }
     }
 
     /* ---------- hero ---------- */
@@ -155,16 +165,13 @@
     .float b { color: var(--gold-soft); font-weight: 800; }
     .float-in { top: 12%; left: -6%; }
     .float-out { bottom: 16%; right: -6%; }
+    .mock-cap { display: none; }
     @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .mock { order: -1; margin-bottom: 6px; }
-      .phone { width: min(76%, 300px); }
-      .float-in { left: 0; top: 8%; }
-      .float-out { right: 0; bottom: 10%; }
-    }
-    @media (max-width: 420px) {
-      .float { padding: 7px 10px; font-size: 9.5px; }
-      .float small { font-size: 8px; }
+      .hero-grid { grid-template-columns: 1fr; gap: clamp(26px, 6vw, 40px); }
+      .phone { width: min(70%, 290px); margin-inline: auto; }
+      .float { display: none; }
+      .mock { display: block; }
+      .mock-cap { display: block; margin: 14px auto 0; max-width: 30em; text-align: center; color: var(--muted); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
     }
 
     /* ---------- stat band ---------- */
@@ -390,7 +397,7 @@
         <a href="#spec">Specs</a>
         <a href="#ways">Pricing</a>
         <a class="nav-lang" href="../" hreflang="ko" lang="ko">한국어</a>
-        <a class="nav-cta" href="#sample">Free 17s sample</a>
+        <a class="nav-cta" href="#sample">Free <span class="cta-17">17s </span>sample</a>
       </nav>
     </div>
   </header>
@@ -420,6 +427,7 @@
           </div>
           <div class="float float-in"><span>📷</span><span>PHOTO IN<small>one still or one line</small></span></div>
           <div class="float float-out"><span>✦</span><span><b>FILM OUT</b><small>17s · 5 channels</small></span></div>
+          <p class="mock-cap">One photo in · one 17-second film out · five channels</p>
         </div>
       </div>
     </section>
