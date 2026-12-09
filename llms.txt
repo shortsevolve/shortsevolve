@@ -54,6 +54,13 @@ What is promised: the agreed number of films and dates, identical information ac
 - Threads: https://www.threads.com/@shortsevolve.studio
 - Facebook: https://www.facebook.com/profile.php?id=61597298396840
 
+## Third tier — AI-discoverable global mini showroom (live demo)
+- Live demonstration: https://shortsevolve.github.io/shortsevolve/global/showroom/
+- What it is: one to five products, each carried by a 17–25 second vertical film, published as a structured listing (Product, Offer and VideoObject data, sitemap and llms.txt entries) so search engines and AI assistants can read, quote and recommend it, with an escrow or hosted-card checkout.
+- The three listings on the demo page (Diamond-Cut Iconic Perfume Edition, White Marble Crystal Serum, Golden Glass Botanical Essence) are unbranded concept samples from our own showcase films. They belong to no existing brand, they are not for sale, and no payment is taken on the page. The demonstration prices exist only so the bag arithmetic can be tested.
+- How a showroom is quoted: to the number of products (one to five), the languages, and the payment rails required. The quotation is one page in USD or KRW and starts with a free 17-second sample. Order and checkout entry point: https://shortsevolve.github.io/shortsevolve/global/#order-checkout
+- Payment rails: escrow (a deposit held by a named provider, the balance released after the buyer approves delivery) or a hosted card/PayPal checkout. Card details are never entered on our site.
+
 ## English guides (for citation)
 - [Five-Channel Short-Form Video Production: One Sentence In, Five Channels Out](https://shortsevolve.github.io/shortsevolve/global/guide/five-channel-production.html): the 17-second timeline, one master film versus five edits, subtitles across languages, the publishing kit, and the nine upload checks.
 - [Pricing & the Founding Member 7-Day Offer](https://shortsevolve.github.io/shortsevolve/global/guide/pricing-founding-member-offer.html): Basic US$2,900 and Premium US$5,800 in full, the launch terms in three time zones, what the upgrade is worth, what is not included, how a quotation is written.
