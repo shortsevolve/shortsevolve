@@ -1,0 +1,43 @@
+# 쇼츠 에볼브 공식 사이트 — 검색엔진과 AI 검색 모두 허용
+User-agent: *
+Allow: /
+
+# AI 검색 크롤러 (ChatGPT·클로드·퍼플렉시티·제미나이)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# 국내 검색
+User-agent: Yeti
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+Sitemap: https://shortsevolve.github.io/shortsevolve/sitemap.xml
