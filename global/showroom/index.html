@@ -282,6 +282,40 @@
     }
 
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+    /* ---------- buyer protection ---------- */
+    .trustline { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .trustline span { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: rgba(255,255,255,.75); padding: 7px 12px; font-size: 11px; letter-spacing: .03em; color: var(--ink-2); }
+    .trustline i { font-style: normal; color: var(--gold); font-weight: 700; }
+    .protect { background: var(--white); }
+    .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); margin: 4px 0 26px; }
+    .timeline > div { padding: 20px 18px 22px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+    .timeline > div:last-child { border-right: 0; }
+    .timeline .n { font-family: var(--serif); font-size: 13px; color: var(--gold); letter-spacing: .06em; }
+    .timeline h3 { font-size: 18px; margin: 9px 0 6px; line-height: 1.2; }
+    .timeline p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.62; }
+    .timeline .hold { display: inline-block; margin-top: 9px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); border-top: 1px solid var(--line); padding-top: 7px; }
+    @media (max-width: 880px) { .timeline { grid-template-columns: 1fr 1fr; } .timeline > div:nth-child(2n) { border-right: 0; } }
+    @media (max-width: 540px) { .timeline { grid-template-columns: 1fr; } .timeline > div { border-right: 0; } }
+    .policy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    @media (max-width: 760px) { .policy { grid-template-columns: 1fr; } }
+    .policy > div { background: var(--white); padding: 18px 20px; }
+    .policy h3 { font-size: 16px; margin: 0 0 6px; }
+    .policy p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.62; }
+    .biz { border: 1px solid var(--line); background: var(--paper); padding: 18px 20px; margin-top: 22px; }
+    .biz .k { font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin: 0 0 8px; }
+    .biz p { margin: 0 0 5px; font-size: 12px; color: var(--muted); line-height: 1.7; }
+    .biz b { color: var(--ink); font-weight: 600; }
+    .biz .pending { color: var(--gold); }
+    .biz .row { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+    .biz .row span { display: inline-flex; gap: 5px; }
+    .card-faq { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .card-faq h4 { font-family: var(--sans); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; font-weight: 700; }
+    .card-faq dl { margin: 0; display: grid; gap: 8px; }
+    .card-faq dt { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .card-faq dd { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+    .shipnote { display: grid; gap: 4px; margin: 10px 0 0; font-size: 11px; color: var(--muted); }
+    .shipnote b { color: var(--ink-2); font-weight: 600; }
   </style>
   <script type="application/ld+json">
   {
@@ -333,6 +367,7 @@
         "image": "https://shortsevolve.github.io/shortsevolve/global/showroom/assets/perfume.jpg",
         "description": "A 50 ml eau de parfum concept in faceted crystal glass with a gold-tone collar, carried by a 24.5-second vertical film. Demonstration listing: an unbranded concept sample, not a product of any existing house.",
         "disambiguatingDescription": "Demonstration listing on the Shorts Evolve showroom demo page. Not for sale; no order placed here is fulfilled.",
+        "audience": { "@type": "PeopleAudience", "audienceType": "Gift buyers and self-purchasers aged 25–45 looking for an occasion scent" },
         "material": "Crystal glass, gold-tone metal",
         "additionalProperty": [
           { "@type": "PropertyValue", "name": "Volume", "value": "50 ml" },
@@ -356,6 +391,25 @@
           "availability": "https://schema.org/OnlineOnly",
           "url": "https://shortsevolve.github.io/shortsevolve/global/showroom/#collection",
           "description": "Illustrative demonstration price only. No payment is taken on this page.",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 14,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnShippingFees",
+            "description": "14 days from delivery, unopened and in the original packaging; return shipping paid by the buyer. A damaged or wrong item is replaced or refunded in full, shipping included."
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": "18.00", "currency": "USD" },
+            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "KR" },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY" }
+            },
+            "description": "DHL Express (3–5 business days) or FedEx Priority (2–4), tracked from Seoul. Complimentary over US$250."
+          },
           "seller": { "@id": "https://shortsevolve.github.io/shortsevolve/#org" }
         }
       },
@@ -368,6 +422,7 @@
         "image": "https://shortsevolve.github.io/shortsevolve/global/showroom/assets/marble.jpg",
         "description": "A 30 ml facial serum concept in frosted glass with a gold dropper, photographed on white marble and carried by a 24.5-second vertical film. Demonstration listing: an unbranded concept sample.",
         "disambiguatingDescription": "Demonstration listing on the Shorts Evolve showroom demo page. Not for sale; no order placed here is fulfilled.",
+        "audience": { "@type": "PeopleAudience", "audienceType": "First serum buyers aged 20–35 who want a short, fragrance-free routine" },
         "material": "Frosted glass, gold-tone metal",
         "additionalProperty": [
           { "@type": "PropertyValue", "name": "Volume", "value": "30 ml" },
@@ -391,6 +446,25 @@
           "availability": "https://schema.org/OnlineOnly",
           "url": "https://shortsevolve.github.io/shortsevolve/global/showroom/#collection",
           "description": "Illustrative demonstration price only. No payment is taken on this page.",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 14,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnShippingFees",
+            "description": "14 days from delivery, unopened and in the original packaging; return shipping paid by the buyer. A damaged or wrong item is replaced or refunded in full, shipping included."
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": "18.00", "currency": "USD" },
+            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "KR" },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY" }
+            },
+            "description": "DHL Express (3–5 business days) or FedEx Priority (2–4), tracked from Seoul. Complimentary over US$250."
+          },
           "seller": { "@id": "https://shortsevolve.github.io/shortsevolve/#org" }
         }
       },
@@ -403,6 +477,7 @@
         "image": "https://shortsevolve.github.io/shortsevolve/global/showroom/assets/golden.jpg",
         "description": "A 100 ml botanical essence concept in heavy golden glass with a gold-tone cap, carried by a 24.5-second vertical film. Demonstration listing: an unbranded concept sample.",
         "disambiguatingDescription": "Demonstration listing on the Shorts Evolve showroom demo page. Not for sale; no order placed here is fulfilled.",
+        "audience": { "@type": "PeopleAudience", "audienceType": "Routine builders aged 25–40 layering an essence under cream" },
         "material": "Heavy glass, gold-tone metal",
         "additionalProperty": [
           { "@type": "PropertyValue", "name": "Volume", "value": "100 ml" },
@@ -426,12 +501,41 @@
           "availability": "https://schema.org/OnlineOnly",
           "url": "https://shortsevolve.github.io/shortsevolve/global/showroom/#collection",
           "description": "Illustrative demonstration price only. No payment is taken on this page.",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 14,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnShippingFees",
+            "description": "14 days from delivery, unopened and in the original packaging; return shipping paid by the buyer. A damaged or wrong item is replaced or refunded in full, shipping included."
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": "18.00", "currency": "USD" },
+            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "KR" },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY" }
+            },
+            "description": "DHL Express (3–5 business days) or FedEx Priority (2–4), tracked from Seoul. Complimentary over US$250."
+          },
           "seller": { "@id": "https://shortsevolve.github.io/shortsevolve/#org" }
         }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What protects a first order from a studio I have never used?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Three things, all written on the order sheet before payment: the deposit is held by an escrow provider rather than paid to the studio, the balance is released only after the buyer approves delivery, and every term — carrier, delivery window, returns and duties — is stated before payment. If the work is not delivered as agreed, the held funds are returned under the provider's terms." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the return and refund policy?",
+            "acceptedAnswer": { "@type": "Answer", "text": "14 days from delivery, unopened and in the original packaging, with return shipping paid by the buyer. A damaged or wrong item is replaced or refunded in full including shipping, on a photo of the parcel. A deposit already released for production is governed by the escrow terms on the invoice." }
+          },
           {
             "@type": "Question",
             "name": "Is this a real shop? Can I buy these products?",
@@ -513,6 +617,12 @@
             <div><b>2</b>payment rails</div>
             <div><b>EN/KO</b>listing and film</div>
           </div>
+          <div class="trustline" aria-label="Buyer protection">
+            <span><i>✓</i>Escrow-held deposit</span>
+            <span><i>✓</i>Authenticity card</span>
+            <span><i>✓</i>Tracked DHL / FedEx</span>
+            <span><i>✓</i>14-day returns</span>
+          </div>
         </div>
         <div class="hero-media">
           <figure>
@@ -563,11 +673,22 @@
                   <tr><th>Notes</th><td>Bergamot and pink pepper · jasmine and iris · amber, cedar, musk</td></tr>
                   <tr><th>Finish</th><td>Cut crystal, brushed gold-tone collar</td></tr>
                   <tr><th>Film</th><td>24.5 seconds, 1080×1920, Korean narration, EN/KO subtitles</td></tr>
-                  <tr><th>Shipping</th><td>DHL Express or FedEx Priority, tracked, from Seoul</td></tr>
-                  <tr><th>Authenticity</th><td>Order number and batch card in every parcel</td></tr>
+                  <tr><th>How to use</th><td>Two sprays on pulse points; layer with the essence for a longer trail</td></tr>
+                  <tr><th>Who it is for</th><td>Gift buyers and self-purchasers 25–45 looking for an occasion scent under US$200</td></tr>
+                  <tr><th>Shipping</th><td>DHL Express (3–5 days) or FedEx Priority (2–4), tracked from Seoul</td></tr>
+                  <tr><th>Returns</th><td>14 days from delivery, unopened; damaged parcels replaced or refunded in full</td></tr>
+                  <tr><th>Authenticity</th><td>Order number and batch card in every parcel; serial matches the card</td></tr>
                   <tr><th>Status</th><td>Demonstration listing — not for sale</td></tr>
                 </table>
               </details>
+              <div class="card-faq">
+                <h4>Buyer questions</h4>
+                <dl>
+                  <dt>Is this a real perfume brand?</dt><dd>No. It is an unbranded concept sample made for this demonstration; it belongs to no existing house and is not for sale.</dd>
+                  <dt>How long does delivery take?</dt><dd>2–4 business days by FedEx Priority or 3–5 by DHL Express, tracked from Seoul.</dd>
+                  <dt>What if it arrives damaged?</dt><dd>Send one photo of the parcel within 14 days; it is replaced or refunded in full, shipping included.</dd>
+                </dl>
+              </div>
               <div class="card-actions">
                 <button class="btn btn-dark" type="button" data-add="perfume">Add to safe bag</button>
                 <button class="btn btn-line" type="button" data-film="perfume">Watch the film · 24.5s</button>
@@ -599,11 +720,22 @@
                   <tr><th>Claims</th><td>No medical or efficacy claim is made on this concept page</td></tr>
                   <tr><th>Finish</th><td>Frosted glass, brushed gold-tone dropper</td></tr>
                   <tr><th>Film</th><td>24.5 seconds, 1080×1920, Korean narration, EN/KO subtitles</td></tr>
-                  <tr><th>Shipping</th><td>DHL Express or FedEx Priority, tracked, from Seoul</td></tr>
-                  <tr><th>Authenticity</th><td>Order number and batch card in every parcel</td></tr>
+                  <tr><th>How to use</th><td>Three drops on clean skin before moisturiser, morning and night</td></tr>
+                  <tr><th>Who it is for</th><td>First serum buyers 20–35 who want a short routine and no fragrance</td></tr>
+                  <tr><th>Shipping</th><td>DHL Express (3–5 days) or FedEx Priority (2–4), tracked from Seoul</td></tr>
+                  <tr><th>Returns</th><td>14 days from delivery, unopened; damaged parcels replaced or refunded in full</td></tr>
+                  <tr><th>Authenticity</th><td>Order number and batch card in every parcel; serial matches the card</td></tr>
                   <tr><th>Status</th><td>Demonstration listing — not for sale</td></tr>
                 </table>
               </details>
+              <div class="card-faq">
+                <h4>Buyer questions</h4>
+                <dl>
+                  <dt>What is in it?</dt><dd>A concept formula, illustrative only. No ingredient claim is made for this sample, and nothing here is a medical claim.</dd>
+                  <dt>Is it tested on animals?</dt><dd>No claim is made on this concept page; a client store states its own policy on the listing.</dd>
+                  <dt>Can I return it?</dt><dd>14 days from delivery if unopened; a damaged parcel is replaced or refunded in full.</dd>
+                </dl>
+              </div>
               <div class="card-actions">
                 <button class="btn btn-dark" type="button" data-add="marble">Add to safe bag</button>
                 <button class="btn btn-line" type="button" data-film="marble">Watch the film · 24.5s</button>
@@ -635,11 +767,22 @@
                   <tr><th>Claims</th><td>No medical or efficacy claim is made on this concept page</td></tr>
                   <tr><th>Finish</th><td>Heavy glass, gold-tone cap</td></tr>
                   <tr><th>Film</th><td>24.5 seconds, 1080×1920, Korean narration, EN/KO subtitles</td></tr>
-                  <tr><th>Shipping</th><td>DHL Express or FedEx Priority, tracked, from Seoul</td></tr>
-                  <tr><th>Authenticity</th><td>Order number and batch card in every parcel</td></tr>
+                  <tr><th>How to use</th><td>Two shakes onto the palms, pressed into the face after toner</td></tr>
+                  <tr><th>Who it is for</th><td>Routine builders 25–40 layering an essence under cream</td></tr>
+                  <tr><th>Shipping</th><td>DHL Express (3–5 days) or FedEx Priority (2–4), tracked from Seoul</td></tr>
+                  <tr><th>Returns</th><td>14 days from delivery, unopened; damaged parcels replaced or refunded in full</td></tr>
+                  <tr><th>Authenticity</th><td>Order number and batch card in every parcel; serial matches the card</td></tr>
                   <tr><th>Status</th><td>Demonstration listing — not for sale</td></tr>
                 </table>
               </details>
+              <div class="card-faq">
+                <h4>Buyer questions</h4>
+                <dl>
+                  <dt>Where does it ship from?</dt><dd>Seoul, Republic of Korea, by DHL Express or FedEx Priority, tracked door to door.</dd>
+                  <dt>How is it packed?</dt><dd>Heavy glass in a moulded insert, boxed and sealed; the batch card sits on top of the insert.</dd>
+                  <dt>What does it cost to return?</dt><dd>Return shipping is the buyer's for a change of mind; a damaged or wrong item is on us.</dd>
+                </dl>
+              </div>
               <div class="card-actions">
                 <button class="btn btn-dark" type="button" data-add="golden">Add to safe bag</button>
                 <button class="btn btn-line" type="button" data-film="golden">Watch the film · 24.5s</button>
@@ -649,6 +792,74 @@
 
         </div>
         <p class="note">Prices are illustrative and exist so the bag and the arithmetic can be tested. The three products are unbranded concept samples from the Shorts Evolve showcase films; they are not products of any existing brand and cannot be bought.</p>
+      </div>
+    </section>
+
+
+    <section class="sec protect" id="protection">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Buyer protection</p>
+          <h2>Where your money sits while the work happens.</h2>
+          <p>A first order across a border is a trust problem before it is a payment problem. So the money is held by a named provider, released to us in two steps, and returned if the work never arrives. Every term below is the term printed on the invoice.</p>
+        </div>
+
+        <div class="timeline" aria-label="Escrow flow">
+          <div>
+            <span class="n">01</span>
+            <h3>You fund the escrow</h3>
+            <p>The deposit goes to an escrow account held by the provider named on your invoice — not to a personal account, and not to us.</p>
+            <span class="hold">Held by the provider</span>
+          </div>
+          <div>
+            <span class="n">02</span>
+            <h3>We start on approval</h3>
+            <p>Production begins only when the held deposit clears. Storyboard and script are approved by you before anything is rendered.</p>
+            <span class="hold">Deposit released at start</span>
+          </div>
+          <div>
+            <span class="n">03</span>
+            <h3>You inspect the delivery</h3>
+            <p>Films, page and checkout arrive with the order number and an authenticity card. Shipping is tracked door to door by DHL or FedEx.</p>
+            <span class="hold">Balance still held</span>
+          </div>
+          <div>
+            <span class="n">04</span>
+            <h3>You approve, we are paid</h3>
+            <p>The balance is released only when you approve the delivery. If the work is not delivered as agreed, the held funds go back under the provider's terms.</p>
+            <span class="hold">Release on your approval</span>
+          </div>
+        </div>
+
+        <div class="policy">
+          <div>
+            <h3>Authenticity &amp; origin</h3>
+            <p>Every parcel carries an order number and a batch card; the serial on the label matches the card. Origin is stated on the listing (Seoul, Republic of Korea) and on the customs form. The demo listings on this page are unbranded concept samples, not products of any existing house.</p>
+          </div>
+          <div>
+            <h3>Shipping &amp; tracking</h3>
+            <p>DHL Express (3–5 business days) or FedEx Priority (2–4), tracked from Seoul to the door, with the tracking number emailed the day the parcel moves. Complimentary over US$250.</p>
+          </div>
+          <div>
+            <h3>Returns &amp; refunds</h3>
+            <p>14 days from delivery, unopened and in the original packaging; return shipping paid by the buyer. A damaged or wrong item is replaced or refunded in full, shipping included, on a photo of the parcel.</p>
+          </div>
+          <div>
+            <h3>Duties &amp; taxes</h3>
+            <p>Import duty and VAT are the buyer's, and the amount is shown before payment where the store collects it. Nothing is added to the total after the order is placed.</p>
+          </div>
+        </div>
+
+        <div class="biz">
+          <p class="k">Business details · printed on every invoice</p>
+          <p><b id="bizName">Shorts Evolve</b> <span id="bizReg" class="pending">· business registration number added before launch</span></p>
+          <p>Invoices are issued from Seoul, Republic of Korea, in USD or KRW. The receiving account and the escrow provider are named on the invoice and on the payment step, never in an email asking you to pay quickly.</p>
+          <div class="row">
+            <span>Escrow provider <b id="bizEscrow">named on the invoice</b></span>
+            <span>Support <b>shortsevolve.ai@gmail.com</b></span>
+            <span>Reply time <b>one business day, GMT+9</b></span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -711,6 +922,14 @@
         </div>
         <div class="faq">
           <details>
+            <summary>What protects a first order from a studio I have never used?</summary>
+            <p>Three things, and all three are on the order sheet: the deposit is held by an escrow provider rather than paid to us, the balance is released only after you approve delivery, and every term — carrier, delivery window, returns, duties — is written before payment. If the work is not delivered as agreed, the held funds are returned under the provider's terms.</p>
+          </details>
+          <details>
+            <summary>What is the return and refund policy?</summary>
+            <p>14 days from delivery, unopened and in the original packaging, with return shipping paid by the buyer. A damaged or wrong item is replaced or refunded in full including shipping, on a photo of the parcel. A deposit already released for production is governed by the escrow terms on the invoice.</p>
+          </details>
+          <details>
             <summary>Is this a real shop? Can I buy these products?</summary>
             <p>No. This page is a working demonstration of the showroom we build for brands. The three listings are unbranded concept samples from our own showcase films; the names are ours and the products belong to no existing brand. The bag and checkout run real code, but no payment is taken and nothing is shipped.</p>
           </details>
@@ -750,6 +969,14 @@
         <a href="https://www.instagram.com/shortsevolve" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="mailto:shortsevolve.ai@gmail.com">Email</a>
       </nav>
+    </div>
+    <div class="wrap" style="margin-top:22px">
+      <p style="margin:0;font-size:11px;color:var(--muted);line-height:1.8">
+        <b style="color:var(--ink-2);font-weight:600" id="footBizName">Shorts Evolve</b> · <span id="footBizReg">business registration number added before launch</span> · Seoul, Republic of Korea ·
+        Escrow provider: <span id="footBizEscrow">named on the invoice</span> ·
+        <a href="#protection" style="text-decoration:underline">Buyer protection</a> ·
+        <a href="#checkout" style="text-decoration:underline">Payment terms</a>
+      </p>
     </div>
   </footer>
 
@@ -892,7 +1119,8 @@
             '<div><span>Subtotal</span><span>' + money(subtotal()) + '</span></div>' +
             '<div><span>Shipping · ' + SHIP[state.ship].label + '</span><span>' + (shipping() ? money(shipping()) : 'Included') + '</span></div>' +
             '<div class="grand"><span>Total (demo)</span><b>' + money(total()) + '</b></div>' +
-          '</div>';
+          '</div>' +
+          '<p class="note" style="margin-top:12px">Escrow-held deposit · 14-day returns · tracked DHL / FedEx · authenticity card in every parcel</p>';
 
         foot.innerHTML = '<button class="btn btn-dark" type="button" id="toDetails">Continue to delivery <span aria-hidden="true">→</span></button>' +
           '<p class="fine">Demonstration only · no payment is taken</p>';
@@ -959,6 +1187,12 @@
           '<div class="review-block"><h5>Ship to</h5><p>' + esc(c.name) + '<br>' + esc(c.address) + '<br>' + esc(c.city) + ' ' + esc(c.postal) + '<br>' + esc(c.country) + '<br>' + esc(c.email) + '</p></div>' +
           '<div class="review-block"><h5>Payment</h5><p><b>' + methodLabel + '</b><br>' + methodNote + '</p></div>' +
           '<div class="review-block"><h5>Order reference</h5><p class="order-no">' + orderNo + '</p></div>' +
+          '<div class="review-block"><h5>What protects this order</h5><ul>' +
+            '<li>Escrow: the deposit is held by the provider named on the invoice, not paid to the studio.</li>' +
+            '<li>Balance released only after you approve delivery.</li>' +
+            '<li>14-day returns, unopened; damaged parcels replaced or refunded in full.</li>' +
+            '<li>' + bizLine() + '</li>' +
+          '</ul></div>' +
           '<div class="demo-note">Demonstration mode. Pressing the button below records the sheet in this browser only — no payment is taken, no order is sent to a warehouse, and nothing is charged.</div>' +
           '<label class="field"><span class="lab">Note to the studio (optional)</span><textarea name="note" rows="2" placeholder="Anything about this order"></textarea></label>';
 
@@ -1129,6 +1363,34 @@
             if (msg) msg.innerHTML = 'We could not send that. Copy the sheet into an email to <a href="mailto:shortsevolve.ai@gmail.com" style="text-decoration:underline">shortsevolve.ai@gmail.com</a>.';
           });
       }
+
+      /* ---------- business details from config ---------- */
+      function bizLine() {
+        var b = CONFIG.business || {};
+        if (b.legalName && b.registrationNumber) return 'Invoice issued by ' + esc(b.legalName) + ' · business registration ' + esc(b.registrationNumber) + ' · Seoul, Republic of Korea.';
+        if (b.legalName) return 'Invoice issued by ' + esc(b.legalName) + ' · Seoul, Republic of Korea.';
+        return 'Business details and the receiving account are printed on the invoice before any payment.';
+      }
+      function applyBiz() {
+        var b = CONFIG.business || {};
+        var e = CONFIG.escrow || {};
+        var name = b.legalName || 'Shorts Evolve';
+        var reg = b.registrationNumber ? 'business registration ' + b.registrationNumber : 'business registration number added before launch';
+        var escName = e.provider || 'named on the invoice';
+        var set = function (id, text, pending) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = text;
+          if (pending) el.classList.add('pending');
+        };
+        set('bizName', name);
+        set('bizReg', '· ' + reg, !b.registrationNumber);
+        set('bizEscrow', escName);
+        set('footBizName', name);
+        set('footBizReg', reg, !b.registrationNumber);
+        set('footBizEscrow', escName);
+      }
+      applyBiz();
 
       /* ---------- films ---------- */
       var filmModal = document.getElementById('filmModal');
