@@ -256,6 +256,20 @@
     .way li { position: relative; padding-left: 17px; margin: 7px 0; color: var(--muted); font-size: 13px; }
     .way li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
     .way-note { margin: 22px 0 0; color: var(--muted); font-size: 12.5px; }
+    .way .price .amount { display: block; color: var(--gold-soft); font-size: clamp(22px, 2.6vw, 27px); font-weight: 850; letter-spacing: -.02em; line-height: 1.15; }
+    .way .price .amount-note { display: block; margin-top: 4px; color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .01em; }
+    .opening {
+      display: flex; gap: 12px; align-items: flex-start;
+      margin: 0 0 20px; padding: 16px 20px;
+      border-radius: 16px; border: 1px solid rgba(212,175,55,.55);
+      background: linear-gradient(100deg, rgba(212,175,55,.16), rgba(37,99,235,.10) 62%, rgba(16,28,56,.55));
+      box-shadow: 0 18px 40px rgba(0,0,0,.28);
+    }
+    .opening::before { content: "\2726"; flex: none; color: var(--gold); font-size: 15px; line-height: 1.55; }
+    .opening p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #E9EEFA; }
+    .opening strong { color: var(--gold-soft); font-weight: 850; letter-spacing: .01em; }
+    .opening .opening-meta { color: var(--gold-soft); font-weight: 700; white-space: nowrap; }
+    @media (max-width: 560px) { .opening { padding: 14px 16px; } .opening .opening-meta { white-space: normal; } }
 
     /* faq */
     details.faq { border-bottom: 1px solid rgba(246,248,255,.1); padding: 4px 0; }
@@ -347,7 +361,35 @@
         "areaServed": "Worldwide",
         "availableLanguage": ["en", "ko", "ja", "zh", "es"],
         "description": "One product photo or a one-line brief becomes a finished 17-second vertical ad film in 1080p or 4K, subtitled in multiple languages and delivered ready for YouTube Shorts, Instagram Reels, TikTok, Facebook and Threads. No shoot day, no actors, no crew.",
-        "offers": { "@type": "Offer", "description": "Free 17-second sample of your own brand, then a per-project quotation in USD or KRW.", "availability": "https://schema.org/InStock" }
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Basic · 12 films",
+            "price": "2900",
+            "priceCurrency": "USD",
+            "description": "Twelve 17-second vertical films (ten films plus two service films) with storyboard approval, production, frame-by-frame QA, multilingual subtitles and a publishing kit. About 4,000,000 KRW in value.",
+            "url": "https://shortsevolve.github.io/shortsevolve/global/#ways",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Premium · films + channels",
+            "price": "5800",
+            "priceCurrency": "USD",
+            "description": "Everything in Basic plus five-channel global setup and publishing, search and AI-answer optimization, and ongoing channel management. About 8,000,000 KRW in value.",
+            "url": "https://shortsevolve.github.io/shortsevolve/global/#ways",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Free 17-second sample",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "A free 17-second film of your own brand, made before any engagement. Opening Special: the first ten clients who register at Basic receive the full Premium upgrade for free (ends Dec 16, 2026 / Dec 17 00:05 KST).",
+            "url": "https://shortsevolve.github.io/shortsevolve/global/#sample",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -370,7 +412,7 @@
           {
             "@type": "Question",
             "name": "How much does a film cost?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Every project is quoted per project in USD or KRW, after you see a free 17-second sample of your own brand. Send your name, brand, email and a link, and the one-page quotation comes back by email." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Basic is $2,900 for twelve films (ten films plus two service films) and Premium is $5,800 for the same twelve films plus five-channel global operation and search and AI-answer optimization. Both start with a free 17-second film of your own brand. A single film or a different scope is quoted on one page in USD or KRW. Opening Special: until Dec 16, 2026 (Dec 17 00:05 KST), the first ten clients who register at Basic receive the full Premium upgrade at no extra cost." }
           },
           {
             "@type": "Question",
@@ -559,8 +601,11 @@
         <div class="head">
           <p class="kicker">Ways to work with us</p>
           <h2>Three ways in. One free sample first.</h2>
-          <p class="sub">Every engagement starts with a free 17-second film of your own brand, so you see the work before you commit. Each project is quoted to its scope — in USD or KRW, on one page, by email.</p>
+          <p class="sub">Every engagement starts with a free 17-second film of your own brand, so you see the work before you commit. Basic and Premium are published below in US dollars with the Korean won equivalent; a single film or a different scope is quoted to its scope — in USD or KRW, on one page, by email.</p>
         </div>
+        <aside class="opening">
+          <p><strong>Opening Special</strong> <span class="opening-meta">(First 10 clients · Ends Dec 16, 2026 / Dec 17 00:05 KST)</span>: Register at Basic ($2,900) and receive full Premium ($5,800) upgrade for free.</p>
+        </aside>
         <div class="ways">
           <article class="way">
             <h3>Single film</h3>
@@ -574,7 +619,7 @@
           </article>
           <article class="way featured">
             <h3>Basic · 12 films</h3>
-            <span class="price">Quotation on request</span>
+            <span class="price"><span class="amount">$2,900</span><span class="amount-note">≈ ₩4,000,000 value · ten films + two service films</span></span>
             <ul>
               <li>Twelve films across a season</li>
               <li>Storyboard, production and QA on each</li>
@@ -584,10 +629,10 @@
           </article>
           <article class="way">
             <h3>Premium · films + channels</h3>
-            <span class="price">Quotation on request</span>
+            <span class="price"><span class="amount">$5,800</span><span class="amount-note">≈ ₩8,000,000 value · twelve films + five-channel global operation</span></span>
             <ul>
               <li>Everything in Basic</li>
-              <li>Five-channel setup and publishing</li>
+              <li>Five-channel global setup and publishing</li>
               <li>Search and AI-answer optimization</li>
               <li>Ongoing channel management</li>
             </ul>
@@ -621,7 +666,7 @@
         </details>
         <details class="faq">
           <summary>How much does a film cost?</summary>
-          <p>Every project is quoted per project, in USD or KRW, after you see the sample. Send the form below and the one-page quotation comes back by email, with the scope and the delivery schedule on the same page.</p>
+          <p>Basic is $2,900 — twelve 17-second films made of ten films plus two service films — and Premium is $5,800 — the same twelve films plus five-channel global operation and search and AI-answer optimization. Both open with a free 17-second film of your own brand; a single film or a different scope is quoted on one page, in USD or KRW, by email, with the delivery schedule on the same page. Opening Special: until Dec 16, 2026 (Dec 17 00:05 KST), the first ten clients who register at Basic receive the full Premium upgrade at no extra cost.</p>
         </details>
         <details class="faq">
           <summary>Can you work with clinics and regulated industries?</summary>
