@@ -1474,14 +1474,13 @@
         var d = c.data;
         var amount = c.pkg.amount ? usd(c.pkg.amount) : 'Quoted to scope';
         var dep = c.pkg.amount ? usd(Math.round(c.pkg.amount * c.pct / 100)) : '—';
-        return {
+        var out = {
           _subject: '[Shorts Evolve · GLOBAL] Order request ' + c.ref + ' — ' + c.pkg.label + ' — ' + d.brand,
           _gotcha: '',
           'Order reference': c.ref,
           'Package': c.pkg.label + ' — ' + c.pkg.scope,
           'Amount': amount,
           'Payment method': c.method === 'card' ? 'Card or PayPal (hosted checkout)' : 'Escrow / Safe Trade Order',
-          'Due at start (' + c.pct + '%)': dep,
           'Name': d.name,
           'Brand / Company': d.brand,
           'Email': d.email,
@@ -1490,6 +1489,8 @@
           'Request from': 'Global landing (/global/#order-checkout)',
           email: d.email
         };
+        out['Due at start (' + c.pct + '%)'] = dep;
+        return out;
       }
 
       function send() {
