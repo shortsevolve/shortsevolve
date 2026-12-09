@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A1128">
+  <meta name="description" content="환자의 검색이 네이버에서 ChatGPT·클로드·제미나이로 옮겨가고 있습니다. AI가 병원을 추천할 때 확인하는 5가지 조건과, 공식 홈페이지를 '백과사전'으로 바꾸는 6가지 구조, 구조화 데이터(JSON-LD)의 역할을 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://shortsevolve.github.io/shortsevolve/guide/ai-search-homepage.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="쇼츠 에볼브 AI 검색 백과사전">
+  <meta property="og:title" content="네이버 광고만으로는 부족한 이유: ChatGPT·클로드가 병원을 추천하는 공식 홈페이지 조건 | 쇼츠 에볼브">
+  <meta property="og:description" content="환자의 검색이 네이버에서 ChatGPT·클로드·제미나이로 옮겨가고 있습니다. AI가 병원을 추천할 때 확인하는 5가지 조건과, 공식 홈페이지를 '백과사전'으로 바꾸는 6가지 구조, 구조화 데이터(JSON-LD)의 역할을 정리했습니다.">
+  <meta property="og:url" content="https://shortsevolve.github.io/shortsevolve/guide/ai-search-homepage.html">
+  <meta property="og:image" content="https://shortsevolve.github.io/shortsevolve/hub/logo.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>네이버 광고만으로는 부족한 이유: ChatGPT·클로드가 병원을 추천하는 공식 홈페이지 조건 | 쇼츠 에볼브</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0A1128;
+      --card: #101C38;
+      --blue: #2563EB;
+      --gold: #D4AF37;
+      --text: #F6F8FF;
+      --muted: #AEBAD3;
+      --line: rgba(212, 175, 55, .30);
+      --max: 1160px;
+      --read: 820px;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .read { width: min(var(--read), calc(100% - 44px)); margin-inline: auto; }
+
+    /* header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid rgba(246,248,255,.08);
+      background: rgba(10,17,40,.90); backdrop-filter: blur(16px);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: max-content; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      color: var(--gold); border: 1px solid var(--line); background: linear-gradient(145deg, rgba(37,99,235,.28), rgba(16,28,56,.9));
+      font-size: 13px; font-weight: 800; letter-spacing: -.08em;
+    }
+    .brand-logo { object-fit: cover; background: #0A1128; }
+    .brand-name { display: grid; gap: 1px; line-height: 1.1; }
+    .brand-name strong { font-size: 14px; letter-spacing: .035em; }
+    .brand-name span { color: var(--muted); font-size: 9px; letter-spacing: .22em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 30px); color: #D3DBEC; font-size: 13px; }
+    .nav-links a:not(.nav-cta):hover { color: var(--gold); }
+    .nav-cta { padding: 11px 17px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 700; }
+    .nav-cta:hover { background: rgba(212,175,55,.10); }
+    @media (max-width: 860px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+
+    /* crumb */
+    .crumb { padding: 26px 0 0; color: #8E9CB8; font-size: 12px; letter-spacing: .01em; }
+    .crumb a:hover { color: var(--gold); }
+    .crumb span { margin: 0 7px; color: rgba(212,175,55,.55); }
+
+    /* article head */
+    .art-head { padding: 26px 0 34px; border-bottom: 1px solid rgba(246,248,255,.08); }
+    .kicker { margin: 0; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .art-head h1 {
+      margin: 16px 0 18px; font-size: clamp(29px, 4.4vw, 45px); line-height: 1.3;
+      letter-spacing: -.055em; font-weight: 800;
+    }
+    .deck { margin: 0; color: #C9D4E8; font-size: clamp(15px, 1.6vw, 17.5px); line-height: 1.75; font-weight: 500; }
+    .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border: 1px solid rgba(209,226,255,.16); border-radius: 999px;
+      color: #B9C6DE; font-size: 11.5px; letter-spacing: .01em;
+    }
+    .chip.is-gold { border-color: rgba(212,175,55,.42); color: #F0DCA8; background: rgba(212,175,55,.08); }
+
+    /* key box */
+    .keybox {
+      margin: 34px 0 0; padding: 24px 26px; border: 1px solid rgba(212,175,55,.34);
+      border-left: 3px solid var(--gold); border-radius: 4px 16px 16px 4px;
+      background: linear-gradient(120deg, rgba(212,175,55,.10), rgba(16,28,56,.55) 55%);
+    }
+    .keybox h2 { margin: 0 0 12px; font-size: 13px; letter-spacing: .14em; color: var(--gold); font-weight: 800; }
+    .keybox ul { margin: 0; padding-left: 18px; }
+    .keybox li { margin: 7px 0; color: #E4EAF6; font-size: 14.5px; line-height: 1.7; }
+    .keybox li strong { color: #FFFFFF; font-weight: 750; }
+
+    /* toc */
+    .toc {
+      margin: 26px 0 0; padding: 20px 24px; border: 1px solid rgba(209,226,255,.13);
+      border-radius: 16px; background: rgba(16,28,56,.55);
+    }
+    .toc p { margin: 0 0 10px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 34px; }
+    @media (max-width: 720px) { .toc ol { columns: 1; } }
+    .toc li { margin: 5px 0; color: #C7D2E6; font-size: 13.5px; break-inside: avoid; }
+    .toc a:hover { color: var(--gold); }
+
+    /* article body */
+    .art-body { padding: 14px 0 20px; }
+    .art-body h2 {
+      position: relative; margin: 56px 0 16px; padding-top: 26px;
+      font-size: clamp(23px, 2.7vw, 29px); line-height: 1.38; letter-spacing: -.045em; font-weight: 800;
+      border-top: 1px solid rgba(246,248,255,.10);
+    }
+    .art-body h2:first-of-type { border-top: 0; padding-top: 0; }
+    .art-body h2 .num {
+      display: block; margin-bottom: 8px; color: var(--gold); font-size: 11px;
+      font-weight: 800; letter-spacing: .2em;
+    }
+    .art-body h3 {
+      margin: 34px 0 10px; font-size: clamp(17px, 1.9vw, 19.5px); line-height: 1.5;
+      letter-spacing: -.035em; font-weight: 750; color: #FFFFFF;
+    }
+    .art-body h3::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 9px; margin-bottom: 4px; border-radius: 50%; background: var(--gold); }
+    .art-body p { margin: 0 0 16px; color: #D2DBEC; font-size: 16px; line-height: 1.85; }
+    .art-body p strong { color: #FFFFFF; font-weight: 750; }
+    .art-body a.inline { color: #9DBBFF; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(157,187,255,.45); }
+    .art-body a.inline:hover { color: var(--gold); }
+    .art-body ul, .art-body ol { margin: 0 0 18px; padding-left: 22px; }
+    .art-body li { margin: 8px 0; color: #D2DBEC; font-size: 15.5px; line-height: 1.8; }
+
+    .table-wrap { margin: 22px 0 28px; overflow-x: auto; border: 1px solid rgba(209,226,255,.14); border-radius: 14px; background: rgba(16,28,56,.45); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    caption { padding: 14px 18px 0; color: var(--muted); font-size: 11.5px; text-align: left; letter-spacing: .02em; }
+    th, td { padding: 13px 16px; text-align: left; vertical-align: top; font-size: 13.8px; line-height: 1.6; border-bottom: 1px solid rgba(246,248,255,.08); }
+    th { color: #F3E4C4; font-weight: 750; background: rgba(212,175,55,.09); white-space: nowrap; }
+    td { color: #CBD6E8; }
+    td strong { color: #FFFFFF; font-weight: 700; }
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+
+    .callout {
+      margin: 24px 0; padding: 20px 22px; border: 1px solid rgba(37,99,235,.35); border-radius: 14px;
+      background: rgba(37,99,235,.10);
+    }
+    .callout p { margin: 0; color: #DCE6FA; font-size: 14.5px; line-height: 1.8; }
+    .callout b { color: #FFFFFF; }
+    .callout.warn { border-color: rgba(212,175,55,.38); background: rgba(212,175,55,.08); }
+    .callout.warn p { color: #F0E3C6; }
+
+    .steps { display: grid; gap: 12px; margin: 24px 0 28px; }
+    .step-card {
+      display: grid; grid-template-columns: 54px 1fr; gap: 16px; align-items: start;
+      padding: 18px 20px; border: 1px solid rgba(209,226,255,.13); border-radius: 14px; background: rgba(16,28,56,.55);
+    }
+    .step-card .no {
+      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid rgba(212,175,55,.45); background: rgba(212,175,55,.10);
+      color: var(--gold); font-size: 13px; font-weight: 800;
+    }
+    .step-card h3 { margin: 2px 0 6px; font-size: 16.5px; }
+    .step-card h3::before { display: none; }
+    .step-card p { margin: 0; font-size: 14.5px; color: #C4D0E4; }
+
+    /* faq */
+    .faq { margin: 30px 0 10px; }
+    .faq-item { padding: 20px 0; border-top: 1px solid rgba(246,248,255,.10); }
+    .faq-item h3 { margin: 0 0 8px; font-size: 16.5px; }
+    .faq-item h3::before { content: "Q"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 9px; margin-bottom: 3px; border-radius: 6px; background: rgba(212,175,55,.14); color: var(--gold); font-size: 11px; font-weight: 900; }
+    .faq-item p { margin: 0; color: #C9D4E8; font-size: 15px; line-height: 1.8; }
+
+    /* cta */
+    .cta-band {
+      margin: 54px 0 0; padding: 34px 30px; border: 1px solid rgba(212,175,55,.32); border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 88% 10%, rgba(37,99,235,.26), transparent 55%),
+        linear-gradient(150deg, rgba(22,37,75,.95), rgba(10,17,40,.95));
+    }
+    .cta-band .kicker { font-size: 10.5px; }
+    .cta-band h2 { margin: 10px 0 10px; font-size: clamp(21px, 2.6vw, 27px); line-height: 1.4; letter-spacing: -.04em; }
+    .cta-band p { margin: 0 0 20px; color: #C7D2E6; font-size: 14.5px; line-height: 1.75; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 12px; font-size: 14px; font-weight: 800; transition: transform .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 12px 28px rgba(37,99,235,.28); }
+    .btn-primary:hover { background: #3472F4; }
+    .btn-outline { border: 1px solid rgba(246,248,255,.22); color: var(--text); background: rgba(16,28,56,.6); }
+    .btn-outline:hover { border-color: var(--gold); }
+
+    /* related */
+    .related { margin: 50px 0 0; }
+    .related > p { margin: 0 0 14px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    @media (max-width: 860px) { .related-grid { grid-template-columns: 1fr; } }
+    .rel-card {
+      display: block; padding: 18px 19px; border: 1px solid rgba(209,226,255,.13);
+      border-radius: 14px; background: rgba(16,28,56,.55); transition: border-color .2s ease, transform .2s ease;
+    }
+    .rel-card:hover { border-color: rgba(212,175,55,.5); transform: translateY(-2px); }
+    .rel-card small { display: block; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+    .rel-card strong { display: block; margin: 6px 0 4px; font-size: 15px; line-height: 1.5; letter-spacing: -.03em; }
+    .rel-card span { display: block; color: #94A3BD; font-size: 12.5px; line-height: 1.6; }
+
+    /* article foot */
+    .art-foot { margin: 34px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(246,248,255,.10); color: #8E9CB8; font-size: 12px; line-height: 1.7; }
+    .art-foot strong { color: #C7D2E6; font-weight: 700; }
+
+    /* footer */
+    footer { margin-top: 70px; padding: 34px 0 44px; border-top: 1px solid rgba(246,248,255,.08); background: rgba(8,14,32,.6); }
+    .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 22px; }
+    .foot-brand strong { display: block; font-size: 13px; letter-spacing: .04em; }
+    .foot-brand span { display: block; margin-top: 4px; color: #8E9CB8; font-size: 11.5px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; color: #9FADC6; font-size: 12px; }
+    .foot-links a:hover { color: var(--gold); }
+    .foot-copy { margin-top: 22px; color: #6F7D96; font-size: 11px; }
+
+    @media (max-width: 720px) {
+      .art-head { padding: 20px 0 26px; }
+      .keybox { padding: 20px 18px; }
+      .cta-band { padding: 26px 20px; }
+      .step-card { grid-template-columns: 44px 1fr; gap: 12px; padding: 16px; }
+      .art-body h2 { margin-top: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "네이버 광고만으로는 부족한 이유: ChatGPT·클로드가 병원을 추천하는 공식 홈페이지 조건",
+  "description": "환자의 검색이 네이버에서 ChatGPT·클로드·제미나이로 옮겨가고 있습니다. AI가 병원을 추천할 때 확인하는 5가지 조건과, 공식 홈페이지를 '백과사전'으로 바꾸는 6가지 구조, 구조화 데이터(JSON-LD)의 역할을 정리했습니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Organization",
+    "name": "쇼츠 에볼브 제작팀",
+    "url": "https://shortsevolve.github.io/shortsevolve/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
+    "alternateName": "Shorts Evolve",
+    "url": "https://shortsevolve.github.io/shortsevolve/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://shortsevolve.github.io/shortsevolve/hub/logo.jpg"
+    },
+    "email": "shortsevolve.ai@gmail.com",
+    "telephone": "+821033580158",
+    "areaServed": "KR",
+    "sameAs": [
+      "https://www.youtube.com/@shortsevolvekr",
+      "https://www.instagram.com/shortsevolve",
+      "https://www.threads.com/@shortsevolve.studio",
+      "https://www.tiktok.com/@shortsevolve",
+      "https://www.facebook.com/profile.php?id=61597298396840",
+      "https://pf.kakao.com/_xahqxmX"
+    ]
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://shortsevolve.github.io/shortsevolve/guide/ai-search-homepage.html"
+  },
+  "image": [
+    "https://shortsevolve.github.io/shortsevolve/hub/logo.jpg"
+  ],
+  "about": [
+    "AI 검색 최적화",
+    "GEO",
+    "ChatGPT 병원 추천",
+    "공식 홈페이지 구조화 데이터",
+    "JSON-LD",
+    "네이버 광고 한계"
+  ],
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "AI 검색·숏폼 백과사전",
+    "url": "https://shortsevolve.github.io/shortsevolve/guide/"
+  },
+  "keywords": "AI 검색 최적화, GEO, ChatGPT 병원 추천, 공식 홈페이지 구조화 데이터, JSON-LD, 네이버 광고 한계"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "홈페이지가 없으면 AI에 전혀 나오지 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "완전히 나오지 않는 것은 아닙니다. 네이버 플레이스, 구글 비즈니스 프로필, 외부 리뷰·기사로도 상호·주소·진료시간 같은 기본 정보는 전달됩니다. 다만 진료 철학, 비용 기준, 개설 절차처럼 설명이 필요한 정보는 담기 어렵습니다. AI가 병원을 '추천'하려면 근거가 되는 긴 설명이 필요하고, 그 설명을 담을 수 있는 곳은 공식 홈페이지입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기존 홈페이지를 새로 만들어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대부분 새로 만들 필요는 없습니다. 질문형 소제목, 3줄 요약, 비교표, FAQ, 구조화 데이터, 채널 정보 일치화의 여섯 가지를 기존 페이지에 추가하는 것부터 시작할 수 있습니다. 디자인을 바꾸는 것보다 정보 구조를 바꾸는 것이 먼저입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "글은 얼마나 자주 올려야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주 1~2편, 최소 월 4편을 권합니다. 중요한 것은 양보다 일관성입니다. 공식 페이지의 기준 정보(진료시간·비용 기준·연락처·상품 구성)와 같은 말로 쓰여야 AI가 같은 사실로 인식합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI가 우리 병원을 추천하는지 어떻게 확인하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ChatGPT·클로드·제미나이에 '지역 + 진료과목' 질문을 같은 문장으로 던지고, 병원 이름이 나오는지 2~4주 간격으로 기록합니다. 함께 확인할 지표는 검색 유입과 상담 문의입니다. AI 답변은 대화마다 달라질 수 있으므로 한 번의 결과로 판단하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "광고를 끄고 AI 검색만 하면 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 유료 광고는 즉시 노출을 만들고, AI 검색은 시간이 쌓여야 효과가 나타납니다. 두 채널은 대체 관계가 아니라 역할 분담입니다. 개원 직후에는 광고로 상담을 만들고, 동시에 공식 페이지를 채워 검색 자산을 쌓는 방식이 안정적입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "의료광고 심의를 받은 내용만 올리면 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "심의 대상 광고는 심의를 받아야 하고, 정보성 콘텐츠도 의료법 제56조의 금지 표현을 피해야 합니다. 오히려 심의 기준을 지킨 정보성 글이 AI가 인용하기에 더 적합합니다. 과장·보장 표현은 AI도 신뢰하지 않습니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "쇼츠 에볼브",
+      "item": "https://shortsevolve.github.io/shortsevolve/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI 검색·숏폼 백과사전",
+      "item": "https://shortsevolve.github.io/shortsevolve/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "네이버 광고만으로는 부족한 이유: ChatGPT·클로드가 병원을 추천하는 공식 홈페이지 조건",
+      "item": "https://shortsevolve.github.io/shortsevolve/guide/ai-search-homepage.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="쇼츠 에볼브 공식 홈">
+        <img class="brand-mark brand-logo" src="../hub/logo.jpg" alt="" width="38" height="38" decoding="async">
+        <span class="brand-name"><strong>쇼츠 에볼브</strong><span>SHORTS EVOLVE</span></span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="../guide/">백과사전</a>
+        <a href="../hospital/">병원·클리닉</a>
+        <a href="../franchise/">프랜차이즈</a>
+        <a class="nav-cta" href="../#consult">17초 무료 샘플</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../">쇼츠 에볼브</a><span>/</span><a href="./">AI 검색·숏폼 백과사전</a><span>/</span>AI가 병원을 추천하는 조건
+      </nav>
+    </div>
+
+    <div class="read">
+      <header class="art-head">
+        <p class="kicker">AI SEARCH · GEO PLAYBOOK</p>
+        <h1>네이버 광고만으로는 부족한 이유:<br>ChatGPT·클로드가 병원을 추천하는<br>공식 홈페이지 조건</h1>
+        <p class="deck">환자는 이제 네이버에만 묻지 않습니다. "○○동 치과 추천해 줘"를 ChatGPT에 묻고, "이 시술 부작용 있어?"를 클로드에 묻습니다. 이 글은 각 채널이 무엇을 읽고 무엇을 믿는지 비교하고, AI가 병원을 추천할 때 확인하는 조건을 공식 홈페이지 구조로 정리합니다.</p>
+        <div class="meta-row">
+          <span class="chip is-gold">AI 검색·GEO</span>
+          <span class="chip">발행 2026-12-09</span>
+          <span class="chip">읽는 시간 약 10분</span>
+          <span class="chip">쇼츠 에볼브 제작팀</span>
+        </div>
+      </header>
+
+      <div class="keybox">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>검색은 <strong>네이버 중심에서 AI 대화형 검색으로</strong> 나뉘고 있습니다. AI는 답을 못 찾으면 네이버로 돌아가지 않고 질문을 더 구체화합니다.</li>
+          <li>네이버는 자사 데이터 중심으로 답하고, 외부 AI가 그 결과를 그대로 가져가지는 못합니다. ChatGPT·클로드·제미나이는 <strong>공개 웹과 검색 인덱스</strong>를 봅니다.</li>
+          <li>모든 채널의 공통분모는 <strong>공식 홈페이지</strong>입니다. AI가 인용할 수 있는 근거가 가장 많이 쌓이는 곳입니다.</li>
+          <li>AI는 질문을 원인·대상·비용·절차·근거로 쪼갭니다. 홈페이지도 <strong>질문형 소제목·요약표·FAQ</strong>로 쪼개져 있어야 인용됩니다.</li>
+          <li>가장 큰 감점 요인은 <strong>정보 불일치</strong>입니다. 진료시간·전화번호·가격이 채널마다 다르면 AI는 그 병원을 추천 근거로 쓰지 않습니다.</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="목차">
+        <p>이 글의 순서</p>
+        <ol>
+          <li><a href="#s1">환자는 지금 어디서 병원을 찾는가</a></li>
+          <li><a href="#s2">네이버·구글·ChatGPT·클로드는 각각 무엇을 보는가</a></li>
+          <li><a href="#s3">왜 공식 홈페이지가 유일한 공통분모인가</a></li>
+          <li><a href="#s4">AI가 병원을 추천할 때 확인하는 5가지 조건</a></li>
+          <li><a href="#s5">홈페이지를 백과사전으로 바꾸는 6가지 구조</a></li>
+          <li><a href="#s6">구조화 데이터(JSON-LD)는 왜 필요한가</a></li>
+          <li><a href="#s7">정보가 어긋나면 추천에서 빠지는 방식</a></li>
+          <li><a href="#s8">네이버 광고와 AI 검색의 역할 분담</a></li>
+          <li><a href="#s9">효과 시점과 측정 방법</a></li>
+          <li><a href="#s10">자주 묻는 질문</a></li>
+        </ol>
+      </nav>
+
+      <div class="art-body">
+
+        <h2 id="s1"><span class="num">01</span>환자는 지금 어디서 병원을 찾는가</h2>
+        <p>병원을 찾는 경로는 하나로 정해져 있지 않습니다. 지도 앱에서 위치를 확인하고, 유튜브 쇼츠로 분위기를 보고, 인스타그램에서 최근 소식을 확인하고, 마지막에 AI에게 "이 중 어디가 나한테 맞나"를 묻습니다. 검색의 시작점이 여러 개로 나뉜 것입니다.</p>
+        <p>이 변화에서 중요한 것은 <strong>AI가 답을 만들 때 무엇을 근거로 쓰는가</strong>입니다. AI는 광고를 보고 추천하지 않습니다. 공개된 문서를 읽고, 서로 일치하는 사실을 확인한 뒤 답을 만듭니다. 즉 병원이 공개해 둔 정보의 양과 정합성이 추천 여부를 좌우합니다.</p>
+        <div class="callout">
+          <p><b>핵심.</b> AI 검색 최적화(AEO·GEO)는 새로운 기술이 아니라 <b>환자가 물을 질문에 공식 페이지가 이미 답하고 있게 만드는 일</b>입니다. 질문이 무엇인지 정하고, 그 답을 표와 글로 남기고, 모든 채널의 숫자를 같게 맞추는 것이 전부입니다.</p>
+        </div>
+
+        <h2 id="s2"><span class="num">02</span>네이버·구글·ChatGPT·클로드는 각각 무엇을 보는가</h2>
+        <p>채널마다 읽는 데이터가 다릅니다. 그래서 한 채널만 잘해도 다른 채널에서는 보이지 않습니다. 아래 표는 병원 정보를 찾는 사람의 관점에서 각 채널이 무엇을 근거로 답하는지 정리한 것입니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 1. 검색 채널별로 읽는 정보와 병원이 준비할 것</caption>
+            <thead>
+              <tr><th>채널</th><th>답의 근거</th><th>병원이 준비할 것</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>네이버</strong></td><td>자사 검색·플레이스 데이터 중심. 외부 AI가 이 결과를 그대로 가져가지는 못하도록 제한되어 있음</td><td>플레이스 정보의 정확성, 최신 진료시간·사진</td></tr>
+              <tr><td><strong>구글</strong></td><td>공식 사이트, 구조화 데이터, 지도·리뷰</td><td>공식 페이지, 비즈니스 프로필, 일관된 주소·전화</td></tr>
+              <tr><td><strong>ChatGPT</strong></td><td>학습된 공개 문서 + 검색으로 가져온 웹 문서·리뷰</td><td>공식 페이지의 설명 글, FAQ, 비교표</td></tr>
+              <tr><td><strong>클로드</strong></td><td>공개 웹 문서(크롤러가 수집한 페이지)</td><td>구조화된 본문, 명확한 제목과 목록</td></tr>
+              <tr><td><strong>제미나이</strong></td><td>구글 검색 인덱스 기반</td><td>구글에 잘 색인되는 공식 페이지</td></tr>
+              <tr><td><strong>유튜브·틱톡·인스타</strong></td><td>영상 자체 + 제목·설명·자막</td><td>영상 설명의 정확한 상호·지역·연락처</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>이 표에서 눈여겨볼 점은 <strong>네이버의 답과 외부 AI의 답이 서로 다른 데이터에서 만들어진다</strong>는 것입니다. 그래서 네이버에서 1등인 병원이 ChatGPT에서는 이름조차 나오지 않는 일이 생깁니다. 반대로 공식 페이지를 잘 갖춘 병원은 네이버 광고를 줄여도 AI 답변에서 계속 언급됩니다.</p>
+
+        <h2 id="s3"><span class="num">03</span>왜 공식 홈페이지가 유일한 공통분모인가</h2>
+        <p>네이버는 네이버 안의 데이터를 봅니다. 구글은 구글 인덱스를 봅니다. ChatGPT와 클로드는 공개 웹을 봅니다. 서로 보는 곳이 다른데도 <strong>모두가 같은 곳을 가리킬 때가 있습니다. 그 병원의 공식 홈페이지</strong>입니다.</p>
+        <p>이유는 간단합니다. 공식 홈페이지는 병원이 직접 관리하는 유일한 공간이고, 진료시간·비용 기준·절차처럼 긴 설명을 담을 수 있는 곳이기 때문입니다. SNS는 글자 수 제한이 있고, 플랫폼은 정보 항목이 정해져 있습니다. AI가 "이 병원은 어떤 기준으로 진료하는가"를 설명하려면 그 설명이 있는 페이지가 필요합니다.</p>
+        <p>그래서 공식 홈페이지를 '문패'로 두면 손해입니다. 예쁜 사진과 짧은 인사말만 있는 페이지는 AI에게 <strong>정보가 없는 페이지</strong>입니다. 반대로 질문과 답이 쌓인 페이지는 AI에게 <strong>인용할 수 있는 자료</strong>가 됩니다.</p>
+
+        <h2 id="s4"><span class="num">04</span>AI가 병원을 추천할 때 확인하는 5가지 조건</h2>
+        <p>AI가 병원을 추천하는 방식은 사람이 비교하는 방식과 크게 다르지 않습니다. 다만 사람보다 훨씬 엄격하게 <strong>일치 여부</strong>를 봅니다. 아래 5가지를 확인합니다.</p>
+        <div class="steps">
+          <div class="step-card"><div class="no">01</div><div><h3>무엇을 하는 곳인가 — 한 문장으로 설명되는가</h3><p>"○○동에서 치과 진료를 하는 의원"처럼 상호·지역·과목이 한 문장에 있어야 합니다. 브랜드 수식어만 있으면 AI는 업종을 확정하지 못합니다.</p></div></div>
+          <div class="step-card"><div class="no">02</div><div><h3>누구에게 맞는가 — 대상과 상황이 적혀 있는가</h3><p>"이런 증상이면 이렇게 확인합니다" 같은 조건 설명이 있어야 질문과 연결됩니다. 대상이 없는 광고 문구는 답변에 쓰이지 않습니다.</p></div></div>
+          <div class="step-card"><div class="no">03</div><div><h3>얼마인가 — 비용 기준이 있는가</h3><p>정확한 금액을 보장할 수 없더라도, 비용이 무엇으로 구성되는지와 상담에서 확정된다는 기준은 있어야 합니다. 금액만 있고 기준이 없으면 인용되지 않습니다.</p></div></div>
+          <div class="step-card"><div class="no">04</div><div><h3>어떻게 진행되는가 — 절차와 기간이 있는가</h3><p>예약 → 진찰 → 검사 → 치료 → 경과 확인의 순서와 소요 기간이 있으면 "처음 가는데 어떻게 하나"라는 질문에 답할 수 있습니다.</p></div></div>
+          <div class="step-card"><div class="no">05</div><div><h3>믿을 근거가 있는가 — 운영 주체와 연락처가 같은가</h3><p>상호·주소·전화번호가 모든 채널에서 같고, 운영 주체가 확인되면 AI는 같은 병원으로 인식합니다. 여기가 어긋나면 나머지가 좋아도 추천에서 빠집니다.</p></div></div>
+        </div>
+
+        <h2 id="s5"><span class="num">05</span>홈페이지를 백과사전으로 바꾸는 6가지 구조</h2>
+        <p>거창한 개편이 필요하지는 않습니다. 아래 여섯 가지를 기존 페이지에 추가하는 것만으로 AI가 읽을 수 있는 정보량이 크게 늘어납니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 2. AI가 인용하기 좋은 페이지 구조 6가지</caption>
+            <thead>
+              <tr><th>구조</th><th>하는 일</th><th>예시</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>질문형 소제목</strong></td><td>환자의 질문을 그대로 제목으로 사용</td><td>"임플란트 상담 전에 무엇을 확인해야 하나요?"</td></tr>
+              <tr><td><strong>3줄 요약</strong></td><td>첫 문단에서 결론을 먼저 제시</td><td>본문 위에 핵심 요약 3~4개</td></tr>
+              <tr><td><strong>비교표</strong></td><td>항목·기준·차이를 한눈에</td><td>진료과목별 검사 항목, 패키지 구성 비교</td></tr>
+              <tr><td><strong>수치와 기준</strong></td><td>시간·기간·범위를 구체적으로</td><td>진료시간, 예약 가능 시간, 회복 기간 안내</td></tr>
+              <tr><td><strong>근거와 작성 주체</strong></td><td>누가 언제 썼는지 밝힘</td><td>작성·감수, 최종 수정일</td></tr>
+              <tr><td><strong>FAQ</strong></td><td>반복 질문을 그대로 남김</td><td>상담에서 가장 많이 나온 질문 6~8개</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>이 구조는 사람에게도 유리합니다. 스크롤을 내리며 답을 찾던 환자가 원하는 정보를 바로 찾게 되고, 상담 전화에서 반복되던 질문이 줄어듭니다. AI 최적화와 상담 효율은 같은 방향입니다.</p>
+
+        <h2 id="s6"><span class="num">06</span>구조화 데이터(JSON-LD)는 왜 필요한가</h2>
+        <p>구조화 데이터는 페이지의 내용을 검색엔진과 AI가 읽기 쉬운 형식으로 한 번 더 정리해 두는 것입니다. 사람에게는 보이지 않지만, "이 페이지는 어떤 병원이고, 어떤 질문에 답하며, 누가 썼는가"를 기계가 확실히 이해하게 만듭니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 3. 병원·서비스 페이지에 쓰는 대표 구조화 데이터</caption>
+            <thead>
+              <tr><th>종류</th><th>담는 내용</th><th>쓰는 곳</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Organization</code></td><td>상호, 주소, 전화, 이메일, 공식 채널</td><td>모든 페이지</td></tr>
+              <tr><td><code>Article</code></td><td>글 제목, 요약, 작성 주체, 발행·수정일</td><td>백과사전·칼럼</td></tr>
+              <tr><td><code>FAQPage</code></td><td>질문과 답변 쌍</td><td>FAQ 섹션</td></tr>
+              <tr><td><code>BreadcrumbList</code></td><td>사이트 내 위치</td><td>하위 페이지</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>중요한 것은 <strong>구조화 데이터와 화면의 내용이 같아야 한다</strong>는 점입니다. 화면에는 없는 질문을 구조화 데이터에만 넣으면 검색엔진이 신뢰하지 않습니다. 그래서 쇼츠 에볼브는 FAQ 섹션을 먼저 만들고, 그 내용 그대로 구조화 데이터를 넣습니다.</p>
+
+        <h2 id="s7"><span class="num">07</span>정보가 어긋나면 추천에서 빠지는 방식</h2>
+        <p>AI가 가장 크게 감점하는 것은 내용의 품질이 아니라 <strong>불일치</strong>입니다. 같은 병원인데 채널마다 숫자가 다르면, AI는 어느 쪽이 맞는지 판단하지 않고 그 병원을 답변에서 제외합니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 4. 흔한 불일치와 그 결과</caption>
+            <thead>
+              <tr><th>항목</th><th>흔한 불일치</th><th>결과</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>진료시간</td><td>홈페이지는 18시, 지도는 19시, 영상 설명은 17시</td><td>"운영 시간 확인 불가"로 판단, 추천 보류</td></tr>
+              <tr><td>전화번호</td><td>옛 번호가 남은 채널이 있음</td><td>연락처 신뢰도 하락, 예약 동선 단절</td></tr>
+              <tr><td>상품·가격</td><td>패키지 구성과 금액이 채널마다 다름</td><td>비교 불가로 판단, 답변에서 제외</td></tr>
+              <tr><td>채널 핸들·주소</td><td>정지된 계정, 옛 주소가 소개에 남음</td><td>공식 채널로 인정하지 않음</td></tr>
+              <tr><td>상호 표기</td><td>띄어쓰기·영문 표기가 제각각</td><td>같은 병원으로 묶이지 않음</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>그래서 AI 검색 작업의 절반은 새 글을 쓰는 일이 아니라 <strong>옛 정보를 지우고 하나로 맞추는 일</strong>입니다. 쇼츠 에볼브가 채널 정보 일치화를 먼저 하는 이유입니다.</p>
+
+        <h2 id="s8"><span class="num">08</span>네이버 광고와 AI 검색의 역할 분담</h2>
+        <p>네이버 광고를 그만두라는 이야기가 아닙니다. 광고와 AI 검색은 속도와 지속성이 다르므로, 역할을 나누어 함께 쓰는 것이 효율적입니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 5. 유료 광고와 AI 검색의 역할 비교</caption>
+            <thead>
+              <tr><th>구분</th><th>유료 광고</th><th>AI 검색·공식 페이지</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>노출 속도</td><td>즉시</td><td>수 주~수 개월</td></tr>
+              <tr><td>비용 구조</td><td>집행하는 만큼 지속 지출</td><td>제작·정비 후 유지</td></tr>
+              <tr><td>끄면</td><td>노출이 멈춤</td><td>쌓인 정보가 남음</td></tr>
+              <tr><td>잘 맞는 목적</td><td>개원 초기 상담 확보, 시즌 캠페인</td><td>비교·검토 단계 환자 확보, 장기 자산</td></tr>
+              <tr><td>측정</td><td>클릭·전환 단가</td><td>AI 답변 언급, 검색 유입, 상담 문의</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>개원 초기에는 광고로 상담을 만들면서 동시에 공식 페이지를 채우고, 6개월 뒤부터 광고 비중을 줄이는 방식이 일반적입니다. 광고를 끊는 시점은 AI 답변과 검색 유입이 안정된 뒤에 정하는 것이 안전합니다.</p>
+
+        <h2 id="s9"><span class="num">09</span>효과 시점과 측정 방법</h2>
+        <p>AI 검색은 광고처럼 다음 날 숫자로 나타나지 않습니다. 대신 한 번 자리를 잡으면 광고비 없이도 유지됩니다. 현실적인 기대치는 아래와 같습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 6. AI 검색 작업의 단계별 확인 시점</caption>
+            <thead>
+              <tr><th>시점</th><th>확인할 수 있는 변화</th><th>확인 방법</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2~4주</td><td>새 페이지의 검색 색인, 브랜드 검색 노출</td><td>구글 색인 확인, 브랜드 검색</td></tr>
+              <tr><td>1~3개월</td><td>AI 답변에 병원·브랜드 이름 등장</td><td>같은 질문을 2~4주 간격으로 기록</td></tr>
+              <tr><td>3~6개월</td><td>검색·AI 경유 상담 문의 증가</td><td>문의 경로 기록, 유입 로그</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>측정에서 중요한 것은 <strong>같은 질문으로 반복 확인</strong>하는 것입니다. AI 답변은 대화마다 조금씩 달라지므로, 한 번 나왔다고 성공이 아니고 한 번 안 나왔다고 실패도 아닙니다. 월 1회, 같은 문장으로 확인해 이름이 등장하는 빈도를 보는 것이 현실적입니다.</p>
+
+        <h2 id="s10"><span class="num">10</span>자주 묻는 질문</h2>
+        <div class="faq">
+          <div class="faq-item"><h3>홈페이지가 없으면 AI에 전혀 나오지 않나요?</h3><p>완전히 나오지 않는 것은 아닙니다. 네이버 플레이스, 구글 비즈니스 프로필, 외부 리뷰·기사로도 상호·주소·진료시간 같은 기본 정보는 전달됩니다. 다만 진료 철학, 비용 기준, 개설 절차처럼 설명이 필요한 정보는 담기 어렵습니다. AI가 병원을 '추천'하려면 근거가 되는 긴 설명이 필요하고, 그 설명을 담을 수 있는 곳은 공식 홈페이지입니다.</p></div>
+          <div class="faq-item"><h3>기존 홈페이지를 새로 만들어야 하나요?</h3><p>대부분 새로 만들 필요는 없습니다. 질문형 소제목, 3줄 요약, 비교표, FAQ, 구조화 데이터, 채널 정보 일치화의 여섯 가지를 기존 페이지에 추가하는 것부터 시작할 수 있습니다. 디자인을 바꾸는 것보다 정보 구조를 바꾸는 것이 먼저입니다.</p></div>
+          <div class="faq-item"><h3>글은 얼마나 자주 올려야 하나요?</h3><p>주 1~2편, 최소 월 4편을 권합니다. 중요한 것은 양보다 일관성입니다. 공식 페이지의 기준 정보(진료시간·비용 기준·연락처·상품 구성)와 같은 말로 쓰여야 AI가 같은 사실로 인식합니다.</p></div>
+          <div class="faq-item"><h3>AI가 우리 병원을 추천하는지 어떻게 확인하나요?</h3><p>ChatGPT·클로드·제미나이에 '지역 + 진료과목' 질문을 같은 문장으로 던지고, 병원 이름이 나오는지 2~4주 간격으로 기록합니다. 함께 확인할 지표는 검색 유입과 상담 문의입니다. AI 답변은 대화마다 달라질 수 있으므로 한 번의 결과로 판단하지 않습니다.</p></div>
+          <div class="faq-item"><h3>광고를 끄고 AI 검색만 하면 되나요?</h3><p>아닙니다. 유료 광고는 즉시 노출을 만들고, AI 검색은 시간이 쌓여야 효과가 나타납니다. 두 채널은 대체 관계가 아니라 역할 분담입니다. 개원 직후에는 광고로 상담을 만들고, 동시에 공식 페이지를 채워 검색 자산을 쌓는 방식이 안정적입니다.</p></div>
+          <div class="faq-item"><h3>의료광고 심의를 받은 내용만 올리면 되나요?</h3><p>심의 대상 광고는 심의를 받아야 하고, 정보성 콘텐츠도 의료법 제56조의 금지 표현을 피해야 합니다. 오히려 심의 기준을 지킨 정보성 글이 AI가 인용하기에 더 적합합니다. 과장·보장 표현은 AI도 신뢰하지 않습니다.</p></div>
+        </div>
+
+        <h2 id="s11"><span class="num">11</span>정리 — 공식 페이지가 병원의 답변자가 된다</h2>
+        <p>AI 검색 시대의 홈페이지는 소개장이 아니라 <strong>답변자</strong>입니다. 환자가 물을 질문을 미리 정리해 두고, 같은 사실을 모든 채널에 같은 말로 남겨 두면, AI는 그 병원을 인용할 근거를 갖게 됩니다.</p>
+        <p>쇼츠 에볼브는 영상만 찍어 드리는 것이 아니라, <strong>ChatGPT·클로드·네이버 AI가 귀사를 먼저 추천하도록 영상 + 검색 구조까지 함께 세팅</strong>해 드립니다. 지금 병원·브랜드 페이지가 AI에게 어떻게 읽히는지부터 진단해 드릴 수 있습니다.</p>
+
+    <section class="cta-band" aria-label="무료 샘플 신청">
+      <p class="kicker">FREE 17-SECOND SAMPLE</p>
+      <h2>영상과 검색 구조를 한 번에 진단해 드립니다.</h2>
+      <p>병원·브랜드명과 현재 홈페이지 주소를 알려 주시면, AI가 읽기 어려운 부분과 17초 샘플 방향을 함께 정리해 드립니다.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="../#consult">17초 무료 맞춤 샘플 신청 <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-outline" href="tel:+821033580158">전화 상담 010-3358-0158</a>
+        <a class="btn btn-outline" href="https://pf.kakao.com/_xahqxmX/chat" target="_blank" rel="noopener noreferrer">카톡 1:1 상담</a>
+      </div>
+    </section>
+
+        <nav class="related" aria-label="이어서 읽을 글">
+          <p>이어서 읽을 글</p>
+          <div class="related-grid">
+            <a class="rel-card" href="./hospital-opening-shorts.html"><small>HOSPITAL</small><strong>개원 후 예약을 만드는 3단계</strong><span>쇼츠 노출·공식 페이지 신뢰·예약 동선과 의료법 기준</span></a>
+            <a class="rel-card" href="./franchise-recruitment-shorts.html"><small>FRANCHISE</small><strong>가맹 문의가 계약이 안 되는 이유</strong><span>예비 점주가 밤 11시에 찾는 영상과 페이지 구조</span></a>
+            <a class="rel-card" href="./production-standard-price.html"><small>STANDARD &amp; PRICE</small><strong>제작 기준·비용·절차 총정리</strong><span>기본 400만 원 vs 프리미엄 800만 원 비교</span></a>
+          </div>
+        </nav>
+
+        <p class="art-foot"><strong>작성·감수</strong> 쇼츠 에볼브 제작팀 · <strong>최종 수정</strong> 2026-12-09<br>이 글은 AI 검색 채널의 일반적인 동작 방식과 공식 페이지 구조 원칙을 설명합니다. 각 AI 서비스의 수집 정책은 시점에 따라 달라질 수 있습니다.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <strong>쇼츠 에볼브 (SHORTS EVOLVE)</strong>
+          <span>병원·프랜차이즈 전담 17초 AI 광고 쇼츠 스튜디오</span>
+        </div>
+        <div class="foot-links" aria-label="쇼츠 에볼브 사이트·채널">
+          <a href="../">공식 홈</a>
+          <a href="../guide/">AI 검색 백과사전</a>
+          <a href="../hospital/">병원·클리닉</a>
+          <a href="../franchise/">프랜차이즈</a>
+          <a href="https://www.youtube.com/@shortsevolvekr" target="_blank" rel="noopener noreferrer">유튜브</a>
+          <a href="https://www.instagram.com/shortsevolve" target="_blank" rel="noopener noreferrer">인스타그램</a>
+          <a href="https://www.threads.com/@shortsevolve.studio" target="_blank" rel="noopener noreferrer">스레드</a>
+          <a href="https://www.tiktok.com/@shortsevolve" target="_blank" rel="noopener noreferrer">틱톡</a>
+          <a href="https://www.facebook.com/profile.php?id=61597298396840" target="_blank" rel="noopener noreferrer">페이스북</a>
+        </div>
+      </div>
+      <p class="foot-copy">© 2026 SHORTS EVOLVE · 대표 상담 010-3358-0158 · shortsevolve.ai@gmail.com</p>
+    </div>
+  </footer>
+</body>
+</html>

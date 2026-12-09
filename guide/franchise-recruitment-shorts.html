@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A1128">
+  <meta name="description" content="가맹 문의는 오는데 계약으로 이어지지 않는 5가지 누수 지점과, 예비 점주가 밤 11시에 확인하는 영상·공식 페이지 구조를 정리했습니다. 가맹사업법상 예상 매출 보장 금지 기준과 AI 검색 인용 조건까지 포함합니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://shortsevolve.github.io/shortsevolve/guide/franchise-recruitment-shorts.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="쇼츠 에볼브 AI 검색 백과사전">
+  <meta property="og:title" content="프랜차이즈 가맹 문의는 오는데 계약이 안 되는 이유 — 예비 점주가 밤 11시에 찾는 영상과 공식 페이지 구조 | 쇼츠 에볼브">
+  <meta property="og:description" content="가맹 문의는 오는데 계약으로 이어지지 않는 5가지 누수 지점과, 예비 점주가 밤 11시에 확인하는 영상·공식 페이지 구조를 정리했습니다. 가맹사업법상 예상 매출 보장 금지 기준과 AI 검색 인용 조건까지 포함합니다.">
+  <meta property="og:url" content="https://shortsevolve.github.io/shortsevolve/guide/franchise-recruitment-shorts.html">
+  <meta property="og:image" content="https://shortsevolve.github.io/shortsevolve/hub/logo.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>프랜차이즈 가맹 문의는 오는데 계약이 안 되는 이유 — 예비 점주가 밤 11시에 찾는 영상과 공식 페이지 구조 | 쇼츠 에볼브</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0A1128;
+      --card: #101C38;
+      --blue: #2563EB;
+      --gold: #D4AF37;
+      --text: #F6F8FF;
+      --muted: #AEBAD3;
+      --line: rgba(212, 175, 55, .30);
+      --max: 1160px;
+      --read: 820px;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .read { width: min(var(--read), calc(100% - 44px)); margin-inline: auto; }
+
+    /* header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid rgba(246,248,255,.08);
+      background: rgba(10,17,40,.90); backdrop-filter: blur(16px);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: max-content; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      color: var(--gold); border: 1px solid var(--line); background: linear-gradient(145deg, rgba(37,99,235,.28), rgba(16,28,56,.9));
+      font-size: 13px; font-weight: 800; letter-spacing: -.08em;
+    }
+    .brand-logo { object-fit: cover; background: #0A1128; }
+    .brand-name { display: grid; gap: 1px; line-height: 1.1; }
+    .brand-name strong { font-size: 14px; letter-spacing: .035em; }
+    .brand-name span { color: var(--muted); font-size: 9px; letter-spacing: .22em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 30px); color: #D3DBEC; font-size: 13px; }
+    .nav-links a:not(.nav-cta):hover { color: var(--gold); }
+    .nav-cta { padding: 11px 17px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 700; }
+    .nav-cta:hover { background: rgba(212,175,55,.10); }
+    @media (max-width: 860px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+
+    /* crumb */
+    .crumb { padding: 26px 0 0; color: #8E9CB8; font-size: 12px; letter-spacing: .01em; }
+    .crumb a:hover { color: var(--gold); }
+    .crumb span { margin: 0 7px; color: rgba(212,175,55,.55); }
+
+    /* article head */
+    .art-head { padding: 26px 0 34px; border-bottom: 1px solid rgba(246,248,255,.08); }
+    .kicker { margin: 0; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .art-head h1 {
+      margin: 16px 0 18px; font-size: clamp(29px, 4.4vw, 45px); line-height: 1.3;
+      letter-spacing: -.055em; font-weight: 800;
+    }
+    .deck { margin: 0; color: #C9D4E8; font-size: clamp(15px, 1.6vw, 17.5px); line-height: 1.75; font-weight: 500; }
+    .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border: 1px solid rgba(209,226,255,.16); border-radius: 999px;
+      color: #B9C6DE; font-size: 11.5px; letter-spacing: .01em;
+    }
+    .chip.is-gold { border-color: rgba(212,175,55,.42); color: #F0DCA8; background: rgba(212,175,55,.08); }
+
+    /* key box */
+    .keybox {
+      margin: 34px 0 0; padding: 24px 26px; border: 1px solid rgba(212,175,55,.34);
+      border-left: 3px solid var(--gold); border-radius: 4px 16px 16px 4px;
+      background: linear-gradient(120deg, rgba(212,175,55,.10), rgba(16,28,56,.55) 55%);
+    }
+    .keybox h2 { margin: 0 0 12px; font-size: 13px; letter-spacing: .14em; color: var(--gold); font-weight: 800; }
+    .keybox ul { margin: 0; padding-left: 18px; }
+    .keybox li { margin: 7px 0; color: #E4EAF6; font-size: 14.5px; line-height: 1.7; }
+    .keybox li strong { color: #FFFFFF; font-weight: 750; }
+
+    /* toc */
+    .toc {
+      margin: 26px 0 0; padding: 20px 24px; border: 1px solid rgba(209,226,255,.13);
+      border-radius: 16px; background: rgba(16,28,56,.55);
+    }
+    .toc p { margin: 0 0 10px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 34px; }
+    @media (max-width: 720px) { .toc ol { columns: 1; } }
+    .toc li { margin: 5px 0; color: #C7D2E6; font-size: 13.5px; break-inside: avoid; }
+    .toc a:hover { color: var(--gold); }
+
+    /* article body */
+    .art-body { padding: 14px 0 20px; }
+    .art-body h2 {
+      position: relative; margin: 56px 0 16px; padding-top: 26px;
+      font-size: clamp(23px, 2.7vw, 29px); line-height: 1.38; letter-spacing: -.045em; font-weight: 800;
+      border-top: 1px solid rgba(246,248,255,.10);
+    }
+    .art-body h2:first-of-type { border-top: 0; padding-top: 0; }
+    .art-body h2 .num {
+      display: block; margin-bottom: 8px; color: var(--gold); font-size: 11px;
+      font-weight: 800; letter-spacing: .2em;
+    }
+    .art-body h3 {
+      margin: 34px 0 10px; font-size: clamp(17px, 1.9vw, 19.5px); line-height: 1.5;
+      letter-spacing: -.035em; font-weight: 750; color: #FFFFFF;
+    }
+    .art-body h3::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 9px; margin-bottom: 4px; border-radius: 50%; background: var(--gold); }
+    .art-body p { margin: 0 0 16px; color: #D2DBEC; font-size: 16px; line-height: 1.85; }
+    .art-body p strong { color: #FFFFFF; font-weight: 750; }
+    .art-body a.inline { color: #9DBBFF; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(157,187,255,.45); }
+    .art-body a.inline:hover { color: var(--gold); }
+    .art-body ul, .art-body ol { margin: 0 0 18px; padding-left: 22px; }
+    .art-body li { margin: 8px 0; color: #D2DBEC; font-size: 15.5px; line-height: 1.8; }
+
+    .table-wrap { margin: 22px 0 28px; overflow-x: auto; border: 1px solid rgba(209,226,255,.14); border-radius: 14px; background: rgba(16,28,56,.45); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    caption { padding: 14px 18px 0; color: var(--muted); font-size: 11.5px; text-align: left; letter-spacing: .02em; }
+    th, td { padding: 13px 16px; text-align: left; vertical-align: top; font-size: 13.8px; line-height: 1.6; border-bottom: 1px solid rgba(246,248,255,.08); }
+    th { color: #F3E4C4; font-weight: 750; background: rgba(212,175,55,.09); white-space: nowrap; }
+    td { color: #CBD6E8; }
+    td strong { color: #FFFFFF; font-weight: 700; }
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+
+    .callout {
+      margin: 24px 0; padding: 20px 22px; border: 1px solid rgba(37,99,235,.35); border-radius: 14px;
+      background: rgba(37,99,235,.10);
+    }
+    .callout p { margin: 0; color: #DCE6FA; font-size: 14.5px; line-height: 1.8; }
+    .callout b { color: #FFFFFF; }
+    .callout.warn { border-color: rgba(212,175,55,.38); background: rgba(212,175,55,.08); }
+    .callout.warn p { color: #F0E3C6; }
+
+    .steps { display: grid; gap: 12px; margin: 24px 0 28px; }
+    .step-card {
+      display: grid; grid-template-columns: 54px 1fr; gap: 16px; align-items: start;
+      padding: 18px 20px; border: 1px solid rgba(209,226,255,.13); border-radius: 14px; background: rgba(16,28,56,.55);
+    }
+    .step-card .no {
+      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid rgba(212,175,55,.45); background: rgba(212,175,55,.10);
+      color: var(--gold); font-size: 13px; font-weight: 800;
+    }
+    .step-card h3 { margin: 2px 0 6px; font-size: 16.5px; }
+    .step-card h3::before { display: none; }
+    .step-card p { margin: 0; font-size: 14.5px; color: #C4D0E4; }
+
+    /* faq */
+    .faq { margin: 30px 0 10px; }
+    .faq-item { padding: 20px 0; border-top: 1px solid rgba(246,248,255,.10); }
+    .faq-item h3 { margin: 0 0 8px; font-size: 16.5px; }
+    .faq-item h3::before { content: "Q"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 9px; margin-bottom: 3px; border-radius: 6px; background: rgba(212,175,55,.14); color: var(--gold); font-size: 11px; font-weight: 900; }
+    .faq-item p { margin: 0; color: #C9D4E8; font-size: 15px; line-height: 1.8; }
+
+    /* cta */
+    .cta-band {
+      margin: 54px 0 0; padding: 34px 30px; border: 1px solid rgba(212,175,55,.32); border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 88% 10%, rgba(37,99,235,.26), transparent 55%),
+        linear-gradient(150deg, rgba(22,37,75,.95), rgba(10,17,40,.95));
+    }
+    .cta-band .kicker { font-size: 10.5px; }
+    .cta-band h2 { margin: 10px 0 10px; font-size: clamp(21px, 2.6vw, 27px); line-height: 1.4; letter-spacing: -.04em; }
+    .cta-band p { margin: 0 0 20px; color: #C7D2E6; font-size: 14.5px; line-height: 1.75; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 12px; font-size: 14px; font-weight: 800; transition: transform .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 12px 28px rgba(37,99,235,.28); }
+    .btn-primary:hover { background: #3472F4; }
+    .btn-outline { border: 1px solid rgba(246,248,255,.22); color: var(--text); background: rgba(16,28,56,.6); }
+    .btn-outline:hover { border-color: var(--gold); }
+
+    /* related */
+    .related { margin: 50px 0 0; }
+    .related > p { margin: 0 0 14px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    @media (max-width: 860px) { .related-grid { grid-template-columns: 1fr; } }
+    .rel-card {
+      display: block; padding: 18px 19px; border: 1px solid rgba(209,226,255,.13);
+      border-radius: 14px; background: rgba(16,28,56,.55); transition: border-color .2s ease, transform .2s ease;
+    }
+    .rel-card:hover { border-color: rgba(212,175,55,.5); transform: translateY(-2px); }
+    .rel-card small { display: block; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+    .rel-card strong { display: block; margin: 6px 0 4px; font-size: 15px; line-height: 1.5; letter-spacing: -.03em; }
+    .rel-card span { display: block; color: #94A3BD; font-size: 12.5px; line-height: 1.6; }
+
+    /* article foot */
+    .art-foot { margin: 34px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(246,248,255,.10); color: #8E9CB8; font-size: 12px; line-height: 1.7; }
+    .art-foot strong { color: #C7D2E6; font-weight: 700; }
+
+    /* footer */
+    footer { margin-top: 70px; padding: 34px 0 44px; border-top: 1px solid rgba(246,248,255,.08); background: rgba(8,14,32,.6); }
+    .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 22px; }
+    .foot-brand strong { display: block; font-size: 13px; letter-spacing: .04em; }
+    .foot-brand span { display: block; margin-top: 4px; color: #8E9CB8; font-size: 11.5px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; color: #9FADC6; font-size: 12px; }
+    .foot-links a:hover { color: var(--gold); }
+    .foot-copy { margin-top: 22px; color: #6F7D96; font-size: 11px; }
+
+    @media (max-width: 720px) {
+      .art-head { padding: 20px 0 26px; }
+      .keybox { padding: 20px 18px; }
+      .cta-band { padding: 26px 20px; }
+      .step-card { grid-template-columns: 44px 1fr; gap: 12px; padding: 16px; }
+      .art-body h2 { margin-top: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "프랜차이즈 가맹 문의는 오는데 계약이 안 되는 이유 — 예비 점주가 밤 11시에 찾는 영상과 공식 페이지 구조",
+  "description": "가맹 문의는 오는데 계약으로 이어지지 않는 5가지 누수 지점과, 예비 점주가 밤 11시에 확인하는 영상·공식 페이지 구조를 정리했습니다. 가맹사업법상 예상 매출 보장 금지 기준과 AI 검색 인용 조건까지 포함합니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Organization",
+    "name": "쇼츠 에볼브 제작팀",
+    "url": "https://shortsevolve.github.io/shortsevolve/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
+    "alternateName": "Shorts Evolve",
+    "url": "https://shortsevolve.github.io/shortsevolve/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://shortsevolve.github.io/shortsevolve/hub/logo.jpg"
+    },
+    "email": "shortsevolve.ai@gmail.com",
+    "telephone": "+821033580158",
+    "areaServed": "KR",
+    "sameAs": [
+      "https://www.youtube.com/@shortsevolvekr",
+      "https://www.instagram.com/shortsevolve",
+      "https://www.threads.com/@shortsevolve.studio",
+      "https://www.tiktok.com/@shortsevolve",
+      "https://www.facebook.com/profile.php?id=61597298396840",
+      "https://pf.kakao.com/_xahqxmX"
+    ]
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://shortsevolve.github.io/shortsevolve/guide/franchise-recruitment-shorts.html"
+  },
+  "image": [
+    "https://shortsevolve.github.io/shortsevolve/hub/logo.jpg"
+  ],
+  "about": [
+    "프랜차이즈 가맹 모집",
+    "가맹 문의 전환",
+    "프랜차이즈 쇼츠",
+    "가맹사업법 광고 기준",
+    "AI 검색 최적화",
+    "17초 쇼츠"
+  ],
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "AI 검색·숏폼 백과사전",
+    "url": "https://shortsevolve.github.io/shortsevolve/guide/"
+  },
+  "keywords": "프랜차이즈 가맹 모집, 가맹 문의 전환, 프랜차이즈 쇼츠, 가맹사업법 광고 기준, AI 검색 최적화, 17초 쇼츠"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "가맹 문의는 어느 정도 오는데 계약이 안 됩니다. 원인이 뭘까요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대부분 문의 '이후'가 아니라 문의 '이전'에서 갈립니다. 예비 점주가 비교표를 만들 수 있을 만큼 초기 투자 범위·절차·지원 내용이 공개되어 있지 않으면, 문의는 '자료 요청'에 그치고 상담 단계에서 비교 대상에서 빠집니다. 응답이 48시간을 넘기는 경우도 흔한 원인입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가맹 모집 영상에 예상 수익을 넣어도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가맹사업법은 예상 매출·수익을 보장하는 표현을 금지합니다. 점포별 매출은 입지·상권·운영에 따라 달라지므로, 영상과 페이지에는 보장성 수치 대신 '정보공개서에 기재된 사실'과 '점주 지원 내용'을 담아야 합니다. 본사가 제공한 정보공개서 기준 정보와 다른 수치를 쓰면 안 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "17초로 가맹 문의가 실제로 늘어나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "17초는 첫 접점을 만드는 형식입니다. 처음 보는 본사를 17초에 이해시키고, 더 알고 싶은 사람을 공식 페이지로 보내는 역할을 합니다. 실제 문의는 영상과 공식 페이지가 같은 정보를 말할 때 늘어납니다. 영상만 바꾸고 페이지를 그대로 두면 전환은 잘 오르지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "영상은 몇 편을 만들어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "본사 브랜딩은 한 편으로 끝나지 않습니다. 쇼츠 에볼브는 가맹 모집, 점주 홍보 지원, 광고비 절감·5채널 배포, 주력 제품 판매, 해외 진출의 5개 트랙으로 나눕니다. 기본 패키지는 본편 10편과 서비스 2편, 총 12편 구성입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "점주들이 직접 홍보 영상을 올리게 할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가능합니다. 본사가 점주용 17초 템플릿과 자막·캡션 가이드를 만들어 배포하면, 점주는 자기 매장 사진과 문구만 바꿔 올릴 수 있습니다. 본사 톤이 유지되면서 매장 수만큼 콘텐츠가 늘어나는 방식입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI 검색은 프랜차이즈에 어떤 효과가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예비 점주가 ChatGPT나 클로드에 '○○ 업종 창업, 어떤 브랜드가 좋아'라고 물을 때, 본사 공식 페이지의 정보가 인용되면 비교 후보에 이름을 올릴 수 있습니다. 반대로 공식 페이지에 정보가 없거나 채널마다 수치가 다르면 AI는 그 브랜드를 추천 근거로 쓰지 않습니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "쇼츠 에볼브",
+      "item": "https://shortsevolve.github.io/shortsevolve/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI 검색·숏폼 백과사전",
+      "item": "https://shortsevolve.github.io/shortsevolve/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "프랜차이즈 가맹 문의는 오는데 계약이 안 되는 이유 — 예비 점주가 밤 11시에 찾는 영상과 공식 페이지 구조",
+      "item": "https://shortsevolve.github.io/shortsevolve/guide/franchise-recruitment-shorts.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="쇼츠 에볼브 공식 홈">
+        <img class="brand-mark brand-logo" src="../hub/logo.jpg" alt="" width="38" height="38" decoding="async">
+        <span class="brand-name"><strong>쇼츠 에볼브</strong><span>SHORTS EVOLVE</span></span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="../guide/">백과사전</a>
+        <a href="../hospital/">병원·클리닉</a>
+        <a href="../franchise/">프랜차이즈</a>
+        <a class="nav-cta" href="../#consult">17초 무료 샘플</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../">쇼츠 에볼브</a><span>/</span><a href="./">AI 검색·숏폼 백과사전</a><span>/</span>가맹 문의가 계약이 안 되는 이유
+      </nav>
+    </div>
+
+    <div class="read">
+      <header class="art-head">
+        <p class="kicker">FRANCHISE · LEAD TO CONTRACT</p>
+        <h1>프랜차이즈 가맹 문의는 오는데<br>계약이 안 되는 이유</h1>
+        <p class="deck">가맹 문의는 오는데 계약서에 도장이 찍히지 않는다면, 문제는 영업 사원의 말솜씨가 아니라 <strong>예비 점주가 혼자 확인할 수 있는 정보</strong>에 있습니다. 이 글은 문의가 계약으로 넘어가지 않는 지점을 5곳으로 나누고, 밤 11시에 예비 점주가 보는 영상과 공식 페이지 구조를 정리합니다.</p>
+        <div class="meta-row">
+          <span class="chip is-gold">프랜차이즈 본사</span>
+          <span class="chip">발행 2026-12-09</span>
+          <span class="chip">읽는 시간 약 9분</span>
+          <span class="chip">쇼츠 에볼브 제작팀</span>
+        </div>
+      </header>
+
+      <div class="keybox">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>가맹 문의가 계약이 되지 않는 이유는 <strong>문의 이후가 아니라 비교 단계에서의 정보 부족</strong>인 경우가 많습니다.</li>
+          <li>예비 점주는 <strong>퇴근 후 밤 11시</strong>에 혼자 검색합니다. 그때 필요한 것은 감성 영상이 아니라 <strong>투자 범위·절차·지원 내용</strong>입니다.</li>
+          <li>17초 영상은 <strong>본사를 처음 보는 사람을 공식 페이지로 보내는 입구</strong>, 공식 페이지는 <strong>비교표를 만들 수 있게 하는 자료</strong>입니다.</li>
+          <li>가맹사업법상 <strong>예상 매출·수익 보장 표현은 금지</strong>입니다. 정보공개서 기준 정보와 다른 수치를 쓰면 신뢰가 무너집니다.</li>
+          <li>문의 후 <strong>48시간 안의 응답</strong>과 자료 제공이 계약 전환을 좌우합니다.</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="목차">
+        <p>이 글의 순서</p>
+        <ol>
+          <li><a href="#s1">가맹 문의와 계약 사이에서 새는 5곳</a></li>
+          <li><a href="#s2">예비 점주는 밤 11시에 무엇을 검색하는가</a></li>
+          <li><a href="#s3">문의를 계약으로 바꾸는 4가지 콘텐츠</a></li>
+          <li><a href="#s4">17초가 3분 브랜드 영상보다 유리한 이유</a></li>
+          <li><a href="#s5">공식 페이지가 답해야 할 5가지</a></li>
+          <li><a href="#s6">AI에게 "이 프랜차이즈 어때"라고 물었을 때</a></li>
+          <li><a href="#s7">문의 후 48시간이 계약을 결정한다</a></li>
+          <li><a href="#s8">5채널 배포 캘린더 예시</a></li>
+          <li><a href="#s9">자주 묻는 질문</a></li>
+        </ol>
+      </nav>
+
+      <div class="art-body">
+
+        <h2 id="s1"><span class="num">01</span>가맹 문의와 계약 사이에서 새는 5곳</h2>
+        <p>"문의는 오는데 계약이 안 된다"는 말을 본사에서 자주 듣습니다. 이때 대부분은 상담 스크립트를 고치거나 영업 인원을 늘리는 쪽으로 해결하려 합니다. 하지만 실제 누수는 아래 5곳에서 발생합니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 1. 가맹 문의가 계약으로 가지 못하는 5개 지점</caption>
+            <thead>
+              <tr><th>지점</th><th>예비 점주가 하는 판단</th><th>처방</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. 발견</strong></td><td>"이 브랜드가 우리 동네에 맞나?"</td><td>지역·업종·아이템이 첫 3초에 보이는 17초 영상</td></tr>
+              <tr><td><strong>2. 이해</strong></td><td>"무슨 장사인지 30초 안에 이해가 되나?"</td><td>메뉴·서비스·가격대를 장면으로 보여 주는 제품 영상</td></tr>
+              <tr><td><strong>3. 비교</strong></td><td>"초기 투자와 조건이 다른 브랜드와 비교 가능한가?"</td><td>투자 범위·절차·지원을 정리한 공식 페이지</td></tr>
+              <tr><td><strong>4. 확인</strong></td><td>"본사가 실제로 지원하는가?"</td><td>점주 지원 콘텐츠, 오픈 매장 사례, 담당 조직 안내</td></tr>
+              <tr><td><strong>5. 응답</strong></td><td>"문의했더니 언제 답이 오나?"</td><td>48시간 내 응답, 정보공개서·자료 패키지</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>이 5곳 중 3번(비교)에서 멈추는 경우가 가장 많습니다. 예비 점주는 여러 브랜드를 동시에 보고 있고, <strong>혼자서 비교표를 만들 수 있는 브랜드</strong>를 상담 대상으로 남깁니다. 정보가 흩어져 있으면 상담을 받아도 다시 정리해야 하므로, 바쁜 직장인일수록 탈락시키기 쉽습니다.</p>
+
+        <h2 id="s2"><span class="num">02</span>예비 점주는 밤 11시에 무엇을 검색하는가</h2>
+        <p>가맹 상담은 본사 영업시간에 이뤄지지만, <strong>비교와 판단은 퇴근 후에</strong> 이뤄집니다. 낮에는 일하고, 밤에 조용히 검색합니다. 이 시간대에 본사가 답을 해 줄 사람이 없으므로, 페이지와 영상이 대신 답해야 합니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 2. 예비 점주의 시간대별 확인 행동</caption>
+            <thead>
+              <tr><th>시간대</th><th>하는 행동</th><th>본사가 준비해야 하는 것</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>낮 (업무 중)</td><td>짧은 영상 1~2편, 브랜드 이름만 저장</td><td>17초 영상, 명확한 프로필 소개</td></tr>
+              <tr><td>저녁 8~10시</td><td>홈페이지·채널 방문, 메뉴·매장 사진 확인</td><td>제품·매장 영상, 브랜드 스토리</td></tr>
+              <tr><td><strong>밤 11시~새벽 1시</strong></td><td>초기 투자·절차·지원·후기 검색, 비교표 작성</td><td>투자 범위, 개설 절차, 지원 항목, FAQ</td></tr>
+              <tr><td>다음 날 아침</td><td>비교표에 남은 2~3곳에 문의</td><td>문의 폼, 카톡, 48시간 내 응답</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>즉 밤 11시에 필요한 것은 감동적인 브랜드 필름이 아니라 <strong>숫자와 조건</strong>입니다. 영상은 그 숫자를 이해시키는 역할을 하고, 최종 확인은 글로 된 공식 페이지가 맡습니다.</p>
+
+        <h2 id="s3"><span class="num">03</span>문의를 계약으로 바꾸는 4가지 콘텐츠</h2>
+        <p>쇼츠 에볼브는 프랜차이즈 본사의 콘텐츠를 한 가지로 보지 않습니다. 본사가 실제로 필요한 지점마다 다른 목적의 영상을 만들고, 이를 5개 채널에 맞춰 배포합니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 3. 본사 브랜딩 4개 트랙과 목적</caption>
+            <thead>
+              <tr><th>트랙</th><th>영상의 목적</th><th>확인 지표</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>가맹 모집</strong></td><td>예비 점주를 공식 페이지의 상담 폼까지 이동시킨다</td><td>문의 수, 상담 예약률</td></tr>
+              <tr><td><strong>점주 홍보 지원</strong></td><td>점주가 자기 매장을 홍보할 수 있는 콘텐츠를 본사가 제공한다</td><td>점주 사용률, 매장별 노출</td></tr>
+              <tr><td><strong>광고비 절감·5채널 배포</strong></td><td>한 편을 5개 채널 규격으로 나눠 같은 예산으로 노출을 넓힌다</td><td>채널별 도달, 저장·공유</td></tr>
+              <tr><td><strong>주력 제품·해외 수출</strong></td><td>바이어·해외 고객이 제품을 이해하고 문의하게 만든다</td><td>제품 문의, 바이어 접촉</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>이 4개 트랙은 하나의 브랜드 톤을 공유해야 합니다. 모집 영상은 진지하고, 점주 지원 영상은 밝고, 제품 영상은 감각적이더라도 <strong>로고·색상·자막 규칙·엔드카드</strong>는 같아야 합니다. 그래야 예비 점주가 여러 영상을 봐도 같은 본사로 인식합니다.</p>
+
+        <h2 id="s4"><span class="num">04</span>17초가 3분 브랜드 영상보다 유리한 이유</h2>
+        <p>본사에는 이미 긴 브랜드 영상이 있는 경우가 많습니다. 그 영상은 상담 자리에서 설명할 때는 유용하지만, 처음 보는 예비 점주가 스스로 찾아보는 상황에서는 잘 재생되지 않습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 4. 17초 숏폼과 3분 브랜드 영상의 역할 차이</caption>
+            <thead>
+              <tr><th>구분</th><th>17초 숏폼</th><th>3분 브랜드 영상</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>주 시청 상황</td><td>이동 중, 퇴근 후, 자기 전</td><td>상담·설명회, 박람회</td></tr>
+              <tr><td>역할</td><td>발견과 이해, 공식 페이지로 이동</td><td>설득과 신뢰 형성</td></tr>
+              <tr><td>반복 노출</td><td>5개 채널에서 매일 반복</td><td>한 번 보고 끝나는 경우가 많음</td></tr>
+              <tr><td>검색 자산</td><td>제목·설명·자막이 검색과 AI 답변에 남음</td><td>길어서 핵심이 추출되기 어려움</td></tr>
+              <tr><td>제작 주기</td><td>주·월 단위로 계속 발행 가능</td><td>분기·연 단위</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>그래서 쇼츠 에볼브는 긴 영상을 없애자는 제안을 하지 않습니다. <strong>17초로 사람을 모으고, 긴 영상과 공식 페이지로 설득하는 구조</strong>를 만듭니다.</p>
+
+        <h2 id="s5"><span class="num">05</span>공식 페이지가 답해야 할 5가지</h2>
+        <p>가맹을 검토하는 사람이 공식 페이지에서 찾는 것은 다섯 가지입니다. 이 다섯 가지가 한 페이지 안에 글자로 있어야 상담 전화가 걸려옵니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 5. 가맹 검토자가 확인하는 5가지 정보</caption>
+            <thead>
+              <tr><th>항목</th><th>표기 방식</th><th>주의점</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>브랜드·아이템</strong></td><td>무엇을 파는 브랜드인지 한 문장 + 대표 메뉴·서비스</td><td>수식어보다 실제 구성</td></tr>
+              <tr><td><strong>투자 범위</strong></td><td>항목별 범위(인테리어·장비·교육 등)와 산정 기준</td><td>총액 보장 표현 금지, 정보공개서 기준</td></tr>
+              <tr><td><strong>개설 절차</strong></td><td>상담 → 입지 → 계약 → 교육 → 오픈의 단계와 기간</td><td>단계별 소요 기간 명시</td></tr>
+              <tr><td><strong>점주 지원</strong></td><td>교육·물류·마케팅·운영 지원의 범위</td><td>"전폭 지원" 같은 모호한 표현 대신 항목 나열</td></tr>
+              <tr><td><strong>FAQ</strong></td><td>수익·회수 기간·폐점·재계약 등 민감한 질문</td><td>보장성 답변 대신 확인 절차 안내</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">
+          <p><b>가맹사업법 기준.</b> 예상 매출·수익을 보장하는 표현은 사용할 수 없습니다. 정보공개서에 기재된 내용과 다른 수치를 홈페이지·영상·SNS에 쓰면 허위·과장 정보 제공으로 문제가 될 수 있습니다. 쇼츠 에볼브는 본사가 확정한 정보공개서 기준 정보만 사용해 영상과 페이지를 제작합니다.</p>
+        </div>
+
+        <h2 id="s6"><span class="num">06</span>AI에게 "이 프랜차이즈 어때"라고 물었을 때</h2>
+        <p>예비 점주의 검색은 이제 ChatGPT·클로드·제미나이에서도 시작됩니다. "○○ 업종 창업하려는데 브랜드 비교해 줘"라고 물으면, AI는 공개된 공식 정보를 모아 답을 만듭니다. 이때 인용되는 조건은 화려한 영상이 아니라 <strong>글로 정리된 사실</strong>입니다.</p>
+        <ul>
+          <li><strong>브랜드명과 업종이 한 문장으로</strong> 설명되어 있을 것</li>
+          <li><strong>투자 범위·절차·지원</strong>이 표나 목록으로 구조화되어 있을 것</li>
+          <li>홈페이지·SNS·플랫폼의 <strong>수치와 연락처가 모두 같을 것</strong></li>
+          <li><strong>FAQ</strong>가 실제 질문 형태로 존재할 것</li>
+          <li>누가 운영하는 회사인지(<strong>운영 주체·연락처</strong>) 확인 가능할 것</li>
+        </ul>
+        <p>이 조건은 <a class="inline" href="./ai-search-homepage.html">「네이버 광고만으로는 부족한 이유」</a>에서 병원 사례로 더 자세히 설명합니다. 원리는 프랜차이즈도 같습니다. AI는 <strong>서로 다른 채널에서 같은 사실이 반복되는 브랜드</strong>를 신뢰합니다.</p>
+
+        <h2 id="s7"><span class="num">07</span>문의 후 48시간이 계약을 결정한다</h2>
+        <p>문의를 넣은 예비 점주는 그 시점에 가장 적극적입니다. 이때 답이 늦으면 관심은 식고, 그사이 다른 브랜드의 자료가 먼저 도착합니다. 콘텐츠가 아무리 좋아도 응답이 느리면 계약은 멀어집니다.</p>
+        <div class="steps">
+          <div class="step-card"><div class="no">01</div><div><h3>24시간 안에 첫 응답</h3><p>문의 채널(폼·카톡·전화)과 무관하게 같은 속도로 응답합니다. 자동 응답이라도 '담당자와 통화 가능한 시간'을 함께 안내합니다.</p></div></div>
+          <div class="step-card"><div class="no">02</div><div><h3>48시간 안에 자료 패키지</h3><p>브랜드 소개, 투자 범위, 개설 절차, FAQ를 한 파일로 정리해 보냅니다. 예비 점주가 비교표를 만들 수 있는 형태여야 합니다.</p></div></div>
+          <div class="step-card"><div class="no">03</div><div><h3>상담 후 7일 안에 다음 약속</h3><p>입지 후보, 오픈 가능 시기, 다음 단계 일정을 문서로 남깁니다. 약속이 문서로 남으면 비교 단계에서도 기억됩니다.</p></div></div>
+        </div>
+
+        <h2 id="s8"><span class="num">08</span>5채널 배포 캘린더 예시</h2>
+        <p>숏폼은 한 편을 만들고 끝내는 것이 아니라, 한 달 동안 같은 메시지를 반복 노출할 때 효과가 생깁니다. 아래는 본사 한 곳의 월간 배포 예시입니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 6. 프랜차이즈 본사 월간 콘텐츠 캘린더 예시</caption>
+            <thead>
+              <tr><th>주차</th><th>콘텐츠</th><th>배포 채널</th><th>연결</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1주</td><td>가맹 모집 17초</td><td>유튜브·인스타·틱톡·스레드·페이스북</td><td>상담 폼</td></tr>
+              <tr><td>2주</td><td>점주 지원·오픈 매장</td><td>5개 채널 + 공식 페이지</td><td>지원 항목 페이지</td></tr>
+              <tr><td>3주</td><td>주력 제품·신메뉴</td><td>5개 채널</td><td>제품 소개·가맹 문의</td></tr>
+              <tr><td>4주</td><td>절차·FAQ 안내</td><td>5개 채널 + 공식 페이지</td><td>개설 절차·FAQ</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>이렇게 한 달을 돌리면 같은 질문에 대한 답이 영상·페이지·SNS에 동시에 쌓입니다. AI가 브랜드를 설명할 때 참고할 수 있는 근거도 그만큼 늘어납니다.</p>
+
+        <h2 id="s9"><span class="num">09</span>자주 묻는 질문</h2>
+        <div class="faq">
+          <div class="faq-item"><h3>가맹 문의는 어느 정도 오는데 계약이 안 됩니다. 원인이 뭘까요?</h3><p>대부분 문의 '이후'가 아니라 문의 '이전'에서 갈립니다. 예비 점주가 비교표를 만들 수 있을 만큼 초기 투자 범위·절차·지원 내용이 공개되어 있지 않으면, 문의는 '자료 요청'에 그치고 상담 단계에서 비교 대상에서 빠집니다. 응답이 48시간을 넘기는 경우도 흔한 원인입니다.</p></div>
+          <div class="faq-item"><h3>가맹 모집 영상에 예상 수익을 넣어도 되나요?</h3><p>가맹사업법은 예상 매출·수익을 보장하는 표현을 금지합니다. 점포별 매출은 입지·상권·운영에 따라 달라지므로, 영상과 페이지에는 보장성 수치 대신 정보공개서에 기재된 사실과 점주 지원 내용을 담아야 합니다. 본사가 제공한 정보공개서 기준 정보와 다른 수치를 쓰면 안 됩니다.</p></div>
+          <div class="faq-item"><h3>17초로 가맹 문의가 실제로 늘어나나요?</h3><p>17초는 첫 접점을 만드는 형식입니다. 처음 보는 본사를 17초에 이해시키고, 더 알고 싶은 사람을 공식 페이지로 보내는 역할을 합니다. 실제 문의는 영상과 공식 페이지가 같은 정보를 말할 때 늘어납니다. 영상만 바꾸고 페이지를 그대로 두면 전환은 잘 오르지 않습니다.</p></div>
+          <div class="faq-item"><h3>영상은 몇 편을 만들어야 하나요?</h3><p>본사 브랜딩은 한 편으로 끝나지 않습니다. 쇼츠 에볼브는 가맹 모집, 점주 홍보 지원, 광고비 절감·5채널 배포, 주력 제품 판매, 해외 진출의 5개 트랙으로 나눕니다. 기본 패키지는 본편 10편과 서비스 2편, 총 12편 구성입니다.</p></div>
+          <div class="faq-item"><h3>점주들이 직접 홍보 영상을 올리게 할 수 있나요?</h3><p>가능합니다. 본사가 점주용 17초 템플릿과 자막·캡션 가이드를 만들어 배포하면, 점주는 자기 매장 사진과 문구만 바꿔 올릴 수 있습니다. 본사 톤이 유지되면서 매장 수만큼 콘텐츠가 늘어나는 방식입니다.</p></div>
+          <div class="faq-item"><h3>AI 검색은 프랜차이즈에 어떤 효과가 있나요?</h3><p>예비 점주가 ChatGPT나 클로드에 '○○ 업종 창업, 어떤 브랜드가 좋아'라고 물을 때, 본사 공식 페이지의 정보가 인용되면 비교 후보에 이름을 올릴 수 있습니다. 반대로 공식 페이지에 정보가 없거나 채널마다 수치가 다르면 AI는 그 브랜드를 추천 근거로 쓰지 않습니다.</p></div>
+        </div>
+
+        <h2 id="s10"><span class="num">10</span>정리 — 비교표에 남는 브랜드가 계약한다</h2>
+        <p>가맹 계약은 영업 사원이 만드는 것이 아니라, 예비 점주가 밤에 혼자 만든 비교표에서 결정됩니다. 그 표에 남으려면 영상이 입구 역할을 하고, 공식 페이지가 근거가 되어야 합니다.</p>
+        <p>쇼츠 에볼브는 영상만 찍어 드리는 것이 아니라, <strong>ChatGPT·클로드·네이버 AI가 귀사를 먼저 추천하도록 영상 + 검색 구조까지 함께 세팅</strong>해 드립니다. 본사 전용 17초 맞춤 샘플 1편을 무료로 제작해 드립니다.</p>
+
+    <section class="cta-band" aria-label="무료 샘플 신청">
+      <p class="kicker">FREE 17-SECOND SAMPLE</p>
+      <h2>본사 브랜드로 만든 17초 샘플을 먼저 보여 드립니다.</h2>
+      <p>본사명과 업종, 현재 가맹 모집 상황을 알려 주시면 확인 후 17초 맞춤 샘플 1편을 무료로 제작해 드립니다.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="../#consult">17초 무료 맞춤 샘플 신청 <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-outline" href="tel:+821033580158">전화 상담 010-3358-0158</a>
+        <a class="btn btn-outline" href="https://pf.kakao.com/_xahqxmX/chat" target="_blank" rel="noopener noreferrer">카톡 1:1 상담</a>
+      </div>
+    </section>
+
+        <nav class="related" aria-label="이어서 읽을 글">
+          <p>이어서 읽을 글</p>
+          <div class="related-grid">
+            <a class="rel-card" href="./ai-search-homepage.html"><small>AI SEARCH</small><strong>네이버 광고만으로는 부족한 이유</strong><span>AI가 브랜드를 추천하는 공식 페이지 조건</span></a>
+            <a class="rel-card" href="./production-standard-price.html"><small>STANDARD &amp; PRICE</small><strong>제작 기준·비용·절차 총정리</strong><span>기본 400만 원 vs 프리미엄 800만 원 비교</span></a>
+            <a class="rel-card" href="../franchise/"><small>FRANCHISE</small><strong>프랜차이즈 본사 전담 페이지</strong><span>가맹 모집·점주 지원·수출 5개 트랙 샘플</span></a>
+          </div>
+        </nav>
+
+        <p class="art-foot"><strong>작성·감수</strong> 쇼츠 에볼브 제작팀 · <strong>최종 수정</strong> 2026-12-09<br>가맹 광고의 최종 판단과 정보공개서 기준 정보의 확인은 해당 본사가 합니다. 이 글은 일반적인 콘텐츠 구조를 설명하며, 특정 브랜드의 수익을 보장하지 않습니다.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <strong>쇼츠 에볼브 (SHORTS EVOLVE)</strong>
+          <span>병원·프랜차이즈 전담 17초 AI 광고 쇼츠 스튜디오</span>
+        </div>
+        <div class="foot-links" aria-label="쇼츠 에볼브 사이트·채널">
+          <a href="../">공식 홈</a>
+          <a href="../guide/">AI 검색 백과사전</a>
+          <a href="../hospital/">병원·클리닉</a>
+          <a href="../franchise/">프랜차이즈</a>
+          <a href="https://www.youtube.com/@shortsevolvekr" target="_blank" rel="noopener noreferrer">유튜브</a>
+          <a href="https://www.instagram.com/shortsevolve" target="_blank" rel="noopener noreferrer">인스타그램</a>
+          <a href="https://www.threads.com/@shortsevolve.studio" target="_blank" rel="noopener noreferrer">스레드</a>
+          <a href="https://www.tiktok.com/@shortsevolve" target="_blank" rel="noopener noreferrer">틱톡</a>
+          <a href="https://www.facebook.com/profile.php?id=61597298396840" target="_blank" rel="noopener noreferrer">페이스북</a>
+        </div>
+      </div>
+      <p class="foot-copy">© 2026 SHORTS EVOLVE · 대표 상담 010-3358-0158 · shortsevolve.ai@gmail.com</p>
+    </div>
+  </footer>
+</body>
+</html>

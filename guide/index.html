@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A1128">
+  <meta name="description" content="병원 개원 예약 구조, 프랜차이즈 가맹 전환, AI 검색 시대의 공식 홈페이지 조건, 쇼츠 제작 기준과 비용까지. 쇼츠 에볼브가 실제 제작·배포 기준으로 정리한 AI 검색·숏폼 백과사전입니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://shortsevolve.github.io/shortsevolve/guide/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="쇼츠 에볼브 AI 검색 백과사전">
+  <meta property="og:title" content="AI 검색·숏폼 백과사전 | 쇼츠 에볼브 공식 가이드">
+  <meta property="og:description" content="병원 개원 예약 구조, 프랜차이즈 가맹 전환, AI 검색 시대의 공식 홈페이지 조건, 쇼츠 제작 기준과 비용까지. 쇼츠 에볼브가 실제 제작·배포 기준으로 정리한 AI 검색·숏폼 백과사전입니다.">
+  <meta property="og:url" content="https://shortsevolve.github.io/shortsevolve/guide/index.html">
+  <meta property="og:image" content="https://shortsevolve.github.io/shortsevolve/hub/logo.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>AI 검색·숏폼 백과사전 | 쇼츠 에볼브 공식 가이드</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0A1128;
+      --card: #101C38;
+      --blue: #2563EB;
+      --gold: #D4AF37;
+      --text: #F6F8FF;
+      --muted: #AEBAD3;
+      --line: rgba(212, 175, 55, .30);
+      --max: 1160px;
+      --read: 820px;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .read { width: min(var(--read), calc(100% - 44px)); margin-inline: auto; }
+
+    /* header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid rgba(246,248,255,.08);
+      background: rgba(10,17,40,.90); backdrop-filter: blur(16px);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: max-content; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      color: var(--gold); border: 1px solid var(--line); background: linear-gradient(145deg, rgba(37,99,235,.28), rgba(16,28,56,.9));
+      font-size: 13px; font-weight: 800; letter-spacing: -.08em;
+    }
+    .brand-logo { object-fit: cover; background: #0A1128; }
+    .brand-name { display: grid; gap: 1px; line-height: 1.1; }
+    .brand-name strong { font-size: 14px; letter-spacing: .035em; }
+    .brand-name span { color: var(--muted); font-size: 9px; letter-spacing: .22em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 30px); color: #D3DBEC; font-size: 13px; }
+    .nav-links a:not(.nav-cta):hover { color: var(--gold); }
+    .nav-cta { padding: 11px 17px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 700; }
+    .nav-cta:hover { background: rgba(212,175,55,.10); }
+    @media (max-width: 860px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+
+    /* crumb */
+    .crumb { padding: 26px 0 0; color: #8E9CB8; font-size: 12px; letter-spacing: .01em; }
+    .crumb a:hover { color: var(--gold); }
+    .crumb span { margin: 0 7px; color: rgba(212,175,55,.55); }
+
+    /* article head */
+    .art-head { padding: 26px 0 34px; border-bottom: 1px solid rgba(246,248,255,.08); }
+    .kicker { margin: 0; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .art-head h1 {
+      margin: 16px 0 18px; font-size: clamp(29px, 4.4vw, 45px); line-height: 1.3;
+      letter-spacing: -.055em; font-weight: 800;
+    }
+    .deck { margin: 0; color: #C9D4E8; font-size: clamp(15px, 1.6vw, 17.5px); line-height: 1.75; font-weight: 500; }
+    .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border: 1px solid rgba(209,226,255,.16); border-radius: 999px;
+      color: #B9C6DE; font-size: 11.5px; letter-spacing: .01em;
+    }
+    .chip.is-gold { border-color: rgba(212,175,55,.42); color: #F0DCA8; background: rgba(212,175,55,.08); }
+
+    /* key box */
+    .keybox {
+      margin: 34px 0 0; padding: 24px 26px; border: 1px solid rgba(212,175,55,.34);
+      border-left: 3px solid var(--gold); border-radius: 4px 16px 16px 4px;
+      background: linear-gradient(120deg, rgba(212,175,55,.10), rgba(16,28,56,.55) 55%);
+    }
+    .keybox h2 { margin: 0 0 12px; font-size: 13px; letter-spacing: .14em; color: var(--gold); font-weight: 800; }
+    .keybox ul { margin: 0; padding-left: 18px; }
+    .keybox li { margin: 7px 0; color: #E4EAF6; font-size: 14.5px; line-height: 1.7; }
+    .keybox li strong { color: #FFFFFF; font-weight: 750; }
+
+    /* toc */
+    .toc {
+      margin: 26px 0 0; padding: 20px 24px; border: 1px solid rgba(209,226,255,.13);
+      border-radius: 16px; background: rgba(16,28,56,.55);
+    }
+    .toc p { margin: 0 0 10px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 34px; }
+    @media (max-width: 720px) { .toc ol { columns: 1; } }
+    .toc li { margin: 5px 0; color: #C7D2E6; font-size: 13.5px; break-inside: avoid; }
+    .toc a:hover { color: var(--gold); }
+
+    /* article body */
+    .art-body { padding: 14px 0 20px; }
+    .art-body h2 {
+      position: relative; margin: 56px 0 16px; padding-top: 26px;
+      font-size: clamp(23px, 2.7vw, 29px); line-height: 1.38; letter-spacing: -.045em; font-weight: 800;
+      border-top: 1px solid rgba(246,248,255,.10);
+    }
+    .art-body h2:first-of-type { border-top: 0; padding-top: 0; }
+    .art-body h2 .num {
+      display: block; margin-bottom: 8px; color: var(--gold); font-size: 11px;
+      font-weight: 800; letter-spacing: .2em;
+    }
+    .art-body h3 {
+      margin: 34px 0 10px; font-size: clamp(17px, 1.9vw, 19.5px); line-height: 1.5;
+      letter-spacing: -.035em; font-weight: 750; color: #FFFFFF;
+    }
+    .art-body h3::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 9px; margin-bottom: 4px; border-radius: 50%; background: var(--gold); }
+    .art-body p { margin: 0 0 16px; color: #D2DBEC; font-size: 16px; line-height: 1.85; }
+    .art-body p strong { color: #FFFFFF; font-weight: 750; }
+    .art-body a.inline { color: #9DBBFF; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(157,187,255,.45); }
+    .art-body a.inline:hover { color: var(--gold); }
+    .art-body ul, .art-body ol { margin: 0 0 18px; padding-left: 22px; }
+    .art-body li { margin: 8px 0; color: #D2DBEC; font-size: 15.5px; line-height: 1.8; }
+
+    .table-wrap { margin: 22px 0 28px; overflow-x: auto; border: 1px solid rgba(209,226,255,.14); border-radius: 14px; background: rgba(16,28,56,.45); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    caption { padding: 14px 18px 0; color: var(--muted); font-size: 11.5px; text-align: left; letter-spacing: .02em; }
+    th, td { padding: 13px 16px; text-align: left; vertical-align: top; font-size: 13.8px; line-height: 1.6; border-bottom: 1px solid rgba(246,248,255,.08); }
+    th { color: #F3E4C4; font-weight: 750; background: rgba(212,175,55,.09); white-space: nowrap; }
+    td { color: #CBD6E8; }
+    td strong { color: #FFFFFF; font-weight: 700; }
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+
+    .callout {
+      margin: 24px 0; padding: 20px 22px; border: 1px solid rgba(37,99,235,.35); border-radius: 14px;
+      background: rgba(37,99,235,.10);
+    }
+    .callout p { margin: 0; color: #DCE6FA; font-size: 14.5px; line-height: 1.8; }
+    .callout b { color: #FFFFFF; }
+    .callout.warn { border-color: rgba(212,175,55,.38); background: rgba(212,175,55,.08); }
+    .callout.warn p { color: #F0E3C6; }
+
+    .steps { display: grid; gap: 12px; margin: 24px 0 28px; }
+    .step-card {
+      display: grid; grid-template-columns: 54px 1fr; gap: 16px; align-items: start;
+      padding: 18px 20px; border: 1px solid rgba(209,226,255,.13); border-radius: 14px; background: rgba(16,28,56,.55);
+    }
+    .step-card .no {
+      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid rgba(212,175,55,.45); background: rgba(212,175,55,.10);
+      color: var(--gold); font-size: 13px; font-weight: 800;
+    }
+    .step-card h3 { margin: 2px 0 6px; font-size: 16.5px; }
+    .step-card h3::before { display: none; }
+    .step-card p { margin: 0; font-size: 14.5px; color: #C4D0E4; }
+
+    /* faq */
+    .faq { margin: 30px 0 10px; }
+    .faq-item { padding: 20px 0; border-top: 1px solid rgba(246,248,255,.10); }
+    .faq-item h3 { margin: 0 0 8px; font-size: 16.5px; }
+    .faq-item h3::before { content: "Q"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 9px; margin-bottom: 3px; border-radius: 6px; background: rgba(212,175,55,.14); color: var(--gold); font-size: 11px; font-weight: 900; }
+    .faq-item p { margin: 0; color: #C9D4E8; font-size: 15px; line-height: 1.8; }
+
+    /* cta */
+    .cta-band {
+      margin: 54px 0 0; padding: 34px 30px; border: 1px solid rgba(212,175,55,.32); border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 88% 10%, rgba(37,99,235,.26), transparent 55%),
+        linear-gradient(150deg, rgba(22,37,75,.95), rgba(10,17,40,.95));
+    }
+    .cta-band .kicker { font-size: 10.5px; }
+    .cta-band h2 { margin: 10px 0 10px; font-size: clamp(21px, 2.6vw, 27px); line-height: 1.4; letter-spacing: -.04em; }
+    .cta-band p { margin: 0 0 20px; color: #C7D2E6; font-size: 14.5px; line-height: 1.75; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 12px; font-size: 14px; font-weight: 800; transition: transform .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 12px 28px rgba(37,99,235,.28); }
+    .btn-primary:hover { background: #3472F4; }
+    .btn-outline { border: 1px solid rgba(246,248,255,.22); color: var(--text); background: rgba(16,28,56,.6); }
+    .btn-outline:hover { border-color: var(--gold); }
+
+    /* related */
+    .related { margin: 50px 0 0; }
+    .related > p { margin: 0 0 14px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    @media (max-width: 860px) { .related-grid { grid-template-columns: 1fr; } }
+    .rel-card {
+      display: block; padding: 18px 19px; border: 1px solid rgba(209,226,255,.13);
+      border-radius: 14px; background: rgba(16,28,56,.55); transition: border-color .2s ease, transform .2s ease;
+    }
+    .rel-card:hover { border-color: rgba(212,175,55,.5); transform: translateY(-2px); }
+    .rel-card small { display: block; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+    .rel-card strong { display: block; margin: 6px 0 4px; font-size: 15px; line-height: 1.5; letter-spacing: -.03em; }
+    .rel-card span { display: block; color: #94A3BD; font-size: 12.5px; line-height: 1.6; }
+
+    /* article foot */
+    .art-foot { margin: 34px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(246,248,255,.10); color: #8E9CB8; font-size: 12px; line-height: 1.7; }
+    .art-foot strong { color: #C7D2E6; font-weight: 700; }
+
+    /* footer */
+    footer { margin-top: 70px; padding: 34px 0 44px; border-top: 1px solid rgba(246,248,255,.08); background: rgba(8,14,32,.6); }
+    .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 22px; }
+    .foot-brand strong { display: block; font-size: 13px; letter-spacing: .04em; }
+    .foot-brand span { display: block; margin-top: 4px; color: #8E9CB8; font-size: 11.5px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; color: #9FADC6; font-size: 12px; }
+    .foot-links a:hover { color: var(--gold); }
+    .foot-copy { margin-top: 22px; color: #6F7D96; font-size: 11px; }
+
+    @media (max-width: 720px) {
+      .art-head { padding: 20px 0 26px; }
+      .keybox { padding: 20px 18px; }
+      .cta-band { padding: 26px 20px; }
+      .step-card { grid-template-columns: 44px 1fr; gap: 12px; padding: 16px; }
+      .art-body h2 { margin-top: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+    .hub-hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      padding: 62px 0 52px;
+      background:
+        radial-gradient(ellipse at 82% 12%, rgba(37,99,235,.22), transparent 42%),
+        radial-gradient(ellipse at 12% 92%, rgba(212,175,55,.10), transparent 38%),
+        linear-gradient(180deg, rgba(16,28,56,.55), rgba(10,17,40,0) 78%);
+    }
+    .hub-hero::before {
+      content: ""; position: absolute; z-index: -1; inset: 0;
+      background-image: linear-gradient(rgba(246,248,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(246,248,255,.03) 1px, transparent 1px);
+      background-size: 64px 64px; mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+    .hub-hero h1 { margin: 18px 0 20px; font-size: clamp(31px, 5vw, 54px); line-height: 1.22; letter-spacing: -.055em; font-weight: 800; }
+    .hub-hero .deck { max-width: 760px; }
+    .stat-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .stat { padding: 10px 14px; border: 1px solid rgba(209,226,255,.14); border-radius: 12px; background: rgba(16,28,56,.55); }
+    .stat strong { display: block; color: var(--gold); font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+    .stat span { display: block; margin-top: 2px; color: #9FADC6; font-size: 11px; }
+    .hub-sec { padding: 58px 0 0; }
+    .hub-sec > .wrap > h2, .hub-sec > h2 { margin: 0 0 12px; font-size: clamp(24px, 3vw, 32px); letter-spacing: -.045em; line-height: 1.35; }
+    .hub-sec .lead { margin: 0 0 26px; color: #B9C6DE; font-size: 15px; line-height: 1.8; }
+    .why-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    @media (max-width: 860px) { .why-grid { grid-template-columns: 1fr; } }
+    .why-card { padding: 22px 22px; border: 1px solid rgba(209,226,255,.13); border-radius: 16px; background: rgba(16,28,56,.55); }
+    .why-card .no { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .18em; }
+    .why-card h3 { margin: 8px 0 8px; font-size: 17px; letter-spacing: -.03em; }
+    .why-card p { margin: 0; color: #B9C6DE; font-size: 14px; line-height: 1.75; }
+    .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    @media (max-width: 900px) { .guide-grid { grid-template-columns: 1fr; } }
+    .guide-card {
+      display: flex; flex-direction: column; gap: 10px; padding: 26px 24px;
+      border: 1px solid rgba(209,226,255,.14); border-radius: 18px; background: rgba(16,28,56,.55);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .guide-card:hover { border-color: rgba(212,175,55,.5); transform: translateY(-3px); }
+    .guide-card .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .guide-card .cat { color: var(--gold); font-size: 10.5px; font-weight: 800; letter-spacing: .16em; }
+    .guide-card .idx { color: rgba(212,175,55,.4); font-size: 26px; font-weight: 800; letter-spacing: -.04em; }
+    .guide-card h3 { margin: 0; font-size: clamp(17px, 2vw, 20px); line-height: 1.45; letter-spacing: -.04em; }
+    .guide-card p { margin: 0; color: #A9B6CE; font-size: 13.5px; line-height: 1.7; }
+    .guide-card .foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(246,248,255,.08); color: #8E9CB8; font-size: 11.5px; }
+    .guide-card .foot .more { color: #C7D2E6; font-weight: 700; }
+    .hub-cta-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    @media (max-width: 860px) { .hub-cta-row { grid-template-columns: 1fr; } }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "AI 검색·숏폼 백과사전 | 쇼츠 에볼브",
+  "description": "병원 개원 예약 구조, 프랜차이즈 가맹 전환, AI 검색 시대의 공식 홈페이지 조건, 쇼츠 제작 기준과 비용까지. 쇼츠 에볼브가 실제 제작·배포 기준으로 정리한 AI 검색·숏폼 백과사전입니다.",
+  "url": "https://shortsevolve.github.io/shortsevolve/guide/index.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
+    "url": "https://shortsevolve.github.io/shortsevolve/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
+    "alternateName": "Shorts Evolve",
+    "url": "https://shortsevolve.github.io/shortsevolve/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://shortsevolve.github.io/shortsevolve/hub/logo.jpg"
+    },
+    "email": "shortsevolve.ai@gmail.com",
+    "telephone": "+821033580158",
+    "areaServed": "KR",
+    "sameAs": [
+      "https://www.youtube.com/@shortsevolvekr",
+      "https://www.instagram.com/shortsevolve",
+      "https://www.threads.com/@shortsevolve.studio",
+      "https://www.tiktok.com/@shortsevolve",
+      "https://www.facebook.com/profile.php?id=61597298396840",
+      "https://pf.kakao.com/_xahqxmX"
+    ]
+  },
+  "hasPart": [
+    {
+      "@type": "Article",
+      "name": "병원 개원 후 환자가 예약하게 만드는 쇼츠 광고 + AI 검색 구조 3단계",
+      "url": "https://shortsevolve.github.io/shortsevolve/guide/hospital-opening-shorts.html"
+    },
+    {
+      "@type": "Article",
+      "name": "프랜차이즈 가맹 문의는 오는데 계약이 안 되는 이유",
+      "url": "https://shortsevolve.github.io/shortsevolve/guide/franchise-recruitment-shorts.html"
+    },
+    {
+      "@type": "Article",
+      "name": "네이버 광고만으로는 부족한 이유: ChatGPT·클로드가 병원을 추천하는 공식 홈페이지 조건",
+      "url": "https://shortsevolve.github.io/shortsevolve/guide/ai-search-homepage.html"
+    },
+    {
+      "@type": "Article",
+      "name": "쇼츠 에볼브 제작 기준·비용·절차 총정리 (기본 400만 원 vs 프리미엄 800만 원 비교)",
+      "url": "https://shortsevolve.github.io/shortsevolve/guide/production-standard-price.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "쇼츠 에볼브 AI 검색·숏폼 백과사전",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "병원 개원 후 예약을 만드는 3단계",
+      "url": "https://shortsevolve.github.io/shortsevolve/guide/hospital-opening-shorts.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "프랜차이즈 가맹 문의가 계약이 안 되는 이유",
+      "url": "https://shortsevolve.github.io/shortsevolve/guide/franchise-recruitment-shorts.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI가 병원을 추천하는 공식 홈페이지 조건",
+      "url": "https://shortsevolve.github.io/shortsevolve/guide/ai-search-homepage.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "제작 기준·비용·절차 총정리",
+      "url": "https://shortsevolve.github.io/shortsevolve/guide/production-standard-price.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이 백과사전은 누구를 위한 것인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "개원·이전을 준비하는 병원 원장님과 프랜차이즈 본사 담당자, 그리고 영상 제작과 검색 노출을 함께 맡길 곳을 비교하는 분들을 위한 것입니다. 각 글은 실제 제작·배포 과정에서 쓰는 기준으로 작성했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "글의 내용을 그대로 우리 병원·브랜드에 적용해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "구조와 원칙은 그대로 적용하실 수 있습니다. 다만 진료과목·지역·상품 구성에 따라 질문과 표현이 달라지므로, 실제 제작에서는 상담을 통해 조정합니다. 의료광고와 가맹 광고의 최종 판단은 해당 의료기관·본사가 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI 검색 최적화는 별도 비용인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "프리미엄 구성에 검색·AI 최적화가 포함되어 있고, 창업 멤버 기간에는 기본 계약에도 업그레이드로 제공됩니다. 자세한 구성은 제작 기준·비용 글에서 확인하실 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "새 글이 계속 올라오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 병원·프랜차이즈 상담에서 반복되는 질문을 기준으로 글을 추가합니다. 새 글은 이 페이지와 공식 채널에서 안내합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상담은 어떻게 신청하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "17초 무료 맞춤 샘플 신청에서 업체명과 연락 받으실 곳을 남겨 주시면 됩니다. 전화(010-3358-0158)와 카카오톡 1:1 상담도 가능합니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "쇼츠 에볼브",
+      "item": "https://shortsevolve.github.io/shortsevolve/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI 검색·숏폼 백과사전",
+      "item": "https://shortsevolve.github.io/shortsevolve/guide/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="쇼츠 에볼브 공식 홈">
+        <img class="brand-mark brand-logo" src="../hub/logo.jpg" alt="" width="38" height="38" decoding="async">
+        <span class="brand-name"><strong>쇼츠 에볼브</strong><span>SHORTS EVOLVE</span></span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="../guide/">백과사전</a>
+        <a href="../hospital/">병원·클리닉</a>
+        <a href="../franchise/">프랜차이즈</a>
+        <a class="nav-cta" href="../#consult">17초 무료 샘플</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hub-hero">
+      <div class="read">
+        <nav class="crumb" aria-label="현재 위치" style="padding-top:0">
+          <a href="../">쇼츠 에볼브</a><span>/</span>AI 검색·숏폼 백과사전
+        </nav>
+        <p class="kicker" style="margin-top:26px">SHORTS EVOLVE · AI SEARCH ENCYCLOPEDIA</p>
+        <h1>AI가 읽고 인용하는<br>쇼츠 에볼브 백과사전</h1>
+        <p class="deck">홈페이지는 이제 명함이 아니라 백과사전입니다. 환자와 예비 점주가 AI에게 묻는 질문에 공식 페이지가 먼저 답해야, ChatGPT·클로드·네이버 AI가 우리 병원·브랜드를 추천합니다. 쇼츠 에볼브가 실제 제작·배포 기준으로 정리한 글을 모았습니다.</p>
+        <div class="stat-row">
+          <div class="stat"><strong>4편</strong><span>실전 백과사전</span></div>
+          <div class="stat"><strong>17초</strong><span>표준 제작 포맷</span></div>
+          <div class="stat"><strong>5채널</strong><span>동시 배포</span></div>
+          <div class="stat"><strong>2026.12.09</strong><span>최종 발행</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-sec">
+      <div class="read">
+        <h2>왜 지금 '공식 홈페이지'가 AI 추천의 기준이 되는가</h2>
+        <p class="lead">검색의 입구가 하나에서 여러 개로 나뉘었습니다. 네이버, 구글, 유튜브, 그리고 ChatGPT·클로드·제미나이. 이들이 공통으로 읽는 곳은 결국 병원·브랜드가 직접 관리하는 공식 홈페이지입니다.</p>
+        <div class="why-grid">
+          <div class="why-card"><span class="no">01 · 질문</span><h3>AI는 질문을 쪼갠다</h3><p>"○○동 치과 추천"이라는 한 문장을 원인·대상·비용·절차·근거로 나눠 확인합니다. 그래서 페이지도 질문 단위로 답이 있어야 인용됩니다.</p></div>
+          <div class="why-card"><span class="no">02 · 근거</span><h3>공식 페이지가 유일한 공통 근거</h3><p>네이버는 자사 데이터 중심으로 답하고, 외부 AI는 공개 웹을 읽습니다. 양쪽이 함께 신뢰할 수 있는 곳은 직접 운영하는 공식 페이지입니다.</p></div>
+          <div class="why-card"><span class="no">03 · 일치</span><h3>어긋나면 추천에서 빠진다</h3><p>진료시간·전화번호·가격이 채널마다 다르면 AI는 그 병원을 답변에서 제외합니다. 정보 일치가 신뢰의 첫 조건입니다.</p></div>
+        </div>
+        <div class="table-wrap" style="margin-top:22px">
+          <table>
+            <caption>표. 병원·프랜차이즈가 AI 검색에서 확인받아야 하는 3가지</caption>
+            <thead><tr><th>확인 항목</th><th>AI가 보는 것</th><th>준비물</th></tr></thead>
+            <tbody>
+              <tr><td><strong>무엇을 하는 곳인가</strong></td><td>상호·지역·업종이 한 문장으로 설명되는가</td><td>공식 홈페이지 첫 화면, 채널 소개</td></tr>
+              <tr><td><strong>믿을 근거가 있는가</strong></td><td>비용 기준·절차·FAQ·운영 주체가 글로 있는가</td><td>백과사전형 글, 구조화 데이터, FAQ</td></tr>
+              <tr><td><strong>정보가 일치하는가</strong></td><td>홈페이지·SNS·지도의 숫자와 연락처가 같은가</td><td>채널 정보 일치화, 옛 주소 정리</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-sec" id="articles">
+      <div class="read">
+        <h2>실전 백과사전 4편</h2>
+        <p class="lead">병원과 프랜차이즈 현장에서 반복되는 질문을 기준으로 정리했습니다. 각 글은 질문형 소제목, 요약표, FAQ와 구조화 데이터로 구성되어 검색엔진과 AI가 그대로 인용할 수 있습니다.</p>
+        <div class="guide-grid">
+          <a class="guide-card" href="./hospital-opening-shorts.html">
+            <span class="top"><span class="cat">HOSPITAL · 01</span><span class="idx">01</span></span>
+            <h3>병원 개원 후 환자가 예약하게 만드는 쇼츠 광고 + AI 검색 구조 3단계</h3>
+            <p>노출 → 신뢰 → 예약 동선. 17초 타임라인과 공식 페이지가 답해야 할 6가지, 의료법 제56조·제57조 기준까지.</p>
+            <span class="foot"><span>병원·클리닉 · 약 9분</span><span class="more">읽기 ↗</span></span>
+          </a>
+          <a class="guide-card" href="./franchise-recruitment-shorts.html">
+            <span class="top"><span class="cat">FRANCHISE · 02</span><span class="idx">02</span></span>
+            <h3>프랜차이즈 가맹 문의는 오는데 계약이 안 되는 이유</h3>
+            <p>예비 점주가 밤 11시에 확인하는 정보. 문의가 새는 5곳과 공식 페이지가 답해야 할 5가지, 가맹사업법 주의점.</p>
+            <span class="foot"><span>프랜차이즈 본사 · 약 9분</span><span class="more">읽기 ↗</span></span>
+          </a>
+          <a class="guide-card" href="./ai-search-homepage.html">
+            <span class="top"><span class="cat">AI SEARCH · 03</span><span class="idx">03</span></span>
+            <h3>네이버 광고만으로는 부족한 이유: ChatGPT·클로드가 병원을 추천하는 공식 홈페이지 조건</h3>
+            <p>채널별로 읽는 데이터가 다릅니다. AI가 추천할 때 확인하는 5가지 조건과 백과사전으로 바꾸는 6가지 구조.</p>
+            <span class="foot"><span>AI 검색·GEO · 약 10분</span><span class="more">읽기 ↗</span></span>
+          </a>
+          <a class="guide-card" href="./production-standard-price.html">
+            <span class="top"><span class="cat">STANDARD · 04</span><span class="idx">04</span></span>
+            <h3>쇼츠 에볼브 제작 기준·비용·절차 총정리 (기본 400만 원 vs 프리미엄 800만 원)</h3>
+            <p>17초·30초·40초 기준, 기본 12편과 프리미엄 운영·브랜딩 400만 원의 구성, 추가 비용이 생기는 경우까지.</p>
+            <span class="foot"><span>제작 기준·비용 · 약 9분</span><span class="more">읽기 ↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-sec">
+      <div class="read">
+        <h2>쇼츠 에볼브는 영상에서 끝나지 않습니다</h2>
+        <p class="lead">영상만 찍어 드리는 것이 아니라, ChatGPT·클로드·네이버 AI가 귀사를 먼저 추천하도록 영상 + 검색 구조까지 함께 세팅합니다.</p>
+        <div class="steps">
+          <div class="step-card"><div class="no">01</div><div><h3>17초 영상 — 사람을 부르는 입구</h3><p>첫 3초에 과목·지역, 마지막 3초에 상호·예약 동선. 5개 채널 규격에 맞춰 동시 배포합니다.</p></div></div>
+          <div class="step-card"><div class="no">02</div><div><h3>공식 페이지 — 판단하게 하는 근거</h3><p>진료시간·비용 기준·절차·FAQ를 글로 정리해, 환자와 AI가 같은 결론에 도달하게 만듭니다.</p></div></div>
+          <div class="step-card"><div class="no">03</div><div><h3>검색 구조 — 계속 인용되는 자산</h3><p>질문형 소제목, 요약표, 구조화 데이터, 채널 정보 일치화로 AI 답변에 남는 상태를 만듭니다.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-sec">
+      <div class="read">
+        <h2>전담 페이지에서 더 보기</h2>
+        <div class="hub-cta-row">
+          <a class="rel-card" href="../hospital/"><small>HOSPITAL &amp; CLINIC</small><strong>병원·클리닉 전담 페이지</strong><span>치과·피부과·한의원·안과·성형외과 17초 샘플과 의료광고 기준</span></a>
+          <a class="rel-card" href="../franchise/"><small>FRANCHISE HQ</small><strong>프랜차이즈 본사 전담 페이지</strong><span>가맹 모집·점주 지원·광고비 절감·해외 수출 5개 트랙</span></a>
+          <a class="rel-card" href="../"><small>OFFICIAL STUDIO</small><strong>쇼츠 에볼브 공식 홈</strong><span>업종별 17초 샘플과 제작 시스템, 무료 샘플 신청</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-sec">
+      <div class="read">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <div class="faq-item"><h3>이 백과사전은 누구를 위한 것인가요?</h3><p>개원·이전을 준비하는 병원 원장님과 프랜차이즈 본사 담당자, 그리고 영상 제작과 검색 노출을 함께 맡길 곳을 비교하는 분들을 위한 것입니다. 각 글은 실제 제작·배포 과정에서 쓰는 기준으로 작성했습니다.</p></div>
+          <div class="faq-item"><h3>글의 내용을 그대로 우리 병원·브랜드에 적용해도 되나요?</h3><p>구조와 원칙은 그대로 적용하실 수 있습니다. 다만 진료과목·지역·상품 구성에 따라 질문과 표현이 달라지므로, 실제 제작에서는 상담을 통해 조정합니다. 의료광고와 가맹 광고의 최종 판단은 해당 의료기관·본사가 합니다.</p></div>
+          <div class="faq-item"><h3>AI 검색 최적화는 별도 비용인가요?</h3><p>프리미엄 구성에 검색·AI 최적화가 포함되어 있고, 창업 멤버 기간에는 기본 계약에도 업그레이드로 제공됩니다. 자세한 구성은 <a class="inline" href="./production-standard-price.html">제작 기준·비용 글</a>에서 확인하실 수 있습니다.</p></div>
+          <div class="faq-item"><h3>새 글이 계속 올라오나요?</h3><p>네. 병원·프랜차이즈 상담에서 반복되는 질문을 기준으로 글을 추가합니다. 새 글은 이 페이지와 공식 채널에서 안내합니다.</p></div>
+          <div class="faq-item"><h3>상담은 어떻게 신청하나요?</h3><p>17초 무료 맞춤 샘플 신청에서 업체명과 연락 받으실 곳을 남겨 주시면 됩니다. 전화(010-3358-0158)와 카카오톡 1:1 상담도 가능합니다.</p></div>
+        </div>
+
+    <section class="cta-band" aria-label="무료 샘플 신청">
+      <p class="kicker">FREE 17-SECOND SAMPLE</p>
+      <h2>귀사만의 17초, AI 검색 구조와 함께 설계합니다.</h2>
+      <p>업체명과 연락 받으실 곳만 남겨 주시면, 확인 후 17초 맞춤 샘플 1편을 무료로 제작해 드립니다.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="../#consult">17초 무료 맞춤 샘플 신청 <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-outline" href="tel:+821033580158">전화 상담 010-3358-0158</a>
+        <a class="btn btn-outline" href="https://pf.kakao.com/_xahqxmX/chat" target="_blank" rel="noopener noreferrer">카톡 1:1 상담</a>
+      </div>
+    </section>
+
+        <p class="art-foot" style="margin-top:30px"><strong>운영</strong> 쇼츠 에볼브 제작팀 · <strong>최종 수정</strong> 2026-12-09<br>이 백과사전의 글은 병원·클리닉과 프랜차이즈 본사 대상 제작·배포 경험을 바탕으로 작성했습니다. 개별 사안의 최종 판단은 해당 기관이 합니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <strong>쇼츠 에볼브 (SHORTS EVOLVE)</strong>
+          <span>병원·프랜차이즈 전담 17초 AI 광고 쇼츠 스튜디오</span>
+        </div>
+        <div class="foot-links" aria-label="쇼츠 에볼브 사이트·채널">
+          <a href="../">공식 홈</a>
+          <a href="../guide/">AI 검색 백과사전</a>
+          <a href="../hospital/">병원·클리닉</a>
+          <a href="../franchise/">프랜차이즈</a>
+          <a href="https://www.youtube.com/@shortsevolvekr" target="_blank" rel="noopener noreferrer">유튜브</a>
+          <a href="https://www.instagram.com/shortsevolve" target="_blank" rel="noopener noreferrer">인스타그램</a>
+          <a href="https://www.threads.com/@shortsevolve.studio" target="_blank" rel="noopener noreferrer">스레드</a>
+          <a href="https://www.tiktok.com/@shortsevolve" target="_blank" rel="noopener noreferrer">틱톡</a>
+          <a href="https://www.facebook.com/profile.php?id=61597298396840" target="_blank" rel="noopener noreferrer">페이스북</a>
+        </div>
+      </div>
+      <p class="foot-copy">© 2026 SHORTS EVOLVE · 대표 상담 010-3358-0158 · shortsevolve.ai@gmail.com</p>
+    </div>
+  </footer>
+</body>
+</html>
