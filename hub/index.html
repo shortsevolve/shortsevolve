@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0A1128">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F8F5EE">
   <meta name="description" content="브랜드의 상담, 포트폴리오와 공식 채널을 한곳에서 확인하세요.">
   <title>브랜드 링크 허브</title>
 
@@ -18,12 +18,12 @@
       logo: "logo.jpg",            // 예: "logo.png". 비우면 아래 글자 로고 표시
       logoText: "S/E",             // 이미지가 없거나 불러오지 못할 때 표시할 이니셜
       colors: {
-        background: "#0A1128",    // 페이지 바탕 (다크 네이비)
-        surface: "#101C38",       // 카드 바탕
-        accent: "#2563EB",        // 대표 버튼 (로열 블루)
+        background: "#F8F5EE",    // 페이지 바탕 (아이보리)  ← 아이보리 시안
+        surface: "#FFFFFF",       // 카드 바탕 (화이트)
+        accent: "#1E3A5F",        // 대표 버튼 (브랜드 네이비)
         accentText: "#FFFFFF",    // 대표 버튼 글자
-        text: "#F6F8FF",          // 기본 글자
-        muted: "#AEBAD3"          // 보조 글자
+        text: "#1C2434",          // 기본 글자 (딥 차콜)
+        muted: "#6E6858"          // 보조 글자 (웜그레이)
       },
       phone: "01033580158",       // tel: 뒤에 들어갈 번호 (숫자와 +만)
       phoneDisplay: "010-3358-0158",
@@ -151,6 +151,54 @@
     .done-mail{display:inline-block;padding:11px 16px;border:1px solid rgba(209,226,255,.22);border-radius:12px;color:var(--text);font-size:12.5px;font-weight:750}
     .done-close{display:block;width:100%;min-height:50px;margin-top:10px;border:0;border-radius:13px;background:rgba(255,255,255,.07);color:var(--text);font-family:inherit;font-size:14px;font-weight:750;cursor:pointer}
   </style>
+  <!-- ===== IVORY THEME START (아이보리 시안 스킨: /hub/ 원본 위에 덧입히는 색 레이어) ===== -->
+  <style id="ivory-theme">
+    :root{
+      --bg:#F8F5EE!important; --surface:#FFFFFF!important; --accent:#1E3A5F!important;
+      --accent-text:#FFFFFF!important; --text:#1C2434!important; --muted:#6E6858!important;
+      --gold:#B68D40!important;
+    }
+    html{background:#F8F5EE!important}
+    body{
+      color:#1C2434!important;
+      background:
+        radial-gradient(ellipse 100% 420px at 50% 0%,#FFFDF9 0%,rgba(255,253,249,0) 72%),
+        linear-gradient(180deg,#FBF9F3 0%,#F8F5EE 46%,#F0EBE0 100%)!important;
+      background-attachment:fixed!important;
+    }
+    .topline{width:46px!important;background:linear-gradient(90deg,#CFAE72,#B68D40)!important}
+    .logo{border:1px solid #E2DDD2!important;background:#FFFFFF!important;color:#1E3A5F!important;box-shadow:0 1px 2px rgba(28,36,52,.05)!important}
+    h1,.slogan,h2{color:#16202F!important}
+    .cta-note{word-break:keep-all!important}
+    .eyebrow:before{box-shadow:0 0 10px rgba(182,141,64,.45)!important}
+    .cta{background:linear-gradient(180deg,#25456E 0%,#1E3A5F 58%,#192F4D 100%)!important;border:1px solid #162C48!important;box-shadow:0 10px 24px rgba(30,58,95,.24)!important}
+    .divider{background:#E6DFD1!important}
+    .count{background:#FFFFFF!important;border:1px solid #E2DDD2!important;color:#8C6A28!important}
+    .sample,.channel,.contact{background:#FFFFFF!important;border:1px solid #E2DDD2!important;box-shadow:0 1px 2px rgba(28,36,52,.035),0 6px 18px rgba(28,36,52,.045)!important}
+    .sample:hover,.channel:hover,.contact:hover{border-color:#C9A96A!important;box-shadow:0 2px 4px rgba(28,36,52,.05),0 12px 26px rgba(28,36,52,.075)!important}
+    .play{background:#F4ECDA!important;border:1px solid #E3D3AE!important;color:#1E3A5F!important}
+    .sample-num,.sample-sub,.channel-detail,.contact-label{color:#8B8574!important}
+    .sample-label,.channel-label,.contact-value{color:#1B2433!important}
+    .channel-label{word-break:keep-all!important}
+    footer{color:#8B8574!important;opacity:1!important}
+    .consult-backdrop{background:rgba(28,36,52,.42)!important}
+    .consult-panel{background:linear-gradient(180deg,#FFFFFF 0%,#FBF8F1 100%)!important;border-color:#E2DDD2!important;box-shadow:0 -20px 54px rgba(28,36,52,.22)!important}
+    .consult-x{background:#F7F3EA!important;border-color:#E2DDD2!important;color:#6E6858!important}
+    .consult-title,.done-title{color:#17202E!important}
+    .cfield input,.cfield textarea{background:#FFFFFF!important;border-color:#DCD5C6!important;color:#1C2434!important}
+    .cfield input::placeholder,.cfield textarea::placeholder{color:#A9A18E!important}
+    .consult-submit{box-shadow:0 10px 22px rgba(30,58,95,.24)!important}
+    .consult-error{color:#A83F38!important}
+    .consult-error a{color:#8C6A28!important}
+    .consult-fallback{background:#F4ECDA!important;border-color:#E3D3AE!important}
+    .fb-note{color:#6B5527!important}
+    .fb-btn{background:#FFFFFF!important;border-color:#E2DDD2!important;color:#1C2434!important}
+    .fb-mail{background:#FFFFFF!important;border-color:#DCCBA4!important;color:#6B5527!important}
+    .done-mark{background:#F4ECDA!important;border-color:#E0CFA6!important}
+    .done-mail{border-color:#E2DDD2!important;color:#1C2434!important}
+    .done-close{background:#F3EEE3!important;color:#1C2434!important}
+  </style>
+  <!-- ===== IVORY THEME END ===== -->
 </head>
 <body>
   <main class="page">
