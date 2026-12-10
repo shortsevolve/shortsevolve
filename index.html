@@ -867,5 +867,43 @@
       });
     })();
   </script>
+  <!-- 전화 연결 버튼 클릭 알림: 전화 앱은 그대로 열리고, 알림만 백그라운드로 보냅니다 -->
+  <script>
+    (function () {
+      'use strict';
+      var ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
+      var PAGE = '공식 홈(index)';
+      var last = 0;
+      function kstNow() {
+        var d = new Date();
+        try {
+          return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(d);
+        } catch (e) {
+          var t = new Date(d.getTime() + 9 * 3600 * 1000).toISOString();
+          return t.slice(0, 10) + ' ' + t.slice(11, 19);
+        }
+      }
+      function beacon(body) {
+        try { if (navigator.sendBeacon) return navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'application/json' })); } catch (e) {}
+        return false;
+      }
+      function log(when) {
+        var text = '[전화버튼 클릭] ' + PAGE + ' · ' + when + ' (KST)';
+        var body = JSON.stringify({ _subject: '[쇼츠 에볼브] ' + text, _gotcha: '', '알림': text, '페이지': PAGE, '한국시각': when, '주소': location.pathname });
+        try {
+          fetch(ENDPOINT, { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: body }).catch(function () { beacon(body); });
+        } catch (e) { beacon(body); }
+      }
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        var link = target && target.closest ? target.closest('a[href^="tel:"]') : null;
+        if (!link) return;
+        var now = Date.now();
+        if (now - last < 3000) return;
+        last = now;
+        log(kstNow());
+      }, true);
+    })();
+  </script>
 </body>
 </html>
