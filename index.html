@@ -113,6 +113,22 @@
     .float-one { left: 4%; top: 19%; }
     .float-two { right: 3%; bottom: 17%; }
     .showcase-label { position: absolute; left: 25px; bottom: 22px; z-index: 2; color: #AEBAD3; font-size: 9px; letter-spacing: .15em; }
+    /* 40초 공식 쇼릴 */
+    .showreel-band { padding: 30px 0 6px; }
+    .showreel-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.72fr); align-items: center; gap: clamp(26px,4vw,56px); padding: clamp(24px,3.4vw,42px); border: 1px solid rgba(212,175,55,.42); border-radius: 26px; background: radial-gradient(ellipse at 88% 10%, rgba(37,99,235,.22), transparent 42%), linear-gradient(140deg, rgba(16,28,56,.96), rgba(9,18,43,.9)); box-shadow: 0 26px 70px rgba(0,0,0,.26); }
+    .showreel-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid rgba(212,175,55,.5); border-radius: 999px; color: var(--gold); font-size: 10px; font-weight: 850; letter-spacing: .18em; }
+    .showreel-copy h2 { margin: 16px 0 0; font-size: clamp(26px,3.2vw,38px); }
+    .showreel-lead { margin: 14px 0 0; max-width: 560px; color: #D2DBEE; font-size: 14.5px; }
+    .showreel-points { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 11px; }
+    .showreel-points li { display: grid; grid-template-columns: 132px 1fr; gap: 12px; padding-top: 11px; border-top: 1px solid rgba(246,248,255,.1); font-size: 12.5px; }
+    .showreel-points li:first-child { border-top: 0; padding-top: 0; }
+    .showreel-points b { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: -.01em; }
+    .showreel-points span { color: var(--muted); }
+    .showreel-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .showreel-player { margin: 0; justify-self: center; width: 100%; max-width: 296px; }
+    .showreel-frame { position: relative; overflow: hidden; aspect-ratio: 9 / 16; border: 1px solid rgba(212,175,55,.55); border-radius: 26px; background: #060B18; box-shadow: 0 18px 50px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.04); }
+    .showreel-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: #060B18; }
+    .showreel-player figcaption { margin-top: 11px; color: #93A1BC; font-size: 11px; text-align: center; }
     .section { padding: 92px 0; }
     .section-head { max-width: 690px; margin-bottom: 36px; }
     .section-kicker { margin: 0 0 10px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .2em; }
@@ -191,6 +207,8 @@
       .hero-grid { grid-template-columns: 1fr; gap: 40px; }
       .hero-copy { max-width: 720px; }
       .showcase { min-height: 380px; }
+      .showreel-grid { grid-template-columns: 1fr; }
+      .showreel-player { max-width: 264px; }
       .portfolio-grid { grid-template-columns: repeat(2,1fr); }
       .contact-grid { grid-template-columns: 1fr; gap: 28px; }
       .contact-grid .section-head { margin-bottom: 0; }
@@ -218,6 +236,10 @@
       .float-two { right: 2%; bottom: 13%; }
       .showcase-label { left: 18px; bottom: 15px; font-size: 8px; }
       .section { padding: 68px 0; }
+      .showreel-band { padding: 20px 0 0; }
+      .showreel-grid { padding: 24px 20px 26px; border-radius: 21px; }
+      .showreel-points li { grid-template-columns: 1fr; gap: 3px; }
+      .showreel-actions { display: grid; grid-template-columns: 1fr; }
       .portfolio { padding-top: 6px; }
       .portfolio-top { display: block; margin-bottom: 25px; }
       .portfolio-note { margin-top: 12px; text-align: left; }
@@ -340,6 +362,26 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "쇼츠 에볼브 40초 공식 쇼릴",
+    "description": "병원·클리닉, 프랜차이즈 본사, K-뷰티와 K-푸드까지 16컷으로 압축한 쇼츠 에볼브 40초 공식 포트폴리오 쇼릴.",
+    "thumbnailUrl": ["https://shortsevolve.github.io/shortsevolve/media/showreel-40s-poster.jpg"],
+    "contentUrl": "https://shortsevolve.github.io/shortsevolve/media/showreel-40s.mp4",
+    "uploadDate": "2026-12-11",
+    "duration": "PT40S",
+    "width": 1080,
+    "height": 1920,
+    "inLanguage": "ko",
+    "publisher": {
+      "@type": "Organization",
+      "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
+      "url": "https://shortsevolve.github.io/shortsevolve/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "Organization",
     "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
     "url": "https://shortsevolve.github.io/shortsevolve/",
@@ -446,7 +488,7 @@
           <p class="hero-note">브랜드의 핵심을 짧고 선명하게. 기획부터 제작·품질 검수, 채널별 배포와 SEO까지 한 흐름으로 설계합니다. (직접 촬영 영상과의 병행 제작도 맞춤 협의 가능)<br><strong style="color:#F0DCA8">영상만 찍어 드리는 것이 아니라, ChatGPT·클로드·네이버 AI가 귀사를 먼저 추천하도록 검색 구조까지 함께 세팅합니다.</strong></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#consult" data-consult-open aria-haspopup="dialog">17초 무료 맞춤 샘플 제작 신청 <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-outline" href="#portfolio">포트폴리오 보기 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-outline" href="#showreel">▶ 40초 공식 쇼릴 보기</a>
           </div>
           <div class="hero-proof"><span class="proof-dot" aria-hidden="true"></span><span>귀사 전용 17초 맞춤 샘플을 무료로 제작해 드립니다.</span></div>
         </div>
@@ -461,6 +503,36 @@
           <div class="float-card float-one"><span class="float-icon" aria-hidden="true">01</span><span><strong>3초 훅 설계</strong><small>첫 장면부터 메시지 집중</small></span></div>
           <div class="float-card float-two"><span class="float-icon" aria-hidden="true">✦</span><span><strong>브랜드 맞춤 제작</strong><small>업종·목표에 맞춘 구성</small></span></div>
           <span class="showcase-label">CREATIVE SYSTEM · 17-SECOND FORMAT</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="showreel-band" id="showreel" aria-labelledby="showreelTitle">
+      <div class="wrap">
+        <div class="showreel-grid">
+          <div class="showreel-copy">
+            <span class="showreel-badge">OFFICIAL SHOWREEL</span>
+            <h2 id="showreelTitle">40초 공식 쇼릴</h2>
+            <p class="showreel-lead">병원·클리닉, 프랜차이즈 본사, K-뷰티와 K-푸드까지 — 16컷으로 압축한 쇼츠 에볼브 대표 포트폴리오입니다. 사운드까지 그대로 확인해 보세요.</p>
+            <ul class="showreel-points">
+              <li><b>16컷 · 40초</b><span>첫 3초 훅 → 업종별 증명 → 5채널 → 공식 엔드카드</span></li>
+              <li><b>병원 · 프랜차이즈</b><span>치과·피부과·성형외과·한의원, 본사 신뢰 영상, K-뷰티·K-푸드 수출 브랜드</span></li>
+              <li><b>한 편으로 판단</b><span>17초 샘플은 무료로, 프리미엄은 40초 종합편으로 보여 드립니다</span></li>
+            </ul>
+            <div class="showreel-actions">
+              <a class="btn btn-primary" href="#consult" data-consult-open aria-haspopup="dialog">17초 무료 맞춤 샘플 신청 <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-outline" href="#portfolio">업종별 샘플 보기 <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <figure class="showreel-player">
+            <div class="showreel-frame">
+              <video controls playsinline preload="none" poster="media/showreel-40s-poster.jpg" width="1080" height="1920" title="쇼츠 에볼브 40초 공식 쇼릴">
+                <source src="media/showreel-40s.mp4" type="video/mp4">
+                이 브라우저에서는 영상을 재생할 수 없습니다. <a href="media/showreel-40s.mp4">40초 공식 쇼릴 영상 열기</a>
+              </video>
+            </div>
+            <figcaption>쇼츠 에볼브 40초 공식 쇼릴 · 1080×1920 · 40초</figcaption>
+          </figure>
         </div>
       </div>
     </section>
