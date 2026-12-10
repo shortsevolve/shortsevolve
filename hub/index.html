@@ -25,8 +25,8 @@
         text: "#1C2434",          // 기본 글자 (딥 차콜)
         muted: "#6E6858"          // 보조 글자 (웜그레이)
       },
-      phone: "",                 // 전화 상담 미사용 — 비워 두면 전화 항목이 표시되지 않습니다
-      phoneDisplay: "",
+      phone: "01033580158",      // tel: 뒤에 들어갈 번호 (숫자와 +만)
+      phoneDisplay: "010-3358-0158",
       email: "shortsevolve.ai@gmail.com",
       instagramDm: "https://ig.me/m/shortsevolve",
       ctaLabel: "📩 17초 무료 맞춤 샘플 신청",
@@ -55,7 +55,7 @@
         { label: "페이스북", detail: "Facebook", url: "https://www.facebook.com/profile.php?id=61597298396840" }
       ],
       contactTitle: "직접 문의하기",
-      contactDescription: "샘플 신청은 간편 상담 창으로, 문의는 인스타그램 DM과 메일로 받습니다.",
+      contactDescription: "샘플 신청은 간편 상담 창으로, 상담은 전화·인스타그램 DM·메일로 받습니다.",
       copyrightName: "SHORTS EVOLVE"
     };
   </script>
@@ -106,6 +106,7 @@
     .channel-detail{display:block;margin-top:2px;color:var(--muted);font-size:10px}
     .arrow{flex:none;color:var(--gold);font-size:17px;line-height:1}
     .contacts{display:grid;grid-template-columns:1fr;gap:9px}
+    .contact-note{margin:12px 2px 0;color:var(--muted);font-size:11px;line-height:1.65}
     .contact{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:68px;padding:12px 13px;border:1px solid rgba(209,226,255,.12);border-radius:13px;transition:border-color .15s,transform .15s}
     .contact-label{display:block;color:var(--muted);font-size:11px}
     .contact-value{display:block;overflow-wrap:anywhere;font-size:12px;font-weight:750;margin-top:4px}
@@ -241,6 +242,7 @@
     <section id="contactSection" aria-labelledby="contactTitle">
       <div class="section-head"><div><p class="section-kicker">CONTACT</p><h2 id="contactTitle"></h2><p class="section-desc" id="contactDescription"></p></div></div>
       <div class="contacts" id="contacts"></div>
+      <p class="contact-note" id="contactNote">※ 미팅·제작 중에는 전화를 바로 못 받는 경우가 많습니다. 부재 시 간편 상담 신청·인스타 DM(@shortsevolve)·공식 이메일로 남겨 주시면 전담 매니저가 가장 빠르게 안내해 드립니다.</p>
     </section>
     <footer id="footer"></footer>
     <noscript>이 페이지를 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
@@ -276,7 +278,10 @@
         <div class="consult-fallback" id="consultFallback" hidden>
           <p class="fb-note">아래 방법으로 바로 연락 주시면 더 빠르게 도와드리겠습니다. 적어 주신 내용은 메일 버튼을 누르면 그대로 담깁니다.</p>
           <a class="fb-btn fb-mail" id="consultMailLink" href="mailto:shortsevolve.ai@gmail.com">✉ 적은 내용으로 메일 보내기</a>
-          <a class="fb-btn" href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">💬 인스타그램 DM으로 문의</a>
+          <div class="fb-pair">
+            <a class="fb-btn" href="tel:010-3358-0158">☎ 전화 상담</a>
+            <a class="fb-btn" href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">💬 인스타그램 DM</a>
+          </div>
         </div>
         <p class="consult-privacy">남겨 주신 정보는 상담과 맞춤 샘플 제작 안내에만 사용합니다.</p>
       </form>
@@ -340,9 +345,13 @@
       const contact = (title, value, href) => {
         const a = node('a','contact'); a.href = href; const label = node('span');
         label.append(node('span','contact-label',title),node('span','contact-value',value)); a.append(label); addArrow(a); $('contacts').append(a);
+        return a;
       };
-      if (email && hasEmail) contact('이메일', email, 'mailto:' + email);
+      if (phone) contact('전화 상담', CONFIG.phoneDisplay || phone, 'tel:' + phone);
+      const quick = contact('간편 상담', '업체명·연락처만 남기면 30초', '#cta');
+      quick.setAttribute('data-consult-open', '');
       const dmUrl = cleanWebUrl(CONFIG.instagramDm || '');
+      if (email && hasEmail) contact('이메일', email, 'mailto:' + email);
       if (dmUrl) contact('인스타그램 DM', '@shortsevolve', dmUrl);
       $('contactSection').hidden = !$('contacts').children.length;
       text('footer', CONFIG.copyrightName ? '© ' + CONFIG.copyrightName : '');
