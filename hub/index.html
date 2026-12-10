@@ -91,6 +91,13 @@
     .section-desc{margin:6px 0 0;color:var(--muted);font-size:12px;word-break:keep-all}
     .count{flex:none;padding:4px 8px;border:1px solid rgba(212,175,55,.3);border-radius:20px;color:var(--gold);font-size:10px;letter-spacing:.04em}
     .samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .showreel{margin:0;padding:14px;border:1px solid rgba(212,175,55,.4);border-radius:18px;background:var(--surface);box-shadow:0 2px 10px rgba(28,36,52,.05)}
+    .showreel-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}
+    .showreel-kicker{margin:0;color:var(--gold);font-size:9.5px;font-weight:800;letter-spacing:.16em}
+    .showreel-desc{margin:7px 0 0;color:var(--muted);font-size:11.5px;line-height:1.6;word-break:keep-all}
+    .showreel-frame{position:relative;overflow:hidden;width:min(100%,232px);margin:13px auto 0;aspect-ratio:9/16;border:1px solid rgba(182,141,64,.35);border-radius:14px;background:#0B1428;box-shadow:0 10px 26px rgba(28,36,52,.16)}
+    .showreel-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#0B1428}
+    .showreel-note{margin:10px 0 0;color:var(--muted);font-size:10.5px;text-align:center}
     .sample{position:relative;display:flex;min-height:116px;flex-direction:column;justify-content:space-between;gap:16px;padding:15px;border:1px solid rgba(209,226,255,.10);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.035),transparent),var(--surface);transition:border-color .15s,transform .15s}
     .sample:hover,.channel:hover,.contact:hover{border-color:var(--gold)}
     .sample:active,.channel:active,.contact:active{transform:scale(.985)}
@@ -228,6 +235,23 @@
         <p class="cta-note" id="ctaNote"></p>
       </div>
     </header>
+    <section id="showreelSection" aria-labelledby="showreelTitle">
+      <div class="showreel">
+        <div class="showreel-head">
+          <p class="showreel-kicker">OFFICIAL SHOWREEL</p>
+          <p class="showreel-kicker" style="color:var(--muted);letter-spacing:.06em">40 SEC · 1080×1920</p>
+        </div>
+        <h2 id="showreelTitle" style="margin:7px 0 0;font-size:21px;letter-spacing:-.05em">40초 공식 쇼릴</h2>
+        <p class="showreel-desc">병원·프랜차이즈·K뷰티·K푸드까지 16컷. 대표작 한 편으로 제작 수준을 바로 확인하세요.</p>
+        <div class="showreel-frame">
+          <video controls playsinline preload="none" poster="../media/showreel-40s-poster.jpg" width="1080" height="1920" title="쇼츠 에볼브 40초 공식 쇼릴">
+            <source src="../media/showreel-40s.mp4" type="video/mp4">
+            이 브라우저에서는 영상을 재생할 수 없습니다. <a href="../media/showreel-40s.mp4">40초 공식 쇼릴 영상 열기</a>
+          </video>
+        </div>
+        <p class="showreel-note">쇼츠 에볼브 40초 공식 쇼릴 · 누르면 바로 재생됩니다</p>
+      </div>
+    </section>
     <div class="divider" aria-hidden="true"></div>
     <section id="samplesSection" aria-labelledby="samplesTitle">
       <div class="section-head"><div><p class="section-kicker">PORTFOLIO</p><h2 id="samplesTitle"></h2><p class="section-desc" id="samplesDescription"></p></div><span class="count" id="sampleCount"></span></div>
