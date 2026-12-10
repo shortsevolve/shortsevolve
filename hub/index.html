@@ -25,9 +25,10 @@
         text: "#1C2434",          // 기본 글자 (딥 차콜)
         muted: "#6E6858"          // 보조 글자 (웜그레이)
       },
-      phone: "01033580158",       // tel: 뒤에 들어갈 번호 (숫자와 +만)
-      phoneDisplay: "010-3358-0158",
+      phone: "",                 // 전화 상담 미사용 — 비워 두면 전화 항목이 표시되지 않습니다
+      phoneDisplay: "",
       email: "shortsevolve.ai@gmail.com",
+      instagramDm: "https://ig.me/m/shortsevolve",
       ctaLabel: "📩 17초 무료 맞춤 샘플 신청",
       ctaNote: "업체명·업종·연락처만 남겨 주시면 17초 맞춤 샘플 1편을 무료로 제작해 드립니다.",
       ctaMailSubject: "[샘플 신청] 귀사 전용 17초 맞춤 샘플",
@@ -51,11 +52,10 @@
         { label: "인스타그램", detail: "Instagram", url: "https://www.instagram.com/shortsevolve" },
         { label: "스레드", detail: "Threads", url: "https://www.threads.com/@shortsevolve.studio" },
         { label: "틱톡", detail: "TikTok", url: "https://www.tiktok.com/@shortsevolve" },
-        { label: "페이스북", detail: "Facebook", url: "https://www.facebook.com/profile.php?id=61597298396840" },
-        { label: "카카오톡 채널", detail: "KakaoTalk", url: "https://pf.kakao.com/_xahqxmX" }
+        { label: "페이스북", detail: "Facebook", url: "https://www.facebook.com/profile.php?id=61597298396840" }
       ],
       contactTitle: "직접 문의하기",
-      contactDescription: "샘플 신청은 메일로, 급한 상담은 전화로 연락해 주세요.",
+      contactDescription: "샘플 신청은 간편 상담 창으로, 문의는 인스타그램 DM과 메일로 받습니다.",
       copyrightName: "SHORTS EVOLVE"
     };
   </script>
@@ -276,10 +276,7 @@
         <div class="consult-fallback" id="consultFallback" hidden>
           <p class="fb-note">아래 방법으로 바로 연락 주시면 더 빠르게 도와드리겠습니다. 적어 주신 내용은 메일 버튼을 누르면 그대로 담깁니다.</p>
           <a class="fb-btn fb-mail" id="consultMailLink" href="mailto:shortsevolve.ai@gmail.com">✉ 적은 내용으로 메일 보내기</a>
-          <div class="fb-pair">
-            <a class="fb-btn" href="tel:+821033580158">☎ 전화 상담</a>
-            <a class="fb-btn" href="https://pf.kakao.com/_xahqxmX/chat" target="_blank" rel="noopener noreferrer">💬 카톡 1:1</a>
-          </div>
+          <a class="fb-btn" href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">💬 인스타그램 DM으로 문의</a>
         </div>
         <p class="consult-privacy">남겨 주신 정보는 상담과 맞춤 샘플 제작 안내에만 사용합니다.</p>
       </form>
@@ -345,7 +342,8 @@
         label.append(node('span','contact-label',title),node('span','contact-value',value)); a.append(label); addArrow(a); $('contacts').append(a);
       };
       if (email && hasEmail) contact('이메일', email, 'mailto:' + email);
-      if (phone) contact('전화 상담', CONFIG.phoneDisplay || phone, 'tel:' + phone);
+      const dmUrl = cleanWebUrl(CONFIG.instagramDm || '');
+      if (dmUrl) contact('인스타그램 DM', '@shortsevolve', dmUrl);
       $('contactSection').hidden = !$('contacts').children.length;
       text('footer', CONFIG.copyrightName ? '© ' + CONFIG.copyrightName : '');
     })();
