@@ -321,6 +321,17 @@ body.consult-open{overflow:hidden}
     .apx-term { margin: 14px 0 0; font-size: 12px; color: var(--muted); line-height: 1.75; }
     .apx-term b { color: var(--gold); }
     .apx-note { margin: 10px 0 0; font-size: 10.8px; color: #8F8B7E; line-height: 1.65; }
+    /* ---------- 4가지 핵심 혜택 + GEO 미니 쇼룸 ---------- */
+    .geo4c { margin: 22px 0 0; padding: 16px 15px 15px; border: 1px solid rgba(212,175,55,.42); border-radius: 16px; background: radial-gradient(ellipse at 92% 0%,rgba(212,175,55,.20),transparent 55%), linear-gradient(165deg,rgba(26,27,33,.95),rgba(12,13,16,.95)); }
+    .geo4c h2 { margin: 5px 0 0; font-size: 18px; }
+    .geo4c-lead { margin: 9px 0 0; color: #DCD6C6; font-size: 12px; line-height: 1.72; word-break: keep-all; }
+    .geo4c-lead b { color: var(--gold); font-weight: 820; }
+    .geo4c-list { list-style: none; margin: 13px 0 0; padding: 0; display: grid; gap: 8px; }
+    .geo4c-list > li { display: flex; gap: 10px; padding: 11px 12px; border: 1px solid rgba(212,175,55,.18); border-radius: 11px; background: rgba(12,13,16,.5); }
+    .geo4c-no { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid rgba(212,175,55,.45); border-radius: 7px; color: var(--gold); font-size: 11px; font-weight: 850; }
+    .geo4c-list strong { display: block; font-size: 12.6px; font-weight: 820; line-height: 1.42; letter-spacing: -.02em; word-break: keep-all; }
+    .geo4c-list div > span { display: block; margin-top: 3px; color: var(--muted); font-size: 11.2px; line-height: 1.6; word-break: keep-all; }
+
     @media (max-width: 620px) { .apx-two { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -457,7 +468,7 @@ body.consult-open{overflow:hidden}
         <p class="svc-title">브랜딩 서비스 <span>4종 · 영상과 별도</span></p>
         <ul class="svc-list" aria-label="브랜딩 서비스 4종">
           <li>
-            <span><span class="svc-name">모바일 브랜드 홈페이지</span><span class="svc-desc">전용 랜딩 1페이지 제작 · 도메인·서버 평생 무료 · 3~4일 완료</span></span>
+            <span><span class="svc-name">AI 검색 최적화(GEO 미니 쇼룸) 모바일 홈페이지</span><span class="svc-desc">AI가 먼저 읽고 추천하는 모바일 쇼룸 · 도메인·서버 평생 무료 · 3~4일 완료</span></span>
             <span class="svc-price">100만 원</span>
           </li>
           <li>
@@ -465,7 +476,7 @@ body.consult-open{overflow:hidden}
             <span class="svc-price">100만 원</span>
           </li>
           <li>
-            <span><span class="svc-name">검색 · AI 노출 최적화</span><span class="svc-desc">홈페이지·채널 검색어·AI 답변 구조 세팅 및 검색엔진 등록 · 3~4일 완료</span></span>
+            <span><span class="svc-name">SEO·GEO 검색·AI 노출 최적화</span><span class="svc-desc">홈페이지·채널 검색어·AI 답변 구조 세팅 및 검색엔진 등록 · 3~4일 완료</span></span>
             <span class="svc-price">100만 원</span>
           </li>
           <li>
@@ -487,6 +498,18 @@ body.consult-open{overflow:hidden}
   </section>
 
 
+  <section class="geo4c" id="benefits" aria-label="4가지 핵심 혜택 · GEO 미니 쇼룸">
+    <p class="sec-kicker">4 CORE BENEFITS</p>
+    <h2>저희가 드리는 홈페이지는<br>일반 홈페이지가 아닙니다</h2>
+    <p class="geo4c-lead">AI가 직접 찾아오는 <b>GEO 미니 쇼룸</b> — 챗GPT·퍼플렉시티·제미나이가 귀사의 영상과 강점을 먼저 읽고 고객에게 추천하도록 설계한 차세대 모바일 쇼룸입니다. 네이버·구글 광고비로 억지로 띄우는 구형 홈페이지와 다릅니다.</p>
+    <ul class="geo4c-list">
+      <li><span class="geo4c-no" aria-hidden="true">①</span><div><strong>맞춤 AI 쇼츠 영상 12편</strong><span>본편 10편(22~25초) + 서비스 2편(17초·45초)</span></div></li>
+      <li><span class="geo4c-no" aria-hidden="true">②</span><div><strong>멀티채널 세팅 &amp; 운영</strong><span>유튜브·인스타그램·틱톡·페이스북 등 5개 채널 개설·연결 + 12편 동시 업로드</span></div></li>
+      <li><span class="geo4c-no" aria-hidden="true">③</span><div><strong>AI 검색 최적화(GEO 미니 쇼룸)</strong><span>AI가 먼저 읽고 추천하는 모바일 홈페이지 · 도메인·서버 평생 무료</span></div></li>
+      <li><span class="geo4c-no" aria-hidden="true">④</span><div><strong>SEO·GEO 검색 최적화 + 5일 안정화 후 완전 인수인계</strong><span>검색·AI 노출 세팅 후 5일 차 운영법까지 인계 · 이후 월 관리비 0원</span></div></li>
+    </ul>
+  </section>
+
 <section class="apx-wrap" id="premium-benefits" aria-label="프리미엄 4가지 혜택 쉬운 안내">
   <div class="wrap">
     <details class="apx">
@@ -494,7 +517,7 @@ body.consult-open{overflow:hidden}
         <span class="apx-t">
           <em>별첨 · PREMIUM 4 BENEFITS</em>
           <strong>프리미엄 4가지 혜택, 쉬운 말로</strong>
-          <span>영상 12편 · 5채널 · AI 추천 구조 · 초기 5일 집중 세팅·안정화 후 직접 운영할 수 있게 넘겨드림 — 정가 800만 원 구성을 네 가지로 나눠, 어려운 말 없이 적었습니다.</span>
+          <span>맞춤 AI 쇼츠 12편 · 멀티채널 세팅·운영 · AI 검색 최적화(GEO 미니 쇼룸) · SEO·GEO 최적화와 5일 안정화 후 완전 인수인계(이후 월 관리비 0원) — 정가 800만 원 구성을 네 가지로 나눠, 어려운 말 없이 적었습니다.</span>
         </span>
         <span class="apx-btn"><span class="o">＋ 펼쳐 보기</span><span class="c">－ 접기</span></span>
       </summary>
@@ -512,13 +535,13 @@ body.consult-open{overflow:hidden}
             <p class="easy"><b>쉽게 말하면</b> — 손님이 이미 지나다니는 거리에 가게 다섯 개를 나란히 세워 두는 일입니다. 어느 문으로 들어와도 같은 가게를 만나게 됩니다.</p>
           </li>
           <li class="apx-item">
-            <h3>③ AI 추천 구조 — 모바일 홈 + 검색·AI 노출 + 채널 일치 <em>홈페이지 100만 + 검색·AI 100만 · 3~4일 완료 · 정가 200만 원</em></h3>
-            <p>세 가지를 한 벌로 합니다. 첫째, <b>모바일 홈페이지 한 장</b>을 만들어 드립니다(도메인·서버 평생 무료). 사진만 붙인 명함이 아니라, 진료 분야·비용·진행 절차·오시는 길·자주 받는 질문을 글과 표로 정리한 안내서입니다. 둘째, 그 홈페이지와 다섯 채널을 <b>AI와 검색이 읽기 좋은 형태</b>로 정리하고 검색 쪽에 정보를 알립니다. 셋째, 다섯 채널과 홈페이지의 이름·전화번호·주소·영업시간·비용을 <b>한 글자까지 일치</b>시킵니다.</p>
+            <h3>③ AI 검색 최적화(GEO 미니 쇼룸) — 모바일 홈 + 검색·AI 노출 + 채널 일치 <em>홈페이지 100만 + 검색·AI 100만 · 3~4일 완료 · 정가 200만 원</em></h3>
+            <p><b>흔한 일반 홈페이지가 아닙니다.</b> 네이버·구글에 광고비를 써서 억지로 띄우는 구형 홈페이지가 아니라, <b>챗GPT·퍼플렉시티·제미나이 같은 AI 검색 엔진이 고객의 영상과 강점을 먼저 읽고 추천하도록 설계한 차세대 모바일 쇼룸</b>입니다. 세 가지를 한 벌로 합니다. 첫째, <b>모바일 홈페이지 한 장</b>을 만들어 드립니다(도메인·서버 평생 무료). 사진만 붙인 명함이 아니라, 진료 분야·비용·진행 절차·오시는 길·자주 받는 질문을 질문형 소제목·표·FAQ·구조화 데이터로 정리해 AI가 인용할 근거를 페이지 안에 남기는 안내서입니다. 둘째, 그 홈페이지와 다섯 채널을 <b>AI와 검색이 읽기 좋은 형태</b>로 정리하고 검색 쪽에 정보를 알립니다. 셋째, 다섯 채널과 홈페이지의 이름·전화번호·주소·영업시간·비용을 <b>한 글자까지 일치</b>시킵니다.</p>
             <p class="easy"><b>쉽게 말하면</b> — 병원 로비의 안내 직원이 요즘은 AI입니다. 손님이 "이 근처에서 잘하는 치과 추천해 줘"라고 AI에게 물으면, AI는 읽을 자료를 골라 답합니다. 우리 병원 소개서가 없으면 다른 병원을 답으로 냅니다. 저희는 그 소개서를 만들어 드리는 일입니다. 아무리 실력이 좋아도 이력서가 없으면 면접을 못 보는 것과 같습니다.</p>
             <p class="note apx-note">한 가지만 분명히 말씀드립니다. AI는 여러 자료를 스스로 골라 답하기 때문에 <b>어느 AI에서든 100% 나온다고 약속드릴 수는 없습니다.</b> 저희가 약속드리는 것은 AI와 검색이 읽고 인용할 수 있는 상태를 최대한 갖춰 드리는 일입니다.</p>
           </li>
           <li class="apx-item">
-            <h3>④ 초기 5일 집중 세팅·안정화 후 직접 운영할 수 있게 넘겨드림 <em>1~4일 세팅·12편 업로드 → 5일 차 안정화 후 직접 운영 넘겨드림 · 5일 완료 · 정가 100만 원</em></h3>
+            <h3>④ SEO·GEO 최적화 확인 + 5일 안정화 후 완전 인수인계 <em>1~4일 세팅·12편 업로드 → 5일 차 안정화 후 직접 운영 넘겨드림 · 5일 완료 · 정가 100만 원 · 이후 월 관리비 0원</em></h3>
             <p>1일 차부터 4일 차까지 다섯 채널을 열고 서로 연결한 뒤, 12편을 다섯 곳에 올리고 채널 이름·소개글·연락처·영업시간을 한 글자까지 맞춰 <b>세팅을 끝냅니다.</b> 5일 차까지는 <b>매일</b> 세팅 진행 상황과 <b>운영 자료·도표·반응 리포트</b>로 채널이 자리를 잡도록 <b>집중 안정화</b>합니다. 업로드가 제대로 됐는지, 링크가 살아 있는지, 조회와 반응이 어긋나지 않는지 확인하고 바로 고칩니다.</p>
             <p>5일 차에 <b>다섯 채널 운영을 그대로 넘겨드리고</b> 저희는 물러납니다. 대표님과 직원분께 다섯 채널의 <b>기본 운영법</b>(무엇을 언제 올리는지, 프로필과 고정 댓글을 어떻게 고치는지)과 <b>운영 자료·도표·반응 리포트 보는 법</b>(조회·유입·반응을 어디서 어떻게 보는지)을 한 번에 설명해 드립니다. 채널·홈페이지·검색 구조(SEO·GEO·AEO)는 이미 세팅되어 있으므로, 이후에는 직원분이 영상을 직접 올리시면 됩니다.</p>
             <p class="easy"><b>쉽게 말하면</b> — 영상과 다섯 채널을 3~4일 안에 세팅하고, 5일 차까지 반응을 보며 고친 뒤, 5일 완성 후 직접 운영할 수 있게 운영법과 자료까지 넘겨드리는 일입니다. 매달 관리비 없이 직접 운영하실 수 있는 상태로 끝냅니다.</p>
