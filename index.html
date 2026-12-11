@@ -194,6 +194,7 @@
     .contact-value { color: var(--text); font-size: 14px; font-weight: 700; }
     .contact-value:hover { color: var(--gold); }
     .channels { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 8px; }
+    .channels > .channel:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .channel { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 0 15px; border: 1px solid rgba(246,248,255,.1); border-radius: 12px; background: rgba(16,28,56,.78); transition: border-color .2s ease, background .2s ease; }
     .channel:hover { border-color: var(--line); background: rgba(16,28,56,1); }
     .channel span:first-child { font-size: 13px; font-weight: 750; }
