@@ -383,6 +383,35 @@ body.consult-open{overflow:hidden}
     .faq-item p a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
     .faq-more{margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
     .faq-more a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
+    /* ---------- 4가지 핵심 혜택 + GEO 미니 쇼룸 ---------- */
+    .geo4-hero { margin-top: 34px; padding: clamp(24px,4vw,40px); border: 1px solid rgba(212,175,55,.55); border-radius: 22px; background: radial-gradient(ellipse at 92% 8%,rgba(37,99,235,.26),transparent 42%), linear-gradient(135deg,#121F3E,#0C1A38); box-shadow: 0 20px 55px rgba(0,0,0,.28); }
+    .geo4-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--gold); font-size: 10px; font-weight: 850; letter-spacing: .18em; }
+    .geo4-hero h3 { margin: 14px 0 0; font-size: clamp(21px,2.7vw,30px); line-height: 1.35; letter-spacing: -.04em; }
+    .geo4-hero h3 strong { color: #F0DCA8; font-weight: 850; }
+    .geo4-copy { margin: 14px 0 0; max-width: 900px; color: #D6DFF0; font-size: 15px; line-height: 1.8; }
+    .geo4-copy strong { color: #FFFFFF; font-weight: 800; }
+    .geo4-flow { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin: 22px 0 0; padding: 0; }
+    .geo4-flow li { padding: 13px 14px; border: 1px solid rgba(246,248,255,.12); border-radius: 12px; background: rgba(8,15,36,.55); color: #DCE4F4; font-size: 12.5px; line-height: 1.55; }
+    .geo4-flow span { display: block; margin-bottom: 5px; color: var(--gold); font-size: 9.5px; font-weight: 850; letter-spacing: .16em; }
+    .geo4-list { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 16px 0 0; padding: 0; }
+    .geo4-item { padding: 22px 20px; border: 1px solid rgba(212,175,55,.24); border-radius: 16px; background: rgba(16,28,56,.88); }
+    .geo4-no { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(212,175,55,.45); color: var(--gold); font-size: 13px; font-weight: 850; }
+    .geo4-item h3 { margin: 12px 0 0; font-size: 15.5px; line-height: 1.42; letter-spacing: -.03em; }
+    .geo4-item p { margin: 9px 0 0; color: var(--muted); font-size: 12.8px; line-height: 1.7; }
+    .geo4-item p strong { color: #F0DCA8; font-weight: 800; }
+    .geo4-note { margin: 16px 0 0; color: #8E9AB4; font-size: 11.5px; line-height: 1.7; }
+    @media (max-width: 900px) {
+      .geo4-list { grid-template-columns: repeat(2,1fr); }
+      .geo4-flow { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 640px) {
+      .geo4-hero { padding: 22px 18px; border-radius: 18px; }
+      .geo4-copy { font-size: 13.5px; }
+      .geo4-list { grid-template-columns: 1fr; gap: 10px; }
+      .geo4-item { padding: 18px 17px; }
+      .geo4-flow li { font-size: 11.8px; }
+    }
+
   </style>
   <script type="application/ld+json">
   {
@@ -423,6 +452,14 @@ body.consult-open{overflow:hidden}
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "제공해 주시는 홈페이지는 일반 홈페이지와 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "흔한 서비스용 홈페이지가 아니라 챗GPT·퍼플렉시티·제미나이 같은 AI 검색 엔진이 귀원의 영상과 강점을 먼저 읽고 환자에게 추천하도록 설계한 AI 검색 최적화(GEO) 미니 쇼룸입니다. 진료 분야·비용 기준·오시는 길·FAQ를 질문형 글과 표·구조화 데이터로 정리해 AI가 인용할 근거를 페이지 안에 남기고, 도메인·서버는 평생 무료입니다."
+      }
+    },
     {
       "@type": "Question",
       "name": "개원 전인데 미리 만들 수 있나요?",
@@ -485,6 +522,7 @@ body.consult-open{overflow:hidden}
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#track">과목별 트랙</a>
         <a href="#portfolio">포트폴리오</a>
+        <a href="#benefits">4대 혜택</a>
         <a href="#system">제작 시스템</a>
         <a href="#medical">의료광고 안내</a>
         <a href="../guide/">AI 검색 백과사전</a>
@@ -500,7 +538,7 @@ body.consult-open{overflow:hidden}
           <span class="eyebrow">HOSPITAL &amp; CLINIC BRAND STUDIO</span>
           <h1>개원·이전 병의원<br><span class="accent">17~25초 전문</span><br>스튜디오</h1>
           <p class="hero-sub">치과 · 피부과 · 한의원 · 안과 · 성형외과 5과목 17~25초 쇼츠</p>
-          <p class="hero-note">원장님 얼굴과 병원 이름을 넣은 17초 쇼츠를, 촬영·배우·스튜디오 없이 제작합니다. 5대 채널 동시 배포와 검색 노출까지 한 팀이 맡고, 의료법상 제한되는 표현은 처음부터 쓰지 않습니다.<br><strong style="color:#F0DCA8">ChatGPT·클로드·네이버 AI가 귀원을 먼저 추천하도록 영상 + 검색 구조까지 함께 세팅합니다.</strong></p>
+          <p class="hero-note">원장님 얼굴과 병원 이름을 넣은 17초 쇼츠를, 촬영·배우·스튜디오 없이 제작합니다. 5대 채널 동시 배포와 검색 노출까지 한 팀이 맡고, 의료법상 제한되는 표현은 처음부터 쓰지 않습니다.<br><strong style="color:#F0DCA8">AI가 먼저 찾아 읽고 추천하는 GEO 미니 쇼룸(검색 구조)까지 함께 세팅합니다.</strong></p>
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" data-consult-open>병원 전용 17초 샘플 신청 <span aria-hidden="true">↗</span></button>
             <a class="btn btn-outline" href="#portfolio">병원 샘플 5편 보기 <span aria-hidden="true">↓</span></a>
@@ -673,6 +711,52 @@ body.consult-open{overflow:hidden}
       </div>
     </section>
 
+    <section class="section geo4" id="benefits" aria-labelledby="geo4Title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">4 CORE BENEFITS · AI SEARCH ERA</p>
+          <h2 id="geo4Title">한 번의 계약에,<br>네 가지가 함께 옵니다</h2>
+          <p class="section-intro">영상만 납품하고 끝나는 곳이 아닙니다. 영상 12편 · 멀티채널 · GEO 미니 쇼룸 · SEO·GEO 최적화와 인수인계까지, 환자가 AI에게 병원을 묻는 시대에 실제로 예약으로 이어지는 구조를 한 팀이 세팅합니다.</p>
+        </div>
+
+        <div class="geo4-hero">
+          <p class="geo4-tag">AI SEARCH OPTIMIZED · GEO MINI SHOWROOM</p>
+          <h3>흔한 일반 홈페이지가 아닙니다 —<br>AI가 직접 찾아오는 <strong>GEO 미니 쇼룸</strong></h3>
+          <p class="geo4-copy">네이버·구글에 광고비를 써서 억지로 띄우는 구형 홈페이지가 아니라, <strong>챗GPT·퍼플렉시티·제미나이 등 AI 검색 엔진이 귀원의 영상과 강점을 먼저 읽고 고객에게 자동으로 추천해 주도록 설계된 차세대 모바일 쇼룸</strong>을 함께 구축해 드립니다.</p>
+          <ol class="geo4-flow">
+            <li><span>STEP 01</span>AI가 읽는 글·표·구조로 제작</li>
+            <li><span>STEP 02</span>AI가 영상과 강점을 인용</li>
+            <li><span>STEP 03</span>고객의 질문에 먼저 추천</li>
+            <li><span>STEP 04</span>문의·예약으로 연결</li>
+          </ol>
+        </div>
+
+        <ol class="geo4-list">
+          <li class="geo4-item">
+            <span class="geo4-no" aria-hidden="true">①</span>
+            <h3>맞춤 AI 쇼츠 영상 12편</h3>
+            <p><strong>본편 10편(22~25초) + 서비스 2편(17초·45초)</strong> — 대본·편집·자막·목소리·검수까지 저희가 합니다.</p>
+          </li>
+          <li class="geo4-item">
+            <span class="geo4-no" aria-hidden="true">②</span>
+            <h3>멀티채널 세팅 &amp; 운영</h3>
+            <p>유튜브·인스타그램·틱톡·페이스북 등 <strong>5개 채널</strong>을 개설·연결하고 12편을 동시에 업로드합니다.</p>
+          </li>
+          <li class="geo4-item">
+            <span class="geo4-no" aria-hidden="true">③</span>
+            <h3>AI 검색 최적화<br>(GEO 미니 쇼룸)</h3>
+            <p>AI가 먼저 읽고 추천하는 <strong>모바일 홈페이지</strong> — 도메인·서버 평생 무료.</p>
+          </li>
+          <li class="geo4-item">
+            <span class="geo4-no" aria-hidden="true">④</span>
+            <h3>SEO·GEO 검색 최적화 + 5일 안정화 후 완전 인수인계</h3>
+            <p>검색·AI 노출을 세팅하고 5일 차에 운영법까지 넘겨드립니다. <strong>이후 월 관리비 0원.</strong></p>
+          </li>
+        </ol>
+        <p class="geo4-note">AI는 여러 자료를 스스로 골라 답하기 때문에 특정 AI에서 100% 노출된다고 약속드릴 수는 없습니다. 저희가 하는 일은 AI와 검색이 읽고 인용할 수 있는 상태를 최대한 갖추는 것입니다.</p>
+      </div>
+    </section>
+
     <section class="section system-section" id="system">
       <div class="wrap">
         <div class="section-head">
@@ -717,7 +801,7 @@ body.consult-open{overflow:hidden}
         <div class="section-head">
           <p class="section-kicker">AI SEARCH STRUCTURE</p>
           <h2>환자가 AI에게 묻는 시대,<br>공식 페이지가 답해야 합니다</h2>
-          <p class="section-intro">"○○동 치과 추천해 줘"를 ChatGPT에 묻는 환자가 늘고 있습니다. AI는 공식 페이지의 글과 모든 채널에서 일치하는 정보를 근거로 병원을 추천합니다. 쇼츠 에볼브는 영상과 함께 그 구조를 세팅합니다.</p>
+          <p class="section-intro">"○○동 치과 추천해 줘"를 ChatGPT에 묻는 환자가 늘고 있습니다. AI는 공식 페이지의 글과 모든 채널에서 일치하는 정보를 근거로 병원을 추천합니다. 쇼츠 에볼브는 영상과 함께, AI가 먼저 읽고 추천하는 <strong>GEO 미니 쇼룸</strong>과 그 구조를 세팅합니다.</p>
         </div>
         <div class="steps">
           <article class="step"><div class="step-number"><span>STEP 01</span><span>01</span></div><h3>환자 질문 설계</h3><p>과목별로 환자가 실제로 검색하는 질문을 뽑아 영상 첫 3초와 페이지 소제목에 같은 말로 배치합니다.</p></article>
@@ -760,6 +844,7 @@ body.consult-open{overflow:hidden}
           <p class="section-intro">상담 전에 가장 많이 확인하시는 내용을 정리했습니다.</p>
         </div>
         <div class="faq-list">
+          <details class="faq-item"><summary>제공해 주시는 홈페이지는 일반 홈페이지와 무엇이 다른가요?</summary><p>흔한 서비스용 홈페이지가 아니라, 챗GPT·퍼플렉시티·제미나이 같은 AI 검색 엔진이 귀원의 영상과 강점을 먼저 읽고 환자에게 추천하도록 설계한 <b>AI 검색 최적화(GEO) 미니 쇼룸</b>입니다. 광고비로 노출을 사는 구형 홈페이지와 달리, 진료 분야·비용 기준·오시는 길·FAQ를 질문형 글과 표·구조화 데이터로 정리해 AI가 인용할 근거를 페이지 안에 남기고, 도메인·서버는 평생 무료입니다.</p></details>
           <details class="faq-item"><summary>개원 전인데 미리 만들 수 있나요?</summary><p>가능합니다. 개원 3~4주 전에 17초 맞춤 샘플을 만들고, 개원일에 맞춰 5개 채널에 배포하는 일정이 가장 안정적입니다. 인테리어·장비 사진과 원장님 인사말만 있으면 촬영 없이 제작할 수 있습니다.</p></details>
           <details class="faq-item"><summary>원장님이 영상에 꼭 나와야 하나요?</summary><p>필수는 아닙니다. 진료 장면과 병원 공간 중심으로 제작할 수 있습니다. 다만 '누가 진료하는가'는 환자 신뢰에 크게 작용하므로, 얼굴을 내세우지 않더라도 인터뷰형 17초 한 편을 함께 두는 것을 권합니다.</p></details>
           <details class="faq-item"><summary>의료광고 심의는 누가 받나요?</summary><p>심의 대상 여부 판단과 접수·승인은 의료기관인 병원이 합니다. 쇼츠 에볼브는 제작 단계에서 위험 표현을 1차 점검해 알리고, 병원이 승인한 내용으로 최종본을 만듭니다. 심의 통과를 보장하지는 않습니다.</p></details>
