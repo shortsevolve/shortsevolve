@@ -1,1 +1,935 @@
-placeholder (brand page being uploaded)
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A1128">
+  <meta name="description" content="기업·K-뷰티·K-푸드 브랜드의 제품 소개부터 해외 수출까지. 17~25초 AI 쇼츠 제작과 5대 채널 동시 배포, SEO/GEO 최적화를 한 팀으로 해결하는 브랜드 전환 전문 스튜디오 쇼츠 에볼브.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://shortsevolve.github.io/shortsevolve/brand/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="쇼츠 에볼브 브랜드 스튜디오">
+  <meta property="og:title" content="기업·K-뷰티·K-푸드·수출 브랜드 전환 쇼츠 전문 스튜디오 | 쇼츠 에볼브">
+  <meta property="og:description" content="제품 소개부터 K-뷰티·K-푸드 수출까지. 17~25초 쇼츠 제작과 5대 채널 동시 배포, SEO/GEO까지 한 팀으로 해결합니다.">
+  <meta property="og:url" content="https://shortsevolve.github.io/shortsevolve/brand/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/mI_IGaS4ev4/hqdefault.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>기업·K-뷰티·K-푸드·수출 브랜드 전환 쇼츠 전문 스튜디오 | 쇼츠 에볼브</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0A1128;
+      --card: #101C38;
+      --blue: #2563EB;
+      --gold: #D4AF37;
+      --text: #F6F8FF;
+      --muted: #AEBAD3;
+      --line: rgba(212, 175, 55, .30);
+      --max: 1160px;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid rgba(246,248,255,.08);
+      background: rgba(10,17,40,.88); backdrop-filter: blur(16px);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: max-content; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      color: var(--gold); border: 1px solid var(--line); background: linear-gradient(145deg, rgba(37,99,235,.28), rgba(16,28,56,.9));
+      font-size: 13px; font-weight: 800; letter-spacing: -.08em;
+    }
+    .brand-logo { object-fit: cover; background: #0A1128; }
+    .brand-name { display: grid; gap: 1px; line-height: 1.1; }
+    .brand-name strong { font-size: 14px; letter-spacing: .035em; }
+    .brand-name span { color: var(--gold); font-size: 9px; letter-spacing: .22em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 34px); color: #D3DBEC; font-size: 13px; }
+    .nav-links a:not(.nav-cta):hover { color: var(--gold); }
+    .nav-cta { padding: 11px 17px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 700; }
+    .nav-cta:hover { background: rgba(212,175,55,.10); }
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden; padding: 92px 0 88px;
+      background:
+        radial-gradient(ellipse at 77% 44%, rgba(37,99,235,.24), transparent 36%),
+        radial-gradient(ellipse at 92% 17%, rgba(212,175,55,.10), transparent 26%),
+        linear-gradient(180deg, rgba(16,28,56,.46), rgba(10,17,40,0) 74%);
+    }
+    .hero::before {
+      content: ""; position: absolute; z-index: -1; inset: 0;
+      background-image: linear-gradient(rgba(246,248,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(246,248,255,.035) 1px, transparent 1px);
+      background-size: 64px 64px; mask-image: linear-gradient(to bottom, black, transparent 85%); opacity: .45;
+    }
+    .hero-grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(330px,.9fr); align-items: center; gap: clamp(38px, 7vw, 92px); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    h1 { margin: 20px 0 20px; max-width: 700px; font-size: clamp(38px, 5.1vw, 64px); line-height: 1.18; letter-spacing: -.055em; font-weight: 800; }
+    h1 .accent { color: #E8C86A; }
+    .hero-sub { margin: 0; color: #D0D9EC; font-size: clamp(16px, 1.65vw, 19px); font-weight: 550; }
+    .hero-note { margin: 16px 0 0; max-width: 540px; color: var(--muted); font-size: 14px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 21px; border-radius: 12px; font-size: 14px; font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--blue); color: white; box-shadow: 0 12px 30px rgba(37,99,235,.24); }
+    .btn-primary:hover { background: #3472F4; box-shadow: 0 15px 34px rgba(37,99,235,.34); }
+    .btn-outline { border: 1px solid rgba(246,248,255,.2); color: var(--text); background: rgba(16,28,56,.55); }
+    .btn-outline:hover { border-color: var(--gold); }
+    .hero-proof { display: flex; align-items: center; gap: 12px; margin-top: 27px; color: #D0D9EC; font-size: 12px; }
+    .proof-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px rgba(212,175,55,.65); }
+    .showcase {
+      position: relative; display: grid; place-items: center; min-height: 410px;
+      border: 1px solid rgba(212,175,55,.26); border-radius: 30px;
+      background: linear-gradient(145deg, rgba(16,28,56,.9), rgba(9,18,43,.88));
+      box-shadow: 0 30px 90px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.045);
+      overflow: hidden;
+    }
+    .showcase::before { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: rgba(37,99,235,.2); filter: blur(65px); top: 18%; left: 25%; }
+    .showcase::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(246,248,255,.07); border-radius: 22px; pointer-events: none; }
+    .phone { position: relative; z-index: 1; width: 220px; height: 354px; padding: 9px; border: 1px solid rgba(212,175,55,.65); border-radius: 28px; background: #080E20; box-shadow: 0 20px 70px rgba(0,0,0,.55); transform: rotate(-4deg); }
+    .phone-screen { height: 100%; overflow: hidden; border-radius: 20px; padding: 22px 16px 17px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(circle at 75% 20%, rgba(37,99,235,.66), transparent 38%), linear-gradient(160deg,#16254B,#0B1430 70%); }
+    .phone-top { display: flex; align-items: center; justify-content: space-between; color: #D8E2F6; font-size: 8px; letter-spacing: .12em; }
+    .phone-tag { padding: 5px 8px; border-radius: 99px; color: var(--gold); border: 1px solid rgba(212,175,55,.5); background: rgba(10,17,40,.32); }
+    .phone-copy { margin-top: auto; margin-bottom: 25px; }
+    .phone-copy small { color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: .18em; }
+    .phone-copy strong { display: block; margin-top: 9px; font-size: 23px; line-height: 1.28; letter-spacing: -.045em; }
+    .phone-copy span { display: block; margin-top: 10px; color: #C4D0E6; font-size: 9px; }
+    .phone-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(246,248,255,.18); padding-top: 11px; color: #DCE4F4; font-size: 8px; }
+    .phone-play { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--blue); font-size: 9px; }
+    .float-card { position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: 1px solid rgba(212,175,55,.42); border-radius: 14px; background: rgba(16,28,56,.94); box-shadow: 0 16px 40px rgba(0,0,0,.28); }
+    .float-card strong { display: block; color: var(--text); font-size: 12px; }
+    .float-card small { display: block; color: var(--muted); font-size: 9px; }
+    .float-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: var(--gold); background: rgba(212,175,55,.12); font-size: 13px; }
+    .float-one { left: 4%; top: 19%; }
+    .float-two { right: 3%; bottom: 17%; }
+    .showcase-label { position: absolute; left: 25px; bottom: 22px; z-index: 2; color: #AEBAD3; font-size: 9px; letter-spacing: .15em; }
+    .section { padding: 92px 0; }
+    .section-head { max-width: 700px; margin-bottom: 36px; }
+    .section-kicker { margin: 0 0 10px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .2em; }
+    h2 { margin: 0; font-size: clamp(29px, 4vw, 43px); line-height: 1.24; letter-spacing: -.045em; }
+    .section-intro { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+
+    /* 프랜차이즈 전용 트랙 */
+    .track-section { background: linear-gradient(180deg,rgba(16,28,56,.32),rgba(16,28,56,.62)); border-top: 1px solid rgba(246,248,255,.06); border-bottom: 1px solid rgba(246,248,255,.06); }
+    .track-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 37px; }
+    .track { grid-column: span 2; position: relative; display: flex; flex-direction: column; min-height: 228px; padding: 26px 24px; border: 1px solid rgba(246,248,255,.10); border-radius: 18px; background: var(--card); transition: border-color .25s ease, transform .25s ease; }
+    .track:hover { border-color: var(--line); transform: translateY(-4px); }
+    .track:nth-child(4), .track:nth-child(5) { grid-column: span 3; }
+    .track-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .track-num { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+    .track-en { color: #8E9EBD; font-size: 9px; letter-spacing: .18em; }
+    .track h3 { margin: 30px 0 10px; font-size: 20px; line-height: 1.32; letter-spacing: -.03em; }
+    .track p { margin: 0; color: var(--muted); font-size: 13px; }
+    .track-state { margin-top: auto; padding-top: 18px; color: #93A3C2; font-size: 11px; letter-spacing: .04em; }
+    .track-state.is-live { color: #BDD0FF; }
+    .track-state.is-live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(212,175,55,.7); vertical-align: 1px; }
+
+    /* 포트폴리오 */
+    .portfolio { padding-top: 92px; }
+    .portfolio-top { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+    .portfolio-top .section-head { margin: 0; }
+    .portfolio-note { max-width: 290px; margin: 0 0 5px; color: #9FAECB; font-size: 12px; text-align: right; }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .portfolio-card { overflow: hidden; border: 1px solid rgba(246,248,255,.10); border-radius: 18px; background: var(--card); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .portfolio-card:hover { transform: translateY(-5px); border-color: var(--line); box-shadow: 0 20px 42px rgba(0,0,0,.22); }
+    .portfolio-card.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1.12fr .88fr; align-items: stretch; }
+    .thumb { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: linear-gradient(135deg,#182b53,#101a35); }
+    .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .portfolio-card:hover .thumb img { transform: scale(1.04); }
+    .thumb::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent,rgba(10,17,40,.32)); pointer-events: none; }
+    .play-badge { position: absolute; z-index: 1; left: 50%; top: 50%; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgba(212,175,55,.7); border-radius: 50%; background: rgba(10,17,40,.72); color: white; transform: translate(-50%,-50%); backdrop-filter: blur(8px); }
+    .play-badge::before { content: ""; margin-left: 4px; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 11px solid var(--gold); }
+    .feature .thumb { aspect-ratio: auto; height: 100%; min-height: 300px; }
+    .feature:hover .thumb img { transform: scale(1.03); }
+    .card-copy { padding: 19px 19px 18px; }
+    .feature .card-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 3vw, 38px); }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+    .card-type { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+    .card-duration { color: #AEBAD3; font-size: 10px; }
+    .card-copy h3 { margin: 0; font-size: 17px; line-height: 1.35; letter-spacing: -.025em; }
+    .feature .card-copy h3 { margin-top: 4px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; letter-spacing: -.04em; }
+    .card-desc { margin: 12px 0 0; color: #B9C5DA; font-size: 13px; }
+    .card-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; color: #BDD0FF; font-size: 12px; font-weight: 750; }
+    .card-link:hover { color: var(--gold); }
+    .card-note { margin: 14px 0 0; color: #8E9EBD; font-size: 11px; letter-spacing: .03em; }
+    .soon-thumb {
+      position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 16 / 9;
+      border-bottom: 1px solid rgba(212,175,55,.14);
+      background:
+        radial-gradient(circle at 78% 18%, rgba(37,99,235,.20), transparent 46%),
+        repeating-linear-gradient(135deg, rgba(246,248,255,.028) 0 1px, transparent 1px 14px),
+        linear-gradient(150deg,#101D3B,#0B142C 72%);
+    }
+    .soon-thumb::after { content: ""; position: absolute; inset: 13px; border: 1px solid rgba(212,175,55,.16); border-radius: 10px; pointer-events: none; }
+    .soon-stack { display: grid; justify-items: center; gap: 12px; }
+    .soon-num { color: rgba(212,175,55,.34); font-size: clamp(46px, 6vw, 62px); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
+    .soon-sub { color: #93A3C2; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    .soon-sub::before { content: ""; display: block; width: 34px; height: 1px; margin: 0 auto 10px; background: rgba(212,175,55,.45); }
+    .soon-label { position: absolute; left: 22px; bottom: 24px; color: rgba(212,175,55,.82); font-size: 9px; font-weight: 800; letter-spacing: .2em; }
+    .refs { margin-top: 26px; padding: 22px 24px; border: 1px solid rgba(246,248,255,.09); border-radius: 16px; background: rgba(16,28,56,.6); }
+    .refs-title { margin: 0 0 14px; color: #93A3C2; font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+    .refs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .ref { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 9px 12px 9px 9px; border: 1px solid rgba(246,248,255,.10); border-radius: 12px; background: rgba(10,17,40,.45); transition: border-color .2s ease, background .2s ease; }
+    .ref:hover { border-color: var(--line); background: rgba(10,17,40,.8); }
+    .ref-thumb { flex: none; width: 62px; height: 40px; overflow: hidden; border-radius: 7px; background: linear-gradient(135deg,#182b53,#101a35); }
+    .ref-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .ref-mark { flex: none; display: grid; place-items: center; width: 62px; height: 40px; border: 1px solid rgba(212,175,55,.35); border-radius: 7px; color: var(--gold); background: rgba(212,175,55,.08); font-size: 14px; }
+    .ref-copy { min-width: 0; display: grid; gap: 2px; }
+    .ref-copy strong { font-size: 13px; font-weight: 750; letter-spacing: -.02em; }
+    .ref-copy span { color: #93A3C2; font-size: 10px; letter-spacing: .04em; }
+
+    /* 시스템 */
+    .system-section { background: linear-gradient(180deg,rgba(16,28,56,.35),rgba(16,28,56,.65)); border-top: 1px solid rgba(246,248,255,.06); border-bottom: 1px solid rgba(246,248,255,.06); }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; margin-top: 37px; }
+    .step { position: relative; min-height: 220px; padding: 27px 25px; border: 1px solid rgba(212,175,55,.23); border-radius: 18px; background: rgba(16,28,56,.88); }
+    .step-number { display: flex; align-items: center; justify-content: space-between; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+    .step-number span:last-child { font-size: 25px; line-height: 1; opacity: .85; }
+    .step h3 { margin: 26px 0 10px; font-size: 20px; letter-spacing: -.03em; }
+    .step p { margin: 0; max-width: 290px; color: var(--muted); font-size: 13px; }
+
+    /* VVIP */
+    .vip { padding: 92px 0; }
+    .vip-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 38px; padding: clamp(30px,5vw,55px); border: 1px solid rgba(212,175,55,.62); border-radius: 24px; background: radial-gradient(ellipse at 93% 18%,rgba(37,99,235,.20),transparent 32%), linear-gradient(125deg,#121F3E,#101C38); box-shadow: 0 22px 60px rgba(0,0,0,.20); }
+    .vip-label { display: inline-flex; gap: 8px; align-items: center; color: var(--gold); font-size: 10px; font-weight: 850; letter-spacing: .19em; }
+    .vip-label::before { content: "✦"; font-size: 13px; }
+    .vip h2 { margin-top: 14px; font-size: clamp(26px,3.4vw,39px); }
+    .vip-copy { max-width: 740px; margin: 16px 0 0; color: #D4DDF0; font-size: 15px; }
+    .vip-copy strong { color: var(--text); }
+    .vip-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+    .vip-list li { padding: 15px 17px; border: 1px solid rgba(212,175,55,.22); border-radius: 13px; background: rgba(10,17,40,.42); }
+    .vip-list strong { display: block; color: var(--text); font-size: 13px; font-weight: 800; letter-spacing: -.02em; }
+    .vip-list span { display: block; margin-top: 5px; color: #ADB9D0; font-size: 12px; }
+    .vip-detail { margin: 16px 0 0; color: #ADB9D0; font-size: 12px; }
+    .vip-seal { display: grid; place-items: center; width: 126px; height: 126px; border: 1px solid rgba(212,175,55,.63); border-radius: 50%; color: var(--gold); text-align: center; font-size: 10px; font-weight: 800; line-height: 1.5; letter-spacing: .14em; transform: rotate(8deg); }
+    .vip-seal span { display: block; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+
+    /* 연락처 */
+    .contact-section { padding: 48px 0 92px; background: linear-gradient(180deg,rgba(16,28,56,.42),transparent); }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 44px; align-items: start; }
+    .contact-panel { padding: 26px; border: 1px solid rgba(246,248,255,.11); border-radius: 18px; background: var(--card); }
+    .contact-row { display: grid; grid-template-columns: 105px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(246,248,255,.09); }
+    .contact-row:first-child { padding-top: 2px; }
+    .contact-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .contact-label { color: #AEBAD3; font-size: 12px; }
+    .contact-value { color: var(--text); font-size: 14px; font-weight: 700; }
+    .contact-value:hover { color: var(--gold); }
+    .channels { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 8px; }
+    .channel { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 0 15px; border: 1px solid rgba(246,248,255,.1); border-radius: 12px; background: rgba(16,28,56,.78); transition: border-color .2s ease, background .2s ease; }
+    .channel:hover { border-color: var(--line); background: rgba(16,28,56,1); }
+    .channel span:first-child { font-size: 13px; font-weight: 750; }
+    .channel span:last-child { color: var(--gold); font-size: 13px; }
+    .channel-blog { grid-column: 1 / -1; }
+    .site-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+    .site-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 66px; padding: 0 16px; border: 1px solid rgba(212,175,55,.26); border-radius: 12px; background: linear-gradient(140deg, rgba(37,99,235,.14), rgba(16,28,56,.9)); transition: border-color .2s ease; }
+    .site-link:hover { border-color: rgba(212,175,55,.62); }
+    .site-link strong { display: block; font-size: 13px; font-weight: 800; }
+    .site-link small { display: block; margin-top: 2px; color: #93A3C2; font-size: 10px; letter-spacing: .05em; }
+    .site-link span:last-child { color: var(--gold); font-size: 13px; }
+    .contact-small { margin: 16px 0 0; color: #9EABC4; font-size: 12px; }
+    .contact-note { margin: 14px 0 0; color: #8E9BB5; font-size: 11.5px; line-height: 1.7; }
+    footer { padding: 32px 0 38px; border-top: 1px solid rgba(246,248,255,.08); color: #AAB6CD; font-size: 11px; letter-spacing: .08em; text-align: center; }
+    footer span { color: rgba(212,175,55,.75); }
+
+    @media (max-width: 900px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .hero { padding: 72px 0 66px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-copy { max-width: 720px; }
+      .showcase { min-height: 380px; }
+      .track-grid { grid-template-columns: repeat(2,1fr); }
+      .track, .track:nth-child(4), .track:nth-child(5) { grid-column: span 1; }
+      .track:last-child { grid-column: 1 / -1; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .portfolio-card.feature { grid-template-columns: 1fr; }
+      .feature .thumb { min-height: 0; aspect-ratio: 16 / 9; }
+      .refs-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+      .contact-grid .section-head { margin-bottom: 0; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(var(--max), calc(100% - 34px)); }
+      .nav { min-height: 68px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 9px 12px; font-size: 11px; }
+      .hero { padding: 58px 0 50px; }
+      h1 { font-size: clamp(33px, 9.2vw, 45px); }
+      .hero-sub { font-size: 15px; }
+      .hero-note { font-size: 13px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .showcase { min-height: 340px; border-radius: 23px; }
+      .phone { width: 186px; height: 298px; }
+      .phone-copy strong { font-size: 20px; }
+      .float-card { padding: 10px 11px; gap: 8px; }
+      .float-icon { width: 29px; height: 29px; }
+      .float-card strong { font-size: 10px; }
+      .float-card small { font-size: 8px; }
+      .float-one { left: 3%; top: 16%; }
+      .float-two { right: 2%; bottom: 13%; }
+      .showcase-label { left: 18px; bottom: 15px; font-size: 8px; }
+      .section { padding: 68px 0; }
+      .track-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 27px; }
+      .track, .track:last-child { grid-column: auto; min-height: auto; padding: 23px 21px; }
+      .track h3 { margin: 20px 0 8px; }
+      .track-state { padding-top: 16px; }
+      .portfolio { padding-top: 68px; }
+      .portfolio-top { display: block; margin-bottom: 25px; }
+      .portfolio-note { margin-top: 12px; text-align: left; }
+      .portfolio-grid { gap: 13px; }
+      .card-copy { padding: 16px; }
+      .feature .card-copy { padding: 20px 17px 22px; }
+      .refs { padding: 18px 16px; }
+      .steps { grid-template-columns: 1fr; gap: 12px; margin-top: 27px; }
+      .step { min-height: auto; padding: 23px 21px; }
+      .step h3 { margin: 20px 0 8px; }
+      .vip { padding: 68px 0; }
+      .vip-panel { grid-template-columns: 1fr; gap: 22px; padding: 27px 22px; }
+      .vip-seal { width: 92px; height: 92px; justify-self: start; font-size: 8px; }
+      .vip-seal span { font-size: 19px; }
+      .vip-copy { font-size: 14px; }
+      .vip-list { grid-template-columns: 1fr; }
+      .contact-section { padding: 24px 0 68px; }
+      .contact-panel { padding: 20px 17px; }
+      .contact-row { grid-template-columns: 78px 1fr; gap: 10px; }
+      .contact-value { font-size: 13px; overflow-wrap: anywhere; }
+      .channels { grid-template-columns: 1fr; }
+      .channel-blog { grid-column: auto; }
+      .site-links { grid-template-columns: 1fr; }
+      footer { padding: 27px 0 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+[hidden]{display:none!important}
+    /* 간편 상담 모달 */
+    body.consult-open{overflow:hidden}
+    .consult{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
+    .consult-backdrop{position:absolute;inset:0;background:rgba(4,8,18,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+    .consult-panel{position:relative;width:100%;max-width:480px;max-height:94vh;overflow-y:auto;padding:22px 20px calc(20px + env(safe-area-inset-bottom));border:1px solid rgba(212,175,55,.32);border-bottom:0;border-radius:22px 22px 0 0;background:linear-gradient(180deg,#13213F 0%,#0B1428 100%);box-shadow:0 -22px 60px rgba(0,0,0,.6);animation:consult-up .22s ease-out}
+    @keyframes consult-up{from{transform:translateY(20px);opacity:.55}to{transform:none;opacity:1}}
+    @media(min-width:640px){.consult{align-items:center;padding:24px}.consult-panel{border-radius:20px;border-bottom:1px solid rgba(212,175,55,.32);max-height:88vh}}
+    .consult-x{position:absolute;top:12px;right:12px;width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(209,226,255,.18);border-radius:50%;background:rgba(255,255,255,.05);color:var(--muted);font-family:inherit;font-size:13px;cursor:pointer}
+    .consult-kicker{margin:0;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.16em}
+    .consult-title{margin:6px 0 0;font-size:22px;line-height:1.25;letter-spacing:-.05em;font-weight:850}
+    .consult-desc{margin:8px 0 16px;color:var(--muted);font-size:12.5px;line-height:1.6;word-break:keep-all}
+    .cfield{display:block;margin:0 0 12px}
+    .cfield-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+    .cfield-label{font-size:12px;font-weight:750;letter-spacing:-.02em}
+    .cfield-req{color:var(--gold);font-size:9.5px;font-weight:800;letter-spacing:.06em}
+    .cfield-opt{color:var(--muted);font-size:9.5px;font-weight:700}
+    .cfield input,.cfield textarea{display:block;width:100%;padding:13px 14px;border:1px solid rgba(209,226,255,.18);border-radius:12px;background:#0A1528;color:var(--text);font-family:inherit;font-size:14px;line-height:1.45;-webkit-appearance:none;appearance:none}
+    .cfield input::placeholder,.cfield textarea::placeholder{color:#6C7A96;opacity:1}
+    .cfield input:focus,.cfield textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.16)}
+    .cfield textarea{min-height:80px;resize:vertical}
+    .cfield.has-error input,.cfield.has-error textarea{border-color:#E36A6A;box-shadow:0 0 0 3px rgba(227,106,106,.14)}
+    .consult-error{margin:0 0 10px;color:#FF9E9E;font-size:11.5px;line-height:1.55;word-break:keep-all}
+    .consult-error a{color:#FFD9A0;text-decoration:underline;text-underline-offset:2px}
+    .consult-fallback{margin:0 0 12px;padding:12px 13px;border:1px solid rgba(212,175,55,.34);border-radius:12px;background:rgba(212,175,55,.08)}
+    .fb-note{margin:0 0 10px;color:#F3E4C4;font-size:11.5px;line-height:1.55;word-break:keep-all}
+    .fb-btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 10px;border:1px solid rgba(209,226,255,.22);border-radius:11px;background:rgba(10,21,40,.75);color:var(--text);font-size:12.5px;font-weight:750;letter-spacing:-.02em}
+    .fb-mail{background:rgba(212,175,55,.16);border-color:rgba(212,175,55,.45);color:#FBEED2;margin-bottom:8px}
+    .fb-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .consult-submit{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--blue);color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:850;letter-spacing:-.03em;cursor:pointer;box-shadow:0 12px 26px rgba(37,99,235,.3)}
+    .consult-submit:disabled{opacity:.62;cursor:progress}
+    .consult-privacy{margin:9px 0 0;color:var(--muted);font-size:10.5px;line-height:1.5;text-align:center;word-break:keep-all}
+    .consult-done{padding:16px 0 4px;text-align:center}
+    .done-mark{width:54px;height:54px;margin:0 auto 13px;display:grid;place-items:center;border:1px solid rgba(212,175,55,.55);border-radius:50%;background:rgba(212,175,55,.16);color:var(--gold);font-size:24px;font-weight:800}
+    .done-title{margin:0;font-size:20px;font-weight:860;letter-spacing:-.04em}
+    .done-desc{margin:7px 0 18px;color:var(--muted);font-size:12.5px;line-height:1.6;word-break:keep-all}
+    .done-mail{display:inline-block;padding:11px 16px;border:1px solid rgba(209,226,255,.22);border-radius:12px;color:var(--text);font-size:12.5px;font-weight:750}
+    .done-close{display:block;width:100%;min-height:50px;margin-top:10px;border:0;border-radius:13px;background:rgba(255,255,255,.07);color:var(--text);font-family:inherit;font-size:14px;font-weight:750;cursor:pointer}
+    /* AI 검색·백과사전 섹션 */
+    .ai-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+    @media(max-width:860px){.ai-links{grid-template-columns:1fr}}
+    .ai-link{display:block;padding:18px 20px;border:1px solid rgba(212,175,55,.28);border-radius:14px;background:rgba(16,28,56,.6);transition:border-color .2s ease,transform .2s ease}
+    .ai-link:hover{border-color:rgba(212,175,55,.62);transform:translateY(-2px)}
+    .ai-link strong{display:block;font-size:14.5px;line-height:1.5;letter-spacing:-.02em}
+    .ai-link span{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.6}
+    .faq-list{display:grid;gap:10px;margin-top:6px}
+    .faq-item{border:1px solid rgba(212,175,55,.22);border-radius:14px;background:rgba(16,28,56,.72);padding:0 20px}
+    .faq-item summary{cursor:pointer;list-style:none;padding:17px 0;font-size:15.5px;font-weight:750;letter-spacing:-.02em;display:flex;gap:12px;align-items:flex-start;line-height:1.5}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::before{content:"Q";color:var(--gold);font-weight:900;font-size:13px;margin-top:3px}
+    .faq-item summary::after{content:"+";margin-left:auto;color:var(--gold);font-weight:800;font-size:17px;line-height:1.2}
+    .faq-item[open] summary::after{content:"–"}
+    .faq-item p{margin:0 0 18px;color:#C7D2E6;font-size:14px;line-height:1.78;word-break:keep-all}
+    .faq-item p a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
+    .faq-more{margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+    .faq-more a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "쇼츠 에볼브 — 기업·K-뷰티·K-푸드 수출 브랜드 전환 스튜디오",
+    "alternateName": "SHORTS EVOLVE BRAND & GLOBAL",
+    "url": "https://shortsevolve.github.io/shortsevolve/brand/",
+    "description": "기업·K-뷰티·K-푸드·수출 브랜드의 제품 소개와 해외 진출을 위한 17~25초 AI 쇼츠 제작과 5대 채널 동시 배포, SEO/GEO 최적화를 한 팀으로 제공하는 브랜드 전환 스튜디오.",
+    "email": "shortsevolve.ai@gmail.com",
+    "telephone": "+82-10-3358-0158",
+    "areaServed": "KR",
+    "knowsAbout": ["제품·브랜드 전환 광고", "K-뷰티 수출 브랜딩", "K-푸드 브랜딩", "B2B 기업 홍보", "17~25초 숏폼 광고 제작", "멀티채널 배포", "SEO", "GEO"],
+    "sameAs": [
+      "https://www.youtube.com/@shortsevolvekr",
+      "https://www.instagram.com/shortsevolve",
+      "https://www.tiktok.com/@shortsevolve",
+      "https://www.facebook.com/profile.php?id=61597298396840"
+    ],
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
+      "url": "https://shortsevolve.github.io/shortsevolve/"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+82-10-3358-0158",
+      "email": "shortsevolve.ai@gmail.com",
+      "url": "https://ig.me/m/shortsevolve",
+      "contactType": "브랜드·수출 상담",
+      "areaServed": "KR",
+      "availableLanguage": "ko"
+    }
+  }
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "제품은 좋은데 온라인에서 브랜드가 잘 안 보입니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대부분 정보 부족입니다. 제품 규격·인증·납품 조건·FAQ가 공식 페이지에 정리되어 있어야 고객과 바이어의 비교표에 남습니다. 영상은 그 페이지로 사람을 데려오는 역할을 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "제품 효능·성과를 어디까지 말할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "화장품·식품·건강기능식품은 표시광고법과 식품 등의 표시·광고에 관한 법률의 제한을 받습니다. 효능·효과를 보장하는 표현은 쓰지 않고, 인증·성분·사용 장면처럼 확인 가능한 사실만 담습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "영상은 몇 편부터 시작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 12편(본편 10편 + 서비스 2편)부터입니다. 제품 소개·K-뷰티·K-푸드·B2B·수출 트랙으로 나눠 구성합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "해외용 영문 버전도 만들 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가능합니다. 같은 장면에 영문·일문·중문·스페인어 자막과 현지 검색어를 넣어 제작합니다. 표준 5개 언어(영·한·일·중·스)까지 기본에 포함됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5개 채널 운영까지 맡길 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "프리미엄 구성에서 다섯 채널 개설·연결과 12편 업로드, 프로필 정리를 저희가 3~4일 안에 마치고, 초기 5일 집중 세팅·안정화로 5일 차에 마무리하고, 5일 완성 후 직접 운영할 수 있게 채널 운영법과 그 자료 보는 법까지 함께 넘겨 드립니다. 매달 관리비를 계속 내지 않으셔도 됩니다. 매달의 운영까지 계속 맡기기를 원하시는 대형 브랜드는 맞춤(Custom)으로 따로 견적을 드립니다. 기본 계약도 창업 멤버 기간에는 5채널 배포가 업그레이드로 포함됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "브랜드 홈페이지가 없습니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "프리미엄 구성에 모바일 랜딩·링크 허브 제작이 포함되어 있습니다. 여기에 검색·AI에 인용될 백과사전 구조와 FAQ를 함께 만듭니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="쇼츠 에볼브 브랜드 앤 글로벌 스튜디오">
+        <img class="brand-mark brand-logo" src="../hub/logo.jpg" alt="" width="38" height="38" decoding="async">
+        <span class="brand-name"><strong>쇼츠 에볼브</strong><span>FRANCHISE HQ</span></span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#track">전담 트랙</a>
+        <a href="#portfolio">포트폴리오</a>
+        <a href="#system">제작 시스템</a>
+        <a href="#vip">브랜드 전용 혜택</a>
+        <a href="../guide/">AI 검색 백과사전</a>
+        <a class="nav-cta" href="#consult" data-consult-open aria-haspopup="dialog">브랜드 샘플 신청</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">CORPORATE &amp; GLOBAL BRAND STUDIO</span>
+          <h1>기업·K-뷰티·K-푸드<br><span class="accent">수출 브랜드 전환</span><br>쇼츠 전문 스튜디오</h1>
+          <p class="hero-sub">제품 한 장·한 줄 소개로 만드는 17~25초 브랜드 전환 쇼츠</p>
+          <p class="hero-note">제품 사진과 짧은 영상만 있으면 촬영·배우·스튜디오 없이 17~25초 쇼츠를 만듭니다. 5대 채널 동시 배포와 SEO·GEO 최적화를 한 팀으로 맡고, 수출 브랜드는 영문 자막과 현지 검색까지 함께 잡습니다.<br><strong style="color:#F0DCA8">ChatGPT·클로드·네이버 AI가 귀사를 먼저 추천하도록 영상 + 검색 구조까지 함께 세팅합니다.</strong></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#consult" data-consult-open aria-haspopup="dialog">브랜드 전용 17초 샘플 신청 <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#portfolio">브랜드 샘플 보기 <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-proof"><span class="proof-dot" aria-hidden="true"></span><span>귀사 제품·브랜드로 제작한 17초 맞춤 샘플을 먼저 보여 드립니다.</span></div>
+        </div>
+        <div class="showcase" aria-label="기업·수출 브랜드용 17초 쇼츠 구성 예시">
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="phone-top"><span>BRAND &amp; GLOBAL</span><span class="phone-tag">17 SEC</span></div>
+              <div class="phone-copy"><small>PRODUCT VIDEO / 01</small><strong>제품 한 컷이<br>브랜드로 남게</strong><span>촬영 없이, 제품 사진만으로</span></div>
+              <div class="phone-footer"><span>기획 · 제작 · 배포</span><span class="phone-play">▶</span></div>
+            </div>
+          </div>
+          <div class="float-card float-one"><span class="float-icon" aria-hidden="true">01</span><span><strong>제품 · 브랜드 전환</strong><small>사진 한 장에서 17초로</small></span></div>
+          <div class="float-card float-two"><span class="float-icon" aria-hidden="true">✦</span><span><strong>K-뷰티 · K-푸드 수출</strong><small>영문 자막·현지 검색까지</small></span></div>
+          <span class="showcase-label">BRAND CREATIVE SYSTEM · 17-SECOND FORMAT</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section track-section" id="track">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">BRAND TRACK</p>
+          <h2>브랜드에 필요한 다섯 가지를,<br>한 팀이 전담합니다</h2>
+          <p class="section-intro">제품 한 편으로 끝나지 않습니다. 브랜드가 고객과 만나는 지점마다 17초 쇼츠로 이어지는 전용 콘텐츠 트랙을 설계합니다.</p>
+        </div>
+        <div class="track-grid">
+          <article class="track">
+            <div class="track-top"><span class="track-num">01</span><span class="track-en">PRODUCT</span></div>
+            <h3>제품 · 신제품 소개</h3>
+            <p>제품의 쓰임과 결정적 장면을 17초에 담아, 상세페이지를 끝까지 보지 않아도 구매 이유가 남게 만듭니다.</p>
+            <p class="track-state is-live">샘플 공개 · 제품편</p>
+          </article>
+          <article class="track">
+            <div class="track-top"><span class="track-num">02</span><span class="track-en">K-BEAUTY</span></div>
+            <h3>K-뷰티 · 코스메틱</h3>
+            <p>성분·사용감·사용 장면을 과장 없이 보여 주고, 해외 고객과 바이어가 먼저 찾는 브랜드 영상을 만듭니다.</p>
+            <p class="track-state is-live">샘플 공개 · K-뷰티</p>
+          </article>
+          <article class="track">
+            <div class="track-top"><span class="track-num">03</span><span class="track-en">K-FOOD &amp; F&amp;B</span></div>
+            <h3>K-푸드 · 외식 브랜드</h3>
+            <p>한 그릇·한 제품의 결정적 순간을 첫 0.5초에 잡아, 사진 한 장에서 시작해도 줄이 서는 장면을 만듭니다.</p>
+            <p class="track-state is-live">샘플 공개 · K-푸드</p>
+          </article>
+          <article class="track">
+            <div class="track-top"><span class="track-num">04</span><span class="track-en">CORPORATE · B2B</span></div>
+            <h3>기업 · B2B 신뢰</h3>
+            <p>공장·설비·인증·납품 사례를 3컷으로 정리해, 바이어가 17초 안에 판단할 근거를 남깁니다.</p>
+            <p class="track-state is-live">샘플 공개 · B2B</p>
+          </article>
+          <article class="track">
+            <div class="track-top"><span class="track-num">05</span><span class="track-en">GLOBAL</span></div>
+            <h3>수출 · 해외 마케팅</h3>
+            <p>영문 자막·현지 검색어·채널 규격까지 맞춰, 해외 고객과 바이어가 먼저 찾는 상태로 넘겨드립니다.</p>
+            <p class="track-state is-live">샘플 공개 · 40초 종합편</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="portfolio">
+      <div class="wrap">
+        <div class="portfolio-top">
+          <div class="section-head">
+            <p class="section-kicker">BRAND WORKS</p>
+            <h2>제품 · 브랜드 · 수출 17초 샘플</h2>
+            <p class="section-intro">K-뷰티 수출, K-푸드 매장, 해외 진출 브랜드까지 공개했고, 브랜드 전환 전 구간을 한 편에 담은 <b>40초 프리미엄 종합편</b>도 함께 올렸습니다. 짧은 샘플과 완결편을 보시고 브랜드에 맞는 구성을 고르시면 됩니다.</p>
+          </div>
+          <p class="portfolio-note">17초 샘플과 40초 종합편 모두 실제 공개된 영상으로 바로 연결됩니다.</p>
+        </div>
+        <div class="portfolio-grid">
+          <article class="portfolio-card feature">
+            <a class="thumb" href="https://youtube.com/shorts/mI_IGaS4ev4" target="_blank" rel="noopener noreferrer" aria-label="K-뷰티 글로벌 수출 17초 샘플 영상 보기">
+              <img src="https://i.ytimg.com/vi/mI_IGaS4ev4/hqdefault.jpg" alt="K-뷰티 글로벌 수출 17초 쇼츠 썸네일 — 상세페이지로만 팔기엔 아쉽지 않으세요?" loading="lazy" width="480" height="360">
+              <span class="play-badge" aria-hidden="true"></span>
+            </a>
+            <div class="card-copy">
+              <div class="card-meta"><span class="card-type">EP.01 · K-BEAUTY GLOBAL</span><span class="card-duration">17초 맞춤 샘플</span></div>
+              <h3>K-뷰티 수출<br>상세페이지로만 팔기엔 아쉽지 않으세요?</h3>
+              <p class="card-desc">미국·유럽 바이어와 해외 고객이 먼저 찾는 K-뷰티 브랜드 영상. 현지 촬영·배우 없이 17초 쇼츠 한 편으로 전 세계 피드에 동시 노출하고, 해외 수출 검색(SEO·GEO)까지 잡습니다.</p>
+              <a class="card-link" href="https://youtube.com/shorts/mI_IGaS4ev4" target="_blank" rel="noopener noreferrer">영상 바로보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <a class="thumb" href="https://youtube.com/shorts/E070rHjE6oo" target="_blank" rel="noopener noreferrer" aria-label="K-브랜드 해외 진출 17초 샘플 영상 보기">
+              <img src="https://i.ytimg.com/vi/E070rHjE6oo/hqdefault.jpg" alt="K-브랜드 해외 진출 17초 쇼츠 썸네일 — 좋은 브랜드가 해외에서 안 보이는 이유" loading="lazy" width="480" height="360">
+              <span class="play-badge" aria-hidden="true"></span>
+            </a>
+            <div class="card-copy">
+              <div class="card-meta"><span class="card-type">EP.02 · K-BRAND GLOBAL</span><span class="card-duration">17초 맞춤 샘플</span></div>
+              <h3>K-브랜드 해외 진출<br>좋은 브랜드가 해외에서 안 보이는 이유</h3>
+              <p class="card-desc">국내에서 잘 팔리던 브랜드가 해외 검색에서는 사라집니다. 영문 자막·현지 검색어·채널 규격을 한 번에 맞춰, 해외 고객이 먼저 찾는 상태로 만들어 드립니다.</p>
+              <a class="card-link" href="https://youtube.com/shorts/E070rHjE6oo" target="_blank" rel="noopener noreferrer">영상 바로보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <a class="thumb" href="https://youtube.com/shorts/npArMShpvU4" target="_blank" rel="noopener noreferrer" aria-label="K-푸드 매장·제품 17초 샘플 영상 보기">
+              <img src="https://i.ytimg.com/vi/npArMShpvU4/hqdefault.jpg" alt="K-푸드 매장 홍보 17초 쇼츠 썸네일 — 사진 1장으로 줄이 서는 매장" loading="lazy" width="480" height="360">
+              <span class="play-badge" aria-hidden="true"></span>
+            </a>
+            <div class="card-copy">
+              <div class="card-meta"><span class="card-type">EP.03 · K-FOOD &amp; F&amp;B</span><span class="card-duration">17초 맞춤 샘플</span></div>
+              <h3>K-푸드 · 외식 브랜드<br>사진 1장으로 줄이 서는 매장</h3>
+              <p class="card-desc">제품 사진 한 장과 짧은 영상만 있으면 됩니다. 한 그릇의 결정적 순간을 첫 0.5초에 잡아, 지나가던 손님이 멈추는 장면으로 만듭니다.</p>
+              <a class="card-link" href="https://youtube.com/shorts/npArMShpvU4" target="_blank" rel="noopener noreferrer">영상 바로보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <a class="thumb" href="https://youtube.com/shorts/LZvqEzbcmws" target="_blank" rel="noopener noreferrer" aria-label="40초 프리미엄 종합편 영상 보기">
+              <img src="https://i.ytimg.com/vi/LZvqEzbcmws/hqdefault.jpg" alt="40초 프리미엄 종합편 쇼츠 썸네일 — 브랜드 확장·해외 수출을 담은 대표 영상" loading="lazy" width="480" height="360">
+              <span class="play-badge" aria-hidden="true"></span>
+            </a>
+            <div class="card-copy">
+              <div class="card-meta"><span class="card-type">PREMIUM · 40초 종합편</span><span class="card-duration">40초 프리미엄 본편</span></div>
+              <h3>40초 프리미엄 종합편<br>브랜드 전환 전 구간을 하나로 담은 완결판</h3>
+              <p class="card-desc">제품 소개부터 K-뷰티·K-푸드 수출, 5대 채널 배포까지 브랜드 전환 전 구간을 40초 한 편에 담았습니다. 제안서·상담 첫 화면에 그대로 쓰는 대표 완결편입니다.</p>
+              <a class="card-link" href="https://youtube.com/shorts/LZvqEzbcmws" target="_blank" rel="noopener noreferrer">영상 바로보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="refs">
+          <p class="refs-title">프랜차이즈 · 병원 샘플도 함께 보세요</p>
+          <div class="refs-grid">
+            <a class="ref" href="https://youtube.com/shorts/x7gwPrXckE4" target="_blank" rel="noopener noreferrer">
+              <span class="ref-thumb"><img src="https://i.ytimg.com/vi/x7gwPrXckE4/hqdefault.jpg" alt="프랜차이즈 가맹 모집 17초 샘플 썸네일" loading="lazy" width="480" height="360"></span>
+              <span class="ref-copy"><strong>프랜차이즈 가맹 모집</strong><span>FRANCHISE · EP.01</span></span>
+            </a>
+            <a class="ref" href="https://youtube.com/shorts/7fj4tHiiz-k" target="_blank" rel="noopener noreferrer">
+              <span class="ref-thumb"><img src="https://i.ytimg.com/vi/7fj4tHiiz-k/hqdefault.jpg" alt="프랜차이즈 점주 홍보 지원 17초 샘플 썸네일" loading="lazy" width="480" height="360"></span>
+              <span class="ref-copy"><strong>점주 홍보 지원</strong><span>STORE SUPPORT · EP.02</span></span>
+            </a>
+            <a class="ref" href="https://youtube.com/shorts/e8UD6UoC7Eo" target="_blank" rel="noopener noreferrer">
+              <span class="ref-thumb"><img src="https://i.ytimg.com/vi/e8UD6UoC7Eo/hqdefault.jpg" alt="치과 17초 샘플 썸네일" loading="lazy" width="480" height="360"></span>
+              <span class="ref-copy"><strong>치과 17초 샘플</strong><span>DENTAL CLINIC</span></span>
+            </a>
+            <a class="ref" href="../franchise/">
+              <span class="ref-mark" aria-hidden="true">✦</span>
+              <span class="ref-copy"><strong>프랜차이즈 전용 페이지</strong><span>FRANCHISE HQ</span></span>
+            </a>
+            <a class="ref" href="../hospital/">
+              <span class="ref-mark" aria-hidden="true">✚</span>
+              <span class="ref-copy"><strong>병원 전용 페이지</strong><span>HOSPITAL &amp; CLINIC</span></span>
+            </a>
+            <a class="ref" href="../hub/">
+              <span class="ref-mark" aria-hidden="true">▶</span>
+              <span class="ref-copy"><strong>샘플·채널 모아보기</strong><span>MOBILE LINK HUB</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section system-section" id="system">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">OUR PROCESS</p>
+          <h2>브랜드 전환도,<br>세 단계로 일관되게</h2>
+          <p class="section-intro">여러 업체를 조율할 필요 없이, 진단부터 배포까지 한 흐름으로 진행합니다.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number"><span>STEP 01</span><span>01</span></div><h3>브랜드 · 제품 진단</h3><p>제품 라인과 현재 포지션, 지금 필요한 홍보 구간을 먼저 정리합니다.</p></article>
+          <article class="step"><div class="step-number"><span>STEP 02</span><span>02</span></div><h3>17초 맞춤 제작·검수</h3><p>브랜드 톤과 목적에 맞춰 제작하고, 메시지·자막·화면 흐름을 검수한 뒤 완성합니다.</p></article>
+          <article class="step"><div class="step-number"><span>STEP 03</span><span>03</span></div><h3>5채널 동시 배포·SEO</h3><p>채널별 규격과 검색 노출 정보를 정리해 배포하고, 다음 콘텐츠 방향까지 함께 설계합니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ai-search">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">AI SEARCH STRUCTURE</p>
+          <h2>검색과 AI가 브랜드를 고르는<br>영상 + 공식 페이지 구조</h2>
+          <p class="section-intro">고객은 광고를 보고 오지 않습니다. 검색하고, AI에게 묻고, 눈에 익은 브랜드를 고릅니다. 그때 필요한 것은 제품 규격·인증·납품 조건·FAQ가 글로 정리된 공식 페이지와, 그 페이지를 AI가 읽고 인용할 수 있는 구조입니다.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number"><span>STEP 01</span><span>01</span></div><h3>제품 17초 영상</h3><p>제품·카테고리·지역을 첫 3초에, 구매·문의 동선을 마지막 3초에 고정해 5개 채널에서 반복 노출합니다.</p></article>
+          <article class="step"><div class="step-number"><span>STEP 02</span><span>02</span></div><h3>비교 가능한 공식 페이지</h3><p>제품 라인·규격·인증·납품 조건·FAQ를 표로 정리해, 고객과 바이어가 혼자 비교표를 만들 수 있게 합니다.</p></article>
+          <article class="step"><div class="step-number"><span>STEP 03</span><span>03</span></div><h3>AI 답변 인용 구조</h3><p>공식 페이지와 채널 정보를 한 글자까지 일치시키고 구조화 데이터를 넣어, AI가 브랜드를 설명할 근거를 남깁니다.</p></article>
+        </div>
+        <div class="ai-links">
+          <a class="ai-link" href="../global/guide/clinic-beauty-franchise-global.html"><strong>해외 고객에게 17초가 말하는 것</strong><span>K-뷰티·K-푸드 수출 브랜드의 영문 기준 (English)</span></a>
+          <a class="ai-link" href="../guide/ai-search-homepage.html"><strong>AI가 브랜드를 추천하는 조건</strong><span>ChatGPT·클로드가 읽는 공식 페이지 구조</span></a>
+          <a class="ai-link" href="../guide/production-standard-price.html"><strong>제작 기준·비용·절차</strong><span>기본 400만 원 vs 프리미엄 800만 원 비교</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="vip" id="vip">
+      <div class="wrap">
+        <div class="vip-panel">
+          <div>
+            <span class="vip-label">VVIP BRAND &amp; GLOBAL PRIVILEGE</span>
+            <h2>월간 브랜드 통합 브랜딩 계약,<br>브랜드만을 위한 혜택으로 시작합니다.</h2>
+            <p class="vip-copy">월간 브랜드 통합 브랜딩 계약 시 <strong>브랜드 전용 모바일 랜딩페이지·허브를 맞춤 제작으로 지원</strong>해 드립니다. 제품 라인, 회사 소개, 수출 문의가 하나의 링크로 정리됩니다.</p>
+            <ul class="vip-list">
+              <li><strong>브랜드 전용 모바일 랜딩 · 허브</strong><span>제품 라인과 수출 문의가 한 페이지에 정리되는 랜딩·허브를 주문 제작으로 지원합니다.</span></li>
+              <li><strong>신제품 출시 · 시즌 캠페인 패키지</strong><span>신제품 출시와 시즌 캠페인 주기에 맞춰 17초 쇼츠와 5채널 배포를 함께 안내합니다.</span></li>
+            </ul>
+            <p class="vip-detail">브랜드 규모와 홍보 주기에 따라 패키지 구성은 상담으로 확정합니다.</p>
+          </div>
+          <div class="vip-seal" aria-label="VVIP 브랜드 전용 혜택"><div><span>VVIP</span>BRAND<br>ONLY</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">FAQ</p>
+          <h2>자주 묻는 질문</h2>
+          <p class="section-intro">상담 전에 가장 많이 확인하시는 내용을 정리했습니다.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>제품은 좋은데 온라인에서 브랜드가 잘 안 보입니다.</summary><p>대부분 정보 부족입니다. 제품 규격·인증·납품 조건·FAQ가 공식 페이지에 정리되어 있어야 고객과 바이어의 비교표에 남습니다. 영상은 그 페이지로 사람을 데려오는 역할을 합니다.</p></details>
+          <details class="faq-item"><summary>제품 효능·성과를 어디까지 말할 수 있나요?</summary><p>화장품·식품·건강기능식품은 표시광고법과 식품 등의 표시·광고에 관한 법률의 제한을 받습니다. 효능·효과를 보장하는 표현은 쓰지 않고, 인증·성분·사용 장면처럼 확인 가능한 사실만 담습니다. 최종 문구는 광고주가 확인해 주시면 됩니다.</p></details>
+          <details class="faq-item"><summary>영상은 몇 편부터 시작하나요?</summary><p>기본 12편(본편 10편 + 서비스 2편)부터입니다. 제품 소개·K-뷰티·K-푸드·B2B·수출 트랙으로 나눠 구성합니다.</p></details>
+          <details class="faq-item"><summary>해외용 영문 버전도 만들 수 있나요?</summary><p>가능합니다. 같은 장면에 영문·일문·중문·스페인어 자막과 현지 검색어를 넣어 제작합니다. 표준 5개 언어(영·한·일·중·스)까지 기본에 포함됩니다.</p></details>
+          <details class="faq-item"><summary>5개 채널 운영까지 맡길 수 있나요?</summary><p>프리미엄 구성에서 다섯 채널 개설·연결과 12편 업로드, 프로필 정리를 저희가 3~4일 안에 마치고, 초기 5일 집중 세팅·안정화로 5일 차에 마무리하고, 5일 완성 후 직접 운영할 수 있게 채널 운영법과 그 자료 보는 법까지 함께 넘겨 드립니다. 매달 관리비를 계속 내지 않으셔도 됩니다. 매달의 운영까지 계속 맡기기를 원하시는 대형 브랜드는 맞춤(Custom)으로 따로 견적을 드립니다. 기본 계약도 창업 멤버 기간에는 5채널 배포가 업그레이드로 포함됩니다.</p></details>
+          <details class="faq-item"><summary>브랜드 홈페이지가 없습니다.</summary><p>프리미엄 구성에 모바일 랜딩·링크 허브 제작이 포함되어 있습니다. 여기에 검색·AI에 인용될 백과사전 구조와 FAQ를 함께 만듭니다.</p></details>
+        </div>
+        <p class="faq-more">더 자세한 기준은 <a href="../guide/ai-search-homepage.html">AI가 브랜드를 추천하는 조건</a>과 <a href="../guide/production-standard-price.html">제작 기준·비용·절차</a>에서 확인하실 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="wrap contact-grid">
+        <div class="section-head">
+          <p class="section-kicker">DIRECT CONTACT</p>
+          <h2>브랜드의 다음 17초,<br>함께 설계해 보세요.</h2>
+          <p class="section-intro">전화 또는 간편 상담 창, 인스타그램 DM, 이메일로 편하게 문의해 주세요. 담당자가 직접 상담해 드립니다.</p>
+          <p class="contact-small">귀사 브랜드로 만든 17초 맞춤 샘플을 무료로 제작해 드립니다.</p>
+        </div>
+        <div>
+          <div class="contact-panel">
+            <div class="contact-row"><span class="contact-label">전화 상담</span><a class="contact-value" href="tel:010-3358-0158">010-3358-0158</a></div>
+            <a class="contact-row" href="#consult" data-consult-open><span class="contact-label">간편 상담</span><span class="contact-value">브랜드명·연락처만 남기면 30초</span></a>
+            <div class="contact-row"><span class="contact-label">이메일</span><a class="contact-value" href="mailto:shortsevolve.ai@gmail.com">shortsevolve.ai@gmail.com</a></div>
+            <div class="contact-row"><span class="contact-label">인스타 DM</span><a class="contact-value" href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">@shortsevolve</a></div>
+          </div>
+          <p class="contact-note">※ 미팅·제작 중에는 전화를 바로 못 받는 경우가 많습니다. 부재 시 간편 상담 신청·인스타 DM(@shortsevolve)·공식 이메일로 남겨 주시면 전담 매니저가 가장 빠르게 안내해 드립니다.</p>
+          <div class="channels" aria-label="쇼츠 에볼브 공식 채널">
+            <a class="channel" href="https://www.youtube.com/@shortsevolvekr" target="_blank" rel="noopener noreferrer"><span>유튜브</span><span aria-hidden="true">↗</span></a>
+            <a class="channel" href="https://www.instagram.com/shortsevolve" target="_blank" rel="noopener noreferrer"><span>인스타그램</span><span aria-hidden="true">↗</span></a>
+            <a class="channel" href="https://www.tiktok.com/@shortsevolve" target="_blank" rel="noopener noreferrer"><span>틱톡</span><span aria-hidden="true">↗</span></a>
+            <a class="channel" href="https://www.facebook.com/profile.php?id=61597298396840" target="_blank" rel="noopener noreferrer"><span>페이스북</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="site-links" aria-label="쇼츠 에볼브 사이트 바로가기">
+            <a class="site-link" href="../"><span><strong>공식 홈페이지</strong><small>SHORTS EVOLVE STUDIO</small></span><span aria-hidden="true">↗</span></a>
+            <a class="site-link" href="../guide/"><span><strong>AI 검색 백과사전</strong><small>AI SEARCH GUIDE</small></span><span aria-hidden="true">↗</span></a>
+            <a class="site-link" href="../hub/"><span><strong>모바일 명함 허브</strong><small>MOBILE LINK HUB</small></span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 SHORTS EVOLVE <span aria-hidden="true">·</span> BRAND &amp; GLOBAL BRANDING STUDIO</div></footer>
+  <!-- 간편 상담 모달 -->
+  <div class="consult" id="consult" role="dialog" aria-modal="true" aria-labelledby="consultTitle" hidden>
+    <div class="consult-backdrop" data-consult-close></div>
+    <div class="consult-panel" role="document">
+      <button class="consult-x" type="button" aria-label="상담 창 닫기" data-consult-close>✕</button>
+      <p class="consult-kicker">BRAND &amp; GLOBAL · FREE SAMPLE</p>
+      <h2 class="consult-title" id="consultTitle">브랜드 전용 간편 상담 신청</h2>
+      <p class="consult-desc">브랜드명과 연락 받으실 곳만 남겨 주시면, 확인 후 제품·수출에 맞춘 17초 샘플 1편을 무료로 제작해 드립니다.</p>
+      <form id="consultForm" novalidate>
+        <label class="cfield" id="cf-brand">
+          <span class="cfield-top"><span class="cfield-label">업체명 / 브랜드명</span><span class="cfield-req">필수</span></span>
+          <input name="brand" type="text" maxlength="80" autocomplete="organization" placeholder="예: OO화장품, OO식품, OO제조">
+        </label>
+        <label class="cfield" id="cf-sector">
+          <span class="cfield-top"><span class="cfield-label">업종</span><span class="cfield-opt">선택</span></span>
+          <input name="sector" type="text" maxlength="60" placeholder="예: 화장품 · 식품 · 제조 · 수출">
+        </label>
+        <label class="cfield" id="cf-contact">
+          <span class="cfield-top"><span class="cfield-label">연락 받으실 곳 (이메일 또는 전화번호)</span><span class="cfield-req">필수</span></span>
+          <input name="contact" type="text" maxlength="100" inputmode="email" autocomplete="email" placeholder="예: hong@example.com / 010-0000-0000">
+        </label>
+        <label class="cfield" id="cf-memo">
+          <span class="cfield-top"><span class="cfield-label">남기실 말씀</span><span class="cfield-opt">선택</span></span>
+          <textarea name="memo" rows="3" maxlength="600" placeholder="참고할 홈페이지·채널 주소나 원하시는 내용을 적어 주세요."></textarea>
+        </label>
+        <p class="consult-error" id="consultError" role="alert" hidden></p>
+        <button class="consult-submit" id="consultSubmit" type="submit">무료 샘플 신청하기</button>
+        <div class="consult-fallback" id="consultFallback" hidden>
+          <p class="fb-note">아래 방법으로 바로 연락 주시면 더 빠르게 도와드리겠습니다. 적어 주신 내용은 메일 버튼을 누르면 그대로 담깁니다.</p>
+          <a class="fb-btn fb-mail" id="consultMailLink" href="mailto:shortsevolve.ai@gmail.com">✉ 적은 내용으로 메일 보내기</a>
+          <div class="fb-pair">
+            <a class="fb-btn" href="tel:010-3358-0158">☎ 전화 상담</a>
+            <a class="fb-btn" href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">💬 인스타그램 DM</a>
+          </div>
+        </div>
+        <p class="consult-privacy">남겨 주신 정보는 상담과 맞춤 샘플 제작 안내에만 사용합니다.</p>
+      </form>
+      <div class="consult-done" id="consultDone" hidden>
+        <p class="done-mark" aria-hidden="true">✓</p>
+        <p class="done-title">접수되었습니다!</p>
+        <p class="done-desc">확인 후 빠르게 연락드리겠습니다.</p>
+        <a class="done-mail" id="consultMail" href="mailto:shortsevolve.ai@gmail.com?subject=%5B%EC%83%98%ED%94%8C%20%EC%8B%A0%EC%B2%AD%5D%20%EA%B7%80%EC%82%AC%20%EC%A0%84%EC%9A%A9%2017%EC%B4%88%20%EB%A7%9E%EC%B6%A4%20%EC%83%98%ED%94%8C">이메일로 직접 보내기</a>
+        <button class="done-close" type="button" data-consult-close>닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const modal = document.getElementById('consult');
+      if (!modal) return;
+      const LEAD_ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
+      const form = document.getElementById('consultForm');
+      const done = document.getElementById('consultDone');
+      const submit = document.getElementById('consultSubmit');
+      const errorBox = document.getElementById('consultError');
+      const fallback = document.getElementById('consultFallback');
+      const mailLink = document.getElementById('consultMailLink');
+      const fields = { brand: form.elements.namedItem('brand'), sector: form.elements.namedItem('sector'), contact: form.elements.namedItem('contact'), memo: form.elements.namedItem('memo') };
+      let lastFocus = null;
+      const resetForm = () => {
+        form.hidden = false; done.hidden = true; errorBox.hidden = true; fallback.hidden = true;
+        form.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
+        submit.disabled = false; submit.textContent = '무료 샘플 신청하기';
+      };
+      const open = () => {
+        lastFocus = document.activeElement;
+        resetForm();
+        modal.hidden = false;
+        document.body.classList.add('consult-open');
+        if (location.hash !== '#consult' && history.replaceState) history.replaceState(null, '', '#consult');
+        setTimeout(() => { try { fields.brand.focus({ preventScroll: true }); } catch (e) {} }, 80);
+      };
+      const close = () => {
+        modal.hidden = true;
+        document.body.classList.remove('consult-open');
+        if (location.hash === '#consult' && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+        if (lastFocus && typeof lastFocus.focus === 'function') { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+      };
+      document.addEventListener('click', event => {
+        if (event.target.closest('[data-consult-open]')) { event.preventDefault(); open(); return; }
+        if (event.target.closest('[data-consult-close]')) { event.preventDefault(); close(); }
+      });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) close(); });
+      if (location.hash === '#consult') open();
+      window.addEventListener('hashchange', () => { if (location.hash === '#consult' && modal.hidden) open(); });
+      form.addEventListener('input', event => { const box = event.target.closest('.cfield'); if (box) box.classList.remove('has-error'); });
+      const warn = (field, message) => {
+        field.closest('.cfield').classList.add('has-error');
+        errorBox.textContent = message; errorBox.hidden = false;
+        try { field.focus({ preventScroll: false }); } catch (e) {}
+      };
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        errorBox.hidden = true;
+        const brand = fields.brand.value.trim();
+        const sector = fields.sector.value.trim();
+        const contact = fields.contact.value.trim();
+        const memo = fields.memo.value.trim();
+        if (!brand) return warn(fields.brand, '업체명(브랜드명)을 입력해 주세요.');
+        if (!contact) return warn(fields.contact, '연락 받으실 이메일이나 전화번호를 입력해 주세요.');
+        const payload = {
+          _subject: '[쇼츠 에볼브] 간편 상담 신청 · ' + brand,
+          _gotcha: '',
+          '업체명/브랜드명': brand,
+          '업종': sector || '-',
+          '연락 받으실 곳': contact,
+          '남기실 말씀': memo || '-',
+          '신청 위치': '기업·브랜드 페이지(/brand/)'
+        };
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.email = contact;
+        submit.disabled = true;
+        submit.textContent = '보내는 중…';
+        try {
+          const response = await fetch(LEAD_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || String(result.success) === 'false') throw new Error(result.message || 'send failed');
+          form.hidden = true;
+          done.hidden = false;
+        } catch (error) {
+          submit.disabled = false;
+          submit.textContent = '무료 샘플 신청하기';
+          errorBox.textContent = '지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.';
+          errorBox.hidden = false;
+          const subject = '[샘플 신청] ' + (brand || '귀사 전용 17초 맞춤 샘플');
+          const body = '업체명/브랜드명: ' + brand + '\n업종: ' + (sector || '-') + '\n연락 받으실 곳: ' + contact + '\n남기실 말씀: ' + (memo || '-');
+          mailLink.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          fallback.hidden = false;
+        }
+      });
+    })();
+  </script>
+  <!-- 전화 연결 버튼 클릭 알림: 전화 앱은 그대로 열리고, 알림만 백그라운드로 보냅니다 -->
+  <script>
+    (function () {
+      'use strict';
+      var ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
+      var PAGE = '기업·브랜드(/brand/)';
+      var last = 0;
+      function kstNow() {
+        var d = new Date();
+        try {
+          return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(d);
+        } catch (e) {
+          var t = new Date(d.getTime() + 9 * 3600 * 1000).toISOString();
+          return t.slice(0, 10) + ' ' + t.slice(11, 19);
+        }
+      }
+      function beacon(body) {
+        try { if (navigator.sendBeacon) return navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'application/json' })); } catch (e) {}
+        return false;
+      }
+      function log(when) {
+        var text = '[전화버튼 클릭] ' + PAGE + ' · ' + when + ' (KST)';
+        var body = JSON.stringify({ _subject: '[쇼츠 에볼브] ' + text, _gotcha: '', '알림': text, '페이지': PAGE, '한국시각': when, '주소': location.pathname });
+        try {
+          fetch(ENDPOINT, { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: body }).catch(function () { beacon(body); });
+        } catch (e) { beacon(body); }
+      }
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        var link = target && target.closest ? target.closest('a[href^="tel:"]') : null;
+        if (!link) return;
+        var now = Date.now();
+        if (now - last < 3000) return;
+        last = now;
+        log(kstNow());
+      }, true);
+    })();
+  </script>
+</body>
+</html>
