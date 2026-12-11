@@ -376,6 +376,35 @@
     .faq-item p a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
     .faq-more{margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
     .faq-more a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
+    /* ---------- 4가지 핵심 혜택 + GEO 미니 쇼룸 ---------- */
+    .geo4-hero { margin-top: 34px; padding: clamp(24px,4vw,40px); border: 1px solid rgba(212,175,55,.55); border-radius: 22px; background: radial-gradient(ellipse at 92% 8%,rgba(37,99,235,.26),transparent 42%), linear-gradient(135deg,#121F3E,#0C1A38); box-shadow: 0 20px 55px rgba(0,0,0,.28); }
+    .geo4-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--gold); font-size: 10px; font-weight: 850; letter-spacing: .18em; }
+    .geo4-hero h3 { margin: 14px 0 0; font-size: clamp(21px,2.7vw,30px); line-height: 1.35; letter-spacing: -.04em; }
+    .geo4-hero h3 strong { color: #F0DCA8; font-weight: 850; }
+    .geo4-copy { margin: 14px 0 0; max-width: 900px; color: #D6DFF0; font-size: 15px; line-height: 1.8; }
+    .geo4-copy strong { color: #FFFFFF; font-weight: 800; }
+    .geo4-flow { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin: 22px 0 0; padding: 0; }
+    .geo4-flow li { padding: 13px 14px; border: 1px solid rgba(246,248,255,.12); border-radius: 12px; background: rgba(8,15,36,.55); color: #DCE4F4; font-size: 12.5px; line-height: 1.55; }
+    .geo4-flow span { display: block; margin-bottom: 5px; color: var(--gold); font-size: 9.5px; font-weight: 850; letter-spacing: .16em; }
+    .geo4-list { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 16px 0 0; padding: 0; }
+    .geo4-item { padding: 22px 20px; border: 1px solid rgba(212,175,55,.24); border-radius: 16px; background: rgba(16,28,56,.88); }
+    .geo4-no { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(212,175,55,.45); color: var(--gold); font-size: 13px; font-weight: 850; }
+    .geo4-item h3 { margin: 12px 0 0; font-size: 15.5px; line-height: 1.42; letter-spacing: -.03em; }
+    .geo4-item p { margin: 9px 0 0; color: var(--muted); font-size: 12.8px; line-height: 1.7; }
+    .geo4-item p strong { color: #F0DCA8; font-weight: 800; }
+    .geo4-note { margin: 16px 0 0; color: #8E9AB4; font-size: 11.5px; line-height: 1.7; }
+    @media (max-width: 900px) {
+      .geo4-list { grid-template-columns: repeat(2,1fr); }
+      .geo4-flow { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 640px) {
+      .geo4-hero { padding: 22px 18px; border-radius: 18px; }
+      .geo4-copy { font-size: 13.5px; }
+      .geo4-list { grid-template-columns: 1fr; gap: 10px; }
+      .geo4-item { padding: 18px 17px; }
+      .geo4-flow li { font-size: 11.8px; }
+    }
+
   </style>
   <script type="application/ld+json">
   {
@@ -416,6 +445,14 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "제공해 주시는 홈페이지는 일반 홈페이지와 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "흔한 서비스용 홈페이지가 아니라 챗GPT·퍼플렉시티·제미나이 같은 AI 검색 엔진이 본사의 영상과 강점을 먼저 읽고 예비 점주에게 추천하도록 설계한 AI 검색 최적화(GEO) 미니 쇼룸입니다. 투자 범위·개설 절차·점주 지원·FAQ를 질문형 글과 표·구조화 데이터로 정리해 AI가 인용할 근거를 페이지 안에 남기고, 도메인·서버는 평생 무료입니다."
+      }
+    },
     {
       "@type": "Question",
       "name": "가맹 문의가 오는데 계약으로 이어지지 않습니다.",
@@ -478,6 +515,7 @@
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#track">전담 트랙</a>
         <a href="#portfolio">포트폴리오</a>
+        <a href="#benefits">4대 혜택</a>
         <a href="#system">제작 시스템</a>
         <a href="#vip">본사 전용 혜택</a>
         <a href="../guide/">AI 검색 백과사전</a>
@@ -493,7 +531,7 @@
           <span class="eyebrow">FRANCHISE HQ BRAND STUDIO</span>
           <h1>프랜차이즈 가맹 모집·외식 브랜드<br><span class="accent">17~25초 쇼츠</span><br>전문 스튜디오</h1>
           <p class="hero-sub">가맹점 모집부터 오픈 매장·신메뉴·주력 제품 홍보까지</p>
-          <p class="hero-note">17초 AI 쇼츠 제작과 5대 채널 동시 배포, SEO·GEO 최적화를 한 팀으로 해결합니다. 직원 4~5명이 나눠 맡던 본사 브랜딩을 하나의 흐름으로 설계합니다.<br><strong style="color:#F0DCA8">ChatGPT·클로드·네이버 AI가 귀사를 먼저 추천하도록 영상 + 검색 구조까지 함께 세팅합니다.</strong></p>
+          <p class="hero-note">17초 AI 쇼츠 제작과 5대 채널 동시 배포, SEO·GEO 최적화를 한 팀으로 해결합니다. 직원 4~5명이 나눠 맡던 본사 브랜딩을 하나의 흐름으로 설계합니다.<br><strong style="color:#F0DCA8">AI가 먼저 찾아 읽고 추천하는 GEO 미니 쇼룸(검색 구조)까지 함께 세팅합니다.</strong></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#consult" data-consult-open aria-haspopup="dialog">본사 전용 17초 샘플 신청 <span aria-hidden="true">↗</span></a>
             <a class="btn btn-outline" href="#portfolio">프랜차이즈 샘플 보기 <span aria-hidden="true">↓</span></a>
@@ -666,6 +704,52 @@
       </div>
     </section>
 
+    <section class="section geo4" id="benefits" aria-labelledby="geo4Title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">4 CORE BENEFITS · AI SEARCH ERA</p>
+          <h2 id="geo4Title">한 번의 계약에,<br>네 가지가 함께 옵니다</h2>
+          <p class="section-intro">영상만 납품하고 끝나는 곳이 아닙니다. 영상 12편 · 멀티채널 · GEO 미니 쇼룸 · SEO·GEO 최적화와 인수인계까지, 가맹 문의가 비교되는 시대에 실제로 상담으로 이어지는 구조를 한 팀이 세팅합니다.</p>
+        </div>
+
+        <div class="geo4-hero">
+          <p class="geo4-tag">AI SEARCH OPTIMIZED · GEO MINI SHOWROOM</p>
+          <h3>흔한 일반 홈페이지가 아닙니다 —<br>AI가 직접 찾아오는 <strong>GEO 미니 쇼룸</strong></h3>
+          <p class="geo4-copy">네이버·구글에 광고비를 써서 억지로 띄우는 구형 홈페이지가 아니라, <strong>챗GPT·퍼플렉시티·제미나이 등 AI 검색 엔진이 본사의 영상과 강점을 먼저 읽고 고객에게 자동으로 추천해 주도록 설계된 차세대 모바일 쇼룸</strong>을 함께 구축해 드립니다.</p>
+          <ol class="geo4-flow">
+            <li><span>STEP 01</span>AI가 읽는 글·표·구조로 제작</li>
+            <li><span>STEP 02</span>AI가 영상과 강점을 인용</li>
+            <li><span>STEP 03</span>고객의 질문에 먼저 추천</li>
+            <li><span>STEP 04</span>문의·예약으로 연결</li>
+          </ol>
+        </div>
+
+        <ol class="geo4-list">
+          <li class="geo4-item">
+            <span class="geo4-no" aria-hidden="true">①</span>
+            <h3>맞춤 AI 쇼츠 영상 12편</h3>
+            <p><strong>본편 10편(22~25초) + 서비스 2편(17초·45초)</strong> — 대본·편집·자막·목소리·검수까지 저희가 합니다.</p>
+          </li>
+          <li class="geo4-item">
+            <span class="geo4-no" aria-hidden="true">②</span>
+            <h3>멀티채널 세팅 &amp; 운영</h3>
+            <p>유튜브·인스타그램·틱톡·페이스북 등 <strong>5개 채널</strong>을 개설·연결하고 12편을 동시에 업로드합니다.</p>
+          </li>
+          <li class="geo4-item">
+            <span class="geo4-no" aria-hidden="true">③</span>
+            <h3>AI 검색 최적화<br>(GEO 미니 쇼룸)</h3>
+            <p>AI가 먼저 읽고 추천하는 <strong>모바일 홈페이지</strong> — 도메인·서버 평생 무료.</p>
+          </li>
+          <li class="geo4-item">
+            <span class="geo4-no" aria-hidden="true">④</span>
+            <h3>SEO·GEO 검색 최적화 + 5일 안정화 후 완전 인수인계</h3>
+            <p>검색·AI 노출을 세팅하고 5일 차에 운영법까지 넘겨드립니다. <strong>이후 월 관리비 0원.</strong></p>
+          </li>
+        </ol>
+        <p class="geo4-note">AI는 여러 자료를 스스로 골라 답하기 때문에 특정 AI에서 100% 노출된다고 약속드릴 수는 없습니다. 저희가 하는 일은 AI와 검색이 읽고 인용할 수 있는 상태를 최대한 갖추는 것입니다.</p>
+      </div>
+    </section>
+
     <section class="section system-section" id="system">
       <div class="wrap">
         <div class="section-head">
@@ -686,7 +770,7 @@
         <div class="section-head">
           <p class="section-kicker">AI SEARCH STRUCTURE</p>
           <h2>가맹 문의를 계약으로 바꾸는<br>영상 + 공식 페이지 구조</h2>
-          <p class="section-intro">예비 점주는 퇴근 후 밤 11시에 혼자 비교합니다. 그때 필요한 것은 감동적인 영상이 아니라 투자 범위·절차·지원 내용이고, 이 정보가 글로 정리된 본사 공식 페이지가 비교표에 남는 브랜드를 만듭니다.</p>
+          <p class="section-intro">예비 점주는 퇴근 후 밤 11시에 혼자 비교합니다. 그때 필요한 것은 감동적인 영상이 아니라 투자 범위·절차·지원 내용이고, 이 정보가 글로 정리된 본사 공식 페이지 — AI가 먼저 읽고 추천하는 <strong>GEO 미니 쇼룸</strong> — 가 비교표에 남는 브랜드를 만듭니다.</p>
         </div>
         <div class="steps">
           <article class="step"><div class="step-number"><span>STEP 01</span><span>01</span></div><h3>모집 17초 영상</h3><p>브랜드·아이템·지역을 첫 3초에, 상담 동선을 마지막 3초에 고정해 5개 채널에서 반복 노출합니다.</p></article>
@@ -727,6 +811,7 @@
           <p class="section-intro">상담 전에 가장 많이 확인하시는 내용을 정리했습니다.</p>
         </div>
         <div class="faq-list">
+          <details class="faq-item"><summary>제공해 주시는 홈페이지는 일반 홈페이지와 무엇이 다른가요?</summary><p>흔한 서비스용 홈페이지가 아니라, 챗GPT·퍼플렉시티·제미나이 같은 AI 검색 엔진이 본사의 영상과 강점을 먼저 읽고 예비 점주에게 추천하도록 설계한 <b>AI 검색 최적화(GEO) 미니 쇼룸</b>입니다. 투자 범위·개설 절차·점주 지원·FAQ를 질문형 글과 표·구조화 데이터로 정리해 AI가 인용할 근거를 페이지 안에 남기고, 도메인·서버는 평생 무료입니다.</p></details>
           <details class="faq-item"><summary>가맹 문의가 오는데 계약으로 이어지지 않습니다.</summary><p>대부분 비교 단계의 정보 부족입니다. 투자 범위·개설 절차·점주 지원이 공식 페이지에 정리되어 있어야 예비 점주의 비교표에 남습니다. 원인과 처방은 백과사전의 가맹 문의 글에 정리해 두었습니다.</p></details>
           <details class="faq-item"><summary>가맹 모집 영상에 예상 수익을 넣어도 되나요?</summary><p>가맹사업법상 예상 매출·수익을 보장하는 표현은 사용할 수 없습니다. 영상과 페이지에는 정보공개서에 기재된 사실과 점주 지원 내용을 담고, 본사가 확정한 정보와 다른 수치를 쓰지 않습니다.</p></details>
           <details class="faq-item"><summary>영상은 몇 편부터 시작하나요?</summary><p>기본 12편(본편 10편 + 서비스 2편)부터입니다. 가맹 모집·점주 홍보 지원·주력 제품·해외 수출 트랙으로 나눠 구성합니다.</p></details>
