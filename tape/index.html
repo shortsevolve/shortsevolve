@@ -71,6 +71,7 @@
   .ribbon .wrap { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; justify-content: center; padding: 9px 0; text-align: center; }
   .ribbon b { color: #fff; font-weight: 800; }
   .ribbon .dot { color: var(--gold); }
+  @media (max-width: 560px) { .ribbon .dot { display: none; } .ribbon .wrap { gap: 2px 6px; } }
 
   /* ---------- header ---------- */
   header.site {
