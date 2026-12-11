@@ -153,6 +153,16 @@
     .part-cta-kicker { margin: 0 0 9px; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
     .part-cta-title { margin: 0; font-size: 17px; line-height: 1.35; letter-spacing: -.025em; }
     .part-cta-desc { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
+    .tier-links { margin-top: 30px; padding: clamp(18px, 2.4vw, 26px); border: 1px solid rgba(212,175,55,.24); border-radius: 22px; background: linear-gradient(168deg, rgba(16,28,56,.5), rgba(16,28,56,.14)); }
+    .tier-links-title { margin: 0 0 14px; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .18em; }
+    .tier-links-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .tier-link { position: relative; display: grid; gap: 3px; padding: 16px 18px; border: 1px solid rgba(246,248,255,.12); border-radius: 16px; background: rgba(10,17,40,.45); transition: border-color .2s ease, transform .2s ease; }
+    .tier-link:hover { border-color: rgba(212,175,55,.5); transform: translateY(-2px); }
+    .tier-link-kicker { color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+    .tier-link strong { font-size: 15.5px; letter-spacing: -.03em; }
+    .tier-link > span:last-of-type { color: var(--muted); font-size: 11.5px; }
+    .tier-link i { position: absolute; right: 16px; top: 15px; color: var(--gold); font-style: normal; font-size: 14px; }
+    @media (max-width: 760px) { .tier-links-grid { grid-template-columns: 1fr; } }
     .portfolio-card { overflow: hidden; border: 1px solid rgba(246,248,255,.10); border-radius: 18px; background: var(--card); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
     .portfolio-card:hover { transform: translateY(-5px); border-color: var(--line); box-shadow: 0 20px 42px rgba(0,0,0,.22); }
     .thumb { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: linear-gradient(135deg,#182b53,#101a35); }
@@ -194,7 +204,6 @@
     .contact-value { color: var(--text); font-size: 14px; font-weight: 700; }
     .contact-value:hover { color: var(--gold); }
     .channels { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 8px; }
-    .channels > .channel:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .channel { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 0 15px; border: 1px solid rgba(246,248,255,.1); border-radius: 12px; background: rgba(16,28,56,.78); transition: border-color .2s ease, background .2s ease; }
     .channel:hover { border-color: var(--line); background: rgba(16,28,56,1); }
     .channel span:first-child { font-size: 13px; font-weight: 750; }
@@ -470,6 +479,7 @@
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#portfolio">포트폴리오</a>
+        <a href="./brand/">기업·브랜드</a>
         <a href="#system">제작 시스템</a>
         <a href="#vip">전용 혜택</a>
         <a href="./guide/">AI 검색 백과사전</a>
@@ -611,27 +621,64 @@
             <div>
               <p class="part-kicker">PART 02 · FRANCHISE &amp; CORPORATE</p>
               <h3 class="part-title">프랜차이즈 · 기업 파트</h3>
-              <p class="part-desc">가맹 모집부터 점주 홍보 지원, 해외 진출까지 본사 브랜딩 전 구간을 17초로 설계합니다.</p>
+              <p class="part-desc">가맹 모집부터 점주 홍보 지원, 광고비 절감·5채널 배포, K-뷰티·K-푸드 수출까지 본사와 기업 브랜딩 전 구간을 17초로 설계합니다.</p>
             </div>
-            <span class="part-tag">가맹 모집 · 점주 지원 · 5채널 배포</span>
+            <span class="part-tag">가맹 모집 · 점주 지원 · K-뷰티 · K-푸드</span>
           </div>
-          <div class="portfolio-grid is-two">
+          <div class="portfolio-grid">
           <article class="portfolio-card">
             <a class="thumb" href="https://youtube.com/shorts/x7gwPrXckE4" target="_blank" rel="noopener noreferrer" aria-label="프랜차이즈 가맹모집 17초 맞춤 샘플 영상 보기">
               <img src="https://i.ytimg.com/vi/x7gwPrXckE4/hqdefault.jpg" alt="프랜차이즈 가맹 모집 광고 쇼츠 포트폴리오 썸네일" loading="lazy" width="480" height="360">
               <span class="play-badge" aria-hidden="true"></span>
             </a>
-            <div class="card-copy"><div class="card-meta"><span class="card-type">FRANCHISE</span><span class="card-duration">17초 맞춤 샘플</span></div><h3>프랜차이즈 가맹모집</h3><a class="card-link" href="https://youtube.com/shorts/x7gwPrXckE4" target="_blank" rel="noopener noreferrer">영상 바로보기 <span aria-hidden="true">↗</span></a></div>
+            <div class="card-copy"><div class="card-meta"><span class="card-type">FRANCHISE · EP.01</span><span class="card-duration">17초 맞춤 샘플</span></div><h3>프랜차이즈 가맹모집</h3><a class="card-link" href="https://youtube.com/shorts/x7gwPrXckE4" target="_blank" rel="noopener noreferrer">영상 바로보기 <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="portfolio-card">
+            <a class="thumb" href="https://youtube.com/shorts/7fj4tHiiz-k" target="_blank" rel="noopener noreferrer" aria-label="프랜차이즈 점주 홍보 지원 2탄 17초 맞춤 샘플 영상 보기">
+              <img src="https://i.ytimg.com/vi/7fj4tHiiz-k/hqdefault.jpg" alt="프랜차이즈 점주 홍보 지원 2탄 광고 쇼츠 포트폴리오 썸네일" loading="lazy" width="480" height="360">
+              <span class="play-badge" aria-hidden="true"></span>
+            </a>
+            <div class="card-copy"><div class="card-meta"><span class="card-type">STORE SUPPORT · EP.02</span><span class="card-duration">17초 맞춤 샘플</span></div><h3>점주 홍보 지원</h3><a class="card-link" href="https://youtube.com/shorts/7fj4tHiiz-k" target="_blank" rel="noopener noreferrer">영상 바로보기 <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="portfolio-card">
+            <a class="thumb" href="https://youtube.com/shorts/ymDX2r0WzW0" target="_blank" rel="noopener noreferrer" aria-label="프랜차이즈 광고비 절감 5채널 배포 3탄 17초 맞춤 샘플 영상 보기">
+              <img src="https://i.ytimg.com/vi/ymDX2r0WzW0/hqdefault.jpg" alt="프랜차이즈 광고비 절감 5채널 배포 3탄 광고 쇼츠 포트폴리오 썸네일" loading="lazy" width="480" height="360">
+              <span class="play-badge" aria-hidden="true"></span>
+            </a>
+            <div class="card-copy"><div class="card-meta"><span class="card-type">MEDIA EFFICIENCY · EP.03</span><span class="card-duration">17초 맞춤 샘플</span></div><h3>광고비 절감 · 5채널 배포</h3><a class="card-link" href="https://youtube.com/shorts/ymDX2r0WzW0" target="_blank" rel="noopener noreferrer">영상 바로보기 <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="portfolio-card">
+            <a class="thumb" href="https://youtube.com/shorts/mI_IGaS4ev4" target="_blank" rel="noopener noreferrer" aria-label="K-뷰티 글로벌 수출 4탄 17초 맞춤 샘플 영상 보기">
+              <img src="https://i.ytimg.com/vi/mI_IGaS4ev4/hqdefault.jpg" alt="K-뷰티 글로벌 수출 4탄 광고 쇼츠 포트폴리오 썸네일" loading="lazy" width="480" height="360">
+              <span class="play-badge" aria-hidden="true"></span>
+            </a>
+            <div class="card-copy"><div class="card-meta"><span class="card-type">K-BEAUTY GLOBAL · EP.04</span><span class="card-duration">17초 맞춤 샘플</span></div><h3>K-뷰티 수출</h3><a class="card-link" href="https://youtube.com/shorts/mI_IGaS4ev4" target="_blank" rel="noopener noreferrer">영상 바로보기 <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="portfolio-card">
+            <a class="thumb" href="https://youtube.com/shorts/E070rHjE6oo" target="_blank" rel="noopener noreferrer" aria-label="K-브랜드 해외 진출 17초 맞춤 샘플 영상 보기">
+              <img src="https://i.ytimg.com/vi/E070rHjE6oo/hqdefault.jpg" alt="K-브랜드 해외 진출 광고 쇼츠 포트폴리오 썸네일" loading="lazy" width="480" height="360">
+              <span class="play-badge" aria-hidden="true"></span>
+            </a>
+            <div class="card-copy"><div class="card-meta"><span class="card-type">K-BRAND GLOBAL</span><span class="card-duration">17초 맞춤 샘플</span></div><h3>K-푸드 · 해외 진출</h3><a class="card-link" href="https://youtube.com/shorts/E070rHjE6oo" target="_blank" rel="noopener noreferrer">영상 바로보기 <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="part-cta-card">
             <div>
               <p class="part-cta-kicker">EP.01 – EP.05</p>
-              <p class="part-cta-title">프랜차이즈 전용 5편</p>
-              <p class="part-cta-desc">가맹 모집 · 점주 홍보 지원 · 광고비 절감 5채널 배포 · K-뷰티 수출 · K-프랜차이즈 해외 진출까지, 본사 전용 샘플 5편을 모았습니다.</p>
+              <p class="part-cta-title">프랜차이즈 본사 전용 5편</p>
+              <p class="part-cta-desc">가맹 모집 · 점주 홍보 지원 · 광고비 절감 5채널 배포 · K-뷰티 수출 · K-프랜차이즈 해외 진출까지, 본사 전용 샘플 5편과 40초 종합편을 모았습니다.</p>
             </div>
             <a class="card-link" href="./franchise/">프랜차이즈 포트폴리오 바로가기 <span aria-hidden="true">↗</span></a>
           </article>
         </div>
+        </div>
+
+        <div class="tier-links" aria-label="업종별 전용 페이지">
+          <p class="tier-links-title">업종별 전용 페이지</p>
+          <div class="tier-links-grid">
+            <a class="tier-link" href="./hospital/"><span class="tier-link-kicker">PART 01</span><strong>병원 · 클리닉</strong><span>개원 · 이전 병의원 17~25초</span><i aria-hidden="true">→</i></a>
+            <a class="tier-link" href="./franchise/"><span class="tier-link-kicker">PART 02</span><strong>프랜차이즈 · 외식</strong><span>가맹 모집 · 본사 브랜딩</span><i aria-hidden="true">→</i></a>
+            <a class="tier-link" href="./brand/"><span class="tier-link-kicker">PART 03</span><strong>기업 · 브랜드 · 수출</strong><span>K-뷰티 · K-푸드 · 제품</span><i aria-hidden="true">→</i></a>
+          </div>
         </div>
       </div>
     </section>

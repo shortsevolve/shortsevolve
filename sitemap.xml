@@ -5,7 +5,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.github.io/shortsevolve/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.github.io/shortsevolve/global/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.github.io/shortsevolve/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -25,19 +25,25 @@
   </url>
   <url>
     <loc>https://shortsevolve.github.io/shortsevolve/hospital/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://shortsevolve.github.io/shortsevolve/franchise/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shortsevolve.github.io/shortsevolve/brand/</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://shortsevolve.github.io/shortsevolve/card/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
