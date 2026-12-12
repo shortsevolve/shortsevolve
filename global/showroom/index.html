@@ -173,6 +173,25 @@
     .trust-card .n { font-family: var(--serif); font-size: 15px; color: var(--gold); }
     .trust-card h3 { font-size: 22px; margin: 10px 0 10px; }
     .trust-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* market evidence */
+    .ev-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(18px, 2.4vw, 30px); }
+    @media (max-width: 880px) { .ev-grid2 { grid-template-columns: 1fr; } }
+    .ev2 { display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 3vw, 30px); background: var(--white); border: 1px solid var(--line); border-top: 2px solid var(--gold); }
+    .ev2 .src { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; margin: 0; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; }
+    .ev2 .src b { color: var(--gold); font-weight: 600; }
+    .ev2 .src span { color: var(--muted); font-size: 11.5px; letter-spacing: .02em; text-transform: none; }
+    .ev2 h3 { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; }
+    .ev2 .body { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+    .ev2 .figs { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ev2 .fig { flex: 1 1 130px; border-top: 1px solid var(--line); padding-top: 10px; }
+    .ev2 .fig b { display: block; font-family: var(--serif); font-size: 26px; color: var(--ink); line-height: 1.05; font-weight: 400; }
+    .ev2 .fig span { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
+    .ev2 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+    .ev2 .watch { font-size: 12px; color: var(--ink-2); }
+    .ev2 .watch b { margin-right: 8px; color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .ev2 a.go { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border: 1px solid var(--line-strong); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .ev2 a.go:hover { border-color: var(--gold); color: var(--gold); }
     .trust-foot { margin: 26px 0 0; font-size: 12px; color: var(--muted); max-width: 76ch; }
 
     /* ---------- brand band ---------- */
@@ -897,6 +916,47 @@
           </div>
         </div>
         <p class="trust-foot">On this demo deployment no payment rail is connected: the checkout ends at an order sheet you can email to us. The same code, with a business name, a registration number and one payment link filled in, runs a live store — that is the file at <code>config/payment-config.js</code>.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="evidence">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Market evidence</p>
+          <h2>The shift is not our prediction.</h2>
+          <p>In December 2026 two Korean broadcasts reported the same change: buyers ask an AI assistant instead of opening a portal, and the assistant reads a shop's own pages and reviews before it chooses. Both clips are third-party broadcasts — not advertising for this studio — and each link opens at the minute cited.</p>
+        </div>
+
+        <div class="ev-grid2">
+          <article class="ev2">
+            <p class="src"><b>Pyo Young-ho TV</b><span>Kim Jung-hyun, AI marketing · Korean Broadcast · YouTube</span></p>
+            <h3>Finding customers through a portal is ending.</h3>
+            <p class="body">The interview opens on it: more than half of buyers now search with an AI and do not return to the portal afterwards. It also carries the case of a clinic that rebuilt its site as an encyclopedia and saw first-visit patients multiply by 2.4.</p>
+            <div class="figs">
+              <div class="fig"><b>1 in 2</b><span>search with AI, and do not go back</span></div>
+              <div class="fig"><b>2.4&times;</b><span>first-visit patients after the rebuild</span></div>
+            </div>
+            <div class="foot">
+              <span class="watch"><b>Watch</b>00:00 – 01:30</span>
+              <a class="go" href="https://youtu.be/tIthoAOud2w?t=0" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="ev2">
+            <p class="src"><b>SBS 교양이를 부탁해</b><span>Kang Jung-soo, Blue Dot AI Research Center · Korean Broadcast · YouTube</span></p>
+            <h3>The assistant reads the brand's own page — not the marketplace.</h3>
+            <p class="body">In this SBS segment the assistant reads a shop's own product pages and tens of thousands of reviews, then picks the store that fits the buyer even at a 5% higher price. That is the reason own-brand stores are coming back, and the reason this showroom is written as answers.</p>
+            <div class="figs">
+              <div class="fig"><b>5%</b><span>higher price, still chosen</span></div>
+              <div class="fig"><b>10,000s</b><span>reviews the assistant reads</span></div>
+            </div>
+            <div class="foot">
+              <span class="watch"><b>Watch</b>04:38 – 07:30</span>
+              <a class="go" href="https://youtu.be/zTnQ1ENdI50?t=278" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="note">Korean-language audio; no English track is published for either clip. The figures are the ones stated in the broadcasts, quoted as evidence of the market shift, and the page does not claim any result for a client.</p>
       </div>
     </section>
 
