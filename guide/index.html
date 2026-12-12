@@ -171,6 +171,31 @@
     .step-card h3::before { display: none; }
     .step-card p { margin: 0; font-size: 14.5px; color: #C4D0E4; }
 
+    /* 외부 방송·전문가 근거 */
+    .ev-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin: 24px 0 0; }
+    @media (max-width: 860px) { .ev-grid { grid-template-columns: 1fr; } }
+    .ev-card {
+      display: flex; flex-direction: column; gap: 12px; padding: 24px 22px;
+      border: 1px solid rgba(209,226,255,.14); border-top: 2px solid var(--gold);
+      border-radius: 4px 16px 16px 16px; background: rgba(16,28,56,.6);
+    }
+    .ev-src { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0; }
+    .ev-src b { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .ev-src span { color: #8E9CB8; font-size: 11.5px; }
+    .ev-card h3 { margin: 0; font-size: clamp(17px, 1.9vw, 19px); line-height: 1.45; letter-spacing: -.035em; color: #FFFFFF; }
+    .ev-card h3::before { display: none; }
+    .ev-card p.ev-body { margin: 0; color: #C4D0E4; font-size: 14px; line-height: 1.78; }
+    .ev-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 2px 0 0; }
+    .ev-stat { flex: 1 1 120px; padding: 10px 12px; border: 1px solid rgba(212,175,55,.26); border-radius: 10px; background: rgba(212,175,55,.07); }
+    .ev-stat strong { display: block; color: var(--gold); font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+    .ev-stat span { display: block; margin-top: 3px; color: #9FADC6; font-size: 11px; line-height: 1.5; }
+    .ev-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(246,248,255,.08); }
+    .ev-time { display: inline-flex; align-items: center; gap: 6px; color: #F0E3C6; font-size: 12px; font-weight: 700; letter-spacing: .01em; }
+    .ev-time em { font-style: normal; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+    .ev-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border: 1px solid rgba(209,226,255,.22); border-radius: 999px; color: var(--text); font-size: 12px; font-weight: 750; }
+    .ev-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .ev-note { margin: 14px 0 0; color: #8E9CB8; font-size: 11.5px; line-height: 1.7; }
+
     /* faq */
     .faq { margin: 30px 0 10px; }
     .faq-item { padding: 20px 0; border-top: 1px solid rgba(246,248,255,.10); }
@@ -469,7 +494,7 @@
           <div class="stat"><strong>4편</strong><span>실전 백과사전</span></div>
           <div class="stat"><strong>17초</strong><span>표준 제작 포맷</span></div>
           <div class="stat"><strong>5채널</strong><span>동시 배포</span></div>
-          <div class="stat"><strong>2026.12.09</strong><span>최종 발행</span></div>
+          <div class="stat"><strong>2026.12.13</strong><span>최종 발행</span></div>
         </div>
       </div>
     </section>
@@ -494,6 +519,42 @@
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <section class="hub-sec" id="ai-evidence">
+      <div class="read">
+        <h2>왜 포털이 아니라 AI 검색 · AI 직판 쇼룸인가?</h2>
+        <p class="lead">우리 주장만으로는 부족합니다. 2026년 12월, 방송에서도 같은 이야기가 나왔습니다. 검색의 입구가 포털에서 AI 비서로 옮겨 가고, AI는 광고 순위가 아니라 브랜드가 직접 쓴 상세 페이지와 리뷰를 읽고 고릅니다. 아래 두 영상은 그 변화를 다룬 공식 방송 원문이며, 링크는 인용 구간부터 재생됩니다.</p>
+        <div class="ev-grid">
+          <article class="ev-card">
+            <p class="ev-src"><b>표영호 TV</b><span>김정현 본부장 · AI 마케팅</span></p>
+            <h3>네이버 광고로 손님을 찾는 방식이 끝나고 있습니다</h3>
+            <p class="ev-body">손님을 찾는 방법이 완전히 바뀌었다는 진단으로 시작합니다. AI로 검색하는 사람이 절반을 넘어 검색 후 네이버로 돌아오지 않고, 백과사전처럼 정리한 홈페이지로 개편한 뒤 처음 방문한 환자가 2.4배로 늘었다는 사례를 다룹니다.</p>
+            <div class="ev-stats">
+              <div class="ev-stat"><strong>2명 중 1명</strong><span>AI로 검색, 포털로 돌아오지 않음</span></div>
+              <div class="ev-stat"><strong>2.4배</strong><span>백과사전형 홈페이지 개편 후 초진 환자</span></div>
+            </div>
+            <div class="ev-foot">
+              <span class="ev-time"><em>추천 구간</em>00:00 ~ 01:30</span>
+              <a class="ev-btn" href="https://youtu.be/tIthoAOud2w?t=0" target="_blank" rel="noopener noreferrer">유튜브에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="ev-card">
+            <p class="ev-src"><b>SBS 교양이를 부탁해</b><span>강정수 AI 연구센터장</span></p>
+            <h3>AI는 쿠팡·네이버가 아니라 자사몰 상세 페이지를 읽습니다</h3>
+            <p class="ev-body">AI 비서가 상품 상세 페이지와 수만 개의 리뷰를 직접 읽고, 5% 더 비싸더라도 고객에게 맞는 곳을 골라 구매까지 대신한다는 내용입니다. 쿠팡·네이버가 아닌 자사몰이 다시 살아나는 이유를 다룬 구간으로, 우리가 만드는 AI 직판 쇼룸의 근거입니다.</p>
+            <div class="ev-stats">
+              <div class="ev-stat"><strong>5%</strong><span>더 비싸도 고객에게 맞는 곳을 선택</span></div>
+              <div class="ev-stat"><strong>수만 개</strong><span>AI가 직접 읽는 상품 리뷰</span></div>
+            </div>
+            <div class="ev-foot">
+              <span class="ev-time"><em>추천 구간</em>04:38 ~ 07:30</span>
+              <a class="ev-btn" href="https://youtu.be/zTnQ1ENdI50?t=278" target="_blank" rel="noopener noreferrer">유튜브에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="ev-note">※ 두 영상은 외부 방송 원문으로, 쇼츠 에볼브의 광고가 아닙니다. 인용한 수치는 방송에서 제시된 값이며, 영상을 누르면 해당 구간부터 재생됩니다. 이 구조를 실제로 구현한 예시는 <a class="inline" href="../global/showroom/">영문 AI 미니 쇼룸 데모</a>에서 확인하실 수 있습니다.</p>
       </div>
     </section>
 
@@ -576,7 +637,7 @@
       <p class="cta-foot-note">※ 미팅·제작 중에는 바로 응대가 어려울 수 있습니다. 간편 상담 신청·인스타 DM(@shortsevolve)·공식 이메일로 남겨 주시면 전담 매니저가 가장 빠르게 안내해 드립니다.</p>
     </section>
 
-        <p class="art-foot" style="margin-top:30px"><strong>운영</strong> 쇼츠 에볼브 제작팀 · <strong>최종 수정</strong> 2026-12-09<br>이 백과사전의 글은 병원·클리닉과 프랜차이즈 본사 대상 제작·배포 경험을 바탕으로 작성했습니다. 개별 사안의 최종 판단은 해당 기관이 합니다.</p>
+        <p class="art-foot" style="margin-top:30px"><strong>운영</strong> 쇼츠 에볼브 제작팀 · <strong>최종 수정</strong> 2026-12-13<br>이 백과사전의 글은 병원·클리닉과 프랜차이즈 본사 대상 제작·배포 경험을 바탕으로 작성했습니다. 개별 사안의 최종 판단은 해당 기관이 합니다.</p>
       </div>
     </section>
   </main>
