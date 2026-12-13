@@ -109,9 +109,13 @@
     .float-two { bottom: 26%; right: -30px; }
     @media (max-width: 940px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .phone-shell { width: min(280px, 82%); order: -1; margin-top: 4px; }
-      .float-one { left: -18px; top: 3%; }
-      .float-two { right: -14px; bottom: 26%; }
+      .phone-shell { width: min(250px, 68%); margin: 28px auto 0; }
+      .float-one, .float-two { display: none; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: clamp(28px, 7.6vw, 34px); }
+      .hero { padding-top: 34px; }
+      .hero-sub { font-size: 15px; }
     }
 
     section { padding: clamp(48px, 7vw, 82px) 0; }
