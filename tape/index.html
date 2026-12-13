@@ -89,10 +89,14 @@
   .brand small { font-size: 8.5px; letter-spacing: .22em; color: var(--muted-dark); }
   .nav { display: flex; align-items: center; gap: 22px; font-size: 13.5px; color: #D6DEEE; }
   .nav a.navx { display: none; }
-  .nav a:hover { color: var(--gold); }
+  .nav a:not(.mini):hover { color: var(--gold); }
   .nav .mini {
     display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 15px;
     border-radius: 999px; background: var(--gold); color: #14110E; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em;
+  }
+  .nav a.mini, .nav a.mini:link, .nav a.mini:visited,
+  .nav a.mini:hover, .nav a.mini:focus, .nav a.mini:active {
+    color: #14110E !important; -webkit-text-fill-color: #14110E; text-decoration: none;
   }
   @media (min-width: 860px) {
     .nav a.navx { display: inline; }
@@ -427,92 +431,6 @@
     </div>
   </section>
 
-  <section id="cuts">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">Why one strip</p>
-        <h2>밤길에서 이 한 줄이 하는 일</h2>
-        <p class="lead">가로등만으로는 나를 보는 사람이 나를 발견하기 어렵습니다. 빛이 닿는 위치에 라이트실드 안전 라인이 있으면, 스스로 빛나는 것처럼 보입니다.</p>
-      </div>
-
-      <div class="shots">
-        <div class="shot">
-          <figure><img src="./assets/cut-bike.jpg" alt="밤길 자전거를 타는 사람의 등과 팔에 붙인 라이트실드 안전 라인이 빛을 받아 밝게 빛나는 모습" width="720" height="820" loading="lazy" decoding="async"></figure>
-          <h3>자전거·킥보드</h3>
-          <p>등 뒤와 팔에 한 줄. 뒤에서 오는 차가 가장 먼저 보는 자리입니다.</p>
-        </div>
-        <div class="shot">
-          <figure><img src="./assets/cut-dog.jpg" alt="밤 산책 중인 반려견의 하네스에 붙인 라이트실드 안전 라인이 빛을 받아 빛나는 모습" width="720" height="820" loading="lazy" decoding="async"></figure>
-          <h3>반려견 산책·유모차</h3>
-          <p>하네스와 유모차 앞뒤에. 키가 작아 차에 가려지기 쉬운 대상에 특히 필요합니다.</p>
-        </div>
-        <div class="shot">
-          <figure><img src="./assets/cut-bag.jpg" alt="비 오는 밤 횡단보도 위 가방에 붙인 라이트실드 안전 라인이 빛을 받아 밝게 빛나는 모습" width="720" height="820" loading="lazy" decoding="async"></figure>
-          <h3>가방·외투</h3>
-          <p>등하교·퇴근 가방에 두 줄이면, 뒤에서 오는 차가 훨씬 일찍 알아봅니다.</p>
-        </div>
-      </div>
-      <p class="swipe-hint">좌우로 넘겨 보실 수 있습니다.</p>
-    </div>
-  </section>
-
-  <section class="how" id="how">
-    <div class="wrap how-grid">
-      <div class="how-media">
-        <figure>
-          <img src="./assets/tape-macro.jpg" alt="어두운 곳에서 한 줄기 빛이 닿자 라이트실드 안전 라인 표면이 밝게 빛나는 접사 장면" width="720" height="820" loading="lazy" decoding="async">
-        </figure>
-        <figcaption>빛이 닿는 부분만 밝게 돌아오는 재귀반사 방식입니다.</figcaption>
-      </div>
-
-      <div>
-        <p class="sec-kicker">How it works</p>
-        <h2>붙이고, 자르고, 그만큼만</h2>
-        <div class="points">
-          <div class="point">
-            <span class="num">01</span>
-            <div>
-              <h3>빛을 되돌려 보냅니다</h3>
-              <p>스스로 빛을 내는 대신, 차 헤드라이트와 가로등 빛을 받은 방향으로 되돌려 보냅니다. 그래서 어두운 곳에서 멀리서도 눈에 들어옵니다.</p>
-            </div>
-          </div>
-          <div class="point">
-            <span class="num">02</span>
-            <div>
-              <h3>가위로 잘라 붙이면 끝</h3>
-              <p>필요한 길이만큼 잘라 외투·가방·자전거·유모차에 붙입니다. 충전도, 스위치도, 앱도 필요 없습니다.</p>
-            </div>
-          </div>
-          <div class="point">
-            <span class="num">03</span>
-            <div>
-              <h3>한 롤이면 온 가족 몫</h3>
-              <p>롤 형태로 오기 때문에 한 사람 몫으로 끝나지 않습니다. 아이 가방, 부모님 외투, 자전거까지 나눠 붙일 수 있습니다.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="uses" id="uses">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">Where it goes</p>
-        <h2>주로 붙이는 곳</h2>
-        <p class="lead">빛을 받는 평평한 자리라면 어디든. 아래는 신청하실 때 가장 많이 고르시는 용도입니다.</p>
-      </div>
-      <div class="chips">
-        <div class="chip"><i aria-hidden="true">🎒</i>등하교·야간 산책</div>
-        <div class="chip"><i aria-hidden="true">🚲</i>자전거·킥보드</div>
-        <div class="chip"><i aria-hidden="true">🦺</i>작업복·차량</div>
-        <div class="chip"><i aria-hidden="true">👶</i>유모차·아이 가방</div>
-        <div class="chip"><i aria-hidden="true">🐕</i>반려견 하네스</div>
-        <div class="chip"><i aria-hidden="true">🏕️</i>캠핑·낚시 장비</div>
-      </div>
-    </div>
-  </section>
-
   <section class="reserve" id="reserve" aria-labelledby="reserveTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -595,6 +513,92 @@
             <p>1차 입고 일정이 확정되는 대로 <b>신청 순서대로</b> 안내드립니다. 확정 전에는 날짜를 먼저 약속드리지 않습니다.</p>
           </div>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="cuts">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Why one strip</p>
+        <h2>밤길에서 이 한 줄이 하는 일</h2>
+        <p class="lead">가로등만으로는 나를 보는 사람이 나를 발견하기 어렵습니다. 빛이 닿는 위치에 라이트실드 안전 라인이 있으면, 스스로 빛나는 것처럼 보입니다.</p>
+      </div>
+
+      <div class="shots">
+        <div class="shot">
+          <figure><img src="./assets/cut-bike.jpg" alt="밤길 자전거를 타는 사람의 등과 팔에 붙인 라이트실드 안전 라인이 빛을 받아 밝게 빛나는 모습" width="720" height="820" loading="lazy" decoding="async"></figure>
+          <h3>자전거·킥보드</h3>
+          <p>등 뒤와 팔에 한 줄. 뒤에서 오는 차가 가장 먼저 보는 자리입니다.</p>
+        </div>
+        <div class="shot">
+          <figure><img src="./assets/cut-dog.jpg" alt="밤 산책 중인 반려견의 하네스에 붙인 라이트실드 안전 라인이 빛을 받아 빛나는 모습" width="720" height="820" loading="lazy" decoding="async"></figure>
+          <h3>반려견 산책·유모차</h3>
+          <p>하네스와 유모차 앞뒤에. 키가 작아 차에 가려지기 쉬운 대상에 특히 필요합니다.</p>
+        </div>
+        <div class="shot">
+          <figure><img src="./assets/cut-bag.jpg" alt="비 오는 밤 횡단보도 위 가방에 붙인 라이트실드 안전 라인이 빛을 받아 밝게 빛나는 모습" width="720" height="820" loading="lazy" decoding="async"></figure>
+          <h3>가방·외투</h3>
+          <p>등하교·퇴근 가방에 두 줄이면, 뒤에서 오는 차가 훨씬 일찍 알아봅니다.</p>
+        </div>
+      </div>
+      <p class="swipe-hint">좌우로 넘겨 보실 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap how-grid">
+      <div class="how-media">
+        <figure>
+          <img src="./assets/tape-macro.jpg" alt="어두운 곳에서 한 줄기 빛이 닿자 라이트실드 안전 라인 표면이 밝게 빛나는 접사 장면" width="720" height="820" loading="lazy" decoding="async">
+        </figure>
+        <figcaption>빛이 닿는 부분만 밝게 돌아오는 재귀반사 방식입니다.</figcaption>
+      </div>
+
+      <div>
+        <p class="sec-kicker">How it works</p>
+        <h2>붙이고, 자르고, 그만큼만</h2>
+        <div class="points">
+          <div class="point">
+            <span class="num">01</span>
+            <div>
+              <h3>빛을 되돌려 보냅니다</h3>
+              <p>스스로 빛을 내는 대신, 차 헤드라이트와 가로등 빛을 받은 방향으로 되돌려 보냅니다. 그래서 어두운 곳에서 멀리서도 눈에 들어옵니다.</p>
+            </div>
+          </div>
+          <div class="point">
+            <span class="num">02</span>
+            <div>
+              <h3>가위로 잘라 붙이면 끝</h3>
+              <p>필요한 길이만큼 잘라 외투·가방·자전거·유모차에 붙입니다. 충전도, 스위치도, 앱도 필요 없습니다.</p>
+            </div>
+          </div>
+          <div class="point">
+            <span class="num">03</span>
+            <div>
+              <h3>한 롤이면 온 가족 몫</h3>
+              <p>롤 형태로 오기 때문에 한 사람 몫으로 끝나지 않습니다. 아이 가방, 부모님 외투, 자전거까지 나눠 붙일 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uses" id="uses">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Where it goes</p>
+        <h2>주로 붙이는 곳</h2>
+        <p class="lead">빛을 받는 평평한 자리라면 어디든. 아래는 신청하실 때 가장 많이 고르시는 용도입니다.</p>
+      </div>
+      <div class="chips">
+        <div class="chip"><i aria-hidden="true">🎒</i>등하교·야간 산책</div>
+        <div class="chip"><i aria-hidden="true">🚲</i>자전거·킥보드</div>
+        <div class="chip"><i aria-hidden="true">🦺</i>작업복·차량</div>
+        <div class="chip"><i aria-hidden="true">👶</i>유모차·아이 가방</div>
+        <div class="chip"><i aria-hidden="true">🐕</i>반려견 하네스</div>
+        <div class="chip"><i aria-hidden="true">🏕️</i>캠핑·낚시 장비</div>
       </div>
     </div>
   </section>
