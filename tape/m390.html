@@ -9,6 +9,14 @@
 </style>
 </head>
 <body>
-<iframe class="frame" src="./preview-1214.html" title="mobile 390 preview"></iframe>
+<iframe class="frame" src="./index.html" title="mobile 390 preview"></iframe>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var f = p.get('f') || 'index.html';
+    var v = p.get('v');
+    document.querySelector('iframe').src = './' + f + (v ? '?v=' + encodeURIComponent(v) : '');
+  })();
+</script>
 </body>
 </html>
