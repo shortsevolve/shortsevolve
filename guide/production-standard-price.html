@@ -14,13 +14,13 @@
   <meta name="theme-color" content="#0A1128">
   <meta name="description" content="22~25초·17초·45초 제작 기준과 기본 400만 원·프리미엄 800만 원의 구성 차이, 6단계 제작 절차, 추가 비용이 생기는 경우까지 계약 전에 확인해야 할 내용을 한 번에 정리했습니다.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://shortsevolve.github.io/shortsevolve/guide/production-standard-price.html">
+  <link rel="canonical" href="https://shortsevolve.com/guide/production-standard-price.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="쇼츠 에볼브 AI 검색 백과사전">
   <meta property="og:title" content="쇼츠 에볼브 제작 기준·비용·절차 총정리 (기본 400만 원 vs 프리미엄 800만 원 비교) | 쇼츠 에볼브">
   <meta property="og:description" content="22~25초·17초·45초 제작 기준과 기본 400만 원·프리미엄 800만 원의 구성 차이, 6단계 제작 절차, 추가 비용이 생기는 경우까지 계약 전에 확인해야 할 내용을 한 번에 정리했습니다.">
-  <meta property="og:url" content="https://shortsevolve.github.io/shortsevolve/guide/production-standard-price.html">
-  <meta property="og:image" content="https://shortsevolve.github.io/shortsevolve/hub/logo.jpg">
+  <meta property="og:url" content="https://shortsevolve.com/guide/production-standard-price.html">
+  <meta property="og:image" content="https://shortsevolve.com/hub/logo.jpg">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <title>쇼츠 에볼브 제작 기준·비용·절차 총정리 (기본 400만 원 vs 프리미엄 800만 원 비교) | 쇼츠 에볼브</title>
@@ -290,16 +290,16 @@
   "author": {
     "@type": "Organization",
     "name": "쇼츠 에볼브 제작팀",
-    "url": "https://shortsevolve.github.io/shortsevolve/"
+    "url": "https://shortsevolve.com/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
     "alternateName": "Shorts Evolve",
-    "url": "https://shortsevolve.github.io/shortsevolve/",
+    "url": "https://shortsevolve.com/",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://shortsevolve.github.io/shortsevolve/hub/logo.jpg"
+      "url": "https://shortsevolve.com/hub/logo.jpg"
     },
     "email": "shortsevolve.ai@gmail.com",
     "url": "https://ig.me/m/shortsevolve",
@@ -313,10 +313,10 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://shortsevolve.github.io/shortsevolve/guide/production-standard-price.html"
+    "@id": "https://shortsevolve.com/guide/production-standard-price.html"
   },
   "image": [
-    "https://shortsevolve.github.io/shortsevolve/hub/logo.jpg"
+    "https://shortsevolve.com/hub/logo.jpg"
   ],
   "about": [
     "쇼츠 제작 비용",
@@ -329,7 +329,7 @@
   "isPartOf": {
     "@type": "CollectionPage",
     "name": "AI 검색·숏폼 백과사전",
-    "url": "https://shortsevolve.github.io/shortsevolve/guide/"
+    "url": "https://shortsevolve.com/guide/"
   },
   "keywords": "쇼츠 제작 비용, 영상 제작 단가, 기본 400만 원, 프리미엄 800만 원, 쇼츠 제작 절차, 17초 쇼츠"
 }
@@ -407,19 +407,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "쇼츠 에볼브",
-      "item": "https://shortsevolve.github.io/shortsevolve/"
+      "item": "https://shortsevolve.com/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "AI 검색·숏폼 백과사전",
-      "item": "https://shortsevolve.github.io/shortsevolve/guide/"
+      "item": "https://shortsevolve.com/guide/"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "쇼츠 에볼브 제작 기준·비용·절차 총정리 (기본 400만 원 vs 프리미엄 800만 원 비교)",
-      "item": "https://shortsevolve.github.io/shortsevolve/guide/production-standard-price.html"
+      "item": "https://shortsevolve.com/guide/production-standard-price.html"
     }
   ]
 }
@@ -830,5 +830,26 @@
       }, true);
     })();
   </script>
+
+<script>/* __instrument_1215 */
+/* 2026-12-15: 유입 경로(src·utm)와 클릭 지점을 GA4 이벤트로 남긴다. */
+(function(){
+  function send(n,p){ if(typeof window.gtag==='function'){ try{ gtag('event',n,p); }catch(e){} } }
+  var q=new URLSearchParams(location.search);
+  var src=q.get('src')||''; var utm=q.get('utm_source')||'';
+  if(src||utm) send('landing_src',{src:src||'(none)',utm_source:utm||'(none)',page_path:location.pathname});
+  document.addEventListener('click',function(e){
+    var c=e.target.closest('[data-consult-open]');
+    if(c){ send('cta_click',{cta_label:(c.textContent||'').replace(/\s+/g,' ').trim().slice(0,40),page_path:location.pathname,src:src}); return; }
+    var a=e.target.closest('a[href]');
+    if(a&&/^https?:/i.test(a.href)&&a.host&&a.host!==location.host){ send('outbound_click',{link_domain:a.host,page_path:location.pathname,src:src}); }
+  },true);
+  document.addEventListener('play',function(e){
+    var t=e.target;
+    if(t&&t.tagName==='VIDEO') send('video_play',{video_title:t.getAttribute('title')||'',page_path:location.pathname,src:src});
+  },true);
+})();
+</script>
+
 </body>
 </html>
