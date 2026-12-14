@@ -750,7 +750,8 @@ body.consult-open{overflow:hidden}
     .se-theme button:hover { color: var(--se-c5); }
     .se-theme button[aria-pressed="true"] { background: var(--se-c82); color: var(--se-c5); }
     .se-theme button:focus-visible { outline: 2px solid var(--se-c4); outline-offset: 2px; }
-    @media (min-width: 1001px) { .topbar .nav-links { gap: clamp(18px, 2vw, 26px); } .se-theme { margin-left: 2px; } }
+    @media (min-width: 1001px) { .topbar .nav-links { gap: clamp(16px, 1.7vw, 20px); } .se-theme { margin-left: 2px; } }
+    .topbar .nav-links > a, .topbar .nav-links > button { white-space: nowrap; }
     @media (max-width: 640px) { .se-theme { padding: 2px; } .se-theme button { padding: 4px 6px; font-size: 9.5px; } }
     html.se-theming, html.se-theming *, html.se-theming *::before, html.se-theming *::after { transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease !important; }
 
