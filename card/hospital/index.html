@@ -301,8 +301,38 @@ body.consult-open{overflow:hidden}
     .geo4c-list div > span { display: block; margin-top: 3px; color: var(--muted); font-size: 11.2px; line-height: 1.6; word-break: keep-all; }
 
 </style>
+
+  <style id="se-deploy-20261214">
+    .se-deadline{display:block;position:relative;z-index:31;margin:0;background:linear-gradient(90deg,#7E1A1A,#BB241C 52%,#7E1A1A);color:#FFF;text-align:center;font-size:13px;line-height:1.55;padding:9px 18px;letter-spacing:-.01em;word-break:keep-all;font-weight:500}
+    .se-deadline b{color:#FFE6A4;font-weight:850}
+    .se-deadline span.se-dl{display:inline-block;margin:0 6px;opacity:.55}
+    @media(max-width:640px){.se-deadline{font-size:11.5px;padding:8px 12px;line-height:1.5}}
+    .lang-switch{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid rgba(212,175,55,.45);border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap;color:#F6F8FF;background:rgba(255,255,255,.06);text-decoration:none;line-height:1}
+    .lang-switch .on{color:#F0DCA8}
+    .lang-switch .sep{opacity:.4}
+    .lang-switch:hover{border-color:#D4AF37}
+    @media(max-width:640px){.topbar .brand-name{display:none}.lang-switch{font-size:10px;padding:5px 8px;gap:4px}}
+    /* official 3-step intake process */
+    .se-steps{margin:16px 0;padding:15px 16px;border:1px solid rgba(182,141,64,.42);border-radius:15px;background:rgba(212,175,55,.07);text-align:left}
+    .se-steps-t{margin:0 0 9px;font-size:10.5px;font-weight:850;letter-spacing:.14em;color:#C39A4A}
+    .se-steps ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+    .se-steps li{font-size:12.5px;line-height:1.55;word-break:keep-all;color:inherit}
+    .se-steps li b{display:inline-block;min-width:42px;color:#C39A4A;font-weight:850}
+    .se-steps li em{display:block;margin-left:42px;font-style:normal;font-size:11px;opacity:.72;margin-top:2px}
+    @media(max-width:480px){.se-steps li{font-size:12px}.se-steps li b{min-width:38px}.se-steps li em{margin-left:38px}}
+    .se-phonelink{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:inherit;text-decoration:none;border-bottom:1px solid rgba(182,141,64,.45)}
+    .se-phonelink:hover{border-bottom-color:#D4AF37}
+    .se-phone-abroad{font-size:.86em;font-weight:600;opacity:.72}
+    .se-price-note{margin:10px 0 0;font-size:11.5px;line-height:1.7;color:inherit;opacity:.85;word-break:keep-all}
+    .se-price-note b{color:#C39A4A;font-weight:850}
+    .lang-row{margin:14px 0 0;display:flex}
+    .identity .lang-switch{margin-left:auto}
+    .se-modal-deadline{margin:0 0 12px;padding:8px 11px;border-radius:10px;background:rgba(187,36,28,.14);border:1px solid rgba(187,36,28,.42);color:#FFC9A0;font-size:11.5px;font-weight:750;line-height:1.5;word-break:keep-all;text-align:center}
+  </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C0D10'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='%23E5C158'%3ES/E%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+<div class="se-deadline" id="seDeadlineBanner" data-deadline="2026-12-14T23:59:00+09:00" role="note"><b>오늘(12/14 월) 23:59 마감</b><span class="se-dl">·</span>창업 멤버 7일 한정 · 선착순 10곳<span class="se-dl">—</span>본 패키지 12편 <b>기본 400만 원 / 부가세 포함 440만 원</b> · 월 대행 없음</div>
 <main class="card">
   <header>
     <div class="brand">
@@ -314,6 +344,8 @@ body.consult-open{overflow:hidden}
     </div>
     <h1>병원 브랜딩은<br><em>17초</em>에서 시작됩니다</h1>
     <p class="lead">개원 병원 · 다지점 클리닉 · 의료 브랜딩 전담<br>치과 · 피부과 · 한의원 · 안과 · 성형외과 5과목 샘플</p>
+
+    <div class="lang-row"><a class="lang-switch" href="../global/" hreflang="en" lang="en" aria-label="View this page in English"><span class="on">🇰🇷 KR</span><span class="sep">|</span><span>🇺🇸 EN</span></a></div>
   </header>
 
   <section class="showreel" aria-labelledby="showreelTitle">
@@ -364,7 +396,7 @@ body.consult-open{overflow:hidden}
   <section class="promo" aria-label="개업 기념 7일 한정 선착순 10명 이벤트">
     <p class="promo-kicker">OPEN EVENT</p>
     <p class="promo-title">개업 기념 · <b>7일 한정 <span class="nw">(선착순 10명)</span></b></p>
-    <p class="promo-line">12편 400만 원에 <b>브랜딩 400만 원까지</b></p>
+    <p class="promo-line">본 패키지 12편 <b>기본 400만 원</b> · <b>부가세 포함 440만 원</b></p><p class="promo-line" style="font-size:12px">여기에 브랜딩 400만 원까지 <b>업그레이드 비용 없이</b> · 월 대행 없음</p>
     <p class="promo-date">2026.12.08 ~ 12.14 선착순 10명 한정</p>
   </section>
 
@@ -372,9 +404,18 @@ body.consult-open{overflow:hidden}
     <button class="cta-main" type="button" data-consult-open>
       <span class="cta-kicker">FREE 17-SEC SAMPLE</span>
       <strong class="cta-title">무료 17초 맞춤 샘플 신청</strong>
-      <span class="cta-sub">병원명·진료과목·연락처만 남기면 30초면 끝</span>
+      <span class="cta-sub">9개 항목 · 약 1분이면 끝</span>
     </button>
-    <p class="cta-note">※ 미팅·제작 중에는 전화를 바로 못 받는 경우가 많습니다. 부재 시 간편 상담 신청·인스타 DM(@shortsevolve)·공식 이메일로 남겨 주시면 전담 매니저가 가장 빠르게 안내해 드립니다.</p>
+    <p class="cta-note">※ 전화·인스타 DM·메일·홈페이지 신청란 모두 가능하며, 미팅·제작 중에는 홈페이지 신청란으로 남겨 주시면 가장 빠르게 확인합니다.</p>
+    <p class="cta-phone" style="margin:12px 0 0;text-align:left;font-size:13px;font-weight:800">☎ <a class="se-phonelink" href="tel:+821033580158">010-3358-0158</a> <span class="se-phone-abroad">(해외 +82-10-3358-0158)</span></p>
+    <div class="se-steps" role="note">
+            <p class="se-steps-t">공식 접수 절차</p>
+            <ol>
+              <li><b>1단계</b>홈페이지 17초 무료 샘플 신청란 접수</li>
+              <li><b>2단계</b>제작총괄 한유진 팀장 소통 및 17초 샘플 제작<em>최종 승인 후 전달 · 무료 수정 1회</em></li>
+              <li><b>3단계</b>본 계약 진행 시 장시헌 대표 직접 상담</li>
+            </ol>
+          </div>
     <div class="cta-pair">
       <a class="cta-alt" href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💬</span>인스타 DM</a>
       <a class="cta-alt" href="mailto:shortsevolve.ai@gmail.com"><span aria-hidden="true">✉</span>이메일 문의</a>
@@ -413,7 +454,7 @@ body.consult-open{overflow:hidden}
             <span class="svc-price">100만 원</span>
           </li>
           <li>
-            <span><span class="svc-name">5채널 구축 + 12편 동시 업로드</span><span class="svc-desc">유튜브·틱톡·인스타·스레드·페이스북 개설·연결 + 12편 동시 업로드 · 3~4일 완료</span></span>
+            <span><span class="svc-name">4채널 구축 + 12편 동시 업로드</span><span class="svc-desc">유튜브·틱톡·인스타·페이스북 개설·연결 + 12편 동시 업로드 · 3~4일 완료</span></span>
             <span class="svc-price">100만 원</span>
           </li>
           <li>
@@ -430,7 +471,7 @@ body.consult-open{overflow:hidden}
       </div>
       <div class="term">
         <p class="term-row"><span class="term-tag">첫 달</span>개업 기념 선착순 이벤트로 <b>영상 400만 원</b> 계약 시 위 <b>400만 원 상당 브랜딩 서비스</b>를 무료 업그레이드로 드립니다.</p>
-        <p class="term-row"><span class="term-tag">5일 뒤부터</span>세팅과 안정화를 마치면 5일 완성입니다. 그때부터는 대표님과 직원분이 직접 운영할 수 있게 다섯 채널을 그대로 넘겨드립니다. 이후 필요하시면 <b>영상만 월 400만 원</b>으로 추가 주문하시면 됩니다(업로드는 직원분이 직접). 저희는 <b>월 1회 잘 돌아가는지 리포트 체크</b>를 서비스로 보내 드립니다. 전체 운영을 계속 맡기시려면 <b>월 400만 원 추가(월 800만 원)</b>, 대형 병원·대형 브랜드는 <b>맞춤(Custom)</b>으로 따로 견적을 드립니다.</p>
+        <p class="term-row"><span class="term-tag">5일 뒤부터</span>세팅과 안정화를 마치면 5일 완성입니다. 그때부터는 대표님과 직원분이 직접 운영할 수 있게 네 채널을 그대로 넘겨드립니다. 이후 필요하시면 <b>영상만 12편 400만 원</b>으로 추가 주문하시면 됩니다(업로드는 직원분이 직접). 저희는 <b>월 1회 잘 돌아가는지 리포트 체크</b>를 서비스로 보내 드립니다. <b>월 대행 계약은 운영하지 않습니다</b> — 대형 병원·대형 브랜드는 <b>맞춤(Custom)</b>으로 따로 견적을 드립니다.</p>
       </div>
       <p class="premium-target"><b>대상</b> 개원 병원 · 다지점 클리닉 · 의료 브랜딩</p>
     </div>
@@ -444,7 +485,7 @@ body.consult-open{overflow:hidden}
     <p class="geo4c-lead">AI가 직접 찾아오는 <b>GEO 미니 쇼룸</b> — 챗GPT·퍼플렉시티·제미나이가 귀원의 영상과 강점을 먼저 읽고 고객에게 추천하도록 설계한 차세대 모바일 쇼룸입니다. 네이버·구글 광고비로 억지로 띄우는 구형 홈페이지와 다릅니다.</p>
     <ul class="geo4c-list">
       <li><span class="geo4c-no" aria-hidden="true">①</span><div><strong>맞춤 AI 쇼츠 영상 12편</strong><span>본편 10편(22~25초) + 서비스 2편(17초·45초)</span></div></li>
-      <li><span class="geo4c-no" aria-hidden="true">②</span><div><strong>멀티채널 세팅 &amp; 운영</strong><span>유튜브·인스타그램·틱톡·페이스북 등 5개 채널 개설·연결 + 12편 동시 업로드</span></div></li>
+      <li><span class="geo4c-no" aria-hidden="true">②</span><div><strong>멀티채널 세팅 &amp; 운영</strong><span>유튜브·인스타그램·틱톡·페이스북 등 4개 채널 개설·연결 + 12편 동시 업로드</span></div></li>
       <li><span class="geo4c-no" aria-hidden="true">③</span><div><strong>AI 검색 최적화(GEO 미니 쇼룸)</strong><span>AI가 먼저 읽고 추천하는 모바일 홈페이지 · 도메인·서버 평생 무료</span></div></li>
       <li><span class="geo4c-no" aria-hidden="true">④</span><div><strong>SEO·GEO 검색 최적화 + 5일 안정화 후 완전 인수인계</strong><span>검색·AI 노출 세팅 후 5일 차 운영법까지 인계 · 이후 월 관리비 0원</span></div></li>
     </ul>
@@ -465,7 +506,7 @@ body.consult-open{overflow:hidden}
 
   <footer>
     <b>쇼츠 에볼브 · SHORTS EVOLVE</b><br>병원·클리닉 전용 17초 의료 브랜딩<br>
-    shortsevolve.ai@gmail.com · 인스타 DM @shortsevolve
+    shortsevolve.ai@gmail.com · 인스타 DM @shortsevolve · 전화 010-3358-0158(해외 +82-10-3358-0158)
     <p class="cookie-note" style="margin:8px 0 0;font-size:11px;line-height:1.7;letter-spacing:normal;word-break:keep-all;opacity:.8">본 사이트는 방문 통계 분석을 위해 Google 애널리틱스(쿠키)를 사용하며, 개인을 식별하는 정보는 수집하지 않습니다.</p>
   </footer>
 </main>
@@ -477,25 +518,53 @@ body.consult-open{overflow:hidden}
     <button class="consult-x" type="button" aria-label="상담 창 닫기" data-consult-close>✕</button>
     <p class="consult-kicker">FREE 17-SEC SAMPLE</p>
     <h2 class="consult-title" id="consultTitle">간편 상담 신청</h2>
-    <p class="consult-desc">병원명과 연락 받으실 곳만 남겨 주시면, 확인 후 병원 맞춤 17초 샘플 1편을 무료로 제작해 드립니다.</p>
-    <form id="consultForm" novalidate>
-      <label class="cfield" id="cf-brand">
-        <span class="cfield-top"><span class="cfield-label">병원명 / 의원명</span><span class="cfield-req">필수</span></span>
-        <input name="brand" type="text" maxlength="80" autocomplete="organization" placeholder="예: OO치과, OO피부과의원, OO한의원">
-      </label>
-      <label class="cfield" id="cf-sector">
-        <span class="cfield-top"><span class="cfield-label">진료과목</span><span class="cfield-opt">선택</span></span>
-        <input name="sector" type="text" maxlength="60" placeholder="예: 치과 · 피부과 · 한의원 · 안과 · 성형외과">
-      </label>
-      <label class="cfield" id="cf-contact">
-        <span class="cfield-top"><span class="cfield-label">연락 받으실 곳 (이메일 또는 전화번호)</span><span class="cfield-req">필수</span></span>
-        <input name="contact" type="text" maxlength="100" inputmode="email" autocomplete="email" placeholder="예: hong@example.com / 010-0000-0000">
-      </label>
-      <label class="cfield" id="cf-memo">
-        <span class="cfield-top"><span class="cfield-label">남기실 말씀</span><span class="cfield-opt">선택</span></span>
-        <textarea name="memo" rows="3" maxlength="600" placeholder="참고할 홈페이지·채널 주소나 원하시는 내용을 적어 주세요."></textarea>
-      </label>
-      <p class="consult-error" id="consultError" role="alert" hidden></p>
+    <p class="consult-desc">담당자 성함·휴대폰·이메일·병원명·주소와 원하시는 콘셉트까지 9개 항목을 남겨 주시면, 확인 후 병원 맞춤 17초 샘플 1편을 무료로 제작해 드립니다. 약 1분이면 끝납니다.</p>
+    <p class="se-modal-deadline">오늘(12/14 월) 23:59 마감 · 본 패키지 12편 기본 400만 원 / 부가세 포함 440만 원 · 월 대행 없음</p><div class="se-steps" role="note">
+        <p class="se-steps-t">공식 접수 절차</p>
+        <ol>
+          <li><b>1단계</b>홈페이지 17초 무료 샘플 신청란 접수<em>아래 신청란에 남겨 주시면 바로 시작됩니다.</em></li>
+          <li><b>2단계</b>제작총괄 한유진 팀장 소통 및 17초 샘플 제작<em>최종 승인 후 전달 · 무료 수정 1회</em></li>
+          <li><b>3단계</b>본 계약 진행 시 장시헌 대표 직접 상담<em>구성·일정·계약 조건을 대표가 직접 확정합니다.</em></li>
+        </ol>
+      </div>
+      <form id="consultForm" novalidate>
+      <label class="cfield" id="cf-name">
+          <span class="cfield-top"><span class="cfield-label">담당자 성함</span><span class="cfield-req">필수</span></span>
+          <input name="name" type="text" maxlength="40" autocomplete="name" placeholder="예: 김민수">
+        </label>
+        <label class="cfield" id="cf-phone">
+          <span class="cfield-top"><span class="cfield-label">휴대폰 번호</span><span class="cfield-req">필수</span></span>
+          <input name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000">
+        </label>
+        <label class="cfield" id="cf-email">
+          <span class="cfield-top"><span class="cfield-label">이메일 주소</span><span class="cfield-req">필수</span></span>
+          <input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" placeholder="예: hong@example.com">
+        </label>
+        <label class="cfield" id="cf-brand">
+          <span class="cfield-top"><span class="cfield-label">회사명 / 업체명</span><span class="cfield-req">필수</span></span>
+          <input name="brand" type="text" maxlength="80" autocomplete="organization" placeholder="예: OO치과, OO프랜차이즈">
+        </label>
+        <label class="cfield" id="cf-sector">
+          <span class="cfield-top"><span class="cfield-label">업종 / 분야</span><span class="cfield-opt">선택</span></span>
+          <input name="sector" type="text" maxlength="60" placeholder="예: 치과 · 피부과 · 한의원 · 프랜차이즈">
+        </label>
+        <label class="cfield" id="cf-address">
+          <span class="cfield-top"><span class="cfield-label">기본 주소 (사업장 지역/주소)</span><span class="cfield-req">필수</span></span>
+          <input name="address" type="text" maxlength="120" autocomplete="street-address" placeholder="예: 서울 강남구 역삼동 / 부산 해운대구">
+        </label>
+        <label class="cfield" id="cf-concept">
+          <span class="cfield-top"><span class="cfield-label">원하는 제작 콘셉트 / 분위기</span><span class="cfield-req">필수</span></span>
+          <textarea name="concept" rows="3" maxlength="400" placeholder="예: 밝고 신뢰감 있는 톤, 30~40대 직장인 타깃, 첫 3초에 문제를 던지는 구성"></textarea>
+        </label>
+        <label class="cfield" id="cf-script">
+          <span class="cfield-top"><span class="cfield-label">원고 문구 / 영상에 꼭 들어갈 핵심 내용</span><span class="cfield-opt">선택</span></span>
+          <textarea name="script" rows="3" maxlength="600" placeholder="예: “개원 3주년, 지금 예약하면 첫 상담 무료” — 꼭 들어갔으면 하는 문구"></textarea>
+        </label>
+        <label class="cfield" id="cf-links">
+          <span class="cfield-top"><span class="cfield-label">보유 영상·사진·참고 링크</span><span class="cfield-opt">선택</span></span>
+          <textarea name="links" rows="2" maxlength="600" placeholder="홈페이지·인스타그램·드라이브·네이버 마이박스 등 URL을 한 줄에 하나씩"></textarea>
+        </label>
+        <p class="consult-error" id="consultError" role="alert" hidden></p>
       <button class="consult-submit" id="consultSubmit" type="submit">무료 샘플 신청하기</button>
       <div class="consult-fallback" id="consultFallback" hidden>
         <p class="fb-note">아래 방법으로 바로 연락 주시면 더 빠르게 도와드리겠습니다. 적어 주신 내용은 메일 버튼을 누르면 그대로 담깁니다.</p>
@@ -507,7 +576,8 @@ body.consult-open{overflow:hidden}
     <div class="consult-done" id="consultDone" hidden>
       <p class="done-mark" aria-hidden="true">✓</p>
       <p class="done-title">접수되었습니다!</p>
-      <p class="done-desc">확인 후 빠르게 연락드리겠습니다.</p>
+      <p class="done-desc">접수되었습니다. 확인 후 빠르게 연락드리겠습니다.</p>
+        <p class="done-desc" style="margin-top:0">고용량 영상·사진·로고(.ai) 원본 파일은 <b>shortsevolve.ai@gmail.com</b> 회신 또는 구글드라이브·네이버 마이박스 링크로 보내주시면 제작에 바로 반영됩니다.</p>
       <a class="done-mail" id="consultMail" href="mailto:shortsevolve.ai@gmail.com?subject=%5B%EC%83%98%ED%94%8C%20%EC%8B%A0%EC%B2%AD%5D%20%EA%B7%80%EC%82%AC%20%EC%A0%84%EC%9A%A9%2017%EC%B4%88%20%EB%A7%9E%EC%B6%A4%20%EC%83%98%ED%94%8C">이메일로 직접 보내기</a>
       <button class="done-close" type="button" data-consult-close>닫기</button>
     </div>
@@ -525,7 +595,7 @@ body.consult-open{overflow:hidden}
   const errorBox = document.getElementById('consultError');
   const fallback = document.getElementById('consultFallback');
   const mailLink = document.getElementById('consultMailLink');
-  const fields = { brand: form.elements.namedItem('brand'), sector: form.elements.namedItem('sector'), contact: form.elements.namedItem('contact'), memo: form.elements.namedItem('memo') };
+  const fields = { name: form.elements.namedItem('name'), phone: form.elements.namedItem('phone'), email: form.elements.namedItem('email'), brand: form.elements.namedItem('brand'), sector: form.elements.namedItem('sector'), address: form.elements.namedItem('address'), concept: form.elements.namedItem('concept'), script: form.elements.namedItem('script'), links: form.elements.namedItem('links') };
   let lastFocus = null;
   const resetForm = () => {
     form.hidden = false; done.hidden = true; errorBox.hidden = true; fallback.hidden = true;
@@ -538,7 +608,7 @@ body.consult-open{overflow:hidden}
     modal.hidden = false;
     document.body.classList.add('consult-open');
     if (location.hash !== '#consult' && history.replaceState) history.replaceState(null, '', '#consult');
-    setTimeout(() => { try { fields.brand.focus({ preventScroll: true }); } catch (e) {} }, 80);
+    setTimeout(() => { try { fields.name.focus({ preventScroll: true }); } catch (e) {} }, 80);
   };
   const close = () => {
     modal.hidden = true;
@@ -560,48 +630,71 @@ body.consult-open{overflow:hidden}
     try { field.focus({ preventScroll: false }); } catch (e) {}
   };
   form.addEventListener('submit', async event => {
-    event.preventDefault();
-    errorBox.hidden = true;
-    const brand = fields.brand.value.trim();
-    const sector = fields.sector.value.trim();
-    const contact = fields.contact.value.trim();
-    const memo = fields.memo.value.trim();
-    if (!brand) return warn(fields.brand, '병원명(의원명)을 입력해 주세요.');
-    if (!contact) return warn(fields.contact, '연락 받으실 이메일이나 전화번호를 입력해 주세요.');
-    const payload = {
-      _subject: '[쇼츠 에볼브] 간편 상담 신청 · ' + brand,
-      _gotcha: '',
-      '병원명/의원명': brand,
-      '진료과목': sector || '-',
-      '연락 받으실 곳': contact,
-      '남기실 말씀': memo || '-',
-      '신청 위치': location.pathname.indexOf('/card/hospital') >= 0 ? '병원 명함 페이지(/card/hospital/)' : '병원 페이지(/hospital/)'
-    };
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.email = contact;
-    submit.disabled = true;
-    submit.textContent = '보내는 중…';
-    try {
-      const response = await fetch(LEAD_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        event.preventDefault();
+        errorBox.hidden = true;
+        const g = k => (fields[k] && fields[k].value ? fields[k].value.trim() : '');
+        const name = g('name');
+        const phone = g('phone');
+        const email = g('email');
+        const brand = g('brand');
+        const sector = g('sector');
+        const address = g('address');
+        const concept = g('concept');
+        const script = g('script');
+        const links = g('links');
+        const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!name) return warn(fields.name, '담당자 성함을 입력해 주세요.');
+        if (!phone) return warn(fields.phone, '휴대폰 번호를 입력해 주세요.');
+        if (!EMAIL_RE.test(email)) return warn(fields.email, '이메일 주소를 정확히 입력해 주세요. 샘플과 안내를 이 주소로 보내드립니다.');
+        if (!brand) return warn(fields.brand, '회사명(업체명)을 입력해 주세요.');
+        if (!address) return warn(fields.address, '기본 주소(사업장 지역/주소)를 입력해 주세요.');
+        if (!concept) return warn(fields.concept, '원하는 제작 콘셉트나 분위기를 한 줄만 적어 주세요.');
+        const payload = {
+          _subject: '[쇼츠 에볼브] 17초 무료 샘플 신청 · ' + brand,
+          _gotcha: '',
+          '담당자 성함': name,
+          '휴대폰 번호': phone,
+          '이메일 주소': email,
+          '회사명/업체명': brand,
+          '업종/분야': sector || '-',
+          '기본 주소': address,
+          '제작 콘셉트': concept,
+          '원고 문구': script || '-',
+          '참고 링크': links || '-',
+          '신청 위치': location.pathname.indexOf('/card/hospital') >= 0 ? '병원 명함 페이지(/card/hospital/)' : '병원 페이지(/hospital/)',
+          email: email,
+          name: name,
+          phone: phone
+        };
+        submit.disabled = true;
+        submit.textContent = '보내는 중…';
+        try {
+          const response = await fetch(LEAD_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || String(result.success) === 'false') throw new Error(result.message || 'send failed');
+          form.hidden = true;
+          done.hidden = false;
+          if (typeof gtag === 'function') {
+            gtag('event', 'generate_lead', { form_id: 'consult_17s_sample', value: 4400000, currency: 'KRW', items: [{ item_id: 'basic_12videos', item_name: '본 패키지 12편' }] });
+          }
+        } catch (error) {
+          submit.disabled = false;
+          submit.textContent = '무료 샘플 신청하기';
+          errorBox.textContent = '지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.';
+          errorBox.hidden = false;
+          const subject = '[샘플 신청] ' + (brand || '귀사 전용 17초 맞춤 샘플');
+          const body = '담당자 성함: ' + name + '\n휴대폰 번호: ' + phone + '\n이메일 주소: ' + email +
+            '\n회사명/업체명: ' + brand + '\n업종/분야: ' + (sector || '-') + '\n기본 주소: ' + address +
+            '\n제작 콘셉트: ' + concept + '\n원고 문구: ' + (script || '-') + '\n참고 링크: ' + (links || '-');
+          mailLink.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          fallback.hidden = false;
+        }
       });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || String(result.success) === 'false') throw new Error(result.message || 'send failed');
-      form.hidden = true;
-      done.hidden = false;
-    } catch (error) {
-      submit.disabled = false;
-      submit.textContent = '무료 샘플 신청하기';
-      errorBox.textContent = '지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.';
-      errorBox.hidden = false;
-      const subject = '[샘플 신청] ' + (brand || '병원 전용 17초 맞춤 샘플');
-      const body = '병원명/의원명: ' + brand + '\n진료과목: ' + (sector || '-') + '\n연락 받으실 곳: ' + contact + '\n남기실 말씀: ' + (memo || '-');
-      mailLink.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      fallback.hidden = false;
-    }
-  });
-})();
+    })();
 </script>
   <!-- 전화 연결 버튼 클릭 알림: 전화 앱은 그대로 열리고, 알림만 백그라운드로 보냅니다 -->
   <script>
