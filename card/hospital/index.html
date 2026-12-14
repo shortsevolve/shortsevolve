@@ -347,9 +347,157 @@ body.consult-open{overflow:hidden}
     .se-modal-deadline{margin:0 0 12px;padding:8px 11px;border-radius:10px;background:rgba(187,36,28,.14);border:1px solid rgba(187,36,28,.42);color:#FFC9A0;font-size:11.5px;font-weight:750;line-height:1.5;word-break:keep-all;text-align:center}
   </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C0D10'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='%23E5C158'%3ES/E%3C/text%3E%3C/svg%3E">
+
+  <style id="se-modular-20261215">
+    /* ===== 모듈형 단품 · 생태계 (2026-12-15 확정 단가) ===== */
+    .mod-sec {
+      --m-bg: #062A22; --m-card: #0B3B2E; --m-card2: #0E4433;
+      --m-fg: #F2FBF6; --m-mut: #A9C9BD; --m-line: rgba(52,211,153,.30);
+      --m-key: #34D399; --m-key-soft: rgba(52,211,153,.12);
+      position: relative; margin: 0; padding: clamp(34px,5vw,64px) 0 clamp(30px,4vw,54px);
+      background: radial-gradient(ellipse at 88% 0%, rgba(16,185,129,.16), transparent 46%), var(--m-bg);
+      color: var(--m-fg); border-top: 1px solid var(--m-line); border-bottom: 1px solid var(--m-line);
+    }
+    .mod-sec.theme-ivory {
+      --m-bg: #FBF7EC; --m-card: #FFFFFF; --m-card2: #F3ECDC;
+      --m-fg: #242620; --m-mut: #6C6C5F; --m-line: rgba(36,38,32,.14);
+      --m-key: #0B7A55; --m-key-soft: rgba(11,122,85,.10);
+      background: radial-gradient(ellipse at 88% 0%, rgba(11,122,85,.08), transparent 46%), var(--m-bg);
+    }
+    .mod-sec.theme-black {
+      --m-bg: #0C0D10; --m-card: #16171C; --m-card2: #1E2027;
+      --m-fg: #F2F2F5; --m-mut: #A6A6B2; --m-line: rgba(255,255,255,.14);
+      --m-key: #34D399; --m-key-soft: rgba(52,211,153,.10);
+      background: radial-gradient(ellipse at 88% 0%, rgba(52,211,153,.10), transparent 46%), var(--m-bg);
+    }
+    .mod-sec .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .mod-sec.mod-inline { padding: 0; border: 0; background: none; margin: 18px 0 22px; }
+    .mod-inline .mod-eco { margin-top: 0; }
+    .mod-inline h3.mi-t { margin: 0 0 10px; font-size: 13px; letter-spacing: .02em; color: var(--m-mut); font-weight: 800; }
+    .mod-kicker { margin: 0; color: var(--m-key); font-size: 10.5px; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
+    .mod-sec h2 { margin: 12px 0 0; font-size: clamp(24px, 3.4vw, 40px); line-height: 1.28; letter-spacing: -.045em; font-weight: 850; }
+    .mod-sec h2 .g { color: var(--m-key); }
+    .mod-lead { margin: 14px 0 0; max-width: 860px; font-size: clamp(13.5px, 1.35vw, 16px); line-height: 1.82; color: var(--m-mut); }
+    .mod-lead strong { color: var(--m-fg); font-weight: 800; }
+
+    /* 3색 모듈 카드 */
+    .mod-eco { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: clamp(22px,3vw,32px) 0 0; }
+    .mcard { position: relative; display: grid; gap: 9px; align-content: start; padding: 20px 18px 18px; border: 1px solid; border-radius: 18px; text-decoration: none; color: inherit; transition: transform .18s ease, box-shadow .18s ease; }
+    .mcard:hover { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(0,0,0,.20); }
+    .mcard .mc-top { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 850; letter-spacing: .14em; }
+    .mcard .mc-dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255,255,255,.10); }
+    .mcard .mc-name { font-size: 17px; font-weight: 850; letter-spacing: -.035em; }
+    .mcard .mc-price { font-size: 22px; font-weight: 850; letter-spacing: -.04em; }
+    .mcard .mc-price small { margin-left: 3px; font-size: 11px; font-weight: 700; opacity: .72; }
+    .mcard .mc-desc { font-size: 12.2px; line-height: 1.62; opacity: .82; }
+    .mcard .mc-link { margin-top: 2px; font-size: 11.5px; font-weight: 800; opacity: .92; }
+    .mcard.is-green { background: linear-gradient(158deg, #0B4E3D, #072E25 88%); border-color: rgba(52,211,153,.55); color: #EAFBF3; }
+    .mcard.is-green .mc-dot { background: #34D399; }
+    .mcard.is-green .mc-price { color: #6EE7B7; }
+    .mcard.is-ivory { background: linear-gradient(158deg, #FFFDF6, #F0E8D6 92%); border-color: #D8CCB0; color: #2A2A22; }
+    .mcard.is-ivory .mc-dot { background: #C8A55B; }
+    .mcard.is-ivory .mc-price { color: #8A6A1E; }
+    .mcard.is-black { background: linear-gradient(158deg, #1B1C22, #08080A 92%); border-color: #43434E; color: #EFEFF4; }
+    .mcard.is-black .mc-dot { background: #E5C158; }
+    .mcard.is-black .mc-price { color: #F0DCA8; }
+
+    .mod-combo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px 0 0; padding: 14px 16px; border: 1px dashed var(--m-line); border-radius: 14px; background: var(--m-key-soft); }
+    .mod-combo p { margin: 0; font-size: 12.6px; line-height: 1.6; color: var(--m-fg); }
+    .mod-combo b { color: var(--m-key); font-weight: 850; }
+    .mod-combo .mc-eq { font-size: 15px; font-weight: 850; letter-spacing: -.02em; }
+
+    /* 탭(3색 미리보기) */
+    .mod-tabs { margin: clamp(24px,3.4vw,36px) 0 0; }
+    .mod-tabs input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .mod-tabbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mod-tabbar label { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border: 1px solid var(--m-line); border-radius: 999px; background: var(--m-card); color: var(--m-mut); font-size: 12px; font-weight: 800; cursor: pointer; transition: all .18s ease; }
+    .mod-tabbar label .d { width: 8px; height: 8px; border-radius: 50%; }
+    .mod-tabbar label[for$="t1"] .d { background: #34D399; }
+    .mod-tabbar label[for$="t2"] .d { background: #C8A55B; }
+    .mod-tabbar label[for$="t3"] .d { background: #E5C158; }
+    .mod-tabbar label[for$="t4"] .d { background: linear-gradient(90deg,#34D399 0 33%,#C8A55B 33% 66%,#E5C158 66% 100%); }
+    .mod-panels { margin-top: 14px; }
+    .mod-panel { display: none; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 18px; align-items: center; padding: 18px; border: 1px solid var(--m-line); border-radius: 18px; background: var(--m-card); }
+    .mod-panel .mp-tag { margin: 0 0 8px; font-size: 10.5px; font-weight: 850; letter-spacing: .14em; color: var(--m-key); }
+    .mod-panel h3 { margin: 0; font-size: 18px; letter-spacing: -.035em; }
+    .mod-panel p { margin: 8px 0 0; font-size: 12.8px; line-height: 1.75; color: var(--m-mut); }
+    .mod-panel p b { color: var(--m-fg); }
+    .mod-panel .mp-mock { border-radius: 14px; overflow: hidden; border: 1px solid; }
+    #m1:checked ~ .mod-tabbar label[for$="t1"],
+    #m2:checked ~ .mod-tabbar label[for$="t2"],
+    #m3:checked ~ .mod-tabbar label[for$="t3"],
+    #m4:checked ~ .mod-tabbar label[for$="t4"] { background: var(--m-key); border-color: var(--m-key); color: #04211A; }
+    #m1:checked ~ .mod-panels #p1,
+    #m2:checked ~ .mod-panels #p2,
+    #m3:checked ~ .mod-panels #p3,
+    #m4:checked ~ .mod-panels #p4 { display: grid; }
+    .mp-mock.g { background: linear-gradient(160deg,#0B4E3D,#072E25); border-color: rgba(52,211,153,.5); color: #EAFBF3; }
+    .mp-mock.i { background: #FFFDF6; border-color: #D8CCB0; color: #2A2A22; }
+    .mp-mock.b { background: #0A0A0C; border-color: #43434E; color: #EFEFF4; }
+    .mp-mock .bar { display: flex; align-items: center; gap: 5px; padding: 8px 10px; border-bottom: 1px solid currentColor; opacity: .9; font-size: 9.5px; letter-spacing: .1em; }
+    .mp-mock .bar i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .5; }
+    .mp-mock .body { padding: 14px 12px 16px; display: grid; gap: 7px; }
+    .mp-mock .body .ln { height: 7px; border-radius: 4px; background: currentColor; opacity: .22; }
+    .mp-mock .body .ln.s { width: 58%; }
+    .mp-mock .body .chip { display: inline-block; padding: 4px 8px; border-radius: 999px; border: 1px solid currentColor; font-size: 9.5px; font-weight: 800; opacity: .85; }
+    .mp-mock .body .go { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 8px; font-size: 9.5px; font-weight: 850; background: currentColor; }
+    .mp-mock .body .go span { color: #062A22; }
+    .mp-mock.i .body .go span { color: #FFFDF6; }
+    .mp-stack { display: grid; gap: 6px; }
+
+    /* 단가표 */
+    .mod-price { margin: clamp(26px,3.6vw,40px) 0 0; }
+    .mod-price h3 { margin: 0; font-size: clamp(17px,2vw,22px); letter-spacing: -.03em; }
+    .mod-price .mp-sub { margin: 7px 0 0; font-size: 12.2px; color: var(--m-mut); line-height: 1.65; }
+    .mod-table-wrap { margin-top: 14px; overflow-x: auto; border: 1px solid var(--m-line); border-radius: 14px; }
+    table.mod-table { width: 100%; min-width: 620px; border-collapse: collapse; background: var(--m-card); font-size: 12.6px; }
+    table.mod-table caption { caption-side: top; padding: 12px 14px; text-align: left; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--m-mut); }
+    table.mod-table th, table.mod-table td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--m-line); vertical-align: top; }
+    table.mod-table thead th { background: var(--m-card2); color: var(--m-fg); font-size: 11.5px; letter-spacing: .04em; }
+    table.mod-table tbody tr:last-child td { border-bottom: 0; }
+    table.mod-table tr.grp td { background: var(--m-card2); color: var(--m-key); font-size: 11.5px; font-weight: 850; letter-spacing: .02em; border-top: 1px solid var(--m-line); }
+    table.mod-table td.ln { white-space: nowrap; font-weight: 850; color: var(--m-key); }
+    table.mod-table td.nm { font-weight: 800; color: var(--m-fg); }
+    table.mod-table td.pr { white-space: nowrap; font-weight: 850; text-align: right; color: var(--m-fg); }
+    table.mod-table td.pr small { font-size: 10.5px; font-weight: 700; color: var(--m-mut); }
+    table.mod-table td.ds { color: var(--m-mut); }
+    .mod-terms { margin: 12px 0 0; font-size: 11.4px; line-height: 1.75; color: var(--m-mut); }
+    .mod-terms b { color: var(--m-fg); }
+
+    /* 예시 조합 */
+    .mod-ex { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 14px 0 0; }
+    .mod-ex .ex { padding: 16px 15px; border: 1px solid var(--m-line); border-radius: 14px; background: var(--m-card); display: grid; gap: 7px; align-content: start; }
+    .mod-ex .ex.is-hot { border-color: var(--m-key); background: var(--m-key-soft); }
+    .mod-ex .ex .ex-t { font-size: 10.5px; font-weight: 850; letter-spacing: .12em; color: var(--m-key); }
+    .mod-ex .ex .ex-n { font-size: 14.5px; font-weight: 850; letter-spacing: -.03em; }
+    .mod-ex .ex ul { margin: 2px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 11.6px; color: var(--m-mut); line-height: 1.55; }
+    .mod-ex .ex ul b { color: var(--m-fg); font-weight: 800; }
+    .mod-ex .ex .ex-sum { margin-top: 3px; font-size: 15px; font-weight: 850; letter-spacing: -.03em; }
+    .mod-ex .ex .ex-sum b { color: var(--m-key); }
+    .mod-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+    .mod-cta a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 11px; font-size: 13px; font-weight: 850; text-decoration: none; }
+    .mod-cta a.primary { background: var(--m-key); color: #04211A; }
+    .mod-cta a.ghost { border: 1px solid var(--m-line); color: var(--m-fg); }
+    @media (max-width: 900px) {
+      .mod-eco { grid-template-columns: 1fr; }
+      .mod-panel { grid-template-columns: 1fr; }
+      .mod-ex { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .mod-sec .wrap { width: calc(100% - 28px); }
+      .mod-tabbar label { font-size: 11px; padding: 8px 11px; }
+      table.mod-table { font-size: 12px; }
+    }
+    /* 지난 마감 배너를 대신하는 상시 안내 띠 */
+    .se-modular-strip { display: block; margin: 0; padding: 9px 18px; text-align: center; font-size: 12.5px; line-height: 1.55; font-weight: 550; color: #EAFBF3; letter-spacing: -.01em; word-break: keep-all;
+      background: linear-gradient(90deg, #062A22, #0B4E3D 52%, #062A22); border-bottom: 1px solid rgba(52,211,153,.35); position: relative; z-index: 31; }
+    .se-modular-strip b { color: #6EE7B7; font-weight: 850; }
+    .se-modular-strip span.s-dot { display: inline-block; margin: 0 6px; opacity: .55; }
+    @media (max-width: 640px) { .se-modular-strip { font-size: 11px; padding: 8px 12px; line-height: 1.5; } }
+  </style>
 </head>
 <body>
-<div class="se-deadline" id="seDeadlineBanner" data-deadline="2026-12-14T23:59:00+09:00" role="note"><b>창업 멤버 프로그램</b><span class="se-dl">·</span>선착순 모집<span class="se-dl">—</span>본 패키지 12편 <b>기본 400만 원 / 부가세 포함 440만 원</b> · 월 대행 없음</div>
+<div class="se-modular-strip" role="note"><b>모듈 단품 상시</b><span class="s-dot">·</span>필요한 것만 골라 담는 단가표<span class="s-dot">—</span>A-1 영상 <b>80만</b> · C-1 홈페이지 <b>30만</b> · C-5·C-6 <b>각 10만</b>부터<span class="s-dot">·</span>세팅 후 인계</div>
 <main class="card">
   <header>
     <div class="brand">
@@ -414,12 +562,187 @@ body.consult-open{overflow:hidden}
   </section>
   <p class="reels-note">병원 5과목 · 실제 공개된 17초 쇼츠입니다 · 눌러서 바로 보기</p>
 
-  <section class="promo" aria-label="개업 기념 선착순 10명 이벤트">
-    <p class="promo-kicker">OPEN EVENT</p>
-    <p class="promo-title">개업 기념 · <b>선착순 10명</b></p>
-    <p class="promo-line">본 패키지 12편 <b>기본 400만 원</b> · <b>부가세 포함 440만 원</b></p><p class="promo-line" style="font-size:12px">여기에 브랜딩 400만 원까지 <b>업그레이드 비용 없이</b> · 월 대행 없음</p>
-    <p class="promo-date">12월 창업 멤버 · 선착순 10곳</p>
+  
+  <section class="mod-sec theme-black" id="modules" aria-labelledby="modTitle">
+    <div class="wrap">
+      <p class="mod-kicker">MODULAR CATALOG A · B · C · D — 세팅 후 인계 · 월 대행 없음</p>
+      <h2 id="modTitle">필요한 것만 골라 담는 <span class="g">모듈 단품</span>,<br>다 붙이면 <span class="g">완전체 생태계</span></h2>
+      <p class="mod-lead">모바일 명함은 그 자체로 <strong>10만 원 단품</strong>입니다. 홈페이지와 링크 허브를 함께 붙이면 만난 자리에서 끝나지 않고 검색과 AI까지 이어집니다. 붙일수록 AI가 고객을 데려오는 완전체가 됩니다. 모든 모듈은 <strong>세팅 후 인계</strong>이며, 월 관리는 원하실 때만 별도입니다.</p>
+
+      <div class="mod-eco">
+        <a class="mcard is-green" href="../">
+          <span class="mc-top"><span class="mc-dot" aria-hidden="true"></span>C-1 · GREEN · 홈페이지</span>
+          <span class="mc-name">홈페이지 · 미니 쇼룸</span>
+          <span class="mc-price">30만 원<small>부터</small></span>
+          <span class="mc-desc">AI가 먼저 읽고 인용하는 매장. 소개·상품 3~5개를 진열하는 기본 뼈대에 질문형 글·표·FAQ·구조화 데이터를 얹습니다.</span>
+          <span class="mc-link">이 사이트가 그 샘플입니다 →</span>
+        </a>
+        <a class="mcard is-ivory" href="../hub/">
+          <span class="mc-top"><span class="mc-dot" aria-hidden="true"></span>C-6 · IVORY · 링크 허브</span>
+          <span class="mc-name">링크 허브</span>
+          <span class="mc-price">10만 원</span>
+          <span class="mc-desc">인스타·틱톡 프로필의 고속도로 톨게이트. 유튜브·블로그·상담 창을 한 장에 모은 채널 종합 명함. 월세·수수료 0원, 자체 도메인 영구 소유.</span>
+          <span class="mc-link">아이보리 허브 샘플 →</span>
+        </a>
+        <a class="mcard is-black" href="../card/">
+          <span class="mc-top"><span class="mc-dot" aria-hidden="true"></span>C-5 · BLACK · 모바일 명함</span>
+          <span class="mc-name">모바일 명함</span>
+          <span class="mc-price">10만 원</span>
+          <span class="mc-desc">만난 자리에서 바로 건네는 1:1 명함. 원터치 전화·카톡·상담으로 이어지고, 인쇄물처럼 잃어버릴 일이 없습니다.</span>
+          <span class="mc-link">블랙 명함 샘플 →</span>
+        </a>
+      </div>
+
+      <div class="mod-combo">
+        <p class="mc-eq">C-1 + C-6 + C-5 = 30 + 10 + 10 = <b>50만 원</b></p>
+        <p>세 모듈을 모두 붙이면 <b>하나의 완전체 생태계</b> — 허브로 들어와, 홈페이지에서 설득되고, 명함에서 1:1로 이어집니다. (부가세 별도)</p>
+      </div>
+
+      <div class="mod-tabs">
+        <input type="radio" name="modtab" id="m1" checked>
+        <input type="radio" name="modtab" id="m2">
+        <input type="radio" name="modtab" id="m3">
+        <input type="radio" name="modtab" id="m4">
+        <div class="mod-tabbar" role="tablist" aria-label="모듈별 미리보기">
+          <label for="m1"><span class="d" aria-hidden="true"></span>그린 · 홈페이지</label>
+          <label for="m2"><span class="d" aria-hidden="true"></span>아이보리 · 링크 허브</label>
+          <label for="m3"><span class="d" aria-hidden="true"></span>블랙 · 모바일 명함</label>
+          <label for="m4"><span class="d" aria-hidden="true"></span>3색 완전체</label>
+        </div>
+        <div class="mod-panels">
+          <div class="mod-panel" id="p1" role="tabpanel">
+            <div>
+              <p class="mp-tag">C-1 · GREEN · 30만 원</p>
+              <h3>AI가 읽고 인용하는 매장</h3>
+              <p>손님이 검색과 AI에게 물었을 때 <b>근거가 되는 페이지</b>입니다. 사진만 붙인 명함이 아니라 진료·상품·비용·절차·오시는 길·자주 받는 질문을 질문형 소제목과 표로 정리해, AI가 인용할 근거를 페이지 안에 남깁니다. 도메인·서버 평생 무료.</p>
+            </div>
+            <div class="mp-mock g" aria-hidden="true">
+              <div class="bar"><i></i><i></i><i></i><span style="margin-left:6px">SITE · 30만 원</span></div>
+              <div class="body">
+                <span class="chip">질문형 소제목</span>
+                <div class="ln"></div><div class="ln s"></div><div class="ln"></div>
+                <span class="chip">표 · FAQ · 구조화 데이터</span>
+                <div class="ln s"></div><div class="ln"></div>
+                <span class="go"><span>상담 · 예약</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="mod-panel" id="p2" role="tabpanel">
+            <div>
+              <p class="mp-tag">C-6 · IVORY · 10만 원</p>
+              <h3>프로필 하나로 모든 채널을 한 번에</h3>
+              <p>유튜브·인스타그램·틱톡·블로그·상담 창을 <b>한 장에 모은 종합 명함</b>입니다. 광고 심사나 링크 제한에 걸리지 않고, 월세·수수료 없이 자체 도메인으로 영구 소유합니다. 프로필 링크 자리에 이 주소 하나만 넣어 두시면 됩니다.</p>
+            </div>
+            <div class="mp-mock i" aria-hidden="true">
+              <div class="bar"><i></i><i></i><i></i><span style="margin-left:6px">HUB · 10만 원</span></div>
+              <div class="body">
+                <div class="ln s"></div>
+                <span class="chip">YouTube</span> <span class="chip">Instagram</span> <span class="chip">TikTok</span>
+                <div class="ln"></div><div class="ln s"></div>
+                <span class="go"><span>바로 연결</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="mod-panel" id="p3" role="tabpanel">
+            <div>
+              <p class="mp-tag">C-5 · BLACK · 10만 원</p>
+              <h3>만난 자리에서 바로 건네는 명함</h3>
+              <p>거래처·병원·매장에서 만난 그 자리에서 <b>원터치로 전화·카톡·상담</b>이 이어지는 1:1 명함입니다. 대표님 얼굴과 대표작 영상이 함께 남고, 명함을 다시 찍어 달라고 부탁하지 않아도 됩니다.</p>
+            </div>
+            <div class="mp-mock b" aria-hidden="true">
+              <div class="bar"><i></i><i></i><i></i><span style="margin-left:6px">CARD · 10만 원</span></div>
+              <div class="body">
+                <div class="ln s"></div>
+                <span class="chip">대표 · 연락처</span>
+                <div class="ln"></div><div class="ln s"></div>
+                <span class="go"><span>전화 · 카톡</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="mod-panel" id="p4" role="tabpanel">
+            <div>
+              <p class="mp-tag">3 COLORS · 50만 원</p>
+              <h3>세 모듈이 서로를 부르는 구조</h3>
+              <p><b>링크 허브</b>에서 들어와 <b>홈페이지</b>에서 설득되고 <b>모바일 명함</b>에서 1:1로 이어집니다. 세 영역을 색으로 나눠 두면 손님도 한눈에 구분합니다 — <b>그린(홈페이지) · 아이보리(링크 허브) · 블랙(명함)</b>. 지금 보고 계신 이 사이트가 세 색을 그대로 쓰는 살아있는 샘플입니다.</p>
+            </div>
+            <div class="mp-stack" aria-hidden="true">
+              <div class="mp-mock i"><div class="bar"><i></i><i></i><i></i><span style="margin-left:6px">HUB · 10만</span></div></div>
+              <div class="mp-mock g"><div class="bar"><i></i><i></i><i></i><span style="margin-left:6px">SITE · 30만</span></div></div>
+              <div class="mp-mock b"><div class="bar"><i></i><i></i><i></i><span style="margin-left:6px">CARD · 10만</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod-price">
+        <h3>모듈 단가표</h3>
+        <p class="mp-sub">전 품목 <b>세팅 후 인계</b>입니다. 월 대행은 없고, 월 관리는 원하실 때만 별도로 도와드립니다.</p>
+        <div class="mod-table-wrap">
+          <table class="mod-table">
+            <caption>표. 모듈 단품 단가 (부가세 별도 · 세금계산서·카드 결제 시 VAT 포함)</caption>
+            <thead>
+              <tr><th style="width:74px">코드</th><th>품목</th><th>구성</th><th style="text-align:right">금액</th></tr>
+            </thead>
+            <tbody>
+              <tr class="grp"><td colspan="4">A. 쇼츠 영상 제작</td></tr>
+              <tr><td class="ln">A-1</td><td class="nm">가볍게 시작</td><td class="ds">본편 2편 + 17초 서비스 1편</td><td class="pr">80만 원</td></tr>
+              <tr><td class="ln">A-2</td><td class="nm">채널을 돌릴 만큼</td><td class="ds">본편 4편 + 30~33초 서비스 1편</td><td class="pr">160만 원</td></tr>
+              <tr><td class="ln">A-3</td><td class="nm">한 달을 채우는 물량</td><td class="ds">본편 6편 + 40~45초 대형 서비스 1편</td><td class="pr">240만 원</td></tr>
+              <tr class="grp"><td colspan="4">B. 5대 SNS 채널 세팅 — 개당 10만 원 · 5개 모두 50만 원</td></tr>
+              <tr><td class="ln">B-1</td><td class="nm">유튜브</td><td class="ds">채널 개설·연결 · SEO/GEO 기본 세팅</td><td class="pr">10만 원</td></tr>
+              <tr><td class="ln">B-2</td><td class="nm">인스타그램</td><td class="ds">채널 개설·연결 · 프로필·소개 일치</td><td class="pr">10만 원</td></tr>
+              <tr><td class="ln">B-3</td><td class="nm">틱톡</td><td class="ds">채널 개설·연결 · 프로필·소개 일치</td><td class="pr">10만 원</td></tr>
+              <tr><td class="ln">B-4</td><td class="nm">페이스북</td><td class="ds">채널 개설·연결 · 프로필·소개 일치</td><td class="pr">10만 원</td></tr>
+              <tr><td class="ln">B-5</td><td class="nm">스레드 <small>(국내는 네이버 블로그 선택)</small></td><td class="ds">채널 개설·연결 · 운영법 인계</td><td class="pr">10만 원</td></tr>
+              <tr class="grp"><td colspan="4">C. 웹·쇼룸 생태계 — 3색 분리 (그린·아이보리·블랙)</td></tr>
+              <tr><td class="ln">C-1</td><td class="nm">기본 홈페이지 · 미니 쇼룸 <small>(그린)</small></td><td class="ds">소개·상품 3~5개 진열 기본 뼈대 · 도메인·서버 무료</td><td class="pr">30만 원</td></tr>
+              <tr><td class="ln">C-2</td><td class="nm">외국어 페이지 추가</td><td class="ds">영·일·중·힌디 각 1개씩 4개 추가 시 40만 원 → 한·외국어 5개 국어 쇼룸 합계 70만 원</td><td class="pr">개당 10만 원</td></tr>
+              <tr><td class="ln">C-3</td><td class="nm">국내 결제 연동</td><td class="ds">무통장·세금계산서·네이버/국내 PG</td><td class="pr">10만 원</td></tr>
+              <tr><td class="ln">C-4</td><td class="nm">해외 결제 연동</td><td class="ds">PayPal·해외카드·Apple Pay — 국내+해외 모두 연동 시 20만 원</td><td class="pr">10만 원</td></tr>
+              <tr><td class="ln">C-5</td><td class="nm">모바일 명함 <small>(블랙)</small></td><td class="ds">1:1 아웃바운드·원터치 상담</td><td class="pr">10만 원</td></tr>
+              <tr><td class="ln">C-6</td><td class="nm">링크 허브 <small>(아이보리)</small></td><td class="ds">인스타·틱톡 프로필용 채널 종합 명함 · 월세·수수료 0원 · 자체 도메인 영구 소유</td><td class="pr">10만 원</td></tr>
+              <tr class="grp"><td colspan="4">D. 글로벌 5대 쇼핑몰 입점 — 개당 10만 원 · 5개 모두 50만 원</td></tr>
+              <tr><td class="ln">D-1</td><td class="nm">아마존 (Amazon US)</td><td class="ds">글로벌 1등 몰 · 미국 직판</td><td class="pr">10만 원</td></tr>
+              <tr><td class="ln">D-2</td><td class="nm">월마트 (Walmart)</td><td class="ds">미국 대형 2위 · 마켓플레이스 입점</td><td class="pr">10만 원</td></tr>
+              <tr><td class="ln">D-3</td><td class="nm">알리바바 (Alibaba.com)</td><td class="ds">중국·글로벌 B2B 1티어</td><td class="pr">10만 원</td></tr>
+              <tr><td class="ln">D-4</td><td class="nm">라쿠텐 (Rakuten)</td><td class="ds">일본 대표 몰</td><td class="pr">10만 원</td></tr>
+              <tr><td class="ln">D-5</td><td class="nm">쇼피 (Shopee)</td><td class="ds">동남아 1등 몰</td><td class="pr">10만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mod-terms"><b>표기 기준</b> — 모든 금액은 세팅 후 인계 기준이며 <b>부가세(VAT) 10% 별도</b>입니다(세금계산서·카드 결제 시 VAT 포함). 글로벌 5대 쇼핑몰 입점은 실제 개설·세팅·상품 등록 연결까지 각 몰마다 독립 단품으로 대행 후 인계합니다. 맞춤 제작이 필요한 대형 브랜드는 별도 견적으로 안내해 드립니다.</p>
+      </div>
+
+      <div class="mod-ex">
+        <div class="ex">
+          <p class="ex-t">START</p>
+          <p class="ex-n">지금 필요한 하나</p>
+          <ul><li>A-1 영상 <b>80만 원</b></li><li>본편 2편 + 17초 서비스 1편</li></ul>
+          <p class="ex-sum">합계 <b>80만 원</b></p>
+        </div>
+        <div class="ex">
+          <p class="ex-t">STORE</p>
+          <p class="ex-n">매장과 명함까지</p>
+          <ul><li>A-2 <b>160</b> + C-1 <b>30</b></li><li>C-6 링크 허브 <b>10</b> + C-5 명함 <b>10</b></li></ul>
+          <p class="ex-sum">합계 <b>210만 원</b></p>
+        </div>
+        <div class="ex is-hot">
+          <p class="ex-t">ECOSYSTEM</p>
+          <p class="ex-n">완전체 생태계</p>
+          <ul><li>A-3 <b>240</b> + B(5개) <b>50</b></li><li>C-1 <b>30</b> + C-2(4개) <b>40</b></li><li>C-3·C-4 <b>20</b> + C-5·C-6 <b>20</b></li></ul>
+          <p class="ex-sum">합계 <b>400만 원</b></p>
+        </div>
+      </div>
+      <p class="mod-terms">위 세 가지는 예시 조합입니다. 필요한 모듈만 골라 조합하시면 되고, 금액은 부가세 별도입니다.</p>
+
+      <div class="mod-cta">
+        <a class="primary" href="../#consult" data-consult-open aria-haspopup="dialog">17초 무료 맞춤 샘플 신청 ↗</a>
+        <a class="ghost" href="../guide/production-standard-price.html">제작 기준·비용 자세히 보기</a>
+      </div>
+    </div>
   </section>
+
+
 
   <section class="cta" aria-label="무료 샘플 신청">
     <button class="cta-main" type="button" data-consult-open>
@@ -444,69 +767,15 @@ body.consult-open{overflow:hidden}
     <p class="cta-run"><b>주말(토·일) · 야간(자정 전) 정상 가동</b>제작과 상담이 쉬지 않고 돌아가는 전담 시스템 — 주말 제작 완료 후 월요일 바로 광고 집행이 가능합니다. 야간에는 간편 상담·인스타 DM·이메일로 남겨 주시면 자정 전까지 응대해 드립니다.</p>
   </section>
 
-  <section class="tiers" aria-label="서비스">
-    <p class="sec-kicker">SERVICE</p>
-    <h2>영상 제작 상품 안내</h2>
-
-    <div class="stage">
-      <p class="stage-kicker">기본 (Basic)</p>
-      <p class="stage-name">영상 제작 패키지</p>
-      <p class="stage-note">영상 제작만 필요한 일반 시장 · 기본 혜택만 포함 · 채널 운영·랜딩페이지는 프리미엄</p>
-      <div class="pkg">
-        <span class="pkg-row"><span class="pkg-name">12편 패키지</span><span class="pkg-price">400만 원</span></span>
-        <span class="pkg-desc">본편 10편(각 22~25초) + 서비스 2편(17초·45초) · 부가세 포함 440만 원</span>
-      </div>
-    </div>
-
-    <div class="stage is-premium">
-      <p class="stage-kicker">프리미엄 (Premium)</p>
-      <p class="stage-name">병원 브랜딩 패키지</p>
-      <p class="stage-note">영상 제작에 채널 구축·초기 5일 집중 세팅·안정화·직접 운영 넘겨드리기·검색 최적화까지 한 번에 맡깁니다</p>
-      <p class="pkg-label">영상 제작</p>
-      <div class="pkg">
-        <span class="pkg-row"><span class="pkg-name">12편 패키지</span><span class="pkg-price">400만 원</span></span>
-        <span class="pkg-desc">본편 10편(각 22~25초) + 서비스 2편(17초·45초) · 부가세 포함 440만 원</span>
-      </div>
-      <div class="svc">
-        <p class="svc-title">브랜딩 서비스 <span>4종 · 영상과 별도</span></p>
-        <ul class="svc-list" aria-label="브랜딩 서비스 4종">
-          <li>
-            <span><span class="svc-name">AI 검색 최적화(GEO 미니 쇼룸) 모바일 홈페이지</span><span class="svc-desc">AI가 먼저 읽고 추천하는 모바일 쇼룸 · 도메인·서버 평생 무료 · 3~4일 완료</span></span>
-            <span class="svc-price">100만 원</span>
-          </li>
-          <li>
-            <span><span class="svc-name">4채널 구축 + 12편 동시 업로드</span><span class="svc-desc">유튜브·틱톡·인스타·페이스북 개설·연결 + 12편 동시 업로드 · 3~4일 완료</span></span>
-            <span class="svc-price">100만 원</span>
-          </li>
-          <li>
-            <span><span class="svc-name">SEO·GEO 검색·AI 노출 최적화</span><span class="svc-desc">홈페이지·채널 검색어·AI 답변 구조 세팅 및 검색엔진 등록 · 3~4일 완료</span></span>
-            <span class="svc-price">100만 원</span>
-          </li>
-          <li>
-            <span><span class="svc-name">초기 5일 집중 세팅·안정화 후 직접 운영할 수 있게 넘겨드림</span><span class="svc-desc">1~4일 차 세팅 · 5일 차까지 매일 운영 자료·도표·반응 리포트로 안정화 후 운영법까지 넘겨드림 · 5일 완료</span></span>
-            <span class="svc-price">100만 원</span>
-          </li>
-        </ul>
-        <p class="svc-sum">브랜딩 서비스 소계 <b>400만 원</b></p>
-        <p class="svc-grand">총 합계 <b>800만 원</b> <span>영상 400만 원 + 브랜딩 400만 원</span></p>
-      </div>
-      <div class="term">
-        <p class="term-row"><span class="term-tag">첫 달</span>개업 기념 선착순 이벤트로 <b>영상 400만 원</b> 계약 시 위 <b>400만 원 상당 브랜딩 서비스</b>를 무료 업그레이드로 드립니다.</p>
-        <p class="term-row"><span class="term-tag">5일 뒤부터</span>세팅과 안정화를 마치면 5일 완성입니다. 그때부터는 대표님과 직원분이 직접 운영할 수 있게 네 채널을 그대로 넘겨드립니다. 이후 필요하시면 <b>영상만 12편 400만 원</b>으로 추가 주문하시면 됩니다(업로드는 직원분이 직접). 저희는 <b>월 1회 잘 돌아가는지 리포트 체크</b>를 서비스로 보내 드립니다. <b>월 대행 계약은 운영하지 않습니다</b> — 대형 병원·대형 브랜드는 <b>맞춤(Custom)</b>으로 따로 견적을 드립니다.</p>
-      </div>
-      <p class="premium-target"><b>대상</b> 개원 병원 · 다지점 클리닉 · 의료 브랜딩</p>
-    </div>
-
-    <p class="tiers-note">표기 가격은 패키지 기준이며, 일정과 세부 조건은 상담 후 안내드립니다.</p>
-  </section>
+  
 
   <section class="geo4c" id="benefits" aria-label="4가지 핵심 혜택 · GEO 미니 쇼룸">
     <p class="sec-kicker">4 CORE BENEFITS</p>
     <h2>저희가 드리는 홈페이지는<br>일반 홈페이지가 아닙니다</h2>
     <p class="geo4c-lead">AI가 직접 찾아오는 <b>GEO 미니 쇼룸</b> — 챗GPT·퍼플렉시티·제미나이가 귀원의 영상과 강점을 먼저 읽고 고객에게 추천하도록 설계한 차세대 모바일 쇼룸입니다. 네이버·구글 광고비로 억지로 띄우는 구형 홈페이지와 다릅니다.</p>
     <ul class="geo4c-list">
-      <li><span class="geo4c-no" aria-hidden="true">①</span><div><strong>맞춤 AI 쇼츠 영상 12편</strong><span>본편 10편(22~25초) + 서비스 2편(17초·45초)</span></div></li>
-      <li><span class="geo4c-no" aria-hidden="true">②</span><div><strong>멀티채널 세팅 &amp; 운영</strong><span>유튜브·인스타그램·틱톡·페이스북 등 4개 채널 개설·연결 + 12편 동시 업로드</span></div></li>
+      <li><span class="geo4c-no" aria-hidden="true">①</span><div><strong>맞춤 AI 쇼츠 영상</strong><span>A-1(본편 2 + 17초 1) · A-2(본편 4 + 30~33초 1) · A-3(본편 6 + 40~45초 1)</span></div></li>
+      <li><span class="geo4c-no" aria-hidden="true">②</span><div><strong>5대 채널 세팅</strong><span>B-1 유튜브 · B-2 인스타 · B-3 틱톡 · B-4 페북 · B-5 스레드(국내는 블로그) · 채널당 10만 원</span></div></li>
       <li><span class="geo4c-no" aria-hidden="true">③</span><div><strong>AI 검색 최적화(GEO 미니 쇼룸)</strong><span>AI가 먼저 읽고 추천하는 모바일 홈페이지 · 도메인·서버 평생 무료</span></div></li>
       <li><span class="geo4c-no" aria-hidden="true">④</span><div><strong>SEO·GEO 검색 최적화 + 5일 안정화 후 완전 인수인계</strong><span>검색·AI 노출 세팅 후 5일 차 운영법까지 인계 · 이후 월 관리비 0원</span></div></li>
     </ul>
@@ -540,7 +809,7 @@ body.consult-open{overflow:hidden}
     <p class="consult-kicker">FREE 17-SEC SAMPLE</p>
     <h2 class="consult-title" id="consultTitle">간편 상담 신청</h2>
     <p class="consult-desc">담당자 성함·휴대폰·이메일 3가지만 남겨 주시면, 확인 후 병원 맞춤 17초 샘플 1편을 무료로 제작해 드립니다. 약 1분이면 끝납니다.</p>
-    <p class="se-modal-deadline">본 패키지 12편 기본 400만 원 / 부가세 포함 440만 원 · 월 대행 없음</p><div class="se-steps" role="note">
+    <p class="se-modal-deadline">필요한 모듈만 골라 담는 단가 — A-1 영상 80만 원부터 · 세팅 후 인계 · 부가세 별도</p><div class="se-steps" role="note">
         <p class="se-steps-t">공식 접수 절차</p>
         <ol>
           <li><b>1단계</b>홈페이지 17초 무료 샘플 신청란 접수<em>아래 신청란에 남겨 주시면 바로 시작됩니다.</em></li>
@@ -697,7 +966,7 @@ body.consult-open{overflow:hidden}
           form.hidden = true;
           done.hidden = false;
           if (typeof gtag === 'function') {
-            gtag('event', 'generate_lead', { form_id: 'consult_17s_sample', value: 4400000, currency: 'KRW', items: [{ item_id: 'basic_12videos', item_name: '본 패키지 12편' }] });
+value: 800000, currency: 'KRW', items: [{ item_id: 'video_a', item_name: 'A-1 영상' }]
           }
         } catch (error) {
           submit.disabled = false;
@@ -753,32 +1022,7 @@ body.consult-open{overflow:hidden}
     })();
   </script>
 
-<script>/* __deadline_fixed */
-/* 2026-12-15: 마감 문구를 data-deadline에서 계산한다. 지난 뒤에는 시간 한정 문구를 지우고 사실만 남긴다. */
-(function(){
-  var b=document.getElementById('seDeadlineBanner'); if(!b||!window.Intl) return;
-  var raw=b.getAttribute('data-deadline'); if(!raw) return;
-  var t=Date.parse(raw); if(isNaN(t)) return;
-  var now=Date.now();
-  var price='<span class="se-dl">\u2014</span>\ubcf8 \ud328\ud0a4\uc9c0 12\ud3b8 <b>\uae30\ubcf8 400\ub9cc \uc6d0 / \ubd80\uac00\uc138 \ud3ec\ud568 440\ub9cc \uc6d0</b> \u00b7 \uc6d4 \ub300\ud589 \uc5c6\uc74c';
-  function kst(ts){
-    var parts=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false,hourCycle:'h23'}).formatToParts(new Date(ts));
-    var o={}; parts.forEach(function(p){o[p.type]=p.value;}); return o;
-  }
-  if(now<t){
-    var o=kst(t);
-    b.innerHTML='<b>\uc624\ub298('+o.month+'/'+o.day+' '+o.weekday+') '+o.hour+':'+o.minute+' \ub9c8\uac10</b><span class="se-dl">\u00b7</span>\ucc3d\uc5c5 \uba64\ubc84 \uc120\ucc29\uc21c 10\uacf3'+price;
-  }else{
-    b.innerHTML='<b>\ucc3d\uc5c5 \uba64\ubc84 \ud504\ub85c\uadf8\ub7a8</b><span class="se-dl">\u00b7</span>\uc120\ucc29\uc21c \ubaa8\uc9d1'+price;
-  }
-  var m=document.querySelector('.se-modal-deadline');
-  if(m) m.textContent=(now<t?'\uc624\ub298 \ub9c8\uac10 \u00b7 ':'')+'\ubcf8 \ud328\ud0a4\uc9c0 12\ud3b8 \uae30\ubcf8 400\ub9cc \uc6d0 / \ubd80\uac00\uc138 \ud3ec\ud568 440\ub9cc \uc6d0 \u00b7 \uc6d4 \ub300\ud589 \uc5c6\uc74c';
-  var pd=document.querySelector('.promo-date');
-  if(pd&&now>=t) pd.textContent='12\uc6d4 \ucc3d\uc5c5 \uba64\ubc84 \uc120\ucc29\uc21c 10\uacf3';
-  var pt=document.querySelector('.promo-title');
-  if(pt&&now>=t) pt.innerHTML='\uac1c\uc5c5 \uae30\ub150 \u00b7 <b>\uc120\ucc29\uc21c 10\uba85</b>';
-})();
-</script>
+
 
 <div class="mbar" id="mbar" hidden>
   <button class="mbar-main" type="button" data-consult-open>무료 17초 샘플 신청</button>
