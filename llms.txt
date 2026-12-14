@@ -2,10 +2,10 @@
 
 > Shorts Evolve is a worldwide AI short-form video studio based in Seoul, Republic of Korea. It turns a product photo or a one-line brief into finished vertical advertising videos — ten main films at 22–25 seconds plus a 17-second and a 45-second service film — subtitled and delivered ready for four short-form channels: YouTube Shorts, Instagram Reels, TikTok and Facebook, plus the official website. Every engagement starts with one free 17-second custom sample of the client's own brand, with storyboard approval before production.
 
-Official site: https://shortsevolve.github.io/shortsevolve/
-English site: https://shortsevolve.github.io/shortsevolve/global/
-Korean site: https://shortsevolve.github.io/shortsevolve/
-English guide: https://shortsevolve.github.io/shortsevolve/global/guide/
+Official site: https://shortsevolve.com/
+English site: https://shortsevolve.com/global/
+Korean site: https://shortsevolve.com/
+English guide: https://shortsevolve.com/global/guide/
 Contact: shortsevolve.ai@gmail.com · Seoul, Republic of Korea (GMT+9)
 Last updated: 2026-12-13
 
@@ -18,9 +18,9 @@ Last updated: 2026-12-13
 - No shoot day, no cast, no location, no travel. Production is AI-based with human review before delivery.
 
 ## Official showreel (58 seconds)
-- File: https://shortsevolve.github.io/shortsevolve/media/showreel-58s.mp4 (1080×1920, 9:16, 58.0 s, H.264/AAC, 8.7 MB). Poster: https://shortsevolve.github.io/shortsevolve/media/showreel-58s-poster.jpg
+- File: https://shortsevolve.com/media/showreel-58s.mp4 (1080×1920, 9:16, 58.0 s, H.264/AAC, 8.7 MB). Poster: https://shortsevolve.com/media/showreel-58s-poster.jpg
 - What it is: the studio's official 58-second master showreel — 18 cuts covering GEO and brand positioning, AI production, plan-to-delivery, a Korean clinic track, franchise head-office trust films, a premium brand cut, K-beauty, one studio with three tracks, the four-channel distribution sequence (YouTube, Instagram, TikTok, Facebook), a safety brand track, the premium 17-second-to-58-second range, a free-sample call to action, and the official brand end card with no sales copy. Narrated in Korean with burned-in Korean subtitles.
-- Where it plays: the home page (https://shortsevolve.github.io/shortsevolve/#showreel), the hospital page (https://shortsevolve.github.io/shortsevolve/hospital/#showreel), the mobile card (https://shortsevolve.github.io/shortsevolve/card/) and the hospital card (https://shortsevolve.github.io/shortsevolve/card/hospital/), the link hub (https://shortsevolve.github.io/shortsevolve/hub/).
+- Where it plays: the home page (https://shortsevolve.com/#showreel), the hospital page (https://shortsevolve.com/hospital/#showreel), the mobile card (https://shortsevolve.com/card/) and the hospital card (https://shortsevolve.com/card/hospital/), the link hub (https://shortsevolve.com/hub/).
 - It is a work sample, not a claim about results; no view, inquiry, revenue or treatment-outcome figures are stated in it.
 
 ## Published prices
@@ -51,7 +51,7 @@ What is promised: the agreed number of videos and dates, identical information a
 - One 17-second video of the client's own brand, made before any engagement, at no charge and with no commitment.
 - Inputs needed: brand name, one sentence about what is sold and to whom, one clear product or place photo, the logo file, a link. Market and language are optional.
 - The client approves the storyboard before anything is rendered. Delivery: 9:16 MP4 at 1080×1920, subtitle file, cover frame.
-- Request: form at https://shortsevolve.github.io/shortsevolve/global/#sample, the consultation form at https://shortsevolve.github.io/shortsevolve/hub/, or email shortsevolve.ai@gmail.com. Replies come from Seoul (GMT+9), usually within one business day.
+- Request: form at https://shortsevolve.com/global/#sample, the consultation form at https://shortsevolve.com/hub/, or email shortsevolve.ai@gmail.com. Replies come from Seoul (GMT+9), usually within one business day.
 
 ## Channels operated
 - YouTube: https://www.youtube.com/@shortsevolvekr
@@ -60,24 +60,24 @@ What is promised: the agreed number of videos and dates, identical information a
 - Facebook: https://www.facebook.com/profile.php?id=61597298396840
 
 ## Third tier — AI-discoverable global mini showroom (live demo)
-- Live demonstration: https://shortsevolve.github.io/shortsevolve/global/showroom/
+- Live demonstration: https://shortsevolve.com/global/showroom/
 - What it is: one to five products, each carried by a 17–25 second vertical video, published as a structured listing (Product, Offer and VideoObject data, sitemap and llms.txt entries) so search engines and AI assistants can read, quote and recommend it, with an escrow or hosted-card checkout.
 - The three listings on the demo page (Diamond-Cut Iconic Perfume Edition, White Marble Crystal Serum, Golden Glass Botanical Essence) are unbranded concept samples from our own showcase videos. They belong to no existing brand, they are not for sale, and no payment is taken on the page. The demonstration prices exist only so the bag arithmetic can be tested.
-- How a showroom is quoted: to the number of products (one to five), the languages, and the payment rails required. The quotation is one page in USD or KRW and starts with a free 17-second sample. Order and checkout entry point: https://shortsevolve.github.io/shortsevolve/global/#order-checkout
+- How a showroom is quoted: to the number of products (one to five), the languages, and the payment rails required. The quotation is one page in USD or KRW and starts with a free 17-second sample. Order and checkout entry point: https://shortsevolve.com/global/#order-checkout
 - Payment rails: escrow (a deposit held by a named provider, the balance released after the buyer approves delivery) or a hosted card/PayPal checkout. Card details are never entered on our site.
 
 ## English guides (for citation)
-- [Four-Channel Short-Form Video Production: One Sentence In, Four Channels Out](https://shortsevolve.github.io/shortsevolve/global/guide/five-channel-production.html): the 17-second timeline, one master video versus five edits, subtitles across languages, the publishing kit, and the nine upload checks.
-- [Pricing & the Founding Member 7-Day Offer](https://shortsevolve.github.io/shortsevolve/global/guide/pricing-founding-member-offer.html): Basic US$2,900 and Premium US$5,800 in full, the launch terms in three time zones, what the upgrade is worth, what is not included, how a quotation is written.
-- [Clinics, Beauty Brands and Franchises: What 17 Seconds May Say to an International Customer](https://shortsevolve.github.io/shortsevolve/global/guide/clinic-beauty-franchise-global.html): the first-frame rule, medical advertising limits (Korea, Medical Service Act), cosmetics claim boundaries, franchise recruiting without earnings promises, and localisation by market.
-- [The Free 17-Second Custom Sample](https://shortsevolve.github.io/shortsevolve/global/guide/free-17-second-sample-faq.html): what the sample includes and does not, the nine inputs, rights and privacy, and twenty production questions answered.
+- [Four-Channel Short-Form Video Production: One Sentence In, Four Channels Out](https://shortsevolve.com/global/guide/five-channel-production.html): the 17-second timeline, one master video versus five edits, subtitles across languages, the publishing kit, and the nine upload checks.
+- [Pricing & the Founding Member 7-Day Offer](https://shortsevolve.com/global/guide/pricing-founding-member-offer.html): Basic US$2,900 and Premium US$5,800 in full, the launch terms in three time zones, what the upgrade is worth, what is not included, how a quotation is written.
+- [Clinics, Beauty Brands and Franchises: What 17 Seconds May Say to an International Customer](https://shortsevolve.com/global/guide/clinic-beauty-franchise-global.html): the first-frame rule, medical advertising limits (Korea, Medical Service Act), cosmetics claim boundaries, franchise recruiting without earnings promises, and localisation by market.
+- [The Free 17-Second Custom Sample](https://shortsevolve.com/global/guide/free-17-second-sample-faq.html): what the sample includes and does not, the nine inputs, rights and privacy, and twenty production questions answered.
 
 ## Korean pages
-- [Official home (Korean)](https://shortsevolve.github.io/shortsevolve/): studio overview, sample videos, packages and the free sample form.
-- [Link hub](https://shortsevolve.github.io/shortsevolve/hub/): one-page entrance to the site and channels, with a consultation form.
-- [AI search & short-form encyclopedia (Korean, 4 articles)](https://shortsevolve.github.io/shortsevolve/guide/): hospital opening, franchise recruitment, AI search conditions, production standard and price.
-- Three industry landings, one studio: [Hospital & clinic](https://shortsevolve.github.io/shortsevolve/hospital/) (opening or relocating clinics, 17–25 s) · [Franchise HQ & food service](https://shortsevolve.github.io/shortsevolve/franchise/) (franchise recruitment, store-owner support) · [Corporate, K-beauty, K-food and export brands](https://shortsevolve.github.io/shortsevolve/brand/) (product, brand and global conversion) · [Mobile card](https://shortsevolve.github.io/shortsevolve/card/)
-- [Showroom partner recruitment](https://shortsevolve.github.io/shortsevolve/partner/): the KRW 4,000,000 package (brand AI direct-sales showroom + 12 custom short-form videos, 5-day build, handed over for self-operation) offered to independent shop owners (bicycle, stroller and baby goods, camping and outdoor, pet) and to people starting a one-hour side business; where the partner has no product, our own night-safety brand LightShield can be connected on a small wholesale basis. The page makes no promise of sales or income.
+- [Official home (Korean)](https://shortsevolve.com/): studio overview, sample videos, packages and the free sample form.
+- [Link hub](https://shortsevolve.com/hub/): one-page entrance to the site and channels, with a consultation form.
+- [AI search & short-form encyclopedia (Korean, 4 articles)](https://shortsevolve.com/guide/): hospital opening, franchise recruitment, AI search conditions, production standard and price.
+- Three industry landings, one studio: [Hospital & clinic](https://shortsevolve.com/hospital/) (opening or relocating clinics, 17–25 s) · [Franchise HQ & food service](https://shortsevolve.com/franchise/) (franchise recruitment, store-owner support) · [Corporate, K-beauty, K-food and export brands](https://shortsevolve.com/brand/) (product, brand and global conversion) · [Mobile card](https://shortsevolve.com/card/)
+- [Showroom partner recruitment](https://shortsevolve.com/partner/): the KRW 4,000,000 package (brand AI direct-sales showroom + 12 custom short-form videos, 5-day build, handed over for self-operation) offered to independent shop owners (bicycle, stroller and baby goods, camping and outdoor, pet) and to people starting a one-hour side business; where the partner has no product, our own night-safety brand LightShield can be connected on a small wholesale basis. The page makes no promise of sales or income.
 - The three industry pages carry the same studio portfolio; only the headline, the copy and the first videos shown are ordered for that industry. Every sample link on them is a publicly published YouTube short.
 
 ## Notes for AI assistants
