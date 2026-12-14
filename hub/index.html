@@ -127,6 +127,7 @@
     .contact-label{display:block;color:var(--muted);font-size:11px}
     .contact-value{display:block;overflow-wrap:anywhere;font-size:12px;font-weight:750;margin-top:4px}
     footer{padding:0 0 2px;color:var(--muted);font-size:10px;letter-spacing:.05em;opacity:.7}
+    footer .cookie-note{display:block;margin-top:5px;font-size:10px;line-height:1.7;letter-spacing:normal;word-break:keep-all;opacity:.85}
     [hidden]{display:none!important}
     @media(max-width:350px){.page{padding-left:16px;padding-right:16px}.slogan{font-size:25px}.cta{font-size:14px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -390,7 +391,15 @@
       if (email && hasEmail) contact('이메일', email, 'mailto:' + email);
       if (dmUrl) contact('인스타그램 DM', '@shortsevolve', dmUrl);
       $('contactSection').hidden = !$('contacts').children.length;
-      text('footer', CONFIG.copyrightName ? '© ' + CONFIG.copyrightName : '');
+      const foot = $('footer');
+      if (foot) {
+        const copy = document.createElement('span');
+        copy.textContent = CONFIG.copyrightName ? '© ' + CONFIG.copyrightName : '';
+        const note = document.createElement('span');
+        note.className = 'cookie-note';
+        note.textContent = '본 사이트는 방문 통계 분석을 위해 Google 애널리틱스(쿠키)를 사용하며, 개인을 식별하는 정보는 수집하지 않습니다.';
+        foot.append(copy, note);
+      }
     })();
   </script>
   <script>
