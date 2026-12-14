@@ -481,7 +481,7 @@ body.consult-open{overflow:hidden}
     <button class="cta-main" type="button" data-consult-open>
       <span class="cta-kicker">FREE 17-SEC SAMPLE</span>
       <strong class="cta-title">무료 17초 맞춤 샘플 신청</strong>
-      <span class="cta-sub">9개 항목 · 약 1분이면 끝</span>
+      <span class="cta-sub">3가지만 · 약 1분이면 끝</span>
     </button>
     <p class="cta-note">※ 전화·인스타 DM·메일·홈페이지 신청란 모두 가능하며, 미팅·제작 중에는 홈페이지 신청란으로 남겨 주시면 가장 빠르게 확인합니다.</p>
     <p class="cta-phone" style="margin:12px 0 0;text-align:left;font-size:13px;font-weight:800">☎ <a class="se-phonelink" href="tel:+821033580158">010-3358-0158</a> <span class="se-phone-abroad">(해외 +82-10-3358-0158)</span></p>
@@ -655,7 +655,7 @@ body.consult-open{overflow:hidden}
     <button class="consult-x" type="button" aria-label="상담 창 닫기" data-consult-close>✕</button>
     <p class="consult-kicker">FREE 17-SEC SAMPLE</p>
     <h2 class="consult-title" id="consultTitle">간편 상담 신청</h2>
-    <p class="consult-desc">담당자 성함·휴대폰·이메일·회사명·주소와 원하시는 콘셉트까지 9개 항목을 남겨 주시면, 확인 후 17초 맞춤 샘플 1편을 무료로 제작해 드립니다. 약 1분이면 끝납니다.</p>
+    <p class="consult-desc">담당자 성함·휴대폰·이메일 3가지만 남겨 주시면, 확인 후 17초 맞춤 샘플 1편을 무료로 제작해 드립니다. 약 1분이면 끝납니다.</p>
     <p class="se-modal-deadline">본 패키지 12편 기본 400만 원 / 부가세 포함 440만 원 · 월 대행 없음</p><div class="se-steps" role="note">
         <p class="se-steps-t">공식 접수 절차</p>
         <ol>
@@ -678,7 +678,7 @@ body.consult-open{overflow:hidden}
           <input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" placeholder="예: hong@example.com">
         </label>
         <label class="cfield" id="cf-brand">
-          <span class="cfield-top"><span class="cfield-label">회사명 / 업체명</span><span class="cfield-req">필수</span></span>
+          <span class="cfield-top"><span class="cfield-label">회사명 / 업체명</span><span class="cfield-opt">선택</span></span>
           <input name="brand" type="text" maxlength="80" autocomplete="organization" placeholder="예: OO치과, OO프랜차이즈">
         </label>
         <label class="cfield" id="cf-sector">
@@ -686,11 +686,11 @@ body.consult-open{overflow:hidden}
           <input name="sector" type="text" maxlength="60" placeholder="예: 치과 · 피부과 · 한의원 · 프랜차이즈">
         </label>
         <label class="cfield" id="cf-address">
-          <span class="cfield-top"><span class="cfield-label">기본 주소 (사업장 지역/주소)</span><span class="cfield-req">필수</span></span>
+          <span class="cfield-top"><span class="cfield-label">기본 주소 (사업장 지역/주소)</span><span class="cfield-opt">선택</span></span>
           <input name="address" type="text" maxlength="120" autocomplete="street-address" placeholder="예: 서울 강남구 역삼동 / 부산 해운대구">
         </label>
         <label class="cfield" id="cf-concept">
-          <span class="cfield-top"><span class="cfield-label">원하는 제작 콘셉트 / 분위기</span><span class="cfield-req">필수</span></span>
+          <span class="cfield-top"><span class="cfield-label">원하는 제작 콘셉트 / 분위기</span><span class="cfield-opt">선택</span></span>
           <textarea name="concept" rows="3" maxlength="400" placeholder="예: 밝고 신뢰감 있는 톤, 30~40대 직장인 타깃, 첫 3초에 문제를 던지는 구성"></textarea>
         </label>
         <label class="cfield" id="cf-script">
@@ -783,19 +783,16 @@ body.consult-open{overflow:hidden}
         if (!name) return warn(fields.name, '담당자 성함을 입력해 주세요.');
         if (!phone) return warn(fields.phone, '휴대폰 번호를 입력해 주세요.');
         if (!EMAIL_RE.test(email)) return warn(fields.email, '이메일 주소를 정확히 입력해 주세요. 샘플과 안내를 이 주소로 보내드립니다.');
-        if (!brand) return warn(fields.brand, '회사명(업체명)을 입력해 주세요.');
-        if (!address) return warn(fields.address, '기본 주소(사업장 지역/주소)를 입력해 주세요.');
-        if (!concept) return warn(fields.concept, '원하는 제작 콘셉트나 분위기를 한 줄만 적어 주세요.');
         const payload = {
-          _subject: '[쇼츠 에볼브] 17초 무료 샘플 신청 · ' + brand,
+          _subject: '[쇼츠 에볼브] 17초 무료 샘플 신청 · ' + (brand || '귀사'),
           _gotcha: '',
           '담당자 성함': name,
           '휴대폰 번호': phone,
           '이메일 주소': email,
-          '회사명/업체명': brand,
+          '회사명/업체명': brand || '-',
           '업종/분야': sector || '-',
-          '기본 주소': address,
-          '제작 콘셉트': concept,
+          '기본 주소': address || '-',
+          '제작 콘셉트': concept || '-',
           '원고 문구': script || '-',
           '참고 링크': links || '-',
           '신청 위치': location.pathname.indexOf('/card') >= 0 ? '명함 페이지(/card/)' : '허브 페이지(/hub/)',
@@ -825,8 +822,8 @@ body.consult-open{overflow:hidden}
           errorBox.hidden = false;
           const subject = '[샘플 신청] ' + (brand || '귀사 전용 17초 맞춤 샘플');
           const body = '담당자 성함: ' + name + '\n휴대폰 번호: ' + phone + '\n이메일 주소: ' + email +
-            '\n회사명/업체명: ' + brand + '\n업종/분야: ' + (sector || '-') + '\n기본 주소: ' + address +
-            '\n제작 콘셉트: ' + concept + '\n원고 문구: ' + (script || '-') + '\n참고 링크: ' + (links || '-');
+            '\n회사명/업체명: ' + (brand || '-') + '\n업종/분야: ' + (sector || '-') + '\n기본 주소: ' + (address || '-') +
+            '\n제작 콘셉트: ' + (concept || '-') + '\n원고 문구: ' + (script || '-') + '\n참고 링크: ' + (links || '-');
           mailLink.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
           fallback.hidden = false;
         }
