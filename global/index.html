@@ -1160,13 +1160,13 @@
         <div>
           <p class="kicker">Free sample · no commitment</p>
           <h2>Request a free 17-second sample.</h2>
-          <p class="sub">Nine fields — your name, phone, email, company, industry, address, the mood you want, the lines that must appear and any links you already have. We come back with a 17-second video of your own brand.</p>
+          <p class="sub">Three fields are required — your name, phone and email. Company, industry, business address, the mood you want, the lines that must appear and any links are optional. We come back with a 17-second video of your own brand.</p>
           <p class="sub" style="margin-top:18px">Prefer email? Write to <a href="mailto:shortsevolve.ai@gmail.com?subject=Free%2017-second%20sample%20request" style="color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px">shortsevolve.ai@gmail.com</a>.</p>
           <p class="sub" style="margin-top:10px;font-size:13px">We reply from Seoul (GMT+9), usually within one business day. To call: <a href="tel:+821033580158" style="color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px">+82-10-3358-0158</a> (overseas line, GMT+9).</p>
           <div class="se-steps" role="note">
             <p class="se-steps-t">HOW IT WORKS · OFFICIAL INTAKE</p>
             <ol>
-              <li><b>Step 1</b>Request the free 17-second sample on this page<em>Nine fields, about a minute.</em></li>
+              <li><b>Step 1</b>Request the free 17-second sample on this page<em>Three required fields, about a minute.</em></li>
               <li><b>Step 2</b>Han Yujin, Head of Production, talks with you and delivers the 17-second sample<em>Sent after final approval · one free revision</em></li>
               <li><b>Step 3</b>For the contract, a direct consultation with Siheon Jang, CEO<em>Scope, dates and contract terms confirmed by the CEO.</em></li>
             </ol>
@@ -1190,7 +1190,7 @@
             </label>
             <div class="form-row">
               <label class="field" id="f-brand">
-                <span class="label">Company / brand <span class="req">Required</span></span>
+                <span class="label">Company / brand <span class="opt">Optional</span></span>
                 <input name="brand" type="text" maxlength="90" autocomplete="organization" placeholder="Your brand">
               </label>
               <label class="field" id="f-sector">
@@ -1199,11 +1199,11 @@
               </label>
             </div>
             <label class="field" id="f-address">
-              <span class="label">Business address (city, country) <span class="req">Required</span></span>
+              <span class="label">Business address (city, country) <span class="opt">Optional</span></span>
               <input name="address" type="text" maxlength="120" autocomplete="street-address" placeholder="City, country">
             </label>
             <label class="field" id="f-concept">
-              <span class="label">Concept / mood you want <span class="req">Required</span></span>
+              <span class="label">Concept / mood you want <span class="opt">Optional</span></span>
               <textarea name="concept" rows="3" maxlength="400" placeholder="e.g. Clean and premium, buyers aged 30–45, open with the problem in the first three seconds."></textarea>
             </label>
             <label class="field" id="f-script">
@@ -1349,20 +1349,17 @@
         if (!name) return warn(fields.name, 'Please tell us your name.');
         if (!phone) return warn(fields.phone, 'Please give us a phone or WhatsApp number.');
         if (!EMAIL.test(email)) return warn(fields.email, 'Please enter a valid email address so we can reply.');
-        if (!brand) return warn(fields.brand, 'Please tell us your brand or company.');
-        if (!address) return warn(fields.address, 'Please tell us the city and country your business is in.');
-        if (!concept) return warn(fields.concept, 'Please describe the concept or mood you want, even in one line.');
 
         var payload = {
-          _subject: '[Shorts Evolve · GLOBAL] Free 17-second sample request — ' + brand,
+          _subject: '[Shorts Evolve · GLOBAL] Free 17-second sample request — ' + (brand || 'our brand'),
           _gotcha: '',
           'Name': name,
           'Phone / WhatsApp': phone,
           'Email': email,
-          'Brand / Company': brand,
+          'Brand / Company': brand || '-',
           'Industry': sector || '-',
-          'Business address': address,
-          'Concept / Mood': concept,
+          'Business address': address || '-',
+          'Concept / Mood': concept || '-',
           'Lines required': script || '-',
           'Footage / links': links || '-',
           'Request from': 'Global landing (/global/)',
@@ -1393,8 +1390,8 @@
           button.disabled = false;
           button.textContent = 'Send my sample request';
           var subject = 'Free 17-second sample request — ' + (brand || 'our brand');
-          var body = 'Name: ' + name + '\nPhone / WhatsApp: ' + phone + '\nEmail: ' + email + '\nBrand: ' + brand +
-                     '\nIndustry: ' + (sector || '-') + '\nAddress: ' + address + '\nConcept: ' + concept +
+          var body = 'Name: ' + name + '\nPhone / WhatsApp: ' + phone + '\nEmail: ' + email + '\nBrand: ' + (brand || '-') +
+                     '\nIndustry: ' + (sector || '-') + '\nAddress: ' + (address || '-') + '\nConcept: ' + (concept || '-') +
                      '\nLines required: ' + (script || '-') + '\nLinks: ' + (links || '-');
           errorBox.innerHTML = 'We could not send that just now. Please press send once more, or ' +
             '<a href="mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) +
