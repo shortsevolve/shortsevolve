@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightShield 5개 국어 — 390/320 헤더 실측 (임시 검증 페이지)</title>
+<style>
+  body{margin:0;background:#0A1128;color:#E8EEF9;font:13px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif}
+  h1{font-size:15px;margin:14px 18px 6px}
+  pre{margin:0 18px 14px;padding:12px;background:#071022;border:1px solid #22304d;border-radius:10px;font-size:12px;line-height:1.55;white-space:pre-wrap}
+  .row{display:flex;gap:14px;padding:0 18px 18px;align-items:flex-start}
+  .col{background:#071022;border:1px solid #22304d;border-radius:10px;padding:8px}
+  .cap{font-size:11px;letter-spacing:.08em;color:#9FB0CE;margin:0 0 6px 2px}
+  iframe{display:block;border:0;background:#fff;border-radius:6px}
+  .ok{color:#C6F53C}.bad{color:#FF8A8A}
+</style>
+</head>
+<body>
+<h1>LightShield /tape/ 5개 국어 — 모바일 헤더 실측 (390×844 · 320×568)</h1>
+<pre id="out">measuring…</pre>
+
+<div class="row">
+  <div class="col"><p class="cap">KR · 390×844</p><iframe src="tape/" width="390" height="844"></iframe></div>
+  <div class="col"><p class="cap">KR · 320×568</p><iframe src="tape/" width="320" height="568"></iframe></div>
+</div>
+<div class="row">
+  <div class="col"><p class="cap">EN · 390×844</p><iframe src="tape/en/" width="390" height="844"></iframe></div>
+  <div class="col"><p class="cap">EN · 320×568</p><iframe src="tape/en/" width="320" height="568"></iframe></div>
+</div>
+<div class="row">
+  <div class="col"><p class="cap">JA · 390×844</p><iframe src="tape/ja/" width="390" height="844"></iframe></div>
+  <div class="col"><p class="cap">JA · 320×568</p><iframe src="tape/ja/" width="320" height="568"></iframe></div>
+</div>
+<div class="row">
+  <div class="col"><p class="cap">ZH · 390×844</p><iframe src="tape/zh/" width="390" height="844"></iframe></div>
+  <div class="col"><p class="cap">ZH · 320×568</p><iframe src="tape/zh/" width="320" height="568"></iframe></div>
+</div>
+<div class="row">
+  <div class="col"><p class="cap">HI · 390×844</p><iframe src="tape/hi/" width="390" height="844"></iframe></div>
+  <div class="col"><p class="cap">HI · 320×568</p><iframe src="tape/hi/" width="320" height="568"></iframe></div>
+</div>
+
+<script>
+var PAGES = [["KR","tape/"],["EN","tape/en/"],["JA","tape/ja/"],["ZH","tape/zh/"],["HI","tape/hi/"]];
+function rects(doc){
+  var q=function(s){var el=doc.querySelector(s);return el?el.getBoundingClientRect():null;};
+  return {brand:q('.brand'),nav:q('.nav'),mini:q('.mini'),lang:q('.langbar'),head:q('header.site'),links:[].map.call(doc.querySelectorAll('.langbar a'),function(a){var r=a.getBoundingClientRect();return {t:a.textContent.trim(),l:r.left,r:r.right,w:r.width,h:r.height};})};
+}
+function overlap(a,b){
+  if(!a||!b) return 0;
+  var w=Math.min(a.right,b.right)-Math.max(a.left,b.left);
+  var h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+  return (w>0&&h>0)?Math.round(w*h):0;
+}
+var rows=[];
+function measure(label,frame){
+  var d=frame.contentDocument, w=frame.contentWindow;
+  if(!d) return label+" : iframe 접근 실패";
+  var de=d.documentElement;
+  var scrollW=Math.max(de.scrollWidth, d.body.scrollWidth);
+  var clientW=de.clientWidth;
+  var r=rects(d);
+  var ov=0;
+  if(r.brand&&r.nav) ov+=overlap(r.brand,r.nav);
+  if(r.brand&&r.lang) ov+=overlap(r.brand,r.lang);
+  if(r.brand&&r.mini) ov+=overlap(r.brand,r.mini);
+  if(r.nav&&r.lang) ov+=overlap(r.nav,r.lang);
+  if(r.mini&&r.lang) ov+=overlap(r.mini,r.lang);
+  if(r.mini&&r.nav) ov+=overlap(r.mini,r.nav);
+  var outside=r.links.filter(function(l){return l.r>clientW+0.5||l.l<-0.5;}).length;
+  var secondRow=(r.lang&&r.brand)?Math.round(r.lang.top-r.brand.bottom):null;
+  var ok=(scrollW<=clientW+0.5)&&ov===0&&outside===0;
+  rows.push([label,frame.width+"px",clientW,scrollW,ov,outside,r.head?Math.round(r.head.height):"-",secondRow,ok,(r.links.map(function(l){return l.t+":"+Math.round(l.w);}).join(" "))]);
+}
+window.addEventListener('load',function(){
+  var todo=[];
+  document.querySelectorAll('iframe').forEach(function(f,k){ todo.push([PAGES[Math.floor(k/2)][0]+" · "+(k%2?320:390),f]); });
+  todo.forEach(function(t){ measure(t[0],t[1]); });
+  function pad(v,n){v=String(v);return v.length<n?v+" ".repeat(n-v.length):v;}
+  var lines=[pad('page',14)+pad('width',8)+pad('client',8)+pad('scroll',8)+pad('overlap',9)+pad('out',5)+pad('headH',7)+pad('langRow',9)+pad('res',6)+"chips"];
+  rows.forEach(function(r){
+    lines.push(pad(r[0],14)+pad(r[1],8)+pad(r[2],8)+pad(r[3],8)+pad(r[4],9)+pad(r[5],5)+pad(r[6],7)+pad(r[7],9)+pad(r[8]?'OK':'FAIL',6)+r[9]);
+  });
+  var bad=rows.filter(function(r){return !r[8];}).length;
+  document.getElementById('out').textContent=lines.join("\n")+"\n\n"+(bad?("FAIL "+bad+"건"):"전부 통과 — 가로스크롤 0 · 헤더 요소 겹침 0 · 언어 칩 5개 모두 화면 안")+"\n(langRow = 언어 바 top - 로고 bottom, 양수면 둘째 줄)";
+});
+</script>
+</body>
+</html>
