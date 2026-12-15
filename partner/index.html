@@ -69,6 +69,9 @@
     .nav-links a:not(.nav-cta):hover { color: var(--gold); }
     .nav-cta { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; font-weight: 800; white-space: nowrap; }
     .nav-cta:hover { background: rgba(212,175,55,.12); }
+    .nav-deal { display: inline-flex; align-items: center; gap: 6px; color: var(--gold); font-weight: 800; white-space: nowrap; }
+    .nav-deal::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+    .nav-deal:hover { color: var(--gold); filter: brightness(1.12); }
     @media (max-width: 860px) {
       .nav-links a:not(.nav-cta) { display: none; }
       .nav { min-height: 64px; }
@@ -335,6 +338,7 @@
         <a href="#package">패키지</a>
         <a href="#market">해외 데이터</a>
         <a href="#demo">실제 데모</a>
+        <a class="nav-deal" href="../deals/">타임딜 쇼룸</a>
         <a class="nav-cta" href="#apply">상담 신청</a>
         <a class="lang-switch" href="../global/" hreflang="en" lang="en" aria-label="View this page in English"><span class="on">🇰🇷 KR</span><span class="sep">|</span><span>🇺🇸 EN</span></a>
       </nav>
