@@ -124,7 +124,7 @@ h1 em{font-style:normal;color:var(--gold)}
   color:var(--gold);font-size:8px;padding-left:1px;
 }
 .reels-note{margin:8px 0 0;color:var(--muted);font-size:10.5px;letter-spacing:-.01em}
-/* promo (개업 기념 7일 한정 · 선착순 10명) */
+/* promo */
 .promo{
   position:relative;margin:16px 0 0;overflow:hidden;
   padding:14px 15px 13px 17px;border:1px solid rgba(212,175,55,.42);border-radius:14px;
@@ -514,7 +514,7 @@ body.consult-open{overflow:hidden}
       <p class="hero-cta-note">로고·원내 사진 2~3장이면 사흘 안에 17초 1편 · 비용 없음 · 무료 수정 1회</p>
     </div>
 
-    <div class="lang-row"><a class="lang-switch" href="../global/" hreflang="en" lang="en" aria-label="View this page in English"><span class="on">🇰🇷 KR</span><span class="sep">|</span><span>🇺🇸 EN</span></a></div>
+    <div class="lang-row"><a class="lang-switch" href="../../global/" hreflang="en" lang="en" aria-label="View this page in English"><span class="on">🇰🇷 KR</span><span class="sep">|</span><span>🇺🇸 EN</span></a></div>
   </header>
 
   <section class="showreel" aria-labelledby="showreelTitle">
@@ -570,21 +570,21 @@ body.consult-open{overflow:hidden}
       <p class="mod-lead">모바일 명함은 그 자체로 <strong>10만 원 단품</strong>입니다. 홈페이지와 링크 허브를 함께 붙이면 만난 자리에서 끝나지 않고 검색과 AI까지 이어집니다. 붙일수록 AI가 고객을 데려오는 완전체가 됩니다. 모든 모듈은 <strong>세팅 후 인계</strong>이며, 월 관리는 원하실 때만 별도입니다.</p>
 
       <div class="mod-eco">
-        <a class="mcard is-green" href="../">
+        <a class="mcard is-green" href="../../">
           <span class="mc-top"><span class="mc-dot" aria-hidden="true"></span>C-1 · GREEN · 홈페이지</span>
           <span class="mc-name">홈페이지 · 미니 쇼룸</span>
           <span class="mc-price">30만 원<small>부터</small></span>
           <span class="mc-desc">AI가 먼저 읽고 인용하는 매장. 소개·상품 3~5개를 진열하는 기본 뼈대에 질문형 글·표·FAQ·구조화 데이터를 얹습니다.</span>
           <span class="mc-link">이 사이트가 그 샘플입니다 →</span>
         </a>
-        <a class="mcard is-ivory" href="../hub/">
+        <a class="mcard is-ivory" href="../../hub/">
           <span class="mc-top"><span class="mc-dot" aria-hidden="true"></span>C-6 · IVORY · 링크 허브</span>
           <span class="mc-name">링크 허브</span>
           <span class="mc-price">10만 원</span>
           <span class="mc-desc">인스타·틱톡 프로필의 고속도로 톨게이트. 유튜브·블로그·상담 창을 한 장에 모은 채널 종합 명함. 월세·수수료 0원, 자체 도메인 영구 소유.</span>
           <span class="mc-link">아이보리 허브 샘플 →</span>
         </a>
-        <a class="mcard is-black" href="../card/">
+        <a class="mcard is-black" href="../../card/">
           <span class="mc-top"><span class="mc-dot" aria-hidden="true"></span>C-5 · BLACK · 모바일 명함</span>
           <span class="mc-name">모바일 명함</span>
           <span class="mc-price">10만 원</span>
@@ -736,8 +736,8 @@ body.consult-open{overflow:hidden}
       <p class="mod-terms">위 세 가지는 예시 조합입니다. 필요한 모듈만 골라 조합하시면 되고, 금액은 부가세 별도입니다.</p>
 
       <div class="mod-cta">
-        <a class="primary" href="../#consult" data-consult-open aria-haspopup="dialog">17초 무료 맞춤 샘플 신청 ↗</a>
-        <a class="ghost" href="../guide/production-standard-price.html">제작 기준·비용 자세히 보기</a>
+        <a class="primary" href="../../#consult" data-consult-open aria-haspopup="dialog">17초 무료 맞춤 샘플 신청 ↗</a>
+        <a class="ghost" href="../../guide/production-standard-price.html">제작 기준·비용 자세히 보기</a>
       </div>
     </div>
   </section>
@@ -966,7 +966,7 @@ body.consult-open{overflow:hidden}
           form.hidden = true;
           done.hidden = false;
           if (typeof gtag === 'function') {
-value: 800000, currency: 'KRW', items: [{ item_id: 'video_a', item_name: 'A-1 영상' }]
+            gtag('event', 'generate_lead', { form_id: 'consult_17s_sample', value: 800000, currency: 'KRW', items: [{ item_id: 'video_a', item_name: 'A-1 영상' }] });
           }
         } catch (error) {
           submit.disabled = false;
