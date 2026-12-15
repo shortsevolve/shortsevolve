@@ -44,6 +44,8 @@
     --shadow:0 24px 60px rgba(0,0,0,.34);
     --btn-text:#04231B;
     --imgbg:#0C3A2D;
+    --cheer:#FF7A93; --cheer-line:rgba(255,122,147,.42); --cheer-bg:rgba(255,122,147,.10);
+    --cheer-bg-hover:rgba(255,122,147,.18); --cheer-ink:#FFE7EC; --cheer-on-ink:#2A0810;
   }
   html[data-theme="light"]{
     color-scheme: light;
@@ -56,6 +58,8 @@
     --shadow:0 18px 44px rgba(13,43,34,.12);
     --btn-text:#FFFFFF;
     --imgbg:#EAF4F0;
+    --cheer:#CE2F55; --cheer-line:rgba(206,47,85,.34); --cheer-bg:rgba(206,47,85,.07);
+    --cheer-bg-hover:rgba(206,47,85,.13); --cheer-ink:#8A1430; --cheer-on-ink:#FFFFFF;
   }
   html[data-theme="dark"]{
     color-scheme: dark;
@@ -68,6 +72,8 @@
     --shadow:0 24px 60px rgba(0,0,0,.55);
     --btn-text:#03130E;
     --imgbg:#0A1512;
+    --cheer:#FF8598; --cheer-line:rgba(255,133,152,.40); --cheer-bg:rgba(255,133,152,.10);
+    --cheer-bg-hover:rgba(255,133,152,.18); --cheer-ink:#FFE9ED; --cheer-on-ink:#2B0A11;
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
@@ -185,6 +191,23 @@
   .btn-sub{font-size:11px; font-weight:700; opacity:.8; display:block; margin-top:2px}
   .ai-note{margin:8px 0 0; font-size:10.5px; color:var(--muted2)}
 
+  /* ── 무료 관중 응원 (♥) ── */
+  .card-cheer{display:flex; align-items:center; gap:10px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line2)}
+  .cheer{display:inline-flex; align-items:center; gap:8px; padding:9px 13px; border-radius:999px; border:1px solid var(--cheer-line); background:var(--cheer-bg); color:var(--cheer-ink); font:inherit; font-size:12.5px; font-weight:900; line-height:1; letter-spacing:-.01em; cursor:pointer; transition:transform .14s ease, background-color .14s ease, border-color .14s ease, box-shadow .14s ease}
+  .cheer:hover{background:var(--cheer-bg-hover); border-color:var(--cheer)}
+  .cheer:active{transform:scale(.97)}
+  .cheer-heart{display:inline-block; font-size:13px; line-height:1; color:var(--cheer); transition:transform .18s ease}
+  .cheer-count{min-width:1.7em; padding:2px 7px; border-radius:999px; background:color-mix(in srgb, var(--cheer) 18%, transparent); font-size:11.5px; font-weight:900; font-variant-numeric:tabular-nums; text-align:center}
+  .cheer[aria-pressed="true"]{background:var(--cheer); border-color:var(--cheer); color:var(--cheer-on-ink)}
+  .cheer[aria-pressed="true"] .cheer-heart{color:var(--cheer-on-ink)}
+  .cheer[aria-pressed="true"] .cheer-count{background:rgba(255,255,255,.26); color:var(--cheer-on-ink)}
+  .cheer-heart.is-pop{animation:cheerPop .36s ease}
+  @keyframes cheerPop{0%{transform:scale(1)}40%{transform:scale(1.55)}70%{transform:scale(.92)}100%{transform:scale(1)}}
+  .cheer-note{font-size:10.5px; line-height:1.5; color:var(--muted2)}
+  .cheer-foot{margin:14px 2px 0; font-size:11.5px; line-height:1.65; color:var(--muted2)}
+  .cheer-foot b{color:var(--muted); font-weight:800}
+  @media (prefers-reduced-motion:reduce){ .cheer-heart.is-pop{animation:none} }
+
   /* ── 2버튼 설명 ── */
   .bridge{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:24px}
   .bridge-card{border:1px solid var(--line); border-radius:20px; background:var(--card); padding:20px}
@@ -282,6 +305,8 @@
   .partner-check input{flex:0 0 auto; width:16px; height:16px; margin:1px 0 0; accent-color:var(--accent)}
   .partner-check b{color:var(--gold)}
   .partner-box.has-error{border-color:var(--danger)}
+  .partner-note{margin:10px 0 0; padding-top:9px; border-top:1px dashed rgba(245,199,97,.5); font-size:11px; line-height:1.6; color:var(--muted)}
+  .partner-note b{color:var(--gold); font-weight:900}
   .b2b-actions .btn-partner{border-color:var(--gold); background:var(--gold-soft); color:var(--text)}
   .b2b-actions .btn-partner:hover{border-color:var(--gold); background:var(--gold-soft); color:var(--text)}
   .b2b-actions .btn-partner small{display:block; margin-top:3px; font-size:10.5px; font-weight:700; color:var(--muted)}
@@ -474,7 +499,7 @@
     {
       "@type": "Question",
       "name": "파트너로 입점하면 수수료와 배송비는 어떻게 정산하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "위탁 수수료는 매출 성장형 역누진 3구간입니다. 기본 20%(월 판매 500만 원 미만), 성장 18%(월 판매 500만~2,000만 원), 왕좌·떡상 15%(월 판매 2,000만 원 초과 또는 1위 등극)이며 초기 비용은 0원이고 상품이 팔릴 때만 정산합니다. 배송비는 기본 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산합니다. 대량 주문·무료배송 프로모션은 제조사 자체 택배 계약으로 협의해 흡수합니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "위탁 수수료는 매출 성장형 역누진 3구간입니다. 기본 20%(월 판매 500만 원 미만), 성장 18%(월 판매 500만~2,000만 원), 왕좌·떡상 15%(월 판매 2,000만 원 초과 또는 1위 등극)이며 초기 비용은 0원이고 상품이 팔릴 때만 정산합니다. 배송비는 기본 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산합니다. 대량 주문·무료배송 프로모션은 제조사 자체 택배 계약으로 협의해 흡수합니다. 링 출전 기간 중 제조사 자체 채널(인스타그램·카카오톡 채널·자사몰)에 링 매치를 공유하시면 순위 가산점(부스트)을 드립니다." }
     },
     {
       "@type": "Question",
@@ -541,13 +566,14 @@
       <div class="clock" id="clock" aria-live="polite">
         <div class="clock-top">
           <span class="clock-label">오늘의 특가 종료까지</span>
-          <span class="clock-date" id="clockDate">12월 15일 (화)</span>
+          <span class="clock-date" id="clockDate">오늘 (KST)</span>
         </div>
         <div class="clock-digits">
-          <b id="cdH">07</b><i>:</i><b id="cdM">42</b><i>:</i><b id="cdS">18</b><small>남음</small>
+          <b id="cdH">--</b><i>:</i><b id="cdM">--</b><i>:</i><b id="cdS">--</b><small>남음</small>
         </div>
         <div class="bar" aria-hidden="true"><i id="cdBar"></i></div>
         <p class="clock-note">매일 00:00(KST)에 특가가 새로 열립니다. 지금은 3종 고정 <b>시범 운영</b>이며, 재고·가격이 확정되는 대로 이 자리에서 먼저 알려 드립니다.</p>
+        <noscript><p class="clock-note">실시간 남은 시간은 브라우저 스크립트가 켜져 있을 때 표시됩니다. 특가는 매일 00:00(KST)에 새로 열립니다.</p></noscript>
       </div>
     </div>
   </section>
@@ -558,10 +584,11 @@
       <div class="sec-head">
         <p class="kicker">TODAY'S 3 PICKS</p>
         <h2 id="dealsTitle">오늘의 3종</h2>
-        <p class="sec-lead">이미 팔리는 것만 올립니다. 없는 물건을 억지로 홍보하지 않습니다. 각 카드에는 버튼이 두 개 — ① 대기업 안심 결제 채널, ② 쇼룸 단독 특가·사전예약입니다.</p>
+        <p class="sec-lead">이미 팔리는 것만 올립니다. 없는 물건을 억지로 홍보하지 않습니다. 각 카드에는 버튼이 두 개 — ① 대기업 안심 결제 채널, ② 쇼룸 단독 특가·사전예약입니다. 사지 않아도 괜찮습니다. 카드 아래 <b>♥ 응원하기</b>는 결제 없이 무료로 누를 수 있습니다.</p>
       </div>
 
       <div class="cards">
+        <!-- 1~5위 슬롯 확장: article.card 를 복사하고 id · data-cheer(중복 없는 슬러그) · data-cheer-count · data-cheer-name 만 바꾸면 응원 버튼이 자동으로 연결됩니다. -->
                 <article class="card" id="a-tape">
           <div class="card-media">
             <img src="assets/a-tape.jpg" alt="밤길 횡단보도에서 가방에 붙인 라이트실드 안전 라인이 빛을 받아 밝게 빛나는 장면" width="760" height="760" loading="lazy" decoding="async">
@@ -584,6 +611,10 @@
             <div class="card-actions">
               <button class="btn btn-ghost" type="button" data-safe="라이트실드(LightShield) 야간 안전 반사 테이프 2+2">안심 구매 <span class="btn-sub">토스·카카오 연동 준비 중</span></button>
               <a class="btn btn-primary" href="https://shortsevolve.com/tape/" data-track="tape_reserve">무료 사전예약 신청 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="card-cheer">
+              <button class="cheer" type="button" data-cheer="a-tape" data-cheer-base="0" data-cheer-name="라이트실드 야간 안전 반사 테이프 2+2" aria-pressed="false" aria-label="라이트실드 야간 안전 반사 테이프 2+2 무료 응원 · 응원하기 · 현재 0명"><span class="cheer-heart" aria-hidden="true">♥</span><span class="cheer-label">응원하기</span><span class="cheer-count" data-cheer-count="a-tape">0</span></button>
+              <span class="cheer-note">무료 · 로그인 없이</span>
             </div>
           </div>
         </article>
@@ -612,6 +643,10 @@
               <button class="btn btn-ghost" type="button" data-safe="의류·신발 방수 코팅 스프레이 200ml (국산)">안심 구매 <span class="btn-sub">토스·카카오 연동 준비 중</span></button>
               <button class="btn btn-primary" type="button" data-apply="방수 스프레이 200ml · 13,890원 무료배송">쇼룸 단독 특가 신청</button>
             </div>
+            <div class="card-cheer">
+              <button class="cheer" type="button" data-cheer="b-spray" data-cheer-base="0" data-cheer-name="의류·신발 방수 코팅 스프레이 200ml" aria-pressed="false" aria-label="의류·신발 방수 코팅 스프레이 200ml 무료 응원 · 응원하기 · 현재 0명"><span class="cheer-heart" aria-hidden="true">♥</span><span class="cheer-label">응원하기</span><span class="cheer-count" data-cheer-count="b-spray">0</span></button>
+              <span class="cheer-note">무료 · 로그인 없이</span>
+            </div>
           </div>
         </article>
 
@@ -639,10 +674,15 @@
               <button class="btn btn-ghost" type="button" data-safe="대용량 디퓨저 500ml 2개입">안심 구매 <span class="btn-sub">토스·카카오 연동 준비 중</span></button>
               <button class="btn btn-primary" type="button" data-apply="대용량 디퓨저 500ml 2개입 특가 상담">쇼룸 단독 특가 · 상담 신청</button>
             </div>
+            <div class="card-cheer">
+              <button class="cheer" type="button" data-cheer="c-diffuser" data-cheer-base="0" data-cheer-name="대용량 디퓨저 500ml 2개입" aria-pressed="false" aria-label="대용량 디퓨저 500ml 2개입 무료 응원 · 응원하기 · 현재 0명"><span class="cheer-heart" aria-hidden="true">♥</span><span class="cheer-label">응원하기</span><span class="cheer-count" data-cheer-count="c-diffuser">0</span></button>
+              <span class="cheer-note">무료 · 로그인 없이</span>
+            </div>
             <p class="ai-note">※ C 제품 사진은 실물 촬영 전 <b>이미지 시안</b>입니다. 판매 링크가 연결되면 상품 실사로 교체합니다.</p>
           </div>
         </article>
       </div>
+      <p class="cheer-foot"><b>♥ 응원</b>은 무료이고 로그인 없이 상품당 한 번 누를 수 있습니다. 누른 상태는 이 브라우저에 저장되어 다음 방문에도 남고, 한 번 더 누르면 취소됩니다. <noscript>응원 버튼은 브라우저 스크립트가 켜져 있을 때 작동합니다.</noscript></p>
     </div>
   </section>
 
@@ -714,6 +754,7 @@
               <li>AI가 읽고 인용하는 구조화 데이터(JSON-LD · FAQ)</li>
               <li>결제·판매 채널 연결과 5일 운영 인계</li>
               <li><b>파트너 위탁 입점</b> — 초기 비용 0원, 팔릴 때만 정산. 매출이 커질수록 수수료가 내려가는 3구간 <b>20% → 18% → 15%</b> (중소 브랜드 상시 모집)</li>
+              <li><b>팬 동원 가산점</b> — 링 출전 기간 중 제조사 자체 채널(인스타그램·카카오톡 채널·자사몰)에 링 매치를 공유해 주시면 순위 가산점(부스트)을 드립니다</li>
             </ul>
           </div>
           <div class="b2b-box">
@@ -786,7 +827,7 @@
         </details>
         <details>
           <summary>파트너로 입점하면 수수료와 배송비는 어떻게 정산하나요?</summary>
-          <div class="a">위탁 수수료는 매출 성장형 역누진 3구간입니다. 기본 20%(월 판매 500만 원 미만), 성장 18%(월 판매 500만~2,000만 원), 왕좌·떡상 15%(월 판매 2,000만 원 초과 또는 1위 등극)이고, 초기 비용은 0원이며 상품이 팔릴 때만 정산합니다. 배송비는 기본 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산합니다. 대량 주문·무료배송 프로모션은 제조사 자체 택배 계약으로 협의해 흡수합니다.</div>
+          <div class="a">위탁 수수료는 매출 성장형 역누진 3구간입니다. 기본 20%(월 판매 500만 원 미만), 성장 18%(월 판매 500만~2,000만 원), 왕좌·떡상 15%(월 판매 2,000만 원 초과 또는 1위 등극)이고, 초기 비용은 0원이며 상품이 팔릴 때만 정산합니다. 배송비는 기본 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산합니다. 대량 주문·무료배송 프로모션은 제조사 자체 택배 계약으로 협의해 흡수합니다. 링 출전 기간 중 제조사 자체 채널(인스타그램·카카오톡 채널·자사몰)에 링 매치를 공유해 주시면 순위 가산점(부스트)을 드립니다.</div>
         </details>
         <details>
           <summary>이 쇼룸을 우리 브랜드에도 만들 수 있나요?</summary>
@@ -886,6 +927,7 @@
             <input type="checkbox" name="partner_agree" id="partnerAgree" value="동의">
             <span>위탁 수수료 3구간(<b>기본 20% · 월 500만~ 18% · 월 2,000만~·1위 15%</b>)과 <b>배송비 3,000원 고객 부담(순수 상품가에서만 수수료 정산)</b> 조건을 확인하였습니다. 초기 비용 0원.</span>
           </label>
+          <p class="partner-note">링 출전 기간 중 자사 채널(인스타그램·카카오톡 채널·자사몰)에 링 매치를 공유해 주시면 <b>순위 가산점(부스트)</b>을 드립니다. 공유 확인 방법은 확인 연락 때 안내드립니다.</p>
         </div>
         <label class="field" id="f-memo">
           <span class="field-top"><span>남기실 말</span><span class="opt">선택</span></span>
@@ -996,7 +1038,7 @@
     partnerBox.hidden = !on;
     if (on) {
       applyTitle.textContent = '파트너 상품 등록';
-      if (applyDesc) applyDesc.textContent = '초기 비용 0원 · 상품이 팔릴 때만 정산합니다. 위탁 수수료는 기본 20%(월 500만 원 미만) → 성장 18%(월 500만~2,000만 원) → 왕좌·떡상 15%(월 2,000만 원 초과 또는 1위 등극) 3구간이고, 배송비는 3,000원 고객 부담(순수 상품가에서만 수수료 정산)입니다. 성함·연락처·이메일과 상품 정보 1칸이면 접수되고, 확인 후 영업일 24시간 안에 연락드립니다.';
+      if (applyDesc) applyDesc.textContent = '초기 비용 0원 · 상품이 팔릴 때만 정산합니다. 위탁 수수료는 기본 20%(월 500만 원 미만) → 성장 18%(월 500만~2,000만 원) → 왕좌·떡상 15%(월 2,000만 원 초과 또는 1위 등극) 3구간이고, 배송비는 3,000원 고객 부담(순수 상품가에서만 수수료 정산)입니다. 링 출전 기간 중 자사 채널(인스타그램·카카오톡 채널·자사몰)에 링 매치를 공유하시면 순위 가산점(부스트)을 드립니다. 성함·연락처·이메일과 상품 정보 1칸이면 접수되고, 확인 후 영업일 24시간 안에 연락드립니다.';
     } else {
       applyTitle.textContent = '쇼룸 신청';
       if (applyDesc) applyDesc.textContent = '성함·휴대폰·이메일 3칸이면 끝납니다. 확인 후 영업일 기준 24시간 안에 연락드립니다.';
@@ -1117,6 +1159,44 @@
       fallback.hidden = false;
     }
   });
+})();
+/* ── 무료 관중 응원 (♥) — 로그인 없이 한 번, 브라우저에 저장 ── */
+(function () {
+  'use strict';
+  var btns = document.querySelectorAll('[data-cheer]');
+  if (!btns.length) return;
+  var KEY = 'se-cheer-v1', state = {};
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') state = o; }
+  } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function paint(btn) {
+    var key = btn.getAttribute('data-cheer');
+    var base = parseInt(btn.getAttribute('data-cheer-base') || '0', 10);
+    if (isNaN(base) || base < 0) base = 0;
+    var on = !!state[key], n = base + (on ? 1 : 0);
+    var label = btn.querySelector('.cheer-label'), num = btn.querySelector('[data-cheer-count]');
+    var name = btn.getAttribute('data-cheer-name') || '이 상품';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (label) label.textContent = on ? '응원 중' : '응원하기';
+    if (num) num.textContent = n;
+    btn.setAttribute('aria-label', name + ' 무료 응원 · ' + (on ? '응원 취소' : '응원하기') + ' · 현재 ' + n + '명');
+  }
+  for (var i = 0; i < btns.length; i++) {
+    (function (btn) {
+      paint(btn);
+      btn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var key = btn.getAttribute('data-cheer'), on = !state[key];
+        if (on) state[key] = 1; else delete state[key];
+        save(); paint(btn);
+        var heart = btn.querySelector('.cheer-heart');
+        if (on && heart) { heart.classList.remove('is-pop'); void heart.offsetWidth; heart.classList.add('is-pop'); }
+        if (window.gtag) { try { gtag('event', on ? 'cheer_add' : 'cheer_remove', { item: btn.getAttribute('data-cheer-name') || key }); } catch (e) {} }
+      });
+    })(btns[i]);
+  }
 })();
 </script>
 </body>
