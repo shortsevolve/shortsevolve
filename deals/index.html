@@ -12,7 +12,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build-stamp" content="2026-12-15 14:46 KST">
+<meta name="build-stamp" content="2026-12-16 01:30 KST">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#06231C">
 <title>A·B·C 3종 · 24시간 타임딜 쇼룸 | 쇼츠 에볼브</title>
@@ -286,7 +286,25 @@
   .b2b-actions .btn-partner:hover{border-color:var(--gold); background:var(--gold-soft); color:var(--text)}
   .b2b-actions .btn-partner small{display:block; margin-top:3px; font-size:10.5px; font-weight:700; color:var(--muted)}
 
+  /* ── 위탁 수수료 3구간 (매출 성장형 역누진) ── */
+  .fee{margin-top:22px; padding:16px 18px 17px; border:1px solid var(--line); border-radius:18px; background:color-mix(in srgb, var(--card) 62%, transparent)}
+  .fee-head{display:flex; align-items:baseline; justify-content:space-between; gap:6px 14px; flex-wrap:wrap}
+  .fee-head b{font-size:13.5px; font-weight:900; color:var(--text)}
+  .fee-head span{font-size:11.5px; font-weight:750; color:var(--muted2)}
+  .fee-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px}
+  .fee-item{padding:12px 13px; border:1px solid var(--line); border-radius:14px; background:var(--card2)}
+  .fee-item em{display:block; font-style:normal; font-size:10.5px; font-weight:850; letter-spacing:.02em; line-height:1.5; color:var(--muted2)}
+  .fee-item strong{display:block; margin-top:6px; font-size:26px; line-height:1; font-weight:900; letter-spacing:-.02em; color:var(--accent)}
+  .fee-item strong small{font-size:12px; font-weight:850; margin-left:2px; color:var(--text)}
+  .fee-item span{display:block; margin-top:7px; font-size:11.5px; line-height:1.6; color:var(--muted)}
+  .fee-item.f3{border-color:var(--gold); background:var(--gold-soft)}
+  .fee-item.f3 strong{color:var(--gold)}
+  .fee-note{margin:12px 0 0; font-size:11.5px; line-height:1.7; color:var(--muted)}
+  .fee-note b{color:var(--text); font-weight:850}
+
   @media (max-width:980px){
+    .fee-grid{grid-template-columns:1fr}
+
     .hero-grid{grid-template-columns:1fr; gap:22px}
     .cards{grid-template-columns:1fr}
     .bridge,.steps,.why{grid-template-columns:1fr}
@@ -300,6 +318,8 @@
     .clock{padding:20px 18px 17px; border-radius:20px}
     .clock-digits small{display:none}
     .b2b{padding:20px 16px}
+    .fee{padding:15px 14px 16px}
+    .fee-head b{font-size:13px}
     .modal{padding:10px}
     .modal-panel{padding:20px 17px}
     body{padding-bottom:104px}
@@ -450,6 +470,11 @@
       "@type": "Question",
       "name": "배송과 교환은 어떻게 되나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "국내 공급사가 직접 발송하며 송장은 문자로 안내합니다. 수령 후 7일 안에 교환·환불을 문의할 수 있고, 최종 배송·교환 정책은 판매처가 확정되는 대로 페이지에 고지합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "파트너로 입점하면 수수료와 배송비는 어떻게 정산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "위탁 수수료는 매출 성장형 역누진 3구간입니다. 기본 20%(월 판매 500만 원 미만), 성장 18%(월 판매 500만~2,000만 원), 왕좌·떡상 15%(월 판매 2,000만 원 초과 또는 1위 등극)이며 초기 비용은 0원이고 상품이 팔릴 때만 정산합니다. 배송비는 기본 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산합니다. 대량 주문·무료배송 프로모션은 제조사 자체 택배 계약으로 협의해 흡수합니다." }
     },
     {
       "@type": "Question",
@@ -688,7 +713,7 @@
               <li>구글·Bing 쇼핑 피드(무료 상품 등록)까지 함께 세팅</li>
               <li>AI가 읽고 인용하는 구조화 데이터(JSON-LD · FAQ)</li>
               <li>결제·판매 채널 연결과 5일 운영 인계</li>
-              <li><b>파트너 위탁 입점</b> — 초기 비용 없이 팔릴 때만 15~20% 유통 수수료 정산 (중소 브랜드 상시 모집)</li>
+              <li><b>파트너 위탁 입점</b> — 초기 비용 0원, 팔릴 때만 정산. 매출이 커질수록 수수료가 내려가는 3구간 <b>20% → 18% → 15%</b> (중소 브랜드 상시 모집)</li>
             </ul>
           </div>
           <div class="b2b-box">
@@ -699,11 +724,37 @@
             </div>
             <div class="b2b-actions">
               <button class="btn btn-primary" type="button" data-apply="사장님 브랜드 쇼룸 세팅 상담">상담 신청 (3칸 · 30초)</button>
-              <button class="btn btn-partner" type="button" data-apply="파트너 위탁 입점 상담" data-partner-open="1"><span>📦 파트너 상품 바로 등록 (15~20%)<small>초기 비용 0원 · 팔릴 때만 정산</small></span></button>
+              <button class="btn btn-partner" type="button" data-apply="파트너 위탁 입점 상담" data-partner-open="1"><span>📦 파트너 상품 바로 등록 (20%→15%)<small>초기 비용 0원 · 매출 커질수록 수수료가 내려갑니다</small></span></button>
               <a class="btn btn-ghost" href="tel:+821033580158">전화 상담 010-3358-0158</a>
             </div>
             <p class="modal-privacy">부가세 별도 · 필요한 모듈만 골라 담는 단가입니다.</p>
           </div>
+        </div>
+
+        <!-- 위탁 수수료 3구간 · 배송비 기준 -->
+        <div class="fee" id="partner-fee">
+          <div class="fee-head">
+            <b>파트너 위탁 수수료 · 매출이 커질수록 내려갑니다</b>
+            <span>초기 비용 0원 · 상품이 팔릴 때만 정산 · 재고 부담 없음</span>
+          </div>
+          <div class="fee-grid">
+            <div class="fee-item">
+              <em>기본 — 월 판매 500만 원 미만</em>
+              <strong>20<small>%</small></strong>
+              <span>입점 첫 상품에 적용되는 기본 구간입니다.</span>
+            </div>
+            <div class="fee-item">
+              <em>성장 — 월 판매 500만~2,000만 원</em>
+              <strong>18<small>%</small></strong>
+              <span>매출이 오르면 수수료가 2%p 내려가고, 오른 만큼 제조사 몫이 커집니다.</span>
+            </div>
+            <div class="fee-item f3">
+              <em>왕좌 · 떡상 — 월 판매 2,000만 원 초과 또는 1위 등극</em>
+              <strong>15<small>%</small></strong>
+              <span>1위 왕좌에 오르면 매출과 상관없이 15%. 가장 많이 팔린 상품이 가장 낮은 수수료를 냅니다.</span>
+            </div>
+          </div>
+          <p class="fee-note"><b>배송비</b>는 기본 <b>3,000원 고객 부담</b>이고, 수수료는 <b>순수 상품가에서만</b> 정산합니다(배송비에는 수수료를 붙이지 않습니다). 대량 주문·무료배송 프로모션은 제조사 자체 택배 계약으로 협의해 흡수합니다.</p>
         </div>
       </div>
     </div>
@@ -732,6 +783,10 @@
         <details>
           <summary>배송과 교환은 어떻게 되나요?</summary>
           <div class="a">국내 공급사가 직접 보내며, 송장은 문자로 알려드립니다. 수령 후 7일 안에 교환·환불을 문의하실 수 있습니다. 정식 판매 개시 전이라 최종 배송·교환 정책은 판매처가 확정되는 대로 이 페이지에 그대로 고지합니다.</div>
+        </details>
+        <details>
+          <summary>파트너로 입점하면 수수료와 배송비는 어떻게 정산하나요?</summary>
+          <div class="a">위탁 수수료는 매출 성장형 역누진 3구간입니다. 기본 20%(월 판매 500만 원 미만), 성장 18%(월 판매 500만~2,000만 원), 왕좌·떡상 15%(월 판매 2,000만 원 초과 또는 1위 등극)이고, 초기 비용은 0원이며 상품이 팔릴 때만 정산합니다. 배송비는 기본 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산합니다. 대량 주문·무료배송 프로모션은 제조사 자체 택배 계약으로 협의해 흡수합니다.</div>
         </details>
         <details>
           <summary>이 쇼룸을 우리 브랜드에도 만들 수 있나요?</summary>
@@ -817,7 +872,7 @@
             <option>방수 스프레이 200ml · 13,890원 무료배송</option>
             <option>대용량 디퓨저 500ml 2개입 특가 상담</option>
             <option>사장님 브랜드 쇼룸 세팅 상담</option>
-            <option data-partner="1">파트너 위탁 입점 상담 (초기 비용 0원 · 판매 시 15~20% 정산)</option>
+            <option data-partner="1">파트너 위탁 입점 상담 (초기 비용 0원 · 매출 커질수록 20%→18%→15%)</option>
           </select>
         </label>
 
@@ -829,7 +884,7 @@
           </label>
           <label class="partner-check" for="partnerAgree">
             <input type="checkbox" name="partner_agree" id="partnerAgree" value="동의">
-            <span>판매 발생 시 <b>15~20% 유통 수수료</b> 정산 조건을 확인하였습니다. (초기 비용 0원 · 판매가 일어날 때만 정산)</span>
+            <span>위탁 수수료 3구간(<b>기본 20% · 월 500만~ 18% · 월 2,000만~·1위 15%</b>)과 <b>배송비 3,000원 고객 부담(순수 상품가에서만 수수료 정산)</b> 조건을 확인하였습니다. 초기 비용 0원.</span>
           </label>
         </div>
         <label class="field" id="f-memo">
@@ -941,7 +996,7 @@
     partnerBox.hidden = !on;
     if (on) {
       applyTitle.textContent = '파트너 상품 등록';
-      if (applyDesc) applyDesc.textContent = '초기 비용 0원 · 판매가 일어날 때만 15~20% 유통 수수료를 정산합니다. 성함·연락처·이메일과 상품 정보 1칸이면 접수되고, 확인 후 영업일 24시간 안에 연락드립니다.';
+      if (applyDesc) applyDesc.textContent = '초기 비용 0원 · 상품이 팔릴 때만 정산합니다. 위탁 수수료는 기본 20%(월 500만 원 미만) → 성장 18%(월 500만~2,000만 원) → 왕좌·떡상 15%(월 2,000만 원 초과 또는 1위 등극) 3구간이고, 배송비는 3,000원 고객 부담(순수 상품가에서만 수수료 정산)입니다. 성함·연락처·이메일과 상품 정보 1칸이면 접수되고, 확인 후 영업일 24시간 안에 연락드립니다.';
     } else {
       applyTitle.textContent = '쇼룸 신청';
       if (applyDesc) applyDesc.textContent = '성함·휴대폰·이메일 3칸이면 끝납니다. 확인 후 영업일 기준 24시간 안에 연락드립니다.';
@@ -1025,7 +1080,7 @@
     if (!EMAIL_RE.test(email)) return warn('f-email', '이메일 주소를 정확히 입력해 주세요. 안내를 이 주소로 보내드립니다.');
     if (wantPartner && !agree) {
       if (partnerBox) partnerBox.classList.add('has-error');
-      err.textContent = '파트너 상품 등록은 판매 발생 시 15~20% 유통 수수료 정산 조건 확인에 체크해 주세요.';
+      err.textContent = '파트너 상품 등록은 위탁 수수료·배송비 정산 조건(3구간 20%→18%→15% · 배송비 3,000원 고객 부담) 확인에 체크해 주세요.';
       err.hidden = false;
       try { partnerAgree.focus({ preventScroll: false }); } catch (e) {}
       return;
