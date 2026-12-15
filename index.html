@@ -83,6 +83,9 @@
     .nav-links a:not(.nav-cta):hover { color: var(--gold); }
     .nav-cta { padding: 11px 17px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 700; }
     .nav-cta:hover { background: var(--se-c13); }
+    .nav-deal { display: inline-flex; align-items: center; gap: 6px; color: var(--gold); font-weight: 800; white-space: nowrap; }
+    .nav-deal::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+    .nav-deal:hover { color: var(--gold); filter: brightness(1.12); }
     .hero {
       position: relative; isolation: isolate; overflow: hidden; padding: 92px 0 88px;
       background:
@@ -734,7 +737,7 @@
     .se-theme button:hover { color: var(--se-c5); }
     .se-theme button[aria-pressed="true"] { background: var(--se-c118); color: var(--se-c5); }
     .se-theme button:focus-visible { outline: 2px solid var(--se-c4); outline-offset: 2px; }
-    @media (min-width: 1001px) { .topbar .nav-links { gap: clamp(16px, 1.7vw, 20px); } .se-theme { margin-left: 2px; } }
+    @media (min-width: 1001px) { .topbar .nav { gap: 14px; } .topbar .nav-links { gap: 12px; font-size: 12.5px; } .topbar .nav-cta { padding: 10px 14px; } .topbar .nav .lang-switch { padding-left: 8px; padding-right: 8px; } .se-theme { margin-left: 2px; } }
     .topbar .nav-links > a, .topbar .nav-links > button { white-space: nowrap; }
     @media (max-width: 640px) { .se-theme { padding: 2px; } .se-theme button { padding: 4px 6px; font-size: 9.5px; } }
     html.se-theming, html.se-theming *, html.se-theming *::before, html.se-theming *::after { transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease !important; }
@@ -802,6 +805,7 @@ html[data-theme="dark"]{color-scheme:dark;--se-c1:#08100E;--se-c2:#0B1814;--se-c
         <a href="./guide/">AI 검색 백과사전</a>
         <a class="lang-switch" href="./global/" hreflang="en" lang="en" aria-label="View this page in English"><span class="on">🇰🇷 KR</span><span class="sep">|</span><span>🇺🇸 EN</span></a>
         <a href="#modules">모듈 단가</a>
+        <a class="nav-deal" href="./deals/">타임딜 쇼룸</a>
         <a class="nav-cta" href="#consult" data-consult-open aria-haspopup="dialog">샘플 제작 신청</a>
       <div class="se-theme" role="group" aria-label="화면 색상 테마">
         <button type="button" data-se-theme="green" aria-pressed="true" title="에메랄드 그린 테마"><span>그린</span></button>
@@ -1458,6 +1462,7 @@ html[data-theme="dark"]{color-scheme:dark;--se-c1:#08100E;--se-c2:#0B1814;--se-c
             <a class="channel" href="./hospital/"><span>병원·클리닉 포트폴리오</span><span aria-hidden="true">↗</span></a>
             <a class="channel" href="./guide/"><span>AI 검색 백과사전</span><span aria-hidden="true">↗</span></a>
             <a class="channel" href="./hub/"><span>모바일 링크 허브</span><span aria-hidden="true">↗</span></a>
+            <a class="channel" href="./deals/"><span>타임딜 쇼룸</span><span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
