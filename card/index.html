@@ -130,7 +130,7 @@ h1 em{font-style:normal;color:var(--gold)}
 .reel-group-kicker{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--gold);font-size:10px;font-weight:850;letter-spacing:.1em;word-break:keep-all}
 .reel-group-kicker span{flex:none;padding:2px 6px 1px;border:1px solid rgba(212,175,55,.4);border-radius:4px;color:#EFD79A;font-size:8px;letter-spacing:.12em}
 .reel-group .reels{margin:0}
-/* promo (개업 기념 7일 한정 · 선착순 10명) */
+/* promo */
 .promo{
   position:relative;margin:16px 0 0;overflow:hidden;
   padding:14px 15px 13px 17px;border:1px solid rgba(212,175,55,.42);border-radius:14px;
@@ -1079,7 +1079,7 @@ body.consult-open{overflow:hidden}
           form.hidden = true;
           done.hidden = false;
           if (typeof gtag === 'function') {
-value: 800000, currency: 'KRW', items: [{ item_id: 'video_a', item_name: 'A-1 영상' }]
+            gtag('event', 'generate_lead', { form_id: 'consult_17s_sample', value: 800000, currency: 'KRW', items: [{ item_id: 'video_a', item_name: 'A-1 영상' }] });
           }
         } catch (error) {
           submit.disabled = false;
