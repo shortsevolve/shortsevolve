@@ -74,6 +74,7 @@
         { label: "AI 검색 백과사전", detail: "Guide · 4편", url: "https://shortsevolve.com/guide/" },
         { label: "AI 미니 쇼룸", detail: "Global Showroom · EN", url: "https://shortsevolve.com/global/showroom/" },
         { label: "프랜차이즈 포트폴리오", detail: "Franchise HQ · 5편", url: "https://shortsevolve.com/franchise/" },
+        { label: "타임딜 쇼룸", detail: "24시간 특가 · 매일 00:00", url: "https://shortsevolve.com/deals/" },
         { label: "유튜브", detail: "YouTube", url: "https://www.youtube.com/@shortsevolvekr" },
         { label: "인스타그램", detail: "Instagram", url: "https://www.instagram.com/shortsevolve" },
         { label: "틱톡", detail: "TikTok", url: "https://www.tiktok.com/@shortsevolve" },
@@ -108,6 +109,8 @@
     .cta:hover{filter:brightness(1.07)}.cta:active{transform:scale(.985)}
     button.cta{width:100%;font-family:inherit;cursor:pointer}
     .cta-note{margin:9px 0 0;color:var(--muted);font-size:11px;text-align:center}
+    .cta.cta-deal{margin-top:11px!important;background:#FFFDF8!important;border:1px solid #DCCBA4!important;color:#8C6A28!important;box-shadow:0 1px 2px rgba(28,36,52,.04)!important;font-size:14.5px;min-height:56px;letter-spacing:-.03em;font-weight:820}
+    .cta.cta-deal:hover{background:#F7F1E4!important;filter:none}
     .run-note{margin:10px 0 0;padding:12px 14px;border:1px solid rgba(212,175,55,.3);border-radius:13px;background:rgba(212,175,55,.07);color:var(--muted);font-size:11.5px;line-height:1.65;text-align:center;word-break:keep-all}
     .run-note b{display:block;margin-bottom:3px;color:var(--gold);font-size:11.5px}
     .divider{height:1px;background:rgba(212,175,55,.18)}
@@ -451,6 +454,7 @@
         <p class="intro" id="description"></p>
         <button class="cta" id="cta" type="button" data-consult-open></button>
         <p class="cta-note" id="ctaNote"></p>
+        <a class="cta cta-deal" href="../deals/">타임딜 쇼룸 · 매일 00:00 새로 열림</a>
         <div class="se-steps" role="note">
             <p class="se-steps-t">공식 접수 절차</p>
             <ol>
