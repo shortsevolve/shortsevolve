@@ -12,7 +12,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build-stamp" content="2026-12-15 13:57 KST">
+<meta name="build-stamp" content="2026-12-15 14:46 KST">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#06231C">
 <title>A·B·C 3종 · 24시간 타임딜 쇼룸 | 쇼츠 에볼브</title>
@@ -274,6 +274,17 @@
   .modal-done .mark{display:grid; place-items:center; width:44px; height:44px; margin:0 auto; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-size:20px; font-weight:900}
   .modal-done h2{margin-top:12px}
   .modal-fallback{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); display:grid; gap:8px}
+
+  /* ── 파트너 위탁 입점 전용 칸 (드롭다운에서 파트너 선택 시에만 열림) ── */
+  .partner-box{margin-top:12px; padding:13px 14px 14px; border:1px solid var(--gold); border-radius:14px; background:var(--gold-soft)}
+  .partner-box .field{margin-top:0}
+  .partner-check{display:flex; align-items:flex-start; gap:8px; margin-top:11px; font-size:11.5px; line-height:1.55; font-weight:750; color:var(--text); cursor:pointer}
+  .partner-check input{flex:0 0 auto; width:16px; height:16px; margin:1px 0 0; accent-color:var(--accent)}
+  .partner-check b{color:var(--gold)}
+  .partner-box.has-error{border-color:var(--danger)}
+  .b2b-actions .btn-partner{border-color:var(--gold); background:var(--gold-soft); color:var(--text)}
+  .b2b-actions .btn-partner:hover{border-color:var(--gold); background:var(--gold-soft); color:var(--text)}
+  .b2b-actions .btn-partner small{display:block; margin-top:3px; font-size:10.5px; font-weight:700; color:var(--muted)}
 
   @media (max-width:980px){
     .hero-grid{grid-template-columns:1fr; gap:22px}
@@ -688,6 +699,7 @@
             </div>
             <div class="b2b-actions">
               <button class="btn btn-primary" type="button" data-apply="사장님 브랜드 쇼룸 세팅 상담">상담 신청 (3칸 · 30초)</button>
+              <button class="btn btn-partner" type="button" data-apply="파트너 위탁 입점 상담" data-partner-open="1"><span>📦 파트너 상품 바로 등록 (15~20%)<small>초기 비용 0원 · 팔릴 때만 정산</small></span></button>
               <a class="btn btn-ghost" href="tel:+821033580158">전화 상담 010-3358-0158</a>
             </div>
             <p class="modal-privacy">부가세 별도 · 필요한 모듈만 골라 담는 단가입니다.</p>
@@ -805,9 +817,21 @@
             <option>방수 스프레이 200ml · 13,890원 무료배송</option>
             <option>대용량 디퓨저 500ml 2개입 특가 상담</option>
             <option>사장님 브랜드 쇼룸 세팅 상담</option>
-            <option>파트너 위탁 입점 상담 (초기 비용 0원 · 판매 시 15~20% 정산)</option>
+            <option data-partner="1">파트너 위탁 입점 상담 (초기 비용 0원 · 판매 시 15~20% 정산)</option>
           </select>
         </label>
+
+        <!-- 파트너 위탁 입점을 골랐을 때만 열리는 칸 -->
+        <div class="partner-box" id="f-partner" role="group" aria-labelledby="partnerLabel" hidden>
+          <label class="field">
+            <span class="field-top"><span id="partnerLabel">상품 판매 링크 또는 제품명 / 희망가</span><span class="opt">선택</span></span>
+            <input name="partner" id="applyPartner" type="text" maxlength="200" placeholder="예: 스마트폰 거치대 · 희망가 19,900원">
+          </label>
+          <label class="partner-check" for="partnerAgree">
+            <input type="checkbox" name="partner_agree" id="partnerAgree" value="동의">
+            <span>판매 발생 시 <b>15~20% 유통 수수료</b> 정산 조건을 확인하였습니다. (초기 비용 0원 · 판매가 일어날 때만 정산)</span>
+          </label>
+        </div>
         <label class="field" id="f-memo">
           <span class="field-top"><span>남기실 말</span><span class="opt">선택</span></span>
           <input name="memo" type="text" maxlength="120" placeholder="예: 3개 신청 / 선물 포장 문의">
@@ -893,6 +917,8 @@
   if (!modal) return;
   var pSafe = document.getElementById('panelSafe'), pApply = document.getElementById('panelApply'), pDone = document.getElementById('panelDone');
   var safeProduct = document.getElementById('safeProduct'), applyItem = document.getElementById('applyItem'), applyTitle = document.getElementById('applyTitle');
+  var applyDesc = document.getElementById('applyDesc'), partnerBox = document.getElementById('f-partner'),
+      partnerInput = document.getElementById('applyPartner'), partnerAgree = document.getElementById('partnerAgree');
   var form = document.getElementById('applyForm'), err = document.getElementById('applyError'), submit = document.getElementById('applySubmit');
   var fallback = document.getElementById('applyFallback'), fallbackMail = document.getElementById('fallbackMail');
   var ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
@@ -905,23 +931,44 @@
     modal.hidden = false;
     document.documentElement.style.overflow = 'hidden';
   }
+  function isPartner() {
+    var o = applyItem && applyItem.options[applyItem.selectedIndex];
+    return !!(o && o.getAttribute('data-partner'));
+  }
+  function syncPartner() {
+    if (!partnerBox) return;
+    var on = isPartner();
+    partnerBox.hidden = !on;
+    if (on) {
+      applyTitle.textContent = '파트너 상품 등록';
+      if (applyDesc) applyDesc.textContent = '초기 비용 0원 · 판매가 일어날 때만 15~20% 유통 수수료를 정산합니다. 성함·연락처·이메일과 상품 정보 1칸이면 접수되고, 확인 후 영업일 24시간 안에 연락드립니다.';
+    } else {
+      applyTitle.textContent = '쇼룸 신청';
+      if (applyDesc) applyDesc.textContent = '성함·휴대폰·이메일 3칸이면 끝납니다. 확인 후 영업일 기준 24시간 안에 연락드립니다.';
+    }
+  }
   function openSafe(name) {
     lastFocus = document.activeElement;
     safeProduct.textContent = name;
     currentProduct = name;
     show('safe');
   }
-  function openApply(name) {
+  function openApply(name, forcePartner) {
     lastFocus = document.activeElement;
     currentProduct = name || '';
     err.hidden = true; fallback.hidden = true; form.hidden = false;
     submit.disabled = false; submit.textContent = '신청 보내기';
     form.querySelectorAll('.has-error').forEach(function (el) { el.classList.remove('has-error'); });
-    applyTitle.textContent = name ? '쇼룸 신청' : '쇼룸 신청';
-    var KEYWORDS = ['라이트실드', '방수', '디퓨저', '사장님', '파트너'];
+    var KEYWORDS = ['라이트실드', '방수', '디퓨저', '사장님'];
+    var wantPartner = !!forcePartner || (!!name && name.indexOf('파트너') > -1);
     var idx = -1;
-    if (name) { for (var k = 0; k < KEYWORDS.length; k++) { if (name.indexOf(KEYWORDS[k]) > -1) { idx = k; break; } } }
+    if (wantPartner) {
+      for (var i = 0; i < applyItem.options.length; i++) { if (applyItem.options[i].getAttribute('data-partner')) { idx = i; break; } }
+    } else if (name) {
+      for (var k = 0; k < KEYWORDS.length; k++) { if (name.indexOf(KEYWORDS[k]) > -1) { idx = k; break; } }
+    }
     if (idx > -1) applyItem.selectedIndex = idx;
+    syncPartner();
     show('apply');
     setTimeout(function () { try { form.elements.namedItem('name').focus({ preventScroll: true }); } catch (e) {} }, 80);
   }
@@ -939,7 +986,7 @@
       ev.preventDefault();
       var label = applyBtn.getAttribute('data-apply');
       if (window.gtag) { try { gtag('event', 'apply_click', { item: label }); } catch (e) {} }
-      openApply(label);
+      openApply(label, applyBtn.hasAttribute('data-partner-open'));
       return;
     }
     var trackBtn = ev.target.closest('[data-track]');
@@ -950,6 +997,11 @@
   var toApply = document.getElementById('safeToApply');
   if (toApply) toApply.addEventListener('click', function () { openApply(currentProduct); });
 
+  /* 파트너 항목을 고르면 상품 링크·제품명·희망가 칸과 수수료 조건 확인이 열린다 */
+  if (applyItem) applyItem.addEventListener('change', syncPartner);
+  if (partnerAgree) partnerAgree.addEventListener('change', function () { if (partnerBox) partnerBox.classList.remove('has-error'); });
+  syncPartner();
+
   form.addEventListener('input', function (ev) {
     var box = ev.target.closest('.field'); if (box) box.classList.remove('has-error');
   });
@@ -959,6 +1011,7 @@
     err.hidden = true;
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), item = g('item'), memo = g('memo');
+    var partner = g('partner'), wantPartner = isPartner(), agree = !!(partnerAgree && partnerAgree.checked);
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     function warn(fieldId, msg) {
       var box = document.getElementById(fieldId);
@@ -970,15 +1023,24 @@
     if (!name) return warn('f-name', '성함을 입력해 주세요.');
     if (!phone) return warn('f-phone', '휴대폰 번호를 입력해 주세요.');
     if (!EMAIL_RE.test(email)) return warn('f-email', '이메일 주소를 정확히 입력해 주세요. 안내를 이 주소로 보내드립니다.');
+    if (wantPartner && !agree) {
+      if (partnerBox) partnerBox.classList.add('has-error');
+      err.textContent = '파트너 상품 등록은 판매 발생 시 15~20% 유통 수수료 정산 조건 확인에 체크해 주세요.';
+      err.hidden = false;
+      try { partnerAgree.focus({ preventScroll: false }); } catch (e) {}
+      return;
+    }
 
     var payload = {
-      _subject: '[24시간 타임딜 쇼룸] 신청 · ' + item,
+      _subject: (wantPartner ? '[파트너 입점] ' : '[24시간 타임딜 쇼룸] 신청 · ') + item,
       _gotcha: '',
       '신청 항목': item,
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,
       '남기실 말': memo || '-',
+      '상품 링크·제품명·희망가': wantPartner ? (partner || '-') : '-',
+      '수수료 조건 확인': wantPartner ? '확인 · 동의' : '-',
       '신청 위치': 'deals 쇼룸',
       email: email, name: name, phone: phone
     };
@@ -987,7 +1049,7 @@
       var res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
       var out = await res.json().catch(function () { return {}; });
       if (!res.ok || String(out.success) === 'false') throw new Error('send failed');
-      if (window.gtag) { try { gtag('event', 'generate_lead', { form_id: 'deals_showroom', item: item }); } catch (e) {} }
+      if (window.gtag) { try { gtag('event', 'generate_lead', { form_id: 'deals_showroom', item: item, partner: wantPartner ? 1 : 0 }); } catch (e) {} }
       form.hidden = true; pApply.hidden = false;
       pSafe.hidden = true; pDone.hidden = false;
     } catch (e) {
@@ -995,6 +1057,7 @@
       err.textContent = '지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.';
       err.hidden = false;
       var body = '신청 항목: ' + item + '\n성함: ' + name + '\n휴대폰: ' + phone + '\n이메일: ' + email + '\n남기실 말: ' + (memo || '-');
+      if (wantPartner) { body += '\n상품 링크·제품명·희망가: ' + (partner || '-') + '\n수수료 조건 확인: ' + (agree ? '확인 · 동의' : '-'); }
       fallbackMail.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent('[타임딜 쇼룸] ' + item) + '&body=' + encodeURIComponent(body);
       fallback.hidden = false;
     }
