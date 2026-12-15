@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>쇼츠 에볼브 · 24시간 타임딜 쇼룸</title>
+    <link>https://shortsevolve.com/deals/</link>
+    <description>매일 00:00(KST) 새로 열리는 24시간 타임딜 쇼룸. 안전·생활·선물 3종만 골라 올립니다.</description>
+    <lastBuildDate>Tue, 15 Dec 2026 13:57:37 +0900</lastBuildDate>
+    <item>
+      <g:id>WR-SPRAY-200</g:id>
+      <title>의류·신발 방수 코팅 스프레이 200ml (국산)</title>
+      <description>겨울 스니커즈·어그·아웃도어 재킷에 뿌려 물이 스며들지 않게 하는 국산 방수 코팅 스프레이 200ml. 비엘코리아 제조. 가죽 광택 제품·실크에는 사용하지 않습니다.</description>
+      <link>https://shortsevolve.com/deals/#b-spray</link>
+      <g:image_link>https://shortsevolve.com/deals/assets/b-spray.jpg</g:image_link>
+      <g:price>13890 KRW</g:price>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>리빙굿</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Home &amp; Garden &gt; Household Supplies</g:google_product_category>
+      <g:product_type>신발·의류 방수 스프레이</g:product_type>
+      <g:shipping>
+        <g:country>KR</g:country>
+        <g:service>국내 택배</g:service>
+        <g:price>0 KRW</g:price>
+      </g:shipping>
+      <g:adult>no</g:adult>
+    </item>
+    <!-- 쇼핑 피드 제외 상품 (products.json 의 feed.enabled 또는 price 채우면 자동 포함)
+         A 라이트실드(LightShield) 야간 안전 반사 테이프 2+2 — 가격 미정(무료 사전예약) — 제조사 견적·판매가 확정 후 enabled=true
+         C 대용량 디퓨저 500ml 2개입 — 제휴(카카오·토스) 연결 슬롯 — 자체 판매 상품이 아니어서 쇼핑 피드 제외. 자체 판매로 전환 시 enabled=true
+    -->
+  </channel>
+</rss>
