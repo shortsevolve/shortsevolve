@@ -4,7 +4,7 @@
     <title>쇼츠 에볼브 · 24시간 타임딜 쇼룸</title>
     <link>https://shortsevolve.com/deals/</link>
     <description>매일 00:00(KST) 새로 열리는 24시간 타임딜 쇼룸. 오늘 엄선한 5종만 올립니다.</description>
-    <lastBuildDate>Thu, 17 Dec 2026 01:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 07:10:00 +0900</lastBuildDate>
     <item>
       <g:id>WR-SPRAY-200</g:id>
       <title>의류·신발 방수 코팅 스프레이 200ml (국산)</title>
@@ -27,25 +27,24 @@
       <g:adult>no</g:adult>
     </item>
     <item>
-      <g:id>SE-SLIPPER-WCF0AAC</g:id>
-      <title>골덴 털 슬리퍼 실내화 겨울 방한 거실화 (7색)</title>
-      <description>코듀로이(골덴) 소재에 PVC 밑창을 댄 겨울 털 슬리퍼 실내화. 사무실·거실·방에서 포근하게 신는 방한 거실화이며 옐로우·민트·핑크·오렌지·네이비·그레이·브라운 7색입니다. 제조국 중국.</description>
-      <link>https://shortsevolve.com/deals/slipper/</link>
-      <g:image_link>https://shortsevolve.com/deals/assets/d-slipper.jpg</g:image_link>
-      <g:price>11900 KRW</g:price>
+      <g:id>SE-NECKWARMER-02</g:id>
+      <title>남녀공용 융털 기모 방한 넥워머 1+1 목토시 2색</title>
+      <description>턱 아래부터 목까지 감싸는 융털 기모 목토시형 넥워머. 1+1 두 개 세트이며 블랙·그레이 2색입니다. 성인용 섬유 제품, 제조국 중국.</description>
+      <link>https://shortsevolve.com/deals/neckwarmer/</link>
+      <g:image_link>https://shortsevolve.com/deals/assets/d-neckwarmer.jpg</g:image_link>
+      <g:price>9900 KRW</g:price>
       <g:availability>preorder</g:availability>
       <g:availability_date>2026-12-17T18:00+0900</g:availability_date>
       <g:condition>new</g:condition>
-      <g:brand>크레용</g:brand>
+      <g:brand>LunaB</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <!-- 187 = Apparel & Accessories > Shoes (Google product taxonomy) -->
-      <g:google_product_category>187</g:google_product_category>
-      <g:product_type>겨울 실내화 · 털 슬리퍼</g:product_type>
+      <!-- 7230 = Apparel &amp; Accessories > Clothing Accessories > Neck Gaiters -->
+      <g:google_product_category>7230</g:google_product_category>
+      <g:product_type>넥워머 · 목토시 1+1</g:product_type>
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <!-- 실제 판매는 7색 · 4구간 사이즈이며, 오픈 시 옵션 단위 상품으로 분리해 재제출합니다. -->
-      <g:color>Multicolor</g:color>
-      <g:size>38-45 (225-270mm)</g:size>
+      <g:color>Black/Grey</g:color>
+      <g:size>Free Size</g:size>
       <g:shipping>
         <g:country>KR</g:country>
         <g:service>국내 택배</g:service>
@@ -75,19 +74,20 @@
       <g:adult>no</g:adult>
     </item>
     <item>
-      <g:id>SE-HUMIDIFIER-WFL590M</g:id>
-      <title>분무방향 회전 스탠드 USB 미니 가습기 (4색)</title>
-      <description>USB 5V 전원으로 쓰는 스탠드형 미니 가습기. 분무 방향을 회전시켜 원하는 곳으로 미스트를 보냅니다. 크기 88×56×107mm, 무게 70g, 색상 4종(핑크·블루·그린·퍼플). 제조국 중국.</description>
-      <link>https://shortsevolve.com/deals/humidifier/</link>
-      <g:image_link>https://shortsevolve.com/deals/assets/f-humidifier.jpg</g:image_link>
-      <g:price>13900 KRW</g:price>
+      <g:id>SE-PAWCUP-04</g:id>
+      <title>실리콘 강아지 발세척컵 반려동물 발 씻기 3색</title>
+      <description>물과 반려동물용 세정제를 넣고 반려견·반려묘의 발을 씻기는 실리콘 컵. 안쪽 돌기와 손잡이 스트랩이 있고 그린·스카이·핑크 3색입니다. 반려동물용품, 제조국 중국.</description>
+      <link>https://shortsevolve.com/deals/pawcup/</link>
+      <g:image_link>https://shortsevolve.com/deals/assets/f-pawcup.jpg</g:image_link>
+      <g:price>12400 KRW</g:price>
       <g:availability>preorder</g:availability>
       <g:availability_date>2026-12-17T18:00+0900</g:availability_date>
       <g:condition>new</g:condition>
-      <g:brand>디자인에버</g:brand>
+      <g:brand>리더스도매</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Home &amp; Garden &gt; Household Appliances &gt; Climate Control Appliances &gt; Humidifiers</g:google_product_category>
-      <g:product_type>USB 미니 가습기</g:product_type>
+      <!-- Animals &amp; Pet Supplies &gt; Pet Supplies &gt; Dog Supplies &gt; Dog Grooming Supplies -->
+      <g:google_product_category>Animals &amp; Pet Supplies &gt; Pet Supplies &gt; Dog Supplies &gt; Dog Grooming Supplies</g:google_product_category>
+      <g:product_type>반려동물 발세척컵</g:product_type>
       <g:shipping>
         <g:country>KR</g:country>
         <g:service>국내 택배</g:service>
@@ -96,19 +96,23 @@
       <g:adult>no</g:adult>
     </item>
     <item>
-      <g:id>SE-BATHMAT-WFFIF3I</g:id>
-      <title>3D 규조토 발매트 40×60cm 1+1 2장 세트</title>
-      <description>가로 40cm×세로 60cm 규조토 발매트 1+1 2장 세트. 3D 입체 꽃 패턴과 논슬립 바닥면, 빨아쓰는 위생 관리가 특징입니다. 제조국 중국.</description>
-      <link>https://shortsevolve.com/deals/bathmat/</link>
-      <g:image_link>https://shortsevolve.com/deals/assets/g-bathmat.jpg</g:image_link>
-      <g:price>13900 KRW</g:price>
+      <g:id>SE-LEGWARMER-05</g:id>
+      <title>여성 니트 레그워머 1+1 롱 52cm 6색</title>
+      <description>무릎 아래부터 발목까지 감싸는 52cm 롱 니트 레그워머. 1+1 두 켤레 세트이며 머스타드·브릭·토스트·브라운·차콜·블랙 6색입니다. 성인 여성용 섬유 제품, 제조국 중국.</description>
+      <link>https://shortsevolve.com/deals/legwarmer/</link>
+      <g:image_link>https://shortsevolve.com/deals/assets/g-legwarmer.jpg</g:image_link>
+      <g:price>9900 KRW</g:price>
       <g:availability>preorder</g:availability>
       <g:availability_date>2026-12-17T18:00+0900</g:availability_date>
       <g:condition>new</g:condition>
-      <g:brand>오늘팩토리</g:brand>
+      <g:brand>이케이픽</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Home &amp; Garden &gt; Bathroom Accessories &gt; Bath Mats &amp; Rugs</g:google_product_category>
-      <g:product_type>규조토 발매트 1+1</g:product_type>
+      <!-- 5941 = Apparel &amp; Accessories > Clothing Accessories > Leg Warmers -->
+      <g:google_product_category>5941</g:google_product_category>
+      <g:product_type>니트 레그워머 1+1</g:product_type>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Multicolor</g:color>
       <g:shipping>
         <g:country>KR</g:country>
         <g:service>국내 택배</g:service>
@@ -119,8 +123,9 @@
     <!-- 쇼핑 피드 제외 상품 (products.json 의 feed.enabled 또는 price 채우면 자동 포함)
          A 라이트실드(LightShield) 야간 안전 반사 테이프 2+2 — 가격 미정(무료 사전예약) — 제조사 견적·판매가 확정 후 enabled=true
          C 대용량 디퓨저 500ml 2개입 — 제휴(카카오·토스) 연결 슬롯 — 자체 판매 상품이 아니어서 쇼핑 피드 제외. 자체 판매로 전환 시 enabled=true
-         단독 상품 페이지(SKU): /deals/spray/ WR-SPRAY-200 · /deals/slipper/ SE-SLIPPER-02 ·
-         /deals/shampoo/ SE-SHAMPOO-03 · /deals/humidifier/ SE-HUMID-04 · /deals/bathmat/ SE-BATHMAT-05.
+         단독 상품 페이지(SKU): /deals/spray/ WR-SPRAY-200 · /deals/neckwarmer/ SE-NECKWARMER-02 ·
+         /deals/shampoo/ SE-SHAMPOO-03 · /deals/pawcup/ SE-PAWCUP-04 · /deals/legwarmer/ SE-LEGWARMER-05.
+         2026-12-17 2·4·5번 신상 교체(넥워머·발세척컵·레그워머). 이전 2·4·5번 상품 페이지는 새 페이지로 meta refresh 이동합니다.
          g:id 는 2026-12-15 등록 시 값을 유지합니다(재제출 시 이력 보존). 오픈 시 availability 를 in stock 으로 바꾸고 availability_date 를 제거합니다.
     -->
   </channel>
