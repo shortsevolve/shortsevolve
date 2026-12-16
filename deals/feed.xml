@@ -3,8 +3,8 @@
   <channel>
     <title>쇼츠 에볼브 · 24시간 타임딜 쇼룸</title>
     <link>https://shortsevolve.com/deals/</link>
-    <description>매일 00:00(KST) 새로 열리는 24시간 타임딜 쇼룸. 안전·생활·선물 3종만 골라 올립니다.</description>
-    <lastBuildDate>Tue, 15 Dec 2026 13:57:37 +0900</lastBuildDate>
+    <description>매일 00:00(KST) 새로 열리는 24시간 타임딜 쇼룸. 오늘 엄선한 5종만 올립니다.</description>
+    <lastBuildDate>Wed, 16 Dec 2026 13:09:18 +0900</lastBuildDate>
     <item>
       <g:id>WR-SPRAY-200</g:id>
       <title>의류·신발 방수 코팅 스프레이 200ml (국산)</title>
@@ -18,6 +18,86 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Household Supplies</g:google_product_category>
       <g:product_type>신발·의류 방수 스프레이</g:product_type>
+      <g:shipping>
+        <g:country>KR</g:country>
+        <g:service>국내 택배</g:service>
+        <g:price>0 KRW</g:price>
+      </g:shipping>
+      <g:adult>no</g:adult>
+    </item>
+    <item>
+      <g:id>SE-SLIPPER-WCF0AAC</g:id>
+      <title>골덴 털 슬리퍼 실내화 겨울 방한 거실화 (7색)</title>
+      <description>코듀로이(골덴) 소재에 PVC 밑창을 댄 겨울 털 슬리퍼 실내화. 사무실·거실·방에서 포근하게 신는 방한 거실화이며 옐로우·민트·핑크·오렌지·네이비·그레이·브라운 7색입니다. 제조국 중국.</description>
+      <link>https://shortsevolve.com/deals/</link>
+      <g:image_link>https://shortsevolve.com/deals/assets/d-slipper.jpg</g:image_link>
+      <g:price>11900 KRW</g:price>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>크레용</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Shoes &gt; Slippers</g:google_product_category>
+      <g:product_type>겨울 실내화 · 털 슬리퍼</g:product_type>
+      <g:shipping>
+        <g:country>KR</g:country>
+        <g:service>국내 택배</g:service>
+        <g:price>0 KRW</g:price>
+      </g:shipping>
+      <g:adult>no</g:adult>
+    </item>
+    <item>
+      <g:id>SE-SHAMPOO-WFTWBLH</g:id>
+      <title>PLAB 강아지 순한샴푸 500ml</title>
+      <description>반려견 목욕용 순한 샴푸 500ml. 저자극 세정으로 풍성한 거품이 나고 은은한 향이 남습니다. PLAB CLOUD.</description>
+      <link>https://shortsevolve.com/deals/</link>
+      <g:image_link>https://shortsevolve.com/deals/assets/e-shampoo.jpg</g:image_link>
+      <g:price>12900 KRW</g:price>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>PLAB</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Animals &amp; Pet Supplies &gt; Pet Supplies &gt; Pet Grooming Supplies &gt; Pet Shampoo &amp; Conditioner</g:google_product_category>
+      <g:product_type>반려견 샴푸</g:product_type>
+      <g:shipping>
+        <g:country>KR</g:country>
+        <g:service>국내 택배</g:service>
+        <g:price>0 KRW</g:price>
+      </g:shipping>
+      <g:adult>no</g:adult>
+    </item>
+    <item>
+      <g:id>SE-HUMIDIFIER-WFL590M</g:id>
+      <title>분무방향 회전 스탠드 USB 미니 가습기 (4색)</title>
+      <description>USB 5V 전원으로 쓰는 스탠드형 미니 가습기. 분무 방향을 회전시켜 원하는 곳으로 미스트를 보냅니다. 크기 88×56×107mm, 무게 70g, 색상 4종(핑크·블루·그린·퍼플). 제조국 중국.</description>
+      <link>https://shortsevolve.com/deals/</link>
+      <g:image_link>https://shortsevolve.com/deals/assets/f-humidifier.jpg</g:image_link>
+      <g:price>13900 KRW</g:price>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>디자인에버</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Home &amp; Garden &gt; Household Appliances &gt; Climate Control Appliances &gt; Humidifiers</g:google_product_category>
+      <g:product_type>USB 미니 가습기</g:product_type>
+      <g:shipping>
+        <g:country>KR</g:country>
+        <g:service>국내 택배</g:service>
+        <g:price>0 KRW</g:price>
+      </g:shipping>
+      <g:adult>no</g:adult>
+    </item>
+    <item>
+      <g:id>SE-BATHMAT-WFFIF3I</g:id>
+      <title>3D 규조토 발매트 40×60cm 1+1 2장 세트 (6색)</title>
+      <description>가로 40cm×세로 60cm 규조토 발매트 1+1 2장 세트. 3D 입체 꽃 패턴과 논슬립 바닥면, 빨아쓰는 위생 관리가 특징입니다. 색상 6종. 제조국 중국.</description>
+      <link>https://shortsevolve.com/deals/</link>
+      <g:image_link>https://shortsevolve.com/deals/assets/g-bathmat.jpg</g:image_link>
+      <g:price>13900 KRW</g:price>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>오늘팩토리</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Home &amp; Garden &gt; Bathroom Accessories &gt; Bath Mats &amp; Rugs</g:google_product_category>
+      <g:product_type>규조토 발매트 1+1</g:product_type>
       <g:shipping>
         <g:country>KR</g:country>
         <g:service>국내 택배</g:service>
