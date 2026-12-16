@@ -12,7 +12,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build-stamp" content="2026-12-16 16:05 KST">
+<meta name="build-stamp" content="2026-12-16 21:30 KST">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAF7F0">
 <title>오늘의 5인 선수 · 24시간 타임딜 쇼룸 | 쇼츠 에볼브</title>
@@ -188,6 +188,8 @@
   .price-note{margin:5px 0 0; font-size:11.5px; line-height:1.6; color:var(--muted2)}
   .card-actions{display:grid; gap:8px; margin-top:auto; padding-top:14px}
   .card-actions .btn{width:100%}
+  .stock-line{margin:0 0 2px; padding:7px 10px; border-radius:9px; background:var(--gold-soft); color:var(--text); font-size:11.5px; font-weight:700; line-height:1.5}
+  .stock-line b{color:var(--gold); font-weight:900}
   .btn-sub{font-size:11px; font-weight:700; opacity:.8; display:block; margin-top:2px}
   .ai-note{margin:8px 0 0; font-size:10.5px; color:var(--muted2)}
   .open-note{display:flex; gap:10px; align-items:flex-start; margin:16px 0 0; padding:13px 16px; border:1px solid var(--gold); border-radius:14px; background:var(--gold-soft); font-size:12.5px; line-height:1.68; color:var(--muted)}
@@ -494,7 +496,8 @@
   "offers": {
     "@type": "Offer",
     "url": "https://shortsevolve.com/deals/#f1-spray",
-    "availability": "https://schema.org/InStock",
+    "availability": "https://schema.org/PreOrder",
+    "availabilityStarts": "2026-12-21T00:00:00+09:00",
     "priceCurrency": "KRW",
     "seller": {
       "@type": "Organization",
@@ -525,7 +528,8 @@
   "offers": {
     "@type": "Offer",
     "url": "https://shortsevolve.com/deals/#f2-slipper",
-    "availability": "https://schema.org/InStock",
+    "availability": "https://schema.org/PreOrder",
+    "availabilityStarts": "2026-12-21T00:00:00+09:00",
     "priceCurrency": "KRW",
     "seller": {
       "@type": "Organization",
@@ -556,7 +560,8 @@
   "offers": {
     "@type": "Offer",
     "url": "https://shortsevolve.com/deals/#f3-shampoo",
-    "availability": "https://schema.org/InStock",
+    "availability": "https://schema.org/PreOrder",
+    "availabilityStarts": "2026-12-21T00:00:00+09:00",
     "priceCurrency": "KRW",
     "seller": {
       "@type": "Organization",
@@ -587,7 +592,8 @@
   "offers": {
     "@type": "Offer",
     "url": "https://shortsevolve.com/deals/#f4-humidifier",
-    "availability": "https://schema.org/InStock",
+    "availability": "https://schema.org/PreOrder",
+    "availabilityStarts": "2026-12-21T00:00:00+09:00",
     "priceCurrency": "KRW",
     "seller": {
       "@type": "Organization",
@@ -618,7 +624,8 @@
   "offers": {
     "@type": "Offer",
     "url": "https://shortsevolve.com/deals/#f5-bathmat",
-    "availability": "https://schema.org/InStock",
+    "availability": "https://schema.org/PreOrder",
+    "availabilityStarts": "2026-12-21T00:00:00+09:00",
     "priceCurrency": "KRW",
     "seller": {
       "@type": "Organization",
@@ -644,7 +651,7 @@
     {
       "@type": "Question",
       "name": "입점은 무료인가요? 수수료와 정산은 어떻게 되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "선납금·월 이용료·입점비는 모두 0원이고 안 팔리면 비용도 없습니다. 수수료는 기본 20%(월 판매 500만 원 미만), 성장 18%(월 500만~2,000만 원), 왕좌·떡상 15%(월 2,000만 원 초과 또는 1위) 3구간이며, 매월 1일~말일 판매분을 익월 10일에 계좌로 입금하고 정산서를 보냅니다. 배송비는 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산합니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "선납금·월 이용료·입점비는 모두 0원이고 안 팔리면 비용도 없습니다. 수수료는 기본 20%(월 판매 500만 원 미만), 성장 18%(월 500만~2,000만 원), 왕좌·떡상 15%(월 2,000만 원 초과 또는 1위) 3구간이며, 매월 1일~말일 판매분을 익월 10일에 계좌로 입금하고 정산서를 보냅니다. 배송비는 파트너 위탁 상품 기준 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산합니다. 화면에 올라온 5인 선수 상품은 모두 무료배송입니다." }
     },
     {
       "@type": "Question",
@@ -659,7 +666,7 @@
     {
       "@type": "Question",
       "name": "24시간 타임딜은 어떻게 바뀌나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "매일 00:00(한국시간)에 특가가 새로 열립니다. 지금은 5인 선수를 고정 편성한 시범 운영이며, 스마트스토어 승인과 함께 각 카드의 결제 버튼이 열립니다. 남은 시간은 페이지 맨 위 카운트다운에서 실시간으로 확인할 수 있습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "매일 00:00(한국시간)에 특가가 새로 열립니다. 지금은 5인 선수를 고정 편성한 예약 대기(preorder) 상태이며, 오픈 예정일은 2026년 12월 21일입니다(스마트스토어 승인 일정에 따라 달라질 수 있습니다). 스마트스토어 승인과 함께 각 카드의 결제 버튼이 열립니다. 남은 시간은 페이지 맨 위 카운트다운에서 실시간으로 확인할 수 있습니다." }
     },
     {
       "@type": "Question",
@@ -669,12 +676,12 @@
     {
       "@type": "Question",
       "name": "오픈 준비 중인데 지금 신청하면 어떻게 되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "오픈 준비 중 · 알림 신청을 남겨 주시면 스마트스토어 결제 버튼이 열리는 순간 문자와 이메일로 가장 먼저 알려드립니다. 알림 신청은 무료이며, 신청만으로 결제가 이루어지지 않습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "지금은 예약 대기(preorder) 상태입니다. 오픈 알림 신청을 남겨 주시면 스마트스토어 결제 버튼이 열리는 순간 문자와 이메일로 가장 먼저 알려드립니다. 알림 신청은 무료이며, 신청만으로 결제가 이루어지지 않습니다." }
     },
     {
       "@type": "Question",
       "name": "배송과 교환은 어떻게 되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "국내 공급사가 직접 발송하며 송장은 문자로 안내합니다. 수령 후 7일 안에 교환·환불을 문의할 수 있습니다. 하자·오배송은 제조사가 전액 부담하고 직접 처리하며, 단순 변심의 왕복 배송비는 고객 부담입니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "5인 선수 상품은 모두 무료배송이며 국내 공급사가 직접 발송합니다. 송장은 문자로 안내합니다. 수령 후 7일 안에 교환·환불을 문의할 수 있습니다. 하자·오배송은 제조사가 전액 부담하고 직접 처리하며, 단순 변심의 왕복 배송비는 고객 부담입니다." }
     },
     {
       "@type": "Question",
@@ -765,7 +772,7 @@
           <b id="cdH">--</b><i>:</i><b id="cdM">--</b><i>:</i><b id="cdS">--</b><small>남음</small>
         </div>
         <div class="bar" aria-hidden="true"><i id="cdBar"></i></div>
-        <p class="clock-note">매일 00:00(KST)에 특가가 새로 열립니다. 지금은 5인 선수 고정 편성 <b>오픈 준비 중</b>이며, 스마트스토어 승인과 함께 이 카드에서 바로 주문하실 수 있습니다.</p>
+        <p class="clock-note">매일 00:00(KST)에 특가가 새로 열립니다. 지금은 5인 선수 고정 편성 <b>예약 대기(preorder) · 2026년 12월 21일 오픈 예정</b>이며, 스마트스토어 승인과 함께 이 카드에서 바로 주문하실 수 있습니다. 오픈일은 승인 일정에 따라 앞당겨지거나 늦춰질 수 있습니다.</p>
         <noscript><p class="clock-note">실시간 남은 시간은 브라우저 스크립트가 켜져 있을 때 표시됩니다. 특가는 매일 00:00(KST)에 새로 열립니다.</p></noscript>
       </div>
     </div>
@@ -779,7 +786,7 @@
         <h2 id="dealsTitle">오늘의 5인 선수</h2>
         <p class="sec-lead">이미 팔리는 것만 올립니다. 없는 물건을 억지로 홍보하지 않습니다. 각 카드에는 버튼이 두 개 — ① 안심 구매 안내(스마트스토어 연결 준비 중), ② 오픈 준비 중 · 알림 신청입니다. 사지 않아도 괜찮습니다. 카드 아래 <b>♥ 응원하기</b>는 결제 없이 무료로 누를 수 있습니다.</p>
       </div>
-      <div class="open-note"><span><b>오픈 준비 중입니다.</b> 다섯 선수의 가격과 구성은 확정되어 있고, 결제 버튼은 네이버 스마트스토어 승인 직후 각 카드에 그대로 열립니다. 지금은 <b>오픈 준비 중 · 알림 신청</b>과 <b>♥ 응원하기</b>(무료)만 받습니다.</span></div>
+      <div class="open-note"><span><b>지금은 예약 대기(preorder) 상태입니다.</b> 다섯 선수의 가격과 구성은 확정되어 있고, 오픈 예정일은 <b>2026년 12월 21일</b>입니다(스마트스토어 승인 일정에 따라 앞당겨지거나 늦춰질 수 있습니다). 5종 모두 <b>무료배송</b>이며 국내 공급사가 직접 보내고, 결제 버튼은 네이버 스마트스토어 승인 직후 각 카드에 그대로 열립니다. 지금은 <b>오픈 알림 신청</b>과 <b>♥ 응원하기</b>(무료)만 받습니다.</span></div>
 
       <div class="cards">
         <!-- 5인 선수 슬롯: article.card 를 복사할 때 id · data-cheer · data-cheer-count · data-notify · data-notify-name 만 바꾸면 됩니다. 스마트스토어 승인 직후 card-actions 안의 [결제 버튼 자리] 주석을 풀고 href에 상품 URL만 넣습니다. -->
@@ -803,6 +810,7 @@
               <p class="price-note">쿠팡에서 같은 스펙이 13,890원에 팔리고 있습니다. 스마트스토어 승인 후 이 가격으로 주문하실 수 있습니다.</p>
             </div>
             <div class="card-actions">
+              <p class="stock-line"><b>예약 대기</b> · 2026년 12월 21일 오픈 예정 · 무료배송</p>
               <!-- [결제 버튼 자리] 스마트스토어 승인 직후 이 주석을 풀고 href에 스마트스토어 상품 URL만 넣습니다.
               <a class="btn btn-primary" href="SMARTSTORE_PRODUCT_URL" target="_blank" rel="noopener" data-track="buy_f1">스마트스토어에서 바로 구매 <span aria-hidden="true">↗</span></a>
               -->
@@ -835,6 +843,7 @@
               <p class="price-note">쿠팡 로켓 최저가 11,900원과 같은 가격입니다. 스마트스토어 승인 후 이 가격으로 주문하실 수 있습니다.</p>
             </div>
             <div class="card-actions">
+              <p class="stock-line"><b>예약 대기</b> · 2026년 12월 21일 오픈 예정 · 무료배송</p>
               <!-- [결제 버튼 자리] 스마트스토어 승인 직후 이 주석을 풀고 href에 스마트스토어 상품 URL만 넣습니다.
               <a class="btn btn-primary" href="SMARTSTORE_PRODUCT_URL" target="_blank" rel="noopener" data-track="buy_f2">스마트스토어에서 바로 구매 <span aria-hidden="true">↗</span></a>
               -->
@@ -867,6 +876,7 @@
               <p class="price-note">스마트스토어 승인 후 이 가격으로 주문하실 수 있습니다.</p>
             </div>
             <div class="card-actions">
+              <p class="stock-line"><b>예약 대기</b> · 2026년 12월 21일 오픈 예정 · 무료배송</p>
               <!-- [결제 버튼 자리] 스마트스토어 승인 직후 이 주석을 풀고 href에 스마트스토어 상품 URL만 넣습니다.
               <a class="btn btn-primary" href="SMARTSTORE_PRODUCT_URL" target="_blank" rel="noopener" data-track="buy_f3">스마트스토어에서 바로 구매 <span aria-hidden="true">↗</span></a>
               -->
@@ -900,6 +910,7 @@
               <p class="price-note">쿠팡 상시가 16,500~18,800원보다 낮은 13,900원입니다. 스마트스토어 승인 후 이 가격으로 주문하실 수 있습니다.</p>
             </div>
             <div class="card-actions">
+              <p class="stock-line"><b>예약 대기</b> · 2026년 12월 21일 오픈 예정 · 무료배송</p>
               <!-- [결제 버튼 자리] 스마트스토어 승인 직후 이 주석을 풀고 href에 스마트스토어 상품 URL만 넣습니다.
               <a class="btn btn-primary" href="SMARTSTORE_PRODUCT_URL" target="_blank" rel="noopener" data-track="buy_f4">스마트스토어에서 바로 구매 <span aria-hidden="true">↗</span></a>
               -->
@@ -932,6 +943,7 @@
               <p class="price-note">1+1 2장 구성입니다. 제조국은 중국입니다. 스마트스토어 승인 후 이 가격으로 주문하실 수 있습니다.</p>
             </div>
             <div class="card-actions">
+              <p class="stock-line"><b>예약 대기</b> · 2026년 12월 21일 오픈 예정 · 무료배송</p>
               <!-- [결제 버튼 자리] 스마트스토어 승인 직후 이 주석을 풀고 href에 스마트스토어 상품 URL만 넣습니다.
               <a class="btn btn-primary" href="SMARTSTORE_PRODUCT_URL" target="_blank" rel="noopener" data-track="buy_f5">스마트스토어에서 바로 구매 <span aria-hidden="true">↗</span></a>
               -->
@@ -1137,7 +1149,7 @@
         </details>
         <details>
           <summary>입점은 무료인가요? 수수료와 정산은 어떻게 되나요?</summary>
-          <div class="a">선납금·월 이용료·입점비는 모두 0원이고, <b>안 팔리면 받을 것도 나갈 것도 없습니다</b>. 수수료는 많이 팔수록 내려가는 3구간입니다 — 기본 20%(월 판매 500만 원 미만), 성장 18%(월 500만~2,000만 원), 왕좌·떡상 15%(월 2,000만 원 초과 또는 1위). 매월 1일~말일 판매분(구매확정)을 <b>익월 10일</b>에 계좌로 입금하고 정산서를 함께 보냅니다. 배송비는 기본 3,000원 고객 부담, 수수료는 순수 상품가에서만 계산합니다.</div>
+          <div class="a">선납금·월 이용료·입점비는 모두 0원이고, <b>안 팔리면 받을 것도 나갈 것도 없습니다</b>. 수수료는 많이 팔수록 내려가는 3구간입니다 — 기본 20%(월 판매 500만 원 미만), 성장 18%(월 500만~2,000만 원), 왕좌·떡상 15%(월 2,000만 원 초과 또는 1위). 매월 1일~말일 판매분(구매확정)을 <b>익월 10일</b>에 계좌로 입금하고 정산서를 함께 보냅니다. 배송비는 파트너 위탁 상품 기준 기본 3,000원 고객 부담, 수수료는 순수 상품가에서만 계산합니다. 화면에 올라온 5인 선수 상품은 모두 무료배송입니다.</div>
         </details>
         <details>
           <summary>주간 시즌 로테이션은 어떻게 운영되나요?</summary>
@@ -1149,7 +1161,7 @@
         </details>
         <details>
           <summary>24시간 타임딜은 어떻게 바뀌나요?</summary>
-          <div class="a">매일 00:00(한국시간)에 특가가 새로 열립니다. 지금은 5인 선수를 고정 편성한 오픈 준비 중이며, 스마트스토어 승인과 함께 각 카드의 결제 버튼이 열립니다. 남은 시간은 이 페이지 맨 위 카운트다운에서 실시간으로 확인하실 수 있습니다.</div>
+          <div class="a">매일 00:00(한국시간)에 특가가 새로 열립니다. 지금은 5인 선수를 고정 편성한 예약 대기(preorder) 상태이며, 오픈 예정일은 <b>2026년 12월 21일</b>입니다(스마트스토어 승인 일정에 따라 달라질 수 있습니다). 스마트스토어 승인과 함께 각 카드의 결제 버튼이 열립니다. 남은 시간은 이 페이지 맨 위 카운트다운에서 실시간으로 확인하실 수 있습니다.</div>
         </details>
         <details>
           <summary>안심 구매 버튼이 아직 안 열리는 이유는 무엇인가요?</summary>
@@ -1157,11 +1169,11 @@
         </details>
         <details>
           <summary>오픈 준비 중인데 지금 신청하면 어떻게 되나요?</summary>
-          <div class="a">오픈 준비 중 · 알림 신청을 남겨 주시면 스마트스토어 결제 버튼이 열리는 순간 문자와 이메일로 가장 먼저 알려드립니다. 알림 신청은 무료이며, 신청만으로 결제가 이루어지지 않습니다.</div>
+          <div class="a">지금은 예약 대기(preorder) 상태입니다. 오픈 알림 신청을 남겨 주시면 스마트스토어 결제 버튼이 열리는 순간 문자와 이메일로 가장 먼저 알려드립니다. 알림 신청은 무료이며, 신청만으로 결제가 이루어지지 않습니다.</div>
         </details>
         <details>
           <summary>배송과 교환은 어떻게 되나요?</summary>
-          <div class="a">국내 공급사가 직접 보내며, 송장은 문자로 알려드립니다. 수령 후 7일 안에 교환·환불을 문의하실 수 있습니다. 하자·오배송은 제조사가 전액 부담하고 직접 처리하며, 단순 변심의 왕복 배송비는 고객 부담입니다.</div>
+          <div class="a">5인 선수 상품은 모두 무료배송이며, 국내 공급사가 직접 보내고 송장은 문자로 알려드립니다. 수령 후 7일 안에 교환·환불을 문의하실 수 있습니다. 하자·오배송은 제조사가 전액 부담하고 직접 처리하며, 단순 변심의 왕복 배송비는 고객 부담입니다.</div>
         </details>
         <details>
           <summary>파트너로 입점하면 수수료와 배송비는 어떻게 정산하나요?</summary>

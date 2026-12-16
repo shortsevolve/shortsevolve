@@ -4,7 +4,7 @@
     <title>쇼츠 에볼브 · 24시간 타임딜 쇼룸</title>
     <link>https://shortsevolve.com/deals/</link>
     <description>매일 00:00(KST) 새로 열리는 24시간 타임딜 쇼룸. 오늘 엄선한 5종만 올립니다.</description>
-    <lastBuildDate>Wed, 16 Dec 2026 16:05:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 21:30:00 +0900</lastBuildDate>
     <item>
       <g:id>WR-SPRAY-200</g:id>
       <title>의류·신발 방수 코팅 스프레이 200ml (국산)</title>
@@ -12,7 +12,8 @@
       <link>https://shortsevolve.com/deals/#f1-spray</link>
       <g:image_link>https://shortsevolve.com/deals/assets/f1-spray.jpg</g:image_link>
       <g:price>13890 KRW</g:price>
-      <g:availability>in stock</g:availability>
+      <g:availability>preorder</g:availability>
+      <g:availability_date>2026-12-21T00:00+0900</g:availability_date>
       <g:condition>new</g:condition>
       <g:brand>리빙굿</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -32,7 +33,8 @@
       <link>https://shortsevolve.com/deals/#f2-slipper</link>
       <g:image_link>https://shortsevolve.com/deals/assets/d-slipper.jpg</g:image_link>
       <g:price>11900 KRW</g:price>
-      <g:availability>in stock</g:availability>
+      <g:availability>preorder</g:availability>
+      <g:availability_date>2026-12-21T00:00+0900</g:availability_date>
       <g:condition>new</g:condition>
       <g:brand>크레용</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -52,7 +54,8 @@
       <link>https://shortsevolve.com/deals/#f3-shampoo</link>
       <g:image_link>https://shortsevolve.com/deals/assets/e-shampoo.jpg</g:image_link>
       <g:price>12900 KRW</g:price>
-      <g:availability>in stock</g:availability>
+      <g:availability>preorder</g:availability>
+      <g:availability_date>2026-12-21T00:00+0900</g:availability_date>
       <g:condition>new</g:condition>
       <g:brand>PLAB</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -72,7 +75,8 @@
       <link>https://shortsevolve.com/deals/#f4-humidifier</link>
       <g:image_link>https://shortsevolve.com/deals/assets/f-humidifier.jpg</g:image_link>
       <g:price>13900 KRW</g:price>
-      <g:availability>in stock</g:availability>
+      <g:availability>preorder</g:availability>
+      <g:availability_date>2026-12-21T00:00+0900</g:availability_date>
       <g:condition>new</g:condition>
       <g:brand>디자인에버</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -92,7 +96,8 @@
       <link>https://shortsevolve.com/deals/#f5-bathmat</link>
       <g:image_link>https://shortsevolve.com/deals/assets/g-bathmat.jpg</g:image_link>
       <g:price>13900 KRW</g:price>
-      <g:availability>in stock</g:availability>
+      <g:availability>preorder</g:availability>
+      <g:availability_date>2026-12-21T00:00+0900</g:availability_date>
       <g:condition>new</g:condition>
       <g:brand>오늘팩토리</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
