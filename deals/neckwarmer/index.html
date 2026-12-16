@@ -66,6 +66,17 @@
   .shot{border:1px solid var(--line);border-radius:24px;background:var(--imgbg);overflow:hidden;box-shadow:var(--shadow);position:relative}
   .shot img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
   .shot-tag{position:absolute;top:14px;left:14px;padding:6px 11px;border-radius:9px;background:var(--gold);color:#221A02;font-size:11px;font-weight:900;letter-spacing:.02em}
+  /* 1+1 행사 배지: 사진 위 CSS 오버레이 전용(원본 JPG 미변경 · 구글 쇼핑 피드 규정) */
+  .img-flag{position:absolute;z-index:5;top:14px;right:14px;display:inline-flex;align-items:baseline;gap:4px;padding:8px 15px 9px;border-radius:999px;
+    background:linear-gradient(135deg,#FF5C45 0%,#E01D2C 52%,#A60C1A 100%);color:#fff;
+    font-size:17px;font-weight:900;line-height:1;letter-spacing:-.03em;white-space:nowrap;
+    box-shadow:0 10px 22px rgba(140,10,20,.38), inset 0 0 0 1.5px rgba(255,255,255,.52);
+    text-shadow:0 1px 2px rgba(80,0,0,.4);transform:rotate(-3deg)}
+  .img-flag small{font-size:10.5px;font-weight:900;letter-spacing:0;opacity:.96}
+  @media (max-width:480px){
+    .img-flag{top:10px;right:10px;padding:7px 12px 8px;font-size:15px}
+    .img-flag small{font-size:9.5px}
+  }
   .info h1{margin:0;font-size:clamp(24px,3.2vw,34px);line-height:1.28;letter-spacing:-.02em;font-weight:900}
   .kicker{margin:0 0 8px;font-size:11px;font-weight:900;letter-spacing:.13em;color:var(--accent)}
   .hook{margin:12px 0 0;font-size:15px;font-weight:800;color:var(--gold)}
@@ -314,6 +325,7 @@
   <div class="hero">
     <div class="shot">
       <img src="https://shortsevolve.com/deals/assets/d-neckwarmer.jpg" alt="남녀공용 융털 기모 방한 넥워머 제품 사진" width="760" height="760" fetchpriority="high" decoding="async">
+      <span class="img-flag">1+1<small>2개</small></span>
       <span class="shot-tag">9,900원 · 무료배송</span>
     </div>
     <div class="info">

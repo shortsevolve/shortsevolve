@@ -257,6 +257,19 @@
   .tag{padding:5px 9px; border-radius:8px; font-size:10.5px; font-weight:900; letter-spacing:.02em; background:rgba(4,20,15,.72); color:#EAFBF3; backdrop-filter:blur(6px)}
   .tag.gold{background:var(--gold); color:#221A02}
   .tag.line{border:1px solid rgba(255,255,255,.34); background:rgba(4,20,15,.42)}
+  /* 1+1 행사 배지: 사진 위 CSS 오버레이 전용(원본 JPG에는 글자를 합성하지 않음 · 구글 쇼핑 피드 규정) */
+  .img-flag{position:absolute; z-index:5; top:12px; right:12px; display:inline-flex; align-items:baseline; gap:4px; padding:8px 14px 9px; border-radius:999px;
+    background:linear-gradient(135deg,#FF5C45 0%,#E01D2C 52%,#A60C1A 100%); color:#fff;
+    font-size:16px; font-weight:900; line-height:1; letter-spacing:-.03em; white-space:nowrap;
+    box-shadow:0 10px 22px rgba(140,10,20,.38), inset 0 0 0 1.5px rgba(255,255,255,.52);
+    text-shadow:0 1px 2px rgba(80,0,0,.4); transform:rotate(-3deg)}
+  .img-flag small{font-size:10px; font-weight:900; letter-spacing:0; opacity:.96}
+  .card-media.has-flag .card-tags{padding-right:76px}
+  @media (max-width:400px){
+    .img-flag{top:9px; right:9px; padding:7px 11px 8px; font-size:14.5px}
+    .img-flag small{font-size:9px}
+    .card-media.has-flag .card-tags{padding-right:66px}
+  }
   .card-body{display:flex; flex-direction:column; flex:1; padding:18px 18px 16px}
   .card-kicker{display:flex; align-items:center; gap:7px; font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--accent)}
   .card h3{margin:8px 0 0; font-size:18.5px; line-height:1.35; letter-spacing:-.02em; font-weight:900}
@@ -1125,8 +1138,9 @@
           </div>
         </article>
                 <article class="card" id="f2-neckwarmer">
-          <div class="card-media">
+          <div class="card-media has-flag">
             <img src="assets/d-neckwarmer.jpg" alt="남녀공용 융털 기모 방한 넥워머 1+1 제품 사진" width="760" height="760" loading="lazy" decoding="async">
+            <span class="img-flag">1+1<small>2개</small></span>
             <div class="card-tags"><span class="tag gold">2 · 겨울 · 방한</span><span class="tag line">1+1 2개 · 2색</span></div>
           </div>
           <div class="card-video" aria-label="17초 쇼츠 영상 슬롯"><span class="cv-play" aria-hidden="true">▶</span><span class="cv-txt"><b>17초 쇼츠</b> 영상 슬롯 · 곧 올라옵니다</span></div>
@@ -1233,8 +1247,9 @@
           </div>
         </article>
                 <article class="card" id="f5-legwarmer">
-          <div class="card-media">
+          <div class="card-media has-flag">
             <img src="assets/g-legwarmer.jpg" alt="여성 니트 레그워머 1+1 제품 사진" width="760" height="760" loading="lazy" decoding="async">
+            <span class="img-flag">1+1<small>2켤레</small></span>
             <div class="card-tags"><span class="tag gold">5 · 보온 · 패션</span><span class="tag line">1+1 2켤레 · 52cm</span></div>
           </div>
           <div class="card-video" aria-label="17초 쇼츠 영상 슬롯"><span class="cv-play" aria-hidden="true">▶</span><span class="cv-txt"><b>17초 쇼츠</b> 영상 슬롯 · 곧 올라옵니다</span></div>
