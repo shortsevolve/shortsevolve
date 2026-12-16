@@ -12,11 +12,11 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build-stamp" content="2026-12-16 01:30 KST">
+<meta name="build-stamp" content="2026-12-16 11:55 KST">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#06231C">
 <title>A·B·C 3종 · 24시간 타임딜 쇼룸 | 쇼츠 에볼브</title>
-<meta name="description" content="매일 00:00(KST) 새로 열리는 24시간 타임딜 쇼룸. 라이트실드 2+2 사전예약 · 예약금 0원 · 초발수 방수 스프레이 13,890원 · 무료배송 · 대용량 디퓨저 2개입 17,940원 · 선물 특가까지 3종만 골라 올립니다. 안심 결제와 사전예약을 한 페이지에서.">
+<meta name="description" content="매일 00:00(KST) 새로 열리는 24시간 타임딜 쇼룸. 라이트실드 2+2 사전예약 · 예약금 0원 · 초발수 방수 스프레이 13,890원 · 무료배송 · 대용량 디퓨저 2개입 17,940원까지 3종만 골라 올립니다. 제조사·브랜드는 상품 링크 1개로 30초 무료 입점(선비 0원 · 수수료 20→18→15% · 익월 10일 정산).">
 <link rel="canonical" href="https://shortsevolve.com/deals/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="쇼츠 에볼브 · SHORTS EVOLVE">
@@ -298,7 +298,7 @@
   .modal-done h2{margin-top:12px}
   .modal-fallback{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); display:grid; gap:8px}
 
-  /* ── 파트너 위탁 입점 전용 칸 (드롭다운에서 파트너 선택 시에만 열림) ── */
+  /* ── 공통 체크박스·강조 칸 (30초 올리기 약관 동의 · 제조사 안내) ── */
   .partner-box{margin-top:12px; padding:13px 14px 14px; border:1px solid var(--gold); border-radius:14px; background:var(--gold-soft)}
   .partner-box .field{margin-top:0}
   .partner-check{display:flex; align-items:flex-start; gap:8px; margin-top:11px; font-size:11.5px; line-height:1.55; font-weight:750; color:var(--text); cursor:pointer}
@@ -310,6 +310,66 @@
   .b2b-actions .btn-partner{border-color:var(--gold); background:var(--gold-soft); color:var(--text)}
   .b2b-actions .btn-partner:hover{border-color:var(--gold); background:var(--gold-soft); color:var(--text)}
   .b2b-actions .btn-partner small{display:block; margin-top:3px; font-size:10.5px; font-weight:700; color:var(--muted)}
+
+  /* ── 제조사 30초 무료 입점 (상단 띠 · 원클릭) ── */
+  .makerbar{border-bottom:1px solid var(--line2); background:linear-gradient(90deg, var(--gold-soft), transparent 58%), var(--card2)}
+  .makerbar-in{display:flex; align-items:center; gap:10px 18px; flex-wrap:wrap; padding:10px 0}
+  .makerbar-state{flex:0 0 auto; font-size:10px; font-weight:900; letter-spacing:.1em; color:var(--gold); border:1px solid var(--gold); border-radius:999px; padding:4px 9px}
+  .makerbar-txt{margin:0; flex:1 1 260px; min-width:0; font-size:12.5px; line-height:1.5; color:var(--muted)}
+  .makerbar-txt b{font-size:13px; font-weight:900; color:var(--text)}
+  .makerbar .btn{flex:0 0 auto; padding:9px 15px; font-size:12.5px}
+  .hero-maker{display:inline-flex; align-items:center; gap:7px; margin-top:16px; font-size:12.5px; font-weight:850; color:var(--gold)}
+  .hero-maker:hover{color:var(--text)}
+
+  .list-hero{display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); gap:22px; align-items:center; border:1px solid var(--gold); border-radius:26px; background:
+      radial-gradient(ellipse 60% 80% at 92% 0%, var(--gold-soft), transparent 62%),
+      linear-gradient(150deg, var(--card3), var(--card));
+    padding:clamp(22px,3.2vw,36px); box-shadow:var(--shadow)}
+  .list-hero h2{margin:0; font-size:clamp(22px,3vw,32px); line-height:1.32; letter-spacing:-.02em}
+  .list-hero h2 .accent{color:var(--gold)}
+  .list-lead{margin:12px 0 0; font-size:13.5px; line-height:1.78; color:var(--muted)}
+  .list-lead b{color:var(--gold); font-weight:900}
+  .list-facts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:16px 0 0; padding:0; list-style:none}
+  .list-facts li{display:grid; gap:2px; padding:10px 12px; border:1px solid var(--line2); border-radius:12px; background:color-mix(in srgb, var(--card2) 82%, transparent)}
+  .list-facts b{font-size:12.5px; font-weight:900; color:var(--text)}
+  .list-facts span{font-size:10.5px; line-height:1.5; color:var(--muted2)}
+  .list-hero-cta{display:grid; gap:8px}
+  .list-big{width:100%; padding:16px 18px; font-size:15px; line-height:1.35}
+  .list-big small{display:block; margin-top:4px; font-size:11px; font-weight:750; opacity:.88}
+  .list-cta-note{margin:0; font-size:10.5px; line-height:1.6; color:var(--muted2); text-align:center}
+  .list-steps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:18px 0 0; padding:0; list-style:none}
+  .list-steps li{border:1px solid var(--line2); border-radius:16px; background:var(--card2); padding:15px 14px}
+  .list-steps b{display:inline-block; font-size:10px; font-weight:900; letter-spacing:.06em; color:var(--gold); background:var(--gold-soft); border-radius:6px; padding:3px 7px}
+  .list-steps strong{display:block; margin-top:8px; font-size:14px; font-weight:900}
+  .list-steps span{display:block; margin-top:5px; font-size:11.5px; line-height:1.6; color:var(--muted)}
+  .list-after{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:8px 22px; align-items:start; margin-top:16px; padding:16px 18px; border:1px solid var(--line); border-radius:18px; background:color-mix(in srgb, var(--card) 62%, transparent)}
+  .list-after h3{grid-column:1 / -1; margin:0; font-size:14px; font-weight:900}
+  .list-after ul{display:grid; gap:6px; margin:0; padding:0; list-style:none}
+  .list-after li{position:relative; padding-left:16px; font-size:12px; line-height:1.6; color:var(--muted)}
+  .list-after li::before{content:"→"; position:absolute; left:0; color:var(--accent); font-weight:900}
+  .list-after-note{margin:0; font-size:12px; line-height:1.75; color:var(--muted)}
+  .list-after-note b{color:var(--gold); font-weight:900}
+  .list-cta-end{display:flex; align-items:center; gap:10px 18px; flex-wrap:wrap; margin-top:14px; padding:14px 18px; border:1px solid var(--gold); border-radius:16px; background:var(--gold-soft)}
+  .list-cta-end .btn{flex:0 0 auto}
+  .list-cta-end span{margin-left:auto; font-size:11.5px; line-height:1.6; color:var(--muted)}
+  @media (max-width:560px){ .list-cta-end .btn{width:100%} .list-cta-end span{margin-left:0} }
+
+  /* ── 모달 · 30초 올리기 폼 ── */
+  .list-form .step-head{display:flex; align-items:center; gap:7px; margin-top:16px; font-size:11px; font-weight:900; letter-spacing:.03em; color:var(--gold)}
+  .list-form .step-head i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; background:var(--gold-soft); color:var(--gold); font-size:10.5px; font-style:normal}
+  .list-form .field{margin-top:8px}
+  .list-form .partner-check{margin-top:15px}
+  .terms{margin-top:10px; border:1px solid var(--line2); border-radius:12px; background:var(--card2); overflow:hidden}
+  .terms summary{cursor:pointer; list-style:none; padding:11px 13px; font-size:11.5px; font-weight:850; color:var(--gold)}
+  .terms summary::-webkit-details-marker{display:none}
+  .terms summary::after{content:"+"; float:right; font-weight:900}
+  .terms[open] summary::after{content:"–"}
+  .terms .terms-body{padding:0 13px 13px; font-size:10.8px; line-height:1.72; color:var(--muted)}
+  .terms ol{margin:0; padding-left:15px; display:grid; gap:5px}
+  .terms b{color:var(--text); font-weight:850}
+  .terms-foot{margin:8px 0 0; padding-top:8px; border-top:1px dashed var(--line); font-size:10px; color:var(--muted2)}
+  .img-note{margin:6px 0 0; padding-left:2px; font-size:10.5px; line-height:1.6; color:var(--muted2)}
+  .img-note b{color:var(--muted)}
 
   /* ── 위탁 수수료 3구간 (매출 성장형 역누진) ── */
   .fee{margin-top:22px; padding:16px 18px 17px; border:1px solid var(--line); border-radius:18px; background:color-mix(in srgb, var(--card) 62%, transparent)}
@@ -326,9 +386,15 @@
   .fee-item.f3 strong{color:var(--gold)}
   .fee-note{margin:12px 0 0; font-size:11.5px; line-height:1.7; color:var(--muted)}
   .fee-note b{color:var(--text); font-weight:850}
+  .fee-rules{margin:12px 0 0; padding:12px 0 0; border-top:1px dashed var(--line); list-style:none; display:grid; gap:7px}
+  .fee-rules li{position:relative; padding-left:62px; font-size:11.5px; line-height:1.6; color:var(--muted)}
+  .fee-rules b{position:absolute; left:0; top:1px; font-size:10.5px; font-weight:900; letter-spacing:.02em; color:var(--gold)}
+  .fee-rules li strong{color:var(--text); font-weight:850}
 
   @media (max-width:980px){
     .fee-grid{grid-template-columns:1fr}
+    .list-hero,.list-after{grid-template-columns:1fr}
+    .list-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 
     .hero-grid{grid-template-columns:1fr; gap:22px}
     .cards{grid-template-columns:1fr}
@@ -347,6 +413,11 @@
     .fee-head b{font-size:13px}
     .modal{padding:10px}
     .modal-panel{padding:20px 17px}
+    .makerbar-in{padding:9px 0}
+    .makerbar .btn{width:100%; margin-left:0}
+    .list-steps{grid-template-columns:1fr}
+    .list-facts{grid-template-columns:1fr}
+    .fee-rules li{padding-left:0; padding-top:14px}
     body{padding-bottom:104px}
   }
 </style>
@@ -478,6 +549,26 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "정말 30초에 올라가나요? 계약서나 심사는 없나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "상품 링크·희망 판매가·연락처·동의 네 칸이면 끝납니다. 회원가입과 결제 없이, 계약서 작성이나 별도 심사를 기다리지 않고 동의 체크와 함께 접수됩니다. 제출 시각과 약관 버전이 위탁 판매 약정의 증거로 기록됩니다. 사진도 필수가 아니어서 링크만으로 30초 안에 마무리할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입점은 무료인가요? 수수료와 정산은 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "선납금·월 이용료·입점비는 모두 0원이고 안 팔리면 비용도 없습니다. 수수료는 기본 20%(월 판매 500만 원 미만), 성장 18%(월 500만~2,000만 원), 왕좌·떡상 15%(월 2,000만 원 초과 또는 1위) 3구간이며, 매월 1일~말일 판매분을 익월 10일에 계좌로 입금하고 정산서를 보냅니다. 배송비는 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "링에서 떨어지면(3진 아웃) 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "매주 매치에서 5등(꼴찌)을 3번 하면 3진 아웃으로 교체되고 대기 중이던 다음 상품이 들어옵니다. 매출 하한선으로 바로 자르지 않고 세 번의 기회를 드리는 규칙이며, 중간 자진 철수와 같은 제조사의 다른 상품으로의 바통 터치도 가능합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "반품·하자·오배송은 누가 처리하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "하자·오배송·파손 등 공급사 귀책 반품은 제조사가 전액 부담하고 직접 처리합니다. 단순 변심은 수령 후 7일 이내 접수하며 왕복 배송비는 고객 부담입니다. 주문·송장 확인은 24시간 안에 회신하는 것이 원칙입니다." }
+    },
+    {
+      "@type": "Question",
       "name": "24시간 타임딜은 어떻게 바뀌나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "매일 00:00(한국시간)에 특가가 새로 열립니다. 지금은 3종을 고정한 시범 운영이고, 재고와 가격이 확정되는 상품부터 매일 교체합니다. 남은 시간은 페이지 맨 위 카운트다운에서 실시간으로 확인할 수 있습니다." }
     },
@@ -499,12 +590,12 @@
     {
       "@type": "Question",
       "name": "파트너로 입점하면 수수료와 배송비는 어떻게 정산하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "위탁 수수료는 매출 성장형 역누진 3구간입니다. 기본 20%(월 판매 500만 원 미만), 성장 18%(월 판매 500만~2,000만 원), 왕좌·떡상 15%(월 판매 2,000만 원 초과 또는 1위 등극)이며 초기 비용은 0원이고 상품이 팔릴 때만 정산합니다. 배송비는 기본 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산합니다. 대량 주문·무료배송 프로모션은 제조사 자체 택배 계약으로 협의해 흡수합니다. 링 출전 기간 중 제조사 자체 채널(인스타그램·카카오톡 채널·자사몰)에 링 매치를 공유하시면 순위 가산점(부스트)을 드립니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "수수료는 매출 성장형 역누진 3구간입니다. 기본 20%(월 판매 500만 원 미만), 성장 18%(월 판매 500만~2,000만 원), 왕좌·떡상 15%(월 판매 2,000만 원 초과 또는 1위 등극)이고 초기 비용은 0원이며 상품이 팔릴 때만 정산합니다. 배송비는 기본 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산하며, 정산은 매월 1일~말일 판매분을 익월 10일에 계좌로 입금합니다. 링 출전 기간 중 제조사 자체 채널(인스타그램·카카오톡 채널·자사몰)에 이 경기장을 공유해 주시면 순위 가산점(부스트)을 드립니다." }
     },
     {
       "@type": "Question",
       "name": "이 쇼룸을 우리 브랜드에도 만들 수 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "가능합니다. 지금 보고 계신 쇼룸과 17초 영상이 그대로 샘플입니다. 홈페이지(AI 쇼룸) 30만 원, 영상 2편 + 17초 샘플 80만 원이며 5일 안에 세팅하고 운영법까지 인계합니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "가능합니다. 지금 보고 계신 쇼룸과 17초 영상이 그대로 샘플입니다. 홈페이지(AI 쇼룸) 30만 원, 영상 2편 + 17초 샘플 80만 원이며 5일 안에 세팅하고 운영법까지 인계합니다. 무료로 먼저 올려 보시려면 30초 무료 입점(선비·입점비 0원, 팔린 건만 수수료)을 쓰시면 됩니다." }
     }
   ]
 }
@@ -530,8 +621,9 @@
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#deals">3종 특가</a>
+      <a href="#oneclick">30초 무료 입점</a>
       <a href="#bridge">2버튼 안내</a>
-      <a href="#b2b">사장님 세팅</a>
+      <a href="#b2b">브랜드 쇼룸 세팅</a>
       <a href="#faq">자주 묻는 질문</a>
       <a class="nav-cta" href="https://shortsevolve.com/">쇼츠 에볼브 홈</a>
       <div class="se-theme" role="group" aria-label="화면 색상 테마">
@@ -544,6 +636,15 @@
 </header>
 
 <main>
+  <!-- 제조사 30초 무료 입점 띠 -->
+  <div class="makerbar">
+    <div class="wrap makerbar-in">
+      <span class="makerbar-state">제조사·브랜드</span>
+      <p class="makerbar-txt"><b>내 상품, 30초 만에 무료로 올리기</b> · 안 팔리면 0원 · 팔린 건만 수수료(20%→18%→15%) 제외 후 <b>익월 10일 입금</b></p>
+      <button class="btn btn-primary" type="button" data-list="상단 띠 · 내 상품 30초 만에 무료 올리기">내 상품 30초 만에 무료 올리기</button>
+    </div>
+  </div>
+
   <!-- 히어로 -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
@@ -561,6 +662,7 @@
           <span><b>✓</b> 예약금 0원(사전예약)</span>
           <span><b>✓</b> 문의 24시간 접수</span>
         </div>
+        <a class="hero-maker" href="#oneclick">제조사·브랜드세요? 내 상품 30초 무료 올리기 →</a>
       </div>
 
       <div class="clock" id="clock" aria-live="polite">
@@ -745,16 +847,15 @@
       <div class="b2b">
         <div class="b2b-grid">
           <div>
-            <p class="kicker">FOR OWNERS · 사장님께</p>
-            <h2 id="b2bTitle">이 3종 AI 쇼룸 + 17초 영상,<br>사장님 브랜드에도 그대로 세팅해 드립니다</h2>
-            <p class="b2b-lead">지금 보고 계신 이 쇼룸이 곧 샘플입니다. 같은 구조를 사장님 상품으로 만들어 드립니다. 홈페이지 30만 원(C-1), 영상 2편 + 17초 샘플 80만 원(A-1). 5일 안에 세팅하고 운영법까지 인계합니다.</p>
+            <p class="kicker">PAID SETUP · 브랜드 전용 쇼룸을 원하시면</p>
+            <h2 id="b2bTitle">보고 계신 이 쇼룸을<br>사장님 브랜드 이름으로 그대로</h2>
+            <p class="b2b-lead">위의 3종 쇼룸이 그대로 샘플입니다. 같은 구조를 사장님 상품·브랜드로 만들어 드립니다. 홈페이지 30만 원(C-1), 영상 2편 + 17초 샘플 80만 원(A-1). 5일 안에 세팅하고 운영법까지 인계합니다.</p>
             <ul class="b2b-points">
               <li>24시간 타임딜 구조 · 카운트다운 · 양면 버튼 그대로</li>
               <li>구글·Bing 쇼핑 피드(무료 상품 등록)까지 함께 세팅</li>
               <li>AI가 읽고 인용하는 구조화 데이터(JSON-LD · FAQ)</li>
               <li>결제·판매 채널 연결과 5일 운영 인계</li>
-              <li><b>파트너 위탁 입점</b> — 초기 비용 0원, 팔릴 때만 정산. 매출이 커질수록 수수료가 내려가는 3구간 <b>20% → 18% → 15%</b> (중소 브랜드 상시 모집)</li>
-              <li><b>팬 동원 가산점</b> — 링 출전 기간 중 제조사 자체 채널(인스타그램·카카오톡 채널·자사몰)에 링 매치를 공유해 주시면 순위 가산점(부스트)을 드립니다</li>
+              <li><b>먼저 무료로 올려 보시려면</b> 아래 <b>30초 무료 입점</b>을 쓰시면 됩니다 — 선비·입점비 0원, 팔린 건만 수수료 <b>20% → 18% → 15%</b></li>
             </ul>
           </div>
           <div class="b2b-box">
@@ -765,15 +866,57 @@
             </div>
             <div class="b2b-actions">
               <button class="btn btn-primary" type="button" data-apply="사장님 브랜드 쇼룸 세팅 상담">상담 신청 (3칸 · 30초)</button>
-              <button class="btn btn-partner" type="button" data-apply="파트너 위탁 입점 상담" data-partner-open="1"><span>📦 파트너 상품 바로 등록 (20%→15%)<small>초기 비용 0원 · 매출 커질수록 수수료가 내려갑니다</small></span></button>
+              <a class="btn btn-ghost btn-partner" href="#oneclick" data-list="내 상품 30초 만에 무료 올리기"><span>📦 먼저 무료로 올려 보기 (30초 · 0원)<small>선비·입점비 0원 · 팔린 건만 수수료 20%→15%</small></span></a>
               <a class="btn btn-ghost" href="tel:+821033580158">전화 상담 010-3358-0158</a>
             </div>
             <p class="modal-privacy">부가세 별도 · 필요한 모듈만 골라 담는 단가입니다.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- 위탁 수수료 3구간 · 배송비 기준 -->
-        <div class="fee" id="partner-fee">
+  <!-- 제조사·브랜드 30초 무료 입점 -->
+  <section id="oneclick" aria-labelledby="oneclickTitle">
+    <div class="wrap">
+      <div class="list-hero">
+        <div>
+          <p class="kicker">FOR MAKERS · 제조사·브랜드 사장님</p>
+          <h2 id="oneclickTitle">중고나라에 올리듯,<br><span class="accent">내 상품 30초 만에 무료로</span> 올리기</h2>
+          <p class="list-lead">이미 팔고 있는 상품 링크 하나만 남겨 주세요. 선비·월비·입점비 <b>0원</b>, 계약서 작성도 심사도 없습니다. 남겨 주시면 저희가 상품 등록부터 쇼츠·구글 쇼핑·쇼룸까지 다 만들어 올려서 팝니다.</p>
+          <ul class="list-facts">
+            <li><b>안 팔리면 0원</b><span>비용은 팔린 건에서만</span></li>
+            <li><b>익월 10일 입금</b><span>1일~말일 판매분 정산</span></li>
+            <li><b>수수료 20→18→15%</b><span>많이 팔수록 내려갑니다</span></li>
+            <li><b>반품·하자 자사 처리</b><span>제조사가 직접 처리</span></li>
+          </ul>
+        </div>
+        <div class="list-hero-cta">
+          <button class="btn btn-primary list-big" type="button" data-list="내 상품 30초 만에 무료 올리기"><span>지금 바로 내 상품 무료로 올리기<small>링크 · 가격 · 연락처 4칸 · 30초</small></span></button>
+          <p class="list-cta-note">누르면 등록창이 열립니다 · 회원가입·결제 없음</p>
+        </div>
+      </div>
+
+      <ol class="list-steps">
+        <li><b>10초</b><strong>상품명 + 판매 링크</strong><span>자사몰·스마트스토어·쿠팡 상품 주소 1개</span></li>
+        <li><b>10초</b><strong>희망 판매가</strong><span>지금 파는 가격 그대로 적으면 됩니다</span></li>
+        <li><b>10초</b><strong>연락처 + 정산 계좌</strong><span>계좌는 나중에 보내도 됩니다</span></li>
+        <li><b>1초</b><strong>동의 체크 → 접수 끝</strong><span>누르는 순간 등록이 시작됩니다</span></li>
+      </ol>
+
+      <div class="list-after">
+        <h3>접수되면 저희가 하는 일</h3>
+        <ul>
+          <li>상품 이미지 · 소개 문구 · 가격표 정리</li>
+          <li>쇼츠 홍보 영상 제작과 5채널 배포</li>
+          <li>구글 쇼핑 · Bing 상품 피드 무료 등록</li>
+          <li>주문 · 송장 안내와 익월 10일 정산서 발송</li>
+        </ul>
+        <p class="list-after-note">사장님은 <b>상품만 보내 주세요.</b> 팔리면 그때 수수료를 빼고 입금해 드립니다. 링 출전 기간 중 자사 채널(인스타그램·카카오톡 채널·자사몰)에 이 경기장을 공유해 주시면 <b>순위 가산점</b>도 드립니다.</p>
+      </div>
+
+      <!-- 위탁 수수료 3구간 · 배송비·정산 기준 -->
+      <div class="fee" id="partner-fee">
           <div class="fee-head">
             <b>파트너 위탁 수수료 · 매출이 커질수록 내려갑니다</b>
             <span>초기 비용 0원 · 상품이 팔릴 때만 정산 · 재고 부담 없음</span>
@@ -796,7 +939,17 @@
             </div>
           </div>
           <p class="fee-note"><b>배송비</b>는 기본 <b>3,000원 고객 부담</b>이고, 수수료는 <b>순수 상품가에서만</b> 정산합니다(배송비에는 수수료를 붙이지 않습니다). 대량 주문·무료배송 프로모션은 제조사 자체 택배 계약으로 협의해 흡수합니다.</p>
+          <ul class="fee-rules">
+            <li><b>정산일</b>매월 1일~말일 판매분(구매확정)을 <strong>익월 10일</strong>에 계좌로 입금하고 정산서를 함께 보냅니다.</li>
+            <li><b>비용</b>선납금·월 이용료·입점비 <strong>0원</strong>. 안 팔리면 받을 것도 나갈 것도 없습니다.</li>
+            <li><b>생존 규칙</b>매주 매치에서 <strong>5등(꼴찌)을 3번</strong> 하면 3진 아웃으로 교체되고, 대기 중이던 다음 상품이 들어옵니다. 중간 자진 철수도 언제든 가능합니다.</li>
+            <li><b>반품</b>하자·오배송·파손은 <strong>제조사 전액 부담·직접 처리</strong>, 단순 변심은 왕복 배송비 고객 부담입니다.</li>
+          </ul>
         </div>
+
+      <div class="list-cta-end">
+        <button class="btn btn-primary" type="button" data-list="내 상품 30초 만에 무료 올리기 (하단)">지금 바로 내 상품 무료로 올리기</button>
+        <span>선비·월비 0원 · 안 팔리면 0원 · 익월 10일 입금 · 문의 010-3358-0158</span>
       </div>
     </div>
   </section>
@@ -810,6 +963,22 @@
       </div>
       <div class="faq">
         <details open>
+          <summary>정말 30초에 올라가나요? 계약서나 심사는 없나요?</summary>
+          <div class="a">네. 상품 링크·희망 판매가·연락처·동의, 이 네 칸이면 끝납니다. 회원가입도 결제도 없고, 계약서 작성이나 별도 심사를 기다리지 않습니다. 동의 체크와 함께 누르는 순간 접수가 끝나고, 그 기록(약관 버전·제출 시각)이 위탁 판매 약정의 증거로 남습니다. 사진도 필수가 아니어서 링크만으로 30초 안에 마무리하실 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>입점은 무료인가요? 수수료와 정산은 어떻게 되나요?</summary>
+          <div class="a">선납금·월 이용료·입점비는 모두 0원이고, <b>안 팔리면 받을 것도 나갈 것도 없습니다</b>. 수수료는 많이 팔수록 내려가는 3구간입니다 — 기본 20%(월 판매 500만 원 미만), 성장 18%(월 500만~2,000만 원), 왕좌·떡상 15%(월 2,000만 원 초과 또는 1위). 매월 1일~말일 판매분(구매확정)을 <b>익월 10일</b>에 계좌로 입금하고 정산서를 함께 보냅니다. 배송비는 기본 3,000원 고객 부담, 수수료는 순수 상품가에서만 계산합니다.</div>
+        </details>
+        <details>
+          <summary>링에서 떨어지면(3진 아웃) 어떻게 되나요?</summary>
+          <div class="a">매주 매치에서 <b>5등(꼴찌)을 3번</b> 하면 3진 아웃으로 교체되고, 대기 중이던 다음 상품이 들어옵니다. 매출 하한선으로 바로 자르는 방식이 아니라 <b>세 번의 기회</b>를 드리는 규칙이라 한 주 성적이 나빠도 바로 잘리지 않습니다. 중간에 자진 철수를 원하시면 언제든 가능하고, 같은 제조사의 다른 상품으로 바통을 이어받을 수도 있습니다.</div>
+        </details>
+        <details>
+          <summary>반품·하자·오배송은 누가 처리하나요?</summary>
+          <div class="a">하자·오배송·파손 등 공급사 귀책 반품은 <b>제조사가 전액 부담하고 직접 처리</b>합니다. 단순 변심은 수령 후 7일 이내 접수하며 왕복 배송비는 고객 부담입니다. 주문·송장 확인은 24시간 안에 회신하는 것이 원칙이고, 회신이 반복해서 지연되면 해당 상품의 출전이 중단될 수 있습니다.</div>
+        </details>
+        <details>
           <summary>24시간 타임딜은 어떻게 바뀌나요?</summary>
           <div class="a">매일 00:00(한국시간)에 특가가 새로 열립니다. 지금은 3종을 고정한 시범 운영이고, 재고와 가격이 확정되는 상품부터 매일 교체합니다. 남은 시간은 이 페이지 맨 위 카운트다운에서 실시간으로 확인하실 수 있습니다.</div>
         </details>
@@ -827,11 +996,11 @@
         </details>
         <details>
           <summary>파트너로 입점하면 수수료와 배송비는 어떻게 정산하나요?</summary>
-          <div class="a">위탁 수수료는 매출 성장형 역누진 3구간입니다. 기본 20%(월 판매 500만 원 미만), 성장 18%(월 판매 500만~2,000만 원), 왕좌·떡상 15%(월 판매 2,000만 원 초과 또는 1위 등극)이고, 초기 비용은 0원이며 상품이 팔릴 때만 정산합니다. 배송비는 기본 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산합니다. 대량 주문·무료배송 프로모션은 제조사 자체 택배 계약으로 협의해 흡수합니다. 링 출전 기간 중 제조사 자체 채널(인스타그램·카카오톡 채널·자사몰)에 링 매치를 공유해 주시면 순위 가산점(부스트)을 드립니다.</div>
+          <div class="a">수수료는 매출 성장형 역누진 3구간입니다. 기본 20%(월 판매 500만 원 미만), 성장 18%(월 판매 500만~2,000만 원), 왕좌·떡상 15%(월 판매 2,000만 원 초과 또는 1위 등극)이고, 초기 비용은 0원이며 상품이 팔릴 때만 정산합니다. 배송비는 기본 3,000원 고객 부담이고 수수료는 순수 상품가에서만 계산합니다. 대량 주문·무료배송 프로모션은 제조사 자체 택배 계약으로 협의해 흡수합니다. 링 출전 기간 중 제조사 자체 채널(인스타그램·카카오톡 채널·자사몰)에 이 경기장을 공유해 주시면 순위 가산점(부스트)을 드립니다.</div>
         </details>
         <details>
           <summary>이 쇼룸을 우리 브랜드에도 만들 수 있나요?</summary>
-          <div class="a">가능합니다. 지금 보고 계신 쇼룸과 17초 영상이 그대로 샘플입니다. 홈페이지(AI 쇼룸) 30만 원, 영상 2편 + 17초 샘플 80만 원이며, 5일 안에 세팅하고 운영법까지 인계합니다. 위쪽 사장님 세팅 영역에서 3칸으로 상담 신청하실 수 있습니다.</div>
+          <div class="a">가능합니다. 지금 보고 계신 쇼룸과 17초 영상이 그대로 샘플입니다. 홈페이지(AI 쇼룸) 30만 원, 영상 2편 + 17초 샘플 80만 원이며, 5일 안에 세팅하고 운영법까지 인계합니다. 무료로 먼저 올려 보시려면 위의 <b>30초 무료 입점</b>을 쓰시면 됩니다(선비·입점비 0원, 팔린 건만 수수료).</div>
         </details>
       </div>
     </div>
@@ -841,8 +1010,8 @@
 <!-- 하단 고정 CTA -->
 <div class="dock">
   <div class="wrap dock-in">
-    <p class="dock-txt">이 3종 AI 쇼룸 + 17초 영상, <b>사장님 브랜드에도</b> 30만 원(C-1) / 80만 원(A-1)</p>
-    <button class="btn btn-primary" type="button" data-apply="사장님 브랜드 쇼룸 세팅 상담">상담 신청</button>
+    <p class="dock-txt">제조사·브랜드세요? <b>내 상품 30초 만에 무료 올리기</b> · 안 팔리면 0원 · 익월 10일 입금</p>
+    <button class="btn btn-primary" type="button" data-list="하단 고정바 · 30초 무료 올리기">무료로 올리기</button>
   </div>
 </div>
 
@@ -913,22 +1082,8 @@
             <option>방수 스프레이 200ml · 13,890원 무료배송</option>
             <option>대용량 디퓨저 500ml 2개입 특가 상담</option>
             <option>사장님 브랜드 쇼룸 세팅 상담</option>
-            <option data-partner="1">파트너 위탁 입점 상담 (초기 비용 0원 · 매출 커질수록 20%→18%→15%)</option>
           </select>
         </label>
-
-        <!-- 파트너 위탁 입점을 골랐을 때만 열리는 칸 -->
-        <div class="partner-box" id="f-partner" role="group" aria-labelledby="partnerLabel" hidden>
-          <label class="field">
-            <span class="field-top"><span id="partnerLabel">상품 판매 링크 또는 제품명 / 희망가</span><span class="opt">선택</span></span>
-            <input name="partner" id="applyPartner" type="text" maxlength="200" placeholder="예: 스마트폰 거치대 · 희망가 19,900원">
-          </label>
-          <label class="partner-check" for="partnerAgree">
-            <input type="checkbox" name="partner_agree" id="partnerAgree" value="동의">
-            <span>위탁 수수료 3구간(<b>기본 20% · 월 500만~ 18% · 월 2,000만~·1위 15%</b>)과 <b>배송비 3,000원 고객 부담(순수 상품가에서만 수수료 정산)</b> 조건을 확인하였습니다. 초기 비용 0원.</span>
-          </label>
-          <p class="partner-note">링 출전 기간 중 자사 채널(인스타그램·카카오톡 채널·자사몰)에 링 매치를 공유해 주시면 <b>순위 가산점(부스트)</b>을 드립니다. 공유 확인 방법은 확인 연락 때 안내드립니다.</p>
-        </div>
         <label class="field" id="f-memo">
           <span class="field-top"><span>남기실 말</span><span class="opt">선택</span></span>
           <input name="memo" type="text" maxlength="120" placeholder="예: 3개 신청 / 선물 포장 문의">
@@ -944,11 +1099,77 @@
       </div>
     </div>
 
+    <!-- 내 상품 30초 무료 올리기 -->
+    <div id="panelList" hidden>
+      <p class="modal-kicker">FREE LISTING · 30 SEC</p>
+      <h2 id="listTitle">내 상품 30초 만에 올리기</h2>
+      <p class="modal-desc">링크 하나면 충분합니다. 선납금·월비·입점비 <b>0원</b>, 안 팔리면 <b>0원</b>입니다.</p>
+      <form id="listForm" class="list-form" novalidate>
+        <div class="step-head"><i>1</i>상품명 · 판매 링크</div>
+        <label class="field" id="lf-name">
+          <span class="field-top"><span>상품명</span><span class="opt">선택</span></span>
+          <input name="lname" type="text" maxlength="80" placeholder="예: 초발수 방수 스프레이 200ml">
+        </label>
+        <label class="field" id="lf-url">
+          <span class="field-top"><span>판매 링크 (자사몰·스마트스토어·쿠팡)</span><span class="req">필수</span></span>
+          <input name="lurl" type="text" maxlength="300" inputmode="url" autocomplete="off" placeholder="예: https://smartstore.naver.com/...">
+        </label>
+        <label class="field" id="lf-img">
+          <span class="field-top"><span>상품 이미지 링크</span><span class="opt">선택 · 사진은 나중에 보내도 됩니다</span></span>
+          <input name="limg" type="text" maxlength="400" inputmode="url" autocomplete="off" placeholder="예: https://.../product.jpg (여러 장은 쉼표로)">
+        </label>
+        <p class="img-note">사진을 안 붙이셔도 됩니다 — 보내주신 <b>판매 링크 안의 공개 상품 사진</b>을 그대로 사용합니다. 직접 찍은 원본은 접수 후 회신 메일로 보내 주시면 갈아 끼워 드립니다.</p>
+        <div class="step-head"><i>2</i>희망 판매가</div>
+        <label class="field" id="lf-price">
+          <span class="field-top"><span>판매가 (원)</span><span class="req">필수</span></span>
+          <input name="lprice" type="text" maxlength="12" inputmode="numeric" placeholder="예: 13,890">
+        </label>
+        <div class="step-head"><i>3</i>연락처 · 정산 계좌</div>
+        <label class="field" id="lf-contact">
+          <span class="field-top"><span>담당자 연락처 (전화 또는 이메일)</span><span class="req">필수</span></span>
+          <input name="lcontact" type="text" maxlength="80" inputmode="text" placeholder="예: 010-0000-0000 또는 name@company.com">
+        </label>
+        <label class="field" id="lf-account">
+          <span class="field-top"><span>정산 받으실 계좌</span><span class="opt">선택 · 나중에 보내도 됩니다</span></span>
+          <input name="laccount" type="text" maxlength="80" placeholder="예: 케이뱅크 1002-000-000000 (주)브랜드">
+        </label>
+        <div class="step-head"><i>4</i>동의</div>
+        <label class="partner-check" for="listAgree">
+          <input type="checkbox" name="list_agree" id="listAgree" value="동의">
+          <span>선납·월비 <b>0원</b>, 팔린 건만 수수료(<b>20%→18%→15%</b>) 제외 후 <b>익월 10일</b> 정산 및 하자·오배송 반품 자사 처리에 동의합니다. <b>(필수)</b></span>
+        </label>
+        <details class="terms" id="listTerms">
+          <summary>위탁 판매 표준 약관 보기 (v2026-12-16)</summary>
+          <div class="terms-body">
+            <ol>
+              <li><b>상품·이미지 책임 (공급사)</b>등록 상품의 정품 여부, KC·전기용품·어린이제품 등 법정 안전인증, 표시·광고(의료법·화장품법·식품표시광고법 등) 기준 준수 책임은 공급사에게 있습니다. 공급사가 제공한 이미지 또는 판매 링크 안의 공개 이미지를 상품 등록·홍보(쇼츠·쇼핑 피드)에 사용하며, 이미지·문구 권리 침해로 인한 분쟁과 행정처분·손해배상은 공급사가 부담합니다.</li>
+              <li><b>수수료</b>팔린 건의 순수 상품가에서만 20%(월 판매 500만 원 미만) → 18%(월 500만~2,000만 원) → 15%(월 2,000만 원 초과 또는 1위) 3구간을 적용합니다. 배송비(기본 3,000원 고객 부담)에는 수수료를 붙이지 않습니다.</li>
+              <li><b>정산</b>매월 1일~말일 구매확정분을 <b>익월 10일</b>에 공급사 지정 계좌로 입금하고 정산서를 제공합니다. 세금계산서는 법령에 따라 발행합니다.</li>
+              <li><b>반품·교환 (공급사 부담)</b>하자·오배송·파손 등 공급사 귀책은 공급사가 전액 부담하고 직접 처리합니다. 단순 변심은 수령 후 7일 이내 접수하며 왕복 배송비는 고객 부담입니다.</li>
+              <li><b>주문 회신</b>주문·송장 확인은 24시간 안에 회신하는 것이 원칙입니다. 회신이 반복해서 지연되어 고객 불편이 생기면 해당 상품의 출전이 중단될 수 있습니다.</li>
+              <li><b>생존 규칙</b>매주 매치에서 5등(꼴찌)을 3회 기록하면 3진 아웃으로 교체되고 대기 상품이 입장합니다. 자진 철수는 언제든 가능하며, 같은 공급사의 다른 상품으로 바통을 이어받을 수 있습니다.</li>
+              <li><b>동의 기록</b>이 동의는 체크 후 제출하는 전자적 방식으로 표시되며, <b>제출 시각(KST)·약관 버전(v2026-12-16)</b>과 함께 보관되어 위탁 판매 약정의 증거가 됩니다.</li>
+              <li><b>분쟁</b>상호 협의하고, 협의되지 않으면 대한민국 법령과 서울 소재 법원을 따릅니다.</li>
+            </ol>
+            <p class="terms-foot">시행일 2026-12-16 · 버전 v2026-12-16 · 문의 쇼츠 에볼브 010-3358-0158 · shortsevolve.ai@gmail.com</p>
+          </div>
+        </details>
+        <p class="modal-error" id="listError" role="alert" hidden></p>
+        <button class="btn btn-primary modal-submit" id="listSubmit" type="submit">지금 바로 내 상품 무료로 올리기</button>
+        <p class="modal-privacy">링크를 확인해 상품 이미지·소개·구글 쇼핑 피드까지 저희가 세팅하고, 등록이 끝나면 알려드립니다. 남겨 주신 정보는 등록·정산 안내에만 사용합니다.</p>
+      </form>
+      <div class="modal-fallback" id="listFallback" hidden>
+        <p class="modal-privacy">지금 접수가 잠시 지연되고 있습니다. 적으신 내용 그대로 메일로 보내 주시면 바로 처리합니다.</p>
+        <a class="btn btn-ghost" id="listFallbackMail" href="mailto:shortsevolve.ai@gmail.com">적은 내용으로 메일 보내기</a>
+        <a class="btn btn-ghost" href="tel:+821033580158">전화 010-3358-0158</a>
+      </div>
+    </div>
+
     <!-- 완료 -->
     <div class="modal-done" id="panelDone" hidden>
       <p class="mark" aria-hidden="true">✓</p>
       <h2 id="doneTitle">신청이 접수되었습니다</h2>
-      <p class="modal-desc">확인 후 영업일 기준 24시간 안에 연락드리겠습니다. 잠시만 기다려 주세요.</p>
+      <p class="modal-desc" id="doneDesc">확인 후 영업일 기준 24시간 안에 연락드리겠습니다. 잠시만 기다려 주세요.</p>
       <div class="modal-actions">
         <button class="btn btn-ghost" type="button" data-close>닫기</button>
       </div>
@@ -1012,12 +1233,14 @@
   'use strict';
   var modal = document.getElementById('modal');
   if (!modal) return;
-  var pSafe = document.getElementById('panelSafe'), pApply = document.getElementById('panelApply'), pDone = document.getElementById('panelDone');
+  var pSafe = document.getElementById('panelSafe'), pApply = document.getElementById('panelApply'), pDone = document.getElementById('panelDone'), pList = document.getElementById('panelList');
   var safeProduct = document.getElementById('safeProduct'), applyItem = document.getElementById('applyItem'), applyTitle = document.getElementById('applyTitle');
-  var applyDesc = document.getElementById('applyDesc'), partnerBox = document.getElementById('f-partner'),
-      partnerInput = document.getElementById('applyPartner'), partnerAgree = document.getElementById('partnerAgree');
+  var applyDesc = document.getElementById('applyDesc'), doneTitle = document.getElementById('doneTitle'), doneDesc = document.getElementById('doneDesc');
   var form = document.getElementById('applyForm'), err = document.getElementById('applyError'), submit = document.getElementById('applySubmit');
   var fallback = document.getElementById('applyFallback'), fallbackMail = document.getElementById('fallbackMail');
+  var listForm = document.getElementById('listForm'), listErr = document.getElementById('listError'), listSubmit = document.getElementById('listSubmit');
+  var listFallback = document.getElementById('listFallback'), listFallbackMail = document.getElementById('listFallbackMail');
+  var TERMS_VERSION = 'v2026-12-16';
   var ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
   var lastFocus = null, currentProduct = '';
 
@@ -1025,25 +1248,10 @@
     pSafe.hidden = which !== 'safe';
     pApply.hidden = which !== 'apply';
     pDone.hidden = which !== 'done';
-    if (modal) modal.setAttribute('aria-labelledby', which === 'apply' ? 'applyTitle' : which === 'done' ? 'doneTitle' : 'modalTitle');
+    if (pList) pList.hidden = which !== 'list';
+    if (modal) modal.setAttribute('aria-labelledby', which === 'apply' ? 'applyTitle' : which === 'list' ? 'listTitle' : which === 'done' ? 'doneTitle' : 'modalTitle');
     modal.hidden = false;
     document.documentElement.style.overflow = 'hidden';
-  }
-  function isPartner() {
-    var o = applyItem && applyItem.options[applyItem.selectedIndex];
-    return !!(o && o.getAttribute('data-partner'));
-  }
-  function syncPartner() {
-    if (!partnerBox) return;
-    var on = isPartner();
-    partnerBox.hidden = !on;
-    if (on) {
-      applyTitle.textContent = '파트너 상품 등록';
-      if (applyDesc) applyDesc.textContent = '초기 비용 0원 · 상품이 팔릴 때만 정산합니다. 위탁 수수료는 기본 20%(월 500만 원 미만) → 성장 18%(월 500만~2,000만 원) → 왕좌·떡상 15%(월 2,000만 원 초과 또는 1위 등극) 3구간이고, 배송비는 3,000원 고객 부담(순수 상품가에서만 수수료 정산)입니다. 링 출전 기간 중 자사 채널(인스타그램·카카오톡 채널·자사몰)에 링 매치를 공유하시면 순위 가산점(부스트)을 드립니다. 성함·연락처·이메일과 상품 정보 1칸이면 접수되고, 확인 후 영업일 24시간 안에 연락드립니다.';
-    } else {
-      applyTitle.textContent = '쇼룸 신청';
-      if (applyDesc) applyDesc.textContent = '성함·휴대폰·이메일 3칸이면 끝납니다. 확인 후 영업일 기준 24시간 안에 연락드립니다.';
-    }
   }
   function openSafe(name) {
     lastFocus = document.activeElement;
@@ -1051,22 +1259,21 @@
     currentProduct = name;
     show('safe');
   }
-  function openApply(name, forcePartner) {
+  function openApply(name) {
     lastFocus = document.activeElement;
     currentProduct = name || '';
     err.hidden = true; fallback.hidden = true; form.hidden = false;
     submit.disabled = false; submit.textContent = '신청 보내기';
+    applyTitle.textContent = '쇼룸 신청';
+    if (doneTitle) doneTitle.textContent = '신청이 접수되었습니다';
+    if (doneDesc) doneDesc.textContent = '확인 후 영업일 기준 24시간 안에 연락드리겠습니다. 잠시만 기다려 주세요.';
     form.querySelectorAll('.has-error').forEach(function (el) { el.classList.remove('has-error'); });
     var KEYWORDS = ['라이트실드', '방수', '디퓨저', '사장님'];
-    var wantPartner = !!forcePartner || (!!name && name.indexOf('파트너') > -1);
     var idx = -1;
-    if (wantPartner) {
-      for (var i = 0; i < applyItem.options.length; i++) { if (applyItem.options[i].getAttribute('data-partner')) { idx = i; break; } }
-    } else if (name) {
+    if (name) {
       for (var k = 0; k < KEYWORDS.length; k++) { if (name.indexOf(KEYWORDS[k]) > -1) { idx = k; break; } }
     }
     if (idx > -1) applyItem.selectedIndex = idx;
-    syncPartner();
     show('apply');
     setTimeout(function () { try { form.elements.namedItem('name').focus({ preventScroll: true }); } catch (e) {} }, 80);
   }
@@ -1079,12 +1286,19 @@
   document.addEventListener('click', function (ev) {
     var safeBtn = ev.target.closest('[data-safe]');
     if (safeBtn) { ev.preventDefault(); openSafe(safeBtn.getAttribute('data-safe')); return; }
+    var listBtn = ev.target.closest('[data-list]');
+    if (listBtn) {
+      ev.preventDefault();
+      if (window.gtag) { try { gtag('event', 'list_click', { where: listBtn.getAttribute('data-list') }); } catch (e) {} }
+      openList();
+      return;
+    }
     var applyBtn = ev.target.closest('[data-apply]');
     if (applyBtn) {
       ev.preventDefault();
       var label = applyBtn.getAttribute('data-apply');
       if (window.gtag) { try { gtag('event', 'apply_click', { item: label }); } catch (e) {} }
-      openApply(label, applyBtn.hasAttribute('data-partner-open'));
+      openApply(label);
       return;
     }
     var trackBtn = ev.target.closest('[data-track]');
@@ -1095,11 +1309,6 @@
   var toApply = document.getElementById('safeToApply');
   if (toApply) toApply.addEventListener('click', function () { openApply(currentProduct); });
 
-  /* 파트너 항목을 고르면 상품 링크·제품명·희망가 칸과 수수료 조건 확인이 열린다 */
-  if (applyItem) applyItem.addEventListener('change', syncPartner);
-  if (partnerAgree) partnerAgree.addEventListener('change', function () { if (partnerBox) partnerBox.classList.remove('has-error'); });
-  syncPartner();
-
   form.addEventListener('input', function (ev) {
     var box = ev.target.closest('.field'); if (box) box.classList.remove('has-error');
   });
@@ -1109,7 +1318,6 @@
     err.hidden = true;
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), item = g('item'), memo = g('memo');
-    var partner = g('partner'), wantPartner = isPartner(), agree = !!(partnerAgree && partnerAgree.checked);
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     function warn(fieldId, msg) {
       var box = document.getElementById(fieldId);
@@ -1121,24 +1329,15 @@
     if (!name) return warn('f-name', '성함을 입력해 주세요.');
     if (!phone) return warn('f-phone', '휴대폰 번호를 입력해 주세요.');
     if (!EMAIL_RE.test(email)) return warn('f-email', '이메일 주소를 정확히 입력해 주세요. 안내를 이 주소로 보내드립니다.');
-    if (wantPartner && !agree) {
-      if (partnerBox) partnerBox.classList.add('has-error');
-      err.textContent = '파트너 상품 등록은 위탁 수수료·배송비 정산 조건(3구간 20%→18%→15% · 배송비 3,000원 고객 부담) 확인에 체크해 주세요.';
-      err.hidden = false;
-      try { partnerAgree.focus({ preventScroll: false }); } catch (e) {}
-      return;
-    }
 
     var payload = {
-      _subject: (wantPartner ? '[파트너 입점] ' : '[24시간 타임딜 쇼룸] 신청 · ') + item,
+      _subject: '[24시간 타임딜 쇼룸] 신청 · ' + item,
       _gotcha: '',
       '신청 항목': item,
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,
       '남기실 말': memo || '-',
-      '상품 링크·제품명·희망가': wantPartner ? (partner || '-') : '-',
-      '수수료 조건 확인': wantPartner ? '확인 · 동의' : '-',
       '신청 위치': 'deals 쇼룸',
       email: email, name: name, phone: phone
     };
@@ -1147,7 +1346,7 @@
       var res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
       var out = await res.json().catch(function () { return {}; });
       if (!res.ok || String(out.success) === 'false') throw new Error('send failed');
-      if (window.gtag) { try { gtag('event', 'generate_lead', { form_id: 'deals_showroom', item: item, partner: wantPartner ? 1 : 0 }); } catch (e) {} }
+      if (window.gtag) { try { gtag('event', 'generate_lead', { form_id: 'deals_showroom', item: item }); } catch (e) {} }
       form.hidden = true; pApply.hidden = false;
       pSafe.hidden = true; pDone.hidden = false;
     } catch (e) {
@@ -1155,11 +1354,98 @@
       err.textContent = '지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.';
       err.hidden = false;
       var body = '신청 항목: ' + item + '\n성함: ' + name + '\n휴대폰: ' + phone + '\n이메일: ' + email + '\n남기실 말: ' + (memo || '-');
-      if (wantPartner) { body += '\n상품 링크·제품명·희망가: ' + (partner || '-') + '\n수수료 조건 확인: ' + (agree ? '확인 · 동의' : '-'); }
       fallbackMail.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent('[타임딜 쇼룸] ' + item) + '&body=' + encodeURIComponent(body);
       fallback.hidden = false;
     }
   });
+
+  /* ── 내 상품 30초 무료 올리기 ── */
+  function openList() {
+    lastFocus = document.activeElement;
+    if (!listForm || !pList) return;
+    listErr.hidden = true; listFallback.hidden = true; listForm.hidden = false;
+    listSubmit.disabled = false; listSubmit.textContent = '지금 바로 내 상품 무료로 올리기';
+    listForm.querySelectorAll('.has-error').forEach(function (el) { el.classList.remove('has-error'); });
+    show('list');
+    setTimeout(function () { try { listForm.elements.namedItem('lurl').focus({ preventScroll: true }); } catch (e) {} }, 80);
+  }
+  window.seOpenList = openList;
+
+  if (listForm) {
+    listForm.addEventListener('input', function (ev) {
+      var box = ev.target.closest('.field'); if (box) box.classList.remove('has-error');
+      var ag = document.getElementById('listAgree');
+      if (ag && ag.checked) listErr.hidden = true;
+    });
+
+    listForm.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      listErr.hidden = true;
+      var g = function (k) { var el = listForm.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
+      var lname = g('lname'), lurl = g('lurl'), limg = g('limg'), priceRaw = g('lprice'), contact = g('lcontact'), account = g('laccount');
+      var agreeEl = document.getElementById('listAgree'), agreed = !!(agreeEl && agreeEl.checked);
+      var digits = priceRaw.replace(/[^0-9]/g, '');
+      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      var isEmail = EMAIL_RE.test(contact), isTel = /^[0-9+\-\s().]{7,}$/.test(contact);
+      function bad(fieldId, msg) {
+        var box = document.getElementById(fieldId);
+        if (box) box.classList.add('has-error');
+        listErr.textContent = msg; listErr.hidden = false;
+        var inp = box && box.querySelector('input');
+        if (inp) { try { inp.focus({ preventScroll: false }); } catch (e) {} }
+      }
+      if (!lurl || lurl.indexOf('.') < 0) return bad('lf-url', '상품 판매 링크를 넣어 주세요. 자사몰·스마트스토어·쿠팡 상품 주소면 됩니다.');
+      if (!digits || Number(digits) <= 0) return bad('lf-price', '희망 판매가를 숫자로 넣어 주세요. 예: 13,890');
+      if (!contact || (!isEmail && !isTel)) return bad('lf-contact', '연락처를 넣어 주세요. 전화번호나 이메일 중 하나면 됩니다.');
+      if (!agreed) {
+        listErr.textContent = '맨 아래 동의 칸에 체크해 주세요. 선비·월비 0원, 팔린 건만 수수료(20%→18%→15%) 제외 후 익월 10일 정산, 하자·오배송 반품 자사 처리에 동의하는 칸입니다.';
+        listErr.hidden = false;
+        try { agreeEl.focus({ preventScroll: false }); } catch (e) {}
+        return;
+      }
+      var pretty = Number(digits).toLocaleString('ko-KR');
+      var itemName = lname || lurl.replace(/^https?:\/\//, '').replace(/\/$/, '').slice(0, 60);
+      var kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      function p2(n) { return ('0' + n).slice(-2); }
+      var stamp = kst.getUTCFullYear() + '-' + p2(kst.getUTCMonth() + 1) + '-' + p2(kst.getUTCDate()) + ' ' + p2(kst.getUTCHours()) + ':' + p2(kst.getUTCMinutes()) + ':' + p2(kst.getUTCSeconds()) + ' KST';
+      var payload = {
+        _subject: '[30초 입점] ' + itemName,
+        _gotcha: '',
+        '접수 구분': '30초 원클릭 무료 입점',
+        '상품명': lname || itemName,
+        '판매 링크': lurl,
+        '상품 이미지 링크': limg || '(미첨부 · 판매 링크 내 공개 이미지 사용 동의)',
+        '희망 판매가': pretty + '원',
+        '담당자 연락처': contact,
+        '정산 계좌': account || '(추후 전달)',
+        '약관 동의': '동의 (' + TERMS_VERSION + ' · ' + stamp + ')',
+        '수수료·정산 조건': '0원 · 20%→18%→15% · 익월 10일 정산 · 하자/오배송 자사 처리',
+        terms_agreed: 'Y',
+        terms_version: TERMS_VERSION,
+        submitted_at: stamp,
+        '신청 위치': 'deals 30초 원클릭',
+        email: isEmail ? contact : '', name: lname || itemName, phone: isTel ? contact : ''
+      };
+      listSubmit.disabled = true; listSubmit.textContent = '올리는 중…';
+      try {
+        var res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+        var out = await res.json().catch(function () { return {}; });
+        if (!res.ok || String(out.success) === 'false') throw new Error('send failed');
+        if (window.gtag) { try { gtag('event', 'generate_lead', { form_id: 'deals_oneclick_list', item: itemName, value: Number(digits), terms_version: TERMS_VERSION }); } catch (e) {} }
+        listForm.hidden = true; pList.hidden = false;
+        pSafe.hidden = true; pApply.hidden = true; pDone.hidden = false;
+        doneTitle.textContent = '등록 접수 완료!';
+        doneDesc.innerHTML = '30초 만에 끝났습니다. 링크를 확인해 저희가 상품 등록을 마치고, 팔린 건은 <b>익월 10일</b>에 수수료를 뺀 금액으로 입금해 드립니다.';
+      } catch (e) {
+        listSubmit.disabled = false; listSubmit.textContent = '지금 바로 내 상품 무료로 올리기';
+        listErr.textContent = '지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.';
+        listErr.hidden = false;
+        var lbody = '상품명: ' + (lname || '-') + '\n판매 링크: ' + lurl + '\n상품 이미지: ' + (limg || '(미첨부 · 판매 링크 이미지 사용)') + '\n희망 판매가: ' + pretty + '원\n연락처: ' + contact + '\n정산 계좌: ' + (account || '(추후 전달)') + '\n약관 동의: 동의 (' + TERMS_VERSION + ' · ' + stamp + ')';
+        listFallbackMail.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent('[30초 입점] ' + itemName) + '&body=' + encodeURIComponent(lbody);
+        listFallback.hidden = false;
+      }
+    });
+  }
 })();
 /* ── 무료 관중 응원 (♥) — 로그인 없이 한 번, 브라우저에 저장 ── */
 (function () {
