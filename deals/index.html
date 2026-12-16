@@ -366,7 +366,7 @@
   .terms[open] summary::after{content:"–"}
   .terms .terms-body{padding:0 13px 13px; font-size:10.8px; line-height:1.72; color:var(--muted)}
   .terms ol{margin:0; padding-left:15px; display:grid; gap:5px}
-  .terms b{color:var(--text); font-weight:850}
+  .terms li b{display:block; margin-bottom:1px; color:var(--text); font-weight:850}
   .terms-foot{margin:8px 0 0; padding-top:8px; border-top:1px dashed var(--line); font-size:10px; color:var(--muted2)}
   .img-note{margin:6px 0 0; padding-left:2px; font-size:10.5px; line-height:1.6; color:var(--muted2)}
   .img-note b{color:var(--muted)}
@@ -1432,8 +1432,8 @@
         var out = await res.json().catch(function () { return {}; });
         if (!res.ok || String(out.success) === 'false') throw new Error('send failed');
         if (window.gtag) { try { gtag('event', 'generate_lead', { form_id: 'deals_oneclick_list', item: itemName, value: Number(digits), terms_version: TERMS_VERSION }); } catch (e) {} }
-        listForm.hidden = true; pList.hidden = false;
-        pSafe.hidden = true; pApply.hidden = true; pDone.hidden = false;
+        listForm.hidden = true;
+        show('done');
         doneTitle.textContent = '등록 접수 완료!';
         doneDesc.innerHTML = '30초 만에 끝났습니다. 링크를 확인해 저희가 상품 등록을 마치고, 팔린 건은 <b>익월 10일</b>에 수수료를 뺀 금액으로 입금해 드립니다.';
       } catch (e) {
