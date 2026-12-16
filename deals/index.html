@@ -947,7 +947,7 @@
     <!-- 완료 -->
     <div class="modal-done" id="panelDone" hidden>
       <p class="mark" aria-hidden="true">✓</p>
-      <h2>신청이 접수되었습니다</h2>
+      <h2 id="doneTitle">신청이 접수되었습니다</h2>
       <p class="modal-desc">확인 후 영업일 기준 24시간 안에 연락드리겠습니다. 잠시만 기다려 주세요.</p>
       <div class="modal-actions">
         <button class="btn btn-ghost" type="button" data-close>닫기</button>
@@ -1025,6 +1025,7 @@
     pSafe.hidden = which !== 'safe';
     pApply.hidden = which !== 'apply';
     pDone.hidden = which !== 'done';
+    if (modal) modal.setAttribute('aria-labelledby', which === 'apply' ? 'applyTitle' : which === 'done' ? 'doneTitle' : 'modalTitle');
     modal.hidden = false;
     document.documentElement.style.overflow = 'hidden';
   }
