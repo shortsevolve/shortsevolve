@@ -12,23 +12,23 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build-stamp" content="2026-12-17 13:20 KST">
+<meta name="build-stamp" content="2026-12-17 13:45 KST">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAF7F0">
 <title>제조사·브랜드 입점 · 내 상품 10초 만에 무료 입점 | 쇼츠 에볼브</title>
-<meta name="description" content="단 5개만 엄선하는 프리미엄 쇼룸에 내 상품을 10초 만에 무료로 올리세요. 선비·월비·입점비 0원, 팔린 건만 수수료(20%→18%→15%), 구매확정일 기준 월 2회 정산(당월 25일·익월 10일). 명함 5칸과 제품명만 있으면 됩니다.">
+<meta name="description" content="단 5개만 엄선하는 프리미엄 쇼룸에 내 상품을 10초 만에 무료로 올리세요. 선비·월비·입점비 0원, 팔린 건만 수수료. 수수료율과 정산·계약 세부 조건은 사업자등록번호 인증 후 확인하실 수 있습니다.">
 <link rel="canonical" href="https://shortsevolve.com/deals/partner/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="쇼츠 에볼브 · SHORTS EVOLVE">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="제조사·브랜드 입점 · 내 상품 10초 만에 무료 입점 | 쇼츠 에볼브">
-<meta property="og:description" content="단 5개만 엄선하는 프리미엄 쇼룸. 선비·월비·입점비 0원, 팔린 건만 수수료 20%→18%→15%, 월 2회 정산(25일·10일). 명함 5칸 + 제품명이면 접수 끝.">
+<meta property="og:description" content="단 5개만 엄선하는 프리미엄 쇼룸. 선비·월비·입점비 0원, 팔린 건만 수수료. 수수료율·정산·계약 세부 조건은 사업자등록번호 인증 후 확인하실 수 있습니다.">
 <meta property="og:url" content="https://shortsevolve.com/deals/partner/">
 <meta property="og:image" content="https://shortsevolve.com/deals/assets/og-deals.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="제조사·브랜드 입점 · 내 상품 10초 만에 무료 입점">
-<meta name="twitter:description" content="선비·월비·입점비 0원 · 팔린 건만 수수료 20%→18%→15% · 월 2회 정산(25일·10일). 명함 5칸 + 제품명이면 접수 끝.">
+<meta name="twitter:description" content="선비·월비·입점비 0원 · 팔린 건만 수수료 · 수수료율과 정산 조건은 사업자등록번호 인증 후 확인.">
 <meta name="twitter:image" content="https://shortsevolve.com/deals/assets/og-deals.jpg">
 <link rel="icon" href="../assets/logo.jpg">
 <style>
@@ -135,6 +135,40 @@
   .facts b{display:block; font-size:13px; font-weight:900; color:var(--text)}
   .facts span{display:block; margin-top:4px; font-size:10.5px; line-height:1.5; color:var(--muted2)}
   @media (max-width:820px){ .facts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .facts.facts-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+  /* ── 사업자번호 잠금 창 ── */
+  .gate{position:relative; max-width:540px; margin:24px 0 0; padding:26px 22px 22px; border:1px solid var(--gold); border-radius:24px;
+    background:radial-gradient(ellipse 74% 66% at 100% 0%, var(--gold-soft), transparent 66%), linear-gradient(160deg, var(--card3), var(--card)); box-shadow:var(--shadow)}
+  .gate-badge{display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:var(--gold-soft); font-size:21px; line-height:1}
+  .gate-kicker{margin:13px 0 0; font-size:10px; font-weight:900; letter-spacing:.16em; color:var(--gold)}
+  .gate-title{margin:5px 0 0; font-size:clamp(19px,2.7vw,23px); line-height:1.3; letter-spacing:-.02em; font-weight:900}
+  .gate-lead{margin:8px 0 0; font-size:12.5px; line-height:1.72; color:var(--muted)}
+  .gate-lead b{color:var(--text); font-weight:900}
+  #gateForm{margin-top:15px}
+  #bizNo{font-size:18px; font-weight:850; letter-spacing:.05em; font-variant-numeric:tabular-nums}
+  .gate-help{margin:6px 0 0; font-size:10.5px; line-height:1.6; color:var(--muted2)}
+  .gate-btn{width:100%; margin-top:14px}
+  .gate-note{margin:10px 0 0; font-size:10.5px; line-height:1.65; color:var(--muted2)}
+  .gate-shop{margin:14px 0 0; padding-top:12px; border-top:1px dashed var(--line); font-size:11.5px; color:var(--muted2)}
+  .gate-shop a{color:var(--accent); font-weight:850}
+  @media (max-width:620px){
+    .facts.facts-3{grid-template-columns:1fr}
+    .facts.facts-3 li{display:flex; align-items:baseline; gap:8px; padding:10px 13px}
+    .facts.facts-3 b{font-size:12.5px}
+    .facts.facts-3 span{margin-top:0; font-size:10.5px}
+    .gate{padding:22px 16px 18px; margin-top:18px}
+  }
+
+  /* ── 잠금 해제 후 상태 바 ── */
+  .unlocked{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; justify-content:space-between; margin:26px 0 0; padding:14px 16px;
+    border:1px solid var(--accent); border-radius:16px; background:var(--accent-soft); scroll-margin-top:calc(var(--navh) + 14px)}
+  .field input[readonly]{background:var(--accent-soft); border-style:dashed; font-weight:850; letter-spacing:.03em; font-variant-numeric:tabular-nums; cursor:default}
+  .unlocked b{display:block; font-size:13px; font-weight:900; color:var(--text)}
+  .unlocked small{display:block; margin-top:3px; font-size:11px; line-height:1.55; color:var(--muted)}
+  .unlocked .btn{padding:10px 15px; font-size:12.5px; flex:0 0 auto}
+  .unlocked .lockmark{display:inline-block; margin-right:5px; font-size:11px}
+  .biz-chip{font-variant-numeric:tabular-nums; letter-spacing:.03em}
 
   section{padding:50px 0; scroll-margin-top:calc(var(--navh) + 10px)}
   .sec-head{max-width:40em; margin-bottom:20px}
@@ -266,7 +300,7 @@
     {
       "@type": "Question",
       "name": "입점은 무료인가요? 수수료와 정산은 어떻게 되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "선납금·월 이용료·입점비는 모두 0원이고, 안 팔리면 받을 것도 나갈 것도 없습니다. 수수료는 많이 팔수록 내려가는 3구간입니다 — 기본 20%(월 판매 500만 원 미만), 성장 18%(월 500만~2,000만 원), 왕좌·떡상 15%(월 2,000만 원 초과 또는 1위). 정산은 구매확정일 기준 월 2회입니다. 매월 1~15일 구매확정분은 당월 25일, 16~말일 구매확정분은 익월 10일에 계좌로 입금하고 정산서를 함께 보냅니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "선납금·월 이용료·입점비는 모두 0원이고, 안 팔리면 받을 것도 나갈 것도 없습니다. 수수료는 많이 팔수록 내려가는 3구간이며, 구매확정일 기준 월 2회 정산합니다. 구체적인 수수료율과 정산일·배송비·반품 조건은 계약 조건에 해당해 사업자등록번호 인증 후에 확인하실 수 있습니다." }
     },
     {
       "@type": "Question",
@@ -307,26 +341,50 @@
 </header>
 
 <main>
-  <!-- 제조사 입점 (옛 /deals/#oneclick 이 오던 자리) -->
+  <!-- 제조사 입점 (옛 /deals/#oneclick 이 오던 자리) — 사업자등록번호 잠금 -->
   <section class="hero" id="oneclick" aria-labelledby="heroTitle">
     <div class="wrap">
       <p class="kicker">FOR MAKERS · 제조사·브랜드 전용</p>
       <h1 id="heroTitle">단 5개만 엄선하는 프리미엄 쇼룸,<br><span class="g">내 상품 10초 만에 무료 입점</span></h1>
-      <p class="lead">하루 다섯 자리만 열리는 쇼룸입니다. 팔리는 상품 다섯 개만 엄선해 집중해서 올립니다. 선비·월비·입점비 <b>0원</b>, 종이 계약서도 별도 심사도 없습니다. 명함에 적힌 다섯 칸(회사명·대표자 성명·회사 주소·휴대폰·이메일)과 제품명만 남겨 주시면 상품 등록부터 쇼츠·구글 쇼핑·쇼룸까지 품격 있게 제작해 올려 드리고, 팔린 건에서만 수수료를 받습니다.</p>
-      <div class="hero-cta">
-        <button class="btn btn-primary btn-big" type="button" data-list="상단 히어로 · 10초 무료 입점">지금 바로 내 상품 무료로 올리기</button>
-        <a class="btn btn-ghost" href="tel:+821033580158">전화 상담 010-3358-0158</a>
-      </div>
-      <p class="hero-note">누르면 등록창이 열립니다 · 회원가입 없음 · 결제 없음</p>
-      <ul class="facts">
-        <li><b>안 팔리면 0원</b><span>비용은 팔린 건에서만</span></li>
-        <li><b>월 2회 정산</b><span>25일 · 10일 입금</span></li>
-        <li><b>수수료 20→18→15%</b><span>많이 팔수록 내려갑니다</span></li>
-        <li><b>반품·하자 자사 처리</b><span>제조사가 직접 처리</span></li>
+      <p class="lead">하루 다섯 자리만 열리는 쇼룸입니다. 팔리는 상품 다섯 개만 엄선해 집중해서 올립니다.</p>
+      <ul class="facts facts-3">
+        <li><b>초기 비용 0원</b><span>선납금·월비·입점비 없음</span></li>
+        <li><b>5개 엄선 타임딜 쇼룸</b><span>하루 다섯 자리만</span></li>
+        <li><b>판매 후 월 2회 정산</b><span>팔린 건에서만</span></li>
       </ul>
-      <p class="hero-shoplink">쇼핑객이 보는 쇼룸은 <a href="/deals/">shortsevolve.com/deals/</a> 입니다.</p>
+
+      <!-- 잠금 창 -->
+      <div class="gate" id="gate">
+        <div class="gate-badge" aria-hidden="true">🔒</div>
+        <p class="gate-kicker">PARTNER ONLY · 사업자 인증</p>
+        <h2 class="gate-title">사업자등록번호 10자리로 확인</h2>
+        <p class="gate-lead">수수료율·정산·배송비·반품·계약 세부 조건과 입점 신청서는 <b>사업자등록번호 인증 후</b>에 확인하실 수 있습니다.</p>
+        <form id="gateForm" novalidate autocomplete="off">
+          <label class="field" for="bizNo">
+            <span class="field-top"><span>사업자등록번호</span><span class="req">10자리</span></span>
+            <input id="bizNo" name="bizNo" type="text" inputmode="numeric" maxlength="12" autocomplete="off" spellcheck="false" placeholder="000-00-00000" aria-describedby="gateHelp gateError">
+          </label>
+          <p class="gate-help" id="gateHelp">숫자만 넣으셔도 000-00-00000 형태로 자동 정리됩니다.</p>
+          <p class="modal-error" id="gateError" role="alert" hidden></p>
+          <button class="btn btn-primary btn-big gate-btn" id="gateBtn" type="submit">잠금 해제 · 상세 조건 확인</button>
+        </form>
+        <p class="gate-note">입력하신 사업자등록번호는 이 화면의 잠금 해제와 입점 신청서 자동 입력에만 쓰입니다.</p>
+        <p class="gate-shop">상품을 구매하러 오셨다면 <a href="/deals/">쇼핑객 쇼룸으로 이동</a></p>
+      </div>
     </div>
   </section>
+
+  <!-- 잠금 해제 후에만 보이는 상세 영역 -->
+  <div id="detail" hidden>
+  <div class="wrap">
+    <div class="unlocked" id="unlockedBar">
+      <div>
+        <b><span class="lockmark" aria-hidden="true">🔓</span>사업자 인증 완료 · <span class="biz-chip" id="bizChip">000-00-00000</span></b>
+        <small>이 번호는 아래 입점 신청서에 자동으로 채워집니다. 수수료·정산·계약 조건을 확인하신 뒤 신청해 주세요.</small>
+      </div>
+      <button class="btn btn-gold" type="button" data-list="인증 완료 · 입점 신청서">입점 신청서 작성</button>
+    </div>
+  </div>
 
   <!-- 10초 입점 3단계 -->
   <section aria-labelledby="stepsTitle">
@@ -465,6 +523,7 @@
       </div>
     </div>
   </section>
+  </div><!-- /#detail : 사업자 인증 후 나타나는 상세 영역 -->
 </main>
 
 <footer>
@@ -500,6 +559,10 @@
       <p class="modal-desc">명함 정보 다섯 칸(회사명·대표자·주소·휴대폰·이메일)과 제품명, 동의 체크 하나면 10초면 끝납니다. 선납금·월비·입점비 <b>0원</b>, 안 팔리면 <b>0원</b>입니다.</p>
       <form id="listForm" class="list-form" novalidate>
         <div class="step-head"><i>1</i>회사·담당 정보 (명함 기본 5항목)</div>
+        <label class="field" id="lf-biz">
+          <span class="field-top"><span>사업자등록번호</span><span class="req">인증됨</span></span>
+          <input name="lbiz" type="text" inputmode="numeric" maxlength="12" autocomplete="off" readonly placeholder="000-00-00000">
+        </label>
         <label class="field" id="lf-company">
           <span class="field-top"><span>회사명</span><span class="req">필수</span></span>
           <input name="lcompany" type="text" maxlength="80" autocomplete="organization" placeholder="예: ㈜한빛상사">
@@ -632,6 +695,90 @@
   paint(root.getAttribute('data-theme'));
 })();
 
+/* ── 사업자등록번호 10자리 잠금 ── */
+(function () {
+  'use strict';
+  var KEY = 'se-partner-biz-v1';
+  var gate = document.getElementById('gate');
+  var detail = document.getElementById('detail');
+  var form = document.getElementById('gateForm');
+  var input = document.getElementById('bizNo');
+  var err = document.getElementById('gateError');
+  var chip = document.getElementById('bizChip');
+  if (!gate || !detail || !form || !input) return;
+  var current = '';
+
+  function digitsOf(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+  function fmt(v) {
+    var d = digitsOf(v).slice(0, 10);
+    if (d.length < 4) return d;
+    if (d.length < 6) return d.slice(0, 3) + '-' + d.slice(3);
+    return d.slice(0, 3) + '-' + d.slice(3, 5) + '-' + d.slice(5);
+  }
+  /* 한국 사업자등록번호 체크섬 — 가중치 [1,3,7,1,3,7,1,3,5] + 9번째 자리*5/10 내림 */
+  function validBiz(d) {
+    if (!/^[0-9]{10}$/.test(d)) return false;
+    var w = [1, 3, 7, 1, 3, 7, 1, 3, 5], s = 0, i;
+    for (i = 0; i < 9; i++) s += Number(d.charAt(i)) * w[i];
+    s += Math.floor(Number(d.charAt(8)) * 5 / 10);
+    return ((10 - (s % 10)) % 10) === Number(d.charAt(9));
+  }
+  function setBiz(text) {
+    current = text;
+    input.value = text;
+    if (chip) chip.textContent = text;
+    var f = document.querySelector('#listForm input[name="lbiz"]');
+    if (f) f.value = text;
+  }
+  function unlock(text, quiet) {
+    setBiz(text);
+    gate.hidden = true;
+    detail.hidden = false;
+    try { sessionStorage.setItem(KEY, text); } catch (e) {}
+    if (!quiet && window.gtag) { try { gtag('event', 'partner_unlock', { page: 'deals_partner' }); } catch (e) {} }
+  }
+  /* 신청서 쪽에서 읽어 가는 값 */
+  window.sePartnerBiz = function () { return current; };
+  window.sePartnerLocked = function () { return detail.hidden; };
+
+  input.addEventListener('input', function () {
+    var atEnd = input.selectionStart === input.value.length;
+    input.value = fmt(input.value);
+    if (atEnd) { try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {} }
+    err.hidden = true;
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = digitsOf(input.value);
+    if (!validBiz(d)) {
+      err.textContent = '올바른 10자리 사업자등록번호를 입력해 주세요.';
+      err.hidden = false;
+      try { input.focus({ preventScroll: false }); } catch (e) {}
+      if (window.gtag && d.length === 10) { try { gtag('event', 'partner_gate_fail', { page: 'deals_partner' }); } catch (e) {} }
+      return;
+    }
+    unlock(fmt(d));
+    var bar = document.getElementById('unlockedBar');
+    setTimeout(function () { try { (bar || detail).scrollIntoView({ block: 'start' }); } catch (e) {} }, 60);
+  });
+
+  /* 이번 방문(탭) 안에서 이미 인증했다면 유지 — 새 방문자는 항상 잠금 화면부터 */
+  var saved = '';
+  try { saved = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+  if (saved && validBiz(digitsOf(saved))) { unlock(fmt(saved), true); }
+
+  /* 옛 외부 메일의 /deals/#oneclick 으로 들어와도 잠금 창이 첫 화면 */
+  if ((location.hash || '').toLowerCase() === '#oneclick') {
+    setTimeout(function () {
+      try {
+        if (detail.hidden) { gate.scrollIntoView({ block: 'start' }); }
+        else { document.getElementById('partner-fee').scrollIntoView({ block: 'start' }); }
+      } catch (e) {}
+    }, 60);
+  }
+})();
+
 /* ── 입점 · 상담 모달 ── */
 (function () {
   'use strict';
@@ -661,7 +808,14 @@
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
   function openList() {
+    if (window.sePartnerLocked && window.sePartnerLocked()) {
+      var g = document.getElementById('bizNo');
+      if (g) { try { g.focus({ preventScroll: false }); } catch (e) {} }
+      return;
+    }
     lastFocus = document.activeElement;
+    var bizEl = listForm.elements.namedItem('lbiz');
+    if (bizEl && window.sePartnerBiz) { var bt = window.sePartnerBiz(); if (bt) bizEl.value = bt; }
     listErr.hidden = true; listFallback.hidden = true; listForm.hidden = false;
     listSubmit.disabled = false; listSubmit.textContent = '지금 바로 내 상품 무료로 올리기';
     listForm.querySelectorAll('.has-error').forEach(function (el) { el.classList.remove('has-error'); });
@@ -706,6 +860,9 @@
     listErr.hidden = true;
     var g = function (k) { var el = listForm.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var lcompany = g('lcompany'), lceo = g('lceo'), laddr = g('laddr'), phone = g('lphone'), lemail = g('lemail'), lname = g('lname');
+    var bizEl2 = listForm.elements.namedItem('lbiz');
+    var bizText = bizEl2 && bizEl2.value ? bizEl2.value.trim() : (window.sePartnerBiz ? window.sePartnerBiz() : '');
+    var bizDigits = bizText.replace(/[^0-9]/g, '');
     var agreeEl = document.getElementById('listAgree'), agreed = !!(agreeEl && agreeEl.checked);
     var phoneDigits = phone.replace(/[^0-9]/g, '');
     if (phoneDigits.indexOf('82') === 0) phoneDigits = '0' + phoneDigits.slice(2);
@@ -718,6 +875,7 @@
       var inp = box && box.querySelector('input');
       if (inp) { try { inp.focus({ preventScroll: false }); } catch (e) {} }
     }
+    if (!bizDigits || bizDigits.length !== 10) return bad('lf-biz', '사업자등록번호를 확인해 주세요. 위 잠금 창에서 10자리를 인증하시면 자동으로 채워집니다.');
     if (!lcompany) return bad('lf-company', '회사명을 입력해 주세요. 예: ㈜한빛상사');
     if (!lceo) return bad('lf-ceo', '대표자 성명을 입력해 주세요. 예: 홍길동');
     if (!laddr) return bad('lf-addr', '회사 주소를 입력해 주세요. 예: 서울시 강남구 테헤란로 123, 4층');
@@ -737,6 +895,8 @@
       _subject: '[10초 입점] ' + lcompany + ' · ' + lname,
       _gotcha: '',
       '접수 구분': '10초 초간단 무료 입점',
+      '사업자등록번호': bizText,
+      '사업자등록번호(숫자)': bizDigits,
       '회사명': lcompany,
       '대표자 성명': lceo,
       '회사 주소': laddr,
@@ -748,6 +908,7 @@
       terms_agreed: 'Y',
       terms_version: TERMS_VERSION,
       submitted_at: stamp,
+      biz_no: bizDigits,
       '신청 위치': 'deals partner 10초 입점',
       email: lemail, name: lceo, phone: phone
     };
@@ -765,7 +926,7 @@
       listSubmit.disabled = false; listSubmit.textContent = '지금 바로 내 상품 무료로 올리기';
       listErr.textContent = '지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.';
       listErr.hidden = false;
-      var lbody = '회사명: ' + lcompany + '\n대표자 성명: ' + lceo + '\n회사 주소: ' + laddr + '\n휴대폰 번호: ' + phone + '\n이메일: ' + lemail + '\n제품명: ' + lname + '\n약관 동의: 동의 (' + TERMS_VERSION + ' · ' + stamp + ')';
+      var lbody = '사업자등록번호: ' + bizText + '\n회사명: ' + lcompany + '\n대표자 성명: ' + lceo + '\n회사 주소: ' + laddr + '\n휴대폰 번호: ' + phone + '\n이메일: ' + lemail + '\n제품명: ' + lname + '\n약관 동의: 동의 (' + TERMS_VERSION + ' · ' + stamp + ')';
       listFallbackMail.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent('[10초 입점] ' + lcompany + ' · ' + lname) + '&body=' + encodeURIComponent(lbody);
       listFallback.hidden = false;
     }
@@ -832,10 +993,7 @@
     }
   });
 
-  /* 옛 외부 메일의 /deals/#oneclick → 이 페이지 #oneclick 으로 들어온 경우 */
-  if ((location.hash || '').toLowerCase() === '#oneclick') {
-    setTimeout(function () { try { document.getElementById('oneclick').scrollIntoView({ block: 'start' }); } catch (e) {} }, 60);
-  }
+  /* 옛 외부 메일의 /deals/#oneclick 처리 및 잠금 상태 확인은 위 잠금 스크립트에서 합니다. */
 })();
 </script>
 </body>
