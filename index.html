@@ -101,7 +101,7 @@
     .hero-grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(330px,.9fr); align-items: center; gap: clamp(38px, 7vw, 92px); }
     .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
     .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
-    h1 { margin: 20px 0 20px; max-width: 700px; font-size: clamp(39px, 5.3vw, 68px); line-height: 1.18; letter-spacing: -.055em; font-weight: 800; }
+    h1 { margin: 18px 0 16px; max-width: 700px; font-size: clamp(34px, 4.7vw, 60px); line-height: 1.16; letter-spacing: -.055em; font-weight: 800; }
     h1 .accent { color: var(--se-c18); }
     .hero-sub { margin: 0; color: var(--se-c19); font-size: clamp(16px, 1.65vw, 19px); font-weight: 550; }
     .hero-note { margin: 16px 0 0; max-width: 520px; color: var(--muted); font-size: 14px; }
@@ -254,15 +254,18 @@
     }
     @media (max-width: 640px) {
       .wrap { width: min(var(--max), calc(100% - 34px)); }
-      .nav { min-height: 68px; }
-      .nav-links { gap: 12px; }
+      .nav { min-height: 64px; gap: 14px; }
+      .nav-links { gap: 10px; }
       .nav-links a:not(.nav-cta) { display: none; }
-      .nav-cta { padding: 9px 12px; font-size: 11px; }
-      .hero { padding: 58px 0 50px; }
-      h1 { font-size: clamp(36px, 10vw, 49px); }
-      .hero-sub { font-size: 15px; }
-      .hero-note { font-size: 13px; }
-      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .nav-cta { padding: 10px 14px; font-size: 12px; }
+      .hero { padding: 34px 0 44px; }
+      .eyebrow { font-size: 10px; letter-spacing: .18em; }
+      .eyebrow::before { width: 20px; }
+      h1 { font-size: clamp(29px, 8.4vw, 46px); line-height: 1.15; margin: 14px 0 13px; }
+      .hero-sub { font-size: 14.5px; line-height: 1.5; }
+      .hero-note { margin-top: 12px; font-size: 12.5px; line-height: 1.62; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 22px; }
+      .hero-proof { margin-top: 16px; font-size: 11.5px; gap: 9px; }
       .btn { width: 100%; }
       .showcase { min-height: 340px; border-radius: 23px; }
       .phone { width: 186px; height: 298px; }
@@ -723,12 +726,6 @@
       .mod-tabbar label { font-size: 11px; padding: 8px 11px; }
       table.mod-table { font-size: 12px; }
     }
-    /* 지난 마감 배너를 대신하는 상시 안내 띠 */
-    .se-modular-strip { display: block; margin: 0; padding: 9px 18px; text-align: center; font-size: 12.5px; line-height: 1.55; font-weight: 550; color: var(--se-c158); letter-spacing: -.01em; word-break: keep-all;
-      background: linear-gradient(90deg, var(--se-c1), var(--se-c156) 52%, var(--se-c1)); border-bottom: 1px solid var(--se-c173); position: relative; z-index: 31; }
-    .se-modular-strip b { color: var(--se-c18); font-weight: 850; }
-    .se-modular-strip span.s-dot { display: inline-block; margin: 0 6px; opacity: .55; }
-    @media (max-width: 640px) { .se-modular-strip { font-size: 11px; padding: 8px 12px; line-height: 1.5; } }
   </style>
 <style id="seThemeUI">
     /* ===== 상단 테마 전환 스위치 (2026-12-15) ===== */
@@ -789,7 +786,6 @@ html[data-theme="dark"]{color-scheme:dark;--se-c1:#08100E;--se-c2:#0B1814;--se-c
 </style>
 </head>
 <body>
-<div class="se-modular-strip" role="note"><b>모듈 단품 상시</b><span class="s-dot">·</span>필요한 것만 골라 담는 단가표<span class="s-dot">—</span>A-1 영상 <b>80만</b> · C-1 홈페이지 <b>30만</b> · C-5·C-6 <b>각 10만</b>부터<span class="s-dot">·</span>세팅 후 인계</div>
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="쇼츠 에볼브 홈">
@@ -1440,7 +1436,7 @@ html[data-theme="dark"]{color-scheme:dark;--se-c1:#08100E;--se-c2:#0B1814;--se-c
             <p class="se-steps-t">공식 접수 절차</p>
             <ol>
               <li><b>1단계</b>홈페이지 17초 무료 샘플 신청란 접수</li>
-              <li><b>2단계</b>제작총괄 한유진 팀장 소통 및 17초 샘플 제작<em>최종 승인 후 전달 · 무료 수정 1회</em></li>
+              <li><b>2단계</b>제작총괄 한유진 팀장 소통 및 17초 샘플 제작<em>최종 승인 후 전달</em></li>
               <li><b>3단계</b>본 계약 진행 시 장시헌 대표 직접 상담</li>
             </ol>
           </div>
@@ -1486,7 +1482,7 @@ html[data-theme="dark"]{color-scheme:dark;--se-c1:#08100E;--se-c2:#0B1814;--se-c
         <p class="se-steps-t">공식 접수 절차</p>
         <ol>
           <li><b>1단계</b>홈페이지 17초 무료 샘플 신청란 접수<em>아래 신청란에 남겨 주시면 바로 시작됩니다.</em></li>
-          <li><b>2단계</b>제작총괄 한유진 팀장 소통 및 17초 샘플 제작<em>최종 승인 후 전달 · 무료 수정 1회</em></li>
+          <li><b>2단계</b>제작총괄 한유진 팀장 소통 및 17초 샘플 제작<em>최종 승인 후 전달</em></li>
           <li><b>3단계</b>본 계약 진행 시 장시헌 대표 직접 상담<em>구성·일정·계약 조건을 대표가 직접 확정합니다.</em></li>
         </ol>
       </div>
