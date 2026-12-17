@@ -119,6 +119,11 @@
     @media (max-width: 860px) {
       .nav-links a:not(.nav-cta) { display: none; }
     }
+    /* 좁은 폰: 브랜드 워드마크를 접어 상단 바가 화면 폭을 밀지 않게 한다 */
+    @media (max-width: 560px) {
+      .brand-name { display: none; }
+      .nav { gap: 12px; }
+    }
 
     /* crumb */
     .crumb { padding: 26px 0 0; color: var(--muted-2); font-size: 12px; letter-spacing: .01em; }

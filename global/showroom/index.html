@@ -129,10 +129,15 @@
     .bagbtn .count { min-width: 18px; height: 18px; border-radius: 999px; background: var(--gold); color: var(--white); font-size: 10.5px; display: inline-grid; place-items: center; padding: 0 5px; }
     @media (max-width: 940px) { .nav a.navx { display: none; } .nav { gap: 16px; } }
     @media (max-width: 620px) {
-      .bar { min-height: 60px; }
+      .bar { min-height: 60px; gap: 10px; }
       .brand small { display: none; }
       .nav { gap: 12px; }
       .bagbtn { padding: 8px 12px; font-size: 12px; }
+      /* 폰: 헤더 링크·언어 핀을 접는다(같은 목적지는 하단 footer에 있음) — 상단 바가 화면 폭을 밀지 않게 */
+      .nav a { display: none; }
+    }
+    @media (max-width: 520px) {
+      .brand span { display: none; }
     }
 
     /* ---------- hero ---------- */
@@ -1132,6 +1137,7 @@
         <a href="../">Global home</a>
         <a href="../guide/">Global guide</a>
         <a href="../../hub/">Link hub</a>
+        <a href="../../" hreflang="ko" lang="ko">한국어 사이트</a>
         <a href="https://www.youtube.com/@shortsevolvekr" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a href="https://www.instagram.com/shortsevolve" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="mailto:shortsevolve.ai@gmail.com">Email</a>

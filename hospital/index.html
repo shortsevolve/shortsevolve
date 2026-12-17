@@ -456,9 +456,11 @@ body.consult-open{overflow:hidden}
       .showreel-points li { grid-template-columns: 1fr; gap: 3px; }
       .showreel-actions { display: grid; grid-template-columns: 1fr; }
     }
-    @media (min-width: 641px) and (max-width: 1000px) {
+    /* 태블릿·중간 폭(641~1279px): 상단 메뉴 가로 넘침 없이 핵심 CTA·테마·타임딜·언어만 고정 노출 */
+    @media (min-width: 641px) and (max-width: 1279px) {
       .nav-links { gap: 12px; font-size: 12px; }
       .nav-cta { padding: 10px 13px; }
+      .nav-links a:not(.nav-cta):not(.nav-deal):not(.lang-switch) { display: none; }
     }
     @media (min-width: 641px) and (max-width: 760px) {
       .nav-links a:not(.nav-cta) { display: none; }
@@ -751,6 +753,7 @@ body.consult-open{overflow:hidden}
     .se-theme button:focus-visible { outline: 2px solid var(--se-c4); outline-offset: 2px; }
     @media (min-width: 1001px) { .topbar .nav { gap: 14px; } .topbar .nav-links { gap: 12px; font-size: 12.5px; } .topbar .nav-cta { padding: 10px 14px; } .topbar .nav .lang-switch { padding-left: 8px; padding-right: 8px; } .se-theme { margin-left: 2px; } }
     .topbar .nav-links > a, .topbar .nav-links > button { white-space: nowrap; }
+    @media (min-width: 1280px) { .topbar .nav-links { gap: 10px; font-size: 12px; } .topbar .nav .lang-switch { padding-left: 7px; padding-right: 7px; } }
     @media (max-width: 640px) { .se-theme { padding: 2px; } .se-theme button { padding: 4px 6px; font-size: 9.5px; } }
     html.se-theming, html.se-theming *, html.se-theming *::before, html.se-theming *::after { transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease !important; }
 
