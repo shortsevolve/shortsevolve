@@ -135,14 +135,14 @@
   /* ── 1위 선수 실사 · 5인 라인업 · 공유 필 · 영상 슬롯 ── */
   .hero-visual{display:grid; gap:10px; min-width:0}
   .hero-shot{position:relative; margin:0; max-width:480px; border:1px solid var(--line); border-radius:22px; overflow:hidden; background:var(--imgbg); box-shadow:var(--shadow)}
-  @media (max-width:980px){ .hero-shot{max-width:none} }
+  @media (max-width:980px){ .hero-shot{max-width:none} .show-grid{max-width:none} }
   .hero-shot img{width:100%; height:auto; aspect-ratio:1/1; object-fit:cover}
   .hero-shot-cap{position:absolute; left:0; right:0; bottom:0; display:flex; align-items:center; gap:8px; padding:12px 13px 10px; background:linear-gradient(0deg, rgba(8,20,14,.82), rgba(8,20,14,0)); color:#F4FBF7; font-size:11.5px; font-weight:800}
   .hero-rank{padding:3px 8px; border-radius:7px; background:var(--gold); color:#221A02; font-weight:900; white-space:nowrap}
   .hero-shot-name{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .hero-shot-price{margin-left:auto; font-size:13px; font-weight:900; white-space:nowrap}
   /* 위 큰 카드 1명 + 아래 2×2 그리드 4명(누르면 자리 바뀜) */
-  .show-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:0; padding:0; list-style:none}
+  .show-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:0; padding:0; list-style:none; max-width:480px}
   .show-grid li{min-width:0}
   .show-tile{position:relative; display:flex; flex-direction:column; width:100%; height:100%; padding:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--card); color:inherit; font:inherit; text-align:left; cursor:pointer; transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease}
   .show-tile:hover{border-color:var(--accent); box-shadow:var(--shadow)}
