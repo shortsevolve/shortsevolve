@@ -12,17 +12,17 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build-stamp" content="2026-12-17 11:55 KST">
+<meta name="build-stamp" content="2026-12-17 12:53 KST">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAF7F0">
 <title>5인 선수 쇼룸 · 매일 5명의 선수가 겨루는 17초 쇼룸 | 쇼츠 에볼브</title>
-<meta name="description" content="매일 5명의 선수가 17초 영상으로 겨루는 쇼룸입니다. 방수 코팅 스프레이 1+1 9,900원 · 융털 기모 방한 넥워머 1+1 9,900원 · PLAB 강아지 순한샴푸 12,900원 · 실리콘 강아지 발세척컵 12,400원 · 니트 레그워머 1+1 9,900원. 5종 모두 무료배송, 출고 2~3영업일, 수령 후 7일 교환·환불. 결제는 네이버 스마트스토어 승인 즉시 열리고 지금은 오픈 알림을 신청받습니다.">
+<meta name="description" content="매일 5명의 선수가 17초 영상으로 겨루는 쇼룸입니다. 방수 코팅 스프레이 1+1 9,900원 · 융털 기모 방한 넥워머 1+1 9,900원 · PLAB 강아지 순한샴푸 12,900원 · 실리콘 강아지 발세척컵 12,400원 · 니트 레그워머 1+1 9,900원. 5종 모두 무료배송, 출고 2~3영업일, 수령 후 7일 교환·환불. 지금은 결제를 받지 않고, 결제 0원 선착순 50명 무료 예약만 받습니다(1+1 상품은 총 100개).">
 <link rel="canonical" href="https://shortsevolve.com/deals/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="쇼츠 에볼브 · SHORTS EVOLVE">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="5인 선수 쇼룸 · 매일 5명의 선수가 겨루는 17초 쇼룸 | 쇼츠 에볼브">
-<meta property="og:description" content="매일 5명의 선수가 17초 영상으로 겨루는 쇼룸. 방수 스프레이 1+1 9,900원 · 융털 기모 넥워머 1+1 9,900원 · 강아지 순한샴푸 12,900원 · 실리콘 발세척컵 12,400원 · 니트 레그워머 1+1 9,900원. 모두 무료배송 · 수령 후 7일 교환·환불. 스마트스토어 승인 즉시 오픈, 지금은 오픈 알림 신청.">
+<meta property="og:description" content="매일 5명의 선수가 17초 영상으로 겨루는 쇼룸. 방수 스프레이 1+1 9,900원 · 융털 기모 넥워머 1+1 9,900원 · 강아지 순한샴푸 12,900원 · 실리콘 발세척컵 12,400원 · 니트 레그워머 1+1 9,900원. 모두 무료배송 · 수령 후 7일 교환·환불. 지금은 결제 0원, 선착순 50명 무료 예약 접수 중.">
 <meta property="og:url" content="https://shortsevolve.com/deals/">
 <meta property="og:image" content="https://shortsevolve.com/deals/assets/og-deals-5.jpg">
 <meta property="og:image:width" content="1200">
@@ -118,12 +118,18 @@
   .nav-cta{padding:9px 15px; border-radius:11px; background:var(--accent); color:var(--btn-text)!important; font-weight:900; font-size:12.5px; white-space:nowrap}
   .brand-txt strong{white-space:nowrap}
   @media (max-width:620px){
-    .nav{height:56px; gap:8px}
+    /* 상단 헤더: 로고·텍스트와 [제조사 입점]·테마 스위처가 절대 겹치지 않게 — 줄바꿈 허용 + 로고/버튼 크기 축소 */
+    .nav{height:auto; min-height:52px; flex-wrap:wrap; gap:6px; padding:6px 0}
+    .brand{flex:0 1 auto; min-width:0; max-width:56%; overflow:hidden}
+    .brand-txt{overflow:hidden}
     .brand-txt span{display:none}
-    .brand-txt strong{font-size:12.5px}
-    .brand img{width:28px; height:28px}
-    .nav-maker{padding:6px 9px; font-size:11px; white-space:nowrap}
-    .se-theme button{padding:5px 6px; font-size:9.5px}
+    .brand-txt strong{display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; font-size:11.5px; white-space:nowrap}
+    .brand img{width:24px; height:24px; flex:0 0 auto}
+    .nav-links{flex:0 1 auto; flex-wrap:wrap; justify-content:flex-end; gap:6px; margin-left:auto; min-width:0}
+    .nav .nav-share{display:none}
+    .nav-maker{padding:5px 7px; font-size:10.5px; white-space:nowrap}
+    .se-theme{padding:2px; flex:0 0 auto}
+    .se-theme button{padding:4px 5px; font-size:9px}
   }
 
   /* ── 1위 선수 실사 · 5인 라인업 · 공유 필 · 영상 슬롯 ── */
@@ -135,24 +141,35 @@
   .hero-rank{padding:3px 8px; border-radius:7px; background:var(--gold); color:#221A02; font-weight:900; white-space:nowrap}
   .hero-shot-name{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .hero-shot-price{margin-left:auto; font-size:13px; font-weight:900; white-space:nowrap}
-  .lineup{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:0; padding:0; list-style:none}
-  .lineup a{display:grid; gap:4px; padding:6px 5px; border:1px solid var(--line); border-radius:12px; background:var(--card); font-size:9.5px; font-weight:800; line-height:1.3; color:var(--muted2); text-align:center}
-  .lineup a:hover{border-color:var(--accent); color:var(--accent)}
-  .lineup img{width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:8px; background:var(--imgbg)}
-  .lineup b{display:inline-grid; place-items:center; width:15px; height:15px; margin:0 auto; border-radius:5px; background:var(--accent); color:var(--btn-text); font-size:9px}
+  /* 위 큰 카드 1명 + 아래 2×2 그리드 4명(누르면 자리 바뀜) */
+  .show-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:0; padding:0; list-style:none}
+  .show-grid li{min-width:0}
+  .show-tile{position:relative; display:flex; flex-direction:column; width:100%; height:100%; padding:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--card); color:inherit; font:inherit; text-align:left; cursor:pointer; transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease}
+  .show-tile:hover{border-color:var(--accent); box-shadow:var(--shadow)}
+  .show-tile:active{transform:scale(.985)}
+  .show-tile img{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; background:var(--imgbg)}
+  .show-tile .img-flag{top:8px; right:8px; padding:6px 10px 7px; font-size:13px; box-shadow:0 6px 14px rgba(140,10,20,.32), inset 0 0 0 1.2px rgba(255,255,255,.5)}
+  .show-tile .img-flag small{font-size:8.5px}
+  .tile-num{position:absolute; z-index:5; top:8px; left:8px; display:grid; place-items:center; width:24px; height:24px; border-radius:8px; background:var(--accent); color:var(--btn-text); font-size:12px; font-weight:900; box-shadow:0 4px 10px rgba(0,0,0,.18)}
+  .tile-body{display:flex; flex-direction:column; flex:1 1 auto; padding:9px 11px 11px}
+  .tile-name{display:block; font-size:12px; font-weight:850; line-height:1.35; color:var(--text); word-break:keep-all}
+  .tile-price{display:block; margin-top:auto; padding-top:4px; font-size:13.5px; font-weight:900; color:var(--text)}
+  .show-lead{margin:0; font-size:10.5px; font-weight:800; letter-spacing:.02em; color:var(--muted2)}
+  @media (min-width:701px){ .tile-name{font-size:12.5px} .tile-price{font-size:15px} .show-tile .img-flag{font-size:14px} }
   .hero-copy{min-width:0}
   .hero-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
   .hero-actions .btn{padding:13px 18px; font-size:14px}
   .hero-vip{flex-direction:column; align-items:flex-start; gap:2px; text-align:left}
   .hero-vip small{display:block; margin-top:3px; font-size:10.5px; font-weight:750; opacity:.9}
   .stage-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px}
+  .stage-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stage{border:1px solid var(--line); border-radius:16px; background:var(--card); padding:15px 16px}
   .stage.s1{border-color:var(--gold); background:var(--gold-soft)}
   .stage em{display:inline-block; font-style:normal; font-size:10px; font-weight:900; letter-spacing:.06em; color:var(--gold); background:var(--card); border-radius:6px; padding:3px 8px}
   .stage h3{margin:9px 0 0; font-size:14.5px; font-weight:900; line-height:1.4}
   .stage p{margin:6px 0 0; font-size:12px; line-height:1.65; color:var(--muted)}
   .stage p b{color:var(--text); font-weight:900}
-  @media (max-width:700px){ .stage-grid{grid-template-columns:1fr} }
+  @media (max-width:700px){ .stage-grid, .stage-grid.three{grid-template-columns:1fr} }
   .hero-status{margin:12px 0 0; font-size:11.5px; line-height:1.6; color:var(--muted2)}
   .hero-status b{color:var(--text); font-weight:900}
   .share-pill{display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); font:inherit; font-size:11.5px; font-weight:850; cursor:pointer; white-space:nowrap}
@@ -893,18 +910,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "오픈런은 언제, 어떻게 진행되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "스마트스토어 승인 즉시 오픈하고, 개통 후 12시간이 1단계입니다. 1단계에는 선착순 10명에게 990원 오픈런 쿠폰을 드리고(스마트스토어 쿠폰 발급 수량 10개 한정), 다섯 선수 모두 시중가 대비 오픈런 특가로 엽니다. 12시간이 지나면 990원 오픈런은 마감되고, 5종 직판 특가는 그다음 주말까지 72시간 이어집니다. 오픈런 VIP 대기표를 받아 두시면 오픈 순간 링크를 문자와 이메일로 먼저 보내드립니다." }
+      "name": "무료 예약은 어떻게 진행되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "지금은 돈을 받지 않고 무료 예약만 받습니다. 상품마다 선착순 50명까지 접수하고(① 방수 스프레이 · ② 넥워머 · ⑤ 레그워머는 1+1이라 50명 × 2개 = 총 100개, ③ 샴푸 · ④ 발세척컵은 50명 × 1개), 50명이 차면 예약을 닫고 공급을 확정한 뒤 결제 링크를 문자와 이메일로 개별 안내합니다. 예약 순서대로 보내드립니다." }
     },
     {
       "@type": "Question",
-      "name": "990원은 누구나 살 수 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 개통 후 12시간 안에 스마트스토어에서 쿠폰을 받은 선착순 10명에게만 적용되는 수량 한정 조건입니다. 쿠폰이 소진되면 시중가 대비 오픈런 특가로 구매하실 수 있고, 12시간이 지나면 990원 조건은 끝납니다. 구체적인 가격과 쿠폰 조건은 오픈 시점에 상품 페이지에 그대로 표시합니다." }
+      "name": "예약만 하면 결제가 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 예약에는 카드 정보를 받지 않고, 예약만으로 돈이 나가지 않습니다. 공급이 확정된 뒤 보내드리는 결제 링크에서 직접 결제하실 때만 결제가 이루어집니다. 결제를 원하지 않으시면 링크를 쓰지 않으시면 되고, 따로 비용이 생기지 않습니다." }
     },
     {
       "@type": "Question",
-      "name": "시중가 대비 오픈런 특가는 얼마인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "시중가(같은 품목의 온라인 판매가)보다 낮춘 오픈런 특가로 오픈합니다. 특가는 각 상품 카드에 적힌 판매가 그대로이고, 오픈하는 순간 상품 페이지에도 같은 금액을 표시합니다. 미리 확정하지 않고 숫자를 지어내지 않습니다. 두 단계 모두 무료배송입니다." }
+      "name": "오픈런 특가는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "각 상품 카드에 적힌 판매가 그대로 오픈합니다. 같은 품목의 시중 판매가와 비교한 금액도 카드마다 함께 적어 두었고(2026-12-17 기준), 시중가보다 낮은 품목도 같은 품목도 있어 숫자를 부풀리지 않고 그대로 적었습니다. 5종 모두 무료배송이고 출고는 2~3영업일입니다." }
     },
     {
       "@type": "Question",
@@ -974,17 +991,17 @@
     {
       "@type": "Question",
       "name": "결제는 언제 열리나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "네이버 스마트스토어 승인이 끝나는 즉시 열립니다. 승인 일정은 심사에 따라 달라지므로 날짜를 미리 못 박지 않고, 승인되는 순간 각 카드의 결제 버튼이 스마트스토어 상품 페이지로 연결됩니다. 오픈런 VIP 대기표를 남기시면 그 시점에 990원 오픈런 링크를 문자와 이메일로 먼저 보내드립니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "상품마다 무료 예약이 50명 차고 공급이 확정되는 시점입니다. 날짜를 미리 못 박지 않고, 확정되는 대로 예약해 주신 순서대로 문자와 이메일로 결제 링크를 보내드립니다." }
     },
     {
       "@type": "Question",
       "name": "안심 구매 버튼이 아직 안 열리는 이유는 무엇인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "네이버 스마트스토어 공식 판매 링크는 입점 승인과 상품 등록 절차를 거쳐야 열립니다. 준비가 끝나는 즉시 이 버튼이 공식 결제창으로 연결되며, 그전까지는 버튼을 누르면 지금 바로 받는 방법(오픈런 VIP 대기표·전화·이메일)을 안내합니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "네이버 스마트스토어 공식 판매 링크는 상품 등록 절차를 거쳐야 열립니다. 준비가 끝나는 즉시 이 버튼이 공식 결제창으로 연결되며, 그전까지는 버튼을 누르면 지금 바로 받는 방법(무료 예약 · 전화 · 이메일)을 안내합니다." }
     },
     {
       "@type": "Question",
-      "name": "오픈런 VIP 대기표는 무엇인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "지금은 승인 대기 상태입니다. 오픈런 VIP 대기표를 남겨 주시면 승인되어 오픈하는 순간 990원 오픈런 링크와 시중가 대비 오픈런 특가를 문자와 이메일로 먼저 보내드립니다. 대기표는 무료이며, 받는다고 결제가 이루어지지 않습니다." }
+      "name": "예약을 취소하면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "예약은 무료이므로 취소하셔도 비용이 발생하지 않습니다. 전화(010-3358-0158)나 이메일로 알려 주시면 바로 정리해 드립니다. 결제 링크를 받으신 뒤 결제를 원하지 않으시면 링크를 쓰지 않으시면 되고, 따로 비용이 생기지 않습니다." }
     },
     {
       "@type": "Question",
@@ -1043,29 +1060,29 @@
   <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-visual">
-        <figure class="hero-shot">
-          <img src="assets/f1-spray.jpg" alt="1번 선수 리빙굿 의류·신발 방수 코팅 스프레이 200ml 1+1 두 병 실물 사진" width="1000" height="1000" fetchpriority="high" decoding="async">
-          <span class="img-flag">1+1<small>2병</small></span>
-          <figcaption class="hero-shot-cap"><span class="hero-rank">1번 선수</span><span class="hero-shot-name">방수 코팅 스프레이 200ml 1+1</span><span class="hero-shot-price">9,900원</span></figcaption>
+        <figure class="hero-shot" id="showMain">
+          <img src="assets/f1-spray.jpg" alt="1번 선수 리빙굿 의류·신발 방수 코팅 스프레이 200ml 1+1 두 병 실물 사진" width="1000" height="1000" fetchpriority="high" decoding="async" id="showMainImg">
+          <span class="img-flag" id="showMainFlag">1+1<small>2병</small></span>
+          <figcaption class="hero-shot-cap" aria-live="polite"><span class="hero-rank" id="showMainRank">1번 선수</span><span class="hero-shot-name" id="showMainName">방수 코팅 스프레이 200ml 1+1</span><span class="hero-shot-price" id="showMainPrice">9,900원</span></figcaption>
         </figure>
-        <ol class="lineup" aria-label="오늘의 5인 선수">
-          <li><a href="/deals/spray/"><img src="assets/f1-spray.jpg" alt="" width="200" height="200" loading="lazy" decoding="async"><b>1</b>방수</a></li>
-          <li><a href="/deals/neckwarmer/"><img src="assets/d-neckwarmer.jpg" alt="" width="200" height="200" loading="lazy" decoding="async"><b>2</b>넥워머</a></li>
-          <li><a href="/deals/shampoo/"><img src="assets/e-shampoo.jpg" alt="" width="200" height="200" loading="lazy" decoding="async"><b>3</b>샴푸</a></li>
-          <li><a href="/deals/pawcup/"><img src="assets/f-pawcup.jpg" alt="" width="200" height="200" loading="lazy" decoding="async"><b>4</b>발세척컵</a></li>
-          <li><a href="/deals/legwarmer/"><img src="assets/g-legwarmer.jpg" alt="" width="200" height="200" loading="lazy" decoding="async"><b>5</b>레그워머</a></li>
-        </ol>
+        <p class="show-lead">아래 4명 중 하나를 누르면 위 큰 화면으로 올라옵니다.</p>
+        <ul class="show-grid" id="showGrid" aria-label="오늘의 다른 4인 선수">
+          <li><button type="button" class="show-tile" data-fighter="2" aria-label="2번 선수 융털 기모 방한 넥워머 1+1 9,900원 — 위 큰 화면으로 보기"><img src="assets/d-neckwarmer.jpg" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="tile-num">2</span><span class="img-flag">1+1<small>2개</small></span><span class="tile-body"><span class="tile-name">융털 기모 방한 넥워머 1+1</span><span class="tile-price">9,900원</span></span></button></li>
+          <li><button type="button" class="show-tile" data-fighter="3" aria-label="3번 선수 PLAB 강아지 순한샴푸 500ml 12,900원 — 위 큰 화면으로 보기"><img src="assets/e-shampoo.jpg" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="tile-num">3</span><span class="tile-body"><span class="tile-name">PLAB 강아지 순한샴푸 500ml</span><span class="tile-price">12,900원</span></span></button></li>
+          <li><button type="button" class="show-tile" data-fighter="4" aria-label="4번 선수 실리콘 강아지 발세척컵 12,400원 — 위 큰 화면으로 보기"><img src="assets/f-pawcup.jpg" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="tile-num">4</span><span class="tile-body"><span class="tile-name">실리콘 강아지 발세척컵</span><span class="tile-price">12,400원</span></span></button></li>
+          <li><button type="button" class="show-tile" data-fighter="5" aria-label="5번 선수 여성 니트 레그워머 1+1 9,900원 — 위 큰 화면으로 보기"><img src="assets/g-legwarmer.jpg" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="tile-num">5</span><span class="img-flag">1+1<small>2켤레</small></span><span class="tile-body"><span class="tile-name">여성 니트 레그워머 1+1</span><span class="tile-price">9,900원</span></span></button></li>
+        </ul>
       </div>
 
       <div class="hero-copy">
         <span class="eyebrow"><span class="dot" aria-hidden="true"></span>5 FIGHTERS · 17-SEC SHOWROOM</span>
         <h1 id="heroTitle">매일 5명의 선수가<br><span class="accent">17초</span>로 겨루는 쇼룸</h1>
-        <p class="hero-sub">방수 · 방한 · 펫 · 보온, 매일 쓰는 다섯 가지만 17초 영상으로 겨루게 합니다. 개통 후 12시간은 선착순 10명 990원 오픈런입니다.</p>
+        <p class="hero-sub">방수 · 방한 · 펫 · 보온, 매일 쓰는 다섯 가지만 17초 영상으로 겨루게 합니다. 지금은 결제 0원, 선착순 50명 무료 예약만 받습니다.</p>
         <div class="hero-actions">
-          <button class="btn btn-primary hero-vip" type="button" data-notify="all" data-notify-name="오픈런 VIP 대기표"><span>오픈런 VIP 대기표 받기<small>12시간 한정 특가 · 선착순 990원 링크 우선 발송</small></span></button>
+          <button class="btn btn-primary hero-vip" type="button" data-notify="all" data-notify-name="무료 예약 (결제 0원 · 선착순 50명)"><span>무료 예약 신청하기<small>결제 0원 · 선착순 50명 한정</small></span></button>
           <button class="btn btn-ghost" type="button" data-share data-share-url="https://shortsevolve.com/deals/" data-share-title="5인 선수 쇼룸 · 매일 5명의 선수가 겨루는 17초 쇼룸"><span class="sp-ico" aria-hidden="true">✦</span> 친구에게 공유하기</button>
         </div>
-        <p class="hero-status"><b>스마트스토어 승인 즉시 오픈</b> · 개통 후 <b>12시간 한정 990원(선착순 10명)</b> · 5종 모두 무료배송 · 출고 2~3영업일 · 수령 후 7일 교환/환불 · CS 010-3358-0158</p>
+        <p class="hero-status"><b>결제 0원 무료 예약</b> · 선착순 50명이 차면 공급 확정 → 결제 링크 개별 안내 · 5종 모두 무료배송 · 출고 2~3영업일 · 수령 후 7일 교환/환불 · CS 010-3358-0158</p>
       </div>
     </div>
   </section>
@@ -1076,27 +1093,32 @@
       <div class="sec-head">
         <p class="kicker">THE FIVE · TODAY'S SELECTION</p>
         <h2 id="dealsTitle">오늘의 5인 선수</h2>
-        <p class="sec-lead">이미 팔리는 것만 올립니다. 없는 물건을 억지로 홍보하지 않습니다. 각 카드에는 버튼이 두 개 — ① 안심 구매 안내(스마트스토어 연결 준비 중), ② 오픈런 VIP 대기표(12시간 한정 특가·990원 링크 우선 발송)입니다. 사지 않아도 괜찮습니다. 카드 아래 <b>♥ 응원하기</b>는 결제 없이 무료로 누를 수 있고, <b>자세히 보기</b>를 누르면 그 상품만 담은 단독 페이지로 이동합니다.</p>
+        <p class="sec-lead">이미 팔리는 것만 올립니다. 없는 물건을 억지로 홍보하지 않습니다. 각 카드에는 버튼이 두 개 — ① 안심 구매 안내(스마트스토어 상품 등록 준비 중), ② 무료 예약(결제 0원 · 선착순 50명)입니다. 사지 않아도 괜찮습니다. 카드 아래 <b>♥ 응원하기</b>는 결제 없이 무료로 누를 수 있고, <b>자세히 보기</b>를 누르면 그 상품만 담은 단독 페이지로 이동합니다.</p>
       </div>
       <div class="open-status">
         <div>
-          <p class="os-kicker">OPEN RUN · 2 STAGES</p>
-          <p class="os-title">네이버 스마트스토어 승인 <span>즉시 오픈</span></p>
-          <p class="os-note">오픈은 <b>개통 후 12시간 한정 1단계</b>와 <b>그다음 주말까지 이어지는 2단계</b>로 진행됩니다. 1단계에서 선착순 10명에게 990원 오픈런 쿠폰을 드리고, 다섯 선수 모두 시중가 대비 오픈런 특가로 엽니다. 12시간이 지나면 990원 오픈런은 마감되고 5종 직판 특가는 2단계로 이어집니다. 조건은 아래에 그대로 적어 두었습니다.</p>
+          <p class="os-kicker">FREE RESERVATION · FIRST 50</p>
+          <p class="os-title">결제 0원 · 선착순 50명 <span>무료 예약 접수중</span></p>
+          <p class="os-note">지금은 돈을 받지 않고 <b>예약만</b> 받습니다. 상품마다 <b>선착순 50명</b>이 차면 예약을 닫고 공급을 확정한 뒤, 예약 순서대로 <b>결제 링크를 문자·이메일로 개별 안내</b>합니다. ① 방수 스프레이 · ② 넥워머 · ⑤ 레그워머는 1+1이라 50명 × 2개 = <b>총 100개</b>, ③ 샴푸 · ④ 발세척컵은 50명 × 1개입니다. 조건은 아래에 그대로 적어 두었습니다.</p>
         </div>
-        <button class="btn btn-primary" type="button" data-notify="all" data-notify-name="오픈런 VIP 대기표"><span>오픈런 VIP 대기표 받기<small style="display:block;font-size:10.5px;font-weight:750;opacity:.9">990원 링크 우선 발송</small></span></button>
+        <button class="btn btn-primary" type="button" data-notify="all" data-notify-name="무료 예약 (결제 0원 · 선착순 50명)"><span>무료 예약 신청하기<small style="display:block;font-size:10.5px;font-weight:750;opacity:.9">결제 0원 · 선착순 50명</small></span></button>
       </div>
 
-      <div class="stage-grid">
+      <div class="stage-grid three">
         <div class="stage s1">
-          <em>1단계 · 개통 후 12시간</em>
-          <h3>990원 오픈런 + 시중가 대비 오픈런 특가</h3>
-          <p><b>선착순 10명</b>에게 990원 오픈런 쿠폰을 드립니다(스마트스토어 쿠폰 발급 수량 10개 한정). 다섯 선수 모두 <b>시중가 대비 오픈런 특가</b>로 열립니다. 12시간이 지나면 990원 특가는 마감됩니다.</p>
+          <em>1단계 · 지금</em>
+          <h3>결제 0원 무료 예약</h3>
+          <p>성함 · 휴대폰 · 이메일 <b>세 칸</b>이면 끝납니다. <b>예약만으로는 결제되지 않습니다</b> — 카드 정보도 받지 않습니다.</p>
         </div>
         <div class="stage">
-          <em>2단계 · 그다음 주말까지 72시간</em>
-          <h3>5종 직판 특가는 계속</h3>
-          <p>990원 오픈런이 끝난 뒤에도 다섯 선수의 <b>직판 특가는 그다음 주말까지</b> 열어 둡니다. 무료배송 · 출고 2~3영업일 · 수령 후 7일 교환/환불은 두 단계 모두 같습니다.</p>
+          <em>2단계 · 50명 마감</em>
+          <h3>예약 마감 · 공급 확정</h3>
+          <p>상품마다 <b>선착순 50명</b>이 차면 예약을 닫고 공급을 확정합니다. 1+1 상품은 50명 × 2개 = <b>총 100개</b>, 단품은 50개입니다.</p>
+        </div>
+        <div class="stage">
+          <em>3단계 · 확정 후</em>
+          <h3>결제 링크 개별 안내</h3>
+          <p>확정된 뒤 예약 순서대로 <b>결제 링크</b>를 문자와 이메일로 보냅니다. 링크에서 직접 결제하실 때만 결제되고, 무료배송 · 출고 2~3영업일 · 7일 교환/환불은 그대로입니다.</p>
         </div>
       </div>
 
@@ -1121,15 +1143,15 @@
             </ul>
             <div class="price">
               <div class="price-main"><b>9,900원</b><span class="off">1+1 · 200ml 2병</span></div>
-              <p class="price-note">같은 200ml 두 병 세트가 G마켓 7,110원 · 이마트몰 9,800원에 판매 중입니다(2026-12-17 기준). 쇼룸은 1+1 두 병을 9,900원(병당 4,950원)에 준비했습니다. 스마트스토어 승인 후 이 가격으로 주문하실 수 있습니다.</p>
+              <p class="price-note">같은 200ml 두 병 세트가 G마켓 7,110원 · 이마트몰 9,800원에 판매 중입니다(2026-12-17 기준). 쇼룸은 1+1 두 병을 9,900원(병당 4,950원)에 준비했습니다. 예약 50명이 차고 공급이 확정되면 이 가격으로 결제 링크를 보내드립니다.</p>
             </div>
             <p class="card-ship"><b>출고 2~3영업일</b> · 수령 후 7일 교환/환불 · CS <a href="tel:+821033580158">010-3358-0158</a> · 무료배송</p>
             <div class="card-actions">
-              <p class="stock-line"><b>오픈런 12시간 한정</b> · 990원 선착순 10명 · 시중가 대비 오픈런 특가</p>
+              <p class="stock-line"><b>결제 0원 무료 예약</b> · 선착순 50명 (1+1 총 100개) · 마감 후 결제 링크 개별 안내</p>
               <!-- [결제 버튼 자리] 스마트스토어 승인 직후 이 주석을 풀고 href에 스마트스토어 상품 URL만 넣습니다.
               <a class="btn btn-primary" href="SMARTSTORE_PRODUCT_URL" target="_blank" rel="noopener" data-track="buy_f1">스마트스토어에서 바로 구매 <span aria-hidden="true">↗</span></a>
               -->
-              <button class="btn btn-primary btn-notify" type="button" data-notify="f1" data-notify-name="리빙굿 의류·신발 방수 코팅 스프레이 200ml 1+1 · 9,900원"><span>오픈런 VIP 대기표 받기</span></button>
+              <button class="btn btn-primary btn-notify" type="button" data-notify="f1" data-notify-name="리빙굿 의류·신발 방수 코팅 스프레이 200ml 1+1 · 9,900원"><span>무료 예약하기</span></button>
               <button class="btn btn-ghost" type="button" data-safe="리빙굿 의류·신발 방수 코팅 스프레이 200ml 1+1">안심 구매 안내 <span class="btn-sub">스마트스토어 연결 준비 중</span></button>
             </div>
             <div class="card-cheer">
@@ -1162,11 +1184,11 @@
             </div>
             <p class="card-ship"><b>출고 2~3영업일</b> · 수령 후 7일 교환/환불 · CS <a href="tel:+821033580158">010-3358-0158</a> · 무료배송</p>
             <div class="card-actions">
-              <p class="stock-line"><b>오픈런 12시간 한정</b> · 990원 선착순 10명 · 시중가 대비 오픈런 특가</p>
+              <p class="stock-line"><b>결제 0원 무료 예약</b> · 선착순 50명 (1+1 총 100개) · 마감 후 결제 링크 개별 안내</p>
               <!-- [결제 버튼 자리] 스마트스토어 승인 직후 이 주석을 풀고 href에 스마트스토어 상품 URL만 넣습니다.
               <a class="btn btn-primary" href="SMARTSTORE_PRODUCT_URL" target="_blank" rel="noopener" data-track="buy_f2">스마트스토어에서 바로 구매 <span aria-hidden="true">↗</span></a>
               -->
-              <button class="btn btn-primary btn-notify" type="button" data-notify="f2" data-notify-name="남녀공용 융털 기모 방한 넥워머 1+1 · 9,900원"><span>오픈런 VIP 대기표 받기</span></button>
+              <button class="btn btn-primary btn-notify" type="button" data-notify="f2" data-notify-name="남녀공용 융털 기모 방한 넥워머 1+1 · 9,900원"><span>무료 예약하기</span></button>
               <button class="btn btn-ghost" type="button" data-safe="남녀공용 융털 기모 방한 넥워머 1+1">안심 구매 안내 <span class="btn-sub">스마트스토어 연결 준비 중</span></button>
             </div>
             <div class="card-cheer">
@@ -1194,15 +1216,15 @@
             </ul>
             <div class="price">
               <div class="price-main"><b>12,900원</b><span class="off">500ml · 1개</span></div>
-              <p class="price-note">쿠팡 반려동물 카테고리 상위에서 500ml 저자극 강아지 샴푸가 14,750원에 판매 중입니다(2026-12-16 기준). 같은 500ml 기준으로 12,900원입니다. 스마트스토어 승인 후 이 가격으로 주문하실 수 있습니다.</p>
+              <p class="price-note">쿠팡 반려동물 카테고리 상위에서 500ml 저자극 강아지 샴푸가 14,750원에 판매 중입니다(2026-12-16 기준). 같은 500ml 기준으로 12,900원입니다. 예약 50명이 차고 공급이 확정되면 이 가격으로 결제 링크를 보내드립니다.</p>
             </div>
             <p class="card-ship"><b>출고 2~3영업일</b> · 수령 후 7일 교환/환불 · CS <a href="tel:+821033580158">010-3358-0158</a> · 무료배송</p>
             <div class="card-actions">
-              <p class="stock-line"><b>오픈런 12시간 한정</b> · 990원 선착순 10명 · 시중가 대비 오픈런 특가</p>
+              <p class="stock-line"><b>결제 0원 무료 예약</b> · 선착순 50명 · 마감 후 결제 링크 개별 안내</p>
               <!-- [결제 버튼 자리] 스마트스토어 승인 직후 이 주석을 풀고 href에 스마트스토어 상품 URL만 넣습니다.
               <a class="btn btn-primary" href="SMARTSTORE_PRODUCT_URL" target="_blank" rel="noopener" data-track="buy_f3">스마트스토어에서 바로 구매 <span aria-hidden="true">↗</span></a>
               -->
-              <button class="btn btn-primary btn-notify" type="button" data-notify="f3" data-notify-name="PLAB 강아지 순한샴푸 500ml · 12,900원"><span>오픈런 VIP 대기표 받기</span></button>
+              <button class="btn btn-primary btn-notify" type="button" data-notify="f3" data-notify-name="PLAB 강아지 순한샴푸 500ml · 12,900원"><span>무료 예약하기</span></button>
               <button class="btn btn-ghost" type="button" data-safe="PLAB 강아지 순한샴푸 500ml">안심 구매 안내 <span class="btn-sub">스마트스토어 연결 준비 중</span></button>
             </div>
             <div class="card-cheer">
@@ -1234,11 +1256,11 @@
             </div>
             <p class="card-ship"><b>출고 2~3영업일</b> · 수령 후 7일 교환/환불 · CS <a href="tel:+821033580158">010-3358-0158</a> · 무료배송</p>
             <div class="card-actions">
-              <p class="stock-line"><b>오픈런 12시간 한정</b> · 990원 선착순 10명 · 시중가 대비 오픈런 특가</p>
+              <p class="stock-line"><b>결제 0원 무료 예약</b> · 선착순 50명 · 마감 후 결제 링크 개별 안내</p>
               <!-- [결제 버튼 자리] 스마트스토어 승인 직후 이 주석을 풀고 href에 스마트스토어 상품 URL만 넣습니다.
               <a class="btn btn-primary" href="SMARTSTORE_PRODUCT_URL" target="_blank" rel="noopener" data-track="buy_f4">스마트스토어에서 바로 구매 <span aria-hidden="true">↗</span></a>
               -->
-              <button class="btn btn-primary btn-notify" type="button" data-notify="f4" data-notify-name="실리콘 강아지 발세척컵 · 12,400원"><span>오픈런 VIP 대기표 받기</span></button>
+              <button class="btn btn-primary btn-notify" type="button" data-notify="f4" data-notify-name="실리콘 강아지 발세척컵 · 12,400원"><span>무료 예약하기</span></button>
               <button class="btn btn-ghost" type="button" data-safe="실리콘 강아지 발세척컵">안심 구매 안내 <span class="btn-sub">스마트스토어 연결 준비 중</span></button>
             </div>
             <div class="card-cheer">
@@ -1271,11 +1293,11 @@
             </div>
             <p class="card-ship"><b>출고 2~3영업일</b> · 수령 후 7일 교환/환불 · CS <a href="tel:+821033580158">010-3358-0158</a> · 무료배송</p>
             <div class="card-actions">
-              <p class="stock-line"><b>오픈런 12시간 한정</b> · 990원 선착순 10명 · 시중가 대비 오픈런 특가</p>
+              <p class="stock-line"><b>결제 0원 무료 예약</b> · 선착순 50명 (1+1 총 100개) · 마감 후 결제 링크 개별 안내</p>
               <!-- [결제 버튼 자리] 스마트스토어 승인 직후 이 주석을 풀고 href에 스마트스토어 상품 URL만 넣습니다.
               <a class="btn btn-primary" href="SMARTSTORE_PRODUCT_URL" target="_blank" rel="noopener" data-track="buy_f5">스마트스토어에서 바로 구매 <span aria-hidden="true">↗</span></a>
               -->
-              <button class="btn btn-primary btn-notify" type="button" data-notify="f5" data-notify-name="여성 니트 레그워머 1+1 (롱 52cm) · 9,900원"><span>오픈런 VIP 대기표 받기</span></button>
+              <button class="btn btn-primary btn-notify" type="button" data-notify="f5" data-notify-name="여성 니트 레그워머 1+1 (롱 52cm) · 9,900원"><span>무료 예약하기</span></button>
               <button class="btn btn-ghost" type="button" data-safe="여성 니트 레그워머 1+1 (롱 52cm)">안심 구매 안내 <span class="btn-sub">스마트스토어 연결 준비 중</span></button>
             </div>
             <div class="card-cheer">
@@ -1302,18 +1324,18 @@
         <div class="bridge-card">
           <span class="bridge-num">①</span>
           <h3>안심 구매 — 손님이 이미 믿는 채널로</h3>
-          <p>네이버 스마트스토어 공식 결제창으로 연결되는 자리입니다. 지금은 입점 승인과 상품 등록 절차가 진행 중이라, 버튼을 누르면 <b>무엇이 언제 열리는지</b>와 <b>지금 바로 받는 방법</b>을 안내합니다. 빈 링크로 보내지 않습니다.</p>
+          <p>네이버 스마트스토어 공식 결제창으로 연결되는 자리입니다. 지금은 상품 등록 절차가 진행 중이라, 버튼을 누르면 <b>무엇이 언제 열리는지</b>와 <b>지금 바로 받는 방법</b>을 안내합니다. 빈 링크로 보내지 않습니다.</p>
         </div>
         <div class="bridge-card">
           <span class="bridge-num">②</span>
-          <h3>오픈 알림 — 결제 버튼이 열리는 순간 가장 먼저</h3>
-          <p>다섯 선수의 가격과 구성을 미리 확정해 두었습니다. 결제 버튼이 열리기 전까지는 오픈 준비 중 · 알림 신청으로 오늘 접수하고, 열리는 순간 문자와 이메일로 안내드립니다.</p>
+          <h3>무료 예약 — 결제 없이 자리만 잡아 두는 버튼</h3>
+          <p>다섯 선수의 가격과 구성을 미리 확정해 두었습니다. 지금은 결제를 받지 않고 상품마다 <b>선착순 50명까지 무료 예약</b>만 받습니다. 예약은 카드 정보 없이 세 칸이면 끝나고, 50명이 차고 공급이 확정되면 결제 링크를 예약 순서대로 보내드립니다.</p>
         </div>
       </div>
       <ol class="steps">
-        <li><b>STEP 1</b><strong>3칸 알림 신청</strong><span>성함 · 휴대폰 · 이메일, 30초면 끝납니다.</span></li>
-        <li><b>STEP 2</b><strong>오픈 안내</strong><span>스마트스토어 결제 버튼이 열리는 즉시 문자와 이메일로 알려드립니다.</span></li>
-        <li><b>STEP 3</b><strong>출고 · 안내</strong><span>국내 공급사가 직접 보내고, 송장을 문자로 알려드립니다.</span></li>
+        <li><b>STEP 1</b><strong>3칸 무료 예약</strong><span>성함 · 휴대폰 · 이메일, 30초면 끝납니다. 결제 정보는 받지 않습니다.</span></li>
+        <li><b>STEP 2</b><strong>50명 마감 · 공급 확정</strong><span>상품마다 선착순 50명이 차면 예약을 닫고 공급을 확정합니다.</span></li>
+        <li><b>STEP 3</b><strong>결제 링크 · 출고</strong><span>확정 후 예약 순서대로 결제 링크를 보내고, 결제 뒤 2~3영업일 안에 출고합니다.</span></li>
       </ol>
     </div>
   </section>
@@ -1471,9 +1493,9 @@
         <h2 id="faqTitle">자주 묻는 질문</h2>
       </div>
       <div class="faq">
-        <details open><summary>오픈런은 언제, 어떻게 진행되나요?</summary><div class="a">스마트스토어 승인 즉시 오픈하고, 개통 후 12시간이 1단계입니다. 1단계에는 선착순 10명에게 990원 오픈런 쿠폰을 드리고(스마트스토어 쿠폰 발급 수량 10개 한정), 다섯 선수 모두 시중가 대비 오픈런 특가로 엽니다. 12시간이 지나면 990원 오픈런은 마감되고, 5종 직판 특가는 그다음 주말까지 72시간 이어집니다. 오픈런 VIP 대기표를 받아 두시면 오픈 순간 링크를 문자와 이메일로 먼저 보내드립니다.</div></details>
-        <details><summary>990원은 누구나 살 수 있나요?</summary><div class="a">아닙니다. 개통 후 12시간 안에 스마트스토어에서 쿠폰을 받은 선착순 10명에게만 적용되는 수량 한정 조건입니다. 쿠폰이 소진되면 시중가 대비 오픈런 특가로 구매하실 수 있고, 12시간이 지나면 990원 조건은 끝납니다. 구체적인 가격과 쿠폰 조건은 오픈 시점에 상품 페이지에 그대로 표시합니다.</div></details>
-        <details><summary>시중가 대비 오픈런 특가는 얼마인가요?</summary><div class="a">시중가(같은 품목의 온라인 판매가)보다 낮춘 오픈런 특가로 오픈합니다. 특가는 각 상품 카드에 적힌 판매가 그대로이고, 오픈하는 순간 상품 페이지에도 같은 금액을 표시합니다. 미리 확정하지 않고 숫자를 지어내지 않습니다. 두 단계 모두 무료배송입니다.</div></details>
+        <details open><summary>무료 예약은 어떻게 진행되나요?</summary><div class="a">지금은 돈을 받지 않고 무료 예약만 받습니다. 상품마다 선착순 50명까지 접수하고(① 방수 스프레이 · ② 넥워머 · ⑤ 레그워머는 1+1이라 50명 × 2개 = 총 100개, ③ 샴푸 · ④ 발세척컵은 50명 × 1개), 50명이 차면 예약을 닫고 공급을 확정한 뒤 결제 링크를 문자와 이메일로 개별 안내합니다. 예약 순서대로 보내드립니다.</div></details>
+        <details><summary>예약만 하면 결제가 되나요?</summary><div class="a">아닙니다. 예약에는 카드 정보를 받지 않고, 예약만으로 돈이 나가지 않습니다. 공급이 확정된 뒤 보내드리는 결제 링크에서 직접 결제하실 때만 결제가 이루어집니다. 결제를 원하지 않으시면 링크를 쓰지 않으시면 되고, 따로 비용이 생기지 않습니다.</div></details>
+        <details><summary>오픈런 특가는 얼마인가요?</summary><div class="a">각 상품 카드에 적힌 판매가 그대로 오픈합니다. 같은 품목의 시중 판매가와 비교한 금액도 카드마다 함께 적어 두었고(2026-12-17 기준), 시중가보다 낮은 품목도 같은 품목도 있어 숫자를 부풀리지 않고 그대로 적었습니다. 5종 모두 무료배송이고 출고는 2~3영업일입니다.</div></details>
         <details><summary>방수 스프레이 효과는 얼마나 가나요?</summary><div class="a">착용 환경과 세탁 횟수, 마찰 정도에 따라 달라집니다. 물이 스며들기 시작하면 같은 방법으로 다시 뿌려 주시면 됩니다. 제품에 표기된 제조사 안내를 함께 확인해 주세요.</div></details>
         <details><summary>방수 스프레이는 어떻게 쓰고, 어떤 소재에는 쓰면 안 되나요?</summary><div class="a">먼지와 물기를 닦아 완전히 말린 뒤 표면에 골고루 뿌리고 충분히 말립니다. 가죽 광택 제품과 실크에는 사용하지 마세요. 스웨이드처럼 색이 변할 수 있는 소재는 안 보이는 안쪽에 먼저 시험해 보시길 권합니다.</div></details>
         <details><summary>넥워머와 레그워머 1+1은 두 개가 오나요?</summary><div class="a">네. 두 상품 모두 같은 상품 2개(레그워머는 두 켤레)가 한 세트입니다. 색상은 주문 시 하나를 고르시고 두 개 모두 같은 색으로 보냅니다. 색을 달리 받고 싶으시면 주문 전에 010-3358-0158로 알려 주세요.</div></details>
@@ -1501,15 +1523,15 @@
         </details>
         <details>
           <summary>결제는 언제 열리나요?</summary>
-          <div class="a">네이버 스마트스토어 승인이 끝나는 즉시 열립니다. 승인 일정은 심사에 따라 달라지므로 날짜를 미리 못 박지 않습니다. 승인되는 순간 각 카드의 결제 버튼이 스마트스토어 상품 페이지로 연결되고, 오픈 알림 신청자에게 문자와 이메일로 먼저 알려드립니다.</div>
+          <div class="a">상품마다 무료 예약이 50명 차고 공급이 확정되는 시점입니다. 날짜를 미리 못 박지 않고, 확정되는 대로 예약해 주신 순서대로 문자와 이메일로 결제 링크를 보내드립니다.</div>
         </details>
         <details>
           <summary>안심 구매 버튼이 아직 안 열리는 이유는 무엇인가요?</summary>
-          <div class="a">네이버 스마트스토어 공식 판매 링크는 입점 승인과 상품 등록 절차를 거쳐야 열립니다. 준비가 끝나는 즉시 이 버튼이 공식 결제창으로 바로 연결됩니다. 그전까지는 버튼을 누르면 지금 바로 받는 방법(오픈런 VIP 대기표·전화·이메일)을 안내합니다. 빈 링크로 보내지 않습니다.</div>
+          <div class="a">네이버 스마트스토어 공식 판매 링크는 상품 등록 절차를 거쳐야 열립니다. 준비가 끝나는 즉시 이 버튼이 공식 결제창으로 바로 연결됩니다. 그전까지는 버튼을 누르면 지금 바로 받는 방법(무료 예약 · 전화 · 이메일)을 안내합니다. 빈 링크로 보내지 않습니다.</div>
         </details>
         <details>
-          <summary>오픈런 VIP 대기표는 무엇인가요?</summary>
-          <div class="a">지금은 승인 대기 상태입니다. 오픈런 VIP 대기표를 남겨 주시면 승인되어 오픈하는 순간 990원 오픈런 링크와 시중가 대비 오픈런 특가를 문자와 이메일로 먼저 보내드립니다. 대기표는 무료이며, 받는다고 결제가 이루어지지 않습니다.</div>
+          <summary>예약을 취소하면 어떻게 되나요?</summary>
+          <div class="a">예약은 무료이므로 취소하셔도 비용이 발생하지 않습니다. 전화(010-3358-0158)나 이메일로 알려 주시면 바로 정리해 드립니다. 결제 링크를 받으신 뒤 결제를 원하지 않으시면 링크를 쓰지 않으시면 되고, 따로 비용이 생기지 않습니다.</div>
         </details>
         <details>
           <summary>배송과 교환은 어떻게 되나요?</summary>
@@ -1569,14 +1591,14 @@
     <div id="panelSafe" hidden>
       <p class="modal-kicker">SAFE CHECKOUT</p>
       <h2 id="modalTitle">안심 구매 채널, 지금 이렇게 준비하고 있습니다</h2>
-      <p class="modal-desc"><b id="safeProduct">상품</b>의 네이버 스마트스토어 공식 판매 링크는 입점 승인과 상품 등록 절차가 끝나는 즉시 이 버튼에 그대로 연결됩니다. 등록 전인 지금은 아래 세 방법으로 오늘 바로 접수받습니다.</p>
+      <p class="modal-desc"><b id="safeProduct">상품</b>의 네이버 스마트스토어 공식 판매 링크는 상품 등록이 끝나는 즉시 이 버튼에 그대로 연결됩니다. 등록 전인 지금은 결제 없이 무료 예약으로 받고 있습니다.</p>
       <ul class="modal-list">
-        <li><b>준비 중</b><span>네이버 스마트스토어 공식 판매 링크 승인·등록 진행</span></li>
-        <li><b>지금</b><span>오픈런 VIP 대기표 3칸 — 오픈 순간 990원 링크·12시간 한정 특가를 문자·이메일로</span></li>
+        <li><b>준비 중</b><span>네이버 스마트스토어 공식 판매 링크 등록 진행</span></li>
+        <li><b>지금</b><span>무료 예약 3칸 — 결제 0원 · 선착순 50명, 마감 후 결제 링크를 문자·이메일로</span></li>
         <li><b>바로</b><span>전화 010-3358-0158 · shortsevolve.ai@gmail.com · 인스타 DM</span></li>
       </ul>
       <div class="modal-actions">
-        <button class="btn btn-primary" type="button" id="safeToApply">오픈런 VIP 대기표 받기</button>
+        <button class="btn btn-primary" type="button" id="safeToApply">무료 예약하기</button>
         <a class="btn btn-ghost" href="tel:+821033580158">전화로 문의하기</a>
         <a class="btn btn-ghost" href="mailto:shortsevolve.ai@gmail.com?subject=%5B%EC%8B%9C%EB%B2%94%20%EC%87%BC%EB%A3%B8%5D%20%EC%83%81%ED%92%88%20%EB%AC%B8%EC%9D%98">이메일로 문의하기</a>
       </div>
@@ -1770,10 +1792,10 @@
     err.hidden = true; fallback.hidden = true; form.hidden = false;
     submit.disabled = false; submit.textContent = '신청 보내기';
     if (isNotify) {
-      applyTitle.textContent = '오픈런 VIP 대기표 받기';
-      if (applyDesc) applyDesc.textContent = '성함·휴대폰·이메일 세 칸이면 끝납니다. 스마트스토어 승인 즉시 오픈하고, 개통 후 12시간 한정 990원(선착순 10명) 링크와 시중가 대비 오픈런 특가를 대기표 순서대로 먼저 보내드립니다.';
-      if (doneTitle) doneTitle.textContent = '오픈런 대기표가 접수되었습니다';
-      if (doneDesc) doneDesc.textContent = '오픈하는 순간 990원 오픈런 링크를 문자와 이메일로 먼저 보내드리겠습니다. 대기표는 무료이고, 받는다고 결제되지 않습니다.';
+      applyTitle.textContent = '무료 예약 신청';
+      if (applyDesc) applyDesc.textContent = '성함·휴대폰·이메일 세 칸이면 끝납니다. 결제는 받지 않습니다. 상품마다 선착순 50명까지 예약을 받고, 50명이 차고 공급이 확정되면 결제 링크를 예약 순서대로 보내드립니다.';
+      if (doneTitle) doneTitle.textContent = '무료 예약이 접수되었습니다';
+      if (doneDesc) doneDesc.textContent = '예약은 결제가 아닙니다. 50명이 차고 공급이 확정되는 대로 결제 링크를 문자와 이메일로 보내드리겠습니다.';
     } else {
       applyTitle.textContent = '쇼룸 신청';
       if (applyDesc) applyDesc.textContent = '성함·휴대폰·이메일 3칸이면 끝납니다. 확인 후 영업일 기준 24시간 안에 연락드립니다.';
@@ -1862,15 +1884,15 @@
     }
 
     var payload = {
-      _subject: (lastApplyMode === 'notify' ? '[오픈런 VIP 대기표] ' : '[5인 선수 쇼룸] 신청 · ') + item,
+      _subject: (lastApplyMode === 'notify' ? '[무료 예약] ' : '[5인 선수 쇼룸] 신청 · ') + item,
       _gotcha: '',
-      '신청 구분': lastApplyMode === 'notify' ? '오픈런 VIP 대기표' : '쇼룸 상담 신청',
+      '신청 구분': lastApplyMode === 'notify' ? '무료 예약(결제 0원)' : '쇼룸 상담 신청',
       '신청 항목': item,
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,
       '남기실 말': memo || '-',
-      '신청 위치': lastApplyMode === 'notify' ? 'deals 오픈런 VIP 대기표' : 'deals 쇼룸',
+      '신청 위치': lastApplyMode === 'notify' ? 'deals 무료 예약' : 'deals 쇼룸',
       '개인정보 동의': '동의',
       email: email, name: name, phone: phone
     };
@@ -2049,6 +2071,92 @@
     } else { say('주소창의 링크를 복사해 주세요.'); }
     if (window.gtag) { try { gtag('event', 'share', { item: title }); } catch (e) {} }
   });
+})();
+
+/* ── 5인 선수 쇼케이스: 큰 카드 1명 + 2×2 그리드 4명, 누르면 자리 바뀜 ── */
+(function () {
+  'use strict';
+  var F = {
+    1: { img: 'assets/f1-spray.jpg', name: '방수 코팅 스프레이 200ml 1+1', price: '9,900원', flag: '1+1', sub: '2병', alt: '1번 선수 리빙굿 의류·신발 방수 코팅 스프레이 200ml 1+1 두 병 실물 사진' },
+    2: { img: 'assets/d-neckwarmer.jpg', name: '융털 기모 방한 넥워머 1+1', price: '9,900원', flag: '1+1', sub: '2개', alt: '2번 선수 남녀공용 융털 기모 방한 넥워머 1+1 실물 사진' },
+    3: { img: 'assets/e-shampoo.jpg', name: 'PLAB 강아지 순한샴푸 500ml', price: '12,900원', flag: '', sub: '', alt: '3번 선수 PLAB 강아지 순한샴푸 500ml 실물 사진' },
+    4: { img: 'assets/f-pawcup.jpg', name: '실리콘 강아지 발세척컵', price: '12,400원', flag: '', sub: '', alt: '4번 선수 실리콘 강아지 발세척컵 실물 사진' },
+    5: { img: 'assets/g-legwarmer.jpg', name: '여성 니트 레그워머 1+1', price: '9,900원', flag: '1+1', sub: '2켤레', alt: '5번 선수 여성 니트 레그워머 1+1 두 켤레 실물 사진' }
+  };
+  var mainFig = document.getElementById('showMain');
+  var grid = document.getElementById('showGrid');
+  if (!mainFig || !grid) return;
+  var elImg = document.getElementById('showMainImg'), elFlag = document.getElementById('showMainFlag');
+  var elRank = document.getElementById('showMainRank'), elName = document.getElementById('showMainName'), elPrice = document.getElementById('showMainPrice');
+  var current = 1;
+
+  function setMain(id) {
+    var d = F[id];
+    if (!d) return;
+    elImg.src = d.img;
+    elImg.alt = d.alt;
+    elRank.textContent = id + '번 선수';
+    elName.textContent = d.name;
+    elPrice.textContent = d.price;
+    if (d.flag) {
+      elFlag.hidden = false;
+      elFlag.innerHTML = '';
+      elFlag.appendChild(document.createTextNode(d.flag));
+      var sm = document.createElement('small'); sm.textContent = d.sub; elFlag.appendChild(sm);
+    } else {
+      elFlag.hidden = true;
+    }
+  }
+
+  function tile(id) {
+    var d = F[id];
+    var bob = document.createElement('button');
+    bob.type = 'button';
+    bob.className = 'show-tile';
+    bob.setAttribute('data-fighter', String(id));
+    bob.setAttribute('aria-label', id + '번 선수 ' + d.name + ' ' + d.price + ' — 위 큰 화면으로 보기');
+    var img = document.createElement('img');
+    img.src = d.img; img.alt = ''; img.width = 400; img.height = 400;
+    img.loading = 'lazy'; img.decoding = 'async';
+    bob.appendChild(img);
+    var num = document.createElement('span'); num.className = 'tile-num'; num.textContent = String(id);
+    bob.appendChild(num);
+    if (d.flag) {
+      var fl = document.createElement('span'); fl.className = 'img-flag';
+      fl.appendChild(document.createTextNode(d.flag));
+      var sm = document.createElement('small'); sm.textContent = d.sub; fl.appendChild(sm);
+      bob.appendChild(fl);
+    }
+    var body = document.createElement('span'); body.className = 'tile-body';
+    var nm = document.createElement('span'); nm.className = 'tile-name'; nm.textContent = d.name; body.appendChild(nm);
+    var pr = document.createElement('span'); pr.className = 'tile-price'; pr.textContent = d.price; body.appendChild(pr);
+    bob.appendChild(body);
+    var li = document.createElement('li'); li.appendChild(bob);
+    return li;
+  }
+
+  function render() {
+    setMain(current);
+    grid.innerHTML = '';
+    Object.keys(F).map(Number).sort(function (a, b) { return a - b; }).forEach(function (id) {
+      if (id !== current) grid.appendChild(tile(id));
+    });
+  }
+
+  grid.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('.show-tile') : null;
+    if (!btn) return;
+    var id = Number(btn.getAttribute('data-fighter'));
+    if (!F[id] || id === current) return;
+    var prev = current;
+    current = id;
+    render();
+    var back = grid.querySelector('[data-fighter="' + prev + '"]');
+    if (back) { try { back.focus({ preventScroll: true }); } catch (e) {} }
+    if (window.gtag) { try { gtag('event', 'showcase_switch', { fighter: id, previous: prev }); } catch (e) {} }
+  });
+
+  render();
 })();
 </script>
 </body>
