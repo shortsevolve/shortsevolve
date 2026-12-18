@@ -1,0 +1,48 @@
+{
+  "schema_version": "2.0",
+  "mode": "standby",
+  "updated_at": "2026-12-19T04:45:00+09:00",
+  "brand": {
+    "name_ko": "쇼츠 에볼브",
+    "name_en": "SHORTS EVOLVE",
+    "url": "https://shortsevolve.com",
+    "email": "shortsevolve.ai@gmail.com",
+    "logo": "https://shortsevolve.com/deals/assets/logo.jpg"
+  },
+  "payment": {
+    "domestic_mode": "reservation_0won",
+    "global_mode": "reservation_0won",
+    "paypal_merchant_id": "MLJK829RNQY8N"
+  },
+  "slots": [
+    {
+      "slot": 1,
+      "id": "SLOT-01",
+      "slug": "slot-01",
+      "active": false,
+      "global_shipping": false,
+      "brand": "",
+      "gtin": "",
+      "availability": "out of stock",
+      "availability_date": "",
+      "price_krw": 0,
+      "price_usd": 0,
+      "image": "https://shortsevolve.com/deals/assets/logo.jpg",
+      "video": {
+        "enabled": false,
+        "url": "",
+        "poster": "",
+        "duration_iso": "PT17S"
+      },
+      "i18n": {
+        "ko": { "title": "01번 슬롯 · 공식 파트너 상품 준비 중", "line": "제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다." },
+        "en": { "title": "Slot 01 · Official Partner Product Coming Soon", "line": "Direct-from-maker deal opening soon after quality & shipping verification." },
+        "ja": { "title": "スロット01 · 公式パートナー商品準備中", "line": "メーカー直取引・品質確認完了後に順次公開されます。" },
+        "zh": { "title": "01号席位 · 官方合作品牌商品筹备中", "line": "厂家直供签约及正品核验完成后将陆续上线。" },
+        "es": { "title": "Espacio 01 · Producto Oficial Próximamente", "line": "Oferta directa de fábrica disponible tras verificación de calidad." },
+        "fr": { "title": "Emplacement 01 · Produit Partenaire Bientôt Disponible", "line": "Offre directe fabricant ouverte après vérification qualité." },
+        "hi": { "title": "स्लॉट 01 · आधिकारिक पार्टनर उत्पाद जल्द आ रहा है", "line": "निर्माता के साथ सीधे समझौते और गुणवत्ता जांच के बाद उपलब्ध होगा।" }
+      }
+    }
+  ]
+}
