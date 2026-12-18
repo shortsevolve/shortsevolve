@@ -197,6 +197,10 @@ def render_lang_page(data, code, ui):
     jsonld = build_json_ld(data, code)
 
     cards_html = []
+    pay_cfg = data.get("payment", {})
+    global_mode = pay_cfg.get("global_mode", "reservation_0won")
+    paypal_id = pay_cfg.get("paypal_merchant_id", "")
+
     for s in data.get("slots", []):
         loc = s["i18n"].get(code) or s["i18n"]["en"]
         active = s.get("active", False)
@@ -209,6 +213,18 @@ def render_lang_page(data, code, ui):
         else:
             media_block = f'<img src="{esc(s["image"])}" alt="{esc(loc["title"])}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:#F4EFE3">'
 
+        if active and global_mode == "paypal" and paypal_id and s.get("price_usd"):
+            action_btn = f'''<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+            <input type="hidden" name="cmd" value="_xclick">
+            <input type="hidden" name="business" value="{esc(paypal_id)}">
+            <input type="hidden" name="item_name" value="{esc(loc["title"])}">
+            <input type="hidden" name="amount" value="{s["price_usd"]:.2f}">
+            <input type="hidden" name="currency_code" value="USD">
+            <button class="btn" type="submit">Pay with PayPal (${s["price_usd"]:.2f} USD)</button>
+          </form>'''
+        else:
+            action_btn = f'<button class="btn" type="button" onclick="openModal(\'{esc(loc["title"])}\')">{esc(ui["cta"])}</button>'
+
         cards_html.append(f'''<article class="card">
         <div class="media">{media_block}</div>
         <div class="body">
@@ -216,7 +232,7 @@ def render_lang_page(data, code, ui):
           <h2>{esc(loc["title"])}</h2>
           <p class="desc">{esc(loc["line"])}</p>
           <p class="price">{esc(price_txt)}</p>
-          <button class="btn" type="button" onclick="openModal('{esc(loc["title"])}')">{esc(ui["cta"])}</button>
+          {action_btn}
         </div>
       </article>''')
 

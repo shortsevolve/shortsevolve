@@ -23,9 +23,9 @@
 window.SE_PAYMENT = {
 
   business: {
-    legalName: '',                 // e.g. 'Shorts Evolve' or the registered company name
-    registrationNumber: '',        // 사업자등록번호, e.g. '123-45-6789'
-    representative: '',            // 대표자
+    legalName: 'SHORTS EVOLVE (쇼츠 에볼브)',
+    registrationNumber: '601-03-37655',
+    representative: '장시헌 (Siheon Jang)',
     address: 'Seoul, Republic of Korea',
     supportEmail: 'shortsevolve.ai@gmail.com',
     country: 'KR'
@@ -33,23 +33,24 @@ window.SE_PAYMENT = {
 
   escrow: {
     // 'Escrow.com', a bank escrow account, or any safe-trade provider you use.
-    provider: '',
-    orderUrl: ''                   // the page a buyer opens to fund the escrow
+    provider: 'Naver SmartStore / PayPal Business',
+    orderUrl: ''                   // populated per active product when launched
   },
 
   card: {
-    provider: '',                  // 'stripe' | 'paypal' — used for wording only
-    paymentLink: ''                // Stripe Payment Link / PayPal checkout URL
+    provider: 'paypal',            // 'stripe' | 'paypal' — used for wording only
+    paymentLink: ''                // PayPal checkout URL activated on product launch
   },
 
-  // Optional: a PayPal.me handle instead of a full checkout link.
+  // PayPal Business Merchant ID (live-verified)
+  paypalMerchantId: 'MLJK829RNQY8N',
   paypalMe: '',
 
   // Receiving account, printed on the invoice and shown at the payment step.
   account: {
-    holder: '',
-    bankName: '',
-    accountNumber: ''
+    holder: '장시헌',
+    bankName: '케이뱅크 (K bank)',
+    accountNumber: '100223567388'
   },
 
   // Share of the total taken before production starts, released to us only
