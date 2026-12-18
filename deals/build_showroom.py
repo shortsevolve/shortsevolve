@@ -326,6 +326,7 @@ def render_lang_page(data, code, ui):
       document.getElementById('resDone').style.display='block';
     }});
   </script>
+<script src="/config/se-track.js" defer></script>
 </body>
 </html>
 '''
