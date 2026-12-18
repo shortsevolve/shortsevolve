@@ -15,7 +15,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build-stamp" content="2026-12-17 13:20 KST">
+<meta name="build-stamp" content="2026-12-18 17:15 KST">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAF7F0">
 <title>오늘의 5인 선수 · 단 5개만 엄선한 타임딜 쇼룸 | 쇼츠 에볼브</title>
@@ -125,7 +125,7 @@
     .nav-maker{padding:5px 8px; font-size:10.5px}
     .se-theme button{padding:4px 5px; font-size:9px}
   }
-  /* 320px대: 로고만 남겨 [제조사 입점]·테마와 겹치지 않게 */
+  /* 320px대: 로고만 남겨 [공급사·파트너 입점]·테마와 겹치지 않게 */
   @media (max-width:380px){
     .brand-txt{display:none}
     .nav{gap:6px}
@@ -283,6 +283,31 @@
   .biz{margin:14px 0 0; line-height:1.8}
   .biz b{color:var(--muted); font-weight:800}
   .cookie{margin:10px 0 0; opacity:.85; line-height:1.7}
+
+  /* ── 공급사·파트너 입점 등록 (상단 바) ── */
+  .partnerbar{position:relative; z-index:54; background:var(--card2); border-bottom:1px solid var(--line2)}
+  .pb-in{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0}
+  .pb-txt{margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; font-size:12.5px; color:var(--muted); line-height:1.45}
+  .pb-txt b{color:var(--text); font-size:13px; font-weight:850}
+  .pb-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; flex:0 0 auto; padding:9px 15px; border-radius:999px; background:var(--accent); color:var(--btn-text); font-size:12.5px; font-weight:850; white-space:nowrap; transition:background-color .14s ease}
+  .pb-btn:hover{background:var(--accent-deep); color:#fff}
+
+  /* ── 공급사·파트너 입점 등록 (하단) ── */
+  .partner-cta{padding:0 0 54px}
+  .pc-box{display:flex; align-items:center; justify-content:space-between; gap:22px; padding:26px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(150deg,var(--card2),var(--card)); box-shadow:var(--shadow)}
+  .pc-kicker{margin:0 0 6px; font-size:10.5px; font-weight:900; letter-spacing:.14em; color:var(--gold)}
+  .pc-box h2{margin:0; font-size:20px; letter-spacing:-.03em}
+  .pc-lead{margin:8px 0 0; max-width:620px; font-size:12.5px; line-height:1.7; color:var(--muted)}
+  .pc-lead b{color:var(--text)}
+  .pc-btn{flex:0 0 auto; padding:15px 22px; border-radius:14px; font-size:14.5px}
+  @media (max-width:620px){
+    .pb-in{flex-direction:column; align-items:stretch; gap:8px; padding:10px 0}
+    .pb-btn{padding:11px 14px; font-size:13px}
+  }
+  @media (max-width:720px){
+    .pc-box{flex-direction:column; align-items:stretch; gap:16px; padding:22px 18px}
+    .pc-btn{width:100%}
+  }
 
   /* ── 모달 ── */
   .modal{position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:16px}
@@ -749,7 +774,7 @@
       <a href="#how">이용 방법</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
-    <a class="nav-maker" href="partner/">제조사 입점 <span aria-hidden="true">↗</span></a>
+    <a class="nav-maker" href="partner/">공급사·파트너 입점 <span aria-hidden="true">↗</span></a>
     <div class="se-theme" role="group" aria-label="화면 색상 테마">
       <button type="button" data-se-theme="light" aria-pressed="true" title="라이트(아이보리) 테마"><span>라이트</span></button>
       <button type="button" data-se-theme="green" aria-pressed="false" title="에메랄드 그린 테마"><span>그린</span></button>
@@ -766,6 +791,14 @@
     <span class="td-bar-sep" aria-hidden="true">·</span>
     <span class="td-bar-text"><span class="td-short">선착순 50명 · 결제 0원</span><span class="td-full">선착순 50명 무료 예약 · 결제 0원</span></span>
     <span class="td-bar-clock" data-timedeal-global="standby"><span aria-hidden="true">⏱</span> <span class="tm-time" aria-hidden="true">00:00:00</span> <span class="tm-sep" aria-hidden="true">·</span> 오픈 대기</span>
+  </div>
+</div>
+
+<!-- 공급사·파트너 입점 등록 바로가기 (상단) -->
+<div class="partnerbar" role="region" aria-label="공급사·파트너 입점 등록">
+  <div class="wrap pb-in">
+    <p class="pb-txt"><b>공급사·파트너이신가요?</b><span>입점비 0원 · 판매 시 수수료만 · 사업자등록번호로 바로 등록</span></p>
+    <a class="pb-btn" href="partner/">공급사·파트너 입점 등록하기 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 
@@ -934,6 +967,20 @@
       </div>
     </div>
   </section>
+
+  <!-- 공급사·파트너 입점 등록 (하단) -->
+  <section class="partner-cta" id="partner-entry" aria-labelledby="partnerCtaTitle">
+    <div class="wrap">
+      <div class="pc-box">
+        <div class="pc-copy">
+          <p class="pc-kicker">FOR SUPPLIERS · 제조사·브랜드</p>
+          <h2 id="partnerCtaTitle">공급사·파트너 입점 등록</h2>
+          <p class="pc-lead">선납금·월 이용료·입점비 <b>0원</b>. 상품이 팔릴 때만 수수료(20% → 18% → 15%)를 정산합니다. 사업자등록번호와 회사·제품 정보만 넣으면 <b>10초</b>면 접수됩니다.</p>
+        </div>
+        <a class="btn btn-primary pc-btn" href="partner/">공급사·파트너 입점 등록하기</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -944,7 +991,7 @@
         <a href="https://shortsevolve.com/">홈</a>
         <a href="/deals/privacy/">개인정보처리방침</a>
         <a href="/deals/terms/">이용약관</a>
-        <a href="partner/">제조사 입점</a>
+        <a href="partner/">공급사·파트너 입점 등록</a>
       </div>
     </div>
     <p class="biz">
