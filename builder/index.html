@@ -72,7 +72,12 @@
           {
             "@type": "Question",
             "name": "설치와 운영은 어떻게 하나요?",
-            "acceptedAnswer": { "@type": "Answer", "text": "C 블록 결제 후 7개국어 단일 HTML 쇼룸과 JSON-LD를 내려받아 호스팅에 올리면 바로 공개됩니다. 설치된 쇼룸과 연결된 결제·예약 링크는 방문객이 24시간 언제든 주문·안내를 받을 수 있게 돌아가지만, 상품 등록·홍보·고객 응대는 구매자가 직접 운영합니다." }
+            "acceptedAnswer": { "@type": "Answer", "text": "C 블록 결제 후 7개국어 단일 HTML 쇼룸과 JSON-LD를 내려받아 호스팅에 올리면 바로 공개됩니다. 설치된 쇼룸과 연결된 결제·예약 링크는 방문객이 24시간 언제든 주문·안내를 받을 수 있게 돌아가지만, 상품 등록·홍보·고객 응대는 구매자가 직접 운영합니다. 결제 후 내려받는 파일에는 완성 파일과 함께 더블클릭하면 바로 열리는 큰 글씨 안내서 처음_시작하기.html(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 들어 있어, 컴퓨터가 익숙하지 않아도 순서대로 따라 할 수 있습니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "컴퓨터가 익숙하지 않아도 혼자 쓸 수 있나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "네. 페이지 위쪽의 [나에게 맞는 첫 큐브 찾기] 4개 버튼으로 필요한 블록(A·B·C·D)으로 바로 이동하고, 각 블록의 [📖 3단계 초간단 사용법 보기]를 펼치면 ① → ② → ③ 순서로 따라 할 수 있습니다. 결제 후 내려받는 파일에는 어려운 코드 파일만 있는 게 아니라, 더블클릭하면 바로 열리는 큰 글씨 안내서 처음_시작하기.html 1장(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 함께 제공됩니다." }
           },
           {
             "@type": "Question",
@@ -716,6 +721,64 @@
     .om-bank { margin-top: 5px; padding: 8px 10px; border-radius: 9px; background: #fff; border: 1px solid #A7F3D0; font-size: 12px; font-weight: 700; color: #065F46; }
     .om-again { margin-top: 12px; min-height: 40px; padding: 0 18px; border-radius: 9px; border: 1px solid var(--line-2); background: #fff; color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
 
+    /* ── 첫 큐브 찾기 표지판 (상단 4줄) ── */
+    .finder { padding: 4px 0 8px; }
+    .finder-card { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 236px) minmax(0, 1fr); gap: 8px 20px; align-items: center; padding: 16px 16px 14px; border-radius: 18px; border: 1px solid var(--blue-line); background: linear-gradient(135deg, #FFFFFF 0%, #F3F8FF 58%, #FFFFFF 100%); box-shadow: var(--shadow-md); }
+    .finder-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--c-a) 0%, var(--c-b) 33%, var(--c-c) 66%, var(--c-d) 100%); }
+    .finder-head .kicker { font-size: 10px; }
+    .finder-head h2 { margin: 5px 0 4px; font-size: clamp(17px, 2vw, 21px); line-height: 1.25; letter-spacing: -.035em; font-weight: 800; color: var(--ink); }
+    .finder-head p { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+    .finder-head p b { color: var(--ink-2); font-weight: 700; }
+    .finder-list { display: grid; gap: 6px; }
+    .finder-btn { --blk: var(--c-a); --blk-soft: var(--c-a-soft); --blk-line: var(--c-a-line); --blk-ink: var(--c-a-ink); display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px 7px 8px; border-radius: 12px; border: 1.5px solid var(--blk-line); background: #fff; color: var(--ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+    .finder-btn.blk-b { --blk: var(--c-b); --blk-soft: var(--c-b-soft); --blk-line: var(--c-b-line); --blk-ink: var(--c-b-ink); }
+    .finder-btn.blk-c { --blk: var(--c-c); --blk-soft: var(--c-c-soft); --blk-line: var(--c-c-line); --blk-ink: var(--c-c-ink); }
+    .finder-btn.blk-d { --blk: var(--c-d); --blk-soft: var(--c-d-soft); --blk-line: var(--c-d-line); --blk-ink: var(--c-d-ink); }
+    .finder-btn:hover { border-color: var(--blk); background: var(--blk-soft); box-shadow: 0 10px 22px -16px var(--blk); transform: translateY(-1px); }
+    .finder-btn:active { transform: none; }
+    .fb-ico { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 10px; background: var(--blk-soft); border: 1px solid var(--blk-line); font-size: 17px; line-height: 1; }
+    .finder-btn:hover .fb-ico { background: #fff; }
+    .fb-txt { flex: 1 1 auto; min-width: 0; display: block; }
+    .fb-txt strong { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; color: var(--ink); }
+    .fb-txt em { display: block; font-style: normal; margin-top: 1px; font-size: 10.5px; font-weight: 700; color: var(--blk-ink); line-height: 1.4; }
+    .fb-go { display: inline-grid; place-items: center; width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%; background: var(--blk-soft); border: 1px solid var(--blk-line); color: var(--blk-ink); font-size: 12px; font-weight: 900; transition: background-color .15s ease, color .15s ease, transform .15s ease; }
+    .finder-btn:hover .fb-go { background: var(--blk); color: #fff; transform: translateX(2px); }
+    .cube-card.is-spot { animation: cubeSpot 1.8s ease; }
+    @keyframes cubeSpot {
+      0% { box-shadow: 0 0 0 0 var(--blk), 0 0 0 0 transparent; }
+      14%, 64% { box-shadow: 0 0 0 4px var(--blk), 0 22px 42px -18px var(--blk); transform: translateY(-3px); }
+      100% { box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent; transform: none; }
+    }
+
+    /* ── 3단계 초간단 사용법 (접이식 스텝 카드) ── */
+    .howto { margin: 0; border-radius: 10px; border: 1px dashed var(--blk-line); background: var(--blk-soft); }
+    .howto > summary { list-style: none; display: flex; align-items: center; gap: 6px; padding: 8px 10px; cursor: pointer; font-size: 11px; font-weight: 800; letter-spacing: -.01em; color: var(--blk-ink); line-height: 1.35; }
+    .howto > summary::-webkit-details-marker { display: none; }
+    .howto > summary:hover { background: rgba(255, 255, 255, .45); border-radius: 10px; }
+    .howto > summary .hw-txt { flex: 1 1 auto; }
+    .howto > summary .hw-mark { flex: 0 0 auto; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 1px solid var(--blk-line); color: var(--blk-ink); font-size: 12px; font-weight: 900; line-height: 1; }
+    .howto > summary .hw-mark::before { content: "+"; }
+    .howto[open] > summary .hw-mark::before { content: "−"; }
+    .howto[open] > summary { border-bottom: 1px dashed var(--blk-line); border-radius: 10px 10px 0 0; }
+    .hw-steps { list-style: none; margin: 0; padding: 9px 10px 10px; display: grid; gap: 7px; background: rgba(255, 255, 255, .82); }
+    .hw-steps li { display: flex; align-items: flex-start; gap: 7px; }
+    .hw-n { display: inline-grid; place-items: center; width: 19px; height: 19px; flex: 0 0 auto; margin-top: 1px; border-radius: 50%; background: var(--blk); color: #fff; font-size: 10px; font-weight: 900; line-height: 1; }
+    .hw-tx { min-width: 0; }
+    .hw-tx strong { display: block; font-size: 11px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); line-height: 1.4; }
+    .hw-tx span { display: block; margin-top: 1px; font-size: 10.5px; color: var(--body); line-height: 1.5; }
+    .hw-bundle { margin: 0; padding: 7px 10px 9px; border-top: 1px dashed var(--blk-line); background: #fff; border-radius: 0 0 10px 10px; font-size: 10px; color: var(--muted); line-height: 1.5; }
+    .hw-bundle b { color: var(--blk-ink); font-weight: 800; word-break: break-all; }
+    .bundle-note { margin: 10px 0 0; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--blue-line); background: linear-gradient(90deg, var(--c-a-soft) 0%, var(--c-b-soft) 25%, var(--c-c-soft) 50%, var(--c-d-soft) 75%, #fff 100%); color: var(--body); font-size: 11.5px; line-height: 1.6; }
+    .bundle-note b { color: var(--ink); font-weight: 800; }
+    .bundle-note code, .bundle-line b { font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border-radius: 5px; background: #fff; border: 1px solid var(--line); color: var(--blue-dark); font-weight: 700; }
+    .bundle-line { margin: 8px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.55; }
+    .bundle-line b { margin: 0 1px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cube-card.is-spot, .cube-card.is-flash { animation-duration: .01s; }
+      .finder-btn, .fb-go { transition: none; }
+    }
+
     /* responsive */
     @media (max-width: 1120px) {
       .cube-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -730,6 +793,7 @@
       .hc-tile { min-height: 0; padding: 8px 8px 7px; }
       .hc-tile strong { font-size: 11.5px; }
       .hc-sum { margin-top: 6px; padding: 7px 8px; }
+      .finder-card { grid-template-columns: 1fr; gap: 9px; padding: 14px 12px 12px; }
     }
     @media (max-width: 760px) {
       .pay-row { grid-template-columns: 1fr; }
@@ -755,6 +819,10 @@
     @media (max-width: 480px) {
       .om-pay { grid-template-columns: 1fr; }
       .om-grid { grid-template-columns: 1fr; }
+      .finder-btn { gap: 8px; padding: 7px 9px 7px 7px; }
+      .fb-ico { width: 30px; height: 30px; font-size: 15px; border-radius: 9px; }
+      .fb-txt strong { font-size: 12px; }
+      .fb-go { display: none; }
     }
     @media (max-width: 360px) {
       .paytype { grid-template-columns: 1fr; }
@@ -811,12 +879,46 @@
       </div>
     </section>
 
+    <!-- ══ 첫 큐브 찾기 표지판 — 나에게 맞는 첫 큐브 찾기 (4줄) ══ -->
+    <section class="finder wrap" id="cubeFinder" aria-labelledby="hFinder">
+      <div class="finder-card">
+        <div class="finder-head">
+          <p class="kicker">START HERE · FIND YOUR FIRST CUBE</p>
+          <h2 id="hFinder">나에게 맞는 첫 큐브 찾기</h2>
+          <p>처음부터 47만 원을 다 내지 않아도 됩니다. <b>지금 제일 급한 것 하나</b>만 고르세요 — 누르면 그 블록으로 바로 이동해요.</p>
+        </div>
+        <div class="finder-list" role="group" aria-label="나에게 맞는 첫 큐브 찾기 4개 버튼">
+          <a class="finder-btn blk-a" href="#cubeA" data-finder-block="A">
+            <span class="fb-ico" aria-hidden="true">🎬</span>
+            <span class="fb-txt"><strong>쇼츠 영상부터 만들고 싶어요</strong><em>A · 영상 설계 키트 · 편당 4만 원</em></span>
+            <span class="fb-go" aria-hidden="true">→</span>
+          </a>
+          <a class="finder-btn blk-b" href="#cubeB" data-finder-block="B">
+            <span class="fb-ico" aria-hidden="true">📈</span>
+            <span class="fb-txt"><strong>이미 운영하는 채널 조회수를 올리고 싶어요</strong><em>B · 채널 최적화 키트 · 채널당 1만 원</em></span>
+            <span class="fb-go" aria-hidden="true">→</span>
+          </a>
+          <a class="finder-btn blk-c" href="#cubeC" data-finder-block="C">
+            <span class="fb-ico" aria-hidden="true">🌍</span>
+            <span class="fb-txt"><strong>해외 주문받는 7개국어 쇼룸이 필요해요</strong><em>C · 7개국어 쇼룸·GEO 빌더 · 13만 원</em></span>
+            <span class="fb-go" aria-hidden="true">→</span>
+          </a>
+          <a class="finder-btn blk-d" href="#cubeD" data-finder-block="D">
+            <span class="fb-ico" aria-hidden="true">🛒</span>
+            <span class="fb-txt"><strong>스마트스토어·쿠팡·아마존에 입점할 거예요</strong><em>D · 외부 몰 입점·피드 키트 · 몰당 1만 원</em></span>
+            <span class="fb-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ══ STEP 1 · 4색 큐브 상품 선택 & 조합 계산기 ══ -->
     <section class="cube-sec wrap" id="cubeStore" aria-labelledby="hCube">
       <div class="sec-head">
         <p class="kicker">STEP 1 · 4-COLOR CUBE SELECT</p>
         <h2 id="hCube">4색 큐브 — 원하는 블록만 담아 보세요</h2>
         <p>각 블록은 <strong>단품</strong>이고, 원하는 것만 섞어 <strong>조합</strong>할 수 있습니다. 네 블록이 모두 담기면 <strong>4색 완전체 큐브</strong>가 완성됩니다. 담는 즉시 <strong>정식 대행가 vs 디지털 셀프가(90% 할인)</strong>를 실시간으로 비교해 드립니다.</p>
+        <p class="bundle-note">📄 <b>처음 받아도 안 헤매요</b> — 결제 후 내려받는 파일에는 어려운 코드 파일만 있는 게 아니라, 더블클릭하면 바로 열리는 큰 글씨 안내서 <code>처음_시작하기.html</code> 1장(<b>① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지</b>)이 함께 들어 있습니다.</p>
       </div>
 
       <div class="cube-grid">
@@ -833,6 +935,15 @@
             <span class="on">디지털 <b>4만 원</b> / 편</span>
           </div>
           <p class="cb-demo"><b>🎁 무료 체험 30%</b> 1절(첫 3초 훅+오프닝)은 지금 무료 — 2절 본편·3절 CTA 70%는 결제 후 해제</p>
+          <details class="howto" data-howto="A">
+            <summary><span aria-hidden="true">📖</span><span class="hw-txt">3단계 초간단 사용법 보기</span><span class="hw-mark" aria-hidden="true"></span></summary>
+            <ol class="hw-steps">
+              <li><span class="hw-n" aria-hidden="true">1</span><div class="hw-tx"><strong>내 상품 특징·장면 선택</strong><span>프리셋을 고르고 브랜드·상품만 적으면 내 장면이 골라져요.</span></div></li>
+              <li><span class="hw-n" aria-hidden="true">2</span><div class="hw-tx"><strong>17초·20초 맞춤 대본·프롬프트 복사</strong><span>첫 3초 훅 30%는 무료 체험 — 나머지는 결제 후 복사.</span></div></li>
+              <li><span class="hw-n" aria-hidden="true">3</span><div class="hw-tx"><strong>마누스 등 영상 툴에 그대로 붙여 넣기</strong><span>붙여 넣고 생성 버튼을 누르면 영상이 완성돼요.</span></div></li>
+            </ol>
+            <p class="hw-bundle">📄 함께 받는 파일: <b>처음_시작하기.html</b> (더블클릭하면 바로 열리는 큰 글씨 안내서)</p>
+          </details>
           <div class="cb-ctrl">
             <span class="cb-lbl" id="lblQtyA">필요한 편수</span>
             <div class="stepper" role="group" aria-labelledby="lblQtyA">
@@ -857,6 +968,15 @@
             <span class="on">디지털 <b>1만 원</b> / 채널</span>
           </div>
           <p class="cb-demo"><b>결제 후 바로 사용</b> 무료 체험 없음 — 원하는 채널만 골라 담으세요</p>
+          <details class="howto" data-howto="B">
+            <summary><span aria-hidden="true">📖</span><span class="hw-txt">3단계 초간단 사용법 보기</span><span class="hw-mark" aria-hidden="true"></span></summary>
+            <ol class="hw-steps">
+              <li><span class="hw-n" aria-hidden="true">1</span><div class="hw-tx"><strong>내 브랜드명·기존 채널 선택</strong><span>이미 운영 중인 유튜브·인스타그램·틱톡 등을 고릅니다.</span></div></li>
+              <li><span class="hw-n" aria-hidden="true">2</span><div class="hw-tx"><strong>채널별 소개글·검색 설명란·해시태그 생성</strong><span>내 채널에 맞게 자동으로 만들어져요.</span></div></li>
+              <li><span class="hw-n" aria-hidden="true">3</span><div class="hw-tx"><strong>유튜브·인스타그램·틱톡 설정에 그대로 복붙</strong><span>계정 개설 대행이 아닙니다 — 이미 있는 내 채널에만 붙입니다.</span></div></li>
+            </ol>
+            <p class="hw-bundle">📄 함께 받는 파일: <b>처음_시작하기.html</b> (더블클릭하면 바로 열리는 큰 글씨 안내서)</p>
+          </details>
           <div class="cb-ctrl">
             <span class="cb-lbl">원하는 채널만 선택</span>
             <div class="cb-chips" role="group" aria-label="최적화할 채널 선택">
@@ -883,6 +1003,15 @@
             <span class="on">디지털 <b>13만 원</b></span>
           </div>
           <p class="cb-demo"><b>🎁 100% 풀 기능 7일 무료 체험</b> D-Day 카운트다운 체험 배너 → 7일 미결제 시 화면 잠금</p>
+          <details class="howto" data-howto="C">
+            <summary><span aria-hidden="true">📖</span><span class="hw-txt">3단계 초간단 사용법 보기</span><span class="hw-mark" aria-hidden="true"></span></summary>
+            <ol class="hw-steps">
+              <li><span class="hw-n" aria-hidden="true">1</span><div class="hw-tx"><strong>내 브랜드명·주력 상품 3~5개 입력</strong><span>7일 무료 체험으로 먼저 만져 보세요.</span></div></li>
+              <li><span class="hw-n" aria-hidden="true">2</span><div class="hw-tx"><strong>결제 후 완성된 쇼룸 파일 1개 내려받기</strong><span>파일 하나에 7개국어가 다 들어 있어요.</span></div></li>
+              <li><span class="hw-n" aria-hidden="true">3</span><div class="hw-tx"><strong>내 홈페이지(호스팅·카페24·아임웹)에 올리면 끝</strong><span>24시간 7개국어 주문 창구가 열립니다.</span></div></li>
+            </ol>
+            <p class="hw-bundle">📄 함께 받는 파일: <b>처음_시작하기.html</b> (더블클릭하면 바로 열리는 큰 글씨 안내서)</p>
+          </details>
           <div class="cb-ctrl">
             <label class="cb-toggle"><input type="checkbox" id="pickC"><span class="tg" aria-hidden="true"></span><span><strong>C 블록 담기 · 13만 원</strong><em>결제 시 영구 유지 + HTML·GEO 풀 다운로드</em></span></label>
             <span class="cb-sum" id="sumC">무료 체험부터 시작해 보세요</span>
@@ -902,6 +1031,15 @@
             <span class="on">디지털 <b>1만 원</b> / 몰</span>
           </div>
           <p class="cb-demo"><b>결제 후 바로 사용</b> 무료 체험 없음 — 입점할 몰만 골라 담으세요</p>
+          <details class="howto" data-howto="D">
+            <summary><span aria-hidden="true">📖</span><span class="hw-txt">3단계 초간단 사용법 보기</span><span class="hw-mark" aria-hidden="true"></span></summary>
+            <ol class="hw-steps">
+              <li><span class="hw-n" aria-hidden="true">1</span><div class="hw-tx"><strong>입점할 쇼핑몰 선택</strong><span>아마존·구글·스마트스토어·쿠팡 중에서 고릅니다.</span></div></li>
+              <li><span class="hw-n" aria-hidden="true">2</span><div class="hw-tx"><strong>서류·심사 통과 체크리스트 확인</strong><span>검색에 잘 잡히는 상품명과 상품 목록 파일도 함께 만들어요.</span></div></li>
+              <li><span class="hw-n" aria-hidden="true">3</span><div class="hw-tx"><strong>내 쇼핑몰 관리자 화면에 그대로 등록</strong><span>안내 순서대로 따라 하면 끝납니다.</span></div></li>
+            </ol>
+            <p class="hw-bundle">📄 함께 받는 파일: <b>처음_시작하기.html</b> (더블클릭하면 바로 열리는 큰 글씨 안내서)</p>
+          </details>
           <div class="cb-ctrl">
             <span class="cb-lbl">입점할 몰 선택</span>
             <div class="cb-chips" role="group" aria-label="입점할 외부 몰 선택">
@@ -1189,6 +1327,7 @@
               <button type="button" class="btn-download" id="downloadBtn">🔒 완성 쇼룸 HTML 다운로드 (결제 후 해제)</button>
               <span class="dl-meta" id="downloadNote">단일 HTML 파일 · 7개국어 전환 내장 · JSON-LD 포함 — HTML·GEO 풀 다운로드는 C 블록 결제 후 열립니다.</span>
             </div>
+            <p class="bundle-line">📄 내려받는 파일과 함께 <b>처음_시작하기.html</b> 큰 글씨 안내서 1장이 동봉됩니다 — ① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지.</p>
           </section>
 
           <!-- TAB 2 -->
@@ -1328,7 +1467,7 @@
         <div class="note-card">
           <span class="n-num">3</span>
           <h3>결제·잠금 해제 안내</h3>
-          <p>국내는 계좌이체로 세금계산서, 해외는 PayPal USD 하나로 전 세계 결제합니다. 주문서를 보내주시면 확인 후 잠금 해제(HTML·GEO 풀 다운로드 포함) 안내를 이메일로 보내드립니다.</p>
+          <p>국내는 계좌이체로 세금계산서, 해외는 PayPal USD 하나로 전 세계 결제합니다. 주문서를 보내주시면 확인 후 잠금 해제(HTML·GEO 풀 다운로드 포함) 안내를 이메일로 보내드립니다. 결제 후 내려받는 파일에는 더블클릭하면 바로 열리는 큰 글씨 안내서 <strong>처음_시작하기.html</strong>(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 함께 들어 있습니다.</p>
         </div>
       </div>
       <p class="privacy-note">🔐 체험·미리보기는 이 브라우저 안에서만 동작하며 입력값은 어디에도 저장·전송되지 않습니다. (C 블록 무료 체험 시작일만 이 브라우저에 저장됩니다.) 주문서를 보내기 전에는 금액이 청구되지 않습니다.</p>
@@ -1343,7 +1482,8 @@
           <details class="faq-item" open><summary>넥스트 에볼브(Next Evolve)는 무엇인가요?</summary><p>넥스트 에볼브(Next Evolve)는 복잡한 개발·설계 없이 바로 설치해서 24시간 글로벌 주문·안내를 받을 수 있는 7개국어 쇼룸 인프라 빌더와 프롬프트·SEO/GEO 세팅 키트입니다. 4색 큐브 A·B·C·D로 나뉜 셀프서브 디지털 상품이며, 설치 이후 상품 등록·홍보·고객 응대는 구매자가 직접 운영합니다.</p></details>
           <details class="faq-item"><summary>구매하면 업무가 전부 자동화되나요?</summary><p>아닙니다. 자동으로 돌아가는 것은 설치된 7개국어 쇼룸과 쇼룸에 연결한 결제·예약 링크(방문객이 24시간 언제든 주문·예약 안내로 이동)까지입니다. 새 상품 등록, 홍보, 고객 응대는 구매자가 직접 운영합니다. AI 비서가 대신 업무를 처리해 주는 상품이 아닙니다.</p></details>
           <details class="faq-item"><summary>4색 큐브 A·B·C·D는 무엇이고 가격은 얼마인가요?</summary><p>A 영상 설계 키트는 편당 4만 원(첫 3초 훅 30% 무료 체험), B 채널 최적화 키트는 채널당 1만 원, C 7개국어 쇼룸·GEO 빌더는 13만 원(7일 무료 체험), D 외부 몰 입점·피드 키트는 몰당 1만 원입니다. 각각 단품·원하는 조합으로 살 수 있고, 넷을 모두 담으면 4색 완전체 큐브 47만 원(정식 대행 470만 원의 1/10, 90% 할인)입니다. 부가세는 별도입니다.</p></details>
-          <details class="faq-item"><summary>설치와 운영은 어떻게 하나요?</summary><p>C 블록 결제 후 7개국어 단일 HTML 쇼룸과 JSON-LD를 내려받아 호스팅에 올리면 바로 공개됩니다. 설치된 쇼룸과 연결된 결제·예약 링크는 방문객이 24시간 언제든 주문·안내를 받을 수 있게 돌아가지만, 상품 등록·홍보·고객 응대는 구매자가 직접 운영합니다.</p></details>
+          <details class="faq-item"><summary>설치와 운영은 어떻게 하나요?</summary><p>C 블록 결제 후 7개국어 단일 HTML 쇼룸과 JSON-LD를 내려받아 호스팅에 올리면 바로 공개됩니다. 설치된 쇼룸과 연결된 결제·예약 링크는 방문객이 24시간 언제든 주문·안내를 받을 수 있게 돌아가지만, 상품 등록·홍보·고객 응대는 구매자가 직접 운영합니다. 결제 후 내려받는 파일에는 완성 파일과 함께 더블클릭하면 바로 열리는 큰 글씨 안내서 <strong>처음_시작하기.html</strong>(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 들어 있어, 컴퓨터가 익숙하지 않아도 순서대로 따라 할 수 있습니다.</p></details>
+          <details class="faq-item"><summary>컴퓨터가 익숙하지 않아도 혼자 쓸 수 있나요?</summary><p>네. 페이지 위쪽의 [나에게 맞는 첫 큐브 찾기] 4개 버튼으로 필요한 블록(A·B·C·D)으로 바로 이동하고, 각 블록의 [📖 3단계 초간단 사용법 보기]를 펼치면 ① → ② → ③ 순서로 따라 할 수 있습니다. 결제 후 내려받는 파일에는 어려운 코드 파일만 있는 게 아니라, 더블클릭하면 바로 열리는 큰 글씨 안내서 <strong>처음_시작하기.html</strong> 1장(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 함께 제공됩니다.</p></details>
           <details class="faq-item"><summary>결제와 환불은 어떻게 되나요?</summary><p>해외는 PayPal USD, 국내는 계좌이체·세금계산서(부가세 별도)로 결제합니다. 주문서를 보내면 결제 링크 또는 입금 안내를 이메일로 보내드립니다. 디지털 콘텐츠로 다운로드·열람·이용 개시 전에는 청약철회와 전액 환불이 가능하고, 개시 후에는 청약철회 및 환불이 제한됩니다. 상품에 하자가 있거나 약정한 내용과 다르면 환불 또는 재제공해 드립니다.</p></details>
           <details class="faq-item"><summary>쇼츠 에볼브, 에볼브 게이트와는 어떤 관계인가요?</summary><p>넥스트 에볼브(Next Evolve)는 쇼츠 에볼브의 3번째 트랙(셀프서브 4색 큐브 디지털 쇼룸·마케팅 키트)입니다. 트랙 1 정식 대행(쇼츠 에볼브) 및 트랙 2 쇼룸 포털(에볼브 게이트)과 별도로 운영되며, 메인·B2B 페이지에는 직접 연결하지 않습니다.</p></details>
         </div>
@@ -2801,6 +2941,36 @@ CLOSE_SCRIPT + '\n' +
       renderCube();
     }
 
+    /* ---------- 첫 큐브 찾기 표지판 · 3단계 사용법 토글 ---------- */
+    function spotCubeBlock(block) {
+      var card = $('cube' + block);
+      if (!card) return;
+      var off = window.innerWidth < 640 ? 62 : 74;
+      var y = card.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+      try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+      catch (e) { window.scrollTo(0, Math.max(0, y)); }
+      card.classList.remove('is-spot', 'is-flash');
+      void card.offsetWidth;
+      card.classList.add('is-spot');
+      clearTimeout(card._spotTimer);
+      card._spotTimer = setTimeout(function () { card.classList.remove('is-spot'); }, 1900);
+    }
+    function initFinder() {
+      [].forEach.call(document.querySelectorAll('[data-finder-block]'), function (btn) {
+        btn.addEventListener('click', function (ev) {
+          var block = btn.getAttribute('data-finder-block');
+          if (ev && ev.preventDefault) ev.preventDefault();
+          spotCubeBlock(block);
+          if (window.gtag) { try { gtag('event', 'cube_finder_click', { block: block }); } catch (e) {} }
+        });
+      });
+      [].forEach.call(document.querySelectorAll('details.howto'), function (d) {
+        d.addEventListener('toggle', function () {
+          if (window.gtag) { try { gtag('event', 'cube_howto_toggle', { block: d.getAttribute('data-howto') || '', open: d.open ? 1 : 0 }); } catch (e) {} }
+        });
+      });
+    }
+
     /* ---------- C 블록 7일 무료 체험 + D-Day 카운트다운 ---------- */
     var trial = { status: 'idle', daysLeft: TRIAL_DAYS, end: 0 };
     function readTrialStart() {
@@ -2971,6 +3141,7 @@ CLOSE_SCRIPT + '\n' +
       }
       html += '<div class="om-box"><strong>주문 요약</strong><br>' + cubeLines(s).map(function (l) { return esc(l.label) + ' — ' + won(l.dig); }).join('<br>') +
         '<br>정식 ' + won(t.off) + ' → <b>디지털 ' + won(t.dig) + ' (90% 할인)</b></div>';
+      html += '<div class="om-box"><strong>📄 함께 받는 안내서</strong><br>결제 확인 후 내려받는 파일에는 더블클릭하면 바로 열리는 큰 글씨 안내서 <b>처음_시작하기.html</b> 1장(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 함께 들어 있습니다.</div>';
       html += '<p style="margin:0;font-size:11px;color:#64748B">문의: 010-3358-0158 · shortsevolve.ai@gmail.com · 쇼츠 에볼브 제작총괄 팀장 한유진</p>';
       $('omDoneBody').innerHTML = html;
       try { $('omDone').scrollIntoView({ block: 'nearest' }); } catch (e) {}
@@ -3080,6 +3251,7 @@ CLOSE_SCRIPT + '\n' +
     applyPreset('hospital', true);
     syncLangButtons();
     initCubeStore();
+    initFinder();
     initTrial();
     initPaytype();
     initOrder();
