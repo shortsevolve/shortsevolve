@@ -32,3 +32,9 @@ C-1 구입 고객께는 원하시면 「실시간 라이브 방송」 연동 버
 | 제작 기준·비용·절차 총정리 (모듈 단가 A·B·C·D) | /guide/production-standard-price.html |
 
 `sitemap.xml`·`robots.txt`로 검색엔진과 AI 크롤러에 공개되어 있습니다.
+
+## 에볼브 게이트 (2트랙) — `/deals/`
+
+- 글로벌 쇼룸 엔진: `deals/products.json`(한 회사 3~5개·최대 5개 슬롯 패키지 + 원테이블 로테이션) → `python3 deals/build_showroom.py` → 6개 국어 페이지(`/deals/en|ja|zh|es|fr|hi/`) · 활성 슬롯 한국어 랜딩(`/deals/{slug}/`) · `rotation.json` · 구글 쇼핑 피드(`feed.xml`·`feed-en.xml`).
+- 템플릿·스키마: `deals/products.example.json` · `deals/products.schema.json` · 절차는 `deals/ENGINE.md`, 회귀 테스트는 `python3 deals/test_engine.py`.
+- 현재 `mode: standby`(상품 0 · `/deals/` noindex) — 첫 상품 확정 시 `deals/ENGINE.md` 절차대로 live 전환.
