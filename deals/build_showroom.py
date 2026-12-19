@@ -186,6 +186,7 @@ ALL_LANG_CODES = ["ko"] + list(LANGS.keys())
 SITE_PATH_FOR_LANG = {"ko": "/deals/"}
 for _c, _i in LANGS.items():
     SITE_PATH_FOR_LANG[_c] = _i["path"]
+OG_LOCALE = {"en": "en_US", "ja": "ja_JP", "zh": "zh_CN", "es": "es_ES", "fr": "fr_FR", "hi": "hi_IN"}
 
 
 class ValidationError(Exception):
@@ -565,6 +566,15 @@ def render_lang_page(data, code, ui):
 {robots}
 <title>{esc(ui["title"])}</title>
 <meta name="description" content="{esc(ui["sub"])}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EVOLVE GATE · 에볼브 게이트">
+<meta property="og:title" content="{esc(ui["headline"])}">
+<meta property="og:description" content="{esc(ui["sub"])}">
+<meta property="og:url" content="https://shortsevolve.com{ui["path"]}">
+<meta property="og:image" content="https://shortsevolve.com/media/og-1200x630-en.jpg">
+<meta property="og:locale" content="{OG_LOCALE.get(code, 'en_US')}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="https://shortsevolve.com/llms.txt">
 <link rel="canonical" href="https://shortsevolve.com{ui["path"]}">
 {hreflang}
 <link rel="icon" href="https://shortsevolve.com/deals/assets/logo.jpg">
@@ -624,6 +634,14 @@ def render_ko_slot_page(data, s):
 {robots}
 <title>{esc(loc["title"])} · 에볼브 게이트 (Evolve Gate)</title>
 <meta name="description" content="{esc(loc["line"])}">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="EVOLVE GATE · 에볼브 게이트">
+<meta property="og:title" content="{esc(loc["title"])}">
+<meta property="og:description" content="{esc(loc["line"])}">
+<meta property="og:url" content="https://shortsevolve.com/deals/{esc(s["slug"])}/">
+<meta property="og:image" content="{esc(s["image"])}">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://shortsevolve.com/deals/{esc(s["slug"])}/">
 {alts}
 <link rel="icon" href="https://shortsevolve.com/deals/assets/logo.jpg">
