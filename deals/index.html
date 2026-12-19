@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<script>/* se-theme-init */ (function(){var t="light";try{t=localStorage.getItem("se-theme-v2")||"light";}catch(e){}if(t!=="green"&&t!=="dark"&&t!=="light"){t="light";}document.documentElement.setAttribute("data-theme",t);})();</script>
 <script>/* 한 번 B2B 입점 링크(#oneclick)로 들어온 공장 담당자를 전용 페이지로 안내 */
 (function(){var h=(location.hash||"").toLowerCase();if(h==="#oneclick"||h==="#listform"||h==="#b2b"||h==="#partner"||h==="#partner-fee"){try{location.replace("partner/"+h);}catch(e){}}})();
 </script>
@@ -16,9 +15,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build-stamp" content="2026-12-19 04:30 KST">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FAF7F0">
+<meta name="build-stamp" content="2026-12-19 09:50 KST">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
 <title>오늘의 5인 선수 · 단 5개만 엄선한 타임딜 쇼룸 | 쇼츠 에볼브</title>
 <meta name="description" content="매일 5개만 엄선하는 타임딜 쇼룸. 현재 공식 파트너 제조사 계약 및 상품 확정 중이며, 오픈 알림 무료 예약(결제 0원)만 받고 있습니다.">
 <link rel="canonical" href="https://shortsevolve.com/deals/">
@@ -37,310 +36,278 @@
 <meta name="twitter:image" content="https://shortsevolve.com/media/og-1200x630.jpg">
 <link rel="icon" href="assets/logo.jpg">
 <style>
-  html[data-theme="green"]{
-    color-scheme: dark;
-    --bg:#051F19; --bg2:#07261F; --card:#0A3227; --card2:#0D3E30; --card3:#0F4838;
-    --line:rgba(52,211,153,.24); --line2:rgba(242,251,246,.10);
-    --text:#F2FBF6; --muted:#AFCFC3; --muted2:#84A99B;
-    --accent:#34D399; --accent-deep:#0B8A5F; --accent-soft:rgba(52,211,153,.12);
-    --gold:#F5C761; --gold-soft:rgba(245,199,97,.14);
-    --danger:#FFB4A2;
-    --shadow:0 24px 60px rgba(0,0,0,.34);
-    --btn-text:#04231B;
-    --imgbg:#0C3A2D;
-  }
-  :root, html[data-theme="light"]{
+  /* ── 트랙 2 · 화이트 커머스 (트랙 1 블랙·골드 / 트랙 3 블루와 분리) ── */
+  :root{
     color-scheme: light;
-    --bg:#FAF7F0; --bg2:#FDFBF5; --card:#FFFFFF; --card2:#F7F2E8; --card3:#F1EBDE;
-    --line:rgba(122,101,60,.20); --line2:rgba(72,60,38,.09);
-    --text:#241F17; --muted:#57503F; --muted2:#7A7160;
-    --accent:#0B6B4A; --accent-deep:#084F37; --accent-soft:rgba(11,107,74,.10);
-    --gold:#8A6A1F; --gold-soft:rgba(176,140,62,.14);
-    --danger:#A02A1C;
-    --shadow:0 18px 44px rgba(88,70,34,.13);
+    --bg:#FFFFFF; --bg2:#F8FAFC; --card:#FFFFFF; --card2:#F8FAFC; --card3:#F1F5F9;
+    --line:#E5E7EB; --line2:#EEF2F6;
+    --text:#111827; --muted:#6B7280; --muted2:#9CA3AF;
+    --accent:#E11D48; --accent-deep:#BE123C; --accent-soft:#FFF1F2;
+    --amber:#EA580C; --amber-soft:#FFF7ED; --amber-line:#FED7AA;
+    --danger:#DC2626;
+    --shadow:0 10px 30px rgba(17,24,39,.06);
+    --shadow-lg:0 24px 60px rgba(17,24,39,.10);
     --btn-text:#FFFFFF;
-    --imgbg:#F4EFE3;
+    --imgbg:#F1F5F9;
+    --navh:60px;
   }
-  html[data-theme="dark"]{
-    color-scheme: dark;
-    --bg:#050908; --bg2:#080E0C; --card:#0B1613; --card2:#101E19; --card3:#132520;
-    --line:rgba(63,215,160,.22); --line2:rgba(241,247,243,.08);
-    --text:#F1F7F3; --muted:#B4D0C5; --muted2:#8AAAA0;
-    --accent:#3FD7A0; --accent-deep:#0B8F62; --accent-soft:rgba(63,215,160,.12);
-    --gold:#F3D68B; --gold-soft:rgba(243,214,139,.14);
-    --danger:#FFB0B0;
-    --shadow:0 24px 60px rgba(0,0,0,.55);
-    --btn-text:#03130E;
-    --imgbg:#0A1512;
-  }
-  :root{ --navh:56px; }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth}
   body{
     margin:0; background:var(--bg); color:var(--text);
     font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,"Segoe UI",sans-serif;
-    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
     word-break:keep-all; overflow-wrap:break-word;
   }
   img{max-width:100%; display:block}
   a{color:inherit; text-decoration:none}
-  .wrap{width:min(1080px,100% - 32px); margin-inline:auto}
-  .win{width:min(560px,100% - 28px); margin-inline:auto}
+  button{font-family:inherit}
+  .wrap{width:min(1120px,100% - 40px); margin-inline:auto}
   .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    padding:13px 20px; border-radius:14px; border:1px solid transparent;
-    font:inherit; font-weight:850; font-size:15px; letter-spacing:-.01em;
-    cursor:pointer; transition:transform .14s ease, background-color .14s ease, border-color .14s ease, box-shadow .14s ease;
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    padding:13px 20px; border-radius:12px; border:1px solid transparent;
+    font:inherit; font-weight:700; font-size:14px; letter-spacing:-.01em;
+    cursor:pointer; transition:background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .12s ease;
   }
   .btn:active{transform:translateY(1px)}
-  .btn-primary{background:var(--accent); color:var(--btn-text); box-shadow:0 10px 26px var(--accent-soft)}
-  .btn-primary:hover{background:var(--accent-deep); color:#fff}
-  .btn-ghost{background:var(--card2); color:var(--text); border-color:var(--line)}
-  .btn-ghost:hover{border-color:var(--accent)}
+  .btn-primary{background:var(--accent); color:var(--btn-text)}
+  .btn-primary:hover{background:var(--accent-deep)}
+  .btn-ghost{background:var(--card); color:var(--text); border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--text)}
   .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 
   /* ── 상단 바 ── */
-  .topbar{position:sticky; top:0; z-index:60; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(16px); border-bottom:1px solid var(--line2)}
-  .nav{display:flex; align-items:center; gap:12px; height:var(--navh)}
+  .topbar{position:sticky; top:0; z-index:60; background:rgba(255,255,255,.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+  .nav{display:flex; align-items:center; gap:14px; height:var(--navh)}
   .brand{display:flex; align-items:center; gap:9px; min-width:0}
-  .brand img{width:28px; height:28px; border-radius:50%; object-fit:cover; background:var(--card); flex:0 0 auto}
-  .brand-txt{display:flex; flex-direction:column; line-height:1.14; min-width:0}
-  .brand-txt strong{font-size:13px; font-weight:900; letter-spacing:-.01em; white-space:nowrap}
-  .brand-txt span{font-size:9px; letter-spacing:.14em; color:var(--muted2); white-space:nowrap}
+  .brand img{width:30px; height:30px; border-radius:9px; object-fit:cover; flex:0 0 auto}
+  .brand-txt{display:flex; flex-direction:column; line-height:1.15; min-width:0}
+  .brand-txt strong{font-size:14px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+  .brand-txt span{font-size:9.5px; letter-spacing:.16em; color:var(--muted2); font-weight:700; white-space:nowrap}
   .nav-spacer{flex:1 1 auto}
-  .nav-links{display:flex; align-items:center; gap:20px; font-size:12.5px; font-weight:750; color:var(--muted)}
-  .nav-links a:hover{color:var(--accent)}
-  .nav-maker{display:inline-flex; align-items:center; gap:5px; padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:var(--card2); font-size:11.5px; font-weight:850; color:var(--muted); white-space:nowrap}
-  .nav-maker:hover{color:var(--gold); border-color:var(--gold)}
-  .se-theme{display:inline-flex; align-items:center; gap:1px; padding:3px; border:1px solid var(--line); border-radius:999px; background:var(--card2); flex:0 0 auto}
-  .se-theme button{display:inline-flex; align-items:center; padding:5px 8px; border:0; border-radius:999px; background:transparent; color:var(--muted); font:inherit; font-size:10px; font-weight:850; line-height:1; cursor:pointer; white-space:nowrap}
-  .se-theme button[aria-pressed="true"]{background:var(--accent-soft); color:var(--text)}
-  @media (max-width:900px){ .nav-links{display:none} }
-  @media (max-width:620px){
-    :root{ --navh:52px; }
-    .nav{gap:8px; padding:6px 0; height:auto; min-height:52px}
+  .nav-links{display:flex; align-items:center; gap:24px; font-size:13px; font-weight:600; color:var(--muted)}
+  .nav-links a{white-space:nowrap}
+  .nav-links a:hover{color:var(--text)}
+  .nav-partner{display:inline-flex; align-items:center; gap:5px; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:12px; font-weight:700; color:var(--text); white-space:nowrap; transition:border-color .15s ease, color .15s ease}
+  .nav-partner:hover{border-color:var(--accent); color:var(--accent)}
+  @media (max-width:860px){ .nav-links{display:none} }
+  @media (max-width:520px){
+    :root{ --navh:54px; }
+    .wrap{width:min(1120px,100% - 32px)}
     .brand-txt span{display:none}
-    .brand-txt strong{font-size:11.5px}
-    .brand img{width:24px; height:24px}
-    .nav-maker{padding:5px 8px; font-size:10.5px}
-    .se-theme button{padding:4px 5px; font-size:9px}
-  }
-  /* 320px대: 로고만 남겨 [공급사·파트너 입점]·테마와 겹치지 않게 */
-  @media (max-width:380px){
-    .brand-txt{display:none}
-    .nav{gap:6px}
-    .nav-maker{padding:5px 7px; font-size:10px}
-    .se-theme button{padding:4px 4px; font-size:8.5px}
+    .brand-txt strong{font-size:13px}
+    .brand img{width:26px; height:26px}
+    .nav-partner{padding:7px 11px; font-size:11px}
   }
   @media (max-width:359px){
-    .td-bar-label,.td-bar-sep{display:none}
+    .brand-txt{display:none}
+    .td-bar-text{display:none}
+    .td-bar-clock{margin-left:0}
   }
 
   /* ── 타임딜 상태 띠 (헤더 바로 아래 · 1번 자리) ── */
-  .tdealbar{position:relative; z-index:55; border-bottom:1px solid var(--line2);
-    background:linear-gradient(90deg, var(--gold-soft), transparent 72%), var(--card2)}
-  .tdbar-in{display:flex; align-items:center; gap:7px; min-height:38px; padding:6px 0; font-size:11.5px; font-weight:850; min-width:0}
-  .td-bar-fire{font-size:12px; line-height:1; flex:0 0 auto}
-  .td-bar-label{color:var(--text); font-weight:900; white-space:nowrap; flex:0 0 auto}
-  .td-bar-sep{color:var(--muted2); flex:0 0 auto}
-  .td-bar-text{color:var(--muted); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .td-bar-clock .tm-time{font-variant-numeric:tabular-nums;letter-spacing:.03em;opacity:.95}
-  .td-bar-clock .tm-sep{opacity:.45}
-  .td-bar-clock{margin-left:auto; flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; padding:4px 9px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--gold); font-size:10px; font-weight:900; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .tdealbar{position:relative; z-index:55; border-bottom:1px solid var(--amber-line); background:var(--amber-soft)}
+  .tdbar-in{display:flex; align-items:center; gap:8px; min-height:38px; padding:6px 0; font-size:12px; font-weight:600; min-width:0}
+  .td-bar-badge{flex:0 0 auto; display:inline-flex; align-items:center; padding:3px 8px; border-radius:6px; background:var(--accent); color:#fff; font-size:10px; font-weight:800; letter-spacing:.05em; white-space:nowrap}
+  .td-bar-text{color:#9A3412; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .td-short{display:inline}
   .td-full{display:none}
-  @media (min-width:560px){ .td-short{display:none} .td-full{display:inline} .tdbar-in{font-size:12px} .td-bar-clock{font-size:10.5px} }
+  .td-bar-clock{margin-left:auto; flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; border:1px solid var(--amber-line); background:#fff; color:var(--amber); font-size:11px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .td-bar-clock .tm-time{font-variant-numeric:tabular-nums; letter-spacing:.03em}
+  .td-bar-clock .tm-sep{opacity:.5}
+  @media (min-width:560px){ .td-short{display:none} .td-full{display:inline} .tdbar-in{font-size:12.5px} }
 
-  /* ── 첫 화면 쇼케이스 ── */
-  .showcase{position:relative; padding:20px 0 8px;
-    background:
-      radial-gradient(ellipse 60% 42% at 50% 0%, var(--accent-soft), transparent 70%),
-      radial-gradient(ellipse 46% 32% at 88% 18%, var(--gold-soft), transparent 70%),
-      linear-gradient(180deg, var(--bg), var(--bg2) 88%);}
-  .show-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 2px 10px}
-  .show-top h1{margin:0; font-size:13.5px; font-weight:900; letter-spacing:-.01em}
-  .show-top span{font-size:10.5px; font-weight:800; color:var(--muted2); white-space:nowrap}
-  .main-card{position:relative; margin:0; border-radius:24px; overflow:hidden; border:1px solid var(--line); background:var(--imgbg); box-shadow:var(--shadow); scroll-margin-top:calc(var(--navh) + 54px)}
-  .main-card img{width:100%; height:auto; aspect-ratio:1/1; object-fit:cover}
-  @media (min-width:700px){ .main-card img{aspect-ratio:5/4} }
-  .main-no{position:absolute; z-index:6; left:12px; bottom:12px; display:grid; place-items:center; min-width:34px; height:30px; padding:0 9px; border-radius:10px;
-    background:color-mix(in srgb, var(--text) 82%, transparent); color:var(--bg); font-size:14px; font-weight:900; letter-spacing:.02em; font-variant-numeric:tabular-nums; backdrop-filter:blur(6px)}
-  .flag{position:absolute; z-index:6; top:12px; right:12px; display:inline-flex; align-items:baseline; gap:4px; padding:7px 12px 8px; border-radius:999px;
-    background:linear-gradient(150deg,#0B6B4A,#084F37); color:#fff; font-size:14px; font-weight:900; line-height:1; letter-spacing:-.02em; white-space:nowrap;
-    box-shadow:0 8px 18px rgba(6,44,31,.34), inset 0 0 0 1px rgba(255,255,255,.28)}
-  .flag small{font-size:9.5px; font-weight:900; letter-spacing:0; opacity:.95}
-  html[data-theme="green"] .flag, html[data-theme="dark"] .flag{background:linear-gradient(150deg,#12A97C,#0B7A58); color:#04231B}
+  /* ── 히어로 ── */
+  .hero{padding:54px 0 10px; background:linear-gradient(180deg,#FFFFFF 0%, var(--bg2) 100%)}
+  .hero-kicker{margin:0 0 12px; font-size:11px; font-weight:800; letter-spacing:.16em; color:var(--accent)}
+  .hero h1{margin:0; font-size:clamp(28px,4.4vw,42px); line-height:1.2; letter-spacing:-.035em; font-weight:800; color:var(--text)}
+  .hero h1 em{font-style:normal; color:var(--accent)}
+  .hero-lead{margin:14px 0 0; max-width:38em; font-size:14px; line-height:1.75; color:var(--muted)}
+  .hero-lead b{color:var(--text); font-weight:700}
 
-  /* ── 타임딜 마크 (상품별 고정 슬롯 · 지금은 정지 상태) ── */
-  .tdmark{position:absolute; z-index:7; top:12px; left:12px; display:inline-flex; align-items:center; gap:5px;
-    padding:7px 11px; border-radius:999px; border:1px solid var(--line);
-    background:color-mix(in srgb, var(--card) 84%, transparent); backdrop-filter:blur(10px);
-    color:var(--gold); font-size:10.5px; font-weight:900; letter-spacing:.01em; white-space:nowrap;
-    box-shadow:0 6px 16px rgba(0,0,0,.14)}
-  .tdmark .tm-clock{font-size:11px; line-height:1}
-  .tdmark .tm-time{font-variant-numeric:tabular-nums; letter-spacing:.03em; font-weight:900; opacity:.92}
-  .tdmark .tm-sep{opacity:.45; font-weight:800}
-  .tdmark-sm{padding:5px 8px; font-size:8.5px; gap:3px; top:8px; left:8px; box-shadow:none}
+  /* ── 두 갈래 길: ① 직영·OEM 원딜 쇼룸 / ② 공장·제조사 파트너 입점 ── */
+  .paths{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:28px 0 0}
+  .path{display:flex; flex-direction:column; gap:7px; padding:22px 24px; border:1px solid var(--line); border-radius:18px; background:var(--card); transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease; min-width:0}
+  .path:hover{border-color:var(--accent); box-shadow:var(--shadow); transform:translateY(-2px)}
+  .path-head{display:flex; align-items:center; gap:8px}
+  .path-no{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:800; line-height:1}
+  .path-tag{font-size:11px; font-weight:700; letter-spacing:.02em; color:var(--muted2)}
+  .path-title{font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+  .path-desc{font-size:12.5px; line-height:1.65; color:var(--muted)}
+  .path-desc b{color:var(--text); font-weight:700}
+  .path-btn{margin-top:8px; align-self:flex-start; display:inline-flex; align-items:center; gap:5px; padding:8px 14px; border-radius:10px; background:var(--text); color:#fff; font-size:12px; font-weight:700; transition:background-color .15s ease}
+  .path:hover .path-btn{background:var(--accent)}
+  .path-b .path-no{background:#111827; color:#fff}
+  .path-b .path-btn{background:var(--accent)}
+  .path-b:hover .path-btn{background:var(--accent-deep)}
+  @media (max-width:720px){
+    .paths{grid-template-columns:1fr; gap:10px; margin-top:22px}
+    .path{padding:18px 18px}
+  }
+
+  /* ── 공통 섹션 ── */
+  section{padding:56px 0; scroll-margin-top:calc(var(--navh) + 12px)}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:6px 12px; flex-wrap:wrap; margin-bottom:22px}
+  .sec-head .kicker{margin:0 0 6px; width:100%; font-size:10.5px; font-weight:800; letter-spacing:.16em; color:var(--accent)}
+  .sec-head h2{margin:0; font-size:clamp(20px,2.8vw,26px); line-height:1.3; letter-spacing:-.03em; font-weight:800}
+  .sec-note{font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .sec-lead{margin:8px 0 0; max-width:42em; font-size:13px; line-height:1.7; color:var(--muted)}
+
+  /* ── 첫 화면 쇼케이스 (큰 카드 1 + 2×2) ── */
+  .showcase{padding-top:44px}
+  .showcase-top{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:34px; align-items:center}
+  .main-card{position:relative; margin:0; width:100%; aspect-ratio:1/1; border-radius:20px; overflow:hidden; border:1px solid var(--line); background:var(--imgbg); scroll-margin-top:calc(var(--navh) + 74px)}
+  .main-card img{width:100%; height:100%; object-fit:cover}
+  .main-card img[src$="logo.jpg"]{object-fit:contain; padding:20%; background:linear-gradient(180deg,#F8FAFC,#EEF2F6)}
+  .main-no{position:absolute; z-index:6; left:12px; top:12px; display:inline-grid; place-items:center; min-width:34px; height:28px; padding:0 10px; border-radius:999px; background:rgba(255,255,255,.92); border:1px solid var(--line); color:var(--text); font-size:12px; font-weight:800; letter-spacing:.04em; font-variant-numeric:tabular-nums; backdrop-filter:blur(6px)}
+  .flag{position:absolute; z-index:6; top:12px; right:12px; display:inline-flex; align-items:baseline; gap:4px; padding:7px 12px 8px; border-radius:999px; background:var(--accent); color:#fff; font-size:13px; font-weight:800; line-height:1; letter-spacing:-.02em; white-space:nowrap; box-shadow:0 8px 18px rgba(225,29,72,.26)}
+  .flag small{font-size:9.5px; font-weight:800; letter-spacing:0; opacity:.95}
+
+  /* 타임딜 마크 (상품별 고정 슬롯 · 지금은 정지 상태) */
+  .tdmark{position:absolute; z-index:7; top:12px; right:12px; display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.92); backdrop-filter:blur(8px); color:var(--accent); font-size:10px; font-weight:800; letter-spacing:.01em; white-space:nowrap; box-shadow:0 4px 12px rgba(17,24,39,.06); font-variant-numeric:tabular-nums}
+  .tdmark .tm-clock{font-size:10.5px; line-height:1}
+  .tdmark .tm-time{font-variant-numeric:tabular-nums; letter-spacing:.03em}
+  .tdmark .tm-sep{opacity:.45}
+  .tdmark-sm{padding:4px 7px; font-size:8.5px; gap:3px; top:8px; right:8px; box-shadow:none}
   .tdmark-sm .tm-clock{font-size:9px}
   /* 카운트다운이 실제로 열릴 때 여기에 시계가 들어갑니다 (status: standby → live) */
-  .tdmark[data-timedeal-status="live"]{background:var(--gold); border-color:var(--gold); color:#221A02; font-variant-numeric:tabular-nums}
-  .tdmark[data-timedeal-status="live"] .tm-clock{color:#221A02}
-  html[data-theme="green"] .tdmark, html[data-theme="dark"] .tdmark{background:color-mix(in srgb, var(--card) 92%, transparent)}
+  .tdmark[data-timedeal-status="live"]{background:var(--accent); border-color:var(--accent); color:#fff}
 
-  .main-info{padding:16px 2px 0}
-  .main-kicker{margin:0; font-size:10.5px; font-weight:900; letter-spacing:.14em; color:var(--gold)}
-  .main-name{margin:7px 0 0; font-size:clamp(19px,4.9vw,24px); line-height:1.32; letter-spacing:-.025em; font-weight:900}
-  .main-line{margin:7px 0 0; font-size:13px; line-height:1.6; color:var(--muted)}
-  .main-price{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:12px 0 0}
-  .main-price b{font-size:26px; font-weight:900; letter-spacing:-.03em}
-  .main-price span{font-size:11.5px; font-weight:800; color:var(--muted2)}
-  .main-cta{width:100%; margin-top:14px; padding:16px 18px; font-size:15px; border-radius:16px}
-  .cta-note{margin:8px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted2); text-align:center}
+  .main-info{min-width:0}
+  .main-kicker{margin:0; font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--accent)}
+  .main-name{margin:10px 0 0; font-size:clamp(22px,3.4vw,30px); line-height:1.32; letter-spacing:-.03em; font-weight:800}
+  .main-line{margin:10px 0 0; font-size:13.5px; line-height:1.7; color:var(--muted)}
+  .main-price{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:20px 0 0; padding-top:18px; border-top:1px solid var(--line2)}
+  .main-price b{font-size:24px; font-weight:800; letter-spacing:-.03em}
+  .main-price span{font-size:12px; font-weight:600; color:var(--muted2)}
+  .main-cta{width:100%; margin-top:18px; padding:16px 18px; font-size:15px; border-radius:14px}
+  .cta-note{margin:10px 0 0; font-size:11px; line-height:1.6; color:var(--muted2); text-align:center}
+  @media (max-width:860px){ .showcase-top{grid-template-columns:1fr; gap:18px} .main-card{max-width:520px; margin-inline:auto; width:100%} }
 
-  /* ── 2×2 그리드 ── */
-  .show-lead{margin:18px 2px 8px; font-size:10.5px; font-weight:800; letter-spacing:.04em; color:var(--muted2)}
-  .show-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0; padding:0; list-style:none}
+  .show-lead{display:flex; align-items:center; gap:10px; margin:34px 0 12px; font-size:12px; font-weight:700; color:var(--muted2)}
+  .show-lead::after{content:""; flex:1 1 auto; height:1px; background:var(--line2)}
+  .show-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none}
   .show-grid li{min-width:0}
-  .tile{position:relative; display:flex; flex-direction:column; width:100%; height:100%; padding:0; border:1px solid var(--line); border-radius:18px; overflow:hidden;
-    background:var(--card); color:inherit; font:inherit; text-align:left; cursor:pointer; transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease}
+  .tile{position:relative; display:flex; flex-direction:column; width:100%; height:100%; padding:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--card); color:inherit; font:inherit; text-align:left; cursor:pointer; transition:border-color .15s ease, box-shadow .15s ease}
   .tile:hover{border-color:var(--accent); box-shadow:var(--shadow)}
-  .tile:active{transform:scale(.985)}
-  .tile-media{position:relative; display:block; overflow:hidden; background:var(--imgbg)}
-  .tile-media img{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover}
-  .tile-media .flag{top:8px; right:8px; padding:5px 9px 6px; font-size:11px; box-shadow:0 5px 12px rgba(6,44,31,.26), inset 0 0 0 1px rgba(255,255,255,.26)}
-  .tile-media .flag small{font-size:8px}
-  .tile-no{position:absolute; z-index:6; left:8px; bottom:8px; display:grid; place-items:center; min-width:26px; height:23px; padding:0 7px; border-radius:7px;
-    background:color-mix(in srgb, var(--text) 80%, transparent); color:var(--bg); font-size:11px; font-weight:900; font-variant-numeric:tabular-nums}
-  .tile-body{display:flex; flex-direction:column; flex:1 1 auto; padding:9px 11px 11px}
-  .tile-name{display:block; font-size:11.5px; font-weight:800; line-height:1.38; color:var(--text)}
-  .tile-price{display:block; margin-top:auto; padding-top:5px; font-size:13.5px; font-weight:900}
-  @media (min-width:560px){ .tile-name{font-size:12.5px} .tile-price{font-size:14.5px} }
+  .tile-media{position:relative; display:block; overflow:hidden; background:var(--imgbg); aspect-ratio:1/1}
+  .tile-media img{display:block; width:100%; height:100%; object-fit:cover}
+  .tile-media img[src$="logo.jpg"]{object-fit:contain; padding:18%; background:linear-gradient(180deg,#F8FAFC,#EEF2F6)}
+  .tile-media .flag{top:8px; right:8px; padding:5px 9px 6px; font-size:11px}
+  .tile-no{position:absolute; z-index:6; left:8px; top:8px; display:inline-grid; place-items:center; min-width:26px; height:22px; padding:0 7px; border-radius:999px; background:rgba(255,255,255,.92); border:1px solid var(--line); color:var(--text); font-size:10.5px; font-weight:800; font-variant-numeric:tabular-nums}
+  .tile-body{display:flex; flex-direction:column; flex:1 1 auto; padding:10px 12px 12px; gap:4px; min-width:0}
+  .tile-name{display:block; font-size:12px; font-weight:700; line-height:1.45; color:var(--text); overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+  .tile-price{display:block; margin-top:auto; padding-top:4px; font-size:13px; font-weight:800}
+  @media (max-width:760px){ .show-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} }
 
-  /* ── 01~05 리스트 ── */
-  section{padding:52px 0; scroll-margin-top:calc(var(--navh) + 12px)}
-  .sec-head{max-width:36em; margin-bottom:22px}
-  .kicker{margin:0 0 8px; font-size:10.5px; font-weight:900; letter-spacing:.16em; color:var(--gold)}
-  h2{margin:0; font-size:clamp(21px,3.4vw,30px); line-height:1.26; letter-spacing:-.025em; font-weight:900}
-  .sec-lead{margin:10px 0 0; font-size:13.5px; line-height:1.7; color:var(--muted)}
-  .deal-list{display:grid; gap:14px}
-  .deal{display:grid; grid-template-columns:1fr; gap:14px; padding:14px; border:1px solid var(--line); border-radius:24px; background:var(--card); box-shadow:0 8px 22px rgba(20,16,8,.05)}
-  .deal-media{position:relative; border-radius:18px; overflow:hidden; background:var(--imgbg)}
-  .deal-media img{width:100%; height:auto; aspect-ratio:4/3; object-fit:cover}
-  .deal-body{min-width:0; padding:2px 6px 6px}
-  .deal-no{margin:0; display:flex; align-items:baseline; gap:8px; font-size:11px; font-weight:900; letter-spacing:.14em; color:var(--gold)}
-  .deal-no b{font-size:22px; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--text)}
-  .deal-no span{letter-spacing:.02em; color:var(--muted2); font-weight:800}
-  .deal h3{margin:6px 0 0; font-size:17px; line-height:1.38; letter-spacing:-.02em; font-weight:900}
-  .oneline{margin:7px 0 0; font-size:13px; line-height:1.6; color:var(--muted)}
-  .deal-price{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:12px 0 0}
-  .deal-price b{font-size:22px; font-weight:900; letter-spacing:-.02em}
-  .cmp{font-size:10.5px; font-weight:700; color:var(--muted2)}
-  .acts{display:flex; align-items:center; gap:6px; margin-top:12px; flex-wrap:wrap}
-  .acts .btn{padding:11px 18px; font-size:13.5px; border-radius:12px}
-  .link-more{margin-left:auto; padding:10px 4px; font-size:12.5px; font-weight:900; color:var(--accent); white-space:nowrap}
-  .link-more:hover{color:var(--accent-deep)}
-  @media (min-width:860px){
-    .deal{grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:26px; align-items:center; padding:16px}
-    .deal-media img{aspect-ratio:4/3}
-    .deal-body{padding-right:14px}
-    .deal h3{font-size:19px}
-  }
-  .price-note{margin:16px 2px 0; font-size:10.5px; line-height:1.6; color:var(--muted2)}
+  /* ── 01~05 슬롯 카드 그리드 ── */
+  #deals{padding-top:56px; border-top:1px solid var(--line2); background:var(--bg)}
+  .slot-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
+  .slot{display:flex; flex-direction:column; border:1px solid var(--line); border-radius:16px; background:var(--card); overflow:hidden; transition:border-color .15s ease, box-shadow .15s ease}
+  .slot:hover{border-color:#CBD5E1; box-shadow:var(--shadow)}
+  .slot-media{position:relative; aspect-ratio:1/1; background:var(--imgbg); overflow:hidden}
+  .slot-media img{width:100%; height:100%; object-fit:cover}
+  .slot-media img[src$="logo.jpg"]{object-fit:contain; padding:22%; background:linear-gradient(180deg,#F8FAFC,#EEF2F6)}
+  .slot-body{display:flex; flex-direction:column; flex:1 1 auto; padding:12px 13px 14px; min-width:0}
+  .slot-no{margin:0; display:flex; align-items:center; gap:6px; font-size:10px; font-weight:800; letter-spacing:.08em; color:var(--muted2)}
+  .slot-no b{font-size:13px; letter-spacing:0; color:var(--accent); font-variant-numeric:tabular-nums}
+  .slot h3{margin:5px 0 0; font-size:13px; font-weight:800; line-height:1.4; letter-spacing:-.01em}
+  .slot-oneline{margin:5px 0 0; font-size:11.5px; line-height:1.55; color:var(--muted)}
+  .slot-price{margin:10px 0 0; display:flex; flex-direction:column; gap:1px}
+  .slot-price b{font-size:14px; font-weight:800; letter-spacing:-.01em}
+  .slot-price span{font-size:10.5px; color:var(--muted2)}
+  .slot-acts{margin-top:12px; display:flex; flex-direction:column; gap:6px}
+  .slot-acts .btn{width:100%; padding:9px 10px; font-size:12px; border-radius:10px}
+  .slot-more{display:block; padding:3px 0; font-size:11px; font-weight:700; color:var(--muted2); text-align:center}
+  .slot-more:hover{color:var(--accent)}
+  .price-note{margin:18px 2px 0; font-size:11px; line-height:1.65; color:var(--muted2)}
+  @media (max-width:1040px){ .slot-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:680px){ .slot-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} }
 
   /* ── 3단계 ── */
-  .steps{display:grid; gap:10px; margin:0; padding:0; list-style:none}
-  .steps li{display:grid; grid-template-columns:34px minmax(0,1fr); gap:12px; padding:16px 18px; border:1px solid var(--line2); border-radius:18px; background:var(--card2)}
-  .steps b{display:grid; place-items:center; width:30px; height:30px; border-radius:10px; background:var(--accent-soft); color:var(--accent); font-size:13px; font-weight:900}
-  .steps strong{display:block; font-size:14.5px; font-weight:900; line-height:1.4}
-  .steps span{display:block; margin-top:4px; font-size:12.5px; line-height:1.65; color:var(--muted)}
-  @media (min-width:820px){ .steps{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none}
+  .steps li{padding:20px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
+  .steps b{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:8px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:800}
+  .steps strong{display:block; margin-top:12px; font-size:14px; font-weight:800; line-height:1.4}
+  .steps span{display:block; margin-top:5px; font-size:12px; line-height:1.65; color:var(--muted)}
+  @media (max-width:760px){ .steps{grid-template-columns:1fr} }
 
   /* ── FAQ ── */
-  .faq{border:1px solid var(--line); border-radius:20px; background:var(--card); overflow:hidden}
-  .faq details{border-bottom:1px solid var(--line2)}
-  .faq details:last-child{border-bottom:0}
-  .faq summary{cursor:pointer; list-style:none; padding:16px 18px; font-size:14px; font-weight:850; display:flex; gap:10px; align-items:flex-start}
+  .faq{max-width:860px; border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer; list-style:none; padding:17px 4px; font-size:14px; font-weight:700; display:flex; gap:10px; align-items:flex-start}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::before{content:"Q"; flex:0 0 auto; display:inline-grid; place-items:center; width:20px; height:20px; border-radius:6px; background:var(--accent-soft); color:var(--accent); font-size:11px; font-weight:900; margin-top:1px}
-  .faq .a{padding:0 18px 17px 48px; font-size:12.5px; line-height:1.75; color:var(--muted)}
-  .faq .a b{color:var(--text); font-weight:850}
-
-  /* ── 하단 고정 바 (모바일) ── */
-  .dock{position:fixed; left:0; right:0; bottom:0; z-index:80; border-top:1px solid var(--line); background:color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter:blur(18px); transform:translateY(105%); visibility:hidden; transition:transform .22s ease, visibility 0s linear .22s}
-  .dock.on{transform:translateY(0); visibility:visible; transition:transform .22s ease}
-  .dock-in{display:flex; align-items:center; gap:12px; width:min(560px,100% - 24px); margin-inline:auto; padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
-  .dock-txt{min-width:0; line-height:1.3}
-  .dock-txt span{display:block; font-size:10.5px; font-weight:750; color:var(--muted2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .dock-txt b{display:block; font-size:15px; font-weight:900; letter-spacing:-.02em; margin-top:2px}
-  .dock .btn{margin-left:auto; flex:0 0 auto; padding:11px 16px; font-size:13px; border-radius:12px}
-  @media (min-width:761px){ .dock{display:none} }
-
-  /* ── 푸터 ── */
-  footer{padding:34px 0 40px; border-top:1px solid var(--line2); color:var(--muted2); font-size:11.5px}
-  .foot-top{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between}
-  .foot-links{display:flex; flex-wrap:wrap; gap:14px; font-weight:750}
-  .foot-links a:hover{color:var(--accent)}
-  .biz{margin:14px 0 0; line-height:1.8}
-  .biz b{color:var(--muted); font-weight:800}
-  .cookie{margin:10px 0 0; opacity:.85; line-height:1.7}
-
-  /* ── 공급사·파트너 입점 등록 (상단 바) ── */
-  .partnerbar{position:relative; z-index:54; background:var(--card2); border-bottom:1px solid var(--line2)}
-  .pb-in{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0}
-  .pb-txt{margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; font-size:12.5px; color:var(--muted); line-height:1.45}
-  .pb-txt b{color:var(--text); font-size:13px; font-weight:850}
-  .pb-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; flex:0 0 auto; padding:9px 15px; border-radius:999px; background:var(--accent); color:var(--btn-text); font-size:12.5px; font-weight:850; white-space:nowrap; transition:background-color .14s ease}
-  .pb-btn:hover{background:var(--accent-deep); color:#fff}
+  .faq summary::before{content:"Q"; flex:0 0 auto; display:inline-grid; place-items:center; width:20px; height:20px; border-radius:6px; background:var(--accent-soft); color:var(--accent); font-size:11px; font-weight:800; margin-top:1px}
+  .faq summary::after{content:"+"; margin-left:auto; color:var(--muted2); font-size:16px; font-weight:600; line-height:1.2}
+  .faq details[open] summary::after{content:"–"}
+  .faq .a{padding:0 4px 18px 34px; font-size:12.5px; line-height:1.8; color:var(--muted)}
+  .faq .a b{color:var(--text); font-weight:700}
 
   /* ── 공급사·파트너 입점 등록 (하단) ── */
-  .partner-cta{padding:0 0 54px}
-  .pc-box{display:flex; align-items:center; justify-content:space-between; gap:22px; padding:26px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(150deg,var(--card2),var(--card)); box-shadow:var(--shadow)}
-  .pc-kicker{margin:0 0 6px; font-size:10.5px; font-weight:900; letter-spacing:.14em; color:var(--gold)}
-  .pc-box h2{margin:0; font-size:20px; letter-spacing:-.03em}
-  .pc-lead{margin:8px 0 0; max-width:620px; font-size:12.5px; line-height:1.7; color:var(--muted)}
-  .pc-lead b{color:var(--text)}
+  .partner-cta{padding:0 0 64px}
+  .pc-box{display:flex; align-items:center; justify-content:space-between; gap:24px; padding:28px 30px; border:1px solid var(--line); border-radius:20px; background:var(--bg2)}
+  .pc-kicker{margin:0 0 6px; font-size:10.5px; font-weight:800; letter-spacing:.14em; color:var(--accent)}
+  .pc-box h2{margin:0; font-size:20px; letter-spacing:-.03em; font-weight:800}
+  .pc-lead{margin:8px 0 0; max-width:640px; font-size:12.5px; line-height:1.75; color:var(--muted)}
+  .pc-lead b{color:var(--text); font-weight:700}
   .pc-btn{flex:0 0 auto; padding:15px 22px; border-radius:14px; font-size:14.5px}
-  @media (max-width:620px){
-    .pb-in{flex-direction:column; align-items:stretch; gap:8px; padding:10px 0}
-    .pb-btn{padding:11px 14px; font-size:13px}
-  }
   @media (max-width:720px){
     .pc-box{flex-direction:column; align-items:stretch; gap:16px; padding:22px 18px}
     .pc-btn{width:100%}
   }
 
+  /* ── 하단 고정 바 (모바일) ── */
+  .dock{position:fixed; left:0; right:0; bottom:0; z-index:80; border-top:1px solid var(--line); background:rgba(255,255,255,.95); backdrop-filter:blur(16px); transform:translateY(105%); visibility:hidden; transition:transform .22s ease, visibility 0s linear .22s}
+  .dock.on{transform:translateY(0); visibility:visible; transition:transform .22s ease}
+  .dock-in{display:flex; align-items:center; gap:12px; width:min(560px,100% - 28px); margin-inline:auto; padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+  .dock-txt{min-width:0; line-height:1.3}
+  .dock-txt span{display:block; font-size:10.5px; font-weight:600; color:var(--muted2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dock-txt b{display:block; font-size:15px; font-weight:800; letter-spacing:-.02em; margin-top:2px}
+  .dock .btn{margin-left:auto; flex:0 0 auto; padding:11px 16px; font-size:13px; border-radius:12px}
+  @media (min-width:761px){ .dock{display:none} }
+
+  /* ── 푸터 ── */
+  footer{padding:34px 0 42px; border-top:1px solid var(--line); color:var(--muted2); font-size:11.5px}
+  .foot-top{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between}
+  .foot-links{display:flex; flex-wrap:wrap; gap:16px; font-weight:600}
+  .foot-links a:hover{color:var(--text)}
+  .biz{margin:14px 0 0; line-height:1.8}
+  .biz b{color:var(--muted); font-weight:700}
+  .cookie{margin:10px 0 0; opacity:.85; line-height:1.7}
+
   /* ── 모달 ── */
   .modal{position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:16px}
-  .modal-bg{position:absolute; inset:0; background:rgba(8,12,9,.55); backdrop-filter:blur(3px)}
-  .modal-panel{position:relative; width:min(460px,100%); max-height:88vh; overflow:auto; border:1px solid var(--line); border-radius:22px; background:var(--card); box-shadow:0 30px 90px rgba(0,0,0,.42); padding:24px}
-  .modal-x{position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--card2); color:var(--text); font-size:14px; cursor:pointer}
-  .modal-kicker{margin:0 0 6px; font-size:10px; font-weight:900; letter-spacing:.14em; color:var(--gold)}
-  .modal-panel h2{margin:0; padding-right:38px; font-size:20px; line-height:1.35}
+  .modal-bg{position:absolute; inset:0; background:rgba(17,24,39,.48); backdrop-filter:blur(3px)}
+  .modal-panel{position:relative; width:min(460px,100%); max-height:88vh; overflow:auto; border:1px solid var(--line); border-radius:20px; background:var(--card); box-shadow:0 30px 90px rgba(17,24,39,.24); padding:26px}
+  .modal-x{position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--muted); font-size:13px; cursor:pointer}
+  .modal-x:hover{color:var(--text)}
+  .modal-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.14em; color:var(--accent)}
+  .modal-panel h2{margin:0; padding-right:38px; font-size:20px; line-height:1.35; letter-spacing:-.02em; font-weight:800}
   .modal-desc{margin:9px 0 0; font-size:12.5px; line-height:1.7; color:var(--muted)}
   .field{display:grid; gap:6px; margin-top:12px}
-  .field-top{display:flex; align-items:center; gap:7px; font-size:12px; font-weight:850; color:var(--text)}
-  .req{font-size:10px; font-weight:900; color:var(--accent); background:var(--accent-soft); padding:2px 6px; border-radius:5px}
-  .opt{font-size:10px; font-weight:800; color:var(--muted2); background:var(--line2); padding:2px 6px; border-radius:5px}
-  .field input, .field select{width:100%; padding:12px 13px; border-radius:11px; border:1px solid var(--line); background:var(--card2); color:var(--text); font:inherit; font-size:14px}
+  .field-top{display:flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--text)}
+  .req{font-size:10px; font-weight:800; color:var(--accent); background:var(--accent-soft); padding:2px 6px; border-radius:5px}
+  .opt{font-size:10px; font-weight:700; color:var(--muted2); background:var(--card3); padding:2px 6px; border-radius:5px}
+  .field input, .field select{width:100%; padding:12px 13px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--text); font:inherit; font-size:14px}
   .field input::placeholder{color:var(--muted2)}
   .field.has-error input, .field.has-error select{border-color:var(--danger)}
-  .modal-error{margin:10px 0 0; font-size:12px; font-weight:750; color:var(--danger)}
+  .modal-error{margin:10px 0 0; font-size:12px; font-weight:600; color:var(--danger)}
   .modal-submit{width:100%; margin-top:16px}
   .modal-privacy{margin:10px 0 0; font-size:10.5px; line-height:1.6; color:var(--muted2)}
-  .partner-check{display:flex; align-items:flex-start; gap:8px; margin-top:13px; font-size:11.5px; line-height:1.55; font-weight:750; color:var(--text); cursor:pointer}
+  .partner-check{display:flex; align-items:flex-start; gap:8px; margin-top:13px; font-size:11.5px; line-height:1.55; font-weight:600; color:var(--text); cursor:pointer}
   .partner-check input{flex:0 0 auto; width:16px; height:16px; margin:1px 0 0; accent-color:var(--accent)}
   .partner-check b{color:var(--accent)}
   .modal-done{text-align:center; padding:8px 0 4px}
-  .modal-done .mark{display:grid; place-items:center; width:46px; height:46px; margin:0 auto; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-size:21px; font-weight:900}
+  .modal-done .mark{display:grid; place-items:center; width:46px; height:46px; margin:0 auto; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-size:21px; font-weight:800}
   .modal-done h2{margin-top:12px; padding-right:0}
   .modal-fallback{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); display:grid; gap:8px}
   @media (max-width:560px){
-    .wrap{width:min(1080px,100% - 28px)}
-    section{padding:42px 0}
-    .main-card{border-radius:20px}
+    section{padding:44px 0}
+    .hero{padding:36px 0 6px}
+    .main-card{border-radius:16px}
     .modal{padding:10px}
-    .modal-panel{padding:20px 17px}
+    .modal-panel{padding:22px 17px}
     body{padding-bottom:76px}
   }
 </style>
@@ -424,8 +391,8 @@
 <header class="topbar">
   <div class="wrap nav">
     <a class="brand" href="https://shortsevolve.com/" aria-label="쇼츠 에볼브 홈으로">
-      <img src="assets/logo.jpg" alt="" width="28" height="28" decoding="async">
-      <span class="brand-txt"><strong>쇼츠 에볼브</strong><span>TIME DEAL SHOWROOM</span></span>
+      <img src="assets/logo.jpg" alt="" width="30" height="30" decoding="async">
+      <span class="brand-txt"><strong>쇼츠 에볼브</strong><span>DEALS SHOWROOM</span></span>
     </a>
     <span class="nav-spacer"></span>
     <nav class="nav-links" aria-label="주요 메뉴">
@@ -433,57 +400,69 @@
       <a href="#how">이용 방법</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
-    <a class="nav-maker" href="partner/">공급사·파트너 입점 <span aria-hidden="true">↗</span></a>
-    <div class="se-theme" role="group" aria-label="화면 색상 테마">
-      <button type="button" data-se-theme="light" aria-pressed="true" title="라이트(아이보리) 테마"><span>라이트</span></button>
-      <button type="button" data-se-theme="green" aria-pressed="false" title="에메랄드 그린 테마"><span>그린</span></button>
-      <button type="button" data-se-theme="dark" aria-pressed="false" title="다크(블랙) 테마"><span>다크</span></button>
-    </div>
+    <a class="nav-partner" href="partner/">공급사·파트너 입점 <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 
 <!-- 타임딜 1등 자리: 상단 고정 헤더 바로 아래 · 얇은 상태 띠 (카운트다운이 열리면 이 자리에 시계가 들어갑니다) -->
 <div class="tdealbar" role="note" aria-label="오늘의 타임딜 상태">
   <div class="wrap tdbar-in">
-    <span class="td-bar-fire" aria-hidden="true">🔥</span>
-    <span class="td-bar-label">타임딜</span>
-    <span class="td-bar-sep" aria-hidden="true">·</span>
+    <span class="td-bar-badge">TIME DEAL</span>
     <span class="td-bar-text"><span class="td-short">선착순 50명 · 결제 0원</span><span class="td-full">선착순 50명 무료 예약 · 결제 0원</span></span>
     <span class="td-bar-clock" data-timedeal-global="standby"><span aria-hidden="true">⏱</span> <span class="tm-time" aria-hidden="true">00:00:00</span> <span class="tm-sep" aria-hidden="true">·</span> 오픈 대기</span>
   </div>
 </div>
 
-<!-- 공급사·파트너 입점 등록 바로가기 (상단) -->
-<div class="partnerbar" role="region" aria-label="공급사·파트너 입점 등록">
-  <div class="wrap pb-in">
-    <p class="pb-txt"><b>공급사·제조사이신가요?</b><span>입점비 0원 · 최저 납품가 직계약 · 월 2회 정산</span></p>
-    <a class="pb-btn" href="partner/">공급사·파트너 입점 등록하기 <span aria-hidden="true">→</span></a>
-  </div>
-</div>
-
 <main>
-  <!-- 첫 화면: 1번 큰 카드 → 바로 아래 메인 CTA → 2×2 -->
-  <section class="showcase" aria-labelledby="showTitle">
-    <div class="win">
-      <div class="show-top">
-        <h1 id="showTitle">오늘의 5인 선수</h1>
-        <span>단 5종 · 전부 무료배송</span>
+  <!-- 히어로 + 두 갈래 길 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <p class="hero-kicker">TODAY'S FIVE · 하루 다섯 가지</p>
+      <h1 id="heroTitle">오늘의 <em>5인 선수</em>,<br>단 5개만 엄선한 타임딜</h1>
+      <p class="hero-lead">매일 쓰는 다섯 가지만 골랐습니다. 지금은 <b>결제 0원 무료 예약</b>만 받고, 공급이 확정되면 예약 순서대로 결제 링크를 보내드립니다.</p>
+
+      <div class="paths">
+        <a class="path path-a" href="#deals">
+          <span class="path-head"><span class="path-no" aria-hidden="true">①</span><span class="path-tag">소비자 · 쇼핑객</span></span>
+          <span class="path-title">직영·OEM 원딜 쇼룸</span>
+          <span class="path-desc">제조사 직거래 상품을 구경하고 <b>오픈 알림을 무료로 예약</b>하세요.</span>
+          <span class="path-btn">오늘의 5종 보기 <span aria-hidden="true">↓</span></span>
+        </a>
+        <a class="path path-b" href="partner/">
+          <span class="path-head"><span class="path-no" aria-hidden="true">②</span><span class="path-tag">공장 · 제조사</span></span>
+          <span class="path-title">공장·제조사 파트너 입점</span>
+          <span class="path-desc">위탁수수료 <b>0%</b> · 최저 납품가 직계약 · 월 2회 정산. <b>10초</b>면 접수됩니다.</span>
+          <span class="path-btn">입점 등록하기 <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 첫 화면 쇼케이스: 1번 큰 카드 + 다른 선수 4명 -->
+  <section class="showcase" id="showcase" aria-labelledby="showTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">TODAY'S PICK</p>
+        <h2 id="showTitle">오늘의 5인 선수</h2>
+        <span class="sec-note">단 5종 · 전부 무료배송</span>
       </div>
 
-      <figure class="main-card" id="showMain">
-        <img src="assets/logo.jpg" alt="01번 슬롯 · 공식 파트너 상품 준비 중" width="1000" height="1000" fetchpriority="high" decoding="async" id="showMainImg">
-        <span class="tdmark" data-timedeal-status="standby" data-timedeal-slot="main"><span class="tm-clock" aria-hidden="true">⏱</span><span class="tm-time" aria-hidden="true">00:00:00</span><span class="tm-sep" aria-hidden="true">·</span>오픈 대기</span>
-        <span class="flag" id="showMainFlag" hidden></span>
-        <span class="main-no" id="showMainNo">01</span>
-      </figure>
+      <div class="showcase-top">
+        <figure class="main-card" id="showMain">
+          <img src="assets/logo.jpg" alt="01번 슬롯 · 공식 파트너 상품 준비 중" width="1000" height="1000" fetchpriority="high" decoding="async" id="showMainImg">
+          <span class="tdmark" data-timedeal-status="standby" data-timedeal-slot="main"><span class="tm-clock" aria-hidden="true">⏱</span><span class="tm-time" aria-hidden="true">00:00:00</span><span class="tm-sep" aria-hidden="true">·</span>오픈 대기</span>
+          <span class="flag" id="showMainFlag" hidden></span>
+          <span class="main-no" id="showMainNo">01</span>
+        </figure>
 
-      <div class="main-info">
-        <p class="main-kicker" id="showMainKicker">SLOT 01 · 입점 심사 중</p>
-        <h2 class="main-name" id="showMainName" aria-live="polite">01번 슬롯 · 공식 파트너 상품 준비 중</h2>
-        <p class="main-line" id="showMainLine">제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다.</p>
-        <p class="main-price"><b id="showMainPrice">입점 확정 후 공개</b><span id="showMainSub">결제 0원 · 오픈 알림</span></p>
-        <button class="btn btn-primary main-cta" type="button" id="mainCta">결제 0원 · 오픈 알림 무료 예약</button>
-        <p class="cta-note">예약만으로 결제되지 않습니다 · 공식 상품 확정 및 오픈 시 문자·이메일로 가장 먼저 알려드립니다</p>
+        <div class="main-info">
+          <p class="main-kicker" id="showMainKicker">SLOT 01 · 입점 심사 중</p>
+          <h3 class="main-name" id="showMainName" aria-live="polite">01번 슬롯 · 공식 파트너 상품 준비 중</h3>
+          <p class="main-line" id="showMainLine">제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다.</p>
+          <p class="main-price"><b id="showMainPrice">입점 확정 후 공개</b><span id="showMainSub">결제 0원 · 오픈 알림</span></p>
+          <button class="btn btn-primary main-cta" type="button" id="mainCta">결제 0원 · 오픈 알림 무료 예약</button>
+          <p class="cta-note">예약만으로 결제되지 않습니다 · 공식 상품 확정 및 오픈 시 문자·이메일로 가장 먼저 알려드립니다</p>
+        </div>
       </div>
 
       <p class="show-lead">다른 선수를 누르면 위 큰 카드로 올라옵니다</p>
@@ -491,93 +470,94 @@
     </div>
   </section>
 
-  <!-- 01~05 리스트 -->
+  <!-- 01~05 슬롯 카드 그리드 -->
   <section id="deals" aria-labelledby="dealsTitle">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">TODAY'S FIVE · 01 — 05</p>
         <h2 id="dealsTitle">단 5개만 엄선한 타임딜</h2>
-        <p class="sec-lead">매일 쓰는 다섯 가지만 골랐습니다. 사진과 한 줄이면 충분합니다. 마음에 드는 상품만 예약하세요 — <b>예약은 결제가 아닙니다.</b></p>
+        <span class="sec-note">공식 파트너 상품 준비 중</span>
       </div>
+      <p class="sec-lead" style="margin-top:-12px; margin-bottom:22px">매일 쓰는 다섯 가지만 골랐습니다. 사진과 한 줄이면 충분합니다. 마음에 드는 상품만 예약하세요 — <b>예약은 결제가 아닙니다.</b></p>
 
-      <div class="deal-list">
-        <article class="deal" id="slot-01">
-          <div class="deal-media">
+      <div class="slot-grid">
+        <article class="slot" id="slot-01">
+          <div class="slot-media">
             <img src="assets/logo.jpg" alt="01번 슬롯 · 공식 파트너 상품 준비 중" width="1000" height="1000" loading="lazy" decoding="async">
             <span class="tdmark" data-timedeal-status="standby" data-timedeal-slot="card-01"><span class="tm-clock" aria-hidden="true">⏱</span><span class="tm-time" aria-hidden="true">00:00:00</span><span class="tm-sep" aria-hidden="true">·</span>오픈 대기</span>
           </div>
-          <div class="deal-body">
-            <p class="deal-no"><b>01</b><span>SLOT 01 · 입점 심사 중</span></p>
+          <div class="slot-body">
+            <p class="slot-no"><b>01</b>SLOT 01 · 입점 심사 중</p>
             <h3>01번 슬롯 · 공식 파트너 상품 준비 중</h3>
-            <p class="oneline">제조사 직거래 계약 및 최저가 협의 완료 후 공개됩니다.</p>
-            <p class="deal-price"><b>입점 확정 후 공개</b><span class="cmp">공식 파트너 협의 중</span></p>
-            <div class="acts">
+            <p class="slot-oneline">제조사 직거래 계약 및 최저가 협의 완료 후 공개됩니다.</p>
+            <p class="slot-price"><b>입점 확정 후 공개</b><span>공식 파트너 협의 중</span></p>
+            <div class="slot-acts">
               <button class="btn btn-primary" type="button" data-notify="f1" data-notify-name="01번 슬롯 · 공식 파트너 상품 준비 중">오픈 알림 예약</button>
-              <a class="link-more" href="/deals/partner/">제조사 입점 신청 <span aria-hidden="true">→</span></a>
+              <a class="slot-more" href="/deals/partner/">제조사 입점 신청 →</a>
             </div>
           </div>
         </article>
-        <article class="deal" id="slot-02">
-          <div class="deal-media">
+        <article class="slot" id="slot-02">
+          <div class="slot-media">
             <img src="assets/logo.jpg" alt="02번 슬롯 · 공식 파트너 상품 준비 중" width="1000" height="1000" loading="lazy" decoding="async">
             <span class="tdmark" data-timedeal-status="standby" data-timedeal-slot="card-02"><span class="tm-clock" aria-hidden="true">⏱</span><span class="tm-time" aria-hidden="true">00:00:00</span><span class="tm-sep" aria-hidden="true">·</span>오픈 대기</span>
           </div>
-          <div class="deal-body">
-            <p class="deal-no"><b>02</b><span>SLOT 02 · 입점 심사 중</span></p>
+          <div class="slot-body">
+            <p class="slot-no"><b>02</b>SLOT 02 · 입점 심사 중</p>
             <h3>02번 슬롯 · 공식 파트너 상품 준비 중</h3>
-            <p class="oneline">제조사 직거래 계약 및 최저가 협의 완료 후 공개됩니다.</p>
-            <p class="deal-price"><b>입점 확정 후 공개</b><span class="cmp">공식 파트너 협의 중</span></p>
-            <div class="acts">
+            <p class="slot-oneline">제조사 직거래 계약 및 최저가 협의 완료 후 공개됩니다.</p>
+            <p class="slot-price"><b>입점 확정 후 공개</b><span>공식 파트너 협의 중</span></p>
+            <div class="slot-acts">
               <button class="btn btn-primary" type="button" data-notify="f2" data-notify-name="02번 슬롯 · 공식 파트너 상품 준비 중">오픈 알림 예약</button>
-              <a class="link-more" href="/deals/partner/">제조사 입점 신청 <span aria-hidden="true">→</span></a>
+              <a class="slot-more" href="/deals/partner/">제조사 입점 신청 →</a>
             </div>
           </div>
         </article>
-        <article class="deal" id="slot-03">
-          <div class="deal-media">
+        <article class="slot" id="slot-03">
+          <div class="slot-media">
             <img src="assets/logo.jpg" alt="03번 슬롯 · 공식 파트너 상품 준비 중" width="1000" height="1000" loading="lazy" decoding="async">
             <span class="tdmark" data-timedeal-status="standby" data-timedeal-slot="card-03"><span class="tm-clock" aria-hidden="true">⏱</span><span class="tm-time" aria-hidden="true">00:00:00</span><span class="tm-sep" aria-hidden="true">·</span>오픈 대기</span>
           </div>
-          <div class="deal-body">
-            <p class="deal-no"><b>03</b><span>SLOT 03 · 입점 심사 중</span></p>
+          <div class="slot-body">
+            <p class="slot-no"><b>03</b>SLOT 03 · 입점 심사 중</p>
             <h3>03번 슬롯 · 공식 파트너 상품 준비 중</h3>
-            <p class="oneline">제조사 직거래 계약 및 최저가 협의 완료 후 공개됩니다.</p>
-            <p class="deal-price"><b>입점 확정 후 공개</b><span class="cmp">공식 파트너 협의 중</span></p>
-            <div class="acts">
+            <p class="slot-oneline">제조사 직거래 계약 및 최저가 협의 완료 후 공개됩니다.</p>
+            <p class="slot-price"><b>입점 확정 후 공개</b><span>공식 파트너 협의 중</span></p>
+            <div class="slot-acts">
               <button class="btn btn-primary" type="button" data-notify="f3" data-notify-name="03번 슬롯 · 공식 파트너 상품 준비 중">오픈 알림 예약</button>
-              <a class="link-more" href="/deals/partner/">제조사 입점 신청 <span aria-hidden="true">→</span></a>
+              <a class="slot-more" href="/deals/partner/">제조사 입점 신청 →</a>
             </div>
           </div>
         </article>
-        <article class="deal" id="slot-04">
-          <div class="deal-media">
+        <article class="slot" id="slot-04">
+          <div class="slot-media">
             <img src="assets/logo.jpg" alt="04번 슬롯 · 공식 파트너 상품 준비 중" width="1000" height="1000" loading="lazy" decoding="async">
             <span class="tdmark" data-timedeal-status="standby" data-timedeal-slot="card-04"><span class="tm-clock" aria-hidden="true">⏱</span><span class="tm-time" aria-hidden="true">00:00:00</span><span class="tm-sep" aria-hidden="true">·</span>오픈 대기</span>
           </div>
-          <div class="deal-body">
-            <p class="deal-no"><b>04</b><span>SLOT 04 · 입점 심사 중</span></p>
+          <div class="slot-body">
+            <p class="slot-no"><b>04</b>SLOT 04 · 입점 심사 중</p>
             <h3>04번 슬롯 · 공식 파트너 상품 준비 중</h3>
-            <p class="oneline">제조사 직거래 계약 및 최저가 협의 완료 후 공개됩니다.</p>
-            <p class="deal-price"><b>입점 확정 후 공개</b><span class="cmp">공식 파트너 협의 중</span></p>
-            <div class="acts">
+            <p class="slot-oneline">제조사 직거래 계약 및 최저가 협의 완료 후 공개됩니다.</p>
+            <p class="slot-price"><b>입점 확정 후 공개</b><span>공식 파트너 협의 중</span></p>
+            <div class="slot-acts">
               <button class="btn btn-primary" type="button" data-notify="f4" data-notify-name="04번 슬롯 · 공식 파트너 상품 준비 중">오픈 알림 예약</button>
-              <a class="link-more" href="/deals/partner/">제조사 입점 신청 <span aria-hidden="true">→</span></a>
+              <a class="slot-more" href="/deals/partner/">제조사 입점 신청 →</a>
             </div>
           </div>
         </article>
-        <article class="deal" id="slot-05">
-          <div class="deal-media">
+        <article class="slot" id="slot-05">
+          <div class="slot-media">
             <img src="assets/logo.jpg" alt="05번 슬롯 · 공식 파트너 상품 준비 중" width="1000" height="1000" loading="lazy" decoding="async">
             <span class="tdmark" data-timedeal-status="standby" data-timedeal-slot="card-05"><span class="tm-clock" aria-hidden="true">⏱</span><span class="tm-time" aria-hidden="true">00:00:00</span><span class="tm-sep" aria-hidden="true">·</span>오픈 대기</span>
           </div>
-          <div class="deal-body">
-            <p class="deal-no"><b>05</b><span>SLOT 05 · 입점 심사 중</span></p>
+          <div class="slot-body">
+            <p class="slot-no"><b>05</b>SLOT 05 · 입점 심사 중</p>
             <h3>05번 슬롯 · 공식 파트너 상품 준비 중</h3>
-            <p class="oneline">제조사 직거래 계약 및 최저가 협의 완료 후 공개됩니다.</p>
-            <p class="deal-price"><b>입점 확정 후 공개</b><span class="cmp">공식 파트너 협의 중</span></p>
-            <div class="acts">
+            <p class="slot-oneline">제조사 직거래 계약 및 최저가 협의 완료 후 공개됩니다.</p>
+            <p class="slot-price"><b>입점 확정 후 공개</b><span>공식 파트너 협의 중</span></p>
+            <div class="slot-acts">
               <button class="btn btn-primary" type="button" data-notify="f5" data-notify-name="05번 슬롯 · 공식 파트너 상품 준비 중">오픈 알림 예약</button>
-              <a class="link-more" href="/deals/partner/">제조사 입점 신청 <span aria-hidden="true">→</span></a>
+              <a class="slot-more" href="/deals/partner/">제조사 입점 신청 →</a>
             </div>
           </div>
         </article>
@@ -728,30 +708,6 @@
 </div>
 
 <script>
-/* ── 3색 테마 스위치 ── */
-(function () {
-  'use strict';
-  var root = document.documentElement, KEY = 'se-theme-v2';
-  var META = { green: '#06231C', light: '#FAF7F0', dark: '#050908' };
-  function paint(t) {
-    if (t !== 'light' && t !== 'dark' && t !== 'green') t = 'light';
-    root.setAttribute('data-theme', t);
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', META[t]);
-    var b = document.querySelectorAll('[data-se-theme]');
-    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', b[i].getAttribute('data-se-theme') === t ? 'true' : 'false');
-    try { localStorage.setItem(KEY, t); } catch (e) {}
-    return t;
-  }
-  var list = document.querySelectorAll('[data-se-theme]');
-  for (var i = 0; i < list.length; i++) {
-    list[i].addEventListener('click', function () {
-      var t = paint(this.getAttribute('data-se-theme'));
-      if (window.gtag) { try { gtag('event', 'theme_switch', { theme: t }); } catch (e) {} }
-    });
-  }
-  paint(root.getAttribute('data-theme'));
-})();
-
 /* ── 무료 예약 모달 ── */
 (function () {
   'use strict';
@@ -915,8 +871,7 @@
     bob.setAttribute('aria-label', d.no + '번 ' + d.name + ' ' + d.price + ' — 위 큰 카드로 보기');
 
     var media = document.createElement('span'); media.className = 'tile-media';
-    var img = document.createElement('img');
-    img.src = d.img; img.alt = ''; img.width = 400; img.height = 400;
+    var img = document.createElement('img'); img.src = d.img; img.alt = ''; img.width = 400; img.height = 400;
     img.loading = 'lazy'; img.decoding = 'async';
     media.appendChild(img);
 
