@@ -16,10 +16,10 @@ LANGS = {
     "en": {
         "name": "English",
         "path": "/deals/en/",
-        "title": "SHORTS EVOLVE · Global One-Deal Showroom",
-        "kicker": "GLOBAL ONE-DEAL SHOWROOM",
+        "title": "EVOLVE GATE · Global One-Deal Showroom",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
         "headline": "Curated Maker Deals · Direct Worldwide",
-        "sub": "One hero product at a time with a 17-second real demo. $0 free reservation — pay only after official launch.",
+        "sub": "Evolve Gate is the global gateway where ordinary products evolve into masterpieces. One hero product at a time with a 17-second real demo. $0 free reservation — pay only after official launch.",
         "cta": "Free Reservation ($0)",
         "standby_price": "Revealed at Launch",
         "video_label": "17s Product Demo Slot",
@@ -35,10 +35,10 @@ LANGS = {
     "ja": {
         "name": "日本語",
         "path": "/deals/ja/",
-        "title": "SHORTS EVOLVE · グローバル・ワンディールショールーム",
-        "kicker": "GLOBAL ONE-DEAL SHOWROOM",
+        "title": "EVOLVE GATE · グローバル・ワンディールショールーム",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
         "headline": "厳選メーカー直販タイムディール",
-        "sub": "17秒の実演動画で魅せる厳選商品。今は0円無料予約のみ受付中、正式オープン後に決済案内をお送りします。",
+        "sub": "エボルブゲート（Evolve Gate）は、この門をくぐれば平凡な商品も名品に進化するグローバル成功の関門です。17秒の実演動画で魅せる厳選商品。今は0円無料予約のみ受付中、正式オープン後に決済案内をお送りします。",
         "cta": "0円 無料予約",
         "standby_price": "オープン時公開",
         "video_label": "17秒 商品動画スロット",
@@ -54,10 +54,10 @@ LANGS = {
     "zh": {
         "name": "中文",
         "path": "/deals/zh/",
-        "title": "SHORTS EVOLVE · 全球精选限时特卖展厅",
-        "kicker": "GLOBAL ONE-DEAL SHOWROOM",
+        "title": "EVOLVE GATE · 全球精选限时特卖展厅",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
         "headline": "厂家直供 · 每日精选限时特卖",
-        "sub": "用17秒实拍短视频直击核心卖点。当前仅开放0元免费预约，正式开售后再发送付款链接。",
+        "sub": "Evolve Gate（进化之门）是穿过这道门、平凡商品也能进化为名品的全球成功关隘。用17秒实拍短视频直击核心卖点。当前仅开放0元免费预约，正式开售后再发送付款链接。",
         "cta": "0元 免费预约",
         "standby_price": "开售时公布",
         "video_label": "17秒 产品短视频展位",
@@ -73,10 +73,10 @@ LANGS = {
     "es": {
         "name": "Español",
         "path": "/deals/es/",
-        "title": "SHORTS EVOLVE · Showroom Global de Oferta Única",
-        "kicker": "GLOBAL ONE-DEAL SHOWROOM",
+        "title": "EVOLVE GATE · Showroom Global de Oferta Única",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
         "headline": "Ofertas Directas de Fábrica · Envío Global",
-        "sub": "Un producto estrella a la vez con demo real de 17s. Reserva gratuita ($0) sin tarjeta.",
+        "sub": "Evolve Gate es la puerta de acceso global donde un producto común evoluciona a obra maestra. Un producto estrella a la vez con demo real de 17s. Reserva gratuita ($0) sin tarjeta.",
         "cta": "Reserva Gratis ($0)",
         "standby_price": "Al lanzamiento",
         "video_label": "Espacio de Video 17s",
@@ -92,10 +92,10 @@ LANGS = {
     "fr": {
         "name": "Français",
         "path": "/deals/fr/",
-        "title": "SHORTS EVOLVE · Showroom Mondial Offre Unique",
-        "kicker": "GLOBAL ONE-DEAL SHOWROOM",
+        "title": "EVOLVE GATE · Showroom Mondial Offre Unique",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
         "headline": "Ventes Directes Fabricant · Monde Entier",
-        "sub": "Un produit phare à la fois avec démo vidéo de 17s. Réservation gratuite (0 $) sans carte.",
+        "sub": "Evolve Gate est la porte d'accès mondiale où un produit ordinaire évolue en pièce maîtresse. Un produit phare à la fois avec démo vidéo de 17s. Réservation gratuite (0 $) sans carte.",
         "cta": "Réserver Gratuitement (0 $)",
         "standby_price": "À l'ouverture",
         "video_label": "Emplacement Vidéo 17s",
@@ -111,10 +111,10 @@ LANGS = {
     "hi": {
         "name": "हिन्दी",
         "path": "/deals/hi/",
-        "title": "SHORTS EVOLVE · ग्लोबल वन-डील शोरूम",
-        "kicker": "GLOBAL ONE-DEAL SHOWROOM",
+        "title": "EVOLVE GATE · ग्लोबल वन-डील शोरूम",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
         "headline": "निर्माता से सीधा · विश्वव्यापी टाइम-डील",
-        "sub": "17-सेकंड के असली वीडियो डेमो के साथ। अभी $0 निःशुल्क बुकिंग, लॉन्च के बाद ही भुगतान।",
+        "sub": "Evolve Gate वह वैश्विक प्रवेश द्वार है जहाँ साधारण उत्पाद भी उत्कृष्ट श्रेणी में विकसित होते हैं। 17-सेकंड के असली वीडियो डेमो के साथ। अभी $0 निःशुल्क बुकिंग, लॉन्च के बाद ही भुगतान।",
         "cta": "निःशुल्क बुकिंग ($0)",
         "standby_price": "लॉन्च पर घोषित",
         "video_label": "17s वीडियो डेमो स्लॉट",
@@ -280,9 +280,9 @@ def render_lang_page(data, code, ui):
 <body>
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="https://shortsevolve.com/">
-        <img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="SHORTS EVOLVE">
-        <span>SHORTS EVOLVE</span>
+      <a class="brand" href="https://shortsevolve.com{ui["path"]}">
+        <img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="EVOLVE GATE">
+        <span>EVOLVE GATE</span>
       </a>
       <nav class="langs" aria-label="Language">
         {switcher}
@@ -297,7 +297,7 @@ def render_lang_page(data, code, ui):
       {"".join(cards_html)}
     </section>
     <footer class="foot">
-      <span>© 2026 SHORTS EVOLVE · shortsevolve.ai@gmail.com</span>
+      <span>© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
       <a href="/deals/partner/" style="color:var(--accent);font-weight:700;text-decoration:none">{esc(ui["partner_cta"])}</a>
     </footer>
   </div>
@@ -357,7 +357,7 @@ def build_feed_xml(data, currency="KRW"):
 {brand_block}{gtin_block}      <g:adult>no</g:adult>
     </item>''')
 
-    title = "쇼츠 에볼브 · 타임딜 쇼룸" if currency == "KRW" else "SHORTS EVOLVE · Global One-Deal Showroom"
+    title = "에볼브 게이트 (Evolve Gate) · 쇼츠 에볼브" if currency == "KRW" else "EVOLVE GATE · Global One-Deal Showroom"
     link = "https://shortsevolve.com/deals/" if currency == "KRW" else "https://shortsevolve.com/deals/en/"
     body = "\n".join(items) if items else "    <!-- 공식 파트너 상품 계약 확정 후 자동 생성 -->"
     return f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -365,7 +365,7 @@ def build_feed_xml(data, currency="KRW"):
   <channel>
     <title>{esc(title)}</title>
     <link>{esc(link)}</link>
-    <description>Shorts Evolve Automated Showroom Feed ({currency})</description>
+    <description>Evolve Gate Automated Showroom Feed ({currency})</description>
     <lastBuildDate>{now_rfc}</lastBuildDate>
 {body}
   </channel>
