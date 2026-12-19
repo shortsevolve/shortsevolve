@@ -200,6 +200,100 @@
     .more-link { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line-gold); color: var(--gold-2); font-size: 14px; font-weight: 700; white-space: nowrap; transition: color .2s ease; }
     .more-link:hover { color: var(--text); }
 
+    /* ---------- A·B·C·D 인터랙티브 상세 패널 · 가격표 ---------- */
+    .block-card { cursor: pointer; }
+    .block-card.is-open { border-color: var(--line-gold); box-shadow: var(--shadow), inset 0 0 0 1px var(--line-gold); transform: translateY(-4px); }
+    .block-card.is-open::before { opacity: 1; }
+    .block-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin-top: 14px; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--gold-2); font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; text-align: left; cursor: pointer; }
+    .block-toggle::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+    .block-toggle .bt-icon { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line-gold); border-radius: 50%; font-size: 15px; font-weight: 500; line-height: 1; transition: transform .25s ease, background .25s ease, color .25s ease; }
+    .block-card:hover .block-toggle .bt-icon { background: var(--gold-soft); }
+    .block-card.is-open .block-toggle .bt-icon { background: var(--gold); border-color: var(--gold); color: var(--btn-ink); transform: rotate(180deg); }
+    .block-card.is-open .block-toggle { color: var(--text); }
+    .block-toggle:focus-visible { outline: none; }
+    .block-toggle:focus-visible::after { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: var(--radius); }
+    .block-panel-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .42s cubic-bezier(.22,.7,.2,1); }
+    .block-panel-wrap.is-open { grid-template-rows: 1fr; }
+    .block-panel-inner { overflow: hidden; min-height: 0; }
+    .block-panel { position: relative; margin-top: 18px; padding: clamp(22px, 3.4vw, 44px); border: 1px solid var(--line-gold); border-radius: var(--radius); background: radial-gradient(70% 90% at 100% 0%, rgba(212,175,55,.10), transparent 55%), linear-gradient(170deg, var(--bg-3), var(--bg-2)); box-shadow: var(--shadow); }
+    .bp-head { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    .bp-kicker { margin: 0; display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 10.5px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
+    .bp-letter { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line-gold); border-radius: 10px; color: var(--gold-2); font-family: Georgia, "Times New Roman", serif; font-size: 18px; letter-spacing: 0; }
+    .bp-title { margin: 12px 0 0; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.28; letter-spacing: -.04em; }
+    .bp-lead { margin: 12px 0 0; max-width: 760px; color: var(--text-2); font-size: 14.5px; line-height: 1.8; }
+    .bp-grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(24px, 3.6vw, 48px); align-items: start; margin-top: 26px; }
+    .bp-block-title { margin: 0 0 12px; color: var(--gold-2); font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .bp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .bp-list li { position: relative; padding-left: 18px; color: var(--text-2); font-size: 13.5px; line-height: 1.72; }
+    .bp-list li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+    .bp-list li b { color: var(--text); font-weight: 700; }
+    .bp-table-wrap { overflow-x: auto; border: 1px solid var(--line-gold); border-radius: 16px; background: var(--bg); }
+    .bp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .bp-table caption { padding: 14px 18px 0; text-align: left; color: var(--faint); font-size: 11px; letter-spacing: .04em; }
+    .bp-table th { padding: 14px 16px; border-bottom: 1px solid var(--line-gold); color: var(--gold); font-size: 10.5px; font-weight: 800; letter-spacing: .16em; text-align: left; text-transform: uppercase; white-space: nowrap; }
+    .bp-table th:last-child, .bp-table td:last-child { text-align: right; }
+    .bp-table td { padding: 15px 16px; border-top: 1px solid var(--line); color: var(--text-2); line-height: 1.55; vertical-align: top; }
+    .bp-table tr:first-child td { border-top: 0; }
+    .bp-table .bp-code { color: var(--gold-2); font-family: Georgia, "Times New Roman", serif; font-size: 15px; white-space: nowrap; }
+    .bp-table .bp-name { display: block; color: var(--text); font-weight: 700; }
+    .bp-table .bp-desc { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; }
+    .bp-table .bp-price { color: var(--gold-2); font-weight: 800; white-space: nowrap; font-size: 14.5px; }
+    .bp-table tr.is-total td { border-top: 1px solid var(--line-gold); background: linear-gradient(90deg, var(--gold-soft), transparent 78%); color: var(--text); }
+    .bp-table tr.is-total .bp-price { font-size: 16px; }
+    .bp-highlight { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: 18px; padding: 16px 20px; border: 1px solid var(--line-gold); border-radius: 14px; background: linear-gradient(90deg, var(--gold-soft), transparent 80%); }
+    .bp-highlight p { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.65; }
+    .bp-highlight b { color: var(--gold-2); font-weight: 800; }
+    .bp-highlight .bp-big { color: var(--gold-2); font-size: 18px; font-weight: 800; white-space: nowrap; letter-spacing: -.02em; }
+    .bp-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .bp-spec { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .bp-spec span { display: block; color: var(--faint); font-size: 10.5px; font-weight: 700; letter-spacing: .14em; }
+    .bp-spec strong { display: block; margin-top: 5px; color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.5; }
+    .bp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 22px; }
+    .bp-note { margin: 0; max-width: 760px; color: var(--faint); font-size: 11.5px; line-height: 1.65; }
+    .bp-cta { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 3px; border-bottom: 1px solid var(--line-gold); color: var(--gold-2); font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+    .bp-cta:hover { color: var(--text); }
+
+    /* ---------- 제작·계약 상세 기준 (접히는 패널) ---------- */
+    .contract-detail { margin-top: clamp(44px, 5vw, 64px); padding-top: clamp(26px, 3.4vw, 40px); border-top: 1px solid var(--line); }
+    .contract-detail > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; cursor: pointer; }
+    .contract-detail > summary::-webkit-details-marker { display: none; }
+    .contract-detail .cd-kicker { display: block; color: var(--gold); font-size: 10.5px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
+    .contract-detail .cd-title { display: block; margin-top: 8px; color: var(--text); font-size: clamp(19px, 2.2vw, 26px); font-weight: 800; letter-spacing: -.03em; line-height: 1.35; }
+    .contract-detail .cd-sub { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .contract-detail .cd-btn { flex: none; display: inline-flex; align-items: center; padding: 11px 18px; border: 1px solid var(--line-gold); border-radius: 999px; color: var(--gold-2); font-size: 12.5px; font-weight: 800; white-space: nowrap; transition: background .2s ease; }
+    .contract-detail > summary:hover .cd-btn { background: var(--gold-soft); }
+    .contract-detail .cd-btn .cd-close { display: none; }
+    .contract-detail[open] .cd-btn .cd-open { display: none; }
+    .contract-detail[open] .cd-btn .cd-close { display: inline; }
+    .cd-body { margin-top: 24px; padding: clamp(20px, 3vw, 34px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(170deg, var(--surface), transparent 70%); }
+    .cd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 34px; }
+    .cd-item h4 { margin: 0 0 8px; color: var(--gold-2); font-size: 11px; font-weight: 800; letter-spacing: .2em; }
+    .cd-item p, .cd-item li { color: var(--text-2); font-size: 13px; line-height: 1.78; }
+    .cd-item p { margin: 0 0 6px; }
+    .cd-item ul { margin: 0; padding-left: 16px; }
+    .cd-item li { margin: 0 0 4px; }
+    .cd-item b { color: var(--text); font-weight: 700; }
+    .cd-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+    .cd-ex { padding: 14px 16px; border: 1px solid var(--line-gold); border-radius: 12px; background: var(--bg); }
+    .cd-ex span { display: block; color: var(--gold); font-size: 9.5px; font-weight: 800; letter-spacing: .18em; }
+    .cd-ex strong { display: block; margin-top: 4px; color: var(--text); font-size: 14px; }
+    .cd-ex p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .cd-ex b { color: var(--gold-2); }
+    .cd-foot { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--faint); font-size: 11.5px; line-height: 1.7; }
+    .cd-foot a { color: var(--gold-2); border-bottom: 1px solid var(--line-gold); }
+    @media (max-width: 960px) {
+      .bp-grid { grid-template-columns: 1fr; }
+      .bp-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cd-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .bp-table { font-size: 12.5px; }
+      .bp-table caption { padding: 12px 12px 0; }
+      .bp-table th, .bp-table td { padding: 12px 10px; }
+      .bp-highlight { flex-direction: column; align-items: flex-start; }
+      .cd-examples { grid-template-columns: 1fr; }
+    }
+
     /* 자주 묻는 질문 (JSON-LD FAQPage와 같은 내용) */
     .faq-mini { margin-top: clamp(48px, 6vw, 76px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
     .faq-mini-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
@@ -472,7 +566,7 @@
         "name": "비용은 어떻게 되나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "네 개의 블록 단품으로 나뉩니다. AI 영상(A)은 A-1 80만 원부터, 4채널 확산(B)은 채널당 10만 원, 7개국어 쇼룸·GEO(C)는 홈페이지 30만 원부터, 구글 쇼핑(D)은 상품·피드 세팅으로 별도 견적입니다. 필요한 블록만 골라 붙이시면 되고, 모두 세팅 후 인계이며 월 대행은 없습니다. 부가세는 별도이고, 자세한 단가는 제작 기준·비용 안내에서 확인하실 수 있습니다."
+          "text": "네 개의 블록 단품으로 나뉩니다. AI 영상(A)은 A-1 80만 원부터, 4채널 확산(B)은 채널당 10만 원(4채널 40만 원), 7개국어 쇼룸·GEO(C)는 홈페이지 30만 원부터(7개국어 풀 옵션 130만 원), 구글 쇼핑(D)은 글로벌 몰당 10만 원(5개국 50만 원)입니다. 네 블록을 모두 붙인 A·B·C·D 완전체는 460만 원입니다. 필요한 블록만 골라 붙이시면 되고, 모두 세팅 후 인계이며 월 대행은 없습니다. 부가세는 별도이고, 자세한 단가는 제작 기준·비용 안내에서 확인하실 수 있습니다."
         }
       },
       {
@@ -612,13 +706,15 @@
             <h3>17초 시선 강탈 영상</h3>
             <p>대본·제작·검수·자막·사운드까지, 촬영 없이 완성하는 AI 광고 쇼츠. 첫 3초에 시선을 잡습니다.</p>
             <div class="block-foot"><span>A-1 시작</span><b>80만 원부터</b></div>
+            <button class="block-toggle" type="button" aria-expanded="false" aria-controls="block-panel-a" data-block-toggle="a"><span class="bt-label">상세 내용·가격표 보기</span><span class="bt-icon" aria-hidden="true">+</span></button>
           </article>
           <article class="block-card">
             <span class="block-letter" aria-hidden="true">B</span>
             <p class="block-label">4채널 확산</p>
             <h3>유튜브 · 인스타 · 틱톡 · 페이스북</h3>
             <p>네 채널을 개설·연결하고, 완성본을 각 채널 규격에 맞춰 한 번에 확산합니다.</p>
-            <div class="block-foot"><span>채널 세팅</span><b>채널당 10만 원</b></div>
+            <div class="block-foot"><span>4채널 전체</span><b>채널당 10만 · 40만 원</b></div>
+            <button class="block-toggle" type="button" aria-expanded="false" aria-controls="block-panel-b" data-block-toggle="b"><span class="bt-label">상세 내용·가격표 보기</span><span class="bt-icon" aria-hidden="true">+</span></button>
           </article>
           <article class="block-card">
             <span class="block-letter" aria-hidden="true">C</span>
@@ -626,13 +722,15 @@
             <h3>AI가 먼저 읽고 추천하는 쇼룸</h3>
             <p>한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어 7개 국어 쇼룸과 구조화 데이터로 AI 검색에 인용되도록 설계합니다.</p>
             <div class="block-foot"><span>C-1 쇼룸</span><b>30만 원부터</b></div>
+            <button class="block-toggle" type="button" aria-expanded="false" aria-controls="block-panel-c" data-block-toggle="c"><span class="bt-label">상세 내용·가격표 보기</span><span class="bt-icon" aria-hidden="true">+</span></button>
           </article>
           <article class="block-card">
             <span class="block-letter" aria-hidden="true">D</span>
             <p class="block-label">구글 쇼핑</p>
             <h3>구글 쇼핑 전단지</h3>
             <p>상품 피드와 구조화 데이터를 연결해, 구글 검색과 쇼핑에서 바로 보이게 만듭니다.</p>
-            <div class="block-foot"><span>상품·피드 세팅</span><b>별도 견적</b></div>
+            <div class="block-foot"><span>글로벌 몰 세팅</span><b>몰당 10만 · 5개국 50만 원</b></div>
+            <button class="block-toggle" type="button" aria-expanded="false" aria-controls="block-panel-d" data-block-toggle="d"><span class="bt-label">상세 내용·가격표 보기</span><span class="bt-icon" aria-hidden="true">+</span></button>
           </article>
         </div>
 
@@ -640,6 +738,280 @@
           <p>세팅 후 인계 · 월 대행 없음 · 부가세 별도 — 필요한 블록만 골라 담으십시오.</p>
           <a class="more-link" href="./guide/production-standard-price.html">제작 기준·단가 자세히 보기 <span aria-hidden="true">→</span></a>
         </div>
+
+        <!-- A 상세 패널 -->
+        <div class="block-panel-wrap" data-panel-wrap="a" hidden>
+          <div class="block-panel-inner">
+            <section class="block-panel" id="block-panel-a" role="region" aria-label="A · AI 영상 상세 내용과 가격표">
+              <header class="bp-head">
+                <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">A</span>AI VIDEO · DETAIL &amp; PRICE</p>
+                <h3 class="bp-title">17초 시선 강탈 AI 영상 — 상세 내용과 가격표</h3>
+                <p class="bp-lead">촬영팀이 매장에 오지 않습니다. 대본·제작·검수·자막·목소리·사운드까지 저희가 하고, 병원·매장 사진과 짧은 영상만 보내 주시면 됩니다. 첫 3초에 시선을 잡고, 마지막 3초에 상호와 예약 동선을 고정합니다.</p>
+              </header>
+              <div class="bp-grid">
+                <div>
+                  <p class="bp-block-title">포함 내용</p>
+                  <ul class="bp-list">
+                    <li><b>본편</b> — 22~25초 떡상 압축형. 첫 3초에 업종·지역·핵심, 중반에 근거 1개, 마지막 3초에 상호·예약 동선</li>
+                    <li><b>서비스 1편</b> — 단품에 따라 17초 · 30~33초 · 40~45초로 길이가 올라갑니다</li>
+                    <li><b>제작 일체</b> — 기획·대본·편집·자막·목소리·사운드·프레임 단위 검수</li>
+                    <li><b>엔드카드</b> — 공식 로고와 상호·연락처 고정 배치, 마지막 3초 확보</li>
+                    <li><b>무료 샘플</b> — 먼저 17초 맞춤 샘플 1편을 무료로 보시고 정하십시오</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="bp-block-title">가격표</p>
+                  <div class="bp-table-wrap">
+                    <table class="bp-table">
+                      <caption>표 A. AI 영상 단가 · 부가세 별도 · 세팅 후 인계</caption>
+                      <thead><tr><th>코드</th><th>구성</th><th>금액</th></tr></thead>
+                      <tbody>
+                        <tr><td class="bp-code">A-1</td><td><span class="bp-name">가볍게 시작</span><span class="bp-desc">본편 2편 + 17초 서비스 1편</span></td><td class="bp-price">80만 원</td></tr>
+                        <tr><td class="bp-code">A-2</td><td><span class="bp-name">채널을 돌릴 만큼</span><span class="bp-desc">본편 4편 + 30~33초 서비스 1편</span></td><td class="bp-price">160만 원</td></tr>
+                        <tr><td class="bp-code">A-3</td><td><span class="bp-name">한 달을 채우는 물량</span><span class="bp-desc">본편 6편 + 40~45초 대형 서비스 1편</span></td><td class="bp-price">240만 원</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="bp-specs">
+                <div class="bp-spec"><span>납품 규격</span><strong>세로형 MP4 1080×1920</strong></div>
+                <div class="bp-spec"><span>수정</span><strong>기본 수정 2회 무료 · 3회차부터 회당 비용</strong></div>
+                <div class="bp-spec"><span>제작 방식</span><strong>촬영 없이 · 사진·짧은 영상으로</strong></div>
+                <div class="bp-spec"><span>제작 기간</span><strong>상담에서 일정표로 확정</strong></div>
+              </div>
+              <div class="bp-foot">
+                <p class="bp-note">기획 전면 변경·재촬영·현장 방문 촬영은 별도 견적입니다. 자막·컷·속도·색감 등 합의된 기획 범위 안의 수정이 무료 2회에 해당합니다.</p>
+                <a class="bp-cta" href="#consult" data-consult-open aria-haspopup="dialog">이 구성으로 상담·견적 문의 <span aria-hidden="true">→</span></a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- B 상세 패널 -->
+        <div class="block-panel-wrap" data-panel-wrap="b" hidden>
+          <div class="block-panel-inner">
+            <section class="block-panel" id="block-panel-b" role="region" aria-label="B · 4채널 확산 상세 내용과 가격표">
+              <header class="bp-head">
+                <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">B</span>4-CHANNEL DISTRIBUTION · DETAIL &amp; PRICE</p>
+                <h3 class="bp-title">4채널 확산 — 상세 내용과 가격표</h3>
+                <p class="bp-lead">영상을 올릴 곳이 없으면 영상은 파일로 남습니다. 유튜브·인스타그램·틱톡·페이스북 네 채널을 개설·연결하고, 완성본을 각 채널 규격에 맞춰 한 번에 확산합니다. 채널 이름·소개글·연락처·영업시간을 한 글자까지 맞추고, 무엇을 언제 올리는지 운영법까지 넘겨드립니다.</p>
+              </header>
+              <div class="bp-grid">
+                <div>
+                  <p class="bp-block-title">하는 일</p>
+                  <ul class="bp-list">
+                    <li><b>채널 개설·연결</b> — 유튜브(B-1) · 인스타그램(B-2) · 틱톡(B-3) · 페이스북(B-4)</li>
+                    <li><b>프로필 일치</b> — 채널 이름·소개글·연락처·영업시간 한 글자까지 통일</li>
+                    <li><b>SEO·GEO 설명란 세팅</b> — 검색과 AI가 읽는 설명란·키워드·구조화 정보 세팅</li>
+                    <li><b>규격 배포</b> — 비율·해시태그·썸네일을 채널 규격에 맞춰 완성본 확산</li>
+                    <li><b>운영 인계</b> — 무엇을 언제 올리는지 운영법까지 설명 후 인계, 월 대행 없음</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="bp-block-title">가격표</p>
+                  <div class="bp-table-wrap">
+                    <table class="bp-table">
+                      <caption>표 B. 4채널 확산 단가 · 부가세 별도 · 세팅 후 인계</caption>
+                      <thead><tr><th>코드</th><th>채널</th><th>금액</th></tr></thead>
+                      <tbody>
+                        <tr><td class="bp-code">B-1</td><td><span class="bp-name">유튜브</span><span class="bp-desc">채널 개설·연결 · SEO/GEO 기본 세팅</span></td><td class="bp-price">10만 원</td></tr>
+                        <tr><td class="bp-code">B-2</td><td><span class="bp-name">인스타그램</span><span class="bp-desc">채널 개설·연결 · 프로필·소개 일치</span></td><td class="bp-price">10만 원</td></tr>
+                        <tr><td class="bp-code">B-3</td><td><span class="bp-name">틱톡</span><span class="bp-desc">채널 개설·연결 · 프로필·소개 일치</span></td><td class="bp-price">10만 원</td></tr>
+                        <tr><td class="bp-code">B-4</td><td><span class="bp-name">페이스북</span><span class="bp-desc">채널 개설·연결 · 프로필·소개 일치</span></td><td class="bp-price">10만 원</td></tr>
+                        <tr class="is-total"><td class="bp-code">4채널</td><td><span class="bp-name">전체 묶음</span><span class="bp-desc">네 채널 모두 개설·연결·배포·운영 인계</span></td><td class="bp-price">40만 원</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="bp-specs">
+                <div class="bp-spec"><span>배포 채널</span><strong>유튜브·인스타그램·틱톡·페이스북 4개</strong></div>
+                <div class="bp-spec"><span>채널 단가</span><strong>채널당 10만 원 · 4채널 40만 원</strong></div>
+                <div class="bp-spec"><span>포함</span><strong>SEO·GEO 설명란 세팅 · 운영법 인계</strong></div>
+                <div class="bp-spec"><span>완료 기간</span><strong>3~4일</strong></div>
+              </div>
+              <div class="bp-foot">
+                <p class="bp-note">이미 채널이 있으신 곳은 연결과 정리만 진행하는 것으로 상담에서 조정합니다. 홈페이지는 C-1 쇼룸으로 따로 세팅하며 B와 겹치지 않습니다.</p>
+                <a class="bp-cta" href="#consult" data-consult-open aria-haspopup="dialog">이 구성으로 상담·견적 문의 <span aria-hidden="true">→</span></a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- C 상세 패널 -->
+        <div class="block-panel-wrap" data-panel-wrap="c" hidden>
+          <div class="block-panel-inner">
+            <section class="block-panel" id="block-panel-c" role="region" aria-label="C · 7개국어 쇼룸·GEO 상세 내용과 가격표">
+              <header class="bp-head">
+                <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">C</span>7-LANGUAGE SHOWROOM · GEO · DETAIL &amp; PRICE</p>
+                <h3 class="bp-title">7개국어 쇼룸 · GEO — 상세 내용과 가격표</h3>
+                <p class="bp-lead">흔한 서비스용 홈페이지가 아니라, 챗GPT·퍼플렉시티·제미나이 같은 AI 검색 엔진이 귀사의 영상과 강점을 먼저 읽고 고객에게 추천하도록 설계한 AI 검색 최적화(GEO) 쇼룸입니다. 한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어 7개 국어 페이지와 구조화 데이터(JSON-LD)로 AI가 인용할 근거를 페이지 안에 남깁니다.</p>
+              </header>
+              <div class="bp-grid">
+                <div>
+                  <p class="bp-block-title">하는 일</p>
+                  <ul class="bp-list">
+                    <li><b>7개 국어 쇼룸</b> — 한국어 기본 + 영어·일본어·중국어·스페인어·프랑스어·힌디어</li>
+                    <li><b>AI 검색 구조</b> — 질문형 소제목·표·FAQ·구조화 데이터(JSON-LD)로 AI가 인용할 근거를 명시</li>
+                    <li><b>국내외 결제</b> — 국내 계좌·PG / 해외 PayPal·해외카드 연동</li>
+                    <li><b>도메인·서버 평생 무료</b> — 5일 안정화 후 운영법까지 완전 인수인계, 이후 월 관리비 0원</li>
+                    <li><b>선택 혜택</b> — C-1 구입 고객께 실시간 라이브 방송 버튼 무료 세팅(Google Meet 최대 100인·방장 단독 송출)</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="bp-block-title">가격표</p>
+                  <div class="bp-table-wrap">
+                    <table class="bp-table">
+                      <caption>표 C. 7개국어 쇼룸·GEO 단가 · 부가세 별도 · 세팅 후 인계</caption>
+                      <thead><tr><th>코드</th><th>품목</th><th>금액</th></tr></thead>
+                      <tbody>
+                        <tr><td class="bp-code">C-1</td><td><span class="bp-name">기본 홈페이지 · 미니 쇼룸</span><span class="bp-desc">AI가 읽고 인용하는 매장 · 소개·상품 3~5개 기본 뼈대 · 도메인·서버 무료</span></td><td class="bp-price">30만 원</td></tr>
+                        <tr><td class="bp-code">C-2</td><td><span class="bp-name">외국어 페이지 추가</span><span class="bp-desc">개당 10만 원 · 영·일·중·스·프·힌디 6개 추가 시 60만 원 (7개 국어 합계 90만 원)</span></td><td class="bp-price">개당 10만 원</td></tr>
+                        <tr><td class="bp-code">C-3</td><td><span class="bp-name">국내 결제 연동</span><span class="bp-desc">무통장·세금계산서·네이버/국내 PG</span></td><td class="bp-price">10만 원</td></tr>
+                        <tr><td class="bp-code">C-4</td><td><span class="bp-name">해외 결제 연동</span><span class="bp-desc">PayPal·해외카드·Apple Pay</span></td><td class="bp-price">10만 원</td></tr>
+                        <tr><td class="bp-code">C-5</td><td><span class="bp-name">모바일 명함</span><span class="bp-desc">1:1 아웃바운드·원터치 상담</span></td><td class="bp-price">10만 원</td></tr>
+                        <tr><td class="bp-code">C-6</td><td><span class="bp-name">링크 허브</span><span class="bp-desc">인스타·틱톡 프로필용 채널 종합 명함 · 월세·수수료 0원</span></td><td class="bp-price">10만 원</td></tr>
+                        <tr class="is-total"><td class="bp-code">C 풀</td><td><span class="bp-name">7개국어 쇼룸·GEO 풀 옵션</span><span class="bp-desc">C-1~C-6 전체 (7개 국어·국내외 결제·명함·허브) + 「63초 기업 마스터 쇼릴」 1편 선물</span></td><td class="bp-price">130만 원</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="bp-highlight">
+                <p><b>C 풀 옵션</b> — C-1~C-6 여섯 모듈 전체로 7개 국어 쇼룸·GEO 완전체를 채우시면 <b>「63초 기업 마스터 쇼릴」 1편</b>을 특별 선물로 제작해 드립니다. (C-1 + C-5 + C-6 세 단품만 붙이면 50만 원 · 부가세 별도)</p>
+                <span class="bp-big">130만 원</span>
+              </div>
+              <div class="bp-specs">
+                <div class="bp-spec"><span>언어</span><strong>한·영·일·중·스·프·힌디 7개 국어</strong></div>
+                <div class="bp-spec"><span>인계</span><strong>5일 안정화 후 완전 인수인계 · 월 관리비 0원</strong></div>
+                <div class="bp-spec"><span>도메인·서버</span><strong>평생 무료</strong></div>
+                <div class="bp-spec"><span>AI 검색</span><strong>질문형 소제목·표·FAQ·구조화 데이터</strong></div>
+              </div>
+              <div class="bp-foot">
+                <p class="bp-note">모든 모듈은 세팅 후 인계 기준이며 부가세는 별도입니다. 영상 구매 여부와 관계없이 C 풀 옵션을 진행하시는 모든 고객께 마스터 쇼릴 1편을 드립니다.</p>
+                <a class="bp-cta" href="#consult" data-consult-open aria-haspopup="dialog">이 구성으로 상담·견적 문의 <span aria-hidden="true">→</span></a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- D 상세 패널 -->
+        <div class="block-panel-wrap" data-panel-wrap="d" hidden>
+          <div class="block-panel-inner">
+            <section class="block-panel" id="block-panel-d" role="region" aria-label="D · 구글 쇼핑 전단지 상세 내용과 가격표">
+              <header class="bp-head">
+                <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">D</span>GOOGLE SHOPPING FLYER · DETAIL &amp; PRICE</p>
+                <h3 class="bp-title">구글 쇼핑 전단지 — 상세 내용과 가격표</h3>
+                <p class="bp-lead">상품 피드와 구조화 데이터(Product·Offer)를 구글 판매자 센터와 글로벌 몰에 연결해, 구글 검색과 쇼핑 탭에서 상품 카드가 바로 보이게 만듭니다. 글로벌 몰·국가별 세팅은 몰당 10만 원, 5개국 묶음은 50만 원입니다.</p>
+              </header>
+              <div class="bp-grid">
+                <div>
+                  <p class="bp-block-title">하는 일</p>
+                  <ul class="bp-list">
+                    <li><b>상품 피드</b> — 가격·재고·배송비·이미지 규격에 맞춘 표준 피드 생성·연결</li>
+                    <li><b>구조화 데이터</b> — Product·Offer·VideoObject JSON-LD로 상품 정보를 AI와 검색에 명시</li>
+                    <li><b>판매자 센터</b> — 구글 판매자 센터 연결과 검색·쇼핑 탭 상품 카드 노출 세팅</li>
+                    <li><b>글로벌 몰</b> — 몰·국가마다 독립 단품으로 개설·세팅·상품 등록 연결 후 인계</li>
+                    <li><b>심사·점검</b> — 피드 승인과 노출 상태를 확인하고 운영법 인계</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="bp-block-title">가격표</p>
+                  <div class="bp-table-wrap">
+                    <table class="bp-table">
+                      <caption>표 D. 구글 쇼핑 전단지 · 글로벌 몰 단가 · 부가세 별도 · 세팅 후 인계</caption>
+                      <thead><tr><th>코드</th><th>구분</th><th>금액</th></tr></thead>
+                      <tbody>
+                        <tr><td class="bp-code">D-1</td><td><span class="bp-name">글로벌 몰·국가 1개</span><span class="bp-desc">상품 피드 · 구조화 데이터 · 판매자 센터 연결</span></td><td class="bp-price">10만 원</td></tr>
+                        <tr><td class="bp-code">D-2</td><td><span class="bp-name">글로벌 몰·국가 2개</span><span class="bp-desc">몰마다 독립 세팅 · 상품 등록 연결</span></td><td class="bp-price">20만 원</td></tr>
+                        <tr><td class="bp-code">D-3</td><td><span class="bp-name">글로벌 몰·국가 3개</span><span class="bp-desc">몰마다 독립 세팅 · 상품 등록 연결</span></td><td class="bp-price">30만 원</td></tr>
+                        <tr><td class="bp-code">D-4</td><td><span class="bp-name">글로벌 몰·국가 4개</span><span class="bp-desc">몰마다 독립 세팅 · 상품 등록 연결</span></td><td class="bp-price">40만 원</td></tr>
+                        <tr class="is-total"><td class="bp-code">D-5</td><td><span class="bp-name">글로벌 5개국 묶음</span><span class="bp-desc">5개 몰·국가 일괄 세팅 · 구글 쇼핑 전단지 포함</span></td><td class="bp-price">50만 원</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="bp-highlight">
+                <p><b>A + B + C + D 완전체</b> — A-3 쇼츠 영상 6편 + 45초 대형 서비스 · B 4채널 확산 · C 7개국어 쇼룸·GEO 풀 옵션 · D 글로벌 5개국. 네 블록을 한 번에 붙인 완전체 (부가세 별도)</p>
+                <span class="bp-big">완전체 460만 원</span>
+              </div>
+              <div class="bp-specs">
+                <div class="bp-spec"><span>글로벌 몰</span><strong>몰당 10만 원 · 5개국 50만 원</strong></div>
+                <div class="bp-spec"><span>구성</span><strong>상품 피드 · 구조화 데이터 · 판매자 센터 연결</strong></div>
+                <div class="bp-spec"><span>완전체</span><strong>A-3 + B + C 풀 + D = 460만 원</strong></div>
+                <div class="bp-spec"><span>인계</span><strong>세팅 후 인계 · 월 대행 없음</strong></div>
+              </div>
+              <div class="bp-foot">
+                <p class="bp-note">이미 계정이 있는 몰은 연결·정리만 상담에서 조정합니다. 상품 수와 카테고리에 따라 최종 견적은 상담에서 확정하며, 유료 광고 매체비는 포함되지 않습니다.</p>
+                <a class="bp-cta" href="#consult" data-consult-open aria-haspopup="dialog">이 구성으로 상담·견적 문의 <span aria-hidden="true">→</span></a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- 제작·계약 상세 기준 -->
+        <details class="contract-detail" id="contract">
+          <summary>
+            <span>
+              <span class="cd-kicker">STANDARD · CONTRACT</span>
+              <span class="cd-title">제작·계약 상세 기준 보기</span>
+              <span class="cd-sub">제작 스펙 · 5일 완성·인계 · 수정·사용권 · 결제·세금계산서 · 패키지 조합까지 한 번에 확인하십시오.</span>
+            </span>
+            <span class="cd-btn"><span class="cd-open">＋ 펼쳐 보기</span><span class="cd-close">－ 접기</span></span>
+          </summary>
+          <div class="cd-body">
+            <div class="cd-grid">
+              <div class="cd-item">
+                <h4>01 · 제작 스펙</h4>
+                <ul>
+                  <li>납품 규격 <b>세로형 MP4 1080×1920</b> · 본편 22~25초 · 서비스 1편 17초 / 30~33초 / 40~45초</li>
+                  <li>엔드카드 마지막 3초에 공식 로고·상호·연락처·예약 동선 고정</li>
+                  <li>자막·목소리(단일 성우)·사운드·프레임 단위 검수 포함, 촬영 없이 사진·짧은 영상으로 제작</li>
+                  <li>기본 수정 <b>2회 무료</b> — 자막·컷·속도·색감 등 합의된 기획 범위 안. 3회차부터 회당 비용, 기획 전면 변경·재촬영은 별도 견적</li>
+                </ul>
+              </div>
+              <div class="cd-item">
+                <h4>02 · 5일 완성 · 직접 운영 인계</h4>
+                <ul>
+                  <li>세팅 완료 후 <b>5일 안정화</b>를 거쳐 운영법과 자료 보는 법까지 넘겨드립니다. 이후 <b>월 관리비 0원</b></li>
+                  <li>모든 블록은 <b>세팅 후 인계</b> — 월 대행 없음. 월 관리는 원하실 때만 별도 월정액</li>
+                  <li>쇼룸 도메인·서버 <b>평생 무료</b>, 유료 광고 매체비는 어느 블록에도 포함되지 않음</li>
+                  <li>진행 순서: 상담·진단 → 무료 17초 샘플 → 기획·계약 → 제작 → 검수·승인 → 배포·최적화</li>
+                </ul>
+              </div>
+              <div class="cd-item">
+                <h4>03 · 결제 · 세금계산서</h4>
+                <ul>
+                  <li>직거래 <b>100% 선불</b> — 입금 확인 후 제작 일정이 확정됩니다</li>
+                  <li>국내: 계좌이체 + 세금계산서 <b>수수료 0%</b> · 카드 결제 가능</li>
+                  <li>해외: PayPal (4.4% + $0.30)</li>
+                  <li>모든 금액 <b>부가세(VAT) 10% 별도</b> — 세금계산서·카드 결제 시 VAT 포함</li>
+                </ul>
+              </div>
+              <div class="cd-item">
+                <h4>04 · 사용권 · 약속</h4>
+                <ul>
+                  <li>대금 완납 시 최종 납품 영상의 상업적 사용권이 계약한 채널·목적·기간 범위 안에서 고객에게 귀속</li>
+                  <li>방송·재판매 등 범위를 넘는 사용, 원본 프로젝트 파일 제공은 별도 협의</li>
+                  <li><b>약속드리는 것</b> — 정해진 편수와 기한, 채널·홈페이지 정보 일치, 운영법 인계, 월 대행 없음</li>
+                  <li><b>약속드리지 않는 것</b> — 매출·순위·조회수 수치 보장, 특정 AI 추천 보장, 치료 효과·수익 보장 표현</li>
+                </ul>
+              </div>
+            </div>
+            <div class="cd-item" style="margin-top:22px">
+              <h4>05 · 패키지 안내</h4>
+              <div class="cd-examples">
+                <div class="cd-ex"><span>START</span><strong>지금 필요한 하나</strong><p>A-1 영상 <b>80만 원</b> — 본편 2편 + 17초 서비스 1편</p></div>
+                <div class="cd-ex"><span>STORE</span><strong>매장과 명함까지</strong><p>A-2 160 + C-1 30 + C-6 10 + C-5 10 = <b>210만 원</b></p></div>
+                <div class="cd-ex"><span>ECOSYSTEM</span><strong>A·B·C·D 완전체</strong><p>A-3 240 + B 40 + C 풀 130 + D 50 = <b>460만 원</b></p></div>
+              </div>
+              <p class="cd-foot" style="border:0;padding:0;margin-top:12px">위 세 가지는 예시 조합입니다. 필요한 블록만 골라 조합하시면 되고, 모든 금액은 부가세 별도입니다.</p>
+            </div>
+            <p class="cd-foot">자세한 구성과 상담 전에 확인하실 내용은 <a href="./guide/production-standard-price.html">제작 기준·비용 안내</a>에 정리해 두었습니다. 가맹사업법과 의료광고 기준에 따라 예상 매출·수익이나 치료 효과를 보장하는 표현은 사용하지 않습니다.</p>
+          </div>
+        </details>
 
         <div class="faq-mini" aria-labelledby="faqTitle">
           <div class="faq-mini-head">
@@ -650,7 +1022,7 @@
             <details class="faq-item"><summary>제공해 주시는 홈페이지는 일반 홈페이지와 무엇이 다른가요?</summary><p>흔한 서비스용 홈페이지가 아니라 챗GPT·퍼플렉시티·제미나이 같은 AI 검색 엔진이 귀사의 영상과 강점을 먼저 읽고 고객에게 추천하도록 설계한 AI 검색 최적화(GEO) 쇼룸입니다. 질문형 글·표·FAQ·구조화 데이터로 AI가 인용할 근거를 페이지 안에 남기고, 도메인·서버는 평생 무료입니다.</p></details>
             <details class="faq-item"><summary>쇼츠 에볼브는 어떤 일을 하나요?</summary><p>쇼츠 에볼브는 기업·병원·프랜차이즈 본사를 위한 B2B 하이엔드 AI 영상·GEO 쇼룸 스튜디오입니다. 17초 AI 광고 영상(A), 유튜브·인스타그램·틱톡·페이스북 4채널 확산(B), 7개국어 AI 검색 쇼룸·GEO(C), 구글 쇼핑 전단지(D)를 하나의 매출 구조로 설계하고 세팅 후 인계합니다.</p></details>
             <details class="faq-item"><summary>무료 샘플은 정말 무료인가요?</summary><p>네. 담당자 성함·연락처·이메일과 원하시는 콘셉트를 남겨 주시면 17초 맞춤 샘플 1편을 무료로 제작해 드립니다. 샘플을 보고 진행 여부를 정하시면 되고, 샘플 제작만으로 비용이 청구되지는 않습니다.</p></details>
-            <details class="faq-item"><summary>비용은 어떻게 되나요?</summary><p>네 개의 블록 단품으로 나뉩니다. AI 영상(A)은 A-1 80만 원부터, 4채널 확산(B)은 채널당 10만 원, 7개국어 쇼룸·GEO(C)는 홈페이지 30만 원부터, 구글 쇼핑(D)은 상품·피드 세팅으로 별도 견적입니다. 필요한 블록만 골라 붙이시면 되고, 모두 세팅 후 인계이며 월 대행은 없습니다. 부가세는 별도이고, 자세한 단가는 제작 기준·비용 안내에서 확인하실 수 있습니다.</p></details>
+            <details class="faq-item"><summary>비용은 어떻게 되나요?</summary><p>네 개의 블록 단품으로 나뉩니다. AI 영상(A)은 A-1 80만 원부터, 4채널 확산(B)은 채널당 10만 원(4채널 40만 원), 7개국어 쇼룸·GEO(C)는 홈페이지 30만 원부터(7개국어 풀 옵션 130만 원), 구글 쇼핑(D)은 글로벌 몰당 10만 원(5개국 50만 원)입니다. 네 블록을 모두 붙인 A·B·C·D 완전체는 460만 원입니다. 필요한 블록만 골라 붙이시면 되고, 모두 세팅 후 인계이며 월 대행은 없습니다. 부가세는 별도이고, 자세한 단가는 제작 기준·비용 안내에서 확인하실 수 있습니다.</p></details>
             <details class="faq-item"><summary>촬영을 꼭 해야 하나요?</summary><p>아닙니다. AI로 제작하며, 병원·매장에서 찍은 사진과 짧은 영상만으로도 만들 수 있습니다. 직접 촬영한 영상과 병행하는 제작도 맞춤 협의가 가능합니다.</p></details>
             <details class="faq-item"><summary>어느 채널에 올려 주나요?</summary><p>유튜브·인스타그램·틱톡·페이스북 4채널(B)과 공식 홈페이지 쇼룸을 기준으로 규격에 맞춰 배포합니다. 채널 세팅과 프로필·소개 정리도 함께 진행합니다.</p></details>
             <details class="faq-item"><summary>AI 검색 구조는 무엇인가요?</summary><p>공식 홈페이지에 질문형 콘텐츠·FAQ·구조화 데이터를 갖추고, 모든 채널의 정보를 같게 맞추는 작업입니다. 그래야 ChatGPT·클로드·네이버 AI가 귀사를 답변의 근거로 인용합니다.</p></details>
@@ -1075,6 +1447,63 @@
       });
       sync();
     }
+  })();
+  </script>
+  <script>/* A·B·C·D 인터랙티브 상세 패널 — 한 번에 하나만 열림 · 재클릭하면 닫힘 */
+  (function(){
+    var toggles = Array.prototype.slice.call(document.querySelectorAll('[data-block-toggle]'));
+    if (!toggles.length) return;
+    var wraps = {};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-panel-wrap]'), function(w){
+      wraps[w.getAttribute('data-panel-wrap')] = w;
+    });
+    var current = null, timers = {};
+    function setCard(key, open){
+      var btn = document.querySelector('[data-block-toggle="' + key + '"]');
+      if (!btn) return;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var card = btn.closest('.block-card');
+      if (card) card.classList.toggle('is-open', open);
+      var lbl = btn.querySelector('.bt-label');
+      if (lbl) lbl.textContent = open ? '상세 내용 접기' : '상세 내용·가격표 보기';
+      var ic = btn.querySelector('.bt-icon');
+      if (ic) ic.textContent = open ? '−' : '+';
+    }
+    function openPanel(key){
+      var wrap = wraps[key]; if (!wrap) return;
+      clearTimeout(timers[key]);
+      wrap.hidden = false;
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ wrap.classList.add('is-open'); }); });
+      setCard(key, true);
+      current = key;
+    }
+    function closePanel(key){
+      var wrap = wraps[key]; if (!wrap) return;
+      wrap.classList.remove('is-open');
+      setCard(key, false);
+      if (current === key) current = null;
+      clearTimeout(timers[key]);
+      timers[key] = setTimeout(function(){ if (!wrap.classList.contains('is-open')) wrap.hidden = true; }, 460);
+    }
+    toggles.forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        var key = btn.getAttribute('data-block-toggle');
+        if (current === key) { closePanel(key); return; }
+        if (current) closePanel(current);
+        openPanel(key);
+        if (window.matchMedia('(max-width: 720px)').matches) {
+          var wrap = wraps[key];
+          setTimeout(function(){
+            var panel = wrap && wrap.querySelector('.block-panel');
+            if (panel) { try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} }
+          }, 380);
+        }
+      });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && current) closePanel(current);
+    });
   })();
   </script>
   <script src="/config/se-track.js" defer></script>
