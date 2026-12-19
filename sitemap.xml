@@ -63,6 +63,9 @@
   </url>
   <url>
     <loc>https://shortsevolve.com/guide/irreplaceable-ai-geo-showroom.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/guide/irreplaceable-ai-geo-showroom.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/global/guide/irreplaceable-ai-geo-showroom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/global/guide/irreplaceable-ai-geo-showroom.html"/>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -128,6 +131,21 @@
     <loc>https://shortsevolve.com/global/guide/free-17-second-sample-faq.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shortsevolve.com/global/guide/irreplaceable-ai-geo-showroom.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/global/guide/irreplaceable-ai-geo-showroom.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/guide/irreplaceable-ai-geo-showroom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/global/guide/irreplaceable-ai-geo-showroom.html"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://shortsevolve.com/builder/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
