@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-20T05:28:46+09:00",
+  "mode": "standby",
+  "company_id": "",
+  "company_name": "",
+  "rotation": {
+    "mode": "one_table",
+    "enabled": false,
+    "order": [
+      "slot-01",
+      "slot-02",
+      "slot-03",
+      "slot-04",
+      "slot-05"
+    ],
+    "interval_days": 1,
+    "start_date": "",
+    "timezone": "Asia/Seoul"
+  },
+  "slots": [
+    {
+      "slot": 1,
+      "id": "SLOT-01",
+      "slug": "slot-01",
+      "active": false,
+      "title": {
+        "ko": "01번 슬롯 · 공식 파트너 상품 준비 중",
+        "en": "Slot 01 · Official Partner Product Coming Soon"
+      },
+      "price_krw": 0,
+      "price_usd": 0
+    },
+    {
+      "slot": 2,
+      "id": "SLOT-02",
+      "slug": "slot-02",
+      "active": false,
+      "title": {
+        "ko": "02번 슬롯 · 공식 파트너 상품 준비 중",
+        "en": "Slot 02 · Official Partner Product Coming Soon"
+      },
+      "price_krw": 0,
+      "price_usd": 0
+    },
+    {
+      "slot": 3,
+      "id": "SLOT-03",
+      "slug": "slot-03",
+      "active": false,
+      "title": {
+        "ko": "03번 슬롯 · 공식 파트너 상품 준비 중",
+        "en": "Slot 03 · Official Partner Product Coming Soon"
+      },
+      "price_krw": 0,
+      "price_usd": 0
+    },
+    {
+      "slot": 4,
+      "id": "SLOT-04",
+      "slug": "slot-04",
+      "active": false,
+      "title": {
+        "ko": "04번 슬롯 · 공식 파트너 상품 준비 중",
+        "en": "Slot 04 · Official Partner Product Coming Soon"
+      },
+      "price_krw": 0,
+      "price_usd": 0
+    },
+    {
+      "slot": 5,
+      "id": "SLOT-05",
+      "slug": "slot-05",
+      "active": false,
+      "title": {
+        "ko": "05번 슬롯 · 공식 파트너 상품 준비 중",
+        "en": "Slot 05 · Official Partner Product Coming Soon"
+      },
+      "price_krw": 0,
+      "price_usd": 0
+    }
+  ]
+}

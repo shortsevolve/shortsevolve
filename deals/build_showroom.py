@@ -1,16 +1,39 @@
 #!/usr/bin/env python3
 """
-Shorts Evolve Global Showroom Engine
-Reads deals/products.json and compiles:
-- /deals/{en,ja,zh,es,fr,hi}/index.html (with hreflang, Product & VideoObject JSON-LD)
-- /deals/feed.xml (KRW Google Shopping feed for active domestic items)
-- /deals/feed-en.xml (USD Global Google Shopping feed for active global items)
+Shorts Evolve · Evolve Gate (에볼브 게이트) Global Showroom Engine  v2.1
+========================================================================
+Reads  deals/products.json  and compiles:
+
+  /deals/{en,ja,zh,es,fr,hi}/index.html   6 global language pages
+                                           (hreflang, Product & VideoObject JSON-LD)
+  /deals/{slug}/index.html                Korean product page for each ACTIVE slot
+                                           (only generated in live mode; KRW JSON-LD)
+  /deals/rotation.json                    one-table rotation manifest (runtime readable)
+  /deals/feed.xml                         KRW Google Merchant feed (active domestic slots)
+  /deals/feed-en.xml                      USD Google Merchant feed (active global slots)
+
+One company · 3–5 products (max 5 slots) · one-table rotation
+--------------------------------------------------------------
+- `package`   : the single company/brand that owns the whole table (slots 01–05).
+- `slots[1-5]`: that company's 3–5 products. In `standby` mode every slot is a
+                placeholder ("공식 파트너 상품 준비 중") and every page stays
+                `noindex, nofollow`; no product JSON-LD or feed item is produced.
+- `rotation`  : which active slot is the main hero on a given day
+                (mode "one_table", order of slot slugs, interval_days, start_date).
+
+Run:  python3 deals/build_showroom.py
+      python3 deals/test_engine.py     (isolated test, does not touch live files)
 """
-import json, os, html as html_mod
+import json, os, re, html as html_mod
 from datetime import datetime, timezone, timedelta
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 KST = timezone(timedelta(hours=9))
+SITE = "https://shortsevolve.com"
+MAX_SLOTS = 5
+RESERVED_SLUGS = {"en", "ja", "zh", "es", "fr", "hi", "ko", "partner", "privacy", "terms", "assets"}
+SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,48}$")
+GENERATOR_MARK = "se-showroom-engine:slot-page"
 
 LANGS = {
     "en": {
@@ -30,7 +53,9 @@ LANGS = {
         "field_email": "Email Address",
         "field_country": "Shipping Country",
         "submit": "Reserve Free ($0)",
-        "done_msg": "Reservation received! We will email you first upon launch."
+        "done_msg": "Reservation received! We will email you first upon launch.",
+        "err_msg": "Could not send just now. Please try again or email shortsevolve.ai@gmail.com.",
+        "privacy_note": "By sending you agree to our <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">Privacy Policy</a>."
     },
     "ja": {
         "name": "日本語",
@@ -49,7 +74,9 @@ LANGS = {
         "field_email": "メールアドレス",
         "field_country": "配送先の国",
         "submit": "無料で予約する",
-        "done_msg": "ご予約を受け付けました。オープン時にメールでお知らせいたします。"
+        "done_msg": "ご予約を受け付けました。オープン時にメールでお知らせいたします。",
+        "err_msg": "現在送信できません。もう一度お試しいただくか、shortsevolve.ai@gmail.com までご連絡ください。",
+        "privacy_note": "送信すると <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">プライバシーポリシー</a> に同意したものとみなされます。"
     },
     "zh": {
         "name": "中文",
@@ -68,7 +95,9 @@ LANGS = {
         "field_email": "电子邮箱",
         "field_country": "收货国家/地区",
         "submit": "提交免费预约",
-        "done_msg": "预约成功！商品正式上线后我们将第一时间邮件通知您。"
+        "done_msg": "预约成功！商品正式上线后我们将第一时间邮件通知您。",
+        "err_msg": "暂时无法发送。请再试一次，或发送邮件至 shortsevolve.ai@gmail.com。",
+        "privacy_note": "提交即表示您同意我们的 <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">隐私政策</a>。"
     },
     "es": {
         "name": "Español",
@@ -87,7 +116,9 @@ LANGS = {
         "field_email": "Correo electrónico",
         "field_country": "País de envío",
         "submit": "Reservar Gratis",
-        "done_msg": "¡Reserva recibida! Te avisaremos por correo en cuanto abra."
+        "done_msg": "¡Reserva recibida! Te avisaremos por correo en cuanto abra.",
+        "err_msg": "No se pudo enviar. Inténtalo de nuevo o escribe a shortsevolve.ai@gmail.com.",
+        "privacy_note": "Al enviar aceptas nuestra <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">Política de Privacidad</a>."
     },
     "fr": {
         "name": "Français",
@@ -106,7 +137,9 @@ LANGS = {
         "field_email": "E-mail",
         "field_country": "Pays de livraison",
         "submit": "Réserver (0 $)",
-        "done_msg": "Réservation enregistrée ! Vous serez prévenu par e-mail."
+        "done_msg": "Réservation enregistrée ! Vous serez prévenu par e-mail.",
+        "err_msg": "Envoi impossible pour le moment. Réessayez ou écrivez à shortsevolve.ai@gmail.com.",
+        "privacy_note": "En envoyant, vous acceptez notre <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">Politique de Confidentialité</a>."
     },
     "hi": {
         "name": "हिन्दी",
@@ -125,12 +158,143 @@ LANGS = {
         "field_email": "ईमेल पता",
         "field_country": "शिपिंग देश",
         "submit": "निःशुल्क बुक करें",
-        "done_msg": "बुकिंग प्राप्त हुई! लॉन्च होते ही हम आपको ईमेल करेंगे।"
+        "done_msg": "बुकिंग प्राप्त हुई! लॉन्च होते ही हम आपको ईमेल करेंगे।",
+        "err_msg": "अभी भेजा नहीं जा सका। कृपया फिर से प्रयास करें या shortsevolve.ai@gmail.com पर लिखें।",
+        "privacy_note": "भेजने पर आप हमारी <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">गोपनीयता नीति</a> से सहमत होते हैं।"
     }
 }
 
+KO_UI = {
+    "name": "한국어",
+    "title": "에볼브 게이트 · 공식 파트너 상품",
+    "kicker": "EVOLVE GATE · 공식 파트너 상품",
+    "cta": "오픈 알림 예약",
+    "video_label": "17초 상품 영상",
+    "partner_cta": "제조사 입점 신청 →",
+    "modal_title": "오픈 알림 예약",
+    "modal_desc": "결제 정보는 받지 않습니다. 상품이 확정되면 예약 순서대로 안내드립니다.",
+    "field_name": "성함",
+    "field_email": "이메일",
+    "field_country": "배송 국가",
+    "submit": "예약 보내기",
+    "done_msg": "예약이 접수되었습니다. 상품 오픈 시 가장 먼저 안내드립니다.",
+    "err_msg": "지금 접수가 지연되고 있습니다. 다시 시도하시거나 shortsevolve.ai@gmail.com 으로 알려 주세요.",
+    "privacy_note": "보내시면 <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">개인정보처리방침</a>에 동의하는 것으로 봅니다."
+}
+
+ALL_LANG_CODES = ["ko"] + list(LANGS.keys())
+SITE_PATH_FOR_LANG = {"ko": "/deals/"}
+for _c, _i in LANGS.items():
+    SITE_PATH_FOR_LANG[_c] = _i["path"]
+
+
+class ValidationError(Exception):
+    pass
+
+
 def esc(s):
     return html_mod.escape(str(s), quote=True)
+
+
+def _warn_fmt(msgs):
+    return "\n".join("  - " + m for m in msgs)
+
+
+def validate(data):
+    """Hard errors raise ValidationError; soft problems return a warning list."""
+    warnings = []
+    if not isinstance(data, dict):
+        raise ValidationError("products.json must be a JSON object")
+    if not isinstance(data.get("slots"), list):
+        raise ValidationError("products.json: `slots` must be a list")
+    slots = data["slots"]
+    if len(slots) < 1:
+        raise ValidationError("products.json: `slots` is empty — keep at least one standby slot")
+    if len(slots) > MAX_SLOTS:
+        raise ValidationError(f"products.json: {len(slots)} slots — maximum is {MAX_SLOTS} (one company, 3–5 products)")
+
+    mode = data.get("mode", "standby")
+    if mode not in ("standby", "live"):
+        raise ValidationError("products.json: `mode` must be \"standby\" or \"live\"")
+
+    seen_slot, seen_id, seen_slug = set(), set(), set()
+    for s in slots:
+        n = s.get("slot")
+        if not isinstance(n, int) or not (1 <= n <= MAX_SLOTS):
+            raise ValidationError(f"slot number must be an integer 1..{MAX_SLOTS}: {n!r}")
+        if n in seen_slot:
+            raise ValidationError(f"duplicate slot number: {n}")
+        seen_slot.add(n)
+        sid = s.get("id", "")
+        slug = s.get("slug", "")
+        if not sid or sid in seen_id:
+            raise ValidationError(f"slot {n}: `id` missing or duplicate ({sid!r})")
+        seen_id.add(sid)
+        if not SLUG_RE.match(slug) or slug in RESERVED_SLUGS:
+            raise ValidationError(f"slot {n}: invalid or reserved `slug` ({slug!r})")
+        if slug in seen_slug:
+            raise ValidationError(f"slot {n}: duplicate `slug` ({slug})")
+        seen_slug.add(slug)
+        i18n = s.get("i18n") or {}
+        for code in ALL_LANG_CODES:
+            loc = i18n.get(code) or {}
+            if not str(loc.get("title", "")).strip() or not str(loc.get("line", "")).strip():
+                if s.get("active"):
+                    raise ValidationError(f"slot {n} (active): i18n[{code}] needs both `title` and `line`")
+                warnings.append(f"slot {n}: i18n[{code}] title/line is empty (standby placeholder)")
+        if s.get("active"):
+            if not (isinstance(s.get("price_krw"), (int, float)) and s["price_krw"] > 0):
+                raise ValidationError(f"slot {n} (active): `price_krw` must be > 0")
+            if not (isinstance(s.get("price_usd"), (int, float)) and s["price_usd"] > 0):
+                raise ValidationError(f"slot {n} (active): `price_usd` must be > 0 (the six language pages quote in USD; set `global_shipping` to also publish the USD feed item)")
+            if not str(s.get("image", "")).strip():
+                raise ValidationError(f"slot {n} (active): `image` is required")
+            vid = s.get("video") or {}
+            if vid.get("enabled") and not str(vid.get("url", "")).strip():
+                raise ValidationError(f"slot {n} (active): video.enabled is true but `video.url` is empty")
+
+    active = [s for s in slots if s.get("active")]
+    if mode == "live":
+        if not active:
+            raise ValidationError("mode is \"live\" but no slot is active")
+        if len(active) < 3:
+            warnings.append(f"live mode with only {len(active)} active product(s) — a one-company package is designed for 3–5 products")
+        pkg = data.get("package") or {}
+        if not str(pkg.get("company_name", "")).strip():
+            warnings.append("live mode: `package.company_name` is empty")
+    else:
+        if active:
+            warnings.append("standby mode with active slot(s) — pages stay noindex and feed items are held back (switch mode to \"live\" to publish)")
+
+    rot = data.get("rotation") or {}
+    if rot:
+        if rot.get("mode", "one_table") != "one_table":
+            raise ValidationError("rotation.mode must be \"one_table\"")
+        order = rot.get("order") or []
+        if rot.get("enabled"):
+            if not (3 <= len(order) <= MAX_SLOTS):
+                raise ValidationError("rotation.enabled: `order` must list 3–5 slot slugs")
+            for sl in order:
+                if sl not in seen_slug:
+                    raise ValidationError(f"rotation.order references unknown slug: {sl}")
+            if not str(rot.get("start_date", "")).strip():
+                raise ValidationError("rotation.enabled: `start_date` (ISO date/time) is required")
+            if mode == "live":
+                active_slugs = {s["slug"] for s in active}
+                missing = [sl for sl in order if sl not in active_slugs]
+                if missing:
+                    warnings.append(f"rotation.order lists inactive slot(s): {missing}")
+        try:
+            if int(rot.get("interval_days", 1)) < 1:
+                raise ValueError
+        except Exception:
+            raise ValidationError("rotation.interval_days must be an integer >= 1")
+    return warnings
+
+
+def _lang_url(code):
+    return SITE + SITE_PATH_FOR_LANG[code]
+
 
 def build_hreflang():
     lines = ['<link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/">']
@@ -139,6 +303,7 @@ def build_hreflang():
     lines.append('<link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/">')
     return "\n".join(lines)
 
+
 def build_lang_switcher(current_code):
     items = ['<a href="/deals/">한국어</a>']
     for code, info in LANGS.items():
@@ -146,12 +311,46 @@ def build_lang_switcher(current_code):
         items.append(f'<a href="{info["path"]}"{cls}>{esc(info["name"])}</a>')
     return "\n      ".join(items)
 
-def build_json_ld(data, code):
+
+def _brand_name(data, s):
+    if s.get("brand"):
+        return s["brand"]
+    pkg = data.get("package") or {}
+    if pkg.get("company_name_en"):
+        return pkg["company_name_en"]
+    if pkg.get("company_name"):
+        return pkg["company_name"]
+    return (data.get("brand") or {}).get("name_en") or ""
+
+
+def _offer_availability(s):
+    # schema.org / Google Merchant both accept these canonical states
+    av = str(s.get("availability", "out of stock")).strip().lower()
+    return {"in stock": "in_stock", "instock": "in_stock", "out of stock": "out_of_stock",
+            "outofstock": "out_of_stock", "preorder": "preorder", "pre-order": "preorder",
+            "backorder": "backorder", "sold out": "out_of_stock"}.get(av, "out_of_stock")
+
+
+def _schema_availability(s):
+    av = str(s.get("availability", "out of stock")).strip().lower()
+    if av in ("preorder", "pre-order"):
+        return "https://schema.org/PreOrder"
+    if av in ("in stock", "instock"):
+        return "https://schema.org/InStock"
+    if av == "backorder":
+        return "https://schema.org/BackOrder"
+    return "https://schema.org/OutOfStock"
+
+
+def build_json_ld(data, code, slots=None, currency="USD", page_url=None):
+    """Product / VideoObject JSON-LD for active slots only (never for standby)."""
     blocks = []
-    for s in data.get("slots", []):
+    for s in (slots if slots is not None else data.get("slots", [])):
         if not s.get("active"):
             continue
-        loc = s["i18n"].get(code) or s["i18n"]["en"]
+        loc = (s.get("i18n") or {}).get(code) or s["i18n"]["en"]
+        price = s.get("price_krw") if currency == "KRW" else s.get("price_usd")
+        url = page_url or f"https://shortsevolve.com/deals/{code}/"
         prod = {
             "@context": "https://schema.org",
             "@type": "Product",
@@ -161,15 +360,16 @@ def build_json_ld(data, code):
             "sku": s["id"],
             "offers": {
                 "@type": "Offer",
-                "url": f"https://shortsevolve.com/deals/{code}/",
-                "priceCurrency": "USD",
-                "price": str(s["price_usd"]),
-                "availability": "https://schema.org/PreOrder" if s.get("availability") == "preorder" else "https://schema.org/InStock",
+                "url": url,
+                "priceCurrency": currency,
+                "price": str(price),
+                "availability": _schema_availability(s),
                 "itemCondition": "https://schema.org/NewCondition"
             }
         }
-        if s.get("brand"):
-            prod["brand"] = {"@type": "Brand", "name": s["brand"]}
+        b = _brand_name(data, s)
+        if b:
+            prod["brand"] = {"@type": "Brand", "name": b}
         if s.get("gtin"):
             prod["gtin13"] = s["gtin"]
         blocks.append('<script type="application/ld+json">\n' + json.dumps(prod, ensure_ascii=False, indent=2) + '\n</script>')
@@ -189,32 +389,143 @@ def build_json_ld(data, code):
             blocks.append('<script type="application/ld+json">\n' + json.dumps(vobj, ensure_ascii=False, indent=2) + '\n</script>')
     return "\n".join(blocks)
 
-def render_lang_page(data, code, ui):
-    mode = data.get("mode", "standby")
-    robots = '<meta name="robots" content="noindex, nofollow">' if mode == "standby" else '<meta name="robots" content="index, follow">'
-    hreflang = build_hreflang()
-    switcher = build_lang_switcher(code)
-    jsonld = build_json_ld(data, code)
 
-    cards_html = []
+CARD_CSS = """
+  :root{--bg:#FAF7F0;--card:#FFFFFF;--text:#241F17;--muted:#57503F;--accent:#0B6B4A;--line:rgba(122,101,60,.2)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+  .wrap{width:min(960px,100% - 32px);margin:0 auto;padding:20px 0 60px}
+  .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;color:inherit}
+  .brand img{width:32px;height:32px;border-radius:50%}
+  .langs{display:flex;flex-wrap:wrap;gap:6px}
+  .langs a{padding:5px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;text-decoration:none;color:var(--muted);background:#fff}
+  .langs a.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  .hero{padding:28px 0 20px}
+  .kicker{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent);margin:0 0 6px}
+  h1{margin:0 0 10px;font-size:clamp(24px,4vw,36px);line-height:1.2}
+  .sub{margin:0;color:var(--muted);max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px}
+  .grid.single{grid-template-columns:minmax(0,640px)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 14px 34px rgba(88,70,34,.08)}
+  .slot-tag{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:rgba(11,107,74,.1);padding:4px 9px;border-radius:8px;margin-top:12px}
+  .card h2{margin:8px 0 6px;font-size:19px}
+  .desc{margin:0 0 12px;color:var(--muted);font-size:14px}
+  .price{margin:0 0 14px;font-size:20px;font-weight:900;color:var(--accent)}
+  .btn{width:100%;padding:14px 18px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;display:block}
+  .foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .foot a{color:var(--accent);font-weight:700;text-decoration:none}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:16px;z-index:100}
+  .modal.open{display:grid}
+  .panel{background:#fff;border-radius:20px;padding:24px;max-width:420px;width:100%}
+  .panel input{width:100%;padding:11px 12px;margin:6px 0 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+"""
+
+MODAL_JS = """
+  <div class="modal" id="resModal">
+    <div class="panel">
+      <h3 style="margin-top:0">{modal_title}</h3>
+      <p style="font-size:13.5px;color:var(--muted)">{modal_desc}</p>
+      <form id="resForm">
+        <input type="hidden" name="item" id="resItem">
+        <input name="name" required placeholder="{field_name}" autocomplete="name">
+        <input name="email" type="email" required placeholder="{field_email}" autocomplete="email">
+        <input name="country" required placeholder="{field_country}" autocomplete="country-name">
+        <button class="btn" type="submit">{submit}</button>
+        <p style="font-size:11px;color:var(--muted);margin:10px 0 0">{privacy_note}</p>
+        <p id="resErr" style="display:none;color:#B91C1C;font-size:12.5px">{err_msg}</p>
+        <button type="button" data-res-close style="width:100%;margin-top:8px;padding:10px;border:0;background:transparent;cursor:pointer;color:var(--muted)">{close_label}</button>
+      </form>
+      <p id="resDone" style="display:none;color:var(--accent);font-weight:700">{done_msg}</p>
+    </div>
+  </div>
+  <script>
+    (function () {{
+      var modal = document.getElementById('resModal');
+      var form = document.getElementById('resForm');
+      window.openModal = function (item) {{
+        document.getElementById('resItem').value = item || '';
+        modal.classList.add('open');
+      }};
+      document.querySelectorAll('[data-reserve]').forEach(function (b) {{
+        b.addEventListener('click', function () {{ window.openModal(b.getAttribute('data-reserve')); }});
+      }});
+      document.querySelectorAll('[data-res-close]').forEach(function (b) {{
+        b.addEventListener('click', function () {{ modal.classList.remove('open'); }});
+      }});
+      modal.addEventListener('click', function (e) {{ if (e.target === modal) modal.classList.remove('open'); }});
+      form.addEventListener('submit', function (e) {{
+        e.preventDefault();
+        var fd = new FormData(form);
+        var btn = form.querySelector('button[type="submit"]');
+        var err = document.getElementById('resErr');
+        err.style.display = 'none';
+        btn.disabled = true;
+        var payload = {{
+          _subject: '[Evolve Gate] ' + (window.__SE_RESERVE_SUBJ__ || 'Reservation') + ' — ' + (fd.get('item') || ''),
+          _gotcha: '',
+          'Item': fd.get('item') || '',
+          'Name': fd.get('name') || '',
+          'Email': fd.get('email') || '',
+          'Shipping country': fd.get('country') || '',
+          'Request from': window.__SE_RESERVE_FROM__ || 'Evolve Gate',
+          email: fd.get('email') || '',
+          name: fd.get('name') || ''
+        }};
+        fetch('https://flowform.to/shortsevolve.ai@gmail.com', {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json', 'Accept': 'application/json' }},
+          body: JSON.stringify(payload)
+        }}).then(function (r) {{
+          return r.json().catch(function () {{ return {{}}; }}).then(function (j) {{
+            if (!r.ok || String(j.success) === 'false') throw new Error('fail');
+          }});
+        }}).then(function () {{
+          form.style.display = 'none';
+          document.getElementById('resDone').style.display = 'block';
+        }}).catch(function () {{
+          btn.disabled = false;
+          err.style.display = 'block';
+        }});
+      }});
+    }})();
+  </script>
+  <script src="/config/se-track.js" defer></script>
+"""
+
+
+def _modal_html(ui, close_label="Close"):
+    return MODAL_JS.format(
+        modal_title=esc(ui["modal_title"]), modal_desc=esc(ui["modal_desc"]),
+        field_name=esc(ui["field_name"]), field_email=esc(ui["field_email"]),
+        field_country=esc(ui["field_country"]), submit=esc(ui["submit"]),
+        privacy_note=ui["privacy_note"], err_msg=esc(ui["err_msg"]),
+        done_msg=esc(ui["done_msg"]), close_label=esc(close_label)
+    )
+
+
+def _card_html(data, s, code, ui):
+    loc = (s.get("i18n") or {}).get(code) or s["i18n"]["en"]
+    active = s.get("active", False)
     pay_cfg = data.get("payment", {})
     global_mode = pay_cfg.get("global_mode", "reservation_0won")
     paypal_id = pay_cfg.get("paypal_merchant_id", "")
-
-    for s in data.get("slots", []):
-        loc = s["i18n"].get(code) or s["i18n"]["en"]
-        active = s.get("active", False)
-        price_txt = f'${s["price_usd"]:.2f} USD' if active and s.get("price_usd") else ui["standby_price"]
-        vid = s.get("video", {})
-        if active and vid.get("enabled") and vid.get("url"):
-            media_block = f'''<video controls playsinline preload="metadata" poster="{esc(vid.get("poster") or s["image"])}" style="width:100%;aspect-ratio:9/16;border-radius:16px;background:#000">
+    if active and code == "ko" and s.get("price_krw"):
+        price_txt = f'{int(s["price_krw"]):,}원'
+    elif active and s.get("price_usd"):
+        price_txt = f'${s["price_usd"]:.2f} USD'
+    else:
+        price_txt = ui["standby_price"]
+    vid = s.get("video", {})
+    if active and vid.get("enabled") and vid.get("url"):
+        media_block = f'''<video controls playsinline preload="metadata" poster="{esc(vid.get("poster") or s["image"])}" style="width:100%;aspect-ratio:9/16;border-radius:16px;background:#000">
             <source src="{esc(vid["url"])}" type="video/mp4">
           </video>'''
-        else:
-            media_block = f'<img src="{esc(s["image"])}" alt="{esc(loc["title"])}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:#F4EFE3">'
+    else:
+        media_block = f'<img src="{esc(s["image"])}" alt="{esc(loc["title"])}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:#F4EFE3">'
 
-        if active and global_mode == "paypal" and paypal_id and s.get("price_usd"):
-            action_btn = f'''<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+    if active and code != "ko" and global_mode == "paypal" and paypal_id and s.get("price_usd"):
+        action_btn = f'''<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
             <input type="hidden" name="cmd" value="_xclick">
             <input type="hidden" name="business" value="{esc(paypal_id)}">
             <input type="hidden" name="item_name" value="{esc(loc["title"])}">
@@ -222,10 +533,10 @@ def render_lang_page(data, code, ui):
             <input type="hidden" name="currency_code" value="USD">
             <button class="btn" type="submit">Pay with PayPal (${s["price_usd"]:.2f} USD)</button>
           </form>'''
-        else:
-            action_btn = f'<button class="btn" type="button" onclick="openModal(\'{esc(loc["title"])}\')">{esc(ui["cta"])}</button>'
+    else:
+        action_btn = f'<button class="btn" type="button" data-reserve="{esc(loc["title"])}">{esc(ui["cta"])}</button>'
 
-        cards_html.append(f'''<article class="card">
+    return f'''<article class="card">
         <div class="media">{media_block}</div>
         <div class="body">
           <span class="slot-tag">SLOT {s["slot"]:02d}</span>
@@ -234,7 +545,17 @@ def render_lang_page(data, code, ui):
           <p class="price">{esc(price_txt)}</p>
           {action_btn}
         </div>
-      </article>''')
+      </article>'''
+
+
+def render_lang_page(data, code, ui):
+    mode = data.get("mode", "standby")
+    robots = '<meta name="robots" content="noindex, nofollow">' if mode == "standby" else '<meta name="robots" content="index, follow">'
+    hreflang = build_hreflang()
+    switcher = build_lang_switcher(code)
+    jsonld = build_json_ld(data, code)
+    cards_html = [_card_html(data, s, code, ui) for s in data.get("slots", [])]
+    close_label = {"ja": "閉じる", "zh": "关闭", "es": "Cerrar", "fr": "Fermer", "hi": "बंद करें"}.get(code, "Close")
 
     return f'''<!doctype html>
 <html lang="{code}">
@@ -247,34 +568,7 @@ def render_lang_page(data, code, ui):
 <link rel="canonical" href="https://shortsevolve.com{ui["path"]}">
 {hreflang}
 <link rel="icon" href="https://shortsevolve.com/deals/assets/logo.jpg">
-<style>
-  :root{{--bg:#FAF7F0;--card:#FFFFFF;--text:#241F17;--muted:#57503F;--accent:#0B6B4A;--line:rgba(122,101,60,.2)}}
-  *{{box-sizing:border-box}}
-  body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}}
-  .wrap{{width:min(960px,100% - 32px);margin:0 auto;padding:20px 0 60px}}
-  .top{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}}
-  .brand{{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;color:inherit}}
-  .brand img{{width:32px;height:32px;border-radius:50%}}
-  .langs{{display:flex;flex-wrap:wrap;gap:6px}}
-  .langs a{{padding:5px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;text-decoration:none;color:var(--muted);background:#fff}}
-  .langs a.active{{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}}
-  .hero{{padding:28px 0 20px}}
-  .kicker{{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent);margin:0 0 6px}}
-  h1{{margin:0 0 10px;font-size:clamp(24px,4vw,36px);line-height:1.2}}
-  .sub{{margin:0;color:var(--muted);max-width:640px}}
-  .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px}}
-  .card{{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 14px 34px rgba(88,70,34,.08)}}
-  .slot-tag{{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:rgba(11,107,74,.1);padding:4px 9px;border-radius:8px;margin-top:12px}}
-  .card h2{{margin:8px 0 6px;font-size:19px}}
-  .desc{{margin:0 0 12px;color:var(--muted);font-size:14px}}
-  .price{{margin:0 0 14px;font-size:20px;font-weight:900;color:var(--accent)}}
-  .btn{{width:100%;padding:14px 18px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer}}
-  .foot{{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}}
-  .modal{{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:16px;z-index:100}}
-  .modal.open{{display:grid}}
-  .panel{{background:#fff;border-radius:20px;padding:24px;max-width:420px;width:100%}}
-  .panel input{{width:100%;padding:11px 12px;margin:6px 0 12px;border:1px solid var(--line);border-radius:10px;font:inherit}}
-</style>
+<style>{CARD_CSS}</style>
 {jsonld}
 </head>
 <body>
@@ -298,53 +592,90 @@ def render_lang_page(data, code, ui):
     </section>
     <footer class="foot">
       <span>© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
-      <a href="/deals/partner/" style="color:var(--accent);font-weight:700;text-decoration:none">{esc(ui["partner_cta"])}</a>
+      <a href="/deals/partner/">{esc(ui["partner_cta"])}</a>
     </footer>
   </div>
-  <div class="modal" id="resModal">
-    <div class="panel">
-      <h3 style="margin-top:0">{esc(ui["modal_title"])}</h3>
-      <p style="font-size:13.5px;color:var(--muted)">{esc(ui["modal_desc"])}</p>
-      <form id="resForm">
-        <input type="hidden" name="item" id="resItem">
-        <input name="name" required placeholder="{esc(ui["field_name"])}">
-        <input name="email" type="email" required placeholder="{esc(ui["field_email"])}">
-        <input name="country" required placeholder="{esc(ui["field_country"])}">
-        <button class="btn" type="submit">{esc(ui["submit"])}</button>
-        <button type="button" onclick="document.getElementById('resModal').classList.remove('open')" style="width:100%;margin-top:8px;padding:10px;border:0;background:transparent;cursor:pointer;color:var(--muted)">Close</button>
-      </form>
-      <p id="resDone" style="display:none;color:var(--accent);font-weight:700">{esc(ui["done_msg"])}</p>
-    </div>
-  </div>
-  <script>
-    function openModal(item){{document.getElementById('resItem').value=item;document.getElementById('resModal').classList.add('open');}}
-    document.getElementById('resForm').addEventListener('submit',function(e){{
-      e.preventDefault();
-      var fd=new FormData(this);
-      fetch('https://formsubmit.co/ajax/shortsevolve.ai@gmail.com',{{method:'POST',body:fd}}).catch(function(){{}});
-      this.style.display='none';
-      document.getElementById('resDone').style.display='block';
-    }});
-  </script>
-<script src="/config/se-track.js" defer></script>
+  <script>window.__SE_RESERVE_SUBJ__ = 'Free launch reservation'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/{code}/';</script>
+{_modal_html(ui, close_label)}
 </body>
 </html>
 '''
 
+
+def render_ko_slot_page(data, s):
+    """Korean single-product landing page for an ACTIVE slot (only in live mode)."""
+    mode = data.get("mode", "standby")
+    robots = '<meta name="robots" content="noindex, nofollow">' if mode == "standby" else '<meta name="robots" content="index, follow">'
+    loc = (s.get("i18n") or {}).get("ko") or s["i18n"]["en"]
+    price_txt = f'{int(s["price_krw"]):,}원' if s.get("price_krw") else KO_UI["cta"]
+    card = _card_html(data, s, "ko", KO_UI)
+    jsonld = build_json_ld(data, "ko", slots=[s], currency="KRW",
+                           page_url=f"https://shortsevolve.com/deals/{s['slug']}/")
+    alts = "\n".join(
+        [f'<link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/{s["slug"]}/">'] +
+        [f'<link rel="alternate" hreflang="{c}" href="https://shortsevolve.com{info["path"]}">' for c, info in LANGS.items()] +
+        [f'<link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/">'])
+    return f'''<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="generator" content="{GENERATOR_MARK}">
+{robots}
+<title>{esc(loc["title"])} · 에볼브 게이트 (Evolve Gate)</title>
+<meta name="description" content="{esc(loc["line"])}">
+<link rel="canonical" href="https://shortsevolve.com/deals/{esc(s["slug"])}/">
+{alts}
+<link rel="icon" href="https://shortsevolve.com/deals/assets/logo.jpg">
+<style>{CARD_CSS}</style>
+{jsonld}
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="https://shortsevolve.com/deals/">
+        <img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="에볼브 게이트">
+        <span>EVOLVE GATE</span>
+      </a>
+      <nav class="langs" aria-label="Language">{build_lang_switcher("ko")}</nav>
+    </header>
+    <section class="hero">
+      <p class="kicker">{esc(KO_UI["kicker"])} · SLOT {s["slot"]:02d}</p>
+      <h1>{esc(loc["title"])}</h1>
+      <p class="sub">{esc(loc["line"])}</p>
+    </section>
+    <section class="grid single">{card}</section>
+    <p style="margin-top:18px"><a href="/deals/" style="color:var(--accent);font-weight:800;text-decoration:none">← 오늘의 5인 선수 전체 보기</a></p>
+    <footer class="foot">
+      <span>© 2026 SHORTS EVOLVE · 에볼브 게이트 (Evolve Gate) · shortsevolve.ai@gmail.com</span>
+      <a href="/deals/partner/">제조사 입점 신청 →</a>
+    </footer>
+  </div>
+  <script>window.__SE_RESERVE_SUBJ__ = '오픈 알림 예약'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/{esc(s["slug"])}/';</script>
+{_modal_html(KO_UI, "닫기")}
+</body>
+</html>
+'''
+
+
 def build_feed_xml(data, currency="KRW"):
     now_rfc = datetime.now(KST).strftime("%a, %d %b %Y %H:%M:%S %z")
+    live = data.get("mode", "standby") == "live"
     items = []
     for s in data.get("slots", []):
-        if not s.get("active"):
+        if not s.get("active") or not live:
             continue
         if currency == "USD" and not s.get("global_shipping"):
             continue
         loc = s["i18n"]["ko"] if currency == "KRW" else s["i18n"]["en"]
-        price_val = f'{s["price_krw"]} KRW' if currency == "KRW" else f'{s["price_usd"]:.2f} USD'
+        price_val = f'{int(s["price_krw"])} KRW' if currency == "KRW" else f'{s["price_usd"]:.2f} USD'
         link = f'https://shortsevolve.com/deals/{s["slug"]}/' if currency == "KRW" else f'https://shortsevolve.com/deals/en/'
         gtin_block = f'      <g:gtin>{esc(s["gtin"])}</g:gtin>\n' if s.get("gtin") else '      <g:identifier_exists>no</g:identifier_exists>\n'
-        brand_block = f'      <g:brand>{esc(s["brand"])}</g:brand>\n' if s.get("brand") else ''
-        avail_date = f'      <g:availability_date>{esc(s["availability_date"])}</g:availability_date>\n' if s.get("availability") == "preorder" and s.get("availability_date") else ''
+        brand = _brand_name(data, s)
+        brand_block = f'      <g:brand>{esc(brand)}</g:brand>\n' if brand else ''
+        avail_date = ''
+        if _offer_availability(s) == "preorder" and s.get("availability_date"):
+            avail_date = f'      <g:availability_date>{esc(s["availability_date"])}</g:availability_date>\n'
         items.append(f'''    <item>
       <g:id>{esc(s["id"])}</g:id>
       <title>{esc(loc["title"])}</title>
@@ -352,14 +683,14 @@ def build_feed_xml(data, currency="KRW"):
       <link>{esc(link)}</link>
       <g:image_link>{esc(s["image"])}</g:image_link>
       <g:price>{esc(price_val)}</g:price>
-      <g:availability>{esc(s.get("availability", "out of stock"))}</g:availability>
+      <g:availability>{esc(_offer_availability(s))}</g:availability>
 {avail_date}      <g:condition>new</g:condition>
 {brand_block}{gtin_block}      <g:adult>no</g:adult>
     </item>''')
 
     title = "에볼브 게이트 (Evolve Gate) · 쇼츠 에볼브" if currency == "KRW" else "EVOLVE GATE · Global One-Deal Showroom"
     link = "https://shortsevolve.com/deals/" if currency == "KRW" else "https://shortsevolve.com/deals/en/"
-    body = "\n".join(items) if items else "    <!-- 공식 파트너 상품 계약 확정 후 자동 생성 -->"
+    body = "\n".join(items) if items else "    <!-- 공식 파트너 상품 계약 확정 후 자동 생성 · mode=live && active=true 슬롯만 게시 -->"
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>
@@ -372,9 +703,62 @@ def build_feed_xml(data, currency="KRW"):
 </rss>
 '''
 
+
+def build_rotation_manifest(data):
+    rot = data.get("rotation") or {}
+    slots = data.get("slots", [])
+    return {
+        "generated_at": datetime.now(KST).isoformat(timespec="seconds"),
+        "mode": data.get("mode", "standby"),
+        "company_id": (data.get("package") or {}).get("company_id", ""),
+        "company_name": (data.get("package") or {}).get("company_name", ""),
+        "rotation": {
+            "mode": rot.get("mode", "one_table"),
+            "enabled": bool(rot.get("enabled")),
+            "order": rot.get("order", []),
+            "interval_days": int(rot.get("interval_days", 1)),
+            "start_date": rot.get("start_date", ""),
+            "timezone": rot.get("timezone", "Asia/Seoul")
+        },
+        "slots": [
+            {
+                "slot": s["slot"], "id": s["id"], "slug": s["slug"], "active": bool(s.get("active")),
+                "title": {"ko": (s.get("i18n", {}).get("ko") or {}).get("title", ""),
+                          "en": (s.get("i18n", {}).get("en") or {}).get("title", "")},
+                "price_krw": s.get("price_krw", 0), "price_usd": s.get("price_usd", 0)
+            }
+            for s in slots
+        ]
+    }
+
+
+def _cleanup_old_slot_pages(active_slugs):
+    """Remove previously generated Korean slot pages that are no longer active."""
+    for name in os.listdir(BASE_DIR):
+        d = os.path.join(BASE_DIR, name)
+        if not os.path.isdir(d) or name in RESERVED_SLUGS:
+            continue
+        f = os.path.join(d, "index.html")
+        if os.path.isfile(f) and GENERATOR_MARK in open(f, encoding="utf-8", errors="ignore").read(4000):
+            if name not in active_slugs:
+                os.remove(f)
+                try:
+                    os.rmdir(d)
+                except OSError:
+                    pass
+
+
 def main():
-    with open(os.path.join(BASE_DIR, "products.json"), "r", encoding="utf-8") as f:
+    pfile = os.path.join(BASE_DIR, "products.json")
+    with open(pfile, "r", encoding="utf-8") as f:
         data = json.load(f)
+
+    warnings = validate(data)
+    for w in warnings:
+        print("WARN:", w)
+
+    mode = data.get("mode", "standby")
+    active = [s for s in data.get("slots", []) if s.get("active") and mode == "live"]
 
     for code, ui in LANGS.items():
         out_dir = os.path.join(BASE_DIR, code)
@@ -382,13 +766,26 @@ def main():
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(render_lang_page(data, code, ui))
 
+    # Korean product page per active slot — only in live mode (never for standby/fake products)
+    for s in active:
+        out_dir = os.path.join(BASE_DIR, s["slug"])
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(render_ko_slot_page(data, s))
+    _cleanup_old_slot_pages({s["slug"] for s in active})
+
+    with open(os.path.join(BASE_DIR, "rotation.json"), "w", encoding="utf-8") as f:
+        json.dump(build_rotation_manifest(data), f, ensure_ascii=False, indent=2)
+
     with open(os.path.join(BASE_DIR, "feed.xml"), "w", encoding="utf-8") as f:
         f.write(build_feed_xml(data, "KRW"))
 
     with open(os.path.join(BASE_DIR, "feed-en.xml"), "w", encoding="utf-8") as f:
         f.write(build_feed_xml(data, "USD"))
 
-    print("Built 6 global language pages + feed.xml + feed-en.xml from products.json")
+    print(f"Built 6 global language pages + {len(active)} Korean slot page(s) + rotation.json + feed.xml + feed-en.xml "
+          f"(mode={mode}, active={len(active)}/{len(data.get('slots', []))})")
+
 
 if __name__ == "__main__":
     main()

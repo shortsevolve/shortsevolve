@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shortsevolve.com/deals/products.schema.json",
+  "title": "Evolve Gate showroom data (deals/products.json)",
+  "description": "한 회사(브랜드)의 3~5개(최대 5개) 상품 패키지 · 원테이블 로테이션용 스키마. mode=standby 인 동안 모든 페이지는 noindex 로 유지되고 active 슬롯이 없으면 상품 JSON-LD·피드 항목은 생성되지 않는다.",
+  "type": "object",
+  "required": ["schema_version", "mode", "brand", "payment", "slots"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "mode": { "enum": ["standby", "live"] },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "brand": {
+      "type": "object",
+      "required": ["name_ko", "name_en", "url"],
+      "properties": {
+        "name_ko": { "type": "string" },
+        "name_en": { "type": "string" },
+        "url": { "type": "string" },
+        "email": { "type": "string" },
+        "logo": { "type": "string" }
+      }
+    },
+    "package": {
+      "type": "object",
+      "description": "쇼룸 전체를 차지하는 한 회사(브랜드) 정보. live 전환 시 company_name 을 채운다.",
+      "properties": {
+        "company_id": { "type": "string" },
+        "company_name": { "type": "string" },
+        "company_name_en": { "type": "string" },
+        "logo": { "type": "string" },
+        "country": { "type": "string" },
+        "max_products": { "type": "integer", "minimum": 3, "maximum": 5 },
+        "description": { "type": "string" }
+      }
+    },
+    "rotation": {
+      "type": "object",
+      "description": "원테이블 로테이션 — 한 회사의 상품 중 오늘 메인 히어로로 올릴 슬롯 순서와 주기.",
+      "properties": {
+        "mode": { "const": "one_table" },
+        "enabled": { "type": "boolean" },
+        "order": {
+          "type": "array", "minItems": 3, "maxItems": 5,
+          "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,48}$" },
+          "description": "슬롯 slug 순서. 3~5개(최대 5개)."
+        },
+        "interval_days": { "type": "integer", "minimum": 1 },
+        "start_date": { "type": "string", "description": "로테이션 시작 ISO 날짜/시각 (예: 2026-12-22T09:00:00+09:00)" },
+        "timezone": { "type": "string" }
+      }
+    },
+    "payment": {
+      "type": "object",
+      "properties": {
+        "domestic_mode": { "type": "string" },
+        "global_mode": { "type": "string" },
+        "paypal_merchant_id": { "type": "string" }
+      }
+    },
+    "slots": {
+      "type": "array", "minItems": 1, "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["slot", "id", "slug", "active", "i18n"],
+        "properties": {
+          "slot": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "id": { "type": "string" },
+          "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,48}$" },
+          "active": { "type": "boolean" },
+          "global_shipping": { "type": "boolean" },
+          "brand": { "type": "string", "description": "제조사 브랜드명 (비우면 package 회사명 사용)" },
+          "gtin": { "type": "string" },
+          "availability": { "enum": ["in stock", "out of stock", "preorder", "backorder"] },
+          "availability_date": { "type": "string" },
+          "price_krw": { "type": "number", "minimum": 0 },
+          "price_usd": { "type": "number", "minimum": 0 },
+          "image": { "type": "string" },
+          "video": {
+            "type": "object",
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "url": { "type": "string" },
+              "poster": { "type": "string" },
+              "duration_iso": { "type": "string" }
+            }
+          },
+          "i18n": {
+            "type": "object",
+            "required": ["ko", "en", "ja", "zh", "es", "fr", "hi"],
+            "additionalProperties": false,
+            "properties": {
+              "ko": { "$ref": "#/$defs/loc" },
+              "en": { "$ref": "#/$defs/loc" },
+              "ja": { "$ref": "#/$defs/loc" },
+              "zh": { "$ref": "#/$defs/loc" },
+              "es": { "$ref": "#/$defs/loc" },
+              "fr": { "$ref": "#/$defs/loc" },
+              "hi": { "$ref": "#/$defs/loc" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "loc": {
+      "type": "object",
+      "required": ["title", "line"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "line": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+# 에볼브 게이트(2트랙) 글로벌 쇼룸 엔진 — 상품 탑승 매뉴얼
+
+`deals/products.json` 하나로 **한 회사(브랜드)의 상품 3~5개(최대 5개) 패키지**와
+**원테이블 로테이션**을 7개 국어 쇼룸으로 즉시 변환하는 엔진입니다.
+
+## 구성 파일
+
+| 파일 | 역할 |
+|---|---|
+| `deals/products.json` | 지금 라이브에 쓰는 데이터. 현재는 `mode: "standby"`, 슬롯 01~05 전부 자리 표시(준비 중). |
+| `deals/products.example.json` | 한 회사 4개 상품 패키지 + 로테이션 템플릿(자리 표시용 예시, 실제 상품 아님). 복사해서 씁니다. |
+| `deals/products.schema.json` | 위 JSON의 구조 정의(JSON Schema 2020-12). |
+| `deals/build_showroom.py` | 변환 엔진. `python3 deals/build_showroom.py` 로 실행. |
+| `deals/test_engine.py` | 엔진 격리 테스트(임시 폴더에서 3개·5개 패키지, 초과 슬롯 오류 등 검증 — 라이브 파일 무변경). |
+| `deals/rotation.json` | 엔진이 만드는 로테이션 목록(런타임에서 읽을 수 있음). |
+| `deals/feed.xml` · `feed-en.xml` | 구글 판매자 센터용 KRW / USD 상품 피드. |
+| `deals/{en,ja,zh,es,fr,hi}/index.html` | 6개 국어 쇼룸 페이지(한국어 메인 `/deals/` 와 합쳐 7개 국어). |
+| `deals/{slug}/index.html` | **live 모드에서 active 상품만** 생성되는 한국어 상품 랜딩(피드의 `link` 도착지). |
+
+## 상품 탑승 절차 (월요일 1호 패키지 확정 시)
+
+1. `deals/products.example.json` 을 `deals/products.json` 으로 복사하거나 기존 파일을 수정한다.
+2. 아래 값을 채운다.
+   - `package`: `company_id`, `company_name`(한글), `company_name_en`, `logo`, `country`, `max_products: 5`
+   - `slots`: 그 회사의 **상품 3~5개 (최대 5개)**. 슬롯마다
+     - `slot` 1~5, `id`(예: `SLOT-01` 또는 자체 SKU), `slug`(URL용 영문 소문자·하이픈, 예약어 `en/ja/zh/es/fr/hi/partner/privacy/terms/assets` 불가)
+     - `active: true`, `brand`, `gtin`(있으면), `availability` (`in stock` / `preorder` / `out of stock` / `backorder`)
+     - `price_krw`, `price_usd` (둘 다 0보다 커야 함 — 6개 국어 페이지는 USD로 표시)
+     - `global_shipping: true` 인 슬롯만 USD 피드(`feed-en.xml`)에 들어감
+     - `image` (절대 URL), `video` (`enabled: true` + `url` + `poster` + `duration_iso`)
+     - `i18n`: `ko, en, ja, zh, es, fr, hi` 7개 언어 각각 `title`·`line`
+   - `rotation`: `enabled: true`, `order`(슬러 slug 3~5개, 노출 순서), `interval_days`(보통 1), `start_date`(ISO, 예: `2026-12-22T09:00:00+09:00`)
+3. `mode` 를 `"live"` 로 바꾼다.
+4. 실행:
+   ```
+   python3 deals/build_showroom.py
+   ```
+   - 경고(`WARN:`)가 나오면 내용을 확인한다. 슬롯 6개 이상·7개 언어 누락·가격 0 등은 오류로 멈춘다.
+5. 결과 확인:
+   - 6개 국어 페이지: `deals/{en,ja,zh,es,fr,hi}/index.html` — `active` 슬롯 카드, `Product`/`VideoObject` JSON-LD, `index, follow` 로 전환됨
+   - 한국어 상품 랜딩: `deals/{slug}/index.html` (active 슬롯만)
+   - 피드: `deals/feed.xml` (KRW, active 전부), `deals/feed-en.xml` (USD, `global_shipping` 인 active)
+   - `deals/rotation.json`
+6. **한국어 메인 `/deals/index.html` 은 손제작(정적) 페이지라 엔진이 자동으로 다시 쓰지 않는다.** live 전환 시 아래를 직접 교체한다.
+   - `#showcase` / `#deals` 의 5개 슬롯 카드: 제목·한 줄 설명·가격·이미지·`data-notify-name`
+   - `deals/index.html` 안의 `<select id="applyItem">` 옵션과 스크립트의 `F` 객체
+   - 상단 `tdealbar` · 각 카드의 타임딜 상태 표시(`data-timedeal-status`)
+   - 상단 히어로 문구의 “지금은 결제 0원 무료 예약만…” 문장(결제가 열리면)
+7. 배포: `git add -A && git commit && git push` → GitHub Pages 반영 확인 → `sitemap.xml` 의 `lastmod` 갱신 및 `/deals/`·`/deals/{slug}/` URL 추가(라이브 전환 시) → IndexNow 재제출.
+
+## standby 규칙 (지금 상태)
+
+- `mode: "standby"` 인 동안: 모든 쇼룸 페이지 `noindex, nofollow`, 상품 JSON-LD 0건, 피드 항목 0건, 한국어 상품 랜딩 생성 0건.
+- `active: true` 슬롯이 있어도 `mode` 가 `standby` 면 피드·상품 랜딩은 나가지 않는다(실수 게시 방지).
+- 실제 상품으로 오인될 가짜 상품(타사 브랜드·상품명·사진)을 넣지 않는다. 자리 표시 문구만 둔다.
+
+## 결제 설정
+
+- `deals/products.json` 의 `payment.domestic_mode` / `global_mode` (`reservation_0won` = 예약만, `paypal` = PayPal USD 버튼).
+- 계좌·PayPal Merchant ID·환불 기간 등은 `config/payment-config.js` 에 있다(빌더 `/builder/`, `/global/` · `/global/showroom/` 도 같은 파일을 읽음).
+- 해외 언어 페이지의 PayPal 버튼은 `global_mode: "paypal"` + `paypal_merchant_id` 일 때만 생성된다.
+
+## 테스트
+
+```
+python3 deals/test_engine.py
+```
+
+임시 폴더에서 3개 상품 패키지 · 5개 상품 패키지 · 슬롯 6개 오류 · 따옴표 포함 상품명 · 로테이션 매니페스트를 검증한다.

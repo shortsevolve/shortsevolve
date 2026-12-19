@@ -32,13 +32,15 @@
   h1{margin:0 0 10px;font-size:clamp(24px,4vw,36px);line-height:1.2}
   .sub{margin:0;color:var(--muted);max-width:640px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px}
+  .grid.single{grid-template-columns:minmax(0,640px)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 14px 34px rgba(88,70,34,.08)}
   .slot-tag{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:rgba(11,107,74,.1);padding:4px 9px;border-radius:8px;margin-top:12px}
   .card h2{margin:8px 0 6px;font-size:19px}
   .desc{margin:0 0 12px;color:var(--muted);font-size:14px}
   .price{margin:0 0 14px;font-size:20px;font-weight:900;color:var(--accent)}
-  .btn{width:100%;padding:14px 18px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+  .btn{width:100%;padding:14px 18px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;display:block}
   .foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .foot a{color:var(--accent);font-weight:700;text-decoration:none}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:16px;z-index:100}
   .modal.open{display:grid}
   .panel{background:#fff;border-radius:20px;padding:24px;max-width:420px;width:100%}
@@ -76,40 +78,122 @@
           <h2>Emplacement 01 · Produit Partenaire Bientôt Disponible</h2>
           <p class="desc">Offre directe fabricant ouverte après vérification qualité.</p>
           <p class="price">À l&#x27;ouverture</p>
-          <button class="btn" type="button" onclick="openModal('Emplacement 01 · Produit Partenaire Bientôt Disponible')">Réserver Gratuitement (0 $)</button>
+          <button class="btn" type="button" data-reserve="Emplacement 01 · Produit Partenaire Bientôt Disponible">Réserver Gratuitement (0 $)</button>
+        </div>
+      </article><article class="card">
+        <div class="media"><img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="Emplacement 02 · Produit Partenaire Bientôt Disponible" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:#F4EFE3"></div>
+        <div class="body">
+          <span class="slot-tag">SLOT 02</span>
+          <h2>Emplacement 02 · Produit Partenaire Bientôt Disponible</h2>
+          <p class="desc">Offre directe fabricant ouverte après vérification qualité.</p>
+          <p class="price">À l&#x27;ouverture</p>
+          <button class="btn" type="button" data-reserve="Emplacement 02 · Produit Partenaire Bientôt Disponible">Réserver Gratuitement (0 $)</button>
+        </div>
+      </article><article class="card">
+        <div class="media"><img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="Emplacement 03 · Produit Partenaire Bientôt Disponible" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:#F4EFE3"></div>
+        <div class="body">
+          <span class="slot-tag">SLOT 03</span>
+          <h2>Emplacement 03 · Produit Partenaire Bientôt Disponible</h2>
+          <p class="desc">Offre directe fabricant ouverte après vérification qualité.</p>
+          <p class="price">À l&#x27;ouverture</p>
+          <button class="btn" type="button" data-reserve="Emplacement 03 · Produit Partenaire Bientôt Disponible">Réserver Gratuitement (0 $)</button>
+        </div>
+      </article><article class="card">
+        <div class="media"><img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="Emplacement 04 · Produit Partenaire Bientôt Disponible" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:#F4EFE3"></div>
+        <div class="body">
+          <span class="slot-tag">SLOT 04</span>
+          <h2>Emplacement 04 · Produit Partenaire Bientôt Disponible</h2>
+          <p class="desc">Offre directe fabricant ouverte après vérification qualité.</p>
+          <p class="price">À l&#x27;ouverture</p>
+          <button class="btn" type="button" data-reserve="Emplacement 04 · Produit Partenaire Bientôt Disponible">Réserver Gratuitement (0 $)</button>
+        </div>
+      </article><article class="card">
+        <div class="media"><img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="Emplacement 05 · Produit Partenaire Bientôt Disponible" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:#F4EFE3"></div>
+        <div class="body">
+          <span class="slot-tag">SLOT 05</span>
+          <h2>Emplacement 05 · Produit Partenaire Bientôt Disponible</h2>
+          <p class="desc">Offre directe fabricant ouverte après vérification qualité.</p>
+          <p class="price">À l&#x27;ouverture</p>
+          <button class="btn" type="button" data-reserve="Emplacement 05 · Produit Partenaire Bientôt Disponible">Réserver Gratuitement (0 $)</button>
         </div>
       </article>
     </section>
     <footer class="foot">
       <span>© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
-      <a href="/deals/partner/" style="color:var(--accent);font-weight:700;text-decoration:none">Partenariat Fabricant →</a>
+      <a href="/deals/partner/">Partenariat Fabricant →</a>
     </footer>
   </div>
+  <script>window.__SE_RESERVE_SUBJ__ = 'Free launch reservation'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/fr/';</script>
+
   <div class="modal" id="resModal">
     <div class="panel">
       <h3 style="margin-top:0">Réservation Gratuite (0 $)</h3>
       <p style="font-size:13.5px;color:var(--muted)">Aucune carte requise. Soyez informé dès le lancement officiel.</p>
       <form id="resForm">
         <input type="hidden" name="item" id="resItem">
-        <input name="name" required placeholder="Nom">
-        <input name="email" type="email" required placeholder="E-mail">
-        <input name="country" required placeholder="Pays de livraison">
+        <input name="name" required placeholder="Nom" autocomplete="name">
+        <input name="email" type="email" required placeholder="E-mail" autocomplete="email">
+        <input name="country" required placeholder="Pays de livraison" autocomplete="country-name">
         <button class="btn" type="submit">Réserver (0 $)</button>
-        <button type="button" onclick="document.getElementById('resModal').classList.remove('open')" style="width:100%;margin-top:8px;padding:10px;border:0;background:transparent;cursor:pointer;color:var(--muted)">Close</button>
+        <p style="font-size:11px;color:var(--muted);margin:10px 0 0">En envoyant, vous acceptez notre <a href="/deals/privacy/" style="color:inherit;text-decoration:underline">Politique de Confidentialité</a>.</p>
+        <p id="resErr" style="display:none;color:#B91C1C;font-size:12.5px">Envoi impossible pour le moment. Réessayez ou écrivez à shortsevolve.ai@gmail.com.</p>
+        <button type="button" data-res-close style="width:100%;margin-top:8px;padding:10px;border:0;background:transparent;cursor:pointer;color:var(--muted)">Fermer</button>
       </form>
       <p id="resDone" style="display:none;color:var(--accent);font-weight:700">Réservation enregistrée ! Vous serez prévenu par e-mail.</p>
     </div>
   </div>
   <script>
-    function openModal(item){document.getElementById('resItem').value=item;document.getElementById('resModal').classList.add('open');}
-    document.getElementById('resForm').addEventListener('submit',function(e){
-      e.preventDefault();
-      var fd=new FormData(this);
-      fetch('https://formsubmit.co/ajax/shortsevolve.ai@gmail.com',{method:'POST',body:fd}).catch(function(){});
-      this.style.display='none';
-      document.getElementById('resDone').style.display='block';
-    });
+    (function () {
+      var modal = document.getElementById('resModal');
+      var form = document.getElementById('resForm');
+      window.openModal = function (item) {
+        document.getElementById('resItem').value = item || '';
+        modal.classList.add('open');
+      };
+      document.querySelectorAll('[data-reserve]').forEach(function (b) {
+        b.addEventListener('click', function () { window.openModal(b.getAttribute('data-reserve')); });
+      });
+      document.querySelectorAll('[data-res-close]').forEach(function (b) {
+        b.addEventListener('click', function () { modal.classList.remove('open'); });
+      });
+      modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fd = new FormData(form);
+        var btn = form.querySelector('button[type="submit"]');
+        var err = document.getElementById('resErr');
+        err.style.display = 'none';
+        btn.disabled = true;
+        var payload = {
+          _subject: '[Evolve Gate] ' + (window.__SE_RESERVE_SUBJ__ || 'Reservation') + ' — ' + (fd.get('item') || ''),
+          _gotcha: '',
+          'Item': fd.get('item') || '',
+          'Name': fd.get('name') || '',
+          'Email': fd.get('email') || '',
+          'Shipping country': fd.get('country') || '',
+          'Request from': window.__SE_RESERVE_FROM__ || 'Evolve Gate',
+          email: fd.get('email') || '',
+          name: fd.get('name') || ''
+        };
+        fetch('https://flowform.to/shortsevolve.ai@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || String(j.success) === 'false') throw new Error('fail');
+          });
+        }).then(function () {
+          form.style.display = 'none';
+          document.getElementById('resDone').style.display = 'block';
+        }).catch(function () {
+          btn.disabled = false;
+          err.style.display = 'block';
+        });
+      });
+    })();
   </script>
-<script src="/config/se-track.js" defer></script>
+  <script src="/config/se-track.js" defer></script>
+
 </body>
 </html>

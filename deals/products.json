@@ -1,13 +1,36 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "2.1",
   "mode": "standby",
-  "updated_at": "2026-12-19T04:45:00+09:00",
+  "updated_at": "2026-12-20T05:40:00+09:00",
   "brand": {
     "name_ko": "쇼츠 에볼브",
     "name_en": "SHORTS EVOLVE",
     "url": "https://shortsevolve.com",
     "email": "shortsevolve.ai@gmail.com",
     "logo": "https://shortsevolve.com/deals/assets/logo.jpg"
+  },
+  "package": {
+    "company_id": "",
+    "company_name": "",
+    "company_name_en": "",
+    "logo": "",
+    "country": "KR",
+    "max_products": 5,
+    "description": "한 회사(브랜드) 상품 패키지 — 3~5개(최대 5개) 슬롯. 상품 하나가 아니라 한 회사의 3~5개 상품을 01~05 슬롯에 넣고 원테이블 로테이션으로 순환 노출합니다."
+  },
+  "rotation": {
+    "mode": "one_table",
+    "enabled": false,
+    "order": [
+      "slot-01",
+      "slot-02",
+      "slot-03",
+      "slot-04",
+      "slot-05"
+    ],
+    "interval_days": 1,
+    "start_date": "",
+    "timezone": "Asia/Seoul"
   },
   "payment": {
     "domestic_mode": "reservation_0won",
@@ -35,13 +58,234 @@
         "duration_iso": "PT17S"
       },
       "i18n": {
-        "ko": { "title": "01번 슬롯 · 공식 파트너 상품 준비 중", "line": "제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다." },
-        "en": { "title": "Slot 01 · Official Partner Product Coming Soon", "line": "Direct-from-maker deal opening soon after quality & shipping verification." },
-        "ja": { "title": "スロット01 · 公式パートナー商品準備中", "line": "メーカー直取引・品質確認完了後に順次公開されます。" },
-        "zh": { "title": "01号席位 · 官方合作品牌商品筹备中", "line": "厂家直供签约及正品核验完成后将陆续上线。" },
-        "es": { "title": "Espacio 01 · Producto Oficial Próximamente", "line": "Oferta directa de fábrica disponible tras verificación de calidad." },
-        "fr": { "title": "Emplacement 01 · Produit Partenaire Bientôt Disponible", "line": "Offre directe fabricant ouverte après vérification qualité." },
-        "hi": { "title": "स्लॉट 01 · आधिकारिक पार्टनर उत्पाद जल्द आ रहा है", "line": "निर्माता के साथ सीधे समझौते और गुणवत्ता जांच के बाद उपलब्ध होगा।" }
+        "ko": {
+          "title": "01번 슬롯 · 공식 파트너 상품 준비 중",
+          "line": "제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다."
+        },
+        "en": {
+          "title": "Slot 01 · Official Partner Product Coming Soon",
+          "line": "Direct-from-maker deal opening soon after quality & shipping verification."
+        },
+        "ja": {
+          "title": "スロット01 · 公式パートナー商品準備中",
+          "line": "メーカー直取引・品質確認完了後に順次公開されます。"
+        },
+        "zh": {
+          "title": "01号席位 · 官方合作品牌商品筹备中",
+          "line": "厂家直供签约及正品核验完成后将陆续上线。"
+        },
+        "es": {
+          "title": "Espacio 01 · Producto Oficial Próximamente",
+          "line": "Oferta directa de fábrica disponible tras verificación de calidad."
+        },
+        "fr": {
+          "title": "Emplacement 01 · Produit Partenaire Bientôt Disponible",
+          "line": "Offre directe fabricant ouverte après vérification qualité."
+        },
+        "hi": {
+          "title": "स्लॉट 01 · आधिकारिक पार्टनर उत्पाद जल्द आ रहा है",
+          "line": "निर्माता के साथ सीधे समझौते और गुणवत्ता जांच के बाद उपलब्ध होगा।"
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "id": "SLOT-02",
+      "slug": "slot-02",
+      "active": false,
+      "global_shipping": false,
+      "brand": "",
+      "gtin": "",
+      "availability": "out of stock",
+      "availability_date": "",
+      "price_krw": 0,
+      "price_usd": 0,
+      "image": "https://shortsevolve.com/deals/assets/logo.jpg",
+      "video": {
+        "enabled": false,
+        "url": "",
+        "poster": "",
+        "duration_iso": "PT17S"
+      },
+      "i18n": {
+        "ko": {
+          "title": "02번 슬롯 · 공식 파트너 상품 준비 중",
+          "line": "제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다."
+        },
+        "en": {
+          "title": "Slot 02 · Official Partner Product Coming Soon",
+          "line": "Direct-from-maker deal opening soon after quality & shipping verification."
+        },
+        "ja": {
+          "title": "スロット02 · 公式パートナー商品準備中",
+          "line": "メーカー直取引・品質確認完了後に順次公開されます。"
+        },
+        "zh": {
+          "title": "02号席位 · 官方合作品牌商品筹备中",
+          "line": "厂家直供签约及正品核验完成后将陆续上线。"
+        },
+        "es": {
+          "title": "Espacio 02 · Producto Oficial Próximamente",
+          "line": "Oferta directa de fábrica disponible tras verificación de calidad."
+        },
+        "fr": {
+          "title": "Emplacement 02 · Produit Partenaire Bientôt Disponible",
+          "line": "Offre directe fabricant ouverte après vérification qualité."
+        },
+        "hi": {
+          "title": "स्लॉट 02 · आधिकारिक पार्टनर उत्पाद जल्द आ रहा है",
+          "line": "निर्माता के साथ सीधे समझौते और गुणवत्ता जांच के बाद उपलब्ध होगा।"
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "id": "SLOT-03",
+      "slug": "slot-03",
+      "active": false,
+      "global_shipping": false,
+      "brand": "",
+      "gtin": "",
+      "availability": "out of stock",
+      "availability_date": "",
+      "price_krw": 0,
+      "price_usd": 0,
+      "image": "https://shortsevolve.com/deals/assets/logo.jpg",
+      "video": {
+        "enabled": false,
+        "url": "",
+        "poster": "",
+        "duration_iso": "PT17S"
+      },
+      "i18n": {
+        "ko": {
+          "title": "03번 슬롯 · 공식 파트너 상품 준비 중",
+          "line": "제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다."
+        },
+        "en": {
+          "title": "Slot 03 · Official Partner Product Coming Soon",
+          "line": "Direct-from-maker deal opening soon after quality & shipping verification."
+        },
+        "ja": {
+          "title": "スロット03 · 公式パートナー商品準備中",
+          "line": "メーカー直取引・品質確認完了後に順次公開されます。"
+        },
+        "zh": {
+          "title": "03号席位 · 官方合作品牌商品筹备中",
+          "line": "厂家直供签约及正品核验完成后将陆续上线。"
+        },
+        "es": {
+          "title": "Espacio 03 · Producto Oficial Próximamente",
+          "line": "Oferta directa de fábrica disponible tras verificación de calidad."
+        },
+        "fr": {
+          "title": "Emplacement 03 · Produit Partenaire Bientôt Disponible",
+          "line": "Offre directe fabricant ouverte après vérification qualité."
+        },
+        "hi": {
+          "title": "स्लॉट 03 · आधिकारिक पार्टनर उत्पाद जल्द आ रहा है",
+          "line": "निर्माता के साथ सीधे समझौते और गुणवत्ता जांच के बाद उपलब्ध होगा।"
+        }
+      }
+    },
+    {
+      "slot": 4,
+      "id": "SLOT-04",
+      "slug": "slot-04",
+      "active": false,
+      "global_shipping": false,
+      "brand": "",
+      "gtin": "",
+      "availability": "out of stock",
+      "availability_date": "",
+      "price_krw": 0,
+      "price_usd": 0,
+      "image": "https://shortsevolve.com/deals/assets/logo.jpg",
+      "video": {
+        "enabled": false,
+        "url": "",
+        "poster": "",
+        "duration_iso": "PT17S"
+      },
+      "i18n": {
+        "ko": {
+          "title": "04번 슬롯 · 공식 파트너 상품 준비 중",
+          "line": "제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다."
+        },
+        "en": {
+          "title": "Slot 04 · Official Partner Product Coming Soon",
+          "line": "Direct-from-maker deal opening soon after quality & shipping verification."
+        },
+        "ja": {
+          "title": "スロット04 · 公式パートナー商品準備中",
+          "line": "メーカー直取引・品質確認完了後に順次公開されます。"
+        },
+        "zh": {
+          "title": "04号席位 · 官方合作品牌商品筹备中",
+          "line": "厂家直供签约及正品核验完成后将陆续上线。"
+        },
+        "es": {
+          "title": "Espacio 04 · Producto Oficial Próximamente",
+          "line": "Oferta directa de fábrica disponible tras verificación de calidad."
+        },
+        "fr": {
+          "title": "Emplacement 04 · Produit Partenaire Bientôt Disponible",
+          "line": "Offre directe fabricant ouverte après vérification qualité."
+        },
+        "hi": {
+          "title": "स्लॉट 04 · आधिकारिक पार्टनर उत्पाद जल्द आ रहा है",
+          "line": "निर्माता के साथ सीधे समझौते और गुणवत्ता जांच के बाद उपलब्ध होगा।"
+        }
+      }
+    },
+    {
+      "slot": 5,
+      "id": "SLOT-05",
+      "slug": "slot-05",
+      "active": false,
+      "global_shipping": false,
+      "brand": "",
+      "gtin": "",
+      "availability": "out of stock",
+      "availability_date": "",
+      "price_krw": 0,
+      "price_usd": 0,
+      "image": "https://shortsevolve.com/deals/assets/logo.jpg",
+      "video": {
+        "enabled": false,
+        "url": "",
+        "poster": "",
+        "duration_iso": "PT17S"
+      },
+      "i18n": {
+        "ko": {
+          "title": "05번 슬롯 · 공식 파트너 상품 준비 중",
+          "line": "제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다."
+        },
+        "en": {
+          "title": "Slot 05 · Official Partner Product Coming Soon",
+          "line": "Direct-from-maker deal opening soon after quality & shipping verification."
+        },
+        "ja": {
+          "title": "スロット05 · 公式パートナー商品準備中",
+          "line": "メーカー直取引・品質確認完了後に順次公開されます。"
+        },
+        "zh": {
+          "title": "05号席位 · 官方合作品牌商品筹备中",
+          "line": "厂家直供签约及正品核验完成后将陆续上线。"
+        },
+        "es": {
+          "title": "Espacio 05 · Producto Oficial Próximamente",
+          "line": "Oferta directa de fábrica disponible tras verificación de calidad."
+        },
+        "fr": {
+          "title": "Emplacement 05 · Produit Partenaire Bientôt Disponible",
+          "line": "Offre directe fabricant ouverte après vérification qualité."
+        },
+        "hi": {
+          "title": "स्लॉट 05 · आधिकारिक पार्टनर उत्पाद जल्द आ रहा है",
+          "line": "निर्माता के साथ सीधे समझौते और गुणवत्ता जांच के बाद उपलब्ध होगा।"
+        }
       }
     }
   ]
