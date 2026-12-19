@@ -74,7 +74,6 @@
         { label: "AI 검색 백과사전", detail: "Guide · 4편", url: "https://shortsevolve.com/guide/" },
         { label: "AI 미니 쇼룸", detail: "Global Showroom · EN", url: "https://shortsevolve.com/global/showroom/" },
         { label: "프랜차이즈 포트폴리오", detail: "Franchise HQ · 5편", url: "https://shortsevolve.com/franchise/" },
-        { label: "타임딜 쇼룸", detail: "24시간 특가 · 매일 00:00", url: "https://shortsevolve.com/deals/" },
         { label: "유튜브", detail: "YouTube", url: "https://www.youtube.com/@shortsevolvekr" },
         { label: "인스타그램", detail: "Instagram", url: "https://www.instagram.com/shortsevolve" },
         { label: "틱톡", detail: "TikTok", url: "https://www.tiktok.com/@shortsevolve" },
@@ -457,7 +456,6 @@
         <p class="intro" id="description"></p>
         <button class="cta" id="cta" type="button" data-consult-open></button>
         <p class="cta-note" id="ctaNote"></p>
-        <a class="cta cta-deal" href="../deals/">타임딜 쇼룸 · 매일 00:00 새로 열림</a>
         <div class="se-steps" role="note">
             <p class="se-steps-t">공식 접수 절차</p>
             <ol>
@@ -834,7 +832,11 @@
         const note = document.createElement('span');
         note.className = 'cookie-note';
         note.textContent = '본 사이트는 방문 통계 분석을 위해 Google 애널리틱스(쿠키)를 사용하며, 개인을 식별하는 정보는 수집하지 않습니다.';
-        foot.append(copy, note);
+        const biz = document.createElement('span');
+        biz.className = 'cookie-note se-biz-footer';
+        biz.style.opacity = '.82';
+        biz.textContent = '쇼츠 에볼브 · 대표: 장시헌 · 사업자등록번호: 601-03-37655 · 사업장 주소: 서울특별시 송파구 중대로 80, 2층(문정동, 롯데마트 송파점) · 연락처: 010-3358-0158 · 이메일: shortsevolve.ai@gmail.com';
+        foot.append(copy, note, biz);
       }
     })();
   </script>
