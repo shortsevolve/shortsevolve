@@ -565,7 +565,7 @@
         <div class="step-head"><i>2</i>입점 상품</div>
         <label class="field" id="lf-name">
           <span class="field-top"><span>제품명</span><span class="req">필수</span></span>
-          <input name="lname" type="text" maxlength="80" placeholder="예: 강아지 순한샴푸 500ml">
+          <input name="lname" type="text" maxlength="80" placeholder="예: 핸드메이드 가죽 카드지갑">
         </label>
         <p class="form-note">공급 단가·제품 원본 사진·정산 계좌는 접수 후 이메일로 편하게 주고받습니다.</p>
         <div class="step-head"><i>3</i>동의</div>
@@ -583,10 +583,10 @@
               <li><b>반품·교환 (공급사 부담)</b>하자·오배송·파손 등 공급사 귀책은 공급사가 전액 부담하고 직접 처리합니다. 단순 변심은 수령 후 7일 이내 접수하며 왕복 배송비는 고객 부담입니다.</li>
               <li><b>주문 회신</b>주문·송장 확인은 24시간 안에 회신하는 것이 원칙입니다. 회신이 반복해서 지연되어 고객 불편이 생기면 해당 상품의 출전이 중단될 수 있습니다.</li>
               <li><b>시즌 로테이션</b>매주 한 번 주간 시즌이 열리며, 3시즌 연속 하위권인 경우 예비 후보군과 순환 교체되어 차기 추천작이 자리를 이어받습니다. 중도 정리는 언제든 가능하며, 같은 공급사의 다른 상품으로 추천을 이어받을 수 있습니다.</li>
-              <li><b>동의 기록</b>이 동의는 체크 후 제출하는 전자적 방식으로 표시되며, <b>제출 시각(KST)·약관 버전(v2026-12-17)</b>과 함께 보관되어 위탁 판매 약정의 증거가 됩니다.</li>
+              <li><b>동의 기록</b>이 동의는 체크 후 제출하는 전자적 방식으로 표시되며, <b>제출 시각(KST)·약관 버전(v2026-12-19)</b>과 함께 보관되어 제조사 직계약·공급 정산 약정의 증거가 됩니다.</li>
               <li><b>분쟁</b>상호 협의하고, 협의되지 않으면 대한민국 법령과 서울 소재 법원을 따릅니다.</li>
             </ol>
-            <p class="terms-foot">시행일 2026-12-17 · 버전 v2026-12-17 · 문의 쇼츠 에볼브 010-3358-0158 · shortsevolve.ai@gmail.com</p>
+            <p class="terms-foot">시행일 2026-12-19 · 버전 v2026-12-19 · 문의 쇼츠 에볼브 010-3358-0158 · shortsevolve.ai@gmail.com</p>
           </div>
         </details>
         <p class="modal-error" id="listError" role="alert" hidden></p>
@@ -747,7 +747,7 @@
   var form = document.getElementById('applyForm'), err = document.getElementById('applyError'), submit = document.getElementById('applySubmit');
   var fallback = document.getElementById('applyFallback'), fallbackMail = document.getElementById('fallbackMail');
   var doneTitle = document.getElementById('doneTitle'), doneDesc = document.getElementById('doneDesc');
-  var TERMS_VERSION = 'v2026-12-17';
+  var TERMS_VERSION = 'v2026-12-19';
   var ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
   var lastFocus = null;
 
@@ -838,7 +838,7 @@
     if (!laddr) return bad('lf-addr', '회사 주소를 입력해 주세요. 예: 서울시 강남구 테헤란로 123, 4층');
     if (!phone || !isPhone) return bad('lf-phone', '휴대폰 번호를 정확히 넣어 주세요. 예: 010-0000-0000');
     if (!lemail || !EMAIL_RE.test(lemail)) return bad('lf-email', '이메일 주소를 정확히 입력해 주세요. 예: name@company.com');
-    if (!lname) return bad('lf-name', '제품명을 입력해 주세요. 예: 강아지 순한샴푸 500ml');
+    if (!lname) return bad('lf-name', '제품명을 입력해 주세요. 예: 핸드메이드 가죽 카드지갑');
     if (!agreed) {
       listErr.textContent = '맨 아래 동의 칸에 체크해 주세요. 선비·월비 0원, 합의된 공급 단가 기준 월 2회 정산(당월 25일 · 익월 10일), 하자·오배송 반품 자사 처리에 동의하는 칸입니다.';
       listErr.hidden = false;
