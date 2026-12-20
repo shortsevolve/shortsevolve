@@ -651,6 +651,30 @@
       .price-extend { flex-direction: column; align-items: flex-start; }
       .hero-index i { font-size: 17px; }
     }
+    /* ---------- VVIP 맞춤 커스텀 · 전용 캐릭터 IP (별도 견적) — 2026-12-21 ---------- */
+    .vip-custom { position: relative; overflow: hidden; margin-top: 18px; padding: clamp(24px, 3vw, 38px) clamp(20px, 3vw, 40px) clamp(22px, 2.6vw, 32px); display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: clamp(18px, 2.4vw, 34px) clamp(20px, 3.2vw, 44px); align-items: center; border: 1px solid var(--line-gold); border-radius: var(--radius); background: radial-gradient(58% 90% at 100% 0%, var(--gold-soft), transparent 62%), linear-gradient(165deg, var(--bg-3), var(--bg-2)); box-shadow: var(--shadow); }
+    .vip-custom::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--gold-2), var(--gold)); pointer-events: none; }
+    .vip-head { min-width: 0; }
+    .vip-kicker { margin: 0; color: var(--gold); font-size: 10.5px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
+    .vip-title { margin: 10px 0 0; font-size: clamp(20px, 2.15vw, 28px); line-height: 1.36; letter-spacing: -.035em; font-weight: 800; color: var(--text); }
+    .vip-quote { color: var(--gold-2); white-space: nowrap; }
+    .vip-lead { margin: 12px 0 0; color: var(--text-2); font-size: 13.5px; line-height: 1.78; }
+    .vip-lead b { color: var(--text); font-weight: 700; }
+    .vip-scope { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+    .vip-scope li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; padding: 11px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .vip-scope b { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line-gold); border-radius: 999px; background: var(--gold-soft); color: var(--gold-2); font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; }
+    .vip-scope span { color: var(--text-2); font-size: 13px; line-height: 1.62; }
+    .vip-scope strong { color: var(--text); font-weight: 700; }
+    .vip-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .vip-cta { flex: none; min-height: 50px; padding: 0 26px; font-size: 14px; white-space: nowrap; }
+    .vip-note { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+    @media (max-width: 960px) {
+      .vip-custom { grid-template-columns: 1fr; align-items: start; }
+    }
+    @media (max-width: 640px) {
+      .vip-foot { gap: 10px; }
+      .vip-cta { width: 100%; }
+    }
     /* ============================================================
        2026-12-21 · 루나 ① — 히어로 다이어트 · A·B·C·D 4색 구분 · 3단계 도입 프로세스 바 · 대표 작업 필터 탭
        ============================================================ */
@@ -1030,6 +1054,24 @@
 
         <p class="price-longform-note"><b>가로 롱폼 · 기업 브랜드 영상</b> — 17초 쇼츠부터 가로 롱폼·기업 브랜드 홍보영상까지 맞춤 제작합니다. 길이와 용도에 맞춰 별도 견적으로 안내드립니다. <a href="#contact">맞춤 견적 문의 <span aria-hidden="true">→</span></a></p>
 
+        <!-- VVIP 맞춤 커스텀 · 전용 캐릭터 IP (별도 견적) — 기본 패키지 가격표 바로 아래 -->
+        <aside class="vip-custom" id="vip-custom" aria-labelledby="vipCustomTitle">
+          <div class="vip-head">
+            <p class="vip-kicker">VVIP CUSTOM · SEPARATE QUOTATION</p>
+            <h3 class="vip-title" id="vipCustomTitle">전용 캐릭터 IP · 기업 맞춤 커스텀 제작 <span class="vip-quote">(별도 견적)</span></h3>
+            <p class="vip-lead">기존 스튜디오 기본형(A-1~A-3, 편당 40만 원 기준)은 빠르고 합리적인 표준 제작 라인입니다. 반면 <b>전용 캐릭터 IP 개발</b>(턴어라운드 시트 · 표정/의상 · 세계관/말투 · 전용 보이스 설계), 의학·전문 감수 대본, 대기업·학회 장기 시리즈 등 <b>1:1 맞춤 주문 제작(커스텀)</b>은 여러 차례 공정과 검수를 거쳐 완성하는 작품으로, <b>별도 견적(국내 전문 스튜디오 시장 표준 기준)</b>으로 진행됩니다.</p>
+          </div>
+          <ol class="vip-scope" aria-label="맞춤 커스텀 포함 범위">
+            <li><b>01</b><span><strong>전용 캐릭터 IP 설계</strong> &amp; 턴어라운드·가이드 시트 구축</span></li>
+            <li><b>02</b><span><strong>학회·기업 감수 기반 대본</strong> 및 가로/세로·무자막 원본 일괄 납품</span></li>
+            <li><b>03</b><span><strong>1개월 시범 진행</strong> 후 6개월(10% 할인)·12개월(15% 할인) 장기 계약 전환 가능</span></li>
+          </ol>
+          <div class="vip-foot">
+            <a class="btn btn-gold vip-cta" href="#contact" data-custom-inquiry>커스텀 별도 견적 문의 <span aria-hidden="true">→</span></a>
+            <p class="vip-note">원하시는 캐릭터 방향·용도·편수를 알려 주시면 맞춰 안내드립니다. 부가세 별도.</p>
+          </div>
+        </aside>
+
         <!-- A·B·C·D 4색 시각 구분 — 독립 상품 / 묶음 가능 -->
         <div class="abcd-block" aria-labelledby="abcdTitle">
           <div class="abcd-head">
@@ -1325,6 +1367,7 @@
                   <option value="A-2 · 17초 쇼츠 4편 (160만 원)">A-2 · 17초 쇼츠 4편 (160만 원)</option>
                   <option value="A-3 · 17초 쇼츠 6편 (240만 원)">A-3 · 17초 쇼츠 6편 (240만 원)</option>
                   <option value="가로 롱폼 · 기업 브랜드 영상">가로 롱폼 · 기업 브랜드 영상 (맞춤 견적)</option>
+                  <option value="전용 캐릭터 IP · 맞춤 커스텀 (별도 견적)">전용 캐릭터 IP · 맞춤 커스텀 (별도 견적)</option>
                   <option value="단계별 확장 패키지 (B·C·D)">단계별 확장 패키지 (B·C·D) 상담</option>
                   <option value="아직 정하지 못함">아직 정하지 못함</option>
                 </select>
@@ -1414,6 +1457,7 @@
             <option value="A-2 · 17초 쇼츠 4편 (160만 원)">A-2 · 17초 쇼츠 4편 (160만 원)</option>
             <option value="A-3 · 17초 쇼츠 6편 (240만 원)">A-3 · 17초 쇼츠 6편 (240만 원)</option>
             <option value="가로 롱폼 · 기업 브랜드 영상">가로 롱폼 · 기업 브랜드 영상 (맞춤 견적)</option>
+            <option value="전용 캐릭터 IP · 맞춤 커스텀 (별도 견적)">전용 캐릭터 IP · 맞춤 커스텀 (별도 견적)</option>
             <option value="단계별 확장 패키지 (B·C·D)">단계별 확장 패키지 (B·C·D) 상담</option>
             <option value="아직 정하지 못함">아직 정하지 못함</option>
           </select>
@@ -1614,6 +1658,33 @@
         });
         document.addEventListener('keydown', event => { if (event.key === 'Escape' && !story.hidden) closeStory(); });
       }
+
+      // 4) VVIP 맞춤 커스텀 — 별도 견적 문의 버튼: #contact 폼으로 부드럽게 이동하며 관심 패키지·문의 내용 자동 입력
+      const CUSTOM_INTEREST = '전용 캐릭터 IP · 맞춤 커스텀 (별도 견적)';
+      const CUSTOM_MESSAGE = '전용 캐릭터 IP / 맞춤 커스텀 별도 견적 문의';
+      document.addEventListener('click', event => {
+        const trigger = event.target.closest('[data-custom-inquiry]');
+        if (!trigger) return;
+        const sampleForm = document.getElementById('sampleForm');
+        if (sampleForm) {
+          const interestSel = sampleForm.elements.namedItem('interest');
+          if (interestSel) { interestSel.value = CUSTOM_INTEREST; interestSel.dispatchEvent(new Event('change', { bubbles: true })); }
+          const messageField = sampleForm.elements.namedItem('message');
+          if (messageField && !messageField.value.trim()) {
+            messageField.value = CUSTOM_MESSAGE;
+            messageField.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        }
+        const modalInterest = document.getElementById('cf-interest');
+        if (modalInterest) modalInterest.value = CUSTOM_INTEREST;
+        const contact = document.getElementById('contact');
+        if (contact) {
+          event.preventDefault();
+          const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          contact.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          if (history.replaceState) history.replaceState(null, '', '#contact');
+        }
+      });
     })();
   </script>
 
