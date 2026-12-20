@@ -917,14 +917,16 @@
     html { scroll-padding-top: 72px; }
     body { padding-bottom: 98px; }
 
-    /* hero — ① 한 줄 정의 ② 25초 영상 ③ 4색 큐브 골라보기 */
+    /* hero — ① 확정 메인 카피 + 부연 설명 ② 25초 영상 ③ 4색 큐브 골라보기 */
     .nx-hero { padding: 24px 0 16px; }
-    .nx-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; grid-template-areas: "title video" "cta video"; column-gap: 32px; row-gap: 18px; align-items: center; }
-    .nx-hero-title { grid-area: title; align-self: end; margin: 0; max-width: 760px; font-size: clamp(24px, 3.4vw, 42px); line-height: 1.2; letter-spacing: -.045em; font-weight: 800; color: var(--ink); }
+    .nx-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: 32px; align-items: center; }
+    .nx-hero-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .nx-hero-title { margin: 0; max-width: 780px; font-size: clamp(22px, 2.9vw, 38px); line-height: 1.24; letter-spacing: -.045em; font-weight: 800; color: var(--ink); word-break: keep-all; }
     .nx-hero-title .accent { color: var(--blue-ink); }
-    .nx-hero-cta { grid-area: cta; align-self: start; justify-self: start; margin: 0; display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 22px; border-radius: 13px; background: var(--blue); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.01em; box-shadow: 0 16px 30px -14px rgba(37, 99, 235, .8); transition: background-color .15s ease, transform .15s ease; }
+    .nx-hero-sub { margin: 14px 0 0; max-width: 660px; font-size: 15px; line-height: 1.65; letter-spacing: -.02em; font-weight: 500; color: var(--body); word-break: keep-all; }
+    .nx-hero-cta { justify-self: start; margin: 18px 0 0; display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 22px; border-radius: 13px; background: var(--blue); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.01em; box-shadow: 0 16px 30px -14px rgba(37, 99, 235, .8); transition: background-color .15s ease, transform .15s ease; }
     .nx-hero-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
-    .nx-video { grid-area: video; align-self: center; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .nx-video { align-self: center; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; }
     .nx-video-frame { width: 100%; max-width: 280px; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: #0F172A; border: 1px solid var(--line-2); box-shadow: 0 22px 50px -22px rgba(15, 23, 42, .55); }
     .nx-video video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
     .nx-video figcaption { font-size: 11px; font-weight: 700; color: var(--muted); }
@@ -1071,10 +1073,13 @@
     }
     @media (max-width: 860px) {
       .nx-hero { padding: 18px 0 14px; }
-      .nx-hero-grid { grid-template-columns: 1fr; grid-template-areas: "title" "video" "cta"; row-gap: 16px; }
-      .nx-hero-title { font-size: clamp(21px, 5.4vw, 30px); }
+      .nx-hero-grid { grid-template-columns: 1fr; grid-template-areas: "title" "sub" "video" "cta"; row-gap: 14px; }
+      .nx-hero-copy { display: contents; }
+      .nx-hero-title { grid-area: title; font-size: clamp(20px, 5.1vw, 28px); line-height: 1.28; }
+      .nx-hero-sub { grid-area: sub; margin: 0; font-size: 13.5px; line-height: 1.62; }
+      .nx-video { grid-area: video; }
       .nx-video-frame { max-width: 210px; }
-      .nx-hero-cta { justify-self: stretch; justify-content: center; }
+      .nx-hero-cta { grid-area: cta; margin: 0; justify-self: stretch; justify-content: center; }
       .nx-lines { grid-template-columns: 1fr; gap: 16px; }
       .nx-bar-in { flex-wrap: wrap; gap: 6px 10px; padding-top: 8px; padding-bottom: 8px; }
       .nx-bar-info { flex: 1 1 100%; justify-content: space-between; }
@@ -1375,10 +1380,14 @@
 </header>
 
 <main id="top">
-  <!-- ══ HERO — ① 한 줄 핵심 정의 ② 25초 소개 영상 ③ 4색 큐브 골라보기 ══ -->
+  <!-- ══ HERO — ① 확정 메인 카피 + 부연 설명 ② 25초 소개 영상 ③ 4색 큐브 골라보기 ══ -->
   <section class="nx-hero" aria-labelledby="nxHeroTitle">
     <div class="wrap nx-hero-grid">
-      <h1 class="nx-hero-title" id="nxHeroTitle">복잡한 개발 없이, 6칸 입력으로 <span class="accent">7개국어 쇼룸·맞춤 영상·AI 검색 최적화</span>까지 끝내는 셀프 키트</h1>
+      <div class="nx-hero-copy">
+        <h1 class="nx-hero-title" id="nxHeroTitle">결제부터 하지 마세요. 전문가가 짜 놓은 쇼룸 틀에 내 상품을 직접 올려 <span class="accent">7일간 먼저 써 보고, 만족할 때만 내 것으로 확정하세요.</span></h1>
+        <p class="nx-hero-sub">내 상품 5가지만 채우면, 7개국어 쇼룸이 지금 바로 완성됩니다. 7일 동안 무료로 직접 운영해 보신 뒤, 그 쇼룸 그대로 평생 내 것으로 소장하세요.</p>
+        <a class="hero-cta nx-hero-cta" href="#cubePicker">4색 큐브 골라보기 ↓</a>
+      </div>
       <figure class="nx-video">
         <div class="nx-video-frame">
           <video id="nxIntroVideo" controls playsinline preload="metadata" poster="next-evolve-25s-poster.jpg" width="720" height="1280" aria-label="넥스트 에볼브 25초 소개 영상">
@@ -1388,7 +1397,6 @@
         </div>
         <figcaption>「넥스트 에볼브」 25초 소개 영상</figcaption>
       </figure>
-      <a class="hero-cta nx-hero-cta" href="#cubePicker">4색 큐브 골라보기 ↓</a>
     </div>
   </section>
 
