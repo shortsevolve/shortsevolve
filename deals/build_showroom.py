@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Shorts Evolve · Evolve Gate (에볼브 게이트) Global Showroom Engine  v2.1
+Shorts Evolve · Evolve Gate (에볼브 게이트) Global Showroom Engine  v2.2
+(Luxury boutique template: ivory · champagne gold · deep charcoal · coral accent · 1 + 4 gate showcase)
 ========================================================================
 Reads  deals/products.json  and compiles:
 
@@ -45,6 +46,7 @@ LANGS = {
         "sub": "Evolve Gate is the global gateway where ordinary products evolve into masterpieces. One hero product at a time with a 17-second real demo. $0 free reservation — pay only after official launch.",
         "cta": "Free Reservation ($0)",
         "standby_price": "Revealed at Launch",
+        "coming_note": "Official partner product · coming soon",
         "video_label": "17s Product Demo Slot",
         "partner_cta": "Manufacturer Partnership →",
         "modal_title": "Free Launch Reservation ($0)",
@@ -66,6 +68,7 @@ LANGS = {
         "sub": "エボルブゲート（Evolve Gate）は、この門をくぐれば平凡な商品も名品に進化するグローバル成功の関門です。17秒の実演動画で魅せる厳選商品。今は0円無料予約のみ受付中、正式オープン後に決済案内をお送りします。",
         "cta": "0円 無料予約",
         "standby_price": "オープン時公開",
+        "coming_note": "公式提携社商品・公開準備中",
         "video_label": "17秒 商品動画スロット",
         "partner_cta": "メーカー出店申請 →",
         "modal_title": "0円 無料オープン予約",
@@ -87,6 +90,7 @@ LANGS = {
         "sub": "Evolve Gate（进化之门）是穿过这道门、平凡商品也能进化为名品的全球成功关隘。用17秒实拍短视频直击核心卖点。当前仅开放0元免费预约，正式开售后再发送付款链接。",
         "cta": "0元 免费预约",
         "standby_price": "开售时公布",
+        "coming_note": "官方合作品牌商品 · 筹备中",
         "video_label": "17秒 产品短视频展位",
         "partner_cta": "厂家直供入驻 →",
         "modal_title": "0元 开售提醒免费预约",
@@ -108,6 +112,7 @@ LANGS = {
         "sub": "Evolve Gate es la puerta de acceso global donde un producto común evoluciona a obra maestra. Un producto estrella a la vez con demo real de 17s. Reserva gratuita ($0) sin tarjeta.",
         "cta": "Reserva Gratis ($0)",
         "standby_price": "Al lanzamiento",
+        "coming_note": "Producto de socio oficial · próximamente",
         "video_label": "Espacio de Video 17s",
         "partner_cta": "Alianza Fabricantes →",
         "modal_title": "Reserva Gratuita ($0)",
@@ -129,6 +134,7 @@ LANGS = {
         "sub": "Evolve Gate est la porte d'accès mondiale où un produit ordinaire évolue en pièce maîtresse. Un produit phare à la fois avec démo vidéo de 17s. Réservation gratuite (0 $) sans carte.",
         "cta": "Réserver Gratuitement (0 $)",
         "standby_price": "À l'ouverture",
+        "coming_note": "Produit partenaire officiel · bientôt",
         "video_label": "Emplacement Vidéo 17s",
         "partner_cta": "Partenariat Fabricant →",
         "modal_title": "Réservation Gratuite (0 $)",
@@ -150,6 +156,7 @@ LANGS = {
         "sub": "Evolve Gate वह वैश्विक प्रवेश द्वार है जहाँ साधारण उत्पाद भी उत्कृष्ट श्रेणी में विकसित होते हैं। 17-सेकंड के असली वीडियो डेमो के साथ। अभी $0 निःशुल्क बुकिंग, लॉन्च के बाद ही भुगतान।",
         "cta": "निःशुल्क बुकिंग ($0)",
         "standby_price": "लॉन्च पर घोषित",
+        "coming_note": "आधिकारिक साझेदार उत्पाद · जल्द आ रहा है",
         "video_label": "17s वीडियो डेमो स्लॉट",
         "partner_cta": "निर्माता साझेदारी →",
         "modal_title": "निःशुल्क लॉन्च बुकिंग ($0)",
@@ -168,6 +175,8 @@ KO_UI = {
     "name": "한국어",
     "title": "에볼브 게이트 · 공식 제휴사 상품",
     "kicker": "EVOLVE GATE · 공식 제휴사 상품",
+    "standby_price": "입점 확정 후 공개",
+    "coming_note": "공식 제휴사 상품 · 준비 중",
     "cta": "오픈 알림 예약",
     "video_label": "17초 상품 영상",
     "partner_cta": "제휴사 입점 신청 →",
@@ -392,34 +401,78 @@ def build_json_ld(data, code, slots=None, currency="USD", page_url=None):
 
 
 CARD_CSS = """
-  :root{--bg:#FAF7F0;--card:#FFFFFF;--text:#241F17;--muted:#57503F;--accent:#0B6B4A;--line:rgba(122,101,60,.2)}
+  :root{--bg:#FAF6EE;--card:#FFFFFF;--ink:#1D1A16;--ink2:#4A4237;--muted:#6E6659;--muted2:#9C9282;--gold:#A9854B;--gold2:#C8A868;--goldsoft:#F4EAD8;--goldline:rgba(169,133,75,.28);--coral:#DD5238;--coraldeep:#BF3F27;--coralsoft:#FBEDE7;--line:#E9E0D0}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-  .wrap{width:min(960px,100% - 32px);margin:0 auto;padding:20px 0 60px}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+  .wrap{width:min(1040px,100% - 32px);margin:0 auto;padding:20px 0 60px}
   .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;color:inherit}
-  .brand img{width:32px;height:32px;border-radius:50%}
-  .langs{display:flex;flex-wrap:wrap;gap:6px}
-  .langs a{padding:5px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;text-decoration:none;color:var(--muted);background:#fff}
-  .langs a.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
-  .hero{padding:28px 0 20px}
-  .kicker{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent);margin:0 0 6px}
-  h1{margin:0 0 10px;font-size:clamp(24px,4vw,36px);line-height:1.2}
-  .sub{margin:0;color:var(--muted);max-width:640px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px}
-  .grid.single{grid-template-columns:minmax(0,640px)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 14px 34px rgba(88,70,34,.08)}
-  .slot-tag{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:rgba(11,107,74,.1);padding:4px 9px;border-radius:8px;margin-top:12px}
-  .card h2{margin:8px 0 6px;font-size:19px}
-  .desc{margin:0 0 12px;color:var(--muted);font-size:14px}
-  .price{margin:0 0 14px;font-size:20px;font-weight:900;color:var(--accent)}
-  .btn{width:100%;padding:14px 18px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;display:block}
-  .foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  .foot a{color:var(--accent);font-weight:700;text-decoration:none}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:16px;z-index:100}
+  .top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;color:inherit;letter-spacing:.02em}
+  .brand img{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px var(--goldline)}
+  .langs{display:flex;flex-wrap:wrap;gap:5px}
+  .langs a{padding:5px 9px;border-radius:999px;border:1px solid var(--line);font-size:11.5px;text-decoration:none;color:var(--muted);background:#fff}
+  .langs a.active{background:var(--ink);color:#F8EEDB;border-color:var(--ink);font-weight:700}
+  .top-cta{padding:8px 13px;border-radius:999px;background:var(--ink);color:#F8EEDB;font-size:11.5px;font-weight:800;text-decoration:none}
+  .top-cta:hover{background:var(--coral)}
+  .hero{padding:26px 0 18px}
+  .kicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--gold);margin:0 0 6px}
+  h1{margin:0 0 10px;font-size:clamp(24px,4vw,38px);line-height:1.2;letter-spacing:-.02em}
+  .sub{margin:0;color:var(--muted);max-width:640px;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+  .grid.single{grid-template-columns:minmax(0,620px)}
+  .card{background:var(--card);border:1px solid var(--goldline);border-radius:20px;padding:0;overflow:hidden;box-shadow:0 16px 40px rgba(74,56,25,.08);display:flex;flex-direction:column;transition:border-color .15s ease,box-shadow .15s ease}
+  .grid:not(.single) .card{cursor:pointer}
+  .grid:not(.single) .card:hover{border-color:var(--gold2)}
+  .grid:not(.single) .card[data-main="1"]{grid-column:1 / -1;order:-1;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);cursor:default;box-shadow:0 30px 70px rgba(74,56,25,.14);border-color:var(--gold2)}
+  .card .media{position:relative;background:#F4EAD8;overflow:hidden}
+  .card .media img,.card .media video{display:block;width:100%;height:100%;object-fit:cover}
+  .card .media > img{aspect-ratio:1/1}
+  .card .body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1;min-width:0}
+  .card[data-main="1"] .body{padding:24px 26px}
+  .slot-tag{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--gold);background:var(--goldsoft);border:1px solid var(--goldline);padding:4px 10px;border-radius:999px}
+  .card h2{margin:9px 0 6px;font-size:17px;line-height:1.35;letter-spacing:-.01em}
+  .card[data-main="1"] h2{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
+  .desc{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+  .price{margin:0 0 14px;font-size:19px;font-weight:900;color:var(--ink)}
+  .card[data-main="1"] .price{font-size:24px;margin-top:auto}
+  .btn{width:100%;padding:14px 18px;border:0;border-radius:12px;background:var(--ink);color:#F8EEDB;font:inherit;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;display:block;margin-top:auto}
+  .btn:hover{background:var(--coral)}
+  .coming{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.88) 0%, rgba(255,255,255,0) 58%), linear-gradient(158deg,#FBF4E4 0%,#F2E2C4 46%,#E4CDA0 100%)}
+  .coming::before{content:"";position:absolute;inset:9px;border:1px solid rgba(169,133,75,.36);border-radius:12px;pointer-events:none}
+  .coming b{position:relative;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);white-space:nowrap}
+  .coming span{position:relative;font-size:clamp(20px,3vw,32px);font-weight:900;letter-spacing:.05em;color:var(--ink);line-height:1.1;white-space:nowrap}
+  .coming small{position:relative;font-size:10px;font-weight:700;color:var(--muted);padding:0 6px}
+  .card[data-main="1"] .coming{aspect-ratio:auto;min-height:100%;height:100%}
+  .grid:not(.single) .card:not([data-main="1"]) .media{height:148px}
+  .grid:not(.single) .card:not([data-main="1"]) .coming{aspect-ratio:auto;height:100%;min-height:0}
+  .grid:not(.single) .card:not([data-main="1"]) .coming span{font-size:clamp(17px,2.4vw,26px)}
+  .foot{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .foot a{color:var(--gold);font-weight:700;text-decoration:none}
+  .modal{position:fixed;inset:0;background:rgba(20,16,10,.55);display:none;place-items:center;padding:16px;z-index:100}
   .modal.open{display:grid}
-  .panel{background:#fff;border-radius:20px;padding:24px;max-width:420px;width:100%}
-  .panel input{width:100%;padding:11px 12px;margin:6px 0 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+  .panel{background:#FFFDF9;border:1px solid var(--goldline);border-radius:20px;padding:24px;max-width:420px;width:100%}
+  .panel input{width:100%;padding:11px 12px;margin:6px 0 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+  @media (max-width:760px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .card[data-main="1"]{grid-template-columns:1fr}
+    .card .body{padding:12px 11px 14px}
+    .card h2{font-size:13px}
+    .desc{font-size:11px}
+    .price{font-size:15px}
+    .slot-tag{font-size:9px;padding:3px 8px}
+    .card[data-main="1"] .body{padding:18px 16px}
+    .card[data-main="1"] h2{font-size:20px}
+    .card[data-main="1"] .price{font-size:21px}
+    .btn{padding:11px 10px;font-size:12.5px}
+    .card[data-main="1"] .btn{padding:14px 16px;font-size:14px}
+    .coming b{font-size:8px;letter-spacing:.1em}
+    .coming span{font-size:clamp(15px,5vw,24px)}
+    .coming small{display:none}
+    .grid:not(.single) .card:not([data-main="1"]) .media{height:92px}
+    .grid:not(.single) .card:not([data-main="1"]) .coming span{font-size:19px}
+    .top-cta{padding:7px 11px;font-size:11px}
+  }
 """
 
 MODAL_JS = """
@@ -511,19 +564,25 @@ def _card_html(data, s, code, ui):
     pay_cfg = data.get("payment", {})
     global_mode = pay_cfg.get("global_mode", "reservation_0won")
     paypal_id = pay_cfg.get("paypal_merchant_id", "")
+    gate_label = f'GATE {s["slot"]:02d}'
     if active and code == "ko" and s.get("price_krw"):
         price_txt = f'{int(s["price_krw"]):,}원'
     elif active and s.get("price_usd"):
         price_txt = f'${s["price_usd"]:.2f} USD'
     else:
-        price_txt = ui["standby_price"]
+        price_txt = ui.get("standby_price", "Revealed at Launch")
     vid = s.get("video", {})
     if active and vid.get("enabled") and vid.get("url"):
         media_block = f'''<video controls playsinline preload="metadata" poster="{esc(vid.get("poster") or s["image"])}" style="width:100%;aspect-ratio:9/16;border-radius:16px;background:#000">
             <source src="{esc(vid["url"])}" type="video/mp4">
           </video>'''
+    elif active and s.get("image"):
+        media_block = f'<img src="{esc(s["image"])}" alt="{esc(loc["title"])}" loading="lazy" decoding="async">'
     else:
-        media_block = f'<img src="{esc(s["image"])}" alt="{esc(loc["title"])}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:#F4EFE3">'
+        # 준비 중 슬롯: 반복 로고 대신 럭셔리 샴페인 골드 COMING SOON 카드
+        media_block = (f'<div class="coming" role="img" aria-label="COMING SOON · {gate_label}">'
+                       f'<b>COMING SOON</b><span>{gate_label}</span>'
+                       f'<small>{esc(ui.get("coming_note", "Official partner product · coming soon"))}</small></div>')
 
     if active and code != "ko" and global_mode == "paypal" and paypal_id and s.get("price_usd"):
         action_btn = f'''<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
@@ -537,10 +596,10 @@ def _card_html(data, s, code, ui):
     else:
         action_btn = f'<button class="btn" type="button" data-reserve="{esc(loc["title"])}">{esc(ui["cta"])}</button>'
 
-    return f'''<article class="card">
+    return f'''<article class="card" data-gate="{s["slot"]:02d}">
         <div class="media">{media_block}</div>
         <div class="body">
-          <span class="slot-tag">SLOT {s["slot"]:02d}</span>
+          <span class="slot-tag">{gate_label}</span>
           <h2>{esc(loc["title"])}</h2>
           <p class="desc">{esc(loc["line"])}</p>
           <p class="price">{esc(price_txt)}</p>
@@ -588,16 +647,19 @@ def render_lang_page(data, code, ui):
         <img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="EVOLVE GATE">
         <span>EVOLVE GATE</span>
       </a>
-      <nav class="langs" aria-label="Language">
-        {switcher}
-      </nav>
+      <div class="top-right">
+        <nav class="langs" aria-label="Language">
+          {switcher}
+        </nav>
+        <a class="top-cta" href="/deals/partner/">{esc(ui["partner_cta"])}</a>
+      </div>
     </header>
     <section class="hero">
       <p class="kicker">{esc(ui["kicker"])}</p>
       <h1>{esc(ui["headline"])}</h1>
       <p class="sub">{esc(ui["sub"])}</p>
     </section>
-    <section class="grid">
+    <section class="grid" id="gateGrid">
       {"".join(cards_html)}
     </section>
     <footer class="foot">
@@ -606,6 +668,22 @@ def render_lang_page(data, code, ui):
     </footer>
   </div>
   <script>window.__SE_RESERVE_SUBJ__ = 'Free launch reservation'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/{code}/';</script>
+  <script>
+    (function () {{
+      var grid = document.getElementById('gateGrid'); if (!grid) return;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.card')); if (cards.length < 2) return;
+      function setMain(card) {{ cards.forEach(function (c) {{ if (c === card) c.setAttribute('data-main', '1'); else c.removeAttribute('data-main'); }}); }}
+      setMain(cards[0]);
+      cards.forEach(function (c) {{
+        c.addEventListener('click', function (ev) {{
+          if (ev.target.closest && ev.target.closest('button, a, form, [data-reserve]')) return;
+          if (c.getAttribute('data-main') === '1') return;
+          setMain(c);
+          try {{ c.scrollIntoView({{ behavior: 'smooth', block: 'start' }}); }} catch (e) {{}}
+        }});
+      }});
+    }})();
+  </script>
 {_modal_html(ui, close_label)}
 </body>
 </html>

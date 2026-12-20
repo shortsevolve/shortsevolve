@@ -10,7 +10,7 @@
 | `deals/products.json` | 지금 라이브에 쓰는 데이터. 현재는 `mode: "standby"`, 슬롯 01~05 전부 자리 표시(준비 중). |
 | `deals/products.example.json` | 한 회사 4개 상품 패키지 + 로테이션 템플릿(자리 표시용 예시, 실제 상품 아님). 복사해서 씁니다. |
 | `deals/products.schema.json` | 위 JSON의 구조 정의(JSON Schema 2020-12). |
-| `deals/build_showroom.py` | 변환 엔진. `python3 deals/build_showroom.py` 로 실행. |
+| `deals/build_showroom.py` | 변환 엔진(v2.2 · 아이보리·샴페인 골드·딥 차콜·코랄 럭셔리 1+4 쇼룸 템플릿). `python3 deals/build_showroom.py` 로 실행. |
 | `deals/test_engine.py` | 엔진 격리 테스트(임시 폴더에서 3개·5개 패키지, 초과 슬롯 오류 등 검증 — 라이브 파일 무변경). |
 | `deals/rotation.json` | 엔진이 만드는 로테이션 목록(런타임에서 읽을 수 있음). |
 | `deals/feed.xml` · `feed-en.xml` | 구글 판매자 센터용 KRW / USD 상품 피드. |
