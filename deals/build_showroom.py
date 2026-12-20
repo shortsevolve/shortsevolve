@@ -482,14 +482,14 @@ CARD_CSS = """
   html[data-theme="dark"] .langs a{background:var(--card);color:var(--muted)}
   html[data-theme="dark"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A;border-color:var(--gold)}
   html[data-theme="dark"] .top-cta{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
-  html[data-theme="dark"] .top-cta:hover{background:var(--coral);color:#fff}
+  html[data-theme="dark"] .top-cta:hover{background:#C9472F;color:#fff}
   html[data-theme="dark"] .card{box-shadow:0 16px 40px rgba(0,0,0,.45)}
   html[data-theme="dark"] .grid:not(.single) .card[data-main="1"]{box-shadow:0 30px 70px rgba(0,0,0,.55)}
   html[data-theme="dark"] .card .media{background:#1a2234}
   html[data-theme="dark"] .coming{background:radial-gradient(120% 80% at 50% 0%, rgba(212,175,55,.18) 0%, rgba(212,175,55,0) 58%), linear-gradient(158deg,#1c2436 0%,#151c2c 46%,#101623 100%)}
   html[data-theme="dark"] .coming::before{border-color:rgba(212,175,55,.42)}
   html[data-theme="dark"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
-  html[data-theme="dark"] .btn:hover{background:var(--coral);color:#fff}
+  html[data-theme="dark"] .btn:hover{background:#C9472F;color:#fff}
   html[data-theme="dark"] .modal{background:rgba(3,6,12,.72)}
   html[data-theme="dark"] .panel{background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.6)}
   html[data-theme="dark"] .panel input{background:#0e1420;color:var(--ink);border-color:var(--line)}
