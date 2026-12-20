@@ -409,6 +409,8 @@
     .submit:disabled { opacity: .7; cursor: progress; }
     .form-error { margin: 10px 0 0; color: var(--danger); font-size: 12px; }
     .privacy { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
+    .cta-consent { margin: 10px 0 0; padding: 9px 12px; border: 1px solid rgba(var(--gold-rgb), .34); border-radius: 10px; background: rgba(var(--gold-rgb), .10); color: var(--body); font-size: 11.5px; line-height: 1.6; text-align: left; word-break: keep-all; }
+    .cta-consent b { color: var(--gold-lt); font-weight: 800; }
     .done { text-align: center; padding: 18px 6px 6px; }
     .done .mark { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%; border: 1px solid var(--line); color: var(--gold); font-size: 20px; }
     .done h3 { margin: 0 0 8px; font-size: 18px; }
@@ -1429,6 +1431,7 @@
             </label>
             <p class="form-error" id="formError" role="alert" hidden></p>
             <button class="submit" id="submitBtn" type="submit">Send my sample request</button>
+            <p class="cta-consent">※ The free 17-second sample includes the Shorts Evolve endmark, and instead of free production or sponsorship it is published and promoted as a portfolio piece on our website and official channels. <b>(Consent given upon request)</b></p>
             <p class="privacy">Your details are used only to prepare and discuss your sample. No newsletter, no list.</p>
           </form>
           <div class="done" id="formDone" hidden>
