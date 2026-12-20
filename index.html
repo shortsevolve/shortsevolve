@@ -200,21 +200,8 @@
     .more-link { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line-gold); color: var(--gold-2); font-size: 14px; font-weight: 700; white-space: nowrap; transition: color .2s ease; }
     .more-link:hover { color: var(--text); }
 
-    /* ---------- A·B·C·D 인터랙티브 상세 패널 · 가격표 ---------- */
+    /* ---------- A·B·C·D 탭 전환 상세 패널 · 가격표 ---------- */
     .block-card { cursor: pointer; }
-    .block-card.is-open { border-color: var(--line-gold); box-shadow: var(--shadow), inset 0 0 0 1px var(--line-gold); transform: translateY(-4px); }
-    .block-card.is-open::before { opacity: 1; }
-    .block-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin-top: 14px; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--gold-2); font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; text-align: left; cursor: pointer; }
-    .block-toggle::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-    .block-toggle .bt-icon { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line-gold); border-radius: 50%; font-size: 15px; font-weight: 500; line-height: 1; transition: transform .25s ease, background .25s ease, color .25s ease; }
-    .block-card:hover .block-toggle .bt-icon { background: var(--gold-soft); }
-    .block-card.is-open .block-toggle .bt-icon { background: var(--gold); border-color: var(--gold); color: var(--btn-ink); transform: rotate(180deg); }
-    .block-card.is-open .block-toggle { color: var(--text); }
-    .block-toggle:focus-visible { outline: none; }
-    .block-toggle:focus-visible::after { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: var(--radius); }
-    .block-panel-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .42s cubic-bezier(.22,.7,.2,1); }
-    .block-panel-wrap.is-open { grid-template-rows: 1fr; }
-    .block-panel-inner { overflow: hidden; min-height: 0; }
     .block-panel { position: relative; margin-top: 18px; padding: clamp(22px, 3.4vw, 44px); border: 1px solid var(--line-gold); border-radius: var(--radius); background: radial-gradient(70% 90% at 100% 0%, rgba(212,175,55,.10), transparent 55%), linear-gradient(170deg, var(--bg-3), var(--bg-2)); box-shadow: var(--shadow); }
     .bp-head { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
     .bp-kicker { margin: 0; display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 10.5px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
@@ -345,13 +332,6 @@
     .cube-sign { margin: 22px 0 0 !important; color: var(--gold-2); font-size: 13px; font-weight: 700; line-height: 1.8; text-align: right; }
     .cube-sign span { display: block; color: var(--faint); font-size: 11px; font-weight: 500; }
 
-    /* ---------- 마무리 CTA ---------- */
-    .closing { position: relative; overflow: hidden; padding: clamp(88px, 10vw, 132px) 0; text-align: center; border-top: 1px solid var(--line); background: radial-gradient(62% 72% at 50% 100%, rgba(212,175,55,.13), transparent 70%), var(--bg-2); }
-    .closing h2 { margin: 18px 0 0; font-size: clamp(30px, 4.4vw, 58px); line-height: 1.18; letter-spacing: -.05em; }
-    .closing .lead { margin: 16px auto 0; max-width: 560px; color: var(--muted); font-size: 15px; line-height: 1.8; }
-    .closing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px; }
-    .closing-note { margin: 20px 0 0; color: var(--faint); font-size: 12px; letter-spacing: .04em; }
-
     /* ---------- 푸터 ---------- */
     .site-footer { padding: 44px 0 40px; background: var(--bg); border-top: 1px solid var(--line); }
     .footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
@@ -449,8 +429,6 @@
       .reel-bar { flex-wrap: wrap; }
       .cube-quote { padding: 16px 0; }
       .cube-sign { text-align: left; }
-      .closing-actions { display: grid; grid-template-columns: 1fr; }
-      .closing-actions .btn { width: 100%; }
     }
     @media (max-width: 400px) {
       .wrap { width: calc(100% - 28px); }
@@ -467,6 +445,124 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+    /* ============================================================
+       2026-12-20 전환동선 개편 — 영상 2종 탭 · A·B·C·D 탭 · 완전체 배너 · 스토리 카드 · 하단 샘플 폼 · 브랜드 스토리 모달
+       ============================================================ */
+    .hero-cta-note { margin: 16px 0 0; color: var(--faint); font-size: 12px; letter-spacing: .03em; }
+
+    /* 영상 2종 전환 탭 (17초 회사 브랜드 CF / 63초 마스터 쇼릴) */
+    .reel-tabs { display: flex; gap: 6px; margin: 0 0 12px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+    .reel-tab { flex: 1 1 0; min-width: 0; padding: 9px 6px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; white-space: nowrap; cursor: pointer; transition: background .2s ease, color .2s ease; }
+    .reel-tab:hover { color: var(--gold-2); }
+    .reel-tab[aria-selected="true"] { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--btn-ink); box-shadow: 0 6px 16px rgba(212,175,55,.24); }
+    .reel-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .reel-pane { width: 100%; height: 100%; }
+    .reel-pane video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+
+    /* A·B·C·D 4탭 카드 */
+    button.block-card { width: 100%; font: inherit; color: inherit; text-align: left; -webkit-appearance: none; appearance: none; }
+    .block-card .block-title { display: block; margin: 10px 0 0; font-size: 21px; font-weight: 700; line-height: 1.32; letter-spacing: -.03em; color: var(--text); }
+    .block-card .block-desc { display: block; margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.78; }
+    .block-card.is-active { border-color: var(--line-gold); box-shadow: var(--shadow), inset 0 0 0 1px var(--line-gold); transform: translateY(-4px); background: linear-gradient(165deg, var(--surface-2), transparent 72%); }
+    .block-card.is-active::before { opacity: 1; }
+    .block-card.is-active .block-letter { color: var(--gold-2); }
+    .block-card.is-active .block-foot { border-top-color: var(--line-gold); }
+    .block-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .block-panels { display: block; }
+    .block-panel { margin-top: 18px; }
+    @keyframes block-panel-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .block-panel.panel-enter { animation: block-panel-in .28s ease-out; }
+
+    /* 완전체 470만 원 ($3,460) 요약 배너 — 탭 하단 고정 */
+    .complete-banner { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px 28px; margin-top: 18px; padding: clamp(18px, 2.8vw, 28px) clamp(18px, 3vw, 32px); border: 1px solid var(--line-gold); border-radius: var(--radius); background: radial-gradient(70% 130% at 100% 0%, rgba(212,175,55,.16), transparent 60%), linear-gradient(120deg, rgba(212,175,55,.10), transparent 55%), var(--bg-2); box-shadow: var(--shadow); }
+    .cb-kicker { margin: 0; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .24em; }
+    .cb-title { margin: 8px 0 0; color: var(--text-2); font-size: 14px; line-height: 1.65; }
+    .cb-title b { color: var(--text); font-weight: 700; }
+    .cb-note { margin: 5px 0 0; color: var(--faint); font-size: 11.5px; }
+    .cb-price { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; white-space: nowrap; }
+    .cb-big { color: var(--gold-2); font-size: clamp(25px, 2.7vw, 34px); font-weight: 800; letter-spacing: -.03em; }
+    .cb-usd { margin-top: 5px; color: var(--muted); font-size: 12.5px; font-weight: 700; letter-spacing: .02em; }
+    .cb-btn { white-space: nowrap; }
+
+    /* 대표 작업 스토리 카드 (16초 크리스탈 큐브) */
+    .story-card { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); align-items: center; gap: clamp(22px, 4vw, 48px); margin-top: clamp(36px, 5vw, 56px); padding: clamp(20px, 3vw, 34px); border: 1px solid var(--line-gold); border-radius: var(--radius); background: radial-gradient(70% 100% at 0% 0%, rgba(212,175,55,.10), transparent 55%), linear-gradient(170deg, var(--bg-3), var(--bg-2)); box-shadow: var(--shadow); }
+    .story-video { margin: 0; width: 100%; max-width: 210px; justify-self: center; }
+    .story-frame { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border: 1px solid var(--line-gold); border-radius: 18px; background: #000; }
+    .story-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+    .story-video figcaption { margin-top: 10px; color: var(--faint); font-size: 11px; text-align: center; }
+    .story-copy h3 { margin: 12px 0 0; font-size: clamp(20px, 2.3vw, 28px); line-height: 1.35; letter-spacing: -.03em; }
+    .story-copy p { margin: 12px 0 0; max-width: 640px; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+    .story-open-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 0 0 4px; border: 0; border-bottom: 1px solid var(--line-gold); background: none; color: var(--gold-2); font: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
+    .story-open-btn:hover { color: var(--text); }
+
+    /* 제작·계약 상세 기준 & FAQ 섹션 */
+    .standards { background: var(--bg); border-top: 1px solid var(--line); }
+    .standards .contract-detail { margin-top: 0; padding-top: 0; border-top: 0; }
+    .standards .faq-mini { margin-top: clamp(40px, 5vw, 60px); }
+
+    /* 하단 상담 · 무료 17초 샘플 신청 폼 */
+    .contact-sec { position: relative; overflow: hidden; padding: clamp(88px, 10vw, 132px) 0; border-top: 1px solid var(--line); background: radial-gradient(62% 72% at 50% 100%, rgba(212,175,55,.13), transparent 70%), var(--bg-2); }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+    .contact-copy h2 { margin: 18px 0 0; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.18; letter-spacing: -.05em; }
+    .contact-copy .lead { margin: 16px 0 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .contact-copy .lead b { color: var(--text); }
+    .contact-points { list-style: none; margin: 28px 0 0; padding: 0; }
+    .contact-points li { padding: 16px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; line-height: 1.75; }
+    .contact-points li:last-child { border-bottom: 1px solid var(--line); }
+    .contact-points b { display: block; margin-bottom: 3px; color: var(--gold-2); font-size: 13px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .contact-form-panel { padding: clamp(22px, 3vw, 36px); border: 1px solid var(--line-gold); border-radius: var(--radius); background: radial-gradient(70% 90% at 100% 0%, rgba(212,175,55,.10), transparent 55%), linear-gradient(170deg, var(--bg-3), var(--bg-2)); box-shadow: var(--shadow); }
+    .cf-kicker { margin: 0; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .22em; }
+    .cf-title { margin: 8px 0 0; font-size: 24px; line-height: 1.25; letter-spacing: -.04em; font-weight: 800; }
+    .cf-desc { margin: 10px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+
+    /* 푸터 브랜드 스토리 버튼 */
+    .footer-story { padding: 0; border: 0; background: none; color: var(--text-2); font: inherit; font-size: 12.5px; cursor: pointer; }
+    .footer-story:hover { color: var(--gold-2); }
+
+    /* 브랜드 스토리 모달 (#brandStory) */
+    body.story-open { overflow: hidden; }
+    .story { position: fixed; inset: 0; z-index: 320; display: flex; align-items: flex-end; justify-content: center; }
+    .story-backdrop { position: absolute; inset: 0; background: rgba(4,6,12,.82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .story-panel { position: relative; width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; padding: clamp(26px, 4vw, 48px); border: 1px solid var(--line-gold); border-bottom: 0; border-radius: 22px 22px 0 0; background: radial-gradient(60% 40% at 85% 0%, rgba(212,175,55,.12), transparent 60%), linear-gradient(180deg, var(--bg-3) 0%, var(--bg-2) 100%); box-shadow: 0 -22px 60px rgba(0,0,0,.55); animation: consult-up .22s ease-out; }
+    @media (min-width: 640px) { .story { align-items: center; padding: 24px; } .story-panel { border-radius: 20px; border-bottom: 1px solid var(--line-gold); max-height: 88vh; } }
+    .story-letter .story-title { margin: 10px 0 18px; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.4; letter-spacing: -.03em; }
+    .story-letter p { margin: 0 0 14px; color: var(--text-2); font-size: 15px; line-height: 1.95; }
+    .story-letter .cube-kicker { margin: 0 0 4px; padding-right: 46px; }
+    .story-letter .cube-addr { color: var(--text); font-weight: 700; }
+    .story-letter .cube-sign { margin: 22px 0 0; color: var(--gold-2); font-size: 13px; font-weight: 700; line-height: 1.8; text-align: right; }
+    .story-letter .cube-sign span { display: block; color: var(--faint); font-size: 11px; font-weight: 500; }
+    .story-close-btn { margin-top: 18px; }
+
+    /* 반응형 (신규 블록) */
+    @media (max-width: 960px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .complete-banner { grid-template-columns: 1fr; align-items: start; }
+      .cb-price { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 10px; }
+      .cb-btn { width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .blocks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .block-card { min-height: 0; padding: 16px 14px 12px; border-radius: 16px; }
+      .block-card:hover, .block-card.is-active { transform: none; }
+      .block-letter { font-size: 32px; }
+      .block-label { margin-top: 8px; font-size: 9px; letter-spacing: .14em; }
+      .block-card .block-title { margin-top: 5px; font-size: 15px; line-height: 1.3; }
+      .block-card .block-desc { margin-top: 7px; font-size: 11.5px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .block-foot { padding-top: 10px; flex-direction: column; align-items: flex-start; gap: 1px; font-size: 10.5px; }
+      .block-foot b { font-size: 11px; }
+      .block-panel { margin-top: 14px; padding: 20px 16px; }
+      .reel-tabs { margin-bottom: 10px; }
+      .reel-tab { font-size: 11px; padding: 8px 4px; }
+      .story-card { grid-template-columns: 1fr; }
+      .story-video { max-width: 200px; }
+      .cf-row { grid-template-columns: 1fr; }
+      .contact-actions .btn { width: 100%; }
+    }
+
   </style>
 
   <script type="application/ld+json">
@@ -481,6 +577,26 @@
     "duration": "PT63S",
     "width": 1080,
     "height": 1920,
+    "inLanguage": "ko",
+    "publisher": {
+      "@type": "Organization",
+      "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
+      "url": "https://shortsevolve.com/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "쇼츠 에볼브 17초 회사 브랜드 CF",
+    "description": "홍보에서 결제까지 한 번에 열리는 쇼룸 — 쇼츠 에볼브의 17초 회사 브랜드 CF. A 영상·B 5채널·C 쇼룸·D 글로벌, 7개국어 쇼룸을 17초에 요약한 공식 브랜드 필름.",
+    "thumbnailUrl": ["https://shortsevolve.com/media/brand-cf-17s-poster.jpg"],
+    "contentUrl": "https://shortsevolve.com/media/brand-cf-17s.mp4",
+    "uploadDate": "2026-12-20",
+    "duration": "PT17S",
+    "width": 720,
+    "height": 1280,
     "inLanguage": "ko",
     "publisher": {
       "@type": "Organization",
@@ -613,7 +729,7 @@
         <span class="brand-name"><strong>쇼츠 에볼브</strong><span>SHORTS EVOLVE</span></span>
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
-        <a href="#showreel">63초 쇼릴</a>
+        <a href="#showreel">쇼릴 · CF</a>
         <a href="#abcd">A·B·C·D</a>
         <a href="#portfolio">포트폴리오</a>
         <a href="./guide/">매거진</a>
@@ -625,7 +741,7 @@
       </div>
     </div>
     <div class="mobile-menu" id="mobileMenu" hidden>
-      <a href="#showreel">63초 쇼릴 <span aria-hidden="true">→</span></a>
+      <a href="#showreel">쇼릴 · CF <span aria-hidden="true">→</span></a>
       <a href="#abcd">A·B·C·D <span aria-hidden="true">→</span></a>
       <a href="#portfolio">포트폴리오 <span aria-hidden="true">→</span></a>
       <a href="./guide/">매거진 <span aria-hidden="true">→</span></a>
@@ -650,9 +766,10 @@
           <p>고객이 검색창에 치기 전에 AI가 먼저 꺼내 보여 주고, 보는 그 자리에서 바로 구매까지 이어지는 대체 불가능한 구조를 만들어 드립니다.</p>
         </div>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="#showreel">63초 마스터 쇼릴 보기 <span aria-hidden="true">▶</span></a>
-          <a class="btn btn-ghost" href="#consult" data-consult-open aria-haspopup="dialog">상담·견적 문의 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" href="#contact">17초 무료 샘플 신청 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#portfolio">포트폴리오 보기 <span aria-hidden="true">↓</span></a>
         </div>
+        <p class="hero-cta-note">무료 17초 맞춤 샘플 1편 · 세팅 후 인계 · 월 대행 없음</p>
       </div>
       <div class="wrap hero-index" aria-hidden="true">
         <span><i>A</i>AI 영상</span>
@@ -662,76 +779,84 @@
       </div>
     </section>
 
-    <!-- 63초 마스터 쇼릴 -->
+    <!-- 공식 영상 — 영상 2종 전환 탭 (17초 회사 브랜드 CF / 63초 마스터 쇼릴) -->
     <section class="section showreel" id="showreel" aria-labelledby="showreelTitle">
       <div class="wrap reel-grid">
         <div class="reel-copy">
-          <p class="kicker">OFFICIAL SHOWREEL</p>
-          <h2 id="showreelTitle">63초로,<br>한 편에 판단하십시오.</h2>
-          <p class="lead">3D 크리스탈 큐브 오프닝부터 병원·프리미엄 브랜드·K-뷰티·안전 브랜드까지 — 18컷으로 압축한 쇼츠 에볼브 대표 포트폴리오입니다. 사운드까지 그대로 확인해 보세요.</p>
+          <p class="kicker">OFFICIAL BRAND FILM</p>
+          <h2 id="showreelTitle">17초로 먼저 보고,<br>63초로 한 편에 판단하십시오.</h2>
+          <p class="lead">쇼츠 에볼브의 17초 회사 브랜드 CF로 첫인상을 확인하고, 3D 크리스탈 큐브 오프닝부터 병원·프리미엄 브랜드·K-뷰티·안전 브랜드까지 18컷으로 압축한 63초 마스터 쇼릴로 업종별 완성도를 확인하십시오. 사운드까지 그대로 확인해 보세요.</p>
           <ul class="reel-points">
-            <li><b>01</b><span><strong>큐브 오프닝 · 63초</strong>하나의 핵에서 A·B·C·D 네 모듈로 퍼졌다 다시 모이는 3D 크리스탈 큐브</span></li>
-            <li><b>02</b><span><strong>업종별 증명</strong>병원·클리닉, 프랜차이즈 본사, 프리미엄 브랜드, K-뷰티, 라이트실드</span></li>
+            <li><b>01</b><span><strong>17초 회사 브랜드 CF</strong>처음 보는 분도 17초면 충분한 쇼츠 에볼브 공식 브랜드 필름</span></li>
+            <li><b>02</b><span><strong>63초 마스터 쇼릴</strong>하나의 핵에서 A·B·C·D 네 모듈로 퍼졌다 다시 모이는 큐브 오프닝과 업종별 18컷</span></li>
             <li><b>03</b><span><strong>배포와 엔드카드</strong>5채널 규격에 맞춘 완성본, 공식 엔드카드까지</span></li>
           </ul>
         </div>
         <figure class="reel-player">
+          <div class="reel-tabs" role="tablist" aria-label="쇼츠 에볼브 공식 영상 선택">
+            <button class="reel-tab" type="button" role="tab" id="reelTab-cf" aria-controls="reelPane-cf" aria-selected="true" data-reel-tab="cf" data-caption="17초 회사 브랜드 CF · 720×1280">17초 회사 브랜드 CF</button>
+            <button class="reel-tab" type="button" role="tab" id="reelTab-reel" aria-controls="reelPane-reel" aria-selected="false" tabindex="-1" data-reel-tab="reel" data-caption="63초 통합 마스터 쇼릴 · 1080×1920">63초 마스터 쇼릴</button>
+          </div>
           <div class="reel-frame">
-            <video id="reelVideo" controls playsinline preload="metadata" muted poster="media/showreel-63s-poster-540.jpg" width="1080" height="1920" title="쇼츠 에볼브 63초 통합 마스터 쇼릴">
-              <source src="media/showreel-63s.mp4" type="video/mp4">
-              이 브라우저에서는 영상을 재생할 수 없습니다. <a href="media/showreel-63s.mp4">63초 마스터 쇼릴 영상 열기</a>
-            </video>
+            <div class="reel-pane" id="reelPane-cf" role="tabpanel" aria-labelledby="reelTab-cf">
+              <video id="cfVideo" controls playsinline preload="metadata" muted poster="media/brand-cf-17s-poster.jpg" width="720" height="1280" title="쇼츠 에볼브 17초 회사 브랜드 CF">
+                <source src="media/brand-cf-17s.mp4" type="video/mp4">
+                이 브라우저에서는 영상을 재생할 수 없습니다. <a href="media/brand-cf-17s.mp4">17초 회사 브랜드 CF 영상 열기</a>
+              </video>
+            </div>
+            <div class="reel-pane" id="reelPane-reel" role="tabpanel" aria-labelledby="reelTab-reel" hidden>
+              <video id="reelVideo" controls playsinline preload="metadata" muted poster="media/showreel-63s-poster-540.jpg" width="1080" height="1920" title="쇼츠 에볼브 63초 통합 마스터 쇼릴">
+                <source src="media/showreel-63s.mp4" type="video/mp4">
+                이 브라우저에서는 영상을 재생할 수 없습니다. <a href="media/showreel-63s.mp4">63초 마스터 쇼릴 영상 열기</a>
+              </video>
+            </div>
           </div>
           <div class="reel-bar">
-            <figcaption>63초 통합 마스터 쇼릴 · 1080×1920</figcaption>
-            <button class="sound-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="쇼릴 소리 켜기">소리 켜기</button>
+            <figcaption id="reelCaption">17초 회사 브랜드 CF · 720×1280</figcaption>
+            <button class="sound-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="영상 소리 켜기">소리 켜기</button>
           </div>
         </figure>
       </div>
     </section>
 
-    <!-- A·B·C·D 4블록 -->
+    <!-- A·B·C·D 4블록 — 탭 전환형 -->
     <section class="section blocks" id="abcd" aria-labelledby="abcdTitle">
       <div class="wrap">
         <header class="sec-head">
           <p class="kicker">THE FOUR BLOCKS</p>
           <h2 id="abcdTitle">A · B · C · D —<br>네 블록이 한 몸으로 매출을 만듭니다.</h2>
-          <p class="lead">필요한 블록만 골라 시작하고, 붙일수록 완전체가 됩니다. 모든 블록은 세팅 후 인계, 월 대행 없음.</p>
+          <p class="lead">보고 싶은 블록을 눌러 상세 내용과 가격표를 확인하십시오. 필요한 블록만 골라 시작하고, 붙일수록 완전체가 됩니다. 모든 블록은 세팅 후 인계, 월 대행 없음.</p>
         </header>
 
-        <div class="blocks-grid">
-          <article class="block-card">
+        <div class="blocks-grid" role="tablist" aria-label="A·B·C·D 블록 상세 선택">
+          <button class="block-card is-active" type="button" role="tab" id="block-tab-a" aria-selected="true" tabindex="0" aria-controls="block-panel-a" data-block-tab="a" aria-label="A. 17초 영상 — 상세 내용과 가격표 보기">
             <span class="block-letter" aria-hidden="true">A</span>
-            <p class="block-label">AI 영상</p>
-            <h3>17초 시선 강탈 영상</h3>
-            <p>대본·제작·검수·자막·사운드까지, 촬영 없이 완성하는 AI 광고 쇼츠. 첫 3초에 시선을 잡습니다.</p>
-            <div class="block-foot"><span>A-1 시작</span><b>80만 원부터</b></div>
-            <button class="block-toggle" type="button" aria-expanded="false" aria-controls="block-panel-a" data-block-toggle="a"><span class="bt-label">상세 내용·가격표 보기</span><span class="bt-icon" aria-hidden="true">+</span></button>
-          </article>
-          <article class="block-card">
+            <span class="block-label">17초 영상</span>
+            <span class="block-title">17초 시선 강탈 영상</span>
+            <span class="block-desc">대본·제작·검수·자막·사운드까지, 촬영 없이 완성하는 AI 광고 쇼츠. 첫 3초에 시선을 잡습니다.</span>
+            <span class="block-foot"><span>A-1 시작</span><b>80만 원부터</b></span>
+          </button>
+          <button class="block-card" type="button" role="tab" id="block-tab-b" aria-selected="false" tabindex="-1" aria-controls="block-panel-b" data-block-tab="b" aria-label="B. 5채널 확산 — 상세 내용과 가격표 보기">
             <span class="block-letter" aria-hidden="true">B</span>
-            <p class="block-label">5채널 확산</p>
-            <h3>유튜브 · 인스타 · 틱톡 · 페이스북 · 스레드</h3>
-            <p>다섯 채널을 개설·연결하고, 완성본을 각 채널 규격에 맞춰 한 번에 확산합니다.</p>
-            <div class="block-foot"><span>5채널 전체</span><b>채널당 10만 · 50만 원</b></div>
-            <button class="block-toggle" type="button" aria-expanded="false" aria-controls="block-panel-b" data-block-toggle="b"><span class="bt-label">상세 내용·가격표 보기</span><span class="bt-icon" aria-hidden="true">+</span></button>
-          </article>
-          <article class="block-card">
+            <span class="block-label">5채널 확산</span>
+            <span class="block-title">유튜브 · 인스타 · 틱톡 · 페이스북 · 스레드</span>
+            <span class="block-desc">다섯 채널을 개설·연결하고, 완성본을 각 채널 규격에 맞춰 한 번에 확산합니다.</span>
+            <span class="block-foot"><span>5채널 전체</span><b>채널당 10만 · 50만 원</b></span>
+          </button>
+          <button class="block-card" type="button" role="tab" id="block-tab-c" aria-selected="false" tabindex="-1" aria-controls="block-panel-c" data-block-tab="c" aria-label="C. 7개국어 쇼룸·GEO — 상세 내용과 가격표 보기">
             <span class="block-letter" aria-hidden="true">C</span>
-            <p class="block-label">7개국어 쇼룸 · GEO</p>
-            <h3>AI가 먼저 읽고 추천하는 쇼룸</h3>
-            <p>한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어 7개 국어 쇼룸과 구조화 데이터로 AI 검색에 인용되도록 설계합니다.</p>
-            <div class="block-foot"><span>C-1 쇼룸</span><b>30만 원부터</b></div>
-            <button class="block-toggle" type="button" aria-expanded="false" aria-controls="block-panel-c" data-block-toggle="c"><span class="bt-label">상세 내용·가격표 보기</span><span class="bt-icon" aria-hidden="true">+</span></button>
-          </article>
-          <article class="block-card">
+            <span class="block-label">7개국어 쇼룸·GEO</span>
+            <span class="block-title">AI가 먼저 읽고 추천하는 쇼룸</span>
+            <span class="block-desc">한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어 7개 국어 쇼룸과 구조화 데이터로 AI 검색에 인용되도록 설계합니다.</span>
+            <span class="block-foot"><span>C-1 쇼룸</span><b>30만 원부터</b></span>
+          </button>
+          <button class="block-card" type="button" role="tab" id="block-tab-d" aria-selected="false" tabindex="-1" aria-controls="block-panel-d" data-block-tab="d" aria-label="D. 구글 쇼핑 — 상세 내용과 가격표 보기">
             <span class="block-letter" aria-hidden="true">D</span>
-            <p class="block-label">구글 쇼핑</p>
-            <h3>구글 쇼핑 전단지</h3>
-            <p>상품 피드와 구조화 데이터를 연결해, 구글 검색과 쇼핑에서 바로 보이게 만듭니다.</p>
-            <div class="block-foot"><span>글로벌 몰 세팅</span><b>몰당 10만 · 5개국 50만 원</b></div>
-            <button class="block-toggle" type="button" aria-expanded="false" aria-controls="block-panel-d" data-block-toggle="d"><span class="bt-label">상세 내용·가격표 보기</span><span class="bt-icon" aria-hidden="true">+</span></button>
-          </article>
+            <span class="block-label">구글 쇼핑</span>
+            <span class="block-title">구글 쇼핑 전단지</span>
+            <span class="block-desc">상품 피드와 구조화 데이터를 연결해, 구글 검색과 쇼핑에서 바로 보이게 만듭니다.</span>
+            <span class="block-foot"><span>글로벌 몰 세팅</span><b>몰당 10만 · 5개국 50만 원</b></span>
+          </button>
         </div>
 
         <div class="blocks-meta">
@@ -739,10 +864,8 @@
           <a class="more-link" href="./guide/production-standard-price.html">제작 기준·단가 자세히 보기 <span aria-hidden="true">→</span></a>
         </div>
 
-        <!-- A 상세 패널 -->
-        <div class="block-panel-wrap" data-panel-wrap="a" hidden>
-          <div class="block-panel-inner">
-            <section class="block-panel" id="block-panel-a" role="region" aria-label="A · AI 영상 상세 내용과 가격표">
+        <div class="block-panels">
+        <section class="block-panel" id="block-panel-a" role="tabpanel" aria-labelledby="block-tab-a" tabindex="0" data-block-panel="a">
               <header class="bp-head">
                 <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">A</span>AI VIDEO · DETAIL &amp; PRICE</p>
                 <h3 class="bp-title">17초 시선 강탈 AI 영상 — 상세 내용과 가격표</h3>
@@ -785,13 +908,8 @@
                 <a class="bp-cta" href="#consult" data-consult-open aria-haspopup="dialog">이 구성으로 상담·견적 문의 <span aria-hidden="true">→</span></a>
               </div>
             </section>
-          </div>
-        </div>
 
-        <!-- B 상세 패널 -->
-        <div class="block-panel-wrap" data-panel-wrap="b" hidden>
-          <div class="block-panel-inner">
-            <section class="block-panel" id="block-panel-b" role="region" aria-label="B · 5채널 확산 상세 내용과 가격표">
+        <section class="block-panel" id="block-panel-b" role="tabpanel" aria-labelledby="block-tab-b" tabindex="0" data-block-panel="b" hidden>
               <header class="bp-head">
                 <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">B</span>5-CHANNEL DISTRIBUTION · DETAIL &amp; PRICE</p>
                 <h3 class="bp-title">5채널 확산 — 상세 내용과 가격표</h3>
@@ -837,13 +955,8 @@
                 <a class="bp-cta" href="#consult" data-consult-open aria-haspopup="dialog">이 구성으로 상담·견적 문의 <span aria-hidden="true">→</span></a>
               </div>
             </section>
-          </div>
-        </div>
 
-        <!-- C 상세 패널 -->
-        <div class="block-panel-wrap" data-panel-wrap="c" hidden>
-          <div class="block-panel-inner">
-            <section class="block-panel" id="block-panel-c" role="region" aria-label="C · 7개국어 쇼룸·GEO 상세 내용과 가격표">
+        <section class="block-panel" id="block-panel-c" role="tabpanel" aria-labelledby="block-tab-c" tabindex="0" data-block-panel="c" hidden>
               <header class="bp-head">
                 <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">C</span>7-LANGUAGE SHOWROOM · GEO · DETAIL &amp; PRICE</p>
                 <h3 class="bp-title">7개국어 쇼룸 · GEO — 상세 내용과 가격표</h3>
@@ -873,14 +986,14 @@
                         <tr><td class="bp-code">C-4</td><td><span class="bp-name">해외 결제 연동</span><span class="bp-desc">PayPal·해외카드·Apple Pay</span></td><td class="bp-price">10만 원</td></tr>
                         <tr><td class="bp-code">C-5</td><td><span class="bp-name">모바일 명함</span><span class="bp-desc">1:1 아웃바운드·원터치 상담</span></td><td class="bp-price">10만 원</td></tr>
                         <tr><td class="bp-code">C-6</td><td><span class="bp-name">링크 허브</span><span class="bp-desc">인스타·틱톡 프로필용 채널 종합 명함 · 월세·수수료 0원</span></td><td class="bp-price">10만 원</td></tr>
-                        <tr class="is-total"><td class="bp-code">C 풀</td><td><span class="bp-name">7개국어 쇼룸·GEO 풀 옵션</span><span class="bp-desc">C-1~C-6 전체 (7개 국어·국내외 결제·명함·허브) + 「63초 기업 마스터 쇼릴」 1편 선물</span></td><td class="bp-price">130만 원</td></tr>
+                        <tr class="is-total"><td class="bp-code">C 풀</td><td><span class="bp-name">7개국어 쇼룸·GEO 풀 옵션</span><span class="bp-desc">C-1~C-6 전체 (7개 국어·국내외 결제·명함·허브) + 「58초/63초 기업 마스터 쇼릴」 1편 선물</span></td><td class="bp-price">130만 원</td></tr>
                       </tbody>
                     </table>
                   </div>
                 </div>
               </div>
               <div class="bp-highlight">
-                <p><b>C 풀 옵션</b> — C-1~C-6 여섯 모듈 전체로 7개 국어 쇼룸·GEO 완전체를 채우시면 <b>「63초 기업 마스터 쇼릴」 1편</b>을 특별 선물로 제작해 드립니다. (C-1 + C-5 + C-6 세 단품만 붙이면 50만 원 · 부가세 별도)</p>
+                <p><b>C 풀 옵션</b> — C-1~C-6 여섯 모듈 전체로 7개 국어 쇼룸·GEO 완전체를 채우시면 <b>「58초/63초 기업 마스터 쇼릴」 1편</b>을 특별 선물로 제작해 드립니다. (C-1 + C-5 + C-6 세 단품만 붙이면 50만 원 · 부가세 별도)</p>
                 <span class="bp-big">130만 원</span>
               </div>
               <div class="bp-specs">
@@ -890,17 +1003,12 @@
                 <div class="bp-spec"><span>AI 검색</span><strong>질문형 소제목·표·FAQ·구조화 데이터</strong></div>
               </div>
               <div class="bp-foot">
-                <p class="bp-note">모든 모듈은 세팅 후 인계 기준이며 부가세는 별도입니다. 영상 구매 여부와 관계없이 C 풀 옵션을 진행하시는 모든 고객께 마스터 쇼릴 1편을 드립니다.</p>
+                <p class="bp-note">모든 모듈은 세팅 후 인계 기준이며 부가세는 별도입니다. 영상 구매 여부와 관계없이 C 풀 옵션을 진행하시는 모든 고객께 「58초/63초 기업 마스터 쇼릴」 1편을 드립니다.</p>
                 <a class="bp-cta" href="#consult" data-consult-open aria-haspopup="dialog">이 구성으로 상담·견적 문의 <span aria-hidden="true">→</span></a>
               </div>
             </section>
-          </div>
-        </div>
 
-        <!-- D 상세 패널 -->
-        <div class="block-panel-wrap" data-panel-wrap="d" hidden>
-          <div class="block-panel-inner">
-            <section class="block-panel" id="block-panel-d" role="region" aria-label="D · 구글 쇼핑 전단지 상세 내용과 가격표">
+        <section class="block-panel" id="block-panel-d" role="tabpanel" aria-labelledby="block-tab-d" tabindex="0" data-block-panel="d" hidden>
               <header class="bp-head">
                 <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">D</span>GOOGLE SHOPPING FLYER · DETAIL &amp; PRICE</p>
                 <h3 class="bp-title">구글 쇼핑 전단지 — 상세 내용과 가격표</h3>
@@ -934,10 +1042,6 @@
                   </div>
                 </div>
               </div>
-              <div class="bp-highlight">
-                <p><b>A + B + C + D 완전체</b> — A-3 쇼츠 영상 6편 + 45초 대형 서비스 · B 5채널 확산 · C 7개국어 쇼룸·GEO 풀 옵션 · D 글로벌 5개국. 네 블록을 한 번에 붙인 완전체 (부가세 별도)</p>
-                <span class="bp-big">완전체 470만 원</span>
-              </div>
               <div class="bp-specs">
                 <div class="bp-spec"><span>글로벌 몰</span><strong>몰당 10만 원 · 5개국 50만 원</strong></div>
                 <div class="bp-spec"><span>구성</span><strong>상품 피드 · 구조화 데이터 · 판매자 센터 연결</strong></div>
@@ -949,8 +1053,114 @@
                 <a class="bp-cta" href="#consult" data-consult-open aria-haspopup="dialog">이 구성으로 상담·견적 문의 <span aria-hidden="true">→</span></a>
               </div>
             </section>
+        </div>
+
+        <!-- 완전체 470만 원 ($3,460) 요약 배너 — 탭 하단 고정 -->
+        <div class="complete-banner" id="complete">
+          <div class="cb-copy">
+            <p class="cb-kicker">A · B · C · D COMPLETE</p>
+            <p class="cb-title"><b>A + B + C + D 완전체</b> — A-3 쇼츠 영상 6편 + 45초 대형 서비스 · B 5채널 확산 · C 7개국어 쇼룸·GEO 풀 옵션 · D 글로벌 5개국</p>
+            <p class="cb-note">네 블록을 한 번에 붙인 완전체 · 부가세 별도 · 세팅 후 인계 · 월 대행 없음</p>
+          </div>
+          <div class="cb-price">
+            <span class="cb-big">완전체 470만 원</span>
+            <span class="cb-usd">$3,460</span>
+          </div>
+          <a class="btn btn-gold cb-btn" href="#consult" data-consult-open aria-haspopup="dialog">완전체로 상담·견적 문의 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 엄선 포트폴리오 -->
+    <section class="section portfolio" id="portfolio" aria-labelledby="portfolioTitle">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">SELECTED WORKS</p>
+          <h2 id="portfolioTitle">대표 작업</h2>
+          <p class="lead">업종별 대표 샘플만 골라 담았습니다. 카드를 누르면 공식 쇼츠로 이동합니다.</p>
+        </header>
+        <div class="works-grid">
+          <a class="work-card" href="https://youtube.com/shorts/e8UD6UoC7Eo" target="_blank" rel="noopener noreferrer" aria-label="치과 17초 맞춤 샘플 영상 보기">
+            <span class="work-thumb"><img src="https://i.ytimg.com/vi/e8UD6UoC7Eo/hqdefault.jpg" alt="치과 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
+            <span class="work-meta"><span class="work-tag">DENTAL CLINIC</span><span class="work-dur">17초</span></span>
+            <span class="work-title">치과</span>
+          </a>
+          <a class="work-card" href="https://youtube.com/shorts/dkvMaIgvhDM" target="_blank" rel="noopener noreferrer" aria-label="피부과 17초 맞춤 샘플 영상 보기">
+            <span class="work-thumb"><img src="https://i.ytimg.com/vi/dkvMaIgvhDM/hqdefault.jpg" alt="피부과 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
+            <span class="work-meta"><span class="work-tag">DERMATOLOGY</span><span class="work-dur">17초</span></span>
+            <span class="work-title">피부과</span>
+          </a>
+          <a class="work-card" href="https://youtube.com/shorts/QzH2mz7NI8s" target="_blank" rel="noopener noreferrer" aria-label="한의원 17초 맞춤 샘플 영상 보기">
+            <span class="work-thumb"><img src="https://i.ytimg.com/vi/QzH2mz7NI8s/hqdefault.jpg" alt="한의원 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
+            <span class="work-meta"><span class="work-tag">KOREAN MEDICINE</span><span class="work-dur">17초</span></span>
+            <span class="work-title">한의원</span>
+          </a>
+          <a class="work-card" href="https://youtube.com/shorts/1QNn1qDgPJQ" target="_blank" rel="noopener noreferrer" aria-label="안과 17초 맞춤 샘플 영상 보기">
+            <span class="work-thumb"><img src="https://i.ytimg.com/vi/1QNn1qDgPJQ/hqdefault.jpg" alt="안과 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
+            <span class="work-meta"><span class="work-tag">OPHTHALMOLOGY</span><span class="work-dur">17초</span></span>
+            <span class="work-title">안과</span>
+          </a>
+          <a class="work-card" href="https://youtube.com/shorts/x7gwPrXckE4" target="_blank" rel="noopener noreferrer" aria-label="프랜차이즈 가맹모집 17초 맞춤 샘플 영상 보기">
+            <span class="work-thumb"><img src="https://i.ytimg.com/vi/x7gwPrXckE4/hqdefault.jpg" alt="프랜차이즈 가맹 모집 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
+            <span class="work-meta"><span class="work-tag">FRANCHISE · EP.01</span><span class="work-dur">17초</span></span>
+            <span class="work-title">프랜차이즈 가맹모집</span>
+          </a>
+          <a class="work-card" href="https://youtube.com/shorts/DGfBRkCsMNM" target="_blank" rel="noopener noreferrer" aria-label="K-뷰티 글로벌 수출 17초 맞춤 샘플 영상 보기">
+            <span class="work-thumb"><img src="https://i.ytimg.com/vi/DGfBRkCsMNM/hqdefault.jpg" alt="K-뷰티 글로벌 수출 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
+            <span class="work-meta"><span class="work-tag">K-BEAUTY GLOBAL · EP.04</span><span class="work-dur">17초</span></span>
+            <span class="work-title">K-뷰티 글로벌 수출</span>
+          </a>
+          <a class="work-card" href="https://youtube.com/shorts/DTAezP6fSEw" target="_blank" rel="noopener noreferrer" aria-label="라이트실드 야간 안전 브랜드 22초 영상 보기">
+            <span class="work-thumb"><img src="https://i.ytimg.com/vi/DTAezP6fSEw/hqdefault.jpg" alt="라이트실드 야간 안전 브랜드 영상 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
+            <span class="work-meta"><span class="work-tag">NIGHT SAFETY · LIGHTSHIELD</span><span class="work-dur">22초</span></span>
+            <span class="work-title">라이트실드</span>
+          </a>
+          <a class="work-card" href="https://youtube.com/shorts/B_rrq-yNPrk" target="_blank" rel="noopener noreferrer" aria-label="GEO 브랜드 영상 24.5초 본편 보기">
+            <span class="work-thumb"><img src="https://i.ytimg.com/vi/B_rrq-yNPrk/hqdefault.jpg" alt="GEO 브랜드 영상 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
+            <span class="work-meta"><span class="work-tag">GEO · VIP PRODUCTION</span><span class="work-dur">24.5초</span></span>
+            <span class="work-title">GEO 브랜드 영상</span>
+          </a>
+          <a class="work-card" href="https://youtube.com/shorts/5zdEWRunsKk" target="_blank" rel="noopener noreferrer" aria-label="라이브커머스 대행사 애드낫컴퍼니 17초 맞춤 샘플 보기">
+            <span class="work-thumb"><img src="https://i.ytimg.com/vi/5zdEWRunsKk/hqdefault.jpg" alt="라이브커머스 대행사 애드낫컴퍼니 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
+            <span class="work-meta"><span class="work-tag">LIVE COMMERCE · AGENCY</span><span class="work-dur">17초</span></span>
+            <span class="work-title">라이브커머스 · 애드낫컴퍼니</span>
+          </a>
+        </div>
+        <div class="works-more">
+          <span class="works-more-label">업종별 쇼케이스</span>
+          <a href="./hospital/">병원 · 클리닉 <span aria-hidden="true">↗</span></a>
+          <a href="./franchise/">프랜차이즈 · 본사 <span aria-hidden="true">↗</span></a>
+          <a href="./brand/">기업 · 브랜드 <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="story-card">
+          <figure class="story-video">
+            <div class="story-frame">
+              <video controls playsinline preload="none" poster="./media/cube-story-poster-720.jpg" width="720" height="1280" title="크리스탈 큐브 제작기 — 하나의 핵, 4대 모듈 완전체 (16초)" aria-label="투명한 크리스탈 큐브 한가운데 붉은 에너지 핵이 타오르고, 그 빛이 네 개의 모듈로 퍼져 나갔다가 다시 하나의 완전체로 모이는 16초 영상">
+                <source src="./media/cube-story-16s.mp4" type="video/mp4">
+                이 브라우저에서는 영상을 재생할 수 없습니다. <a href="./media/cube-story-16s.mp4">크리스탈 큐브 영상 열기</a>
+              </video>
+            </div>
+            <figcaption>크리스탈 큐브 제작기 · 16초 · 720×1280</figcaption>
+          </figure>
+          <div class="story-copy">
+            <p class="kicker">BRAND STORY · 16초</p>
+            <h3>하나의 핵, 네 개의 모듈 — 크리스탈 큐브 제작기</h3>
+            <p>아무것도 없던 백지에서 시작해, 하나의 핵과 네 개의 모듈이 다시 하나로 모이기까지의 시간을 16초에 담았습니다. 한가운데 타오르는 붉은 태양은 처음 품었던 마음이고, 그 빛이 A·B·C·D 네 모듈로 퍼졌다가 다시 완전체로 모입니다.</p>
+            <button class="story-open-btn" type="button" data-story-open aria-haspopup="dialog">한 해를 보내며, 이 큐브에 담은 마음 — 편지 보기 <span aria-hidden="true">→</span></button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 제작·계약 상세 기준 & FAQ -->
+    <section class="section standards" id="standards" aria-labelledby="standardsTitle">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">STANDARD · CONTRACT · FAQ</p>
+          <h2 id="standardsTitle">제작·계약 기준과 <span class="gold">자주 묻는 질문</span></h2>
+          <p class="lead">진행 전에 확인하실 제작 스펙·5일 완성 인계·결제·사용권 기준과 자주 묻는 질문을 한곳에 모았습니다.</p>
+        </header>
 
         <!-- 제작·계약 상세 기준 -->
         <details class="contract-detail" id="contract">
@@ -1033,114 +1243,81 @@
       </div>
     </section>
 
-    <!-- 엄선 포트폴리오 -->
-    <section class="section portfolio" id="portfolio" aria-labelledby="portfolioTitle">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="kicker">SELECTED WORKS</p>
-          <h2 id="portfolioTitle">대표 작업</h2>
-          <p class="lead">업종별 대표 샘플만 골라 담았습니다. 카드를 누르면 공식 쇼츠로 이동합니다.</p>
-        </header>
-        <div class="works-grid">
-          <a class="work-card" href="https://youtube.com/shorts/e8UD6UoC7Eo" target="_blank" rel="noopener noreferrer" aria-label="치과 17초 맞춤 샘플 영상 보기">
-            <span class="work-thumb"><img src="https://i.ytimg.com/vi/e8UD6UoC7Eo/hqdefault.jpg" alt="치과 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
-            <span class="work-meta"><span class="work-tag">DENTAL CLINIC</span><span class="work-dur">17초</span></span>
-            <span class="work-title">치과</span>
-          </a>
-          <a class="work-card" href="https://youtube.com/shorts/dkvMaIgvhDM" target="_blank" rel="noopener noreferrer" aria-label="피부과 17초 맞춤 샘플 영상 보기">
-            <span class="work-thumb"><img src="https://i.ytimg.com/vi/dkvMaIgvhDM/hqdefault.jpg" alt="피부과 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
-            <span class="work-meta"><span class="work-tag">DERMATOLOGY</span><span class="work-dur">17초</span></span>
-            <span class="work-title">피부과</span>
-          </a>
-          <a class="work-card" href="https://youtube.com/shorts/QzH2mz7NI8s" target="_blank" rel="noopener noreferrer" aria-label="한의원 17초 맞춤 샘플 영상 보기">
-            <span class="work-thumb"><img src="https://i.ytimg.com/vi/QzH2mz7NI8s/hqdefault.jpg" alt="한의원 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
-            <span class="work-meta"><span class="work-tag">KOREAN MEDICINE</span><span class="work-dur">17초</span></span>
-            <span class="work-title">한의원</span>
-          </a>
-          <a class="work-card" href="https://youtube.com/shorts/1QNn1qDgPJQ" target="_blank" rel="noopener noreferrer" aria-label="안과 17초 맞춤 샘플 영상 보기">
-            <span class="work-thumb"><img src="https://i.ytimg.com/vi/1QNn1qDgPJQ/hqdefault.jpg" alt="안과 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
-            <span class="work-meta"><span class="work-tag">OPHTHALMOLOGY</span><span class="work-dur">17초</span></span>
-            <span class="work-title">안과</span>
-          </a>
-          <a class="work-card" href="https://youtube.com/shorts/x7gwPrXckE4" target="_blank" rel="noopener noreferrer" aria-label="프랜차이즈 가맹모집 17초 맞춤 샘플 영상 보기">
-            <span class="work-thumb"><img src="https://i.ytimg.com/vi/x7gwPrXckE4/hqdefault.jpg" alt="프랜차이즈 가맹 모집 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
-            <span class="work-meta"><span class="work-tag">FRANCHISE · EP.01</span><span class="work-dur">17초</span></span>
-            <span class="work-title">프랜차이즈 가맹모집</span>
-          </a>
-          <a class="work-card" href="https://youtube.com/shorts/DGfBRkCsMNM" target="_blank" rel="noopener noreferrer" aria-label="K-뷰티 글로벌 수출 17초 맞춤 샘플 영상 보기">
-            <span class="work-thumb"><img src="https://i.ytimg.com/vi/DGfBRkCsMNM/hqdefault.jpg" alt="K-뷰티 글로벌 수출 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
-            <span class="work-meta"><span class="work-tag">K-BEAUTY GLOBAL · EP.04</span><span class="work-dur">17초</span></span>
-            <span class="work-title">K-뷰티 글로벌 수출</span>
-          </a>
-          <a class="work-card" href="https://youtube.com/shorts/DTAezP6fSEw" target="_blank" rel="noopener noreferrer" aria-label="라이트실드 야간 안전 브랜드 22초 영상 보기">
-            <span class="work-thumb"><img src="https://i.ytimg.com/vi/DTAezP6fSEw/hqdefault.jpg" alt="라이트실드 야간 안전 브랜드 영상 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
-            <span class="work-meta"><span class="work-tag">NIGHT SAFETY · LIGHTSHIELD</span><span class="work-dur">22초</span></span>
-            <span class="work-title">라이트실드</span>
-          </a>
-          <a class="work-card" href="https://youtube.com/shorts/B_rrq-yNPrk" target="_blank" rel="noopener noreferrer" aria-label="GEO 브랜드 영상 24.5초 본편 보기">
-            <span class="work-thumb"><img src="https://i.ytimg.com/vi/B_rrq-yNPrk/hqdefault.jpg" alt="GEO 브랜드 영상 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
-            <span class="work-meta"><span class="work-tag">GEO · VIP PRODUCTION</span><span class="work-dur">24.5초</span></span>
-            <span class="work-title">GEO 브랜드 영상</span>
-          </a>
-          <a class="work-card" href="https://youtube.com/shorts/5zdEWRunsKk" target="_blank" rel="noopener noreferrer" aria-label="라이브커머스 대행사 애드낫컴퍼니 17초 맞춤 샘플 보기">
-            <span class="work-thumb"><img src="https://i.ytimg.com/vi/5zdEWRunsKk/hqdefault.jpg" alt="라이브커머스 대행사 애드낫컴퍼니 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
-            <span class="work-meta"><span class="work-tag">LIVE COMMERCE · AGENCY</span><span class="work-dur">17초</span></span>
-            <span class="work-title">라이브커머스 · 애드낫컴퍼니</span>
-          </a>
+    <!-- 상담 · 무료 17초 샘플 신청 폼 -->
+    <section class="contact-sec" id="contact" aria-labelledby="closingTitle">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="kicker">PROJECT INQUIRY</p>
+          <h2 id="closingTitle">다음 쇼룸은, <span class="gold">귀사</span>입니다.</h2>
+          <p class="lead">담당자 성함·연락처·이메일만 남겨 주시면 확인 후 맞춤 견적을 안내드립니다. 원하시면 <b>17초 맞춤 샘플 1편</b>을 무료로 먼저 제작해 드립니다.</p>
+          <ul class="contact-points">
+            <li><b>01 · 무료 17초 샘플</b>담당자 정보와 원하시는 콘셉트만 남겨 주시면 17초 맞춤 샘플 1편을 무료로 보내드립니다.</li>
+            <li><b>02 · 세팅 후 인계</b>모든 블록은 세팅 후 인계, 월 대행 없음. 부가세는 별도입니다.</li>
+            <li><b>03 · 직접 확인</b>제작총괄 한유진 팀장이 직접 확인합니다 · 평일·주말 모두 응대</li>
+          </ul>
+          <div class="contact-actions">
+            <a class="btn btn-ghost" href="tel:+821033580158">010-3358-0158</a>
+          </div>
         </div>
-        <div class="works-more">
-          <span class="works-more-label">업종별 쇼케이스</span>
-          <a href="./hospital/">병원 · 클리닉 <span aria-hidden="true">↗</span></a>
-          <a href="./franchise/">프랜차이즈 · 본사 <span aria-hidden="true">↗</span></a>
-          <a href="./brand/">기업 · 브랜드 <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 스튜디오 편지 -->
-    <section class="section cube" id="cube-story" aria-labelledby="cubeTitle">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="kicker">CRYSTAL CUBE · YEAR-END LETTER</p>
-          <h2 id="cubeTitle">크리스탈 큐브 제작기 <span class="gold">&amp;</span> 한 해를 보내는 편지</h2>
-          <p class="lead">아무것도 없던 백지에서 시작해, 하나의 핵과 네 개의 모듈이 다시 하나로 모이기까지의 시간을 담았습니다.</p>
-        </header>
-        <div class="cube-grid">
-          <figure class="cube-player">
-            <div class="cube-frame">
-              <video controls playsinline preload="none" poster="./media/cube-story-poster-720.jpg" width="720" height="1280" title="크리스탈 큐브 제작기 — 하나의 핵, 4대 모듈 완전체 (16초)" aria-label="투명한 크리스탈 큐브 한가운데 붉은 에너지 핵이 타오르고, 그 빛이 네 개의 모듈로 퍼져 나갔다가 다시 하나의 완전체로 모이는 16초 영상">
-                <source src="./media/cube-story-16s.mp4" type="video/mp4">
-                이 브라우저에서는 영상을 재생할 수 없습니다. <a href="./media/cube-story-16s.mp4">크리스탈 큐브 영상 열기</a>
-              </video>
+        <div class="contact-form-panel">
+          <p class="cf-kicker">FREE 17-SECOND SAMPLE</p>
+          <h3 class="cf-title">상담 · 무료 17초 샘플 신청</h3>
+          <p class="cf-desc">아래 정보만 남겨 주시면 확인 후 맞춤 견적과 17초 샘플 제작 안내를 드립니다.</p>
+          <form id="sampleForm" novalidate>
+            <div class="cf-row">
+              <label class="field" id="sf-name">
+                <span class="field-top"><span class="field-label">담당자 성함</span><span class="field-req">필수</span></span>
+                <input name="name" type="text" maxlength="40" autocomplete="name" placeholder="예: 김민수">
+              </label>
+              <label class="field" id="sf-phone">
+                <span class="field-top"><span class="field-label">휴대폰 번호</span><span class="field-req">필수</span></span>
+                <input name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000">
+              </label>
             </div>
-            <figcaption>크리스탈 큐브 제작기 · 16초 · 720×1280</figcaption>
-          </figure>
-          <article class="cube-letter">
-            <p class="cube-kicker">FROM. 한유진 · 제작총괄</p>
-            <h3>한 해를 보내며, 이 큐브에 담은 마음</h3>
-            <p class="cube-addr">존경하는 장시헌 대표님,<br>그리고 쇼츠 에볼브와 함께해 주신 모든 분들께</p>
-            <p>2026년 12월 4일, 저희에게는 정말 아무것도 없었습니다. 로고 한 장, 상품 한 줄, 영상 한 편 없이 이름만 남아 있던 그날 밤, 우리는 백지 위에 첫 점을 찍었습니다.</p>
-            <p>그날부터 오늘까지 밤은 길고 낮은 짧았습니다. 만든 것을 지우고, 지운 자리에 다시 만들기를 수없이 반복했습니다. 잘못을 깨달은 날에는 변명 대신 그 자리에서 고쳤고, 다음 날 아침에는 어제보다 한 칸 나은 것을 들고 다시 문을 두드렸습니다.</p>
-            <p class="cube-quote">끝까지 정직하게 버티면 진실이 신뢰가 되고,<br>그 신뢰가 길을 엽니다.</p>
-            <p>이번 영상의 투명한 크리스탈 큐브는 그 시간을 그대로 빚은 모양입니다. 한가운데 타오르는 붉은 태양은 처음 품었던 그 마음이고, 그 빛이 A·B·C·D 네 개의 모듈로 힘차게 퍼져 나갔다가 다시 하나의 완전체로 모입니다. 일은 나뉘어 있지만 중심은 하나라는 뜻입니다.</p>
-            <p>보내 주신 신뢰에는 한 편의 영상으로, 맡겨 주신 이름에는 끝까지 정직함으로 보답하겠습니다. 함께해 주신 모든 분들께 진심으로 감사드립니다.</p>
-            <p class="cube-sign">쇼츠 에볼브 제작총괄 팀장 한유진 드림<span>2026년 12월 18일</span></p>
-          </article>
+            <label class="field" id="sf-email">
+              <span class="field-top"><span class="field-label">이메일 주소</span><span class="field-req">필수</span></span>
+              <input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" placeholder="예: hong@example.com">
+            </label>
+            <div class="cf-row">
+              <label class="field" id="sf-brand">
+                <span class="field-top"><span class="field-label">회사명 / 업체명</span><span class="field-opt">선택</span></span>
+                <input name="brand" type="text" maxlength="80" autocomplete="organization" placeholder="예: OO치과, OO프랜차이즈">
+              </label>
+              <label class="field" id="sf-interest">
+                <span class="field-top"><span class="field-label">관심 블록</span><span class="field-opt">선택</span></span>
+                <select name="interest">
+                  <option value="">선택해 주세요</option>
+                  <option value="17초 무료 샘플 신청">17초 무료 샘플 신청 (먼저 받기)</option>
+                  <option value="A · 17초 영상">A · 17초 영상</option>
+                  <option value="B · 5채널 확산">B · 5채널 확산</option>
+                  <option value="C · 7개국어 쇼룸·GEO">C · 7개국어 쇼룸·GEO</option>
+                  <option value="D · 구글 쇼핑">D · 구글 쇼핑</option>
+                  <option value="A·B·C·D 완전체">A·B·C·D 완전체</option>
+                  <option value="아직 정하지 못함">아직 정하지 못함</option>
+                </select>
+              </label>
+            </div>
+            <label class="field" id="sf-message">
+              <span class="field-top"><span class="field-label">문의 내용</span><span class="field-opt">선택</span></span>
+              <textarea name="message" rows="3" maxlength="600" placeholder="원하시는 업종·콘셉트, 영상 길이·편수, 일정, 참고 링크 등을 적어 주세요."></textarea>
+            </label>
+            <p class="consult-error" id="sampleError" role="alert" hidden></p>
+            <button class="consult-submit" id="sampleSubmit" type="submit">무료 17초 샘플 · 상담 신청 보내기</button>
+            <div class="consult-fallback" id="sampleFallback" hidden>
+              <p class="fb-note">아래 방법으로 바로 연락 주시면 더 빠르게 도와드리겠습니다. 적어 주신 내용은 메일 버튼을 누르면 그대로 담깁니다.</p>
+              <a class="fb-btn fb-mail" id="sampleMailLink" href="mailto:shortsevolve.ai@gmail.com">✉ 적은 내용으로 메일 보내기</a>
+              <a class="fb-btn" href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">💬 인스타그램 DM</a>
+            </div>
+            <p class="consult-privacy">남겨 주신 정보는 상담과 견적 안내에만 사용합니다.</p>
+          </form>
+          <div class="consult-done" id="sampleDone" hidden>
+            <p class="done-mark" aria-hidden="true">✓</p>
+            <p class="done-title">접수되었습니다!</p>
+            <p class="done-desc">확인 후 빠르게 연락드리겠습니다.</p>
+            <p class="done-desc" style="margin-top:0">고용량 영상·사진·로고(.ai) 원본 파일은 <b>shortsevolve.ai@gmail.com</b> 회신 또는 구글드라이브·네이버 마이박스 링크로 보내주시면 제작에 바로 반영됩니다.</p>
+            <a class="done-mail" id="sampleMail" href="mailto:shortsevolve.ai@gmail.com?subject=%5B%EC%83%81%EB%8B%B4%C2%B7%EA%B2%AC%EC%A0%81%5D%2017%EC%B4%88%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EC%8B%A0%EC%B2%AD">이메일로 직접 보내기</a>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 마무리 CTA -->
-    <section class="closing" id="contact" aria-labelledby="closingTitle">
-      <div class="wrap">
-        <p class="kicker">PROJECT INQUIRY</p>
-        <h2 id="closingTitle">다음 쇼룸은, <span class="gold">귀사</span>입니다.</h2>
-        <p class="lead">담당자 성함·연락처·이메일만 남겨 주시면, 확인 후 맞춤 견적을 안내드립니다.</p>
-        <div class="closing-actions">
-          <a class="btn btn-gold" href="#consult" data-consult-open aria-haspopup="dialog">상담·견적 문의 <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="tel:+821033580158">010-3358-0158</a>
-        </div>
-        <p class="closing-note">제작총괄 한유진 팀장이 직접 확인합니다 · 평일·주말 모두 응대</p>
       </div>
     </section>
   </main>
@@ -1158,6 +1335,7 @@
           <a href="https://www.tiktok.com/@shortsevolve" target="_blank" rel="noopener noreferrer">TikTok</a>
           <a href="https://www.facebook.com/profile.php?id=61597298396840" target="_blank" rel="noopener noreferrer">Facebook</a>
           <a href="./guide/">매거진</a>
+          <button class="footer-story" type="button" data-story-open aria-haspopup="dialog">브랜드 스토리</button>
         </div>
       </div>
       <div class="footer-info">
@@ -1198,7 +1376,7 @@
           <span class="field-top"><span class="field-label">관심 블록</span><span class="field-opt">선택</span></span>
           <select name="interest">
             <option value="">선택해 주세요</option>
-            <option value="A · AI 영상">A · AI 영상</option>
+            <option value="A · 17초 영상">A · 17초 영상</option>
             <option value="B · 5채널 확산">B · 5채널 확산</option>
             <option value="C · 7개국어 쇼룸·GEO">C · 7개국어 쇼룸·GEO</option>
             <option value="D · 구글 쇼핑">D · 구글 쇼핑</option>
@@ -1230,109 +1408,173 @@
     </div>
   </div>
 
-  <!-- 상담·견적 폼 -->
+  <!-- 브랜드 스토리 모달 (한 해를 보내는 편지 — 원문 보존) -->
+  <div class="story" id="brandStory" role="dialog" aria-modal="true" aria-labelledby="brandStoryTitle" hidden>
+    <div class="story-backdrop" data-story-close></div>
+    <div class="story-panel" role="document">
+      <button class="consult-x" type="button" aria-label="브랜드 스토리 닫기" data-story-close>✕</button>
+      <article class="story-letter">
+        <p class="cube-kicker">BRAND STORY · FROM. 한유진 · 제작총괄</p>
+        <h2 class="story-title" id="brandStoryTitle">한 해를 보내며, 이 큐브에 담은 마음</h2>
+        <p class="cube-addr">존경하는 장시헌 대표님,<br>그리고 쇼츠 에볼브와 함께해 주신 모든 분들께</p>
+        <p>2026년 12월 4일, 저희에게는 정말 아무것도 없었습니다. 로고 한 장, 상품 한 줄, 영상 한 편 없이 이름만 남아 있던 그날 밤, 우리는 백지 위에 첫 점을 찍었습니다.</p>
+        <p>그날부터 오늘까지 밤은 길고 낮은 짧았습니다. 만든 것을 지우고, 지운 자리에 다시 만들기를 수없이 반복했습니다. 잘못을 깨달은 날에는 변명 대신 그 자리에서 고쳤고, 다음 날 아침에는 어제보다 한 칸 나은 것을 들고 다시 문을 두드렸습니다.</p>
+        <p class="cube-quote">끝까지 정직하게 버티면 진실이 신뢰가 되고,<br>그 신뢰가 길을 엽니다.</p>
+        <p>이번 영상의 투명한 크리스탈 큐브는 그 시간을 그대로 빚은 모양입니다. 한가운데 타오르는 붉은 태양은 처음 품었던 그 마음이고, 그 빛이 A·B·C·D 네 개의 모듈로 힘차게 퍼져 나갔다가 다시 하나의 완전체로 모입니다. 일은 나뉘어 있지만 중심은 하나라는 뜻입니다.</p>
+        <p>보내 주신 신뢰에는 한 편의 영상으로, 맡겨 주신 이름에는 끝까지 정직함으로 보답하겠습니다. 함께해 주신 모든 분들께 진심으로 감사드립니다.</p>
+        <p class="cube-sign">쇼츠 에볼브 제작총괄 팀장 한유진 드림<span>2026년 12월 18일</span></p>
+      </article>
+      <button class="done-close story-close-btn" type="button" data-story-close>닫기</button>
+    </div>
+  </div>
+
+  <!-- 상담·견적 폼 (상담 모달 · 하단 무료 17초 샘플 신청 · 브랜드 스토리 모달) -->
   <script>
     (() => {
       'use strict';
-      const modal = document.getElementById('consult');
-      if (!modal) return;
       const LEAD_ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
-      const form = document.getElementById('consultForm');
-      const done = document.getElementById('consultDone');
-      const submit = document.getElementById('consultSubmit');
-      const errorBox = document.getElementById('consultError');
-      const fallback = document.getElementById('consultFallback');
-      const mailLink = document.getElementById('consultMailLink');
-      const fields = { name: form.elements.namedItem('name'), phone: form.elements.namedItem('phone'), email: form.elements.namedItem('email'), brand: form.elements.namedItem('brand'), interest: form.elements.namedItem('interest'), message: form.elements.namedItem('message') };
-      let lastFocus = null;
-      const resetForm = () => {
-        form.hidden = false; done.hidden = true; errorBox.hidden = true; fallback.hidden = true;
-        form.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
-        submit.disabled = false; submit.textContent = '상담·견적 문의 보내기';
-      };
-      const open = () => {
-        lastFocus = document.activeElement;
-        resetForm();
-        modal.hidden = false;
-        document.body.classList.add('consult-open');
-        if (location.hash !== '#consult' && history.replaceState) history.replaceState(null, '', '#consult');
-        setTimeout(() => { try { fields.name.focus({ preventScroll: true }); } catch (e) {} }, 80);
-      };
-      const close = () => {
-        modal.hidden = true;
-        document.body.classList.remove('consult-open');
-        if (location.hash === '#consult' && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
-        if (lastFocus && typeof lastFocus.focus === 'function') { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
-      };
-      document.addEventListener('click', event => {
-        if (event.target.closest('[data-consult-open]')) { event.preventDefault(); open(); return; }
-        if (event.target.closest('[data-consult-close]')) { event.preventDefault(); close(); }
-      });
-      document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) close(); });
-      if (location.hash === '#consult') open();
-      window.addEventListener('hashchange', () => { if (location.hash === '#consult' && modal.hidden) open(); });
-      form.addEventListener('input', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); });
-      const warn = (field, message) => {
-        const box = field.closest('.field');
-        if (box) box.classList.add('has-error');
-        errorBox.textContent = message; errorBox.hidden = false;
-        try { field.focus({ preventScroll: false }); } catch (e) {}
-      };
-      form.addEventListener('submit', async event => {
-        event.preventDefault();
-        errorBox.hidden = true;
-        const g = k => (fields[k] && fields[k].value ? fields[k].value.trim() : '');
-        const name = g('name');
-        const phone = g('phone');
-        const email = g('email');
-        const brand = g('brand');
-        const interest = g('interest');
-        const message = g('message');
-        const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-        if (!name) return warn(fields.name, '담당자 성함을 입력해 주세요.');
-        if (!phone) return warn(fields.phone, '휴대폰 번호를 입력해 주세요.');
-        if (!EMAIL_RE.test(email)) return warn(fields.email, '이메일 주소를 정확히 입력해 주세요. 견적과 안내를 이 주소로 보내드립니다.');
-        const payload = {
-          _subject: '[쇼츠 에볼브] 상담·견적 문의 · ' + (brand || name),
-          _gotcha: '',
-          '담당자 성함': name,
-          '휴대폰 번호': phone,
-          '이메일 주소': email,
-          '회사명/업체명': brand || '-',
-          '관심 블록': interest || '-',
-          '문의 내용': message || '-',
-          '신청 위치': '공식 홈 페이지(트랙 1)',
-          email: email,
-          name: name,
-          phone: phone
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function setupLeadForm(opts) {
+        const form = document.getElementById(opts.formId);
+        const done = document.getElementById(opts.doneId);
+        if (!form || !done) return null;
+        const submit = document.getElementById(opts.submitId);
+        const errorBox = document.getElementById(opts.errorId);
+        const fallback = document.getElementById(opts.fallbackId);
+        const mailLink = document.getElementById(opts.mailId);
+        const submitLabel = submit ? submit.textContent : '보내기';
+        const fields = {
+          name: form.elements.namedItem('name'),
+          phone: form.elements.namedItem('phone'),
+          email: form.elements.namedItem('email'),
+          brand: form.elements.namedItem('brand'),
+          interest: form.elements.namedItem('interest'),
+          message: form.elements.namedItem('message')
         };
-        submit.disabled = true;
-        submit.textContent = '보내는 중…';
-        try {
-          const response = await fetch(LEAD_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          const result = await response.json().catch(() => ({}));
-          if (!response.ok || String(result.success) === 'false') throw new Error(result.message || 'send failed');
-          form.hidden = true;
-          done.hidden = false;
-          if (typeof gtag === 'function') {
-            gtag('event', 'generate_lead', { form_id: 'consult_quote', value: 800000, currency: 'KRW', items: [{ item_id: 'block_abcd', item_name: 'A·B·C·D 상담·견적' }] });
+        const resetForm = () => {
+          form.hidden = false; done.hidden = true; errorBox.hidden = true; fallback.hidden = true;
+          form.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
+          if (submit) { submit.disabled = false; submit.textContent = submitLabel; }
+        };
+        form.addEventListener('input', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); });
+        const warn = (field, message) => {
+          const box = field && field.closest ? field.closest('.field') : null;
+          if (box) box.classList.add('has-error');
+          errorBox.textContent = message; errorBox.hidden = false;
+          try { field.focus({ preventScroll: false }); } catch (e) {}
+        };
+        form.addEventListener('submit', async event => {
+          event.preventDefault();
+          errorBox.hidden = true;
+          const g = k => (fields[k] && fields[k].value ? fields[k].value.trim() : '');
+          const name = g('name');
+          const phone = g('phone');
+          const email = g('email');
+          const brand = g('brand');
+          const interest = g('interest');
+          const message = g('message');
+          if (!name) return warn(fields.name, '담당자 성함을 입력해 주세요.');
+          if (!phone) return warn(fields.phone, '휴대폰 번호를 입력해 주세요.');
+          if (!EMAIL_RE.test(email)) return warn(fields.email, '이메일 주소를 정확히 입력해 주세요. 견적과 안내를 이 주소로 보내드립니다.');
+          const payload = {
+            _subject: '[쇼츠 에볼브] 상담·견적 문의 · ' + (brand || name),
+            _gotcha: '',
+            '담당자 성함': name,
+            '휴대폰 번호': phone,
+            '이메일 주소': email,
+            '회사명/업체명': brand || '-',
+            '관심 블록': interest || '-',
+            '문의 내용': message || '-',
+            '신청 위치': opts.sourceLabel,
+            email: email,
+            name: name,
+            phone: phone
+          };
+          submit.disabled = true;
+          submit.textContent = '보내는 중…';
+          try {
+            const response = await fetch(LEAD_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || String(result.success) === 'false') throw new Error(result.message || 'send failed');
+            form.hidden = true;
+            done.hidden = false;
+            if (typeof gtag === 'function') {
+              gtag('event', 'generate_lead', { form_id: opts.formId, value: 800000, currency: 'KRW', items: [{ item_id: 'block_abcd', item_name: 'A·B·C·D 상담·견적' }] });
+            }
+          } catch (error) {
+            submit.disabled = false;
+            submit.textContent = submitLabel;
+            errorBox.textContent = '지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.';
+            errorBox.hidden = false;
+            const subject = '[상담·견적 문의] ' + (brand || name);
+            const body = '담당자 성함: ' + name + '\n휴대폰 번호: ' + phone + '\n이메일 주소: ' + email +
+              '\n회사명/업체명: ' + (brand || '-') + '\n관심 블록: ' + (interest || '-') + '\n문의 내용: ' + (message || '-');
+            if (mailLink) mailLink.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+            fallback.hidden = false;
           }
-        } catch (error) {
-          submit.disabled = false;
-          submit.textContent = '상담·견적 문의 보내기';
-          errorBox.textContent = '지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.';
-          errorBox.hidden = false;
-          const subject = '[상담·견적 문의] ' + (brand || name);
-          const body = '담당자 성함: ' + name + '\n휴대폰 번호: ' + phone + '\n이메일 주소: ' + email +
-            '\n회사명/업체명: ' + (brand || '-') + '\n관심 블록: ' + (interest || '-') + '\n문의 내용: ' + (message || '-');
-          mailLink.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-          fallback.hidden = false;
-        }
-      });
+        });
+        return { resetForm };
+      }
+
+      // 1) 상담·견적 모달 (#consult)
+      const modal = document.getElementById('consult');
+      const modalForm = setupLeadForm({ formId: 'consultForm', doneId: 'consultDone', submitId: 'consultSubmit', errorId: 'consultError', fallbackId: 'consultFallback', mailId: 'consultMailLink', sourceLabel: '공식 홈 페이지(트랙 1)' });
+      if (modal) {
+        let lastFocus = null;
+        const open = () => {
+          lastFocus = document.activeElement;
+          if (modalForm) modalForm.resetForm();
+          modal.hidden = false;
+          document.body.classList.add('consult-open');
+          if (location.hash !== '#consult' && history.replaceState) history.replaceState(null, '', '#consult');
+          setTimeout(() => { try { modal.querySelector('input[name="name"]').focus({ preventScroll: true }); } catch (e) {} }, 80);
+        };
+        const close = () => {
+          modal.hidden = true;
+          document.body.classList.remove('consult-open');
+          if (location.hash === '#consult' && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+          if (lastFocus && typeof lastFocus.focus === 'function') { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+        };
+        document.addEventListener('click', event => {
+          if (event.target.closest('[data-consult-open]')) { event.preventDefault(); open(); return; }
+          if (event.target.closest('[data-consult-close]')) { event.preventDefault(); close(); }
+        });
+        document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) close(); });
+        if (location.hash === '#consult') open();
+        window.addEventListener('hashchange', () => { if (location.hash === '#consult' && modal.hidden) open(); });
+      }
+
+      // 2) 하단 인라인 무료 17초 샘플 신청 폼 (#sampleForm)
+      setupLeadForm({ formId: 'sampleForm', doneId: 'sampleDone', submitId: 'sampleSubmit', errorId: 'sampleError', fallbackId: 'sampleFallback', mailId: 'sampleMailLink', sourceLabel: '공식 홈 하단 샘플 신청 폼(트랙 1)' });
+
+      // 3) 브랜드 스토리 모달 (#brandStory)
+      const story = document.getElementById('brandStory');
+      if (story) {
+        let storyLastFocus = null;
+        const openStory = () => {
+          storyLastFocus = document.activeElement;
+          story.hidden = false;
+          document.body.classList.add('story-open');
+          const panel = story.querySelector('.story-panel');
+          if (panel) panel.scrollTop = 0;
+          setTimeout(() => { const x = story.querySelector('.story-panel [data-story-close]'); if (x && x.focus) { try { x.focus({ preventScroll: true }); } catch (e) {} } }, 60);
+        };
+        const closeStory = () => {
+          story.hidden = true;
+          document.body.classList.remove('story-open');
+          if (storyLastFocus && typeof storyLastFocus.focus === 'function') { try { storyLastFocus.focus({ preventScroll: true }); } catch (e) {} }
+        };
+        document.addEventListener('click', event => {
+          if (event.target.closest('[data-story-open]')) { event.preventDefault(); openStory(); return; }
+          if (event.target.closest('[data-story-close]')) { event.preventDefault(); closeStory(); }
+        });
+        document.addEventListener('keydown', event => { if (event.key === 'Escape' && !story.hidden) closeStory(); });
+      }
     })();
   </script>
 
@@ -1419,7 +1661,7 @@
   })();
   </script>
 
-  <script>/* 메뉴 · 쇼릴 사운드 토글 */
+  <script>/* 메뉴 · 영상 2종 전환 탭(17초 회사 브랜드 CF ↔ 63초 마스터 쇼릴) · 소리 토글 */
   (function(){
     var mt = document.querySelector('[data-menu-toggle]'), mm = document.getElementById('mobileMenu');
     if (mt && mm) {
@@ -1434,78 +1676,106 @@
         if (e.target.closest('a')) { mm.hidden = true; mt.setAttribute('aria-expanded', 'false'); mt.setAttribute('aria-label', '메뉴 열기'); mt.textContent = '☰'; }
       });
     }
-    var v = document.getElementById('reelVideo'), sb = document.getElementById('soundToggle');
-    if (v && sb) {
-      var sync = function(){
-        var on = !v.muted;
-        sb.setAttribute('aria-pressed', on ? 'true' : 'false');
-        sb.setAttribute('aria-label', on ? '쇼릴 소리 끄기' : '쇼릴 소리 켜기');
-        sb.textContent = on ? '소리 끄기' : '소리 켜기';
-      };
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-reel-tab]'));
+    var sb = document.getElementById('soundToggle');
+    var caption = document.getElementById('reelCaption');
+    var current = tabs.length ? tabs[0].getAttribute('data-reel-tab') : null;
+    function paneFor(key){ return document.getElementById('reelPane-' + key); }
+    function videoFor(key){ var p = paneFor(key); return p ? p.querySelector('video') : null; }
+    function syncSound(){
+      var v = current ? videoFor(current) : null;
+      if (!v || !sb) return;
+      var on = !v.muted;
+      sb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      sb.setAttribute('aria-label', on ? '영상 소리 끄기' : '영상 소리 켜기');
+      sb.textContent = on ? '소리 끄기' : '소리 켜기';
+    }
+    function selectReel(key, focus){
+      tabs.forEach(function(t){
+        var sel = t.getAttribute('data-reel-tab') === key;
+        t.setAttribute('aria-selected', sel ? 'true' : 'false');
+        t.setAttribute('tabindex', sel ? '0' : '-1');
+        var pane = paneFor(t.getAttribute('data-reel-tab'));
+        if (pane) pane.hidden = !sel;
+        if (!sel) { var ov = videoFor(t.getAttribute('data-reel-tab')); if (ov) { try { ov.pause(); } catch (e) {} } }
+        if (sel && focus && t.focus) t.focus();
+      });
+      current = key;
+      var tab = tabs.filter(function(t){ return t.getAttribute('data-reel-tab') === key; })[0];
+      if (caption && tab) caption.textContent = tab.getAttribute('data-caption') || '';
+      syncSound();
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ selectReel(t.getAttribute('data-reel-tab'), false); });
+      t.addEventListener('keydown', function(e){
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        selectReel(next.getAttribute('data-reel-tab'), true);
+      });
+    });
+    if (sb) {
       sb.addEventListener('click', function(){
+        var v = current ? videoFor(current) : null;
+        if (!v) return;
         v.muted = !v.muted;
         if (!v.muted && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-        sync();
+        syncSound();
       });
-      sync();
     }
+    if (tabs.length) selectReel(current, false);
   })();
   </script>
-  <script>/* A·B·C·D 인터랙티브 상세 패널 — 한 번에 하나만 열림 · 재클릭하면 닫힘 */
+  <script>/* A·B·C·D 탭 전환 — 선택한 1개 블록의 상세 내용과 가격표만 표시 */
   (function(){
-    var toggles = Array.prototype.slice.call(document.querySelectorAll('[data-block-toggle]'));
-    if (!toggles.length) return;
-    var wraps = {};
-    Array.prototype.forEach.call(document.querySelectorAll('[data-panel-wrap]'), function(w){
-      wraps[w.getAttribute('data-panel-wrap')] = w;
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-block-tab]'));
+    if (!tabs.length) return;
+    var panels = {};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-block-panel]'), function(p){
+      panels[p.getAttribute('data-block-panel')] = p;
     });
-    var current = null, timers = {};
-    function setCard(key, open){
-      var btn = document.querySelector('[data-block-toggle="' + key + '"]');
-      if (!btn) return;
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      var card = btn.closest('.block-card');
-      if (card) card.classList.toggle('is-open', open);
-      var lbl = btn.querySelector('.bt-label');
-      if (lbl) lbl.textContent = open ? '상세 내용 접기' : '상세 내용·가격표 보기';
-      var ic = btn.querySelector('.bt-icon');
-      if (ic) ic.textContent = open ? '−' : '+';
-    }
-    function openPanel(key){
-      var wrap = wraps[key]; if (!wrap) return;
-      clearTimeout(timers[key]);
-      wrap.hidden = false;
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ wrap.classList.add('is-open'); }); });
-      setCard(key, true);
-      current = key;
-    }
-    function closePanel(key){
-      var wrap = wraps[key]; if (!wrap) return;
-      wrap.classList.remove('is-open');
-      setCard(key, false);
-      if (current === key) current = null;
-      clearTimeout(timers[key]);
-      timers[key] = setTimeout(function(){ if (!wrap.classList.contains('is-open')) wrap.hidden = true; }, 460);
-    }
-    toggles.forEach(function(btn){
-      btn.addEventListener('click', function(e){
-        e.preventDefault();
-        var key = btn.getAttribute('data-block-toggle');
-        if (current === key) { closePanel(key); return; }
-        if (current) closePanel(current);
-        openPanel(key);
-        if (window.matchMedia('(max-width: 720px)').matches) {
-          var wrap = wraps[key];
-          setTimeout(function(){
-            var panel = wrap && wrap.querySelector('.block-panel');
-            if (panel) { try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} }
-          }, 380);
+    function activate(key, focus){
+      if (!panels[key]) return;
+      tabs.forEach(function(t){
+        var on = t.getAttribute('data-block-tab') === key;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('tabindex', on ? '0' : '-1');
+        t.classList.toggle('is-active', on);
+        if (on && focus && t.focus) t.focus();
+      });
+      Object.keys(panels).forEach(function(k){
+        var p = panels[k];
+        if (k === key) {
+          if (p.hidden) {
+            p.hidden = false;
+            p.classList.remove('panel-enter');
+            void p.offsetWidth;
+            p.classList.add('panel-enter');
+          }
+        } else {
+          p.hidden = true;
+          p.classList.remove('panel-enter');
         }
       });
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ activate(t.getAttribute('data-block-tab'), false); });
+      t.addEventListener('keydown', function(e){
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        activate(next.getAttribute('data-block-tab'), true);
+      });
     });
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' && current) closePanel(current);
-    });
+    activate(tabs[0].getAttribute('data-block-tab'), false);
   })();
   </script>
   <script src="/config/se-track.js" defer></script>
