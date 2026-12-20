@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
+<script>/* se-theme-init — 에볼브 게이트 라이트 기본 · 🌓 딥 네이비 다크(se-theme) */ (function(){var t='light';try{t=localStorage.getItem('se-theme')||'light';}catch(e){}if(t!=='dark'){t='light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <script>/* 한 번 B2B 입점 링크(#oneclick)로 들어온 담당자를 전용 페이지로 안내 */
 (function(){var h=(location.hash||"").toLowerCase();if(h==="#oneclick"||h==="#listform"||h==="#b2b"||h==="#partner"||h==="#partner-fee"){try{location.replace("partner/"+h);}catch(e){}}})();
 </script>
@@ -16,7 +17,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="build-stamp" content="2026-12-20 11:40 KST">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBF7EF">
 <title>에볼브 게이트 · 평범한 제품도 명품·왕자로 진화하는 럭셔리 글로벌 쇼룸 | 쇼츠 에볼브</title>
 <meta name="description" content="에볼브 게이트(Evolve Gate)는 이 문을 통과하면 평범한 제품도 명품·왕자로 진화하는 글로벌 공식 제휴사 쇼룸입니다. 20초 브랜드 CF와 오늘의 5인 선수 1+4 쇼케이스. 지금은 결제 0원 오픈 알림만 받고 있습니다.">
@@ -83,6 +84,10 @@
   .lang-wrap::after{content:"▾"; position:absolute; right:11px; top:50%; transform:translateY(-50%); font-size:10px; color:var(--gold); pointer-events:none}
   .nav-partner{display:inline-flex; align-items:center; gap:5px; padding:9px 15px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:12px; font-weight:800; white-space:nowrap; transition:background-color .15s ease}
   .nav-partner:hover{background:var(--coral)}
+  .theme-toggle{display:inline-grid; place-items:center; width:36px; height:36px; flex:0 0 auto; padding:0; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink-2); font-size:15px; line-height:1; cursor:pointer; transition:border-color .15s ease, color .15s ease, background-color .15s ease, transform .15s ease}
+  .theme-toggle:hover{border-color:var(--gold-2); color:var(--gold); transform:translateY(-1px)}
+  .theme-toggle[aria-pressed="true"]{background:var(--gold-soft); border-color:var(--gold-line); color:var(--gold-2)}
+  .theme-toggle:active{transform:none}
 
   /* ── 히어로 (다이어트 · 좌: 소개 / 우: 20초 브랜드 CF 슬롯) ── */
   .hero{padding:30px 0 8px}
@@ -326,6 +331,62 @@
     .hero-grid{grid-template-columns:1fr}
     .hero-cf{max-width:150px; justify-self:start}
   }
+
+  /* ══════════════════════════════════════════════════════════
+     🌓 2톤 전환 — 라이트(아이보리·샴페인 골드 기본) ↔ 딥 네이비 다크
+     배경 #0b101b · 카드 #131a29 · 샴페인 골드 포인트 · 선명한 밝은 글자
+     ══════════════════════════════════════════════════════════ */
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --ivory:#0b101b; --ivory-2:#131a29; --paper:#131a29;
+    --ink:#F5F2EA; --ink-2:#DAD4C8; --muted:#A9A397; --muted-2:#8D887C;
+    --gold:#D4AF37; --gold-2:#E5C76B; --gold-soft:rgba(212,175,55,.14); --gold-line:rgba(212,175,55,.34);
+    --coral:#F26B52; --coral-deep:#D9553D; --coral-soft:rgba(242,107,82,.14);
+    --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.06);
+    --shadow:0 16px 40px rgba(0,0,0,.45);
+    --shadow-lg:0 32px 78px rgba(0,0,0,.55);
+    --danger:#F87171;
+  }
+  html[data-theme="dark"] .topbar{background:rgba(11,16,27,.88)}
+  html[data-theme="dark"] .nav-partner{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A}
+  html[data-theme="dark"] .nav-partner:hover{background:var(--coral); color:#fff}
+  html[data-theme="dark"] .theme-toggle{background:#131a29}
+  html[data-theme="dark"] .theme-toggle[aria-pressed="true"]{background:var(--gold-soft); color:var(--gold-2)}
+  html[data-theme="dark"] .hero-tag{background:rgba(255,255,255,.06)}
+  html[data-theme="dark"] .hero-cf-frame, html[data-theme="dark"] .hero-cf-frame video{background:#1a2234}
+  html[data-theme="dark"] .show-media{background:linear-gradient(180deg,#151d2e 0%,#0f1624 100%)}
+  html[data-theme="dark"] .media-toggle{background:rgba(255,255,255,.06)}
+  html[data-theme="dark"] .mt-btn.on{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A}
+  html[data-theme="dark"] .media-stage{background:#1a2234; box-shadow:0 16px 36px rgba(0,0,0,.5)}
+  html[data-theme="dark"] .coming{background:radial-gradient(120% 78% at 50% 0%, rgba(212,175,55,.18) 0%, rgba(212,175,55,0) 56%), linear-gradient(158deg,#1c2436 0%,#151c2c 46%,#101623 100%)}
+  html[data-theme="dark"] .coming::before{border-color:rgba(212,175,55,.42)}
+  html[data-theme="dark"] .coming::after{border-color:rgba(212,175,55,.20)}
+  html[data-theme="dark"] .coming-watermark{color:rgba(212,175,55,.10)}
+  html[data-theme="dark"] .coming-orn::after{background:#151c2c}
+  html[data-theme="dark"] .gc-media{background:radial-gradient(120% 80% at 50% 0%, rgba(212,175,55,.16) 0%, rgba(212,175,55,0) 58%), linear-gradient(158deg,#1c2436 0%,#151c2c 46%,#101623 100%)}
+  html[data-theme="dark"] .gate-badge{border-color:rgba(242,107,82,.42)}
+  html[data-theme="dark"] .bundle-box{background:linear-gradient(180deg,#182033,#141b2a)}
+  html[data-theme="dark"] .main-cta, html[data-theme="dark"] .modal-submit{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A; box-shadow:0 14px 28px rgba(0,0,0,.4)}
+  html[data-theme="dark"] .main-cta:hover, html[data-theme="dark"] .modal-submit:hover{background:var(--coral); color:#fff}
+  html[data-theme="dark"] .main-cta[data-mode="buy"]{background:var(--coral); color:#fff}
+  html[data-theme="dark"] .main-cta[data-mode="buy"]:hover{background:var(--coral-deep)}
+  html[data-theme="dark"] .trust-bar{background:linear-gradient(180deg,#141b2a,#101622)}
+  html[data-theme="dark"] .trust-step b{background:rgba(212,175,55,.16); color:var(--gold-2); border:1px solid var(--gold-line)}
+  html[data-theme="dark"] .partner-banner{background:linear-gradient(90deg,#131a29,#0d1320); color:#EFE3CD}
+  html[data-theme="dark"] .pb-btn{background:var(--gold-2); color:#14110A}
+  html[data-theme="dark"] .pb-btn:hover{background:var(--coral); color:#fff}
+  html[data-theme="dark"] .modal-bg{background:rgba(3,6,12,.72)}
+  html[data-theme="dark"] .modal-panel{background:#131a29; box-shadow:0 40px 100px rgba(0,0,0,.6)}
+  html[data-theme="dark"] .modal-x{background:#1a2234}
+  html[data-theme="dark"] .field input, html[data-theme="dark"] .field select{background:#0e1420; border-color:var(--line)}
+  html[data-theme="dark"] .opt{background:rgba(255,255,255,.08)}
+  html[data-theme="dark"] .btn-ghost{background:#1a2234}
+  html[data-theme="dark"] .dock{background:rgba(11,16,27,.97)}
+  @media (max-width:860px){
+    .nav{gap:8px}
+    .theme-toggle{width:34px; height:34px; font-size:14px}
+    .nav-partner{padding:8px 11px; font-size:11px}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -399,6 +460,7 @@
         <option value="/deals/hi/">हिन्दी</option>
       </select>
     </label>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="테마 전환" aria-pressed="false" title="다크 톤으로 전환">🌓</button>
     <a class="nav-partner" href="partner/">제휴사 입점 <span aria-hidden="true">↗</span></a>
   </div>
 </header>
@@ -903,6 +965,31 @@ window.addEventListener('hashchange', function () {
   var h = (location.hash || '').toLowerCase();
   if (h === '#oneclick' || h === '#listform' || h === '#b2b' || h === '#partner' || h === '#partner-fee') location.replace('partner/' + h);
 });
+</script>
+<script>/* se-theme-toggle — 🌓 라이트 ↔ 딥 네이비 다크 2톤 (에볼브 게이트) */
+(function () {
+  var root = document.documentElement, KEY = 'se-theme';
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var BG = { light: '#FBF7EF', dark: '#0b101b' };
+  var btn = document.getElementById('themeToggle');
+  function paint(t) {
+    if (t !== 'dark') t = 'light';
+    root.setAttribute('data-theme', t);
+    if (meta) meta.setAttribute('content', BG[t]);
+    if (btn) {
+      btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      btn.setAttribute('title', t === 'dark' ? '라이트 톤으로 전환' : '다크 톤으로 전환');
+    }
+    return t;
+  }
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    paint(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    if (window.gtag) { try { gtag('event', 'theme_switch', { theme: next, page: 'deals' }); } catch (e) {} }
+  });
+  paint(root.getAttribute('data-theme') || 'light');
+})();
 </script>
 <script src="/config/se-track.js" defer></script>
 </body>

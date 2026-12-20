@@ -401,7 +401,7 @@ def build_json_ld(data, code, slots=None, currency="USD", page_url=None):
 
 
 CARD_CSS = """
-  :root{--bg:#FAF6EE;--card:#FFFFFF;--ink:#1D1A16;--ink2:#4A4237;--muted:#6E6659;--muted2:#9C9282;--gold:#A9854B;--gold2:#C8A868;--goldsoft:#F4EAD8;--goldline:rgba(169,133,75,.28);--coral:#DD5238;--coraldeep:#BF3F27;--coralsoft:#FBEDE7;--line:#E9E0D0}
+  :root{--bg:#FAF6EE;--card:#FFFFFF;--ink:#1D1A16;--ink2:#4A4237;--muted:#6E6659;--muted2:#9C9282;--gold:#A9854B;--gold2:#C8A868;--goldsoft:#F4EAD8;--goldline:rgba(169,133,75,.28);--coral:#DD5238;--coraldeep:#BF3F27;--coralsoft:#FBEDE7;--line:#E9E0D0;--danger:#B91C1C}
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
@@ -473,6 +473,61 @@ CARD_CSS = """
     .grid:not(.single) .card:not([data-main="1"]) .coming span{font-size:19px}
     .top-cta{padding:7px 11px;font-size:11px}
   }
+  /* 🌓 라이트 ↔ 딥 네이비 다크 2톤 (기본: 아이보리·샴페인 골드) */
+  .theme-toggle{display:inline-grid;place-items:center;width:32px;height:32px;flex:0 0 auto;padding:0;border-radius:50%;border:1px solid var(--goldline);background:var(--card);color:var(--ink2);font-size:14px;line-height:1;cursor:pointer;transition:border-color .15s ease,color .15s ease,background-color .15s ease}
+  .theme-toggle:hover{border-color:var(--gold2);color:var(--gold)}
+  .theme-toggle[aria-pressed="true"]{background:var(--goldsoft);border-color:var(--goldline);color:var(--gold2)}
+  .theme-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  html[data-theme="dark"]{color-scheme:dark;--bg:#0b101b;--card:#131a29;--ink:#F5F2EA;--ink2:#DAD4C8;--muted:#A9A397;--muted2:#8D887C;--gold:#D4AF37;--gold2:#E5C76B;--goldsoft:rgba(212,175,55,.14);--goldline:rgba(212,175,55,.34);--coral:#F26B52;--coraldeep:#D9553D;--coralsoft:rgba(242,107,82,.14);--line:rgba(255,255,255,.10);--danger:#FCA5A5;--accent:#7FE3C0}
+  html[data-theme="dark"] .langs a{background:var(--card);color:var(--muted)}
+  html[data-theme="dark"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A;border-color:var(--gold)}
+  html[data-theme="dark"] .top-cta{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
+  html[data-theme="dark"] .top-cta:hover{background:var(--coral);color:#fff}
+  html[data-theme="dark"] .card{box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  html[data-theme="dark"] .grid:not(.single) .card[data-main="1"]{box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  html[data-theme="dark"] .card .media{background:#1a2234}
+  html[data-theme="dark"] .coming{background:radial-gradient(120% 80% at 50% 0%, rgba(212,175,55,.18) 0%, rgba(212,175,55,0) 58%), linear-gradient(158deg,#1c2436 0%,#151c2c 46%,#101623 100%)}
+  html[data-theme="dark"] .coming::before{border-color:rgba(212,175,55,.42)}
+  html[data-theme="dark"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
+  html[data-theme="dark"] .btn:hover{background:var(--coral);color:#fff}
+  html[data-theme="dark"] .modal{background:rgba(3,6,12,.72)}
+  html[data-theme="dark"] .panel{background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+  html[data-theme="dark"] .panel input{background:#0e1420;color:var(--ink);border-color:var(--line)}
+  html[data-theme="dark"] .foot a{color:var(--gold2)}
+"""
+
+THEME_INIT = ('<script>/* se-theme-init — 라이트 기본 · 🌓 딥 네이비 다크(se-theme) */ '
+              '(function(){var t=\'light\';try{t=localStorage.getItem(\'se-theme\')||\'light\';}catch(e){}'
+              'if(t!==\'dark\'){t=\'light\';}document.documentElement.setAttribute(\'data-theme\',t);})();</script>')
+
+THEME_BTN = ('<button class="theme-toggle" id="themeToggle" type="button" aria-label="테마 전환" '
+             'aria-pressed="false" title="다크 톤으로 전환">🌓</button>')
+
+THEME_JS = """  <script>/* se-theme-toggle — 🌓 라이트 ↔ 딥 네이비 다크 2톤 (에볼브 게이트) */
+  (function () {
+    var root = document.documentElement, KEY = 'se-theme';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var BG = { light: '#FBF7EF', dark: '#0b101b' };
+    var btn = document.getElementById('themeToggle');
+    function paint(t) {
+      if (t !== 'dark') t = 'light';
+      root.setAttribute('data-theme', t);
+      if (meta) meta.setAttribute('content', BG[t]);
+      if (btn) {
+        btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+        btn.setAttribute('title', t === 'dark' ? '라이트 톤으로 전환' : '다크 톤으로 전환');
+      }
+      return t;
+    }
+    if (btn) btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      paint(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      if (window.gtag) { try { gtag('event', 'theme_switch', { theme: next, page: 'deals' }); } catch (e) {} }
+    });
+    paint(root.getAttribute('data-theme') || 'light');
+  })();
+  </script>
 """
 
 MODAL_JS = """
@@ -487,7 +542,7 @@ MODAL_JS = """
         <input name="country" required placeholder="{field_country}" autocomplete="country-name">
         <button class="btn" type="submit">{submit}</button>
         <p style="font-size:11px;color:var(--muted);margin:10px 0 0">{privacy_note}</p>
-        <p id="resErr" style="display:none;color:#B91C1C;font-size:12.5px">{err_msg}</p>
+        <p id="resErr" style="display:none;color:var(--danger);font-size:12.5px">{err_msg}</p>
         <button type="button" data-res-close style="width:100%;margin-top:8px;padding:10px;border:0;background:transparent;cursor:pointer;color:var(--muted)">{close_label}</button>
       </form>
       <p id="resDone" style="display:none;color:var(--accent);font-weight:700">{done_msg}</p>
@@ -618,8 +673,9 @@ def render_lang_page(data, code, ui):
     close_label = {"ja": "閉じる", "zh": "关闭", "es": "Cerrar", "fr": "Fermer", "hi": "बंद करें"}.get(code, "Close")
 
     return f'''<!doctype html>
-<html lang="{code}">
+<html lang="{code}" data-theme="light">
 <head>
+{THEME_INIT}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {robots}
@@ -651,6 +707,7 @@ def render_lang_page(data, code, ui):
         <nav class="langs" aria-label="Language">
           {switcher}
         </nav>
+        {THEME_BTN}
         <a class="top-cta" href="/deals/partner/">{esc(ui["partner_cta"])}</a>
       </div>
     </header>
@@ -685,6 +742,7 @@ def render_lang_page(data, code, ui):
     }})();
   </script>
 {_modal_html(ui, close_label)}
+{THEME_JS}
 </body>
 </html>
 '''
@@ -704,8 +762,9 @@ def render_ko_slot_page(data, s):
         [f'<link rel="alternate" hreflang="{c}" href="https://shortsevolve.com{info["path"]}">' for c, info in LANGS.items()] +
         [f'<link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/">'])
     return f'''<!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
+{THEME_INIT}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="generator" content="{GENERATOR_MARK}">
@@ -733,7 +792,10 @@ def render_ko_slot_page(data, s):
         <img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="에볼브 게이트">
         <span>EVOLVE GATE</span>
       </a>
-      <nav class="langs" aria-label="Language">{build_lang_switcher("ko")}</nav>
+      <div class="top-right">
+        <nav class="langs" aria-label="Language">{build_lang_switcher("ko")}</nav>
+        {THEME_BTN}
+      </div>
     </header>
     <section class="hero">
       <p class="kicker">{esc(KO_UI["kicker"])} · SLOT {s["slot"]:02d}</p>
@@ -749,6 +811,7 @@ def render_ko_slot_page(data, s):
   </div>
   <script>window.__SE_RESERVE_SUBJ__ = '오픈 알림 예약'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/{esc(s["slug"])}/';</script>
 {_modal_html(KO_UI, "닫기")}
+{THEME_JS}
 </body>
 </html>
 '''
