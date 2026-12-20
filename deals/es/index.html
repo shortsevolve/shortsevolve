@@ -34,190 +34,517 @@
 <link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/">
 <link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/">
 <link rel="icon" href="https://shortsevolve.com/deals/assets/logo.jpg">
-<style>
-  :root{--bg:#F5F7F3;--card:#FCFAF4;--ink:#1D1A16;--ink2:#4A4237;--muted:#5E6659;--muted2:#7D8478;--gold:#8A6A1E;--gold2:#A8842F;--goldsoft:#EFEBDD;--goldline:rgba(138,106,30,.30);--coral:#DD5238;--coraldeep:#BF3F27;--coralsoft:#FBEDE7;--line:#E2E8E1;--danger:#B91C1C}
+<style>  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 쇼룸 v3.0 (아이보리·샴페인 골드·딥 포레스트 · 에메랄드·골드 글래스 아틀리에) ── */
+  :root{
+    color-scheme: light;
+    --bg:#F5F7F3; --bg2:#EDF2EC; --paper:#FCFAF4; --card:#FCFAF4;
+    --ink:#1D1A16; --ink2:#4A4237; --muted:#525A4E; --muted2:#5E6659;
+    --gold:#7E6117; --gold2:#7E6117; --goldsoft:#EFEBDD; --goldline:rgba(138,106,30,.30);
+    --coral:#C4452C; --coraldeep:#A8381F; --coralsoft:#FBEDE7; --coralink:#B03A22;
+    --line:#E2E8E1; --line2:#EDF1EB; --danger:#B3261E; --ok:#0E7A4F;
+    --glass:rgba(255,253,247,.72); --glass-soft:rgba(255,253,247,.56); --glass-line:rgba(154,122,31,.30); --glass-hi:rgba(255,255,255,.85);
+    --glow-emerald:rgba(14,122,79,.14); --glow-gold:rgba(154,122,31,.14);
+    --grid-line:rgba(18,21,28,.04);
+    --shadow:0 16px 40px rgba(46,60,48,.08);
+    --shadow-lg:0 32px 78px rgba(46,60,48,.12);
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --serif:Georgia,"Noto Serif JP","Noto Serif SC","Noto Serif",serif;
+    --navh:60px;
+  }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
-  .wrap{width:min(1040px,100% - 32px);margin:0 auto;padding:20px 0 60px}
-  .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-  .top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;color:inherit;letter-spacing:.02em}
-  .brand img{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px var(--goldline)}
-  .langs{display:flex;flex-wrap:wrap;gap:5px}
-  .langs a{padding:5px 9px;border-radius:999px;border:1px solid var(--line);font-size:11.5px;text-decoration:none;color:var(--muted);background:var(--card)}
-  .langs a.active{background:var(--ink);color:#F8EEDB;border-color:var(--ink);font-weight:700}
-  .top-cta{padding:8px 13px;border-radius:999px;background:var(--ink);color:#F8EEDB;font-size:11.5px;font-weight:800;text-decoration:none}
-  .top-cta:hover{background:var(--coral)}
-  .hero{padding:26px 0 18px}
-  .kicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--gold);margin:0 0 6px}
-  h1{margin:0 0 10px;font-size:clamp(24px,4vw,38px);line-height:1.2;letter-spacing:-.02em}
-  .sub{margin:0;color:var(--muted);max-width:640px;font-size:14px}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
-  .grid.single{grid-template-columns:minmax(0,620px)}
-  .card{background:var(--card);border:1px solid var(--goldline);border-radius:20px;padding:0;overflow:hidden;box-shadow:0 16px 40px rgba(74,56,25,.08);display:flex;flex-direction:column;transition:border-color .15s ease,box-shadow .15s ease}
-  .grid:not(.single) .card{cursor:pointer}
-  .grid:not(.single) .card:hover{border-color:var(--gold2)}
-  .grid:not(.single) .card[data-main="1"]{grid-column:1 / -1;order:-1;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);cursor:default;box-shadow:0 30px 70px rgba(74,56,25,.14);border-color:var(--gold2)}
-  .card .media{position:relative;background:#F4EAD8;overflow:hidden}
-  .card .media img,.card .media video{display:block;width:100%;height:100%;object-fit:cover}
-  .card .media > img{aspect-ratio:1/1}
-  .card .body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1;min-width:0}
-  .card[data-main="1"] .body{padding:24px 26px}
-  .slot-tag{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--gold);background:var(--goldsoft);border:1px solid var(--goldline);padding:4px 10px;border-radius:999px}
-  .card h2{margin:9px 0 6px;font-size:17px;line-height:1.35;letter-spacing:-.01em}
-  .card[data-main="1"] h2{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
-  .desc{margin:0 0 12px;color:var(--muted);font-size:13.5px}
-  .price{margin:0 0 14px;font-size:19px;font-weight:900;color:var(--ink)}
-  .card[data-main="1"] .price{font-size:24px;margin-top:auto}
-  .btn{width:100%;padding:14px 18px;border:0;border-radius:12px;background:var(--ink);color:#F8EEDB;font:inherit;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;display:block;margin-top:auto}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    word-break:keep-all; overflow-wrap:break-word;
+  }
+  body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.028;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  button{font-family:inherit}
+  ::selection{background:rgba(212,175,55,.32); color:var(--ink)}
+  :focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .wrap{width:min(1120px,100% - 40px); margin-inline:auto; position:relative}
+  main, .topbar, .lang-rail, footer{position:relative; z-index:1}
+  .sr-only{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  /* ── 상단 바 (글래스 · 골드 헤어라인) ── */
+  .topbar{position:sticky; top:0; z-index:60; background:rgba(252,249,243,.9); -webkit-backdrop-filter:blur(18px) saturate(1.25); backdrop-filter:blur(18px) saturate(1.25); border-bottom:1px solid var(--line)}
+  .topbar::before{content:""; position:absolute; left:0; right:0; top:0; height:1px; pointer-events:none; background:linear-gradient(90deg,transparent 2%, var(--gold2) 24%, #C9A548 50%, var(--gold2) 76%, transparent 98%); opacity:.65}
+  .nav{display:flex; align-items:center; gap:10px; min-height:var(--navh)}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0; text-decoration:none; color:inherit}
+  .brand img{width:32px; height:32px; border-radius:50%; object-fit:cover; flex:0 0 auto; box-shadow:0 0 0 1px var(--goldline), 0 6px 14px -8px rgba(0,0,0,.5)}
+  .brand-txt{display:flex; flex-direction:column; line-height:1.12; min-width:0}
+  .brand-txt strong{font-size:14px; font-weight:900; letter-spacing:.02em; white-space:nowrap; color:var(--ink)}
+  .brand-txt span{font-size:9px; letter-spacing:.22em; color:var(--gold2); font-weight:800; white-space:nowrap}
+  .nav-spacer{flex:1 1 auto}
+  .nav-partner{display:inline-flex; align-items:center; gap:5px; min-height:38px; padding:0 14px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:12px; font-weight:800; white-space:nowrap; transition:background-color .16s ease, transform .16s var(--ease)}
+  .nav-partner:hover{background:var(--coral); transform:translateY(-1px)}
+  .nav-partner:active{transform:none}
+
+  /* ── 언어 레일 (14개국어 · 가로 스크롤 칩) ── */
+  .lang-rail{border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(252,250,244,.65), rgba(245,247,243,0))}
+  .langs{display:flex; align-items:center; gap:6px; width:min(1120px,100% - 40px); margin-inline:auto; padding:7px 0; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch}
+  .langs::-webkit-scrollbar{display:none}
+  .langs a{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-height:30px; padding:0 11px; border-radius:999px; border:1px solid var(--line); font-size:11.5px; font-weight:700; line-height:1; text-decoration:none; color:var(--muted); background:var(--paper); white-space:nowrap; transition:border-color .16s ease, color .16s ease, background-color .16s ease}
+  .langs a:hover{border-color:var(--gold2); color:var(--ink)}
+  .langs a.active{background:var(--ink); color:#F8EEDB; border-color:var(--ink); font-weight:800}
+
+  /* ── 히어로: 카피 + 20초 브랜드 CF 글래스 뷰어 ── */
+  .hero{position:relative; padding:30px 0 10px; overflow:hidden}
+  .hero::before{content:""; position:absolute; inset:-30px -8% -20px; pointer-events:none; background-image:linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size:56px 56px; -webkit-mask-image:radial-gradient(110% 90% at 30% 24%, #000 0%, rgba(0,0,0,.5) 46%, transparent 76%); mask-image:radial-gradient(110% 90% at 30% 24%, #000 0%, rgba(0,0,0,.5) 46%, transparent 76%)}
+  .hero::after{content:""; position:absolute; inset:0; pointer-events:none; z-index:0; background:radial-gradient(540px 320px at 88% 40%, var(--glow-gold) 0%, transparent 70%), radial-gradient(460px 300px at 4% 6%, var(--glow-emerald) 0%, transparent 72%)}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) clamp(132px,20vw,236px); gap:clamp(16px,3.4vw,44px); align-items:center; z-index:1}
+  .hero-copy{min-width:0}
+  .hero-kicker{margin:0; display:flex; align-items:center; flex-wrap:wrap; gap:4px 9px; font-size:10.5px; font-weight:800; letter-spacing:.2em; color:var(--gold2); line-height:1.45}
+  .hero-kicker::before{content:""; width:24px; height:1px; background:currentColor; flex:0 0 auto; opacity:.8}
+  .hero h1{margin:12px 0 0; font-size:clamp(24px,3.7vw,43px); line-height:1.2; letter-spacing:-.035em; font-weight:800; color:var(--ink); text-wrap:balance}
+  .hero-lead{margin:13px 0 0; max-width:36em; font-size:14px; line-height:1.78; color:var(--muted)}
+  .hero-tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:16px}
+  .hero-tag{display:inline-flex; align-items:center; gap:6px; min-height:30px; padding:0 11px; border-radius:999px; border:1px solid var(--goldline); background:rgba(255,255,255,.66); font-size:11px; font-weight:700; color:var(--ink2); white-space:nowrap}
+  .hero-tag:first-child::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--gold2); box-shadow:0 0 0 3px var(--goldsoft)}
+  .hero-cf{position:relative; margin:0; width:100%; max-width:236px; justify-self:end}
+  .cf-halo{position:absolute; inset:-14% -22%; z-index:0; pointer-events:none; background:radial-gradient(52% 46% at 50% 42%, var(--glow-emerald), transparent 70%), radial-gradient(42% 38% at 62% 66%, var(--glow-gold), transparent 72%); filter:blur(22px); animation:halo-pulse 6s ease-in-out infinite alternate}
+  @keyframes halo-pulse{from{opacity:.72; transform:scale(.97)} to{opacity:1; transform:scale(1.03)}}
+  .cf-frame{position:relative; z-index:1; aspect-ratio:9/16; padding:6px; border-radius:30px; overflow:hidden;
+    background:linear-gradient(155deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.58) 24%, rgba(154,122,31,.46) 62%, rgba(255,255,255,.74) 100%);
+    box-shadow:0 34px 74px rgba(46,60,48,.22), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
+  .cf-frame video{position:relative; display:block; width:100%; height:100%; object-fit:cover; border-radius:24px; background:#0B1E18}
+  .cf-glass{position:absolute; inset:6px; border-radius:24px; pointer-events:none; background:linear-gradient(150deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.05) 20%, transparent 42%, transparent 78%, rgba(212,175,55,.12) 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+  .cf-sheen{position:absolute; top:-20%; bottom:-20%; width:42%; left:-70%; pointer-events:none; background:linear-gradient(100deg, transparent, rgba(255,255,255,.3), transparent); transform:skewX(-16deg); animation:cf-sheen 8s ease-in-out infinite}
+  @keyframes cf-sheen{0%,58%{left:-70%} 88%,100%{left:140%}}
+  .cf-corner{position:absolute; z-index:2; width:22px; height:22px; border:1.5px solid var(--gold2); pointer-events:none; opacity:.9}
+  .cf-corner-tl{left:-7px; top:-7px; border-right:0; border-bottom:0; border-radius:9px 0 0 0}
+  .cf-corner-br{right:-7px; bottom:-7px; border-left:0; border-top:0; border-radius:0 0 9px 0}
+  .cf-pill{position:absolute; z-index:3; top:16px; left:16px; display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; border:1px solid var(--glass-line); background:rgba(8,28,22,.62); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); color:#F8F3E4; font-size:9.5px; font-weight:800; letter-spacing:.14em; line-height:1; box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+  .cf-pill i{width:5px; height:5px; border-radius:50%; background:#E5C76B; box-shadow:0 0 0 3px rgba(229,199,107,.22)}
+  .hero-cf figcaption{margin-top:10px; display:flex; align-items:center; justify-content:center; gap:6px; font-size:10.5px; font-weight:700; letter-spacing:.02em; color:var(--muted); text-align:center}
+  .hero-cf figcaption b{color:var(--gold2); font-variant-numeric:tabular-nums; font-weight:800}
+  .hero-cf figcaption i{font-style:normal; color:var(--coralink); font-size:8px}
+
+  /* ── 공통 섹션 헤드 + 번호 칩 ── */
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; margin-bottom:18px}
+  .sec-head .kicker, .sec-kicker{width:100%; margin:0 0 4px; display:flex; align-items:center; gap:8px; font-size:10px; font-weight:800; letter-spacing:.2em; color:var(--gold2); line-height:1.5}
+  .sec-idx{display:inline-grid; place-items:center; min-width:26px; height:21px; padding:0 6px; border-radius:7px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:10.5px; font-weight:800; letter-spacing:.04em; line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(20px,2.6vw,28px); line-height:1.28; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
+  .sec-note{font-size:11.5px; font-weight:600; color:var(--muted2)}
+
+  /* ── 1 + 4 럭셔리 부티크 쇼케이스 (원테이블 카드) ── */
+  .showcase{padding-top:24px}
+  .gate-show{display:block; scroll-margin-top:calc(var(--navh) + 14px)}
+  .gate-show .card{display:none; background:var(--paper); border:1px solid var(--goldline); border-radius:26px; overflow:hidden; box-shadow:var(--shadow-lg)}
+  .gate-show .card[data-main="1"]{display:grid; grid-template-columns:minmax(0,344px) minmax(0,1fr)}
+  .card{background:var(--paper); border:1px solid var(--goldline); border-radius:26px; overflow:hidden; box-shadow:var(--shadow-lg)}
+  .card .media{padding:22px 22px 24px; background:linear-gradient(180deg,#F8F1E3 0%,#F1E7D3 100%); border-inline-end:1px solid var(--goldline); display:flex; flex-direction:column; gap:14px; min-width:0; align-items:center; justify-content:center}
+  .media-stage{position:relative; width:100%; max-width:300px; margin:0 auto; aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:#EADCC0; border:1px solid var(--goldline); box-shadow:0 16px 36px rgba(84,62,24,.16)}
+  .media-stage video, .media-stage img{width:100%; height:100%; object-fit:cover; display:block; background:#0B1E18}
+  .card .body{padding:32px 36px 30px; display:flex; flex-direction:column; min-width:0}
+  .card .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .slot-tag{display:inline-flex; align-items:center; gap:6px; align-self:flex-start; font-size:11px; font-weight:800; letter-spacing:.04em; color:var(--gold2); background:var(--goldsoft); border:1px solid var(--goldline); padding:6px 12px; border-radius:999px; line-height:1.35}
+  .gate-badge{flex:0 0 auto; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--coralink); border:1px solid rgba(196,69,44,.32); background:var(--coralsoft); padding:5px 10px; border-radius:8px; white-space:nowrap; line-height:1.35}
+  .card h2{margin:16px 0 0; font-size:clamp(21px,2.7vw,32px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
+  .card .desc{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.72}
+  .card .price-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:22px; padding-top:20px; border-top:1px solid var(--line)}
+  .price-box{min-width:0}
+  .card .price{margin:0; font-size:clamp(19px,2.3vw,26px); font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.3; font-variant-numeric:tabular-nums}
+  .card .price-sub{display:block; margin-top:4px; font-size:12px; font-weight:600; color:var(--muted)}
+  .bundle-box{margin-top:18px; padding:14px 16px; border-radius:14px; border:1px dashed var(--goldline); background:linear-gradient(180deg,#FCF8EF,#F8F1E4)}
+  .bundle-k{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.1em; color:var(--gold2)}
+  .bundle-box p{margin:5px 0 0; font-size:12.5px; line-height:1.68; color:var(--ink2)}
+  .bundle-mini-text{display:none}
+  .bundle-box.is-mini{margin-top:14px; padding:0; border:0; background:none; border-radius:0}
+  .bundle-box.is-mini .bundle-k, .bundle-box.is-mini .bundle-full{display:none}
+  .bundle-box.is-mini .bundle-mini-text{display:inline-flex; align-items:center; gap:6px; margin:0; padding:4px 11px; border-radius:999px; border:1px solid var(--goldline); background:var(--goldsoft); font-size:10.5px; font-weight:800; letter-spacing:.02em; line-height:1.45; color:var(--gold2)}
+  .bundle-box.is-mini .bundle-mini-text::before{content:""; width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.7}
+  .cta-wrap{margin-top:auto; padding-top:22px}
+  .btn{width:100%; min-height:52px; margin:0; padding:15px 20px; border:0; border-radius:16px; background:var(--ink); color:#F8EEDB; font:inherit; font-size:15px; font-weight:800; letter-spacing:-.01em; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-align:center; text-decoration:none; box-shadow:0 14px 28px rgba(29,26,22,.18); transition:background-color .16s ease, transform .14s var(--ease), box-shadow .16s ease}
   .btn:hover{background:var(--coral)}
-  .coming{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.88) 0%, rgba(255,255,255,0) 58%), linear-gradient(158deg,#FBF4E4 0%,#F2E2C4 46%,#E4CDA0 100%)}
-  .coming::before{content:"";position:absolute;inset:9px;border:1px solid rgba(169,133,75,.36);border-radius:12px;pointer-events:none}
-  .coming b{position:relative;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);white-space:nowrap}
-  .coming span{position:relative;font-size:clamp(20px,3vw,32px);font-weight:900;letter-spacing:.05em;color:var(--ink);line-height:1.1;white-space:nowrap}
-  .coming small{position:relative;font-size:10px;font-weight:700;color:var(--muted);padding:0 6px}
-  .card[data-main="1"] .coming{aspect-ratio:auto;min-height:100%;height:100%}
-  .grid:not(.single) .card:not([data-main="1"]) .media{height:148px}
-  .grid:not(.single) .card:not([data-main="1"]) .coming{aspect-ratio:auto;height:100%;min-height:0}
-  .grid:not(.single) .card:not([data-main="1"]) .coming span{font-size:clamp(17px,2.4vw,26px)}
-  /* 5게이트 슬림 가로 탭 바 [01 | 02 | 03 | 04 | 05] — 메인 쇼케이스 바로 아래 1줄 (2026-12-21 · 루나 ④) */
-  .gate-show{display:block;margin-top:18px}
-  .gate-show .card{display:none;border-color:var(--gold2);box-shadow:0 30px 70px rgba(74,56,25,.14)}
-  .gate-show .card[data-main="1"]{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
-  .gate-show .card[data-main="1"] .media{min-height:100%}
-  .gate-show .card[data-main="1"] .coming{aspect-ratio:auto;min-height:100%;height:100%}
-  .gate-show .card .body{padding:24px 26px}
-  .gate-show .card h2{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
-  .gate-show .card .desc{font-size:14px}
-  .gate-show .card .price{font-size:24px;margin-top:auto}
-  .gate-tabs{display:flex;gap:8px;margin-top:12px}
-  .gate-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 6px 9px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink2);cursor:pointer;font:inherit;text-align:center;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
-  .gate-tab:hover{border-color:var(--gold2);transform:translateY(-2px)}
-  .gate-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .gate-tab .gt-top{font-size:8.5px;font-weight:800;letter-spacing:.18em;color:var(--gold);white-space:nowrap}
-  .gate-tab .gt-no{font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:1;font-weight:700;color:var(--ink);letter-spacing:.02em}
-  .gate-tab .gt-state{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--muted2)}
-  .gate-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);box-shadow:0 16px 40px rgba(74,56,25,.12)}
+  .btn:active{transform:translateY(1px)}
+  .cta-note{margin:10px 0 0; font-size:11px; line-height:1.65; color:var(--muted2); text-align:center}
+  .card form{margin:0}
+
+  /* ── COMING SOON 슬롯 · 샴페인 골드 럭셔리 카드 ── */
+  .coming{position:relative; width:100%; height:100%; min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:22px 16px; text-align:center; overflow:hidden;
+    background:radial-gradient(120% 78% at 50% 0%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 56%), linear-gradient(158deg,#FBF4E4 0%,#F2E2C4 46%,#E4CDA0 100%)}
+  .coming::before{content:""; position:absolute; inset:10px; border:1px solid rgba(169,133,75,.4); border-radius:11px; pointer-events:none}
+  .coming::after{content:""; position:absolute; inset:14px; border:1px solid rgba(169,133,75,.18); border-radius:8px; pointer-events:none}
+  .coming-watermark{position:absolute; left:50%; top:45%; transform:translate(-50%,-50%); font-family:var(--serif); font-size:clamp(84px,15vw,132px); font-weight:700; letter-spacing:-.04em; color:rgba(169,133,75,.14); line-height:1; pointer-events:none; user-select:none}
+  .coming-crown{position:relative; width:40px; height:auto; color:var(--gold2); margin-top:-6px}
+  .coming-kicker{position:relative; margin:0; font-size:10.5px; font-weight:800; letter-spacing:.18em; color:var(--gold2); white-space:nowrap}
+  .coming-orn{position:relative; display:block; width:42px; height:1px; background:var(--gold2)}
+  .coming-orn::after{content:""; position:absolute; left:50%; top:50%; width:6px; height:6px; border:1px solid var(--gold2); background:#F5EAD5; transform:translate(-50%,-50%) rotate(45deg)}
+  .coming-label{position:relative; margin:0; font-size:12px; font-weight:800; color:var(--ink); line-height:1.45}
+  .coming-desc{position:relative; margin:0; max-width:15em; font-size:10px; font-weight:600; line-height:1.6; color:var(--muted)}
+
+  /* ── 5게이트 슬림 가로 탭 바 [01 | 02 | 03 | 04 | 05] ── */
+  .gate-tabs{display:flex; gap:8px; margin-top:12px; scroll-margin-top:calc(var(--navh) + 10px)}
+  .gate-tab{flex:1 1 0; min-width:0; min-height:56px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:10px 6px 9px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--ink2); cursor:pointer; font:inherit; text-align:center; transition:border-color .16s ease, transform .18s var(--ease), box-shadow .18s ease, background-color .16s ease}
+  .gate-tab:hover{border-color:var(--gold2); transform:translateY(-2px)}
+  .gate-tab:active{transform:translateY(0)}
+  .gate-tab:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .gate-tab .gt-top{font-size:8.5px; font-weight:800; letter-spacing:.18em; color:var(--gold2); white-space:nowrap}
+  .gate-tab .gt-no{font-family:Georgia,"Times New Roman",serif; font-size:22px; line-height:1; font-weight:700; color:var(--ink); letter-spacing:.02em}
+  .gate-tab .gt-state{max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:9.5px; font-weight:800; letter-spacing:.04em; color:var(--muted2)}
+  .gate-tab[aria-selected="true"]{background:var(--ink); border-color:var(--ink); box-shadow:var(--shadow)}
   .gate-tab[aria-selected="true"] .gt-top{color:#E7C98B}
   .gate-tab[aria-selected="true"] .gt-no{color:#F8EEDB}
   .gate-tab[aria-selected="true"] .gt-state{color:#D9C9A8}
-  .foot{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  .foot a{color:var(--gold);font-weight:700;text-decoration:none}
-  .modal{position:fixed;inset:0;background:rgba(20,16,10,.55);display:none;place-items:center;padding:16px;z-index:100}
+
+  /* ── 1줄 3단계 신뢰 바 ── */
+  .trust-bar{margin-top:34px; border-top:1px solid var(--goldline); border-bottom:1px solid var(--goldline); background:linear-gradient(180deg,#FCF8EF,#F7F0E2)}
+  .trust-in{display:flex; align-items:center; justify-content:center; gap:12px; min-height:52px; padding:10px 0; font-size:12.5px; font-weight:700; color:var(--ink2); flex-wrap:wrap}
+  .trust-step{display:inline-flex; align-items:center; gap:7px; white-space:nowrap}
+  .trust-step b{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--ink); color:#F6E9CE; font-size:10.5px; font-weight:800; flex:0 0 auto}
+  .trust-arrow{color:var(--gold2); font-weight:800}
+
+  /* ── FAQ 아코디언 (4문 · 기본 접힘) ── */
+  .faq-sec{padding:40px 0 6px}
+  .faq-wrap{max-width:820px; margin:0 auto}
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line); transition:background-color .16s ease}
+  .faq summary{cursor:pointer; list-style:none; min-height:54px; padding:18px 4px; font-size:14px; font-weight:700; color:var(--ink); display:flex; align-items:flex-start; gap:10px; line-height:1.55}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"Q"; flex:0 0 auto; display:inline-grid; place-items:center; width:21px; height:21px; border-radius:6px; background:var(--goldsoft); color:var(--gold2); font-size:11px; font-weight:800; margin-top:2px}
+  .faq summary::after{content:"+"; margin-inline-start:auto; color:var(--gold2); font-size:17px; font-weight:600; line-height:1.2; transition:transform .18s var(--ease)}
+  .faq details[open] summary::after{content:"–"}
+  .faq summary:hover{color:var(--gold2)}
+  .faq .a{padding:0 4px 19px 35px; font-size:12.5px; line-height:1.82; color:var(--muted)}
+  .faq .a b{color:var(--ink); font-weight:700}
+
+  /* ── 맨 아래 1줄 슬림 배너 (제휴사 입점) ── */
+  .partner-banner{border-top:1px solid var(--goldline); background:var(--ink); color:#EFE3CD; margin-top:34px}
+  .partner-banner .wrap{display:flex; align-items:center; justify-content:space-between; gap:10px 16px; min-height:54px; padding:10px 0; flex-wrap:wrap}
+  .pb-text{margin:0; font-size:12.5px; font-weight:700; color:#EFE3CD; letter-spacing:.01em}
+  .pb-text b{color:#E7C98B; font-weight:800}
+  .pb-text .dot{opacity:.45; margin:0 5px}
+  .pb-btn{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; min-height:38px; padding:0 15px; border-radius:999px; background:#F3E6CB; color:#1D1A16; font-size:12px; font-weight:800; transition:background-color .16s ease, transform .16s var(--ease)}
+  .pb-btn:hover{background:#E7C98B; transform:translateY(-1px)}
+
+  /* ── 푸터 ── */
+  footer{padding:30px 0 40px; background:var(--bg); color:var(--muted2); font-size:11.5px}
+  .foot-top{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between}
+  .foot-links{display:flex; flex-wrap:wrap; gap:8px 16px; font-weight:600}
+  .foot-links a{display:inline-flex; align-items:center; min-height:32px}
+  .foot-links a:hover{color:var(--ink)}
+
+  /* ── 예약 모달 ── */
+  .modal{position:fixed; inset:0; z-index:120; display:none; place-items:center; padding:16px}
   .modal.open{display:grid}
-  .panel{background:#FFFDF9;border:1px solid var(--goldline);border-radius:20px;padding:24px;max-width:420px;width:100%}
-  .panel input{width:100%;padding:11px 12px;margin:6px 0 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
-  @media (max-width:760px){
-    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .card[data-main="1"]{grid-template-columns:1fr}
-    .card .body{padding:12px 11px 14px}
-    .card h2{font-size:13px}
-    .desc{font-size:11px}
-    .price{font-size:15px}
-    .slot-tag{font-size:9px;padding:3px 8px}
-    .card[data-main="1"] .body{padding:18px 16px}
-    .card[data-main="1"] h2{font-size:20px}
-    .card[data-main="1"] .price{font-size:21px}
-    .btn{padding:11px 10px;font-size:12.5px}
-    .card[data-main="1"] .btn{padding:14px 16px;font-size:14px}
-    .coming b{font-size:8px;letter-spacing:.1em}
-    .coming span{font-size:clamp(15px,5vw,24px)}
-    .coming small{display:none}
-    .grid:not(.single) .card:not([data-main="1"]) .media{height:92px}
-    .grid:not(.single) .card:not([data-main="1"]) .coming span{font-size:19px}
-    .gate-show .card[data-main="1"]{grid-template-columns:1fr}
-    .gate-show .card .body{padding:18px 16px}
-    .gate-show .card h2{font-size:20px}
-    .gate-show .card .price{font-size:21px}
-    .gate-tabs{gap:5px;margin-top:10px}
-    .gate-tab{padding:8px 2px 7px;border-radius:11px;gap:1px}
-    .gate-tab .gt-top{font-size:7px;letter-spacing:.1em}
+  .modal::before{content:""; position:absolute; inset:0; background:rgba(20,16,10,.55); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px)}
+  .panel{position:relative; width:min(440px,100%); max-height:88vh; overflow:auto; background:#FFFDF9; border:1px solid var(--goldline); border-radius:22px; padding:28px 26px 24px; box-shadow:0 40px 100px rgba(20,15,8,.35)}
+  .panel-x{position:absolute; top:12px; inset-inline-end:12px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--muted); font-size:14px; line-height:1; cursor:pointer; display:grid; place-items:center}
+  .panel-x:hover{color:var(--ink); border-color:var(--gold2)}
+  .panel-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--gold2)}
+  .panel h3{margin:0; padding-inline-end:40px; font-size:20px; line-height:1.35; letter-spacing:-.02em; font-weight:800; color:var(--ink)}
+  .panel .modal-desc{margin:8px 0 0; font-size:12.5px; line-height:1.7; color:var(--muted)}
+  .panel form{margin-top:6px}
+  .panel input{width:100%; min-height:46px; padding:12px 13px; margin:6px 0 0; border:1px solid var(--line); border-radius:11px; font:inherit; font-size:14px; background:#fff; color:var(--ink)}
+  .panel input:focus{outline:none; border-color:var(--gold2); box-shadow:0 0 0 3px rgba(169,133,75,.16)}
+  .panel .btn{margin-top:14px}
+  .panel-privacy{margin:10px 0 0; font-size:10.5px; line-height:1.6; color:var(--muted2)}
+  .panel-err{margin:10px 0 0; display:none; color:var(--danger); font-size:12.5px}
+  .panel-close{width:100%; min-height:44px; margin-top:6px; padding:10px; border:0; background:transparent; cursor:pointer; color:var(--muted); font:inherit; font-size:13px; font-weight:700}
+  .panel-done{margin:14px 0 0; display:none; color:var(--ok); font-weight:700; font-size:13.5px; line-height:1.6}
+
+  /* ── 하단 고정 바 (모바일 · 메인 CTA가 화면 밖이면 표시) ── */
+  .dock{position:fixed; left:0; right:0; bottom:0; z-index:80; border-top:1px solid var(--goldline); background:rgba(29,26,22,.96); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); transform:translateY(105%); visibility:hidden; transition:transform .22s ease, visibility 0s linear .22s}
+  .dock.on{transform:translateY(0); visibility:visible; transition:transform .22s ease}
+  .dock-in{display:flex; align-items:center; gap:12px; width:min(560px,100% - 28px); margin-inline:auto; padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+  .dock-txt{min-width:0; line-height:1.3}
+  .dock-txt span{display:block; font-size:10.5px; font-weight:600; color:#B8AA93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dock-txt b{display:block; font-size:14px; font-weight:800; letter-spacing:-.02em; margin-top:2px; color:#F8EEDB; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dock .dock-cta{margin-inline-start:auto; flex:0 0 auto; min-height:44px; padding:0 16px; border:0; border-radius:12px; background:var(--coral); color:#fff; font:inherit; font-size:13px; font-weight:800; cursor:pointer}
+  @media (min-width:761px){ .dock{display:none} }
+
+  /* ── 단일 상품 랜딩 (/deals/{slug}/) ── */
+  .grid.single{display:grid; grid-template-columns:minmax(0,1fr); margin-top:18px}
+  .grid.single .card{display:grid; grid-template-columns:minmax(0,344px) minmax(0,1fr)}
+  .back-link{display:inline-flex; align-items:center; min-height:44px; margin-top:16px; color:var(--gold2); font-weight:800; text-decoration:none}
+
+  /* ── 반응형 ── */
+  @media (max-width:860px){
+    :root{ --navh:52px; }
+    .wrap{width:min(1120px,100% - 30px)}
+    .langs{width:min(1120px,100% - 30px); padding:6px 0}
+    .langs a{min-height:44px; padding:0 13px; font-size:12px}
+    .brand-txt span{display:none}
+    .brand-txt strong{font-size:13px}
+    .brand img{width:28px; height:28px}
+    .nav-partner{min-height:44px; padding:0 12px; font-size:11px}
+    .hero{padding:18px 0 6px}
+    .hero-kicker{font-size:9px; letter-spacing:.1em; gap:2px 6px}
+    .hero-kicker::before{width:14px}
+    .hero-lead{font-size:12.5px; line-height:1.68}
+    .hero-tags{gap:5px; margin-top:12px}
+    .hero-tag{padding:0 9px; min-height:28px; font-size:10px}
+    .hero-cf figcaption{flex-wrap:wrap; gap:2px 5px; font-size:9px; margin-top:7px; line-height:1.35}
+    .showcase{padding-top:20px}
+    .gate-show .card[data-main="1"], .grid.single .card{grid-template-columns:1fr}
+    .card .media{border-inline-end:0; border-bottom:1px solid var(--goldline); padding:16px 18px 20px}
+    .media-stage{max-width:264px}
+    .card .body{padding:22px 20px 24px}
+    .card h2{margin-top:13px; font-size:22px}
+    .card .price-row{margin-top:18px; padding-top:16px}
+    .bundle-box{padding:13px 14px}
+    .cta-wrap{padding-top:18px}
+    .btn{min-height:50px; padding:14px 16px; font-size:15px}
+    .gate-tabs{gap:5px; margin-top:10px}
+    .gate-tab{min-height:50px; padding:8px 2px 7px; border-radius:11px; gap:1px}
+    .gate-tab .gt-top{font-size:7px; letter-spacing:.1em}
     .gate-tab .gt-no{font-size:18px}
-    .gate-tab .gt-state{font-size:7.5px;letter-spacing:0}
-    .top-cta{padding:7px 11px;font-size:11px}
+    .gate-tab .gt-state{font-size:7.5px; letter-spacing:0}
+    .trust-bar{margin-top:26px}
+    .trust-in{gap:5px 8px; font-size:10.5px; padding:10px 0; min-height:0}
+    .trust-step{white-space:nowrap; gap:5px}
+    .trust-step b{width:17px; height:17px; font-size:9.5px}
+    .trust-arrow{display:none}
+    .faq-sec{padding:32px 0 4px}
+    .faq summary{font-size:13px; padding:16px 2px; min-height:52px}
+    .faq .a{padding:0 2px 17px 31px; font-size:12px}
+    .partner-banner{margin-top:28px}
+    .partner-banner .wrap{padding:12px 0}
+    .pb-text{font-size:11.5px}
+    .pb-btn{min-height:44px; padding:0 14px; font-size:11.5px}
+    footer{padding:26px 0 34px}
+    body{padding-bottom:76px}
+    .panel{padding:22px 17px}
+    .panel input{font-size:16px}
   }
-  /* 3단계 테마 스위처 [그린 | 라이트 | 다크] · 루프 green → light → dark → green */
-  .theme-switch{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-  .theme-switch button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:26px;padding:0 9px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:10.5px;font-weight:800;letter-spacing:.01em;line-height:1;cursor:pointer;white-space:nowrap;transition:background-color .18s ease,color .18s ease}
+  @media (max-width:400px){
+    .nav{gap:6px}
+    .brand-txt{display:none}
+    .nav-partner{padding:0 10px; font-size:10.5px}
+    .theme-switch button{min-width:30px; min-height:44px; padding:0 4px}
+  }
+  @media (max-width:860px){
+    .foot-links a{min-height:44px}
+  }
+  @media (max-width:359px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-cf{max-width:160px; justify-self:start}
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     3단계 테마 — 라이트(크림·세이지 기본) / 그린(포레스트 에메랄드) / 다크(딥 포레스트)
+     루프 green → light → dark → green · 상단 [그린 | 라이트 | 다크] 알약 스위처
+     ══════════════════════════════════════════════════════════ */
+  .theme-switch{display:inline-flex; align-items:center; gap:2px; flex:0 0 auto; padding:3px; border:1px solid var(--line); border-radius:999px; background:var(--paper); transition:border-color .15s ease, background-color .15s ease}
+  .theme-switch button{display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:30px; padding:0 10px; border:0; border-radius:999px; background:transparent; color:var(--muted); font:inherit; font-size:10.5px; font-weight:800; letter-spacing:.01em; line-height:1; cursor:pointer; white-space:nowrap; transition:background-color .18s ease, color .18s ease}
   .theme-switch button:hover{color:var(--ink)}
-  .theme-switch button[aria-pressed="true"]{background:var(--goldsoft);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--goldline)}
-  .theme-switch button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .theme-switch .ts-dot{display:none;width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+  .theme-switch button[aria-pressed="true"]{background:var(--goldsoft); color:var(--gold2); box-shadow:inset 0 0 0 1px var(--goldline)}
+  .theme-switch button:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .theme-switch .ts-dot{display:none; width:10px; height:10px; border-radius:50%; flex:0 0 auto}
   .theme-switch .ts-g{background:#34D399}
-  .theme-switch .ts-l{background:#F8F5EE;box-shadow:inset 0 0 0 1px rgba(18,21,28,.28)}
-  .theme-switch .ts-d{background:#051C16;box-shadow:inset 0 0 0 1px rgba(242,251,247,.55)}
+  .theme-switch .ts-l{background:#F8F5EE; box-shadow:inset 0 0 0 1px rgba(18,21,28,.28)}
+  .theme-switch .ts-d{background:#051C16; box-shadow:inset 0 0 0 1px rgba(242,251,247,.55)}
   @media (max-width:640px){
-    .theme-switch{padding:2px;gap:1px}
-    .theme-switch button{min-width:24px;min-height:24px;padding:0 5px}
+    .theme-switch{padding:0 2px; gap:1px}
+    .theme-switch button{min-width:32px; min-height:44px; padding:0 4px}
     .theme-switch button span{display:none}
     .theme-switch .ts-dot{display:block}
   }
+
   /* ── 다크: 딥 포레스트 다크 (#051C16 ~ #07261E · 카드 #092D24) ── */
-  html[data-theme="dark"]{color-scheme:dark;--bg:#051C16;--card:#092D24;--ink:#F2FBF7;--ink2:#CBE7DC;--muted:#A9D6C4;--muted2:#8CBBAA;--gold:#D4AF37;--gold2:#E5C76B;--goldsoft:rgba(212,175,55,.14);--goldline:rgba(212,175,55,.34);--coral:#F26B52;--coraldeep:#D9553D;--coralsoft:rgba(242,107,82,.14);--line:rgba(242,251,247,.10);--danger:#FF9E9E;--accent:#7FE3C0}
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#051C16; --bg2:#092D24; --paper:#092D24; --card:#092D24;
+    --ink:#F2FBF7; --ink2:#CBE7DC; --muted:#B3DCCB; --muted2:#A3CFBF;
+    --gold:#D4AF37; --gold2:#E5C76B; --goldsoft:rgba(212,175,55,.16); --goldline:rgba(212,175,55,.36);
+    --coral:#BE4A32; --coraldeep:#A83C26; --coralsoft:rgba(242,107,82,.16); --coralink:#FFB3A0;
+    --line:rgba(242,251,247,.12); --line2:rgba(242,251,247,.07); --danger:#FF9E9E; --ok:#7FE3C0;
+    --glass:rgba(8,32,25,.55); --glass-soft:rgba(234,251,243,.05); --glass-line:rgba(229,199,107,.26); --glass-hi:rgba(255,255,255,.12);
+    --glow-emerald:rgba(52,211,153,.16); --glow-gold:rgba(212,175,55,.16); --grid-line:rgba(242,251,247,.05);
+    --shadow:0 16px 40px rgba(0,0,0,.45); --shadow-lg:0 32px 78px rgba(0,0,0,.55);
+  }
   html[data-theme="dark"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(52,211,153,.10) 0%, rgba(5,28,22,0) 70%) no-repeat, var(--bg)}
-  html[data-theme="dark"] .langs a{background:var(--card);color:var(--muted)}
-  html[data-theme="dark"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A;border-color:var(--gold)}
-  html[data-theme="dark"] .top-cta{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
-  html[data-theme="dark"] .top-cta:hover{background:#C9472F;color:#fff}
-  html[data-theme="dark"] .card{box-shadow:0 16px 40px rgba(0,0,0,.45)}
-  html[data-theme="dark"] .grid:not(.single) .card[data-main="1"]{box-shadow:0 30px 70px rgba(0,0,0,.55)}
-  html[data-theme="dark"] .card .media{background:#0A3328}
-  html[data-theme="dark"] .coming{background:radial-gradient(120% 80% at 50% 0%, rgba(212,175,55,.18) 0%, rgba(212,175,55,0) 58%), linear-gradient(158deg,#0B3A2D 0%,#092D24 46%,#06231B 100%)}
+  html[data-theme="dark"] .topbar{background:rgba(5,28,22,.88)}
+  html[data-theme="dark"] .lang-rail{background:linear-gradient(180deg, rgba(9,45,36,.6), rgba(5,28,22,0))}
+  html[data-theme="dark"] .langs a{background:var(--paper); color:var(--muted)}
+  html[data-theme="dark"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; border-color:var(--gold)}
+  html[data-theme="dark"] .nav-partner{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
+  html[data-theme="dark"] .nav-partner:hover{background:#C9472F; color:#fff}
+  html[data-theme="dark"] .hero-tag{background:rgba(242,251,247,.06)}
+  html[data-theme="dark"] .cf-frame{background:linear-gradient(155deg, rgba(242,251,247,.16) 0%, rgba(242,251,247,.05) 24%, rgba(229,199,107,.34) 62%, rgba(242,251,247,.06) 100%); box-shadow:0 34px 74px rgba(0,0,0,.65), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
+  html[data-theme="dark"] .cf-corner{border-color:var(--gold)}
+  html[data-theme="dark"] .card{box-shadow:0 32px 78px rgba(0,0,0,.55)}
+  html[data-theme="dark"] .card .media{background:linear-gradient(180deg,#0A3328 0%,#07261E 100%)}
+  html[data-theme="dark"] .media-stage{background:#0A3328; box-shadow:0 16px 36px rgba(0,0,0,.5)}
+  html[data-theme="dark"] .coming{background:radial-gradient(120% 78% at 50% 0%, rgba(212,175,55,.18) 0%, rgba(212,175,55,0) 56%), linear-gradient(158deg,#0B3A2D 0%,#092D24 46%,#06231B 100%)}
   html[data-theme="dark"] .coming::before{border-color:rgba(212,175,55,.42)}
-  html[data-theme="dark"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
-  html[data-theme="dark"] .btn:hover{background:#C9472F;color:#fff}
-  html[data-theme="dark"] .modal{background:rgba(2,12,9,.72)}
-  html[data-theme="dark"] .panel{background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.6)}
-  html[data-theme="dark"] .panel input{background:#03130E;color:var(--ink);border-color:var(--line)}
-  html[data-theme="dark"] .foot a{color:var(--gold2)}
-  html[data-theme="dark"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold)}
+  html[data-theme="dark"] .coming::after{border-color:rgba(212,175,55,.20)}
+  html[data-theme="dark"] .coming-watermark{color:rgba(212,175,55,.10)}
+  html[data-theme="dark"] .coming-orn::after{background:#092D24}
+  html[data-theme="dark"] .gate-badge{border-color:rgba(255,179,160,.42)}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold)); border-color:var(--gold)}
   html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
   html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
+  html[data-theme="dark"] .bundle-box{background:linear-gradient(180deg,#0B3529,#092D24)}
+  html[data-theme="dark"] .bundle-box.is-mini{background:none; border:0; padding:0}
+  html[data-theme="dark"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; box-shadow:0 14px 28px rgba(0,0,0,.4)}
+  html[data-theme="dark"] .btn:hover{background:#C9472F; color:#fff}
+  html[data-theme="dark"] .dock .dock-cta, html[data-theme="dark"] .btn:hover, html[data-theme="dark"] .nav-partner:hover, html[data-theme="dark"] .pb-btn:hover{background:#C9472F; color:#fff}
+  html[data-theme="dark"] .trust-bar{background:linear-gradient(180deg,#092D24,#07261E)}
+  html[data-theme="dark"] .trust-step b{background:rgba(212,175,55,.16); color:var(--gold2); border:1px solid var(--goldline)}
+  html[data-theme="dark"] .partner-banner{background:linear-gradient(90deg,#092D24,#051C16); color:#EFE3CD}
+  html[data-theme="dark"] .pb-btn{background:var(--gold2); color:#14110A}
+  html[data-theme="dark"] .modal::before{background:rgba(2,12,9,.72)}
+  html[data-theme="dark"] .panel{background:#092D24; box-shadow:0 40px 100px rgba(0,0,0,.6)}
+  html[data-theme="dark"] .panel-x{background:#0A3328}
+  html[data-theme="dark"] .panel input{background:#03130E; color:var(--ink); border-color:var(--line)}
+  html[data-theme="dark"] .dock{background:rgba(5,28,22,.97); border-top-color:var(--goldline)}
+  html[data-theme="dark"] .dock-txt span{color:#A9D6C4}
+  html[data-theme="dark"] .dock-txt b{color:#F2FBF7}
+
   /* ── 그린: 포레스트 에메랄드 (#0B4E3D ~ #0D3F32 · 카드 #0F5644) ── */
-  html[data-theme="green"]{color-scheme:dark;--bg:#0B4E3D;--card:#0F5644;--ink:#F2FBF7;--ink2:#D7F3E8;--muted:#B5DCCE;--muted2:#A3CFBF;--gold:#E5C76B;--gold2:#F0D98A;--goldsoft:rgba(229,199,107,.14);--goldline:rgba(229,199,107,.40);--coral:#F26B52;--coraldeep:#D9553D;--coralsoft:rgba(242,107,82,.16);--line:rgba(234,251,243,.14);--danger:#FFC1B5;--accent:#6EE7B7}
+  html[data-theme="green"]{
+    color-scheme:dark;
+    --bg:#0B4E3D; --bg2:#0D3F32; --paper:#0F5644; --card:#0F5644;
+    --ink:#F2FBF7; --ink2:#D7F3E8; --muted:#BEE2D4; --muted2:#AFD8C8;
+    --gold:#E5C76B; --gold2:#F0D98A; --goldsoft:rgba(229,199,107,.16); --goldline:rgba(229,199,107,.42);
+    --coral:#C4452C; --coraldeep:#A8381F; --coralsoft:rgba(242,107,82,.16); --coralink:#FFB3A0;
+    --line:rgba(234,251,243,.16); --line2:rgba(234,251,243,.09); --danger:#FFC1B5; --ok:#7FE3C0;
+    --glass:rgba(5,40,32,.5); --glass-soft:rgba(234,251,243,.06); --glass-line:rgba(229,199,107,.30); --glass-hi:rgba(255,255,255,.12);
+    --glow-emerald:rgba(28,170,128,.42); --glow-gold:rgba(229,199,107,.18); --grid-line:rgba(234,251,243,.06);
+    --shadow:0 16px 40px rgba(0,0,0,.32); --shadow-lg:0 32px 78px rgba(0,0,0,.42);
+  }
   html[data-theme="green"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(110,231,183,.12) 0%, rgba(11,78,61,0) 70%) no-repeat, var(--bg)}
-  html[data-theme="green"] .langs a{background:var(--card);color:var(--muted)}
-  html[data-theme="green"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A;border-color:var(--gold)}
-  html[data-theme="green"] .top-cta{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
-  html[data-theme="green"] .top-cta:hover{background:#C9472F;color:#fff}
-  html[data-theme="green"] .card{box-shadow:0 16px 40px rgba(0,0,0,.32)}
-  html[data-theme="green"] .grid:not(.single) .card[data-main="1"]{box-shadow:0 30px 70px rgba(0,0,0,.42)}
-  html[data-theme="green"] .card .media{background:#105C49}
-  html[data-theme="green"] .coming{background:radial-gradient(120% 80% at 50% 0%, rgba(229,199,107,.08) 0%, rgba(229,199,107,0) 58%), linear-gradient(158deg,#0D3F32 0%,#0B4E3D 46%,#093A2E 100%)}
-  html[data-theme="green"] .slot-tag{color:var(--gold2)}
-  html[data-theme="green"] .coming b{color:var(--gold2)}
-  html[data-theme="green"] .coming::before{border-color:rgba(229,199,107,.45)}
-  html[data-theme="green"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
-  html[data-theme="green"] .btn:hover{background:#C9472F;color:#fff}
-  html[data-theme="green"] .modal{background:rgba(2,16,12,.72)}
-  html[data-theme="green"] .panel{background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.45)}
-  html[data-theme="green"] .panel input{background:#062E25;color:var(--ink);border-color:var(--line)}
-  html[data-theme="green"] .foot a{color:var(--gold2)}
-  html[data-theme="green"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold)}
+  html[data-theme="green"] .topbar{background:rgba(11,78,61,.92)}
+  html[data-theme="green"] .lang-rail{background:linear-gradient(180deg, rgba(15,86,68,.6), rgba(11,78,61,0))}
+  html[data-theme="green"] .langs a{background:var(--paper); color:var(--muted)}
+  html[data-theme="green"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; border-color:var(--gold)}
+  html[data-theme="green"] .nav-partner{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
+  html[data-theme="green"] .nav-partner:hover{background:#C9472F; color:#fff}
+  html[data-theme="green"] .hero-tag{background:rgba(234,251,243,.10)}
+  html[data-theme="green"] .cf-frame{background:linear-gradient(155deg, rgba(242,251,247,.18) 0%, rgba(242,251,247,.05) 24%, rgba(229,199,107,.38) 62%, rgba(242,251,247,.08) 100%); box-shadow:0 34px 74px rgba(0,0,0,.55), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
+  html[data-theme="green"] .cf-corner{border-color:var(--gold)}
+  html[data-theme="green"] .card{box-shadow:0 32px 78px rgba(0,0,0,.42)}
+  html[data-theme="green"] .card .media{background:linear-gradient(180deg,#11614E 0%,#0D3F32 100%)}
+  html[data-theme="green"] .media-stage{background:#105C49; box-shadow:0 16px 36px rgba(0,0,0,.35)}
+  html[data-theme="green"] .coming{background:radial-gradient(120% 78% at 50% 0%, rgba(229,199,107,.08) 0%, rgba(229,199,107,0) 56%), linear-gradient(158deg,#0D3F32 0%,#0B4E3D 46%,#093A2E 100%)}
+  html[data-theme="green"] .gate-badge{border-color:rgba(255,179,160,.48)}
+  html[data-theme="green"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold)); border-color:var(--gold)}
   html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
   html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
-  /* ── 아랍어 RTL · 태국어 조판 보정 (14개국어) ── */
+  html[data-theme="green"] .coming::before{border-color:rgba(229,199,107,.45)}
+  html[data-theme="green"] .coming::after{border-color:rgba(229,199,107,.22)}
+  html[data-theme="green"] .coming-watermark{color:rgba(229,199,107,.10)}
+  html[data-theme="green"] .coming-orn::after{background:#0F5644}
+  html[data-theme="green"] .bundle-box{background:linear-gradient(180deg,#11614E,#0F5644)}
+  html[data-theme="green"] .bundle-box.is-mini{background:none; border:0; padding:0}
+  html[data-theme="green"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; box-shadow:0 14px 28px rgba(0,0,0,.3)}
+  html[data-theme="green"] .btn:hover{background:#C9472F; color:#fff}
+  html[data-theme="green"] .dock .dock-cta, html[data-theme="green"] .btn:hover, html[data-theme="green"] .nav-partner:hover, html[data-theme="green"] .pb-btn:hover{background:#C9472F; color:#fff}
+  html[data-theme="green"] .trust-bar{background:linear-gradient(180deg,#0F5644,#0B4E3D)}
+  html[data-theme="green"] .trust-step b{background:rgba(229,199,107,.18); color:var(--gold2); border:1px solid var(--goldline)}
+  html[data-theme="green"] .partner-banner{background:linear-gradient(90deg,#0F5644,#0B4E3D); color:#F2FBF7}
+  html[data-theme="green"] .pb-btn{background:var(--gold2); color:#14110A}
+  html[data-theme="green"] .modal::before{background:rgba(2,16,12,.72)}
+  html[data-theme="green"] .panel{background:#0F5644; box-shadow:0 40px 100px rgba(0,0,0,.45)}
+  html[data-theme="green"] .panel-x{background:#12614E}
+  html[data-theme="green"] .panel input{background:#062E25; color:var(--ink); border-color:var(--line)}
+  html[data-theme="green"] .panel input::placeholder{color:#A3CFBF}
+  html[data-theme="green"] .dock{background:rgba(11,78,61,.97); border-top-color:var(--goldline)}
+  html[data-theme="green"] .dock-txt span{color:#B5DCCE}
+  html[data-theme="green"] .dock-txt b{color:#F2FBF7}
+
+  /* ── 아랍어 RTL · 다국어 조판 보정 (14개국어) ── */
   html[dir="rtl"] *{letter-spacing:0!important}
-  html[dir="rtl"] body{direction:rtl;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.75}
-  html[dir="rtl"] .top,html[dir="rtl"] .top-right,html[dir="rtl"] .langs,html[dir="rtl"] .foot,html[dir="rtl"] .gate-tabs{direction:rtl}
-  html[dir="rtl"] .btn,html[dir="rtl"] .top-cta,html[dir="rtl"] .langs a,html[dir="rtl"] .gate-tab{text-align:center}
+  html[dir="rtl"] body{direction:rtl; font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif; line-height:1.75}
+  html[dir="rtl"] .langs, html[dir="rtl"] .gate-tabs, html[dir="rtl"] .trust-in, html[dir="rtl"] .foot-top, html[dir="rtl"] .sec-head{flex-direction:row}
+  html[dir="rtl"] .hero-kicker{flex-direction:row-reverse}
+  html[dir="rtl"] .btn, html[dir="rtl"] .nav-partner, html[dir="rtl"] .langs a, html[dir="rtl"] .gate-tab{text-align:center}
   html[dir="rtl"] .panel input{text-align:right}
-  html[dir="rtl"] .panel input[name="email"]{direction:ltr;text-align:left}
-  html[lang="th"] body{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.7;word-break:normal;overflow-wrap:anywhere}
+  html[dir="rtl"] .panel input[name="email"]{direction:ltr; text-align:left}
+  html[dir="rtl"] .faq .a{padding:0 35px 19px 4px}
+  html[dir="rtl"] .coming-watermark, html[dir="rtl"] .cf-pill{direction:ltr}
+  html[lang="ja"] body{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",Pretendard,system-ui,sans-serif}
+  html[lang="zh"] body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",Pretendard,system-ui,sans-serif}
+  html[lang="hi"] body{font-family:"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif; line-height:1.75; word-break:normal; overflow-wrap:anywhere}
+  html[lang="th"] body{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,-apple-system,sans-serif; line-height:1.7; word-break:normal; overflow-wrap:anywhere}
+  @media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important}
+  }
 </style>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿El aviso de apertura es realmente gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, el aviso de apertura es gratuito. Solo pedimos nombre, contacto y correo, nunca datos de tarjeta. La reserva por sí sola no cobra nada: solo pagas cuando completas el enlace de pago que enviamos tras confirmarse el producto de socio oficial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo funcionan el envío y el envío gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Todos los productos confirmados se envían gratis. El pedido sale en 2–3 días hábiles tras el pago (sin fines de semana ni festivos) y el número de seguimiento se envía por mensaje. El envío internacional se anuncia aparte al revelarse cada producto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo solicito un cambio o reembolso de 7 días?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Puedes solicitar cambio o reembolso dentro de los 7 días tras la entrega. Los defectos, errores o daños los cubrimos nosotros al 100%; si es por cambio de opinión, el cliente cubre el envío de ida y vuelta. Contacto: shortsevolve.ai@gmail.com."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo cancelo una reserva o un pedido?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El aviso de apertura es gratuito y cancelarlo no tiene coste: escríbenos por correo y lo gestionamos al instante. El pedido puede cancelarse antes del envío; tras la entrega se aplica la política de cambio y reembolso de 7 días."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SHORTS EVOLVE",
+      "item": "https://shortsevolve.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "EVOLVE GATE",
+      "item": "https://shortsevolve.com/deals/es/"
+    }
+  ]
+}
+</script>
 </head>
-<body>
-  <div class="wrap">
-    <header class="top">
-      <a class="brand" href="https://shortsevolve.com/deals/es/">
-        <img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="EVOLVE GATE">
-        <span>EVOLVE GATE</span>
-      </a>
-      <div class="top-right">
-        <nav class="langs" aria-label="Language">
-          <a href="/deals/">한국어</a>
+<body id="top">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="https://shortsevolve.com/deals/es/" aria-label="EVOLVE GATE">
+      <img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="EVOLVE GATE" width="32" height="32">
+      <span class="brand-txt"><strong>EVOLVE GATE</strong><span>GLOBAL BOUTIQUE</span></span>
+    </a>
+    <span class="nav-spacer"></span>
+    <div class="theme-switch" role="group" aria-label="Theme"><button type="button" data-se-theme="green" aria-pressed="false" aria-label="Verde" title="Verde"><i class="ts-dot ts-g" aria-hidden="true"></i><span>Verde</span></button><button type="button" data-se-theme="light" aria-pressed="false" aria-label="Claro" title="Claro"><i class="ts-dot ts-l" aria-hidden="true"></i><span>Claro</span></button><button type="button" data-se-theme="dark" aria-pressed="false" aria-label="Oscuro" title="Oscuro"><i class="ts-dot ts-d" aria-hidden="true"></i><span>Oscuro</span></button></div>
+    <a class="nav-partner" href="/deals/partner/">Socios ↗</a>
+  </div>
+</header>
+<div class="lang-rail">
+  <nav class="langs" aria-label="Language">
+      <a href="/deals/">한국어</a>
       <a href="/deals/en/">English</a>
       <a href="/deals/ja/">日本語</a>
       <a href="/deals/zh/">中文</a>
@@ -231,137 +558,291 @@
       <a href="/deals/th/">ไทย</a>
       <a href="/deals/id/">Bahasa Indonesia</a>
       <a href="/deals/vi/">Tiếng Việt</a>
-        </nav>
-        <div class="theme-switch" role="group" aria-label="Theme"><button type="button" data-se-theme="green" aria-pressed="false" aria-label="Verde" title="Verde"><i class="ts-dot ts-g" aria-hidden="true"></i><span>Verde</span></button><button type="button" data-se-theme="light" aria-pressed="false" aria-label="Claro" title="Claro"><i class="ts-dot ts-l" aria-hidden="true"></i><span>Claro</span></button><button type="button" data-se-theme="dark" aria-pressed="false" aria-label="Oscuro" title="Oscuro"><i class="ts-dot ts-d" aria-hidden="true"></i><span>Oscuro</span></button></div>
-        <a class="top-cta" href="/deals/partner/">Solicitud de tienda para socios →</a>
+  </nav>
+</div>
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM</p>
+        <h1 id="heroTitle">Ofertas Directas de Fábrica · Envío Global</h1>
+        <p class="hero-lead">Evolve Gate es la puerta de acceso global donde un producto común evoluciona a obra maestra. Un producto estrella a la vez con demo real de 17s. Reserva gratuita ($0) sin tarjeta.</p>
+        <div class="hero-tags">
+          <span class="hero-tag">Productos de socios oficiales</span>
+          <span class="hero-tag">Envío gratis</span>
+          <span class="hero-tag">Aviso de apertura $0 · Sin tarjeta</span>
+        </div>
       </div>
-    </header>
-    <section class="hero">
-      <p class="kicker">EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM</p>
-      <h1>Ofertas Directas de Fábrica · Envío Global</h1>
-      <p class="sub">Evolve Gate es la puerta de acceso global donde un producto común evoluciona a obra maestra. Un producto estrella a la vez con demo real de 17s. Reserva gratuita ($0) sin tarjeta.</p>
-    </section>
-    <section class="gate-show" id="gateGrid" aria-label="Ofertas Directas de Fábrica · Envío Global">
+      <figure class="hero-cf">
+        <span class="cf-halo" aria-hidden="true"></span>
+        <div class="cf-frame">
+          <video id="brandCf" controls playsinline preload="metadata" poster="/deals/assets/evolve-gate-20s-poster.jpg" width="720" height="1280" aria-label="Evolve Gate 20s brand CF">
+            <source src="/deals/assets/evolve-gate-20s.mp4" type="video/mp4">
+          </video>
+          <span class="cf-glass" aria-hidden="true"></span>
+          <span class="cf-sheen" aria-hidden="true"></span>
+          <span class="cf-corner cf-corner-tl" aria-hidden="true"></span>
+          <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
+          <span class="cf-pill"><i aria-hidden="true"></i>20 SEC</span>
+        </div>
+        <figcaption><i aria-hidden="true">▶</i> CF DE MARCA <b>20 s</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="showcase" id="showcase" aria-labelledby="showTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">01</span>TODAY&#x27;S 5 PLAYERS · 1 + 4 SHOWCASE</p>
+        <h2 id="showTitle">Los 5 protagonistas de hoy</h2>
+        <span class="sec-note">Productos de socios oficiales · envío gratis</span>
+      </div>
+      <div class="gate-show" id="gateGrid" aria-label="Los 5 protagonistas de hoy">
       <article class="card" id="gate-card-01" role="tabpanel" aria-labelledby="gate-tab-01" data-gate="01">
-        <div class="media"><div class="coming" role="img" aria-label="COMING SOON · GATE 01"><b>COMING SOON</b><span>GATE 01</span><small>Producto de socio oficial · próximamente</small></div></div>
+        <div class="media"><div class="media-stage"><div class="coming" role="img" aria-label="COMING SOON · GATE 01"><span class="coming-watermark" aria-hidden="true">01</span><svg class="coming-crown" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 32L3 10l15 9L32 4l14 15 15-9-3 22z"/><path d="M6 32h52"/><circle cx="32" cy="4" r="2.4" fill="currentColor" stroke="none"/><circle cx="3" cy="10" r="1.9" fill="currentColor" stroke="none"/><circle cx="61" cy="10" r="1.9" fill="currentColor" stroke="none"/></svg><p class="coming-kicker">COMING SOON · GATE 01</p><span class="coming-orn" aria-hidden="true"></span><p class="coming-label">Vídeo CF de 17 s próximamente</p><p class="coming-desc">Se revela primero cuando se confirme la incorporación del socio oficial</p></div></div></div>
         <div class="body">
-          <span class="slot-tag">GATE 01</span>
+          <div class="body-top"><span class="slot-tag">GATE 01 · Envío gratis · Al lanzamiento</span><span class="gate-badge">Avisarme</span></div>
           <h2>Espacio 01 · Producto Oficial Próximamente</h2>
           <p class="desc">Oferta directa de fábrica disponible tras verificación de calidad.</p>
-          <p class="price">Al lanzamiento</p>
-          <button class="btn" type="button" data-reserve="Espacio 01 · Producto Oficial Próximamente">Reserva Gratis ($0)</button>
+          <div class="price-row"><div class="price-box"><p class="price">Al lanzamiento</p><span class="price-sub">Aviso de apertura $0</span></div></div>
+          <div class="bundle-box is-mini">
+            <span class="bundle-k">Ventajas de pack 3 · 4 · 5</span>
+            <p class="bundle-full">Si pides un pack de 3, 4 o 5 productos de un mismo socio, se desbloquean descuentos, regalos o envío gratis adicionales.</p>
+            <p class="bundle-mini-text">Ventajas pack 3·4·5 · al lanzamiento</p>
+          </div>
+          <div class="cta-wrap"><button class="btn" type="button" data-reserve="Espacio 01 · Producto Oficial Próximamente">Reserva Gratis ($0)</button><p class="cta-note">El aviso de apertura es gratuito y no pide datos de pago · te avisamos primero por correo en cuanto se confirme el producto del socio oficial.</p></div>
         </div>
       </article><article class="card" id="gate-card-02" role="tabpanel" aria-labelledby="gate-tab-02" data-gate="02">
-        <div class="media"><div class="coming" role="img" aria-label="COMING SOON · GATE 02"><b>COMING SOON</b><span>GATE 02</span><small>Producto de socio oficial · próximamente</small></div></div>
+        <div class="media"><div class="media-stage"><div class="coming" role="img" aria-label="COMING SOON · GATE 02"><span class="coming-watermark" aria-hidden="true">02</span><svg class="coming-crown" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 32L3 10l15 9L32 4l14 15 15-9-3 22z"/><path d="M6 32h52"/><circle cx="32" cy="4" r="2.4" fill="currentColor" stroke="none"/><circle cx="3" cy="10" r="1.9" fill="currentColor" stroke="none"/><circle cx="61" cy="10" r="1.9" fill="currentColor" stroke="none"/></svg><p class="coming-kicker">COMING SOON · GATE 02</p><span class="coming-orn" aria-hidden="true"></span><p class="coming-label">Vídeo CF de 17 s próximamente</p><p class="coming-desc">Se revela primero cuando se confirme la incorporación del socio oficial</p></div></div></div>
         <div class="body">
-          <span class="slot-tag">GATE 02</span>
+          <div class="body-top"><span class="slot-tag">GATE 02 · Envío gratis · Al lanzamiento</span><span class="gate-badge">Avisarme</span></div>
           <h2>Espacio 02 · Producto Oficial Próximamente</h2>
           <p class="desc">Oferta directa de fábrica disponible tras verificación de calidad.</p>
-          <p class="price">Al lanzamiento</p>
-          <button class="btn" type="button" data-reserve="Espacio 02 · Producto Oficial Próximamente">Reserva Gratis ($0)</button>
+          <div class="price-row"><div class="price-box"><p class="price">Al lanzamiento</p><span class="price-sub">Aviso de apertura $0</span></div></div>
+          <div class="bundle-box is-mini">
+            <span class="bundle-k">Ventajas de pack 3 · 4 · 5</span>
+            <p class="bundle-full">Si pides un pack de 3, 4 o 5 productos de un mismo socio, se desbloquean descuentos, regalos o envío gratis adicionales.</p>
+            <p class="bundle-mini-text">Ventajas pack 3·4·5 · al lanzamiento</p>
+          </div>
+          <div class="cta-wrap"><button class="btn" type="button" data-reserve="Espacio 02 · Producto Oficial Próximamente">Reserva Gratis ($0)</button><p class="cta-note">El aviso de apertura es gratuito y no pide datos de pago · te avisamos primero por correo en cuanto se confirme el producto del socio oficial.</p></div>
         </div>
       </article><article class="card" id="gate-card-03" role="tabpanel" aria-labelledby="gate-tab-03" data-gate="03">
-        <div class="media"><div class="coming" role="img" aria-label="COMING SOON · GATE 03"><b>COMING SOON</b><span>GATE 03</span><small>Producto de socio oficial · próximamente</small></div></div>
+        <div class="media"><div class="media-stage"><div class="coming" role="img" aria-label="COMING SOON · GATE 03"><span class="coming-watermark" aria-hidden="true">03</span><svg class="coming-crown" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 32L3 10l15 9L32 4l14 15 15-9-3 22z"/><path d="M6 32h52"/><circle cx="32" cy="4" r="2.4" fill="currentColor" stroke="none"/><circle cx="3" cy="10" r="1.9" fill="currentColor" stroke="none"/><circle cx="61" cy="10" r="1.9" fill="currentColor" stroke="none"/></svg><p class="coming-kicker">COMING SOON · GATE 03</p><span class="coming-orn" aria-hidden="true"></span><p class="coming-label">Vídeo CF de 17 s próximamente</p><p class="coming-desc">Se revela primero cuando se confirme la incorporación del socio oficial</p></div></div></div>
         <div class="body">
-          <span class="slot-tag">GATE 03</span>
+          <div class="body-top"><span class="slot-tag">GATE 03 · Envío gratis · Al lanzamiento</span><span class="gate-badge">Avisarme</span></div>
           <h2>Espacio 03 · Producto Oficial Próximamente</h2>
           <p class="desc">Oferta directa de fábrica disponible tras verificación de calidad.</p>
-          <p class="price">Al lanzamiento</p>
-          <button class="btn" type="button" data-reserve="Espacio 03 · Producto Oficial Próximamente">Reserva Gratis ($0)</button>
+          <div class="price-row"><div class="price-box"><p class="price">Al lanzamiento</p><span class="price-sub">Aviso de apertura $0</span></div></div>
+          <div class="bundle-box is-mini">
+            <span class="bundle-k">Ventajas de pack 3 · 4 · 5</span>
+            <p class="bundle-full">Si pides un pack de 3, 4 o 5 productos de un mismo socio, se desbloquean descuentos, regalos o envío gratis adicionales.</p>
+            <p class="bundle-mini-text">Ventajas pack 3·4·5 · al lanzamiento</p>
+          </div>
+          <div class="cta-wrap"><button class="btn" type="button" data-reserve="Espacio 03 · Producto Oficial Próximamente">Reserva Gratis ($0)</button><p class="cta-note">El aviso de apertura es gratuito y no pide datos de pago · te avisamos primero por correo en cuanto se confirme el producto del socio oficial.</p></div>
         </div>
       </article><article class="card" id="gate-card-04" role="tabpanel" aria-labelledby="gate-tab-04" data-gate="04">
-        <div class="media"><div class="coming" role="img" aria-label="COMING SOON · GATE 04"><b>COMING SOON</b><span>GATE 04</span><small>Producto de socio oficial · próximamente</small></div></div>
+        <div class="media"><div class="media-stage"><div class="coming" role="img" aria-label="COMING SOON · GATE 04"><span class="coming-watermark" aria-hidden="true">04</span><svg class="coming-crown" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 32L3 10l15 9L32 4l14 15 15-9-3 22z"/><path d="M6 32h52"/><circle cx="32" cy="4" r="2.4" fill="currentColor" stroke="none"/><circle cx="3" cy="10" r="1.9" fill="currentColor" stroke="none"/><circle cx="61" cy="10" r="1.9" fill="currentColor" stroke="none"/></svg><p class="coming-kicker">COMING SOON · GATE 04</p><span class="coming-orn" aria-hidden="true"></span><p class="coming-label">Vídeo CF de 17 s próximamente</p><p class="coming-desc">Se revela primero cuando se confirme la incorporación del socio oficial</p></div></div></div>
         <div class="body">
-          <span class="slot-tag">GATE 04</span>
+          <div class="body-top"><span class="slot-tag">GATE 04 · Envío gratis · Al lanzamiento</span><span class="gate-badge">Avisarme</span></div>
           <h2>Espacio 04 · Producto Oficial Próximamente</h2>
           <p class="desc">Oferta directa de fábrica disponible tras verificación de calidad.</p>
-          <p class="price">Al lanzamiento</p>
-          <button class="btn" type="button" data-reserve="Espacio 04 · Producto Oficial Próximamente">Reserva Gratis ($0)</button>
+          <div class="price-row"><div class="price-box"><p class="price">Al lanzamiento</p><span class="price-sub">Aviso de apertura $0</span></div></div>
+          <div class="bundle-box is-mini">
+            <span class="bundle-k">Ventajas de pack 3 · 4 · 5</span>
+            <p class="bundle-full">Si pides un pack de 3, 4 o 5 productos de un mismo socio, se desbloquean descuentos, regalos o envío gratis adicionales.</p>
+            <p class="bundle-mini-text">Ventajas pack 3·4·5 · al lanzamiento</p>
+          </div>
+          <div class="cta-wrap"><button class="btn" type="button" data-reserve="Espacio 04 · Producto Oficial Próximamente">Reserva Gratis ($0)</button><p class="cta-note">El aviso de apertura es gratuito y no pide datos de pago · te avisamos primero por correo en cuanto se confirme el producto del socio oficial.</p></div>
         </div>
       </article><article class="card" id="gate-card-05" role="tabpanel" aria-labelledby="gate-tab-05" data-gate="05">
-        <div class="media"><div class="coming" role="img" aria-label="COMING SOON · GATE 05"><b>COMING SOON</b><span>GATE 05</span><small>Producto de socio oficial · próximamente</small></div></div>
+        <div class="media"><div class="media-stage"><div class="coming" role="img" aria-label="COMING SOON · GATE 05"><span class="coming-watermark" aria-hidden="true">05</span><svg class="coming-crown" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 32L3 10l15 9L32 4l14 15 15-9-3 22z"/><path d="M6 32h52"/><circle cx="32" cy="4" r="2.4" fill="currentColor" stroke="none"/><circle cx="3" cy="10" r="1.9" fill="currentColor" stroke="none"/><circle cx="61" cy="10" r="1.9" fill="currentColor" stroke="none"/></svg><p class="coming-kicker">COMING SOON · GATE 05</p><span class="coming-orn" aria-hidden="true"></span><p class="coming-label">Vídeo CF de 17 s próximamente</p><p class="coming-desc">Se revela primero cuando se confirme la incorporación del socio oficial</p></div></div></div>
         <div class="body">
-          <span class="slot-tag">GATE 05</span>
+          <div class="body-top"><span class="slot-tag">GATE 05 · Envío gratis · Al lanzamiento</span><span class="gate-badge">Avisarme</span></div>
           <h2>Espacio 05 · Producto Oficial Próximamente</h2>
           <p class="desc">Oferta directa de fábrica disponible tras verificación de calidad.</p>
-          <p class="price">Al lanzamiento</p>
-          <button class="btn" type="button" data-reserve="Espacio 05 · Producto Oficial Próximamente">Reserva Gratis ($0)</button>
+          <div class="price-row"><div class="price-box"><p class="price">Al lanzamiento</p><span class="price-sub">Aviso de apertura $0</span></div></div>
+          <div class="bundle-box is-mini">
+            <span class="bundle-k">Ventajas de pack 3 · 4 · 5</span>
+            <p class="bundle-full">Si pides un pack de 3, 4 o 5 productos de un mismo socio, se desbloquean descuentos, regalos o envío gratis adicionales.</p>
+            <p class="bundle-mini-text">Ventajas pack 3·4·5 · al lanzamiento</p>
+          </div>
+          <div class="cta-wrap"><button class="btn" type="button" data-reserve="Espacio 05 · Producto Oficial Próximamente">Reserva Gratis ($0)</button><p class="cta-note">El aviso de apertura es gratuito y no pide datos de pago · te avisamos primero por correo en cuanto se confirme el producto del socio oficial.</p></div>
         </div>
       </article>
-    </section>
-    <div class="gate-tabs" id="gateTabs" role="tablist" aria-label="GATE 01–05">
+      </div>
+      <div class="gate-tabs" id="gateTabs" role="tablist" aria-label="GATE 01–05">
       <button class="gate-tab" type="button" role="tab" id="gate-tab-01" data-gate-tab="0" aria-selected="true" tabindex="0" aria-controls="gate-card-01" aria-label="GATE 01 — Espacio 01 · Producto Oficial Próximamente"><span class="gt-top">GATE</span><span class="gt-no">01</span><span class="gt-state">PRÓXIMAMENTE</span></button><button class="gate-tab" type="button" role="tab" id="gate-tab-02" data-gate-tab="1" aria-selected="false" tabindex="-1" aria-controls="gate-card-02" aria-label="GATE 02 — Espacio 02 · Producto Oficial Próximamente"><span class="gt-top">GATE</span><span class="gt-no">02</span><span class="gt-state">PRÓXIMAMENTE</span></button><button class="gate-tab" type="button" role="tab" id="gate-tab-03" data-gate-tab="2" aria-selected="false" tabindex="-1" aria-controls="gate-card-03" aria-label="GATE 03 — Espacio 03 · Producto Oficial Próximamente"><span class="gt-top">GATE</span><span class="gt-no">03</span><span class="gt-state">PRÓXIMAMENTE</span></button><button class="gate-tab" type="button" role="tab" id="gate-tab-04" data-gate-tab="3" aria-selected="false" tabindex="-1" aria-controls="gate-card-04" aria-label="GATE 04 — Espacio 04 · Producto Oficial Próximamente"><span class="gt-top">GATE</span><span class="gt-no">04</span><span class="gt-state">PRÓXIMAMENTE</span></button><button class="gate-tab" type="button" role="tab" id="gate-tab-05" data-gate-tab="4" aria-selected="false" tabindex="-1" aria-controls="gate-card-05" aria-label="GATE 05 — Espacio 05 · Producto Oficial Próximamente"><span class="gt-top">GATE</span><span class="gt-no">05</span><span class="gt-state">PRÓXIMAMENTE</span></button>
+      </div>
     </div>
-    <footer class="foot">
-      <span dir="ltr">© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
-      <a href="/deals/partner/">Solicitud de tienda para socios →</a>
-    </footer>
-  </div>
-  <script>window.__SE_RESERVE_SUBJ__ = 'Free launch reservation'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/es/';</script>
-  <script>
-    (function () {
-      var grid = document.getElementById('gateGrid'); if (!grid) return;
-      var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
-      var tabs = Array.prototype.slice.call(document.querySelectorAll('.gate-tab'));
-      if (!cards.length) return;
-      function setMain(idx) {
-        cards.forEach(function (c, i) { if (i === idx) c.setAttribute('data-main', '1'); else c.removeAttribute('data-main'); });
-        tabs.forEach(function (t, i) {
-          var on = i === idx;
-          t.setAttribute('aria-selected', on ? 'true' : 'false');
-          t.setAttribute('tabindex', on ? '0' : '-1');
-        });
-      }
-      setMain(0);
-      tabs.forEach(function (t, i) {
-        t.addEventListener('click', function () { setMain(i); });
-        t.addEventListener('keydown', function (e) {
-          var next = null;
-          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
-          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
-          else if (e.key === 'Home') next = tabs[0];
-          else if (e.key === 'End') next = tabs[tabs.length - 1];
-          if (!next) return;
-          e.preventDefault();
-          setMain(tabs.indexOf(next));
-          if (next.focus) next.focus();
-        });
-      });
-    })();
-  </script>
+  </section>
 
-  <div class="modal" id="resModal">
-    <div class="panel">
-      <h3 style="margin-top:0">Reserva Gratuita ($0)</h3>
-      <p style="font-size:13.5px;color:var(--muted)">Sin tarjeta. Te avisamos primero cuando abra la oferta oficial.</p>
+  <section class="trust-bar" aria-label="Los 5 protagonistas de hoy">
+    <div class="wrap trust-in">
+      <span class="trust-step"><b aria-hidden="true">1</b>Aviso gratuito en 30 s</span>
+      <span class="trust-arrow" aria-hidden="true">→</span>
+      <span class="trust-step"><b aria-hidden="true">2</b>Te avisamos al confirmarse</span>
+      <span class="trust-arrow" aria-hidden="true">→</span>
+      <span class="trust-step"><b aria-hidden="true">3</b>Enlace de pago · envío gratis</span>
+    </div>
+  </section>
+
+  <section class="faq-sec" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="faq-wrap">
+        <div class="sec-head">
+          <p class="kicker"><span class="sec-idx">02</span>FAQ</p>
+          <h2 id="faqTitle">Preguntas frecuentes</h2>
+        </div>
+        <div class="faq">
+          <details><summary>¿El aviso de apertura es realmente gratis?</summary><div class="a">Sí, el aviso de apertura es gratuito. Solo pedimos nombre, contacto y correo, nunca datos de tarjeta. La reserva por sí sola no cobra nada: solo pagas cuando completas el enlace de pago que enviamos tras confirmarse el producto de socio oficial.</div></details><details><summary>¿Cómo funcionan el envío y el envío gratis?</summary><div class="a">Todos los productos confirmados se envían gratis. El pedido sale en 2–3 días hábiles tras el pago (sin fines de semana ni festivos) y el número de seguimiento se envía por mensaje. El envío internacional se anuncia aparte al revelarse cada producto.</div></details><details><summary>¿Cómo solicito un cambio o reembolso de 7 días?</summary><div class="a">Puedes solicitar cambio o reembolso dentro de los 7 días tras la entrega. Los defectos, errores o daños los cubrimos nosotros al 100%; si es por cambio de opinión, el cliente cubre el envío de ida y vuelta. Contacto: shortsevolve.ai@gmail.com.</div></details><details><summary>¿Cómo cancelo una reserva o un pedido?</summary><div class="a">El aviso de apertura es gratuito y cancelarlo no tiene coste: escríbenos por correo y lo gestionamos al instante. El pedido puede cancelarse antes del envío; tras la entrega se aplica la política de cambio y reembolso de 7 días.</div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partner-banner" aria-label="Incorporación de socios oficiales">
+    <div class="wrap">
+      <p class="pb-text"><b>Incorporación de socios oficiales</b><span class="dot">·</span>Comisión 0% · pago dos veces al mes</p>
+      <a class="pb-btn" href="/deals/partner/">Solicitud de tienda para socios →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span dir="ltr">© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
+      <div class="foot-links">
+        <a href="https://shortsevolve.com/">Inicio</a>
+        <a href="/deals/privacy/">Política de privacidad</a>
+        <a href="/deals/terms/">Términos de servicio</a>
+        <a href="/deals/partner/">Registro de socios</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <div class="dock-in">
+    <div class="dock-txt"><span id="dockName">GATE 01</span><b id="dockPrice">Al lanzamiento</b></div>
+    <button class="dock-cta" type="button" id="dockCta">Avisarme</button>
+  </div>
+</div>
+
+<script>window.__SE_RESERVE_SUBJ__ = 'Free launch reservation'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/es/';</script>
+<script>
+  (function () {
+    var grid = document.getElementById('gateGrid'); if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.gate-tab'));
+    if (!cards.length) return;
+    var dock = document.getElementById('dock');
+    var dockName = document.getElementById('dockName');
+    var dockPrice = document.getElementById('dockPrice');
+    var dockCta = document.getElementById('dockCta');
+    function setMain(idx) {
+      cards.forEach(function (c, i) { if (i === idx) c.setAttribute('data-main', '1'); else c.removeAttribute('data-main'); });
+      tabs.forEach(function (t, i) {
+        var on = i === idx;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('tabindex', on ? '0' : '-1');
+      });
+      var act = cards[idx];
+      if (act && dock) {
+        var h2 = act.querySelector('h2'), pr = act.querySelector('.price'), btn = act.querySelector('.btn');
+        if (dockName && h2) dockName.textContent = h2.textContent;
+        if (dockPrice && pr) dockPrice.textContent = pr.textContent;
+        if (dockCta && btn) dockCta.textContent = btn.textContent;
+      }
+    }
+    function scrollToShow() {
+      var r = grid.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.62) {
+        try { grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { grid.scrollIntoView(); }
+      }
+    }
+    setMain(0);
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { setMain(i); scrollToShow(); });
+      t.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        setMain(tabs.indexOf(next));
+        if (next.focus) next.focus();
+      });
+    });
+    if (dock && dockCta && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        var visible = entries[0] && entries[0].isIntersecting;
+        dock.classList.toggle('on', !visible);
+        dock.setAttribute('aria-hidden', visible ? 'true' : 'false');
+      }, { rootMargin: '-56px 0px 0px 0px', threshold: 0.08 });
+      io.observe(grid);
+      dockCta.addEventListener('click', function () {
+        var btn = grid.querySelector('.card[data-main="1"] .btn');
+        if (btn) btn.click();
+      });
+    }
+    var rail = document.querySelector('.langs');
+    var cur = rail && rail.querySelector('a.active');
+    if (rail && cur) { try { var rr = rail.getBoundingClientRect(), cr = cur.getBoundingClientRect(); rail.scrollLeft += (cr.left - rr.left) - (rr.width - cr.width) / 2; } catch (e) {} }
+  })();
+</script>
+
+  <div class="modal" id="resModal" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+    <div class="panel" role="document">
+      <button class="panel-x" type="button" aria-label="Cerrar" data-res-close>✕</button>
+      <p class="panel-kicker">FREE RESERVATION · $0</p>
+      <h3 id="resModalTitle">Reserva Gratuita ($0)</h3>
+      <p class="modal-desc">Sin tarjeta. Te avisamos primero cuando abra la oferta oficial.</p>
       <form id="resForm">
         <input type="hidden" name="item" id="resItem">
-        <input name="name" required placeholder="Nombre" autocomplete="name">
-        <input name="email" type="email" required placeholder="Correo electrónico" autocomplete="email">
-        <input name="country" required placeholder="País de envío" autocomplete="country-name">
+        <input name="name" required placeholder="Nombre" aria-label="Nombre" autocomplete="name">
+        <input name="email" type="email" required placeholder="Correo electrónico" aria-label="Correo electrónico" autocomplete="email">
+        <input name="country" required placeholder="País de envío" aria-label="País de envío" autocomplete="country-name">
         <button class="btn" type="submit">Reservar Gratis</button>
-        <p style="font-size:11px;color:var(--muted);margin:10px 0 0">Al enviar aceptas nuestra <a href="/deals/privacy/" style="color:inherit;text-decoration:underline">Política de Privacidad</a>.</p>
-        <p id="resErr" style="display:none;color:var(--danger);font-size:12.5px">No se pudo enviar. Inténtalo de nuevo o escribe a shortsevolve.ai@gmail.com.</p>
-        <button type="button" data-res-close style="width:100%;margin-top:8px;padding:10px;border:0;background:transparent;cursor:pointer;color:var(--muted)">Cerrar</button>
+        <p class="panel-privacy">Al enviar aceptas nuestra <a href="/deals/privacy/" style="color:inherit;text-decoration:underline">Política de Privacidad</a>.</p>
+        <p id="resErr" class="panel-err" role="alert">No se pudo enviar. Inténtalo de nuevo o escribe a shortsevolve.ai@gmail.com.</p>
+        <button type="button" class="panel-close" data-res-close>Cerrar</button>
       </form>
-      <p id="resDone" style="display:none;color:var(--accent);font-weight:700">¡Reserva recibida! Te avisaremos por correo en cuanto abra.</p>
+      <p id="resDone" class="panel-done">¡Reserva recibida! Te avisaremos por correo en cuanto abra.</p>
     </div>
   </div>
   <script>
     (function () {
       var modal = document.getElementById('resModal');
       var form = document.getElementById('resForm');
+      if (!modal || !form) return;
+      var lastFocus = null;
       window.openModal = function (item) {
+        lastFocus = document.activeElement;
         document.getElementById('resItem').value = item || '';
+        document.getElementById('resDone').style.display = 'none';
+        form.style.display = '';
+        var err = document.getElementById('resErr'); if (err) err.style.display = 'none';
+        var sb = form.querySelector('button[type="submit"]'); if (sb) sb.disabled = false;
         modal.classList.add('open');
+        document.documentElement.style.overflow = 'hidden';
+        setTimeout(function () { try { form.elements.namedItem('name').focus({ preventScroll: true }); } catch (e) {} }, 60);
       };
+      function closeModal() {
+        modal.classList.remove('open');
+        document.documentElement.style.overflow = '';
+        if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+      }
       document.querySelectorAll('[data-reserve]').forEach(function (b) {
         b.addEventListener('click', function () { window.openModal(b.getAttribute('data-reserve')); });
       });
       document.querySelectorAll('[data-res-close]').forEach(function (b) {
-        b.addEventListener('click', function () { modal.classList.remove('open'); });
+        b.addEventListener('click', closeModal);
       });
-      modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var fd = new FormData(form);

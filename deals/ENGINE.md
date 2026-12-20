@@ -1,4 +1,4 @@
-# 에볼브 게이트(2트랙) 글로벌 쇼룸 엔진 — 상품 탑승 매뉴얼
+# 에볼브 게이트(2트랙) 글로벌 쇼룸 엔진 v3.0 — 상품 탑승 매뉴얼
 
 `deals/products.json` 하나로 **한 회사(브랜드)의 상품 3~5개(최대 5개) 패키지**와
 **원테이블 로테이션**을 14개 국어 쇼룸으로 즉시 변환하는 엔진입니다.
@@ -11,10 +11,11 @@
 | `deals/products.json` | 지금 라이브에 쓰는 데이터. 현재는 `mode: "standby"`, 슬롯 01~05 전부 자리 표시(준비 중). |
 | `deals/products.example.json` | 한 회사 4개 상품 패키지 + 로테이션 템플릿(자리 표시용 예시, 실제 상품 아님). 복사해서 씁니다. |
 | `deals/products.schema.json` | 위 JSON의 구조 정의(JSON Schema 2020-12). |
-| `deals/build_showroom.py` | 변환 엔진(v2.3 · 아이보리·샴페인 골드·딥 차콜·코랄 럭셔리 1+4 쇼룸 템플릿 · 14개국어 · 아랍어 RTL). `python3 deals/build_showroom.py` 로 실행. |
+| `deals/build_showroom.py` | 변환 엔진(v3.0 · 에메랄드·골드 글래스 아틀리에 럭셔리 부티크 1+4 쇼룸 · 20초 CF 글래스 베젤 뷰어 · 3·4·5 묶음 혜택 · FAQ 아코디언 · 14개국어 · 아랍어 RTL · 한국어 메인까지 자동 생성). `python3 deals/build_showroom.py` 로 실행. |
 | `deals/test_engine.py` | 엔진 격리 테스트(임시 폴더에서 3개·5개 패키지, 초과 슬롯 오류 등 검증 — 라이브 파일 무변경). |
 | `deals/rotation.json` | 엔진이 만드는 로테이션 목록(런타임에서 읽을 수 있음). |
 | `deals/feed.xml` · `feed-en.xml` | 구글 판매자 센터용 KRW / USD 상품 피드. |
+| `deals/index.html` | 한국어 메인 쇼룸 페이지 — 엔진이 `products.json` 에서 13개 국어 페이지와 함께 자동 생성(v3.0). |
 | `deals/{en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi}/index.html` | 13개 국어 쇼룸 페이지(한국어 메인 `/deals/` 와 합쳐 14개 국어). `ar`만 `dir="rtl"`. |
 | `deals/{slug}/index.html` | **live 모드에서 active 상품만** 생성되는 한국어 상품 랜딩(피드의 `link` 도착지). |
 
@@ -42,11 +43,7 @@
    - 한국어 상품 랜딩: `deals/{slug}/index.html` (active 슬롯만)
    - 피드: `deals/feed.xml` (KRW, active 전부), `deals/feed-en.xml` (USD, `global_shipping` 인 active)
    - `deals/rotation.json`
-6. **한국어 메인 `/deals/index.html` 은 손제작(정적) 페이지라 엔진이 자동으로 다시 쓰지 않는다.** live 전환 시 아래를 직접 교체한다.
-   - `#showcase` / `#deals` 의 5개 슬롯 카드: 제목·한 줄 설명·가격·이미지·`data-notify-name`
-   - `deals/index.html` 안의 `<select id="applyItem">` 옵션과 스크립트의 `F` 객체
-   - 상단 `tdealbar` · 각 카드의 타임딜 상태 표시(`data-timedeal-status`)
-   - 상단 히어로 문구의 “지금은 결제 0원 무료 예약만…” 문장(결제가 열리면)
+6. **한국어 메인 `/deals/index.html` 도 v3.0부터 엔진이 자동 생성한다.** `products.json` 의 슬롯(i18n `ko`)에서 `F` 객체·신청 옵션·모드(noindex/index)가 그대로 반영되고, 13개 국어 페이지와 같은 디자인 토큰(CARD_CSS · 글래스 CF 뷰어 · 신뢰 바 · FAQ · 제휴 배너)을 공유한다. 히어로/FAQ 문구 같은 고정 카피만 `KO_MAIN_TEMPLATE` 에 있다.
 7. 배포: `git add -A && git commit && git push` → GitHub Pages 반영 확인 → `sitemap.xml` 의 `lastmod` 갱신 및 `/deals/`·`/deals/{slug}/` URL 추가(라이브 전환 시) → IndexNow 재제출.
 
 ## standby 규칙 (지금 상태)

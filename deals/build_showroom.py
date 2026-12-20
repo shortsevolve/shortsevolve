@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Shorts Evolve · Evolve Gate (에볼브 게이트) Global Showroom Engine  v2.3
-(Luxury boutique template: ivory · champagne gold · deep charcoal · coral accent · 1 + 4 gate showcase)
+Shorts Evolve · Evolve Gate (에볼브 게이트) Global Showroom Engine  v3.0
+(Luxury boutique v3.0 · glass-bezel 20s CF viewer · 3-step theme · 14 languages · Korean main generated too)
 ========================================================================
 Reads  deals/products.json  and compiles:
 
@@ -339,6 +339,310 @@ LANGS = {
     }
 }
 
+# ── v3.0 UI 확장 문구 (13개국어 · 히어로 태그 · 20초 CF 캡션 · 3·4·5 묶음 혜택 · 신뢰 바 · FAQ · 제휴 배너 · 도크) ──
+UI_EXTRA = {
+    "en": {
+        "partner_short": "Partners ↗",
+        "tag_partner": "Official Partner Products", "tag_ship": "Free Shipping", "tag_zero": "$0 Open Alert · No Card",
+        "cf_cap": "BRAND CF", "cf_sec": "20s",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Today's 5 Players", "show_note": "Official partner products · all free shipping",
+        "chip_ship": "Free Shipping", "chip_launch": "Revealed at Launch",
+        "price_sub": "$0 free launch reservation", "badge_notify": "Open Alert", "badge_buy": "Buy Now",
+        "bundle_k": "3 · 4 · 5 Bundle Benefits", "bundle_full": "Order a set of 3, 4 or 5 from one partner and an extra discount, gift or free shipping opens with it.", "bundle_mini": "3·4·5 bundle benefits · revealed at launch",
+        "cta_note": "The open alert is free and never asks for payment details · you hear from us first by email the moment a partner product is confirmed.",
+        "coming_desc": "Revealed first once the official partner listing is confirmed", "coming_label": "17s CF video coming soon",
+        "trust_1": "30-second free open alert", "trust_2": "We notify you when listed", "trust_3": "Payment link · free shipping",
+        "faq_title": "Frequently Asked Questions",
+        "faq": [
+            ("Is the open alert really free?", "Yes, the open alert is free. We only ask for your name, contact and email — never card details. A reservation alone is never charged; you pay only when you complete the payment link we send after the official partner product is confirmed."),
+            ("How do shipping and free shipping work?", "Every confirmed product ships free. Orders leave within 2–3 business days after payment (weekends and holidays excluded), and the tracking number is sent by message. International shipping is announced separately when a product is revealed."),
+            ("How do I request a 7-day exchange or refund?", "You may request an exchange or refund within 7 days of delivery. Defects, wrong or damaged items are covered in full by us; for a change of mind the customer covers round-trip shipping. Contact shortsevolve.ai@gmail.com."),
+            ("How do I cancel a reservation or order?", "An open alert reservation is free and costs nothing to cancel — just let us know by email and we clear it right away. Orders can be cancelled until dispatch; after delivery the 7-day exchange and refund policy applies."),
+        ],
+        "pb_title": "Official Partner Listing", "pb_terms": "0% commission · paid twice a month", "pb_btn": "Apply as Partner →",
+        "dock_cta": "Open Alert", "dock_coming": "Coming soon",
+        "foot_home": "Home", "foot_privacy": "Privacy Policy", "foot_terms": "Terms of Service", "foot_partner": "Partner Listing",
+        "close": "Close",
+    },
+    "ja": {
+        "partner_short": "出店申請 ↗",
+        "tag_partner": "公式提携社商品", "tag_ship": "送料無料", "tag_zero": "0円オープン通知・カード不要",
+        "cf_cap": "ブランドCF", "cf_sec": "20秒",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "今日の5人の主役", "show_note": "公式提携社商品・すべて送料無料",
+        "chip_ship": "送料無料", "chip_launch": "公開準備中",
+        "price_sub": "0円 無料オープン通知", "badge_notify": "オープン通知", "badge_buy": "今すぐ購入",
+        "bundle_k": "3・4・5点セット特典", "bundle_full": "1社の商品を3点・4点・5点でまとめてご注文いただくと、追加割引・特典・送料無料が一緒に解放されます。", "bundle_mini": "3・4・5点セット特典・公開時に解禁",
+        "cta_note": "オープン通知は無料で、お支払い情報はいただきません · 公式提携社商品の確定後、メールで最優先にご案内します。",
+        "coming_desc": "公式提携社の入荷確定後に最優先で公開されます", "coming_label": "17秒CF動画 公開準備中",
+        "trust_1": "30秒 無料オープン通知", "trust_2": "入荷確定時にご案内", "trust_3": "決済リンク送付・送料無料",
+        "faq_title": "よくある質問",
+        "faq": [
+            ("オープン通知は本当に無料ですか？", "はい、オープン通知は無料です。お名前・ご連絡先・メールアドレスのみで、カード情報はいただきません。予約だけでは決済されず、公式提携社商品の確定後にお送りする決済リンクでご自身が決済された時点でのみ決済されます。"),
+            ("配送・送料無料はどうなりますか？", "入荷が確定した商品はすべて送料無料です。決済後2〜3営業日以内に発送し（土日・祝日を除く）、追跡番号をメールでお知らせします。海外配送は商品公開時に別途ご案内します。"),
+            ("7日間の交換・返品はどう申請しますか？", "お受け取り後7日以内に交換・返品をご依頼いただけます。不良・誤配送・破損は当方が全額負担して対応し、お客様都合の場合は往復送料をご負担いただきます。お問い合わせ shortsevolve.ai@gmail.com。"),
+            ("予約・注文のキャンセルはどうしますか？", "オープン通知の予約は無料のため、キャンセルしても費用は発生しません。メールでお知らせいただければすぐに手続きします。ご注文後のキャンセルは発送前まで可能で、お受け取り後は7日間の交換・返品規定に従って処理します。"),
+        ],
+        "pb_title": "公式提携社の入荷", "pb_terms": "委託手数料 0% · 月2回精算", "pb_btn": "パートナー入荷申請 →",
+        "dock_cta": "オープン通知", "dock_coming": "準備中",
+        "foot_home": "ホーム", "foot_privacy": "プライバシーポリシー", "foot_terms": "利用規約", "foot_partner": "パートナー入荷登録",
+        "close": "閉じる",
+    },
+    "zh": {
+        "partner_short": "合作入驻 ↗",
+        "tag_partner": "官方合作品牌商品", "tag_ship": "全场包邮", "tag_zero": "0元开售提醒 · 无需绑卡",
+        "cf_cap": "品牌短片", "cf_sec": "20秒",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "今日5位主角", "show_note": "官方合作商品 · 全部包邮",
+        "chip_ship": "包邮", "chip_launch": "开售时公布",
+        "price_sub": "0元 开售提醒", "badge_notify": "开售提醒", "badge_buy": "立即购买",
+        "bundle_k": "3 · 4 · 5 件组合优惠", "bundle_full": "同一合作品牌一次选购3件、4件或5件组合，即解锁额外折扣、赠品或包邮优惠。", "bundle_mini": "3·4·5件组合优惠 · 开售时公布",
+        "cta_note": "开售提醒完全免费，不收集支付信息 · 官方合作商品确认后，第一时间通过邮件通知您。",
+        "coming_desc": "官方合作商品确认入驻后第一时间公布", "coming_label": "17秒 CF 短片 筹备中",
+        "trust_1": "30秒 免费开售提醒", "trust_2": "确认入驻后通知", "trust_3": "发送付款链接 · 包邮",
+        "faq_title": "常见问题",
+        "faq": [
+            ("开售提醒真的免费吗？", "是的，开售提醒免费。我们只收集姓名、联系方式和邮箱，不会收集银行卡信息。仅预约不会产生任何扣款，只有在官方合作商品确认后，您通过我们发送的付款链接完成支付时才会付款。"),
+            ("配送和包邮怎么安排？", "所有确认入驻的商品均包邮。付款后2–3个工作日内发货（周末及节假日除外），并会以短信或邮件告知运单号。海外配送在商品公布时另行说明。"),
+            ("7天换货·退款如何申请？", "收到商品后7天内可申请换货或退款。质量问题、错发、破损由我们全额承担并处理；非质量原因的退换由顾客承担往返运费。咨询邮箱 shortsevolve.ai@gmail.com。"),
+            ("如何取消预约或订单？", "开售提醒预约免费，取消不会产生任何费用，发邮件告知我们即可立即处理。订单在发货前可取消；收到商品后按7天换货·退款规则处理。"),
+        ],
+        "pb_title": "官方合作入驻", "pb_terms": "委托佣金 0% · 每月结算2次", "pb_btn": "申请合作入驻 →",
+        "dock_cta": "开售提醒", "dock_coming": "筹备中",
+        "foot_home": "首页", "foot_privacy": "隐私政策", "foot_terms": "服务条款", "foot_partner": "合作入驻登记",
+        "close": "关闭",
+    },
+    "es": {
+        "partner_short": "Socios ↗",
+        "tag_partner": "Productos de socios oficiales", "tag_ship": "Envío gratis", "tag_zero": "Aviso de apertura $0 · Sin tarjeta",
+        "cf_cap": "CF DE MARCA", "cf_sec": "20 s",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Los 5 protagonistas de hoy", "show_note": "Productos de socios oficiales · envío gratis",
+        "chip_ship": "Envío gratis", "chip_launch": "Al lanzamiento",
+        "price_sub": "Aviso de apertura $0", "badge_notify": "Avisarme", "badge_buy": "Comprar ya",
+        "bundle_k": "Ventajas de pack 3 · 4 · 5", "bundle_full": "Si pides un pack de 3, 4 o 5 productos de un mismo socio, se desbloquean descuentos, regalos o envío gratis adicionales.", "bundle_mini": "Ventajas pack 3·4·5 · al lanzamiento",
+        "cta_note": "El aviso de apertura es gratuito y no pide datos de pago · te avisamos primero por correo en cuanto se confirme el producto del socio oficial.",
+        "coming_desc": "Se revela primero cuando se confirme la incorporación del socio oficial", "coming_label": "Vídeo CF de 17 s próximamente",
+        "trust_1": "Aviso gratuito en 30 s", "trust_2": "Te avisamos al confirmarse", "trust_3": "Enlace de pago · envío gratis",
+        "faq_title": "Preguntas frecuentes",
+        "faq": [
+            ("¿El aviso de apertura es realmente gratis?", "Sí, el aviso de apertura es gratuito. Solo pedimos nombre, contacto y correo, nunca datos de tarjeta. La reserva por sí sola no cobra nada: solo pagas cuando completas el enlace de pago que enviamos tras confirmarse el producto de socio oficial."),
+            ("¿Cómo funcionan el envío y el envío gratis?", "Todos los productos confirmados se envían gratis. El pedido sale en 2–3 días hábiles tras el pago (sin fines de semana ni festivos) y el número de seguimiento se envía por mensaje. El envío internacional se anuncia aparte al revelarse cada producto."),
+            ("¿Cómo solicito un cambio o reembolso de 7 días?", "Puedes solicitar cambio o reembolso dentro de los 7 días tras la entrega. Los defectos, errores o daños los cubrimos nosotros al 100%; si es por cambio de opinión, el cliente cubre el envío de ida y vuelta. Contacto: shortsevolve.ai@gmail.com."),
+            ("¿Cómo cancelo una reserva o un pedido?", "El aviso de apertura es gratuito y cancelarlo no tiene coste: escríbenos por correo y lo gestionamos al instante. El pedido puede cancelarse antes del envío; tras la entrega se aplica la política de cambio y reembolso de 7 días."),
+        ],
+        "pb_title": "Incorporación de socios oficiales", "pb_terms": "Comisión 0% · pago dos veces al mes", "pb_btn": "Solicitar ser socio →",
+        "dock_cta": "Avisarme", "dock_coming": "Próximamente",
+        "foot_home": "Inicio", "foot_privacy": "Política de privacidad", "foot_terms": "Términos de servicio", "foot_partner": "Registro de socios",
+        "close": "Cerrar",
+    },
+    "fr": {
+        "partner_short": "Partenaires ↗",
+        "tag_partner": "Produits de partenaires officiels", "tag_ship": "Livraison offerte", "tag_zero": "Alerte d’ouverture 0 $ · Sans carte",
+        "cf_cap": "FILM DE MARQUE", "cf_sec": "20 s",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Les 5 vedettes du jour", "show_note": "Produits partenaires officiels · livraison offerte",
+        "chip_ship": "Livraison offerte", "chip_launch": "À l’ouverture",
+        "price_sub": "Alerte d’ouverture 0 $", "badge_notify": "M’alerter", "badge_buy": "Acheter",
+        "bundle_k": "Avantages pack 3 · 4 · 5", "bundle_full": "Pour une commande groupée de 3, 4 ou 5 produits d’un même partenaire, une remise, un cadeau ou la livraison offerte se débloquent en plus.", "bundle_mini": "Avantages pack 3·4·5 · à l’ouverture",
+        "cta_note": "L’alerte d’ouverture est gratuite et ne demande aucune information de paiement · nous vous prévenons en premier par e-mail dès que le produit partenaire officiel est confirmé.",
+        "coming_desc": "Dévoilé en premier dès que la mise en ligne du partenaire officiel est confirmée", "coming_label": "Vidéo CF 17 s bientôt",
+        "trust_1": "Alerte gratuite en 30 s", "trust_2": "Prévenu dès la mise en ligne", "trust_3": "Lien de paiement · livraison offerte",
+        "faq_title": "Questions fréquentes",
+        "faq": [
+            ("L’alerte d’ouverture est-elle vraiment gratuite ?", "Oui, l’alerte d’ouverture est gratuite. Nous demandons seulement nom, contact et e-mail, jamais de coordonnées bancaires. Une réservation seule n’entraîne aucun paiement : vous payez uniquement en validant le lien de paiement envoyé après confirmation du produit partenaire officiel."),
+            ("Comment fonctionnent la livraison et la livraison offerte ?", "Tous les produits confirmés sont livrés gratuitement. La commande part sous 2 à 3 jours ouvrés après paiement (hors week-ends et jours fériés) et le numéro de suivi est envoyé par message. La livraison internationale est annoncée séparément à la publication du produit."),
+            ("Comment demander un échange ou un remboursement sous 7 jours ?", "Vous pouvez demander un échange ou un remboursement dans les 7 jours suivant la réception. Les défauts, erreurs ou dommages sont pris en charge intégralement par nous ; en cas de simple changement d’avis, les frais d’aller-retour sont à la charge du client. Contact : shortsevolve.ai@gmail.com."),
+            ("Comment annuler une réservation ou une commande ?", "L’alerte d’ouverture est gratuite et son annulation est sans frais : écrivez-nous par e-mail et nous la traitons aussitôt. Une commande peut être annulée avant l’expédition ; après réception, la politique d’échange et de remboursement de 7 jours s’applique."),
+        ],
+        "pb_title": "Référencement de partenaires officiels", "pb_terms": "Commission 0 % · versement deux fois par mois", "pb_btn": "Demander à devenir partenaire →",
+        "dock_cta": "M’alerter", "dock_coming": "Bientôt",
+        "foot_home": "Accueil", "foot_privacy": "Politique de confidentialité", "foot_terms": "Conditions d’utilisation", "foot_partner": "Inscription partenaire",
+        "close": "Fermer",
+    },
+    "hi": {
+        "partner_short": "साझेदार ↗",
+        "tag_partner": "आधिकारिक साझेदार उत्पाद", "tag_ship": "निःशुल्क डिलीवरी", "tag_zero": "$0 लॉन्च अलर्ट · कार्ड नहीं",
+        "cf_cap": "ब्रांड CF", "cf_sec": "20 सेकंड",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "आज के 5 सितारे", "show_note": "आधिकारिक साझेदार उत्पाद · सभी निःशुल्क डिलीवरी",
+        "chip_ship": "निःशुल्क डिलीवरी", "chip_launch": "लॉन्च पर घोषित",
+        "price_sub": "$0 निःशुल्क लॉन्च अलर्ट", "badge_notify": "अलर्ट पाएँ", "badge_buy": "अभी खरीदें",
+        "bundle_k": "3 · 4 · 5 बंडल लाभ", "bundle_full": "एक ही साझेदार के 3, 4 या 5 उत्पाद का बंडल मँगाने पर अतिरिक्त छूट, उपहार या निःशुल्क डिलीवरी साथ में खुलती है।", "bundle_mini": "3·4·5 बंडल लाभ · लॉन्च पर घोषित",
+        "cta_note": "लॉन्च अलर्ट निःशुल्क है और भुगतान जानकारी नहीं मांगता · आधिकारिक साझेदार उत्पाद की पुष्टि होते ही हम आपको सबसे पहले ईमेल से सूचित करेंगे।",
+        "coming_desc": "आधिकारिक साझेदार की पुष्टि होते ही सबसे पहले दिखाया जाएगा", "coming_label": "17 सेकंड CF वीडियो जल्द",
+        "trust_1": "30 सेकंड में निःशुल्क अलर्ट", "trust_2": "पुष्टि होते ही सूचना", "trust_3": "भुगतान लिंक · निःशुल्क डिलीवरी",
+        "faq_title": "आम सवाल",
+        "faq": [
+            ("क्या लॉन्च अलर्ट सचमुच निःशुल्क है?", "हाँ, लॉन्च अलर्ट निःशुल्क है। हम केवल नाम, संपर्क और ईमेल लेते हैं, कार्ड की जानकारी कभी नहीं। केवल बुकिंग से कोई भुगतान नहीं होता; भुगतान तभी होता है जब आधिकारिक साझेदार उत्पाद की पुष्टि के बाद भेजे गए भुगतान लिंक को आप पूरा करते हैं।"),
+            ("डिलीवरी और निःशुल्क डिलीवरी कैसे काम करती है?", "पुष्टि हुए सभी उत्पादों की डिलीवरी निःशुल्क है। भुगतान के 2–3 कार्यदिवसों में (सप्ताहांत और छुट्टियों को छोड़कर) ऑर्डर भेज दिया जाता है और ट्रैकिंग नंबर संदेश से बताया जाता है। अंतरराष्ट्रीय शिपिंग उत्पाद जारी होने पर अलग से बताई जाएगी।"),
+            ("7 दिन का बदलाव या रिफंड कैसे मांगें?", "डिलीवरी के 7 दिन के भीतर बदलाव या रिफंड मांग सकते हैं। खराबी, गलत या टूटा उत्पाद हम पूरी तरह अपने खर्च पर संभालते हैं; मन बदलने पर आने-जाने का किराया ग्राहक देता है। संपर्क: shortsevolve.ai@gmail.com।"),
+            ("बुकिंग या ऑर्डर रद्द कैसे करें?", "लॉन्च अलर्ट निःशुल्क है, रद्द करने पर कोई शुल्क नहीं — ईमेल से बताइए, हम तुरंत हटा देंगे। ऑर्डर भेजे जाने से पहले तक रद्द हो सकता है; डिलीवरी के बाद 7 दिन का बदलाव-रिफंड नियम लागू होता है।"),
+        ],
+        "pb_title": "आधिकारिक साझेदार शामिल हों", "pb_terms": "कमीशन 0% · महीने में दो बार भुगतान", "pb_btn": "साझेदार आवेदन →",
+        "dock_cta": "अलर्ट", "dock_coming": "जल्द आ रहा",
+        "foot_home": "होम", "foot_privacy": "गोपनीयता नीति", "foot_terms": "सेवा की शर्तें", "foot_partner": "साझेदार पंजीकरण",
+        "close": "बंद करें",
+    },
+    "de": {
+        "partner_short": "Partner ↗",
+        "tag_partner": "Offizielle Partnerprodukte", "tag_ship": "Kostenloser Versand", "tag_zero": "Start-Alarm 0 $ · Keine Karte",
+        "cf_cap": "MARKEN-CF", "cf_sec": "20 Sek.",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Die 5 Protagonisten von heute", "show_note": "Offizielle Partnerprodukte · alle mit kostenlosem Versand",
+        "chip_ship": "Kostenloser Versand", "chip_launch": "Preis zum Start",
+        "price_sub": "Kostenloser Start-Alarm ($0)", "badge_notify": "Benachrichtigen", "badge_buy": "Jetzt kaufen",
+        "bundle_k": "Vorteile für 3 · 4 · 5 Sets", "bundle_full": "Bestellen Sie 3, 4 oder 5 Produkte eines Partners zusammen, werden zusätzlicher Rabatt, Geschenk oder kostenloser Versand freigeschaltet.", "bundle_mini": "Vorteile 3·4·5er-Sets · zum Start",
+        "cta_note": "Der Start-Alarm ist kostenlos und fragt nie nach Zahlungsdaten · wir benachrichtigen Sie zuerst per E-Mail, sobald das offizielle Partnerprodukt bestätigt ist.",
+        "coming_desc": "Wird zuerst veröffentlicht, sobald der offizielle Partner feststeht", "coming_label": "17-Sek.-CF-Video in Vorbereitung",
+        "trust_1": "In 30 Sek. kostenlos vormerken", "trust_2": "Info, sobald bestätigt", "trust_3": "Zahlungslink · Gratisversand",
+        "faq_title": "Häufige Fragen",
+        "faq": [
+            ("Ist der Start-Alarm wirklich kostenlos?", "Ja, der Start-Alarm ist kostenlos. Wir fragen nur Name, Kontakt und E-Mail, niemals Kartendaten. Eine Reservierung allein wird nicht berechnet; Sie zahlen erst, wenn Sie den Zahlungslink ausfüllen, den wir nach Bestätigung des offiziellen Partnerprodukts senden."),
+            ("Wie funktionieren Versand und kostenloser Versand?", "Alle bestätigten Produkte werden kostenlos geliefert. Die Bestellung geht innerhalb von 2–3 Werktagen nach Zahlung raus (Wochenenden und Feiertage ausgenommen), die Sendungsnummer erhalten Sie per Nachricht. Internationaler Versand wird bei Vorstellung des Produkts gesondert genannt."),
+            ("Wie beantrage ich Umtausch oder Erstattung innerhalb von 7 Tagen?", "Umtausch oder Erstattung können Sie innerhalb von 7 Tagen nach Erhalt verlangen. Mängel, Falschlieferungen oder Schäden übernehmen wir vollständig; bei reiner Meinungsänderung trägt der Kunde das Rückporto. Kontakt: shortsevolve.ai@gmail.com."),
+            ("Wie storniere ich eine Reservierung oder Bestellung?", "Der Start-Alarm ist kostenlos und eine Stornierung kostet nichts: Schreiben Sie uns kurz per E-Mail, wir erledigen das sofort. Bestellungen können bis zum Versand storniert werden; nach Erhalt gilt die 7-Tage-Umtausch- und Erstattungsregel."),
+        ],
+        "pb_title": "Aufnahme offizieller Partner", "pb_terms": "0 % Provision · Auszahlung zweimal im Monat", "pb_btn": "Als Partner bewerben →",
+        "dock_cta": "Benachrichtigen", "dock_coming": "Bald verfügbar",
+        "foot_home": "Startseite", "foot_privacy": "Datenschutzerklärung", "foot_terms": "Nutzungsbedingungen", "foot_partner": "Partner-Registrierung",
+        "close": "Schließen",
+    },
+    "ar": {
+        "partner_short": "الشركاء ←",
+        "tag_partner": "منتجات الشركاء الرسميين", "tag_ship": "توصيل مجاني", "tag_zero": "تنبيه الإطلاق $0 · بدون بطاقة",
+        "cf_cap": "إعلان العلامة", "cf_sec": "20 ثانية",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "نجوم اليوم الخمسة", "show_note": "منتجات الشركاء الرسميين · جميعها بتوصيل مجاني",
+        "chip_ship": "توصيل مجاني", "chip_launch": "يُعلن عند الإطلاق",
+        "price_sub": "تنبيه إطلاق مجاني ($0)", "badge_notify": "أبلغني", "badge_buy": "اشترِ الآن",
+        "bundle_k": "مزايا حزمة 3 · 4 · 5", "bundle_full": "عند طلب حزمة من 3 أو 4 أو 5 منتجات من الشريك نفسه، تُفتح معها خصومات إضافية أو هدايا أو توصيل مجاني.", "bundle_mini": "مزايا حزم 3·4·5 · تُعلن عند الإطلاق",
+        "cta_note": "تنبيه الإطلاق مجاني ولا نطلب أي بيانات دفع · سنبلغك أولًا عبر البريد الإلكتروني فور تأكيد منتج الشريك الرسمي.",
+        "coming_desc": "يُكشف أولًا فور تأكيد انضمام الشريك الرسمي", "coming_label": "فيديو CF 17 ثانية قريبًا",
+        "trust_1": "تنبيه مجاني خلال 30 ثانية", "trust_2": "نبلغك عند التأكيد", "trust_3": "رابط الدفع · توصيل مجاني",
+        "faq_title": "الأسئلة الشائعة",
+        "faq": [
+            ("هل تنبيه الإطلاق مجاني حقًا؟", "نعم، تنبيه الإطلاق مجاني. نطلب الاسم ووسيلة التواصل والبريد الإلكتروني فقط، ولا نطلب بيانات البطاقة أبدًا. الحجز وحده لا يُخصم منه شيء؛ لا تدفع إلا عند إكمال رابط الدفع الذي نرسله بعد تأكيد منتج الشريك الرسمي."),
+            ("كيف يعمل التوصيل والتوصيل المجاني؟", "جميع المنتجات المؤكدة تُشحن بتوصيل مجاني. يُرسل الطلب خلال 2–3 أيام عمل بعد الدفع (باستثناء عطلات نهاية الأسبوع والعطل الرسمية)، ويُرسل رقم التتبع برسالة. يُعلن الشحن الدولي على حدة عند الكشف عن المنتج."),
+            ("كيف أطلب الاستبدال أو الاسترداد خلال 7 أيام؟", "يمكنك طلب الاستبدال أو الاسترداد خلال 7 أيام من الاستلام. العيوب أو الأخطاء أو التلف نتحملها بالكامل، وعند تغيير الرأي يتحمل العميل تكلفة الشحن ذهابًا وإيابًا. للتواصل: shortsevolve.ai@gmail.com."),
+            ("كيف ألغي حجزًا أو طلبًا؟", "تنبيه الإطلاق مجاني وإلغاؤه بلا أي تكلفة — أخبرنا عبر البريد ونحذفه فورًا. يمكن إلغاء الطلب قبل الشحن، وبعد الاستلام تُطبق سياسة الاستبدال والاسترداد خلال 7 أيام."),
+        ],
+        "pb_title": "انضمام الشركاء الرسميين", "pb_terms": "عمولة 0% · تسوية مرتين شهريًا", "pb_btn": "تقديم طلب الشراكة ←",
+        "dock_cta": "أبلغني", "dock_coming": "قريبًا",
+        "foot_home": "الرئيسية", "foot_privacy": "سياسة الخصوصية", "foot_terms": "شروط الخدمة", "foot_partner": "تسجيل الشركاء",
+        "close": "إغلاق",
+    },
+    "pt": {
+        "partner_short": "Parceiros ↗",
+        "tag_partner": "Produtos de parceiros oficiais", "tag_ship": "Frete grátis", "tag_zero": "Aviso de abertura $0 · Sem cartão",
+        "cf_cap": "FILME DE MARCA", "cf_sec": "20 s",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Os 5 protagonistas de hoje", "show_note": "Produtos de parceiros oficiais · frete grátis para todos",
+        "chip_ship": "Frete grátis", "chip_launch": "Divulgado no lançamento",
+        "price_sub": "Aviso de abertura $0", "badge_notify": "Avise-me", "badge_buy": "Comprar agora",
+        "bundle_k": "Vantagens de conjunto 3 · 4 · 5", "bundle_full": "Ao pedir um conjunto de 3, 4 ou 5 produtos de um mesmo parceiro, desbloqueiam-se desconto extra, brinde ou frete grátis.", "bundle_mini": "Vantagens 3·4·5 · no lançamento",
+        "cta_note": "O aviso de abertura é gratuito e nunca pede dados de pagamento · avisamos você primeiro por e-mail assim que o produto de parceiro oficial for confirmado.",
+        "coming_desc": "Divulgado primeiro assim que a entrada do parceiro oficial for confirmada", "coming_label": "Vídeo CF de 17 s em breve",
+        "trust_1": "Aviso grátis em 30 s", "trust_2": "Avisamos quando confirmar", "trust_3": "Link de pagamento · frete grátis",
+        "faq_title": "Perguntas frequentes",
+        "faq": [
+            ("O aviso de abertura é mesmo gratuito?", "Sim, o aviso de abertura é gratuito. Pedimos apenas nome, contato e e-mail, nunca dados de cartão. A reserva sozinha não gera cobrança; o pagamento só acontece quando você conclui o link que enviamos após a confirmação do produto de parceiro oficial."),
+            ("Como funcionam a entrega e o frete grátis?", "Todos os produtos confirmados têm frete grátis. O pedido sai em 2–3 dias úteis após o pagamento (exceto fins de semana e feriados) e o código de rastreio é enviado por mensagem. O envio internacional é informado à parte quando o produto for divulgado."),
+            ("Como solicitar troca ou reembolso em 7 dias?", "Você pode pedir troca ou reembolso em até 7 dias após o recebimento. Defeitos, envios errados ou danos são custeados integralmente por nós; em caso de desistência, o cliente paga o frete de ida e volta. Contato: shortsevolve.ai@gmail.com."),
+            ("Como cancelar uma reserva ou pedido?", "O aviso de abertura é gratuito e cancelar não gera custo: basta nos avisar por e-mail que resolvemos na hora. O pedido pode ser cancelado antes do envio; após o recebimento valem as regras de troca e reembolso de 7 dias."),
+        ],
+        "pb_title": "Entrada de parceiros oficiais", "pb_terms": "Comissão 0% · pagamento duas vezes ao mês", "pb_btn": "Solicitar cadastro de parceiro →",
+        "dock_cta": "Avise-me", "dock_coming": "Em breve",
+        "foot_home": "Início", "foot_privacy": "Política de Privacidade", "foot_terms": "Termos de Uso", "foot_partner": "Cadastro de parceiro",
+        "close": "Fechar",
+    },
+    "it": {
+        "partner_short": "Partner ↗",
+        "tag_partner": "Prodotti di partner ufficiali", "tag_ship": "Spedizione gratuita", "tag_zero": "Avviso di apertura $0 · Nessuna carta",
+        "cf_cap": "SPOT DEL MARCHIO", "cf_sec": "20 s",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "I 5 protagonisti di oggi", "show_note": "Prodotti di partner ufficiali · tutti in spedizione gratuita",
+        "chip_ship": "Spedizione gratuita", "chip_launch": "Svelato al lancio",
+        "price_sub": "Avviso di apertura $0", "badge_notify": "Avvisami", "badge_buy": "Compra ora",
+        "bundle_k": "Vantaggi set 3 · 4 · 5", "bundle_full": "Ordinando un set di 3, 4 o 5 prodotti di uno stesso partner si sbloccano sconto extra, omaggio o spedizione gratuita.", "bundle_mini": "Vantaggi set 3·4·5 · al lancio",
+        "cta_note": "L’avviso di apertura è gratuito e non chiede mai dati di pagamento · ti avvisiamo per primo via e-mail appena il prodotto del partner ufficiale è confermato.",
+        "coming_desc": "Svelato per primo appena l’ingresso del partner ufficiale è confermato", "coming_label": "Video CF 17 s in arrivo",
+        "trust_1": "Avviso gratuito in 30 s", "trust_2": "Ti avvisiamo alla conferma", "trust_3": "Link di pagamento · spedizione gratis",
+        "faq_title": "Domande frequenti",
+        "faq": [
+            ("L’avviso di apertura è davvero gratuito?", "Sì, l’avviso di apertura è gratuito. Chiediamo solo nome, contatto ed e-mail, mai dati della carta. La prenotazione da sola non comporta addebiti: paghi solo quando completi il link di pagamento che inviamo dopo la conferma del prodotto del partner ufficiale."),
+            ("Come funzionano spedizione e spedizione gratuita?", "Tutti i prodotti confermati viaggiano gratis. L’ordine parte entro 2–3 giorni lavorativi dal pagamento (festivi esclusi) e il codice di tracciamento viene inviato via messaggio. La spedizione internazionale è comunicata a parte alla presentazione del prodotto."),
+            ("Come richiedo cambio o rimborso entro 7 giorni?", "Puoi richiedere cambio o rimborso entro 7 giorni dalla consegna. Difetti, errori o danni sono coperti interamente da noi; per ripensamento le spese di andata e ritorno sono a carico del cliente. Contatto: shortsevolve.ai@gmail.com."),
+            ("Come annullo una prenotazione o un ordine?", "L’avviso di apertura è gratuito e annullarlo non costa nulla: scrivici via e-mail e sistemiamo subito. L’ordine può essere annullato fino alla spedizione; dopo la consegna valgono le regole di cambio e rimborso entro 7 giorni."),
+        ],
+        "pb_title": "Ingresso di partner ufficiali", "pb_terms": "Commissione 0% · pagamenti due volte al mese", "pb_btn": "Richiedi come partner →",
+        "dock_cta": "Avvisami", "dock_coming": "In arrivo",
+        "foot_home": "Home", "foot_privacy": "Informativa sulla Privacy", "foot_terms": "Termini di Servizio", "foot_partner": "Registrazione partner",
+        "close": "Chiudi",
+    },
+    "th": {
+        "partner_short": "พาร์ตเนอร์ ↗",
+        "tag_partner": "สินค้าพาร์ตเนอร์ทางการ", "tag_ship": "ส่งฟรี", "tag_zero": "แจ้งเตือนเปิดตัว $0 · ไม่ใช้บัตร",
+        "cf_cap": "ภาพยนตร์แบรนด์", "cf_sec": "20 วินาที",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "5 ดาวเด่นวันนี้", "show_note": "สินค้าพาร์ตเนอร์ทางการ · ส่งฟรีทุกรายการ",
+        "chip_ship": "ส่งฟรี", "chip_launch": "ประกาศราคาเมื่อเปิดตัว",
+        "price_sub": "แจ้งเตือนเปิดตัวฟรี ($0)", "badge_notify": "แจ้งเตือนฉัน", "badge_buy": "ซื้อเลย",
+        "bundle_k": "สิทธิประโยชน์ชุด 3 · 4 · 5", "bundle_full": "เมื่อสั่งสินค้าจากพาร์ตเนอร์เดียวกันครบชุด 3, 4 หรือ 5 ชิ้น จะปลดล็อกส่วนลดเพิ่ม ของแถม หรือส่งฟรีให้ด้วย", "bundle_mini": "สิทธิประโยชน์ชุด 3·4·5 · ประกาศเมื่อเปิดตัว",
+        "cta_note": "การแจ้งเตือนเปิดตัวฟรีและไม่เก็บข้อมูลการชำระเงิน · เราจะแจ้งคุณก่อนใครทางอีเมลทันทีที่ยืนยันสินค้าพาร์ตเนอร์ทางการ",
+        "coming_desc": "จะเผยให้เห็นก่อนใครเมื่อยืนยันการเข้าสู่พาร์ตเนอร์ทางการแล้ว", "coming_label": "วิดีโอ CF 17 วินาที เร็ว ๆ นี้",
+        "trust_1": "รับแจ้งเตือนฟรีใน 30 วินาที", "trust_2": "แจ้งเมื่อยืนยันสินค้า", "trust_3": "ส่งลิงก์ชำระเงิน · ส่งฟรี",
+        "faq_title": "คำถามที่พบบ่อย",
+        "faq": [
+            ("การแจ้งเตือนเปิดตัวฟรีจริงหรือไม่?", "ฟรีจริง เราเก็บเพียงชื่อ ช่องทางติดต่อ และอีเมล ไม่เคยขอข้อมูลบัตร การจองอย่างเดียวจะไม่มีการตัดเงิน คุณจะชำระก็ต่อเมื่อกรอกลิงก์ชำระเงินที่เราส่งให้หลังยืนยันสินค้าพาร์ตเนอร์ทางการแล้วเท่านั้น"),
+            ("การจัดส่งและส่งฟรีเป็นอย่างไร?", "สินค้าที่ได้รับการยืนยันทุกรายการส่งฟรี จัดส่งภายใน 2–3 วันทำการหลังชำระเงิน (ไม่รวมเสาร์–อาทิตย์และวันหยุด) และจะแจ้งเลขพัสดุทางข้อความ การจัดส่งต่างประเทศจะแจ้งแยกเมื่อเปิดเผยสินค้า"),
+            ("ขอเปลี่ยนหรือคืนสินค้าภายใน 7 วันได้อย่างไร?", "ขอเปลี่ยนหรือคืนสินค้าได้ภายใน 7 วันหลังได้รับสินค้า สินค้าชำรุด ผิดรายการ หรือเสียหาย เราเป็นผู้รับผิดชอบเต็มจำนวน ส่วนการเปลี่ยนใจลูกค้ารับผิดชอบค่าส่งไป–กลับ ติดต่อ shortsevolve.ai@gmail.com"),
+            ("ยกเลิกการจองหรือคำสั่งซื้ออย่างไร?", "การแจ้งเตือนเปิดตัวฟรีและยกเลิกได้โดยไม่มีค่าใช้จ่าย แจ้งทางอีเมลแล้วเราจัดการให้ทันที คำสั่งซื้อยกเลิกได้ก่อนจัดส่ง หลังได้รับสินค้าเป็นไปตามเงื่อนไขเปลี่ยน–คืนภายใน 7 วัน"),
+        ],
+        "pb_title": "เข้าร่วมพาร์ตเนอร์ทางการ", "pb_terms": "ค่าคอมมิชชัน 0% · จ่ายเดือนละ 2 ครั้ง", "pb_btn": "สมัครเข้าร่วมพาร์ตเนอร์ →",
+        "dock_cta": "แจ้งเตือน", "dock_coming": "เร็ว ๆ นี้",
+        "foot_home": "หน้าแรก", "foot_privacy": "นโยบายความเป็นส่วนตัว", "foot_terms": "ข้อกำหนดการให้บริการ", "foot_partner": "ขึ้นทะเบียนพาร์ตเนอร์",
+        "close": "ปิด",
+    },
+    "id": {
+        "partner_short": "Partner ↗",
+        "tag_partner": "Produk Partner Resmi", "tag_ship": "Gratis Ongkir", "tag_zero": "Notifikasi Pembukaan $0 · Tanpa Kartu",
+        "cf_cap": "IKLAN MEREK", "cf_sec": "20 dtk",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "5 Bintang Hari Ini", "show_note": "Produk partner resmi · semua gratis ongkir",
+        "chip_ship": "Gratis ongkir", "chip_launch": "Diumumkan saat peluncuran",
+        "price_sub": "Notifikasi pembukaan gratis ($0)", "badge_notify": "Beri Tahu Saya", "badge_buy": "Beli Sekarang",
+        "bundle_k": "Keuntungan Paket 3 · 4 · 5", "bundle_full": "Pesan paket 3, 4, atau 5 produk dari satu partner yang sama, dan diskon tambahan, hadiah, atau gratis ongkir akan terbuka bersamanya.", "bundle_mini": "Keuntungan paket 3·4·5 · diumumkan saat peluncuran",
+        "cta_note": "Notifikasi pembukaan gratis dan tidak meminta data pembayaran · kami mengabari Anda lebih dulu lewat email begitu produk partner resmi dikonfirmasi.",
+        "coming_desc": "Ditampilkan lebih dulu begitu keikutsertaan partner resmi dikonfirmasi", "coming_label": "Video CF 17 dtk segera hadir",
+        "trust_1": "Notifikasi gratis 30 detik", "trust_2": "Kami kabari saat dikonfirmasi", "trust_3": "Tautan pembayaran · gratis ongkir",
+        "faq_title": "Pertanyaan Umum",
+        "faq": [
+            ("Apakah notifikasi pembukaan benar-benar gratis?", "Ya, notifikasi pembukaan gratis. Kami hanya meminta nama, kontak, dan email, tidak pernah data kartu. Reservasi saja tidak menagih apa pun; Anda membayar hanya saat menyelesaikan tautan pembayaran yang kami kirim setelah produk partner resmi dikonfirmasi."),
+            ("Bagaimana pengiriman dan gratis ongkirnya?", "Semua produk yang dikonfirmasi dikirim gratis. Pesanan keluar dalam 2–3 hari kerja setelah pembayaran (kecuali akhir pekan dan hari libur) dan nomor resi dikirim lewat pesan. Pengiriman internasional diumumkan terpisah saat produk ditampilkan."),
+            ("Bagaimana cara meminta tukar atau refund dalam 7 hari?", "Anda dapat meminta tukar atau refund dalam 7 hari setelah barang diterima. Cacat, salah kirim, atau rusak kami tanggung penuh; jika berubah pikiran, pelanggan menanggung ongkir pulang-pergi. Kontak: shortsevolve.ai@gmail.com."),
+            ("Bagaimana membatalkan reservasi atau pesanan?", "Notifikasi pembukaan gratis dan pembatalannya tanpa biaya — kabari kami lewat email dan langsung kami hapus. Pesanan dapat dibatalkan sebelum dikirim; setelah diterima, berlaku ketentuan tukar dan refund 7 hari."),
+        ],
+        "pb_title": "Keikutsertaan Partner Resmi", "pb_terms": "Komisi 0% · dibayar dua kali sebulan", "pb_btn": "Ajukan Jadi Partner →",
+        "dock_cta": "Beri Tahu", "dock_coming": "Segera hadir",
+        "foot_home": "Beranda", "foot_privacy": "Kebijakan Privasi", "foot_terms": "Ketentuan Layanan", "foot_partner": "Pendaftaran Partner",
+        "close": "Tutup",
+    },
+    "vi": {
+        "partner_short": "Đối tác ↗",
+        "tag_partner": "Sản phẩm đối tác chính thức", "tag_ship": "Miễn phí giao hàng", "tag_zero": "Thông báo mở bán $0 · Không cần thẻ",
+        "cf_cap": "PHIM THƯƠNG HIỆU", "cf_sec": "20 giây",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "5 ngôi sao hôm nay", "show_note": "Sản phẩm đối tác chính thức · tất cả miễn phí giao hàng",
+        "chip_ship": "Miễn phí giao hàng", "chip_launch": "Công bố khi ra mắt",
+        "price_sub": "Thông báo mở bán miễn phí ($0)", "badge_notify": "Thông báo cho tôi", "badge_buy": "Mua ngay",
+        "bundle_k": "Ưu đãi combo 3 · 4 · 5", "bundle_full": "Đặt combo 3, 4 hoặc 5 sản phẩm từ cùng một đối tác sẽ mở khóa thêm ưu đãi giảm giá, quà tặng hoặc miễn phí giao hàng.", "bundle_mini": "Ưu đãi combo 3·4·5 · công bố khi ra mắt",
+        "cta_note": "Thông báo mở bán hoàn toàn miễn phí và không thu thập thông tin thanh toán · chúng tôi sẽ thông báo cho bạn đầu tiên qua email ngay khi sản phẩm đối tác chính thức được xác nhận.",
+        "coming_desc": "Được công bố đầu tiên ngay khi đối tác chính thức được xác nhận", "coming_label": "Video CF 17 giây sắp ra mắt",
+        "trust_1": "Thông báo miễn phí trong 30 giây", "trust_2": "Thông báo khi có xác nhận", "trust_3": "Gửi link thanh toán · miễn phí giao hàng",
+        "faq_title": "Câu hỏi thường gặp",
+        "faq": [
+            ("Thông báo mở bán có thực sự miễn phí không?", "Có, hoàn toàn miễn phí. Chúng tôi chỉ hỏi tên, liên hệ và email, không bao giờ hỏi thông tin thẻ. Chỉ đặt trước thì không bị trừ tiền; bạn chỉ thanh toán khi hoàn tất link thanh toán được gửi sau khi sản phẩm đối tác chính thức được xác nhận."),
+            ("Giao hàng và miễn phí giao hàng thế nào?", "Mọi sản phẩm đã xác nhận đều được giao miễn phí. Đơn hàng xuất kho trong 2–3 ngày làm việc sau khi thanh toán (trừ cuối tuần và ngày lễ) và mã vận đơn được gửi qua tin nhắn. Giao hàng quốc tế sẽ được thông báo riêng khi công bố sản phẩm."),
+            ("Làm sao yêu cầu đổi hoặc hoàn tiền trong 7 ngày?", "Bạn có thể yêu cầu đổi hoặc hoàn tiền trong 7 ngày sau khi nhận hàng. Hàng lỗi, giao sai hoặc hư hỏng do chúng tôi chịu hoàn toàn; nếu đổi ý, khách chịu phí vận chuyển hai chiều. Liên hệ: shortsevolve.ai@gmail.com."),
+            ("Làm sao hủy đặt trước hoặc đơn hàng?", "Thông báo mở bán miễn phí nên hủy không mất phí — chỉ cần báo qua email và chúng tôi xử lý ngay. Đơn hàng có thể hủy trước khi giao; sau khi nhận hàng áp dụng quy định đổi và hoàn tiền trong 7 ngày."),
+        ],
+        "pb_title": "Đăng ký đối tác chính thức", "pb_terms": "Hoa hồng 0% · thanh toán 2 lần/tháng", "pb_btn": "Đăng ký đối tác →",
+        "dock_cta": "Thông báo", "dock_coming": "Sắp ra mắt",
+        "foot_home": "Trang chủ", "foot_privacy": "Chính sách Quyền riêng tư", "foot_terms": "Điều khoản Dịch vụ", "foot_partner": "Đăng ký đối tác",
+        "close": "Đóng",
+    },
+}
+
+
 KO_UI = {
     "name": "한국어",
     "title": "에볼브 게이트 · 공식 제휴사 상품",
@@ -571,177 +875,439 @@ def build_json_ld(data, code, slots=None, currency="USD", page_url=None):
     return "\n".join(blocks)
 
 
-CARD_CSS = """
-  :root{--bg:#F5F7F3;--card:#FCFAF4;--ink:#1D1A16;--ink2:#4A4237;--muted:#5E6659;--muted2:#7D8478;--gold:#8A6A1E;--gold2:#A8842F;--goldsoft:#EFEBDD;--goldline:rgba(138,106,30,.30);--coral:#DD5238;--coraldeep:#BF3F27;--coralsoft:#FBEDE7;--line:#E2E8E1;--danger:#B91C1C}
+CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 쇼룸 v3.0 (아이보리·샴페인 골드·딥 포레스트 · 에메랄드·골드 글래스 아틀리에) ── */
+  :root{
+    color-scheme: light;
+    --bg:#F5F7F3; --bg2:#EDF2EC; --paper:#FCFAF4; --card:#FCFAF4;
+    --ink:#1D1A16; --ink2:#4A4237; --muted:#525A4E; --muted2:#5E6659;
+    --gold:#7E6117; --gold2:#7E6117; --goldsoft:#EFEBDD; --goldline:rgba(138,106,30,.30);
+    --coral:#C4452C; --coraldeep:#A8381F; --coralsoft:#FBEDE7; --coralink:#B03A22;
+    --line:#E2E8E1; --line2:#EDF1EB; --danger:#B3261E; --ok:#0E7A4F;
+    --glass:rgba(255,253,247,.72); --glass-soft:rgba(255,253,247,.56); --glass-line:rgba(154,122,31,.30); --glass-hi:rgba(255,255,255,.85);
+    --glow-emerald:rgba(14,122,79,.14); --glow-gold:rgba(154,122,31,.14);
+    --grid-line:rgba(18,21,28,.04);
+    --shadow:0 16px 40px rgba(46,60,48,.08);
+    --shadow-lg:0 32px 78px rgba(46,60,48,.12);
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --serif:Georgia,"Noto Serif JP","Noto Serif SC","Noto Serif",serif;
+    --navh:60px;
+  }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
-  .wrap{width:min(1040px,100% - 32px);margin:0 auto;padding:20px 0 60px}
-  .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-  .top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;color:inherit;letter-spacing:.02em}
-  .brand img{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px var(--goldline)}
-  .langs{display:flex;flex-wrap:wrap;gap:5px}
-  .langs a{padding:5px 9px;border-radius:999px;border:1px solid var(--line);font-size:11.5px;text-decoration:none;color:var(--muted);background:var(--card)}
-  .langs a.active{background:var(--ink);color:#F8EEDB;border-color:var(--ink);font-weight:700}
-  .top-cta{padding:8px 13px;border-radius:999px;background:var(--ink);color:#F8EEDB;font-size:11.5px;font-weight:800;text-decoration:none}
-  .top-cta:hover{background:var(--coral)}
-  .hero{padding:26px 0 18px}
-  .kicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--gold);margin:0 0 6px}
-  h1{margin:0 0 10px;font-size:clamp(24px,4vw,38px);line-height:1.2;letter-spacing:-.02em}
-  .sub{margin:0;color:var(--muted);max-width:640px;font-size:14px}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
-  .grid.single{grid-template-columns:minmax(0,620px)}
-  .card{background:var(--card);border:1px solid var(--goldline);border-radius:20px;padding:0;overflow:hidden;box-shadow:0 16px 40px rgba(74,56,25,.08);display:flex;flex-direction:column;transition:border-color .15s ease,box-shadow .15s ease}
-  .grid:not(.single) .card{cursor:pointer}
-  .grid:not(.single) .card:hover{border-color:var(--gold2)}
-  .grid:not(.single) .card[data-main="1"]{grid-column:1 / -1;order:-1;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);cursor:default;box-shadow:0 30px 70px rgba(74,56,25,.14);border-color:var(--gold2)}
-  .card .media{position:relative;background:#F4EAD8;overflow:hidden}
-  .card .media img,.card .media video{display:block;width:100%;height:100%;object-fit:cover}
-  .card .media > img{aspect-ratio:1/1}
-  .card .body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1;min-width:0}
-  .card[data-main="1"] .body{padding:24px 26px}
-  .slot-tag{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--gold);background:var(--goldsoft);border:1px solid var(--goldline);padding:4px 10px;border-radius:999px}
-  .card h2{margin:9px 0 6px;font-size:17px;line-height:1.35;letter-spacing:-.01em}
-  .card[data-main="1"] h2{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
-  .desc{margin:0 0 12px;color:var(--muted);font-size:13.5px}
-  .price{margin:0 0 14px;font-size:19px;font-weight:900;color:var(--ink)}
-  .card[data-main="1"] .price{font-size:24px;margin-top:auto}
-  .btn{width:100%;padding:14px 18px;border:0;border-radius:12px;background:var(--ink);color:#F8EEDB;font:inherit;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;display:block;margin-top:auto}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    word-break:keep-all; overflow-wrap:break-word;
+  }
+  body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.028;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  button{font-family:inherit}
+  ::selection{background:rgba(212,175,55,.32); color:var(--ink)}
+  :focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .wrap{width:min(1120px,100% - 40px); margin-inline:auto; position:relative}
+  main, .topbar, .lang-rail, footer{position:relative; z-index:1}
+  .sr-only{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  /* ── 상단 바 (글래스 · 골드 헤어라인) ── */
+  .topbar{position:sticky; top:0; z-index:60; background:rgba(252,249,243,.9); -webkit-backdrop-filter:blur(18px) saturate(1.25); backdrop-filter:blur(18px) saturate(1.25); border-bottom:1px solid var(--line)}
+  .topbar::before{content:""; position:absolute; left:0; right:0; top:0; height:1px; pointer-events:none; background:linear-gradient(90deg,transparent 2%, var(--gold2) 24%, #C9A548 50%, var(--gold2) 76%, transparent 98%); opacity:.65}
+  .nav{display:flex; align-items:center; gap:10px; min-height:var(--navh)}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0; text-decoration:none; color:inherit}
+  .brand img{width:32px; height:32px; border-radius:50%; object-fit:cover; flex:0 0 auto; box-shadow:0 0 0 1px var(--goldline), 0 6px 14px -8px rgba(0,0,0,.5)}
+  .brand-txt{display:flex; flex-direction:column; line-height:1.12; min-width:0}
+  .brand-txt strong{font-size:14px; font-weight:900; letter-spacing:.02em; white-space:nowrap; color:var(--ink)}
+  .brand-txt span{font-size:9px; letter-spacing:.22em; color:var(--gold2); font-weight:800; white-space:nowrap}
+  .nav-spacer{flex:1 1 auto}
+  .nav-partner{display:inline-flex; align-items:center; gap:5px; min-height:38px; padding:0 14px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:12px; font-weight:800; white-space:nowrap; transition:background-color .16s ease, transform .16s var(--ease)}
+  .nav-partner:hover{background:var(--coral); transform:translateY(-1px)}
+  .nav-partner:active{transform:none}
+
+  /* ── 언어 레일 (14개국어 · 가로 스크롤 칩) ── */
+  .lang-rail{border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(252,250,244,.65), rgba(245,247,243,0))}
+  .langs{display:flex; align-items:center; gap:6px; width:min(1120px,100% - 40px); margin-inline:auto; padding:7px 0; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch}
+  .langs::-webkit-scrollbar{display:none}
+  .langs a{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-height:30px; padding:0 11px; border-radius:999px; border:1px solid var(--line); font-size:11.5px; font-weight:700; line-height:1; text-decoration:none; color:var(--muted); background:var(--paper); white-space:nowrap; transition:border-color .16s ease, color .16s ease, background-color .16s ease}
+  .langs a:hover{border-color:var(--gold2); color:var(--ink)}
+  .langs a.active{background:var(--ink); color:#F8EEDB; border-color:var(--ink); font-weight:800}
+
+  /* ── 히어로: 카피 + 20초 브랜드 CF 글래스 뷰어 ── */
+  .hero{position:relative; padding:30px 0 10px; overflow:hidden}
+  .hero::before{content:""; position:absolute; inset:-30px -8% -20px; pointer-events:none; background-image:linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size:56px 56px; -webkit-mask-image:radial-gradient(110% 90% at 30% 24%, #000 0%, rgba(0,0,0,.5) 46%, transparent 76%); mask-image:radial-gradient(110% 90% at 30% 24%, #000 0%, rgba(0,0,0,.5) 46%, transparent 76%)}
+  .hero::after{content:""; position:absolute; inset:0; pointer-events:none; z-index:0; background:radial-gradient(540px 320px at 88% 40%, var(--glow-gold) 0%, transparent 70%), radial-gradient(460px 300px at 4% 6%, var(--glow-emerald) 0%, transparent 72%)}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) clamp(132px,20vw,236px); gap:clamp(16px,3.4vw,44px); align-items:center; z-index:1}
+  .hero-copy{min-width:0}
+  .hero-kicker{margin:0; display:flex; align-items:center; flex-wrap:wrap; gap:4px 9px; font-size:10.5px; font-weight:800; letter-spacing:.2em; color:var(--gold2); line-height:1.45}
+  .hero-kicker::before{content:""; width:24px; height:1px; background:currentColor; flex:0 0 auto; opacity:.8}
+  .hero h1{margin:12px 0 0; font-size:clamp(24px,3.7vw,43px); line-height:1.2; letter-spacing:-.035em; font-weight:800; color:var(--ink); text-wrap:balance}
+  .hero-lead{margin:13px 0 0; max-width:36em; font-size:14px; line-height:1.78; color:var(--muted)}
+  .hero-tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:16px}
+  .hero-tag{display:inline-flex; align-items:center; gap:6px; min-height:30px; padding:0 11px; border-radius:999px; border:1px solid var(--goldline); background:rgba(255,255,255,.66); font-size:11px; font-weight:700; color:var(--ink2); white-space:nowrap}
+  .hero-tag:first-child::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--gold2); box-shadow:0 0 0 3px var(--goldsoft)}
+  .hero-cf{position:relative; margin:0; width:100%; max-width:236px; justify-self:end}
+  .cf-halo{position:absolute; inset:-14% -22%; z-index:0; pointer-events:none; background:radial-gradient(52% 46% at 50% 42%, var(--glow-emerald), transparent 70%), radial-gradient(42% 38% at 62% 66%, var(--glow-gold), transparent 72%); filter:blur(22px); animation:halo-pulse 6s ease-in-out infinite alternate}
+  @keyframes halo-pulse{from{opacity:.72; transform:scale(.97)} to{opacity:1; transform:scale(1.03)}}
+  .cf-frame{position:relative; z-index:1; aspect-ratio:9/16; padding:6px; border-radius:30px; overflow:hidden;
+    background:linear-gradient(155deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.58) 24%, rgba(154,122,31,.46) 62%, rgba(255,255,255,.74) 100%);
+    box-shadow:0 34px 74px rgba(46,60,48,.22), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
+  .cf-frame video{position:relative; display:block; width:100%; height:100%; object-fit:cover; border-radius:24px; background:#0B1E18}
+  .cf-glass{position:absolute; inset:6px; border-radius:24px; pointer-events:none; background:linear-gradient(150deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.05) 20%, transparent 42%, transparent 78%, rgba(212,175,55,.12) 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+  .cf-sheen{position:absolute; top:-20%; bottom:-20%; width:42%; left:-70%; pointer-events:none; background:linear-gradient(100deg, transparent, rgba(255,255,255,.3), transparent); transform:skewX(-16deg); animation:cf-sheen 8s ease-in-out infinite}
+  @keyframes cf-sheen{0%,58%{left:-70%} 88%,100%{left:140%}}
+  .cf-corner{position:absolute; z-index:2; width:22px; height:22px; border:1.5px solid var(--gold2); pointer-events:none; opacity:.9}
+  .cf-corner-tl{left:-7px; top:-7px; border-right:0; border-bottom:0; border-radius:9px 0 0 0}
+  .cf-corner-br{right:-7px; bottom:-7px; border-left:0; border-top:0; border-radius:0 0 9px 0}
+  .cf-pill{position:absolute; z-index:3; top:16px; left:16px; display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; border:1px solid var(--glass-line); background:rgba(8,28,22,.62); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); color:#F8F3E4; font-size:9.5px; font-weight:800; letter-spacing:.14em; line-height:1; box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+  .cf-pill i{width:5px; height:5px; border-radius:50%; background:#E5C76B; box-shadow:0 0 0 3px rgba(229,199,107,.22)}
+  .hero-cf figcaption{margin-top:10px; display:flex; align-items:center; justify-content:center; gap:6px; font-size:10.5px; font-weight:700; letter-spacing:.02em; color:var(--muted); text-align:center}
+  .hero-cf figcaption b{color:var(--gold2); font-variant-numeric:tabular-nums; font-weight:800}
+  .hero-cf figcaption i{font-style:normal; color:var(--coralink); font-size:8px}
+
+  /* ── 공통 섹션 헤드 + 번호 칩 ── */
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; margin-bottom:18px}
+  .sec-head .kicker, .sec-kicker{width:100%; margin:0 0 4px; display:flex; align-items:center; gap:8px; font-size:10px; font-weight:800; letter-spacing:.2em; color:var(--gold2); line-height:1.5}
+  .sec-idx{display:inline-grid; place-items:center; min-width:26px; height:21px; padding:0 6px; border-radius:7px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:10.5px; font-weight:800; letter-spacing:.04em; line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(20px,2.6vw,28px); line-height:1.28; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
+  .sec-note{font-size:11.5px; font-weight:600; color:var(--muted2)}
+
+  /* ── 1 + 4 럭셔리 부티크 쇼케이스 (원테이블 카드) ── */
+  .showcase{padding-top:24px}
+  .gate-show{display:block; scroll-margin-top:calc(var(--navh) + 14px)}
+  .gate-show .card{display:none; background:var(--paper); border:1px solid var(--goldline); border-radius:26px; overflow:hidden; box-shadow:var(--shadow-lg)}
+  .gate-show .card[data-main="1"]{display:grid; grid-template-columns:minmax(0,344px) minmax(0,1fr)}
+  .card{background:var(--paper); border:1px solid var(--goldline); border-radius:26px; overflow:hidden; box-shadow:var(--shadow-lg)}
+  .card .media{padding:22px 22px 24px; background:linear-gradient(180deg,#F8F1E3 0%,#F1E7D3 100%); border-inline-end:1px solid var(--goldline); display:flex; flex-direction:column; gap:14px; min-width:0; align-items:center; justify-content:center}
+  .media-stage{position:relative; width:100%; max-width:300px; margin:0 auto; aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:#EADCC0; border:1px solid var(--goldline); box-shadow:0 16px 36px rgba(84,62,24,.16)}
+  .media-stage video, .media-stage img{width:100%; height:100%; object-fit:cover; display:block; background:#0B1E18}
+  .card .body{padding:32px 36px 30px; display:flex; flex-direction:column; min-width:0}
+  .card .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .slot-tag{display:inline-flex; align-items:center; gap:6px; align-self:flex-start; font-size:11px; font-weight:800; letter-spacing:.04em; color:var(--gold2); background:var(--goldsoft); border:1px solid var(--goldline); padding:6px 12px; border-radius:999px; line-height:1.35}
+  .gate-badge{flex:0 0 auto; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--coralink); border:1px solid rgba(196,69,44,.32); background:var(--coralsoft); padding:5px 10px; border-radius:8px; white-space:nowrap; line-height:1.35}
+  .card h2{margin:16px 0 0; font-size:clamp(21px,2.7vw,32px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
+  .card .desc{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.72}
+  .card .price-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:22px; padding-top:20px; border-top:1px solid var(--line)}
+  .price-box{min-width:0}
+  .card .price{margin:0; font-size:clamp(19px,2.3vw,26px); font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.3; font-variant-numeric:tabular-nums}
+  .card .price-sub{display:block; margin-top:4px; font-size:12px; font-weight:600; color:var(--muted)}
+  .bundle-box{margin-top:18px; padding:14px 16px; border-radius:14px; border:1px dashed var(--goldline); background:linear-gradient(180deg,#FCF8EF,#F8F1E4)}
+  .bundle-k{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.1em; color:var(--gold2)}
+  .bundle-box p{margin:5px 0 0; font-size:12.5px; line-height:1.68; color:var(--ink2)}
+  .bundle-mini-text{display:none}
+  .bundle-box.is-mini{margin-top:14px; padding:0; border:0; background:none; border-radius:0}
+  .bundle-box.is-mini .bundle-k, .bundle-box.is-mini .bundle-full{display:none}
+  .bundle-box.is-mini .bundle-mini-text{display:inline-flex; align-items:center; gap:6px; margin:0; padding:4px 11px; border-radius:999px; border:1px solid var(--goldline); background:var(--goldsoft); font-size:10.5px; font-weight:800; letter-spacing:.02em; line-height:1.45; color:var(--gold2)}
+  .bundle-box.is-mini .bundle-mini-text::before{content:""; width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.7}
+  .cta-wrap{margin-top:auto; padding-top:22px}
+  .btn{width:100%; min-height:52px; margin:0; padding:15px 20px; border:0; border-radius:16px; background:var(--ink); color:#F8EEDB; font:inherit; font-size:15px; font-weight:800; letter-spacing:-.01em; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-align:center; text-decoration:none; box-shadow:0 14px 28px rgba(29,26,22,.18); transition:background-color .16s ease, transform .14s var(--ease), box-shadow .16s ease}
   .btn:hover{background:var(--coral)}
-  .coming{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.88) 0%, rgba(255,255,255,0) 58%), linear-gradient(158deg,#FBF4E4 0%,#F2E2C4 46%,#E4CDA0 100%)}
-  .coming::before{content:"";position:absolute;inset:9px;border:1px solid rgba(169,133,75,.36);border-radius:12px;pointer-events:none}
-  .coming b{position:relative;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);white-space:nowrap}
-  .coming span{position:relative;font-size:clamp(20px,3vw,32px);font-weight:900;letter-spacing:.05em;color:var(--ink);line-height:1.1;white-space:nowrap}
-  .coming small{position:relative;font-size:10px;font-weight:700;color:var(--muted);padding:0 6px}
-  .card[data-main="1"] .coming{aspect-ratio:auto;min-height:100%;height:100%}
-  .grid:not(.single) .card:not([data-main="1"]) .media{height:148px}
-  .grid:not(.single) .card:not([data-main="1"]) .coming{aspect-ratio:auto;height:100%;min-height:0}
-  .grid:not(.single) .card:not([data-main="1"]) .coming span{font-size:clamp(17px,2.4vw,26px)}
-  /* 5게이트 슬림 가로 탭 바 [01 | 02 | 03 | 04 | 05] — 메인 쇼케이스 바로 아래 1줄 (2026-12-21 · 루나 ④) */
-  .gate-show{display:block;margin-top:18px}
-  .gate-show .card{display:none;border-color:var(--gold2);box-shadow:0 30px 70px rgba(74,56,25,.14)}
-  .gate-show .card[data-main="1"]{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
-  .gate-show .card[data-main="1"] .media{min-height:100%}
-  .gate-show .card[data-main="1"] .coming{aspect-ratio:auto;min-height:100%;height:100%}
-  .gate-show .card .body{padding:24px 26px}
-  .gate-show .card h2{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
-  .gate-show .card .desc{font-size:14px}
-  .gate-show .card .price{font-size:24px;margin-top:auto}
-  .gate-tabs{display:flex;gap:8px;margin-top:12px}
-  .gate-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 6px 9px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink2);cursor:pointer;font:inherit;text-align:center;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
-  .gate-tab:hover{border-color:var(--gold2);transform:translateY(-2px)}
-  .gate-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .gate-tab .gt-top{font-size:8.5px;font-weight:800;letter-spacing:.18em;color:var(--gold);white-space:nowrap}
-  .gate-tab .gt-no{font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:1;font-weight:700;color:var(--ink);letter-spacing:.02em}
-  .gate-tab .gt-state{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--muted2)}
-  .gate-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);box-shadow:0 16px 40px rgba(74,56,25,.12)}
+  .btn:active{transform:translateY(1px)}
+  .cta-note{margin:10px 0 0; font-size:11px; line-height:1.65; color:var(--muted2); text-align:center}
+  .card form{margin:0}
+
+  /* ── COMING SOON 슬롯 · 샴페인 골드 럭셔리 카드 ── */
+  .coming{position:relative; width:100%; height:100%; min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:22px 16px; text-align:center; overflow:hidden;
+    background:radial-gradient(120% 78% at 50% 0%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 56%), linear-gradient(158deg,#FBF4E4 0%,#F2E2C4 46%,#E4CDA0 100%)}
+  .coming::before{content:""; position:absolute; inset:10px; border:1px solid rgba(169,133,75,.4); border-radius:11px; pointer-events:none}
+  .coming::after{content:""; position:absolute; inset:14px; border:1px solid rgba(169,133,75,.18); border-radius:8px; pointer-events:none}
+  .coming-watermark{position:absolute; left:50%; top:45%; transform:translate(-50%,-50%); font-family:var(--serif); font-size:clamp(84px,15vw,132px); font-weight:700; letter-spacing:-.04em; color:rgba(169,133,75,.14); line-height:1; pointer-events:none; user-select:none}
+  .coming-crown{position:relative; width:40px; height:auto; color:var(--gold2); margin-top:-6px}
+  .coming-kicker{position:relative; margin:0; font-size:10.5px; font-weight:800; letter-spacing:.18em; color:var(--gold2); white-space:nowrap}
+  .coming-orn{position:relative; display:block; width:42px; height:1px; background:var(--gold2)}
+  .coming-orn::after{content:""; position:absolute; left:50%; top:50%; width:6px; height:6px; border:1px solid var(--gold2); background:#F5EAD5; transform:translate(-50%,-50%) rotate(45deg)}
+  .coming-label{position:relative; margin:0; font-size:12px; font-weight:800; color:var(--ink); line-height:1.45}
+  .coming-desc{position:relative; margin:0; max-width:15em; font-size:10px; font-weight:600; line-height:1.6; color:var(--muted)}
+
+  /* ── 5게이트 슬림 가로 탭 바 [01 | 02 | 03 | 04 | 05] ── */
+  .gate-tabs{display:flex; gap:8px; margin-top:12px; scroll-margin-top:calc(var(--navh) + 10px)}
+  .gate-tab{flex:1 1 0; min-width:0; min-height:56px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:10px 6px 9px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--ink2); cursor:pointer; font:inherit; text-align:center; transition:border-color .16s ease, transform .18s var(--ease), box-shadow .18s ease, background-color .16s ease}
+  .gate-tab:hover{border-color:var(--gold2); transform:translateY(-2px)}
+  .gate-tab:active{transform:translateY(0)}
+  .gate-tab:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .gate-tab .gt-top{font-size:8.5px; font-weight:800; letter-spacing:.18em; color:var(--gold2); white-space:nowrap}
+  .gate-tab .gt-no{font-family:Georgia,"Times New Roman",serif; font-size:22px; line-height:1; font-weight:700; color:var(--ink); letter-spacing:.02em}
+  .gate-tab .gt-state{max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:9.5px; font-weight:800; letter-spacing:.04em; color:var(--muted2)}
+  .gate-tab[aria-selected="true"]{background:var(--ink); border-color:var(--ink); box-shadow:var(--shadow)}
   .gate-tab[aria-selected="true"] .gt-top{color:#E7C98B}
   .gate-tab[aria-selected="true"] .gt-no{color:#F8EEDB}
   .gate-tab[aria-selected="true"] .gt-state{color:#D9C9A8}
-  .foot{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  .foot a{color:var(--gold);font-weight:700;text-decoration:none}
-  .modal{position:fixed;inset:0;background:rgba(20,16,10,.55);display:none;place-items:center;padding:16px;z-index:100}
+
+  /* ── 1줄 3단계 신뢰 바 ── */
+  .trust-bar{margin-top:34px; border-top:1px solid var(--goldline); border-bottom:1px solid var(--goldline); background:linear-gradient(180deg,#FCF8EF,#F7F0E2)}
+  .trust-in{display:flex; align-items:center; justify-content:center; gap:12px; min-height:52px; padding:10px 0; font-size:12.5px; font-weight:700; color:var(--ink2); flex-wrap:wrap}
+  .trust-step{display:inline-flex; align-items:center; gap:7px; white-space:nowrap}
+  .trust-step b{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--ink); color:#F6E9CE; font-size:10.5px; font-weight:800; flex:0 0 auto}
+  .trust-arrow{color:var(--gold2); font-weight:800}
+
+  /* ── FAQ 아코디언 (4문 · 기본 접힘) ── */
+  .faq-sec{padding:40px 0 6px}
+  .faq-wrap{max-width:820px; margin:0 auto}
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line); transition:background-color .16s ease}
+  .faq summary{cursor:pointer; list-style:none; min-height:54px; padding:18px 4px; font-size:14px; font-weight:700; color:var(--ink); display:flex; align-items:flex-start; gap:10px; line-height:1.55}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"Q"; flex:0 0 auto; display:inline-grid; place-items:center; width:21px; height:21px; border-radius:6px; background:var(--goldsoft); color:var(--gold2); font-size:11px; font-weight:800; margin-top:2px}
+  .faq summary::after{content:"+"; margin-inline-start:auto; color:var(--gold2); font-size:17px; font-weight:600; line-height:1.2; transition:transform .18s var(--ease)}
+  .faq details[open] summary::after{content:"–"}
+  .faq summary:hover{color:var(--gold2)}
+  .faq .a{padding:0 4px 19px 35px; font-size:12.5px; line-height:1.82; color:var(--muted)}
+  .faq .a b{color:var(--ink); font-weight:700}
+
+  /* ── 맨 아래 1줄 슬림 배너 (제휴사 입점) ── */
+  .partner-banner{border-top:1px solid var(--goldline); background:var(--ink); color:#EFE3CD; margin-top:34px}
+  .partner-banner .wrap{display:flex; align-items:center; justify-content:space-between; gap:10px 16px; min-height:54px; padding:10px 0; flex-wrap:wrap}
+  .pb-text{margin:0; font-size:12.5px; font-weight:700; color:#EFE3CD; letter-spacing:.01em}
+  .pb-text b{color:#E7C98B; font-weight:800}
+  .pb-text .dot{opacity:.45; margin:0 5px}
+  .pb-btn{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; min-height:38px; padding:0 15px; border-radius:999px; background:#F3E6CB; color:#1D1A16; font-size:12px; font-weight:800; transition:background-color .16s ease, transform .16s var(--ease)}
+  .pb-btn:hover{background:#E7C98B; transform:translateY(-1px)}
+
+  /* ── 푸터 ── */
+  footer{padding:30px 0 40px; background:var(--bg); color:var(--muted2); font-size:11.5px}
+  .foot-top{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between}
+  .foot-links{display:flex; flex-wrap:wrap; gap:8px 16px; font-weight:600}
+  .foot-links a{display:inline-flex; align-items:center; min-height:32px}
+  .foot-links a:hover{color:var(--ink)}
+
+  /* ── 예약 모달 ── */
+  .modal{position:fixed; inset:0; z-index:120; display:none; place-items:center; padding:16px}
   .modal.open{display:grid}
-  .panel{background:#FFFDF9;border:1px solid var(--goldline);border-radius:20px;padding:24px;max-width:420px;width:100%}
-  .panel input{width:100%;padding:11px 12px;margin:6px 0 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
-  @media (max-width:760px){
-    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .card[data-main="1"]{grid-template-columns:1fr}
-    .card .body{padding:12px 11px 14px}
-    .card h2{font-size:13px}
-    .desc{font-size:11px}
-    .price{font-size:15px}
-    .slot-tag{font-size:9px;padding:3px 8px}
-    .card[data-main="1"] .body{padding:18px 16px}
-    .card[data-main="1"] h2{font-size:20px}
-    .card[data-main="1"] .price{font-size:21px}
-    .btn{padding:11px 10px;font-size:12.5px}
-    .card[data-main="1"] .btn{padding:14px 16px;font-size:14px}
-    .coming b{font-size:8px;letter-spacing:.1em}
-    .coming span{font-size:clamp(15px,5vw,24px)}
-    .coming small{display:none}
-    .grid:not(.single) .card:not([data-main="1"]) .media{height:92px}
-    .grid:not(.single) .card:not([data-main="1"]) .coming span{font-size:19px}
-    .gate-show .card[data-main="1"]{grid-template-columns:1fr}
-    .gate-show .card .body{padding:18px 16px}
-    .gate-show .card h2{font-size:20px}
-    .gate-show .card .price{font-size:21px}
-    .gate-tabs{gap:5px;margin-top:10px}
-    .gate-tab{padding:8px 2px 7px;border-radius:11px;gap:1px}
-    .gate-tab .gt-top{font-size:7px;letter-spacing:.1em}
+  .modal::before{content:""; position:absolute; inset:0; background:rgba(20,16,10,.55); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px)}
+  .panel{position:relative; width:min(440px,100%); max-height:88vh; overflow:auto; background:#FFFDF9; border:1px solid var(--goldline); border-radius:22px; padding:28px 26px 24px; box-shadow:0 40px 100px rgba(20,15,8,.35)}
+  .panel-x{position:absolute; top:12px; inset-inline-end:12px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--muted); font-size:14px; line-height:1; cursor:pointer; display:grid; place-items:center}
+  .panel-x:hover{color:var(--ink); border-color:var(--gold2)}
+  .panel-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--gold2)}
+  .panel h3{margin:0; padding-inline-end:40px; font-size:20px; line-height:1.35; letter-spacing:-.02em; font-weight:800; color:var(--ink)}
+  .panel .modal-desc{margin:8px 0 0; font-size:12.5px; line-height:1.7; color:var(--muted)}
+  .panel form{margin-top:6px}
+  .panel input{width:100%; min-height:46px; padding:12px 13px; margin:6px 0 0; border:1px solid var(--line); border-radius:11px; font:inherit; font-size:14px; background:#fff; color:var(--ink)}
+  .panel input:focus{outline:none; border-color:var(--gold2); box-shadow:0 0 0 3px rgba(169,133,75,.16)}
+  .panel .btn{margin-top:14px}
+  .panel-privacy{margin:10px 0 0; font-size:10.5px; line-height:1.6; color:var(--muted2)}
+  .panel-err{margin:10px 0 0; display:none; color:var(--danger); font-size:12.5px}
+  .panel-close{width:100%; min-height:44px; margin-top:6px; padding:10px; border:0; background:transparent; cursor:pointer; color:var(--muted); font:inherit; font-size:13px; font-weight:700}
+  .panel-done{margin:14px 0 0; display:none; color:var(--ok); font-weight:700; font-size:13.5px; line-height:1.6}
+
+  /* ── 하단 고정 바 (모바일 · 메인 CTA가 화면 밖이면 표시) ── */
+  .dock{position:fixed; left:0; right:0; bottom:0; z-index:80; border-top:1px solid var(--goldline); background:rgba(29,26,22,.96); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); transform:translateY(105%); visibility:hidden; transition:transform .22s ease, visibility 0s linear .22s}
+  .dock.on{transform:translateY(0); visibility:visible; transition:transform .22s ease}
+  .dock-in{display:flex; align-items:center; gap:12px; width:min(560px,100% - 28px); margin-inline:auto; padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+  .dock-txt{min-width:0; line-height:1.3}
+  .dock-txt span{display:block; font-size:10.5px; font-weight:600; color:#B8AA93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dock-txt b{display:block; font-size:14px; font-weight:800; letter-spacing:-.02em; margin-top:2px; color:#F8EEDB; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dock .dock-cta{margin-inline-start:auto; flex:0 0 auto; min-height:44px; padding:0 16px; border:0; border-radius:12px; background:var(--coral); color:#fff; font:inherit; font-size:13px; font-weight:800; cursor:pointer}
+  @media (min-width:761px){ .dock{display:none} }
+
+  /* ── 단일 상품 랜딩 (/deals/{slug}/) ── */
+  .grid.single{display:grid; grid-template-columns:minmax(0,1fr); margin-top:18px}
+  .grid.single .card{display:grid; grid-template-columns:minmax(0,344px) minmax(0,1fr)}
+  .back-link{display:inline-flex; align-items:center; min-height:44px; margin-top:16px; color:var(--gold2); font-weight:800; text-decoration:none}
+
+  /* ── 반응형 ── */
+  @media (max-width:860px){
+    :root{ --navh:52px; }
+    .wrap{width:min(1120px,100% - 30px)}
+    .langs{width:min(1120px,100% - 30px); padding:6px 0}
+    .langs a{min-height:44px; padding:0 13px; font-size:12px}
+    .brand-txt span{display:none}
+    .brand-txt strong{font-size:13px}
+    .brand img{width:28px; height:28px}
+    .nav-partner{min-height:44px; padding:0 12px; font-size:11px}
+    .hero{padding:18px 0 6px}
+    .hero-kicker{font-size:9px; letter-spacing:.1em; gap:2px 6px}
+    .hero-kicker::before{width:14px}
+    .hero-lead{font-size:12.5px; line-height:1.68}
+    .hero-tags{gap:5px; margin-top:12px}
+    .hero-tag{padding:0 9px; min-height:28px; font-size:10px}
+    .hero-cf figcaption{flex-wrap:wrap; gap:2px 5px; font-size:9px; margin-top:7px; line-height:1.35}
+    .showcase{padding-top:20px}
+    .gate-show .card[data-main="1"], .grid.single .card{grid-template-columns:1fr}
+    .card .media{border-inline-end:0; border-bottom:1px solid var(--goldline); padding:16px 18px 20px}
+    .media-stage{max-width:264px}
+    .card .body{padding:22px 20px 24px}
+    .card h2{margin-top:13px; font-size:22px}
+    .card .price-row{margin-top:18px; padding-top:16px}
+    .bundle-box{padding:13px 14px}
+    .cta-wrap{padding-top:18px}
+    .btn{min-height:50px; padding:14px 16px; font-size:15px}
+    .gate-tabs{gap:5px; margin-top:10px}
+    .gate-tab{min-height:50px; padding:8px 2px 7px; border-radius:11px; gap:1px}
+    .gate-tab .gt-top{font-size:7px; letter-spacing:.1em}
     .gate-tab .gt-no{font-size:18px}
-    .gate-tab .gt-state{font-size:7.5px;letter-spacing:0}
-    .top-cta{padding:7px 11px;font-size:11px}
+    .gate-tab .gt-state{font-size:7.5px; letter-spacing:0}
+    .trust-bar{margin-top:26px}
+    .trust-in{gap:5px 8px; font-size:10.5px; padding:10px 0; min-height:0}
+    .trust-step{white-space:nowrap; gap:5px}
+    .trust-step b{width:17px; height:17px; font-size:9.5px}
+    .trust-arrow{display:none}
+    .faq-sec{padding:32px 0 4px}
+    .faq summary{font-size:13px; padding:16px 2px; min-height:52px}
+    .faq .a{padding:0 2px 17px 31px; font-size:12px}
+    .partner-banner{margin-top:28px}
+    .partner-banner .wrap{padding:12px 0}
+    .pb-text{font-size:11.5px}
+    .pb-btn{min-height:44px; padding:0 14px; font-size:11.5px}
+    footer{padding:26px 0 34px}
+    body{padding-bottom:76px}
+    .panel{padding:22px 17px}
+    .panel input{font-size:16px}
   }
-  /* 3단계 테마 스위처 [그린 | 라이트 | 다크] · 루프 green → light → dark → green */
-  .theme-switch{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-  .theme-switch button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:26px;padding:0 9px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:10.5px;font-weight:800;letter-spacing:.01em;line-height:1;cursor:pointer;white-space:nowrap;transition:background-color .18s ease,color .18s ease}
+  @media (max-width:400px){
+    .nav{gap:6px}
+    .brand-txt{display:none}
+    .nav-partner{padding:0 10px; font-size:10.5px}
+    .theme-switch button{min-width:30px; min-height:44px; padding:0 4px}
+  }
+  @media (max-width:860px){
+    .foot-links a{min-height:44px}
+  }
+  @media (max-width:359px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-cf{max-width:160px; justify-self:start}
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     3단계 테마 — 라이트(크림·세이지 기본) / 그린(포레스트 에메랄드) / 다크(딥 포레스트)
+     루프 green → light → dark → green · 상단 [그린 | 라이트 | 다크] 알약 스위처
+     ══════════════════════════════════════════════════════════ */
+  .theme-switch{display:inline-flex; align-items:center; gap:2px; flex:0 0 auto; padding:3px; border:1px solid var(--line); border-radius:999px; background:var(--paper); transition:border-color .15s ease, background-color .15s ease}
+  .theme-switch button{display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:30px; padding:0 10px; border:0; border-radius:999px; background:transparent; color:var(--muted); font:inherit; font-size:10.5px; font-weight:800; letter-spacing:.01em; line-height:1; cursor:pointer; white-space:nowrap; transition:background-color .18s ease, color .18s ease}
   .theme-switch button:hover{color:var(--ink)}
-  .theme-switch button[aria-pressed="true"]{background:var(--goldsoft);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--goldline)}
-  .theme-switch button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .theme-switch .ts-dot{display:none;width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+  .theme-switch button[aria-pressed="true"]{background:var(--goldsoft); color:var(--gold2); box-shadow:inset 0 0 0 1px var(--goldline)}
+  .theme-switch button:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .theme-switch .ts-dot{display:none; width:10px; height:10px; border-radius:50%; flex:0 0 auto}
   .theme-switch .ts-g{background:#34D399}
-  .theme-switch .ts-l{background:#F8F5EE;box-shadow:inset 0 0 0 1px rgba(18,21,28,.28)}
-  .theme-switch .ts-d{background:#051C16;box-shadow:inset 0 0 0 1px rgba(242,251,247,.55)}
+  .theme-switch .ts-l{background:#F8F5EE; box-shadow:inset 0 0 0 1px rgba(18,21,28,.28)}
+  .theme-switch .ts-d{background:#051C16; box-shadow:inset 0 0 0 1px rgba(242,251,247,.55)}
   @media (max-width:640px){
-    .theme-switch{padding:2px;gap:1px}
-    .theme-switch button{min-width:24px;min-height:24px;padding:0 5px}
+    .theme-switch{padding:0 2px; gap:1px}
+    .theme-switch button{min-width:32px; min-height:44px; padding:0 4px}
     .theme-switch button span{display:none}
     .theme-switch .ts-dot{display:block}
   }
+
   /* ── 다크: 딥 포레스트 다크 (#051C16 ~ #07261E · 카드 #092D24) ── */
-  html[data-theme="dark"]{color-scheme:dark;--bg:#051C16;--card:#092D24;--ink:#F2FBF7;--ink2:#CBE7DC;--muted:#A9D6C4;--muted2:#8CBBAA;--gold:#D4AF37;--gold2:#E5C76B;--goldsoft:rgba(212,175,55,.14);--goldline:rgba(212,175,55,.34);--coral:#F26B52;--coraldeep:#D9553D;--coralsoft:rgba(242,107,82,.14);--line:rgba(242,251,247,.10);--danger:#FF9E9E;--accent:#7FE3C0}
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#051C16; --bg2:#092D24; --paper:#092D24; --card:#092D24;
+    --ink:#F2FBF7; --ink2:#CBE7DC; --muted:#B3DCCB; --muted2:#A3CFBF;
+    --gold:#D4AF37; --gold2:#E5C76B; --goldsoft:rgba(212,175,55,.16); --goldline:rgba(212,175,55,.36);
+    --coral:#BE4A32; --coraldeep:#A83C26; --coralsoft:rgba(242,107,82,.16); --coralink:#FFB3A0;
+    --line:rgba(242,251,247,.12); --line2:rgba(242,251,247,.07); --danger:#FF9E9E; --ok:#7FE3C0;
+    --glass:rgba(8,32,25,.55); --glass-soft:rgba(234,251,243,.05); --glass-line:rgba(229,199,107,.26); --glass-hi:rgba(255,255,255,.12);
+    --glow-emerald:rgba(52,211,153,.16); --glow-gold:rgba(212,175,55,.16); --grid-line:rgba(242,251,247,.05);
+    --shadow:0 16px 40px rgba(0,0,0,.45); --shadow-lg:0 32px 78px rgba(0,0,0,.55);
+  }
   html[data-theme="dark"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(52,211,153,.10) 0%, rgba(5,28,22,0) 70%) no-repeat, var(--bg)}
-  html[data-theme="dark"] .langs a{background:var(--card);color:var(--muted)}
-  html[data-theme="dark"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A;border-color:var(--gold)}
-  html[data-theme="dark"] .top-cta{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
-  html[data-theme="dark"] .top-cta:hover{background:#C9472F;color:#fff}
-  html[data-theme="dark"] .card{box-shadow:0 16px 40px rgba(0,0,0,.45)}
-  html[data-theme="dark"] .grid:not(.single) .card[data-main="1"]{box-shadow:0 30px 70px rgba(0,0,0,.55)}
-  html[data-theme="dark"] .card .media{background:#0A3328}
-  html[data-theme="dark"] .coming{background:radial-gradient(120% 80% at 50% 0%, rgba(212,175,55,.18) 0%, rgba(212,175,55,0) 58%), linear-gradient(158deg,#0B3A2D 0%,#092D24 46%,#06231B 100%)}
+  html[data-theme="dark"] .topbar{background:rgba(5,28,22,.88)}
+  html[data-theme="dark"] .lang-rail{background:linear-gradient(180deg, rgba(9,45,36,.6), rgba(5,28,22,0))}
+  html[data-theme="dark"] .langs a{background:var(--paper); color:var(--muted)}
+  html[data-theme="dark"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; border-color:var(--gold)}
+  html[data-theme="dark"] .nav-partner{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
+  html[data-theme="dark"] .nav-partner:hover{background:#C9472F; color:#fff}
+  html[data-theme="dark"] .hero-tag{background:rgba(242,251,247,.06)}
+  html[data-theme="dark"] .cf-frame{background:linear-gradient(155deg, rgba(242,251,247,.16) 0%, rgba(242,251,247,.05) 24%, rgba(229,199,107,.34) 62%, rgba(242,251,247,.06) 100%); box-shadow:0 34px 74px rgba(0,0,0,.65), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
+  html[data-theme="dark"] .cf-corner{border-color:var(--gold)}
+  html[data-theme="dark"] .card{box-shadow:0 32px 78px rgba(0,0,0,.55)}
+  html[data-theme="dark"] .card .media{background:linear-gradient(180deg,#0A3328 0%,#07261E 100%)}
+  html[data-theme="dark"] .media-stage{background:#0A3328; box-shadow:0 16px 36px rgba(0,0,0,.5)}
+  html[data-theme="dark"] .coming{background:radial-gradient(120% 78% at 50% 0%, rgba(212,175,55,.18) 0%, rgba(212,175,55,0) 56%), linear-gradient(158deg,#0B3A2D 0%,#092D24 46%,#06231B 100%)}
   html[data-theme="dark"] .coming::before{border-color:rgba(212,175,55,.42)}
-  html[data-theme="dark"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
-  html[data-theme="dark"] .btn:hover{background:#C9472F;color:#fff}
-  html[data-theme="dark"] .modal{background:rgba(2,12,9,.72)}
-  html[data-theme="dark"] .panel{background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.6)}
-  html[data-theme="dark"] .panel input{background:#03130E;color:var(--ink);border-color:var(--line)}
-  html[data-theme="dark"] .foot a{color:var(--gold2)}
-  html[data-theme="dark"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold)}
+  html[data-theme="dark"] .coming::after{border-color:rgba(212,175,55,.20)}
+  html[data-theme="dark"] .coming-watermark{color:rgba(212,175,55,.10)}
+  html[data-theme="dark"] .coming-orn::after{background:#092D24}
+  html[data-theme="dark"] .gate-badge{border-color:rgba(255,179,160,.42)}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold)); border-color:var(--gold)}
   html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
   html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
+  html[data-theme="dark"] .bundle-box{background:linear-gradient(180deg,#0B3529,#092D24)}
+  html[data-theme="dark"] .bundle-box.is-mini{background:none; border:0; padding:0}
+  html[data-theme="dark"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; box-shadow:0 14px 28px rgba(0,0,0,.4)}
+  html[data-theme="dark"] .btn:hover{background:#C9472F; color:#fff}
+  html[data-theme="dark"] .dock .dock-cta, html[data-theme="dark"] .btn:hover, html[data-theme="dark"] .nav-partner:hover, html[data-theme="dark"] .pb-btn:hover{background:#C9472F; color:#fff}
+  html[data-theme="dark"] .trust-bar{background:linear-gradient(180deg,#092D24,#07261E)}
+  html[data-theme="dark"] .trust-step b{background:rgba(212,175,55,.16); color:var(--gold2); border:1px solid var(--goldline)}
+  html[data-theme="dark"] .partner-banner{background:linear-gradient(90deg,#092D24,#051C16); color:#EFE3CD}
+  html[data-theme="dark"] .pb-btn{background:var(--gold2); color:#14110A}
+  html[data-theme="dark"] .modal::before{background:rgba(2,12,9,.72)}
+  html[data-theme="dark"] .panel{background:#092D24; box-shadow:0 40px 100px rgba(0,0,0,.6)}
+  html[data-theme="dark"] .panel-x{background:#0A3328}
+  html[data-theme="dark"] .panel input{background:#03130E; color:var(--ink); border-color:var(--line)}
+  html[data-theme="dark"] .dock{background:rgba(5,28,22,.97); border-top-color:var(--goldline)}
+  html[data-theme="dark"] .dock-txt span{color:#A9D6C4}
+  html[data-theme="dark"] .dock-txt b{color:#F2FBF7}
+
   /* ── 그린: 포레스트 에메랄드 (#0B4E3D ~ #0D3F32 · 카드 #0F5644) ── */
-  html[data-theme="green"]{color-scheme:dark;--bg:#0B4E3D;--card:#0F5644;--ink:#F2FBF7;--ink2:#D7F3E8;--muted:#B5DCCE;--muted2:#A3CFBF;--gold:#E5C76B;--gold2:#F0D98A;--goldsoft:rgba(229,199,107,.14);--goldline:rgba(229,199,107,.40);--coral:#F26B52;--coraldeep:#D9553D;--coralsoft:rgba(242,107,82,.16);--line:rgba(234,251,243,.14);--danger:#FFC1B5;--accent:#6EE7B7}
+  html[data-theme="green"]{
+    color-scheme:dark;
+    --bg:#0B4E3D; --bg2:#0D3F32; --paper:#0F5644; --card:#0F5644;
+    --ink:#F2FBF7; --ink2:#D7F3E8; --muted:#BEE2D4; --muted2:#AFD8C8;
+    --gold:#E5C76B; --gold2:#F0D98A; --goldsoft:rgba(229,199,107,.16); --goldline:rgba(229,199,107,.42);
+    --coral:#C4452C; --coraldeep:#A8381F; --coralsoft:rgba(242,107,82,.16); --coralink:#FFB3A0;
+    --line:rgba(234,251,243,.16); --line2:rgba(234,251,243,.09); --danger:#FFC1B5; --ok:#7FE3C0;
+    --glass:rgba(5,40,32,.5); --glass-soft:rgba(234,251,243,.06); --glass-line:rgba(229,199,107,.30); --glass-hi:rgba(255,255,255,.12);
+    --glow-emerald:rgba(28,170,128,.42); --glow-gold:rgba(229,199,107,.18); --grid-line:rgba(234,251,243,.06);
+    --shadow:0 16px 40px rgba(0,0,0,.32); --shadow-lg:0 32px 78px rgba(0,0,0,.42);
+  }
   html[data-theme="green"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(110,231,183,.12) 0%, rgba(11,78,61,0) 70%) no-repeat, var(--bg)}
-  html[data-theme="green"] .langs a{background:var(--card);color:var(--muted)}
-  html[data-theme="green"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A;border-color:var(--gold)}
-  html[data-theme="green"] .top-cta{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
-  html[data-theme="green"] .top-cta:hover{background:#C9472F;color:#fff}
-  html[data-theme="green"] .card{box-shadow:0 16px 40px rgba(0,0,0,.32)}
-  html[data-theme="green"] .grid:not(.single) .card[data-main="1"]{box-shadow:0 30px 70px rgba(0,0,0,.42)}
-  html[data-theme="green"] .card .media{background:#105C49}
-  html[data-theme="green"] .coming{background:radial-gradient(120% 80% at 50% 0%, rgba(229,199,107,.08) 0%, rgba(229,199,107,0) 58%), linear-gradient(158deg,#0D3F32 0%,#0B4E3D 46%,#093A2E 100%)}
-  html[data-theme="green"] .slot-tag{color:var(--gold2)}
-  html[data-theme="green"] .coming b{color:var(--gold2)}
-  html[data-theme="green"] .coming::before{border-color:rgba(229,199,107,.45)}
-  html[data-theme="green"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
-  html[data-theme="green"] .btn:hover{background:#C9472F;color:#fff}
-  html[data-theme="green"] .modal{background:rgba(2,16,12,.72)}
-  html[data-theme="green"] .panel{background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.45)}
-  html[data-theme="green"] .panel input{background:#062E25;color:var(--ink);border-color:var(--line)}
-  html[data-theme="green"] .foot a{color:var(--gold2)}
-  html[data-theme="green"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold)}
+  html[data-theme="green"] .topbar{background:rgba(11,78,61,.92)}
+  html[data-theme="green"] .lang-rail{background:linear-gradient(180deg, rgba(15,86,68,.6), rgba(11,78,61,0))}
+  html[data-theme="green"] .langs a{background:var(--paper); color:var(--muted)}
+  html[data-theme="green"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; border-color:var(--gold)}
+  html[data-theme="green"] .nav-partner{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
+  html[data-theme="green"] .nav-partner:hover{background:#C9472F; color:#fff}
+  html[data-theme="green"] .hero-tag{background:rgba(234,251,243,.10)}
+  html[data-theme="green"] .cf-frame{background:linear-gradient(155deg, rgba(242,251,247,.18) 0%, rgba(242,251,247,.05) 24%, rgba(229,199,107,.38) 62%, rgba(242,251,247,.08) 100%); box-shadow:0 34px 74px rgba(0,0,0,.55), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
+  html[data-theme="green"] .cf-corner{border-color:var(--gold)}
+  html[data-theme="green"] .card{box-shadow:0 32px 78px rgba(0,0,0,.42)}
+  html[data-theme="green"] .card .media{background:linear-gradient(180deg,#11614E 0%,#0D3F32 100%)}
+  html[data-theme="green"] .media-stage{background:#105C49; box-shadow:0 16px 36px rgba(0,0,0,.35)}
+  html[data-theme="green"] .coming{background:radial-gradient(120% 78% at 50% 0%, rgba(229,199,107,.08) 0%, rgba(229,199,107,0) 56%), linear-gradient(158deg,#0D3F32 0%,#0B4E3D 46%,#093A2E 100%)}
+  html[data-theme="green"] .gate-badge{border-color:rgba(255,179,160,.48)}
+  html[data-theme="green"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold)); border-color:var(--gold)}
   html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
   html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
-  /* ── 아랍어 RTL · 태국어 조판 보정 (14개국어) ── */
+  html[data-theme="green"] .coming::before{border-color:rgba(229,199,107,.45)}
+  html[data-theme="green"] .coming::after{border-color:rgba(229,199,107,.22)}
+  html[data-theme="green"] .coming-watermark{color:rgba(229,199,107,.10)}
+  html[data-theme="green"] .coming-orn::after{background:#0F5644}
+  html[data-theme="green"] .bundle-box{background:linear-gradient(180deg,#11614E,#0F5644)}
+  html[data-theme="green"] .bundle-box.is-mini{background:none; border:0; padding:0}
+  html[data-theme="green"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; box-shadow:0 14px 28px rgba(0,0,0,.3)}
+  html[data-theme="green"] .btn:hover{background:#C9472F; color:#fff}
+  html[data-theme="green"] .dock .dock-cta, html[data-theme="green"] .btn:hover, html[data-theme="green"] .nav-partner:hover, html[data-theme="green"] .pb-btn:hover{background:#C9472F; color:#fff}
+  html[data-theme="green"] .trust-bar{background:linear-gradient(180deg,#0F5644,#0B4E3D)}
+  html[data-theme="green"] .trust-step b{background:rgba(229,199,107,.18); color:var(--gold2); border:1px solid var(--goldline)}
+  html[data-theme="green"] .partner-banner{background:linear-gradient(90deg,#0F5644,#0B4E3D); color:#F2FBF7}
+  html[data-theme="green"] .pb-btn{background:var(--gold2); color:#14110A}
+  html[data-theme="green"] .modal::before{background:rgba(2,16,12,.72)}
+  html[data-theme="green"] .panel{background:#0F5644; box-shadow:0 40px 100px rgba(0,0,0,.45)}
+  html[data-theme="green"] .panel-x{background:#12614E}
+  html[data-theme="green"] .panel input{background:#062E25; color:var(--ink); border-color:var(--line)}
+  html[data-theme="green"] .panel input::placeholder{color:#A3CFBF}
+  html[data-theme="green"] .dock{background:rgba(11,78,61,.97); border-top-color:var(--goldline)}
+  html[data-theme="green"] .dock-txt span{color:#B5DCCE}
+  html[data-theme="green"] .dock-txt b{color:#F2FBF7}
+
+  /* ── 아랍어 RTL · 다국어 조판 보정 (14개국어) ── */
   html[dir="rtl"] *{letter-spacing:0!important}
-  html[dir="rtl"] body{direction:rtl;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.75}
-  html[dir="rtl"] .top,html[dir="rtl"] .top-right,html[dir="rtl"] .langs,html[dir="rtl"] .foot,html[dir="rtl"] .gate-tabs{direction:rtl}
-  html[dir="rtl"] .btn,html[dir="rtl"] .top-cta,html[dir="rtl"] .langs a,html[dir="rtl"] .gate-tab{text-align:center}
+  html[dir="rtl"] body{direction:rtl; font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif; line-height:1.75}
+  html[dir="rtl"] .langs, html[dir="rtl"] .gate-tabs, html[dir="rtl"] .trust-in, html[dir="rtl"] .foot-top, html[dir="rtl"] .sec-head{flex-direction:row}
+  html[dir="rtl"] .hero-kicker{flex-direction:row-reverse}
+  html[dir="rtl"] .btn, html[dir="rtl"] .nav-partner, html[dir="rtl"] .langs a, html[dir="rtl"] .gate-tab{text-align:center}
   html[dir="rtl"] .panel input{text-align:right}
-  html[dir="rtl"] .panel input[name="email"]{direction:ltr;text-align:left}
-  html[lang="th"] body{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.7;word-break:normal;overflow-wrap:anywhere}
+  html[dir="rtl"] .panel input[name="email"]{direction:ltr; text-align:left}
+  html[dir="rtl"] .faq .a{padding:0 35px 19px 4px}
+  html[dir="rtl"] .coming-watermark, html[dir="rtl"] .cf-pill{direction:ltr}
+  html[lang="ja"] body{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",Pretendard,system-ui,sans-serif}
+  html[lang="zh"] body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",Pretendard,system-ui,sans-serif}
+  html[lang="hi"] body{font-family:"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif; line-height:1.75; word-break:normal; overflow-wrap:anywhere}
+  html[lang="th"] body{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,-apple-system,sans-serif; line-height:1.7; word-break:normal; overflow-wrap:anywhere}
+  @media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important}
+  }
 """
 
 THEME_INIT = ('<script>/* se-theme-init — 에볼브 게이트 기본: 라이트 · 3단계(그린→라이트→다크) se-theme */ '
@@ -815,47 +1381,77 @@ THEME_JS = """  <script>/* se-theme-switch — 3단계 테마 [그린 | 라이�
   </script>
 """
 
-MODAL_JS = """
-  <div class="modal" id="resModal">
-    <div class="panel">
-      <h3 style="margin-top:0">{modal_title}</h3>
-      <p style="font-size:13.5px;color:var(--muted)">{modal_desc}</p>
+def _fill(tpl, **kw):
+    out = tpl
+    for k, v in kw.items():
+        out = out.replace("{{" + k + "}}", str(v))
+    return out
+
+
+CROWN_SVG = ('<svg class="coming-crown" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" '
+             'stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 32L3 10l15 9L32 4l14 15 15-9-3 22z"/>'
+             '<path d="M6 32h52"/><circle cx="32" cy="4" r="2.4" fill="currentColor" stroke="none"/>'
+             '<circle cx="3" cy="10" r="1.9" fill="currentColor" stroke="none"/>'
+             '<circle cx="61" cy="10" r="1.9" fill="currentColor" stroke="none"/></svg>')
+
+MODAL_TPL = """
+  <div class="modal" id="resModal" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+    <div class="panel" role="document">
+      <button class="panel-x" type="button" aria-label="{{close}}" data-res-close>✕</button>
+      <p class="panel-kicker">{{kicker}}</p>
+      <h3 id="resModalTitle">{{modal_title}}</h3>
+      <p class="modal-desc">{{modal_desc}}</p>
       <form id="resForm">
         <input type="hidden" name="item" id="resItem">
-        <input name="name" required placeholder="{field_name}" autocomplete="name">
-        <input name="email" type="email" required placeholder="{field_email}" autocomplete="email">
-        <input name="country" required placeholder="{field_country}" autocomplete="country-name">
-        <button class="btn" type="submit">{submit}</button>
-        <p style="font-size:11px;color:var(--muted);margin:10px 0 0">{privacy_note}</p>
-        <p id="resErr" style="display:none;color:var(--danger);font-size:12.5px">{err_msg}</p>
-        <button type="button" data-res-close style="width:100%;margin-top:8px;padding:10px;border:0;background:transparent;cursor:pointer;color:var(--muted)">{close_label}</button>
+        <input name="name" required placeholder="{{field_name}}" aria-label="{{field_name}}" autocomplete="name">
+        <input name="email" type="email" required placeholder="{{field_email}}" aria-label="{{field_email}}" autocomplete="email">
+        <input name="country" required placeholder="{{field_country}}" aria-label="{{field_country}}" autocomplete="country-name">
+        <button class="btn" type="submit">{{submit}}</button>
+        <p class="panel-privacy">{{privacy_note}}</p>
+        <p id="resErr" class="panel-err" role="alert">{{err_msg}}</p>
+        <button type="button" class="panel-close" data-res-close>{{close}}</button>
       </form>
-      <p id="resDone" style="display:none;color:var(--accent);font-weight:700">{done_msg}</p>
+      <p id="resDone" class="panel-done">{{done_msg}}</p>
     </div>
   </div>
   <script>
-    (function () {{
+    (function () {
       var modal = document.getElementById('resModal');
       var form = document.getElementById('resForm');
-      window.openModal = function (item) {{
+      if (!modal || !form) return;
+      var lastFocus = null;
+      window.openModal = function (item) {
+        lastFocus = document.activeElement;
         document.getElementById('resItem').value = item || '';
+        document.getElementById('resDone').style.display = 'none';
+        form.style.display = '';
+        var err = document.getElementById('resErr'); if (err) err.style.display = 'none';
+        var sb = form.querySelector('button[type="submit"]'); if (sb) sb.disabled = false;
         modal.classList.add('open');
-      }};
-      document.querySelectorAll('[data-reserve]').forEach(function (b) {{
-        b.addEventListener('click', function () {{ window.openModal(b.getAttribute('data-reserve')); }});
-      }});
-      document.querySelectorAll('[data-res-close]').forEach(function (b) {{
-        b.addEventListener('click', function () {{ modal.classList.remove('open'); }});
-      }});
-      modal.addEventListener('click', function (e) {{ if (e.target === modal) modal.classList.remove('open'); }});
-      form.addEventListener('submit', function (e) {{
+        document.documentElement.style.overflow = 'hidden';
+        setTimeout(function () { try { form.elements.namedItem('name').focus({ preventScroll: true }); } catch (e) {} }, 60);
+      };
+      function closeModal() {
+        modal.classList.remove('open');
+        document.documentElement.style.overflow = '';
+        if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+      }
+      document.querySelectorAll('[data-reserve]').forEach(function (b) {
+        b.addEventListener('click', function () { window.openModal(b.getAttribute('data-reserve')); });
+      });
+      document.querySelectorAll('[data-res-close]').forEach(function (b) {
+        b.addEventListener('click', closeModal);
+      });
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+      form.addEventListener('submit', function (e) {
         e.preventDefault();
         var fd = new FormData(form);
         var btn = form.querySelector('button[type="submit"]');
         var err = document.getElementById('resErr');
         err.style.display = 'none';
         btn.disabled = true;
-        var payload = {{
+        var payload = {
           _subject: '[Evolve Gate] ' + (window.__SE_RESERVE_SUBJ__ || 'Reservation') + ' — ' + (fd.get('item') || ''),
           _gotcha: '',
           'Item': fd.get('item') || '',
@@ -865,42 +1461,44 @@ MODAL_JS = """
           'Request from': window.__SE_RESERVE_FROM__ || 'Evolve Gate',
           email: fd.get('email') || '',
           name: fd.get('name') || ''
-        }};
-        fetch('https://flowform.to/shortsevolve.ai@gmail.com', {{
+        };
+        fetch('https://flowform.to/shortsevolve.ai@gmail.com', {
           method: 'POST',
-          headers: {{ 'Content-Type': 'application/json', 'Accept': 'application/json' }},
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(payload)
-        }}).then(function (r) {{
-          return r.json().catch(function () {{ return {{}}; }}).then(function (j) {{
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
             if (!r.ok || String(j.success) === 'false') throw new Error('fail');
-          }});
-        }}).then(function () {{
+          });
+        }).then(function () {
           form.style.display = 'none';
           document.getElementById('resDone').style.display = 'block';
-        }}).catch(function () {{
+        }).catch(function () {
           btn.disabled = false;
           err.style.display = 'block';
-        }});
-      }});
-    }})();
+        });
+      });
+    })();
   </script>
   <script src="/config/se-track.js" defer></script>
 """
 
 
-def _modal_html(ui, close_label="Close"):
-    return MODAL_JS.format(
+def _modal_html(ui, close_label="Close", kicker="FREE RESERVATION · $0"):
+    return _fill(
+        MODAL_TPL,
         modal_title=esc(ui["modal_title"]), modal_desc=esc(ui["modal_desc"]),
         field_name=esc(ui["field_name"]), field_email=esc(ui["field_email"]),
         field_country=esc(ui["field_country"]), submit=esc(ui["submit"]),
         privacy_note=ui["privacy_note"], err_msg=esc(ui["err_msg"]),
-        done_msg=esc(ui["done_msg"]), close_label=esc(close_label)
+        done_msg=esc(ui["done_msg"]), close=esc(close_label), kicker=esc(kicker),
     )
 
 
 def _card_html(data, s, code, ui, tabbed=False):
+    ext = UI_EXTRA.get(code) or UI_EXTRA["en"]
     loc = (s.get("i18n") or {}).get(code) or s["i18n"]["en"]
-    active = s.get("active", False)
+    active = bool(s.get("active", False))
     pay_cfg = data.get("payment", {})
     global_mode = pay_cfg.get("global_mode", "reservation_0won")
     paypal_id = pay_cfg.get("paypal_merchant_id", "")
@@ -913,16 +1511,19 @@ def _card_html(data, s, code, ui, tabbed=False):
         price_txt = ui.get("standby_price", "Revealed at Launch")
     vid = s.get("video", {})
     if active and vid.get("enabled") and vid.get("url"):
-        media_block = f'''<video controls playsinline preload="metadata" poster="{esc(vid.get("poster") or s["image"])}" style="width:100%;aspect-ratio:9/16;border-radius:16px;background:#000">
+        media_block = f'''<video controls playsinline preload="metadata" poster="{esc(vid.get("poster") or s["image"])}" aria-label="{esc(loc["title"])}">
             <source src="{esc(vid["url"])}" type="video/mp4">
           </video>'''
     elif active and s.get("image"):
         media_block = f'<img src="{esc(s["image"])}" alt="{esc(loc["title"])}" loading="lazy" decoding="async">'
     else:
-        # 준비 중 슬롯: 반복 로고 대신 럭셔리 샴페인 골드 COMING SOON 카드
+        # 준비 중 슬롯: 럭셔리 샴페인 골드 COMING SOON 카드 (크라운·워터마크·오너먼트)
         media_block = (f'<div class="coming" role="img" aria-label="COMING SOON · {gate_label}">'
-                       f'<b>COMING SOON</b><span>{gate_label}</span>'
-                       f'<small>{esc(ui.get("coming_note", "Official partner product · coming soon"))}</small></div>')
+                       f'<span class="coming-watermark" aria-hidden="true">{s["slot"]:02d}</span>{CROWN_SVG}'
+                       f'<p class="coming-kicker">COMING SOON · {gate_label}</p>'
+                       f'<span class="coming-orn" aria-hidden="true"></span>'
+                       f'<p class="coming-label">{esc(ext["coming_label"])}</p>'
+                       f'<p class="coming-desc">{esc(ext["coming_desc"])}</p></div>')
 
     if active and code != "ko" and global_mode == "paypal" and paypal_id and s.get("price_usd"):
         action_btn = f'''<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
@@ -936,19 +1537,29 @@ def _card_html(data, s, code, ui, tabbed=False):
     else:
         action_btn = f'<button class="btn" type="button" data-reserve="{esc(loc["title"])}">{esc(ui["cta"])}</button>'
 
+    chip = f'{gate_label} · {ext["chip_ship"]} · {price_txt if active else ext["chip_launch"]}'
+    badge = ext["badge_buy"] if active else ext["badge_notify"]
+    price_sub = ext["chip_ship"] if active else ext["price_sub"]
+    bundle_cls = "bundle-box" if active else "bundle-box is-mini"
+
     if tabbed:
         card_attrs = (f'id="gate-card-{s["slot"]:02d}" role="tabpanel" '
                       f'aria-labelledby="gate-tab-{s["slot"]:02d}" data-gate="{s["slot"]:02d}"')
     else:
         card_attrs = f'data-gate="{s["slot"]:02d}"'
     return f'''<article class="card" {card_attrs}>
-        <div class="media">{media_block}</div>
+        <div class="media"><div class="media-stage">{media_block}</div></div>
         <div class="body">
-          <span class="slot-tag">{gate_label}</span>
+          <div class="body-top"><span class="slot-tag">{esc(chip)}</span><span class="gate-badge">{esc(badge)}</span></div>
           <h2>{esc(loc["title"])}</h2>
           <p class="desc">{esc(loc["line"])}</p>
-          <p class="price">{esc(price_txt)}</p>
-          {action_btn}
+          <div class="price-row"><div class="price-box"><p class="price">{esc(price_txt)}</p><span class="price-sub">{esc(price_sub)}</span></div></div>
+          <div class="{bundle_cls}">
+            <span class="bundle-k">{esc(ext["bundle_k"])}</span>
+            <p class="bundle-full">{esc(ext["bundle_full"])}</p>
+            <p class="bundle-mini-text">{esc(ext["bundle_mini"])}</p>
+          </div>
+          <div class="cta-wrap">{action_btn}<p class="cta-note">{esc(ext["cta_note"])}</p></div>
         </div>
       </article>'''
 
@@ -970,18 +1581,52 @@ def _gate_tabs_html(data, code, ui):
     return "".join(tabs)
 
 
+def _faq_html(u):
+    return "".join(
+        f'<details><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>'
+        for q, a in u["faq"])
+
+
+def _faq_json_ld(u):
+    obj = {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in u["faq"]]
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(obj, ensure_ascii=False, indent=2) + '\n</script>'
+
+
+def _breadcrumb_json_ld(last_name, last_url):
+    obj = {
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "SHORTS EVOLVE", "item": "https://shortsevolve.com/"},
+            {"@type": "ListItem", "position": 2, "name": last_name, "item": last_url},
+        ]
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(obj, ensure_ascii=False, indent=2) + '\n</script>'
+
+
+CLOSE_LABELS = {"ja": "閉じる", "zh": "关闭", "es": "Cerrar", "fr": "Fermer", "hi": "बंद करें",
+                "de": "Schließen", "ar": "إغلاق", "pt": "Fechar", "it": "Chiudi",
+                "th": "ปิด", "id": "Tutup", "vi": "Đóng"}
+
+
 def render_lang_page(data, code, ui):
     mode = data.get("mode", "standby")
     robots = '<meta name="robots" content="noindex, nofollow">' if mode == "standby" else '<meta name="robots" content="index, follow">'
     hreflang = build_hreflang()
     switcher = build_lang_switcher(code)
     jsonld = build_json_ld(data, code)
+    ext = UI_EXTRA.get(code) or UI_EXTRA["en"]
+    u = dict(ui)
+    u.update(ext)
     cards_html = [_card_html(data, s, code, ui, tabbed=True) for s in data.get("slots", [])]
     tabs_html = _gate_tabs_html(data, code, ui)
-    close_label = {"ja": "閉じる", "zh": "关闭", "es": "Cerrar", "fr": "Fermer", "hi": "बंद करें",
-                   "de": "Schließen", "ar": "إغلاق", "pt": "Fechar", "it": "Chiudi",
-                   "th": "ปิด", "id": "Tutup", "vi": "Đóng"}.get(code, "Close")
+    close_label = CLOSE_LABELS.get(code, "Close")
     direction = "rtl" if code in RTL_LANGS else "ltr"
+    page_url = _lang_url(code)
+    faq_ld = _faq_json_ld(u) + "\n" + _breadcrumb_json_ld("EVOLVE GATE", page_url)
 
     return f'''<!doctype html>
 <html lang="{code}" dir="{direction}" data-theme="light">
@@ -1007,75 +1652,303 @@ def render_lang_page(data, code, ui):
 <link rel="icon" href="https://shortsevolve.com/deals/assets/logo.jpg">
 <style>{CARD_CSS}</style>
 {jsonld}
+{faq_ld}
 </head>
-<body>
-  <div class="wrap">
-    <header class="top">
-      <a class="brand" href="https://shortsevolve.com{ui["path"]}">
-        <img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="EVOLVE GATE">
-        <span>EVOLVE GATE</span>
-      </a>
-      <div class="top-right">
-        <nav class="langs" aria-label="Language">
-          {switcher}
-        </nav>
-        {theme_btn(code)}
-        <a class="top-cta" href="/deals/partner/">{esc(ui["partner_cta"])}</a>
-      </div>
-    </header>
-    <section class="hero">
-      <p class="kicker">{esc(ui["kicker"])}</p>
-      <h1>{esc(ui["headline"])}</h1>
-      <p class="sub">{esc(ui["sub"])}</p>
-    </section>
-    <section class="gate-show" id="gateGrid" aria-label="{esc(ui["headline"])}">
-      {"".join(cards_html)}
-    </section>
-    <div class="gate-tabs" id="gateTabs" role="tablist" aria-label="GATE 01–05">
-      {tabs_html}
-    </div>
-    <footer class="foot">
-      <span dir="ltr">© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
-      <a href="/deals/partner/">{esc(ui["partner_cta"])}</a>
-    </footer>
+<body id="top">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="https://shortsevolve.com{ui["path"]}" aria-label="EVOLVE GATE">
+      <img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="EVOLVE GATE" width="32" height="32">
+      <span class="brand-txt"><strong>EVOLVE GATE</strong><span>GLOBAL BOUTIQUE</span></span>
+    </a>
+    <span class="nav-spacer"></span>
+    {theme_btn(code)}
+    <a class="nav-partner" href="/deals/partner/">{esc(ext["partner_short"])}</a>
   </div>
-  <script>window.__SE_RESERVE_SUBJ__ = 'Free launch reservation'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/{code}/';</script>
-  <script>
-    (function () {{
-      var grid = document.getElementById('gateGrid'); if (!grid) return;
-      var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
-      var tabs = Array.prototype.slice.call(document.querySelectorAll('.gate-tab'));
-      if (!cards.length) return;
-      function setMain(idx) {{
-        cards.forEach(function (c, i) {{ if (i === idx) c.setAttribute('data-main', '1'); else c.removeAttribute('data-main'); }});
-        tabs.forEach(function (t, i) {{
-          var on = i === idx;
-          t.setAttribute('aria-selected', on ? 'true' : 'false');
-          t.setAttribute('tabindex', on ? '0' : '-1');
-        }});
-      }}
-      setMain(0);
+</header>
+<div class="lang-rail">
+  <nav class="langs" aria-label="Language">
+      {switcher}
+  </nav>
+</div>
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">{esc(ui["kicker"])}</p>
+        <h1 id="heroTitle">{esc(ui["headline"])}</h1>
+        <p class="hero-lead">{esc(ui["sub"])}</p>
+        <div class="hero-tags">
+          <span class="hero-tag">{esc(ext["tag_partner"])}</span>
+          <span class="hero-tag">{esc(ext["tag_ship"])}</span>
+          <span class="hero-tag">{esc(ext["tag_zero"])}</span>
+        </div>
+      </div>
+      <figure class="hero-cf">
+        <span class="cf-halo" aria-hidden="true"></span>
+        <div class="cf-frame">
+          <video id="brandCf" controls playsinline preload="metadata" poster="/deals/assets/evolve-gate-20s-poster.jpg" width="720" height="1280" aria-label="Evolve Gate 20s brand CF">
+            <source src="/deals/assets/evolve-gate-20s.mp4" type="video/mp4">
+          </video>
+          <span class="cf-glass" aria-hidden="true"></span>
+          <span class="cf-sheen" aria-hidden="true"></span>
+          <span class="cf-corner cf-corner-tl" aria-hidden="true"></span>
+          <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
+          <span class="cf-pill"><i aria-hidden="true"></i>20 SEC</span>
+        </div>
+        <figcaption><i aria-hidden="true">▶</i> {esc(ext["cf_cap"])} <b>{esc(ext["cf_sec"])}</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="showcase" id="showcase" aria-labelledby="showTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">01</span>{esc(ext["show_kicker"])}</p>
+        <h2 id="showTitle">{esc(ext["show_title"])}</h2>
+        <span class="sec-note">{esc(ext["show_note"])}</span>
+      </div>
+      <div class="gate-show" id="gateGrid" aria-label="{esc(ext["show_title"])}">
+      {"".join(cards_html)}
+      </div>
+      <div class="gate-tabs" id="gateTabs" role="tablist" aria-label="GATE 01–05">
+      {tabs_html}
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-bar" aria-label="{esc(ext["show_title"])}">
+    <div class="wrap trust-in">
+      <span class="trust-step"><b aria-hidden="true">1</b>{esc(ext["trust_1"])}</span>
+      <span class="trust-arrow" aria-hidden="true">→</span>
+      <span class="trust-step"><b aria-hidden="true">2</b>{esc(ext["trust_2"])}</span>
+      <span class="trust-arrow" aria-hidden="true">→</span>
+      <span class="trust-step"><b aria-hidden="true">3</b>{esc(ext["trust_3"])}</span>
+    </div>
+  </section>
+
+  <section class="faq-sec" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="faq-wrap">
+        <div class="sec-head">
+          <p class="kicker"><span class="sec-idx">02</span>FAQ</p>
+          <h2 id="faqTitle">{esc(ext["faq_title"])}</h2>
+        </div>
+        <div class="faq">
+          {_faq_html(u)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partner-banner" aria-label="{esc(ext["pb_title"])}">
+    <div class="wrap">
+      <p class="pb-text"><b>{esc(ext["pb_title"])}</b><span class="dot">·</span>{esc(ext["pb_terms"])}</p>
+      <a class="pb-btn" href="/deals/partner/">{esc(ui["partner_cta"])}</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span dir="ltr">© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
+      <div class="foot-links">
+        <a href="https://shortsevolve.com/">{esc(ext["foot_home"])}</a>
+        <a href="/deals/privacy/">{esc(ext["foot_privacy"])}</a>
+        <a href="/deals/terms/">{esc(ext["foot_terms"])}</a>
+        <a href="/deals/partner/">{esc(ext["foot_partner"])}</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <div class="dock-in">
+    <div class="dock-txt"><span id="dockName">GATE 01</span><b id="dockPrice">{esc(ui.get("standby_price", ""))}</b></div>
+    <button class="dock-cta" type="button" id="dockCta">{esc(ext["dock_cta"])}</button>
+  </div>
+</div>
+
+<script>window.__SE_RESERVE_SUBJ__ = 'Free launch reservation'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/{code}/';</script>
+<script>
+  (function () {{
+    var grid = document.getElementById('gateGrid'); if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.gate-tab'));
+    if (!cards.length) return;
+    var dock = document.getElementById('dock');
+    var dockName = document.getElementById('dockName');
+    var dockPrice = document.getElementById('dockPrice');
+    var dockCta = document.getElementById('dockCta');
+    function setMain(idx) {{
+      cards.forEach(function (c, i) {{ if (i === idx) c.setAttribute('data-main', '1'); else c.removeAttribute('data-main'); }});
       tabs.forEach(function (t, i) {{
-        t.addEventListener('click', function () {{ setMain(i); }});
-        t.addEventListener('keydown', function (e) {{
-          var next = null;
-          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
-          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
-          else if (e.key === 'Home') next = tabs[0];
-          else if (e.key === 'End') next = tabs[tabs.length - 1];
-          if (!next) return;
-          e.preventDefault();
-          setMain(tabs.indexOf(next));
-          if (next.focus) next.focus();
-        }});
+        var on = i === idx;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('tabindex', on ? '0' : '-1');
       }});
-    }})();
-  </script>
-{_modal_html(ui, close_label)}
+      var act = cards[idx];
+      if (act && dock) {{
+        var h2 = act.querySelector('h2'), pr = act.querySelector('.price'), btn = act.querySelector('.btn');
+        if (dockName && h2) dockName.textContent = h2.textContent;
+        if (dockPrice && pr) dockPrice.textContent = pr.textContent;
+        if (dockCta && btn) dockCta.textContent = btn.textContent;
+      }}
+    }}
+    function scrollToShow() {{
+      var r = grid.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.62) {{
+        try {{ grid.scrollIntoView({{ behavior: 'smooth', block: 'start' }}); }} catch (e) {{ grid.scrollIntoView(); }}
+      }}
+    }}
+    setMain(0);
+    tabs.forEach(function (t, i) {{
+      t.addEventListener('click', function () {{ setMain(i); scrollToShow(); }});
+      t.addEventListener('keydown', function (e) {{
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        setMain(tabs.indexOf(next));
+        if (next.focus) next.focus();
+      }});
+    }});
+    if (dock && dockCta && 'IntersectionObserver' in window) {{
+      var io = new IntersectionObserver(function (entries) {{
+        var visible = entries[0] && entries[0].isIntersecting;
+        dock.classList.toggle('on', !visible);
+        dock.setAttribute('aria-hidden', visible ? 'true' : 'false');
+      }}, {{ rootMargin: '-56px 0px 0px 0px', threshold: 0.08 }});
+      io.observe(grid);
+      dockCta.addEventListener('click', function () {{
+        var btn = grid.querySelector('.card[data-main="1"] .btn');
+        if (btn) btn.click();
+      }});
+    }}
+    var rail = document.querySelector('.langs');
+    var cur = rail && rail.querySelector('a.active');
+    if (rail && cur) {{ try {{ var rr = rail.getBoundingClientRect(), cr = cur.getBoundingClientRect(); rail.scrollLeft += (cr.left - rr.left) - (rr.width - cr.width) / 2; }} catch (e) {{}} }}
+  }})();
+</script>
+{_modal_html(u, close_label)}
 {THEME_JS}
 </body>
 </html>
 '''
+
+
+UI_EXTRA["ko"] = {
+    "partner_short": "제휴사 입점 ↗",
+    "tag_partner": "공식 제휴사 상품", "tag_ship": "무료배송", "tag_zero": "결제 0원 오픈 알림",
+    "cf_cap": "브랜드 CF", "cf_sec": "20초",
+    "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "오늘의 5인 선수", "show_note": "공식 제휴사 상품 · 전부 무료배송",
+    "chip_ship": "무료배송", "chip_launch": "입점 확정 후 공개",
+    "price_sub": "결제 0원 오픈 알림", "badge_notify": "오픈 알림", "badge_buy": "바로 구매",
+    "bundle_k": "3 · 4 · 5개 묶음 혜택", "bundle_full": "한 제휴사의 3종·4종·5종 묶음 구성 시 추가 할인 또는 증정·무료배송 혜택이 함께 열립니다.", "bundle_mini": "3·4·5개 묶음 혜택 · 입점 시 공개",
+    "cta_note": "오픈 알림은 무료이며 결제 정보를 받지 않습니다 · 입점 확정 시 문자·이메일로 가장 먼저 안내드립니다",
+    "coming_desc": "공식 제휴사 입점 확정 후 가장 먼저 공개됩니다", "coming_label": "17초 CF 영상 준비 중",
+    "trust_1": "30초 무료 오픈 알림", "trust_2": "입점 확정 시 안내", "trust_3": "결제 링크 발송 · 무료배송",
+    "faq_title": "자주 묻는 질문",
+    "faq": [
+        ("오픈 알림은 정말 무료인가요?", "네, 오픈 알림 신청은 무료입니다. 성함·연락처·이메일만 받으며 카드 정보는 받지 않습니다. 예약만으로는 결제되지 않고, 공식 제휴사 상품 입점이 확정된 뒤 보내드리는 결제 링크에서 직접 결제하실 때만 결제됩니다."),
+        ("배송과 무료배송은 어떻게 되나요?", "입점이 확정된 모든 상품은 무료배송입니다. 결제 후 2~3영업일 안에 국내 택배로 출고하며(주말·공휴일 제외), 송장 번호는 문자로 알려드립니다. 해외 배송은 상품 공개 시 별도로 안내드립니다."),
+        ("7일 교환·환불은 어떻게 요청하나요?", "수령 후 7일 안에 교환·환불을 요청하실 수 있습니다. 하자·오배송·파손은 저희가 전액 부담하고 직접 처리하며, 단순 변심은 왕복 배송비를 고객이 부담합니다. 문의 010-3358-0158 · shortsevolve.ai@gmail.com."),
+        ("예약·주문 취소는 어떻게 하나요?", "오픈 알림 예약은 무료이므로 취소하셔도 비용이 발생하지 않습니다. 전화나 이메일로 알려 주시면 바로 정리해 드립니다. 주문 후 취소는 출고 전까지 가능하며, 수령 후에는 7일 교환·환불 규정에 따라 처리합니다. 결제는 국내 계좌이체(케이뱅크)와 해외 PayPal 결제 모두 동일한 환불 원칙을 적용합니다."),
+    ],
+    "pb_title": "공식 제휴사 입점", "pb_terms": "위탁수수료 0% · 월 2회 정산", "pb_btn": "제휴사 입점 신청 →",
+    "dock_cta": "오픈 알림", "dock_coming": "준비 중",
+    "foot_home": "홈", "foot_privacy": "개인정보처리방침", "foot_terms": "이용약관", "foot_partner": "제휴사 입점 등록",
+    "close": "닫기",
+}
+
+KO_FAQ_HTML_BOLD = [
+    ("오픈 알림은 정말 무료인가요?",
+     "네, <b>오픈 알림 신청은 무료</b>입니다. 성함·연락처·이메일만 받으며 카드 정보는 받지 않습니다. 예약만으로는 결제되지 않고, 공식 제휴사 상품 입점이 확정된 뒤 보내드리는 <b>결제 링크에서 직접 결제하실 때만</b> 결제됩니다."),
+    ("배송과 무료배송은 어떻게 되나요?",
+     "입점이 확정된 모든 상품은 <b>무료배송</b>입니다. 결제 후 2~3영업일 안에 국내 택배로 출고하며(주말·공휴일 제외), 송장 번호는 문자로 알려드립니다. 해외 배송은 상품 공개 시 별도로 안내드립니다."),
+    ("7일 교환·환불은 어떻게 요청하나요?",
+     "수령 후 <b>7일 안에 교환·환불</b>을 요청하실 수 있습니다. 하자·오배송·파손은 저희가 전액 부담하고 직접 처리하며, 단순 변심은 왕복 배송비를 고객이 부담합니다. 문의 010-3358-0158 · shortsevolve.ai@gmail.com."),
+    ("예약·주문 취소는 어떻게 하나요?",
+     "오픈 알림 예약은 무료이므로 취소하셔도 <b>비용이 발생하지 않습니다</b>. 전화나 이메일로 알려 주시면 바로 정리해 드립니다. 주문 후 취소는 출고 전까지 가능하며, 수령 후에는 7일 교환·환불 규정에 따라 처리합니다. 결제는 국내 계좌이체(케이뱅크)와 해외 PayPal 결제 모두 동일한 환불 원칙을 적용합니다."),
+]
+
+
+def _ko_faq_jsonld():
+    obj = {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in UI_EXTRA["ko"]["faq"]]
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(obj, ensure_ascii=False, indent=2) + '\n</script>'
+
+
+def _ko_faq_html():
+    return "\n".join(
+        f'            <details>\n              <summary>{esc(q)}</summary>\n              <div class="a">{a}</div>\n            </details>'
+        for q, a in KO_FAQ_HTML_BOLD)
+
+
+def _ko_f_entries(data):
+    entries = []
+    for i, s in enumerate(data.get("slots", []), start=1):
+        loc = (s.get("i18n") or {}).get("ko") or s["i18n"]["en"]
+        active = bool(s.get("active")) and data.get("mode") == "live"
+        no = f'{s["slot"]:02d}'
+        title = loc.get("title", "")
+        tail = title.split(" · ", 1)[1] if " · " in title else title
+        vid = s.get("video") or {}
+        price = f'{int(s["price_krw"]):,}원' if (active and s.get("price_krw")) else KO_UI["standby_price"]
+        f = {
+            "no": no, "gate": f"GATE {no}",
+            "chip": f"GATE {no} · 무료배송 · " + (price if active else "입점 확정 후 공개"),
+            "name": title,
+            "short": title if active else f"{no}번 슬롯 · 준비 중",
+            "line": loc.get("line", ""),
+            "price": price,
+            "sub": "결제 0원 오픈 알림" if not active else "무료배송 · 7일 교환·환불",
+            "mode": "buy" if active else "notify",
+            "buyUrl": s.get("buy_url", "") or "",
+            "video": vid.get("url", "") if (active and vid.get("enabled")) else "",
+            "poster": (vid.get("poster") or s.get("image") or "") if active else "",
+            "photo": (s.get("image") or "") if active else "",
+            "notify": f"{no}번 슬롯 오픈 알림 · {tail}",
+            "key": f"f{i}",
+        }
+        entries.append((s["slot"], f))
+    return entries
+
+
+def _ko_f_object(data):
+    rows = []
+    for slot, f in _ko_f_entries(data):
+        pairs = ", ".join(
+            f"{k}: {json.dumps(v, ensure_ascii=False).replace('</', '<\\/')}" for k, v in f.items())
+        rows.append(f"    {slot}: {{ {pairs} }}")
+    return ",\n".join(rows)
+
+
+def render_ko_main(data):
+    """Korean main /deals/index.html — generated by the engine (v3.0 · same source as the 13 language pages)."""
+    ui = dict(KO_UI)
+    ui.update(UI_EXTRA["ko"])
+    mode = data.get("mode", "standby")
+    robots_val = "noindex, nofollow" if mode == "standby" else "index, follow"
+    lang_opts = ['<option value="/deals/" selected>한국어</option>'] + [
+        f'<option value="{info["path"]}">{esc(info["name"])}</option>' for info in LANGS.values()]
+    apply_opts = [f'<option>{esc(f["notify"])}</option>' for _, f in _ko_f_entries(data)]
+    stamp = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    return (KO_MAIN_TEMPLATE
+            .replace("@@BUILD_STAMP@@", stamp)
+            .replace("@@ROBOTS@@", robots_val)
+            .replace("@@LANG_OPTIONS@@", "\n        ".join(lang_opts))
+            .replace("@@FAQ_JSONLD@@", _ko_faq_jsonld())
+            .replace("@@FAQ_HTML@@", _ko_faq_html())
+            .replace("@@F_OBJECT@@", _ko_f_object(data))
+            .replace("@@APPLY_OPTIONS@@", "\n            ".join(apply_opts)))
 
 
 def render_ko_slot_page(data, s):
@@ -1083,14 +1956,15 @@ def render_ko_slot_page(data, s):
     mode = data.get("mode", "standby")
     robots = '<meta name="robots" content="noindex, nofollow">' if mode == "standby" else '<meta name="robots" content="index, follow">'
     loc = (s.get("i18n") or {}).get("ko") or s["i18n"]["en"]
-    price_txt = f'{int(s["price_krw"]):,}원' if s.get("price_krw") else KO_UI["cta"]
-    card = _card_html(data, s, "ko", KO_UI)
+    ui = dict(KO_UI)
+    ui.update(UI_EXTRA["ko"])
+    card = _card_html(data, s, "ko", ui)
     jsonld = build_json_ld(data, "ko", slots=[s], currency="KRW",
                            page_url=f"https://shortsevolve.com/deals/{s['slug']}/")
     alts = "\n".join(
         [f'<link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/{s["slug"]}/">'] +
         [f'<link rel="alternate" hreflang="{c}" href="https://shortsevolve.com{info["path"]}">' for c, info in LANGS.items()] +
-        [f'<link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/">'])
+        ['<link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/">'])
     return f'''<!doctype html>
 <html lang="ko" data-theme="light">
 <head>
@@ -1116,37 +1990,1258 @@ def render_ko_slot_page(data, s):
 <style>{CARD_CSS}</style>
 {jsonld}
 </head>
-<body>
-  <div class="wrap">
-    <header class="top">
-      <a class="brand" href="https://shortsevolve.com/deals/">
-        <img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="에볼브 게이트">
-        <span>EVOLVE GATE</span>
-      </a>
-      <div class="top-right">
-        <nav class="langs" aria-label="Language">{build_lang_switcher("ko")}</nav>
-        {theme_btn("ko")}
-      </div>
-    </header>
-    <section class="hero">
-      <p class="kicker">{esc(KO_UI["kicker"])} · SLOT {s["slot"]:02d}</p>
-      <h1>{esc(loc["title"])}</h1>
-      <p class="sub">{esc(loc["line"])}</p>
-    </section>
-    <section class="grid single">{card}</section>
-    <p style="margin-top:18px"><a href="/deals/" style="color:var(--accent);font-weight:800;text-decoration:none">← 오늘의 5인 선수 전체 보기</a></p>
-    <footer class="foot">
-      <span>© 2026 SHORTS EVOLVE · 에볼브 게이트 (Evolve Gate) · shortsevolve.ai@gmail.com</span>
-      <a href="/deals/partner/">제휴사 입점 신청 →</a>
-    </footer>
+<body id="top">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="https://shortsevolve.com/deals/" aria-label="에볼브 게이트">
+      <img src="https://shortsevolve.com/deals/assets/logo.jpg" alt="에볼브 게이트" width="32" height="32">
+      <span class="brand-txt"><strong>EVOLVE GATE</strong><span>GLOBAL BOUTIQUE</span></span>
+    </a>
+    <span class="nav-spacer"></span>
+    {theme_btn("ko")}
+    <a class="nav-partner" href="/deals/partner/">{esc(UI_EXTRA["ko"]["partner_short"])}</a>
   </div>
-  <script>window.__SE_RESERVE_SUBJ__ = '오픈 알림 예약'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/{esc(s["slug"])}/';</script>
-{_modal_html(KO_UI, "닫기")}
+</header>
+<div class="lang-rail">
+  <nav class="langs" aria-label="Language">{build_lang_switcher("ko")}</nav>
+</div>
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">{esc(KO_UI["kicker"])} · SLOT {s["slot"]:02d}</p>
+        <h1 id="heroTitle">{esc(loc["title"])}</h1>
+        <p class="hero-lead">{esc(loc["line"])}</p>
+        <div class="hero-tags">
+          <span class="hero-tag">{esc(UI_EXTRA["ko"]["tag_partner"])}</span>
+          <span class="hero-tag">{esc(UI_EXTRA["ko"]["tag_ship"])}</span>
+          <span class="hero-tag">{esc(UI_EXTRA["ko"]["tag_zero"])}</span>
+        </div>
+      </div>
+      <figure class="hero-cf">
+        <span class="cf-halo" aria-hidden="true"></span>
+        <div class="cf-frame">
+          <video controls playsinline preload="metadata" poster="/deals/assets/evolve-gate-20s-poster.jpg" width="720" height="1280" aria-label="에볼브 게이트 20초 브랜드 CF">
+            <source src="/deals/assets/evolve-gate-20s.mp4" type="video/mp4">
+          </video>
+          <span class="cf-glass" aria-hidden="true"></span>
+          <span class="cf-sheen" aria-hidden="true"></span>
+          <span class="cf-corner cf-corner-tl" aria-hidden="true"></span>
+          <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
+          <span class="cf-pill"><i aria-hidden="true"></i>20 SEC</span>
+        </div>
+        <figcaption><i aria-hidden="true">▶</i> 에볼브 게이트 브랜드 CF <b>20초</b></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="grid single" aria-label="{esc(loc["title"])}">
+    {card}
+  </section>
+  <div class="wrap"><a class="back-link" href="/deals/">← 오늘의 5인 선수 전체 보기</a></div>
+  <section class="partner-banner" aria-label="공식 제휴사 입점 안내">
+    <div class="wrap">
+      <p class="pb-text"><b>공식 제휴사 입점</b><span class="dot">·</span>위탁수수료 0%<span class="dot">·</span>월 2회 정산</p>
+      <a class="pb-btn" href="/deals/partner/">제휴사 입점 신청 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span>© 2026 SHORTS EVOLVE · 에볼브 게이트 (Evolve Gate) · shortsevolve.ai@gmail.com</span>
+      <div class="foot-links">
+        <a href="https://shortsevolve.com/">홈</a>
+        <a href="/deals/privacy/">개인정보처리방침</a>
+        <a href="/deals/terms/">이용약관</a>
+        <a href="/deals/partner/">제휴사 입점 등록</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>window.__SE_RESERVE_SUBJ__ = '오픈 알림 예약'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/{esc(s["slug"])}/';</script>
+{_modal_html(ui, "닫기")}
 {THEME_JS}
 </body>
 </html>
 '''
 
+
+
+KO_MAIN_TEMPLATE = r'''<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<script>/* se-theme-init — 에볼브 게이트 기본: 라이트 · 3단계(그린→라이트→다크) se-theme */ (function(){var t='light';try{t=localStorage.getItem('se-theme')||'light';}catch(e){}if(t!=='light'&&t!=='green'&&t!=='dark'){t='light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>/* 한 번 B2B 입점 링크(#oneclick)로 들어온 담당자를 전용 페이지로 안내 */
+(function(){var h=(location.hash||"").toLowerCase();if(h==="#oneclick"||h==="#listform"||h==="#b2b"||h==="#partner"||h==="#partner-fee"){try{location.replace("partner/"+h);}catch(e){}}})();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SFYTT2GVT5');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="@@ROBOTS@@">
+<meta name="build-stamp" content="@@BUILD_STAMP@@">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F7F3">
+<title>에볼브 게이트 · 평범한 제품도 명품·왕자로 진화하는 럭셔리 글로벌 쇼룸 | 쇼츠 에볼브</title>
+<meta name="description" content="에볼브 게이트(Evolve Gate)는 이 문을 통과하면 평범한 제품도 명품·왕자로 진화하는 글로벌 공식 제휴사 쇼룸입니다. 20초 브랜드 CF와 오늘의 5인 선수 1+4 쇼케이스. 지금은 결제 0원 오픈 알림만 받고 있습니다.">
+<link rel="canonical" href="https://shortsevolve.com/deals/">
+<link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/">
+<link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/">
+<link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/">
+<link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/">
+<link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/">
+<link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/">
+<link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/">
+<link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/">
+<link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/">
+<link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/">
+<link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/">
+<link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/">
+<link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/">
+<link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/">
+<link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="에볼브 게이트 · EVOLVE GATE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="에볼브 게이트 · 평범한 제품도 명품·왕자로 진화하는 럭셔리 글로벌 쇼룸 | 쇼츠 에볼브">
+<meta property="og:description" content="이 문을 통과하면 평범한 제품도 명품·왕자로 진화하는 글로벌 성공 관문. 공식 제휴사 상품 5인 선수 · 오픈 알림 무료 예약(결제 0원).">
+<meta property="og:url" content="https://shortsevolve.com/deals/">
+<meta property="og:image" content="https://shortsevolve.com/media/og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="에볼브 게이트 · 평범한 제품도 명품·왕자로 진화하는 글로벌 쇼룸">
+<meta name="twitter:description" content="이 문을 통과하면 평범한 제품도 명품·왕자로 진화하는 글로벌 성공 관문. 공식 제휴사 상품 5인 선수 · 오픈 알림 무료 예약(결제 0원).">
+<meta name="twitter:image" content="https://shortsevolve.com/media/og-1200x630.jpg">
+<link rel="icon" href="assets/logo.jpg">
+<style>
+  /* ── 에볼브 게이트 · 럭셔리 부티크 쇼룸 (아이보리 · 화이트 / 샴페인 골드 / 딥 차콜 · 포인트 코랄) ── */
+  :root{
+    color-scheme: light;
+    --ivory:#F5F7F3; --ivory-2:#EDF2EC; --paper:#FCFAF4;
+    --ink:#1D1A16; --ink-2:#4A4237; --muted:#5E6659; --muted-2:#7D8478;
+    --gold:#8A6A1E; --gold-2:#A8842F; --gold-soft:#EFEBDD; --gold-line:rgba(138,106,30,.30);
+    --coral:#DD5238; --coral-deep:#BF3F27; --coral-soft:#FBEDE7;
+    --line:#E2E8E1; --line-2:#EDF1EB;
+    --shadow:0 16px 40px rgba(46,60,48,.08);
+    --shadow-lg:0 32px 78px rgba(46,60,48,.12);
+    --danger:#C0392B;
+    --navh:64px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--ivory); color:var(--ink);
+    font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    word-break:keep-all; overflow-wrap:break-word;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--coral); outline-offset:2px}
+  .wrap{width:min(1120px,100% - 40px); margin-inline:auto}
+
+  /* ── 상단 바 ── */
+  .topbar{position:sticky; top:0; z-index:60; background:rgba(252,249,243,.9); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-bottom:1px solid var(--line)}
+  .nav{display:flex; align-items:center; gap:10px; height:var(--navh)}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand img{width:32px; height:32px; border-radius:50%; object-fit:cover; flex:0 0 auto; box-shadow:0 0 0 1px var(--gold-line)}
+  .brand-txt{display:flex; flex-direction:column; line-height:1.15; min-width:0}
+  .brand-txt strong{font-size:14px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+  .brand-txt span{font-size:9px; letter-spacing:.2em; color:var(--gold); font-weight:800; white-space:nowrap}
+  .nav-spacer{flex:1 1 auto}
+  .lang-wrap{position:relative; display:inline-flex; align-items:center}
+  .lang-wrap select{
+    appearance:none; -webkit-appearance:none;
+    padding:8px 28px 8px 13px; border-radius:999px; border:1px solid var(--line);
+    background:var(--paper); color:var(--ink-2); font:inherit; font-size:12px; font-weight:700;
+    cursor:pointer; line-height:1.2;
+  }
+  .lang-wrap::after{content:"▾"; position:absolute; right:11px; top:50%; transform:translateY(-50%); font-size:10px; color:var(--gold); pointer-events:none}
+  .nav-partner{display:inline-flex; align-items:center; gap:5px; padding:9px 15px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:12px; font-weight:800; white-space:nowrap; transition:background-color .15s ease}
+  .nav-partner:hover{background:var(--coral)}
+  .theme-toggle{display:inline-grid; place-items:center; width:36px; height:36px; flex:0 0 auto; padding:0; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink-2); font-size:15px; line-height:1; cursor:pointer; transition:border-color .15s ease, color .15s ease, background-color .15s ease, transform .15s ease}
+  .theme-toggle:hover{border-color:var(--gold-2); color:var(--gold); transform:translateY(-1px)}
+  .theme-toggle[aria-pressed="true"]{background:var(--gold-soft); border-color:var(--gold-line); color:var(--gold-2)}
+  .theme-toggle:active{transform:none}
+
+  /* ── 히어로 (다이어트 · 좌: 소개 / 우: 20초 브랜드 CF 슬롯) ── */
+  .hero{padding:30px 0 8px}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) clamp(124px,19vw,212px); gap:clamp(14px,3vw,36px); align-items:center}
+  .hero-copy{min-width:0}
+  .hero-kicker{margin:0; display:flex; align-items:center; gap:9px; font-size:10.5px; font-weight:800; letter-spacing:.2em; color:var(--gold)}
+  .hero-kicker::before{content:""; width:24px; height:1px; background:var(--gold); flex:0 0 auto}
+  .hero h1{margin:11px 0 0; font-size:clamp(23px,3.6vw,42px); line-height:1.22; letter-spacing:-.035em; font-weight:800; color:var(--ink)}
+  .hero h1 em{font-style:normal; color:var(--coral); white-space:nowrap}
+  .hero-lead{margin:13px 0 0; max-width:35em; font-size:13.5px; line-height:1.75; color:var(--muted)}
+  .hero-lead b{color:var(--ink); font-weight:700}
+  .hero-tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:15px}
+  .hero-tag{padding:6px 11px; border-radius:999px; border:1px solid var(--gold-line); background:rgba(255,255,255,.72); font-size:11px; font-weight:700; color:var(--ink-2); white-space:nowrap}
+  .hero-cf{margin:0; width:100%; max-width:212px; justify-self:end}
+  .hero-cf-frame{position:relative; width:100%; aspect-ratio:9/16; border-radius:22px; overflow:hidden; background:#E9DCC3; border:1px solid var(--gold-line); box-shadow:var(--shadow)}
+  .hero-cf-frame video{width:100%; height:100%; object-fit:cover; display:block; background:#E9DCC3}
+  .hero-cf figcaption{margin-top:9px; display:flex; align-items:center; justify-content:center; gap:7px; font-size:10.5px; font-weight:700; color:var(--muted); text-align:center}
+  .hero-cf figcaption b{color:var(--gold); font-variant-numeric:tabular-nums; font-weight:800}
+  .hero-cf figcaption i{font-style:normal; color:var(--coral); font-size:9px}
+
+  /* ── 공통 섹션 헤드 ── */
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; margin-bottom:18px}
+  .sec-head .kicker{width:100%; margin:0 0 4px; font-size:10px; font-weight:800; letter-spacing:.2em; color:var(--gold)}
+  .sec-head h2{margin:0; font-size:clamp(20px,2.6vw,27px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink)}
+  .sec-note{font-size:11.5px; font-weight:600; color:var(--muted-2)}
+
+  /* ── 1+4 쇼케이스 ── */
+  .showcase{padding-top:24px}
+  .show-main{
+    display:grid; grid-template-columns:minmax(0,344px) minmax(0,1fr);
+    border:1px solid var(--gold-line); border-radius:26px; background:var(--paper);
+    overflow:hidden; box-shadow:var(--shadow-lg);
+    scroll-margin-top:calc(var(--navh) + 14px);
+  }
+  .show-media{padding:22px 22px 24px; background:linear-gradient(180deg,#F8F1E3 0%,#F1E7D3 100%); border-right:1px solid var(--gold-line); display:flex; flex-direction:column; gap:14px; min-width:0}
+  .media-toggle{display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:4px; border-radius:999px; background:rgba(255,255,255,.72); border:1px solid var(--gold-line)}
+  .mt-btn{border:0; background:transparent; padding:8px 8px; border-radius:999px; font:inherit; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; white-space:nowrap; transition:background-color .15s ease, color .15s ease}
+  .mt-btn.on{background:var(--ink); color:#F8EEDB}
+  .media-stage{position:relative; width:100%; max-width:300px; margin:0 auto; aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:#EADCC0; border:1px solid var(--gold-line); box-shadow:0 16px 36px rgba(84,62,24,.16)}
+  .media-stage video, .media-stage img{width:100%; height:100%; object-fit:cover; display:block}
+
+  /* 준비 중 슬롯 · 럭셔리 샴페인 골드 COMING SOON 카드 */
+  .coming{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:11px; padding:24px 18px; text-align:center; overflow:hidden;
+    background:
+      radial-gradient(120% 78% at 50% 0%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 56%),
+      linear-gradient(158deg,#FBF4E4 0%,#F2E2C4 46%,#E4CDA0 100%);
+  }
+  .coming::before{content:""; position:absolute; inset:10px; border:1px solid rgba(169,133,75,.38); border-radius:12px; pointer-events:none}
+  .coming::after{content:""; position:absolute; inset:14px; border:1px solid rgba(169,133,75,.18); border-radius:9px; pointer-events:none}
+  .coming-watermark{position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); font-size:clamp(96px,17vw,150px); font-weight:900; letter-spacing:-.04em; color:rgba(169,133,75,.13); line-height:1; pointer-events:none; user-select:none}
+  .coming-crown{position:relative; width:46px; height:auto; color:var(--gold); margin-top:-8px}
+  .coming-kicker{position:relative; margin:0; font-size:12px; font-weight:800; letter-spacing:.2em; color:var(--gold); white-space:nowrap}
+  .coming-orn{position:relative; display:block; width:46px; height:1px; background:var(--gold)}
+  .coming-orn::after{content:""; position:absolute; left:50%; top:50%; width:6px; height:6px; border:1px solid var(--gold); background:#F5EAD5; transform:translate(-50%,-50%) rotate(45deg)}
+  .coming-label{position:relative; margin:0; font-size:12.5px; font-weight:800; color:var(--ink)}
+  .coming-desc{position:relative; margin:0; max-width:15em; font-size:10.5px; font-weight:600; line-height:1.65; color:var(--muted)}
+
+  .show-info{padding:34px 38px 32px; display:flex; flex-direction:column; min-width:0}
+  .gate-chip{align-self:flex-start; margin:0; display:inline-flex; align-items:center; padding:7px 13px; border-radius:999px; border:1px solid var(--gold-line); background:var(--gold-soft); color:var(--gold); font-size:11.5px; font-weight:800; letter-spacing:.02em}
+  .gate-name{margin:16px 0 0; font-size:clamp(21px,2.7vw,32px); line-height:1.32; letter-spacing:-.03em; font-weight:800; color:var(--ink)}
+  .gate-line{margin:10px 0 0; font-size:14px; line-height:1.72; color:var(--muted)}
+  .gate-price-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:22px; padding-top:20px; border-top:1px solid var(--line)}
+  .gate-price{min-width:0}
+  .gate-price b{display:block; font-size:clamp(19px,2.3vw,26px); font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.3}
+  .gate-price span{display:block; margin-top:4px; font-size:12px; font-weight:600; color:var(--muted)}
+  .gate-badge{flex:0 0 auto; font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--coral); border:1px solid rgba(221,82,56,.3); background:var(--coral-soft); padding:5px 9px; border-radius:8px; white-space:nowrap}
+  .bundle-box{margin-top:18px; padding:14px 16px; border-radius:14px; border:1px dashed var(--gold-line); background:linear-gradient(180deg,#FCF8EF,#F8F1E4)}
+  .bundle-k{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.1em; color:var(--gold)}
+  .bundle-box p{margin:5px 0 0; font-size:12.5px; line-height:1.68; color:var(--ink-2)}
+  /* COMING SOON 빈 슬롯 상태 — 큰 점선 박스 대신 작은 1줄 배지로 축소 (실제 상품 입점 시 확장) */
+  .bundle-mini-text{display:none}
+  .bundle-box.is-mini{margin-top:14px; padding:0; border:0; background:none; border-radius:0}
+  .bundle-box.is-mini .bundle-k,
+  .bundle-box.is-mini .bundle-full{display:none}
+  .bundle-box.is-mini .bundle-mini-text{display:inline-flex; align-items:center; gap:6px; margin:0; padding:4px 11px; border-radius:999px; border:1px solid var(--gold-line); background:var(--gold-soft); font-size:10.5px; font-weight:800; letter-spacing:.02em; line-height:1.45; color:var(--gold)}
+  /* COMING SOON 상태 쇼케이스 카드 — 슬롯명 + 핵심 1줄 + 대형 오픈 알림 버튼 중심 여백 */
+  .show-main.is-coming .show-info{justify-content:center; padding-top:40px; padding-bottom:38px}
+  .show-main.is-coming .gate-price-row{display:none}
+  .show-main.is-coming .cta-wrap{margin-top:0; padding-top:26px}
+  .cta-wrap{margin-top:auto; padding-top:20px}
+  .main-cta{
+    width:100%; margin-top:0; padding:17px 20px; border:0; border-radius:16px;
+    background:var(--ink); color:#F8EEDB; font:inherit; font-size:15.5px; font-weight:800;
+    letter-spacing:-.01em; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    box-shadow:0 14px 28px rgba(29,26,22,.18); transition:background-color .16s ease, transform .12s ease;
+  }
+  .main-cta:hover{background:var(--coral)}
+  .main-cta:active{transform:translateY(1px)}
+  .main-cta[data-mode="buy"]{background:var(--coral)}
+  .main-cta[data-mode="buy"]:hover{background:var(--coral-deep)}
+  .cta-note{margin:10px 0 0; font-size:11px; line-height:1.6; color:var(--muted-2); text-align:center}
+
+  /* 5게이트 슬림 가로 탭 바 [01 | 02 | 03 | 04 | 05] — 메인 쇼케이스 바로 아래 1줄 · 한 화면에서 즉시 전환 */
+  .gate-tabs{display:flex; gap:8px; margin-top:12px; scroll-margin-top:calc(var(--navh) + 10px)}
+  .gate-tab{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:10px 6px 9px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--ink-2); cursor:pointer; text-align:center; font:inherit; transition:border-color .15s ease, transform .15s ease, background-color .15s ease, box-shadow .15s ease}
+  .gate-tab:hover{border-color:var(--gold-2); transform:translateY(-2px)}
+  .gate-tab:focus-visible{outline:2px solid var(--coral); outline-offset:2px}
+  .gate-tab .gt-top{font-size:8.5px; font-weight:800; letter-spacing:.18em; color:var(--gold); white-space:nowrap}
+  .gate-tab .gt-no{font-family:Georgia,"Times New Roman",serif; font-size:22px; line-height:1; font-weight:700; color:var(--ink); letter-spacing:.02em}
+  .gate-tab .gt-state{max-width:100%; overflow:hidden; text-overflow:ellipsis; font-size:9.5px; font-weight:800; letter-spacing:.04em; color:var(--muted-2); white-space:nowrap}
+  .gate-tab[aria-selected="true"]{background:var(--ink); border-color:var(--ink); box-shadow:var(--shadow)}
+  .gate-tab[aria-selected="true"] .gt-top{color:#E7C98B}
+  .gate-tab[aria-selected="true"] .gt-no{color:#F8EEDB}
+  .gate-tab[aria-selected="true"] .gt-state{color:#D9C9A8}
+
+  /* ── 1줄 3단계 신뢰 바 ── */
+  .trust-bar{margin-top:34px; border-top:1px solid var(--gold-line); border-bottom:1px solid var(--gold-line); background:linear-gradient(180deg,#FCF8EF,#F7F0E2)}
+  .trust-in{display:flex; align-items:center; justify-content:center; gap:12px; min-height:52px; padding:10px 0; font-size:12.5px; font-weight:700; color:var(--ink-2)}
+  .trust-step{display:inline-flex; align-items:center; gap:7px; white-space:nowrap}
+  .trust-step b{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--ink); color:#F6E9CE; font-size:10.5px; font-weight:800; flex:0 0 auto}
+  .trust-arrow{color:var(--gold); font-weight:800}
+
+  /* ── FAQ (4개 · 기본 접힘) ── */
+  .faq-sec{padding:40px 0 6px}
+  .faq-wrap{max-width:820px; margin:0 auto}
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer; list-style:none; padding:18px 4px; font-size:14px; font-weight:700; color:var(--ink); display:flex; align-items:flex-start; gap:10px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"Q"; flex:0 0 auto; display:inline-grid; place-items:center; width:21px; height:21px; border-radius:6px; background:var(--gold-soft); color:var(--gold); font-size:11px; font-weight:800; margin-top:1px}
+  .faq summary::after{content:"+"; margin-left:auto; color:var(--gold); font-size:17px; font-weight:600; line-height:1.2}
+  .faq details[open] summary::after{content:"–"}
+  .faq .a{padding:0 4px 19px 35px; font-size:12.5px; line-height:1.82; color:var(--muted)}
+  .faq .a b{color:var(--ink); font-weight:700}
+
+  /* ── 맨 아래 1줄 슬림 배너 (제휴사 입점) ── */
+  .partner-banner{border-top:1px solid var(--gold-line); background:var(--ink); color:#EFE3CD; margin-top:34px}
+  .partner-banner .wrap{display:flex; align-items:center; justify-content:space-between; gap:10px 16px; min-height:54px; padding:10px 0; flex-wrap:wrap}
+  .pb-text{margin:0; font-size:12.5px; font-weight:700; color:#EFE3CD; letter-spacing:.01em}
+  .pb-text b{color:#E7C98B; font-weight:800}
+  .pb-text .dot{opacity:.45; margin:0 5px}
+  .pb-btn{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; padding:8px 15px; border-radius:999px; background:#F3E6CB; color:var(--ink); font-size:12px; font-weight:800; transition:background-color .15s ease}
+  .pb-btn:hover{background:#E7C98B}
+
+  /* ── 푸터 ── */
+  footer{padding:30px 0 40px; background:var(--ivory); color:var(--muted-2); font-size:11.5px}
+  .foot-top{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between}
+  .foot-links{display:flex; flex-wrap:wrap; gap:16px; font-weight:600}
+  .foot-links a:hover{color:var(--ink)}
+  .biz{margin:14px 0 0; line-height:1.8}
+  .biz b{color:var(--muted); font-weight:700}
+  .cookie{margin:10px 0 0; opacity:.85; line-height:1.7}
+
+  /* ── 모달 ── */
+  .modal{position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:16px}
+  .modal-bg{position:absolute; inset:0; background:rgba(20,16,10,.55); backdrop-filter:blur(4px)}
+  .modal-panel{position:relative; width:min(470px,100%); max-height:88vh; overflow:auto; border:1px solid var(--gold-line); border-radius:22px; background:#FFFDF9; box-shadow:0 40px 100px rgba(20,15,8,.35); padding:28px 26px 24px}
+  .modal-x{position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--muted); font-size:13px; cursor:pointer}
+  .modal-x:hover{color:var(--ink); border-color:var(--gold-2)}
+  .modal-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--gold)}
+  .modal-panel h2{margin:0; padding-right:38px; font-size:20px; line-height:1.35; letter-spacing:-.02em; font-weight:800; color:var(--ink)}
+  .modal-desc{margin:9px 0 0; font-size:12.5px; line-height:1.72; color:var(--muted)}
+  .field{display:grid; gap:6px; margin-top:12px}
+  .field-top{display:flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--ink)}
+  .req{font-size:10px; font-weight:800; color:var(--coral); background:var(--coral-soft); padding:2px 6px; border-radius:5px}
+  .opt{font-size:10px; font-weight:700; color:var(--muted-2); background:var(--ivory-2); padding:2px 6px; border-radius:5px}
+  .field input, .field select{width:100%; padding:12px 13px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; font-size:14px}
+  .field input:focus, .field select:focus{outline:none; border-color:var(--gold-2); box-shadow:0 0 0 3px rgba(169,133,75,.14)}
+  .field input::placeholder{color:var(--muted-2)}
+  .field.has-error input, .field.has-error select{border-color:var(--danger)}
+  .modal-error{margin:10px 0 0; font-size:12px; font-weight:600; color:var(--danger)}
+  .modal-submit{width:100%; margin-top:16px; padding:15px 18px; border:0; border-radius:14px; background:var(--ink); color:#F8EEDB; font:inherit; font-size:14.5px; font-weight:800; cursor:pointer}
+  .modal-submit:hover{background:var(--coral)}
+  .modal-submit:disabled{opacity:.6; cursor:default}
+  .modal-privacy{margin:10px 0 0; font-size:10.5px; line-height:1.6; color:var(--muted-2)}
+  .partner-check{display:flex; align-items:flex-start; gap:8px; margin-top:13px; font-size:11.5px; line-height:1.55; font-weight:600; color:var(--ink); cursor:pointer}
+  .partner-check input{flex:0 0 auto; width:16px; height:16px; margin:1px 0 0; accent-color:var(--coral)}
+  .partner-check b{color:var(--coral)}
+  .modal-done{text-align:center; padding:8px 0 4px}
+  .modal-done .mark{display:grid; place-items:center; width:48px; height:48px; margin:0 auto; border-radius:50%; background:var(--gold-soft); color:var(--gold); font-size:21px; font-weight:800}
+  .modal-done h2{margin-top:12px; padding-right:0}
+  .modal-fallback{margin-top:12px; padding-top:12px; border-top:1px dashed var(--gold-line); display:grid; gap:8px}
+  .btn-ghost{display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:12px 18px; border-radius:12px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; font-weight:700; font-size:13.5px; cursor:pointer}
+  .btn-ghost:hover{border-color:var(--gold-2)}
+
+  /* ── 하단 고정 바 (모바일) ── */
+  .dock{position:fixed; left:0; right:0; bottom:0; z-index:80; border-top:1px solid var(--gold-line); background:rgba(29,26,22,.96); backdrop-filter:blur(16px); transform:translateY(105%); visibility:hidden; transition:transform .22s ease, visibility 0s linear .22s}
+  .dock.on{transform:translateY(0); visibility:visible; transition:transform .22s ease}
+  .dock-in{display:flex; align-items:center; gap:12px; width:min(560px,100% - 28px); margin-inline:auto; padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+  .dock-txt{min-width:0; line-height:1.3}
+  .dock-txt span{display:block; font-size:10.5px; font-weight:600; color:#B8AA93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dock-txt b{display:block; font-size:14px; font-weight:800; letter-spacing:-.02em; margin-top:2px; color:#F8EEDB}
+  .dock .dock-cta{margin-left:auto; flex:0 0 auto; padding:11px 16px; border:0; border-radius:12px; background:var(--coral); color:#fff; font:inherit; font-size:13px; font-weight:800; cursor:pointer}
+  @media (min-width:761px){ .dock{display:none} }
+
+  /* ── 반응형 ── */
+  @media (max-width:860px){
+    :root{ --navh:56px; }
+    .wrap{width:min(1120px,100% - 32px)}
+    .brand-txt span{display:none}
+    .brand-txt strong{font-size:13px}
+    .brand img{width:28px; height:28px}
+    .nav-partner{padding:8px 12px; font-size:11.5px}
+    .lang-wrap select{padding:7px 25px 7px 11px; font-size:11.5px}
+    .hero{padding:18px 0 6px}
+    .hero-kicker{font-size:9px; letter-spacing:.1em; gap:6px; white-space:nowrap}
+    .hero-kicker::before{width:14px}
+    .hero-lead{font-size:12.5px; line-height:1.68}
+    .hero-tags{gap:5px; margin-top:12px}
+    .hero-tag{padding:5px 9px; font-size:10px}
+    .hero-cf figcaption{flex-direction:column; gap:1px; margin-top:7px; font-size:9.5px}
+    .showcase{padding-top:20px}
+    .show-main{grid-template-columns:1fr; border-radius:22px}
+    .show-media{border-right:0; border-bottom:1px solid var(--gold-line); padding:16px 18px 20px}
+    .media-stage{max-width:264px}
+    .show-info{padding:22px 20px 24px}
+    .gate-name{margin-top:13px}
+    .gate-price-row{margin-top:18px; padding-top:16px}
+    .bundle-box{padding:13px 14px}
+    .cta-wrap{padding-top:18px}
+    .main-cta{padding:16px 16px; font-size:15px}
+    .show-main.is-coming .show-info{padding-top:26px; padding-bottom:26px}
+    .show-main.is-coming .cta-wrap{padding-top:20px}
+    .gate-tabs{gap:5px; margin-top:10px}
+    .gate-tab{padding:8px 2px 7px; border-radius:11px; gap:1px}
+    .gate-tab .gt-top{font-size:7px; letter-spacing:.1em}
+    .gate-tab .gt-no{font-size:18px}
+    .gate-tab .gt-state{font-size:7.5px; letter-spacing:0}
+    .trust-in{flex-wrap:wrap; gap:5px 8px; font-size:10.5px; padding:10px 0; min-height:0}
+    .trust-step{white-space:nowrap; gap:5px}
+    .trust-step b{width:17px; height:17px; font-size:9.5px}
+    .trust-arrow{display:none}
+    .faq-sec{padding:32px 0 4px}
+    .faq summary{font-size:13px; padding:16px 2px}
+    .faq .a{padding:0 2px 17px 31px; font-size:12px}
+    .partner-banner{margin-top:28px}
+    .partner-banner .wrap{padding:12px 0}
+    .pb-text{font-size:11.5px}
+    .pb-btn{padding:8px 13px; font-size:11.5px}
+    footer{padding:26px 0 34px}
+    .modal{padding:10px}
+    .modal-panel{padding:22px 17px}
+    body{padding-bottom:76px}
+  }
+  @media (max-width:359px){
+    .brand-txt{display:none}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-cf{max-width:150px; justify-self:start}
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     3단계 테마 — 라이트(크림·세이지 기본) / 그린(포레스트 에메랄드) / 다크(딥 포레스트)
+     루프 green → light → dark → green · 상단 [그린 | 라이트 | 다크] 알약 스위처
+     ══════════════════════════════════════════════════════════ */
+  .theme-switch{display:inline-flex; align-items:center; gap:2px; flex:0 0 auto; padding:3px; border:1px solid var(--line); border-radius:999px; background:var(--paper); transition:border-color .15s ease, background-color .15s ease}
+  .theme-switch button{display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:26px; padding:0 9px; border:0; border-radius:999px; background:transparent; color:var(--muted); font:inherit; font-size:10.5px; font-weight:800; letter-spacing:.01em; line-height:1; cursor:pointer; white-space:nowrap; transition:background-color .18s ease, color .18s ease}
+  .theme-switch button:hover{color:var(--ink)}
+  .theme-switch button[aria-pressed="true"]{background:var(--gold-soft); color:var(--gold-2); box-shadow:inset 0 0 0 1px var(--gold-line)}
+  .theme-switch button:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+  .theme-switch .ts-dot{display:none; width:10px; height:10px; border-radius:50%; flex:0 0 auto}
+  .theme-switch .ts-g{background:#34D399}
+  .theme-switch .ts-l{background:#F8F5EE; box-shadow:inset 0 0 0 1px rgba(18,21,28,.28)}
+  .theme-switch .ts-d{background:#051C16; box-shadow:inset 0 0 0 1px rgba(242,251,247,.55)}
+
+  /* ── 다크: 딥 포레스트 다크 (#051C16 ~ #07261E · 카드 #092D24) ── */
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --ivory:#051C16; --ivory-2:#092D24; --paper:#092D24;
+    --ink:#F2FBF7; --ink-2:#CBE7DC; --muted:#A9D6C4; --muted-2:#8CBBAA;
+    --gold:#D4AF37; --gold-2:#E5C76B; --gold-soft:rgba(212,175,55,.14); --gold-line:rgba(212,175,55,.34);
+    --coral:#F26B52; --coral-deep:#D9553D; --coral-soft:rgba(242,107,82,.14);
+    --line:rgba(242,251,247,.10); --line-2:rgba(242,251,247,.06);
+    --shadow:0 16px 40px rgba(0,0,0,.45);
+    --shadow-lg:0 32px 78px rgba(0,0,0,.55);
+    --danger:#FF9E9E;
+  }
+  html[data-theme="dark"] .topbar{background:rgba(5,28,22,.88)}
+  html[data-theme="dark"] .nav-partner{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A}
+  html[data-theme="dark"] .nav-partner:hover{background:#C9472F; color:#fff}
+  html[data-theme="dark"] .theme-switch{background:#092D24}
+  html[data-theme="dark"] .hero-tag{background:rgba(242,251,247,.06)}
+  html[data-theme="dark"] .hero-cf-frame, html[data-theme="dark"] .hero-cf-frame video{background:#0A3328}
+  html[data-theme="dark"] .show-media{background:linear-gradient(180deg,#0A3328 0%,#07261E 100%)}
+  html[data-theme="dark"] .media-toggle{background:rgba(242,251,247,.06)}
+  html[data-theme="dark"] .mt-btn.on{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A}
+  html[data-theme="dark"] .media-stage{background:#0A3328; box-shadow:0 16px 36px rgba(0,0,0,.5)}
+  html[data-theme="dark"] .coming{background:radial-gradient(120% 78% at 50% 0%, rgba(212,175,55,.18) 0%, rgba(212,175,55,0) 56%), linear-gradient(158deg,#0B3A2D 0%,#092D24 46%,#06231B 100%)}
+  html[data-theme="dark"] .coming::before{border-color:rgba(212,175,55,.42)}
+  html[data-theme="dark"] .coming::after{border-color:rgba(212,175,55,.20)}
+  html[data-theme="dark"] .coming-watermark{color:rgba(212,175,55,.10)}
+  html[data-theme="dark"] .coming-orn::after{background:#092D24}
+  html[data-theme="dark"] .gc-media{background:radial-gradient(120% 80% at 50% 0%, rgba(212,175,55,.16) 0%, rgba(212,175,55,0) 58%), linear-gradient(158deg,#0B3A2D 0%,#092D24 46%,#06231B 100%)}
+  html[data-theme="dark"] .gate-badge{border-color:rgba(242,107,82,.42); color:#FFB3A0}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold-2),var(--gold)); border-color:var(--gold)}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
+  html[data-theme="dark"] .bundle-box{background:linear-gradient(180deg,#0B3529,#092D24)}
+  html[data-theme="dark"] .bundle-box.is-mini{background:none; border:0; padding:0}
+  html[data-theme="dark"] .main-cta, html[data-theme="dark"] .modal-submit{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A; box-shadow:0 14px 28px rgba(0,0,0,.4)}
+  html[data-theme="dark"] .main-cta:hover, html[data-theme="dark"] .modal-submit:hover{background:#C9472F; color:#fff}
+  html[data-theme="dark"] .main-cta[data-mode="buy"]{background:#C9472F; color:#fff}
+  html[data-theme="dark"] .main-cta[data-mode="buy"]:hover{background:#B23A26}
+  html[data-theme="dark"] .dock .dock-cta, html[data-theme="dark"] .main-cta[data-mode="buy"], html[data-theme="dark"] .main-cta:hover, html[data-theme="dark"] .modal-submit:hover, html[data-theme="dark"] .nav-partner:hover, html[data-theme="dark"] .pb-btn:hover{background:#C9472F; color:#fff}
+  html[data-theme="dark"] .trust-bar{background:linear-gradient(180deg,#092D24,#07261E)}
+  html[data-theme="dark"] .trust-step b{background:rgba(212,175,55,.16); color:var(--gold-2); border:1px solid var(--gold-line)}
+  html[data-theme="dark"] .partner-banner{background:linear-gradient(90deg,#092D24,#051C16); color:#EFE3CD}
+  html[data-theme="dark"] .pb-btn{background:var(--gold-2); color:#14110A}
+  html[data-theme="dark"] .pb-btn:hover{background:#C9472F; color:#fff}
+  html[data-theme="dark"] .modal-bg{background:rgba(2,12,9,.72)}
+  html[data-theme="dark"] .modal-panel{background:#092D24; box-shadow:0 40px 100px rgba(0,0,0,.6)}
+  html[data-theme="dark"] .modal-x{background:#0A3328}
+  html[data-theme="dark"] .field input, html[data-theme="dark"] .field select{background:#03130E; border-color:var(--line)}
+  html[data-theme="dark"] .opt{background:rgba(242,251,247,.08)}
+  html[data-theme="dark"] .btn-ghost{background:#0A3328}
+  html[data-theme="dark"] .dock{background:rgba(5,28,22,.97); border-top-color:var(--gold-line)}
+  html[data-theme="dark"] .dock-txt span{color:#A9D6C4}
+  html[data-theme="dark"] .dock-txt b{color:#F2FBF7}
+
+  /* ── 그린: 포레스트 에메랄드 (#0B4E3D ~ #0D3F32 · 카드 #0F5644) ── */
+  html[data-theme="green"]{
+    color-scheme:dark;
+    --ivory:#0B4E3D; --ivory-2:#0D3F32; --paper:#0F5644;
+    --ink:#F2FBF7; --ink-2:#D7F3E8; --muted:#B5DCCE; --muted-2:#A3CFBF;
+    --gold:#E5C76B; --gold-2:#F0D98A; --gold-soft:rgba(229,199,107,.14); --gold-line:rgba(229,199,107,.40);
+    --coral:#F26B52; --coral-deep:#D9553D; --coral-soft:rgba(242,107,82,.16);
+    --line:rgba(234,251,243,.14); --line-2:rgba(234,251,243,.08);
+    --shadow:0 16px 40px rgba(0,0,0,.32);
+    --shadow-lg:0 32px 78px rgba(0,0,0,.42);
+    --danger:#FFC1B5;
+  }
+  html[data-theme="green"] .topbar{background:rgba(11,78,61,.92)}
+  html[data-theme="green"] .nav-partner{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A}
+  html[data-theme="green"] .nav-partner:hover{background:#C9472F; color:#fff}
+  html[data-theme="green"] .theme-switch{background:#0F5644}
+  html[data-theme="green"] .hero-tag{background:rgba(234,251,243,.10)}
+  html[data-theme="green"] .hero-cf-frame, html[data-theme="green"] .hero-cf-frame video{background:#105C49}
+  html[data-theme="green"] .show-media{background:linear-gradient(180deg,#11614E 0%,#0D3F32 100%)}
+  html[data-theme="green"] .media-toggle{background:rgba(234,251,243,.10)}
+  html[data-theme="green"] .mt-btn.on{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A}
+  html[data-theme="green"] .media-stage{background:#105C49; box-shadow:0 16px 36px rgba(0,0,0,.35)}
+  html[data-theme="green"] .coming{background:radial-gradient(120% 78% at 50% 0%, rgba(229,199,107,.08) 0%, rgba(229,199,107,0) 56%), linear-gradient(158deg,#0D3F32 0%,#0B4E3D 46%,#093A2E 100%)}
+  html[data-theme="green"] .hero h1 em{color:#FFB3A0}
+  html[data-theme="green"] .gate-chip, html[data-theme="green"] .bundle-k, html[data-theme="green"] .coming-kicker, html[data-theme="green"] .gc-kicker{color:var(--gold-2)}
+  html[data-theme="green"] .gate-badge{color:#FFB3A0}
+  html[data-theme="green"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold-2),var(--gold)); border-color:var(--gold)}
+  html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
+  html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
+  html[data-theme="green"] .coming::before{border-color:rgba(229,199,107,.45)}
+  html[data-theme="green"] .coming::after{border-color:rgba(229,199,107,.22)}
+  html[data-theme="green"] .coming-watermark{color:rgba(229,199,107,.10)}
+  html[data-theme="green"] .coming-orn::after{background:#0F5644}
+  html[data-theme="green"] .gc-media{background:radial-gradient(120% 80% at 50% 0%, rgba(229,199,107,.08) 0%, rgba(229,199,107,0) 58%), linear-gradient(158deg,#0D3F32 0%,#0B4E3D 46%,#093A2E 100%)}
+  html[data-theme="green"] .gate-badge{border-color:rgba(242,107,82,.5)}
+  html[data-theme="green"] .bundle-box{background:linear-gradient(180deg,#11614E,#0F5644)}
+  html[data-theme="green"] .bundle-box.is-mini{background:none; border:0; padding:0}
+  html[data-theme="green"] .main-cta, html[data-theme="green"] .modal-submit{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A; box-shadow:0 14px 28px rgba(0,0,0,.3)}
+  html[data-theme="green"] .main-cta:hover, html[data-theme="green"] .modal-submit:hover{background:#C9472F; color:#fff}
+  html[data-theme="green"] .main-cta[data-mode="buy"]{background:#C9472F; color:#fff}
+  html[data-theme="green"] .main-cta[data-mode="buy"]:hover{background:#B23A26}
+  html[data-theme="green"] .dock .dock-cta, html[data-theme="green"] .main-cta[data-mode="buy"], html[data-theme="green"] .main-cta:hover, html[data-theme="green"] .modal-submit:hover, html[data-theme="green"] .nav-partner:hover, html[data-theme="green"] .pb-btn:hover{background:#C9472F; color:#fff}
+  html[data-theme="green"] .trust-bar{background:linear-gradient(180deg,#0F5644,#0B4E3D)}
+  html[data-theme="green"] .trust-step b{background:rgba(229,199,107,.18); color:var(--gold-2); border:1px solid var(--gold-line)}
+  html[data-theme="green"] .partner-banner{background:linear-gradient(90deg,#0F5644,#0B4E3D); color:#F2FBF7}
+  html[data-theme="green"] .pb-btn{background:var(--gold-2); color:#14110A}
+  html[data-theme="green"] .pb-btn:hover{background:#C9472F; color:#fff}
+  html[data-theme="green"] .modal-bg{background:rgba(2,16,12,.72)}
+  html[data-theme="green"] .modal-panel{background:#0F5644; box-shadow:0 40px 100px rgba(0,0,0,.45)}
+  html[data-theme="green"] .modal-x{background:#12614E}
+  html[data-theme="green"] .field input, html[data-theme="green"] .field select{background:#062E25; border-color:var(--line)}
+  html[data-theme="green"] .field input::placeholder{color:#A3CFBF}
+  html[data-theme="green"] .opt{background:rgba(234,251,243,.10)}
+  html[data-theme="green"] .btn-ghost{background:#12614E}
+  html[data-theme="green"] .dock{background:rgba(11,78,61,.97); border-top-color:var(--gold-line)}
+  html[data-theme="green"] .dock-txt span{color:#B5DCCE}
+  html[data-theme="green"] .dock-txt b{color:#F2FBF7}
+  @media (max-width:860px){
+    .nav{gap:8px}
+    .nav-partner{padding:8px 11px; font-size:11px}
+  }
+  @media (max-width:640px){
+    .brand-txt{display:none}
+    .theme-switch{padding:2px; gap:1px}
+    .theme-switch button{min-width:24px; min-height:24px; padding:0 5px}
+    .theme-switch button span{display:none}
+    .theme-switch .ts-dot{display:block}
+    .lang-wrap select{padding:7px 22px 7px 9px; font-size:11px}
+    .nav{gap:6px}
+    .nav-partner{padding:7px 10px; font-size:10.5px}
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     v2 · 하이엔드 럭셔리 부티크 고도화 (2026-12-21) — 에메랄드·골드 글래스 아틀리에
+     · 유지: 3단계 테마(그린·라이트·다크) / [01|02|03|04|05] 탭 / 1+4 / 3·4·5 묶음 / 20초 CF / noindex
+     ══════════════════════════════════════════════════════════ */
+  :root{
+    --gold:#7E6117; --gold-2:#7E6117; --muted:#525A4E; --muted-2:#5E6659;
+    --coral:#C4452C; --coral-deep:#A8381F; --coral-ink:#B03A22;
+    --glass:rgba(255,253,247,.72); --glass-soft:rgba(255,253,247,.56); --glass-line:rgba(154,122,31,.30); --glass-hi:rgba(255,255,255,.85);
+    --glow-emerald:rgba(14,122,79,.14); --glow-gold:rgba(154,122,31,.14); --grid-line:rgba(18,21,28,.04);
+    --coral-txt-hover:#FFFFFF; --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  html[data-theme="dark"]{
+    --gold:#D4AF37; --gold-2:#E5C76B; --muted:#B3DCCB; --muted-2:#A3CFBF; --coral-ink:#FFB3A0;
+    --glass:rgba(8,32,25,.55); --glass-soft:rgba(234,251,243,.05); --glass-line:rgba(229,199,107,.26); --glass-hi:rgba(255,255,255,.12);
+    --glow-emerald:rgba(52,211,153,.16); --glow-gold:rgba(212,175,55,.16); --grid-line:rgba(242,251,247,.05);
+  }
+  html[data-theme="green"]{
+    --gold:#E5C76B; --gold-2:#F0D98A; --muted:#BEE2D4; --muted-2:#AFD8C8; --coral-ink:#FFB3A0;
+    --glass:rgba(5,40,32,.5); --glass-soft:rgba(234,251,243,.06); --glass-line:rgba(229,199,107,.30); --glass-hi:rgba(255,255,255,.12);
+    --glow-emerald:rgba(28,170,128,.42); --glow-gold:rgba(229,199,107,.18); --grid-line:rgba(234,251,243,.06);
+  }
+  body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.028;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
+  main, footer{position:relative; z-index:1}
+  ::selection{background:rgba(212,175,55,.32); color:var(--ink)}
+  .topbar::before{content:""; position:absolute; left:0; right:0; top:0; height:1px; pointer-events:none; background:linear-gradient(90deg,transparent 2%, var(--gold) 24%, #C9A548 50%, var(--gold) 76%, transparent 98%); opacity:.7}
+  .brand img{box-shadow:0 0 0 1px var(--gold-line), 0 6px 14px -8px rgba(0,0,0,.5)}
+
+  /* ── 히어로: 그리드·글로우 + 20초 CF 글래스 베젤 ── */
+  .hero{position:relative; overflow:hidden}
+  .hero::before{content:""; position:absolute; inset:-30px -8% -20px; pointer-events:none; background-image:linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size:56px 56px; -webkit-mask-image:radial-gradient(110% 90% at 30% 24%, #000 0%, rgba(0,0,0,.5) 46%, transparent 76%); mask-image:radial-gradient(110% 90% at 30% 24%, #000 0%, rgba(0,0,0,.5) 46%, transparent 76%)}
+  .hero::after{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(540px 320px at 88% 40%, var(--glow-gold) 0%, transparent 70%), radial-gradient(460px 300px at 4% 6%, var(--glow-emerald) 0%, transparent 72%)}
+  .hero-grid{position:relative; z-index:1; align-items:center}
+  .hero-cf{position:relative; width:100%; max-width:236px; margin:0; justify-self:end}
+  .cf-halo{position:absolute; inset:-14% -22%; z-index:0; pointer-events:none; background:radial-gradient(52% 46% at 50% 42%, var(--glow-emerald), transparent 70%), radial-gradient(42% 38% at 62% 66%, var(--glow-gold), transparent 72%); filter:blur(22px); animation:halo-pulse 6s ease-in-out infinite alternate}
+  @keyframes halo-pulse{from{opacity:.72; transform:scale(.97)} to{opacity:1; transform:scale(1.03)}}
+  .cf-frame{position:relative; z-index:1; width:100%; aspect-ratio:9/16; padding:6px; border-radius:30px; overflow:hidden;
+    background:linear-gradient(155deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.58) 24%, rgba(154,122,31,.46) 62%, rgba(255,255,255,.74) 100%);
+    box-shadow:0 34px 74px rgba(46,60,48,.22), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
+  .cf-frame video{position:relative; display:block; width:100%; height:100%; object-fit:cover; border-radius:24px; background:#0B1E18}
+  .cf-glass{position:absolute; inset:6px; border-radius:24px; pointer-events:none; background:linear-gradient(150deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.05) 20%, transparent 42%, transparent 78%, rgba(212,175,55,.12) 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+  .cf-sheen{position:absolute; top:-20%; bottom:-20%; width:42%; left:-70%; pointer-events:none; background:linear-gradient(100deg, transparent, rgba(255,255,255,.3), transparent); transform:skewX(-16deg); animation:cf-sheen 8s ease-in-out infinite}
+  @keyframes cf-sheen{0%,58%{left:-70%} 88%,100%{left:140%}}
+  .cf-corner{position:absolute; z-index:2; width:22px; height:22px; border:1.5px solid var(--gold); pointer-events:none; opacity:.9}
+  .cf-corner-tl{left:-7px; top:-7px; border-right:0; border-bottom:0; border-radius:9px 0 0 0}
+  .cf-corner-br{right:-7px; bottom:-7px; border-left:0; border-top:0; border-radius:0 0 9px 0}
+  .cf-pill{position:absolute; z-index:3; top:16px; left:16px; display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; border:1px solid var(--glass-line); background:rgba(8,28,22,.62); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); color:#F8F3E4; font-size:9.5px; font-weight:800; letter-spacing:.14em; line-height:1; box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+  .cf-pill i{width:5px; height:5px; border-radius:50%; background:#E5C76B; box-shadow:0 0 0 3px rgba(229,199,107,.22)}
+  .hero-cf figcaption{margin-top:10px; flex-wrap:nowrap}
+  html[data-theme="dark"] .cf-frame{background:linear-gradient(155deg, rgba(242,251,247,.16) 0%, rgba(242,251,247,.05) 24%, rgba(229,199,107,.34) 62%, rgba(242,251,247,.06) 100%); box-shadow:0 34px 74px rgba(0,0,0,.65), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
+  html[data-theme="green"] .cf-frame{background:linear-gradient(155deg, rgba(242,251,247,.18) 0%, rgba(242,251,247,.05) 24%, rgba(229,199,107,.38) 62%, rgba(242,251,247,.08) 100%); box-shadow:0 34px 74px rgba(0,0,0,.55), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
+
+  /* ── 섹션 번호 칩 · 마이크로 인터랙션 ── */
+  .sec-head .kicker{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .sec-idx{display:inline-grid; place-items:center; min-width:27px; height:22px; padding:0 6px; border-radius:7px; border:1px solid var(--gold-line); background:var(--gold-soft); color:var(--gold-2); font-family:Georgia,"Times New Roman",serif; font-size:10.5px; font-weight:800; letter-spacing:.04em; line-height:1}
+  .show-main{transition:box-shadow .3s ease, border-color .3s ease}
+  .show-main:hover{border-color:var(--gold-2)}
+  .media-stage::after{content:""; position:absolute; inset:0; border-radius:17px; pointer-events:none; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16), inset 0 22px 40px -28px rgba(0,0,0,.35)}
+  .main-cta{position:relative; overflow:hidden}
+  .main-cta::after{content:""; position:absolute; top:0; bottom:0; left:-45%; width:34%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent); transform:skewX(-18deg); transition:left .6s var(--ease); pointer-events:none}
+  .main-cta:hover::after{left:115%}
+  .gate-tab:hover{box-shadow:0 12px 26px -18px rgba(46,60,48,.5)}
+  .gate-tab[aria-selected="true"]{cursor:default}
+  .faq summary{transition:color .16s ease}
+  .faq details:hover{background:linear-gradient(90deg, transparent, rgba(169,133,75,.06) 30%, transparent)}
+  .faq details[open]{background:linear-gradient(180deg, rgba(169,133,75,.06), transparent 70%)}
+  .partner-banner{background:linear-gradient(90deg, var(--ink) 0%, #2A241C 100%)}
+  html[data-theme="dark"] .partner-banner{background:linear-gradient(90deg,#092D24,#051C16)}
+  html[data-theme="green"] .partner-banner{background:linear-gradient(90deg,#0F5644,#0B4E3D)}
+  html[data-theme="dark"] .faq details:hover{background:linear-gradient(90deg, transparent, rgba(212,175,55,.08) 30%, transparent)}
+  html[data-theme="green"] .faq details:hover{background:linear-gradient(90deg, transparent, rgba(229,199,107,.08) 30%, transparent)}
+  html[data-theme="light"] .hero h1 em{color:#B83A22}
+  html[data-theme="light"] .coming-kicker{color:#6B5210}
+  html[data-theme="light"] .gate-badge{color:var(--coral-ink)}
+  .hero-cf figcaption i{color:var(--coral-ink)}
+  .bundle-box.is-mini .bundle-mini-text{color:var(--gold-2)}
+  html[data-theme="light"] .coming-label{color:var(--ink)}
+
+  /* ── 터치 영역 44px+ · 접근성 ── */
+  .lang-wrap select{min-height:44px}
+  .mt-btn{min-height:44px}
+  .pb-btn{min-height:44px}
+  .btn-ghost{min-height:44px}
+  .modal-x{width:44px; height:44px; font-size:15px}
+  .dock-cta{min-height:44px}
+  .field input, .field select{min-height:46px}
+  .foot-links a{display:inline-flex; align-items:center; min-height:32px}
+  .modal-panel{border-radius:24px}
+  .modal-submit{position:relative; overflow:hidden}
+  @media (max-width:860px){
+    .hero::before{inset:-20px -6% -10px}
+    .hero-cf{max-width:200px}
+    .cf-frame{border-radius:26px}
+    .cf-frame video{border-radius:20px}
+    .cf-glass{inset:6px; border-radius:20px}
+    .nav-partner{min-height:44px; padding:0 12px}
+    .lang-wrap select{min-height:44px}
+    .theme-switch button{min-width:32px; min-height:44px}
+    .faq summary{min-height:52px}
+    .mt-btn{min-height:44px}
+    .pb-btn{min-height:44px}
+    .foot-links a{min-height:44px}
+    .brand{min-height:44px}
+  }
+  @media (max-width:359px){
+    .hero-cf{max-width:160px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important}
+  }
+</style>
+@@FAQ_JSONLD@@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "쇼츠 에볼브", "item": "https://shortsevolve.com/" },
+    { "@type": "ListItem", "position": 2, "name": "에볼브 게이트", "item": "https://shortsevolve.com/deals/" }
+  ]
+}
+</script>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="/deals/" aria-label="에볼브 게이트 홈으로">
+      <img src="assets/logo.jpg" alt="" width="32" height="32" decoding="async">
+      <span class="brand-txt"><strong>에볼브 게이트</strong><span>EVOLVE GATE</span></span>
+    </a>
+    <span class="nav-spacer"></span>
+    <label class="lang-wrap">
+      <span class="sr-only" hidden>언어 선택</span>
+      <select id="langSelect" aria-label="언어 선택">
+        @@LANG_OPTIONS@@
+      </select>
+    </label>
+    <div class="theme-switch" role="group" aria-label="테마 선택 (그린·라이트·다크)">
+      <button type="button" data-se-theme="green" aria-pressed="false" aria-label="그린 테마" title="그린 테마 (포레스트 에메랄드)"><i class="ts-dot ts-g" aria-hidden="true"></i><span>그린</span></button>
+      <button type="button" data-se-theme="light" aria-pressed="false" aria-label="라이트 테마" title="라이트 테마 (크림·세이지)"><i class="ts-dot ts-l" aria-hidden="true"></i><span>라이트</span></button>
+      <button type="button" data-se-theme="dark" aria-pressed="false" aria-label="다크 테마" title="다크 테마 (딥 포레스트)"><i class="ts-dot ts-d" aria-hidden="true"></i><span>다크</span></button>
+    </div>
+    <a class="nav-partner" href="partner/">제휴사 입점 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main>
+  <!-- 히어로: 소개 + 20초 브랜드 CF 영상 슬롯 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">EVOLVE GATE · 에볼브 게이트</p>
+        <h1 id="heroTitle">이 문을 통과하면,<br>평범한 제품도 <em>명품·왕자로</em> 진화한다</h1>
+        <p class="hero-lead"><b>에볼브 게이트(Evolve Gate)</b>는 공식 제휴사 상품이 탑승하는 글로벌 성공 관문입니다. 오늘의 5인 선수를 1+4 쇼케이스로 소개하고, 지금은 <b>결제 0원 오픈 알림</b>만 받고 있습니다.</p>
+        <div class="hero-tags">
+          <span class="hero-tag">공식 제휴사 상품</span>
+          <span class="hero-tag">무료배송</span>
+          <span class="hero-tag">결제 0원 오픈 알림</span>
+        </div>
+      </div>
+      <figure class="hero-cf" id="heroCf">
+        <span class="cf-halo" aria-hidden="true"></span>
+        <div class="cf-frame">
+          <video id="brandCf" controls playsinline preload="metadata" poster="assets/evolve-gate-20s-poster.jpg" width="720" height="1280" aria-label="에볼브 게이트 20초 브랜드 CF">
+            <source src="assets/evolve-gate-20s.mp4" type="video/mp4">
+          </video>
+          <span class="cf-glass" aria-hidden="true"></span>
+          <span class="cf-sheen" aria-hidden="true"></span>
+          <span class="cf-corner cf-corner-tl" aria-hidden="true"></span>
+          <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
+          <span class="cf-pill"><i aria-hidden="true"></i>20 SEC</span>
+        </div>
+        <figcaption><i aria-hidden="true">▶</i> 에볼브 게이트 브랜드 CF <b>20초</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 1 + 4 단일 쇼케이스 -->
+  <section class="showcase" id="showcase" aria-labelledby="showTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">01</span>TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE</p>
+        <h2 id="showTitle">오늘의 5인 선수</h2>
+        <span class="sec-note">공식 제휴사 상품 · 전부 무료배송</span>
+      </div>
+
+      <article class="show-main" id="showMain" aria-live="polite">
+        <div class="show-media">
+          <div class="media-toggle" role="tablist" aria-label="미디어 보기 전환">
+            <button type="button" class="mt-btn on" role="tab" aria-selected="true" data-view="video" id="tabVideo">17초 CF 영상</button>
+            <button type="button" class="mt-btn" role="tab" aria-selected="false" data-view="photo" id="tabPhoto">실물 사진</button>
+          </div>
+          <div class="media-stage" id="mediaStage"></div>
+        </div>
+
+        <div class="show-info">
+          <p class="gate-chip" id="mainChip">GATE 01 · 무료배송 · 입점 확정 후 공개</p>
+          <h3 class="gate-name" id="mainName">01번 슬롯 · 공식 제휴사 상품 준비 중</h3>
+          <p class="gate-line" id="mainLine">제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다.</p>
+
+          <div class="gate-price-row">
+            <div class="gate-price">
+              <b id="mainPrice">입점 확정 후 공개</b>
+              <span id="mainSub">결제 0원 오픈 알림</span>
+            </div>
+            <span class="gate-badge" id="mainBadge">오픈 알림</span>
+          </div>
+
+          <div class="bundle-box is-mini" id="bundleBox">
+            <span class="bundle-k">3 · 4 · 5개 묶음 혜택</span>
+            <p class="bundle-full">한 제휴사의 3종·4종·5종 묶음 구성 시 추가 할인 또는 증정·무료배송 혜택이 함께 열립니다.</p>
+            <p class="bundle-mini-text">3·4·5개 묶음 혜택 · 입점 시 공개</p>
+          </div>
+
+          <div class="cta-wrap">
+            <button class="main-cta" type="button" id="mainCta" data-mode="notify">결제 0원 · 오픈 알림 예약 <span aria-hidden="true">→</span></button>
+            <p class="cta-note">오픈 알림은 무료이며 결제 정보를 받지 않습니다 · 입점 확정 시 문자·이메일로 가장 먼저 안내드립니다</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="gate-tabs" id="gateTabs" role="tablist" aria-label="에볼브 게이트 5곳 바로 전환 [01 | 02 | 03 | 04 | 05]"></div>
+    </div>
+  </section>
+
+  <!-- 1줄 3단계 신뢰 바 -->
+  <section class="trust-bar" aria-label="이용 3단계">
+    <div class="wrap trust-in">
+      <span class="trust-step"><b aria-hidden="true">1</b>30초 무료 오픈 알림</span>
+      <span class="trust-arrow" aria-hidden="true">→</span>
+      <span class="trust-step"><b aria-hidden="true">2</b>입점 확정 시 안내</span>
+      <span class="trust-arrow" aria-hidden="true">→</span>
+      <span class="trust-step"><b aria-hidden="true">3</b>결제 링크 발송 · 무료배송</span>
+    </div>
+  </section>
+
+  <!-- FAQ 4개 (전부 기본 접힘) -->
+  <section class="faq-sec" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="faq-wrap">
+        <div class="sec-head">
+          <p class="kicker"><span class="sec-idx">02</span>FAQ</p>
+          <h2 id="faqTitle">자주 묻는 질문</h2>
+        </div>
+        <div class="faq">
+          @@FAQ_HTML@@
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 맨 아래 1줄 슬림 배너: 공식 제휴사 입점 -->
+  <section class="partner-banner" aria-label="공식 제휴사 입점 안내">
+    <div class="wrap">
+      <p class="pb-text"><b>공식 제휴사 입점</b><span class="dot">·</span>위탁수수료 0%<span class="dot">·</span>월 2회 정산</p>
+      <a class="pb-btn" href="partner/">제휴사 입점 신청 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span>© 2026 SHORTS EVOLVE · 에볼브 게이트 (Evolve Gate)</span>
+      <div class="foot-links">
+        <a href="https://shortsevolve.com/">홈</a>
+        <a href="/deals/privacy/">개인정보처리방침</a>
+        <a href="/deals/terms/">이용약관</a>
+        <a href="partner/">제휴사 입점 등록</a>
+      </div>
+    </div>
+    <p class="biz">
+      <b>상호</b> 쇼츠 에볼브 · <b>대표</b> 장시헌 · <b>사업자등록번호</b> 601-03-37655<br>
+      <b>문의</b> 010-3358-0158 · shortsevolve.ai@gmail.com<br>
+      <b>통신판매업 신고</b> 면제 대상 (직전 연도 거래 50회 미만)
+    </p>
+    <p class="cookie">본 사이트는 방문 통계 분석을 위해 Google 애널리틱스(쿠키)를 사용하며, 개인을 식별하는 정보는 수집하지 않습니다.</p>
+  </div>
+</footer>
+
+<!-- 오픈 알림 모달 (스크롤 이동 없이 즉시 표시) -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="applyTitle" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal-panel" role="document">
+    <button class="modal-x" type="button" aria-label="닫기" data-close>✕</button>
+
+    <div id="panelApply">
+      <p class="modal-kicker">FREE NOTIFY · 결제 0원</p>
+      <h2 id="applyTitle">오픈 알림 예약</h2>
+      <p class="modal-desc" id="applyDesc">성함·연락처·이메일 세 칸이면 끝납니다. 결제 정보는 받지 않습니다. 공식 제휴사 상품 입점이 확정되면 문자와 이메일로 가장 먼저 안내드립니다.</p>
+      <form id="applyForm" novalidate>
+        <label class="field" id="f-name">
+          <span class="field-top"><span>성함</span><span class="req">필수</span></span>
+          <input name="name" type="text" maxlength="40" autocomplete="name" placeholder="예: 김민수">
+        </label>
+        <label class="field" id="f-phone">
+          <span class="field-top"><span>연락처 (휴대폰 번호)</span><span class="req">필수</span></span>
+          <input name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000">
+        </label>
+        <label class="field" id="f-email">
+          <span class="field-top"><span>이메일</span><span class="req">필수</span></span>
+          <input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" placeholder="예: hong@example.com">
+        </label>
+        <label class="field" id="f-item">
+          <span class="field-top"><span>예약 게이트</span><span class="req">필수</span></span>
+          <select name="item" id="applyItem">
+            @@APPLY_OPTIONS@@
+          </select>
+        </label>
+        <label class="field" id="f-memo">
+          <span class="field-top"><span>남기실 말</span><span class="opt">선택</span></span>
+          <input name="memo" type="text" maxlength="120" placeholder="예: 3종 묶음 문의 / 선물 포장 문의">
+        </label>
+        <label class="partner-check" for="applyAgree">
+          <input type="checkbox" name="apply_agree" id="applyAgree" value="동의">
+          <span>개인정보 수집·이용에 동의합니다. (성함·연락처·이메일 / 오픈 알림 및 상담 안내 목적 / 수신 거부 또는 목적 달성 시 지연 없이 파기 / 제3자 미제공) <b>(필수)</b></span>
+        </label>
+        <p class="modal-error" id="applyError" role="alert" hidden></p>
+        <button class="modal-submit" id="applySubmit" type="submit">오픈 알림 예약 보내기</button>
+        <p class="modal-privacy">남겨 주신 정보는 오픈 알림과 상담 안내에만 사용합니다.</p>
+      </form>
+      <div class="modal-fallback" id="applyFallback" hidden>
+        <p class="modal-privacy">지금 접수가 잠시 지연되고 있습니다. 아래 방법으로 바로 연락 주시면 더 빠릅니다.</p>
+        <a class="btn-ghost" id="fallbackMail" href="mailto:shortsevolve.ai@gmail.com">적은 내용으로 메일 보내기</a>
+        <a class="btn-ghost" href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">인스타그램 DM</a>
+      </div>
+    </div>
+
+    <div class="modal-done" id="panelDone" hidden>
+      <p class="mark" aria-hidden="true">✓</p>
+      <h2 id="doneTitle">오픈 알림이 접수되었습니다</h2>
+      <p class="modal-desc" id="doneDesc">예약은 결제가 아닙니다. 공식 제휴사 상품 입점이 확정되는 대로 결제 링크를 문자와 이메일로 보내드리겠습니다.</p>
+      <div class="modal-actions" style="margin-top:16px">
+        <button class="btn-ghost" type="button" data-close>닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 하단 고정 CTA (모바일 · 주버튼이 화면에서 사라지면 나타남) -->
+<div class="dock" id="dock" aria-hidden="true">
+  <div class="dock-in">
+    <div class="dock-txt"><span id="dockName">01번 슬롯 · 준비 중</span><b id="dockPrice">입점 확정 후 공개</b></div>
+    <button class="dock-cta" type="button" id="dockCta">오픈 알림</button>
+  </div>
+</div>
+
+<script>
+/* ── 오픈 알림 모달 ── */
+(function () {
+  'use strict';
+  var modal = document.getElementById('modal');
+  if (!modal) return;
+  var pApply = document.getElementById('panelApply'), pDone = document.getElementById('panelDone');
+  var form = document.getElementById('applyForm'), err = document.getElementById('applyError'), submit = document.getElementById('applySubmit');
+  var fallback = document.getElementById('applyFallback'), fallbackMail = document.getElementById('fallbackMail');
+  var applyItem = document.getElementById('applyItem'), doneTitle = document.getElementById('doneTitle'), doneDesc = document.getElementById('doneDesc');
+  var ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
+  var lastFocus = null;
+  var IDX = { f1: 0, f2: 1, f3: 2, f4: 3, f5: 4 };
+
+  function open(name, key) {
+    lastFocus = document.activeElement;
+    form.reset();
+    pApply.hidden = false; pDone.hidden = true;
+    err.hidden = true; fallback.hidden = true; form.hidden = false;
+    submit.disabled = false; submit.textContent = '오픈 알림 예약 보내기';
+    var idx = typeof IDX[key] === 'number' ? IDX[key] : -1;
+    if (idx > -1) applyItem.selectedIndex = idx;
+    form.querySelectorAll('.has-error').forEach(function (el) { el.classList.remove('has-error'); });
+    modal.setAttribute('aria-labelledby', 'applyTitle');
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    setTimeout(function () { try { form.elements.namedItem('name').focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+  function close() {
+    modal.hidden = true;
+    document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  window.seOpenReserve = open;
+
+  document.addEventListener('click', function (ev) {
+    if (ev.target.closest && ev.target.closest('[data-close]')) { ev.preventDefault(); close(); }
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !modal.hidden) close(); });
+
+  form.addEventListener('input', function (ev) {
+    var box = ev.target.closest('.field'); if (box) box.classList.remove('has-error');
+  });
+
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    err.hidden = true;
+    var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
+    var name = g('name'), phone = g('phone'), email = g('email'), item = g('item'), memo = g('memo');
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function warn(fieldId, msg) {
+      var box = document.getElementById(fieldId);
+      if (box) box.classList.add('has-error');
+      err.textContent = msg; err.hidden = false;
+      var inp = box && box.querySelector('input, select');
+      if (inp) { try { inp.focus({ preventScroll: false }); } catch (e) {} }
+    }
+    if (!name) return warn('f-name', '성함을 입력해 주세요.');
+    if (!phone) return warn('f-phone', '연락처를 입력해 주세요.');
+    if (!EMAIL_RE.test(email)) return warn('f-email', '이메일 주소를 정확히 입력해 주세요. 안내를 이 주소로 보내드립니다.');
+    var agreeEl = document.getElementById('applyAgree');
+    if (!agreeEl || !agreeEl.checked) {
+      err.textContent = '개인정보 수집·이용 동의에 체크해 주세요. 오픈 알림과 상담 안내에만 사용합니다.';
+      err.hidden = false;
+      try { agreeEl.focus({ preventScroll: false }); } catch (e) {}
+      return;
+    }
+
+    var payload = {
+      _subject: '[오픈 알림] ' + item,
+      _gotcha: '',
+      '신청 구분': '오픈 알림 예약(결제 0원)',
+      '신청 항목': item,
+      '성함': name,
+      '휴대폰 번호': phone,
+      '이메일': email,
+      '남기실 말': memo || '-',
+      '신청 위치': 'deals 오픈 알림',
+      '개인정보 동의': '동의',
+      email: email, name: name, phone: phone
+    };
+    submit.disabled = true; submit.textContent = '보내는 중…';
+    try {
+      var res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+      var out = await res.json().catch(function () { return {}; });
+      if (!res.ok || String(out.success) === 'false') throw new Error('send failed');
+      if (window.gtag) { try { gtag('event', 'generate_lead', { form_id: 'deals_notify', item: item }); } catch (e) {} }
+      form.hidden = true; pApply.hidden = true;
+      pDone.hidden = false;
+      doneTitle.textContent = '오픈 알림이 접수되었습니다';
+      doneDesc.textContent = '예약은 결제가 아닙니다. 공식 제휴사 상품 입점이 확정되는 대로 결제 링크를 문자와 이메일로 보내드리겠습니다.';
+      modal.setAttribute('aria-labelledby', 'doneTitle');
+    } catch (e) {
+      submit.disabled = false; submit.textContent = '오픈 알림 예약 보내기';
+      err.textContent = '지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.';
+      err.hidden = false;
+      var body = '예약 게이트: ' + item + '\n성함: ' + name + '\n연락처: ' + phone + '\n이메일: ' + email + '\n남기실 말: ' + (memo || '-');
+      fallbackMail.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent('[오픈 알림] ' + item) + '&body=' + encodeURIComponent(body);
+      fallback.hidden = false;
+    }
+  });
+})();
+
+/* ── 1 + 4 쇼케이스: 위 메인 1개(2분할) + 아래 대기 4개(2×2) ──
+   추후 상품 등록 시: 각 게이트의 video(개별 MP4 URL)·poster·photo·mode('buy')·buyUrl만 채우면 됩니다. */
+(function () {
+  'use strict';
+  var CROWN_SVG = '<svg class="coming-crown" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 32L3 10l15 9L32 4l14 15 15-9-3 22z"/><path d="M6 32h52"/><circle cx="32" cy="4" r="2.4" fill="currentColor" stroke="none"/><circle cx="3" cy="10" r="1.9" fill="currentColor" stroke="none"/><circle cx="61" cy="10" r="1.9" fill="currentColor" stroke="none"/></svg>';
+
+  var F = {
+@@F_OBJECT@@
+  };
+  var CURRENT_DEFAULT = 1;
+  var current = CURRENT_DEFAULT, view = 'video';
+
+  var showMainEl = document.getElementById('showMain');
+  var stage = document.getElementById('mediaStage');
+  var gateTabs = document.getElementById('gateTabs');
+  var bundleBox = document.getElementById('bundleBox');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.mt-btn'));
+  if (!showMainEl || !stage || !gateTabs) return;
+
+  var elChip = document.getElementById('mainChip'), elName = document.getElementById('mainName'), elLine = document.getElementById('mainLine');
+  var elPrice = document.getElementById('mainPrice'), elSub = document.getElementById('mainSub'), elBadge = document.getElementById('mainBadge');
+  var mainCta = document.getElementById('mainCta'), dockName = document.getElementById('dockName'), dockPrice = document.getElementById('dockPrice'), dockCta = document.getElementById('dockCta');
+
+  function comingCard(d) {
+    var box = document.createElement('div');
+    box.className = 'coming';
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', 'COMING SOON · ' + d.gate + ' — ' + (view === 'video' ? '17초 CF 영상 준비 중' : '실물 사진 준비 중'));
+    box.innerHTML = '<span class="coming-watermark" aria-hidden="true"></span>' + CROWN_SVG +
+      '<p class="coming-kicker"></p><span class="coming-orn" aria-hidden="true"></span>' +
+      '<p class="coming-label"></p><p class="coming-desc">공식 제휴사 입점 확정 후 가장 먼저 공개됩니다</p>';
+    box.querySelector('.coming-watermark').textContent = d.no;
+    box.querySelector('.coming-kicker').textContent = 'COMING SOON · ' + d.gate;
+    box.querySelector('.coming-label').textContent = view === 'video' ? '17초 CF 영상 준비 중' : '실물 사진 준비 중';
+    return box;
+  }
+
+  function renderMedia() {
+    var d = F[current];
+    stage.innerHTML = '';
+    if (view === 'video' && d.video) {
+      var v = document.createElement('video');
+      v.controls = true; v.playsInline = true; v.preload = 'metadata';
+      v.setAttribute('playsinline', '');
+      if (d.poster) v.poster = d.poster;
+      v.setAttribute('aria-label', d.name + ' 17초 CF 영상');
+      var s = document.createElement('source'); s.src = d.video; s.type = 'video/mp4'; v.appendChild(s);
+      stage.appendChild(v);
+    } else if (view === 'photo' && d.photo) {
+      var img = document.createElement('img');
+      img.src = d.photo; img.alt = d.name + ' 실물 사진'; img.loading = 'lazy'; img.decoding = 'async';
+      stage.appendChild(img);
+    } else {
+      stage.appendChild(comingCard(d));
+    }
+  }
+
+  function syncTabs() {
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-view') === view;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function setMain(id) {
+    var d = F[id]; if (!d) return;
+    elChip.textContent = d.chip;
+    elName.textContent = d.name;
+    elLine.textContent = d.line;
+    elPrice.textContent = d.price;
+    elSub.textContent = d.sub;
+    elBadge.textContent = d.mode === 'buy' ? '바로 구매' : '오픈 알림';
+    mainCta.setAttribute('data-mode', d.mode === 'buy' ? 'buy' : 'notify');
+    mainCta.innerHTML = (d.mode === 'buy' ? '바로 구매하기' : '결제 0원 · 오픈 알림 예약') + ' <span aria-hidden="true">→</span>';
+    showMainEl.classList.toggle('is-coming', d.mode !== 'buy');
+    if (bundleBox) bundleBox.classList.toggle('is-mini', d.mode !== 'buy');
+    if (dockName) dockName.textContent = d.short;
+    if (dockPrice) dockPrice.textContent = d.price;
+    if (dockCta) dockCta.textContent = d.mode === 'buy' ? '바로 구매' : '오픈 알림';
+    renderMedia();
+  }
+
+  function gateTab(id) {
+    var d = F[id];
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'gate-tab';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('data-gate', String(id));
+    btn.setAttribute('aria-label', d.gate + ' — ' + d.name + ' — 위 쇼케이스로 보기');
+    btn.innerHTML = '<span class="gt-top">GATE</span><span class="gt-no"></span><span class="gt-state"></span>';
+    btn.querySelector('.gt-no').textContent = d.no;
+    btn.querySelector('.gt-state').textContent = d.mode === 'buy' ? d.price : 'COMING SOON';
+    return btn;
+  }
+
+  function renderTabs() {
+    if (!gateTabs.children.length) {
+      [1, 2, 3, 4, 5].forEach(function (id) { gateTabs.appendChild(gateTab(id)); });
+    }
+    Array.prototype.forEach.call(gateTabs.children, function (t) {
+      var on = Number(t.getAttribute('data-gate')) === current;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      t.classList.toggle('on', on);
+    });
+  }
+
+  function renderAll() {
+    setMain(current);
+    renderTabs();
+  }
+
+  function switchGate(id) {
+    if (!F[id] || id === current) return;
+    var prev = current;
+    current = id; view = 'video'; syncTabs();
+    renderAll();
+    var rect = showMainEl.getBoundingClientRect();
+    if (rect.top < 0 || rect.top > window.innerHeight * 0.55) {
+      try { showMainEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { showMainEl.scrollIntoView(); }
+    }
+    var activeTab = gateTabs.querySelector('[data-gate="' + id + '"]');
+    if (activeTab) { try { activeTab.focus({ preventScroll: true }); } catch (e) {} }
+    if (window.gtag) { try { gtag('event', 'showcase_switch', { gate: id, previous: prev }); } catch (e) {} }
+  }
+
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var v = btn.getAttribute('data-view');
+      if (v === view) return;
+      view = v; syncTabs(); renderMedia();
+      if (window.gtag) { try { gtag('event', 'media_toggle', { view: view, gate: current }); } catch (e) {} }
+    });
+  });
+
+  gateTabs.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('.gate-tab') : null;
+    if (!btn) return;
+    switchGate(Number(btn.getAttribute('data-gate')));
+  });
+  gateTabs.addEventListener('keydown', function (ev) {
+    var cur = gateTabs.querySelector('.gate-tab[aria-selected="true"]');
+    if (!cur) return;
+    var ids = [1, 2, 3, 4, 5], idx = ids.indexOf(current), next = null;
+    if (ev.key === 'ArrowRight') next = ids[(idx + 1) % ids.length];
+    else if (ev.key === 'ArrowLeft') next = ids[(idx - 1 + ids.length) % ids.length];
+    else if (ev.key === 'Home') next = ids[0];
+    else if (ev.key === 'End') next = ids[ids.length - 1];
+    if (next == null) return;
+    ev.preventDefault();
+    switchGate(next);
+  });
+
+  if (mainCta) mainCta.addEventListener('click', function () {
+    var d = F[current];
+    if (window.gtag) { try { gtag('event', 'notify_click', { item: d.notify, where: 'main' }); } catch (e) {} }
+    if (d.mode === 'buy' && d.buyUrl) { window.location.href = d.buyUrl; return; }
+    if (window.seOpenReserve) window.seOpenReserve(d.notify, d.key);
+  });
+  if (dockCta) dockCta.addEventListener('click', function () {
+    var d = F[current];
+    if (window.gtag) { try { gtag('event', 'notify_click', { item: d.notify, where: 'dock' }); } catch (e) {} }
+    if (d.mode === 'buy' && d.buyUrl) { window.location.href = d.buyUrl; return; }
+    if (window.seOpenReserve) window.seOpenReserve(d.notify, d.key);
+  });
+
+  /* 첫 CTA가 화면 밖으로 나가면 하단 고정 바 */
+  var dock = document.getElementById('dock');
+  if (dock && mainCta && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      var visible = entries[0] && entries[0].isIntersecting;
+      dock.classList.toggle('on', !visible);
+      dock.setAttribute('aria-hidden', visible ? 'true' : 'false');
+    }, { rootMargin: '-10px 0px 0px 0px', threshold: 0.2 });
+    io.observe(mainCta);
+  }
+
+  syncTabs();
+  renderAll();
+})();
+
+/* ── 언어 선택 ── */
+(function () {
+  var sel = document.getElementById('langSelect');
+  if (!sel) return;
+  sel.addEventListener('change', function () { if (sel.value) window.location.href = sel.value; });
+})();
+
+/* ── 옛 #oneclick 링크로 들어와도 입점 안내를 놓치지 않게 ── */
+window.addEventListener('hashchange', function () {
+  var h = (location.hash || '').toLowerCase();
+  if (h === '#oneclick' || h === '#listform' || h === '#b2b' || h === '#partner' || h === '#partner-fee') location.replace('partner/' + h);
+});
+</script>
+<script>/* se-theme-switch — 3단계 테마 [그린 | 라이트 | 다크] · 루프 green → light → dark → green (기본: 라이트) */
+(function () {
+  var root = document.documentElement, KEY = 'se-theme';
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var DEFAULT = 'light';
+  var LOOP = ['green', 'light', 'dark'];
+  var BG = { light: '#F5F7F3', green: '#0B4E3D', dark: '#051C16' };
+  function norm(t) { return (t === 'light' || t === 'green' || t === 'dark') ? t : DEFAULT; }
+  function paint(t) {
+    t = norm(t);
+    root.setAttribute('data-theme', t);
+    if (meta) meta.setAttribute('content', BG[t]);
+    var list = document.querySelectorAll('[data-se-theme]');
+    for (var i = 0; i < list.length; i++) {
+      list[i].setAttribute('aria-pressed', list[i].getAttribute('data-se-theme') === t ? 'true' : 'false');
+    }
+    return t;
+  }
+  var list = document.querySelectorAll('[data-se-theme]');
+  for (var i = 0; i < list.length; i++) {
+    list[i].addEventListener('click', function () {
+      var t = paint(this.getAttribute('data-se-theme'));
+      try { localStorage.setItem(KEY, t); } catch (e) {}
+      if (window.gtag) { try { gtag('event', 'theme_switch', { theme: t, page: 'deals' }); } catch (e) {} }
+    });
+  }
+  var grp = document.querySelector('.theme-switch');
+  if (grp) grp.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var cur = norm(root.getAttribute('data-theme'));
+    var idx = LOOP.indexOf(cur) + (e.key === 'ArrowRight' ? 1 : LOOP.length - 1);
+    var t = paint(LOOP[idx % LOOP.length]);
+    try { localStorage.setItem(KEY, t); } catch (err) {}
+    var b = document.querySelector('[data-se-theme="' + t + '"]');
+    if (b) b.focus();
+    e.preventDefault();
+  });
+  paint(root.getAttribute('data-theme') || DEFAULT);
+})();
+</script>
+<script src="/config/se-track.js" defer></script>
+</body>
+</html>
+'''
 
 def build_feed_xml(data, currency="KRW"):
     now_rfc = datetime.now(KST).strftime("%a, %d %b %Y %H:%M:%S %z")
@@ -1250,6 +3345,10 @@ def main():
     mode = data.get("mode", "standby")
     active = [s for s in data.get("slots", []) if s.get("active") and mode == "live"]
 
+    # Korean main /deals/index.html — same engine, same design tokens (v3.0)
+    with open(os.path.join(BASE_DIR, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_ko_main(data))
+
     for code, ui in LANGS.items():
         out_dir = os.path.join(BASE_DIR, code)
         os.makedirs(out_dir, exist_ok=True)
@@ -1273,7 +3372,7 @@ def main():
     with open(os.path.join(BASE_DIR, "feed-en.xml"), "w", encoding="utf-8") as f:
         f.write(build_feed_xml(data, "USD"))
 
-    print(f"Built {len(LANGS)} global language pages + {len(active)} Korean slot page(s) + rotation.json + feed.xml + feed-en.xml "
+    print(f"Built 13 global language pages + Korean main + {len(active)} Korean slot page(s) + rotation.json + feed.xml + feed-en.xml "
           f"(mode={mode}, active={len(active)}/{len(data.get('slots', []))}, languages={len(ALL_LANG_CODES)})")
 
 
