@@ -633,11 +633,14 @@
 
   function open(name, key) {
     lastFocus = document.activeElement;
+    form.reset();
+    pApply.hidden = false; pDone.hidden = true;
     err.hidden = true; fallback.hidden = true; form.hidden = false;
     submit.disabled = false; submit.textContent = '오픈 알림 예약 보내기';
     var idx = typeof IDX[key] === 'number' ? IDX[key] : -1;
     if (idx > -1) applyItem.selectedIndex = idx;
     form.querySelectorAll('.has-error').forEach(function (el) { el.classList.remove('has-error'); });
+    modal.setAttribute('aria-labelledby', 'applyTitle');
     modal.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     setTimeout(function () { try { form.elements.namedItem('name').focus({ preventScroll: true }); } catch (e) {} }, 60);
