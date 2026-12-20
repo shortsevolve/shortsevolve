@@ -74,6 +74,27 @@
   .grid:not(.single) .card:not([data-main="1"]) .media{height:148px}
   .grid:not(.single) .card:not([data-main="1"]) .coming{aspect-ratio:auto;height:100%;min-height:0}
   .grid:not(.single) .card:not([data-main="1"]) .coming span{font-size:clamp(17px,2.4vw,26px)}
+  /* 5게이트 슬림 가로 탭 바 [01 | 02 | 03 | 04 | 05] — 메인 쇼케이스 바로 아래 1줄 (2026-12-21 · 루나 ④) */
+  .gate-show{display:block;margin-top:18px}
+  .gate-show .card{display:none;border-color:var(--gold2);box-shadow:0 30px 70px rgba(74,56,25,.14)}
+  .gate-show .card[data-main="1"]{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+  .gate-show .card[data-main="1"] .media{min-height:100%}
+  .gate-show .card[data-main="1"] .coming{aspect-ratio:auto;min-height:100%;height:100%}
+  .gate-show .card .body{padding:24px 26px}
+  .gate-show .card h2{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
+  .gate-show .card .desc{font-size:14px}
+  .gate-show .card .price{font-size:24px;margin-top:auto}
+  .gate-tabs{display:flex;gap:8px;margin-top:12px}
+  .gate-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 6px 9px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink2);cursor:pointer;font:inherit;text-align:center;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+  .gate-tab:hover{border-color:var(--gold2);transform:translateY(-2px)}
+  .gate-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .gate-tab .gt-top{font-size:8.5px;font-weight:800;letter-spacing:.18em;color:var(--gold);white-space:nowrap}
+  .gate-tab .gt-no{font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:1;font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .gate-tab .gt-state{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--muted2)}
+  .gate-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);box-shadow:0 16px 40px rgba(74,56,25,.12)}
+  .gate-tab[aria-selected="true"] .gt-top{color:#E7C98B}
+  .gate-tab[aria-selected="true"] .gt-no{color:#F8EEDB}
+  .gate-tab[aria-selected="true"] .gt-state{color:#D9C9A8}
   .foot{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .foot a{color:var(--gold);font-weight:700;text-decoration:none}
   .modal{position:fixed;inset:0;background:rgba(20,16,10,.55);display:none;place-items:center;padding:16px;z-index:100}
@@ -98,6 +119,15 @@
     .coming small{display:none}
     .grid:not(.single) .card:not([data-main="1"]) .media{height:92px}
     .grid:not(.single) .card:not([data-main="1"]) .coming span{font-size:19px}
+    .gate-show .card[data-main="1"]{grid-template-columns:1fr}
+    .gate-show .card .body{padding:18px 16px}
+    .gate-show .card h2{font-size:20px}
+    .gate-show .card .price{font-size:21px}
+    .gate-tabs{gap:5px;margin-top:10px}
+    .gate-tab{padding:8px 2px 7px;border-radius:11px;gap:1px}
+    .gate-tab .gt-top{font-size:7px;letter-spacing:.1em}
+    .gate-tab .gt-no{font-size:18px}
+    .gate-tab .gt-state{font-size:7.5px;letter-spacing:0}
     .top-cta{padding:7px 11px;font-size:11px}
   }
   /* 3단계 테마 스위처 [그린 | 라이트 | 다크] · 루프 green → light → dark → green */
@@ -134,6 +164,9 @@
   html[data-theme="dark"] .panel{background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.6)}
   html[data-theme="dark"] .panel input{background:#03130E;color:var(--ink);border-color:var(--line)}
   html[data-theme="dark"] .foot a{color:var(--gold2)}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold)}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
   /* ── 그린: 포레스트 에메랄드 (#0B4E3D ~ #0D3F32 · 카드 #0F5644) ── */
   html[data-theme="green"]{color-scheme:dark;--bg:#0B4E3D;--card:#0F5644;--ink:#F2FBF7;--ink2:#D7F3E8;--muted:#B5DCCE;--muted2:#A3CFBF;--gold:#E5C76B;--gold2:#F0D98A;--goldsoft:rgba(229,199,107,.14);--goldline:rgba(229,199,107,.40);--coral:#F26B52;--coraldeep:#D9553D;--coralsoft:rgba(242,107,82,.16);--line:rgba(234,251,243,.14);--danger:#FFC1B5;--accent:#6EE7B7}
   html[data-theme="green"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(110,231,183,.12) 0%, rgba(11,78,61,0) 70%) no-repeat, var(--bg)}
@@ -154,6 +187,9 @@
   html[data-theme="green"] .panel{background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.45)}
   html[data-theme="green"] .panel input{background:#062E25;color:var(--ink);border-color:var(--line)}
   html[data-theme="green"] .foot a{color:var(--gold2)}
+  html[data-theme="green"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold)}
+  html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
+  html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
 </style>
 
 </head>
@@ -183,8 +219,8 @@
       <h1>厂家直供 · 每日精选限时特卖</h1>
       <p class="sub">Evolve Gate（进化之门）是穿过这道门、平凡商品也能进化为名品的全球成功关隘。用17秒实拍短视频直击核心卖点。当前仅开放0元免费预约，正式开售后再发送付款链接。</p>
     </section>
-    <section class="grid" id="gateGrid">
-      <article class="card" data-gate="01">
+    <section class="gate-show" id="gateGrid" aria-label="厂家直供 · 每日精选限时特卖">
+      <article class="card" id="gate-card-01" role="tabpanel" aria-labelledby="gate-tab-01" data-gate="01">
         <div class="media"><div class="coming" role="img" aria-label="COMING SOON · GATE 01"><b>COMING SOON</b><span>GATE 01</span><small>官方合作品牌商品 · 筹备中</small></div></div>
         <div class="body">
           <span class="slot-tag">GATE 01</span>
@@ -193,7 +229,7 @@
           <p class="price">开售时公布</p>
           <button class="btn" type="button" data-reserve="01号席位 · 官方合作品牌商品筹备中">0元 免费预约</button>
         </div>
-      </article><article class="card" data-gate="02">
+      </article><article class="card" id="gate-card-02" role="tabpanel" aria-labelledby="gate-tab-02" data-gate="02">
         <div class="media"><div class="coming" role="img" aria-label="COMING SOON · GATE 02"><b>COMING SOON</b><span>GATE 02</span><small>官方合作品牌商品 · 筹备中</small></div></div>
         <div class="body">
           <span class="slot-tag">GATE 02</span>
@@ -202,7 +238,7 @@
           <p class="price">开售时公布</p>
           <button class="btn" type="button" data-reserve="02号席位 · 官方合作品牌商品筹备中">0元 免费预约</button>
         </div>
-      </article><article class="card" data-gate="03">
+      </article><article class="card" id="gate-card-03" role="tabpanel" aria-labelledby="gate-tab-03" data-gate="03">
         <div class="media"><div class="coming" role="img" aria-label="COMING SOON · GATE 03"><b>COMING SOON</b><span>GATE 03</span><small>官方合作品牌商品 · 筹备中</small></div></div>
         <div class="body">
           <span class="slot-tag">GATE 03</span>
@@ -211,7 +247,7 @@
           <p class="price">开售时公布</p>
           <button class="btn" type="button" data-reserve="03号席位 · 官方合作品牌商品筹备中">0元 免费预约</button>
         </div>
-      </article><article class="card" data-gate="04">
+      </article><article class="card" id="gate-card-04" role="tabpanel" aria-labelledby="gate-tab-04" data-gate="04">
         <div class="media"><div class="coming" role="img" aria-label="COMING SOON · GATE 04"><b>COMING SOON</b><span>GATE 04</span><small>官方合作品牌商品 · 筹备中</small></div></div>
         <div class="body">
           <span class="slot-tag">GATE 04</span>
@@ -220,7 +256,7 @@
           <p class="price">开售时公布</p>
           <button class="btn" type="button" data-reserve="04号席位 · 官方合作品牌商品筹备中">0元 免费预约</button>
         </div>
-      </article><article class="card" data-gate="05">
+      </article><article class="card" id="gate-card-05" role="tabpanel" aria-labelledby="gate-tab-05" data-gate="05">
         <div class="media"><div class="coming" role="img" aria-label="COMING SOON · GATE 05"><b>COMING SOON</b><span>GATE 05</span><small>官方合作品牌商品 · 筹备中</small></div></div>
         <div class="body">
           <span class="slot-tag">GATE 05</span>
@@ -231,6 +267,9 @@
         </div>
       </article>
     </section>
+    <div class="gate-tabs" id="gateTabs" role="tablist" aria-label="GATE 01–05">
+      <button class="gate-tab" type="button" role="tab" id="gate-tab-01" data-gate-tab="0" aria-selected="true" tabindex="0" aria-controls="gate-card-01" aria-label="GATE 01 — 01号席位 · 官方合作品牌商品筹备中"><span class="gt-top">GATE</span><span class="gt-no">01</span><span class="gt-state">即将上线</span></button><button class="gate-tab" type="button" role="tab" id="gate-tab-02" data-gate-tab="1" aria-selected="false" tabindex="-1" aria-controls="gate-card-02" aria-label="GATE 02 — 02号席位 · 官方合作品牌商品筹备中"><span class="gt-top">GATE</span><span class="gt-no">02</span><span class="gt-state">即将上线</span></button><button class="gate-tab" type="button" role="tab" id="gate-tab-03" data-gate-tab="2" aria-selected="false" tabindex="-1" aria-controls="gate-card-03" aria-label="GATE 03 — 03号席位 · 官方合作品牌商品筹备中"><span class="gt-top">GATE</span><span class="gt-no">03</span><span class="gt-state">即将上线</span></button><button class="gate-tab" type="button" role="tab" id="gate-tab-04" data-gate-tab="3" aria-selected="false" tabindex="-1" aria-controls="gate-card-04" aria-label="GATE 04 — 04号席位 · 官方合作品牌商品筹备中"><span class="gt-top">GATE</span><span class="gt-no">04</span><span class="gt-state">即将上线</span></button><button class="gate-tab" type="button" role="tab" id="gate-tab-05" data-gate-tab="4" aria-selected="false" tabindex="-1" aria-controls="gate-card-05" aria-label="GATE 05 — 05号席位 · 官方合作品牌商品筹备中"><span class="gt-top">GATE</span><span class="gt-no">05</span><span class="gt-state">即将上线</span></button>
+    </div>
     <footer class="foot">
       <span>© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
       <a href="/deals/partner/">厂家直供入驻 →</a>
@@ -240,15 +279,30 @@
   <script>
     (function () {
       var grid = document.getElementById('gateGrid'); if (!grid) return;
-      var cards = Array.prototype.slice.call(grid.querySelectorAll('.card')); if (cards.length < 2) return;
-      function setMain(card) { cards.forEach(function (c) { if (c === card) c.setAttribute('data-main', '1'); else c.removeAttribute('data-main'); }); }
-      setMain(cards[0]);
-      cards.forEach(function (c) {
-        c.addEventListener('click', function (ev) {
-          if (ev.target.closest && ev.target.closest('button, a, form, [data-reserve]')) return;
-          if (c.getAttribute('data-main') === '1') return;
-          setMain(c);
-          try { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.gate-tab'));
+      if (!cards.length) return;
+      function setMain(idx) {
+        cards.forEach(function (c, i) { if (i === idx) c.setAttribute('data-main', '1'); else c.removeAttribute('data-main'); });
+        tabs.forEach(function (t, i) {
+          var on = i === idx;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.setAttribute('tabindex', on ? '0' : '-1');
+        });
+      }
+      setMain(0);
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { setMain(i); });
+        t.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (!next) return;
+          e.preventDefault();
+          setMain(tabs.indexOf(next));
+          if (next.focus) next.focus();
         });
       });
     })();

@@ -639,6 +639,48 @@
       .road-step .rs-link { padding-top: 12px; }
       .hero-index i { font-size: 17px; }
     }
+
+    /* ---------- A·B·C·D 4색 시각 구분 · 3단계 도입 프로세스 바 (2026-12-21 · 루나 ①) ---------- */
+    .abcd-a { --ac: #F26B52; --ac-soft: rgba(242,107,82,.14); --ac-line: rgba(242,107,82,.46); }
+    .abcd-b { --ac: #E8B64C; --ac-soft: rgba(232,182,76,.14); --ac-line: rgba(232,182,76,.46); }
+    .abcd-c { --ac: #6C9BFF; --ac-soft: rgba(108,155,255,.14); --ac-line: rgba(108,155,255,.46); }
+    .abcd-d { --ac: #34D399; --ac-soft: rgba(52,211,153,.14); --ac-line: rgba(52,211,153,.46); }
+    html[data-theme="light"] .abcd-a { --ac: #C63D2E; --ac-soft: rgba(198,61,46,.10); --ac-line: rgba(198,61,46,.38); }
+    html[data-theme="light"] .abcd-b { --ac: #94670E; --ac-soft: rgba(148,103,14,.10); --ac-line: rgba(148,103,14,.36); }
+    html[data-theme="light"] .abcd-c { --ac: #2553B8; --ac-soft: rgba(37,83,184,.10); --ac-line: rgba(37,83,184,.36); }
+    html[data-theme="light"] .abcd-d { --ac: #0E7A4F; --ac-soft: rgba(14,122,79,.10); --ac-line: rgba(14,122,79,.36); }
+    .road-step[class*="abcd-"] { border-top: 3px solid var(--ac); }
+    .road-step.is-start[class*="abcd-"] { border-color: var(--line); border-top-color: var(--ac); }
+    .road-step[class*="abcd-"] .rs-letter,
+    .road-step[class*="abcd-"] .rs-price,
+    .road-step[class*="abcd-"] .rs-num { color: var(--ac); }
+    .road-step[class*="abcd-"] .rs-link { color: var(--gold-2); }
+    .block-card[class*="abcd-"] { border-top: 3px solid var(--ac); }
+    .block-card[class*="abcd-"]::before { background: radial-gradient(circle, var(--ac-soft), transparent 70%); }
+    .block-card[class*="abcd-"] .block-letter { color: var(--ac); }
+    .block-card[class*="abcd-"] .block-label { color: var(--ac); }
+    .block-card[class*="abcd-"] .block-foot b { color: var(--ac); }
+    .block-card.is-active[class*="abcd-"] { border-color: var(--ac-line); box-shadow: var(--shadow), inset 0 0 0 1px var(--ac-line); }
+    .block-panel[class*="abcd-"] .bp-letter { border-color: var(--ac); background: var(--ac-soft); color: var(--ac); }
+    .block-panel[class*="abcd-"] .bp-kicker { color: var(--ac); }
+    .block-panel[class*="abcd-"] .bp-table .bp-code,
+    .block-panel[class*="abcd-"] .bp-table .bp-price { color: var(--ac); }
+    .process-bar { position: relative; border-top: 1px solid var(--line-gold); border-bottom: 1px solid var(--line-gold); background: linear-gradient(90deg, var(--gold-soft), transparent 42%, transparent 58%, var(--gold-soft)), var(--bg); }
+    .process-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; padding: 18px 0; }
+    .process-step { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+    .process-step b { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--line-gold); background: var(--gold-soft); color: var(--gold-2); font-family: Georgia, "Times New Roman", serif; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+    .process-arrow { color: var(--gold); font-size: 14px; font-weight: 800; }
+    .process-note { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    @media (max-width: 960px) {
+      .process-in { gap: 8px 10px; }
+      .process-step { font-size: 12.5px; }
+      .process-arrow { display: none; }
+    }
+    @media (max-width: 640px) {
+      .process-in { flex-direction: column; align-items: flex-start; padding: 16px 0; gap: 9px; }
+      .process-step { white-space: normal; }
+      .process-note { white-space: normal; }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -844,7 +886,7 @@
           <p class="lead">1단계 영상(A)으로 시작해, 성과에 따라 B(5채널) · C(AI 검색 GEO 쇼룸) · D(글로벌 몰)를 단계별로 붙이는 B2B 확장 로드맵입니다. 각 단계는 독립 상품이며, 필요한 단계만 골라 붙이시면 됩니다.</p>
         </header>
         <ol class="roadmap-grid">
-          <li class="road-step is-start">
+          <li class="road-step is-start abcd-a">
             <span class="rs-num">STEP 1</span>
             <span class="rs-letter" aria-hidden="true">A</span>
             <h3>17초 쇼츠 영상</h3>
@@ -852,7 +894,7 @@
             <p class="rs-price">80만 원부터</p>
             <a class="rs-link" href="/#pricing">영상 스튜디오에서 보기<span aria-hidden="true">→</span></a>
           </li>
-          <li class="road-step">
+          <li class="road-step abcd-b">
             <span class="rs-num">STEP 2</span>
             <span class="rs-letter" aria-hidden="true">B</span>
             <h3>5채널 확산</h3>
@@ -860,7 +902,7 @@
             <p class="rs-price">50만 원 <small>채널당 10만 원</small></p>
             <a class="rs-link" href="#blocks" data-block-jump="b">B 상세·가격표 보기<span aria-hidden="true">→</span></a>
           </li>
-          <li class="road-step">
+          <li class="road-step abcd-c">
             <span class="rs-num">STEP 3</span>
             <span class="rs-letter" aria-hidden="true">C</span>
             <h3>7개국어 쇼룸 · GEO</h3>
@@ -868,7 +910,7 @@
             <p class="rs-price">130만 원 <small>7개국어 풀 옵션</small></p>
             <a class="rs-link" href="#blocks" data-block-jump="c">C 상세·가격표 보기<span aria-hidden="true">→</span></a>
           </li>
-          <li class="road-step">
+          <li class="road-step abcd-d">
             <span class="rs-num">STEP 4</span>
             <span class="rs-letter" aria-hidden="true">D</span>
             <h3>구글 쇼핑 · 글로벌 몰</h3>
@@ -894,28 +936,28 @@
         </header>
 
         <div class="blocks-grid" role="tablist" aria-label="A·B·C·D 블록 상세 선택">
-          <button class="block-card is-active" type="button" role="tab" id="block-tab-a" aria-selected="true" tabindex="0" aria-controls="block-panel-a" data-block-tab="a" aria-label="A. 17초 영상 — 상세 내용과 가격표 보기">
+          <button class="block-card is-active abcd-a" type="button" role="tab" id="block-tab-a" aria-selected="true" tabindex="0" aria-controls="block-panel-a" data-block-tab="a" aria-label="A. 17초 영상 — 상세 내용과 가격표 보기">
             <span class="block-letter" aria-hidden="true">A</span>
             <span class="block-label">17초 영상</span>
             <span class="block-title">17초 시선 강탈 영상</span>
             <span class="block-desc">대본·제작·검수·자막·사운드까지, 촬영 없이 완성하는 AI 광고 쇼츠. 첫 3초에 시선을 잡습니다.</span>
             <span class="block-foot"><span>A-1 시작</span><b>80만 원부터</b></span>
           </button>
-          <button class="block-card" type="button" role="tab" id="block-tab-b" aria-selected="false" tabindex="-1" aria-controls="block-panel-b" data-block-tab="b" aria-label="B. 5채널 확산 — 상세 내용과 가격표 보기">
+          <button class="block-card abcd-b" type="button" role="tab" id="block-tab-b" aria-selected="false" tabindex="-1" aria-controls="block-panel-b" data-block-tab="b" aria-label="B. 5채널 확산 — 상세 내용과 가격표 보기">
             <span class="block-letter" aria-hidden="true">B</span>
             <span class="block-label">5채널 확산</span>
             <span class="block-title">유튜브 · 인스타 · 틱톡 · 페이스북 · 스레드</span>
             <span class="block-desc">다섯 채널을 개설·연결하고, 완성본을 각 채널 규격에 맞춰 한 번에 확산합니다.</span>
             <span class="block-foot"><span>5채널 전체</span><b>채널당 10만 · 50만 원</b></span>
           </button>
-          <button class="block-card" type="button" role="tab" id="block-tab-c" aria-selected="false" tabindex="-1" aria-controls="block-panel-c" data-block-tab="c" aria-label="C. 7개국어 쇼룸·GEO — 상세 내용과 가격표 보기">
+          <button class="block-card abcd-c" type="button" role="tab" id="block-tab-c" aria-selected="false" tabindex="-1" aria-controls="block-panel-c" data-block-tab="c" aria-label="C. 7개국어 쇼룸·GEO — 상세 내용과 가격표 보기">
             <span class="block-letter" aria-hidden="true">C</span>
             <span class="block-label">7개국어 쇼룸·GEO</span>
             <span class="block-title">AI가 먼저 읽고 추천하는 쇼룸</span>
             <span class="block-desc">한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어 7개 국어 쇼룸과 구조화 데이터로 AI 검색에 인용되도록 설계합니다.</span>
             <span class="block-foot"><span>C-1 쇼룸</span><b>30만 원부터</b></span>
           </button>
-          <button class="block-card" type="button" role="tab" id="block-tab-d" aria-selected="false" tabindex="-1" aria-controls="block-panel-d" data-block-tab="d" aria-label="D. 구글 쇼핑 — 상세 내용과 가격표 보기">
+          <button class="block-card abcd-d" type="button" role="tab" id="block-tab-d" aria-selected="false" tabindex="-1" aria-controls="block-panel-d" data-block-tab="d" aria-label="D. 구글 쇼핑 — 상세 내용과 가격표 보기">
             <span class="block-letter" aria-hidden="true">D</span>
             <span class="block-label">구글 쇼핑</span>
             <span class="block-title">구글 쇼핑 전단지</span>
@@ -930,7 +972,7 @@
         </div>
 
         <div class="block-panels">
-        <section class="block-panel" id="block-panel-a" role="tabpanel" aria-labelledby="block-tab-a" tabindex="0" data-block-panel="a">
+        <section class="block-panel abcd-a" id="block-panel-a" role="tabpanel" aria-labelledby="block-tab-a" tabindex="0" data-block-panel="a">
               <header class="bp-head">
                 <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">A</span>AI VIDEO · DETAIL &amp; PRICE</p>
                 <h3 class="bp-title">17초 시선 강탈 AI 영상 — 상세 내용과 가격표</h3>
@@ -974,7 +1016,7 @@
               </div>
             </section>
 
-        <section class="block-panel" id="block-panel-b" role="tabpanel" aria-labelledby="block-tab-b" tabindex="0" data-block-panel="b" hidden>
+        <section class="block-panel abcd-b" id="block-panel-b" role="tabpanel" aria-labelledby="block-tab-b" tabindex="0" data-block-panel="b" hidden>
               <header class="bp-head">
                 <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">B</span>5-CHANNEL DISTRIBUTION · DETAIL &amp; PRICE</p>
                 <h3 class="bp-title">5채널 확산 — 상세 내용과 가격표</h3>
@@ -1021,7 +1063,7 @@
               </div>
             </section>
 
-        <section class="block-panel" id="block-panel-c" role="tabpanel" aria-labelledby="block-tab-c" tabindex="0" data-block-panel="c" hidden>
+        <section class="block-panel abcd-c" id="block-panel-c" role="tabpanel" aria-labelledby="block-tab-c" tabindex="0" data-block-panel="c" hidden>
               <header class="bp-head">
                 <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">C</span>7-LANGUAGE SHOWROOM · GEO · DETAIL &amp; PRICE</p>
                 <h3 class="bp-title">7개국어 쇼룸 · GEO — 상세 내용과 가격표</h3>
@@ -1073,7 +1115,7 @@
               </div>
             </section>
 
-        <section class="block-panel" id="block-panel-d" role="tabpanel" aria-labelledby="block-tab-d" tabindex="0" data-block-panel="d" hidden>
+        <section class="block-panel abcd-d" id="block-panel-d" role="tabpanel" aria-labelledby="block-tab-d" tabindex="0" data-block-panel="d" hidden>
               <header class="bp-head">
                 <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">D</span>GOOGLE SHOPPING FLYER · DETAIL &amp; PRICE</p>
                 <h3 class="bp-title">구글 쇼핑 전단지 — 상세 내용과 가격표</h3>
@@ -1133,6 +1175,18 @@
           </div>
           <a class="btn btn-gold cb-btn" href="#consult" data-consult-open data-interest="A·B·C·D 완전체" aria-haspopup="dialog">완전체로 상담·견적 문의 <span aria-hidden="true">→</span></a>
         </div>
+      </div>
+    </section>
+
+    <!-- 대기업·법인용 3단계 도입 프로세스 바 -->
+    <section class="process-bar" aria-label="대기업·법인 도입 프로세스 3단계">
+      <div class="wrap process-in">
+        <span class="process-step"><b>01</b>무료 17초 맞춤 샘플 확인</span>
+        <span class="process-arrow" aria-hidden="true">→</span>
+        <span class="process-step"><b>02</b>5일 내 제작·세팅 완료</span>
+        <span class="process-arrow" aria-hidden="true">→</span>
+        <span class="process-step"><b>03</b>100% 소유권 인계</span>
+        <span class="process-note">월 대행 0원 · 법인 세금계산서 발행</span>
       </div>
     </section>
 
@@ -1620,6 +1674,16 @@
       });
     });
     activate(tabs[0].getAttribute('data-block-tab'), false);
+    function activateFromHash(){
+      var key = (location.hash || '').replace('#block-', '');
+      if (key === 'a' || key === 'b' || key === 'c' || key === 'd') {
+        activate(key, false);
+        var blockSec = document.getElementById('blocks');
+        if (blockSec) { try { blockSec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { blockSec.scrollIntoView(); } }
+      }
+    }
+    activateFromHash();
+    window.addEventListener('hashchange', activateFromHash);
   })();
   </script>
   <script src="/config/se-track.js" defer></script>

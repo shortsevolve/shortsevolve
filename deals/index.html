@@ -157,6 +157,16 @@
   .bundle-box{margin-top:18px; padding:14px 16px; border-radius:14px; border:1px dashed var(--gold-line); background:linear-gradient(180deg,#FCF8EF,#F8F1E4)}
   .bundle-k{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.1em; color:var(--gold)}
   .bundle-box p{margin:5px 0 0; font-size:12.5px; line-height:1.68; color:var(--ink-2)}
+  /* COMING SOON 빈 슬롯 상태 — 큰 점선 박스 대신 작은 1줄 배지로 축소 (실제 상품 입점 시 확장) */
+  .bundle-mini-text{display:none}
+  .bundle-box.is-mini{margin-top:14px; padding:0; border:0; background:none; border-radius:0}
+  .bundle-box.is-mini .bundle-k,
+  .bundle-box.is-mini .bundle-full{display:none}
+  .bundle-box.is-mini .bundle-mini-text{display:inline-flex; align-items:center; gap:6px; margin:0; padding:4px 11px; border-radius:999px; border:1px solid var(--gold-line); background:var(--gold-soft); font-size:10.5px; font-weight:800; letter-spacing:.02em; line-height:1.45; color:var(--gold)}
+  /* COMING SOON 상태 쇼케이스 카드 — 슬롯명 + 핵심 1줄 + 대형 오픈 알림 버튼 중심 여백 */
+  .show-main.is-coming .show-info{justify-content:center; padding-top:40px; padding-bottom:38px}
+  .show-main.is-coming .gate-price-row{display:none}
+  .show-main.is-coming .cta-wrap{margin-top:0; padding-top:26px}
   .cta-wrap{margin-top:auto; padding-top:20px}
   .main-cta{
     width:100%; margin-top:0; padding:17px 20px; border:0; border-radius:16px;
@@ -170,30 +180,18 @@
   .main-cta[data-mode="buy"]:hover{background:var(--coral-deep)}
   .cta-note{margin:10px 0 0; font-size:11px; line-height:1.6; color:var(--muted-2); text-align:center}
 
-  /* 대기 4개 (2×2) */
-  .wait-head{display:flex; align-items:center; gap:10px; margin:24px 0 12px; font-size:12px; font-weight:800; color:var(--gold); letter-spacing:.02em}
-  .wait-head::after{content:""; flex:1 1 auto; height:1px; background:var(--gold-line)}
-  .wait-grid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
-  .wait-grid li{min-width:0}
-  .gate-card{
-    display:flex; align-items:stretch; width:100%; height:100%; padding:0;
-    border:1px solid var(--line); border-radius:18px; background:var(--paper);
-    overflow:hidden; cursor:pointer; text-align:left; font:inherit; color:inherit;
-    transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
-  }
-  .gate-card:hover{border-color:var(--gold-2); box-shadow:var(--shadow); transform:translateY(-2px)}
-  .gc-media{position:relative; flex:0 0 88px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:10px 6px; text-align:center; overflow:hidden;
-    background:radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 58%), linear-gradient(158deg,#FBF4E4 0%,#F2E2C4 46%,#E4CDA0 100%);
-    border-right:1px solid var(--gold-line);
-  }
-  .gc-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
-  .gc-kicker{font-size:7.5px; font-weight:800; letter-spacing:.14em; color:var(--gold); white-space:nowrap}
-  .gc-no{font-size:13px; font-weight:800; letter-spacing:.04em; color:var(--ink); white-space:nowrap}
-  .gc-body{display:flex; flex-direction:column; min-width:0; padding:14px 16px 13px; gap:3px}
-  .gc-chip{font-size:10px; font-weight:800; letter-spacing:.04em; color:var(--gold)}
-  .gc-name{font-size:13px; font-weight:800; line-height:1.42; letter-spacing:-.01em; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-  .gc-price{margin-top:auto; padding-top:7px; font-size:12.5px; font-weight:800; color:var(--ink-2)}
-  .gc-more{font-size:10.5px; font-weight:700; color:var(--coral)}
+  /* 5게이트 슬림 가로 탭 바 [01 | 02 | 03 | 04 | 05] — 메인 쇼케이스 바로 아래 1줄 · 한 화면에서 즉시 전환 */
+  .gate-tabs{display:flex; gap:8px; margin-top:12px; scroll-margin-top:calc(var(--navh) + 10px)}
+  .gate-tab{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:10px 6px 9px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--ink-2); cursor:pointer; text-align:center; font:inherit; transition:border-color .15s ease, transform .15s ease, background-color .15s ease, box-shadow .15s ease}
+  .gate-tab:hover{border-color:var(--gold-2); transform:translateY(-2px)}
+  .gate-tab:focus-visible{outline:2px solid var(--coral); outline-offset:2px}
+  .gate-tab .gt-top{font-size:8.5px; font-weight:800; letter-spacing:.18em; color:var(--gold); white-space:nowrap}
+  .gate-tab .gt-no{font-family:Georgia,"Times New Roman",serif; font-size:22px; line-height:1; font-weight:700; color:var(--ink); letter-spacing:.02em}
+  .gate-tab .gt-state{max-width:100%; overflow:hidden; text-overflow:ellipsis; font-size:9.5px; font-weight:800; letter-spacing:.04em; color:var(--muted-2); white-space:nowrap}
+  .gate-tab[aria-selected="true"]{background:var(--ink); border-color:var(--ink); box-shadow:var(--shadow)}
+  .gate-tab[aria-selected="true"] .gt-top{color:#E7C98B}
+  .gate-tab[aria-selected="true"] .gt-no{color:#F8EEDB}
+  .gate-tab[aria-selected="true"] .gt-state{color:#D9C9A8}
 
   /* ── 1줄 3단계 신뢰 바 ── */
   .trust-bar{margin-top:34px; border-top:1px solid var(--gold-line); border-bottom:1px solid var(--gold-line); background:linear-gradient(180deg,#FCF8EF,#F7F0E2)}
@@ -301,15 +299,13 @@
     .bundle-box{padding:13px 14px}
     .cta-wrap{padding-top:18px}
     .main-cta{padding:16px 16px; font-size:15px}
-    .wait-head{font-size:11px; margin:20px 0 10px}
-    .wait-grid{gap:10px}
-    .gate-card{flex-direction:column; border-radius:16px}
-    .gc-media{flex:0 0 auto; width:100%; aspect-ratio:16/8; border-right:0; border-bottom:1px solid var(--gold-line); padding:8px 5px}
-    .gc-body{padding:10px 11px 12px; gap:2px}
-    .gc-chip{font-size:9px}
-    .gc-name{font-size:11.5px; line-height:1.42}
-    .gc-price{font-size:11.5px; padding-top:6px}
-    .gc-more{font-size:10px}
+    .show-main.is-coming .show-info{padding-top:26px; padding-bottom:26px}
+    .show-main.is-coming .cta-wrap{padding-top:20px}
+    .gate-tabs{gap:5px; margin-top:10px}
+    .gate-tab{padding:8px 2px 7px; border-radius:11px; gap:1px}
+    .gate-tab .gt-top{font-size:7px; letter-spacing:.1em}
+    .gate-tab .gt-no{font-size:18px}
+    .gate-tab .gt-state{font-size:7.5px; letter-spacing:0}
     .trust-in{flex-wrap:wrap; gap:5px 8px; font-size:10.5px; padding:10px 0; min-height:0}
     .trust-step{white-space:nowrap; gap:5px}
     .trust-step b{width:17px; height:17px; font-size:9.5px}
@@ -375,8 +371,11 @@
   html[data-theme="dark"] .coming-orn::after{background:#092D24}
   html[data-theme="dark"] .gc-media{background:radial-gradient(120% 80% at 50% 0%, rgba(212,175,55,.16) 0%, rgba(212,175,55,0) 58%), linear-gradient(158deg,#0B3A2D 0%,#092D24 46%,#06231B 100%)}
   html[data-theme="dark"] .gate-badge{border-color:rgba(242,107,82,.42); color:#FFB3A0}
-  html[data-theme="dark"] .gc-more{color:#FFB3A0}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold-2),var(--gold)); border-color:var(--gold)}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
   html[data-theme="dark"] .bundle-box{background:linear-gradient(180deg,#0B3529,#092D24)}
+  html[data-theme="dark"] .bundle-box.is-mini{background:none; border:0; padding:0}
   html[data-theme="dark"] .main-cta, html[data-theme="dark"] .modal-submit{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A; box-shadow:0 14px 28px rgba(0,0,0,.4)}
   html[data-theme="dark"] .main-cta:hover, html[data-theme="dark"] .modal-submit:hover{background:#C9472F; color:#fff}
   html[data-theme="dark"] .main-cta[data-mode="buy"]{background:#C9472F; color:#fff}
@@ -423,7 +422,9 @@
   html[data-theme="green"] .hero h1 em{color:#FFB3A0}
   html[data-theme="green"] .gate-chip, html[data-theme="green"] .bundle-k, html[data-theme="green"] .coming-kicker, html[data-theme="green"] .gc-kicker{color:var(--gold-2)}
   html[data-theme="green"] .gate-badge{color:#FFB3A0}
-  html[data-theme="green"] .gc-more{color:#FFB3A0}
+  html[data-theme="green"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold-2),var(--gold)); border-color:var(--gold)}
+  html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
+  html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
   html[data-theme="green"] .coming::before{border-color:rgba(229,199,107,.45)}
   html[data-theme="green"] .coming::after{border-color:rgba(229,199,107,.22)}
   html[data-theme="green"] .coming-watermark{color:rgba(229,199,107,.10)}
@@ -431,6 +432,7 @@
   html[data-theme="green"] .gc-media{background:radial-gradient(120% 80% at 50% 0%, rgba(229,199,107,.08) 0%, rgba(229,199,107,0) 58%), linear-gradient(158deg,#0D3F32 0%,#0B4E3D 46%,#093A2E 100%)}
   html[data-theme="green"] .gate-badge{border-color:rgba(242,107,82,.5)}
   html[data-theme="green"] .bundle-box{background:linear-gradient(180deg,#11614E,#0F5644)}
+  html[data-theme="green"] .bundle-box.is-mini{background:none; border:0; padding:0}
   html[data-theme="green"] .main-cta, html[data-theme="green"] .modal-submit{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A; box-shadow:0 14px 28px rgba(0,0,0,.3)}
   html[data-theme="green"] .main-cta:hover, html[data-theme="green"] .modal-submit:hover{background:#C9472F; color:#fff}
   html[data-theme="green"] .main-cta[data-mode="buy"]{background:#C9472F; color:#fff}
@@ -603,9 +605,10 @@
             <span class="gate-badge" id="mainBadge">오픈 알림</span>
           </div>
 
-          <div class="bundle-box">
+          <div class="bundle-box is-mini" id="bundleBox">
             <span class="bundle-k">3 · 4 · 5개 묶음 혜택</span>
-            <p>한 제휴사의 3종·4종·5종 묶음 구성 시 추가 할인 또는 증정·무료배송 혜택이 함께 열립니다.</p>
+            <p class="bundle-full">한 제휴사의 3종·4종·5종 묶음 구성 시 추가 할인 또는 증정·무료배송 혜택이 함께 열립니다.</p>
+            <p class="bundle-mini-text">3·4·5개 묶음 혜택 · 입점 시 공개</p>
           </div>
 
           <div class="cta-wrap">
@@ -615,8 +618,7 @@
         </div>
       </article>
 
-      <p class="wait-head">다른 게이트 4곳 · 누르면 위 쇼케이스로 올라옵니다</p>
-      <ul class="wait-grid" id="waitGrid" aria-label="대기 중인 게이트 4곳"></ul>
+      <div class="gate-tabs" id="gateTabs" role="tablist" aria-label="에볼브 게이트 5곳 바로 전환 [01 | 02 | 03 | 04 | 05]"></div>
     </div>
   </section>
 
@@ -882,9 +884,10 @@
 
   var showMainEl = document.getElementById('showMain');
   var stage = document.getElementById('mediaStage');
-  var waitGrid = document.getElementById('waitGrid');
+  var gateTabs = document.getElementById('gateTabs');
+  var bundleBox = document.getElementById('bundleBox');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.mt-btn'));
-  if (!showMainEl || !stage || !waitGrid) return;
+  if (!showMainEl || !stage || !gateTabs) return;
 
   var elChip = document.getElementById('mainChip'), elName = document.getElementById('mainName'), elLine = document.getElementById('mainLine');
   var elPrice = document.getElementById('mainPrice'), elSub = document.getElementById('mainSub'), elBadge = document.getElementById('mainBadge');
@@ -942,46 +945,56 @@
     elBadge.textContent = d.mode === 'buy' ? '바로 구매' : '오픈 알림';
     mainCta.setAttribute('data-mode', d.mode === 'buy' ? 'buy' : 'notify');
     mainCta.innerHTML = (d.mode === 'buy' ? '바로 구매하기' : '결제 0원 · 오픈 알림 예약') + ' <span aria-hidden="true">→</span>';
+    showMainEl.classList.toggle('is-coming', d.mode !== 'buy');
+    if (bundleBox) bundleBox.classList.toggle('is-mini', d.mode !== 'buy');
     if (dockName) dockName.textContent = d.short;
     if (dockPrice) dockPrice.textContent = d.price;
     if (dockCta) dockCta.textContent = d.mode === 'buy' ? '바로 구매' : '오픈 알림';
     renderMedia();
   }
 
-  function gateCard(id) {
+  function gateTab(id) {
     var d = F[id];
     var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'gate-card';
+    btn.type = 'button'; btn.className = 'gate-tab';
+    btn.setAttribute('role', 'tab');
     btn.setAttribute('data-gate', String(id));
     btn.setAttribute('aria-label', d.gate + ' — ' + d.name + ' — 위 쇼케이스로 보기');
+    btn.innerHTML = '<span class="gt-top">GATE</span><span class="gt-no"></span><span class="gt-state"></span>';
+    btn.querySelector('.gt-no').textContent = d.no;
+    btn.querySelector('.gt-state').textContent = d.mode === 'buy' ? d.price : 'COMING SOON';
+    return btn;
+  }
 
-    var media = document.createElement('span'); media.className = 'gc-media';
-    if (d.photo) {
-      var im = document.createElement('img'); im.src = d.photo; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
-      media.appendChild(im);
-    } else {
-      var k = document.createElement('span'); k.className = 'gc-kicker'; k.textContent = 'COMING SOON';
-      var n = document.createElement('span'); n.className = 'gc-no'; n.textContent = d.gate;
-      media.appendChild(k); media.appendChild(n);
+  function renderTabs() {
+    if (!gateTabs.children.length) {
+      [1, 2, 3, 4, 5].forEach(function (id) { gateTabs.appendChild(gateTab(id)); });
     }
-    btn.appendChild(media);
-
-    var body = document.createElement('span'); body.className = 'gc-body';
-    var chip = document.createElement('span'); chip.className = 'gc-chip';
-    chip.textContent = d.gate + ' · ' + (d.mode === 'buy' ? '바로 구매' : '입점 준비 중');
-    var nm = document.createElement('span'); nm.className = 'gc-name'; nm.textContent = d.name;
-    var pr = document.createElement('span'); pr.className = 'gc-price'; pr.textContent = d.price;
-    var more = document.createElement('span'); more.className = 'gc-more'; more.textContent = '쇼케이스로 보기 ↑';
-    body.appendChild(chip); body.appendChild(nm); body.appendChild(pr); body.appendChild(more);
-    btn.appendChild(body);
-
-    var li = document.createElement('li'); li.appendChild(btn); return li;
+    Array.prototype.forEach.call(gateTabs.children, function (t) {
+      var on = Number(t.getAttribute('data-gate')) === current;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      t.classList.toggle('on', on);
+    });
   }
 
   function renderAll() {
     setMain(current);
-    waitGrid.innerHTML = '';
-    [1, 2, 3, 4, 5].forEach(function (id) { if (id !== current) waitGrid.appendChild(gateCard(id)); });
+    renderTabs();
+  }
+
+  function switchGate(id) {
+    if (!F[id] || id === current) return;
+    var prev = current;
+    current = id; view = 'video'; syncTabs();
+    renderAll();
+    var rect = showMainEl.getBoundingClientRect();
+    if (rect.top < 0 || rect.top > window.innerHeight * 0.55) {
+      try { showMainEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { showMainEl.scrollIntoView(); }
+    }
+    var activeTab = gateTabs.querySelector('[data-gate="' + id + '"]');
+    if (activeTab) { try { activeTab.focus({ preventScroll: true }); } catch (e) {} }
+    if (window.gtag) { try { gtag('event', 'showcase_switch', { gate: id, previous: prev }); } catch (e) {} }
   }
 
   tabs.forEach(function (btn) {
@@ -993,18 +1006,22 @@
     });
   });
 
-  waitGrid.addEventListener('click', function (ev) {
-    var btn = ev.target.closest ? ev.target.closest('.gate-card') : null;
+  gateTabs.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('.gate-tab') : null;
     if (!btn) return;
-    var id = Number(btn.getAttribute('data-gate'));
-    if (!F[id] || id === current) return;
-    var prev = current;
-    current = id; view = 'video'; syncTabs();
-    renderAll();
-    try { showMainEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { showMainEl.scrollIntoView(); }
-    var back = waitGrid.querySelector('[data-gate="' + prev + '"]');
-    if (back) { try { back.focus({ preventScroll: true }); } catch (e) {} }
-    if (window.gtag) { try { gtag('event', 'showcase_switch', { gate: id, previous: prev }); } catch (e) {} }
+    switchGate(Number(btn.getAttribute('data-gate')));
+  });
+  gateTabs.addEventListener('keydown', function (ev) {
+    var cur = gateTabs.querySelector('.gate-tab[aria-selected="true"]');
+    if (!cur) return;
+    var ids = [1, 2, 3, 4, 5], idx = ids.indexOf(current), next = null;
+    if (ev.key === 'ArrowRight') next = ids[(idx + 1) % ids.length];
+    else if (ev.key === 'ArrowLeft') next = ids[(idx - 1 + ids.length) % ids.length];
+    else if (ev.key === 'Home') next = ids[0];
+    else if (ev.key === 'End') next = ids[ids.length - 1];
+    if (next == null) return;
+    ev.preventDefault();
+    switchGate(next);
   });
 
   if (mainCta) mainCta.addEventListener('click', function () {

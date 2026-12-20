@@ -47,6 +47,7 @@ LANGS = {
         "cta": "Free Reservation ($0)",
         "standby_price": "Revealed at Launch",
         "coming_note": "Official partner product · coming soon",
+        "tab_coming": "COMING SOON",
         "video_label": "17s Product Demo Slot",
         "partner_cta": "Manufacturer Partnership →",
         "modal_title": "Free Launch Reservation ($0)",
@@ -69,6 +70,7 @@ LANGS = {
         "cta": "0円 無料予約",
         "standby_price": "オープン時公開",
         "coming_note": "公式提携社商品・公開準備中",
+        "tab_coming": "準備中",
         "video_label": "17秒 商品動画スロット",
         "partner_cta": "メーカー出店申請 →",
         "modal_title": "0円 無料オープン予約",
@@ -91,6 +93,7 @@ LANGS = {
         "cta": "0元 免费预约",
         "standby_price": "开售时公布",
         "coming_note": "官方合作品牌商品 · 筹备中",
+        "tab_coming": "即将上线",
         "video_label": "17秒 产品短视频展位",
         "partner_cta": "厂家直供入驻 →",
         "modal_title": "0元 开售提醒免费预约",
@@ -113,6 +116,7 @@ LANGS = {
         "cta": "Reserva Gratis ($0)",
         "standby_price": "Al lanzamiento",
         "coming_note": "Producto de socio oficial · próximamente",
+        "tab_coming": "PRÓXIMAMENTE",
         "video_label": "Espacio de Video 17s",
         "partner_cta": "Alianza Fabricantes →",
         "modal_title": "Reserva Gratuita ($0)",
@@ -135,6 +139,7 @@ LANGS = {
         "cta": "Réserver Gratuitement (0 $)",
         "standby_price": "À l'ouverture",
         "coming_note": "Produit partenaire officiel · bientôt",
+        "tab_coming": "BIENTÔT",
         "video_label": "Emplacement Vidéo 17s",
         "partner_cta": "Partenariat Fabricant →",
         "modal_title": "Réservation Gratuite (0 $)",
@@ -157,6 +162,7 @@ LANGS = {
         "cta": "निःशुल्क बुकिंग ($0)",
         "standby_price": "लॉन्च पर घोषित",
         "coming_note": "आधिकारिक साझेदार उत्पाद · जल्द आ रहा है",
+        "tab_coming": "जल्द आ रहा",
         "video_label": "17s वीडियो डेमो स्लॉट",
         "partner_cta": "निर्माता साझेदारी →",
         "modal_title": "निःशुल्क लॉन्च बुकिंग ($0)",
@@ -177,6 +183,7 @@ KO_UI = {
     "kicker": "EVOLVE GATE · 공식 제휴사 상품",
     "standby_price": "입점 확정 후 공개",
     "coming_note": "공식 제휴사 상품 · 준비 중",
+    "tab_coming": "COMING SOON",
     "cta": "오픈 알림 예약",
     "video_label": "17초 상품 영상",
     "partner_cta": "제휴사 입점 신청 →",
@@ -447,6 +454,27 @@ CARD_CSS = """
   .grid:not(.single) .card:not([data-main="1"]) .media{height:148px}
   .grid:not(.single) .card:not([data-main="1"]) .coming{aspect-ratio:auto;height:100%;min-height:0}
   .grid:not(.single) .card:not([data-main="1"]) .coming span{font-size:clamp(17px,2.4vw,26px)}
+  /* 5게이트 슬림 가로 탭 바 [01 | 02 | 03 | 04 | 05] — 메인 쇼케이스 바로 아래 1줄 (2026-12-21 · 루나 ④) */
+  .gate-show{display:block;margin-top:18px}
+  .gate-show .card{display:none;border-color:var(--gold2);box-shadow:0 30px 70px rgba(74,56,25,.14)}
+  .gate-show .card[data-main="1"]{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+  .gate-show .card[data-main="1"] .media{min-height:100%}
+  .gate-show .card[data-main="1"] .coming{aspect-ratio:auto;min-height:100%;height:100%}
+  .gate-show .card .body{padding:24px 26px}
+  .gate-show .card h2{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
+  .gate-show .card .desc{font-size:14px}
+  .gate-show .card .price{font-size:24px;margin-top:auto}
+  .gate-tabs{display:flex;gap:8px;margin-top:12px}
+  .gate-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 6px 9px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink2);cursor:pointer;font:inherit;text-align:center;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+  .gate-tab:hover{border-color:var(--gold2);transform:translateY(-2px)}
+  .gate-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .gate-tab .gt-top{font-size:8.5px;font-weight:800;letter-spacing:.18em;color:var(--gold);white-space:nowrap}
+  .gate-tab .gt-no{font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:1;font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .gate-tab .gt-state{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--muted2)}
+  .gate-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);box-shadow:0 16px 40px rgba(74,56,25,.12)}
+  .gate-tab[aria-selected="true"] .gt-top{color:#E7C98B}
+  .gate-tab[aria-selected="true"] .gt-no{color:#F8EEDB}
+  .gate-tab[aria-selected="true"] .gt-state{color:#D9C9A8}
   .foot{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .foot a{color:var(--gold);font-weight:700;text-decoration:none}
   .modal{position:fixed;inset:0;background:rgba(20,16,10,.55);display:none;place-items:center;padding:16px;z-index:100}
@@ -471,6 +499,15 @@ CARD_CSS = """
     .coming small{display:none}
     .grid:not(.single) .card:not([data-main="1"]) .media{height:92px}
     .grid:not(.single) .card:not([data-main="1"]) .coming span{font-size:19px}
+    .gate-show .card[data-main="1"]{grid-template-columns:1fr}
+    .gate-show .card .body{padding:18px 16px}
+    .gate-show .card h2{font-size:20px}
+    .gate-show .card .price{font-size:21px}
+    .gate-tabs{gap:5px;margin-top:10px}
+    .gate-tab{padding:8px 2px 7px;border-radius:11px;gap:1px}
+    .gate-tab .gt-top{font-size:7px;letter-spacing:.1em}
+    .gate-tab .gt-no{font-size:18px}
+    .gate-tab .gt-state{font-size:7.5px;letter-spacing:0}
     .top-cta{padding:7px 11px;font-size:11px}
   }
   /* 3단계 테마 스위처 [그린 | 라이트 | 다크] · 루프 green → light → dark → green */
@@ -507,6 +544,9 @@ CARD_CSS = """
   html[data-theme="dark"] .panel{background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.6)}
   html[data-theme="dark"] .panel input{background:#03130E;color:var(--ink);border-color:var(--line)}
   html[data-theme="dark"] .foot a{color:var(--gold2)}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold)}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
+  html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
   /* ── 그린: 포레스트 에메랄드 (#0B4E3D ~ #0D3F32 · 카드 #0F5644) ── */
   html[data-theme="green"]{color-scheme:dark;--bg:#0B4E3D;--card:#0F5644;--ink:#F2FBF7;--ink2:#D7F3E8;--muted:#B5DCCE;--muted2:#A3CFBF;--gold:#E5C76B;--gold2:#F0D98A;--goldsoft:rgba(229,199,107,.14);--goldline:rgba(229,199,107,.40);--coral:#F26B52;--coraldeep:#D9553D;--coralsoft:rgba(242,107,82,.16);--line:rgba(234,251,243,.14);--danger:#FFC1B5;--accent:#6EE7B7}
   html[data-theme="green"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(110,231,183,.12) 0%, rgba(11,78,61,0) 70%) no-repeat, var(--bg)}
@@ -527,6 +567,9 @@ CARD_CSS = """
   html[data-theme="green"] .panel{background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.45)}
   html[data-theme="green"] .panel input{background:#062E25;color:var(--ink);border-color:var(--line)}
   html[data-theme="green"] .foot a{color:var(--gold2)}
+  html[data-theme="green"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold)}
+  html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
+  html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
 """
 
 THEME_INIT = ('<script>/* se-theme-init — 에볼브 게이트 기본: 라이트 · 3단계(그린→라이트→다크) se-theme */ '
@@ -676,7 +719,7 @@ def _modal_html(ui, close_label="Close"):
     )
 
 
-def _card_html(data, s, code, ui):
+def _card_html(data, s, code, ui, tabbed=False):
     loc = (s.get("i18n") or {}).get(code) or s["i18n"]["en"]
     active = s.get("active", False)
     pay_cfg = data.get("payment", {})
@@ -714,7 +757,12 @@ def _card_html(data, s, code, ui):
     else:
         action_btn = f'<button class="btn" type="button" data-reserve="{esc(loc["title"])}">{esc(ui["cta"])}</button>'
 
-    return f'''<article class="card" data-gate="{s["slot"]:02d}">
+    if tabbed:
+        card_attrs = (f'id="gate-card-{s["slot"]:02d}" role="tabpanel" '
+                      f'aria-labelledby="gate-tab-{s["slot"]:02d}" data-gate="{s["slot"]:02d}"')
+    else:
+        card_attrs = f'data-gate="{s["slot"]:02d}"'
+    return f'''<article class="card" {card_attrs}>
         <div class="media">{media_block}</div>
         <div class="body">
           <span class="slot-tag">{gate_label}</span>
@@ -726,13 +774,31 @@ def _card_html(data, s, code, ui):
       </article>'''
 
 
+def _gate_tabs_html(data, code, ui):
+    """5게이트 슬림 가로 탭 바 [01 | 02 | 03 | 04 | 05] — 메인 쇼케이스 바로 아래 1줄."""
+    tabs = []
+    for i, s in enumerate(data.get("slots", [])):
+        loc = (s.get("i18n") or {}).get(code) or s["i18n"]["en"]
+        state = loc.get("title", "") if s.get("active") else ui.get("tab_coming", "COMING SOON")
+        sel = "true" if i == 0 else "false"
+        tabidx = "0" if i == 0 else "-1"
+        tabs.append(
+            f'<button class="gate-tab" type="button" role="tab" id="gate-tab-{s["slot"]:02d}" '
+            f'data-gate-tab="{i}" aria-selected="{sel}" tabindex="{tabidx}" '
+            f'aria-controls="gate-card-{s["slot"]:02d}" aria-label="GATE {s["slot"]:02d} — {esc(loc.get("title", ""))}">'
+            f'<span class="gt-top">GATE</span><span class="gt-no">{s["slot"]:02d}</span>'
+            f'<span class="gt-state">{esc(state)}</span></button>')
+    return "".join(tabs)
+
+
 def render_lang_page(data, code, ui):
     mode = data.get("mode", "standby")
     robots = '<meta name="robots" content="noindex, nofollow">' if mode == "standby" else '<meta name="robots" content="index, follow">'
     hreflang = build_hreflang()
     switcher = build_lang_switcher(code)
     jsonld = build_json_ld(data, code)
-    cards_html = [_card_html(data, s, code, ui) for s in data.get("slots", [])]
+    cards_html = [_card_html(data, s, code, ui, tabbed=True) for s in data.get("slots", [])]
+    tabs_html = _gate_tabs_html(data, code, ui)
     close_label = {"ja": "閉じる", "zh": "关闭", "es": "Cerrar", "fr": "Fermer", "hi": "बंद करें"}.get(code, "Close")
 
     return f'''<!doctype html>
@@ -780,9 +846,12 @@ def render_lang_page(data, code, ui):
       <h1>{esc(ui["headline"])}</h1>
       <p class="sub">{esc(ui["sub"])}</p>
     </section>
-    <section class="grid" id="gateGrid">
+    <section class="gate-show" id="gateGrid" aria-label="{esc(ui["headline"])}">
       {"".join(cards_html)}
     </section>
+    <div class="gate-tabs" id="gateTabs" role="tablist" aria-label="GATE 01–05">
+      {tabs_html}
+    </div>
     <footer class="foot">
       <span>© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
       <a href="/deals/partner/">{esc(ui["partner_cta"])}</a>
@@ -792,15 +861,30 @@ def render_lang_page(data, code, ui):
   <script>
     (function () {{
       var grid = document.getElementById('gateGrid'); if (!grid) return;
-      var cards = Array.prototype.slice.call(grid.querySelectorAll('.card')); if (cards.length < 2) return;
-      function setMain(card) {{ cards.forEach(function (c) {{ if (c === card) c.setAttribute('data-main', '1'); else c.removeAttribute('data-main'); }}); }}
-      setMain(cards[0]);
-      cards.forEach(function (c) {{
-        c.addEventListener('click', function (ev) {{
-          if (ev.target.closest && ev.target.closest('button, a, form, [data-reserve]')) return;
-          if (c.getAttribute('data-main') === '1') return;
-          setMain(c);
-          try {{ c.scrollIntoView({{ behavior: 'smooth', block: 'start' }}); }} catch (e) {{}}
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.gate-tab'));
+      if (!cards.length) return;
+      function setMain(idx) {{
+        cards.forEach(function (c, i) {{ if (i === idx) c.setAttribute('data-main', '1'); else c.removeAttribute('data-main'); }});
+        tabs.forEach(function (t, i) {{
+          var on = i === idx;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.setAttribute('tabindex', on ? '0' : '-1');
+        }});
+      }}
+      setMain(0);
+      tabs.forEach(function (t, i) {{
+        t.addEventListener('click', function () {{ setMain(i); }});
+        t.addEventListener('keydown', function (e) {{
+          var next = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (!next) return;
+          e.preventDefault();
+          setMain(tabs.indexOf(next));
+          if (next.focus) next.focus();
         }});
       }});
     }})();

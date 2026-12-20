@@ -181,10 +181,10 @@
     .hero-inner { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: clamp(56px, 9vh, 104px) 0; }
     .badge { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 8px 18px; border: 1px solid var(--line-gold); border-radius: 999px; background: var(--gold-soft); color: var(--gold-2); font-size: 12px; font-weight: 700; letter-spacing: .16em; }
     .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
-    .hero h1 { margin: 30px 0 0; font-size: clamp(30px, 6.2vw, 58px); line-height: 1.22; letter-spacing: -.045em; font-weight: 800; }
+    .hero h1 { margin: 0; font-size: clamp(30px, 6.2vw, 58px); line-height: 1.22; letter-spacing: -.045em; font-weight: 800; }
     .hero h1 .line { display: block; }
     .hero h1 em { font-style: normal; background: linear-gradient(100deg, var(--gold-2), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero-sub { margin: 30px auto 0; max-width: 800px; display: grid; gap: 5px; color: var(--text-2); font-size: clamp(14.5px, 1.25vw, 17px); line-height: 1.82; }
+    .hero-sub { margin: 28px auto 0; max-width: 760px; display: block; color: var(--text-2); font-size: clamp(14.5px, 1.25vw, 17px); line-height: 1.8; }
     .hero-sub p { margin: 0; }
     .hero-sub b { color: var(--text); font-weight: 700; }
     .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px; }
@@ -335,7 +335,7 @@
 
     /* ---------- 대표 작업 ---------- */
     .portfolio { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .works-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
+    .works-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px 20px; }
     .work-card { display: flex; flex-direction: column; }
     .work-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-3); transition: border-color .25s ease; }
     .work-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
@@ -458,7 +458,7 @@
       .hero { min-height: calc(100svh - var(--head-h)); }
       .hero-inner { padding: 44px 0 40px; }
       .badge { padding: 7px 14px; font-size: 10.5px; letter-spacing: .12em; }
-      .hero h1 { margin-top: 24px; font-size: clamp(29px, 8vw, 44px); }
+      .hero h1 { font-size: clamp(29px, 8vw, 44px); }
       .hero-sub { margin-top: 22px; font-size: 14px; line-height: 1.75; }
       .hero-cta { margin-top: 28px; display: grid; grid-template-columns: 1fr; width: 100%; }
       .hero-cta .btn { width: 100%; }
@@ -538,6 +538,7 @@
     .story-video figcaption { margin-top: 10px; color: var(--faint); font-size: 11px; text-align: center; }
     .story-copy h3 { margin: 12px 0 0; font-size: clamp(20px, 2.3vw, 28px); line-height: 1.35; letter-spacing: -.03em; }
     .story-copy p { margin: 12px 0 0; max-width: 640px; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+    .story-copy .story-meta { font-size: 13px; color: var(--faint); letter-spacing: .01em; }
     .story-open-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 0 0 4px; border: 0; border-bottom: 1px solid var(--line-gold); background: none; color: var(--gold-2); font: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
     .story-open-btn:hover { color: var(--text); }
 
@@ -647,6 +648,71 @@
       .price-includes { grid-template-columns: 1fr; padding: 16px; }
       .price-extend { flex-direction: column; align-items: flex-start; }
       .hero-index i { font-size: 17px; }
+    }
+    /* ============================================================
+       2026-12-21 · 루나 ① — 히어로 다이어트 · A·B·C·D 4색 구분 · 3단계 도입 프로세스 바 · 대표 작업 필터 탭
+       ============================================================ */
+    /* A·B·C·D 4색 시그니처 포인트 (🔴 A 레드/코랄 · 🟡 B 앰버/골드 · 🔵 C 로열 블루 · 🟢 D 에메랄드) */
+    .abcd-block { margin-top: clamp(36px, 4vw, 52px); }
+    .abcd-head { margin-bottom: 20px; }
+    .abcd-head h3 { margin: 10px 0 0; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.3; letter-spacing: -.04em; font-weight: 800; }
+    .abcd-lead { margin: 9px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+    .abcd-lead b { color: var(--text); font-weight: 700; }
+    .abcd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .abcd-card { --ac: var(--gold-2); --ac-soft: var(--gold-soft); --ac-line: var(--line-gold); position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 222px; padding: 22px 20px 18px; border: 1px solid var(--line); border-top: 3px solid var(--ac); border-radius: 18px; background: linear-gradient(170deg, var(--surface), transparent 72%), var(--bg); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .abcd-card[data-code="a"] { --ac: #F26B52; --ac-soft: rgba(242,107,82,.14); --ac-line: rgba(242,107,82,.46); }
+    .abcd-card[data-code="b"] { --ac: #E8B64C; --ac-soft: rgba(232,182,76,.14); --ac-line: rgba(232,182,76,.46); }
+    .abcd-card[data-code="c"] { --ac: #6C9BFF; --ac-soft: rgba(108,155,255,.14); --ac-line: rgba(108,155,255,.46); }
+    .abcd-card[data-code="d"] { --ac: #34D399; --ac-soft: rgba(52,211,153,.14); --ac-line: rgba(52,211,153,.46); }
+    html[data-theme="light"] .abcd-card[data-code="a"] { --ac: #C63D2E; --ac-soft: rgba(198,61,46,.10); --ac-line: rgba(198,61,46,.38); }
+    html[data-theme="light"] .abcd-card[data-code="b"] { --ac: #94670E; --ac-soft: rgba(148,103,14,.10); --ac-line: rgba(148,103,14,.36); }
+    html[data-theme="light"] .abcd-card[data-code="c"] { --ac: #2553B8; --ac-soft: rgba(37,83,184,.10); --ac-line: rgba(37,83,184,.36); }
+    html[data-theme="light"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: rgba(14,122,79,.10); --ac-line: rgba(14,122,79,.36); }
+    .abcd-card:hover { transform: translateY(-4px); border-color: var(--ac-line); box-shadow: var(--shadow); }
+    .abcd-top { display: flex; align-items: center; gap: 10px; }
+    .abcd-code { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--ac); background: var(--ac-soft); color: var(--ac); font-family: Georgia, "Times New Roman", serif; font-size: 19px; line-height: 1; }
+    .abcd-tag { display: inline-flex; align-items: center; gap: 6px; color: var(--ac); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+    .abcd-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 0 3px var(--ac-soft); }
+    .abcd-name { display: block; margin-top: 4px; color: var(--text); font-size: 16.5px; font-weight: 800; line-height: 1.38; letter-spacing: -.025em; }
+    .abcd-line { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+    .abcd-indep { display: inline-flex; align-items: center; align-self: flex-start; margin-top: 2px; padding: 3px 8px; border: 1px solid var(--ac-line); border-radius: 999px; color: var(--ac); background: var(--ac-soft); font-size: 9.5px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+    .abcd-foot { margin-top: auto; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .abcd-foot b { color: var(--ac); font-size: 19px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+    .abcd-foot span { color: var(--faint); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .abcd-bundle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-top: 14px; padding: 14px 18px; border: 1px solid var(--line-gold); border-radius: 14px; background: linear-gradient(90deg, var(--gold-soft), transparent 82%); }
+    .abcd-bundle p { margin: 0; color: var(--text-2); font-size: 12.5px; line-height: 1.65; }
+    .abcd-bundle b { color: var(--gold-2); font-weight: 800; }
+
+    /* 대기업·법인용 3단계 도입 프로세스 바 */
+    .process-bar { position: relative; border-top: 1px solid var(--line-gold); border-bottom: 1px solid var(--line-gold); background: linear-gradient(90deg, var(--gold-soft), transparent 42%, transparent 58%, var(--gold-soft)), var(--bg-2); }
+    .process-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; padding: 18px 0; }
+    .process-step { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+    .process-step b { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--line-gold); background: var(--gold-soft); color: var(--gold-2); font-family: Georgia, "Times New Roman", serif; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+    .process-arrow { color: var(--gold); font-size: 14px; font-weight: 800; }
+    .process-note { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+
+    /* 대표 작업 필터 탭 */
+    .works-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+    .works-filter button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 700; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+    .works-filter button:hover { border-color: var(--line-gold); color: var(--gold-2); }
+    .works-filter button[aria-pressed="true"] { background: linear-gradient(180deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--btn-ink); box-shadow: 0 8px 20px rgba(212,175,55,.22); }
+    .works-filter button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    @media (max-width: 960px) {
+      .abcd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .process-in { gap: 8px 10px; }
+      .process-step { font-size: 12.5px; }
+      .process-arrow { display: none; }
+    }
+    @media (max-width: 640px) {
+      .abcd-grid { grid-template-columns: 1fr; gap: 10px; }
+      .abcd-card { min-height: 0; padding: 18px 16px 16px; }
+      .abcd-bundle { flex-direction: column; align-items: flex-start; }
+      .process-in { flex-direction: column; align-items: flex-start; padding: 16px 0; gap: 9px; }
+      .process-step { white-space: normal; }
+      .process-note { white-space: normal; }
+      .works-filter { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 20px; padding: 0 16px 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .works-filter::-webkit-scrollbar { display: none; }
+      .works-filter button { flex: 0 0 auto; min-height: 36px; padding: 0 14px; font-size: 12.5px; }
     }
   </style>
 
@@ -843,20 +909,15 @@
     <section class="hero" aria-labelledby="heroTitle">
       <span class="hero-ring" aria-hidden="true"></span>
       <div class="wrap hero-inner">
-        <p class="badge"><span class="badge-dot" aria-hidden="true"></span>17초 쇼츠부터 가로 롱폼·기업 브랜드 영상까지</p>
         <h1 id="heroTitle">
           <span class="line">시선을 훔치고 문의를 부르는</span>
           <span class="line"><em>전문 영상 제작 스튜디오</em></span>
         </h1>
-        <div class="hero-sub">
-          <p>17초 쇼츠부터 가로 롱폼·기업 브랜드 영상까지 맞춤 제작하는 <b>전문 영상 제작 스튜디오</b>입니다.</p>
-          <p>브랜드와 제품의 핵심 매력을 영상으로 압축해, 보는 즉시 문의와 구매로 이어지게 만듭니다. 무료 17초 맞춤 샘플로 퀄리티를 먼저 확인하세요.</p>
-        </div>
+        <p class="hero-sub">17초 영상 한 편이 글로벌 판로의 탑승권이 됩니다. 맞춤 영상(A)부터 5채널(B)·7개국어 쇼룸(C)·구글 쇼핑(D)까지 한 몸으로 설계합니다.</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#contact">17초 무료 샘플 신청 <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#portfolio">포트폴리오 보기 <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-cta-note">무료 17초 맞춤 샘플 1편 · 촬영 없이 사진·짧은 영상으로 · 세로 숏폼부터 가로 롱폼까지</p>
       </div>
       <div class="wrap hero-index" aria-hidden="true">
         <span><i>17초</i>쇼츠·숏폼 광고</span>
@@ -967,10 +1028,60 @@
 
         <p class="price-longform-note"><b>가로 롱폼 · 기업 브랜드 영상</b> — 17초 쇼츠부터 가로 롱폼·기업 브랜드 홍보영상까지 맞춤 제작합니다. 길이와 용도에 맞춰 별도 견적으로 안내드립니다. <a href="#contact">맞춤 견적 문의 <span aria-hidden="true">→</span></a></p>
 
-        <div class="price-extend">
-          <p>영상 제작 후 5대 채널(B) · AI 검색 GEO 쇼룸(C) · 글로벌 몰(D) 단계별 확장도 가능합니다.</p>
-          <a class="more-link" href="/cube/">단계별 확장 패키지 보기 <span aria-hidden="true">→</span></a>
+        <!-- A·B·C·D 4색 시각 구분 — 독립 상품 / 묶음 가능 -->
+        <div class="abcd-block" aria-labelledby="abcdTitle">
+          <div class="abcd-head">
+            <p class="kicker">A · B · C · D — MODULAR STUDIO</p>
+            <h3 id="abcdTitle">네 가지 상품, <span class="gold">따로 담아도</span> <span class="gold">한 몸으로 묶어도</span></h3>
+            <p class="abcd-lead">각 상품은 <b>독립 상품</b>입니다. 필요한 것만 따로 담아도 되고, <b>A+B</b> / <b>C+D</b> / <b>A·B·C·D 완전체</b>로 묶어도 됩니다.</p>
+          </div>
+          <div class="abcd-grid">
+            <a class="abcd-card" data-code="a" href="./cube/#block-a">
+              <span class="abcd-top"><span class="abcd-code" aria-hidden="true">A</span><span class="abcd-tag"><i class="abcd-dot" aria-hidden="true"></i>영상 스튜디오</span></span>
+              <strong class="abcd-name">촬영 없이 만드는 17초 광고 쇼츠</strong>
+              <span class="abcd-line">17초 쇼츠부터 가로 롱폼·기업 브랜드 영상까지 · 7개국어 자막 기본</span>
+              <span class="abcd-indep">단품 · 묶음 선택 가능</span>
+              <span class="abcd-foot"><b>80만 원~</b><span>상세·가격표 →</span></span>
+            </a>
+            <a class="abcd-card" data-code="b" href="./cube/#block-b">
+              <span class="abcd-top"><span class="abcd-code" aria-hidden="true">B</span><span class="abcd-tag"><i class="abcd-dot" aria-hidden="true"></i>5채널 확산</span></span>
+              <strong class="abcd-name">유튜브·인스타·틱톡·페북·스레드 동시 세팅</strong>
+              <span class="abcd-line">다섯 채널 개설·연결 + SEO·GEO 기본 세팅 · 채널당 10만 원</span>
+              <span class="abcd-indep">단품 · 묶음 선택 가능</span>
+              <span class="abcd-foot"><b>50만 원</b><span>상세·가격표 →</span></span>
+            </a>
+            <a class="abcd-card" data-code="c" href="./cube/#block-c">
+              <span class="abcd-top"><span class="abcd-code" aria-hidden="true">C</span><span class="abcd-tag"><i class="abcd-dot" aria-hidden="true"></i>7개국어 쇼룸·GEO</span></span>
+              <strong class="abcd-name">AI가 먼저 추천하고 바로 결제되는 자사 쇼룸</strong>
+              <span class="abcd-line">7개 국어 · 구조화 데이터 · 국내외 결제 · C 풀 130만 원</span>
+              <span class="abcd-indep">단품 · 묶음 선택 가능</span>
+              <span class="abcd-foot"><b>30만 원~</b><span>상세·가격표 →</span></span>
+            </a>
+            <a class="abcd-card" data-code="d" href="./cube/#block-d">
+              <span class="abcd-top"><span class="abcd-code" aria-hidden="true">D</span><span class="abcd-tag"><i class="abcd-dot" aria-hidden="true"></i>글로벌 쇼핑몰 입점</span></span>
+              <strong class="abcd-name">구글 쇼핑·5대 몰 상품 피드 직결</strong>
+              <span class="abcd-line">아마존·월마트·알리바바·라쿠텐·쇼피 · 몰당 10만 원</span>
+              <span class="abcd-indep">단품 · 묶음 선택 가능</span>
+              <span class="abcd-foot"><b>50만 원</b><span>상세·가격표 →</span></span>
+            </a>
+          </div>
+          <div class="abcd-bundle">
+            <p><b>독립 상품</b> — 각각 따로 사도 되고, <b>A+B</b> · <b>C+D</b> · <b>A·B·C·D 완전체 470만 원 ($3,460)</b>으로 묶어도 됩니다. 세팅 후 인계 · 월 대행 0원 · 부가세 별도.</p>
+            <a class="more-link" href="./cube/">단계별 확장 패키지 전체 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 대기업·법인용 3단계 도입 프로세스 바 -->
+    <section class="process-bar" aria-label="대기업·법인 도입 프로세스 3단계">
+      <div class="wrap process-in">
+        <span class="process-step"><b>01</b>무료 17초 맞춤 샘플 확인</span>
+        <span class="process-arrow" aria-hidden="true">→</span>
+        <span class="process-step"><b>02</b>5일 내 제작·세팅 완료</span>
+        <span class="process-arrow" aria-hidden="true">→</span>
+        <span class="process-step"><b>03</b>100% 소유권 인계</span>
+        <span class="process-note">월 대행 0원 · 법인 세금계산서 발행</span>
       </div>
     </section>
 
@@ -982,48 +1093,64 @@
           <h2 id="portfolioTitle">대표 작업</h2>
           <p class="lead">업종별 대표 샘플만 골라 담았습니다. 카드를 누르면 공식 쇼츠로 이동합니다.</p>
         </header>
-        <div class="works-grid">
-          <a class="work-card" href="https://youtube.com/shorts/e8UD6UoC7Eo" target="_blank" rel="noopener noreferrer" aria-label="치과 17초 맞춤 샘플 영상 보기">
+        <div class="works-filter" role="group" aria-label="대표 작업 업종 필터">
+          <button type="button" data-work-filter="all" aria-pressed="true">전체</button>
+          <button type="button" data-work-filter="clinic" aria-pressed="false">병원·클리닉</button>
+          <button type="button" data-work-filter="franchise" aria-pressed="false">프랜차이즈</button>
+          <button type="button" data-work-filter="brand" aria-pressed="false">기업·브랜드</button>
+        </div>
+        <div class="works-grid" id="worksGrid">
+          <a class="work-card" data-cat="clinic" data-featured="1" href="https://youtube.com/shorts/e8UD6UoC7Eo" target="_blank" rel="noopener noreferrer" aria-label="치과 17초 맞춤 샘플 영상 보기">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/e8UD6UoC7Eo/hqdefault.jpg" alt="치과 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
             <span class="work-meta"><span class="work-tag">DENTAL CLINIC</span><span class="work-dur">17초</span></span>
             <span class="work-title">치과</span>
           </a>
-          <a class="work-card" href="https://youtube.com/shorts/dkvMaIgvhDM" target="_blank" rel="noopener noreferrer" aria-label="피부과 17초 맞춤 샘플 영상 보기">
+          <a class="work-card" data-cat="clinic" href="https://youtube.com/shorts/dkvMaIgvhDM" target="_blank" rel="noopener noreferrer" aria-label="피부과 17초 맞춤 샘플 영상 보기" hidden>
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/dkvMaIgvhDM/hqdefault.jpg" alt="피부과 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
             <span class="work-meta"><span class="work-tag">DERMATOLOGY</span><span class="work-dur">17초</span></span>
             <span class="work-title">피부과</span>
           </a>
-          <a class="work-card" href="https://youtube.com/shorts/QzH2mz7NI8s" target="_blank" rel="noopener noreferrer" aria-label="한의원 17초 맞춤 샘플 영상 보기">
+          <a class="work-card" data-cat="clinic" href="https://youtube.com/shorts/QzH2mz7NI8s" target="_blank" rel="noopener noreferrer" aria-label="한의원 17초 맞춤 샘플 영상 보기" hidden>
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/QzH2mz7NI8s/hqdefault.jpg" alt="한의원 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
             <span class="work-meta"><span class="work-tag">KOREAN MEDICINE</span><span class="work-dur">17초</span></span>
             <span class="work-title">한의원</span>
           </a>
-          <a class="work-card" href="https://youtube.com/shorts/1QNn1qDgPJQ" target="_blank" rel="noopener noreferrer" aria-label="안과 17초 맞춤 샘플 영상 보기">
+          <a class="work-card" data-cat="clinic" href="https://youtube.com/shorts/1QNn1qDgPJQ" target="_blank" rel="noopener noreferrer" aria-label="안과 17초 맞춤 샘플 영상 보기" hidden>
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/1QNn1qDgPJQ/hqdefault.jpg" alt="안과 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
             <span class="work-meta"><span class="work-tag">OPHTHALMOLOGY</span><span class="work-dur">17초</span></span>
             <span class="work-title">안과</span>
           </a>
-          <a class="work-card" href="https://youtube.com/shorts/x7gwPrXckE4" target="_blank" rel="noopener noreferrer" aria-label="프랜차이즈 가맹모집 17초 맞춤 샘플 영상 보기">
+          <a class="work-card" data-cat="franchise" data-featured="1" href="https://youtube.com/shorts/x7gwPrXckE4" target="_blank" rel="noopener noreferrer" aria-label="프랜차이즈 가맹모집 17초 맞춤 샘플 영상 보기">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/x7gwPrXckE4/hqdefault.jpg" alt="프랜차이즈 가맹 모집 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
             <span class="work-meta"><span class="work-tag">FRANCHISE · EP.01</span><span class="work-dur">17초</span></span>
             <span class="work-title">프랜차이즈 가맹모집</span>
           </a>
-          <a class="work-card" href="https://youtube.com/shorts/DGfBRkCsMNM" target="_blank" rel="noopener noreferrer" aria-label="K-뷰티 글로벌 수출 17초 맞춤 샘플 영상 보기">
+          <a class="work-card" data-cat="franchise" href="https://youtube.com/shorts/yBjXAfRtQ6U" target="_blank" rel="noopener noreferrer" aria-label="프랜차이즈 점주 홍보 지원 2탄 17초 맞춤 샘플 영상 보기" hidden>
+            <span class="work-thumb"><img src="https://i.ytimg.com/vi/yBjXAfRtQ6U/oar2.jpg" alt="프랜차이즈 가맹점주 홍보 지원 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
+            <span class="work-meta"><span class="work-tag">FRANCHISE · EP.02</span><span class="work-dur">17초</span></span>
+            <span class="work-title">프랜차이즈 점주 홍보 지원</span>
+          </a>
+          <a class="work-card" data-cat="franchise" href="https://youtube.com/shorts/ymDX2r0WzW0" target="_blank" rel="noopener noreferrer" aria-label="프랜차이즈 광고비 절감·채널 배포 3탄 17초 맞춤 샘플 영상 보기" hidden>
+            <span class="work-thumb"><img src="./franchise/assets/ep03-thumb.jpg" alt="프랜차이즈 광고비 절감 채널 동시 노출 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="1080" height="608"><span class="work-play" aria-hidden="true"></span></span>
+            <span class="work-meta"><span class="work-tag">FRANCHISE · EP.03</span><span class="work-dur">17초</span></span>
+            <span class="work-title">프랜차이즈 광고비 절감·채널 배포</span>
+          </a>
+          <a class="work-card" data-cat="brand" href="https://youtube.com/shorts/DGfBRkCsMNM" target="_blank" rel="noopener noreferrer" aria-label="K-뷰티 글로벌 수출 17초 맞춤 샘플 영상 보기" hidden>
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/DGfBRkCsMNM/hqdefault.jpg" alt="K-뷰티 글로벌 수출 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
             <span class="work-meta"><span class="work-tag">K-BEAUTY GLOBAL · EP.04</span><span class="work-dur">17초</span></span>
             <span class="work-title">K-뷰티 글로벌 수출</span>
           </a>
-          <a class="work-card" href="https://youtube.com/shorts/VNHhTh3k3tc" target="_blank" rel="noopener noreferrer" aria-label="라이트실드 야간 안전 브랜드 22초 영상 보기">
+          <a class="work-card" data-cat="brand" data-featured="1" href="https://youtube.com/shorts/VNHhTh3k3tc" target="_blank" rel="noopener noreferrer" aria-label="라이트실드 야간 안전 브랜드 22초 영상 보기">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/VNHhTh3k3tc/hqdefault.jpg" alt="라이트실드 야간 안전 브랜드 영상 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
             <span class="work-meta"><span class="work-tag">NIGHT SAFETY · LIGHTSHIELD</span><span class="work-dur">22초</span></span>
             <span class="work-title">라이트실드</span>
           </a>
-          <a class="work-card" href="https://youtube.com/shorts/B_rrq-yNPrk" target="_blank" rel="noopener noreferrer" aria-label="GEO 브랜드 영상 24.5초 본편 보기">
+          <a class="work-card" data-cat="brand" data-featured="1" href="https://youtube.com/shorts/B_rrq-yNPrk" target="_blank" rel="noopener noreferrer" aria-label="GEO 브랜드 영상 24.5초 본편 보기">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/B_rrq-yNPrk/hqdefault.jpg" alt="GEO 브랜드 영상 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
             <span class="work-meta"><span class="work-tag">GEO · VIP PRODUCTION</span><span class="work-dur">24.5초</span></span>
             <span class="work-title">GEO 브랜드 영상</span>
           </a>
-          <a class="work-card" href="https://youtube.com/shorts/5zdEWRunsKk" target="_blank" rel="noopener noreferrer" aria-label="라이브커머스 대행사 애드낫컴퍼니 17초 맞춤 샘플 보기">
+          <a class="work-card" data-cat="brand" href="https://youtube.com/shorts/5zdEWRunsKk" target="_blank" rel="noopener noreferrer" aria-label="라이브커머스 대행사 애드낫컴퍼니 17초 맞춤 샘플 보기" hidden>
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/5zdEWRunsKk/hqdefault.jpg" alt="라이브커머스 대행사 애드낫컴퍼니 광고 쇼츠 대표 작업 썸네일" loading="lazy" width="480" height="360"><span class="work-play" aria-hidden="true"></span></span>
             <span class="work-meta"><span class="work-tag">LIVE COMMERCE · AGENCY</span><span class="work-dur">17초</span></span>
             <span class="work-title">라이브커머스 · 애드낫컴퍼니</span>
@@ -1049,8 +1176,7 @@
           <div class="story-copy">
             <p class="kicker">MASTER SHOWREEL · 63초</p>
             <h3>업종별 18컷으로 압축한 — 쇼츠 에볼브 통합 마스터 쇼릴</h3>
-            <p>3D 크리스탈 큐브 오프닝으로 시작해 병원·클리닉, 프랜차이즈 본사, 프리미엄 브랜드, K-뷰티, 라이트실드까지 18컷을 63초에 담았습니다. 업종별 완성도와 톤을 한 편으로 확인하시고, 아래 편지에서 쇼츠 에볼브가 이 큐브에 담은 마음을 함께 읽어 보세요.</p>
-            <button class="story-open-btn" type="button" data-story-open aria-haspopup="dialog">한 해를 보내며, 이 큐브에 담은 마음 — 편지 보기 <span aria-hidden="true">→</span></button>
+            <p class="story-meta">63초 · 1080×1920 · 병원·클리닉 · 프랜차이즈 · 프리미엄 브랜드 · K-뷰티 · 라이트실드</p>
           </div>
         </div>
       </div>
@@ -1654,6 +1780,32 @@
       });
     }
     if (tabs.length) selectReel(current, false);
+  })();
+  </script>
+  <script>/* 대표 작업 업종 필터 탭 — [전체 | 병원·클리닉 | 프랜차이즈 | 기업·브랜드] · 한 번에 3~4개 대표작만 노출 */
+  (function(){
+    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-work-filter]'));
+    var grid = document.getElementById('worksGrid');
+    if (!btns.length || !grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.work-card'));
+    function apply(key){
+      cards.forEach(function(c){
+        var show = key === 'all' ? c.hasAttribute('data-featured') : c.getAttribute('data-cat') === key;
+        c.hidden = !show;
+      });
+      btns.forEach(function(b){
+        var on = b.getAttribute('data-work-filter') === key;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var key = b.getAttribute('data-work-filter');
+        apply(key);
+        if (window.gtag) { try { gtag('event', 'works_filter', { filter: key, page_path: location.pathname }); } catch (e) {} }
+      });
+    });
+    apply('all');
   })();
   </script>
   <script src="/config/se-track.js" defer></script>

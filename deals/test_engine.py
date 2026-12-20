@@ -87,6 +87,8 @@ def main():
         assert 'content="noindex, nofollow"' in r["files"][c], f"{c}: standby must stay noindex"
         assert '"@type": "Product"' not in r["files"][c], f"{c}: standby must not emit Product JSON-LD"
         assert r["files"][c].count('class="card"') == 4, f"{c}: example has 4 standby cards"
+        assert r["files"][c].count('class="gate-tab"') == 4, f"{c}: example has 4 gate tabs"
+        assert 'id="gateTabs"' in r["files"][c], f"{c}: gate tab bar missing"
     assert "<item>" not in r["feed_kr"] and "<item>" not in r["feed_en"], "standby feed must be empty"
     assert r["ko_slot_dirs"] == [], "standby must not generate slot pages"
     assert r["rotation"]["mode"] == "standby"
@@ -101,6 +103,7 @@ def main():
         html = r["files"][c]
         assert 'content="index, follow"' in html, f"{c}: live must be indexable"
         assert html.count('class="card"') == 3, f"{c}: expected 3 cards"
+        assert html.count('class="gate-tab"') == 3, f"{c}: expected 3 gate tabs"
         assert html.count('"@type": "Product"') == 3, f"{c}: expected 3 Product JSON-LD"
         assert 'onclick=' not in html, f"{c}: inline onclick should be gone"
         assert 'data-reserve=' in html
@@ -129,6 +132,7 @@ def main():
     r = run_case("live-5", d5)
     for c in LANGS:
         assert r["files"][c].count('class="card"') == 5, f"{c}: expected 5 cards"
+        assert r["files"][c].count('class="gate-tab"') == 5, f"{c}: expected 5 gate tabs"
     assert r["feed_kr"].count("<item>") == 5 and len(r["ko_slot_dirs"]) == 5
     checks.append("live 5-product package (max): 5 cards × 6 languages · 5 KRW feed items · 5 Korean landing pages")
     shutil.rmtree(r["tmp"], ignore_errors=True)
