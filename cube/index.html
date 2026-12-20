@@ -345,7 +345,12 @@
     .footer-info a { color: var(--text-2); }
     .footer-info a:hover { color: var(--gold-2); }
     .footer-info .sep { margin: 0 8px; opacity: .4; }
+    .footer-info .nowrap { white-space: nowrap; }
     .footer-copy { margin-top: 8px; color: var(--faint); font-size: 11px; line-height: 1.7; }
+    @media (max-width: 640px) {
+      .footer-info .biznum { display: block; }
+      .footer-info .biznum .sep { display: none; }
+    }
 
     /* ---------- 상담·견적 모달 (#consult) ---------- */
     body.consult-open { overflow: hidden; }
@@ -1202,8 +1207,8 @@
         </div>
       </div>
       <div class="footer-info">
-        <p>상호 쇼츠 에볼브<span class="sep">·</span>대표 장시헌<span class="sep">·</span>사업자등록번호 601-03-37655</p>
-        <p>대표전화 <a href="tel:+821033580158">010-3358-0158</a><span class="sep">·</span><a href="mailto:shortsevolve.ai@gmail.com">shortsevolve.ai@gmail.com</a></p>
+        <p><span class="nowrap">상호 쇼츠 에볼브</span><span class="sep">·</span><span class="nowrap">대표 장시헌</span><span class="biznum"><span class="sep">·</span><span class="nowrap">사업자등록번호 601-03-37655</span></span></p>
+        <p><span class="nowrap">대표전화 <a href="tel:+821033580158">010-3358-0158</a></span><span class="sep">·</span><span class="nowrap"><a href="mailto:shortsevolve.ai@gmail.com">shortsevolve.ai@gmail.com</a></span></p>
         <p class="footer-copy">© 2026 SHORTS EVOLVE. 본 사이트는 방문 통계 분석을 위해 Google 애널리틱스(쿠키)를 사용하며, 개인을 식별하는 정보는 수집하지 않습니다.</p>
       </div>
     </div>
