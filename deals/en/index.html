@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
 <script>/* se-theme-init — 에볼브 게이트 기본: 라이트 · 3단계(그린→라이트→다크) se-theme */ (function(){var t='light';try{t=localStorage.getItem('se-theme')||'light';}catch(e){}if(t!=='light'&&t!=='green'&&t!=='dark'){t='light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <meta charset="utf-8">
@@ -25,6 +25,13 @@
 <link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/">
 <link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/">
 <link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/">
+<link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/">
+<link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/">
+<link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/">
+<link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/">
+<link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/">
+<link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/">
+<link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/">
 <link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/">
 <link rel="icon" href="https://shortsevolve.com/deals/assets/logo.jpg">
 <style>
@@ -190,6 +197,14 @@
   html[data-theme="green"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold)}
   html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
   html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
+  /* ── 아랍어 RTL · 태국어 조판 보정 (14개국어) ── */
+  html[dir="rtl"] *{letter-spacing:0!important}
+  html[dir="rtl"] body{direction:rtl;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.75}
+  html[dir="rtl"] .top,html[dir="rtl"] .top-right,html[dir="rtl"] .langs,html[dir="rtl"] .foot,html[dir="rtl"] .gate-tabs{direction:rtl}
+  html[dir="rtl"] .btn,html[dir="rtl"] .top-cta,html[dir="rtl"] .langs a,html[dir="rtl"] .gate-tab{text-align:center}
+  html[dir="rtl"] .panel input{text-align:right}
+  html[dir="rtl"] .panel input[name="email"]{direction:ltr;text-align:left}
+  html[lang="th"] body{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.7;word-break:normal;overflow-wrap:anywhere}
 </style>
 
 </head>
@@ -209,9 +224,16 @@
       <a href="/deals/es/">Español</a>
       <a href="/deals/fr/">Français</a>
       <a href="/deals/hi/">हिन्दी</a>
+      <a href="/deals/de/">Deutsch</a>
+      <a href="/deals/ar/">العربية</a>
+      <a href="/deals/pt/">Português</a>
+      <a href="/deals/it/">Italiano</a>
+      <a href="/deals/th/">ไทย</a>
+      <a href="/deals/id/">Bahasa Indonesia</a>
+      <a href="/deals/vi/">Tiếng Việt</a>
         </nav>
         <div class="theme-switch" role="group" aria-label="Theme"><button type="button" data-se-theme="green" aria-pressed="false" aria-label="Green" title="Green"><i class="ts-dot ts-g" aria-hidden="true"></i><span>Green</span></button><button type="button" data-se-theme="light" aria-pressed="false" aria-label="Light" title="Light"><i class="ts-dot ts-l" aria-hidden="true"></i><span>Light</span></button><button type="button" data-se-theme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><i class="ts-dot ts-d" aria-hidden="true"></i><span>Dark</span></button></div>
-        <a class="top-cta" href="/deals/partner/">Manufacturer Partnership →</a>
+        <a class="top-cta" href="/deals/partner/">Partner Storefront Application →</a>
       </div>
     </header>
     <section class="hero">
@@ -271,8 +293,8 @@
       <button class="gate-tab" type="button" role="tab" id="gate-tab-01" data-gate-tab="0" aria-selected="true" tabindex="0" aria-controls="gate-card-01" aria-label="GATE 01 — Slot 01 · Official Partner Product Coming Soon"><span class="gt-top">GATE</span><span class="gt-no">01</span><span class="gt-state">COMING SOON</span></button><button class="gate-tab" type="button" role="tab" id="gate-tab-02" data-gate-tab="1" aria-selected="false" tabindex="-1" aria-controls="gate-card-02" aria-label="GATE 02 — Slot 02 · Official Partner Product Coming Soon"><span class="gt-top">GATE</span><span class="gt-no">02</span><span class="gt-state">COMING SOON</span></button><button class="gate-tab" type="button" role="tab" id="gate-tab-03" data-gate-tab="2" aria-selected="false" tabindex="-1" aria-controls="gate-card-03" aria-label="GATE 03 — Slot 03 · Official Partner Product Coming Soon"><span class="gt-top">GATE</span><span class="gt-no">03</span><span class="gt-state">COMING SOON</span></button><button class="gate-tab" type="button" role="tab" id="gate-tab-04" data-gate-tab="3" aria-selected="false" tabindex="-1" aria-controls="gate-card-04" aria-label="GATE 04 — Slot 04 · Official Partner Product Coming Soon"><span class="gt-top">GATE</span><span class="gt-no">04</span><span class="gt-state">COMING SOON</span></button><button class="gate-tab" type="button" role="tab" id="gate-tab-05" data-gate-tab="4" aria-selected="false" tabindex="-1" aria-controls="gate-card-05" aria-label="GATE 05 — Slot 05 · Official Partner Product Coming Soon"><span class="gt-top">GATE</span><span class="gt-no">05</span><span class="gt-state">COMING SOON</span></button>
     </div>
     <footer class="foot">
-      <span>© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
-      <a href="/deals/partner/">Manufacturer Partnership →</a>
+      <span dir="ltr">© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
+      <a href="/deals/partner/">Partner Storefront Application →</a>
     </footer>
   </div>
   <script>window.__SE_RESERVE_SUBJ__ = 'Free launch reservation'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/en/';</script>

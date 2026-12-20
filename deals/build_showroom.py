@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-Shorts Evolve · Evolve Gate (에볼브 게이트) Global Showroom Engine  v2.2
+Shorts Evolve · Evolve Gate (에볼브 게이트) Global Showroom Engine  v2.3
 (Luxury boutique template: ivory · champagne gold · deep charcoal · coral accent · 1 + 4 gate showcase)
 ========================================================================
 Reads  deals/products.json  and compiles:
 
-  /deals/{en,ja,zh,es,fr,hi}/index.html   6 global language pages
-                                           (hreflang, Product & VideoObject JSON-LD)
+  /deals/{en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi}/index.html   13 global language pages
+                                           (hreflang, Product & VideoObject JSON-LD · ar = RTL)
+                                           + Korean main /deals/ = 14 languages in total
   /deals/{slug}/index.html                Korean product page for each ACTIVE slot
                                            (only generated in live mode; KRW JSON-LD)
   /deals/rotation.json                    one-table rotation manifest (runtime readable)
@@ -32,7 +33,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 KST = timezone(timedelta(hours=9))
 SITE = "https://shortsevolve.com"
 MAX_SLOTS = 5
-RESERVED_SLUGS = {"en", "ja", "zh", "es", "fr", "hi", "ko", "partner", "privacy", "terms", "assets"}
+RESERVED_SLUGS = {"en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "th", "id", "vi", "ko", "partner", "privacy", "terms", "assets"}
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,48}$")
 GENERATOR_MARK = "se-showroom-engine:slot-page"
 
@@ -49,7 +50,7 @@ LANGS = {
         "coming_note": "Official partner product · coming soon",
         "tab_coming": "COMING SOON",
         "video_label": "17s Product Demo Slot",
-        "partner_cta": "Manufacturer Partnership →",
+        "partner_cta": "Partner Storefront Application →",
         "modal_title": "Free Launch Reservation ($0)",
         "modal_desc": "No card required. We notify you first when the official partner deal opens.",
         "field_name": "Your Name",
@@ -72,7 +73,7 @@ LANGS = {
         "coming_note": "公式提携社商品・公開準備中",
         "tab_coming": "準備中",
         "video_label": "17秒 商品動画スロット",
-        "partner_cta": "メーカー出店申請 →",
+        "partner_cta": "パートナーストア出店申請 →",
         "modal_title": "0円 無料オープン予約",
         "modal_desc": "決済情報は不要です。公式オープン時に最優先でご案内します。",
         "field_name": "お名前",
@@ -95,7 +96,7 @@ LANGS = {
         "coming_note": "官方合作品牌商品 · 筹备中",
         "tab_coming": "即将上线",
         "video_label": "17秒 产品短视频展位",
-        "partner_cta": "厂家直供入驻 →",
+        "partner_cta": "合作伙伴店铺入驻申请 →",
         "modal_title": "0元 开售提醒免费预约",
         "modal_desc": "无需填写银行卡。官方合作商品上线时第一时间通知您。",
         "field_name": "您的姓名",
@@ -118,7 +119,7 @@ LANGS = {
         "coming_note": "Producto de socio oficial · próximamente",
         "tab_coming": "PRÓXIMAMENTE",
         "video_label": "Espacio de Video 17s",
-        "partner_cta": "Alianza Fabricantes →",
+        "partner_cta": "Solicitud de tienda para socios →",
         "modal_title": "Reserva Gratuita ($0)",
         "modal_desc": "Sin tarjeta. Te avisamos primero cuando abra la oferta oficial.",
         "field_name": "Nombre",
@@ -141,7 +142,7 @@ LANGS = {
         "coming_note": "Produit partenaire officiel · bientôt",
         "tab_coming": "BIENTÔT",
         "video_label": "Emplacement Vidéo 17s",
-        "partner_cta": "Partenariat Fabricant →",
+        "partner_cta": "Demande de boutique partenaire →",
         "modal_title": "Réservation Gratuite (0 $)",
         "modal_desc": "Aucune carte requise. Soyez informé dès le lancement officiel.",
         "field_name": "Nom",
@@ -164,7 +165,7 @@ LANGS = {
         "coming_note": "आधिकारिक साझेदार उत्पाद · जल्द आ रहा है",
         "tab_coming": "जल्द आ रहा",
         "video_label": "17s वीडियो डेमो स्लॉट",
-        "partner_cta": "निर्माता साझेदारी →",
+        "partner_cta": "पार्टनर स्टोरफ्रंट आवेदन →",
         "modal_title": "निःशुल्क लॉन्च बुकिंग ($0)",
         "modal_desc": "कोई कार्ड आवश्यक नहीं। आधिकारिक लॉन्च पर सबसे पहले सूचना पाएं।",
         "field_name": "आपका नाम",
@@ -174,6 +175,167 @@ LANGS = {
         "done_msg": "बुकिंग प्राप्त हुई! लॉन्च होते ही हम आपको ईमेल करेंगे।",
         "err_msg": "अभी भेजा नहीं जा सका। कृपया फिर से प्रयास करें या shortsevolve.ai@gmail.com पर लिखें।",
         "privacy_note": "भेजने पर आप हमारी <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">गोपनीयता नीति</a> से सहमत होते हैं।"
+    },
+    "de": {
+        "name": "Deutsch",
+        "path": "/deals/de/",
+        "title": "EVOLVE GATE · Globaler One-Deal-Showroom",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
+        "headline": "Kuratierte Manufaktur-Angebote · Direkt weltweit",
+        "sub": "Evolve Gate ist das globale Tor, durch das ein gewöhnliches Produkt zum Meisterstück reift. Ein Highlight-Produkt nach dem anderen, mit einer echten 17-Sekunden-Demo. Kostenlose Vormerkung ($0) — bezahlt wird erst nach dem offiziellen Start.",
+        "cta": "Kostenlos vormerken ($0)",
+        "standby_price": "Preis zum Start",
+        "coming_note": "Offizielles Partnerprodukt · bald verfügbar",
+        "tab_coming": "BALD VERFÜGBAR",
+        "video_label": "17-Sekunden-Produktvideo",
+        "partner_cta": "Partner-Storefront-Bewerbung →",
+        "modal_title": "Kostenlose Start-Reservierung ($0)",
+        "modal_desc": "Keine Karte erforderlich. Wir benachrichtigen Sie zuerst, sobald das offizielle Partnerangebot öffnet.",
+        "field_name": "Ihr Name",
+        "field_email": "E-Mail-Adresse",
+        "field_country": "Lieferland",
+        "submit": "Kostenlos reservieren ($0)",
+        "done_msg": "Reservierung eingegangen! Zum Start benachrichtigen wir Sie zuerst per E-Mail.",
+        "err_msg": "Senden ist gerade nicht möglich. Bitte erneut versuchen oder an shortsevolve.ai@gmail.com schreiben.",
+        "privacy_note": "Mit dem Absenden stimmen Sie unserer <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">Datenschutzerklärung</a> zu."
+    },
+    "ar": {
+        "name": "العربية",
+        "path": "/deals/ar/",
+        "title": "EVOLVE GATE · معرض عالمي لصفقة واحدة",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
+        "headline": "عروض مختارة من كبار المصنّعين · توصيل مباشر إلى أنحاء العالم",
+        "sub": "إيفولف غيت (Evolve Gate) هي البوابة العالمية التي يتحوّل عبرها المنتج العادي إلى تحفة فنية. منتج واحد متصدّر في كل مرة، مع عرض حقيقي مدته 17 ثانية. حجز مجاني ($0) — والدفع فقط بعد الإطلاق الرسمي.",
+        "cta": "حجز مجاني ($0)",
+        "standby_price": "يُعلن عند الإطلاق",
+        "coming_note": "منتج شريك رسمي · قريبًا",
+        "tab_coming": "قريبًا",
+        "video_label": "مساحة عرض المنتج 17 ثانية",
+        "partner_cta": "طلب انضمام الشركاء ←",
+        "modal_title": "حجز مجاني للإطلاق ($0)",
+        "modal_desc": "لا حاجة إلى بطاقة. سنُعلمك أولًا عند فتح عرض الشريك الرسمي.",
+        "field_name": "الاسم",
+        "field_email": "البريد الإلكتروني",
+        "field_country": "دولة التوصيل",
+        "submit": "احجز مجانًا ($0)",
+        "done_msg": "تم استلام الحجز! سنراسلك عبر البريد الإلكتروني أولًا عند الإطلاق.",
+        "err_msg": "تعذّر الإرسال الآن. يُرجى المحاولة مرة أخرى أو مراسلتنا على shortsevolve.ai@gmail.com.",
+        "privacy_note": "بالإرسال فإنك توافق على <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">سياسة الخصوصية</a>."
+    },
+    "pt": {
+        "name": "Português",
+        "path": "/deals/pt/",
+        "title": "EVOLVE GATE · Showroom Global de Oferta Única",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
+        "headline": "Ofertas Selecionadas de Fabricantes · Direto para Todo o Mundo",
+        "sub": "O Evolve Gate é o portal global onde um produto comum evolui para uma obra-prima. Um produto destaque por vez, com demonstração real de 17 segundos. Reserva gratuita ($0) — o pagamento só acontece após o lançamento oficial.",
+        "cta": "Reserva Grátis ($0)",
+        "standby_price": "Divulgado no lançamento",
+        "coming_note": "Produto de parceiro oficial · em breve",
+        "tab_coming": "EM BREVE",
+        "video_label": "Espaço de Vídeo 17s",
+        "partner_cta": "Solicitação de Loja Parceira →",
+        "modal_title": "Reserva Gratuita de Lançamento ($0)",
+        "modal_desc": "Não é preciso cartão. Avisamos você primeiro quando a oferta do parceiro oficial abrir.",
+        "field_name": "Seu nome",
+        "field_email": "E-mail",
+        "field_country": "País de entrega",
+        "submit": "Reservar Grátis ($0)",
+        "done_msg": "Reserva recebida! Avisaremos você primeiro por e-mail no lançamento.",
+        "err_msg": "Não foi possível enviar agora. Tente novamente ou escreva para shortsevolve.ai@gmail.com.",
+        "privacy_note": "Ao enviar, você concorda com nossa <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">Política de Privacidade</a>."
+    },
+    "it": {
+        "name": "Italiano",
+        "path": "/deals/it/",
+        "title": "EVOLVE GATE · Showroom Globale Offerta Unica",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
+        "headline": "Offerte Selezionate dei Produttori · Dirette in Tutto il Mondo",
+        "sub": "Evolve Gate è la porta globale attraverso cui un prodotto comune si trasforma in un capolavoro. Un prodotto protagonista alla volta, con una demo reale di 17 secondi. Prenotazione gratuita ($0): si paga solo dopo il lancio ufficiale.",
+        "cta": "Prenotazione Gratuita ($0)",
+        "standby_price": "Svelato al lancio",
+        "coming_note": "Prodotto ufficiale del partner · in arrivo",
+        "tab_coming": "PROSSIMAMENTE",
+        "video_label": "Spazio Video 17s",
+        "partner_cta": "Richiesta Negozio Partner →",
+        "modal_title": "Prenotazione Gratuita al Lancio ($0)",
+        "modal_desc": "Nessuna carta richiesta. Ti avvisiamo per primo quando apre l'offerta ufficiale del partner.",
+        "field_name": "Il tuo nome",
+        "field_email": "Indirizzo e-mail",
+        "field_country": "Paese di spedizione",
+        "submit": "Prenota Gratis ($0)",
+        "done_msg": "Prenotazione ricevuta! Ti avviseremo per primo via e-mail al lancio.",
+        "err_msg": "Invio non riuscito in questo momento. Riprova o scrivi a shortsevolve.ai@gmail.com.",
+        "privacy_note": "Inviando accetti la nostra <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">Informativa sulla Privacy</a>."
+    },
+    "th": {
+        "name": "ไทย",
+        "path": "/deals/th/",
+        "title": "EVOLVE GATE · โชว์รูมดีลพิเศษระดับโลก",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
+        "headline": "สินค้าคัดสรรจากผู้ผลิต · จัดส่งตรงทั่วโลก",
+        "sub": "Evolve Gate คือประตูสู่ระดับโลกที่สินค้าธรรมดาจะยกระดับเป็นผลงานชิ้นเอก นำเสนอสินค้าไฮไลต์ครั้งละหนึ่งชิ้นพร้อมวิดีโอสาธิตจริง 17 วินาที จองฟรี ($0) — ชำระเงินเมื่อเปิดตัวอย่างเป็นทางการเท่านั้น",
+        "cta": "จองฟรี ($0)",
+        "standby_price": "ประกาศราคาเมื่อเปิดตัว",
+        "coming_note": "สินค้าพาร์ตเนอร์ทางการ · เร็ว ๆ นี้",
+        "tab_coming": "เร็ว ๆ นี้",
+        "video_label": "ช่องวิดีโอสินค้า 17 วินาที",
+        "partner_cta": "สมัครเข้าร่วมพาร์ตเนอร์ →",
+        "modal_title": "จองฟรีแจ้งเตือนเปิดตัว ($0)",
+        "modal_desc": "ไม่ต้องใช้บัตร เราจะแจ้งให้คุณทราบก่อนใครเมื่อดีลพาร์ตเนอร์ทางการเปิด",
+        "field_name": "ชื่อของคุณ",
+        "field_email": "อีเมล",
+        "field_country": "ประเทศที่จัดส่ง",
+        "submit": "จองฟรี ($0)",
+        "done_msg": "ได้รับการจองแล้ว! เราจะอีเมลแจ้งคุณก่อนใครเมื่อเปิดตัว",
+        "err_msg": "ไม่สามารถส่งได้ในขณะนี้ โปรดลองอีกครั้งหรืออีเมลถึง shortsevolve.ai@gmail.com",
+        "privacy_note": "การส่งข้อมูลถือว่าคุณยอมรับ<a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">นโยบายความเป็นส่วนตัว</a>ของเรา"
+    },
+    "id": {
+        "name": "Bahasa Indonesia",
+        "path": "/deals/id/",
+        "title": "EVOLVE GATE · Showroom Global Satu-Deal",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
+        "headline": "Penawaran Pilihan Produsen · Langsung ke Seluruh Dunia",
+        "sub": "Evolve Gate adalah gerbang global tempat produk biasa berevolusi menjadi mahakarya. Satu produk unggulan setiap kali, dengan demo asli 17 detik. Reservasi gratis ($0) — bayar hanya setelah peluncuran resmi.",
+        "cta": "Reservasi Gratis ($0)",
+        "standby_price": "Diumumkan saat peluncuran",
+        "coming_note": "Produk partner resmi · segera hadir",
+        "tab_coming": "SEGERA HADIR",
+        "video_label": "Slot Video Produk 17 Detik",
+        "partner_cta": "Pengajuan Toko Partner →",
+        "modal_title": "Reservasi Gratis Peluncuran ($0)",
+        "modal_desc": "Tanpa kartu. Kami akan mengabari Anda lebih dulu saat penawaran partner resmi dibuka.",
+        "field_name": "Nama Anda",
+        "field_email": "Alamat email",
+        "field_country": "Negara pengiriman",
+        "submit": "Reservasi Gratis ($0)",
+        "done_msg": "Reservasi diterima! Kami akan mengirim email lebih dulu saat peluncuran.",
+        "err_msg": "Belum dapat dikirim. Silakan coba lagi atau kirim email ke shortsevolve.ai@gmail.com.",
+        "privacy_note": "Dengan mengirim, Anda menyetujui <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">Kebijakan Privasi</a> kami."
+    },
+    "vi": {
+        "name": "Tiếng Việt",
+        "path": "/deals/vi/",
+        "title": "EVOLVE GATE · Showroom Toàn Cầu Ưu Đãi Độc Quyền",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
+        "headline": "Ưu Đãi Tuyển Chọn Từ Nhà Sản Xuất · Giao Trực Tiếp Toàn Cầu",
+        "sub": "Evolve Gate là cánh cửa toàn cầu biến sản phẩm bình thường thành kiệt tác. Mỗi lần một sản phẩm chủ lực cùng video demo thực tế 17 giây. Đặt trước miễn phí ($0) — chỉ thanh toán sau khi ra mắt chính thức.",
+        "cta": "Đặt Trước Miễn Phí ($0)",
+        "standby_price": "Công bố khi ra mắt",
+        "coming_note": "Sản phẩm đối tác chính thức · sắp ra mắt",
+        "tab_coming": "SẮP RA MẮT",
+        "video_label": "Khung Video Sản Phẩm 17 Giây",
+        "partner_cta": "Đăng Ký Gian Hàng Đối Tác →",
+        "modal_title": "Đặt Trước Miễn Phí Khi Ra Mắt ($0)",
+        "modal_desc": "Không cần thẻ. Chúng tôi sẽ thông báo cho bạn đầu tiên khi ưu đãi đối tác chính thức mở.",
+        "field_name": "Họ tên",
+        "field_email": "Địa chỉ email",
+        "field_country": "Quốc gia nhận hàng",
+        "submit": "Đặt Trước Miễn Phí ($0)",
+        "done_msg": "Đã nhận đặt trước! Chúng tôi sẽ gửi email thông báo cho bạn đầu tiên khi ra mắt.",
+        "err_msg": "Hiện chưa gửi được. Vui lòng thử lại hoặc gửi email đến shortsevolve.ai@gmail.com.",
+        "privacy_note": "Khi gửi, bạn đồng ý với <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">Chính sách Quyền riêng tư</a> của chúng tôi."
     }
 }
 
@@ -202,7 +364,9 @@ ALL_LANG_CODES = ["ko"] + list(LANGS.keys())
 SITE_PATH_FOR_LANG = {"ko": "/deals/"}
 for _c, _i in LANGS.items():
     SITE_PATH_FOR_LANG[_c] = _i["path"]
-OG_LOCALE = {"en": "en_US", "ja": "ja_JP", "zh": "zh_CN", "es": "es_ES", "fr": "fr_FR", "hi": "hi_IN"}
+OG_LOCALE = {"en": "en_US", "ja": "ja_JP", "zh": "zh_CN", "es": "es_ES", "fr": "fr_FR", "hi": "hi_IN",
+            "de": "de_DE", "ar": "ar_AR", "pt": "pt_BR", "it": "it_IT", "th": "th_TH", "id": "id_ID", "vi": "vi_VN"}
+RTL_LANGS = {"ar"}
 
 
 class ValidationError(Exception):
@@ -570,6 +734,14 @@ CARD_CSS = """
   html[data-theme="green"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold)}
   html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
   html[data-theme="green"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
+  /* ── 아랍어 RTL · 태국어 조판 보정 (14개국어) ── */
+  html[dir="rtl"] *{letter-spacing:0!important}
+  html[dir="rtl"] body{direction:rtl;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.75}
+  html[dir="rtl"] .top,html[dir="rtl"] .top-right,html[dir="rtl"] .langs,html[dir="rtl"] .foot,html[dir="rtl"] .gate-tabs{direction:rtl}
+  html[dir="rtl"] .btn,html[dir="rtl"] .top-cta,html[dir="rtl"] .langs a,html[dir="rtl"] .gate-tab{text-align:center}
+  html[dir="rtl"] .panel input{text-align:right}
+  html[dir="rtl"] .panel input[name="email"]{direction:ltr;text-align:left}
+  html[lang="th"] body{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.7;word-break:normal;overflow-wrap:anywhere}
 """
 
 THEME_INIT = ('<script>/* se-theme-init — 에볼브 게이트 기본: 라이트 · 3단계(그린→라이트→다크) se-theme */ '
@@ -584,6 +756,13 @@ THEME_LABELS = {
     "es": ("Verde", "Claro", "Oscuro"),
     "fr": ("Vert", "Clair", "Sombre"),
     "hi": ("ग्रीन", "लाइट", "डार्क"),
+    "de": ("Grün", "Hell", "Dunkel"),
+    "ar": ("أخضر", "فاتح", "داكن"),
+    "pt": ("Verde", "Claro", "Escuro"),
+    "it": ("Verde", "Chiaro", "Scuro"),
+    "th": ("เขียว", "สว่าง", "มืด"),
+    "id": ("Hijau", "Terang", "Gelap"),
+    "vi": ("Xanh lá", "Sáng", "Tối"),
 }
 
 def theme_btn(code):
@@ -799,10 +978,13 @@ def render_lang_page(data, code, ui):
     jsonld = build_json_ld(data, code)
     cards_html = [_card_html(data, s, code, ui, tabbed=True) for s in data.get("slots", [])]
     tabs_html = _gate_tabs_html(data, code, ui)
-    close_label = {"ja": "閉じる", "zh": "关闭", "es": "Cerrar", "fr": "Fermer", "hi": "बंद करें"}.get(code, "Close")
+    close_label = {"ja": "閉じる", "zh": "关闭", "es": "Cerrar", "fr": "Fermer", "hi": "बंद करें",
+                   "de": "Schließen", "ar": "إغلاق", "pt": "Fechar", "it": "Chiudi",
+                   "th": "ปิด", "id": "Tutup", "vi": "Đóng"}.get(code, "Close")
+    direction = "rtl" if code in RTL_LANGS else "ltr"
 
     return f'''<!doctype html>
-<html lang="{code}" data-theme="light">
+<html lang="{code}" dir="{direction}" data-theme="light">
 <head>
 {THEME_INIT}
 <meta charset="utf-8">
@@ -853,7 +1035,7 @@ def render_lang_page(data, code, ui):
       {tabs_html}
     </div>
     <footer class="foot">
-      <span>© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
+      <span dir="ltr">© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
       <a href="/deals/partner/">{esc(ui["partner_cta"])}</a>
     </footer>
   </div>
@@ -1091,8 +1273,8 @@ def main():
     with open(os.path.join(BASE_DIR, "feed-en.xml"), "w", encoding="utf-8") as f:
         f.write(build_feed_xml(data, "USD"))
 
-    print(f"Built 6 global language pages + {len(active)} Korean slot page(s) + rotation.json + feed.xml + feed-en.xml "
-          f"(mode={mode}, active={len(active)}/{len(data.get('slots', []))})")
+    print(f"Built {len(LANGS)} global language pages + {len(active)} Korean slot page(s) + rotation.json + feed.xml + feed-en.xml "
+          f"(mode={mode}, active={len(active)}/{len(data.get('slots', []))}, languages={len(ALL_LANG_CODES)})")
 
 
 if __name__ == "__main__":

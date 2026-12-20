@@ -86,7 +86,7 @@
           },
           "i18n": {
             "type": "object",
-            "required": ["ko", "en", "ja", "zh", "es", "fr", "hi"],
+            "required": ["ko", "en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "th", "id", "vi"],
             "additionalProperties": false,
             "properties": {
               "ko": { "$ref": "#/$defs/loc" },
@@ -95,7 +95,14 @@
               "zh": { "$ref": "#/$defs/loc" },
               "es": { "$ref": "#/$defs/loc" },
               "fr": { "$ref": "#/$defs/loc" },
-              "hi": { "$ref": "#/$defs/loc" }
+              "hi": { "$ref": "#/$defs/loc" },
+              "de": { "$ref": "#/$defs/loc" },
+              "ar": { "$ref": "#/$defs/loc" },
+              "pt": { "$ref": "#/$defs/loc" },
+              "it": { "$ref": "#/$defs/loc" },
+              "th": { "$ref": "#/$defs/loc" },
+              "id": { "$ref": "#/$defs/loc" },
+              "vi": { "$ref": "#/$defs/loc" }
             }
           }
         }

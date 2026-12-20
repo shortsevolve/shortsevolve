@@ -1,7 +1,8 @@
 # 에볼브 게이트(2트랙) 글로벌 쇼룸 엔진 — 상품 탑승 매뉴얼
 
 `deals/products.json` 하나로 **한 회사(브랜드)의 상품 3~5개(최대 5개) 패키지**와
-**원테이블 로테이션**을 7개 국어 쇼룸으로 즉시 변환하는 엔진입니다.
+**원테이블 로테이션**을 14개 국어 쇼룸으로 즉시 변환하는 엔진입니다.
+(한국어 메인 `/deals/` + 13개 국어 자동 생성 페이지 = `en, ja, zh, es, fr, hi, de, ar, pt, it, th, id, vi` · 아랍어 `ar`는 RTL)
 
 ## 구성 파일
 
@@ -10,11 +11,11 @@
 | `deals/products.json` | 지금 라이브에 쓰는 데이터. 현재는 `mode: "standby"`, 슬롯 01~05 전부 자리 표시(준비 중). |
 | `deals/products.example.json` | 한 회사 4개 상품 패키지 + 로테이션 템플릿(자리 표시용 예시, 실제 상품 아님). 복사해서 씁니다. |
 | `deals/products.schema.json` | 위 JSON의 구조 정의(JSON Schema 2020-12). |
-| `deals/build_showroom.py` | 변환 엔진(v2.2 · 아이보리·샴페인 골드·딥 차콜·코랄 럭셔리 1+4 쇼룸 템플릿). `python3 deals/build_showroom.py` 로 실행. |
+| `deals/build_showroom.py` | 변환 엔진(v2.3 · 아이보리·샴페인 골드·딥 차콜·코랄 럭셔리 1+4 쇼룸 템플릿 · 14개국어 · 아랍어 RTL). `python3 deals/build_showroom.py` 로 실행. |
 | `deals/test_engine.py` | 엔진 격리 테스트(임시 폴더에서 3개·5개 패키지, 초과 슬롯 오류 등 검증 — 라이브 파일 무변경). |
 | `deals/rotation.json` | 엔진이 만드는 로테이션 목록(런타임에서 읽을 수 있음). |
 | `deals/feed.xml` · `feed-en.xml` | 구글 판매자 센터용 KRW / USD 상품 피드. |
-| `deals/{en,ja,zh,es,fr,hi}/index.html` | 6개 국어 쇼룸 페이지(한국어 메인 `/deals/` 와 합쳐 7개 국어). |
+| `deals/{en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi}/index.html` | 13개 국어 쇼룸 페이지(한국어 메인 `/deals/` 와 합쳐 14개 국어). `ar`만 `dir="rtl"`. |
 | `deals/{slug}/index.html` | **live 모드에서 active 상품만** 생성되는 한국어 상품 랜딩(피드의 `link` 도착지). |
 
 ## 상품 탑승 절차 (월요일 1호 패키지 확정 시)
@@ -23,21 +24,21 @@
 2. 아래 값을 채운다.
    - `package`: `company_id`, `company_name`(한글), `company_name_en`, `logo`, `country`, `max_products: 5`
    - `slots`: 그 회사의 **상품 3~5개 (최대 5개)**. 슬롯마다
-     - `slot` 1~5, `id`(예: `SLOT-01` 또는 자체 SKU), `slug`(URL용 영문 소문자·하이픈, 예약어 `en/ja/zh/es/fr/hi/partner/privacy/terms/assets` 불가)
+     - `slot` 1~5, `id`(예: `SLOT-01` 또는 자체 SKU), `slug`(URL용 영문 소문자·하이픈, 예약어 `en/ja/zh/es/fr/hi/de/ar/pt/it/th/id/vi/ko/partner/privacy/terms/assets` 불가)
      - `active: true`, `brand`, `gtin`(있으면), `availability` (`in stock` / `preorder` / `out of stock` / `backorder`)
-     - `price_krw`, `price_usd` (둘 다 0보다 커야 함 — 6개 국어 페이지는 USD로 표시)
+     - `price_krw`, `price_usd` (둘 다 0보다 커야 함 — 한국어 외 13개 국어 페이지는 USD로 표시)
      - `global_shipping: true` 인 슬롯만 USD 피드(`feed-en.xml`)에 들어감
      - `image` (절대 URL), `video` (`enabled: true` + `url` + `poster` + `duration_iso`)
-     - `i18n`: `ko, en, ja, zh, es, fr, hi` 7개 언어 각각 `title`·`line`
+     - `i18n`: `ko, en, ja, zh, es, fr, hi, de, ar, pt, it, th, id, vi` 14개 언어 각각 `title`·`line`
    - `rotation`: `enabled: true`, `order`(슬러 slug 3~5개, 노출 순서), `interval_days`(보통 1), `start_date`(ISO, 예: `2026-12-22T09:00:00+09:00`)
 3. `mode` 를 `"live"` 로 바꾼다.
 4. 실행:
    ```
    python3 deals/build_showroom.py
    ```
-   - 경고(`WARN:`)가 나오면 내용을 확인한다. 슬롯 6개 이상·7개 언어 누락·가격 0 등은 오류로 멈춘다.
+   - 경고(`WARN:`)가 나오면 내용을 확인한다. 슬롯 6개 이상·14개 언어 누락·가격 0 등은 오류로 멈춘다.
 5. 결과 확인:
-   - 6개 국어 페이지: `deals/{en,ja,zh,es,fr,hi}/index.html` — `active` 슬롯 카드, `Product`/`VideoObject` JSON-LD, `index, follow` 로 전환됨
+   - 13개 국어 페이지: `deals/{en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi}/index.html` — `active` 슬롯 카드, `Product`/`VideoObject` JSON-LD, `index, follow` 로 전환됨
    - 한국어 상품 랜딩: `deals/{slug}/index.html` (active 슬롯만)
    - 피드: `deals/feed.xml` (KRW, active 전부), `deals/feed-en.xml` (USD, `global_shipping` 인 active)
    - `deals/rotation.json`
