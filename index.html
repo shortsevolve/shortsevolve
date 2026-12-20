@@ -9,10 +9,10 @@
   gtag('js', new Date());
   gtag('config', 'G-SFYTT2GVT5');
 </script>
-<script>/* se-theme-init — 트랙 1 명품 다크 기본 (초록 강제 제거) */ (function(){var t="dark";try{t=localStorage.getItem("se-theme")||"dark";}catch(e){}if(t!=="light"){t="dark";}document.documentElement.setAttribute("data-theme",t);})();</script>
+<script>/* se-theme-init — 트랙 1 기본: 딥 포레스트 다크 · 3단계(그린→라이트→다크) se-theme */ (function(){var t="dark";try{t=localStorage.getItem("se-theme")||"dark";}catch(e){}if(t!=="light"&&t!=="green"&&t!=="dark"){t="dark";}document.documentElement.setAttribute("data-theme",t);})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080B12">
+  <meta name="theme-color" content="#051C16">
   <meta name="description" content="시선을 훔치고 문의를 부르는 전문 영상 제작 스튜디오. 17초 쇼츠부터 가로 롱폼·기업 브랜드 영상까지 맞춤 제작하는 쇼츠 에볼브. 무료 17초 맞춤 샘플로 퀄리티를 먼저 확인하세요.">
   <link rel="canonical" href="https://shortsevolve.com/">
   <link rel="alternate" hreflang="ko" href="https://shortsevolve.com/">
@@ -42,23 +42,23 @@
        ============================================================ */
     :root {
       color-scheme: dark;
-      --bg: #080B12;
-      --bg-2: #0E131F;
-      --bg-3: #131A2A;
-      --surface: rgba(255,255,255,.032);
-      --surface-2: rgba(255,255,255,.06);
-      --text: #F8FAFC;
-      --text-2: #C9D2E0;
-      --muted: #8E9BB0;
-      --faint: #5E6A7E;
+      --bg: #051C16;
+      --bg-2: #07261E;
+      --bg-3: #092D24;
+      --surface: rgba(234,251,243,.045);
+      --surface-2: rgba(234,251,243,.08);
+      --text: #F2FBF7;
+      --text-2: #CBE7DC;
+      --muted: #A9D6C4;
+      --faint: #8CBBAA;
       --gold: #D4AF37;
       --gold-2: #E5C76B;
       --gold-soft: rgba(212,175,55,.12);
-      --line: rgba(248,250,252,.09);
-      --line-2: rgba(248,250,252,.18);
+      --line: rgba(242,251,247,.09);
+      --line-2: rgba(242,251,247,.18);
       --line-gold: rgba(212,175,55,.32);
       --btn-ink: #0B0B0F;
-      --head-bg: rgba(8,11,18,.82);
+      --head-bg: rgba(5,28,22,.84);
       --shadow: 0 30px 80px rgba(0,0,0,.55);
       --max: 1180px;
       --radius: 20px;
@@ -66,24 +66,45 @@
     }
     html[data-theme="light"] {
       color-scheme: light;
-      --bg: #F6F4EE;
-      --bg-2: #FBFAF7;
-      --bg-3: #FFFFFF;
-      --surface: rgba(255,255,255,.72);
+      --bg: #F5F7F3;
+      --bg-2: #F8F5EE;
+      --bg-3: #FCFAF4;
+      --surface: rgba(255,253,247,.72);
       --surface-2: rgba(18,21,28,.05);
       --text: #12151C;
       --text-2: #333B4A;
-      --muted: #5E6779;
-      --faint: #8A93A3;
-      --gold: #9A7A1F;
+      --muted: #555F6E;
+      --faint: #6B7583;
+      --gold: #8A6A16;
       --gold-2: #7E6213;
       --gold-soft: rgba(154,122,31,.10);
       --line: rgba(18,21,28,.10);
       --line-2: rgba(18,21,28,.20);
       --line-gold: rgba(154,122,31,.36);
       --btn-ink: #FFFFFF;
-      --head-bg: rgba(246,244,238,.86);
+      --head-bg: rgba(245,247,243,.88);
       --shadow: 0 24px 60px rgba(18,21,28,.14);
+    }
+    html[data-theme="green"] {
+      color-scheme: dark;
+      --bg: #0B4E3D;
+      --bg-2: #0D3F32;
+      --bg-3: #0F5644;
+      --surface: rgba(234,251,243,.06);
+      --surface-2: rgba(234,251,243,.11);
+      --text: #F2FBF7;
+      --text-2: #D7F3E8;
+      --muted: #B5DCCE;
+      --faint: #A3CFBF;
+      --gold: #E5C76B;
+      --gold-2: #F0D98A;
+      --gold-soft: rgba(229,199,107,.14);
+      --line: rgba(234,251,243,.12);
+      --line-2: rgba(234,251,243,.24);
+      --line-gold: rgba(229,199,107,.40);
+      --btn-ink: #0B0B0F;
+      --head-bg: rgba(11,78,61,.88);
+      --shadow: 0 30px 80px rgba(0,0,0,.42);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: calc(var(--head-h) + 16px); }
@@ -121,6 +142,23 @@
     .head-actions { display: flex; align-items: center; gap: 10px; }
     .theme-toggle { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); font-size: 14px; line-height: 1; cursor: pointer; transition: border-color .2s ease, color .2s ease; }
     .theme-toggle:hover { border-color: var(--line-gold); color: var(--gold-2); }
+
+    /* ── 3단계 테마 스위처 [그린 | 라이트 | 다크] (순환 순서 green → light → dark) ── */
+    .theme-switch { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; padding: 3px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); }
+    .theme-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 26px; padding: 0 9px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 10.5px; font-weight: 800; letter-spacing: .01em; line-height: 1; cursor: pointer; white-space: nowrap; transition: background-color .18s ease, color .18s ease; }
+    .theme-switch button:hover { color: var(--text); }
+    .theme-switch button[aria-pressed="true"] { background: var(--gold-soft); color: var(--gold-2); box-shadow: inset 0 0 0 1px var(--line-gold); }
+    .theme-switch button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .theme-switch .ts-dot { display: none; width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+    .theme-switch .ts-g { background: #34D399; }
+    .theme-switch .ts-l { background: #F8F5EE; box-shadow: inset 0 0 0 1px rgba(18,21,28,.28); }
+    .theme-switch .ts-d { background: #051C16; box-shadow: inset 0 0 0 1px rgba(242,251,247,.55); }
+    @media (max-width: 640px) {
+      .theme-switch { padding: 2px; gap: 1px; }
+      .theme-switch button { min-width: 24px; min-height: 24px; padding: 0 5px; }
+      .theme-switch button span { display: none; }
+      .theme-switch .ts-dot { display: block; }
+    }
     .head-cta { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 999px; background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--btn-ink); font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 8px 22px rgba(212,175,55,.22); transition: transform .2s ease, box-shadow .2s ease; }
     .head-cta:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(212,175,55,.30); }
     .menu-btn { display: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; line-height: 1; cursor: pointer; }
@@ -374,6 +412,9 @@
     .field input::placeholder, .field textarea::placeholder { color: var(--faint); opacity: 1; }
     .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
     .field textarea { min-height: 76px; resize: vertical; }
+    html[data-theme="dark"] .field input, html[data-theme="dark"] .field select, html[data-theme="dark"] .field textarea { background: #03130E; }
+    html[data-theme="green"] .field input, html[data-theme="green"] .field select, html[data-theme="green"] .field textarea { background: #062E25; }
+    html[data-theme="green"] .field input::placeholder, html[data-theme="green"] .field textarea::placeholder { color: #A3CFBF; }
     .field.has-error input, .field.has-error textarea { border-color: #E36A6A; box-shadow: 0 0 0 3px rgba(227,106,106,.14); }
     .consult-error { margin: 0 0 10px; color: #FF9E9E; font-size: 11.5px; line-height: 1.55; }
     .consult-fallback { margin: 0 0 12px; padding: 12px 13px; border: 1px solid var(--line-gold); border-radius: 12px; background: var(--gold-soft); }
@@ -779,7 +820,11 @@
         <a href="./guide/">매거진</a>
       </nav>
       <div class="head-actions">
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="라이트 모드로 전환" title="화면 밝기 전환">◐</button>
+                <div class="theme-switch" role="group" aria-label="테마 선택 (그린·라이트·다크)">
+          <button type="button" data-se-theme="green" aria-pressed="false" aria-label="그린 테마" title="그린 테마 (포레스트 에메랄드)"><i class="ts-dot ts-g" aria-hidden="true"></i><span>그린</span></button>
+          <button type="button" data-se-theme="light" aria-pressed="false" aria-label="라이트 테마" title="라이트 테마 (크림·세이지)"><i class="ts-dot ts-l" aria-hidden="true"></i><span>라이트</span></button>
+          <button type="button" data-se-theme="dark" aria-pressed="false" aria-label="다크 테마" title="다크 테마 (딥 포레스트)"><i class="ts-dot ts-d" aria-hidden="true"></i><span>다크</span></button>
+        </div>
         <a class="head-cta" href="#consult" data-consult-open aria-haspopup="dialog">상담·견적 문의</a>
         <button class="menu-btn" type="button" data-menu-toggle aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">☰</button>
       </div>
@@ -1501,27 +1546,44 @@
 })();
   </script>
 
-  <script>/* se-theme-toggle — 트랙 1 다크 ↔ 라이트 */
+  <script>/* se-theme-switch — 3단계 테마 [그린 | 라이트 | 다크] · 루프 green → light → dark → green (기본: 다크) */
   (function(){
     var root = document.documentElement, KEY = 'se-theme';
     var meta = document.querySelector('meta[name="theme-color"]');
-    var BG = { dark: '#080B12', light: '#F6F4EE' };
+    var DEFAULT = 'dark';
+    var LOOP = ['green', 'light', 'dark'];
+    var BG = { dark: '#051C16', green: '#0B4E3D', light: '#F5F7F3' };
+    function norm(t){ return (t === 'light' || t === 'green' || t === 'dark') ? t : DEFAULT; }
     function paint(t){
-      if (t !== 'light') t = 'dark';
+      t = norm(t);
       root.setAttribute('data-theme', t);
       if (meta) meta.setAttribute('content', BG[t]);
-      var b = document.querySelector('[data-theme-toggle]');
-      if (b) b.setAttribute('aria-label', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+      var list = document.querySelectorAll('[data-se-theme]');
+      for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed', list[i].getAttribute('data-se-theme') === t ? 'true' : 'false');
+      }
       return t;
     }
-    var btn = document.querySelector('[data-theme-toggle]');
-    if (btn) btn.addEventListener('click', function(){
-      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      paint(next);
-      try { localStorage.setItem(KEY, next); } catch (e) {}
-      if (window.gtag) { try { gtag('event', 'theme_switch', { theme: next }); } catch (e) {} }
+    var list = document.querySelectorAll('[data-se-theme]');
+    for (var i = 0; i < list.length; i++) {
+      list[i].addEventListener('click', function(){
+        var t = paint(this.getAttribute('data-se-theme'));
+        try { localStorage.setItem(KEY, t); } catch (e) {}
+        if (window.gtag) { try { gtag('event', 'theme_switch', { theme: t, page: location.pathname }); } catch (e) {} }
+      });
+    }
+    var grp = document.querySelector('.theme-switch');
+    if (grp) grp.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var cur = norm(root.getAttribute('data-theme'));
+      var idx = LOOP.indexOf(cur) + (e.key === 'ArrowRight' ? 1 : LOOP.length - 1);
+      var t = paint(LOOP[idx % LOOP.length]);
+      try { localStorage.setItem(KEY, t); } catch (err) {}
+      var b = document.querySelector('[data-se-theme="' + t + '"]');
+      if (b) b.focus();
+      e.preventDefault();
     });
-    paint(root.getAttribute('data-theme') || 'dark');
+    paint(root.getAttribute('data-theme') || DEFAULT);
   })();
   </script>
 

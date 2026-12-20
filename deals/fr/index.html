@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="fr" data-theme="light">
 <head>
-<script>/* se-theme-init — 라이트 기본 · 🌓 딥 네이비 다크(se-theme) */ (function(){var t='light';try{t=localStorage.getItem('se-theme')||'light';}catch(e){}if(t!=='dark'){t='light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>/* se-theme-init — 에볼브 게이트 기본: 라이트 · 3단계(그린→라이트→다크) se-theme */ (function(){var t='light';try{t=localStorage.getItem('se-theme')||'light';}catch(e){}if(t!=='light'&&t!=='green'&&t!=='dark'){t='light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7F3">
 <meta name="robots" content="noindex, nofollow">
 <title>EVOLVE GATE · Showroom Mondial Offre Unique</title>
 <meta name="description" content="Evolve Gate est la porte d&#x27;accès mondiale où un produit ordinaire évolue en pièce maîtresse. Un produit phare à la fois avec démo vidéo de 17s. Réservation gratuite (0 $) sans carte.">
@@ -27,7 +28,7 @@
 <link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/">
 <link rel="icon" href="https://shortsevolve.com/deals/assets/logo.jpg">
 <style>
-  :root{--bg:#FAF6EE;--card:#FFFFFF;--ink:#1D1A16;--ink2:#4A4237;--muted:#6E6659;--muted2:#9C9282;--gold:#A9854B;--gold2:#C8A868;--goldsoft:#F4EAD8;--goldline:rgba(169,133,75,.28);--coral:#DD5238;--coraldeep:#BF3F27;--coralsoft:#FBEDE7;--line:#E9E0D0;--danger:#B91C1C}
+  :root{--bg:#F5F7F3;--card:#FCFAF4;--ink:#1D1A16;--ink2:#4A4237;--muted:#5E6659;--muted2:#7D8478;--gold:#8A6A1E;--gold2:#A8842F;--goldsoft:#EFEBDD;--goldline:rgba(138,106,30,.30);--coral:#DD5238;--coraldeep:#BF3F27;--coralsoft:#FBEDE7;--line:#E2E8E1;--danger:#B91C1C}
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
@@ -37,7 +38,7 @@
   .brand{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;color:inherit;letter-spacing:.02em}
   .brand img{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px var(--goldline)}
   .langs{display:flex;flex-wrap:wrap;gap:5px}
-  .langs a{padding:5px 9px;border-radius:999px;border:1px solid var(--line);font-size:11.5px;text-decoration:none;color:var(--muted);background:#fff}
+  .langs a{padding:5px 9px;border-radius:999px;border:1px solid var(--line);font-size:11.5px;text-decoration:none;color:var(--muted);background:var(--card)}
   .langs a.active{background:var(--ink);color:#F8EEDB;border-color:var(--ink);font-weight:700}
   .top-cta{padding:8px 13px;border-radius:999px;background:var(--ink);color:#F8EEDB;font-size:11.5px;font-weight:800;text-decoration:none}
   .top-cta:hover{background:var(--coral)}
@@ -99,27 +100,60 @@
     .grid:not(.single) .card:not([data-main="1"]) .coming span{font-size:19px}
     .top-cta{padding:7px 11px;font-size:11px}
   }
-  /* 🌓 라이트 ↔ 딥 네이비 다크 2톤 (기본: 아이보리·샴페인 골드) */
-  .theme-toggle{display:inline-grid;place-items:center;width:32px;height:32px;flex:0 0 auto;padding:0;border-radius:50%;border:1px solid var(--goldline);background:var(--card);color:var(--ink2);font-size:14px;line-height:1;cursor:pointer;transition:border-color .15s ease,color .15s ease,background-color .15s ease}
-  .theme-toggle:hover{border-color:var(--gold2);color:var(--gold)}
-  .theme-toggle[aria-pressed="true"]{background:var(--goldsoft);border-color:var(--goldline);color:var(--gold2)}
-  .theme-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  html[data-theme="dark"]{color-scheme:dark;--bg:#0b101b;--card:#131a29;--ink:#F5F2EA;--ink2:#DAD4C8;--muted:#A9A397;--muted2:#8D887C;--gold:#D4AF37;--gold2:#E5C76B;--goldsoft:rgba(212,175,55,.14);--goldline:rgba(212,175,55,.34);--coral:#F26B52;--coraldeep:#D9553D;--coralsoft:rgba(242,107,82,.14);--line:rgba(255,255,255,.10);--danger:#FCA5A5;--accent:#7FE3C0}
+  /* 3단계 테마 스위처 [그린 | 라이트 | 다크] · 루프 green → light → dark → green */
+  .theme-switch{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+  .theme-switch button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:26px;padding:0 9px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:10.5px;font-weight:800;letter-spacing:.01em;line-height:1;cursor:pointer;white-space:nowrap;transition:background-color .18s ease,color .18s ease}
+  .theme-switch button:hover{color:var(--ink)}
+  .theme-switch button[aria-pressed="true"]{background:var(--goldsoft);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--goldline)}
+  .theme-switch button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .theme-switch .ts-dot{display:none;width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+  .theme-switch .ts-g{background:#34D399}
+  .theme-switch .ts-l{background:#F8F5EE;box-shadow:inset 0 0 0 1px rgba(18,21,28,.28)}
+  .theme-switch .ts-d{background:#051C16;box-shadow:inset 0 0 0 1px rgba(242,251,247,.55)}
+  @media (max-width:640px){
+    .theme-switch{padding:2px;gap:1px}
+    .theme-switch button{min-width:24px;min-height:24px;padding:0 5px}
+    .theme-switch button span{display:none}
+    .theme-switch .ts-dot{display:block}
+  }
+  /* ── 다크: 딥 포레스트 다크 (#051C16 ~ #07261E · 카드 #092D24) ── */
+  html[data-theme="dark"]{color-scheme:dark;--bg:#051C16;--card:#092D24;--ink:#F2FBF7;--ink2:#CBE7DC;--muted:#A9D6C4;--muted2:#8CBBAA;--gold:#D4AF37;--gold2:#E5C76B;--goldsoft:rgba(212,175,55,.14);--goldline:rgba(212,175,55,.34);--coral:#F26B52;--coraldeep:#D9553D;--coralsoft:rgba(242,107,82,.14);--line:rgba(242,251,247,.10);--danger:#FF9E9E;--accent:#7FE3C0}
+  html[data-theme="dark"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(52,211,153,.10) 0%, rgba(5,28,22,0) 70%) no-repeat, var(--bg)}
   html[data-theme="dark"] .langs a{background:var(--card);color:var(--muted)}
   html[data-theme="dark"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A;border-color:var(--gold)}
   html[data-theme="dark"] .top-cta{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
   html[data-theme="dark"] .top-cta:hover{background:#C9472F;color:#fff}
   html[data-theme="dark"] .card{box-shadow:0 16px 40px rgba(0,0,0,.45)}
   html[data-theme="dark"] .grid:not(.single) .card[data-main="1"]{box-shadow:0 30px 70px rgba(0,0,0,.55)}
-  html[data-theme="dark"] .card .media{background:#1a2234}
-  html[data-theme="dark"] .coming{background:radial-gradient(120% 80% at 50% 0%, rgba(212,175,55,.18) 0%, rgba(212,175,55,0) 58%), linear-gradient(158deg,#1c2436 0%,#151c2c 46%,#101623 100%)}
+  html[data-theme="dark"] .card .media{background:#0A3328}
+  html[data-theme="dark"] .coming{background:radial-gradient(120% 80% at 50% 0%, rgba(212,175,55,.18) 0%, rgba(212,175,55,0) 58%), linear-gradient(158deg,#0B3A2D 0%,#092D24 46%,#06231B 100%)}
   html[data-theme="dark"] .coming::before{border-color:rgba(212,175,55,.42)}
   html[data-theme="dark"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
   html[data-theme="dark"] .btn:hover{background:#C9472F;color:#fff}
-  html[data-theme="dark"] .modal{background:rgba(3,6,12,.72)}
+  html[data-theme="dark"] .modal{background:rgba(2,12,9,.72)}
   html[data-theme="dark"] .panel{background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.6)}
-  html[data-theme="dark"] .panel input{background:#0e1420;color:var(--ink);border-color:var(--line)}
+  html[data-theme="dark"] .panel input{background:#03130E;color:var(--ink);border-color:var(--line)}
   html[data-theme="dark"] .foot a{color:var(--gold2)}
+  /* ── 그린: 포레스트 에메랄드 (#0B4E3D ~ #0D3F32 · 카드 #0F5644) ── */
+  html[data-theme="green"]{color-scheme:dark;--bg:#0B4E3D;--card:#0F5644;--ink:#F2FBF7;--ink2:#D7F3E8;--muted:#B5DCCE;--muted2:#A3CFBF;--gold:#E5C76B;--gold2:#F0D98A;--goldsoft:rgba(229,199,107,.14);--goldline:rgba(229,199,107,.40);--coral:#F26B52;--coraldeep:#D9553D;--coralsoft:rgba(242,107,82,.16);--line:rgba(234,251,243,.14);--danger:#FFC1B5;--accent:#6EE7B7}
+  html[data-theme="green"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(110,231,183,.12) 0%, rgba(11,78,61,0) 70%) no-repeat, var(--bg)}
+  html[data-theme="green"] .langs a{background:var(--card);color:var(--muted)}
+  html[data-theme="green"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A;border-color:var(--gold)}
+  html[data-theme="green"] .top-cta{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
+  html[data-theme="green"] .top-cta:hover{background:#C9472F;color:#fff}
+  html[data-theme="green"] .card{box-shadow:0 16px 40px rgba(0,0,0,.32)}
+  html[data-theme="green"] .grid:not(.single) .card[data-main="1"]{box-shadow:0 30px 70px rgba(0,0,0,.42)}
+  html[data-theme="green"] .card .media{background:#105C49}
+  html[data-theme="green"] .coming{background:radial-gradient(120% 80% at 50% 0%, rgba(229,199,107,.08) 0%, rgba(229,199,107,0) 58%), linear-gradient(158deg,#0D3F32 0%,#0B4E3D 46%,#093A2E 100%)}
+  html[data-theme="green"] .slot-tag{color:var(--gold2)}
+  html[data-theme="green"] .coming b{color:var(--gold2)}
+  html[data-theme="green"] .coming::before{border-color:rgba(229,199,107,.45)}
+  html[data-theme="green"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14110A}
+  html[data-theme="green"] .btn:hover{background:#C9472F;color:#fff}
+  html[data-theme="green"] .modal{background:rgba(2,16,12,.72)}
+  html[data-theme="green"] .panel{background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.45)}
+  html[data-theme="green"] .panel input{background:#062E25;color:var(--ink);border-color:var(--line)}
+  html[data-theme="green"] .foot a{color:var(--gold2)}
 </style>
 
 </head>
@@ -140,7 +174,7 @@
       <a href="/deals/fr/" class="active">Français</a>
       <a href="/deals/hi/">हिन्दी</a>
         </nav>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="테마 전환" aria-pressed="false" title="다크 톤으로 전환">🌓</button>
+        <div class="theme-switch" role="group" aria-label="Theme"><button type="button" data-se-theme="green" aria-pressed="false" aria-label="Vert" title="Vert"><i class="ts-dot ts-g" aria-hidden="true"></i><span>Vert</span></button><button type="button" data-se-theme="light" aria-pressed="false" aria-label="Clair" title="Clair"><i class="ts-dot ts-l" aria-hidden="true"></i><span>Clair</span></button><button type="button" data-se-theme="dark" aria-pressed="false" aria-label="Sombre" title="Sombre"><i class="ts-dot ts-d" aria-hidden="true"></i><span>Sombre</span></button></div>
         <a class="top-cta" href="/deals/partner/">Partenariat Fabricant →</a>
       </div>
     </header>
@@ -290,29 +324,44 @@
   </script>
   <script src="/config/se-track.js" defer></script>
 
-  <script>/* se-theme-toggle — 🌓 라이트 ↔ 딥 네이비 다크 2톤 (에볼브 게이트) */
+  <script>/* se-theme-switch — 3단계 테마 [그린 | 라이트 | 다크] · 루프 green → light → dark → green (기본: 라이트) */
   (function () {
     var root = document.documentElement, KEY = 'se-theme';
     var meta = document.querySelector('meta[name="theme-color"]');
-    var BG = { light: '#FBF7EF', dark: '#0b101b' };
-    var btn = document.getElementById('themeToggle');
+    var DEFAULT = 'light';
+    var LOOP = ['green', 'light', 'dark'];
+    var BG = { light: '#F5F7F3', green: '#0B4E3D', dark: '#051C16' };
+    function norm(t) { return (t === 'light' || t === 'green' || t === 'dark') ? t : DEFAULT; }
     function paint(t) {
-      if (t !== 'dark') t = 'light';
+      t = norm(t);
       root.setAttribute('data-theme', t);
       if (meta) meta.setAttribute('content', BG[t]);
-      if (btn) {
-        btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
-        btn.setAttribute('title', t === 'dark' ? '라이트 톤으로 전환' : '다크 톤으로 전환');
+      var list = document.querySelectorAll('[data-se-theme]');
+      for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed', list[i].getAttribute('data-se-theme') === t ? 'true' : 'false');
       }
       return t;
     }
-    if (btn) btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      paint(next);
-      try { localStorage.setItem(KEY, next); } catch (e) {}
-      if (window.gtag) { try { gtag('event', 'theme_switch', { theme: next, page: 'deals' }); } catch (e) {} }
+    var list = document.querySelectorAll('[data-se-theme]');
+    for (var i = 0; i < list.length; i++) {
+      list[i].addEventListener('click', function () {
+        var t = paint(this.getAttribute('data-se-theme'));
+        try { localStorage.setItem(KEY, t); } catch (e) {}
+        if (window.gtag) { try { gtag('event', 'theme_switch', { theme: t, page: 'deals' }); } catch (e) {} }
+      });
+    }
+    var grp = document.querySelector('.theme-switch');
+    if (grp) grp.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var cur = norm(root.getAttribute('data-theme'));
+      var idx = LOOP.indexOf(cur) + (e.key === 'ArrowRight' ? 1 : LOOP.length - 1);
+      var t = paint(LOOP[idx % LOOP.length]);
+      try { localStorage.setItem(KEY, t); } catch (err) {}
+      var b = document.querySelector('[data-se-theme="' + t + '"]');
+      if (b) b.focus();
+      e.preventDefault();
     });
-    paint(root.getAttribute('data-theme') || 'light');
+    paint(root.getAttribute('data-theme') || DEFAULT);
   })();
   </script>
 
