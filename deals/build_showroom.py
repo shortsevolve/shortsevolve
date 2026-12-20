@@ -16,7 +16,7 @@ One company · 3–5 products (max 5 slots) · one-table rotation
 --------------------------------------------------------------
 - `package`   : the single company/brand that owns the whole table (slots 01–05).
 - `slots[1-5]`: that company's 3–5 products. In `standby` mode every slot is a
-                placeholder ("공식 파트너 상품 준비 중") and every page stays
+                placeholder ("공식 제휴사 상품 준비 중") and every page stays
                 `noindex, nofollow`; no product JSON-LD or feed item is produced.
 - `rotation`  : which active slot is the main hero on a given day
                 (mode "one_table", order of slot slugs, interval_days, start_date).
@@ -166,11 +166,11 @@ LANGS = {
 
 KO_UI = {
     "name": "한국어",
-    "title": "에볼브 게이트 · 공식 파트너 상품",
-    "kicker": "EVOLVE GATE · 공식 파트너 상품",
+    "title": "에볼브 게이트 · 공식 제휴사 상품",
+    "kicker": "EVOLVE GATE · 공식 제휴사 상품",
     "cta": "오픈 알림 예약",
     "video_label": "17초 상품 영상",
-    "partner_cta": "제조사 입점 신청 →",
+    "partner_cta": "제휴사 입점 신청 →",
     "modal_title": "오픈 알림 예약",
     "modal_desc": "결제 정보는 받지 않습니다. 상품이 확정되면 예약 순서대로 안내드립니다.",
     "field_name": "성함",
@@ -666,7 +666,7 @@ def render_ko_slot_page(data, s):
     <p style="margin-top:18px"><a href="/deals/" style="color:var(--accent);font-weight:800;text-decoration:none">← 오늘의 5인 선수 전체 보기</a></p>
     <footer class="foot">
       <span>© 2026 SHORTS EVOLVE · 에볼브 게이트 (Evolve Gate) · shortsevolve.ai@gmail.com</span>
-      <a href="/deals/partner/">제조사 입점 신청 →</a>
+      <a href="/deals/partner/">제휴사 입점 신청 →</a>
     </footer>
   </div>
   <script>window.__SE_RESERVE_SUBJ__ = '오픈 알림 예약'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/{esc(s["slug"])}/';</script>
@@ -708,7 +708,7 @@ def build_feed_xml(data, currency="KRW"):
 
     title = "에볼브 게이트 (Evolve Gate) · 쇼츠 에볼브" if currency == "KRW" else "EVOLVE GATE · Global One-Deal Showroom"
     link = "https://shortsevolve.com/deals/" if currency == "KRW" else "https://shortsevolve.com/deals/en/"
-    body = "\n".join(items) if items else "    <!-- 공식 파트너 상품 계약 확정 후 자동 생성 · mode=live && active=true 슬롯만 게시 -->"
+    body = "\n".join(items) if items else "    <!-- 공식 제휴사 상품 계약 확정 후 자동 생성 · mode=live && active=true 슬롯만 게시 -->"
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>

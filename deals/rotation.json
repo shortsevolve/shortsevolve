@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T05:29:56+09:00",
+  "generated_at": "2026-12-20T10:59:52+09:00",
   "mode": "standby",
   "company_id": "",
   "company_name": "",
@@ -24,7 +24,7 @@
       "slug": "slot-01",
       "active": false,
       "title": {
-        "ko": "01번 슬롯 · 공식 파트너 상품 준비 중",
+        "ko": "01번 슬롯 · 공식 제휴사 상품 준비 중",
         "en": "Slot 01 · Official Partner Product Coming Soon"
       },
       "price_krw": 0,
@@ -36,7 +36,7 @@
       "slug": "slot-02",
       "active": false,
       "title": {
-        "ko": "02번 슬롯 · 공식 파트너 상품 준비 중",
+        "ko": "02번 슬롯 · 공식 제휴사 상품 준비 중",
         "en": "Slot 02 · Official Partner Product Coming Soon"
       },
       "price_krw": 0,
@@ -48,7 +48,7 @@
       "slug": "slot-03",
       "active": false,
       "title": {
-        "ko": "03번 슬롯 · 공식 파트너 상품 준비 중",
+        "ko": "03번 슬롯 · 공식 제휴사 상품 준비 중",
         "en": "Slot 03 · Official Partner Product Coming Soon"
       },
       "price_krw": 0,
@@ -60,7 +60,7 @@
       "slug": "slot-04",
       "active": false,
       "title": {
-        "ko": "04번 슬롯 · 공식 파트너 상품 준비 중",
+        "ko": "04번 슬롯 · 공식 제휴사 상품 준비 중",
         "en": "Slot 04 · Official Partner Product Coming Soon"
       },
       "price_krw": 0,
@@ -72,7 +72,7 @@
       "slug": "slot-05",
       "active": false,
       "title": {
-        "ko": "05번 슬롯 · 공식 파트너 상품 준비 중",
+        "ko": "05번 슬롯 · 공식 제휴사 상품 준비 중",
         "en": "Slot 05 · Official Partner Product Coming Soon"
       },
       "price_krw": 0,
