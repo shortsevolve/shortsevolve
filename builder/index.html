@@ -265,8 +265,11 @@
     .field[data-level="warn"] .state-icon::before { content: "!"; }
     .field[data-level="info"] .state-icon { color: var(--faint); }
     .field[data-level="info"] .state-icon::before { content: "i"; }
-    .thumb { width: 42px; height: 42px; flex: 0 0 auto; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; background: var(--bg-2); }
+    .thumb { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; background: var(--bg-2); }
+    .thumb-ph { font-size: 17px; color: var(--faint); line-height: 1; }
+    .thumb-ph[hidden] { display: none; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb img[hidden] { display: none; }
     .field .hint { margin: 5px 1px 0; color: var(--muted); font-size: 10.5px; line-height: 1.5; }
     .field .msg { margin: 3px 1px 0; font-size: 11px; font-weight: 600; line-height: 1.5; }
     .field .msg:empty { display: none; }
@@ -960,11 +963,11 @@
       <section class="block" aria-labelledby="hPreset">
         <div class="block-head">
           <span class="step">01</span>
-          <h2 id="hPreset">업종 원클릭 프리셋</h2>
-          <p class="block-note">누르면 추천 헤드카피·설명·17초 맞춤 영상 프롬프트·CTA 문구와 예시 입력값이 자동으로 채워집니다.</p>
+          <h2 id="hPreset">업종 예시 프리셋 <span style="font-weight:600;color:var(--muted);font-size:11.5px">— 예시로 채워보기</span></h2>
+          <p class="block-note">직접 눌렀을 때만 그 업종의 예시 브랜드·상품·가격·링크 텍스트가 채워집니다(사진은 넣지 않아요). 언제든 내 글로 고쳐 쓰세요.</p>
         </div>
-        <div class="presets" role="group" aria-label="업종 프리셋 4종">
-          <button type="button" class="preset" data-preset="brand" aria-pressed="true">
+        <div class="presets" role="group" aria-label="업종 예시 프리셋 4종">
+          <button type="button" class="preset" data-preset="brand" aria-pressed="false">
             <span class="p-check" aria-hidden="true">✓</span>
             <span class="p-ico" aria-hidden="true">💎</span>
             <span class="p-name">실물 제품/브랜드 쇼룸</span>
@@ -997,33 +1000,33 @@
           <h2 id="hFields">5칸 스마트 입력</h2>
           <p class="block-note">입력하는 즉시 오류·가이드가 표시되고, 오른쪽 결과(쇼룸·프롬프트·JSON-LD)가 실시간으로 갱신됩니다.</p>
         </div>
-        <p class="demo-banner" id="demoBanner">예시 입력값으로 미리 완성되어 있어요 — 프리셋을 바꾸거나 내 브랜드로 고쳐 보세요.</p>
+        <p class="demo-banner" id="demoBanner">아직 입력 전이에요 — 왼쪽 5칸에 브랜드명·상품명·판매가를 입력하면 오른쪽 7개국어 쇼룸이 바로 완성됩니다.</p>
 
-        <div class="field" id="fieldBrand" data-level="ok">
+        <div class="field" id="fieldBrand" data-level="idle">
           <div class="field-head">
             <label for="fBrand"><span class="fnum">1</span>브랜드/상호명<span class="req">필수</span></label>
           </div>
           <div class="control">
-            <input id="fBrand" name="brand" type="text" maxlength="40" autocomplete="organization" placeholder="예: 루미홈" aria-describedby="hintBrand msgBrand" required>
+            <input id="fBrand" name="brand" type="text" maxlength="40" autocomplete="organization" placeholder="예: 우리 브랜드명" aria-describedby="hintBrand msgBrand" required>
             <span class="state-icon" aria-hidden="true"></span>
           </div>
           <p class="hint" id="hintBrand">쇼룸 제목·헤드카피, 17초 영상 프롬프트, JSON-LD 브랜드에 모두 반영됩니다.</p>
           <p class="msg" id="msgBrand" aria-live="polite"></p>
         </div>
 
-        <div class="field" id="fieldProduct" data-level="ok">
+        <div class="field" id="fieldProduct" data-level="idle">
           <div class="field-head">
             <label for="fProduct"><span class="fnum">2</span>핵심 상품/서비스명<span class="req">필수</span></label>
           </div>
           <div class="control">
-            <input id="fProduct" name="product" type="text" maxlength="50" autocomplete="off" placeholder="예: 무선 미니 가습기" aria-describedby="hintProduct msgProduct" required>
+            <input id="fProduct" name="product" type="text" maxlength="50" autocomplete="off" placeholder="예: 대표 상품명" aria-describedby="hintProduct msgProduct" required>
             <span class="state-icon" aria-hidden="true"></span>
           </div>
           <p class="hint" id="hintProduct">7개국어 쇼룸 카피·FAQ와 영상 프롬프트에 자동으로 치환됩니다.</p>
           <p class="msg" id="msgProduct" aria-live="polite"></p>
         </div>
 
-        <div class="field" id="fieldPrice" data-level="ok">
+        <div class="field" id="fieldPrice" data-level="idle">
           <div class="field-head">
             <label for="fPrice"><span class="fnum">3</span>판매가<span class="req">필수</span></label>
           </div>
@@ -1035,16 +1038,16 @@
           <p class="msg" id="msgPrice" aria-live="polite"></p>
         </div>
 
-        <div class="field" id="fieldImage" data-level="info">
+        <div class="field" id="fieldImage" data-level="idle">
           <div class="field-head">
             <label for="fImage"><span class="fnum">4</span>대표 이미지 URL<span class="opt">선택</span></label>
           </div>
           <div class="control">
-            <span class="thumb"><img id="thumbImg" src="https://shortsevolve.com/builder/sample-product.jpg" alt="" width="42" height="42"></span>
-            <input id="fImage" name="image" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://... (비워 두면 기본 샘플 이미지)" aria-describedby="hintImage msgImage">
+            <span class="thumb" aria-hidden="true"><span class="thumb-ph" id="thumbPh">🖼</span><img id="thumbImg" alt="" width="42" height="42" hidden></span>
+            <input id="fImage" name="image" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://... (내 상품 이미지 주소)" aria-describedby="hintImage msgImage">
             <span class="state-icon" aria-hidden="true"></span>
           </div>
-          <p class="hint" id="hintImage">비어 있으면 기본 샘플 이미지를 사용합니다. 잘못된 주소면 즉시 안내하고 기본 이미지로 대체합니다.</p>
+          <p class="hint" id="hintImage">내 상품 사진의 웹 주소를 넣으면 쇼룸 대표 이미지로 바로 바뀝니다. 비워 두면 사진 영역에 안내 문구가 표시됩니다.</p>
           <p class="msg" id="msgImage" aria-live="polite"></p>
           <div class="img-tools">
             <label class="img-file-btn" for="fImageFile">🖼 내 PC 사진으로 미리보기 테스트</label>
@@ -1061,7 +1064,7 @@
           </div>
         </div>
 
-        <div class="field" id="fieldLink" data-level="info">
+        <div class="field" id="fieldLink" data-level="idle">
           <div class="field-head">
             <label for="fLink"><span class="fnum">5</span><span id="linkLabel">내 결제/예약 링크</span><span class="opt">선택</span></label>
           </div>
@@ -1713,7 +1716,6 @@
        1. 공통 상수 · 데이터
        ========================================================= */
     var LANG_ORDER = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi'];
-    var DEFAULT_IMAGE = 'https://shortsevolve.com/builder/sample-product.jpg';
     var CLOSE_SCRIPT = '<' + '/script>';
 
     var SH_LABELS = {
@@ -2130,6 +2132,100 @@
       }
     ];
 
+    /* 업종 프리셋을 누르지 않고 직접 입력해도 7개국어 카피·17초 영상 프롬프트가 만들어지도록 쓰는 중립 기본 템플릿 */
+    var GENERIC_TEMPLATE = {
+      id: 'my-brand', icon: '✨', label: '내 브랜드',
+      sample: { brand: '', product: '', price: '', image: '', link: '' },
+      sampleI18n: null,
+      copy: {
+        ko: {
+          headline: '{brand} {product}, 공식 쇼룸에서 만나보세요',
+          sub: '{brand}의 {product}를 공식 쇼룸에서 간편하게 확인하고 구매·예약하세요.',
+          cta: '지금 구매하기',
+          faq: [
+            { q: '{product} 가격은 얼마인가요?', a: '{brand} {product}는 {price}입니다. 자세한 구성과 옵션은 공식 페이지에서 확인할 수 있습니다.' },
+            { q: '어디서 구매·예약할 수 있나요?', a: '구매 버튼을 누르면 {brand} 공식 페이지로 바로 이동합니다.' },
+            { q: '문의는 어떻게 하나요?', a: '공식 페이지의 안내를 확인하시거나 {brand}로 문의해 주세요.' }
+          ]
+        },
+        en: {
+          headline: '{brand} {product} — now available on the official showroom',
+          sub: 'Explore and order {product} from {brand} on the official showroom.',
+          cta: 'Shop Now',
+          faq: [
+            { q: 'How much is {product}?', a: '{brand} {product} is {price}. Details and options are listed on the official page.' },
+            { q: 'Where can I buy or book it?', a: 'Tap the buy button to go directly to {brand}’s official page.' },
+            { q: 'How can I ask a question?', a: 'Check the guide on the official page or contact {brand}.' }
+          ]
+        },
+        ja: {
+          headline: '{brand} {product}、公式ショールームでご覧いただけます',
+          sub: '{brand}の{product}を公式ショールームで手軽に確認・ご購入いただけます。',
+          cta: '今すぐ購入',
+          faq: [
+            { q: '{product}の価格はいくらですか？', a: '{brand} {product}は{price}です。詳しい内容・オプションは公式ページでご確認ください。' },
+            { q: 'どこで購入・予約できますか？', a: '購入ボタンから{brand}公式ページへ直接移動できます。' },
+            { q: '問い合わせはどうすればいいですか？', a: '公式ページの案内をご確認いただくか、{brand}までお問い合わせください。' }
+          ]
+        },
+        zh: {
+          headline: '{brand} {product}，尽在官方展厅',
+          sub: '在官方展厅轻松了解并购买 {brand} 的 {product}。',
+          cta: '立即购买',
+          faq: [
+            { q: '{product} 多少钱？', a: '{brand} {product} 售价为 {price}，详细信息与选项请查看官方页面。' },
+            { q: '在哪里购买或预约？', a: '点击购买按钮即可直接跳转至 {brand} 官方页面。' },
+            { q: '如何咨询？', a: '请查看官方页面说明或联系 {brand}。' }
+          ]
+        },
+        es: {
+          headline: '{brand} {product}, ya disponible en el showroom oficial',
+          sub: 'Descubre y compra {product} de {brand} en el showroom oficial.',
+          cta: 'Comprar ahora',
+          faq: [
+            { q: '¿Cuánto cuesta {product}?', a: '{brand} {product} cuesta {price}. Consulta detalles y opciones en la página oficial.' },
+            { q: '¿Dónde puedo comprar o reservar?', a: 'Pulsa el botón de compra para ir directamente a la página oficial de {brand}.' },
+            { q: '¿Cómo puedo hacer una consulta?', a: 'Consulta la guía en la página oficial o contacta con {brand}.' }
+          ]
+        },
+        fr: {
+          headline: '{brand} {product}, désormais disponible sur le showroom officiel',
+          sub: 'Découvrez et commandez {product} de {brand} sur le showroom officiel.',
+          cta: 'Acheter maintenant',
+          faq: [
+            { q: 'Quel est le prix de {product} ?', a: '{product} de {brand} est à {price}. Détails et options sur la page officielle.' },
+            { q: 'Où l’acheter ou réserver ?', a: 'Cliquez sur le bouton d’achat pour accéder directement à la page officielle {brand}.' },
+            { q: 'Comment poser une question ?', a: 'Consultez le guide sur la page officielle ou contactez {brand}.' }
+          ]
+        },
+        hi: {
+          headline: '{brand} {product}, अब आधिकारिक शोरूम पर उपलब्ध',
+          sub: 'आधिकारिक शोरूम पर {brand} का {product} आसानी से देखें और खरीदें।',
+          cta: 'अभी खरीदें',
+          faq: [
+            { q: '{product} की कीमत क्या है?', a: '{brand} {product} की कीमत {price} है। विवरण और विकल्प आधिकारिक पेज पर देखें।' },
+            { q: 'कहाँ से खरीदें या बुक करें?', a: 'खरीदें बटन दबाते ही आप {brand} के आधिकारिक पेज पर पहुँच जाएंगे।' },
+            { q: 'सवाल कैसे पूछें?', a: 'आधिकारिक पेज पर गाइड देखें या {brand} से संपर्क करें।' }
+          ]
+        }
+      },
+      video: {
+        tone: '밝은 화이트 + 브랜드 포인트 컬러, 자연광, 깔끔한 제품·서비스 컷',
+        camera: '천천히 다가가는 슬로우 푸시인(push-in), 50mm',
+        hookScene: '깨끗한 배경 위 {product} 클로즈업 → 자연광이 비치는 실제 사용 장면',
+        hookText: '{product}, 아직 고민 중이신가요?',
+        narration: '{brand}의 {product}, 지금 만나보세요.',
+        ban: '과장된 효능·수치, 실제와 다른 전·후 비교 이미지, 보장 문구',
+        compareLeft: '어디서 사야 할지 막막한 검색',
+        compareRight: '{brand} 공식 쇼룸에서 한눈에 확인',
+        compareTextLeft: '흩어진 정보',
+        compareTextRight: '한 곳에서 확인',
+        compareCamera: '정면 고정 카메라, 좌우 분할 와이프 전환',
+        endScene: '{product} 제품 컷 + {brand} 로고, 브랜드 컬러 그라데이션 배경, 하단 CTA 영역 확보',
+        sound: '맑은 피아노 + 밝은 내레이션'
+      }
+    };
+
     /* =========================================================
        2. 유틸
        ========================================================= */
@@ -2197,10 +2293,11 @@
     };
 
     var state = {
-      presetId: 'brand',
+      presetId: null,        // null = 업종 프리셋 미선택(중립 기본 템플릿 사용)
+      dirty: false,          // false = 첫 진입/모두 지우기 직후의 빈 입력 상태
       lang: 'ko',
       width: 'wide',
-      imgStatus: 'default',   // default | pending | ok | bad
+      imgStatus: 'none',     // none | pending | ok | bad
       imgLocalData: null,     // PC 사진 미리보기 테스트 전용 (dataURL)
       imgLocalName: '',
       imgUrl: '',
@@ -2219,11 +2316,24 @@
 
     function activePreset() {
       for (var i = 0; i < PRESETS.length; i++) { if (PRESETS[i].id === state.presetId) return PRESETS[i]; }
-      return PRESETS[0];
+      return GENERIC_TEMPLATE;
     }
     function isPresetSample() {
+      if (!state.presetId) return false;
       var p = activePreset().sample;
+      if (!p || !p.brand || !p.product || !p.price) return false;
       return els.brand.value.trim() === p.brand && els.product.value.trim() === p.product && els.price.value.trim() === p.price;
+    }
+    function isInputEmpty() {
+      return !els.brand.value.trim() && !els.product.value.trim() && !els.price.value.trim() && !els.link.value.trim()
+        && !els.image.value.trim() && !state.imgLocalData;
+    }
+    function idleRes() { return { level: 'idle', msg: '' }; }
+    function setThumb(src) {
+      var img = els.thumb, ph = $('thumbPh');
+      if (!img) return;
+      if (src) { img.src = src; img.hidden = false; if (ph) ph.hidden = true; }
+      else { img.removeAttribute('src'); img.hidden = true; if (ph) ph.hidden = false; }
     }
 
     /* =========================================================
@@ -2252,7 +2362,7 @@
     function valImage() {
       if (state.imgLocalData) return { level: 'ok', msg: '✓ PC 사진(' + (state.imgLocalName || '선택한 이미지') + ')으로 미리보기 중 — 미리보기 테스트 전용이며, 실제 호스팅 업로드 시에는 웹 이미지 주소 입력을 권장합니다.' };
       var v = els.image.value.trim();
-      if (!v) return { level: 'info', msg: '비어 있어 기본 샘플 이미지를 사용합니다. URL을 넣으면 바로 교체됩니다.' };
+      if (!v) return { level: 'info', msg: '내 상품 사진은 아직 없어요 — 쇼룸 사진 영역에 안내 문구가 표시됩니다. URL을 넣으면 바로 내 상품 사진으로 바뀝니다.' };
       if (!imageSyntaxOk(v)) return { level: 'err', msg: 'https:// 로 시작하는 올바른 이미지 주소를 입력해 주세요. (예: https://.../photo.jpg)' };
       if (state.imgProbeUrl !== v || state.imgStatus === 'pending') return { level: 'info', msg: '이미지 주소를 확인하는 중…' };
       if (state.imgStatus === 'ok') {
@@ -2260,7 +2370,7 @@
         var httpNote = /^http:\/\//i.test(v) ? ' · http://보다 https:// 주소를 권장합니다.' : '';
         return { level: 'ok', msg: '✓ 이미지 확인 완료' + dims + ' — 쇼룸 대표 이미지로 반영됩니다.' + httpNote };
       }
-      if (state.imgStatus === 'bad') return { level: 'err', msg: '이미지를 불러올 수 없어 기본 샘플로 표시합니다. URL을 확인해 주세요.' };
+      if (state.imgStatus === 'bad') return { level: 'err', msg: '이미지를 불러올 수 없어 사진 영역을 안내 문구로 표시합니다. URL을 확인해 주세요.' };
       return { level: 'info', msg: '이미지 주소를 확인하는 중…' };
     }
     function linkInfo(v) {
@@ -2298,7 +2408,7 @@
       var price = priceRaw || '가격 미정';
       var parsed = parsePrice(priceRaw);
       var link = linkValid(els.link.value) ? els.link.value.trim() : '';
-      var image = state.imgLocalData ? state.imgLocalData : ((state.imgStatus === 'ok' && state.imgUrl) ? state.imgUrl : DEFAULT_IMAGE);
+      var image = state.imgLocalData ? state.imgLocalData : ((state.imgStatus === 'ok' && state.imgUrl) ? state.imgUrl : '');
       var sampleMode = isPresetSample();
       var i18n = {};
       for (var i = 0; i < LANG_ORDER.length; i++) {
@@ -2322,11 +2432,11 @@
         };
       }
       return {
-        preset: preset, presetId: preset.id, presetLabel: preset.label,
+        preset: preset, presetId: preset.id, presetLabel: preset.label, hasPreset: !!state.presetId,
         brand: brand, brandRaw: brandRaw, product: product, productRaw: productRaw,
         price: price, priceRaw: priceRaw, priceParsed: parsed,
-        sampleMode: sampleMode,
-        link: link, image: image, imgIsDefault: image === DEFAULT_IMAGE, imgIsLocal: !!state.imgLocalData,
+        sampleMode: sampleMode, isEmpty: isInputEmpty(),
+        link: link, image: image, imgIsLocal: !!state.imgLocalData,
         i18n: i18n
       };
     }
@@ -2336,11 +2446,11 @@
       var product = {
         '@type': 'Product',
         'name': d.product + ' | ' + d.brand,
-        'image': [d.image],
         'description': d.i18n.ko.sub,
-        'brand': { '@type': 'Brand', 'name': d.brand },
-        'category': d.presetLabel
+        'brand': { '@type': 'Brand', 'name': d.brand }
       };
+      if (d.image) product.image = [d.image];
+      if (d.hasPreset) product.category = d.presetLabel;
       if (d.priceParsed) {
         product.offers = {
           '@type': 'Offer',
@@ -2427,7 +2537,7 @@
       var payload = JSON.stringify({
         initialLang: initialLang,
         brand: d.brand, product: d.product, price: d.price,
-        image: d.image, fallback: DEFAULT_IMAGE, link: d.link || '',
+        image: d.image, link: d.link || '',
         i18n: d.i18n, labels: SH_LABELS, langOrder: LANG_ORDER
       }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
@@ -2443,6 +2553,11 @@
       var ctaClass = d.link ? 'cta' : 'cta disabled';
       var ctaHref = d.link ? ' href="' + esc(d.link) + '"' : '';
       var year = new Date().getFullYear();
+      var hasImg = !!d.image;
+      var imgPhHtml = '<div class="ph" id="shImgPh"' + (hasImg ? ' hidden' : '') + '><span class="ph-ico" aria-hidden="true">🖼</span><strong>내 상품 사진 영역</strong><span>왼쪽에서 사진 업로드 또는 URL 입력</span></div>';
+      var mediaHtml = (hasImg ? '<img id="shImg" src="' + imgEsc + '" alt="' + businessAlt(d) + '" loading="lazy">' : '') + imgPhHtml;
+      var ogImageMeta = hasImg ? '<meta property="og:image" content="' + imgEsc + '">\n' : '';
+      var faviconLink = hasImg ? '<link rel="icon" href="' + imgEsc + '">\n' : '';
 
       return '<!doctype html>\n' +
 '<html lang="' + esc(SH_LABELS[initialLang].htmlLang) + '">\n' +
@@ -2456,9 +2571,13 @@
 '<meta property="og:type" content="product">\n' +
 '<meta property="og:title" content="' + brandEsc + ' · ' + productEsc + '">\n' +
 '<meta property="og:description" content="' + subEsc + '">\n' +
-'<meta property="og:image" content="' + imgEsc + '">\n' +
+
+ogImageMeta +
+
 '<meta name="twitter:card" content="summary_large_image">\n' +
-'<link rel="icon" href="' + imgEsc + '">\n' +
+
+faviconLink +
+
 '<' + 'script type="application/ld+json">\n' + ldStr + '\n' + CLOSE_SCRIPT + '\n' +
 '<style>\n' +
 '  :root{color-scheme:dark;--sh-bg:#062A22;--sh-card:#0B3B2E;--sh-line:rgba(52,211,153,.28);--sh-text:#F2FBF6;--sh-muted:#A9C9BD;--sh-gold:#34D399;--sh-gold-lt:#8FEFCC;--sh-body:#CDEFE4;--sh-faint:#7EA394}\n' +
@@ -2479,8 +2598,12 @@
 '  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:center}\n' +
 '  .media{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:1/1;background:linear-gradient(145deg,#0B3B2E,#062A22);border:1px solid rgba(52,211,153,.28);box-shadow:0 30px 70px rgba(0,0,0,.35)}\n' +
 '  .media img{width:100%;height:100%;object-fit:cover;display:block}\n' +
-'  .vbadge{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:rgba(4,20,15,.8);border:1px solid rgba(52,211,153,.45);color:#E6F7F1;font-size:12px;font-weight:800;backdrop-filter:blur(8px)}\n' +
-'  .vbadge i{width:0;height:0;border-left:9px solid #34D399;border-top:6px solid transparent;border-bottom:6px solid transparent;display:inline-block}\n' +
+'  .media img[hidden]{display:none}\n' +
+'  .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:22px;text-align:center;background:linear-gradient(145deg,#0B3B2E,#062A22)}\n' +
+'  .ph[hidden]{display:none}\n' +
+'  .ph-ico{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;font-size:25px;background:rgba(52,211,153,.12);border:1px dashed rgba(52,211,153,.5);margin-bottom:3px}\n' +
+'  .ph strong{font-size:clamp(15px,1.7vw,18px);font-weight:800;color:#DDF6EC;letter-spacing:-.01em}\n' +
+'  .ph span:not(.ph-ico){font-size:12.5px;color:#8FB8A9;line-height:1.5}\n' +
 '  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid rgba(52,211,153,.4);color:#6EE7B7;font-size:11px;font-weight:800;letter-spacing:.14em}\n' +
 '  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#34D399;box-shadow:0 0 10px #34D399}\n' +
 '  h1{margin:16px 0 14px;font-size:clamp(28px,4.4vw,44px);line-height:1.18;letter-spacing:-.04em;font-weight:900;color:#F7FFFB;word-break:keep-all}\n' +
@@ -2493,8 +2616,7 @@
 '  .cta.disabled{background:rgba(242,251,246,.1);color:#9FC4B5;box-shadow:none;pointer-events:none}\n' +
 '  .meta{margin:12px 0 0;font-size:12px;color:#8FB8A9}\n' +
 '  .vsection{margin-top:34px;padding:24px 22px;border-radius:22px;background:linear-gradient(135deg,rgba(11,138,95,.28),rgba(11,59,46,.55));border:1px solid rgba(52,211,153,.28);display:flex;gap:18px;align-items:center;flex-wrap:wrap}\n' +
-'  .vplay{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(52,211,153,.2);border:1px solid rgba(52,211,153,.5);flex:0 0 auto}\n' +
-'  .vplay i{width:0;height:0;border-left:16px solid #8FEFCC;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}\n' +
+'  .vplay{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.35);color:#8FEFCC;font-size:14px;font-weight:900;letter-spacing:.01em;flex:0 0 auto}\n' +
 '  .vsection h2{margin:0 0 4px;font-size:19px;letter-spacing:-.02em;color:#F2FBF6}\n' +
 '  .vsection p{margin:0;color:#A9C9BD;font-size:13.5px}\n' +
 '  .vsteps{margin:8px 0 0 !important;color:#8FEFCC !important;font-size:11.5px !important;font-weight:800;letter-spacing:.01em}\n' +
@@ -2507,7 +2629,7 @@
 '  details[open] summary::after{content:"−"}\n' +
 '  details p{margin:0 0 15px;color:#B9DCCF;font-size:13.5px;line-height:1.75}\n' +
 '  .sh-foot{margin-top:44px;padding:22px 20px 34px;border-top:1px solid rgba(242,251,246,.08);color:#7EA394;font-size:12px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;max-width:1080px;margin-left:auto;margin-right:auto}\n' +
-'  @media(max-width:760px){.hero{grid-template-columns:1fr;gap:22px}.media{aspect-ratio:4/3}main{padding:18px 16px 44px}.sh-top{padding:10px 13px}.sh-brand strong{max-width:32vw}h1{margin-top:14px}}\n' +
+'  @media(max-width:760px){.hero{grid-template-columns:1fr;gap:22px}.media{aspect-ratio:4/3}main{padding:18px 16px 44px}.sh-top{flex-direction:column;align-items:stretch;gap:8px;padding:10px 13px}.sh-brand strong{max-width:none;flex:1 1 auto;min-width:0}.sh-langs{width:100%;justify-content:space-between}.sh-langs button{flex:1 1 0;text-align:center;padding:7px 4px}h1{margin-top:14px}}\n' +
 '</style>\n' +
 '</head>\n' +
 '<body>\n' +
@@ -2526,12 +2648,11 @@
 '      <p class="meta" data-i18n="secure">' + esc(SH_LABELS.ko.secure) + '</p>\n' +
 '    </div>\n' +
 '    <div class="media">\n' +
-'      <img id="shImg" src="' + imgEsc + '" alt="' + businessAlt(d) + '" loading="lazy">\n' +
-'      <span class="vbadge"><i></i>17s SHORTS</span>\n' +
+'      ' + mediaHtml + '\n' +
 '    </div>\n' +
 '  </section>\n' +
 '  <section class="vsection">\n' +
-'    <div class="vplay" aria-hidden="true"><i></i></div>\n' +
+'    <div class="vplay" aria-hidden="true">17s</div>\n' +
 '    <div><h2 data-i18n="videoTitle">' + esc(SH_LABELS[initialLang].videoTitle) + '</h2><p data-i18n="videoNote">' + esc(SH_LABELS[initialLang].videoNote) + '</p><p class="vsteps" data-i18n="videoSteps">' + esc(SH_LABELS[initialLang].videoSteps) + '</p></div>\n' +
 '  </section>\n' +
 '  <section class="faq">\n' +
@@ -2592,7 +2713,7 @@
 '    if(d && d.seBuilder && typeof d.lang === "string"){ setLang(d.lang); }\n' +
 '  });\n' +
 '  var img = document.getElementById("shImg");\n' +
-'  if(img){ img.addEventListener("error", function(){ if(img.getAttribute("src") !== SE.fallback){ img.setAttribute("src", SE.fallback); } }); }\n' +
+'  if(img){ img.addEventListener("error", function(){ img.style.display = "none"; var ph = document.getElementById("shImgPh"); if(ph) ph.hidden = false; }); }\n' +
 '  setLang(cur);\n' +
 '})();\n' +
 CLOSE_SCRIPT + '\n' +
@@ -2616,24 +2737,30 @@ CLOSE_SCRIPT + '\n' +
       if (els[name]) els[name].setAttribute('aria-invalid', res.level === 'err' ? 'true' : 'false');
     }
 
-    function updateReadiness(d, v) {
+    function updateReadiness(d, v, pristine) {
       function chip(label, res) {
         var cls = res.level === 'ok' ? 'on' : (res.level === 'err' ? 'off' : (res.level === 'warn' ? 'warn' : ''));
         return '<span class="r-chip ' + cls + '">' + label + '</span>';
       }
-      var imgRes = v.img.level === 'info' ? { level: 'ok' } : v.img;
-      var html = '<span class="r-chip on">업종 ' + esc(d.preset.icon + ' ' + d.presetLabel) + '</span>' +
-        chip('브랜드', v.brand) + chip('상품', v.product) + chip('가격', v.price) +
-        chip(v.img.level === 'info' ? '이미지(기본)' : '이미지', imgRes) +
-        chip(v.link.level === 'info' ? '링크(미입력)' : '링크', v.link);
+      var html = (d.hasPreset
+        ? '<span class="r-chip on">업종 ' + esc(d.preset.icon + ' ' + d.presetLabel) + '</span>'
+        : '<span class="r-chip">업종 미선택</span>') +
+        chip('브랜드', v.brand) + chip('상품', v.product) + chip('가격', v.price);
+      if (v.img.level === 'ok' || v.img.level === 'err') html += chip('이미지', v.img);
+      else html += '<span class="r-chip">이미지 없음</span>';
+      if (v.link.level === 'ok' || v.link.level === 'warn' || v.link.level === 'err') html += chip('링크', v.link);
+      else html += '<span class="r-chip">링크(미입력)</span>';
       var blockers = [];
-      if (v.brand.level === 'err') blockers.push('브랜드');
-      if (v.product.level === 'err') blockers.push('상품');
-      if (v.price.level === 'err') blockers.push('가격');
-      if (v.link.level === 'err') blockers.push('링크');
+      if (!pristine) {
+        if (v.brand.level === 'err') blockers.push('브랜드');
+        if (v.product.level === 'err') blockers.push('상품');
+        if (v.price.level === 'err') blockers.push('가격');
+        if (v.link.level === 'err') blockers.push('링크');
+      }
       var doneReq = (v.brand.level === 'ok' ? 1 : 0) + (v.product.level === 'ok' ? 1 : 0) + (v.price.level === 'ok' ? 1 : 0);
       var text;
-      if (blockers.length) text = '⚠ ' + blockers.join(' · ') + ' 확인 필요 · 필수 ' + doneReq + '/3';
+      if (pristine) text = '입력 전 — 왼쪽 5칸을 채우면 7개국어 쇼룸이 즉시 생성됩니다';
+      else if (blockers.length) text = '⚠ ' + blockers.join(' · ') + ' 확인 필요 · 필수 ' + doneReq + '/3';
       else if (v.link.level === 'warn') text = '필수 3/3 완료 · 예시 링크 교체 권장';
       else text = '필수 3/3 완료 · 생성 준비 완료';
       html += '<span class="r-text">' + text + '</span>';
@@ -2684,9 +2811,65 @@ CLOSE_SCRIPT + '\n' +
         : 'Offer — 가격 확인 필요';
     }
 
+    /* ---------- 입력 전 빈 캔버스(툴 안내) 미리보기 ---------- */
+    function buildEmptyPreviewHTML() {
+      var chips = LANG_ORDER.map(function (l) {
+        return '<span class="e-lang' + (l === 'ko' ? ' is-on' : '') + '">' + esc(SH_LABELS[l].short) + '</span>';
+      }).join('');
+      return '<!doctype html>\n' +
+'<html lang="ko">\n' +
+'<head>\n' +
+'<meta charset="utf-8">\n' +
+'<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+'<meta name="theme-color" content="#062A22">\n' +
+'<title>빈 캔버스 · 7개국어 쇼룸 미리보기</title>\n' +
+'<style>\n' +
+'  :root{color-scheme:dark;--sh-text:#F2FBF6;--sh-muted:#A9C9BD;--sh-gold-lt:#8FEFCC;--sh-faint:#7EA394}\n' +
+'  *{box-sizing:border-box}\n' +
+'  html,body{height:100%}\n' +
+'  body{margin:0;background:radial-gradient(ellipse at 82% 8%,rgba(11,138,95,.22),transparent 42%),linear-gradient(180deg,#062A22,#041A15);color:var(--sh-text);font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}\n' +
+'  .e-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 18px;border-bottom:1px solid rgba(52,211,153,.18)}\n' +
+'  .e-brand{display:flex;align-items:center;gap:10px;min-width:0}\n' +
+'  .e-logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#0B8A5F,#0B3B2E);border:1px solid rgba(52,211,153,.4);color:#6EE7B7;font-weight:900;font-size:14px;flex:0 0 auto}\n' +
+'  .e-brand strong{font-size:13.5px;letter-spacing:.01em;white-space:nowrap}\n' +
+'  .e-langs{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(242,251,246,.14);border-radius:999px;background:rgba(242,251,246,.04)}\n' +
+'  .e-lang{font-size:11px;font-weight:800;padding:6px 8px;border-radius:999px;color:#7EA394;line-height:1}\n' +
+'  .e-lang.is-on{background:rgba(52,211,153,.18);color:#CDEFE4}\n' +
+'  main{flex:1;display:grid;place-items:center;padding:26px 20px 44px}\n' +
+'  .e-card{width:100%;max-width:560px;text-align:center;padding:34px 26px;border-radius:24px;border:1px dashed rgba(52,211,153,.42);background:rgba(11,59,46,.45)}\n' +
+'  .e-ico{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35)}\n' +
+'  .e-card h1{margin:0 0 10px;font-size:clamp(20px,3.2vw,27px);line-height:1.35;letter-spacing:-.03em;font-weight:900;color:#F7FFFB}\n' +
+'  .e-card p{margin:0 auto 18px;max-width:44ch;color:#A9C9BD;font-size:14px;line-height:1.7}\n' +
+'  .e-steps{list-style:none;margin:0 auto;padding:0;display:grid;gap:8px;max-width:420px;text-align:left}\n' +
+'  .e-steps li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(52,211,153,.2);background:rgba(6,42,34,.55);color:#CDEFE4;font-size:13px;font-weight:600}\n' +
+'  .e-steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(52,211,153,.2);color:#8FEFCC;font-size:11px;font-weight:900;flex:0 0 auto}\n' +
+'  @media(max-width:760px){.e-top{flex-direction:column;align-items:stretch;gap:8px;padding:9px 13px}.e-langs{width:100%;justify-content:space-between}.e-lang{flex:1;text-align:center;padding:7px 0}main{padding:12px 12px 18px}.e-card{padding:18px 14px;border-radius:20px}.e-ico{width:48px;height:48px;font-size:23px;margin-bottom:10px;border-radius:15px}.e-card h1{font-size:clamp(18px,5vw,22px);line-height:1.32;margin-bottom:8px}.e-card p{font-size:12px;line-height:1.6;margin-bottom:12px}.e-steps{gap:6px}.e-steps li{font-size:12px;padding:8px 12px;gap:8px}}\n' +
+'</style>\n' +
+'</head>\n' +
+'<body>\n' +
+'  <header class="e-top">\n' +
+'    <div class="e-brand"><span class="e-logo" aria-hidden="true">7</span><strong>7개국어 쇼룸 미리보기 · 빈 캔버스</strong></div>\n' +
+'    <div class="e-langs" aria-hidden="true">' + chips + '</div>\n' +
+'  </header>\n' +
+'  <main>\n' +
+'    <div class="e-card">\n' +
+'      <span class="e-ico" aria-hidden="true">🌍</span>\n' +
+'      <h1>왼쪽에 브랜드명·상품명을 입력하시면<br>7개국어 쇼룸이 여기에 즉시 생성됩니다</h1>\n' +
+'      <p>지금은 빈 캔버스입니다. 왼쪽 5칸(브랜드명·상품명·판매가·사진·링크)을 채우면 KR·EN·JA·ZH·ES·FR·HI 7개국어 쇼룸이 실시간으로 완성됩니다.</p>\n' +
+'      <ol class="e-steps">\n' +
+'        <li><b>1</b> 브랜드명·상품명·판매가 입력</li>\n' +
+'        <li><b>2</b> 내 상품 사진 업로드 또는 이미지 URL 입력</li>\n' +
+'        <li><b>3</b> 위쪽 언어 버튼(KR·EN·JA·ZH·ES·FR·HI)으로 7개국어 전환 확인</li>\n' +
+'      </ol>\n' +
+'    </div>\n' +
+'  </main>\n' +
+'</body>\n' +
+'</html>\n';
+    }
+
     function updatePreview(d) {
       state.iframeLoaded = false;
-      els.frame.srcdoc = buildShowroomHTML(d, state.lang);
+      els.frame.srcdoc = d.isEmpty ? buildEmptyPreviewHTML() : buildShowroomHTML(d, state.lang);
     }
     function schedulePreview(d) {
       clearTimeout(state.pvTimer);
@@ -2694,14 +2877,18 @@ CLOSE_SCRIPT + '\n' +
     }
 
     function updateBanner() {
+      var empty = isInputEmpty();
       var isSample = isPresetSample();
-      els.banner.textContent = isSample
-        ? '예시 입력값으로 미리 완성되어 있어요 — 프리셋을 바꾸거나 내 브랜드로 고쳐 보세요.'
-        : '내 입력값으로 편집 중 — 바꾸는 즉시 쇼룸·프롬프트·JSON-LD가 자동으로 갱신됩니다.';
+      els.banner.textContent = empty
+        ? '아직 입력 전이에요 — 왼쪽 5칸에 브랜드명·상품명·판매가를 입력하면 오른쪽 7개국어 쇼룸이 바로 완성됩니다.'
+        : (isSample
+          ? '예시 입력값으로 채워져 있어요 — 내 브랜드로 고치거나 다른 업종 프리셋을 눌러 예시로 채워 보세요.'
+          : '내 입력값으로 편집 중 — 바꾸는 즉시 쇼룸·프롬프트·JSON-LD가 자동으로 갱신됩니다.');
     }
     function updateLangNote(d) {
       var el = $('langNote');
       if (!el) return;
+      if (d.isEmpty) { el.hidden = true; el.textContent = ''; el.classList.remove('is-sample'); return; }
       el.hidden = false;
       el.classList.toggle('is-sample', !!d.sampleMode);
       el.textContent = d.sampleMode
@@ -2711,7 +2898,10 @@ CLOSE_SCRIPT + '\n' +
 
     function renderAll(opts) {
       opts = opts || {};
-      var v = {
+      var pristine = !state.dirty;
+      var v = pristine ? {
+        brand: idleRes(), product: idleRes(), price: idleRes(), img: idleRes(), link: idleRes()
+      } : {
         brand: valBrand(els.brand.value),
         product: valProduct(els.product.value),
         price: valPrice(els.price.value),
@@ -2725,7 +2915,7 @@ CLOSE_SCRIPT + '\n' +
       setField('image', v.img);
       setField('link', v.link);
       var d = collect();
-      updateReadiness(d, v);
+      updateReadiness(d, v, pristine);
       updateDownloadState(d, v);
       renderPrompts(d);
       renderGeo(d);
@@ -2786,21 +2976,17 @@ CLOSE_SCRIPT + '\n' +
       for (var i = 0; i < PRESETS.length; i++) { if (PRESETS[i].id === id) found = PRESETS[i]; }
       if (!found) found = PRESETS[0];
       state.presetId = found.id;
+      state.dirty = true;
       els.brand.value = found.sample.brand;
       els.product.value = found.sample.product;
       els.price.value = found.sample.price;
-      els.image.value = found.sample.image || '';
       els.link.value = found.sample.link || '';
-      state.imgStatus = 'default'; state.imgProbeUrl = ''; state.imgUrl = ''; state.imgW = 0; state.imgH = 0;
-      state.imgLocalData = null; state.imgLocalName = '';
-      var fIn = $('fImageFile'); if (fIn) fIn.value = '';
-      var fNote = $('imgFileNote'); if (fNote) { fNote.classList.remove('is-on'); fNote.innerHTML = 'PC 사진은 <b>미리보기 테스트 전용</b>이며, 실제 호스팅 업로드 시에는 웹 이미지 주소 입력을 권장합니다.'; }
-      if (els.thumb) els.thumb.src = DEFAULT_IMAGE;
+      // 대표 이미지(사진)는 건드리지 않습니다 — 프리셋은 텍스트 예시만 채우고 가짜 샘플 사진은 넣지 않아요.
       for (var j = 0; j < presetBtns.length; j++) {
         presetBtns[j].setAttribute('aria-pressed', presetBtns[j].getAttribute('data-preset') === found.id ? 'true' : 'false');
       }
       renderAll({ immediate: true });
-      if (!silent) showToast(found.icon + ' ' + found.label + ' 프리셋을 적용했어요 — 추천 카피와 예시 입력값이 채워졌습니다.');
+      if (!silent) showToast(found.icon + ' ' + found.label + ' 프리셋으로 예시를 채웠어요 — 내 브랜드로 고쳐 쓰세요.');
     }
     for (var pi = 0; pi < presetBtns.length; pi++) {
       (function (btn) {
@@ -2813,7 +2999,7 @@ CLOSE_SCRIPT + '\n' +
 
     // 일반 입력 (실시간)
     ['brand', 'product', 'price', 'link'].forEach(function (k) {
-      els[k].addEventListener('input', function () { renderAll(); });
+      els[k].addEventListener('input', function () { state.dirty = true; renderAll(); });
     });
 
     // 이미지 URL 입력 (+비동기 확인)
@@ -2825,7 +3011,7 @@ CLOSE_SCRIPT + '\n' +
       var timer = setTimeout(function () {
         if (token === state.imgToken && state.imgStatus === 'pending') {
           state.imgStatus = 'bad';
-          if (els.thumb) els.thumb.src = DEFAULT_IMAGE;
+          setThumb('');
           renderAll();
         }
       }, 7000);
@@ -2835,32 +3021,33 @@ CLOSE_SCRIPT + '\n' +
         state.imgStatus = 'ok';
         state.imgUrl = url;
         state.imgW = probe.naturalWidth; state.imgH = probe.naturalHeight;
-        if (els.thumb) els.thumb.src = url;
+        setThumb(url);
         renderAll();
       };
       probe.onerror = function () {
         if (token !== state.imgToken) { clearTimeout(timer); return; }
         clearTimeout(timer);
         state.imgStatus = 'bad';
-        if (els.thumb) els.thumb.src = DEFAULT_IMAGE;
+        setThumb('');
         renderAll();
       };
       probe.src = url;
     }
     els.image.addEventListener('input', function () {
+      state.dirty = true;
       clearTimeout(state.imgTimer);
       if (state.imgLocalData) { state.imgLocalData = null; state.imgLocalName = ''; var fIn0 = $('fImageFile'); if (fIn0) fIn0.value = ''; var fNote0 = $('imgFileNote'); if (fNote0) { fNote0.classList.remove('is-on'); fNote0.innerHTML = 'PC 사진은 <b>미리보기 테스트 전용</b>이며, 실제 호스팅 업로드 시에는 웹 이미지 주소 입력을 권장합니다.'; } }
       var v = els.image.value.trim();
       ++state.imgToken;
       if (!v) {
-        state.imgStatus = 'default'; state.imgProbeUrl = ''; state.imgUrl = '';
-        if (els.thumb) els.thumb.src = DEFAULT_IMAGE;
+        state.imgStatus = 'none'; state.imgProbeUrl = ''; state.imgUrl = '';
+        setThumb('');
         renderAll();
         return;
       }
       if (!imageSyntaxOk(v)) {
         state.imgStatus = 'bad'; state.imgProbeUrl = v; state.imgUrl = '';
-        if (els.thumb) els.thumb.src = DEFAULT_IMAGE;
+        setThumb('');
         renderAll();
         return;
       }
@@ -2884,7 +3071,8 @@ CLOSE_SCRIPT + '\n' +
         reader.onload = function () {
           state.imgLocalData = String(reader.result || '');
           state.imgLocalName = f.name || '선택한 사진';
-          if (els.thumb) els.thumb.src = state.imgLocalData;
+          state.dirty = true;
+          setThumb(state.imgLocalData);
           var note = $('imgFileNote');
           if (note) { note.classList.add('is-on'); note.innerHTML = '✓ <b>' + esc(f.name || '선택한 사진') + '</b> 사진으로 미리보기 중 — 미리보기 테스트 전용이며, 실제 호스팅 업로드 시에는 웹 이미지 주소 입력을 권장합니다.'; }
           renderAll({ immediate: true });
@@ -2924,11 +3112,14 @@ CLOSE_SCRIPT + '\n' +
     els.resetBtn.addEventListener('click', function () {
       els.brand.value = ''; els.product.value = ''; els.price.value = ''; els.image.value = ''; els.link.value = '';
       clearTimeout(state.imgTimer); ++state.imgToken;
-      state.imgStatus = 'default'; state.imgProbeUrl = ''; state.imgUrl = ''; state.imgW = 0; state.imgH = 0;
+      state.imgStatus = 'none'; state.imgProbeUrl = ''; state.imgUrl = ''; state.imgW = 0; state.imgH = 0;
       state.imgLocalData = null; state.imgLocalName = '';
+      state.presetId = null;
+      state.dirty = false;
+      for (var j = 0; j < presetBtns.length; j++) { presetBtns[j].setAttribute('aria-pressed', 'false'); }
       var fIn1 = $('fImageFile'); if (fIn1) fIn1.value = '';
       var fNote1 = $('imgFileNote'); if (fNote1) { fNote1.classList.remove('is-on'); fNote1.innerHTML = 'PC 사진은 <b>미리보기 테스트 전용</b>이며, 실제 호스팅 업로드 시에는 웹 이미지 주소 입력을 권장합니다.'; }
-      if (els.thumb) els.thumb.src = DEFAULT_IMAGE;
+      setThumb('');
       state.lang = 'ko';
       syncLangButtons();
       renderAll({ immediate: true });
@@ -3034,7 +3225,7 @@ CLOSE_SCRIPT + '\n' +
       var d = collect();
       if (d.imgIsLocal) {
         var typedImg = els.image.value.trim();
-        d = Object.assign({}, d, { image: (imageSyntaxOk(typedImg) ? typedImg : DEFAULT_IMAGE), imgIsDefault: !imageSyntaxOk(typedImg), imgIsLocal: false });
+        d = Object.assign({}, d, { image: (imageSyntaxOk(typedImg) ? typedImg : ''), imgIsLocal: false });
       }
       var html = buildShowroomHTML(d, state.lang);
       var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -3530,7 +3721,18 @@ CLOSE_SCRIPT + '\n' +
     /* =========================================================
        9. 초기화
        ========================================================= */
-    applyPreset('brand', true);
+    function initEmptyState() {
+      // 첫 진입: 입력칸을 비워 둔 빈 캔버스 상태(가짜 샘플·디퓨저 자동 채움 없음)
+      state.presetId = null;
+      state.dirty = false;
+      els.brand.value = ''; els.product.value = ''; els.price.value = ''; els.image.value = ''; els.link.value = '';
+      for (var i = 0; i < presetBtns.length; i++) { presetBtns[i].setAttribute('aria-pressed', 'false'); }
+      setThumb('');
+      state.lang = 'ko';
+      syncLangButtons();
+      renderAll({ immediate: true });
+    }
+    initEmptyState();
     syncLangButtons();
     initCubeStore();
     initFinder();
