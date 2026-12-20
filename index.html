@@ -740,6 +740,370 @@
       .works-filter::-webkit-scrollbar { display: none; }
       .works-filter button { flex: 0 0 auto; min-height: 36px; padding: 0 14px; font-size: 12.5px; }
     }
+
+    /* ============================================================
+       2026-12-21 · 하이엔드 럭셔리 UI/UX 고도화
+       에메랄드·골드 글래스 아틀리에 — 히어로 뷰어 프레임 · 타이포 위계 · 마이크로 인터랙션
+       ============================================================ */
+    :root {
+      --serif: Georgia, "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", "바탕", serif;
+      --emerald: #34D399;
+      --emerald-deep: #0E7A5C;
+      --glass: rgba(8, 32, 25, .55);
+      --glass-soft: rgba(234, 251, 243, .045);
+      --glass-line: rgba(229, 199, 107, .24);
+      --glass-hi: rgba(255, 255, 255, .12);
+      --glow-gold: rgba(212, 175, 55, .16);
+      --glow-emerald: rgba(52, 211, 153, .16);
+      --head-grad: linear-gradient(100deg, #FBF0C8 0%, #EAD07F 28%, #D4AF37 56%, #F6E7AE 88%);
+      --hero-glow-a: rgba(16, 126, 95, .42);
+      --hero-glow-b: rgba(212, 175, 55, .17);
+      --grid-line: rgba(242, 251, 247, .05);
+      --heading-glow: 0 0 44px rgba(212, 175, 55, .16);
+    }
+    html[data-theme="green"] {
+      --glass: rgba(5, 40, 32, .5);
+      --glass-soft: rgba(234, 251, 243, .06);
+      --glass-line: rgba(229, 199, 107, .30);
+      --head-grad: linear-gradient(100deg, #FFF6D0 0%, #F2DD98 30%, #E5C76B 58%, #FFF1BE 90%);
+      --hero-glow-a: rgba(28, 170, 128, .42);
+      --hero-glow-b: rgba(229, 199, 107, .18);
+      --grid-line: rgba(234, 251, 243, .06);
+    }
+    html[data-theme="light"] {
+      --emerald: #0E7A4F;
+      --emerald-deep: #0B6040;
+      --glass: rgba(255, 253, 247, .74);
+      --glass-soft: rgba(255, 253, 247, .58);
+      --glass-line: rgba(154, 122, 31, .30);
+      --glass-hi: rgba(255, 255, 255, .85);
+      --glow-gold: rgba(154, 122, 31, .12);
+      --glow-emerald: rgba(14, 122, 79, .10);
+      --head-grad: linear-gradient(100deg, #A07E1F 0%, #7E6213 34%, #6B5110 60%, #8A6A16 88%);
+      --hero-glow-a: rgba(14, 122, 79, .16);
+      --hero-glow-b: rgba(154, 122, 31, .14);
+      --grid-line: rgba(18, 21, 28, .04);
+      --heading-glow: none;
+    }
+
+    /* ---------- 전역 텍스처 · 선택 ---------- */
+    body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .032; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    main, .site-footer { position: relative; z-index: 1; }
+    ::selection { background: rgba(212,175,55,.32); color: var(--text); }
+
+    /* ---------- 상단 네비 고도화 ---------- */
+    .site-head { box-shadow: 0 14px 40px rgba(0,0,0,.16); transition: background-color .3s ease, box-shadow .3s ease; }
+    .site-head::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent 2%, var(--gold) 26%, var(--gold-2) 50%, var(--gold) 74%, transparent 98%); opacity: .6; pointer-events: none; }
+    .site-head.is-scrolled { box-shadow: 0 18px 50px rgba(0,0,0,.34); }
+    html[data-theme="light"] .site-head.is-scrolled { box-shadow: 0 14px 40px rgba(18,21,28,.12); }
+    .brand-mark { position: relative; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 20px rgba(0,0,0,.28); }
+    .brand-mark::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.42) 48%, transparent 62%); transform: translateX(-130%); animation: brand-sheen 7s ease-in-out infinite; }
+    @keyframes brand-sheen { 0%, 62% { transform: translateX(-130%); } 86%, 100% { transform: translateX(130%); } }
+    .site-nav a { transition: color .2s ease; }
+    .site-nav a::after { background: linear-gradient(90deg, var(--gold), var(--gold-2)); box-shadow: 0 0 12px var(--glow-gold); }
+    .head-cta { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.22); transition: transform .2s ease, box-shadow .25s ease, filter .2s ease; }
+    .head-cta::after { content: ""; position: absolute; top: 0; bottom: 0; width: 46%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent); transform: skewX(-18deg); transition: left .5s ease; }
+    .head-cta:hover::after { left: 130%; }
+    .head-cta:hover { filter: brightness(1.04); transform: translateY(-1px); box-shadow: 0 12px 30px rgba(212,175,55,.34); }
+    .theme-switch button { min-height: 30px; padding: 0 11px; }
+    .mobile-menu { background: linear-gradient(180deg, var(--bg-2), var(--bg)); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 30px 60px rgba(0,0,0,.45); border-bottom: 1px solid var(--line-gold); }
+    .mobile-menu a { min-height: 54px; font-size: 16.5px; }
+
+    /* ---------- 버튼 고도화 ---------- */
+    .btn { position: relative; overflow: hidden; min-height: 56px; padding: 0 30px; gap: 10px; transition: transform .22s ease, box-shadow .25s ease, border-color .2s ease, color .2s ease, filter .2s ease; }
+    .btn-gold { border: 1px solid rgba(255,255,255,.22); box-shadow: 0 16px 40px rgba(212,175,55,.28), inset 0 1px 0 rgba(255,255,255,.35); }
+    .btn-gold::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-18deg); transition: left .55s ease; }
+    .btn-gold:hover::after { left: 130%; }
+    .btn-gold:hover { box-shadow: 0 20px 48px rgba(212,175,55,.36), inset 0 1px 0 rgba(255,255,255,.4); }
+    .btn-ghost { border: 1px solid var(--line-2); background: var(--glass-soft); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .btn-ghost:hover { border-color: var(--line-gold); color: var(--gold-2); box-shadow: 0 14px 34px rgba(0,0,0,.22); }
+    html[data-theme="light"] .btn-ghost:hover { box-shadow: 0 14px 30px rgba(18,21,28,.12); }
+
+    /* ---------- 히어로 (좌 카피 · 우 글래스 뷰어 프레임) ---------- */
+    .hero { position: relative; overflow: hidden; isolation: isolate; min-height: calc(100svh - var(--head-h)); display: flex; flex-direction: column; background: radial-gradient(64% 58% at 80% 36%, var(--hero-glow-a), transparent 62%), radial-gradient(46% 42% at 12% 4%, var(--hero-glow-b), transparent 66%), linear-gradient(180deg, var(--bg) 0%, var(--bg) 58%, var(--bg-2) 100%); }
+    .hero-ambient { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .hero-grid { position: absolute; inset: -10% -10% 0; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 78px 78px; -webkit-mask-image: radial-gradient(64% 60% at 74% 40%, #000 0%, transparent 76%); mask-image: radial-gradient(64% 60% at 74% 40%, #000 0%, transparent 76%); }
+    .hero-beam { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .8; }
+    .hero-beam-a { width: 44vw; height: 44vw; max-width: 620px; max-height: 620px; right: -6%; top: 4%; background: radial-gradient(circle, var(--hero-glow-a), transparent 68%); animation: hero-drift 16s ease-in-out infinite alternate; }
+    .hero-beam-b { width: 34vw; height: 34vw; max-width: 480px; max-height: 480px; left: -8%; bottom: -12%; background: radial-gradient(circle, var(--hero-glow-b), transparent 68%); animation: hero-drift 20s ease-in-out infinite alternate-reverse; }
+    @keyframes hero-drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-22px, 18px, 0) scale(1.06); } }
+    .hero-ring { left: auto; right: -4%; top: 50%; width: min(620px, 54vw); transform: translateY(-50%); border: 1px solid var(--line-gold); opacity: .7; }
+    .hero-ring::before { inset: 14%; border-color: var(--line); }
+    .hero-ring::after { inset: 31%; background: radial-gradient(circle, var(--glow-gold), transparent 70%); }
+    .hero-ring-2 { right: 22%; top: 50%; width: min(320px, 28vw); opacity: .5; border-style: dashed; }
+    .hero-inner { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 330px); align-items: center; gap: clamp(28px, 4vw, 64px); text-align: left; padding: clamp(34px, 5vh, 64px) 0 clamp(28px, 4vh, 48px); }
+    .hero-copy { min-width: 0; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 clamp(14px, 2vh, 22px); color: var(--gold-2); font-size: 10.5px; font-weight: 800; letter-spacing: .32em; line-height: 1.4; text-transform: uppercase; }
+    .hero-eyebrow-line { flex: 0 0 auto; width: 34px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .hero h1 { margin: 0; font-size: clamp(32px, 4vw, 56px); line-height: 1.16; letter-spacing: -.048em; font-weight: 800; text-wrap: balance; text-shadow: var(--heading-glow); }
+    .hero h1 .line { display: block; }
+    .hero h1 .line + .line { margin-top: .06em; }
+    .hero h1 em { font-style: normal; background: var(--head-grad); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: gold-flow 9s ease-in-out infinite alternate; }
+    @keyframes gold-flow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+    .hero-sub { margin: clamp(16px, 2.4vh, 24px) 0 0; max-width: 560px; display: block; color: var(--text-2); font-size: clamp(14.5px, 1.2vw, 16.5px); line-height: 1.82; }
+    .hero-sub p { margin: 0; }
+    .hero-sub b { color: var(--text); font-weight: 700; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin-top: clamp(24px, 3.4vh, 36px); }
+
+    .hero-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+    .hv { position: relative; margin: 0; width: clamp(250px, 23vw, 318px); }
+    .hv-halo { position: absolute; inset: -14% -22%; z-index: -1; background: radial-gradient(52% 46% at 50% 42%, var(--glow-emerald), transparent 70%), radial-gradient(42% 38% at 62% 66%, var(--glow-gold), transparent 72%); filter: blur(26px); animation: halo-pulse 6s ease-in-out infinite alternate; }
+    @keyframes halo-pulse { from { opacity: .72; transform: scale(.97); } to { opacity: 1; transform: scale(1.03); } }
+    .hv-frame { position: relative; aspect-ratio: 9 / 16; padding: 7px; border-radius: 34px; background: linear-gradient(155deg, rgba(255,255,255,.4) 0%, rgba(255,255,255,.07) 24%, rgba(229,199,107,.32) 62%, rgba(255,255,255,.08) 100%); box-shadow: 0 44px 90px rgba(0,0,0,.55), 0 0 0 1px var(--line-gold), 0 0 74px var(--glow-emerald); overflow: hidden; }
+    html[data-theme="light"] .hv-frame { background: linear-gradient(155deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.55) 24%, rgba(154,122,31,.42) 62%, rgba(255,255,255,.7) 100%); box-shadow: 0 36px 80px rgba(18,21,28,.22), 0 0 0 1px var(--line-gold), 0 0 60px var(--glow-emerald); }
+    .hv-frame video { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 27px; background: #000; }
+    .hv-glass { position: absolute; inset: 7px; border-radius: 27px; pointer-events: none; background: linear-gradient(150deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.04) 20%, transparent 42%, transparent 78%, rgba(212,175,55,.10) 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+    .hv-sheen { position: absolute; top: -20%; bottom: -20%; width: 42%; left: -70%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent); transform: skewX(-16deg); animation: hv-sheen 7.5s ease-in-out infinite; }
+    @keyframes hv-sheen { 0%, 58% { left: -70%; } 88%, 100% { left: 140%; } }
+    .hv-corner { position: absolute; width: 26px; height: 26px; border: 1px solid var(--gold); pointer-events: none; opacity: .85; }
+    .hv-corner-tl { left: -12px; top: -12px; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+    .hv-corner-br { right: -12px; bottom: 46px; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+    .hv-chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--glass-line); border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--text); font-size: 11.5px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 16px 36px rgba(0,0,0,.4), inset 0 1px 0 var(--glass-hi); transition: transform .25s ease, border-color .25s ease; }
+    html[data-theme="light"] .hv-chip { box-shadow: 0 14px 30px rgba(18,21,28,.16), inset 0 1px 0 var(--glass-hi); }
+    .hv-chip b { color: var(--gold-2); font-family: var(--serif); font-weight: 700; font-size: 12.5px; letter-spacing: .02em; }
+    .hv-chip:hover { border-color: var(--gold); }
+    .hv-chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--glow-gold), 0 0 12px var(--gold); }
+    .hv-chip-top { top: 22px; left: -46px; animation: chip-float 5.5s ease-in-out infinite alternate; }
+    .hv-chip-bottom { bottom: 76px; right: -44px; animation: chip-float 6.5s ease-in-out infinite alternate-reverse; }
+    @keyframes chip-float { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+    .hv-cap { margin: 14px 0 0; color: var(--faint); font-size: 10px; font-weight: 700; letter-spacing: .26em; text-align: center; }
+
+    .hero-mini { display: none; align-items: center; gap: 13px; width: 100%; max-width: 420px; margin: 0 auto; padding: 9px 14px 9px 9px; border: 1px solid var(--glass-line); border-radius: 18px; background: linear-gradient(140deg, var(--glass), var(--glass-soft)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 18px 44px rgba(0,0,0,.32), inset 0 1px 0 var(--glass-hi); text-align: left; }
+    html[data-theme="light"] .hero-mini { box-shadow: 0 16px 36px rgba(18,21,28,.14), inset 0 1px 0 var(--glass-hi); }
+    .hero-mini-thumb { flex: 0 0 auto; width: 48px; height: 68px; border-radius: 11px; overflow: hidden; border: 1px solid var(--line-gold); }
+    .hero-mini-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .hero-mini-copy { display: grid; gap: 2px; min-width: 0; flex: 1; }
+    .hero-mini-kicker { color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: .22em; }
+    .hero-mini-title { color: var(--text); font-size: 13px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+    .hero-mini-sub { color: var(--muted); font-size: 11px; }
+    .hero-mini-play { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(180deg, var(--gold-2), var(--gold)); box-shadow: 0 10px 24px rgba(212,175,55,.32); }
+    .hero-mini-play::before { content: ""; margin-left: 3px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 9px solid var(--btn-ink); }
+
+    .hero-trust { position: relative; z-index: 2; padding-bottom: clamp(18px, 3vh, 30px); }
+    .hero-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 26px 60px rgba(0,0,0,.3), inset 0 1px 0 var(--glass-hi); counter-reset: hidx; }
+    html[data-theme="light"] .hero-index { box-shadow: 0 20px 48px rgba(18,21,28,.12), inset 0 1px 0 var(--glass-hi); }
+    .hero-index span { position: relative; display: flex; align-items: baseline; justify-content: flex-start; gap: 10px; padding: 21px 22px 19px; border: 0; color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: .05em; counter-increment: hidx; transition: background-color .25s ease; }
+    .hero-index span + span { border-left: 1px solid var(--line); }
+    .hero-index span:hover { background: var(--glass-soft); }
+    .hero-index span::before { content: "0" counter(hidx); position: absolute; top: 9px; right: 13px; color: var(--faint); font-family: var(--serif); font-size: 9.5px; letter-spacing: .16em; opacity: .85; }
+    .hero-index i { flex: 0 0 auto; font-family: var(--serif); font-style: normal; font-size: clamp(20px, 1.9vw, 25px); line-height: 1; letter-spacing: -.01em; background: var(--head-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+    .hero-trust-line { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-align: center; }
+    .hero-trust-line b { color: var(--gold-2); font-family: var(--serif); font-weight: 700; font-size: 10.5px; letter-spacing: .22em; margin-right: 4px; }
+    .hero-trust-line span { opacity: .45; }
+
+    @keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .hero-eyebrow { animation: hero-rise .55s cubic-bezier(.2,.7,.2,1) .02s both; }
+    .hero h1 .line { animation: hero-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .hero h1 .line:nth-child(1) { animation-delay: .08s; }
+    .hero h1 .line:nth-child(2) { animation-delay: .16s; }
+    .hero-sub { animation: hero-rise .6s cubic-bezier(.2,.7,.2,1) .24s both; }
+    .hero-cta { animation: hero-rise .6s cubic-bezier(.2,.7,.2,1) .32s both; }
+    .hero-stage { animation: hero-rise .7s cubic-bezier(.2,.7,.2,1) .2s both; }
+    .hero-trust { animation: hero-rise .6s cubic-bezier(.2,.7,.2,1) .42s both; }
+
+    /* ---------- kicker · 섹션 헤드 ---------- */
+    .kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-size: 10.5px; font-weight: 800; letter-spacing: .3em; line-height: 1.5; text-transform: uppercase; }
+    .kicker[data-num]::before { content: attr(data-num); display: inline-grid; place-items: center; min-width: 28px; height: 20px; padding: 0 7px; border: 1px solid var(--line-gold); border-radius: 999px; background: var(--gold-soft); color: var(--gold-2); font-family: var(--serif); font-size: 9.5px; font-weight: 700; letter-spacing: .08em; }
+    .sec-head h2, .reel-copy h2, .contact-copy h2 { text-wrap: balance; }
+    .sec-head h2 { margin-top: 14px; }
+
+    /* ---------- 공식 영상 (쇼릴 · CF) ---------- */
+    .showreel { background: radial-gradient(58% 64% at 88% 42%, var(--glow-gold), transparent 62%), linear-gradient(180deg, var(--bg-2), var(--bg)); }
+    .reel-player { position: relative; width: 100%; max-width: 356px; padding: 13px 13px 14px; border: 1px solid var(--glass-line); border-radius: 32px; background: linear-gradient(165deg, var(--glass), var(--glass-soft)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 40px 90px rgba(0,0,0,.5), inset 0 1px 0 var(--glass-hi), 0 0 70px var(--glow-emerald); }
+    html[data-theme="light"] .reel-player { box-shadow: 0 30px 70px rgba(18,21,28,.16), inset 0 1px 0 var(--glass-hi), 0 0 60px var(--glow-emerald); }
+    .reel-player::before, .reel-player::after { content: ""; position: absolute; width: 24px; height: 24px; border: 1px solid var(--gold); opacity: .8; pointer-events: none; }
+    .reel-player::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+    .reel-player::after { bottom: -8px; right: -8px; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+    .reel-frame { border-radius: 22px; border-color: var(--line-gold); box-shadow: 0 18px 46px rgba(0,0,0,.5), 0 0 50px var(--glow-emerald); }
+    .reel-tabs { margin-bottom: 10px; padding: 4px; background: var(--glass-soft); }
+    .reel-tab { min-height: 40px; font-size: 11.5px; letter-spacing: .01em; }
+    .reel-bar { padding: 0 4px; }
+    .reel-points { margin-top: 30px; }
+    .reel-points li { grid-template-columns: 42px 1fr; gap: 14px; align-items: start; padding: 16px 4px; }
+    .reel-points b { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line-gold); border-radius: 50%; background: var(--gold-soft); font-size: 11px; letter-spacing: .04em; }
+
+    /* ---------- 가격 카드 ---------- */
+    .pricing { background: radial-gradient(50% 40% at 8% 0%, var(--glow-gold), transparent 60%), linear-gradient(180deg, var(--bg), var(--bg-2)); }
+    .price-card { border-radius: 24px; padding: clamp(26px, 2.5vw, 34px) clamp(22px, 2.2vw, 28px); background: linear-gradient(170deg, var(--surface), transparent 62%), var(--glass-soft), var(--bg); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .price-card::after { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .55; transition: opacity .3s ease; pointer-events: none; }
+    .price-card:hover { transform: translateY(-6px); border-color: var(--line-gold); box-shadow: 0 30px 70px -24px rgba(0,0,0,.6), 0 0 0 1px var(--line-gold); }
+    html[data-theme="light"] .price-card:hover { box-shadow: 0 28px 60px -24px rgba(18,21,28,.25), 0 0 0 1px var(--line-gold); }
+    .price-card:hover::after { opacity: 1; }
+    .pc-code { height: 34px; padding: 0 14px; font-size: 15px; background: var(--gold-soft); }
+    .pc-name { letter-spacing: .18em; }
+    .pc-title { margin-top: 20px; }
+    .pc-amount { font-family: var(--serif); font-weight: 700; letter-spacing: -.02em; background: var(--head-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+    .pc-list li::before { box-shadow: 0 0 8px var(--glow-gold); }
+    .pc-cta { min-height: 52px; border-color: var(--line-gold); color: var(--gold-2); background: var(--glass-soft); }
+    .pc-cta:hover { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--btn-ink); border-color: transparent; transform: translateY(-1px); }
+    .price-includes { border-radius: 18px; background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding: 20px 24px; }
+    .price-includes li { position: relative; padding-left: 14px; }
+    .price-includes li::before { content: ""; position: absolute; left: 0; top: .52em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+    .price-longform-note { border: 1px solid var(--line-gold); border-left: 3px solid var(--gold); border-radius: 16px; background: linear-gradient(90deg, var(--gold-soft), transparent 86%); padding: 16px 20px; }
+
+    /* ---------- VVIP 맞춤 커스텀 미세 조정 ---------- */
+    .vip-custom { border-radius: 24px; }
+    .vip-scope li { border-radius: 16px; transition: border-color .25s ease, transform .25s ease; }
+    .vip-scope li:hover { border-color: var(--line-gold); transform: translateX(3px); }
+    .vip-cta { min-height: 54px; }
+
+    /* ---------- A·B·C·D 4색 카드 ---------- */
+    .abcd-card { overflow: hidden; border-radius: 20px; padding: 24px 22px 20px; min-height: 238px; transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease; }
+    .abcd-card::before { content: attr(data-code); position: absolute; right: 6px; bottom: 34px; font-family: var(--serif); font-size: 118px; line-height: 1; text-transform: uppercase; color: var(--ac); opacity: .07; pointer-events: none; transition: opacity .28s ease, transform .28s ease; }
+    .abcd-card:hover { transform: translateY(-5px); box-shadow: 0 26px 60px -24px var(--ac-line), 0 0 0 1px var(--ac-line); }
+    .abcd-card:hover::before { opacity: .13; transform: translateY(-4px); }
+    .abcd-code { box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+    .abcd-foot b { font-family: var(--serif); font-weight: 700; font-size: 21px; }
+
+    /* ---------- 3단계 프로세스 바 ---------- */
+    .process-bar { background: linear-gradient(90deg, var(--gold-soft), transparent 28%, transparent 72%, var(--gold-soft)), var(--bg-2); box-shadow: inset 0 1px 0 var(--glass-hi); }
+    .process-in { padding: 20px 0; gap: 10px 16px; }
+    .process-step { font-size: 14px; gap: 11px; }
+    .process-step b { min-width: 36px; height: 36px; background: linear-gradient(160deg, rgba(212,175,55,.24), var(--gold-soft)); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 6px 16px rgba(0,0,0,.18); }
+    .process-arrow { font-size: 13px; opacity: .8; }
+    .process-note { padding: 7px 14px; border-color: var(--line-gold); background: var(--gold-soft); color: var(--text); font-weight: 700; }
+
+    /* ---------- 포트폴리오 ---------- */
+    .works-filter { gap: 10px; margin-bottom: 26px; }
+    .works-filter button { min-height: 44px; padding: 0 20px; border-color: var(--line-2); background: var(--glass-soft); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease; }
+    .works-filter button:hover { border-color: var(--gold); color: var(--gold-2); background: var(--gold-soft); }
+    .works-filter button[aria-pressed="true"] { background: linear-gradient(180deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--btn-ink); box-shadow: 0 10px 24px rgba(212,175,55,.28); }
+    .works-grid { gap: 34px 22px; }
+    .work-card { transition: transform .3s ease; }
+    .work-card:hover { transform: translateY(-4px); }
+    .work-thumb { border-radius: 18px; box-shadow: 0 16px 40px rgba(0,0,0,.28); }
+    html[data-theme="light"] .work-thumb { box-shadow: 0 16px 34px rgba(18,21,28,.12); }
+    .work-thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(4,10,8,.5)); opacity: .5; transition: opacity .3s ease; pointer-events: none; }
+    .work-card:hover .work-thumb::after { opacity: .2; }
+    .work-play { border-color: var(--glass-line); background: rgba(6,16,13,.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
+    .work-card:hover .work-play { background: linear-gradient(180deg, var(--gold-2), var(--gold)); }
+    .work-card:hover .work-play::before { border-left-color: var(--btn-ink); }
+    .work-title { font-size: 17px; }
+
+    .story-card { position: relative; overflow: hidden; border-radius: 28px; padding: clamp(22px, 3vw, 38px); background: radial-gradient(60% 120% at 8% 0%, var(--glow-gold), transparent 58%), radial-gradient(50% 90% at 96% 100%, var(--glow-emerald), transparent 62%), linear-gradient(170deg, var(--bg-3), var(--bg-2)); box-shadow: 0 40px 90px rgba(0,0,0,.42), inset 0 1px 0 var(--glass-hi); }
+    html[data-theme="light"] .story-card { box-shadow: 0 30px 70px rgba(18,21,28,.14), inset 0 1px 0 var(--glass-hi); }
+    .story-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--line-gold); border-radius: 20px; opacity: .45; pointer-events: none; }
+    .story-frame { border-radius: 22px; box-shadow: 0 26px 60px rgba(0,0,0,.5), 0 0 60px var(--glow-gold); }
+
+    /* ---------- 제작 기준 · FAQ ---------- */
+    .standards { background: radial-gradient(46% 40% at 100% 0%, var(--glow-gold), transparent 60%), var(--bg); }
+    .contract-detail > summary { padding: 22px 24px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(160deg, var(--surface), transparent 70%); transition: border-color .25s ease, background-color .25s ease; }
+    .contract-detail > summary:hover { border-color: var(--line-gold); }
+    .contract-detail[open] > summary { border-color: var(--line-gold); }
+    .cd-btn { min-height: 44px; padding: 0 18px; }
+    .cd-body { border-radius: 20px; background: linear-gradient(170deg, var(--surface), transparent 70%); }
+    .faq-item summary { min-height: 48px; padding: 17px 4px; transition: color .2s ease; }
+    .faq-item summary:hover { color: var(--gold-2); }
+    .faq-item[open] { background: linear-gradient(90deg, var(--gold-soft), transparent 80%); border-radius: 12px; }
+    .faq-item[open] summary { color: var(--gold-2); }
+    .faq-item p { padding-left: 4px; }
+
+    /* ---------- 상담 · 샘플 신청 ---------- */
+    .contact-sec { background: radial-gradient(58% 64% at 50% 108%, var(--hero-glow-b), transparent 70%), radial-gradient(40% 50% at 92% 6%, var(--hero-glow-a), transparent 66%), var(--bg-2); }
+    .contact-copy h2 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.14; letter-spacing: -.05em; }
+    .contact-points li { padding: 18px 2px; }
+    .contact-form-panel { border-radius: 26px; padding: clamp(24px, 3vw, 38px); background: radial-gradient(70% 90% at 100% 0%, var(--glow-gold), transparent 55%), linear-gradient(170deg, var(--glass), var(--glass-soft)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 40px 90px rgba(0,0,0,.42), inset 0 1px 0 var(--glass-hi); }
+    html[data-theme="light"] .contact-form-panel { box-shadow: 0 30px 70px rgba(18,21,28,.14), inset 0 1px 0 var(--glass-hi); }
+    .field input, .field select, .field textarea { min-height: 52px; padding: 14px 15px; font-size: 16px; border-radius: 13px; transition: border-color .2s ease, box-shadow .2s ease; }
+    .field textarea { min-height: 92px; }
+    .consult-submit { min-height: 58px; border-radius: 16px; }
+
+    /* ---------- 푸터 · 모달 ---------- */
+    .site-footer { position: relative; padding: 48px 0 42px; background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
+    .site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-2) 50%, var(--gold) 70%, transparent); opacity: .5; }
+    .footer-links a, .footer-story { transition: color .2s ease; }
+    .footer-info a { border-bottom: 1px solid transparent; }
+    .footer-info a:hover { border-color: var(--line-gold); }
+    .consult-panel, .story-panel { border-radius: 26px 26px 0 0; background: radial-gradient(60% 26% at 88% 0%, var(--glow-gold), transparent 60%), linear-gradient(180deg, var(--bg-3) 0%, var(--bg-2) 100%); }
+    @media (min-width: 640px) { .consult-panel, .story-panel { border-radius: 24px; } }
+    .consult-x { width: 44px; height: 44px; top: 12px; right: 12px; font-size: 14px; transition: border-color .2s ease, color .2s ease; }
+    .consult-x:hover { border-color: var(--line-gold); color: var(--gold-2); }
+
+    /* ---------- 반응형 (신규 고도화) ---------- */
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 30px; padding: 34px 0 26px; }
+      .hero-copy { text-align: center; }
+      .hero-eyebrow { justify-content: center; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-cta { justify-content: center; }
+      .hero-ring { right: 50%; transform: translate(50%, -50%); width: min(560px, 92vw); top: 44%; }
+      .hero-ring-2 { right: 50%; transform: translate(50%, -50%); }
+      .hv { width: clamp(220px, 34vw, 280px); }
+      .hv-chip-top { left: -24px; }
+      .hv-chip-bottom { right: -20px; }
+    }
+    @media (max-width: 640px) {
+      .section { padding: 68px 0; }
+      .contact-sec { padding: 68px 0; }
+      .hero-inner { padding: 26px 0 20px; gap: 18px; }
+      .hero { min-height: 0; }
+      .hero-eyebrow { margin-bottom: 14px; font-size: 9.5px; letter-spacing: .24em; gap: 8px; }
+      .hero-eyebrow-line { width: 22px; }
+      .hero h1 { font-size: clamp(29px, 8vw, 36px); line-height: 1.2; }
+      .hero-sub { margin-top: 16px; font-size: 14px; line-height: 1.72; max-width: 460px; }
+      .hero-cta { margin-top: 22px; gap: 10px; }
+      .hero-cta .btn { width: 100%; min-height: 52px; }
+      .hv { display: none; }
+      .hero-mini { display: flex; }
+      .hero-ring, .hero-ring-2 { display: none; }
+      .hero-beam-a { width: 84vw; height: 84vw; }
+      .hero-beam-b { width: 70vw; height: 70vw; }
+      .hero-trust { padding-bottom: 18px; }
+      .hero-index { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 16px; }
+      .hero-index span { flex-wrap: wrap; row-gap: 2px; padding: 12px 12px 11px; font-size: 11.5px; gap: 7px; letter-spacing: .02em; }
+      .hero-index span::before { top: 4px; right: 8px; font-size: 8.5px; }
+      .hero-index span:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .hero-index span:nth-child(4) { border-top: 1px solid var(--line); }
+      .hero-index i { font-size: 17px; }
+      .hero-trust-line { font-size: 10.5px; margin-top: 10px; gap: 2px 6px; }
+      .hero-trust-line b { font-size: 9.5px; letter-spacing: .16em; }
+      .reel-player { max-width: 320px; padding: 11px 11px 12px; border-radius: 26px; }
+      .reel-tab { min-height: 44px; font-size: 11.5px; padding: 8px 4px; }
+      .works-filter { margin: 0 -16px 22px; padding: 0 16px 6px; }
+      .works-filter button { min-height: 44px; }
+      .price-card { padding: 24px 20px; }
+      .abcd-card { min-height: 0; padding: 20px 18px 18px; }
+      .faq-item summary { padding: 17px 2px; }
+      .contract-detail > summary { padding: 18px 16px; }
+      .cd-btn { min-height: 44px; width: 100%; justify-content: center; }
+      .story-card::before { inset: 7px; }
+      .head-inner { gap: 8px; }
+      .head-actions { gap: 6px; }
+      .brand { min-height: 44px; gap: 7px; }
+      .brand-mark { width: 30px; height: 30px; font-size: 12px; }
+      .brand-name strong { font-size: 12.5px; letter-spacing: .04em; }
+      .brand-name span { font-size: 7px; letter-spacing: .2em; }
+      .theme-switch { padding: 0 2px; gap: 0; }
+      .theme-switch button { min-width: 26px; min-height: 44px; padding: 0 3px; }
+      .head-cta { height: 44px; padding: 0 9px; font-size: 11.5px; }
+      .menu-btn { width: 44px; height: 44px; flex: 0 0 44px; }
+      .sound-btn { min-height: 44px; padding: 10px 14px; }
+      .more-link, .works-more a { min-height: 44px; padding: 10px 0; display: inline-flex; align-items: center; border-bottom: 0; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--line-gold); text-decoration-thickness: 1px; }
+      .price-longform-note a { padding: 11px 0; display: inline-block; }
+      .cd-foot a { display: inline-block; padding: 10px 0; }
+      .footer-info a { display: inline-block; padding: 10px 0; }
+      .footer-links { gap: 2px 18px; }
+      .footer-links a, .footer-story { min-height: 44px; display: inline-flex; align-items: center; padding: 0; }
+      .footer-brand { min-height: 44px; }
+      .works-filter { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+      .contact-actions .btn { min-height: 52px; }
+    }
+    @media (max-width: 400px) {
+      .wrap { width: calc(100% - 28px); }
+      .head-inner { gap: 6px; }
+      .brand { gap: 6px; }
+      .brand-mark { width: 28px; height: 28px; border-radius: 9px; font-size: 11px; }
+      .brand-name strong { font-size: 12px; }
+      .head-actions { gap: 4px; }
+      .theme-switch button { min-width: 25px; padding: 0 2px; }
+      .head-cta { padding: 0 7px; font-size: 11px; }
+      .works-filter { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+    }
+    @media (max-width: 359px) {
+      .brand-name { display: none; }
+      .theme-switch button { min-width: 23px; }
+      .head-cta { padding: 0 6px; font-size: 10.5px; }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -933,23 +1297,62 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero" aria-labelledby="heroTitle">
-      <span class="hero-ring" aria-hidden="true"></span>
+      <div class="hero-ambient" aria-hidden="true">
+        <span class="hero-grid"></span>
+        <span class="hero-beam hero-beam-a"></span>
+        <span class="hero-beam hero-beam-b"></span>
+        <span class="hero-ring"></span>
+        <span class="hero-ring hero-ring-2"></span>
+      </div>
       <div class="wrap hero-inner">
-        <h1 id="heroTitle">
-          <span class="line">시선을 훔치고 문의를 부르는</span>
-          <span class="line"><em>전문 영상 제작 스튜디오</em></span>
-        </h1>
-        <p class="hero-sub">17초 영상 한 편이 글로벌 판로의 탑승권이 됩니다. 맞춤 영상(A)부터 5채널(B)·7개국어 쇼룸(C)·구글 쇼핑(D)까지 한 몸으로 설계합니다.</p>
-        <div class="hero-cta">
-          <a class="btn btn-gold" href="#contact">17초 무료 샘플 신청 <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#portfolio">포트폴리오 보기 <span aria-hidden="true">↓</span></a>
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="hero-eyebrow-line" aria-hidden="true"></span>SHORTS EVOLVE · PREMIUM FILM STUDIO</p>
+          <h1 id="heroTitle">
+            <span class="line">시선을 훔치고 문의를 부르는</span>
+            <span class="line"><em>전문 영상 제작 스튜디오</em></span>
+          </h1>
+          <p class="hero-sub">17초 영상 한 편이 글로벌 판로의 탑승권이 됩니다. 맞춤 영상(A)부터 5채널(B)·7개국어 쇼룸(C)·구글 쇼핑(D)까지 한 몸으로 설계합니다.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#contact">17초 무료 샘플 신청 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#portfolio">포트폴리오 보기 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <figure class="hv">
+            <span class="hv-halo" aria-hidden="true"></span>
+            <div class="hv-frame">
+              <video id="heroReelVideo" muted loop playsinline autoplay preload="metadata" poster="media/brand-cf-17s-poster.jpg" width="720" height="1280" aria-hidden="true" tabindex="-1">
+                <source src="media/brand-cf-17s.mp4" type="video/mp4">
+              </video>
+              <span class="hv-glass" aria-hidden="true"></span>
+              <span class="hv-sheen" aria-hidden="true"></span>
+            </div>
+            <span class="hv-corner hv-corner-tl" aria-hidden="true"></span>
+            <span class="hv-corner hv-corner-br" aria-hidden="true"></span>
+            <a class="hv-chip hv-chip-top" href="#showreel"><span class="hv-chip-dot" aria-hidden="true"></span><span><b>17초</b> 브랜드 CF</span></a>
+            <a class="hv-chip hv-chip-bottom" href="#masterShowreel"><span class="hv-chip-dot" aria-hidden="true"></span><span><b>63초</b> 마스터 쇼릴</span></a>
+            <figcaption class="hv-cap">OFFICIAL FILM · SHORTS EVOLVE</figcaption>
+          </figure>
+          <a class="hero-mini" href="#showreel" aria-label="공식 영상 — 17초 브랜드 CF · 63초 마스터 쇼릴 보기">
+            <span class="hero-mini-thumb"><img src="media/brand-cf-17s-poster.jpg" alt="" width="720" height="1280"></span>
+            <span class="hero-mini-copy">
+              <span class="hero-mini-kicker">OFFICIAL FILM</span>
+              <span class="hero-mini-title">17초 브랜드 CF · 63초 마스터 쇼릴</span>
+              <span class="hero-mini-sub">탭해서 공식 영상 보기</span>
+            </span>
+            <span class="hero-mini-play" aria-hidden="true"></span>
+          </a>
         </div>
       </div>
-      <div class="wrap hero-index" aria-hidden="true">
-        <span><i>17초</i>쇼츠·숏폼 광고</span>
-        <span><i>가로</i>롱폼·기업 영상</span>
-        <span><i>7개국어</i>자막 기본 포함</span>
-        <span><i>무료</i>맞춤 샘플 1편</span>
+      <div class="wrap hero-trust">
+        <div class="hero-index" role="list" aria-label="쇼츠 에볼브 서비스 지표">
+          <span role="listitem"><i>17초</i>쇼츠·숏폼 광고</span>
+          <span role="listitem"><i>가로</i>롱폼·기업 영상</span>
+          <span role="listitem"><i>7개국어</i>자막 기본 포함</span>
+          <span role="listitem"><i>무료</i>맞춤 샘플 1편</span>
+        </div>
+        <p class="hero-trust-line"><b>B2B TRUST</b> 5일 내 제작·세팅 <span aria-hidden="true">·</span> 월 대행 0원 <span aria-hidden="true">·</span> 100% 소유권 인계 <span aria-hidden="true">·</span> 법인 세금계산서 발행</p>
       </div>
     </section>
 
@@ -957,7 +1360,7 @@
     <section class="section showreel" id="showreel" aria-labelledby="showreelTitle">
       <div class="wrap reel-grid">
         <div class="reel-copy">
-          <p class="kicker">OFFICIAL BRAND FILM</p>
+          <p class="kicker" data-num="01">OFFICIAL BRAND FILM</p>
           <h2 id="showreelTitle">17초로 먼저 보고,<br>16초로 브랜드의 핵을 보십시오.</h2>
           <p class="lead">쇼츠 에볼브의 17초 회사 브랜드 CF로 첫인상을 확인하고, 하나의 핵에서 네 갈래 빛으로 퍼졌다 다시 하나의 완전체로 모이는 16초 크리스탈 큐브 영상으로 브랜드의 중심을 확인하십시오. 사운드까지 그대로 확인해 보세요.</p>
           <ul class="reel-points">
@@ -997,7 +1400,7 @@
     <section class="section pricing" id="pricing" aria-labelledby="pricingTitle">
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker">VIDEO PRODUCTION · PRICING</p>
+          <p class="kicker" data-num="02">VIDEO PRODUCTION · PRICING</p>
           <h2 id="pricingTitle">17초 쇼츠 영상 제작 —<br><span class="gold">세 가지 패키지</span></h2>
           <p class="lead">17초 쇼츠 광고 영상의 대표 주력 상품입니다. <b>7개국어 자막이 기본 포함</b>되고, <b>17초 쇼츠부터 가로 롱폼·기업 브랜드 영상까지</b> 용도에 맞춰 맞춤 제작합니다. 먼저 무료 17초 맞춤 샘플로 퀄리티를 확인하십시오.</p>
         </header>
@@ -1075,7 +1478,7 @@
         <!-- A·B·C·D 4색 시각 구분 — 독립 상품 / 묶음 가능 -->
         <div class="abcd-block" aria-labelledby="abcdTitle">
           <div class="abcd-head">
-            <p class="kicker">A · B · C · D — MODULAR STUDIO</p>
+            <p class="kicker" data-num="03">A · B · C · D — MODULAR STUDIO</p>
             <h3 id="abcdTitle">네 가지 상품, <span class="gold">따로 담아도</span> <span class="gold">한 몸으로 묶어도</span></h3>
             <p class="abcd-lead">각 상품은 <b>독립 상품</b>입니다. 필요한 것만 따로 담아도 되고, <b>A+B</b> / <b>C+D</b> / <b>A·B·C·D 완전체</b>로 묶어도 됩니다.</p>
           </div>
@@ -1133,7 +1536,7 @@
     <section class="section portfolio" id="portfolio" aria-labelledby="portfolioTitle">
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker">SELECTED WORKS</p>
+          <p class="kicker" data-num="04">SELECTED WORKS</p>
           <h2 id="portfolioTitle">대표 작업</h2>
           <p class="lead">업종별 대표 샘플만 골라 담았습니다. 카드를 누르면 공식 쇼츠로 이동합니다.</p>
         </header>
@@ -1207,7 +1610,7 @@
           <a href="./brand/">기업 · 브랜드 <span aria-hidden="true">↗</span></a>
         </div>
 
-        <div class="story-card">
+        <div class="story-card" id="masterShowreel">
           <figure class="story-video">
             <div class="story-frame">
               <video id="showreel63Video" controls playsinline preload="metadata" poster="./media/showreel-63s-poster-540.jpg" width="1080" height="1920" title="쇼츠 에볼브 통합 마스터 쇼릴 (63초)" aria-label="3D 크리스탈 큐브 오프닝부터 병원·클리닉, 프랜차이즈 본사, 프리미엄 브랜드, K-뷰티, 라이트실드까지 18컷으로 압축한 쇼츠 에볼브 63초 통합 마스터 쇼릴">
@@ -1230,7 +1633,7 @@
     <section class="section standards" id="standards" aria-labelledby="standardsTitle">
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker">STANDARD · CONTRACT · FAQ</p>
+          <p class="kicker" data-num="05">STANDARD · CONTRACT · FAQ</p>
           <h2 id="standardsTitle">제작·계약 기준과 <span class="gold">자주 묻는 질문</span></h2>
           <p class="lead">진행 전에 확인하실 제작 스펙·제작 흐름·결제·사용권 기준과 자주 묻는 질문을 한곳에 모았습니다.</p>
         </header>
@@ -1322,7 +1725,7 @@
     <section class="contact-sec" id="contact" aria-labelledby="closingTitle">
       <div class="wrap contact-grid">
         <div class="contact-copy">
-          <p class="kicker">PROJECT INQUIRY</p>
+          <p class="kicker" data-num="06">PROJECT INQUIRY</p>
           <h2 id="closingTitle">다음 17초의 주인공은, <span class="gold">귀사</span>입니다.</h2>
           <p class="lead">담당자 성함·연락처·이메일만 남겨 주시면 확인 후 맞춤 견적을 안내드립니다. 원하시면 <b>17초 맞춤 샘플 1편</b>을 무료로 먼저 제작해 드립니다.</p>
           <ul class="contact-points">
@@ -1881,6 +2284,36 @@
       });
     });
     apply('all');
+  })();
+  </script>
+  <script>/* 히어로 뷰어 프리뷰 영상 · 헤더 스크롤 상태 */
+  (function(){
+    var head = document.querySelector('.site-head');
+    if (head) {
+      var onScroll = function(){ head.classList.toggle('is-scrolled', window.scrollY > 8); };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+    var hv = document.getElementById('heroReelVideo');
+    if (hv) {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      var reduced = !!(reduce && reduce.matches);
+      if (reduced) {
+        hv.removeAttribute('autoplay');
+        try { hv.pause(); } catch (e) {}
+      } else {
+        var tryPlay = function(){ if (hv.paused) { var p = hv.play(); if (p && p.catch) p.catch(function(){}); } };
+        tryPlay();
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+              if (en.isIntersecting) { tryPlay(); }
+              else { try { hv.pause(); } catch (e) {} }
+            });
+          }, { threshold: 0.05 }).observe(hv);
+        }
+      }
+    }
   })();
   </script>
   <script src="/config/se-track.js" defer></script>
