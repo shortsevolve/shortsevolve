@@ -1551,7 +1551,7 @@
         var box = event.target.closest('.field');
         if (box) box.classList.remove('has-error');
       });
-      if (consent) consent.addEventListener('change', function () { if (consentWrap) consentWrap.classList.remove('has-error'); });
+      if (consent) consent.addEventListener('change', function () { if (consentWrap) consentWrap.classList.remove('has-error'); if (consent.checked && !errorBox.hidden && /consent box/.test(errorBox.textContent)) errorBox.hidden = true; });
 
       function warn(field, message) {
         field.closest('.field').classList.add('has-error');

@@ -1948,7 +1948,7 @@
           if (submit) { submit.disabled = false; submit.textContent = submitLabel; }
         };
         form.addEventListener('input', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); });
-        if (consent) consent.addEventListener('change', () => { if (consentWrap) consentWrap.classList.remove('has-error'); });
+        if (consent) consent.addEventListener('change', () => { if (consentWrap) consentWrap.classList.remove('has-error'); if (consent.checked && !errorBox.hidden && /동의 항목에 체크|consent box/.test(errorBox.textContent)) errorBox.hidden = true; });
         const warn = (field, message) => {
           const box = field && field.closest ? field.closest('.field') : null;
           if (box) box.classList.add('has-error');

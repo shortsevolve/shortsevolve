@@ -937,7 +937,7 @@ body.consult-open{overflow:hidden}
   if (location.hash === '#consult') open();
   window.addEventListener('hashchange', () => { if (location.hash === '#consult' && modal.hidden) open(); });
   form.addEventListener('input', event => { const box = event.target.closest('.cfield'); if (box) box.classList.remove('has-error'); });
-  if (consent) consent.addEventListener('change', () => { if (consentWrap) consentWrap.classList.remove('has-error'); });
+  if (consent) consent.addEventListener('change', () => { if (consentWrap) consentWrap.classList.remove('has-error'); if (consent.checked && !errorBox.hidden && /동의 항목에 체크|consent box/.test(errorBox.textContent)) errorBox.hidden = true; });
   const warn = (field, message) => {
     field.closest('.cfield').classList.add('has-error');
     errorBox.textContent = message; errorBox.hidden = false;
