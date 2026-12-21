@@ -263,8 +263,12 @@
     .quote-card p { color: var(--muted-2); font-size: 13px; }
     .quote-card .btn { width: 100%; margin-top: 8px; }
     .quote-card .fine { font-size: 11px; color: var(--muted-2); margin-top: 14px; }
-    .quote-card .cta-consent { margin: 10px 0 0; padding: 9px 12px; border: 1px solid rgba(var(--paper2-rgb), .35); border-radius: 8px; background: rgba(var(--paper2-rgb), .07); color: var(--paper-2); font-size: 11px; line-height: 1.6; text-align: left; }
-    .quote-card .cta-consent b { font-weight: 800; }
+    .quote-card .cta-consent { margin: 10px 0 0; padding: 10px 12px; border: 1px solid rgba(var(--paper2-rgb), .35); border-radius: 8px; background: rgba(var(--paper2-rgb), .07); color: var(--paper-2); font-size: 11.5px; line-height: 1.6; text-align: left; display: flex; align-items: flex-start; gap: 10px; min-height: 44px; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .quote-card .cta-consent input[type="checkbox"] { flex: 0 0 22px; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--gold); cursor: pointer; }
+    .quote-card .cta-consent span { flex: 1 1 auto; min-width: 0; }
+    .quote-card .cta-consent.has-error, html[data-theme] .quote-card .cta-consent.has-error { border-color: #E36A6A !important; box-shadow: 0 0 0 3px rgba(227,106,106,.16) !important; }
+    .quote-card .cta-consent b { font-weight: 800; white-space: nowrap; }
+    .quote-card .cta-consent-err { margin: 8px 0 0; color: var(--danger); font-size: 12px; font-weight: 700; line-height: 1.5; }
     .band .btn-line { border-color: rgba(var(--paper2-rgb), .4); color: var(--paper-2); }
     .band .btn-line:hover { border-color: var(--paper-2); }
 
@@ -1083,7 +1087,8 @@
           <p>One product or five, two languages or five, bank transfer or card. The quotation is one page, in USD or KRW, and it starts with a free 17-second video of your own product.</p>
           <a class="btn btn-gold" href="../?preset=showroom#order-checkout">Request a showroom quotation</a>
           <a class="btn btn-line" href="../#sample">Get the free 17-second sample first</a>
-          <p class="cta-consent">※ The free 17-second sample includes the Shorts Evolve endmark, and instead of free production or sponsorship it is published and promoted as a portfolio piece on our website and official channels. <b>(Consent given upon request)</b></p>
+          <label class="cta-consent" for="ctaConsent"><input type="checkbox" id="ctaConsent" name="consent" required><span><b>(Required)</b> I agree that the free 17s sample includes the Shorts Evolve end-mark and may be featured in our portfolio and promotional channels.</span></label>
+          <p class="cta-consent-err" id="ctaConsentError" role="alert" hidden>Please tick the (Required) consent box before requesting the free 17-second sample.</p>
           <p class="fine">No views, ranking or revenue is promised. What is promised is the work, the dates and the structure.</p>
         </aside>
       </div>
@@ -1686,6 +1691,31 @@
     });
   }
   paint(root.getAttribute("data-theme") || "light");
+})();
+</script>
+
+<script>
+/* Free 17-second sample required consent checkbox — blocks the request link until ticked */
+(function () {
+  var box = document.getElementById('ctaConsent');
+  var err = document.getElementById('ctaConsentError');
+  var links = document.querySelectorAll('.quote-card a[href="../#sample"]');
+  if (!box || !links.length) return;
+  var wrap = box.closest ? box.closest('.cta-consent') : null;
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (e) {
+      if (box.checked) return;
+      e.preventDefault();
+      if (wrap) wrap.classList.add('has-error');
+      if (err) err.hidden = false;
+      try { box.focus({ preventScroll: false }); } catch (e2) {}
+    });
+  }
+  box.addEventListener('change', function () {
+    if (!box.checked) return;
+    if (wrap) wrap.classList.remove('has-error');
+    if (err) err.hidden = true;
+  });
 })();
 </script>
 <script src="/config/se-track.js" defer></script>

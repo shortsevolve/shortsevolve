@@ -253,8 +253,12 @@
     .cta-band p { margin: 0 0 20px; color: var(--body); font-size: 14.5px; line-height: 1.75; }
     .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .cta-band .cta-foot-note { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; word-break: keep-all; }
-    .cta-consent, .cta-band .cta-consent { margin: 14px 0 0; padding: 10px 13px; border: 1px solid rgba(var(--gold-rgb), .34); border-radius: 12px; background: rgba(var(--gold-rgb), .10); color: var(--body); font-size: 12px; line-height: 1.65; text-align: left; word-break: keep-all; }
+    .cta-consent, .cta-band .cta-consent { margin: 14px 0 0; padding: 10px 13px; border: 1px solid rgba(var(--gold-rgb), .34); border-radius: 12px; background: rgba(var(--gold-rgb), .10); color: var(--body); font-size: 12px; line-height: 1.65; text-align: left; word-break: keep-all; display: flex; align-items: flex-start; gap: 10px; min-height: 44px; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .cta-consent b, .cta-band .cta-consent b { color: var(--gold-lt); font-weight: 800; white-space: nowrap; }
+    .cta-consent input[type="checkbox"] { flex: 0 0 22px; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--gold, #D4AF37); cursor: pointer; }
+    .cta-consent span { flex: 1 1 auto; min-width: 0; }
+    .cta-consent.has-error, html[data-theme] .cta-consent.has-error { border-color: #E36A6A !important; box-shadow: 0 0 0 3px rgba(227,106,106,.16) !important; }
+    .cta-consent-err { margin: 8px 0 0; color: var(--danger); font-size: 12px; font-weight: 700; line-height: 1.5; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 12px; font-size: 14px; font-weight: 800; transition: transform .2s ease, background .2s ease; }
     .btn:hover { transform: translateY(-2px); }
     .btn-primary { background: var(--blue); color: var(--strong); box-shadow: 0 12px 28px rgba(var(--blue-rgb), .28); }
@@ -695,7 +699,8 @@
         <a class="btn btn-outline" href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">인스타 DM 문의</a>
         <a class="btn btn-outline" href="mailto:shortsevolve.ai@gmail.com">이메일 문의</a>
       </div>
-      <p class="cta-consent">※ 무료 17초 샘플에는 쇼츠 에볼브 엔드마크가 포함되며, 무료 제작·후원 대신 당사 사이트 및 공식 채널 포트폴리오로 함께 게시·홍보됩니다. <b>(신청 시 동의)</b></p>
+      <label class="cta-consent" for="ctaConsent"><input type="checkbox" id="ctaConsent" name="consent" required><span><b>(필수)</b> 무료 17초 샘플의 Shorts Evolve 엔드마크 포함 및 포트폴리오 게시·홍보 활용에 동의합니다.</span></label>
+      <p class="cta-consent-err" id="ctaConsentError" role="alert" hidden>위 (필수) 동의 항목에 체크해야 무료 17초 샘플을 신청할 수 있습니다.</p>
       <p class="cta-foot-note">※ 미팅·제작 중에는 바로 응대가 어려울 수 있습니다. 간편 상담 신청·인스타 DM(@shortsevolve)·공식 이메일로 남겨 주시면 전담 매니저가 가장 빠르게 안내해 드립니다.</p>
     </section>
 
@@ -812,6 +817,31 @@
     });
   }
   paint(root.getAttribute("data-theme") || "green");
+})();
+</script>
+
+<script>
+/* 무료 17초 샘플 필수 동의 체크박스 — 미체크 시 신청 링크 이동 차단 */
+(function () {
+  var box = document.getElementById('ctaConsent');
+  var err = document.getElementById('ctaConsentError');
+  var links = document.querySelectorAll('a.btn-primary[href="../#consult"]');
+  if (!box || !links.length) return;
+  var wrap = box.closest ? box.closest('.cta-consent') : null;
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (e) {
+      if (box.checked) return;
+      e.preventDefault();
+      if (wrap) wrap.classList.add('has-error');
+      if (err) err.hidden = false;
+      try { box.focus({ preventScroll: false }); } catch (e2) {}
+    });
+  }
+  box.addEventListener('change', function () {
+    if (!box.checked) return;
+    if (wrap) wrap.classList.remove('has-error');
+    if (err) err.hidden = true;
+  });
 })();
 </script>
 <script src="/config/se-track.js" defer></script>

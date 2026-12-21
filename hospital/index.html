@@ -373,8 +373,11 @@ body.consult-open{overflow:hidden}
 .consult-submit{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--se-c112) 0%,var(--gold) 48%,var(--se-c117) 100%);color:var(--se-c118);font-family:inherit;font-size:16px;font-weight:860;letter-spacing:-.03em;cursor:pointer;box-shadow:0 12px 26px var(--se-c119)}
 .consult-submit:disabled{opacity:.62;cursor:progress}
 .consult-privacy{margin:9px 0 0;color:var(--muted);font-size:10.5px;line-height:1.5;text-align:center;word-break:keep-all}
-.consult-consent{margin:10px 0 0;padding:9px 12px;border:1px solid var(--se-c65);border-radius:10px;background:var(--se-c73);color:var(--se-c5);font-size:11.5px;line-height:1.6;text-align:left;word-break:keep-all}
-.consult-consent b{color:var(--se-c4);font-weight:800}
+.consult-consent{margin:10px 0 0;padding:10px 12px;border:1px solid var(--se-c65);border-radius:10px;background:var(--se-c73);color:var(--se-c5);font-size:12px;line-height:1.6;text-align:left;word-break:keep-all;display:flex;align-items:flex-start;gap:10px;min-height:44px;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.consult-consent input[type="checkbox"]{flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;accent-color:var(--gold,#D4AF37);cursor:pointer}
+.consult-consent span{flex:1 1 auto;min-width:0}
+.consult-consent.has-error,html[data-theme] .consult-consent.has-error{border-color:#E36A6A!important;box-shadow:0 0 0 3px rgba(227,106,106,.16)!important}
+.consult-consent b{color:var(--se-c4);font-weight:800;white-space:nowrap}
 .consult-done{padding:16px 0 4px;text-align:center}
 .done-mark{width:54px;height:54px;margin:0 auto 13px;display:grid;place-items:center;border:1px solid var(--se-c120);border-radius:50%;background:var(--se-c108);color:var(--gold);font-size:24px;font-weight:800}
 .done-title{margin:0;font-size:20px;font-weight:860;letter-spacing:-.04em}
@@ -1504,7 +1507,7 @@ html[data-theme="dark"]{color-scheme:dark;--se-c1:#08100E;--se-c2:#0B1814;--se-c
           <a class="fb-btn fb-mail" id="consultMailLink" href="mailto:shortsevolve.ai@gmail.com">✉ 적은 내용으로 메일 보내기</a>
           <a class="fb-btn" href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">💬 인스타그램 DM</a>
         </div>
-        <p class="consult-consent">※ 무료 17초 샘플에는 쇼츠 에볼브 엔드마크가 포함되며, 무료 제작·후원 대신 당사 사이트 및 공식 채널 포트폴리오로 함께 게시·홍보됩니다. <b>(신청 시 동의)</b></p>
+        <label class="consult-consent" for="consultConsent"><input type="checkbox" id="consultConsent" name="consent" required><span><b>(필수)</b> 무료 17초 샘플의 Shorts Evolve 엔드마크 포함 및 포트폴리오 게시·홍보 활용에 동의합니다.</span></label>
         <p class="consult-privacy">남겨 주신 정보는 상담과 맞춤 샘플 제작 안내에만 사용합니다.</p>
       </form>
       <div class="consult-done" id="consultDone" hidden>
@@ -1531,6 +1534,8 @@ html[data-theme="dark"]{color-scheme:dark;--se-c1:#08100E;--se-c2:#0B1814;--se-c
   const fallback = document.getElementById('consultFallback');
   const mailLink = document.getElementById('consultMailLink');
   const fields = { name: form.elements.namedItem('name'), phone: form.elements.namedItem('phone'), email: form.elements.namedItem('email'), brand: form.elements.namedItem('brand'), sector: form.elements.namedItem('sector'), address: form.elements.namedItem('address'), concept: form.elements.namedItem('concept'), script: form.elements.namedItem('script'), links: form.elements.namedItem('links') };
+  const consent = form.elements.namedItem('consent');
+  const consentWrap = consent && consent.closest ? consent.closest('.consult-consent') : null;
   let lastFocus = null;
   const resetForm = () => {
     form.hidden = false; done.hidden = true; errorBox.hidden = true; fallback.hidden = true;
@@ -1559,6 +1564,7 @@ html[data-theme="dark"]{color-scheme:dark;--se-c1:#08100E;--se-c2:#0B1814;--se-c
   if (location.hash === '#consult') open();
   window.addEventListener('hashchange', () => { if (location.hash === '#consult' && modal.hidden) open(); });
   form.addEventListener('input', event => { const box = event.target.closest('.cfield'); if (box) box.classList.remove('has-error'); });
+  if (consent) consent.addEventListener('change', () => { if (consentWrap) consentWrap.classList.remove('has-error'); });
   const warn = (field, message) => {
     field.closest('.cfield').classList.add('has-error');
     errorBox.textContent = message; errorBox.hidden = false;
@@ -1581,6 +1587,13 @@ html[data-theme="dark"]{color-scheme:dark;--se-c1:#08100E;--se-c2:#0B1814;--se-c
         if (!name) return warn(fields.name, '담당자 성함을 입력해 주세요.');
         if (!phone) return warn(fields.phone, '휴대폰 번호를 입력해 주세요.');
         if (!EMAIL_RE.test(email)) return warn(fields.email, '이메일 주소를 정확히 입력해 주세요. 샘플과 안내를 이 주소로 보내드립니다.');
+        if (consent && !consent.checked) {
+          if (consentWrap) consentWrap.classList.add('has-error');
+          errorBox.textContent = '무료 17초 샘플 동의 항목에 체크해 주세요.';
+          errorBox.hidden = false;
+          try { consent.focus({ preventScroll: false }); } catch (e) {}
+          return;
+        }
         const payload = {
           _subject: '[쇼츠 에볼브] 17초 무료 샘플 신청 · ' + (brand || '귀사'),
           _gotcha: '',

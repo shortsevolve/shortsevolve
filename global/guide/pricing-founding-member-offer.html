@@ -239,8 +239,12 @@
     .cta-band h2 { margin: 10px 0 10px; font-size: clamp(21px, 2.6vw, 27px); line-height: 1.4; letter-spacing: -.04em; }
     .cta-band p { margin: 0 0 20px; color: var(--body); font-size: 14.5px; line-height: 1.75; }
     .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .cta-band .cta-consent { margin: 14px 0 0; padding: 10px 13px; border: 1px solid rgba(var(--gold-rgb), .34); border-radius: 12px; background: rgba(var(--gold-rgb), .10); color: var(--body); font-size: 12px; line-height: 1.65; text-align: left; word-break: keep-all; }
+    .cta-band .cta-consent { margin: 14px 0 0; padding: 10px 13px; border: 1px solid rgba(var(--gold-rgb), .34); border-radius: 12px; background: rgba(var(--gold-rgb), .10); color: var(--body); font-size: 12px; line-height: 1.65; text-align: left; word-break: keep-all; display: flex; align-items: flex-start; gap: 10px; min-height: 44px; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .cta-band .cta-consent b { color: var(--gold-lt); font-weight: 800; white-space: nowrap; }
+    .cta-consent input[type="checkbox"] { flex: 0 0 22px; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--gold, #D4AF37); cursor: pointer; }
+    .cta-consent span { flex: 1 1 auto; min-width: 0; }
+    .cta-consent.has-error, html[data-theme] .cta-consent.has-error { border-color: #E36A6A !important; box-shadow: 0 0 0 3px rgba(227,106,106,.16) !important; }
+    .cta-consent-err { margin: 8px 0 0; color: var(--danger); font-size: 12px; font-weight: 700; line-height: 1.5; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 12px; font-size: 14px; font-weight: 800; transition: transform .2s ease, background .2s ease; }
     .btn:hover { transform: translateY(-2px); }
     .btn-primary { background: var(--blue); color: var(--strong); box-shadow: 0 12px 28px rgba(var(--blue-rgb), .28); }
@@ -834,7 +838,8 @@
         <a class="btn btn-primary" href="../#sample">Request a free 17-second sample <span aria-hidden="true">↗</span></a>
         <a class="btn btn-outline" href="mailto:shortsevolve.ai@gmail.com?subject=Free%2017-second%20sample%20request">shortsevolve.ai@gmail.com</a>
       </div>
-      <p class="cta-consent">※ The free 17-second sample includes the Shorts Evolve endmark, and instead of free production or sponsorship it is published and promoted as a portfolio piece on our website and official channels. <b>(Consent given upon request)</b></p>
+      <label class="cta-consent" for="ctaConsent"><input type="checkbox" id="ctaConsent" name="consent" required><span><b>(Required)</b> I agree that the free 17s sample includes the Shorts Evolve end-mark and may be featured in our portfolio and promotional channels.</span></label>
+      <p class="cta-consent-err" id="ctaConsentError" role="alert" hidden>Please tick the (Required) consent box before requesting the free 17-second sample.</p>
     </section>
 
       <p class="art-foot" style="margin-top:30px"><strong>Published by</strong> <span class="notranslate" translate="no">Shorts Evolve</span> · <strong>Prices current</strong> 2026-12-19<br>Prices are quoted in USD; the KRW figures are the won valuation used on our Korean quotations and can move with the exchange rate. Nothing on this page promises views, enquiries or revenue.</p>
@@ -912,6 +917,31 @@
     });
   }
   paint(root.getAttribute("data-theme") || "green");
+})();
+</script>
+
+<script>
+/* Free 17-second sample required consent checkbox — blocks the request link until ticked */
+(function () {
+  var box = document.getElementById('ctaConsent');
+  var err = document.getElementById('ctaConsentError');
+  var links = document.querySelectorAll('a.btn-primary[href="../#sample"]');
+  if (!box || !links.length) return;
+  var wrap = box.closest ? box.closest('.cta-consent') : null;
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (e) {
+      if (box.checked) return;
+      e.preventDefault();
+      if (wrap) wrap.classList.add('has-error');
+      if (err) err.hidden = false;
+      try { box.focus({ preventScroll: false }); } catch (e2) {}
+    });
+  }
+  box.addEventListener('change', function () {
+    if (!box.checked) return;
+    if (wrap) wrap.classList.remove('has-error');
+    if (err) err.hidden = true;
+  });
 })();
 </script>
 <script src="/config/se-track.js" defer></script>

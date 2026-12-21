@@ -409,8 +409,11 @@
     .submit:disabled { opacity: .7; cursor: progress; }
     .form-error { margin: 10px 0 0; color: var(--danger); font-size: 12px; }
     .privacy { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
-    .cta-consent { margin: 10px 0 0; padding: 9px 12px; border: 1px solid rgba(var(--gold-rgb), .34); border-radius: 10px; background: rgba(var(--gold-rgb), .10); color: var(--body); font-size: 11.5px; line-height: 1.6; text-align: left; word-break: keep-all; }
-    .cta-consent b { color: var(--gold-lt); font-weight: 800; }
+    .cta-consent { margin: 10px 0 0; padding: 10px 12px; border: 1px solid rgba(var(--gold-rgb), .34); border-radius: 10px; background: rgba(var(--gold-rgb), .10); color: var(--body); font-size: 12px; line-height: 1.6; text-align: left; word-break: keep-all; display: flex; align-items: flex-start; gap: 10px; min-height: 44px; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .cta-consent input[type="checkbox"] { flex: 0 0 22px; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--gold, #34D399); cursor: pointer; }
+    .cta-consent span { flex: 1 1 auto; min-width: 0; }
+    .cta-consent.has-error, html[data-theme] .cta-consent.has-error { border-color: var(--danger) !important; box-shadow: 0 0 0 3px rgba(var(--danger-rgb), .14) !important; }
+    .cta-consent b { color: var(--gold-lt); font-weight: 800; white-space: nowrap; }
     .done { text-align: center; padding: 18px 6px 6px; }
     .done .mark { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%; border: 1px solid var(--line); color: var(--gold); font-size: 20px; }
     .done h3 { margin: 0 0 8px; font-size: 18px; }
@@ -1431,7 +1434,7 @@
             </label>
             <p class="form-error" id="formError" role="alert" hidden></p>
             <button class="submit" id="submitBtn" type="submit">Send my sample request</button>
-            <p class="cta-consent">※ The free 17-second sample includes the Shorts Evolve endmark, and instead of free production or sponsorship it is published and promoted as a portfolio piece on our website and official channels. <b>(Consent given upon request)</b></p>
+            <label class="cta-consent" for="sampleConsent"><input type="checkbox" id="sampleConsent" name="consent" required><span><b>(Required)</b> I agree that the free 17s sample includes the Shorts Evolve end-mark and may be featured in our portfolio and promotional channels.</span></label>
             <p class="privacy">Your details are used only to prepare and discuss your sample. No newsletter, no list.</p>
           </form>
           <div class="done" id="formDone" hidden>
@@ -1540,12 +1543,15 @@
         script: form.elements.namedItem('script'),
         links: form.elements.namedItem('links')
       };
+      var consent = form.elements.namedItem('consent');
+      var consentWrap = consent && consent.closest ? consent.closest('.cta-consent') : null;
       var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
       form.addEventListener('input', function (event) {
         var box = event.target.closest('.field');
         if (box) box.classList.remove('has-error');
       });
+      if (consent) consent.addEventListener('change', function () { if (consentWrap) consentWrap.classList.remove('has-error'); });
 
       function warn(field, message) {
         field.closest('.field').classList.add('has-error');
@@ -1565,6 +1571,13 @@
         if (!name) return warn(fields.name, 'Please tell us your name.');
         if (!phone) return warn(fields.phone, 'Please give us a phone or WhatsApp number.');
         if (!EMAIL.test(email)) return warn(fields.email, 'Please enter a valid email address so we can reply.');
+        if (consent && !consent.checked) {
+          if (consentWrap) consentWrap.classList.add('has-error');
+          errorBox.textContent = 'Please tick the (Required) consent box to send your free 17-second sample request.';
+          errorBox.hidden = false;
+          try { consent.focus(); } catch (e) {}
+          return;
+        }
 
         var payload = {
           _subject: '[Shorts Evolve · GLOBAL] Free 17-second sample request — ' + (brand || 'our brand'),
