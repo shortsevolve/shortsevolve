@@ -175,6 +175,8 @@
       "holder_key": "holder_name"
     },
     "business_number": "601-03-37655",
-    "paypal_merchant_id": "MLJK829RNQY8N"
+    "paypal_merchant_id": "MLJK829RNQY8N",
+    "indexable": false,
+    "indexable_note": "검색 문 개방 플래그 — 사용자 검수·허가 후 true 로 바꾸고 재빌드하면 14개국어 index,follow + sitemap /deals/ 개방"
   }
 }

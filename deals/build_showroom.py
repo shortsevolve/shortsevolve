@@ -3715,7 +3715,8 @@ def render_td_page(data, code, slot=None):
     t = _td_i18n(code)
     ext = UI_EXTRA.get(code) or UI_EXTRA["en"]
     mode = data.get("mode", "standby")
-    robots = '<meta name="robots" content="index, follow">' if mode == "live" else '<meta name="robots" content="noindex, nofollow">'
+    indexable = bool(td.get("indexable"))
+    robots = '<meta name="robots" content="index, follow">' if (mode == "live" and indexable) else '<meta name="robots" content="noindex, nofollow">'
     direction = "rtl" if code in RTL_LANGS else "ltr"
     arrow = "&#8592;" if direction == "rtl" else "&#8594;"
     page_path = "/deals/" if code == "ko" else LANGS[code]["path"]
