@@ -3333,6 +3333,739 @@ def _cleanup_old_slot_pages(active_slugs):
                     pass
 
 
+# ══════════════════════════════════════════════════════════════════════════
+# 1호 72시간 타임딜 레이어 — timedeal.enabled=true 일 때 /deals/ 14개국어 + 상품 랜딩
+# ══════════════════════════════════════════════════════════════════════════
+TD_I18N_DIR = os.path.join(BASE_DIR, "timedeal_i18n")
+_TD_I18N = {}
+
+
+def _td_on(data):
+    return bool((data.get("timedeal") or {}).get("enabled"))
+
+
+def _td_i18n(code):
+    if code not in _TD_I18N:
+        p = os.path.join(TD_I18N_DIR, code + ".json")
+        with open(p, "r", encoding="utf-8") as f:
+            _TD_I18N[code] = json.load(f)
+    return _TD_I18N[code]
+
+
+def _td_fmt(s, **kw):
+    out = str(s)
+    for k, v in kw.items():
+        out = out.replace("{" + k + "}", str(v))
+    return out
+
+
+def _td_short_dt(iso):
+    try:
+        return datetime.fromisoformat(iso).astimezone(KST).strftime("%m.%d %H:%M")
+    except Exception:
+        return str(iso)
+
+
+TD_CSS = r"""
+  /* ── 1호 72시간 타임딜 레이어 (그린·라이트·다크 공통 변수) ── */
+  .td-kicker{margin:0 0 6px; font-size:10.5px; font-weight:800; letter-spacing:.18em; color:var(--gold2)}
+  .td-hero h1 em{font-style:normal; color:var(--gold2)}
+  .td-hero .hero-lead b{color:var(--ink); font-weight:800}
+  .td-card{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); background:var(--paper); border:1px solid var(--goldline); border-radius:26px; overflow:hidden; box-shadow:var(--shadow-lg)}
+  .td-media{padding:22px; background:linear-gradient(180deg,var(--goldsoft),transparent); display:flex; align-items:center; border-inline-end:1px solid var(--goldline); min-width:0}
+  .td-media img{width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; border-radius:16px; border:1px solid var(--goldline); box-shadow:var(--shadow)}
+  .td-body{padding:30px 34px 30px; display:flex; flex-direction:column; min-width:0}
+  .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
+  .td-line{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.72}
+  .td-price-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line); flex-wrap:wrap}
+  .td-price-old{margin:0; display:flex; align-items:baseline; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted2)}
+  .td-price-old s{text-decoration:line-through; font-size:14px}
+  .td-price-now{margin:2px 0 0; font-size:clamp(30px,4.6vw,42px); font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.15; font-variant-numeric:tabular-nums}
+  .td-save{flex:0 0 auto; display:inline-flex; align-items:center; min-height:30px; padding:0 12px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:11px; font-weight:800; white-space:nowrap}
+  .td-price-note{margin:6px 0 0; font-size:11.5px; font-weight:600; color:var(--muted)}
+  .td-price-alt{margin:4px 0 0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .td-body .cta-wrap{margin-top:18px; padding-top:0}
+  .td-sec{padding-top:40px}
+  .td-panel{background:var(--paper); border:1px solid var(--goldline); border-radius:22px; box-shadow:var(--shadow); padding:26px 24px; min-width:0}
+  .td-timer{text-align:center}
+  .td-timer h2{margin:0; font-size:clamp(19px,2.5vw,26px); font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .td-timer-window{margin:6px 0 0; font-size:11.5px; font-weight:700; color:var(--muted2); letter-spacing:.02em}
+  .td-timer-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; max-width:540px; margin:18px auto 0}
+  .td-unit{display:flex; flex-direction:column; align-items:center; gap:2px; padding:12px 4px 10px; border-radius:16px; border:1px solid var(--goldline); background:linear-gradient(180deg,var(--goldsoft),var(--paper)); min-width:0}
+  .td-num{font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:isolate}
+  .td-unit .td-num{font-size:clamp(26px,5vw,40px); font-weight:900; line-height:1.05; color:var(--ink); letter-spacing:-.02em}
+  .td-unit span{font-size:10.5px; font-weight:800; color:var(--gold2); letter-spacing:.06em}
+  .td-progress{height:6px; max-width:540px; margin:16px auto 0; border-radius:999px; background:var(--line); overflow:hidden}
+  .td-progress i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--gold2),var(--coral)); transition:width .6s ease}
+  .td-now{display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 6px; margin:14px auto 0; padding:8px 14px; border-radius:999px; border:1px solid var(--goldline); background:var(--goldsoft); font-size:12px; font-weight:700; color:var(--ink2)}
+  .td-now i{width:6px; height:6px; border-radius:50%; background:var(--coral); box-shadow:0 0 0 3px var(--coralsoft)}
+  .td-now b{color:var(--ink); font-weight:800}
+  .td-ended{margin:14px 0 0; font-size:13px; font-weight:700; color:var(--coralink)}
+  .td-timer.is-ended .td-timer-grid{opacity:.5}
+  .td-days{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  .td-day{position:relative; display:flex; flex-direction:column; gap:4px; padding:18px 16px 16px; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:var(--shadow); min-width:0}
+  .td-day.is-now{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper)); box-shadow:0 0 0 1px var(--goldline),var(--shadow)}
+  .td-day-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .td-day-no{font-size:12px; font-weight:800; letter-spacing:.08em; color:var(--gold2)}
+  .td-now-chip{display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; background:var(--coral); color:#fff; font-size:9.5px; font-weight:800; letter-spacing:.04em; white-space:nowrap}
+  .td-day-rule{margin:6px 0 0; font-size:15px; font-weight:800; line-height:1.45; color:var(--ink); text-wrap:balance}
+  .td-day-date{margin:2px 0 0; font-size:11.5px; font-weight:600; color:var(--muted2); letter-spacing:.01em}
+  .td-tiers{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
+  .td-tier{display:flex; flex-direction:column; gap:8px; padding:20px 18px; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:var(--shadow); min-width:0}
+  .td-tier:first-child{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .td-tier-top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+  .td-tier-label{display:inline-flex; align-items:center; min-height:26px; padding:0 11px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:11px; font-weight:800; letter-spacing:.04em}
+  .td-tier-range{font-size:11.5px; font-weight:800; color:var(--gold2)}
+  .td-tier-perks{margin:2px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px}
+  .td-tier-perks li{position:relative; padding-inline-start:20px; font-size:13px; font-weight:700; line-height:1.55; color:var(--ink2)}
+  .td-tier-perks li::before{content:"✓"; position:absolute; inset-inline-start:0; top:0; font-size:12px; font-weight:900; color:var(--gold2)}
+  .td-pay{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; align-items:stretch}
+  .td-pay-desc{margin:0; font-size:13.5px; line-height:1.75; color:var(--ink2)}
+  .td-pay-price{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 10px; margin:16px 0 0; padding-top:14px; border-top:1px solid var(--line)}
+  .td-pay-price span{font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.04em}
+  .td-pay-price b{font-size:28px; font-weight:900; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums}
+  .td-pay-price s{font-size:13px; color:var(--muted2)}
+  .td-pay .btn{margin-top:16px}
+  .td-bank{display:flex; flex-direction:column}
+  .td-bank-name{margin:0; font-size:13px; color:var(--ink2)}
+  .td-bank-name b{font-weight:800; color:var(--ink)}
+  .td-acct{margin:10px 0 0; font-size:clamp(22px,4vw,30px); font-weight:900; letter-spacing:.04em; color:var(--ink); line-height:1.2}
+  .td-copy{margin-top:12px; min-height:44px; padding:0 14px; border-radius:12px; border:1px solid var(--goldline); background:var(--paper); color:var(--ink); font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; transition:border-color .16s ease, color .16s ease, background-color .16s ease}
+  .td-copy:hover{border-color:var(--gold2); color:var(--gold2)}
+  .td-copy.is-copied{border-color:var(--gold2); background:var(--goldsoft); color:var(--gold2)}
+  .td-bank-meta{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:4px}
+  .td-bank-meta p{margin:0; font-size:11.5px; line-height:1.65; color:var(--muted)}
+  .td-bank-meta b{color:var(--ink); font-weight:800; font-size:12px}
+
+  /* ── 타임딜 신청 모달 ── */
+  .td-field{display:block; margin-top:10px; min-width:0}
+  .td-field > span{display:block; margin:0 0 4px; font-size:11.5px; font-weight:800; color:var(--ink2)}
+  .td-field input{width:100%; min-height:46px; padding:11px 13px; border:1px solid var(--line); border-radius:11px; font:inherit; font-size:14px; background:var(--paper); color:var(--ink)}
+  .td-field.has-error input{border-color:var(--danger); box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+  .td-check{display:flex; align-items:flex-start; gap:8px; margin-top:12px; font-size:11px; line-height:1.6; color:var(--muted)}
+  .td-check input{width:18px; height:18px; margin:1px 0 0; flex:0 0 auto; accent-color:var(--coral)}
+  .td-check b{color:var(--coralink)}
+  .panel h2{margin:0; padding-inline-end:40px; font-size:20px; line-height:1.35; letter-spacing:-.02em; font-weight:800; color:var(--ink)}
+  .panel .modal-desc{margin:8px 0 0; font-size:12.5px; line-height:1.7; color:var(--muted)}
+  .panel .panel-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--gold2)}
+  .panel .mark{margin:0 0 6px; width:38px; height:38px; display:grid; place-items:center; border-radius:50%; background:var(--goldsoft); color:var(--gold2); font-weight:900}
+  .panel .btn{margin-top:14px; width:100%}
+  .td-done-bank{margin:12px 0 0; padding:10px 12px; border-radius:12px; border:1px dashed var(--goldline); background:var(--goldsoft); font-size:12.5px; font-weight:800; color:var(--ink)}
+  .td-fallback{margin-top:10px; display:flex; flex-direction:column; gap:6px}
+  .td-fallback a{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:12px; background:var(--paper); font-size:12.5px; font-weight:800; color:var(--ink)}
+  .biz{margin:14px 0 0; font-size:11px; line-height:1.7; color:var(--muted2)}
+  .biz b{color:var(--muted); font-weight:700}
+  html[dir="rtl"] .td-hero .hero-kicker{flex-direction:row-reverse}
+  html[dir="rtl"] .td-timer-window, html[dir="rtl"] .td-day-date{text-align:center}
+
+  @media (max-width:860px){
+    .td-card{grid-template-columns:1fr}
+    .td-media{border-inline-end:0; border-bottom:1px solid var(--goldline); padding:16px 16px 18px}
+    .td-body{padding:22px 20px 24px}
+    .td-days{grid-template-columns:1fr}
+    .td-pay{grid-template-columns:1fr}
+    .td-panel{padding:20px 16px}
+    .td-sec{padding-top:30px}
+    .td-timer-grid{gap:6px}
+    .td-unit{padding:10px 2px 8px; border-radius:12px}
+    .td-unit span{font-size:9px; letter-spacing:0}
+    .td-save{min-height:26px; font-size:10px; padding:0 9px}
+    .td-now{font-size:11px; padding:7px 11px}
+    .td-day-rule{font-size:14px}
+    .td-tier{padding:16px 14px}
+  }
+"""
+
+TD_JS = r"""
+<script>
+/* ── 1호 72시간 타임딜: 카운트다운 · 기간별 진행 표시 · 계좌 복사 · 신청 모달 ── */
+(function () {
+  'use strict';
+  var TD = window.__SE_TD__ || {};
+  var I = TD.i18n || {};
+  var startMs = Date.parse(TD.start), endMs = Date.parse(TD.end);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(s, n) { return String(s == null ? '' : s).replace('{n}', n); }
+
+  var titleEl = document.getElementById('tdTimerTitle');
+  var dEl = document.getElementById('tdD'), hEl = document.getElementById('tdH'), mEl = document.getElementById('tdM'), sEl = document.getElementById('tdS');
+  var prog = document.getElementById('tdProg'), nowLine = document.getElementById('tdNowLine');
+  var nowDay = document.getElementById('tdNowDay'), nowRule = document.getElementById('tdNowRule');
+  var endedEl = document.getElementById('tdEndedNote'), timerBox = document.getElementById('tdTimer');
+  var dayCards = Array.prototype.slice.call(document.querySelectorAll('[data-td-day]'));
+  var dayData = TD.days || [];
+
+  function ruleOf(d) {
+    var rev = (d.revisions === 'unlimited' || d.revisions == null) ? I.rev_unlimited : fmt(I.rev_n, d.revisions);
+    return rev + ' · ' + fmt(I.delivery, d.hours);
+  }
+  function setActiveDay(now, state) {
+    var activeN = null;
+    dayCards.forEach(function (c) {
+      var s = Date.parse(c.getAttribute('data-start')), e = Date.parse(c.getAttribute('data-end'));
+      var on = state === 'running' && now >= s && now < e;
+      c.classList.toggle('is-now', on);
+      var chip = c.querySelector('.td-now-chip');
+      if (chip) chip.hidden = !on;
+      if (on) activeN = c.getAttribute('data-td-day');
+    });
+    if (activeN != null && nowLine) {
+      var dd = null;
+      for (var i = 0; i < dayData.length; i++) { if (String(dayData[i].n) === String(activeN)) { dd = dayData[i]; break; } }
+      if (dd) {
+        if (nowDay) nowDay.textContent = fmt(I.day_label, dd.n);
+        if (nowRule) nowRule.textContent = ruleOf(dd);
+        nowLine.hidden = false;
+      }
+    } else if (nowLine) { nowLine.hidden = true; }
+  }
+  function tick() {
+    var now = Date.now();
+    var state = now < startMs ? 'before' : (now >= endMs ? 'ended' : 'running');
+    if (state === 'ended') {
+      if (titleEl) titleEl.textContent = I.timer_ended;
+      [dEl, hEl, mEl, sEl].forEach(function (el) { if (el) el.textContent = '00'; });
+      if (prog) prog.style.width = '100%';
+      if (endedEl) endedEl.hidden = false;
+      if (timerBox) timerBox.classList.add('is-ended');
+      setActiveDay(now, 'ended');
+      return;
+    }
+    var target = state === 'before' ? startMs : endMs;
+    var diff = Math.max(0, Math.floor((target - now) / 1000));
+    var d = Math.floor(diff / 86400), h = Math.floor(diff % 86400 / 3600), m = Math.floor(diff % 3600 / 60), s = diff % 60;
+    if (dEl) dEl.textContent = pad(d);
+    if (hEl) hEl.textContent = pad(h);
+    if (mEl) mEl.textContent = pad(m);
+    if (sEl) sEl.textContent = pad(s);
+    if (titleEl) titleEl.textContent = state === 'before' ? I.timer_before : I.timer_running;
+    if (prog) prog.style.width = Math.max(0, Math.min(100, ((now - startMs) / (endMs - startMs)) * 100)).toFixed(1) + '%';
+    if (endedEl) endedEl.hidden = true;
+    setActiveDay(now, state);
+  }
+  if (isFinite(startMs) && isFinite(endMs)) { tick(); setInterval(tick, 1000); }
+
+  /* 계좌번호 원터치 복사 */
+  function fallbackCopy(v) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = v; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  function flashCopied(b) {
+    if (!b.getAttribute('data-label')) b.setAttribute('data-label', b.textContent);
+    var old = b.getAttribute('data-label');
+    b.textContent = I.copied_btn || 'Copied';
+    b.classList.add('is-copied');
+    setTimeout(function () { b.textContent = old; b.classList.remove('is-copied'); }, 1800);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var val = b.getAttribute('data-copy') || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function () { flashCopied(b); }, function () { fallbackCopy(val); flashCopied(b); });
+      } else { fallbackCopy(val); flashCopied(b); }
+    });
+  });
+
+  /* 신청 모달 */
+  var modal = document.getElementById('tdModal');
+  if (!modal) return;
+  var form = document.getElementById('tdForm'), err = document.getElementById('tdErr'), submit = document.getElementById('tdSubmit');
+  var pForm = document.getElementById('tdPanelForm'), pDone = document.getElementById('tdPanelDone');
+  var fallback = document.getElementById('tdFallback'), fallbackMail = document.getElementById('tdFallbackMail');
+  var agreeEl = document.getElementById('tdAgree');
+  var lastFocus = null;
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    if (form) { form.reset(); form.hidden = false; }
+    if (pDone) pDone.hidden = true;
+    if (pForm) pForm.hidden = false;
+    if (err) err.hidden = true;
+    if (fallback) fallback.hidden = true;
+    if (submit) { submit.disabled = false; submit.textContent = TD.i18n.submit; }
+    Array.prototype.forEach.call(form.querySelectorAll('.has-error'), function (el) { el.classList.remove('has-error'); });
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    setTimeout(function () { try { form.elements.namedItem('name').focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-td-open]'), function (b) {
+    b.addEventListener('click', function () {
+      if (window.gtag) { try { gtag('event', 'td_apply_click', { code: TD.code }); } catch (e) {} }
+      openModal();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-td-close]'), function (b) {
+    b.addEventListener('click', closeModal);
+  });
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+  if (form) form.addEventListener('input', function (e) { var box = e.target.closest ? e.target.closest('.td-field') : null; if (box) box.classList.remove('has-error'); });
+
+  if (form) form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    if (err) err.hidden = true;
+    var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
+    var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
+    var RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function fail(fieldId) {
+      var box = fieldId ? document.getElementById(fieldId) : null;
+      if (box) { box.classList.add('has-error'); var inp = box.querySelector('input'); if (inp) { try { inp.focus({ preventScroll: false }); } catch (e) {} } }
+      if (err) { err.textContent = I.err_form; err.hidden = false; }
+    }
+    if (!name) return fail('tdFName');
+    if (!phone) return fail('tdFPhone');
+    if (!RE.test(email)) return fail('tdFEmail');
+    if (!agreeEl || !agreeEl.checked) {
+      if (err) { err.textContent = I.err_agree; err.hidden = false; }
+      if (agreeEl) { try { agreeEl.focus({ preventScroll: false }); } catch (e) {} }
+      return;
+    }
+    var payload = {
+      _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
+      _gotcha: '',
+      '신청 구분': '에볼브 게이트 1호 72시간 타임딜',
+      '상품': TD.title,
+      '성함': name,
+      '휴대폰 번호': phone,
+      '이메일': email,
+      '남기실 말': memo || '-',
+      '신청 위치': 'deals 타임딜 (' + TD.code + ')',
+      '개인정보 동의': '동의',
+      email: email, name: name, phone: phone
+    };
+    submit.disabled = true; submit.textContent = TD.i18n.sending;
+    try {
+      var res = await fetch('https://flowform.to/shortsevolve.ai@gmail.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload)
+      });
+      var out = await res.json().catch(function () { return {}; });
+      if (!res.ok || String(out.success) === 'false') throw new Error('send failed');
+      if (window.gtag) { try { gtag('event', 'generate_lead', { form_id: 'deals_timedeal', item: TD.title }); } catch (e) {} }
+      if (pForm) pForm.hidden = true;
+      if (pDone) pDone.hidden = false;
+    } catch (e) {
+      submit.disabled = false; submit.textContent = TD.i18n.submit;
+      if (err) { err.textContent = I.err_send; err.hidden = false; }
+      if (fallback) fallback.hidden = false;
+      if (fallbackMail) {
+        var body = TD.title + '\n' + I.f_name + ': ' + name + '\n' + I.f_phone + ': ' + phone + '\n' + I.f_email + ': ' + email + '\n' + I.f_memo + ': ' + (memo || '-');
+        fallbackMail.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(TD.mailSubject + ' ' + TD.title) + '&body=' + encodeURIComponent(body);
+      }
+    }
+  });
+
+  /* 하단 고정 바 */
+  var dock = document.getElementById('dock'), mainCta = document.getElementById('tdMainCta'), dockCta = document.getElementById('dockCta');
+  if (dock && mainCta && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      var visible = entries[0] && entries[0].isIntersecting;
+      dock.classList.toggle('on', !visible);
+      dock.setAttribute('aria-hidden', visible ? 'true' : 'false');
+    }, { rootMargin: '-10px 0px 0px 0px', threshold: 0.2 });
+    io.observe(mainCta);
+  }
+  if (dockCta) dockCta.addEventListener('click', openModal);
+})();
+</script>
+"""
+
+
+def _td_jsonld(data, code, t, canonical):
+    td = data.get("timedeal") or {}
+    cur = "KRW" if code == "ko" else "USD"
+    price = td.get("deal_krw") if code == "ko" else td.get("deal_usd")
+    prod = {
+        "@context": "https://schema.org", "@type": "Product",
+        "name": t["title"], "description": t["line"],
+        "image": [SITE + "/deals/assets/starter-time-deal.jpg"],
+        "sku": td.get("id", "TD-01"),
+        "brand": {"@type": "Brand", "name": "쇼츠 에볼브" if code == "ko" else "SHORTS EVOLVE"},
+        "offers": {
+            "@type": "Offer", "url": canonical, "priceCurrency": cur, "price": str(price),
+            "priceValidUntil": td.get("ends_at", ""),
+            "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+            "seller": {"@type": "Organization", "name": "쇼츠 에볼브" if code == "ko" else "SHORTS EVOLVE"},
+        },
+    }
+    faq = {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]],
+    }
+    d1 = json.dumps(prod, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    d2 = json.dumps(faq, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return ('<script type="application/ld+json">\n' + d1 + '\n</script>\n'
+            '<script type="application/ld+json">\n' + d2 + '\n</script>')
+
+
+def render_td_page(data, code, slot=None):
+    td = data.get("timedeal") or {}
+    t = _td_i18n(code)
+    ext = UI_EXTRA.get(code) or UI_EXTRA["en"]
+    mode = data.get("mode", "standby")
+    robots = '<meta name="robots" content="index, follow">' if mode == "live" else '<meta name="robots" content="noindex, nofollow">'
+    direction = "rtl" if code in RTL_LANGS else "ltr"
+    arrow = "&#8592;" if direction == "rtl" else "&#8594;"
+    page_path = "/deals/" if code == "ko" else LANGS[code]["path"]
+    brand_href = page_path
+    slot_el = ""
+    if slot is not None:
+        canonical = f"{SITE}/deals/{slot['slug']}/"
+        alts = [f'<link rel="alternate" hreflang="ko" href="{SITE}/deals/{slot["slug"]}/">']
+        for c, info in LANGS.items():
+            alts.append(f'<link rel="alternate" hreflang="{c}" href="{SITE}{info["path"]}">')
+        alts.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}/deals/en/">')
+        hreflang = "\n".join(alts)
+        slot_el = f'<meta name="generator" content="{GENERATOR_MARK}">\n'
+    else:
+        canonical = f"{SITE}{page_path}"
+        hreflang = build_hreflang()
+    jsonld = _td_jsonld(data, code, t, canonical)
+
+    rail_items = ['<a href="/deals/"' + (' class="active"' if code == "ko" else '') + '>한국어</a>']
+    for c, info in LANGS.items():
+        cls = ' class="active"' if c == code else ''
+        rail_items.append(f'<a href="{info["path"]}"{cls}>{esc(info["name"])}</a>')
+    rail = "\n      ".join(rail_items)
+
+    tags = "".join(f'<span class="hero-tag">{esc(x)}</span>' for x in t["tags"])
+    units = t["units"]
+
+    days = td.get("days") or []
+    days_html = []
+    for d in days:
+        n = d["day"]
+        rev_raw = d.get("revisions")
+        rev = t["rev_unlimited"] if (rev_raw is None or str(rev_raw).lower() in ("unlimited", "-1", "inf") or rev_raw == 0) else _td_fmt(t["rev_n"], n=rev_raw)
+        rule = rev + " · " + _td_fmt(t["delivery"], n=d["delivery_hours"])
+        days_html.append(
+            f'<article class="td-day" data-td-day="{n}" data-start="{esc(d["from"])}" data-end="{esc(d["to"])}">'
+            f'<div class="td-day-top"><span class="td-day-no">{esc(_td_fmt(t["day_label"], n=n))}</span>'
+            f'<span class="td-now-chip" hidden>{esc(t["day_now"])}</span></div>'
+            f'<p class="td-day-rule">{esc(rule)}</p>'
+            f'<p class="td-day-date" dir="ltr">{esc(_td_short_dt(d["from"]))} – {esc(_td_short_dt(d["to"]))}</p>'
+            f'</article>')
+    days_block = "\n        ".join(days_html)
+
+    perk_map = {"base": t["perk_base"], "logo": t["perk_logo"], "posts": t["perk_posts"]}
+    tiers = td.get("tiers") or []
+    tiers_html = []
+    for tier in tiers:
+        label = _td_fmt(t["tier_label"], n=tier["tier"])
+        rng = _td_fmt(t["tier_range"], **{"from": tier["from"], "to": tier["to"], "count": tier["count"]})
+        perks = "".join(f'<li>{esc(perk_map.get(p, p))}</li>' for p in tier.get("perks", []))
+        tiers_html.append(
+            f'<article class="td-tier" data-td-tier="{tier["tier"]}">'
+            f'<div class="td-tier-top"><span class="td-tier-label">{esc(label)}</span>'
+            f'<span class="td-tier-range">{esc(rng)}</span></div>'
+            f'<ul class="td-tier-perks">{perks}</ul>'
+            f'</article>')
+    tiers_block = "\n        ".join(tiers_html)
+
+    faq_html = "\n          ".join(
+        f'<details><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in t["faq"])
+
+    bank = td.get("bank") or {}
+    acct = bank.get("account", "")
+    biz_no = td.get("business_number", "")
+    pb_btn = ext.get("pb_btn") or "제휴사 입점 신청 →"
+    company = "쇼츠 에볼브" if code == "ko" else "SHORTS EVOLVE"
+
+    js_days = [{"n": d["day"], "start": d["from"], "end": d["to"],
+                "revisions": d.get("revisions"), "hours": d.get("delivery_hours")} for d in days]
+    js_i18n = {k: t[k] for k in ("timer_running", "timer_before", "timer_ended", "units", "now_prefix", "ended_note",
+                                  "day_label", "day_now", "rev_unlimited", "rev_n", "delivery", "copied_btn",
+                                  "submit", "sending", "err_form", "err_agree", "err_send", "f_name", "f_phone", "f_email", "f_memo")}
+    js_data = {
+        "code": code, "start": td.get("starts_at"), "end": td.get("ends_at"), "days": js_days, "i18n": js_i18n,
+        "title": t["title"], "mailSubject": "[72H TIME DEAL]" if code != "ko" else "[타임딜 신청]",
+    }
+    js_data_txt = json.dumps(js_data, ensure_ascii=False).replace("</", "<\\/")
+
+    unit_labels = "".join(
+        f'<div class="td-unit"><b class="td-num" id="td{u}">00</b><span>{esc(lbl)}</span></div>'
+        for u, lbl in zip(("D", "H", "M", "S"), units))
+
+    return f'''<!doctype html>
+<html lang="{code}" dir="{direction}" data-theme="light">
+<head>
+{THEME_INIT}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-SFYTT2GVT5');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7F3">
+{robots}
+{slot_el}<title>{esc(t["html_title"])}</title>
+<meta name="description" content="{esc(t["meta_desc"])}">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="EVOLVE GATE · 에볼브 게이트">
+<meta property="og:title" content="{esc(t["html_title"])}">
+<meta property="og:description" content="{esc(t["meta_desc"])}">
+<meta property="og:url" content="{esc(canonical)}">
+<meta property="og:image" content="{SITE}/deals/assets/starter-time-deal.jpg">
+<meta property="og:locale" content="{OG_LOCALE.get(code, 'en_US')}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="https://shortsevolve.com/llms.txt">
+<link rel="canonical" href="{esc(canonical)}">
+{hreflang}
+<link rel="icon" href="/deals/assets/logo.jpg">
+<style>{CARD_CSS}{TD_CSS}</style>
+{jsonld}
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="{brand_href}" aria-label="EVOLVE GATE">
+      <img src="/deals/assets/logo.jpg" alt="EVOLVE GATE" width="32" height="32">
+      <span class="brand-txt"><strong>EVOLVE GATE</strong><span>GLOBAL BOUTIQUE</span></span>
+    </a>
+    <span class="nav-spacer"></span>
+    {theme_btn(code)}
+    <a class="nav-partner" href="/deals/partner/">{esc(ext["partner_short"])}</a>
+  </div>
+</header>
+<div class="lang-rail">
+  <nav class="langs" aria-label="Language">
+      {rail}
+  </nav>
+</div>
+<main>
+  <section class="hero td-hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">{esc(t["kicker"])}</p>
+        <h1 id="heroTitle">{t["h1"]}</h1>
+        <p class="hero-lead">{t["lead"]}</p>
+        <div class="hero-tags">{tags}</div>
+      </div>
+      <figure class="hero-cf">
+        <span class="cf-halo" aria-hidden="true"></span>
+        <div class="cf-frame">
+          <video controls playsinline preload="metadata" poster="/deals/assets/evolve-gate-20s-poster.jpg" width="720" height="1280" aria-label="Evolve Gate 20s brand CF">
+            <source src="/deals/assets/evolve-gate-20s.mp4" type="video/mp4">
+          </video>
+          <span class="cf-glass" aria-hidden="true"></span>
+          <span class="cf-sheen" aria-hidden="true"></span>
+          <span class="cf-corner cf-corner-tl" aria-hidden="true"></span>
+          <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
+          <span class="cf-pill"><i aria-hidden="true"></i>20 SEC</span>
+        </div>
+        <figcaption><i aria-hidden="true">▶</i> {esc(ext["cf_cap"])} <b>{esc(ext["cf_sec"])}</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="showcase" id="showcase" aria-labelledby="showTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">01</span>{esc(t["chip"])}</p>
+        <h2 id="showTitle">{esc(t["title"])}</h2>
+      </div>
+      <article class="td-card" id="dealCard">
+        <div class="td-media">
+          <img src="/deals/assets/starter-time-deal.jpg" alt="{esc(t["title"])}" width="1200" height="630" decoding="async">
+        </div>
+        <div class="td-body">
+          <div class="body-top">
+            <span class="slot-tag">{esc(t["chip"])}</span>
+            <span class="gate-badge">{esc(t["badge"])}</span>
+          </div>
+          <h3 class="td-name">{esc(t["title"])}</h3>
+          <p class="td-line">{esc(t["line"])}</p>
+          <div class="td-price-row">
+            <div>
+              <p class="td-price-old"><span>{esc(t["regular_label"])}</span> <s>{esc(t["price_regular"])}</s></p>
+              <p class="td-price-now">{esc(t["price_main"])}</p>
+              <p class="td-price-note">{esc(t["price_note"])}</p>
+            </div>
+            <span class="td-save">{esc(t["deal_label"])}</span>
+          </div>
+          <p class="td-price-alt">{esc(t["price_alt"])}</p>
+          <div class="cta-wrap">
+            <button class="btn" type="button" id="tdMainCta" data-td-open>{esc(t["cta"])} <span aria-hidden="true">{arrow}</span></button>
+            <p class="cta-note">{esc(t["cta_note"])}</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="td-sec" id="timer" aria-labelledby="tdTimerTitle">
+    <div class="wrap">
+      <div class="td-panel td-timer" id="tdTimer">
+        <p class="td-kicker">{esc(t["timer_kicker"])}</p>
+        <h2 id="tdTimerTitle">{esc(t["timer_running"])}</h2>
+        <p class="td-timer-window" dir="ltr">{esc(t["timer_window"])}</p>
+        <div class="td-timer-grid" role="timer" aria-live="off">{unit_labels}</div>
+        <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
+        <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>{esc(t["now_prefix"])}</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
+        <p class="td-ended" id="tdEndedNote" hidden>{esc(t["ended_note"])}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="td-sec" id="benefits" aria-labelledby="tdDayTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">02</span>{esc(t["day_kicker"])}</p>
+        <h2 id="tdDayTitle">{esc(t["day_title"])}</h2>
+        <span class="sec-note">{esc(t["day_note"])}</span>
+      </div>
+      <div class="td-days">
+        {days_block}
+      </div>
+    </div>
+  </section>
+
+  <section class="td-sec" id="tiers" aria-labelledby="tdTierTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">03</span>{esc(t["tier_kicker"])}</p>
+        <h2 id="tdTierTitle">{esc(t["tier_title"])}</h2>
+        <span class="sec-note">{esc(t["tier_note"])}</span>
+      </div>
+      <div class="td-tiers">
+        {tiers_block}
+      </div>
+    </div>
+  </section>
+
+  <section class="td-sec" id="apply" aria-labelledby="tdPayTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">04</span>{esc(t["pay_kicker"])}</p>
+        <h2 id="tdPayTitle">{esc(t["pay_title"])}</h2>
+      </div>
+      <div class="td-pay">
+        <div class="td-panel td-pay-info">
+          <p class="td-pay-desc">{esc(t["pay_desc"])}</p>
+          <div class="td-pay-price"><span>{esc(t["deal_label"])}</span><b>{esc(t["price_main"])}</b><s>{esc(t["price_regular"])}</s></div>
+          <p class="td-price-note">{esc(t["price_note"])}</p>
+          <button class="btn" type="button" data-td-open>{esc(t["apply_btn"])} <span aria-hidden="true">{arrow}</span></button>
+        </div>
+        <div class="td-panel td-bank">
+          <p class="td-kicker">{esc(t["bank_label"])}</p>
+          <p class="td-bank-name"><b>{esc(t["bank_name"])}</b> · {esc(t["holder_label"])} {esc(t["holder_name"])}</p>
+          <p class="td-acct td-num" id="tdAcct" dir="ltr">{esc(acct)}</p>
+          <button class="td-copy" type="button" id="tdCopy" data-copy="{esc(acct)}">{esc(t["copy_btn"])}</button>
+          <div class="td-bank-meta">
+            <p><span>{esc(t["biz_label"])}</span> <b class="td-num" dir="ltr">{esc(biz_no)}</b></p>
+            <p>{esc(t["price_note"])}</p>
+            <p>{esc(t["intl_note"])}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-bar" aria-label="{esc(t["pay_title"])}">
+    <div class="wrap trust-in">
+      <span class="trust-step"><b aria-hidden="true">1</b>{esc(t["step1"])}</span>
+      <span class="trust-arrow" aria-hidden="true">{arrow}</span>
+      <span class="trust-step"><b aria-hidden="true">2</b>{esc(t["step2"])}</span>
+      <span class="trust-arrow" aria-hidden="true">{arrow}</span>
+      <span class="trust-step"><b aria-hidden="true">3</b>{esc(t["step3"])}</span>
+    </div>
+  </section>
+
+  <section class="faq-sec" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="faq-wrap">
+        <div class="sec-head">
+          <p class="kicker"><span class="sec-idx">05</span>FAQ</p>
+          <h2 id="faqTitle">{esc(t["faq_title"])}</h2>
+        </div>
+        <div class="faq">
+          {faq_html}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partner-banner" aria-label="{esc(ext["pb_title"])}">
+    <div class="wrap">
+      <p class="pb-text"><b>{esc(ext["pb_title"])}</b><span class="dot">·</span>{esc(ext["pb_terms"])}</p>
+      <a class="pb-btn" href="/deals/partner/">{esc(pb_btn)}</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span dir="ltr">© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
+      <div class="foot-links">
+        <a href="/deals/privacy/">{esc(ext["foot_privacy"])}</a>
+        <a href="/deals/terms/">{esc(ext["foot_terms"])}</a>
+        <a href="/deals/partner/">{esc(ext["foot_partner"])}</a>
+      </div>
+    </div>
+    <p class="biz"><b>{company}</b> · <b>{esc(t["biz_label"])}</b> <span dir="ltr">601-03-37655</span> · <span dir="ltr">010-3358-0158</span></p>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <div class="dock-in">
+    <div class="dock-txt"><span>{esc(t["dock_name"])}</span><b>{esc(t["price_main"])}</b></div>
+    <button class="dock-cta" type="button" id="dockCta">{esc(t["dock_cta"])}</button>
+  </div>
+</div>
+
+<div class="modal" id="tdModal" role="dialog" aria-modal="true" aria-labelledby="tdModalTitle" aria-hidden="true">
+  <div class="panel" role="document">
+    <button class="panel-x" type="button" aria-label="{esc(t["close"])}" data-td-close>✕</button>
+    <div id="tdPanelForm">
+      <p class="panel-kicker">{esc(t["modal_kicker"])}</p>
+      <h2 id="tdModalTitle">{esc(t["modal_title"])}</h2>
+      <p class="modal-desc">{esc(t["modal_desc"])}</p>
+      <form id="tdForm" novalidate>
+        <label class="td-field" id="tdFName"><span>{esc(t["f_name"])}</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
+        <label class="td-field" id="tdFPhone"><span>{esc(t["f_phone"])}</span><input name="phone" type="tel" maxlength="24" inputmode="tel" autocomplete="tel"></label>
+        <label class="td-field" id="tdFEmail"><span>{esc(t["f_email"])}</span><input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" dir="ltr"></label>
+        <label class="td-field"><span>{esc(t["f_memo"])}</span><input name="memo" type="text" maxlength="160" placeholder="{esc(t["memo_ph"])}"></label>
+        <label class="td-check"><input type="checkbox" id="tdAgree" name="agree" value="1"><span>{t["agree"]}</span></label>
+        <p class="panel-err" id="tdErr" role="alert" hidden></p>
+        <button class="btn" type="submit" id="tdSubmit">{esc(t["submit"])}</button>
+        <div class="td-fallback" id="tdFallback" hidden>
+          <a id="tdFallbackMail" href="mailto:shortsevolve.ai@gmail.com">{esc(t["mail_btn"])}</a>
+          <a href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">{esc(t["dm_btn"])}</a>
+        </div>
+      </form>
+    </div>
+    <div id="tdPanelDone" hidden>
+      <p class="mark" aria-hidden="true">✓</p>
+      <h2 id="tdDoneTitle">{esc(t["done_title"])}</h2>
+      <p class="modal-desc">{esc(t["done_desc"])}</p>
+      <p class="td-done-bank">{esc(t["done_bank"])}</p>
+      <button class="btn" type="button" id="tdDoneCopy" data-copy="{esc(acct)}">{esc(t["copy_btn"])}</button>
+      <button class="panel-close" type="button" data-td-close>{esc(t["close"])}</button>
+    </div>
+  </div>
+</div>
+
+<script>window.__SE_TD__ = {js_data_txt};</script>
+{TD_JS}
+{THEME_JS}
+<script src="/config/se-track.js" defer></script>
+</body>
+</html>
+'''
+
+
 def main():
     pfile = os.path.join(BASE_DIR, "products.json")
     with open(pfile, "r", encoding="utf-8") as f:
@@ -3345,22 +4078,38 @@ def main():
     mode = data.get("mode", "standby")
     active = [s for s in data.get("slots", []) if s.get("active") and mode == "live"]
 
-    # Korean main /deals/index.html — same engine, same design tokens (v3.0)
-    with open(os.path.join(BASE_DIR, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_ko_main(data))
+    td_mode = _td_on(data)
+    if td_mode:
+        # 1호 72시간 타임딜 레이어 — 한국어 메인 + 13개 언어 + 상품 랜딩(ko)
+        with open(os.path.join(BASE_DIR, "index.html"), "w", encoding="utf-8") as f:
+            f.write(render_td_page(data, "ko"))
+        for code in LANGS:
+            out_dir = os.path.join(BASE_DIR, code)
+            os.makedirs(out_dir, exist_ok=True)
+            with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+                f.write(render_td_page(data, code))
+        for s in active:
+            out_dir = os.path.join(BASE_DIR, s["slug"])
+            os.makedirs(out_dir, exist_ok=True)
+            with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+                f.write(render_td_page(data, "ko", slot=s))
+    else:
+        # Korean main /deals/index.html — same engine, same design tokens (v3.0)
+        with open(os.path.join(BASE_DIR, "index.html"), "w", encoding="utf-8") as f:
+            f.write(render_ko_main(data))
 
-    for code, ui in LANGS.items():
-        out_dir = os.path.join(BASE_DIR, code)
-        os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(render_lang_page(data, code, ui))
+        for code, ui in LANGS.items():
+            out_dir = os.path.join(BASE_DIR, code)
+            os.makedirs(out_dir, exist_ok=True)
+            with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+                f.write(render_lang_page(data, code, ui))
 
-    # Korean product page per active slot — only in live mode (never for standby/fake products)
-    for s in active:
-        out_dir = os.path.join(BASE_DIR, s["slug"])
-        os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(render_ko_slot_page(data, s))
+        # Korean product page per active slot — only in live mode (never for standby/fake products)
+        for s in active:
+            out_dir = os.path.join(BASE_DIR, s["slug"])
+            os.makedirs(out_dir, exist_ok=True)
+            with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+                f.write(render_ko_slot_page(data, s))
     _cleanup_old_slot_pages({s["slug"] for s in active})
 
     with open(os.path.join(BASE_DIR, "rotation.json"), "w", encoding="utf-8") as f:

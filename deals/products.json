@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1",
-  "mode": "standby",
-  "updated_at": "2026-12-20T05:40:00+09:00",
+  "mode": "live",
+  "updated_at": "2026-12-22T03:36:15+09:00",
   "brand": {
     "name_ko": "쇼츠 에볼브",
     "name_en": "SHORTS EVOLVE",
@@ -10,23 +10,19 @@
     "logo": "https://shortsevolve.com/deals/assets/logo.jpg"
   },
   "package": {
-    "company_id": "",
-    "company_name": "",
-    "company_name_en": "",
-    "logo": "",
+    "company_id": "shorts-evolve",
+    "company_name": "쇼츠 에볼브",
+    "company_name_en": "SHORTS EVOLVE",
+    "logo": "https://shortsevolve.com/deals/assets/logo.jpg",
     "country": "KR",
     "max_products": 5,
-    "description": "한 회사(브랜드) 상품 패키지 — 3~5개(최대 5개) 슬롯. 상품 하나가 아니라 한 회사의 3~5개 상품을 01~05 슬롯에 넣고 원테이블 로테이션으로 순환 노출합니다."
+    "description": "쇼츠 에볼브 1호 자체 디지털 상품 — 7개국어 디지털 명함 + 링크허브 1+1 스타터 72시간 타임딜"
   },
   "rotation": {
     "mode": "one_table",
     "enabled": false,
     "order": [
-      "slot-01",
-      "slot-02",
-      "slot-03",
-      "slot-04",
-      "slot-05"
+      "starter-1plus1"
     ],
     "interval_days": 1,
     "start_date": "",
@@ -40,17 +36,19 @@
   "slots": [
     {
       "slot": 1,
-      "id": "SLOT-01",
-      "slug": "slot-01",
-      "active": false,
-      "global_shipping": false,
-      "brand": "",
+      "id": "SE-TD-01",
+      "slug": "starter-1plus1",
+      "active": true,
+      "global_shipping": true,
+      "brand": "쇼츠 에볼브",
       "gtin": "",
-      "availability": "out of stock",
+      "availability": "in stock",
       "availability_date": "",
-      "price_krw": 0,
-      "price_usd": 0,
-      "image": "https://shortsevolve.com/deals/assets/logo.jpg",
+      "price_krw": 99000,
+      "price_usd": 75,
+      "price_regular_krw": 200000,
+      "price_regular_usd": 150,
+      "image": "https://shortsevolve.com/deals/assets/starter-time-deal.jpg",
       "video": {
         "enabled": false,
         "url": "",
@@ -59,374 +57,124 @@
       },
       "i18n": {
         "ko": {
-          "title": "01번 슬롯 · 공식 제휴사 상품 준비 중",
-          "line": "제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다."
+          "title": "[72시간 타임딜] 7개국어 디지털 명함 + 링크허브 1+1 스타터",
+          "line": "7개국어 모바일 명함(.vcf 연락처 저장·전화·카카오톡·오시는 길)과 5링크 통합 링크허브를 1+1로 묶은 스타터 키트. 월 이용료 0원·평생 소장, 3단계 테마와 QR 코드까지 포함됩니다."
         },
         "en": {
-          "title": "Slot 01 · Official Partner Product Coming Soon",
-          "line": "Direct-from-maker deal opening soon after quality & shipping verification."
+          "title": "[72-Hour Time Deal] 7-Language Digital Business Card + Link Hub 1+1 Starter",
+          "line": "A starter kit pairing a 7-language mobile business card (.vcf save, call, KakaoTalk, directions) with a 5-link hub in a 1+1 bundle. $0 monthly fee, lifetime ownership, 3 theme tones and a QR code included."
         },
         "ja": {
-          "title": "スロット01 · 公式パートナー商品準備中",
-          "line": "メーカー直取引・品質確認完了後に順次公開されます。"
+          "title": "【72時間タイムセール】7言語デジタル名刺 + リンクハブ 1+1 スターター",
+          "line": "7言語のモバイル名刺（.vcf連絡先保存・電話・KakaoTalk・道案内）と5リンク統合リンクハブを1+1で束ねたスターターキット。月額0円・生涯保有、3段階テーマとQRコード付き。"
         },
         "zh": {
-          "title": "01号席位 · 官方合作品牌商品筹备中",
-          "line": "厂家直供签约及正品核验完成后将陆续上线。"
+          "title": "【72小时限时特卖】7语种电子名片 + 链接中心 1+1 入门套装",
+          "line": "7语种手机名片（.vcf 一键保存联系人·电话·KakaoTalk·路线导航）与5链接聚合中心 1+1 组合的入门套装。月费0元·终身拥有，含3档主题与二维码。"
         },
         "es": {
-          "title": "Espacio 01 · Producto Oficial Próximamente",
-          "line": "Oferta directa de fábrica disponible tras verificación de calidad."
+          "title": "[Oferta 72 horas] Tarjeta digital 7 idiomas + Hub de enlaces 1+1 Starter",
+          "line": "Kit starter que combina una tarjeta de visita móvil en 7 idiomas (guardar .vcf, llamar, KakaoTalk, cómo llegar) con un hub de 5 enlaces en pack 1+1. Cuota mensual $0, para siempre, 3 temas y código QR incluidos."
         },
         "fr": {
-          "title": "Emplacement 01 · Produit Partenaire Bientôt Disponible",
-          "line": "Offre directe fabricant ouverte après vérification qualité."
+          "title": "[Offre 72 heures] Carte de visite numérique 7 langues + Hub de liens 1+1 Starter",
+          "line": "Kit starter associant une carte de visite mobile en 7 langues (enregistrer le .vcf, appeler, KakaoTalk, itinéraire) et un hub de 5 liens en pack 1+1. 0 $ de mensualité, à vie, 3 thèmes et QR code inclus."
         },
         "hi": {
-          "title": "स्लॉट 01 · आधिकारिक पार्टनर उत्पाद जल्द आ रहा है",
-          "line": "निर्माता के साथ सीधे समझौते और गुणवत्ता जांच के बाद उपलब्ध होगा।"
+          "title": "[72-घंटे टाइम डील] 7-भाषा डिजिटल विज़िटिंग कार्ड + लिंक हब 1+1 स्टार्टर",
+          "line": "7 भाषाओं में मोबाइल विज़िटिंग कार्ड (.vcf सेव, कॉल, KakaoTalk, रास्ता) और 5-लिंक हब का 1+1 स्टार्टर किट। मासिक शुल्क $0, आजीवन, 3 थीम टोन और QR कोड शामिल।"
         },
         "de": {
-          "title": "Slot 01 · Offizielles Partnerprodukt in Kürze",
-          "line": "Direktangebot vom Hersteller – öffnet nach Qualitäts- und Versandprüfung."
+          "title": "[72-Stunden-Deal] Digitale Visitenkarte 7 Sprachen + Link-Hub 1+1 Starter",
+          "line": "Starter-Kit aus mobiler Visitenkarte in 7 Sprachen (.vcf speichern, Anruf, KakaoTalk, Anfahrt) und 5-Link-Hub als 1+1. 0 $ Monatsgebühr, lebenslang, 3 Farbthemen und QR-Code inklusive."
         },
         "ar": {
-          "title": "الخانة 01 · منتج شريك رسمي قريبًا",
-          "line": "عرض مباشر من المصنع يُفتح بعد التحقق من الجودة والشحن."
+          "title": "[عرض 72 ساعة] بطاقة عمل رقمية بـ7 لغات + مركز روابط 1+1 للبداية",
+          "line": "حزمة بداية تجمع بطاقة عمل هاتفية بـ7 لغات (حفظ جهة الاتصال .vcf، اتصال، KakaoTalk، الاتجاهات) مع مركز روابط من 5 روابط بتركيبة 1+1. رسوم شهرية 0 دولار، ملكية دائمة، 3 ثيمات ورمز QR مشمول."
         },
         "pt": {
-          "title": "Espaço 01 · Produto de Parceiro Oficial em Breve",
-          "line": "Oferta direta do fabricante, disponível após verificação de qualidade e envio."
+          "title": "[Oferta 72 horas] Cartão digital 7 idiomas + Hub de links 1+1 Starter",
+          "line": "Kit starter que une cartão de visita móvel em 7 idiomas (salvar .vcf, ligar, KakaoTalk, direções) e hub de 5 links em 1+1. Mensalidade $0, para sempre, 3 temas e QR code incluídos."
         },
         "it": {
-          "title": "Slot 01 · Prodotto Ufficiale del Partner in Arrivo",
-          "line": "Offerta diretta dal produttore, disponibile dopo la verifica di qualità e spedizione."
+          "title": "[Offerta 72 ore] Biglietto digitale 7 lingue + Hub di link 1+1 Starter",
+          "line": "Kit starter che unisce biglietto da visita mobile in 7 lingue (salva .vcf, chiama, KakaoTalk, indicazioni) e hub da 5 link in 1+1. Canone $0, per sempre, 3 temi e QR code inclusi."
         },
         "th": {
-          "title": "ช่องที่ 01 · สินค้าพาร์ตเนอร์ทางการเร็ว ๆ นี้",
-          "line": "ดีลตรงจากผู้ผลิต เปิดจำหน่ายหลังตรวจสอบคุณภาพและจัดส่ง"
+          "title": "[ดีล 72 ชั่วโมง] นามบัตรดิจิทัล 7 ภาษา + ฮับลิงก์ 1+1 สตาร์ทเตอร์",
+          "line": "ชุดสตาร์ทเตอร์ที่รวมนามบัตรมือถือ 7 ภาษา (บันทึก .vcf·โทร·KakaoTalk·เส้นทาง) กับฮับ 5 ลิงก์แบบ 1+1 ค่าบริการรายเดือน $0 เป็นเจ้าของตลอดชีพ พร้อม 3 ธีมและ QR โค้ด"
         },
         "id": {
-          "title": "Slot 01 · Produk Partner Resmi Segera Hadir",
-          "line": "Penawaran langsung dari produsen, segera dibuka setelah verifikasi kualitas dan pengiriman."
+          "title": "[Promo 72 Jam] Kartu Nama Digital 7 Bahasa + Hub Tautan 1+1 Starter",
+          "line": "Kit starter yang menggabungkan kartu nama ponsel 7 bahasa (simpan .vcf, telepon, KakaoTalk, rute) dan hub 5 tautan dalam paket 1+1. Biaya bulanan $0, milik selamanya, 3 tema dan kode QR termasuk."
         },
         "vi": {
-          "title": "Vị trí 01 · Sản Phẩm Đối Tác Chính Thức Sắp Ra Mắt",
-          "line": "Ưu đãi trực tiếp từ nhà sản xuất, mở bán sau khi kiểm định chất lượng và vận chuyển."
-        }
-      }
-    },
-    {
-      "slot": 2,
-      "id": "SLOT-02",
-      "slug": "slot-02",
-      "active": false,
-      "global_shipping": false,
-      "brand": "",
-      "gtin": "",
-      "availability": "out of stock",
-      "availability_date": "",
-      "price_krw": 0,
-      "price_usd": 0,
-      "image": "https://shortsevolve.com/deals/assets/logo.jpg",
-      "video": {
-        "enabled": false,
-        "url": "",
-        "poster": "",
-        "duration_iso": "PT17S"
-      },
-      "i18n": {
-        "ko": {
-          "title": "02번 슬롯 · 공식 제휴사 상품 준비 중",
-          "line": "제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다."
-        },
-        "en": {
-          "title": "Slot 02 · Official Partner Product Coming Soon",
-          "line": "Direct-from-maker deal opening soon after quality & shipping verification."
-        },
-        "ja": {
-          "title": "スロット02 · 公式パートナー商品準備中",
-          "line": "メーカー直取引・品質確認完了後に順次公開されます。"
-        },
-        "zh": {
-          "title": "02号席位 · 官方合作品牌商品筹备中",
-          "line": "厂家直供签约及正品核验完成后将陆续上线。"
-        },
-        "es": {
-          "title": "Espacio 02 · Producto Oficial Próximamente",
-          "line": "Oferta directa de fábrica disponible tras verificación de calidad."
-        },
-        "fr": {
-          "title": "Emplacement 02 · Produit Partenaire Bientôt Disponible",
-          "line": "Offre directe fabricant ouverte après vérification qualité."
-        },
-        "hi": {
-          "title": "स्लॉट 02 · आधिकारिक पार्टनर उत्पाद जल्द आ रहा है",
-          "line": "निर्माता के साथ सीधे समझौते और गुणवत्ता जांच के बाद उपलब्ध होगा।"
-        },
-        "de": {
-          "title": "Slot 02 · Offizielles Partnerprodukt in Kürze",
-          "line": "Direktangebot vom Hersteller – öffnet nach Qualitäts- und Versandprüfung."
-        },
-        "ar": {
-          "title": "الخانة 02 · منتج شريك رسمي قريبًا",
-          "line": "عرض مباشر من المصنع يُفتح بعد التحقق من الجودة والشحن."
-        },
-        "pt": {
-          "title": "Espaço 02 · Produto de Parceiro Oficial em Breve",
-          "line": "Oferta direta do fabricante, disponível após verificação de qualidade e envio."
-        },
-        "it": {
-          "title": "Slot 02 · Prodotto Ufficiale del Partner in Arrivo",
-          "line": "Offerta diretta dal produttore, disponibile dopo la verifica di qualità e spedizione."
-        },
-        "th": {
-          "title": "ช่องที่ 02 · สินค้าพาร์ตเนอร์ทางการเร็ว ๆ นี้",
-          "line": "ดีลตรงจากผู้ผลิต เปิดจำหน่ายหลังตรวจสอบคุณภาพและจัดส่ง"
-        },
-        "id": {
-          "title": "Slot 02 · Produk Partner Resmi Segera Hadir",
-          "line": "Penawaran langsung dari produsen, segera dibuka setelah verifikasi kualitas dan pengiriman."
-        },
-        "vi": {
-          "title": "Vị trí 02 · Sản Phẩm Đối Tác Chính Thức Sắp Ra Mắt",
-          "line": "Ưu đãi trực tiếp từ nhà sản xuất, mở bán sau khi kiểm định chất lượng và vận chuyển."
-        }
-      }
-    },
-    {
-      "slot": 3,
-      "id": "SLOT-03",
-      "slug": "slot-03",
-      "active": false,
-      "global_shipping": false,
-      "brand": "",
-      "gtin": "",
-      "availability": "out of stock",
-      "availability_date": "",
-      "price_krw": 0,
-      "price_usd": 0,
-      "image": "https://shortsevolve.com/deals/assets/logo.jpg",
-      "video": {
-        "enabled": false,
-        "url": "",
-        "poster": "",
-        "duration_iso": "PT17S"
-      },
-      "i18n": {
-        "ko": {
-          "title": "03번 슬롯 · 공식 제휴사 상품 준비 중",
-          "line": "제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다."
-        },
-        "en": {
-          "title": "Slot 03 · Official Partner Product Coming Soon",
-          "line": "Direct-from-maker deal opening soon after quality & shipping verification."
-        },
-        "ja": {
-          "title": "スロット03 · 公式パートナー商品準備中",
-          "line": "メーカー直取引・品質確認完了後に順次公開されます。"
-        },
-        "zh": {
-          "title": "03号席位 · 官方合作品牌商品筹备中",
-          "line": "厂家直供签约及正品核验完成后将陆续上线。"
-        },
-        "es": {
-          "title": "Espacio 03 · Producto Oficial Próximamente",
-          "line": "Oferta directa de fábrica disponible tras verificación de calidad."
-        },
-        "fr": {
-          "title": "Emplacement 03 · Produit Partenaire Bientôt Disponible",
-          "line": "Offre directe fabricant ouverte après vérification qualité."
-        },
-        "hi": {
-          "title": "स्लॉट 03 · आधिकारिक पार्टनर उत्पाद जल्द आ रहा है",
-          "line": "निर्माता के साथ सीधे समझौते और गुणवत्ता जांच के बाद उपलब्ध होगा।"
-        },
-        "de": {
-          "title": "Slot 03 · Offizielles Partnerprodukt in Kürze",
-          "line": "Direktangebot vom Hersteller – öffnet nach Qualitäts- und Versandprüfung."
-        },
-        "ar": {
-          "title": "الخانة 03 · منتج شريك رسمي قريبًا",
-          "line": "عرض مباشر من المصنع يُفتح بعد التحقق من الجودة والشحن."
-        },
-        "pt": {
-          "title": "Espaço 03 · Produto de Parceiro Oficial em Breve",
-          "line": "Oferta direta do fabricante, disponível após verificação de qualidade e envio."
-        },
-        "it": {
-          "title": "Slot 03 · Prodotto Ufficiale del Partner in Arrivo",
-          "line": "Offerta diretta dal produttore, disponibile dopo la verifica di qualità e spedizione."
-        },
-        "th": {
-          "title": "ช่องที่ 03 · สินค้าพาร์ตเนอร์ทางการเร็ว ๆ นี้",
-          "line": "ดีลตรงจากผู้ผลิต เปิดจำหน่ายหลังตรวจสอบคุณภาพและจัดส่ง"
-        },
-        "id": {
-          "title": "Slot 03 · Produk Partner Resmi Segera Hadir",
-          "line": "Penawaran langsung dari produsen, segera dibuka setelah verifikasi kualitas dan pengiriman."
-        },
-        "vi": {
-          "title": "Vị trí 03 · Sản Phẩm Đối Tác Chính Thức Sắp Ra Mắt",
-          "line": "Ưu đãi trực tiếp từ nhà sản xuất, mở bán sau khi kiểm định chất lượng và vận chuyển."
-        }
-      }
-    },
-    {
-      "slot": 4,
-      "id": "SLOT-04",
-      "slug": "slot-04",
-      "active": false,
-      "global_shipping": false,
-      "brand": "",
-      "gtin": "",
-      "availability": "out of stock",
-      "availability_date": "",
-      "price_krw": 0,
-      "price_usd": 0,
-      "image": "https://shortsevolve.com/deals/assets/logo.jpg",
-      "video": {
-        "enabled": false,
-        "url": "",
-        "poster": "",
-        "duration_iso": "PT17S"
-      },
-      "i18n": {
-        "ko": {
-          "title": "04번 슬롯 · 공식 제휴사 상품 준비 중",
-          "line": "제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다."
-        },
-        "en": {
-          "title": "Slot 04 · Official Partner Product Coming Soon",
-          "line": "Direct-from-maker deal opening soon after quality & shipping verification."
-        },
-        "ja": {
-          "title": "スロット04 · 公式パートナー商品準備中",
-          "line": "メーカー直取引・品質確認完了後に順次公開されます。"
-        },
-        "zh": {
-          "title": "04号席位 · 官方合作品牌商品筹备中",
-          "line": "厂家直供签约及正品核验完成后将陆续上线。"
-        },
-        "es": {
-          "title": "Espacio 04 · Producto Oficial Próximamente",
-          "line": "Oferta directa de fábrica disponible tras verificación de calidad."
-        },
-        "fr": {
-          "title": "Emplacement 04 · Produit Partenaire Bientôt Disponible",
-          "line": "Offre directe fabricant ouverte après vérification qualité."
-        },
-        "hi": {
-          "title": "स्लॉट 04 · आधिकारिक पार्टनर उत्पाद जल्द आ रहा है",
-          "line": "निर्माता के साथ सीधे समझौते और गुणवत्ता जांच के बाद उपलब्ध होगा।"
-        },
-        "de": {
-          "title": "Slot 04 · Offizielles Partnerprodukt in Kürze",
-          "line": "Direktangebot vom Hersteller – öffnet nach Qualitäts- und Versandprüfung."
-        },
-        "ar": {
-          "title": "الخانة 04 · منتج شريك رسمي قريبًا",
-          "line": "عرض مباشر من المصنع يُفتح بعد التحقق من الجودة والشحن."
-        },
-        "pt": {
-          "title": "Espaço 04 · Produto de Parceiro Oficial em Breve",
-          "line": "Oferta direta do fabricante, disponível após verificação de qualidade e envio."
-        },
-        "it": {
-          "title": "Slot 04 · Prodotto Ufficiale del Partner in Arrivo",
-          "line": "Offerta diretta dal produttore, disponibile dopo la verifica di qualità e spedizione."
-        },
-        "th": {
-          "title": "ช่องที่ 04 · สินค้าพาร์ตเนอร์ทางการเร็ว ๆ นี้",
-          "line": "ดีลตรงจากผู้ผลิต เปิดจำหน่ายหลังตรวจสอบคุณภาพและจัดส่ง"
-        },
-        "id": {
-          "title": "Slot 04 · Produk Partner Resmi Segera Hadir",
-          "line": "Penawaran langsung dari produsen, segera dibuka setelah verifikasi kualitas dan pengiriman."
-        },
-        "vi": {
-          "title": "Vị trí 04 · Sản Phẩm Đối Tác Chính Thức Sắp Ra Mắt",
-          "line": "Ưu đãi trực tiếp từ nhà sản xuất, mở bán sau khi kiểm định chất lượng và vận chuyển."
-        }
-      }
-    },
-    {
-      "slot": 5,
-      "id": "SLOT-05",
-      "slug": "slot-05",
-      "active": false,
-      "global_shipping": false,
-      "brand": "",
-      "gtin": "",
-      "availability": "out of stock",
-      "availability_date": "",
-      "price_krw": 0,
-      "price_usd": 0,
-      "image": "https://shortsevolve.com/deals/assets/logo.jpg",
-      "video": {
-        "enabled": false,
-        "url": "",
-        "poster": "",
-        "duration_iso": "PT17S"
-      },
-      "i18n": {
-        "ko": {
-          "title": "05번 슬롯 · 공식 제휴사 상품 준비 중",
-          "line": "제조사 직거래 계약 및 정품 인증 완료 후 순차 공개됩니다."
-        },
-        "en": {
-          "title": "Slot 05 · Official Partner Product Coming Soon",
-          "line": "Direct-from-maker deal opening soon after quality & shipping verification."
-        },
-        "ja": {
-          "title": "スロット05 · 公式パートナー商品準備中",
-          "line": "メーカー直取引・品質確認完了後に順次公開されます。"
-        },
-        "zh": {
-          "title": "05号席位 · 官方合作品牌商品筹备中",
-          "line": "厂家直供签约及正品核验完成后将陆续上线。"
-        },
-        "es": {
-          "title": "Espacio 05 · Producto Oficial Próximamente",
-          "line": "Oferta directa de fábrica disponible tras verificación de calidad."
-        },
-        "fr": {
-          "title": "Emplacement 05 · Produit Partenaire Bientôt Disponible",
-          "line": "Offre directe fabricant ouverte après vérification qualité."
-        },
-        "hi": {
-          "title": "स्लॉट 05 · आधिकारिक पार्टनर उत्पाद जल्द आ रहा है",
-          "line": "निर्माता के साथ सीधे समझौते और गुणवत्ता जांच के बाद उपलब्ध होगा।"
-        },
-        "de": {
-          "title": "Slot 05 · Offizielles Partnerprodukt in Kürze",
-          "line": "Direktangebot vom Hersteller – öffnet nach Qualitäts- und Versandprüfung."
-        },
-        "ar": {
-          "title": "الخانة 05 · منتج شريك رسمي قريبًا",
-          "line": "عرض مباشر من المصنع يُفتح بعد التحقق من الجودة والشحن."
-        },
-        "pt": {
-          "title": "Espaço 05 · Produto de Parceiro Oficial em Breve",
-          "line": "Oferta direta do fabricante, disponível após verificação de qualidade e envio."
-        },
-        "it": {
-          "title": "Slot 05 · Prodotto Ufficiale del Partner in Arrivo",
-          "line": "Offerta diretta dal produttore, disponibile dopo la verifica di qualità e spedizione."
-        },
-        "th": {
-          "title": "ช่องที่ 05 · สินค้าพาร์ตเนอร์ทางการเร็ว ๆ นี้",
-          "line": "ดีลตรงจากผู้ผลิต เปิดจำหน่ายหลังตรวจสอบคุณภาพและจัดส่ง"
-        },
-        "id": {
-          "title": "Slot 05 · Produk Partner Resmi Segera Hadir",
-          "line": "Penawaran langsung dari produsen, segera dibuka setelah verifikasi kualitas dan pengiriman."
-        },
-        "vi": {
-          "title": "Vị trí 05 · Sản Phẩm Đối Tác Chính Thức Sắp Ra Mắt",
-          "line": "Ưu đãi trực tiếp từ nhà sản xuất, mở bán sau khi kiểm định chất lượng và vận chuyển."
+          "title": "[Ưu đãi 72 giờ] Danh thiếp số 7 ngôn ngữ + Hub liên kết 1+1 Starter",
+          "line": "Bộ starter kết hợp danh thiếp di động 7 ngôn ngữ (lưu .vcf, gọi, KakaoTalk, chỉ đường) và hub 5 liên kết theo combo 1+1. Phí hàng tháng $0, sở hữu trọn đời, có 3 giao diện và mã QR."
         }
       }
     }
-  ]
+  ],
+  "timedeal": {
+    "enabled": true,
+    "id": "SE-TD-01",
+    "starts_at": "2026-12-22T09:00:00+09:00",
+    "ends_at": "2026-12-25T09:00:00+09:00",
+    "duration_hours": 72,
+    "regular_krw": 200000,
+    "regular_usd": 150,
+    "deal_krw": 99000,
+    "deal_usd": 75,
+    "days": [
+      {
+        "day": 1,
+        "from": "2026-12-22T09:00:00+09:00",
+        "to": "2026-12-23T09:00:00+09:00",
+        "revisions": "unlimited",
+        "delivery_hours": 24
+      },
+      {
+        "day": 2,
+        "from": "2026-12-23T09:00:00+09:00",
+        "to": "2026-12-24T09:00:00+09:00",
+        "revisions": 2,
+        "delivery_hours": 48
+      },
+      {
+        "day": 3,
+        "from": "2026-12-24T09:00:00+09:00",
+        "to": "2026-12-25T09:00:00+09:00",
+        "revisions": 1,
+        "delivery_hours": 72
+      }
+    ],
+    "tiers": [
+      {
+        "tier": 1,
+        "from": 1,
+        "to": 30,
+        "count": 30,
+        "perks": [
+          "base",
+          "logo"
+        ]
+      },
+      {
+        "tier": 2,
+        "from": 31,
+        "to": 100,
+        "count": 70,
+        "perks": [
+          "base"
+        ]
+      }
+    ],
+    "bank": {
+      "bank_name_key": "bank_name",
+      "account": "100223567388",
+      "holder_key": "holder_name"
+    },
+    "business_number": "601-03-37655",
+    "paypal_merchant_id": "MLJK829RNQY8N"
+  }
 }

@@ -1,17 +1,13 @@
 {
-  "generated_at": "2026-12-21T08:44:08+09:00",
-  "mode": "standby",
-  "company_id": "",
-  "company_name": "",
+  "generated_at": "2026-12-22T03:38:46+09:00",
+  "mode": "live",
+  "company_id": "shorts-evolve",
+  "company_name": "쇼츠 에볼브",
   "rotation": {
     "mode": "one_table",
     "enabled": false,
     "order": [
-      "slot-01",
-      "slot-02",
-      "slot-03",
-      "slot-04",
-      "slot-05"
+      "starter-1plus1"
     ],
     "interval_days": 1,
     "start_date": "",
@@ -20,63 +16,15 @@
   "slots": [
     {
       "slot": 1,
-      "id": "SLOT-01",
-      "slug": "slot-01",
-      "active": false,
+      "id": "SE-TD-01",
+      "slug": "starter-1plus1",
+      "active": true,
       "title": {
-        "ko": "01번 슬롯 · 공식 제휴사 상품 준비 중",
-        "en": "Slot 01 · Official Partner Product Coming Soon"
+        "ko": "[72시간 타임딜] 7개국어 디지털 명함 + 링크허브 1+1 스타터",
+        "en": "[72-Hour Time Deal] 7-Language Digital Business Card + Link Hub 1+1 Starter"
       },
-      "price_krw": 0,
-      "price_usd": 0
-    },
-    {
-      "slot": 2,
-      "id": "SLOT-02",
-      "slug": "slot-02",
-      "active": false,
-      "title": {
-        "ko": "02번 슬롯 · 공식 제휴사 상품 준비 중",
-        "en": "Slot 02 · Official Partner Product Coming Soon"
-      },
-      "price_krw": 0,
-      "price_usd": 0
-    },
-    {
-      "slot": 3,
-      "id": "SLOT-03",
-      "slug": "slot-03",
-      "active": false,
-      "title": {
-        "ko": "03번 슬롯 · 공식 제휴사 상품 준비 중",
-        "en": "Slot 03 · Official Partner Product Coming Soon"
-      },
-      "price_krw": 0,
-      "price_usd": 0
-    },
-    {
-      "slot": 4,
-      "id": "SLOT-04",
-      "slug": "slot-04",
-      "active": false,
-      "title": {
-        "ko": "04번 슬롯 · 공식 제휴사 상품 준비 중",
-        "en": "Slot 04 · Official Partner Product Coming Soon"
-      },
-      "price_krw": 0,
-      "price_usd": 0
-    },
-    {
-      "slot": 5,
-      "id": "SLOT-05",
-      "slug": "slot-05",
-      "active": false,
-      "title": {
-        "ko": "05번 슬롯 · 공식 제휴사 상품 준비 중",
-        "en": "Slot 05 · Official Partner Product Coming Soon"
-      },
-      "price_krw": 0,
-      "price_usd": 0
+      "price_krw": 99000,
+      "price_usd": 75
     }
   ]
 }

@@ -58,6 +58,15 @@
 - 계좌·PayPal Merchant ID·환불 기간 등은 `config/payment-config.js` 에 있다(빌더 `/builder/`, `/global/` · `/global/showroom/` 도 같은 파일을 읽음).
 - 해외 언어 페이지의 PayPal 버튼은 `global_mode: "paypal"` + `paypal_merchant_id` 일 때만 생성된다.
 
+## 1호 72시간 타임딜 레이어 (timedeal)
+
+`products.json` 에 `timedeal.enabled: true` 를 넣으면 `build_showroom.py` 가 일반 1+4 쇼룸 대신 **타임딜 전용 페이지**를 14개국어(한국어 `/deals/` + 13개 언어 + 한국어 상품 랜딩 `/deals/{slug}/`)로 생성합니다.
+
+- `timedeal`: `enabled`, `starts_at`·`ends_at`(ISO +09:00, 72시간 카운트다운), `days`(1·2·3일차 `revisions`·`delivery_hours`), `tiers`(선착순 구간 `from`·`to`·`count`·`perks` 토큰 `base`/`logo`/`posts`), `bank.account`, `business_number`
+- `timedeal_i18n/{ko,en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi}.json`: 페이지 문구 81키(히어로·상품·타이머·기간별·구간별·입금·FAQ 4문·신청 모달). 구간 사은품 문구는 `tiers[].perks` 토큰과 `perk_*` 문구를 조합하므로 구간·인원이 바뀌면 `products.json` 의 `tiers` 만 고치면 됩니다.
+- 상품 카드 이미지: `deals/assets/starter-time-deal.jpg` (1200×630)
+- 타이머·기간별 진행 표시·계좌번호 원터치 복사·신청 모달(flowform `shortsevolve.ai@gmail.com`)·3단계 테마·아랍어 RTL은 생성 페이지에 포함됩니다.
+
 ## 테스트
 
 ```
