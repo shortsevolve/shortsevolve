@@ -668,7 +668,7 @@ ALL_LANG_CODES = ["ko"] + list(LANGS.keys())
 SITE_PATH_FOR_LANG = {"ko": "/deals/"}
 for _c, _i in LANGS.items():
     SITE_PATH_FOR_LANG[_c] = _i["path"]
-OG_LOCALE = {"en": "en_US", "ja": "ja_JP", "zh": "zh_CN", "es": "es_ES", "fr": "fr_FR", "hi": "hi_IN",
+OG_LOCALE = {"ko": "ko_KR", "en": "en_US", "ja": "ja_JP", "zh": "zh_CN", "es": "es_ES", "fr": "fr_FR", "hi": "hi_IN",
             "de": "de_DE", "ar": "ar_AR", "pt": "pt_BR", "it": "it_IT", "th": "th_TH", "id": "id_ID", "vi": "vi_VN"}
 RTL_LANGS = {"ar"}
 

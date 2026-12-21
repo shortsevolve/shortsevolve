@@ -16,6 +16,9 @@
   <meta name="theme-color" content="#F5F7F3">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://shortsevolve.com/builder/">
+  <link rel="alternate" hreflang="ko" href="https://shortsevolve.com/builder/">
+  <link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/builder/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B4E3D'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='%23A7F3D0'%3ES/E%3C/text%3E%3C/svg%3E">
   <meta name="description" content="넥스트 에볼브 (Next Evolve) — 복잡한 개발·설계 없이 바로 설치해서 24시간 글로벌 주문·안내를 받을 수 있는 14개국어 쇼룸 인프라 빌더 + 프롬프트·SEO/GEO 세팅 키트. 4색 큐브 A·B·C·D — 영상 설계 키트(편당 4만 원)·5채널 최적화(채널당 1만 원)·14개국어 쇼룸 빌더(13만 원, 모바일 명함·링크허브 셀프 키트 포함)·5대 글로벌 몰(아마존 US·월마트·알리바바닷컴·라쿠텐·쇼피) 입점·피드(몰당 1만 원). 완전체 큐브는 대행가(470만 원)의 1/10 셀프 키트 · 47만 원(선착순 30명 한정 전용 로고 제작 + 5초 3D 모션 로고 증정), 단품·조합·완전체, 무료 체험 데모. 설치된 쇼룸·주문 창구까지 자동 세팅 · 이후 상품 등록·홍보·고객 응대는 구매자 직접 운영. 쇼츠 에볼브 트랙 3.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="넥스트 에볼브 (Next Evolve)">
@@ -890,9 +893,9 @@
     /* STEP 2 · 3분 업로드 매뉴얼 */
     .upload-guide { padding: 26px 0 10px; scroll-margin-top: 72px; }
     .ug-card { border: 1.5px solid var(--line-2); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-md); overflow: hidden; }
-    .ug-tabs { display: flex; gap: 4px; padding: 8px 8px 0; border-bottom: 1px solid var(--line); background: var(--bg); overflow-x: auto; scrollbar-width: none; }
-    .ug-tabs::-webkit-scrollbar { display: none; }
-    .ug-tab { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 14px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; border-radius: 10px 10px 0 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; transition: color .15s ease, background-color .15s ease, border-color .15s ease; }
+    .ug-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 8px 0; border-bottom: 1px solid var(--line); background: var(--bg); overflow-x: visible; }
+    .ug-tab { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 8px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; border-radius: 10px 10px 0 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; text-align: center; cursor: pointer; white-space: normal; word-break: keep-all; transition: color .15s ease, background-color .15s ease, border-color .15s ease; }
+    .ug-tab .ug-n { flex: 0 0 auto; }
     .ug-tab:hover { color: var(--ink); }
     .ug-tab[aria-selected="true"] { color: var(--blue-ink); background: var(--surface); border-bottom-color: var(--blue-ink); }
     .ug-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--blue-soft); border: 1px solid var(--blue-line); color: var(--blue-ink); font-size: 11px; font-weight: 900; flex: 0 0 auto; }
@@ -1786,6 +1789,8 @@
       .th h3 { font-size: 14px; }
       .om-card { padding: 18px 14px 14px; }
       .ug-panels { padding: 14px 12px 16px; }
+      .ug-tab { font-size: 12px; padding: 6px 5px; gap: 4px; }
+      .ug-tab .ug-n { width: 20px; height: 20px; font-size: 10.5px; }
       .faq-item summary { font-size: 12.5px; padding: 13px 0; }
     }
     @media (max-width: 380px) {
@@ -1851,11 +1856,11 @@
       <div class="nx-hero-copy">
         <p class="nx-eyebrow"><span class="nx-eyebrow-dot" aria-hidden="true"></span>NEXT EVOLVE · 4색 큐브 셀프 스토어</p>
         <h1 class="nx-hero-title" id="nxHeroTitle">결제부터 하지 마세요. 전문가가 짜 놓은 쇼룸 틀에 내 상품을 직접 올려 <span class="accent">7일간 먼저 써 보고, 만족할 때만 내 것으로 확정하세요.</span></h1>
-        <p class="nx-hero-sub">내 상품 5가지만 채우면, 14개국어 쇼룸이 지금 바로 완성됩니다. 7일 동안 무료로 직접 운영해 보신 뒤, 그 쇼룸 그대로 평생 내 것으로 소장하세요.</p>
+        <p class="nx-hero-sub">내 상품 6칸만 채우면, 14개국어 쇼룸이 지금 바로 완성됩니다. 7일 동안 무료로 직접 운영해 보신 뒤, 그 쇼룸 그대로 평생 내 것으로 소장하세요.</p>
         <a class="hero-cta nx-hero-cta" href="#cubePicker">4색 큐브 골라보기 ↓</a>
         <ul class="nx-hstats" aria-label="넥스트 에볼브 핵심 요약">
           <li class="nx-hstat"><span class="hs-n">01</span><strong>7일 무료 체험</strong><em>C 쇼룸 먼저 써보기</em></li>
-          <li class="nx-hstat"><span class="hs-n">02</span><strong>14개국어</strong><em>KR·EN·JA·ZH·ES·FR·HI·DE·AR·PT·IT·TH·ID·VI<br>DE·AR·PT·IT·TH·ID·VI</em></li>
+          <li class="nx-hstat"><span class="hs-n">02</span><strong>14개국어</strong><em>KR·EN·JA·ZH·ES·FR·HI·DE·AR·PT·IT·TH·ID·VI</em></li>
           <li class="nx-hstat"><span class="hs-n">03</span><strong>4색 큐브</strong><em>A·B·C·D 셀프 키트</em></li>
           <li class="nx-hstat"><span class="hs-n">04</span><strong>1/10 가격</strong><em>대행가 470만 → 완전체 47만 원</em></li>
         </ul>
@@ -2234,7 +2239,7 @@
         <div class="block-head">
           <span class="step">1-3</span>
           <h2 id="hPayType">쇼룸 결제 버튼 연결 방식</h2>
-          <p class="block-note">C 블록(14개국어 쇼룸)의 [구매하기] 버튼이 어디로 연결될지 고르세요. 한국은 스마트스토어·계좌이체, 해외는 PayPal·Stripe·자사몰 링크를 씁니다.</p>
+          <p class="block-note">C 블록(14개국어 쇼룸)의 [지금 구매하기] 버튼이 어디로 연결될지 고르세요. 한국은 스마트스토어·계좌이체, 해외는 PayPal·Stripe·자사몰 링크를 씁니다.</p>
         </div>
         <div class="paytype" role="group" aria-label="쇼룸 결제 버튼 연결 방식">
           <button type="button" class="pt-btn" data-paytype="kr" aria-pressed="true"><span class="pt-flag" aria-hidden="true">🇰🇷</span><span><strong>한국형</strong><em>스마트스토어 · 계좌이체</em></span></button>
@@ -2429,9 +2434,9 @@
     </div>
     <div class="ug-card">
       <div class="ug-tabs" role="tablist" aria-label="3분 업로드 매뉴얼">
-        <button type="button" role="tab" class="ug-tab" id="ugTab1" aria-selected="true" aria-controls="ug1"><span class="ug-n">1</span>카페24 / 아임웹</button>
-        <button type="button" role="tab" class="ug-tab" id="ugTab2" aria-selected="false" aria-controls="ug2" tabindex="-1"><span class="ug-n">2</span>일반 웹호스팅 / 무료 호스팅</button>
-        <button type="button" role="tab" class="ug-tab" id="ugTab3" aria-selected="false" aria-controls="ug3" tabindex="-1"><span class="ug-n">3</span>체험 → 입금 확정 순서</button>
+        <button type="button" role="tab" class="ug-tab" id="ugTab1" aria-selected="true" aria-controls="ug1"><span class="ug-n">1</span>카페24 · 아임웹</button>
+        <button type="button" role="tab" class="ug-tab" id="ugTab2" aria-selected="false" aria-controls="ug2" tabindex="-1"><span class="ug-n">2</span>일반·무료 호스팅</button>
+        <button type="button" role="tab" class="ug-tab" id="ugTab3" aria-selected="false" aria-controls="ug3" tabindex="-1"><span class="ug-n">3</span>체험 → 입금 확정</button>
       </div>
       <div class="ug-panels">
         <section class="ug-panel" role="tabpanel" id="ug1" aria-labelledby="ugTab1" tabindex="0">
@@ -2510,7 +2515,7 @@
           <ul>
             <li><b>입점 서류 · KYC 심사 통과 체크리스트</b> — 몰별로 무엇을 준비하면 되는지 순서대로 정리합니다.</li>
             <li><b>쇼핑 피드(XML) 셀프 키트</b> — 상품명·가격·이미지·재고를 몰 규격에 맞춰 정리하는 양식과 예시를 드립니다.</li>
-            <li><b>몰별 SEO 상품명 · 태그 · 등록 순서 3단계</b> — PayPal 없음 · 쇼룸 자체 결제(PayPal)는 C 블록입니다.</li>
+            <li><b>몰별 SEO 상품명 · 태그 · 등록 순서 3단계</b> — 각 몰 판매자 센터 등록 순서까지 안내합니다. 결제·쇼룸(PayPal) 연동은 C 블록에서 다룹니다.</li>
           </ul>
         </div>
         <div class="nx-step-head nx-step3"><span class="n">STEP 3</span>장바구니 담기 <em>고른 몰을 확인하고 담아 주세요 — 5대 몰 전체 5만 원</em></div>
@@ -2587,7 +2592,7 @@
       <div class="om-summary" id="omSummary" aria-live="polite"></div>
       <div class="om-box om-trial-shop" id="omTrialShop" hidden></div>
       <div class="om-pay" id="omPay" role="radiogroup" aria-label="결제 방법">
-        <label class="om-pay-opt"><input type="radio" name="omPay" value="paypal"><span><strong>🌍 PayPal USD</strong><em>해외 고객 · 전 세계 1개 결제 · USD 청구</em></span></label>
+        <label class="om-pay-opt"><input type="radio" name="omPay" value="paypal"><span><strong>🌍 PayPal USD</strong><em>해외 고객 · USD 청구 · 전 세계 결제</em></span></label>
         <label class="om-pay-opt"><input type="radio" name="omPay" value="bank" checked><span><strong>🇰🇷 계좌이체 · 세금계산서</strong><em>국내 고객 · 수수료 0%</em></span></label>
       </div>
       <form id="omForm" novalidate>
@@ -4020,9 +4025,34 @@
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
       });
     }
+    /* 받침 유무에 따라 한국어 조사(을/를·은/는·이/가·과/와·으로/로)를 자동 선택 */
+    function hasBatchim(word) {
+      var s = String(word == null ? '' : word).trim();
+      if (!s) return null;
+      var ch = s.charAt(s.length - 1), code = ch.charCodeAt(0);
+      if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 !== 0;
+      if (code >= 48 && code <= 57) return '013678'.indexOf(ch) !== -1;
+      return null;
+    }
+    function josa(particle, word) {
+      var b = hasBatchim(word);
+      if (b === null) return particle;
+      if (particle === '을' || particle === '를') return b ? '을' : '를';
+      if (particle === '은' || particle === '는') return b ? '은' : '는';
+      if (particle === '이' || particle === '가') return b ? '이' : '가';
+      if (particle === '과' || particle === '와') return b ? '과' : '와';
+      if (particle === '으로' || particle === '로') {
+        if (!b) return '로';
+        var s = String(word).trim(), code = s.charCodeAt(s.length - 1);
+        return ((code - 0xAC00) % 28 === 8) ? '로' : '으로';
+      }
+      return particle;
+    }
     function fill(tpl, vars) {
-      return String(tpl == null ? '' : tpl).replace(/\{(brand|product|price|cta|link)\}/g, function (m, k) {
-        return vars[k] != null ? vars[k] : m;
+      return String(tpl == null ? '' : tpl).replace(/\{(brand|product|price|cta|link)\}(을|를|은|는|이|가|과|와|으로|로)?/g, function (m, k, p) {
+        var v = vars[k];
+        if (v == null) return m;
+        return p ? (v + josa(p, v)) : v;
       });
     }
     function parsePrice(raw) {
@@ -4326,7 +4356,7 @@
         '■ 가격 표시: "' + d.price + '" — 화면 하단 안전 영역(하단 15%) 위에 배치',
         '■ 카메라: ' + v.compareCamera,
         '■ 톤·색감: ' + v.tone,
-        '■ 내레이션(선택): "그래서 ' + d.brand + '는 ' + d.product + '를 이렇게 다릅니다."',
+        '■ 내레이션(선택): "그래서 ' + d.brand + josa('는', d.brand) + ' ' + d.product + josa('를', d.product) + ' 이렇게 다릅니다."',
         '■ 금지: ' + v.ban
       ].join('\n');
 
@@ -4565,6 +4595,7 @@ faviconLink +
 '      if(!SE.link){ cta.classList.add("disabled"); cta.removeAttribute("href"); }\n' +
 '      else { cta.classList.remove("disabled"); cta.setAttribute("href", SE.link); }\n' +
 '    }\n' +
+'    try { if(window.parent && window.parent !== window) window.parent.postMessage({ seBuilderIframe: true, lang: lang }, "*"); } catch(e) {}\n' +
 '  }\n' +
 '  var btns = document.querySelectorAll(".sh-langs [data-lang]");\n' +
 '  for(var i=0;i<btns.length;i++){\n' +
@@ -5073,6 +5104,14 @@ CLOSE_SCRIPT + '\n' +
         if (window.gtag) { try { gtag('event', 'builder_preview_lang', { lang: state.lang }); } catch (e) {} }
       });
     });
+    // 미리보기 iframe 안에서 언어를 바꾸면 바깥 "현재 언어" 표시와 언어 버튼도 동기화
+    window.addEventListener('message', function (ev) {
+      var d = ev && ev.data;
+      if (d && d.seBuilderIframe && typeof d.lang === 'string' && LANG_NAME[d.lang]) {
+        state.lang = d.lang;
+        syncLangButtons();
+      }
+    });
 
     // 미리보기 폭
     var widthBtns = [].slice.call(document.querySelectorAll('.seg [data-width]'));
@@ -5515,8 +5554,12 @@ CLOSE_SCRIPT + '\n' +
           : (cubeAllBlocks(t) ? '<p class="om-sum-cube">4블록 선택 — A·B·C·D 담김 (완전체는 A 6편·B 5채널·C·D 5몰)</p>' : ''));
     }
     function openOrder(preBlock, lead, opts) {
+      var isTrialReq = !!(opts && opts.trial);
       var s = readCube();
-      if (preBlock) {
+      if (isTrialReq) {
+        // 7일 무료 체험 링크 신청은 장바구니·하단 합계를 바꾸지 않고, 모달 요약에만 C 블록을 포함해 보여 줍니다.
+        if (!s.c) s = { a: s.a, b: s.b.slice(), c: true, d: s.d.slice() };
+      } else if (preBlock) {
         if (preBlock === 'A' && s.a < 1) $('qtyA').textContent = '1';
         else if (preBlock === 'B' && !s.b.length) { var cb = document.querySelector('[data-channel]'); if (cb) cb.checked = true; }
         else if (preBlock === 'C') $('pickC').checked = true;
@@ -5529,7 +5572,7 @@ CLOSE_SCRIPT + '\n' +
         var sec = $('cubePicker'); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
-      omMode = (opts && opts.trial) ? 'trial' : 'order';
+      omMode = isTrialReq ? 'trial' : 'order';
       var isTrial = omMode === 'trial';
       var summaryHTML = orderLinesHTML(s, t);
       if (isTrial) {
@@ -5648,7 +5691,9 @@ CLOSE_SCRIPT + '\n' +
           slug = ($('omSlug').value || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
           if (!/^[a-z0-9][a-z0-9-]{1,23}$/.test(slug)) return warn('omSlug', '체험 링크에 쓸 업체명 주소를 영문 소문자·숫자·하이픈으로 2~24자 입력해 주세요. (예: lumi-home)');
         }
-        var s = readCube(), t = cubeTotals(s), lines = cubeLines(s);
+        var s = readCube();
+        if (isTrial && !s.c) s = { a: s.a, b: s.b.slice(), c: true, d: s.d.slice() };
+        var t = cubeTotals(s), lines = cubeLines(s);
         if (!lines.length) { errBox.textContent = '선택된 블록이 없습니다. 주문서를 닫고 먼저 블록을 선택해 주세요.'; errBox.hidden = false; return; }
         var pay = omPayMethod();
         var payLabel = isTrial ? '무료 체험 신청 (결제 없음)' : (pay === 'paypal' ? 'PayPal USD (해외 · 전 세계 결제)' : '국내 계좌이체 · 세금계산서');
