@@ -129,7 +129,7 @@ def check_lang_page_common(code, html):
     assert 'id="resModal"' in html and 'data-reserve=' in html, f"{code}: reservation modal missing"
     assert 'href="/deals/partner/"' in html, f"{code}: partner link missing"
     # v3.0 luxury boutique structure — same as the Korean main /deals/
-    assert 'class="cf-frame"' in html and '/deals/assets/evolve-gate-20s.mp4' in html, f"{code}: 20s CF glass viewer missing"
+    assert 'class="cf-frame"' in html and '/deals/assets/starter-showcase-15s.mp4' in html and '/deals/assets/starter-showcase-poster.jpg' in html, f"{code}: 15s 3D starter showcase glass viewer missing"
     assert html.count('class="bundle-box') >= 1, f"{code}: 3·4·5 bundle benefits box missing"
     assert 'class="trust-bar"' in html and 'class="faq-sec"' in html and html.count("<details>") == 4, f"{code}: trust bar / FAQ accordion missing"
     assert 'class="partner-banner"' in html and 'class="dock"' in html, f"{code}: partner banner / mobile dock missing"
