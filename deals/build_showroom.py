@@ -1086,7 +1086,8 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .panel input:focus{outline:none; border-color:var(--gold2); box-shadow:0 0 0 3px rgba(169,133,75,.16)}
   .panel .btn{margin-top:14px}
   .panel-privacy{margin:10px 0 0; font-size:10.5px; line-height:1.6; color:var(--muted2)}
-  .panel-err{margin:10px 0 0; display:none; color:var(--danger); font-size:12.5px}
+  .panel-err{margin:10px 0 0; color:var(--danger); font-size:12.5px}
+  .panel-err[hidden]{display:none}
   .panel-close{width:100%; min-height:44px; margin-top:6px; padding:10px; border:0; background:transparent; cursor:pointer; color:var(--muted); font:inherit; font-size:13px; font-weight:700}
   .panel-done{margin:14px 0 0; display:none; color:var(--ok); font-weight:700; font-size:13.5px; line-height:1.6}
 
