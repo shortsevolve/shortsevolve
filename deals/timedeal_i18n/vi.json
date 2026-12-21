@@ -105,5 +105,14 @@
   "dm_btn": "Instagram DM",
   "close": "Đóng",
   "dock_cta": "Đăng ký ưu đãi",
-  "dock_name": "Ưu đãi 72 giờ · $75"
+  "dock_name": "Ưu đãi 72 giờ · $75",
+  "gallery_kicker": "INCLUDED PREVIEW · Xem trước nội dung",
+  "gallery_note": "Ba màn hình thực tế — danh thiếp số di động, hub 5 liên kết và logo 3D chuyển động 5 giây.",
+  "gallery_card_t": "Danh thiếp số di động",
+  "gallery_card_s": "Màn hình thật · /card/",
+  "gallery_hub_t": "Hub 5 liên kết",
+  "gallery_hub_s": "Màn hình thật · /hub/",
+  "gallery_motion_t": "Logo 3D 5 giây",
+  "gallery_motion_s": "Logo riêng chuyển động",
+  "gallery_alt": "Xem trước nội dung — danh thiếp số, hub 5 liên kết và logo 3D chuyển động 5 giây"
 }

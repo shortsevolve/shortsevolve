@@ -105,5 +105,14 @@
   "dm_btn": "Instagram DM",
   "close": "Close",
   "dock_cta": "Apply now",
-  "dock_name": "72-hour time deal · $75"
+  "dock_name": "72-hour time deal · $75",
+  "gallery_kicker": "INCLUDED PREVIEW · What you get",
+  "gallery_note": "Three real screens — mobile digital card, 5-link hub and the animated 5-second 3D motion logo.",
+  "gallery_card_t": "Mobile Digital Card",
+  "gallery_card_s": "Live screen · /card/",
+  "gallery_hub_t": "5-Link Integrated Hub",
+  "gallery_hub_s": "Live screen · /hub/",
+  "gallery_motion_t": "5-Second 3D Motion Logo",
+  "gallery_motion_s": "Animated custom logo",
+  "gallery_alt": "Included preview — mobile digital card, 5-link hub and animated 5-second 3D motion logo"
 }

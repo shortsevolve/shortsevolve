@@ -105,5 +105,14 @@
   "dm_btn": "Instagram DM",
   "close": "閉じる",
   "dock_cta": "タイムセール申込",
-  "dock_name": "72時間タイムセール · $75"
+  "dock_name": "72時間タイムセール · $75",
+  "gallery_kicker": "INCLUDED PREVIEW · 含まれる内容のプレビュー",
+  "gallery_note": "実際の画面3種 — モバイルデジタル名刺・5リンク統合リンクハブ・動く5秒3Dモーションロゴ。",
+  "gallery_card_t": "モバイルデジタル名刺",
+  "gallery_card_s": "実際の画面 · /card/",
+  "gallery_hub_t": "5リンク統合リンクハブ",
+  "gallery_hub_s": "実際の画面 · /hub/",
+  "gallery_motion_t": "5秒3Dモーションロゴ",
+  "gallery_motion_s": "動く専用ロゴ",
+  "gallery_alt": "含まれる内容のプレビュー3種 — モバイルデジタル名刺、5リンク統合リンクハブ、動く5秒3Dモーションロゴ"
 }

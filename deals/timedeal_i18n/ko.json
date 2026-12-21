@@ -105,5 +105,14 @@
   "dm_btn": "인스타그램 DM",
   "close": "닫기",
   "dock_cta": "타임딜 신청",
-  "dock_name": "72시간 타임딜 · 99,000원"
+  "dock_name": "72시간 타임딜 · 99,000원",
+  "gallery_kicker": "INCLUDED PREVIEW · 포함 내역 미리보기",
+  "gallery_note": "실제 화면 3종 — 모바일 전자명함 · 5링크 통합 링크허브 · 살아 움직이는 5초 3D 모션 로고",
+  "gallery_card_t": "모바일 전자명함",
+  "gallery_card_s": "실제 화면 · /card/",
+  "gallery_hub_t": "5링크 통합 링크허브",
+  "gallery_hub_s": "실제 화면 · /hub/",
+  "gallery_motion_t": "5초 3D 모션 로고",
+  "gallery_motion_s": "살아 움직이는 전용 로고",
+  "gallery_alt": "포함 내역 미리보기 3종 — 모바일 전자명함, 5링크 통합 링크허브, 살아 움직이는 5초 3D 모션 로고"
 }

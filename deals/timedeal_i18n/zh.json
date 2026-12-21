@@ -105,5 +105,14 @@
   "dm_btn": "Instagram DM",
   "close": "关闭",
   "dock_cta": "特卖申请",
-  "dock_name": "72小时限时特卖 · $75"
+  "dock_name": "72小时限时特卖 · $75",
+  "gallery_kicker": "INCLUDED PREVIEW · 包含内容预览",
+  "gallery_note": "三种真实画面 — 手机电子名片 · 5链接聚合中心 · 动态5秒3D动态Logo。",
+  "gallery_card_t": "手机电子名片",
+  "gallery_card_s": "真实画面 · /card/",
+  "gallery_hub_t": "5链接聚合中心",
+  "gallery_hub_s": "真实画面 · /hub/",
+  "gallery_motion_t": "5秒3D动态Logo",
+  "gallery_motion_s": "会动的专属Logo",
+  "gallery_alt": "包含内容预览3种 — 手机电子名片、5链接聚合中心、动态5秒3D动态Logo"
 }

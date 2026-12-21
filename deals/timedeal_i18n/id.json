@@ -105,5 +105,14 @@
   "dm_btn": "Instagram DM",
   "close": "Tutup",
   "dock_cta": "Daftar promo",
-  "dock_name": "Promo 72 jam · $75"
+  "dock_name": "Promo 72 jam · $75",
+  "gallery_kicker": "INCLUDED PREVIEW · Pratinjau isi paket",
+  "gallery_note": "Tiga layar asli — kartu nama digital, hub 5 tautan, dan logo animasi 3D 5 detik.",
+  "gallery_card_t": "Kartu Nama Digital",
+  "gallery_card_s": "Layar asli · /card/",
+  "gallery_hub_t": "Hub 5 Tautan",
+  "gallery_hub_s": "Layar asli · /hub/",
+  "gallery_motion_t": "Logo Animasi 3D 5 Detik",
+  "gallery_motion_s": "Logo khusus yang bergerak",
+  "gallery_alt": "Pratinjau isi — kartu nama digital, hub 5 tautan, dan logo animasi 3D 5 detik"
 }

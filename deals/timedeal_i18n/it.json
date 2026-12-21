@@ -105,5 +105,14 @@
   "dm_btn": "Instagram DM",
   "close": "Chiudi",
   "dock_cta": "Richiedi",
-  "dock_name": "Offerta 72 ore · $75"
+  "dock_name": "Offerta 72 ore · $75",
+  "gallery_kicker": "INCLUDED PREVIEW · Anteprima di ciò che include",
+  "gallery_note": "Tre schermate reali — biglietto digitale mobile, hub da 5 link e logo animato 3D di 5 secondi.",
+  "gallery_card_t": "Biglietto digitale mobile",
+  "gallery_card_s": "Schermata reale · /card/",
+  "gallery_hub_t": "Hub da 5 link",
+  "gallery_hub_s": "Schermata reale · /hub/",
+  "gallery_motion_t": "Logo animato 3D 5 s",
+  "gallery_motion_s": "Logo dedicato in movimento",
+  "gallery_alt": "Anteprima — biglietto digitale mobile, hub da 5 link e logo animato 3D di 5 secondi"
 }

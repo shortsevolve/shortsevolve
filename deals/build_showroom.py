@@ -3451,6 +3451,20 @@ TD_CSS = r"""
   .panel .panel-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--gold2)}
   .panel .mark{margin:0 0 6px; width:38px; height:38px; display:grid; place-items:center; border-radius:50%; background:var(--goldsoft); color:var(--gold2); font-weight:900}
   .panel .btn{margin-top:14px; width:100%}
+  /* ── 포함 내역 미리보기 갤러리 3장 (모바일 전자명함 · 5링크 통합 링크허브 · 5초 3D 모션 로고) ── */
+  .td-gallery-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; margin:26px 0 12px}
+  .td-gallery-head .td-kicker{margin:0}
+  .td-gallery-note{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2); line-height:1.55}
+  .td-gallery{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+  .td-shot{margin:0; min-width:0; display:flex; flex-direction:column; gap:9px}
+  .td-shot-frame{position:relative; aspect-ratio:9/16; border-radius:20px; overflow:hidden; border:1px solid var(--goldline); background:var(--paper); box-shadow:var(--shadow); min-width:0}
+  .td-shot-frame img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center}
+  .td-shot-frame.is-motion{background:#071F19}
+  .td-shot-cap{display:flex; align-items:flex-start; gap:7px; min-width:0}
+  .td-shot-no{flex:0 0 auto; display:inline-grid; place-items:center; width:20px; height:20px; margin-top:1px; border-radius:50%; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:11px; font-weight:800; line-height:1; direction:ltr}
+  .td-shot-txt{display:flex; flex-direction:column; min-width:0}
+  .td-shot-txt b{font-size:12.5px; font-weight:800; color:var(--ink); line-height:1.35; letter-spacing:-.01em; overflow-wrap:anywhere}
+  .td-shot-txt span{font-size:10.5px; font-weight:600; color:var(--muted2); line-height:1.4; overflow-wrap:anywhere}
   .td-done-bank{margin:12px 0 0; padding:10px 12px; border-radius:12px; border:1px dashed var(--goldline); background:var(--goldsoft); font-size:12.5px; font-weight:800; color:var(--ink)}
   .td-fallback{margin-top:10px; display:flex; flex-direction:column; gap:6px}
   .td-fallback a{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:12px; background:var(--paper); font-size:12.5px; font-weight:800; color:var(--ink)}
@@ -3474,6 +3488,18 @@ TD_CSS = r"""
     .td-now{font-size:11px; padding:7px 11px}
     .td-day-rule{font-size:14px}
     .td-tier{padding:16px 14px}
+    .td-gallery-head{margin:20px 0 10px}
+    .td-gallery{gap:8px}
+    .td-shot{gap:7px}
+    .td-shot-frame{border-radius:14px}
+    .td-shot-cap{gap:4px}
+    .td-shot-no{width:16px; height:16px; font-size:8.5px}
+    .td-shot-txt b{font-size:10.5px; line-height:1.3; letter-spacing:0}
+    .td-shot-txt span{font-size:9px; line-height:1.35}
+    .td-gallery-note{font-size:10.5px; line-height:1.45}
+  }
+  @media (max-width:340px){
+    .td-shot-txt span{display:none}
   }
 """
 
@@ -3902,6 +3928,24 @@ def render_td_page(data, code, slot=None):
           </div>
         </div>
       </article>
+      <div class="td-gallery-head">
+        <p class="td-kicker">{esc(t["gallery_kicker"])}</p>
+        <p class="td-gallery-note">{esc(t["gallery_note"])}</p>
+      </div>
+      <div class="td-gallery" role="group" aria-label="{esc(t["gallery_alt"])}">
+        <figure class="td-shot">
+          <div class="td-shot-frame"><img src="/deals/assets/td-sample-card.jpg" alt="{esc(t["gallery_card_t"])} — {esc(t["gallery_card_s"])}" width="780" height="1387" loading="lazy" decoding="async"></div>
+          <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">①</span><span class="td-shot-txt"><b>{esc(t["gallery_card_t"])}</b><span>{esc(t["gallery_card_s"])}</span></span></figcaption>
+        </figure>
+        <figure class="td-shot">
+          <div class="td-shot-frame"><img src="/deals/assets/td-sample-hub.jpg" alt="{esc(t["gallery_hub_t"])} — {esc(t["gallery_hub_s"])}" width="780" height="1387" loading="lazy" decoding="async"></div>
+          <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">②</span><span class="td-shot-txt"><b>{esc(t["gallery_hub_t"])}</b><span>{esc(t["gallery_hub_s"])}</span></span></figcaption>
+        </figure>
+        <figure class="td-shot">
+          <div class="td-shot-frame is-motion"><img src="/deals/assets/td-sample-motion.webp" alt="{esc(t["gallery_motion_t"])} — {esc(t["gallery_motion_s"])}" width="360" height="640" loading="lazy" decoding="async"></div>
+          <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">③</span><span class="td-shot-txt"><b>{esc(t["gallery_motion_t"])}</b><span>{esc(t["gallery_motion_s"])}</span></span></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 

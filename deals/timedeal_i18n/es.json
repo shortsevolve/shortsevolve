@@ -105,5 +105,14 @@
   "dm_btn": "Instagram DM",
   "close": "Cerrar",
   "dock_cta": "Solicitar",
-  "dock_name": "Oferta 72 horas · $75"
+  "dock_name": "Oferta 72 horas · $75",
+  "gallery_kicker": "INCLUDED PREVIEW · Vista previa de lo incluido",
+  "gallery_note": "Tres pantallas reales — tarjeta digital móvil, hub de 5 enlaces y logo animado 3D de 5 segundos.",
+  "gallery_card_t": "Tarjeta digital móvil",
+  "gallery_card_s": "Pantalla real · /card/",
+  "gallery_hub_t": "Hub de 5 enlaces",
+  "gallery_hub_s": "Pantalla real · /hub/",
+  "gallery_motion_t": "Logo animado 3D 5 s",
+  "gallery_motion_s": "Logo propio en movimiento",
+  "gallery_alt": "Vista previa — tarjeta digital móvil, hub de 5 enlaces y logo animado 3D de 5 segundos"
 }

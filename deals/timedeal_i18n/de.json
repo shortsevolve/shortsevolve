@@ -105,5 +105,14 @@
   "dm_btn": "Instagram DM",
   "close": "Schließen",
   "dock_cta": "Bewerben",
-  "dock_name": "72-Stunden-Deal · 75 $"
+  "dock_name": "72-Stunden-Deal · 75 $",
+  "gallery_kicker": "INCLUDED PREVIEW · Vorschau des Inhalts",
+  "gallery_note": "Drei echte Bildschirme — digitale Visitenkarte, 5-Link-Hub und animiertes 5-Sekunden-3D-Logo.",
+  "gallery_card_t": "Digitale Visitenkarte",
+  "gallery_card_s": "Echter Bildschirm · /card/",
+  "gallery_hub_t": "5-Link-Hub",
+  "gallery_hub_s": "Echter Bildschirm · /hub/",
+  "gallery_motion_t": "3D-Bewegungslogo (5 s)",
+  "gallery_motion_s": "Bewegtes eigenes Logo",
+  "gallery_alt": "Inhaltsvorschau — digitale Visitenkarte, 5-Link-Hub und animiertes 5-Sekunden-3D-Logo"
 }
