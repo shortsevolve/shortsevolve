@@ -73,12 +73,17 @@
           {
             "@type": "Question",
             "name": "설치와 운영은 어떻게 하나요?",
-            "acceptedAnswer": { "@type": "Answer", "text": "C 블록 결제 후 7개국어 단일 HTML 쇼룸과 JSON-LD를 내려받아 호스팅에 올리면 바로 공개됩니다. C 탭 안의 [3분 업로드 매뉴얼]에서 카페24·아임웹·일반 호스팅에 올리는 순서를 확인할 수 있습니다. 설치된 쇼룸과 연결된 결제·예약 링크는 방문객이 24시간 언제든 주문·안내를 받을 수 있게 돌아가지만, 상품 등록·홍보·고객 응대는 구매자가 직접 운영합니다. 결제 후 내려받는 파일에는 완성 파일과 함께 더블클릭하면 바로 열리는 큰 글씨 안내서 처음_시작하기.html(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 들어 있어, 컴퓨터가 익숙하지 않아도 순서대로 따라 할 수 있습니다." }
+            "acceptedAnswer": { "@type": "Answer", "text": "7일 무료 체험은 저희가 발급하는 전용 임시 링크(shortsevolve.com/trial/업체명/)로 운영해 보시고, 만족 후 입금 확정 시 원본 HTML 파일 전체를 100% 인계해 드립니다. 체험 기간에는 사진은 이미지 주소 URL 또는 가벼운 용량을 권장하며, 원본 HTML 다운로드·전체 코드 복사는 확정·입금 완료 후 제공됩니다. 입금 확정 후 받은 7개국어 단일 HTML 쇼룸을 호스팅에 올리면 바로 공개됩니다. C 탭 안의 [3분 업로드 매뉴얼]에서 카페24·아임웹·일반 호스팅에 올리는 순서를 확인할 수 있습니다. 설치된 쇼룸과 연결된 결제·예약 링크는 방문객이 24시간 언제든 주문·안내를 받을 수 있게 돌아가지만, 상품 등록·홍보·고객 응대는 구매자가 직접 운영합니다. 함께 들어 있는 큰 글씨 안내서 처음_시작하기.html(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)을 따라 하면 컴퓨터가 익숙하지 않아도 됩니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "7일 무료 체험 링크와 원본 파일 인계는 어떻게 되나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "7일 무료 체험은 신청하신 업체명으로 발급되는 전용 임시 링크(shortsevolve.com/trial/업체명/)로 실제 홈페이지처럼 지인·SNS에 공유하며 운영해 보는 방식입니다. 체험 기간에는 쇼룸 미리보기·17초 프롬프트 1절·GEO 구조 확인이 열리고, 원본 HTML 파일 다운로드와 전체 코드 복사는 확정·입금 완료 후 제공됩니다. 미확정 시 7일 후 임시 링크만 자동 만료되며, 입금 확정 시 원본 HTML 파일 전체를 100% 고객 소유로 인계해 드립니다." }
           },
           {
             "@type": "Question",
             "name": "컴퓨터가 익숙하지 않아도 혼자 쓸 수 있나요?",
-            "acceptedAnswer": { "@type": "Answer", "text": "네. 화면 위쪽의 4색 큐브 버튼(A·B·C·D) 중 하나를 누르면 그 제품 전용 화면에서 입력·체험·담기를 차례대로 따라 할 수 있습니다. C 탭 안의 [3분 업로드 매뉴얼]에서 내 홈페이지에 올리는 순서도 확인할 수 있고, 결제 후 내려받는 파일에는 큰 글씨 안내서 처음_시작하기.html 1장이 함께 제공됩니다." }
+            "acceptedAnswer": { "@type": "Answer", "text": "네. 화면 위쪽의 4색 큐브 버튼(A·B·C·D) 중 하나를 누르면 그 제품 전용 화면에서 입력·체험·담기를 차례대로 따라 할 수 있습니다. C 블록은 7일 무료 체험 전용 임시 링크(shortsevolve.com/trial/업체명/)로 먼저 운영해 보시고, 입금 확정 시 원본 HTML 파일 전체와 큰 글씨 안내서 처음_시작하기.html 1장이 함께 제공됩니다. C 탭 안의 [3분 업로드 매뉴얼]에서 내 홈페이지에 올리는 순서도 확인할 수 있습니다." }
           },
           {
             "@type": "Question",
@@ -348,8 +353,13 @@
     .btn-download { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--blue); background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%); color: #fff; font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; box-shadow: 0 10px 22px -10px rgba(37, 99, 235, .65); transition: transform .15s ease, filter .15s ease; }
     .btn-download:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.04); }
     .btn-download:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+    .btn-download.is-locked { border: 1px solid var(--line-2); background: var(--bg-2); color: var(--muted); box-shadow: none; }
+    .btn-download.is-locked:hover { transform: none; filter: none; background: var(--line); }
+    .btn-trial { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--blue-ink); background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%); color: #fff; font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; text-align: center; cursor: pointer; box-shadow: 0 10px 22px -10px rgba(37, 99, 235, .65); transition: transform .15s ease, filter .15s ease; }
+    .btn-trial:hover { transform: translateY(-1px); filter: brightness(1.04); }
     .dl-meta { flex: 1 1 220px; font-size: 10.5px; color: var(--muted); line-height: 1.55; }
     .dl-meta strong { color: var(--ink-2); word-break: break-all; }
+    .dl-meta code { font-family: var(--mono); font-size: 10px; padding: 1px 4px; border-radius: 4px; background: var(--field); border: 1px solid var(--line); color: var(--blue-ink); }
     .dl-meta.is-warn { color: var(--danger); }
 
     /* prompts */
@@ -441,6 +451,8 @@
       .preview-shell { padding: 5px; border-radius: 11px; }
       .pv-bar { height: 22px; }
       .btn-download { width: 100%; }
+      .btn-trial { width: 100%; }
+      .tb-btn { width: 100%; }
       .readiness { padding: 8px 12px; }
       .cta-band { padding: 18px 16px; }
     }
@@ -640,7 +652,7 @@
     .tb-right { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; }
     .tb-count { display: inline-grid; place-items: center; min-height: 34px; padding: 0 9px; border-radius: 9px; background: #0F172A; color: #fff; font-size: 13px; font-weight: 900; letter-spacing: .01em; white-space: nowrap; }
     .trial-banner[data-state="expired"] .tb-count { background: #B91C1C; }
-    .tb-btn { min-height: 34px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--blue); background: var(--blue); color: #fff; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .tb-btn { min-height: 34px; padding: 5px 11px; border-radius: 9px; border: 1px solid var(--blue); background: var(--blue); color: #fff; font: inherit; font-size: 11px; font-weight: 800; line-height: 1.3; text-align: center; cursor: pointer; white-space: normal; }
     .tb-btn:hover { background: var(--blue-dark); }
     .trial-banner[data-state="active"] .tb-btn { background: #fff; color: var(--blue-ink); }
     .trial-banner[data-state="expired"] .tb-btn { border-color: #B91C1C; background: #B91C1C; }
@@ -662,6 +674,7 @@
     .alock-bar strong { display: block; font-size: 11.5px; font-weight: 800; color: var(--c-a-ink); }
     .alock-bar span { display: block; font-size: 10.5px; color: var(--body); line-height: 1.45; }
     .prompt-card.is-locked pre { max-height: 118px; overflow: hidden; color: var(--muted); -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 100%); mask-image: linear-gradient(180deg, #000 42%, transparent 100%); }
+    .code-card.is-locked pre { max-height: none; overflow: visible; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; color: var(--muted); user-select: none; -webkit-user-select: none; }
     .prompt-lock { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; border-top: 1px dashed var(--line); background: linear-gradient(180deg, #FFFBEB, #fff); }
     .pl-t { flex: 1 1 200px; min-width: 0; }
     .pl-t span { display: block; font-size: 11.5px; font-weight: 800; color: var(--c-b-ink); }
@@ -726,6 +739,12 @@
     .om-field.has-error input { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
     .om-err { margin: 8px 0 0; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--danger-line); background: var(--danger-soft); color: var(--danger); font-size: 11px; font-weight: 700; line-height: 1.5; }
     .om-submit { width: 100%; margin-top: 10px; min-height: 46px; border: 0; border-radius: 11px; background: linear-gradient(180deg, #3B82F6, #2563EB); color: #fff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 24px -12px rgba(37, 99, 235, .7); }
+    .om-slug-prev { margin: 2px 0 0; font-size: 11px; color: var(--muted); line-height: 1.45; }
+    .om-slug-prev strong { color: var(--blue-ink); word-break: break-all; }
+    .om-trial-shop { font-size: 11px; line-height: 1.6; color: var(--body); }
+    .om-trial-shop strong { display: block; font-size: 11.5px; color: var(--ink); }
+    .om-trial-shop b { color: var(--ink-2); }
+    .om-trial-link { margin: 0; font-size: 12px; font-weight: 800; color: var(--blue-ink); word-break: break-all; }
     .om-submit:disabled { opacity: .6; cursor: wait; }
     .om-privacy { margin: 8px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.55; }
     .om-done { text-align: center; padding: 6px 0 2px; }
@@ -1337,6 +1356,9 @@
     html[data-theme="green"] .btn-primary { background: #047857; box-shadow: 0 10px 24px -10px rgba(16,185,129,.8); }
     html[data-theme="green"] .btn-primary:hover { background: #065F46; }
     html[data-theme="green"] .btn-download { border-color: #047857; background: linear-gradient(180deg, #0B7A5B 0%, #047857 100%); box-shadow: 0 10px 22px -10px rgba(16,185,129,.65); }
+    html[data-theme="green"] .btn-download.is-locked { border-color: var(--line-2); background: var(--bg-2); color: var(--muted); box-shadow: none; }
+    html[data-theme="green"] .btn-trial { border-color: #047857; background: linear-gradient(180deg, #0B7A5B 0%, #047857 100%); box-shadow: 0 10px 22px -10px rgba(16,185,129,.65); }
+    html[data-theme="dark"] .btn-download.is-locked { border-color: var(--line-2); background: var(--bg-2); color: var(--muted); box-shadow: none; }
     html[data-theme="green"] .hero-cta, html[data-theme="green"] .om-submit { background: linear-gradient(180deg, #0B7A5B 0%, #047857 100%); box-shadow: 0 14px 28px -14px rgba(16,185,129,.6); }
     html[data-theme="green"] .pay-btn.intl { background: #047857; box-shadow: 0 10px 20px -10px rgba(16,185,129,.6); }
     html[data-theme="green"] .pay-btn.intl:hover { background: #065F46; }
@@ -1988,7 +2010,7 @@
           <span class="nx-ph-badge" aria-hidden="true">C</span>
           <div>
             <h2>C · 7개국어 쇼룸 빌더</h2>
-            <p>6칸 스마트 입력 → 7개국어 실시간 쇼룸 미리보기 → 3분 업로드 매뉴얼. 7일 무료 체험을 먼저 해 보세요.</p>
+            <p>6칸 스마트 입력 → 7개국어 실시간 쇼룸 미리보기 → 7일 무료 체험은 전용 임시 링크로 · 입금 확정 시 원본 HTML 100% 인계.</p>
           </div>
         </div>
         <div class="nx-ph-price"><s>대행가 130만 원</s><strong>13만 원</strong></div>
@@ -2185,7 +2207,7 @@
       <div class="nx-step-head nx-rp-step"><span class="n">STEP 2</span>확인 · 미리보기 <em>7개국어 쇼룸 · 17초 프롬프트 · GEO JSON-LD 확인</em></div>
       <div class="readiness" id="readiness" aria-live="polite"></div>
       <div class="tabs" role="tablist" aria-label="빌더 결과">
-        <button type="button" role="tab" class="tab" id="tabBtn1" data-tab="1" aria-selected="true" aria-controls="tab1"><span class="tn">1</span><span class="tab-lbl-full">쇼룸 미리보기</span><span class="tab-lbl-short">쇼룸</span><span class="tab-extra"> · 다운로드</span></button>
+        <button type="button" role="tab" class="tab" id="tabBtn1" data-tab="1" aria-selected="true" aria-controls="tab1"><span class="tn">1</span><span class="tab-lbl-full">쇼룸 미리보기</span><span class="tab-lbl-short">쇼룸</span><span class="tab-extra"> · 체험 링크</span></button>
         <button type="button" role="tab" class="tab" id="tabBtn2" data-tab="2" aria-selected="false" aria-controls="tab2" tabindex="-1"><span class="tn">2</span><span class="tab-lbl-full">17초 영상 프롬프트</span><span class="tab-lbl-short">프롬프트</span></button>
         <button type="button" role="tab" class="tab" id="tabBtn3" data-tab="3" aria-selected="false" aria-controls="tab3" tabindex="-1"><span class="tn">3</span><span class="tab-lbl-full">GEO JSON-LD</span><span class="tab-lbl-short">GEO</span></button>
       </div>
@@ -2218,12 +2240,12 @@
           <div class="trial-banner" id="trialBanner" data-state="idle" aria-live="polite">
             <div class="tb-ico" aria-hidden="true">⏳</div>
             <div class="tb-body">
-              <strong id="trialTitle">C 블록 · 7일 무료 체험</strong>
-              <span id="trialText">7개국어 쇼룸·GEO 100% 풀 기능을 7일 동안 무료로. 시작하면 매일 D-Day 카운트다운이 뜨고, 7일 미결제 시 화면이 잠깁니다.</span>
+              <strong id="trialTitle">C 블록 · 7일 무료 체험 링크</strong>
+              <span id="trialText">7일 무료 체험은 전용 임시 링크(shortsevolve.com/trial/업체명/)로 먼저 열어 드립니다. 미확정 시 7일 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계 — 원본 HTML 다운로드·전체 코드 복사는 확정·입금 후 제공됩니다.</span>
             </div>
             <div class="tb-right">
               <span class="tb-count" id="trialCount" hidden>D-7</span>
-              <button type="button" class="tb-btn" id="trialStartBtn">7일 무료 체험 시작</button>
+              <button type="button" class="tb-btn" id="trialStartBtn">🚀 7일 무료 체험 링크 신청</button>
             </div>
           </div>
           <div class="preview-wrap" id="previewWrap">
@@ -2235,8 +2257,8 @@
               <div class="lock-box" role="alertdialog" aria-labelledby="previewLockTitle">
                 <span class="lock-ico" aria-hidden="true">🔒</span>
                 <strong id="previewLockTitle">체험 7일 종료 — 화면이 잠겼습니다</strong>
-                <p>내가 며칠 동안 만든 쇼룸을 그대로 유지하려면 C 블록(13만 원)을 결제하세요. 결제 확인 후 영구 유지 + 7개국어 HTML·GEO 파일을 이메일로 전달해 드립니다.</p>
-                <button type="button" class="lock-btn" data-order-open="C">C 블록 결제하고 이메일로 받기 (13만 원)</button>
+                <p>7일 무료 체험 기간이 끝나 전용 임시 링크(shortsevolve.com/trial/업체명/)도 함께 만료됩니다. C 블록(13만 원) 입금이 확정되면 내가 만든 쇼룸의 원본 HTML 파일 전체를 100% 인계해 드립니다.</p>
+                <button type="button" class="lock-btn" data-order-open="C">C 블록 입금 확정 · 원본 HTML 100% 인계 (13만 원)</button>
               </div>
             </div>
           </div>
@@ -2245,10 +2267,11 @@
             <span>쇼룸 결제 버튼 연결: <strong id="previewPaytype">한국형 (스마트스토어·계좌이체)</strong></span>
           </div>
           <div class="download-row">
-            <button type="button" class="btn-download" id="downloadBtn">🔒 완성 쇼룸 HTML 다운로드 (결제 후 이메일로 전달)</button>
-            <span class="dl-meta" id="downloadNote">단일 HTML 파일 · 7개국어 전환 내장 · JSON-LD 포함 — HTML·GEO 풀 파일은 C 블록 결제 확인 후 이메일로 전달됩니다.</span>
+            <button type="button" class="btn-download is-locked" id="downloadBtn" title="원본 HTML 파일 · 전체 코드 복사는 확정·입금 완료 후 제공됩니다">🔒 원본 HTML 파일 · 코드 복사 — 확정·입금 완료 후 제공</button>
+            <button type="button" class="btn-trial" id="trialApplyBtn">🚀 7일 무료 체험 링크 신청 (미확정 시 7일 후 자동 만료 · 입금 시 원본 파일 100% 인계)</button>
+            <span class="dl-meta" id="downloadNote">🔒 원본 HTML 파일 · 코드 복사는 확정·입금 완료 후 제공됩니다 · 7일 무료 체험은 전용 임시 링크(<code>shortsevolve.com/trial/업체명/</code>)로 먼저 열어 드립니다 · 파일명 <strong>showroom-my-brand.html</strong></span>
           </div>
-          <p class="bundle-line">📄 내려받는 파일과 함께 <b>처음_시작하기.html</b> 큰 글씨 안내서 1장이 동봉됩니다 — ① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지.</p>
+          <p class="bundle-line">📄 입금 확정 후 원본 HTML 파일과 함께 <b>처음_시작하기.html</b> 큰 글씨 안내서 1장이 동봉됩니다 — ① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지.</p>
         </section>
 
         <!-- TAB 2 -->
@@ -2308,8 +2331,8 @@
         <section class="tab-panel" role="tabpanel" id="tab3" aria-labelledby="tabBtn3" tabindex="0" hidden>
           <div class="th">
             <div>
-              <h3>AI 검색(GEO) JSON-LD 코드</h3>
-              <p>ChatGPT·클로드·제미나이 같은 AI 검색이 내 상품을 정확히 읽도록 <strong>Product + FAQPage</strong> 구조화 데이터를 자동 생성합니다. 다운로드한 쇼룸 HTML에도 그대로 들어갑니다.</p>
+              <h3>AI 검색(GEO) JSON-LD 구조</h3>
+              <p>ChatGPT·클로드·제미나이 같은 AI 검색이 내 상품을 정확히 읽도록 <strong>Product + FAQPage</strong> 구조화 데이터를 자동 생성합니다. 구조는 여기서 바로 확인하고, 전체 코드와 원본 HTML은 확정·입금 후 100% 인계됩니다.</p>
             </div>
             <div class="geo-chips" id="geoChips">
               <span class="geo-chip" id="chipProduct">Product ✓</span>
@@ -2317,19 +2340,20 @@
               <span class="geo-chip" id="chipOffer">Offer ✓</span>
             </div>
           </div>
-          <div class="code-card" id="geoCard">
+          <div class="code-card is-locked" id="geoCard">
             <div class="code-head">
               <span class="ct">&lt;script type="application/ld+json"&gt; — Product + FAQPage</span>
-              <button type="button" class="btn-copy is-locked" id="copyGeoBtn" title="C 블록 결제 확인 후 이메일로 전달">🔒 복사하기 (결제 후 이메일로 전달)</button>
+              <button type="button" class="btn-copy is-locked" id="copyGeoBtn" title="확정·입금 완료 후 원본 HTML과 함께 제공">🔒 코드 복사 — 확정·입금 후 제공</button>
             </div>
             <pre id="geoPre"></pre>
             <div class="prompt-lock geo-lock">
-              <div class="pl-t"><span>🔒 결제 후 이메일로 전달 — 전체 복사 · HTML 내장 다운로드</span><p>C 블록(13만 원) 결제 확인 후 코드와 완성 쇼룸 HTML을 이메일로 전달해 드립니다. 7일 무료 체험 중에는 전체 코드를 화면에서 그대로 확인할 수 있습니다.</p></div>
-              <button type="button" class="lock-btn sm" data-order-open="C">C 블록 결제 후 이메일로 전달받기</button>
+              <div class="pl-t"><span>🔒 원본 HTML 파일 · GEO 전체 코드 복사는 확정·입금 완료 후 제공됩니다</span><p>7일 무료 체험은 전용 임시 링크(shortsevolve.com/trial/업체명/)로 먼저 열어 드립니다. 미확정 시 7일 후 자동 만료 · 입금 확정 시 GEO JSON-LD가 내장된 원본 HTML 파일 전체를 100% 인계합니다.</p></div>
+              <button type="button" class="lock-btn sm" data-trial-open="1">🚀 7일 무료 체험 링크 신청</button>
+              <button type="button" class="lock-btn sm" data-order-open="C">C 블록 입금 확정 (13만 원)</button>
             </div>
           </div>
           <ul class="geo-notes">
-            <li><strong>사용법:</strong> 쇼룸 HTML의 <strong>&lt;head&gt;</strong> 안에 그대로 붙여넣으면 됩니다. 다운로드한 쇼룸 HTML에는 이미 내장되어 있습니다.</li>
+            <li><strong>구조 확인:</strong> 위에는 Product·Offer·FAQPage 구조만 표시됩니다. 전체 JSON-LD 코드는 입금 확정 후 원본 HTML 파일에 내장된 그대로 100% 인계됩니다.</li>
             <li>가격·링크를 바꾸면 Offer의 통화·금액·URL이 자동으로 갱신됩니다.</li>
             <li>리뷰·별점(aggregateRating)은 <strong>실제 리뷰가 있을 때만</strong> 추가하세요 — 없는 별점은 AI 검색의 신뢰도를 떨어뜨립니다.</li>
           </ul>
@@ -2339,14 +2363,14 @@
         </section>
   <section class="upload-guide nx-c-guide" id="uploadGuide" aria-labelledby="hUpload">
     <div class="sec-head">
-      <p class="kicker">C 블록 · 3-MINUTE UPLOAD MANUAL</p>
-      <h2 id="hUpload">완성 파일, 내 홈페이지에 올리는 3분 매뉴얼</h2>
-      <p>결제 후 받은 쇼룸 HTML 파일 하나만 내 홈페이지에 올리면 7개국어 쇼룸이 바로 열립니다. 어디에 올리는지에 따라 아래 탭을 고르세요.</p>
+      <p class="kicker">C 블록 · 7일 무료 체험 링크 &amp; 3-MINUTE UPLOAD MANUAL</p>
+      <h2 id="hUpload">7일은 전용 임시 링크로, 입금 확정 후 원본 HTML로 내 홈페이지에</h2>
+      <p>체험 기간에는 저희가 발급하는 전용 임시 링크(<b>shortsevolve.com/trial/업체명/</b>)로 실제 홈페이지처럼 지인·SNS에 공유하며 운영해 보세요. 만족 후 입금 확정 시 원본 HTML 파일 전체를 100% 넘겨드립니다. 사진은 <b>이미지 주소 URL 또는 가벼운 용량</b>을 권장합니다.</p>
       <ul class="ug-prep" aria-label="업로드 준비물과 순서 요약">
-        <li><b>준비물</b><span>완성 쇼룸 HTML 파일 1개 · 도메인 또는 호스팅 계정</span></li>
-        <li><b>걸리는 시간</b><span>복사해서 붙여 넣기까지 3분</span></li>
-        <li><b>어디에 올리나요</b><span>카페24 · 아임웹은 탭 1 / 웹호스팅 · 무료 호스팅은 탭 2 / 결제·파일 수령은 탭 3</span></li>
-        <li><b>진행 순서</b><span>① 쇼룸 열기 ② 붙여 넣기 ③ 저장 · 게시 — 끝</span></li>
+        <li><b>준비물</b><span>체험 중 — 브랜드·상품 정보 + 이미지 주소 URL · 입금 확정 후 — 원본 쇼룸 HTML 파일 1개 · 도메인 또는 호스팅 계정</span></li>
+        <li><b>걸리는 시간</b><span>임시 링크 신청 1분 · 원본 HTML 붙여 넣기 3분</span></li>
+        <li><b>어디에 올리나요</b><span>체험 중 — shortsevolve.com/trial/업체명/ 자동 발급 / 입금 후 — 카페24·아임웹 탭 1 · 웹호스팅 탭 2</span></li>
+        <li><b>진행 순서</b><span>① 7일 무료 체험 링크 신청 ② 임시 링크로 공유·운영 ③ 입금 확정 → 원본 HTML 100% 인계 → 내 홈페이지 게시</span></li>
         <li><b>막히면</b><span>이메일(<a href="mailto:shortsevolve.ai@gmail.com">shortsevolve.ai@gmail.com</a>)로 회신해 주시면 순서대로 안내해 드립니다.</span></li>
       </ul>
     </div>
@@ -2354,43 +2378,43 @@
       <div class="ug-tabs" role="tablist" aria-label="3분 업로드 매뉴얼">
         <button type="button" role="tab" class="ug-tab" id="ugTab1" aria-selected="true" aria-controls="ug1"><span class="ug-n">1</span>카페24 / 아임웹</button>
         <button type="button" role="tab" class="ug-tab" id="ugTab2" aria-selected="false" aria-controls="ug2" tabindex="-1"><span class="ug-n">2</span>일반 웹호스팅 / 무료 호스팅</button>
-        <button type="button" role="tab" class="ug-tab" id="ugTab3" aria-selected="false" aria-controls="ug3" tabindex="-1"><span class="ug-n">3</span>결제 후 진행 순서</button>
+        <button type="button" role="tab" class="ug-tab" id="ugTab3" aria-selected="false" aria-controls="ug3" tabindex="-1"><span class="ug-n">3</span>체험 → 입금 확정 순서</button>
       </div>
       <div class="ug-panels">
         <section class="ug-panel" role="tabpanel" id="ug1" aria-labelledby="ugTab1" tabindex="0">
-          <p class="ug-lead">국내에서 가장 많이 쓰는 <b>카페24</b>와 <b>아임웹</b>은 관리자 화면에 코드를 붙여 넣는 3단계면 끝납니다.</p>
+          <p class="ug-lead">입금 확정 후 원본 HTML 파일을 받으면 국내에서 가장 많이 쓰는 <b>카페24</b>와 <b>아임웹</b>은 관리자 화면에 코드를 붙여 넣는 3단계면 끝납니다. 체험 기간에는 이 작업 없이 전용 임시 링크로 바로 운영할 수 있습니다.</p>
           <ol class="ug-steps">
             <li><span class="ug-num">1</span><div><strong>관리자 접속</strong><p>카페24는 쇼핑몰 관리자에, 아임웹은 내 사이트 편집 화면에 로그인합니다.</p></div></li>
-            <li><span class="ug-num">2</span><div><strong>HTML 위젯 / 코드 삽입</strong><p>카페24는 <b>[디자인 관리 → HTML 편집]</b> 또는 페이지의 <b>[HTML 위젯 추가]</b>, 아임웹은 <b>[페이지 편집 → 요소 추가 → HTML/코드 위젯]</b>을 끌어다 놓고 완성 쇼룸 HTML을 붙여 넣습니다.</p></div></li>
+            <li><span class="ug-num">2</span><div><strong>HTML 위젯 / 코드 삽입</strong><p>카페24는 <b>[디자인 관리 → HTML 편집]</b> 또는 페이지의 <b>[HTML 위젯 추가]</b>, 아임웹은 <b>[페이지 편집 → 요소 추가 → HTML/코드 위젯]</b>을 끌어다 놓고 입금 확정 후 받은 원본 쇼룸 HTML을 붙여 넣습니다.</p></div></li>
             <li><span class="ug-num">3</span><div><strong>저장 · 게시</strong><p>[저장] 후 [게시하기]를 누르면 내 홈페이지 주소에서 7개국어 쇼룸이 바로 열립니다.</p></div></li>
           </ol>
-          <p class="ug-tip">💡 완성 파일은 <b>단일 HTML 파일 하나</b>라 이미지·7개국어·GEO 정보가 전부 그 안에 들어 있습니다.</p>
+          <p class="ug-tip">💡 원본 HTML 파일은 <b>단일 파일 하나</b>라 이미지·7개국어·GEO 정보가 전부 그 안에 들어 있습니다. 7일 무료 체험 기간에는 잠금 없이 전용 임시 링크로 먼저 운영해 보세요.</p>
         </section>
         <section class="ug-panel" role="tabpanel" id="ug2" aria-labelledby="ugTab2" tabindex="0" hidden>
-          <p class="ug-lead"><b>카페24 호스팅·가비아</b> 같은 웹호스팅이나 무료 호스팅을 쓰신다면, 파일 관리자에 파일을 올리는 3단계입니다.</p>
+          <p class="ug-lead"><b>카페24 호스팅·가비아</b> 같은 웹호스팅이나 무료 호스팅을 쓰신다면, 입금 확정 후 받은 원본 HTML 파일을 파일 관리자에 올리는 3단계입니다.</p>
           <ol class="ug-steps">
-            <li><span class="ug-num">1</span><div><strong>파일 준비</strong><p>결제 후 받은 완성 HTML 파일(예: <code>showroom-my-brand.html</code>)을 내 PC에 저장합니다. 파일명을 <b>index.html</b>로 바꾸면 폴더 주소만으로도 열립니다.</p></div></li>
+            <li><span class="ug-num">1</span><div><strong>파일 준비</strong><p>입금 확정 후 받은 원본 HTML 파일(예: <code>showroom-my-brand.html</code>)을 내 PC에 저장합니다. 파일명을 <b>index.html</b>로 바꾸면 폴더 주소만으로도 열립니다.</p></div></li>
             <li><span class="ug-num">2</span><div><strong>파일 관리자(FTP)에 업로드</strong><p>호스팅 관리자 화면의 <b>[파일 관리자]</b>에서 원하는 폴더에 파일을 끌어다 놓거나, 파일질라 같은 FTP 프로그램으로 업로드합니다.</p></div></li>
             <li><span class="ug-num">3</span><div><strong>접속 확인</strong><p>내 도메인 주소를 열어 7개국어 쇼룸이 보이면 끝! (예: <code>https://내도메인.com/showroom.html</code>)</p></div></li>
           </ol>
           <div class="ug-sub">
-            <strong>무료 호스팅 (간단 안내)</strong>
-            <p>Netlify Drop 같은 드래그 앤 드롭 무료 호스팅은 HTML 파일을 끌어다 놓기만 하면 바로 주소가 생깁니다. 다만 영문 가입 절차가 있어 처음에는 <b>카페24·아임웹(탭 1)</b>을 권장합니다.</p>
+            <strong>체험 중에는 호스팅이 필요 없어요</strong>
+            <p>7일 무료 체험 기간에는 전용 임시 링크(<b>shortsevolve.com/trial/업체명/</b>)를 그대로 지인·SNS에 공유해 운영해 보세요. 사진은 이미지 주소 URL 또는 가벼운 용량을 권장합니다.</p>
           </div>
         </section>
         <section class="ug-panel" role="tabpanel" id="ug3" aria-labelledby="ugTab3" tabindex="0" hidden>
-          <p class="ug-lead">주문부터 파일 수령까지는 아래 3줄이 전부입니다.</p>
+          <p class="ug-lead">7일 무료 체험 링크 신청부터 원본 HTML 인계까지는 아래 3줄이 전부입니다.</p>
           <ol class="ug-steps ug-flow">
-            <li><span class="ug-num">1</span><div><strong>주문서 접수</strong><p>4색 큐브에서 원하는 블록을 담고 주문서를 보내면 접수됩니다.</p></div></li>
-            <li><span class="ug-num">2</span><div><strong>이메일로 결제 링크·입금 안내 회신</strong><p>접수하신 이메일로 PayPal USD 결제 링크 또는 국내 계좌이체 입금 안내를 보내드립니다.</p></div></li>
-            <li><span class="ug-num">3</span><div><strong>확인 후 완성 파일·잠금 해제 메일 발송</strong><p>결제가 확인되면 완성 파일과 잠금 해제 안내를 메일로 보내드립니다.</p></div></li>
+            <li><span class="ug-num">1</span><div><strong>7일 무료 체험 링크 신청</strong><p>STEP 1에 브랜드·상품·판매가를 넣고 [🚀 7일 무료 체험 링크 신청]을 누르면, 입력하신 업체명으로 전용 임시 링크(shortsevolve.com/trial/업체명/)를 만들어 이메일로 보내드립니다. 사진은 이미지 주소 URL 또는 가벼운 용량을 권장합니다.</p></div></li>
+            <li><span class="ug-num">2</span><div><strong>7일간 임시 링크로 공유·운영</strong><p>실제 홈페이지처럼 지인·SNS에 공유해 보세요. 체험 기간에는 쇼룸 미리보기·프롬프트 1절·GEO 구조 확인이 열리고, 원본 HTML 다운로드·전체 코드 복사는 확정·입금 후 제공됩니다. 미확정 시 7일 후 임시 링크가 자동 만료됩니다.</p></div></li>
+            <li><span class="ug-num">3</span><div><strong>입금 확정 → 원본 HTML 파일 100% 인계</strong><p>만족하셨다면 주문서를 보내 주세요. 이메일로 PayPal USD 결제 링크 또는 국내 계좌이체 입금 안내를 회신해 드리고, 입금이 확인되면 원본 HTML 파일 전체(7개국어 쇼룸 + GEO JSON-LD)를 100% 넘겨드립니다.</p></div></li>
           </ol>
-          <p class="ug-tip">📄 결제 후에는 큰 글씨 안내서 <b>처음_시작하기.html</b> 1장도 함께 드립니다.</p>
+          <p class="ug-tip">📄 입금 확정 후에는 큰 글씨 안내서 <b>처음_시작하기.html</b> 1장도 함께 드립니다.</p>
         </section>
       </div>
     </div>
   </section>
-        <div class="nx-step-head nx-step3 nx-c-step3"><span class="n">STEP 3</span>장바구니 담기 <em>마음에 들면 C 블록(13만 원)을 담아 주세요 — 주문서 접수 후 결제 안내</em></div>
+        <div class="nx-step-head nx-step3 nx-c-step3"><span class="n">STEP 3</span>장바구니 담기 <em>만족하셨다면 C 블록(13만 원) 입금 확정 → 원본 HTML 파일 100% 인계</em></div>
         <div class="nx-add-row">
           <span class="nx-sum" id="sumC">무료 체험부터 시작해 보세요</span>
           <input type="checkbox" id="pickC" class="sr-only" tabindex="-1" aria-hidden="true">
@@ -2455,7 +2479,8 @@
     <div class="faq-list">
       <details class="faq-item"><summary>넥스트 에볼브(Next Evolve)는 무엇이고, 무엇이 자동인가요?</summary><p>넥스트 에볼브(Next Evolve)는 복잡한 개발·설계 없이 바로 설치해서 24시간 글로벌 주문·안내를 받을 수 있는 7개국어 쇼룸 인프라 빌더와 프롬프트·SEO/GEO 세팅 키트입니다. 4색 큐브 A·B·C·D로 나뉜 셀프서브 디지털 상품이며, <strong>설치된 쇼룸·주문 창구까지 자동 세팅 · 이후 상품 등록·홍보·고객 응대는 구매자 직접 운영</strong>입니다. 자동으로 업무를 대신 처리해 주는 상품이 아닙니다.</p></details>
       <details class="faq-item"><summary>4색 큐브 A·B·C·D 가격은 얼마인가요?</summary><p>A 영상 설계 키트는 편당 4만 원(0–3초 훅 무료 체험), B 5채널 최적화는 채널당 1만 원, C 7개국어 쇼룸 빌더는 13만 원(7일 무료 체험), D 5대 글로벌 몰(아마존 US·월마트·알리바바닷컴·라쿠텐·쇼피) 입점·피드는 몰당 1만 원 · 5대 몰 전체 5만 원입니다. 각각 단품·원하는 조합으로 살 수 있고, 넷을 모두 담으면 A+B+C+D 완전체 큐브 47만 원 — 대행가(470만 원)의 1/10 셀프 키트입니다. 부가세는 별도입니다.</p></details>
-      <details class="faq-item"><summary>설치와 운영은 어떻게 하나요?</summary><p>C 블록 결제 후 7개국어 단일 HTML 쇼룸과 JSON-LD를 내려받아 호스팅에 올리면 바로 공개됩니다. C 탭 안의 [3분 업로드 매뉴얼]에서 카페24·아임웹·일반 호스팅에 올리는 순서를 확인할 수 있습니다. 설치된 쇼룸과 연결된 결제·예약 링크는 방문객이 24시간 언제든 주문·안내를 받을 수 있게 돌아가지만, 상품 등록·홍보·고객 응대는 구매자가 직접 운영합니다. 결제 후 내려받는 파일에는 큰 글씨 안내서 <strong>처음_시작하기.html</strong>(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 함께 들어 있습니다.</p></details>
+      <details class="faq-item"><summary>7일 무료 체험 링크와 원본 파일 인계는 어떻게 되나요?</summary><p>7일 무료 체험은 신청하신 업체명으로 발급되는 <strong>전용 임시 링크(shortsevolve.com/trial/업체명/)</strong>로 실제 홈페이지처럼 지인·SNS에 공유하며 운영해 보는 방식입니다. 체험 기간에는 쇼룸 미리보기·17초 프롬프트 1절·GEO 구조 확인이 열리고, <strong>원본 HTML 파일 다운로드·전체 코드 복사는 확정·입금 완료 후 제공</strong>됩니다. 사진은 이미지 주소 URL 또는 가벼운 용량을 권장합니다. 7일 내 확정하지 않으시면 임시 링크만 자동 만료되고, 입금 확정 시 원본 HTML 파일 전체를 100% 고객 소유로 넘겨드립니다.</p></details>
+      <details class="faq-item"><summary>설치와 운영은 어떻게 하나요?</summary><p>7일 무료 체험은 전용 임시 링크로 운영해 보시고(사진은 이미지 주소 URL 또는 가벼운 용량 권장), 만족 후 입금 확정 시 원본 HTML 파일 전체를 100% 넘겨드립니다. 입금 확정 후 받은 7개국어 단일 HTML 쇼룸과 JSON-LD를 호스팅에 올리면 바로 공개됩니다. C 탭 안의 [3분 업로드 매뉴얼]에서 카페24·아임웹·일반 호스팅에 올리는 순서를 확인할 수 있습니다. 설치된 쇼룸과 연결된 결제·예약 링크는 방문객이 24시간 언제든 주문·안내를 받을 수 있게 돌아가지만, 상품 등록·홍보·고객 응대는 구매자가 직접 운영합니다. 원본 HTML과 함께 큰 글씨 안내서 <strong>처음_시작하기.html</strong>(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 들어 있습니다.</p></details>
       <details class="faq-item"><summary>결제와 환불은 어떻게 되나요?</summary><p>해외는 PayPal USD, 국내는 계좌이체·세금계산서(부가세 별도)로 결제합니다. 주문서를 보내면 이메일로 결제 링크 또는 입금 안내를 회신해 드립니다. 디지털 콘텐츠로 다운로드·열람·이용 개시 전에는 청약철회와 전액 환불이 가능하고, 개시 후에는 청약철회 및 환불이 제한됩니다. 상품에 하자가 있거나 약정한 내용과 다르면 환불 또는 재제공해 드립니다.</p></details>
       <details class="faq-item"><summary>쇼츠 에볼브, 에볼브 게이트와는 어떤 관계인가요?</summary><p>넥스트 에볼브(Next Evolve)는 쇼츠 에볼브의 3번째 트랙(셀프서브 4색 큐브 디지털 쇼룸·마케팅 키트)입니다. 트랙 1 정식 대행(쇼츠 에볼브) 및 트랙 2 쇼룸 포털(에볼브 게이트)과 별도로 운영되며, 메인·B2B 페이지에는 직접 연결하지 않습니다.</p></details>
     </div>
@@ -2500,18 +2525,24 @@
     <div class="om-card" role="dialog" aria-modal="true" aria-labelledby="omTitle">
       <button type="button" class="om-x" data-order-close aria-label="주문서 닫기">✕</button>
       <div class="om-head">
-        <p class="om-kicker">ORDER · 넥스트 에볼브 4색 큐브 디지털 셀프</p>
+        <p class="om-kicker" id="omKicker">ORDER · 넥스트 에볼브 4색 큐브 디지털 셀프</p>
         <h2 id="omTitle">주문서</h2>
         <p id="omLead">선택하신 구성을 확인하고 결제 방법을 고르세요. 주문서를 보내시면 이메일로 결제 링크 또는 입금 안내를 회신해 드립니다. 결제 전에는 금액이 청구되지 않습니다.</p>
         <p class="om-honest" role="note">설치된 쇼룸·주문 창구까지 자동 세팅 · 이후 상품 등록·홍보·고객 응대는 구매자 직접 운영</p>
       </div>
       <div class="om-summary" id="omSummary" aria-live="polite"></div>
-      <div class="om-pay" role="radiogroup" aria-label="결제 방법">
+      <div class="om-box om-trial-shop" id="omTrialShop" hidden></div>
+      <div class="om-pay" id="omPay" role="radiogroup" aria-label="결제 방법">
         <label class="om-pay-opt"><input type="radio" name="omPay" value="paypal"><span><strong>🌍 PayPal USD</strong><em>해외 고객 · 전 세계 1개 결제 · USD 청구</em></span></label>
         <label class="om-pay-opt"><input type="radio" name="omPay" value="bank" checked><span><strong>🇰🇷 계좌이체 · 세금계산서</strong><em>국내 고객 · 수수료 0%</em></span></label>
       </div>
       <form id="omForm" novalidate>
         <div class="om-grid">
+          <div class="om-field om-full" id="omSlugField" hidden>
+            <label for="omSlug">체험 링크 업체명 주소<b>필수</b></label>
+            <input id="omSlug" name="slug" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="영문 소문자·숫자·하이픈 (예: lumi-home)">
+            <p class="om-slug-prev">전용 임시 링크: <strong>shortsevolve.com/trial/<span id="omSlugPreview">업체명</span>/</strong></p>
+          </div>
           <div class="om-field"><label for="omName">성함<b>필수</b></label><input id="omName" name="name" type="text" maxlength="40" autocomplete="name" required></div>
           <div class="om-field"><label for="omPhone">연락처<b>필수</b></label><input id="omPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="010-0000-0000" required></div>
           <div class="om-field om-full"><label for="omEmail">이메일<b>필수</b></label><input id="omEmail" name="email" type="email" maxlength="80" autocomplete="email" placeholder="name@example.com" required></div>
@@ -2525,7 +2556,7 @@
       </form>
       <div class="om-done" id="omDone" hidden>
         <span class="om-done-ico" aria-hidden="true">✓</span>
-        <h3>주문서가 접수되었습니다</h3>
+        <h3 id="omDoneTitle">주문서가 접수되었습니다</h3>
         <p class="om-order-no" id="omOrderNo"></p>
         <div class="om-done-body" id="omDoneBody"></div>
         <button type="button" class="om-again" data-order-close>닫기</button>
@@ -3675,24 +3706,10 @@ CLOSE_SCRIPT + '\n' +
     }
 
     function updateDownloadState(d, v) {
-      var blockers = [];
-      if (v.brand.level === 'err') blockers.push('브랜드');
-      if (v.product.level === 'err') blockers.push('상품');
-      if (v.price.level === 'err') blockers.push('가격');
-      if (v.link.level === 'err') blockers.push('링크');
-      var blocked = blockers.length > 0;
-      els.downloadBtn.disabled = blocked;
-      els.downloadBtn.setAttribute('aria-disabled', blocked ? 'true' : 'false');
-      if (blocked) {
-        els.downloadNote.classList.add('is-warn');
-        els.downloadNote.innerHTML = '⚠ ' + esc(blockers.join(' · ')) + ' 입력을 확인하면 HTML을 내려받을 수 있습니다.';
-      } else if (!state.cUnlocked) {
-        els.downloadNote.classList.remove('is-warn');
-        els.downloadNote.innerHTML = '<strong>🔒 C 블록 결제 후 이메일로 전달</strong> · 단일 HTML · 7개국어 전환 내장 · JSON-LD 포함 · 파일명 <strong>' + esc(fileName(d)) + '</strong>';
-      } else {
-        els.downloadNote.classList.remove('is-warn');
-        els.downloadNote.innerHTML = '단일 HTML 파일 · 7개국어 전환 내장 · JSON-LD 포함 · 파일명 <strong>' + esc(fileName(d)) + '</strong>';
-      }
+      // 원본 HTML 파일 · 전체 코드 복사는 확정·입금 완료 후 제공 — 화면에서는 항상 잠금 상태
+      els.downloadBtn.classList.add('is-locked');
+      els.downloadNote.classList.remove('is-warn');
+      els.downloadNote.innerHTML = '<strong>🔒 원본 HTML 파일 · 코드 복사는 확정·입금 완료 후 제공됩니다</strong> · 7일 무료 체험은 전용 임시 링크(<code>shortsevolve.com/trial/업체명/</code>)로 먼저 열어 드립니다 · 파일명 <strong>' + esc(fileName(d)) + '</strong>';
     }
 
     var PROMPT_LOCK_NOTE = '\n\n  … 🔒 70% 잠금 — A 블록 결제(편당 4만 원) 후 2절 본편·3절 CTA 풀 프롬프트와 검수표가 열립니다.';
@@ -3708,8 +3725,41 @@ CLOSE_SCRIPT + '\n' +
       els.prompt3.textContent = state.aUnlocked ? state.prompts[2] : promptTeaser(state.prompts[2]);
     }
 
+    /* GEO는 안내·구조 확인만 공개 — 전체 JSON-LD 원문은 확정·입금 후 원본 HTML과 함께 인계 */
+    function geoTeaser(d) {
+      var faqN = (d.i18n.ko.faq || []).length;
+      var offer = d.priceParsed
+        ? '{ "@type": "Offer", "priceCurrency": "' + d.priceParsed.currency + '", "price": "' + d.priceParsed.amount + '", "availability": "InStock"' + (d.link ? ', "url": "…"' : '') + ' }'
+        : '{ "@type": "Offer" — 판매가를 입력하면 자동 완성 }';
+      var lines = [
+        '<' + 'script type="application/ld+json">',
+        '{',
+        '  "@context": "https://schema.org",',
+        '  "@graph": [',
+        '    {',
+        '      "@type": "Product",',
+        '      "name": "' + (d.product || '') + ' | ' + (d.brand || '') + '",',
+        '      "description": "…",',
+        '      "brand": { "@type": "Brand", "name": "' + (d.brand || '') + '" },'
+      ];
+      if (d.image) lines.push('      "image": [ "…" ],');
+      if (d.hasPreset) lines.push('      "category": "' + d.presetLabel + '",');
+      lines.push('      "offers": ' + offer);
+      lines.push('    },');
+      lines.push('    {');
+      lines.push('      "@type": "FAQPage",');
+      lines.push('      "mainEntity": [ Question × ' + faqN + ' → Answer ]');
+      lines.push('    }');
+      lines.push('  ]');
+      lines.push('}');
+      lines.push(CLOSE_SCRIPT);
+      lines.push('');
+      lines.push('… 🔒 전체 GEO JSON-LD 코드와 원본 HTML 파일은 확정·입금 완료 후 100% 인계됩니다.');
+      return lines.join('\n');
+    }
+
     function renderGeo(d) {
-      els.geoPre.textContent = jsonLdScriptText(d);
+      els.geoPre.textContent = geoTeaser(d);
       els.chipProduct.classList.remove('is-off');
       els.chipFaq.classList.toggle('is-off', !d.i18n.ko.faq.length);
       els.chipOffer.classList.toggle('is-off', !d.priceParsed);
@@ -4137,37 +4187,15 @@ CLOSE_SCRIPT + '\n' +
       copyText(all, '17초 영상 프롬프트 3종 전체를 복사했어요.', this);
     });
     $('copyGeoBtn').addEventListener('click', function () {
-      if (!state.cUnlocked) {
-        openOrder('C', 'GEO JSON-LD 전체 복사와 HTML 내장 파일은 C 블록 결제 확인 후 이메일로 전달됩니다.');
-        return;
-      }
-      copyText(els.geoPre.textContent || '', 'GEO JSON-LD 코드를 복사했어요 — 쇼룸 <head> 안에 붙여넣으세요.', this);
+      openTrial('GEO JSON-LD 전체 코드 복사와 원본 HTML 파일은 확정·입금 완료 후 제공됩니다. 7일 무료 체험은 전용 임시 링크(shortsevolve.com/trial/업체명/)로 먼저 열어 드립니다 — 미확정 시 7일 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계.');
     });
 
-    // HTML 다운로드 (C 블록 결제 확인 후 이메일로 전달)
+    // 원본 HTML 다운로드 · 전체 코드 복사 — 확정·입금 완료 후 제공 (화면에서는 항상 잠금)
     els.downloadBtn.addEventListener('click', function () {
-      if (!state.cUnlocked) {
-        openOrder('C', '완성 쇼룸 HTML은 C 블록 결제 확인 후 이메일로 전달됩니다. 7일 무료 체험 중에는 미리보기를 100% 그대로 볼 수 있습니다.');
-        return;
-      }
-      var d = collect();
-      if (d.imgIsLocal) {
-        var typedImg = els.image.value.trim();
-        d = Object.assign({}, d, { image: (imageSyntaxOk(typedImg) ? typedImg : ''), imgIsLocal: false });
-      }
-      var html = buildShowroomHTML(d, state.lang);
-      var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = fileName(d);
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-      showToast('완성 쇼룸 HTML을 저장했어요: ' + fileName(d));
-      if (window.gtag) { try { gtag('event', 'builder_download', { preset: d.presetId, lang: state.lang }); } catch (e) {} }
+      openTrial('원본 HTML 파일 다운로드와 전체 코드 복사는 확정·입금 완료 후 제공됩니다. 7일 무료 체험은 전용 임시 링크(shortsevolve.com/trial/업체명/)로 먼저 열어 드립니다 — 미확정 시 7일 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계.');
     });
+    var trialApplyBtn = $('trialApplyBtn');
+    if (trialApplyBtn) trialApplyBtn.addEventListener('click', function () { openTrial(); });
 
     /* =========================================================
        10. 4색 큐브 스토어 — 조합 계산기 · 체험 게이트 · 주문서
@@ -4241,7 +4269,7 @@ CLOSE_SCRIPT + '\n' +
       if ($('qtyA')) $('qtyA').textContent = String(s.a);
       if ($('sumA')) $('sumA').textContent = s.a > 0 ? ('정식 ' + won(s.a * 40) + ' → 디지털 ' + won(s.a * 4)) : '선택 안 함 (＋를 눌러 담기)';
       if ($('sumB')) $('sumB').textContent = s.b.length ? (s.b.join('·') + ' — 정식 ' + won(s.b.length * 10) + ' → 디지털 ' + won(s.b.length * 1)) : '채널을 선택하세요 (1만 원/채널)';
-      if ($('sumC')) $('sumC').textContent = s.c ? '담김 — 정식 130만 → 디지털 13만 원 · 영구 유지 + HTML·GEO 풀 다운로드' : '무료 체험부터 시작해 보세요';
+      if ($('sumC')) $('sumC').textContent = s.c ? '담김 — 정식 130만 → 디지털 13만 원 · 입금 확정 시 원본 HTML·GEO 100% 인계' : '무료 체험 링크부터 시작해 보세요';
       if ($('sumD')) $('sumD').textContent = s.d.length ? (s.d.join('·') + ' — 정식 ' + won(s.d.length * 10) + ' → 디지털 ' + won(s.d.length * 1) + (s.d.length === 5 ? ' (5대 몰 전체)' : ' · 몰당 1만 원')) : '몰을 선택하세요 (몰당 1만 원 · 5대 몰 전체 5만 원)';
 
       ['A', 'B', 'C', 'D'].forEach(function (k) {
@@ -4420,21 +4448,22 @@ CLOSE_SCRIPT + '\n' +
       });
     }
 
-    /* ---------- C 블록 7일 무료 체험 + D-Day 카운트다운 ---------- */
-    var trial = { status: 'idle', daysLeft: TRIAL_DAYS, end: 0 };
-    function readTrialStart() {
+    /* ---------- C 블록 7일 무료 체험 링크 + D-Day 카운트다운 ---------- */
+    var trial = { status: 'idle', daysLeft: TRIAL_DAYS, end: 0, slug: '' };
+    function readTrialRecord() {
       try {
         var raw = localStorage.getItem(TRIAL_KEY);
-        if (!raw) return 0;
+        if (!raw) return null;
         var o = JSON.parse(raw);
-        return (o && typeof o.start === 'number') ? o.start : 0;
-      } catch (e) { return 0; }
+        return (o && typeof o.start === 'number') ? o : null;
+      } catch (e) { return null; }
     }
     function computeTrial(now) {
       now = now || Date.now();
-      var start = readTrialStart();
-      if (!start) { trial.status = 'idle'; trial.daysLeft = TRIAL_DAYS; trial.end = 0; return trial; }
-      trial.end = start + TRIAL_DAYS * DAY_MS;
+      var o = readTrialRecord();
+      if (!o) { trial.status = 'idle'; trial.daysLeft = TRIAL_DAYS; trial.end = 0; trial.slug = ''; return trial; }
+      trial.slug = o.slug || '';
+      trial.end = o.start + TRIAL_DAYS * DAY_MS;
       var left = trial.end - now;
       if (left <= 0) { trial.status = 'expired'; trial.daysLeft = 0; }
       else { trial.status = 'active'; trial.daysLeft = Math.ceil(left / DAY_MS); }
@@ -4451,23 +4480,24 @@ CLOSE_SCRIPT + '\n' +
       banner.setAttribute('data-state', trial.status);
       var count = $('trialCount'), title = $('trialTitle'), text = $('trialText'), btn = $('trialStartBtn');
       var locked = trial.status === 'expired';
+      var linkTxt = 'shortsevolve.com/trial/' + (trial.slug || '업체명') + '/';
       $('previewWrap').classList.toggle('is-locked', locked);
       $('previewLock').hidden = !locked;
       if (trial.status === 'idle') {
         count.hidden = true; count.textContent = '';
-        title.textContent = 'C 블록 · 7일 무료 체험';
-        text.textContent = '7개국어 쇼룸·GEO 100% 풀 기능을 7일 동안 무료로. 시작하면 매일 D-Day 카운트다운이 뜨고, 7일 미결제 시 화면이 잠깁니다.';
-        btn.textContent = '7일 무료 체험 시작'; btn.hidden = false;
+        title.textContent = 'C 블록 · 7일 무료 체험 링크';
+        text.textContent = '7일 무료 체험은 전용 임시 링크(shortsevolve.com/trial/업체명/)로 먼저 열어 드립니다. 미확정 시 7일 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계 — 원본 HTML 다운로드·전체 코드 복사는 확정·입금 후 제공됩니다.';
+        btn.textContent = '🚀 7일 무료 체험 링크 신청'; btn.hidden = false;
       } else if (trial.status === 'active') {
         count.hidden = false; count.textContent = 'D-' + trial.daysLeft + ' 남음';
-        title.textContent = 'C 블록 7일 무료 체험 진행 중 — D-' + trial.daysLeft + ' (' + fmtDay(trial.end) + ' 종료)';
-        text.textContent = '지금은 7개국어 쇼룸 100% 풀 기능 체험 중입니다. 미결제 시 7일 뒤 화면이 잠기고, 결제 확인 후 영구 유지 + HTML·GEO 파일을 이메일로 전달해 드립니다.';
-        btn.textContent = 'C 블록 결제 (13만 원)'; btn.hidden = false;
+        title.textContent = '7일 무료 체험 링크 신청됨 — D-' + trial.daysLeft + ' (' + fmtDay(trial.end) + ' 종료)';
+        text.textContent = '전용 임시 링크 ' + linkTxt + ' 를 이메일로 보내드립니다. 7일간 실제 홈페이지처럼 지인·SNS에 공유해 운영해 보세요. 미확정 시 7일 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계.';
+        btn.textContent = '입금 확정하고 원본 파일 받기'; btn.hidden = false;
       } else {
         count.hidden = false; count.textContent = 'D-0 종료';
-        title.textContent = '무료 체험 7일이 종료되었습니다';
-        text.textContent = '체험이 끝나 화면이 잠겼습니다. C 블록(13만 원) 결제가 확인되면 내가 만든 쇼룸을 영구 유지하고 HTML·GEO 파일을 이메일로 전달해 드립니다.';
-        btn.textContent = '결제하고 이메일로 받기'; btn.hidden = false;
+        title.textContent = '7일 무료 체험 기간이 종료되었습니다';
+        text.textContent = '체험 기간이 끝나 전용 임시 링크(' + linkTxt + ')와 미리보기가 잠겼습니다. C 블록(13만 원) 입금이 확정되면 원본 HTML 파일 전체를 100% 인계해 드립니다.';
+        btn.textContent = '입금 확정하고 원본 파일 받기'; btn.hidden = false;
       }
     }
     function initTrial() {
@@ -4475,14 +4505,11 @@ CLOSE_SCRIPT + '\n' +
       renderTrial();
       $('trialStartBtn').addEventListener('click', function () {
         if (trial.status === 'idle') {
-          try { localStorage.setItem(TRIAL_KEY, JSON.stringify({ start: Date.now() })); } catch (e) {}
-          computeTrial(); renderTrial();
-          showToast('7일 무료 체험을 시작했어요 — D-7, ' + fmtDay(trial.end) + '까지');
-          if (window.gtag) { try { gtag('event', 'cube_trial_start'); } catch (e) {} }
+          openTrial();
         } else if (trial.status === 'active') {
-          openOrder('C', 'C 블록 결제가 확인되면 7일 체험 후에도 영구 유지되고 HTML·GEO 파일을 이메일로 전달해 드립니다.');
+          openOrder('C', 'C 블록 입금이 확정되면 7일 체험 후에도 영구 유지되고 원본 HTML 파일 전체를 100% 인계해 드립니다.');
         } else {
-          openOrder('C', 'C 블록을 결제하고 이메일로 전달받으세요. 결제 확인 후 완성 파일과 이용 안내를 이메일로 보내드립니다.');
+          openOrder('C', 'C 블록(13만 원) 입금이 확인되면 원본 HTML 파일 전체와 이용 안내를 이메일로 100% 인계해 드립니다.');
         }
       });
       setInterval(function () {
@@ -4519,12 +4546,36 @@ CLOSE_SCRIPT + '\n' +
       applyPaytype('kr');
     }
 
-    /* ---------- 주문서 모달 ---------- */
+    /* ---------- 주문서 · 7일 무료 체험 링크 신청 모달 ---------- */
     var omBusy = false;
     var omLastFocus = null;
+    var omMode = 'order';       // 'order' | 'trial'
     function omPayMethod() {
       var r = document.querySelector('input[name="omPay"]:checked');
       return r ? r.value : 'paypal';
+    }
+    function syncSlugPreview() {
+      var el = $('omSlugPreview');
+      if (!el) return;
+      var v = ($('omSlug').value || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+      el.textContent = v || '업체명';
+    }
+    function trialShopHTML(d) {
+      var src = state.imgLocalData ? '내 기기 사진(미리보기 전용 — 발급 시 이미지 주소 URL 권장)' : (d.image || '미입력 — 이미지 주소 URL 또는 가벼운 용량');
+      return '<strong>임시 링크로 만들 내 쇼룸</strong>' +
+        '<b>브랜드</b> ' + esc(d.brandRaw || d.brand) + ' · <b>상품</b> ' + esc(d.productRaw || d.product) + ' · <b>판매가</b> ' + esc(d.priceRaw || d.price) + '<br>' +
+        '<b>대표 이미지</b> ' + esc(src) + '<br>' +
+        '<b>결제·예약 링크</b> ' + esc(d.link || '미입력') + ' · <b>CF 영상</b> ' + esc(d.videoRaw || '미입력') + '<br>' +
+        '<b>결제 버튼</b> ' + (state.paytype === 'kr' ? '한국형 (스마트스토어·계좌이체)' : '글로벌형 (PayPal·Stripe·자사몰)') + ' · <b>언어</b> 7개국어(KR·EN·JA·ZH·ES·FR·HI)';
+    }
+    function openTrial(lead) {
+      var vb = valBrand(els.brand.value), vp = valProduct(els.product.value), vc = valPrice(els.price.value);
+      if (vb.level !== 'ok' || vp.level !== 'ok' || vc.level !== 'ok') {
+        showToast('먼저 STEP 1에 브랜드·상품·판매가를 입력해 주세요.', true);
+        var fp = $('formPanel'); if (fp) fp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      openOrder('C', lead || '7일 무료 체험 전용 임시 링크(shortsevolve.com/trial/업체명/)를 신청합니다. 지금은 결제하지 않으며, 미확정 시 7일 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계해 드립니다.', { trial: true });
     }
     function orderLinesHTML(s, t) {
       var lines = cubeLines(s);
@@ -4535,7 +4586,7 @@ CLOSE_SCRIPT + '\n' +
         (cubeIsComplete(t) ? '<p class="om-sum-cube">🧊 4색 완전체 큐브 구성 — A 6편·B 5채널·C·D 5몰</p>'
           : (cubeAllBlocks(t) ? '<p class="om-sum-cube">4블록 선택 — A·B·C·D 담김 (완전체는 A 6편·B 5채널·C·D 5몰)</p>' : ''));
     }
-    function openOrder(preBlock, lead) {
+    function openOrder(preBlock, lead, opts) {
       var s = readCube();
       if (preBlock) {
         if (preBlock === 'A' && s.a < 1) $('qtyA').textContent = '1';
@@ -4550,16 +4601,36 @@ CLOSE_SCRIPT + '\n' +
         var sec = $('cubePicker'); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
-      $('omSummary').innerHTML = orderLinesHTML(s, t);
-      $('omLead').textContent = lead || '선택하신 구성을 확인하고 결제 방법을 고르세요. 주문서를 보내시면 이메일로 결제 링크 또는 입금 안내를 회신해 드립니다. 결제 전에는 금액이 청구되지 않습니다.';
+      omMode = (opts && opts.trial) ? 'trial' : 'order';
+      var isTrial = omMode === 'trial';
+      var summaryHTML = orderLinesHTML(s, t);
+      if (isTrial) {
+        summaryHTML = '<div class="om-sum-line"><span><b>🚀 7일 무료 체험 링크 신청 — 체험 기간 0원</b></span><span class="p">미확정 시 7일 후 자동 만료</span></div>' +
+          '<p class="om-sum-cube">입금 확정 시 원본 HTML 파일 100% 인계 · 원본 HTML 다운로드·전체 코드 복사는 확정·입금 후 제공</p>' + summaryHTML;
+      }
+      $('omSummary').innerHTML = summaryHTML;
+      $('omKicker').textContent = isTrial ? 'FREE TRIAL · 7일 무료 체험 링크 신청' : 'ORDER · 넥스트 에볼브 4색 큐브 디지털 셀프';
+      $('omTitle').textContent = isTrial ? '7일 무료 체험 링크 신청' : '주문서';
+      $('omLead').textContent = lead || (isTrial
+        ? '7일 무료 체험 전용 임시 링크(shortsevolve.com/trial/업체명/)를 신청합니다. 지금은 결제하지 않으며, 미확정 시 7일 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계해 드립니다.'
+        : '선택하신 구성을 확인하고 결제 방법을 고르세요. 주문서를 보내시면 이메일로 결제 링크 또는 입금 안내를 회신해 드립니다. 결제 전에는 금액이 청구되지 않습니다.');
+      $('omSlugField').hidden = !isTrial;
+      $('omPay').hidden = isTrial;
+      $('omTrialShop').hidden = !isTrial;
+      if (isTrial) {
+        $('omTrialShop').innerHTML = trialShopHTML(collect());
+        var slugEl = $('omSlug');
+        if (!slugEl.value.trim()) slugEl.value = slugify(els.brand.value) || 'my-brand';
+        syncSlugPreview();
+      }
       $('omForm').hidden = false; $('omDone').hidden = true; $('omError').hidden = true;
       [].forEach.call(document.querySelectorAll('.om-field.has-error'), function (f) { f.classList.remove('has-error'); });
-      var sb = $('omSubmit'); sb.disabled = false; sb.textContent = '주문서 보내기';
+      var sb = $('omSubmit'); sb.disabled = false; sb.textContent = isTrial ? '🚀 7일 무료 체험 링크 신청하기' : '주문서 보내기';
       omLastFocus = document.activeElement;
       $('orderModal').hidden = false;
       document.body.classList.add('om-open');
-      setTimeout(function () { try { $('omName').focus(); } catch (e) {} }, 30);
-      if (window.gtag) { try { gtag('event', 'cube_order_open', { block: preBlock || 'selected' }); } catch (e) {} }
+      setTimeout(function () { try { $(isTrial ? 'omSlug' : 'omName').focus(); } catch (e) {} }, 30);
+      if (window.gtag) { try { gtag('event', isTrial ? 'builder_trial_open' : 'cube_order_open', { block: preBlock || 'selected' }); } catch (e) {} }
     }
     function closeOrder() {
       $('orderModal').hidden = true;
@@ -4572,26 +4643,42 @@ CLOSE_SCRIPT + '\n' +
       var rnd = Math.floor(1000 + Math.random() * 9000);
       return 'SE-CUBE-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '-' + rnd;
     }
-    function showOrderDone(ref, pay, email, name, biz, s, t) {
+    function showOrderDone(ref, pay, email, name, biz, s, t, opts) {
+      opts = opts || {};
+      var isTrial = !!opts.trial;
       $('omForm').hidden = true;
       $('omDone').hidden = false;
-      $('omOrderNo').textContent = '주문번호 ' + ref;
+      $('omDoneTitle').textContent = isTrial ? '7일 무료 체험 링크 신청이 접수되었습니다' : '주문서가 접수되었습니다';
+      $('omOrderNo').textContent = (isTrial ? '신청번호 ' : '주문번호 ') + ref;
       var cfg = window.SE_PAYMENT || {};
       var html = '';
-      if (pay === 'paypal') {
-        var mid = cfg.paypalMerchantId || 'MLJK829RNQY8N';
-        var link = (cfg.card && cfg.card.paymentLink) || '';
-        html += '<div class="om-box"><strong>🌍 PayPal USD 결제 안내</strong><br>' + esc(name) + ' 님, <b>' + esc(email) + '</b>로 주문 구성에 맞춘 <b>PayPal USD 결제 링크</b>를 보내드립니다. 결제가 확인되면 완성 파일 전달 안내를 이어서 보내드립니다.<br><span style="color:var(--muted)">PayPal Business · Merchant ID <code>' + esc(mid) + '</code></span>' +
-          (link ? '<br><a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" style="color:var(--blue-ink);font-weight:800">PayPal 결제 페이지 열기 →</a>' : '') + '</div>';
+      var lines = cubeLines(s);
+      var hasC = lines.some(function (l) { return l.k === 'C'; });
+      if (isTrial) {
+        var slug = opts.slug || '업체명';
+        html += '<div class="om-box"><strong>🚀 7일 무료 체험 전용 임시 링크</strong><br>신청하신 업체명 주소로 전용 임시 링크를 만들어 <b>' + esc(email) + '</b>로 보내드립니다.<p class="om-trial-link">shortsevolve.com/trial/' + esc(slug) + '/</p><span style="color:var(--muted)">미확정 시 7일 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계</span></div>';
+        html += '<div class="om-box"><strong>⏳ 7일 무료 체험 안내</strong><br>· 체험 기간: 신청일로부터 7일 (미확정 시 임시 링크 자동 만료)<br>· 지금은 결제하지 않습니다<br>· 사진은 이미지 주소 URL 또는 가벼운 용량을 권장합니다<br>· 원본 HTML 다운로드·전체 코드 복사는 확정·입금 완료 후 제공됩니다<br>· 입금 확정 시 원본 HTML 파일 전체(7개국어 쇼룸 + GEO JSON-LD)를 100% 인계해 드립니다</div>';
+        html += '<div class="om-box"><strong>주문 요약</strong><br>' + lines.map(function (l) { return esc(l.label) + ' — ' + won(l.dig); }).join('<br>') +
+          '<br>체험 중에는 결제 없음 · 입금 확정 시 <b>' + won(t.dig) + '</b></div>';
       } else {
-        var a = cfg.account || {};
-        html += '<div class="om-box"><strong>🇰🇷 국내 계좌이체 · 세금계산서 안내</strong><br>입금이 확인되면 완성 파일 전달 안내를 <b>' + esc(email) + '</b>로 보내드립니다.' +
-          (a.accountNumber ? '<div class="om-bank">입금처 <code>' + esc(a.bankName || '') + ' ' + esc(a.accountNumber) + '</code> · 예금주 ' + esc(a.holder || '') + '<br>입금자명은 성함과 같게 적어 주세요 · 금액 <b>' + won(t.dig) + '</b> (부가세 별도)</div>' : '') +
-          (biz ? '<br>세금계산서는 입력하신 사업자 정보(' + esc(biz) + ')로 발행됩니다.' : '<br>세금계산서가 필요하시면 회신 시 사업자번호를 알려 주세요.') + '</div>';
+        if (pay === 'paypal') {
+          var mid = cfg.paypalMerchantId || 'MLJK829RNQY8N';
+          var link = (cfg.card && cfg.card.paymentLink) || '';
+          html += '<div class="om-box"><strong>🌍 PayPal USD 결제 안내</strong><br>' + esc(name) + ' 님, <b>' + esc(email) + '</b>로 주문 구성에 맞춘 <b>PayPal USD 결제 링크</b>를 보내드립니다. 결제가 확인되면 완성 파일 전달 안내를 이어서 보내드립니다.<br><span style="color:var(--muted)">PayPal Business · Merchant ID <code>' + esc(mid) + '</code></span>' +
+            (link ? '<br><a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" style="color:var(--blue-ink);font-weight:800">PayPal 결제 페이지 열기 →</a>' : '') + '</div>';
+        } else {
+          var a = cfg.account || {};
+          html += '<div class="om-box"><strong>🇰🇷 국내 계좌이체 · 세금계산서 안내</strong><br>입금이 확인되면 원본 HTML 인계 안내를 <b>' + esc(email) + '</b>로 보내드립니다.' +
+            (a.accountNumber ? '<div class="om-bank">입금처 <code>' + esc(a.bankName || '') + ' ' + esc(a.accountNumber) + '</code> · 예금주 ' + esc(a.holder || '') + '<br>입금자명은 성함과 같게 적어 주세요 · 금액 <b>' + won(t.dig) + '</b> (부가세 별도)</div>' : '') +
+            (biz ? '<br>세금계산서는 입력하신 사업자 정보(' + esc(biz) + ')로 발행됩니다.' : '<br>세금계산서가 필요하시면 회신 시 사업자번호를 알려 주세요.') + '</div>';
+        }
+        html += '<div class="om-box"><strong>주문 요약</strong><br>' + lines.map(function (l) { return esc(l.label) + ' — ' + won(l.dig); }).join('<br>') +
+          '<br>대행가 ' + won(t.off) + ' → <b>대행가의 1/10 셀프 키트 · ' + won(t.dig) + '</b></div>';
+        if (hasC) {
+          html += '<div class="om-box"><strong>🔒 원본 HTML 파일 100% 인계 안내</strong><br>입금이 확인되면 7개국어 원본 HTML 파일 전체(GEO JSON-LD 내장)를 이메일로 100% 인계해 드립니다. 원본 HTML 다운로드·전체 코드 복사는 확정·입금 완료 후 제공됩니다.</div>';
+        }
+        html += '<div class="om-box"><strong>📄 함께 받는 안내서</strong><br>결제 확인 후 받는 원본 HTML과 함께 더블클릭하면 바로 열리는 큰 글씨 안내서 <b>처음_시작하기.html</b> 1장(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 들어 있습니다.</div>';
       }
-      html += '<div class="om-box"><strong>주문 요약</strong><br>' + cubeLines(s).map(function (l) { return esc(l.label) + ' — ' + won(l.dig); }).join('<br>') +
-        '<br>대행가 ' + won(t.off) + ' → <b>대행가의 1/10 셀프 키트 · ' + won(t.dig) + '</b></div>';
-      html += '<div class="om-box"><strong>📄 함께 받는 안내서</strong><br>결제 확인 후 내려받는 파일에는 더블클릭하면 바로 열리는 큰 글씨 안내서 <b>처음_시작하기.html</b> 1장(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 함께 들어 있습니다.</div>';
       html += '<p style="margin:0;font-size:11px;color:#64748B">문의: 010-3358-0158 · shortsevolve.ai@gmail.com · 쇼츠 에볼브 제작총괄 팀장 한유진</p>';
       $('omDoneBody').innerHTML = html;
       try { $('omDone').scrollIntoView({ block: 'nearest' }); } catch (e) {}
@@ -4603,10 +4690,17 @@ CLOSE_SCRIPT + '\n' +
         var f = ev.target && ev.target.closest ? ev.target.closest('.om-field') : null;
         if (f) f.classList.remove('has-error');
       });
+      var slugInput = $('omSlug');
+      if (slugInput) slugInput.addEventListener('input', function () {
+        var clean = slugInput.value.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+        if (clean !== slugInput.value) slugInput.value = clean;
+        syncSlugPreview();
+      });
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
         if (omBusy) return;
         var errBox = $('omError'); errBox.hidden = true;
+        var isTrial = omMode === 'trial';
         var name = $('omName').value.trim(), phone = $('omPhone').value.trim(), email = $('omEmail').value.trim();
         var biz = $('omBiz').value.trim(), note = $('omNote').value.trim();
         function warn(id, msg) {
@@ -4618,18 +4712,38 @@ CLOSE_SCRIPT + '\n' +
         if (!name) return warn('omName', '성함을 입력해 주세요.');
         if (!phone || phone.replace(/[^0-9]/g, '').length < 7) return warn('omPhone', '연락처를 정확히 입력해 주세요. (예: 010-0000-0000)');
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return warn('omEmail', '회신받을 이메일 주소를 정확히 입력해 주세요.');
+        var slug = '';
+        if (isTrial) {
+          slug = ($('omSlug').value || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+          if (!/^[a-z0-9][a-z0-9-]{1,23}$/.test(slug)) return warn('omSlug', '체험 링크에 쓸 업체명 주소를 영문 소문자·숫자·하이픈으로 2~24자 입력해 주세요. (예: lumi-home)');
+        }
         var s = readCube(), t = cubeTotals(s), lines = cubeLines(s);
         if (!lines.length) { errBox.textContent = '선택된 블록이 없습니다. 주문서를 닫고 먼저 블록을 선택해 주세요.'; errBox.hidden = false; return; }
         var pay = omPayMethod();
-        var payLabel = pay === 'paypal' ? 'PayPal USD (해외 · 전 세계 결제)' : '국내 계좌이체 · 세금계산서';
+        var payLabel = isTrial ? '무료 체험 신청 (결제 없음)' : (pay === 'paypal' ? 'PayPal USD (해외 · 전 세계 결제)' : '국내 계좌이체 · 세금계산서');
         var ref = orderRef();
         var lineText = lines.map(function (l) { return l.label + ' — 정식 ' + won(l.off) + ' → 디지털 ' + won(l.dig); }).join('\n');
         var complete = cubeIsComplete(t);
         var allFour = cubeAllBlocks(t);
-        var payload = {
-          _subject: '[Next Evolve · 4색 큐브] 디지털 셀프 주문 — ' + name + ' · ' + won(t.dig) + ' · ' + (pay === 'paypal' ? 'PayPal USD' : '계좌이체'),
+        var d = collect();
+        var shopImg = state.imgLocalData ? '내 기기 사진(미리보기 전용 — 발급 시 이미지 주소 URL 필요)' : (d.image || '-');
+        var shopPayload = {
+          '쇼룸 브랜드': d.brandRaw || d.brand,
+          '쇼룸 상품': d.productRaw || d.product,
+          '쇼룸 판매가': d.priceRaw || d.price,
+          '쇼룸 대표 이미지': shopImg,
+          '쇼룸 결제·예약 링크': d.link || '-',
+          '쇼룸 CF 영상 URL': d.videoRaw || '-',
+          '쇼룸 결제 버튼 방식': state.paytype === 'kr' ? '한국형 (스마트스토어·계좌이체)' : '글로벌형 (PayPal·Stripe·자사몰)'
+        };
+        var payload = Object.assign({
+          _subject: isTrial
+            ? '[Next Evolve · 7일 무료 체험 링크 신청] ' + name + ' · shortsevolve.com/trial/' + slug + '/'
+            : '[Next Evolve · 4색 큐브] 디지털 셀프 주문 — ' + name + ' · ' + won(t.dig) + ' · ' + (pay === 'paypal' ? 'PayPal USD' : '계좌이체'),
           _gotcha: '',
+          '접수 유형': isTrial ? '7일 무료 체험 링크 신청 (C 블록)' : '디지털 셀프 주문',
           '주문번호': ref,
+          '임시 링크 주소': isTrial ? ('https://shortsevolve.com/trial/' + slug + '/') : '-',
           '주문 구성': lineText + (complete ? '\n[4색 완전체 큐브 — A 6편·B 5채널·C·D 5몰]' : (allFour ? '\n[4블록 선택 — A·B·C·D 담김]' : '')),
           '정식 대행가 합계': won(t.off),
           '대행가의 1/10 합계': won(t.dig) + ' (정식 대행가 ' + won(t.off) + ')',
@@ -4641,9 +4755,9 @@ CLOSE_SCRIPT + '\n' +
           '요청사항': note || '-',
           '접수 경로': 'https://shortsevolve.com/builder/ · 넥스트 에볼브 (Next Evolve) · 4색 큐브 디지털 스토어',
           email: email, name: name, phone: phone
-        };
+        }, shopPayload);
         omBusy = true;
-        var btn = $('omSubmit'); btn.disabled = true; btn.textContent = '주문서 보내는 중…';
+        var btn = $('omSubmit'); btn.disabled = true; btn.textContent = isTrial ? '체험 링크 신청 보내는 중…' : '주문서 보내는 중…';
         fetch(ORDER_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -4654,21 +4768,30 @@ CLOSE_SCRIPT + '\n' +
           });
         }).then(function () {
           omBusy = false;
-          showOrderDone(ref, pay, email, name, biz, s, t);
+          if (isTrial) {
+            try { localStorage.setItem(TRIAL_KEY, JSON.stringify({ start: Date.now(), slug: slug })); } catch (e) {}
+            computeTrial(); renderTrial();
+            showToast('7일 무료 체험 링크 신청을 접수했어요 — D-7, ' + fmtDay(trial.end) + '까지');
+          }
+          showOrderDone(ref, pay, email, name, biz, s, t, isTrial ? { trial: true, slug: slug } : null);
           if (window.gtag) {
-            try { gtag('event', 'cube_order_submit', { value: t.dig * 10000, currency: 'KRW', payment: pay }); } catch (e) {}
-            try { gtag('event', 'generate_lead', { form_id: 'builder_cube_order' }); } catch (e) {}
+            try { gtag('event', isTrial ? 'cube_trial_apply' : 'cube_order_submit', { value: t.dig * 10000, currency: 'KRW', payment: pay }); } catch (e) {}
+            try { gtag('event', 'generate_lead', { form_id: isTrial ? 'builder_trial_apply' : 'builder_cube_order' }); } catch (e) {}
           }
         }).catch(function () {
-          omBusy = false; btn.disabled = false; btn.textContent = '주문서 보내기';
-          var subject = '넥스트 에볼브 (Next Evolve) 4색 큐브 디지털 셀프 주문 — ' + name + ' · ' + won(t.dig);
-          var body = lineText + '\n결제 방법: ' + payLabel + '\n성함: ' + name + '\n연락처: ' + phone + '\n이메일: ' + email + '\n상호·사업자번호: ' + (biz || '-') + '\n요청사항: ' + (note || '-');
-          errBox.innerHTML = '지금은 주문서를 보내지 못했어요. 한 번 더 눌러 주시거나 <a href="mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) + '" style="color:inherit;text-decoration:underline">이 메일로 직접 보내기</a>를 눌러 주세요.';
+          omBusy = false; btn.disabled = false; btn.textContent = isTrial ? '🚀 7일 무료 체험 링크 신청하기' : '주문서 보내기';
+          var subject = isTrial
+            ? '넥스트 에볼브 7일 무료 체험 링크 신청 — ' + name + ' · shortsevolve.com/trial/' + slug + '/'
+            : '넥스트 에볼브 (Next Evolve) 4색 큐브 디지털 셀프 주문 — ' + name + ' · ' + won(t.dig);
+          var body = lineText + '\n접수 유형: ' + (isTrial ? '7일 무료 체험 링크 신청' : '주문') + '\n임시 링크: ' + (isTrial ? 'https://shortsevolve.com/trial/' + slug + '/' : '-') + '\n결제 방법: ' + payLabel + '\n성함: ' + name + '\n연락처: ' + phone + '\n이메일: ' + email + '\n상호·사업자번호: ' + (biz || '-') + '\n요청사항: ' + (note || '-');
+          errBox.innerHTML = '지금은 ' + (isTrial ? '체험 링크 신청' : '주문서') + '를 보내지 못했어요. 한 번 더 눌러 주시거나 <a href="mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) + '" style="color:inherit;text-decoration:underline">이 메일로 직접 보내기</a>를 눌러 주세요.';
           errBox.hidden = false;
         });
       });
 
       document.addEventListener('click', function (ev) {
+        var tr = ev.target && ev.target.closest ? ev.target.closest('[data-trial-open]') : null;
+        if (tr) { ev.preventDefault(); openTrial(); return; }
         var t = ev.target && ev.target.closest ? ev.target.closest('[data-order-open]') : null;
         if (t) {
           ev.preventDefault();
