@@ -1236,6 +1236,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   html[data-theme="dark"] .panel{background:#092D24; box-shadow:0 40px 100px rgba(0,0,0,.6)}
   html[data-theme="dark"] .panel-x{background:#0A3328}
   html[data-theme="dark"] .panel input{background:#03130E; color:var(--ink); border-color:var(--line)}
+  html[data-theme="dark"] .panel select{background-color:#03130E; color:var(--ink); border-color:var(--line)}
   html[data-theme="dark"] .dock{background:rgba(5,28,22,.97); border-top-color:var(--goldline)}
   html[data-theme="dark"] .dock-txt span{color:#A9D6C4}
   html[data-theme="dark"] .dock-txt b{color:#F2FBF7}
@@ -1287,6 +1288,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   html[data-theme="green"] .panel{background:#0F5644; box-shadow:0 40px 100px rgba(0,0,0,.45)}
   html[data-theme="green"] .panel-x{background:#12614E}
   html[data-theme="green"] .panel input{background:#062E25; color:var(--ink); border-color:var(--line)}
+  html[data-theme="green"] .panel select{background-color:#062E25; color:var(--ink); border-color:var(--line)}
   html[data-theme="green"] .panel input::placeholder{color:#A3CFBF}
   html[data-theme="green"] .dock{background:rgba(11,78,61,.97); border-top-color:var(--goldline)}
   html[data-theme="green"] .dock-txt span{color:#B5DCCE}
@@ -1298,7 +1300,8 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   html[dir="rtl"] .langs, html[dir="rtl"] .gate-tabs, html[dir="rtl"] .trust-in, html[dir="rtl"] .foot-top, html[dir="rtl"] .sec-head{flex-direction:row}
   html[dir="rtl"] .hero-kicker{flex-direction:row-reverse}
   html[dir="rtl"] .btn, html[dir="rtl"] .nav-partner, html[dir="rtl"] .langs a, html[dir="rtl"] .gate-tab{text-align:center}
-  html[dir="rtl"] .panel input{text-align:right}
+  html[dir="rtl"] .panel input, html[dir="rtl"] .panel select{text-align:right}
+  html[dir="rtl"] .td-field select{padding:11px 13px 11px 34px; background-position:18px 20px,13px 20px}
   html[dir="rtl"] .panel input[name="email"]{direction:ltr; text-align:left}
   html[dir="rtl"] .faq .a{padding:0 35px 19px 4px}
   html[dir="rtl"] .coming-watermark, html[dir="rtl"] .cf-pill{direction:ltr}
@@ -3452,6 +3455,27 @@ TD_CSS = r"""
   .td-check{display:flex; align-items:flex-start; gap:8px; margin-top:12px; font-size:11px; line-height:1.6; color:var(--muted)}
   .td-check input{width:18px; height:18px; margin:1px 0 0; flex:0 0 auto; accent-color:var(--coral)}
   .td-check b{color:var(--coralink)}
+  .td-grp-lbl{margin:14px 0 0; font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--gold2); display:flex; align-items:center; gap:6px}
+  .td-grp-lbl span{display:inline-flex; align-items:center; min-height:18px; padding:0 7px; border-radius:999px; background:var(--goldsoft); border:1px solid var(--goldline); color:var(--ink2); font-size:9.5px; font-weight:800; letter-spacing:0}
+  .td-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px; margin-top:2px}
+  .td-grid .td-field{margin-top:10px}
+  .td-grid .td-span{grid-column:1/-1}
+  .td-field select{width:100%; min-height:46px; margin:6px 0 0; padding:11px 34px 11px 13px; border:1px solid var(--line); border-radius:11px; font:inherit; font-size:14px; background-color:var(--paper); color:var(--ink); appearance:none; -webkit-appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%); background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px; background-size:5px 5px,5px 5px; background-repeat:no-repeat}
+  .td-field select:focus{outline:none; border-color:var(--gold2); box-shadow:0 0 0 3px rgba(169,133,75,.16)}
+  .td-field.has-error select{border-color:var(--danger); box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+  .td-more{margin-top:14px; border:1px solid var(--line); border-radius:14px; background:var(--goldsoft)}
+  .td-more > summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:48px; padding:10px 13px; font-size:12.5px; font-weight:800; color:var(--ink); border-radius:14px}
+  .td-more > summary::-webkit-details-marker{display:none}
+  .td-more > summary::after{content:"+"; flex:0 0 auto; width:22px; height:22px; display:grid; place-items:center; border-radius:50%; background:var(--paper); border:1px solid var(--goldline); color:var(--gold2); font-size:13px; font-weight:900; line-height:1}
+  .td-more[open] > summary::after{content:"-"}
+  .td-more > summary em{font-style:normal; font-weight:700; font-size:10.5px; color:var(--muted)}
+  .td-more-body{padding:0 13px 14px}
+  .td-more-note{margin:0 0 2px; font-size:11px; line-height:1.6; color:var(--muted)}
+  .td-links-lbl{margin:12px 0 0; font-size:10.5px; font-weight:800; letter-spacing:.04em; color:var(--ink2)}
+  .td-note{margin:10px 0 0; padding:8px 10px; border-radius:10px; border:1px dashed var(--goldline); background:var(--paper); font-size:10.5px; line-height:1.55; color:var(--muted)}
+  .td-hold-note{margin:10px 0 0; padding:10px 12px; border-radius:12px; border:1px solid var(--goldline); background:var(--goldsoft); font-size:11.5px; line-height:1.6; color:var(--ink2)}
+  .td-hold-note b{display:block; margin-top:3px; color:var(--coralink); font-weight:800}
+  .td-hold-note[hidden]{display:none}
   .panel h2{margin:0; padding-inline-end:40px; font-size:20px; line-height:1.35; letter-spacing:-.02em; font-weight:800; color:var(--ink)}
   .panel .modal-desc{margin:8px 0 0; font-size:12.5px; line-height:1.7; color:var(--muted)}
   .panel .panel-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--gold2)}
@@ -3523,19 +3547,61 @@ TD_CSS = r"""
   }
   @media (max-width:600px){
     .td-gallery{grid-template-columns:1fr; gap:12px}
-    .td-shot{display:grid; grid-template-columns:112px minmax(0,1fr); grid-template-areas:"frame cap" "frame btn"; column-gap:12px; row-gap:8px; align-items:center; padding:12px; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:var(--shadow)}
+    .td-shot{display:grid; grid-template-columns:136px minmax(0,1fr); grid-template-areas:"frame cap" "frame btn"; column-gap:14px; row-gap:8px; align-items:center; padding:12px; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:var(--shadow)}
     .td-shot-frame{grid-area:frame; aspect-ratio:9/16; border-radius:14px; align-self:start}
     .td-shot-cap{grid-area:cap; align-self:end}
-    .td-shot-btn{grid-area:btn; align-self:start; min-height:48px; font-size:13.5px; border-radius:14px; padding:8px 12px}
-    .td-shot-cta{display:none}
-    .td-shot-play{width:42px; height:42px; font-size:15px}
-    .td-shot-txt b{font-size:14.5px; line-height:1.35; letter-spacing:-.01em}
-    .td-shot-txt span{font-size:11.5px; line-height:1.45}
+    .td-shot-btn{grid-area:btn; align-self:start; min-height:50px; font-size:14px; border-radius:14px; padding:8px 12px; box-shadow:0 8px 18px rgba(169,133,75,.22)}
+    .td-shot-cta{display:flex; left:6px; right:6px; bottom:6px; min-height:30px; padding:3px 5px; font-size:10.5px; border-radius:8px}
+    .td-shot-play{width:46px; height:46px; font-size:16px}
+    .td-shot-txt b{font-size:15.5px; line-height:1.35; letter-spacing:-.01em}
+    .td-shot-txt span{font-size:12px; line-height:1.45}
     .td-presets{grid-template-columns:1fr; gap:6px}
-    .td-preset{flex-direction:row; align-items:center; justify-content:flex-start; gap:8px; min-height:46px; padding:8px 12px}
-    .td-preset .td-preset-k{flex:0 0 auto}
-    .td-preset b{font-size:12px}
+    .td-preset{flex-direction:row; align-items:center; justify-content:flex-start; gap:8px; min-height:50px; padding:8px 12px}
+    .td-preset .td-preset-k{flex:0 0 auto; font-size:11px}
+    .td-preset b{font-size:13px}
     .td-gallery-cta{margin-top:12px; min-height:54px; font-size:14.5px}
+    .td-kicker, .panel-kicker{font-size:11.5px}
+    .td-gallery-note{font-size:11.5px}
+    .td-shot-txt span, .td-shot-cap span{font-size:12px}
+    .td-unit span{font-size:11px; letter-spacing:.02em}
+    .td-timer-window{font-size:12.5px}
+    .td-day-date{font-size:12px}
+    .td-tier-range{font-size:12px}
+    .td-price-note, .td-price-alt{font-size:12px}
+    .td-bank-meta p{font-size:12px}
+    .td-now{min-height:36px; font-size:12px}
+    .td-gate-tab, .td-chip{min-height:44px}
+    .td-now-chip{min-height:26px; font-size:10.5px}
+    .td-shot-no{width:20px; height:20px; font-size:10px}
+    .td-copy{min-height:48px}
+    .td-tier-label{min-height:30px; font-size:12px}
+    .source-link, .td-steps-chip{min-height:44px}
+    .hero-kicker{font-size:11.5px; letter-spacing:.06em}
+    .hero-tag{font-size:11.5px; min-height:34px; padding:0 11px}
+    .sec-idx{font-size:11.5px}
+    .gate-badge{font-size:11.5px}
+    .td-save{font-size:11.5px; min-height:30px; padding:0 11px}
+    .td-shot-cta{font-size:11px}
+    .trust-step b{font-size:11.5px}
+    .dock-txt span{font-size:11.5px}
+    .nav-partner{font-size:11.5px; min-height:44px; display:inline-flex; align-items:center}
+    .cf-pill, .glass-pill{font-size:11px}
+    .foot-links a, footer a{font-size:12.5px}
+  }
+  /* 터치 영역 44px — 타임딜 페이지의 작은 칩·링크 공통 */
+  .td-hero .hero-tag{min-height:32px}
+  @media (max-width:860px){
+    .hero-tag{min-height:36px}
+    .theme-switch button, .theme-btn, [data-se-theme]{min-height:44px; min-width:44px}
+  }
+  @media (max-width:600px){
+    .td-field select{font-size:16px}
+    .panel select{font-size:16px}
+    .td-more > summary{font-size:13px}
+  }
+  @media (max-width:480px){
+    .td-grid{grid-template-columns:1fr}
+    .td-grid .td-span{grid-column:auto}
   }
   @media (max-width:340px){
     .td-shot-txt span{display:none}
@@ -3554,6 +3620,20 @@ TD_JS = r"""
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function fmt(s, n) { return String(s == null ? '' : s).replace('{n}', n); }
 
+  function tdPad2(n) { return (n < 10 ? '0' : '') + n; }
+  function tdFmtDate(ms) {
+    var dt = new Date(ms);
+    return tdPad2(dt.getMonth() + 1) + '.' + tdPad2(dt.getDate()) + ' ' + tdPad2(dt.getHours()) + ':' + tdPad2(dt.getMinutes());
+  }
+  /* 오픈 시점 기준 실제 날짜 동적 계산 (HOLD 중에는 상대 표기 유지) */
+  if (!TD.hold && isFinite(startMs)) {
+    var twEl = document.getElementById('tdTimerWindow');
+    if (twEl) twEl.textContent = tdFmtDate(startMs) + ' – ' + tdFmtDate(startMs + 72 * 3600000);
+    Array.prototype.forEach.call(document.querySelectorAll('.td-day'), function (el, i) {
+      var dd = el.querySelector('.td-day-date');
+      if (dd) dd.textContent = tdFmtDate(startMs + i * 24 * 3600000) + ' – ' + tdFmtDate(startMs + (i + 1) * 24 * 3600000);
+    });
+  }
   var titleEl = document.getElementById('tdTimerTitle');
   var dEl = document.getElementById('tdD'), hEl = document.getElementById('tdH'), mEl = document.getElementById('tdM'), sEl = document.getElementById('tdS');
   var prog = document.getElementById('tdProg'), nowLine = document.getElementById('tdNowLine');
@@ -3706,7 +3786,14 @@ TD_JS = r"""
     if (pForm) pForm.hidden = false;
     if (err) err.hidden = true;
     if (fallback) fallback.hidden = true;
-    if (submit) { submit.disabled = false; submit.textContent = TD.i18n.submit; }
+    var holdNote = document.getElementById('tdHoldNote');
+    if (TD.hold) {
+      if (holdNote) holdNote.hidden = false;
+      if (submit) { submit.disabled = true; submit.textContent = I.hold_btn || 'Opening soon'; }
+    } else {
+      if (holdNote) holdNote.hidden = true;
+      if (submit) { submit.disabled = false; submit.textContent = TD.i18n.submit; }
+    }
     Array.prototype.forEach.call(form.querySelectorAll('.has-error'), function (el) { el.classList.remove('has-error'); });
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -3735,8 +3822,14 @@ TD_JS = r"""
   if (form) form.addEventListener('submit', async function (ev) {
     ev.preventDefault();
     if (err) err.hidden = true;
+    if (TD.hold) { if (submit) { submit.disabled = true; submit.textContent = I.hold_btn || 'Opening soon'; } return; }
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
+    var role = g('role'), brand = g('brand'), address = g('address'), kakao = g('kakao');
+    var yt = g('youtube'), ig = g('instagram'), tk = g('tiktok'), fb = g('facebook'), web = g('website');
+    var themeEl = form.elements.namedItem('theme');
+    var theme = themeEl && themeEl.value ? themeEl.value : (I.theme_default || '');
+    var payer = g('payer');
     var RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     function fail(fieldId) {
       var box = fieldId ? document.getElementById(fieldId) : null;
@@ -3759,6 +3852,17 @@ TD_JS = r"""
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,
+      '직함·한 줄 소개': role || '-',
+      '브랜드/업체명': brand || '-',
+      '사업장 주소': address || '-',
+      '카카오톡/상담 링크': kakao || '-',
+      '유튜브': yt || '-',
+      '인스타그램': ig || '-',
+      '틱톡': tk || '-',
+      '페이스북': fb || '-',
+      '블로그/홈페이지': web || '-',
+      '희망 테마': theme || '-',
+      '입금자명': payer || '-',
       '남기실 말': memo || '-',
       '신청 위치': 'deals 타임딜 (' + TD.code + ')',
       '개인정보 동의': '동의',
@@ -3779,7 +3883,10 @@ TD_JS = r"""
       if (err) { err.textContent = I.err_send; err.hidden = false; }
       if (fallback) fallback.hidden = false;
       if (fallbackMail) {
-        var body = TD.title + '\n' + I.f_name + ': ' + name + '\n' + I.f_phone + ': ' + phone + '\n' + I.f_email + ': ' + email + '\n' + I.f_memo + ': ' + (memo || '-');
+        var body = TD.title + '\n' + I.f_name + ': ' + name + '\n' + I.f_phone + ': ' + phone + '\n' + I.f_email + ': ' + email +
+          '\n' + I.f_role + ': ' + (role || '-') + '\n' + I.f_brand + ': ' + (brand || '-') + '\n' + I.f_address + ': ' + (address || '-') + '\n' + I.f_kakao + ': ' + (kakao || '-') +
+          '\n' + I.links_legend + ' — ' + I.f_youtube + ': ' + (yt || '-') + ' / ' + I.f_instagram + ': ' + (ig || '-') + ' / ' + I.f_tiktok + ': ' + (tk || '-') + ' / ' + I.f_facebook + ': ' + (fb || '-') + ' / ' + I.f_website + ': ' + (web || '-') +
+          '\n' + I.f_theme + ': ' + (theme || '-') + ' · ' + I.f_payer + ': ' + (payer || '-') + '\n' + I.f_memo + ': ' + (memo || '-');
         fallbackMail.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(TD.mailSubject + ' ' + TD.title) + '&body=' + encodeURIComponent(body);
       }
     }
@@ -3875,14 +3982,23 @@ def render_td_page(data, code, slot=None):
             rev_num = int(rev_raw)
         except (TypeError, ValueError):
             rev_num = 0
-        rev = _td_fmt(t["rev_n"], n=rev_num) if rev_num > 0 else t.get("rev_cap", t["rev_n"])
+        if rev_num <= 0:
+            rev = t.get("rev_cap", t["rev_n"])
+        elif rev_num == 1 and t.get("rev_1"):
+            rev = t["rev_1"]
+        else:
+            rev = _td_fmt(t["rev_n"], n=rev_num)
         rule = rev + " · " + _td_fmt(t["delivery"], n=d["delivery_hours"])
+        if hold:
+            day_date = _td_fmt(t["day_rel"], a=(n - 1) * 24, b=n * 24)
+        else:
+            day_date = _td_short_dt(d["from"]) + " – " + _td_short_dt(d["to"])
         days_html.append(
             f'<article class="td-day" data-td-day="{n}" data-start="{esc(d["from"])}" data-end="{esc(d["to"])}">'
             f'<div class="td-day-top"><span class="td-day-no">{esc(_td_fmt(t["day_label"], n=n))}</span>'
             f'<span class="td-now-chip" hidden>{esc(t["day_now"])}</span></div>'
             f'<p class="td-day-rule">{esc(rule)}</p>'
-            f'<p class="td-day-date" dir="ltr">{esc(_td_short_dt(d["from"]))} – {esc(_td_short_dt(d["to"]))}</p>'
+            f'<p class="td-day-date" dir="ltr">{esc(day_date)}</p>'
             f'</article>')
     days_block = "\n        ".join(days_html)
 
@@ -3914,7 +4030,9 @@ def render_td_page(data, code, slot=None):
                 "revisions": d.get("revisions"), "hours": d.get("delivery_hours")} for d in days]
     js_i18n = {k: t[k] for k in ("timer_running", "timer_before", "timer_ended", "timer_hold", "timer_hold_window", "units", "now_prefix", "ended_note",
                                   "day_label", "day_now", "rev_cap", "rev_n", "delivery", "copied_btn",
-                                  "submit", "sending", "err_form", "err_agree", "err_send", "f_name", "f_phone", "f_email", "f_memo")}
+                                  "submit", "sending", "err_form", "err_agree", "err_send", "f_name", "f_phone", "f_email", "f_memo",
+                                  "f_role", "f_brand", "f_address", "f_kakao", "links_legend", "f_youtube", "f_instagram", "f_tiktok", "f_facebook", "f_website",
+                                  "f_theme", "theme_default", "f_payer", "hold_btn", "hold_note")}
     samples_js = {
         p: {"card": f"/deals/sample-card/?preset={p}", "hub": f"/deals/sample-hub/?preset={p}",
             "cardImg": f"/deals/assets/td-sample-card-{p}.jpg", "hubImg": f"/deals/assets/td-sample-hub-{p}.jpg"}
@@ -4080,7 +4198,7 @@ def render_td_page(data, code, slot=None):
       <div class="td-panel td-timer" id="tdTimer">
         <p class="td-kicker">{esc(t["timer_kicker"])}</p>
         <h2 id="tdTimerTitle">{esc(t["timer_hold"] if hold else t["timer_running"])}</h2>
-        <p class="td-timer-window" dir="ltr">{esc(t["timer_hold_window"] if hold else t["timer_window"])}</p>
+        <p class="td-timer-window" id="tdTimerWindow" dir="ltr">{esc(t["timer_hold_window"] if hold else t["timer_window"])}</p>
         <div class="td-timer-grid" role="timer" aria-live="off">{unit_labels}</div>
         <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
         <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>{esc(t["now_prefix"])}</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
@@ -4203,11 +4321,45 @@ def render_td_page(data, code, slot=None):
       <p class="panel-kicker">{esc(t["modal_kicker"])}</p>
       <h2 id="tdModalTitle">{esc(t["modal_title"])}</h2>
       <p class="modal-desc">{esc(t["modal_desc"])}</p>
+      <p class="td-hold-note" id="tdHoldNote" hidden>{esc(t["hold_note"])} <b>{esc(t["hold_btn"])}</b></p>
       <form id="tdForm" novalidate>
-        <label class="td-field" id="tdFName"><span>{esc(t["f_name"])}</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
-        <label class="td-field" id="tdFPhone"><span>{esc(t["f_phone"])}</span><input name="phone" type="tel" maxlength="24" inputmode="tel" autocomplete="tel"></label>
-        <label class="td-field" id="tdFEmail"><span>{esc(t["f_email"])}</span><input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" dir="ltr"></label>
-        <label class="td-field"><span>{esc(t["f_memo"])}</span><input name="memo" type="text" maxlength="160" placeholder="{esc(t["memo_ph"])}"></label>
+        <p class="td-grp-lbl">{esc(t["grp_req"])}<span>3</span></p>
+        <div class="td-grid">
+          <label class="td-field" id="tdFName"><span>{esc(t["f_name"])}</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
+          <label class="td-field" id="tdFPhone"><span>{esc(t["f_phone"])}</span><input name="phone" type="tel" maxlength="24" inputmode="tel" autocomplete="tel" dir="ltr"></label>
+          <label class="td-field td-span" id="tdFEmail"><span>{esc(t["f_email"])}</span><input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" dir="ltr"></label>
+        </div>
+        <details class="td-more" id="tdMore">
+          <summary><span>{esc(t["grp_opt"])} <em>· {esc(t["opt_badge"])}</em></span></summary>
+          <div class="td-more-body">
+            <p class="td-more-note">{esc(t["grp_opt_note"])}</p>
+            <div class="td-grid">
+              <label class="td-field"><span>{esc(t["f_role"])}</span><input name="role" type="text" maxlength="80" placeholder="{esc(t["ph_role"])}"></label>
+              <label class="td-field"><span>{esc(t["f_brand"])}</span><input name="brand" type="text" maxlength="80" autocomplete="organization" placeholder="{esc(t["ph_brand"])}"></label>
+              <label class="td-field td-span"><span>{esc(t["f_address"])}</span><input name="address" type="text" maxlength="160" placeholder="{esc(t["ph_address"])}"></label>
+              <label class="td-field td-span"><span>{esc(t["f_kakao"])}</span><input name="kakao" type="text" maxlength="200" inputmode="url" dir="ltr" placeholder="https://open.kakao.com/o/..."></label>
+            </div>
+            <p class="td-links-lbl">{esc(t["links_legend"])}</p>
+            <div class="td-grid">
+              <label class="td-field"><span>{esc(t["f_youtube"])}</span><input name="youtube" type="url" maxlength="200" inputmode="url" dir="ltr" placeholder="https://youtube.com/@..."></label>
+              <label class="td-field"><span>{esc(t["f_instagram"])}</span><input name="instagram" type="url" maxlength="200" inputmode="url" dir="ltr" placeholder="https://instagram.com/..."></label>
+              <label class="td-field"><span>{esc(t["f_tiktok"])}</span><input name="tiktok" type="url" maxlength="200" inputmode="url" dir="ltr" placeholder="https://tiktok.com/@..."></label>
+              <label class="td-field"><span>{esc(t["f_facebook"])}</span><input name="facebook" type="url" maxlength="200" inputmode="url" dir="ltr" placeholder="https://facebook.com/..."></label>
+              <label class="td-field td-span"><span>{esc(t["f_website"])}</span><input name="website" type="url" maxlength="200" inputmode="url" dir="ltr" placeholder="https://..."></label>
+            </div>
+            <div class="td-grid">
+              <label class="td-field"><span>{esc(t["f_theme"])}</span><select name="theme">
+                <option value="">{esc(t["theme_default"])}</option>
+                <option value="그린">{esc(t["theme_green"])}</option>
+                <option value="라이트">{esc(t["theme_light"])}</option>
+                <option value="다크">{esc(t["theme_dark"])}</option>
+              </select></label>
+              <label class="td-field"><span>{esc(t["f_payer"])}</span><input name="payer" type="text" maxlength="40"></label>
+            </div>
+            <label class="td-field td-span"><span>{esc(t["f_memo"])}</span><input name="memo" type="text" maxlength="160" placeholder="{esc(t["memo_ph"])}"></label>
+            <p class="td-note">{esc(t["logo_note"])}</p>
+          </div>
+        </details>
         <label class="td-check"><input type="checkbox" id="tdAgree" name="agree" value="1"><span>{t["agree"]}</span></label>
         <p class="panel-err" id="tdErr" role="alert" hidden></p>
         <button class="btn" type="submit" id="tdSubmit">{esc(t["submit"])}</button>

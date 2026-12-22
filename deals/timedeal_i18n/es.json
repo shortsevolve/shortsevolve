@@ -1,6 +1,6 @@
 {
   "html_title": "EVOLVE GATE · Oferta flash de 72 horas — Tarjeta digital 7 idiomas + Hub de enlaces 1+1 Starter por $75 | SHORTS EVOLVE",
-  "meta_desc": "Precio normal $150 → $75 solo por 72 horas. Tarjeta digital en 7 idiomas + hub de enlaces 1+1. Día 1: 3 cambios y entrega en 24 h. Primeros 100: bonos por tramo. 22 dic 09:00 – 25 dic 09:00 KST.",
+  "meta_desc": "Precio normal $150 → $75 solo por 72 horas. Tarjeta digital en 7 idiomas + hub de enlaces 1+1. Día 1: 3 cambios y entrega en 24 h. Primeros 100: bonos por tramo. 72 horas desde la apertura (KST).",
   "kicker": "EVOLVE GATE · OFERTA 01 · 72 HORAS",
   "h1": "Tarjeta digital en 7 idiomas + hub de enlaces,<br><em>$75</em> solo 72 horas",
   "lead": "El starter de <b>$150</b> ahora por <b>$75</b> durante 72 horas. Tarjeta digital en 7 idiomas y un hub de 5 enlaces en pack 1+1, con 3 temas y alojamiento gratis de por vida.",
@@ -25,7 +25,7 @@
   "timer_running": "Tiempo para que cierre la oferta",
   "timer_before": "Tiempo para que abra la oferta",
   "timer_ended": "La oferta ha cerrado",
-  "timer_window": "22 dic 09:00 – 25 dic 09:00, 2026 (KST)",
+  "timer_window": "72 horas desde la apertura (KST)",
   "units": [
     "días",
     "h",
@@ -72,7 +72,7 @@
     ],
     [
       "¿En qué se diferencian las ventajas por período?",
-      "Según el momento de solicitud: Día 1 (22 dic 09:00–23 dic 09:00) 3 cambios y entrega en 24 h; Día 2 (23 dic 09:00–24 dic 09:00) 2 cambios y entrega en 48 h; Día 3 (24 dic 09:00–25 dic 09:00) 1 cambio y entrega en 72 h."
+      "Según el momento de solicitud: Día 1 (0–24 h tras la apertura) 3 cambios y entrega en 24 h; Día 2 (24–48 h tras la apertura) 2 cambios y entrega en 48 h; Día 3 (48–72 h tras la apertura) 1 cambio y entrega en 72 h."
     ],
     [
       "¿Cómo funcionan los bonos de los primeros 100?",
@@ -80,12 +80,12 @@
     ],
     [
       "¿Cómo funcionan el pago, la factura y el reembolso?",
-      "Transfiere ₩99,000 (IVA no incluido) a K Bank 100223567388 (titular: Jang Si-heon) y envía el formulario; la producción empieza al confirmar el pago. Factura fiscal para empresas y particulares con el N.º 601-03-37655. Reembolso total antes de la entrega; tras la entrega corregimos gratis erratas y enlaces erróneos."
+      "Transfiere ₩99,000 (IVA no incluido) a K Bank 100223567388 (titular: Jang Si-heon) y envía el formulario; la producción empieza al confirmar el pago. Factura fiscal para empresas y particulares con el N.º 601-03-37655. Reembolso total antes de la entrega; tras la entrega corregimos los enlaces erróneos y las erratas de nuestra producción gratis, sin descontar de las 3 revisiones."
     ]
   ],
   "modal_kicker": "72H TIME DEAL · $75",
   "modal_title": "Solicitud de la oferta",
-  "modal_desc": "Solo nombre, contacto y email. Envía el formulario y luego transfiere a la cuenta indicada; la producción empieza al confirmar el pago.",
+  "modal_desc": "Con nombre, teléfono y email ya puedes solicitar. Si completas los datos de producción de abajo, fabricamos tu tarjeta (.vcf) y tu hub de 5 enlaces al instante, sin más preguntas.",
   "f_name": "Nombre",
   "f_phone": "Teléfono / Mensajería",
   "f_email": "Email",
@@ -128,5 +128,33 @@
   "preset_name_b": "Propietario Minjun Park · Moment Roastery",
   "preset_label_c": "Muestra C · Empresa y profesional",
   "preset_name_c": "Dohyun Lee · Dohyun Partners",
-  "gallery_cta": "Recibir mi tarjeta y hub así → Solicitar la oferta"
+  "gallery_cta": "Recibir mi tarjeta y hub así → Solicitar la oferta",
+  "grp_req": "Datos obligatorios",
+  "grp_opt": "Datos de producción (opcional · recomendado)",
+  "opt_badge": "Recomendado",
+  "grp_opt_note": "Rellénalo una sola vez y creamos tu tarjeta (.vcf) y el hub de 5 enlaces al momento, sin preguntas adicionales.",
+  "f_role": "Cargo / presentación breve",
+  "f_brand": "Marca / nombre del negocio",
+  "f_address": "Dirección (cómo llegar)",
+  "f_kakao": "KakaoTalk / enlace de contacto",
+  "links_legend": "5 enlaces (solo los que tengas)",
+  "f_youtube": "YouTube",
+  "f_instagram": "Instagram",
+  "f_tiktok": "TikTok",
+  "f_facebook": "Facebook",
+  "f_website": "Blog / sitio web",
+  "f_theme": "Tema preferido",
+  "theme_default": "Recomiéndame uno",
+  "theme_green": "Verde",
+  "theme_light": "Claro",
+  "theme_dark": "Oscuro",
+  "f_payer": "Titular de la transferencia (si es distinto)",
+  "logo_note": "Si tienes un archivo de logo, envíalo por correo o mensaje después de solicitar.",
+  "ph_role": "Ej.: Director · presentación breve",
+  "ph_brand": "Ej.: Tu marca / clínica",
+  "ph_address": "Ej.: Calle Mayor 1, Madrid (cómo llegar)",
+  "rev_1": "1 cambio",
+  "day_rel": "{a}–{b} h tras la apertura",
+  "hold_btn": "Próxima apertura — solicitudes tras la revisión final",
+  "hold_note": "Estamos en la revisión final. En cuanto se abra, podrás solicitar desde este formulario; el precio y el contenido no cambian."
 }

@@ -1,6 +1,6 @@
 {
   "html_title": "EVOLVE GATE · Ưu đãi 72 giờ — Danh thiếp số 7 ngôn ngữ + Hub liên kết 1+1 Starter $75 | SHORTS EVOLVE",
-  "meta_desc": "Giá gốc $150 → $75 chỉ trong 72 giờ. Danh thiếp số 7 ngôn ngữ + hub liên kết 1+1. Ngày 1: sửa 3 lần, giao trong 24 giờ. 100 người đầu tiên nhận quà theo bậc. 22/12 09:00 – 25/12 09:00 KST.",
+  "meta_desc": "Giá gốc $150 → $75 chỉ trong 72 giờ. Danh thiếp số 7 ngôn ngữ + hub liên kết 1+1. Ngày 1: sửa 3 lần, giao trong 24 giờ. 100 người đầu tiên nhận quà theo bậc. 72 giờ kể từ khi mở (KST).",
   "kicker": "EVOLVE GATE · ƯU ĐÃI 01 · 72 GIỜ",
   "h1": "Danh thiếp số 7 ngôn ngữ + hub liên kết,<br>chỉ 72 giờ <em>$75</em>",
   "lead": "Gói starter giá <b>$150</b> nay chỉ <b>$75</b> trong 72 giờ. Danh thiếp số 7 ngôn ngữ và hub 5 liên kết theo combo 1+1, kèm 3 giao diện và hosting miễn phí trọn đời.",
@@ -25,7 +25,7 @@
   "timer_running": "Thời gian còn lại đến khi đóng ưu đãi",
   "timer_before": "Thời gian còn lại đến khi mở ưu đãi",
   "timer_ended": "Ưu đãi này đã kết thúc",
-  "timer_window": "22/12 09:00 – 25/12 09:00, 2026 (KST)",
+  "timer_window": "72 giờ kể từ khi mở (KST)",
   "units": [
     "ngày",
     "giờ",
@@ -72,7 +72,7 @@
     ],
     [
       "Quyền lợi từng giai đoạn khác nhau thế nào?",
-      "Theo thời điểm đăng ký: Ngày 1 (22/12 09:00–23/12 09:00) sửa 3 lần, giao trong 24 giờ; Ngày 2 (23/12 09:00–24/12 09:00) sửa 2 lần, giao trong 48 giờ; Ngày 3 (24/12 09:00–25/12 09:00) sửa 1 lần, giao trong 72 giờ."
+      "Theo thời điểm đăng ký: Ngày 1 (0–24 giờ sau khi mở) sửa 3 lần, giao trong 24 giờ; Ngày 2 (24–48 giờ sau khi mở) sửa 2 lần, giao trong 48 giờ; Ngày 3 (48–72 giờ sau khi mở) sửa 1 lần, giao trong 72 giờ."
     ],
     [
       "Quà cho 100 người đầu được trao thế nào?",
@@ -80,12 +80,12 @@
     ],
     [
       "Thanh toán, hóa đơn và hoàn tiền?",
-      "Chuyển ₩99,000 (chưa gồm VAT) vào K Bank 100223567388 (chủ tài khoản: Jang Si-heon) rồi gửi biểu mẫu; sản xuất bắt đầu sau khi xác nhận. Xuất hóa đơn cho doanh nghiệp và cá nhân theo mã 601-03-37655. Hoàn tiền toàn bộ trước khi giao; sau khi giao, sửa lỗi chính tả và liên kết sai miễn phí."
+      "Chuyển ₩99,000 (chưa gồm VAT) vào K Bank 100223567388 (chủ tài khoản: Jang Si-heon) rồi gửi biểu mẫu; sản xuất bắt đầu sau khi xác nhận. Xuất hóa đơn cho doanh nghiệp và cá nhân theo mã 601-03-37655. Hoàn tiền toàn bộ trước khi giao; sau khi giao, liên kết sai và lỗi chính tả do khâu sản xuất của chúng tôi được sửa miễn phí, không trừ vào 3 lần sửa."
     ]
   ],
   "modal_kicker": "72H TIME DEAL · $75",
   "modal_title": "Biểu mẫu đăng ký ưu đãi",
-  "modal_desc": "Chỉ cần họ tên, liên hệ và email. Gửi biểu mẫu rồi chuyển khoản vào tài khoản hiển thị — sản xuất bắt đầu sau khi xác nhận thanh toán.",
+  "modal_desc": "Chỉ cần họ tên, số điện thoại và email là đăng ký được. Điền thêm thông tin sản xuất bên dưới để chúng tôi làm ngay danh thiếp (.vcf) và hub 5 liên kết mà không cần hỏi thêm.",
   "f_name": "Họ tên",
   "f_phone": "Liên hệ (số di động)",
   "f_email": "Email",
@@ -128,5 +128,33 @@
   "preset_name_b": "Chủ tiệm Minjun Park · Moment Roastery",
   "preset_label_c": "Mẫu C · Doanh nghiệp & chuyên gia",
   "preset_name_c": "Dohyun Lee · Dohyun Partners",
-  "gallery_cta": "Nhận danh thiếp và hub của tôi như thế này → Đăng ký ưu đãi"
+  "gallery_cta": "Nhận danh thiếp và hub của tôi như thế này → Đăng ký ưu đãi",
+  "grp_req": "Thông tin bắt buộc",
+  "grp_opt": "Thông tin sản xuất (tùy chọn · khuyến nghị)",
+  "opt_badge": "Khuyến nghị",
+  "grp_opt_note": "Chỉ điền một lần, chúng tôi làm ngay danh thiếp (.vcf) và hub 5 liên kết, không hỏi thêm.",
+  "f_role": "Chức danh / giới thiệu một dòng",
+  "f_brand": "Thương hiệu / tên doanh nghiệp",
+  "f_address": "Địa chỉ (đường đi)",
+  "f_kakao": "KakaoTalk / liên kết liên hệ",
+  "links_legend": "5 liên kết (chỉ mục bạn có)",
+  "f_youtube": "YouTube",
+  "f_instagram": "Instagram",
+  "f_tiktok": "TikTok",
+  "f_facebook": "Facebook",
+  "f_website": "Blog / trang web",
+  "f_theme": "Chủ đề mong muốn",
+  "theme_default": "Hãy gợi ý",
+  "theme_green": "Xanh lá",
+  "theme_light": "Sáng",
+  "theme_dark": "Tối",
+  "f_payer": "Tên người chuyển khoản (nếu khác)",
+  "logo_note": "Nếu có tệp logo, hãy gửi qua email hoặc tin nhắn sau khi đăng ký.",
+  "ph_role": "VD: Giám đốc · giới thiệu một dòng",
+  "ph_brand": "VD: Thương hiệu của bạn / phòng khám",
+  "ph_address": "VD: 12 Lê Lợi, TP.HCM (đường đi)",
+  "rev_1": "Sửa 1 lần",
+  "day_rel": "{a}–{b} giờ sau khi mở",
+  "hold_btn": "Sắp mở — nhận đăng ký sau khi duyệt lần cuối",
+  "hold_note": "Đang duyệt lần cuối. Khi mở, bạn có thể đăng ký ngay tại biểu mẫu này; giá và nội dung giữ nguyên."
 }

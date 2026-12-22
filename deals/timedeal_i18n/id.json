@@ -1,6 +1,6 @@
 {
   "html_title": "EVOLVE GATE · Promo 72 Jam — Kartu Nama Digital 7 Bahasa + Hub Tautan 1+1 Starter $75 | SHORTS EVOLVE",
-  "meta_desc": "Harga normal $150 → $75 hanya 72 jam. Kartu nama digital 7 bahasa + hub tautan 1+1. Hari 1: 3 kali revisi, kirim dalam 24 jam. 100 pendaftar pertama dapat bonus bertingkat. 22 Des 09:00 – 25 Des 09:00 KST.",
+  "meta_desc": "Harga normal $150 → $75 hanya 72 jam. Kartu nama digital 7 bahasa + hub tautan 1+1. Hari 1: 3 kali revisi, kirim dalam 24 jam. 100 pendaftar pertama dapat bonus bertingkat. 72 jam sejak dibuka (KST).",
   "kicker": "EVOLVE GATE · PENAWARAN 01 · 72 JAM",
   "h1": "Kartu nama digital 7 bahasa + hub tautan,<br><em>$75</em> hanya 72 jam",
   "lead": "Paket starter <b>$150</b> kini <b>$75</b> selama 72 jam. Kartu nama digital 7 bahasa dan hub 5 tautan dalam paket 1+1, dengan 3 tema dan hosting gratis selamanya.",
@@ -25,7 +25,7 @@
   "timer_running": "Sisa waktu hingga promo ditutup",
   "timer_before": "Sisa waktu hingga promo dibuka",
   "timer_ended": "Promo ini sudah ditutup",
-  "timer_window": "22 Des 09:00 – 25 Des 09:00, 2026 (KST)",
+  "timer_window": "72 jam sejak dibuka (KST)",
   "units": [
     "hari",
     "jam",
@@ -72,7 +72,7 @@
     ],
     [
       "Apa bedanya manfaat tiap periode?",
-      "Berdasarkan waktu pendaftaran: Hari 1 (22 Des 09:00–23 Des 09:00) 3 kali revisi dan kirim dalam 24 jam; Hari 2 (23 Des 09:00–24 Des 09:00) 2 kali revisi dan kirim dalam 48 jam; Hari 3 (24 Des 09:00–25 Des 09:00) 1 kali revisi dan kirim dalam 72 jam."
+      "Berdasarkan waktu pendaftaran: Hari 1 (0–24 jam setelah dibuka) 3 kali revisi dan kirim dalam 24 jam; Hari 2 (24–48 jam setelah dibuka) 2 kali revisi dan kirim dalam 48 jam; Hari 3 (48–72 jam setelah dibuka) 1 kali revisi dan kirim dalam 72 jam."
     ],
     [
       "Bagaimana bonus 100 pertama dibagikan?",
@@ -80,12 +80,12 @@
     ],
     [
       "Pembayaran, faktur pajak, dan pengembalian dana?",
-      "Transfer ₩99,000 (belum termasuk PPN) ke K Bank 100223567388 (pemilik: Jang Si-heon) lalu kirim formulir; produksi mulai setelah konfirmasi. Faktur pajak untuk perusahaan dan perorangan tersedia dengan no. 601-03-37655. Refund penuh sebelum pengiriman; setelah pengiriman, salah ketik dan tautan salah diperbaiki gratis."
+      "Transfer ₩99,000 (belum termasuk PPN) ke K Bank 100223567388 (pemilik: Jang Si-heon) lalu kirim formulir; produksi mulai setelah konfirmasi. Faktur pajak untuk perusahaan dan perorangan tersedia dengan no. 601-03-37655. Refund penuh sebelum pengiriman; setelah pengiriman, tautan salah dan salah ketik dari produksi kami diperbaiki gratis tanpa mengurangi 3 kali revisi."
     ]
   ],
   "modal_kicker": "72H TIME DEAL · $75",
   "modal_title": "Formulir pendaftaran promo",
-  "modal_desc": "Cukup nama, kontak, dan email. Kirim formulir lalu transfer ke rekening yang ditampilkan — produksi mulai setelah pembayaran terkonfirmasi.",
+  "modal_desc": "Nama, nomor telepon, dan email cukup untuk mendaftar. Lengkapi data produksi di bawah dan kami langsung membuat kartu (.vcf) serta hub 5 tautan tanpa pertanyaan tambahan.",
   "f_name": "Nama",
   "f_phone": "Kontak (nomor HP)",
   "f_email": "Email",
@@ -128,5 +128,33 @@
   "preset_name_b": "Pemilik Minjun Park · Moment Roastery",
   "preset_label_c": "Sampel C · Perusahaan & profesional",
   "preset_name_c": "Dohyun Lee · Dohyun Partners",
-  "gallery_cta": "Dapatkan kartu & hub saya seperti ini → Daftar promo"
+  "gallery_cta": "Dapatkan kartu & hub saya seperti ini → Daftar promo",
+  "grp_req": "Data wajib",
+  "grp_opt": "Data produksi (opsional · disarankan)",
+  "opt_badge": "Disarankan",
+  "grp_opt_note": "Isi sekali saja, kami langsung membuat kartu (.vcf) dan hub 5 tautan tanpa pertanyaan tambahan.",
+  "f_role": "Jabatan / perkenalan satu baris",
+  "f_brand": "Merek / nama usaha",
+  "f_address": "Alamat usaha (petunjuk arah)",
+  "f_kakao": "KakaoTalk / tautan kontak",
+  "links_legend": "5 tautan (yang ada saja)",
+  "f_youtube": "YouTube",
+  "f_instagram": "Instagram",
+  "f_tiktok": "TikTok",
+  "f_facebook": "Facebook",
+  "f_website": "Blog / situs web",
+  "f_theme": "Tema pilihan",
+  "theme_default": "Rekomendasikan",
+  "theme_green": "Hijau",
+  "theme_light": "Terang",
+  "theme_dark": "Gelap",
+  "f_payer": "Nama pengirim transfer (jika berbeda)",
+  "logo_note": "Jika punya file logo, kirim lewat email atau pesan setelah mendaftar.",
+  "ph_role": "Contoh: Pemilik · perkenalan satu baris",
+  "ph_brand": "Contoh: Merek Anda / klinik",
+  "ph_address": "Contoh: Jl. Sudirman 12, Jakarta (petunjuk arah)",
+  "rev_1": "1 kali revisi",
+  "day_rel": "{a}–{b} jam setelah dibuka",
+  "hold_btn": "Segera dibuka — pendaftaran setelah tinjauan akhir",
+  "hold_note": "Tinjauan akhir sedang berjalan. Begitu dibuka, Anda bisa mendaftar lewat formulir ini; harga dan isinya tetap sama."
 }

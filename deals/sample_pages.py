@@ -125,7 +125,7 @@ UI = {
         "डेमो .vcf संपर्क फ़ाइल डाउनलोड हो गई।",
     ),
     "toast_chan": bt(
-        "데모 샘플입니다 — 실제 상품에서는 대표님의 {name}(으)로 바로 연결됩니다.",
+        "데모 샘플입니다 — 실제 상품에서는 대표님의 {name} 채널로 바로 연결됩니다.",
         "Demo sample — in the live product this opens the owner's {name}.",
         "デモサンプルです — 実際の商品では{name}に直接つながります。",
         "演示样例 — 正式产品中将直接打开代表的{name}。",
@@ -141,6 +141,15 @@ UI = {
         "Probar el hub de 5 enlaces →",
         "Essayer le hub de 5 liens →",
         "5-लिंक हब आज़माएँ →",
+    ),
+    "link_hub_alt": bt(
+        "링크허브에서 5개 채널 한눈에 보기 →",
+        "See all 5 channels in the link hub →",
+        "リンクハブで5チャンネルを一覧 →",
+        "在链接中心查看5个频道 →",
+        "Ver los 5 canales en el hub →",
+        "Voir les 5 canaux dans le hub →",
+        "लिंक हब में 5 चैनल देखें →",
     ),
         "link_card": bt(
         "전자명함 체험으로 이동 →",
@@ -452,7 +461,15 @@ QUICK_ICON_MAP = {
 def _qr_svg(url):
     if segno is None:
         return ""
-    return segno.make(url, error="m").svg_inline(scale=3, border=2)
+    svg = segno.make(url, error="m").svg_inline(scale=3, border=2)
+    if "viewBox=" not in svg:
+        wpos = svg.find('width="')
+        hpos = svg.find('height="')
+        if wpos > 0 and hpos > 0:
+            w = svg[wpos + 7:svg.find('"', wpos + 7)]
+            h = svg[hpos + 8:svg.find('"', hpos + 8)]
+            svg = svg.replace("<svg ", f'<svg viewBox="0 0 {w} {h}" ', 1)
+    return svg
 
 
 def _build_payload():
@@ -528,38 +545,38 @@ img,svg{max-width:100%}
 :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .demo-bar{position:sticky; top:0; z-index:70; display:flex; align-items:center; justify-content:center; gap:8px;
   padding:9px 14px; background:#1D1A16; color:#F8EEDB; font-size:11.5px; font-weight:700; line-height:1.45; text-align:center}
-.demo-dot{flex:0 0 auto; display:inline-flex; align-items:center; padding:2px 7px; border-radius:999px; background:#C4452C; color:#fff; font-size:9.5px; font-weight:900; letter-spacing:.08em}
+.demo-dot{flex:0 0 auto; display:inline-flex; align-items:center; padding:2px 7px; border-radius:999px; background:#C4452C; color:#fff; font-size:10.5px; font-weight:900; letter-spacing:.08em}
 .wrap{width:min(480px,100% - 28px); margin:0 auto; padding:14px 0 34px}
 .topline{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 2px 12px}
-.back{display:inline-flex; align-items:center; min-height:36px; padding:0 11px; border:1px solid var(--line); border-radius:999px; background:var(--paper); font-size:11.5px; font-weight:800; color:var(--ink2)}
+.back{display:inline-flex; align-items:center; min-height:44px; padding:0 11px; border:1px solid var(--line); border-radius:999px; background:var(--paper); font-size:11.5px; font-weight:800; color:var(--ink2)}
 .back:hover{border-color:var(--accentline); color:var(--accent)}
-.topline-title{font-size:9.5px; font-weight:800; letter-spacing:.16em; color:var(--muted)}
+.topline-title{font-size:10.5px; font-weight:800; letter-spacing:.16em; color:var(--muted)}
 .card, .hub{background:var(--paper); border:1px solid var(--goldline); border-radius:24px; box-shadow:var(--shadow); padding:20px 18px 20px; min-width:0}
 .card-head, .hub-head{display:flex; align-items:center; gap:10px; min-width:0}
 .mark{flex:0 0 auto; display:inline-grid; place-items:center; width:44px; height:44px; border-radius:14px; background:var(--accent); color:var(--accentcontrast); font-size:17px; font-weight:900; letter-spacing:-.02em}
 .brandtxt{display:flex; flex-direction:column; min-width:0}
 .brandtxt strong{font-size:15px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
 .brandtxt span{font-size:9.5px; font-weight:800; letter-spacing:.14em; color:var(--muted)}
-.chip{flex:0 0 auto; margin-inline-start:auto; display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; background:var(--accentsoft); border:1px solid var(--accentline); color:var(--accent); font-size:9.5px; font-weight:900; letter-spacing:.08em}
+.chip{flex:0 0 auto; margin-inline-start:auto; display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; background:var(--accentsoft); border:1px solid var(--accentline); color:var(--accent); font-size:10.5px; font-weight:900; letter-spacing:.08em}
 .langbar{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; margin:14px 0 0}
-.langbtn{min-height:38px; padding:0 2px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink2); font:inherit; font-size:10.5px; font-weight:800; cursor:pointer; line-height:1}
+.langbtn{min-height:44px; padding:0 2px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink2); font:inherit; font-size:11.5px; font-weight:800; cursor:pointer; line-height:1}
 .langbtn:hover{border-color:var(--accentline)}
 .langbtn.is-on{background:var(--accent); border-color:var(--accent); color:var(--accentcontrast)}
 .theme-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:8px 0 0}
-.themebtn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:36px; padding:0 6px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink2); font:inherit; font-size:10.5px; font-weight:800; cursor:pointer; line-height:1}
+.themebtn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:0 8px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink2); font:inherit; font-size:11.5px; font-weight:800; cursor:pointer; line-height:1}
 .themebtn:hover{border-color:var(--accentline)}
 .themebtn.is-on{background:var(--accentsoft); border-color:var(--accentline); color:var(--accent)}
 .tdot{display:inline-block; width:10px; height:10px; border-radius:50%; flex:0 0 auto}
 .tdot-g{background:#34D399}
 .tdot-l{background:#F8F5EE; box-shadow:inset 0 0 0 1px rgba(18,21,28,.28)}
 .tdot-d{background:#051C16; box-shadow:inset 0 0 0 1px rgba(242,251,247,.55)}
-.kicker{margin:16px 0 0; font-size:9.5px; font-weight:800; letter-spacing:.16em; color:var(--gold)}
+.kicker{margin:16px 0 0; font-size:10.5px; font-weight:800; letter-spacing:.16em; color:var(--gold)}
 .person{display:flex; align-items:center; gap:12px; margin-top:8px; min-width:0}
 .avatar{flex:0 0 auto; display:inline-grid; place-items:center; width:58px; height:58px; border-radius:50%; background:var(--accentsoft); border:1px solid var(--accentline); color:var(--accent); font-size:21px; font-weight:900}
 .who{display:flex; flex-direction:column; min-width:0}
 .role{font-size:11px; font-weight:800; color:var(--accent)}
 h1{margin:0; font-size:clamp(24px,7vw,30px); line-height:1.2; letter-spacing:-.03em; font-weight:900}
-.job{font-size:9.5px; font-weight:800; letter-spacing:.12em; color:var(--muted)}
+.job{font-size:10.5px; font-weight:800; letter-spacing:.12em; color:var(--muted)}
 .tagline{margin:12px 0 0; font-size:16.5px; font-weight:800; line-height:1.45; letter-spacing:-.02em; color:var(--ink)}
 .intro{margin:6px 0 0; font-size:12.5px; line-height:1.7; color:var(--muted)}
 .actions{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:16px}
@@ -572,7 +589,7 @@ h1{margin:0; font-size:clamp(24px,7vw,30px); line-height:1.2; letter-spacing:-.0
 .solid-btn:hover{opacity:.92}
 .text-link{display:flex; align-items:center; justify-content:center; min-height:44px; margin-top:4px; font-size:12px; font-weight:800; color:var(--accent); text-align:center}
 .text-link:hover{text-decoration:underline}
-.foot{margin:14px 4px 0; font-size:10.5px; line-height:1.6; color:var(--muted); text-align:center}
+.foot{margin:14px 4px 0; font-size:11.5px; line-height:1.6; color:var(--muted); text-align:center}
 .sec-h{margin:20px 0 8px; font-size:12px; font-weight:900; letter-spacing:-.01em; color:var(--ink)}
 .quick{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px}
 .quick button{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:66px; padding:7px 4px; border:1px solid var(--accentline); border-radius:14px; background:var(--accentsoft); color:var(--ink); font:inherit; font-size:11px; font-weight:800; text-align:center; cursor:pointer; line-height:1.3}
@@ -581,10 +598,10 @@ h1{margin:0; font-size:clamp(24px,7vw,30px); line-height:1.2; letter-spacing:-.0
 .channels{display:flex; flex-direction:column; gap:7px}
 .chan{display:flex; align-items:center; gap:10px; width:100%; min-height:58px; padding:8px 12px 8px 9px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--ink); font:inherit; text-align:left; cursor:pointer}
 .chan:hover{border-color:var(--accentline); background:var(--accentsoft)}
-.chan-ic{flex:0 0 auto; display:inline-grid; place-items:center; width:36px; height:36px; border-radius:11px; background:var(--accentsoft); border:1px solid var(--accentline); color:var(--accent); font-size:10.5px; font-weight:900; letter-spacing:.02em}
+.chan-ic{flex:0 0 auto; display:inline-grid; place-items:center; width:36px; height:36px; border-radius:11px; background:var(--accentsoft); border:1px solid var(--accentline); color:var(--accent); font-size:11px; font-weight:900; letter-spacing:.02em}
 .chan-txt{display:flex; flex-direction:column; min-width:0; flex:1 1 auto}
 .chan-txt b{font-size:13px; font-weight:800; line-height:1.35}
-.chan-txt span{font-size:10.5px; color:var(--muted); line-height:1.4}
+.chan-txt span{font-size:11.5px; color:var(--muted); line-height:1.4}
 .chan-arrow{flex:0 0 auto; font-size:13px; font-weight:900; color:var(--accent)}
 .video-btn{display:flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:50px; margin-top:14px; padding:10px 14px; border:1px solid var(--accentline); border-radius:15px; background:var(--accentsoft); color:var(--accent); font:inherit; font-size:13px; font-weight:900; cursor:pointer}
 .video-btn:hover{background:var(--paper)}
@@ -598,15 +615,15 @@ h1{margin:0; font-size:clamp(24px,7vw,30px); line-height:1.2; letter-spacing:-.0
 .modal-panel{position:relative; width:min(360px,100%); max-height:90vh; overflow:auto; background:var(--paper); border:1px solid var(--goldline); border-radius:22px; padding:24px 20px 20px; box-shadow:0 40px 100px rgba(20,15,8,.35); text-align:center}.modal-panel h2{margin:0; padding:0 34px; font-size:18px; font-weight:900; letter-spacing:-.02em; line-height:1.35}
 .modal-x{position:absolute; top:10px; inset-inline-end:10px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--muted); font-size:14px; line-height:1; cursor:pointer; display:grid; place-items:center}
 .modal-x:hover{color:var(--ink); border-color:var(--accentline)}
-.qr-box{display:grid; place-items:center; width:210px; max-width:100%; margin:14px auto 0; padding:10px; background:#fff; border:1px solid var(--line); border-radius:16px}
-.qr-box svg{display:block; width:100%; height:auto}
+.qr-box{display:grid; place-items:center; width:210px; max-width:100%; aspect-ratio:1/1; margin:14px auto 0; padding:10px; background:#fff; border:1px solid var(--line); border-radius:16px; box-sizing:border-box}
+.qr-box svg{display:block; width:100%; height:100%; max-width:100%}
 .modal-desc{margin:10px 0 0; font-size:12px; line-height:1.65; color:var(--muted)}
 .modal-panel video{display:block; width:min(250px,100%); max-height:56vh; margin:14px auto 0; border-radius:16px; background:#071F19; object-fit:contain}
 .modal-panel .panel-kicker{margin:0 0 4px; font-size:9.5px; font-weight:800; letter-spacing:.16em; color:var(--gold)}
 @keyframes pop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:scale(1)}}
 .modal.open .modal-panel{animation:pop .18s ease}
 @media (max-width:360px){
-  .langbtn{font-size:9.5px; min-height:34px}
+  .langbtn{font-size:11px; min-height:44px}
   .quick button{font-size:10px}
   .act{font-size:11px}
   .save{font-size:10.5px}
@@ -687,7 +704,7 @@ CARD_JS = r"""
       'BEGIN:VCARD', 'VERSION:3.0',
       'N:' + esc(t.name) + ';;;;', 'FN:' + esc(t.name),
       'ORG:' + esc(t.brand), 'TITLE:' + esc(t.role),
-      'TEL;TYPE=CELL:' + esc(b.phone), 'EMAIL:' + esc(b.email),
+      'TEL;TYPE=CELL:' + esc(b.phone), 'EM' + 'A' + 'IL:' + esc(b.email),
       'URL:' + esc(b.cardUrl), 'NOTE:' + esc(UI.vcf_note[lang]),
       'END:VCARD'
     ];
@@ -836,7 +853,7 @@ HUB_JS = r"""
       'BEGIN:VCARD', 'VERSION:3.0',
       'N:' + esc(t.name) + ';;;;', 'FN:' + esc(t.name),
       'ORG:' + esc(t.brand), 'TITLE:' + esc(t.role),
-      'TEL;TYPE=CELL:' + esc(b.phone), 'EMAIL:' + esc(b.email),
+      'TEL;TYPE=CELL:' + esc(b.phone), 'EM' + 'A' + 'IL:' + esc(b.email),
       'URL:' + esc(b.hubUrl), 'NOTE:' + esc(UI.vcf_note[lang]),
       'END:VCARD'
     ];
@@ -979,7 +996,7 @@ def _card_html(payload):
       <button type="button" class="save" id="qrBtn">▦ <span data-i18n="qr_btn">{UI['qr_btn']['ko']}</span></button>
     </div>
     <a class="solid-btn" id="hubLink" href="/deals/sample-hub/?preset=a"><span data-i18n="link_hub">{UI['link_hub']['ko']}</span></a>
-    <a class="text-link" id="portLink" href="/deals/sample-hub/?preset=a"><span data-p="link_portfolio">{t['link_portfolio']}</span></a>
+    <a class="text-link" id="portLink" href="/deals/sample-hub/?preset=a"><span data-i18n="link_hub_alt">{UI['link_hub_alt']['ko']}</span></a>
   </main>
   <p class="foot" data-i18n="footnote">{UI['footnote']['ko']}</p>
 </div>

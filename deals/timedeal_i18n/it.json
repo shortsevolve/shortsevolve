@@ -1,6 +1,6 @@
 {
   "html_title": "EVOLVE GATE · Offerta lampo di 72 ore — Biglietto da visita digitale in 7 lingue + Hub di link 1+1 Starter a $75 | SHORTS EVOLVE",
-  "meta_desc": "Prezzo normale $150 → $75 solo per 72 ore. Biglietto digitale in 7 lingue + hub di link 1+1. Giorno 1: 3 modifiche e consegna in 24 ore. Primi 100: bonus a fasce. 22 dic 09:00 – 25 dic 09:00 KST.",
+  "meta_desc": "Prezzo normale $150 → $75 solo per 72 ore. Biglietto digitale in 7 lingue + hub di link 1+1. Giorno 1: 3 modifiche e consegna in 24 ore. Primi 100: bonus a fasce. 72 ore dall'apertura (KST).",
   "kicker": "EVOLVE GATE · OFFERTA 01 · 72 ORE",
   "h1": "Biglietto da visita digitale in 7 lingue + hub di link,<br><em>$75</em> solo per 72 ore",
   "lead": "Lo starter da <b>$150</b> a <b>$75</b> per 72 ore. Biglietto digitale in 7 lingue e hub da 5 link in pacchetto 1+1, con 3 temi e hosting gratuito per sempre.",
@@ -25,7 +25,7 @@
   "timer_running": "Tempo rimasto alla chiusura",
   "timer_before": "Tempo all'apertura",
   "timer_ended": "L'offerta è chiusa",
-  "timer_window": "22 dic 09:00 – 25 dic 09:00, 2026 (KST)",
+  "timer_window": "72 ore dall'apertura (KST)",
   "units": [
     "gg",
     "h",
@@ -72,7 +72,7 @@
     ],
     [
       "Come cambiano i vantaggi per periodo?",
-      "In base al momento della richiesta: Giorno 1 (22 dic 09:00–23 dic 09:00) 3 modifiche e consegna in 24 ore; Giorno 2 (23 dic 09:00–24 dic 09:00) 2 modifiche e consegna in 48 ore; Giorno 3 (24 dic 09:00–25 dic 09:00) 1 modifica e consegna in 72 ore."
+      "In base al momento della richiesta: Giorno 1 (0–24 ore dall'apertura) 3 modifiche e consegna in 24 ore; Giorno 2 (24–48 ore dall'apertura) 2 modifiche e consegna in 48 ore; Giorno 3 (48–72 ore dall'apertura) 1 modifica e consegna in 72 ore."
     ],
     [
       "Come funzionano i bonus dei primi 100?",
@@ -80,12 +80,12 @@
     ],
     [
       "Pagamento, fattura e rimborso?",
-      "Bonifica ₩99,000 (IVA esclusa) su K Bank 100223567388 (titolare: Jang Si-heon) e invia il modulo; la produzione parte alla conferma. Fattura fiscale per aziende e privati con n. 601-03-37655. Rimborso totale prima della consegna; dopo la consegna correggiamo gratis refusi e link errati."
+      "Bonifica ₩99,000 (IVA esclusa) su K Bank 100223567388 (titolare: Jang Si-heon) e invia il modulo; la produzione parte alla conferma. Fattura fiscale per aziende e privati con n. 601-03-37655. Rimborso totale prima della consegna; dopo la consegna correggiamo link errati e refusi dovuti alla nostra produzione gratis, senza scalare dalle 3 modifiche."
     ]
   ],
   "modal_kicker": "72H TIME DEAL · $75",
   "modal_title": "Modulo di richiesta",
-  "modal_desc": "Bastano nome, contatto ed email. Invia il modulo e poi bonifica sul conto indicato: la produzione parte alla conferma.",
+  "modal_desc": "Nome, telefono ed e-mail bastano per richiedere. Compila i dati di produzione qui sotto e realizziamo subito il tuo biglietto (.vcf) e l'hub dei 5 link, senza altre domande.",
   "f_name": "Nome",
   "f_phone": "Telefono / Messaggistica",
   "f_email": "Email",
@@ -128,5 +128,33 @@
   "preset_name_b": "Titolare Minjun Park · Moment Roastery",
   "preset_label_c": "Campione C · Aziende e professionisti",
   "preset_name_c": "Dohyun Lee · Dohyun Partners",
-  "gallery_cta": "Ricevi la mia carta e il mio hub così → Richiedi l'offerta"
+  "gallery_cta": "Ricevi la mia carta e il mio hub così → Richiedi l'offerta",
+  "grp_req": "Dati obbligatori",
+  "grp_opt": "Dati di produzione (facoltativo · consigliato)",
+  "opt_badge": "Consigliato",
+  "grp_opt_note": "Compila una sola volta e realizziamo subito il tuo biglietto (.vcf) e l'hub dei 5 link, senza domande aggiuntive.",
+  "f_role": "Ruolo / presentazione in una riga",
+  "f_brand": "Marchio / nome dell'attività",
+  "f_address": "Indirizzo (come arrivare)",
+  "f_kakao": "KakaoTalk / link di contatto",
+  "links_legend": "5 link (solo quelli che hai)",
+  "f_youtube": "YouTube",
+  "f_instagram": "Instagram",
+  "f_tiktok": "TikTok",
+  "f_facebook": "Facebook",
+  "f_website": "Blog / sito web",
+  "f_theme": "Tema preferito",
+  "theme_default": "Consigliami",
+  "theme_green": "Verde",
+  "theme_light": "Chiaro",
+  "theme_dark": "Scuro",
+  "f_payer": "Ordinante del bonifico (se diverso)",
+  "logo_note": "Se hai un file logo, invialo via e-mail o messaggio dopo la richiesta.",
+  "ph_role": "Es.: Titolare · presentazione in una riga",
+  "ph_brand": "Es.: Il tuo marchio / studio",
+  "ph_address": "Es.: Via Roma 12, Milano (come arrivare)",
+  "rev_1": "1 modifica",
+  "day_rel": "{a}–{b} ore dall'apertura",
+  "hold_btn": "Presto aperto — richieste dopo la verifica finale",
+  "hold_note": "Verifica finale in corso. Appena aperto, potrai richiedere da questo modulo; prezzo e contenuti restano gli stessi."
 }

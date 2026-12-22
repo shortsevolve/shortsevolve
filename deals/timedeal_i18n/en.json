@@ -1,6 +1,6 @@
 {
   "html_title": "EVOLVE GATE · 72-Hour Time Deal — 7-Language Digital Business Card + Link Hub 1+1 Starter, $75 | SHORTS EVOLVE",
-  "meta_desc": "Regular $150 → $75 for 72 hours only. 7-language digital business card + link hub 1+1 starter. Day 1: 3 revisions, 24h delivery. First 100 applicants get tiered bonuses. Dec 22 09:00 – Dec 25 09:00 KST.",
+  "meta_desc": "Regular $150 → $75 for 72 hours only. 7-language digital business card + link hub 1+1 starter. Day 1: 3 revisions, 24h delivery. First 100 applicants get tiered bonuses. 72 hours from opening (KST).",
   "kicker": "EVOLVE GATE · DEAL 01 · 72-HOUR TIME DEAL",
   "h1": "7-language digital business card + link hub,<br><em>$75</em> for 72 hours only",
   "lead": "The regular <b>$150</b> starter is yours for <b>$75</b> during this 72-hour time deal. A 7-language digital business card plus a 5-link hub in a 1+1 bundle, finished with 3 theme tones and lifetime free hosting.",
@@ -25,7 +25,7 @@
   "timer_running": "Time left until the deal closes",
   "timer_before": "Time left until the deal opens",
   "timer_ended": "This time deal has closed",
-  "timer_window": "Dec 22 09:00 – Dec 25 09:00, 2026 (KST)",
+  "timer_window": "72 hours from opening (KST)",
   "units": [
     "days",
     "hrs",
@@ -72,7 +72,7 @@
     ],
     [
       "How do the period benefits differ?",
-      "Based on when you apply: Day 1 (Dec 22 09:00–Dec 23 09:00) 3 revisions and delivery within 24h; Day 2 (Dec 23 09:00–Dec 24 09:00) 2 revisions and delivery within 48h; Day 3 (Dec 24 09:00–Dec 25 09:00) 1 revision and delivery within 72h."
+      "Based on when you apply: Day 1 (0–24h after opening) 3 revisions and delivery within 24h; Day 2 (24–48h after opening) 2 revisions and delivery within 48h; Day 3 (48–72h after opening) 1 revision and delivery within 72h."
     ],
     [
       "How do the first-100 bonuses work?",
@@ -80,12 +80,12 @@
     ],
     [
       "How do payment, tax invoice and refunds work?",
-      "Transfer ₩99,000 (VAT excluded) to K Bank 100223567388 (holder: Jang Si-heon) and submit the form; production starts after confirmation. Tax invoices are available for businesses and individuals under business registration No. 601-03-37655. Full refund before delivery; after delivery we fix typos and wrong links free of charge."
+      "Transfer ₩99,000 (VAT excluded) to K Bank 100223567388 (holder: Jang Si-heon) and submit the form; production starts after confirmation. Tax invoices are available for businesses and individuals under business registration No. 601-03-37655. Full refund before delivery; after delivery, wrong links are corrected and typos caused by our production are fixed free of charge, without deducting from the 3 revisions."
     ]
   ],
   "modal_kicker": "72H TIME DEAL · $75",
   "modal_title": "Time Deal Application",
-  "modal_desc": "Name, contact and email are all we need. Send the form, then transfer to the account shown next — production starts once payment is confirmed.",
+  "modal_desc": "Name, phone and email are all you need to apply. Add the production details below and we build your card (.vcf) and 5-link hub right away — no follow-up questions.",
   "f_name": "Name",
   "f_phone": "Phone / Messenger",
   "f_email": "Email",
@@ -128,5 +128,33 @@
   "preset_name_b": "Owner Minjun Park · Moment Roastery",
   "preset_label_c": "Sample C · Corporate & pro",
   "preset_name_c": "Dohyun Lee · Dohyun Partners",
-  "gallery_cta": "Get my card & link hub like this → Apply for the time deal"
+  "gallery_cta": "Get my card & link hub like this → Apply for the time deal",
+  "grp_req": "Required",
+  "grp_opt": "Production details (optional · recommended)",
+  "opt_badge": "Recommended",
+  "grp_opt_note": "Fill this in once and we build your card (.vcf) and 5-link hub immediately, with no extra questions.",
+  "f_role": "Title / one-line intro",
+  "f_brand": "Brand / business name",
+  "f_address": "Business address (directions)",
+  "f_kakao": "KakaoTalk / chat link",
+  "links_legend": "Five links (only those you have)",
+  "f_youtube": "YouTube",
+  "f_instagram": "Instagram",
+  "f_tiktok": "TikTok",
+  "f_facebook": "Facebook",
+  "f_website": "Blog / website",
+  "f_theme": "Preferred theme",
+  "theme_default": "Recommend one",
+  "theme_green": "Green",
+  "theme_light": "Light",
+  "theme_dark": "Dark",
+  "f_payer": "Depositor name (if different)",
+  "logo_note": "If you have a logo image file, send it by email or message after applying.",
+  "ph_role": "e.g. Owner · one-line intro",
+  "ph_brand": "e.g. Your brand / clinic",
+  "ph_address": "e.g. 123 Main St, Seoul (directions)",
+  "rev_1": "1 revision",
+  "day_rel": "{a}–{b}h after opening",
+  "hold_btn": "Opening soon — applications open after final review",
+  "hold_note": "Final review is in progress. As soon as the deal opens, you can apply right here — the price and inclusions stay the same."
 }

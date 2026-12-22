@@ -1,6 +1,6 @@
 {
   "html_title": "EVOLVE GATE · Oferta relâmpago de 72 horas — Cartão digital em 7 idiomas + Hub de links 1+1 Starter por $75 | SHORTS EVOLVE",
-  "meta_desc": "Preço normal $150 → $75 só por 72 horas. Cartão digital em 7 idiomas + hub de links 1+1. Dia 1: 3 alterações e entrega em 24h. Primeiros 100: bônus por faixa. 22 dez 09:00 – 25 dez 09:00 KST.",
+  "meta_desc": "Preço normal $150 → $75 só por 72 horas. Cartão digital em 7 idiomas + hub de links 1+1. Dia 1: 3 alterações e entrega em 24h. Primeiros 100: bônus por faixa. 72 horas a partir da abertura (KST).",
   "kicker": "EVOLVE GATE · OFERTA 01 · 72 HORAS",
   "h1": "Cartão digital em 7 idiomas + hub de links,<br><em>$75</em> só por 72 horas",
   "lead": "O starter de <b>$150</b> por <b>$75</b> durante 72 horas. Cartão digital em 7 idiomas e hub de 5 links em pacote 1+1, com 3 temas e hospedagem grátis para sempre.",
@@ -25,7 +25,7 @@
   "timer_running": "Tempo restante para a oferta fechar",
   "timer_before": "Tempo restante para a oferta abrir",
   "timer_ended": "A oferta foi encerrada",
-  "timer_window": "22 dez 09:00 – 25 dez 09:00, 2026 (KST)",
+  "timer_window": "72 horas a partir da abertura (KST)",
   "units": [
     "dias",
     "h",
@@ -72,7 +72,7 @@
     ],
     [
       "Qual a diferença entre os períodos?",
-      "Conforme o momento da solicitação: Dia 1 (22 dez 09:00–23 dez 09:00) 3 alterações e entrega em 24h; Dia 2 (23 dez 09:00–24 dez 09:00) 2 alterações e entrega em 48h; Dia 3 (24 dez 09:00–25 dez 09:00) 1 alteração e entrega em 72h."
+      "Conforme o momento da solicitação: Dia 1 (0–24 h após a abertura) 3 alterações e entrega em 24h; Dia 2 (24–48 h após a abertura) 2 alterações e entrega em 48h; Dia 3 (48–72 h após a abertura) 1 alteração e entrega em 72h."
     ],
     [
       "Como funcionam os bônus dos primeiros 100?",
@@ -80,12 +80,12 @@
     ],
     [
       "Pagamento, nota fiscal e reembolso?",
-      "Transfira ₩99,000 (impostos não incluídos) para K Bank 100223567388 (titular: Jang Si-heon) e envie o formulário; a produção começa após a confirmação. Nota fiscal para empresas e pessoas físicas com o nº 601-03-37655. Reembolso total antes da entrega; depois da entrega corrigimos erros de digitação e links errados grátis."
+      "Transfira ₩99,000 (impostos não incluídos) para K Bank 100223567388 (titular: Jang Si-heon) e envie o formulário; a produção começa após a confirmação. Nota fiscal para empresas e pessoas físicas com o nº 601-03-37655. Reembolso total antes da entrega; depois da entrega corrigimos links errados e erros de digitação da nossa produção grátis, sem descontar das 3 alterações."
     ]
   ],
   "modal_kicker": "72H TIME DEAL · $75",
   "modal_title": "Formulário de solicitação",
-  "modal_desc": "Nome, contato e e-mail bastam. Envie o formulário e transfira para a conta indicada; a produção começa após a confirmação.",
+  "modal_desc": "Nome, telefone e e-mail bastam para solicitar. Preencha os dados de produção abaixo e criamos seu cartão (.vcf) e o hub de 5 links na hora, sem mais perguntas.",
   "f_name": "Nome",
   "f_phone": "Telefone / Mensageiro",
   "f_email": "E-mail",
@@ -128,5 +128,33 @@
   "preset_name_b": "Proprietário Minjun Park · Moment Roastery",
   "preset_label_c": "Amostra C · Empresa e profissional",
   "preset_name_c": "Dohyun Lee · Dohyun Partners",
-  "gallery_cta": "Receber meu cartão e hub assim → Solicitar a oferta"
+  "gallery_cta": "Receber meu cartão e hub assim → Solicitar a oferta",
+  "grp_req": "Dados obrigatórios",
+  "grp_opt": "Dados de produção (opcional · recomendado)",
+  "opt_badge": "Recomendado",
+  "grp_opt_note": "Preencha uma única vez e criamos seu cartão (.vcf) e o hub de 5 links na hora, sem perguntas adicionais.",
+  "f_role": "Cargo / apresentação em uma linha",
+  "f_brand": "Marca / nome do negócio",
+  "f_address": "Endereço (como chegar)",
+  "f_kakao": "KakaoTalk / link de contato",
+  "links_legend": "5 links (somente os que tiver)",
+  "f_youtube": "YouTube",
+  "f_instagram": "Instagram",
+  "f_tiktok": "TikTok",
+  "f_facebook": "Facebook",
+  "f_website": "Blog / site",
+  "f_theme": "Tema preferido",
+  "theme_default": "Recomende",
+  "theme_green": "Verde",
+  "theme_light": "Claro",
+  "theme_dark": "Escuro",
+  "f_payer": "Titular da transferência (se diferente)",
+  "logo_note": "Se tiver um arquivo de logo, envie por e-mail ou mensagem após solicitar.",
+  "ph_role": "Ex.: Diretor · apresentação em uma linha",
+  "ph_brand": "Ex.: Sua marca / clínica",
+  "ph_address": "Ex.: Rua Principal 12, Lisboa (como chegar)",
+  "rev_1": "1 alteração",
+  "day_rel": "{a}–{b} h após a abertura",
+  "hold_btn": "Em breve — inscrições após a revisão final",
+  "hold_note": "Revisão final em andamento. Assim que abrir, você poderá solicitar por este formulário; o preço e o conteúdo continuam os mesmos."
 }

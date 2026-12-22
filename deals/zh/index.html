@@ -10,11 +10,11 @@
 <meta name="theme-color" content="#F5F7F3">
 <meta name="robots" content="noindex, nofollow">
 <title>EVOLVE GATE · 72小时限时特卖 — 7语种电子名片 + 链接中心 1+1 入门套装 $75 | SHORTS EVOLVE</title>
-<meta name="description" content="原价 $150 → 72小时限时 $75。7语种电子名片 + 链接中心 1+1 入门套装。第1天修改3次·24小时内交付，前100名分档赠礼。2026.12.22 09:00 ~ 12.25 09:00 KST。">
+<meta name="description" content="原价 $150 → 72小时限时 $75。7语种电子名片 + 链接中心 1+1 入门套装。第1天修改3次·24小时内交付，前100名分档赠礼。自开放起72小时限时（KST）。">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="EVOLVE GATE · 에볼브 게이트">
 <meta property="og:title" content="EVOLVE GATE · 72小时限时特卖 — 7语种电子名片 + 链接中心 1+1 入门套装 $75 | SHORTS EVOLVE">
-<meta property="og:description" content="原价 $150 → 72小时限时 $75。7语种电子名片 + 链接中心 1+1 入门套装。第1天修改3次·24小时内交付，前100名分档赠礼。2026.12.22 09:00 ~ 12.25 09:00 KST。">
+<meta property="og:description" content="原价 $150 → 72小时限时 $75。7语种电子名片 + 链接中心 1+1 入门套装。第1天修改3次·24小时内交付，前100名分档赠礼。自开放起72小时限时（KST）。">
 <meta property="og:url" content="https://shortsevolve.com/deals/zh/">
 <meta property="og:image" content="https://shortsevolve.com/deals/assets/starter-time-deal.jpg">
 <meta property="og:locale" content="zh_CN">
@@ -398,6 +398,7 @@
   html[data-theme="dark"] .panel{background:#092D24; box-shadow:0 40px 100px rgba(0,0,0,.6)}
   html[data-theme="dark"] .panel-x{background:#0A3328}
   html[data-theme="dark"] .panel input{background:#03130E; color:var(--ink); border-color:var(--line)}
+  html[data-theme="dark"] .panel select{background-color:#03130E; color:var(--ink); border-color:var(--line)}
   html[data-theme="dark"] .dock{background:rgba(5,28,22,.97); border-top-color:var(--goldline)}
   html[data-theme="dark"] .dock-txt span{color:#A9D6C4}
   html[data-theme="dark"] .dock-txt b{color:#F2FBF7}
@@ -449,6 +450,7 @@
   html[data-theme="green"] .panel{background:#0F5644; box-shadow:0 40px 100px rgba(0,0,0,.45)}
   html[data-theme="green"] .panel-x{background:#12614E}
   html[data-theme="green"] .panel input{background:#062E25; color:var(--ink); border-color:var(--line)}
+  html[data-theme="green"] .panel select{background-color:#062E25; color:var(--ink); border-color:var(--line)}
   html[data-theme="green"] .panel input::placeholder{color:#A3CFBF}
   html[data-theme="green"] .dock{background:rgba(11,78,61,.97); border-top-color:var(--goldline)}
   html[data-theme="green"] .dock-txt span{color:#B5DCCE}
@@ -460,7 +462,8 @@
   html[dir="rtl"] .langs, html[dir="rtl"] .gate-tabs, html[dir="rtl"] .trust-in, html[dir="rtl"] .foot-top, html[dir="rtl"] .sec-head{flex-direction:row}
   html[dir="rtl"] .hero-kicker{flex-direction:row-reverse}
   html[dir="rtl"] .btn, html[dir="rtl"] .nav-partner, html[dir="rtl"] .langs a, html[dir="rtl"] .gate-tab{text-align:center}
-  html[dir="rtl"] .panel input{text-align:right}
+  html[dir="rtl"] .panel input, html[dir="rtl"] .panel select{text-align:right}
+  html[dir="rtl"] .td-field select{padding:11px 13px 11px 34px; background-position:18px 20px,13px 20px}
   html[dir="rtl"] .panel input[name="email"]{direction:ltr; text-align:left}
   html[dir="rtl"] .faq .a{padding:0 35px 19px 4px}
   html[dir="rtl"] .coming-watermark, html[dir="rtl"] .cf-pill{direction:ltr}
@@ -553,6 +556,27 @@
   .td-check{display:flex; align-items:flex-start; gap:8px; margin-top:12px; font-size:11px; line-height:1.6; color:var(--muted)}
   .td-check input{width:18px; height:18px; margin:1px 0 0; flex:0 0 auto; accent-color:var(--coral)}
   .td-check b{color:var(--coralink)}
+  .td-grp-lbl{margin:14px 0 0; font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--gold2); display:flex; align-items:center; gap:6px}
+  .td-grp-lbl span{display:inline-flex; align-items:center; min-height:18px; padding:0 7px; border-radius:999px; background:var(--goldsoft); border:1px solid var(--goldline); color:var(--ink2); font-size:9.5px; font-weight:800; letter-spacing:0}
+  .td-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px; margin-top:2px}
+  .td-grid .td-field{margin-top:10px}
+  .td-grid .td-span{grid-column:1/-1}
+  .td-field select{width:100%; min-height:46px; margin:6px 0 0; padding:11px 34px 11px 13px; border:1px solid var(--line); border-radius:11px; font:inherit; font-size:14px; background-color:var(--paper); color:var(--ink); appearance:none; -webkit-appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%); background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px; background-size:5px 5px,5px 5px; background-repeat:no-repeat}
+  .td-field select:focus{outline:none; border-color:var(--gold2); box-shadow:0 0 0 3px rgba(169,133,75,.16)}
+  .td-field.has-error select{border-color:var(--danger); box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+  .td-more{margin-top:14px; border:1px solid var(--line); border-radius:14px; background:var(--goldsoft)}
+  .td-more > summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:48px; padding:10px 13px; font-size:12.5px; font-weight:800; color:var(--ink); border-radius:14px}
+  .td-more > summary::-webkit-details-marker{display:none}
+  .td-more > summary::after{content:"+"; flex:0 0 auto; width:22px; height:22px; display:grid; place-items:center; border-radius:50%; background:var(--paper); border:1px solid var(--goldline); color:var(--gold2); font-size:13px; font-weight:900; line-height:1}
+  .td-more[open] > summary::after{content:"-"}
+  .td-more > summary em{font-style:normal; font-weight:700; font-size:10.5px; color:var(--muted)}
+  .td-more-body{padding:0 13px 14px}
+  .td-more-note{margin:0 0 2px; font-size:11px; line-height:1.6; color:var(--muted)}
+  .td-links-lbl{margin:12px 0 0; font-size:10.5px; font-weight:800; letter-spacing:.04em; color:var(--ink2)}
+  .td-note{margin:10px 0 0; padding:8px 10px; border-radius:10px; border:1px dashed var(--goldline); background:var(--paper); font-size:10.5px; line-height:1.55; color:var(--muted)}
+  .td-hold-note{margin:10px 0 0; padding:10px 12px; border-radius:12px; border:1px solid var(--goldline); background:var(--goldsoft); font-size:11.5px; line-height:1.6; color:var(--ink2)}
+  .td-hold-note b{display:block; margin-top:3px; color:var(--coralink); font-weight:800}
+  .td-hold-note[hidden]{display:none}
   .panel h2{margin:0; padding-inline-end:40px; font-size:20px; line-height:1.35; letter-spacing:-.02em; font-weight:800; color:var(--ink)}
   .panel .modal-desc{margin:8px 0 0; font-size:12.5px; line-height:1.7; color:var(--muted)}
   .panel .panel-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--gold2)}
@@ -624,19 +648,61 @@
   }
   @media (max-width:600px){
     .td-gallery{grid-template-columns:1fr; gap:12px}
-    .td-shot{display:grid; grid-template-columns:112px minmax(0,1fr); grid-template-areas:"frame cap" "frame btn"; column-gap:12px; row-gap:8px; align-items:center; padding:12px; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:var(--shadow)}
+    .td-shot{display:grid; grid-template-columns:136px minmax(0,1fr); grid-template-areas:"frame cap" "frame btn"; column-gap:14px; row-gap:8px; align-items:center; padding:12px; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:var(--shadow)}
     .td-shot-frame{grid-area:frame; aspect-ratio:9/16; border-radius:14px; align-self:start}
     .td-shot-cap{grid-area:cap; align-self:end}
-    .td-shot-btn{grid-area:btn; align-self:start; min-height:48px; font-size:13.5px; border-radius:14px; padding:8px 12px}
-    .td-shot-cta{display:none}
-    .td-shot-play{width:42px; height:42px; font-size:15px}
-    .td-shot-txt b{font-size:14.5px; line-height:1.35; letter-spacing:-.01em}
-    .td-shot-txt span{font-size:11.5px; line-height:1.45}
+    .td-shot-btn{grid-area:btn; align-self:start; min-height:50px; font-size:14px; border-radius:14px; padding:8px 12px; box-shadow:0 8px 18px rgba(169,133,75,.22)}
+    .td-shot-cta{display:flex; left:6px; right:6px; bottom:6px; min-height:30px; padding:3px 5px; font-size:10.5px; border-radius:8px}
+    .td-shot-play{width:46px; height:46px; font-size:16px}
+    .td-shot-txt b{font-size:15.5px; line-height:1.35; letter-spacing:-.01em}
+    .td-shot-txt span{font-size:12px; line-height:1.45}
     .td-presets{grid-template-columns:1fr; gap:6px}
-    .td-preset{flex-direction:row; align-items:center; justify-content:flex-start; gap:8px; min-height:46px; padding:8px 12px}
-    .td-preset .td-preset-k{flex:0 0 auto}
-    .td-preset b{font-size:12px}
+    .td-preset{flex-direction:row; align-items:center; justify-content:flex-start; gap:8px; min-height:50px; padding:8px 12px}
+    .td-preset .td-preset-k{flex:0 0 auto; font-size:11px}
+    .td-preset b{font-size:13px}
     .td-gallery-cta{margin-top:12px; min-height:54px; font-size:14.5px}
+    .td-kicker, .panel-kicker{font-size:11.5px}
+    .td-gallery-note{font-size:11.5px}
+    .td-shot-txt span, .td-shot-cap span{font-size:12px}
+    .td-unit span{font-size:11px; letter-spacing:.02em}
+    .td-timer-window{font-size:12.5px}
+    .td-day-date{font-size:12px}
+    .td-tier-range{font-size:12px}
+    .td-price-note, .td-price-alt{font-size:12px}
+    .td-bank-meta p{font-size:12px}
+    .td-now{min-height:36px; font-size:12px}
+    .td-gate-tab, .td-chip{min-height:44px}
+    .td-now-chip{min-height:26px; font-size:10.5px}
+    .td-shot-no{width:20px; height:20px; font-size:10px}
+    .td-copy{min-height:48px}
+    .td-tier-label{min-height:30px; font-size:12px}
+    .source-link, .td-steps-chip{min-height:44px}
+    .hero-kicker{font-size:11.5px; letter-spacing:.06em}
+    .hero-tag{font-size:11.5px; min-height:34px; padding:0 11px}
+    .sec-idx{font-size:11.5px}
+    .gate-badge{font-size:11.5px}
+    .td-save{font-size:11.5px; min-height:30px; padding:0 11px}
+    .td-shot-cta{font-size:11px}
+    .trust-step b{font-size:11.5px}
+    .dock-txt span{font-size:11.5px}
+    .nav-partner{font-size:11.5px; min-height:44px; display:inline-flex; align-items:center}
+    .cf-pill, .glass-pill{font-size:11px}
+    .foot-links a, footer a{font-size:12.5px}
+  }
+  /* 터치 영역 44px — 타임딜 페이지의 작은 칩·링크 공통 */
+  .td-hero .hero-tag{min-height:32px}
+  @media (max-width:860px){
+    .hero-tag{min-height:36px}
+    .theme-switch button, .theme-btn, [data-se-theme]{min-height:44px; min-width:44px}
+  }
+  @media (max-width:600px){
+    .td-field select{font-size:16px}
+    .panel select{font-size:16px}
+    .td-more > summary{font-size:13px}
+  }
+  @media (max-width:480px){
+    .td-grid{grid-template-columns:1fr}
+    .td-grid .td-span{grid-column:auto}
   }
   @media (max-width:340px){
     .td-shot-txt span{display:none}
@@ -690,7 +756,7 @@
       "name": "分时段权益有何不同？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "以申请时间为准：第1天（12/22 09:00–12/23 09:00）修改3次、24小时内交付；第2天（12/23 09:00–12/24 09:00）修改2次、48小时内交付；第3天（12/24 09:00–12/25 09:00）修改1次、72小时内交付。"
+        "text": "以申请时间为准：第1天（开始后0~24小时）修改3次、24小时内交付；第2天（开始后24~48小时）修改2次、48小时内交付；第3天（开始后48~72小时）修改1次、72小时内交付。"
       }
     },
     {
@@ -706,7 +772,7 @@
       "name": "付款、税单和退款如何办理？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "请向 K Bank 100223567388（户名：장시헌）转账 ₩99,000（不含税）并提交申请表，确认到账后开始制作。可凭营业执照号 601-03-37655 开具税单（法人·个人）。交付前可全额退款；交付后错字、错误链接免费修改。"
+        "text": "请向 K Bank 100223567388（户名：장시헌）转账 ₩99,000（不含税）并提交申请表，确认到账后开始制作。可凭营业执照号 601-03-37655 开具税单（法人·个人）。交付前可全额退款；交付后错误链接以及因我方制作产生的错字，不计入修改3次，免费修正。"
       }
     }
   ]
@@ -846,7 +912,7 @@
       <div class="td-panel td-timer" id="tdTimer">
         <p class="td-kicker">72-HOUR COUNTDOWN</p>
         <h2 id="tdTimerTitle">限时特卖等待开启 · 最终审核后开始</h2>
-        <p class="td-timer-window" dir="ltr">开启时间 · 最终审核后公布</p>
+        <p class="td-timer-window" id="tdTimerWindow" dir="ltr">开启时间 · 最终审核后公布</p>
         <div class="td-timer-grid" role="timer" aria-live="off"><div class="td-unit"><b class="td-num" id="tdD">--</b><span>天</span></div><div class="td-unit"><b class="td-num" id="tdH">--</b><span>时</span></div><div class="td-unit"><b class="td-num" id="tdM">--</b><span>分</span></div><div class="td-unit"><b class="td-num" id="tdS">--</b><span>秒</span></div></div>
         <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
         <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>现在申请可享</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
@@ -863,9 +929,9 @@
         <span class="sec-note">根据申请时间不同，修改次数与交付时限不同。</span>
       </div>
       <div class="td-days">
-        <article class="td-day" data-td-day="1" data-start="2026-12-22T09:00:00+09:00" data-end="2026-12-23T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">第1天</span><span class="td-now-chip" hidden>进行中</span></div><p class="td-day-rule">修改3次 · 24小时内交付</p><p class="td-day-date" dir="ltr">12.22 09:00 – 12.23 09:00</p></article>
-        <article class="td-day" data-td-day="2" data-start="2026-12-23T09:00:00+09:00" data-end="2026-12-24T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">第2天</span><span class="td-now-chip" hidden>进行中</span></div><p class="td-day-rule">修改2次 · 48小时内交付</p><p class="td-day-date" dir="ltr">12.23 09:00 – 12.24 09:00</p></article>
-        <article class="td-day" data-td-day="3" data-start="2026-12-24T09:00:00+09:00" data-end="2026-12-25T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">第3天</span><span class="td-now-chip" hidden>进行中</span></div><p class="td-day-rule">修改1次 · 72小时内交付</p><p class="td-day-date" dir="ltr">12.24 09:00 – 12.25 09:00</p></article>
+        <article class="td-day" data-td-day="1" data-start="2026-12-22T09:00:00+09:00" data-end="2026-12-23T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">第1天</span><span class="td-now-chip" hidden>进行中</span></div><p class="td-day-rule">修改3次 · 24小时内交付</p><p class="td-day-date" dir="ltr">开始后0~24小时</p></article>
+        <article class="td-day" data-td-day="2" data-start="2026-12-23T09:00:00+09:00" data-end="2026-12-24T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">第2天</span><span class="td-now-chip" hidden>进行中</span></div><p class="td-day-rule">修改2次 · 48小时内交付</p><p class="td-day-date" dir="ltr">开始后24~48小时</p></article>
+        <article class="td-day" data-td-day="3" data-start="2026-12-24T09:00:00+09:00" data-end="2026-12-25T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">第3天</span><span class="td-now-chip" hidden>进行中</span></div><p class="td-day-rule">修改1次 · 72小时内交付</p><p class="td-day-date" dir="ltr">开始后48~72小时</p></article>
       </div>
     </div>
   </section>
@@ -931,9 +997,9 @@
         </div>
         <div class="faq">
           <details><summary>特卖价格和包含内容是什么？</summary><div class="a">原价 $150（电子名片 $75 + 链接中心 $75）的入门套装，72小时限时 $75（不含税）。包含7语种电子名片（.vcf 保存联系人·电话·路线导航）与5链接聚合中心 1+1，以及3档主题、终身免费托管设置和二维码。韩国价格为 ₩99,000（原价 ₩200,000）。</div></details>
-          <details><summary>分时段权益有何不同？</summary><div class="a">以申请时间为准：第1天（12/22 09:00–12/23 09:00）修改3次、24小时内交付；第2天（12/23 09:00–12/24 09:00）修改2次、48小时内交付；第3天（12/24 09:00–12/25 09:00）修改1次、72小时内交付。</div></details>
+          <details><summary>分时段权益有何不同？</summary><div class="a">以申请时间为准：第1天（开始后0~24小时）修改3次、24小时内交付；第2天（开始后24~48小时）修改2次、48小时内交付；第3天（开始后48~72小时）修改1次、72小时内交付。</div></details>
           <details><summary>前100名赠礼如何发放？</summary><div class="a">按申请顺序分为第1~100位各档，在基础1+1上叠加该档额外赠礼。详情请见上方「前100名分档赠礼」。满100名之前可能提前结束。</div></details>
-          <details><summary>付款、税单和退款如何办理？</summary><div class="a">请向 K Bank 100223567388（户名：장시헌）转账 ₩99,000（不含税）并提交申请表，确认到账后开始制作。可凭营业执照号 601-03-37655 开具税单（法人·个人）。交付前可全额退款；交付后错字、错误链接免费修改。</div></details>
+          <details><summary>付款、税单和退款如何办理？</summary><div class="a">请向 K Bank 100223567388（户名：장시헌）转账 ₩99,000（不含税）并提交申请表，确认到账后开始制作。可凭营业执照号 601-03-37655 开具税单（法人·个人）。交付前可全额退款；交付后错误链接以及因我方制作产生的错字，不计入修改3次，免费修正。</div></details>
         </div>
       </div>
     </div>
@@ -974,12 +1040,46 @@
     <div id="tdPanelForm">
       <p class="panel-kicker">72H TIME DEAL · $75</p>
       <h2 id="tdModalTitle">限时特卖申请表</h2>
-      <p class="modal-desc">只需姓名、联系方式和邮箱三项。提交后请向下方账户转账，确认到账后开始制作。</p>
+      <p class="modal-desc">只需填写姓名、联系方式、邮箱即可申请。再填好下方「制作信息」，我们无需再次询问，即可直接制作名片（.vcf）和5链接中心。</p>
+      <p class="td-hold-note" id="tdHoldNote" hidden>目前正在进行最终审核。开放后可直接在此表单申请，价格与内容不变。 <b>开放准备中 — 最终审核完成后开始受理</b></p>
       <form id="tdForm" novalidate>
-        <label class="td-field" id="tdFName"><span>姓名</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
-        <label class="td-field" id="tdFPhone"><span>联系方式（手机号）</span><input name="phone" type="tel" maxlength="24" inputmode="tel" autocomplete="tel"></label>
-        <label class="td-field" id="tdFEmail"><span>邮箱</span><input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" dir="ltr"></label>
-        <label class="td-field"><span>留言</span><input name="memo" type="text" maxlength="160" placeholder="例：5个链接 / 有无Logo / 期望主题"></label>
+        <p class="td-grp-lbl">必填信息<span>3</span></p>
+        <div class="td-grid">
+          <label class="td-field" id="tdFName"><span>姓名</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
+          <label class="td-field" id="tdFPhone"><span>联系方式（手机号）</span><input name="phone" type="tel" maxlength="24" inputmode="tel" autocomplete="tel" dir="ltr"></label>
+          <label class="td-field td-span" id="tdFEmail"><span>邮箱</span><input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" dir="ltr"></label>
+        </div>
+        <details class="td-more" id="tdMore">
+          <summary><span>制作信息（选填 · 建议） <em>· 建议</em></span></summary>
+          <div class="td-more-body">
+            <p class="td-more-note">只需填写一次，无需再次询问，即可直接制作名片（.vcf）和5链接中心。</p>
+            <div class="td-grid">
+              <label class="td-field"><span>职位 / 一句话介绍</span><input name="role" type="text" maxlength="80" placeholder="例：总经理 / 院长 · 一句话介绍"></label>
+              <label class="td-field"><span>品牌 / 店铺名称</span><input name="brand" type="text" maxlength="80" autocomplete="organization" placeholder="例：OO品牌 / OO诊所"></label>
+              <label class="td-field td-span"><span>门店地址（来访路线）</span><input name="address" type="text" maxlength="160" placeholder="例：首尔市江南区…（来访路线）"></label>
+              <label class="td-field td-span"><span>KakaoTalk / 咨询链接</span><input name="kakao" type="text" maxlength="200" inputmode="url" dir="ltr" placeholder="https://open.kakao.com/o/..."></label>
+            </div>
+            <p class="td-links-lbl">5大链接（有的填）</p>
+            <div class="td-grid">
+              <label class="td-field"><span>YouTube</span><input name="youtube" type="url" maxlength="200" inputmode="url" dir="ltr" placeholder="https://youtube.com/@..."></label>
+              <label class="td-field"><span>Instagram</span><input name="instagram" type="url" maxlength="200" inputmode="url" dir="ltr" placeholder="https://instagram.com/..."></label>
+              <label class="td-field"><span>TikTok</span><input name="tiktok" type="url" maxlength="200" inputmode="url" dir="ltr" placeholder="https://tiktok.com/@..."></label>
+              <label class="td-field"><span>Facebook</span><input name="facebook" type="url" maxlength="200" inputmode="url" dir="ltr" placeholder="https://facebook.com/..."></label>
+              <label class="td-field td-span"><span>博客 / 官网</span><input name="website" type="url" maxlength="200" inputmode="url" dir="ltr" placeholder="https://..."></label>
+            </div>
+            <div class="td-grid">
+              <label class="td-field"><span>期望主题</span><select name="theme">
+                <option value="">请推荐</option>
+                <option value="그린">绿色</option>
+                <option value="라이트">浅色</option>
+                <option value="다크">深色</option>
+              </select></label>
+              <label class="td-field"><span>汇款人姓名（如不同）</span><input name="payer" type="text" maxlength="40"></label>
+            </div>
+            <label class="td-field td-span"><span>留言</span><input name="memo" type="text" maxlength="160" placeholder="例：5个链接 / 有无Logo / 期望主题"></label>
+            <p class="td-note">如有Logo图片文件，请在申请后通过邮件或消息发送给我们。</p>
+          </div>
+        </details>
         <label class="td-check"><input type="checkbox" id="tdAgree" name="agree" value="1"><span>我同意收集和使用个人信息。（姓名·联系方式·邮箱 / 用于特卖申请与制作通知 / 不提供给第三方）<b>（必选）</b></span></label>
         <p class="panel-err" id="tdErr" role="alert" hidden></p>
         <button class="btn" type="submit" id="tdSubmit">发送申请表</button>
@@ -1012,7 +1112,7 @@
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "zh", "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "hold": true, "days": [{"n": 1, "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-23T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "距特卖结束还剩", "timer_before": "距特卖开始还剩", "timer_ended": "限时特卖已结束", "timer_hold": "限时特卖等待开启 · 最终审核后开始", "timer_hold_window": "开启时间 · 最终审核后公布", "units": ["天", "时", "分", "秒"], "now_prefix": "现在申请可享", "ended_note": "本期限时特卖已结束，敬请期待下一期。", "day_label": "第{n}天", "day_now": "进行中", "rev_cap": "修改3次", "rev_n": "修改{n}次", "delivery": "{n}小时内交付", "copied_btn": "已复制", "submit": "发送申请表", "sending": "发送中…", "err_form": "请检查姓名、联系方式和邮箱。", "err_agree": "请勾选个人信息收集·使用同意。", "err_send": "目前提交稍有延迟，请再按一次或使用下方方式联系我们。", "f_name": "姓名", "f_phone": "联系方式（手机号）", "f_email": "邮箱", "f_memo": "留言"}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}}, "title": "【72小时限时特卖】7语种电子名片 + 链接中心 1+1 入门套装", "mailSubject": "[72H TIME DEAL]"};</script>
+<script>window.__SE_TD__ = {"code": "zh", "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "hold": true, "days": [{"n": 1, "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-23T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "距特卖结束还剩", "timer_before": "距特卖开始还剩", "timer_ended": "限时特卖已结束", "timer_hold": "限时特卖等待开启 · 最终审核后开始", "timer_hold_window": "开启时间 · 最终审核后公布", "units": ["天", "时", "分", "秒"], "now_prefix": "现在申请可享", "ended_note": "本期限时特卖已结束，敬请期待下一期。", "day_label": "第{n}天", "day_now": "进行中", "rev_cap": "修改3次", "rev_n": "修改{n}次", "delivery": "{n}小时内交付", "copied_btn": "已复制", "submit": "发送申请表", "sending": "发送中…", "err_form": "请检查姓名、联系方式和邮箱。", "err_agree": "请勾选个人信息收集·使用同意。", "err_send": "目前提交稍有延迟，请再按一次或使用下方方式联系我们。", "f_name": "姓名", "f_phone": "联系方式（手机号）", "f_email": "邮箱", "f_memo": "留言", "f_role": "职位 / 一句话介绍", "f_brand": "品牌 / 店铺名称", "f_address": "门店地址（来访路线）", "f_kakao": "KakaoTalk / 咨询链接", "links_legend": "5大链接（有的填）", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "博客 / 官网", "f_theme": "期望主题", "theme_default": "请推荐", "f_payer": "汇款人姓名（如不同）", "hold_btn": "开放准备中 — 最终审核完成后开始受理", "hold_note": "目前正在进行最终审核。开放后可直接在此表单申请，价格与内容不变。"}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}}, "title": "【72小时限时特卖】7语种电子名片 + 链接中心 1+1 入门套装", "mailSubject": "[72H TIME DEAL]"};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 카운트다운 · 기간별 진행 표시 · 계좌 복사 · 신청 모달 ── */
@@ -1024,6 +1124,20 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function fmt(s, n) { return String(s == null ? '' : s).replace('{n}', n); }
 
+  function tdPad2(n) { return (n < 10 ? '0' : '') + n; }
+  function tdFmtDate(ms) {
+    var dt = new Date(ms);
+    return tdPad2(dt.getMonth() + 1) + '.' + tdPad2(dt.getDate()) + ' ' + tdPad2(dt.getHours()) + ':' + tdPad2(dt.getMinutes());
+  }
+  /* 오픈 시점 기준 실제 날짜 동적 계산 (HOLD 중에는 상대 표기 유지) */
+  if (!TD.hold && isFinite(startMs)) {
+    var twEl = document.getElementById('tdTimerWindow');
+    if (twEl) twEl.textContent = tdFmtDate(startMs) + ' – ' + tdFmtDate(startMs + 72 * 3600000);
+    Array.prototype.forEach.call(document.querySelectorAll('.td-day'), function (el, i) {
+      var dd = el.querySelector('.td-day-date');
+      if (dd) dd.textContent = tdFmtDate(startMs + i * 24 * 3600000) + ' – ' + tdFmtDate(startMs + (i + 1) * 24 * 3600000);
+    });
+  }
   var titleEl = document.getElementById('tdTimerTitle');
   var dEl = document.getElementById('tdD'), hEl = document.getElementById('tdH'), mEl = document.getElementById('tdM'), sEl = document.getElementById('tdS');
   var prog = document.getElementById('tdProg'), nowLine = document.getElementById('tdNowLine');
@@ -1176,7 +1290,14 @@
     if (pForm) pForm.hidden = false;
     if (err) err.hidden = true;
     if (fallback) fallback.hidden = true;
-    if (submit) { submit.disabled = false; submit.textContent = TD.i18n.submit; }
+    var holdNote = document.getElementById('tdHoldNote');
+    if (TD.hold) {
+      if (holdNote) holdNote.hidden = false;
+      if (submit) { submit.disabled = true; submit.textContent = I.hold_btn || 'Opening soon'; }
+    } else {
+      if (holdNote) holdNote.hidden = true;
+      if (submit) { submit.disabled = false; submit.textContent = TD.i18n.submit; }
+    }
     Array.prototype.forEach.call(form.querySelectorAll('.has-error'), function (el) { el.classList.remove('has-error'); });
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -1205,8 +1326,14 @@
   if (form) form.addEventListener('submit', async function (ev) {
     ev.preventDefault();
     if (err) err.hidden = true;
+    if (TD.hold) { if (submit) { submit.disabled = true; submit.textContent = I.hold_btn || 'Opening soon'; } return; }
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
+    var role = g('role'), brand = g('brand'), address = g('address'), kakao = g('kakao');
+    var yt = g('youtube'), ig = g('instagram'), tk = g('tiktok'), fb = g('facebook'), web = g('website');
+    var themeEl = form.elements.namedItem('theme');
+    var theme = themeEl && themeEl.value ? themeEl.value : (I.theme_default || '');
+    var payer = g('payer');
     var RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     function fail(fieldId) {
       var box = fieldId ? document.getElementById(fieldId) : null;
@@ -1229,6 +1356,17 @@
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,
+      '직함·한 줄 소개': role || '-',
+      '브랜드/업체명': brand || '-',
+      '사업장 주소': address || '-',
+      '카카오톡/상담 링크': kakao || '-',
+      '유튜브': yt || '-',
+      '인스타그램': ig || '-',
+      '틱톡': tk || '-',
+      '페이스북': fb || '-',
+      '블로그/홈페이지': web || '-',
+      '희망 테마': theme || '-',
+      '입금자명': payer || '-',
       '남기실 말': memo || '-',
       '신청 위치': 'deals 타임딜 (' + TD.code + ')',
       '개인정보 동의': '동의',
@@ -1249,7 +1387,10 @@
       if (err) { err.textContent = I.err_send; err.hidden = false; }
       if (fallback) fallback.hidden = false;
       if (fallbackMail) {
-        var body = TD.title + '\n' + I.f_name + ': ' + name + '\n' + I.f_phone + ': ' + phone + '\n' + I.f_email + ': ' + email + '\n' + I.f_memo + ': ' + (memo || '-');
+        var body = TD.title + '\n' + I.f_name + ': ' + name + '\n' + I.f_phone + ': ' + phone + '\n' + I.f_email + ': ' + email +
+          '\n' + I.f_role + ': ' + (role || '-') + '\n' + I.f_brand + ': ' + (brand || '-') + '\n' + I.f_address + ': ' + (address || '-') + '\n' + I.f_kakao + ': ' + (kakao || '-') +
+          '\n' + I.links_legend + ' — ' + I.f_youtube + ': ' + (yt || '-') + ' / ' + I.f_instagram + ': ' + (ig || '-') + ' / ' + I.f_tiktok + ': ' + (tk || '-') + ' / ' + I.f_facebook + ': ' + (fb || '-') + ' / ' + I.f_website + ': ' + (web || '-') +
+          '\n' + I.f_theme + ': ' + (theme || '-') + ' · ' + I.f_payer + ': ' + (payer || '-') + '\n' + I.f_memo + ': ' + (memo || '-');
         fallbackMail.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(TD.mailSubject + ' ' + TD.title) + '&body=' + encodeURIComponent(body);
       }
     }
