@@ -3607,6 +3607,28 @@ TD_CSS = r"""
     .td-shot-txt span{display:none}
     .td-shot{grid-template-columns:80px minmax(0,1fr)}
   }
+
+  /* ── 1222 디자인 고도화 · 단순함 정리 ──
+     (1) 히어로 뱃지 3개 → 사실 한 줄 텍스트  (2) 비디오 코너 장식선 제거
+     (3) 카드 안 중복 칩 제거  (4) 섹션 여백 리듬 확대  (5) 모바일 히어로 제목 위계  (6) 썸네일 중복 라벨 제거 */
+  .td-hero .cf-corner{display:none}
+  .td-hero .hero-tags{gap:2px 8px; margin-top:12px}
+  .td-hero .hero-tag{border:0; background:transparent; padding:0; min-height:0; font-size:12.5px; font-weight:700; color:var(--ink2)}
+  .td-hero .hero-tag:first-child::before{display:none}
+  .td-hero .hero-tag:not(:last-child)::after{content:"·"; margin-left:6px; color:var(--gold2); font-weight:800}
+  .td-body .slot-tag{display:none}
+  .td-body .body-top{justify-content:flex-start}
+  .td-sec{padding-top:56px}
+  .sec-head{margin-bottom:22px}
+  @media (max-width:860px){
+    .td-sec{padding-top:42px}
+    .sec-head{margin-bottom:18px}
+  }
+  @media (max-width:600px){
+    .td-hero h1{font-size:clamp(25px,6.6vw,30px)}
+    .td-hero .hero-tag{font-size:12px; min-height:0; padding:0}
+    .td-shot-cta{display:none}
+  }
 """
 
 TD_JS = r"""

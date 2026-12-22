@@ -1524,7 +1524,7 @@
     .nx-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(540px 320px at 86% 42%, var(--glow-c) 0%, transparent 70%), radial-gradient(440px 280px at 4% 8%, var(--glow-d) 0%, transparent 72%); }
     .nx-hero-grid { position: relative; z-index: 1; grid-template-columns: minmax(0, 1fr) 288px; column-gap: 40px; }
     .nx-eyebrow { margin: 0 0 14px; display: inline-flex; align-items: center; gap: 9px; font-size: 10.5px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; color: var(--blue-ink); line-height: 1.4; }
-    .nx-eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .75; }
+    .nx-eyebrow::before { display: none; }
     .nx-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue-2); box-shadow: 0 0 0 3px var(--blue-soft); flex: 0 0 auto; }
     .nx-hero-title { font-size: clamp(23px, 3.15vw, 41px); line-height: 1.22; letter-spacing: -.048em; }
     .nx-hero-sub { font-size: 15.5px; line-height: 1.68; max-width: 620px; }
@@ -1549,8 +1549,7 @@
     .nx-video-frame { position: relative; max-width: 288px; padding: 7px; border-radius: 30px; background: linear-gradient(160deg, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .42) 100%); border: 1px solid var(--line); box-shadow: 0 36px 74px -32px rgba(15, 23, 42, .55), inset 0 1px 0 rgba(255, 255, 255, .7); }
     .nx-video-frame video { border-radius: 23px; }
     .nx-video-frame::before, .nx-video-frame::after { content: ""; position: absolute; width: 22px; height: 22px; pointer-events: none; }
-    .nx-video-frame::before { top: -8px; left: -8px; border-top: 2px solid var(--blue-2); border-left: 2px solid var(--blue-2); border-top-left-radius: 12px; }
-    .nx-video-frame::after { bottom: -8px; right: -8px; border-bottom: 2px solid var(--blue-2); border-right: 2px solid var(--blue-2); border-bottom-right-radius: 12px; }
+    .nx-video-frame::before, .nx-video-frame::after { display: none; }
     html[data-theme="green"] .nx-video-frame { background: linear-gradient(160deg, rgba(242, 251, 247, .14) 0%, rgba(242, 251, 247, .04) 100%); box-shadow: 0 36px 74px -32px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(242, 251, 247, .16); }
     html[data-theme="green"] .nx-video-frame::before, html[data-theme="green"] .nx-video-frame::after { border-color: var(--gold); }
     html[data-theme="dark"] .nx-video-frame { background: linear-gradient(160deg, rgba(242, 251, 247, .10) 0%, rgba(242, 251, 247, .03) 100%); box-shadow: 0 36px 74px -32px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(242, 251, 247, .12); }
@@ -1752,7 +1751,8 @@
     /* ── 반응형 (v7에서 덮어쓴 값 재조정) ── */
     @media (max-width: 860px) {
       .nx-hero { padding: 20px 0 14px; }
-      .nx-hero-grid { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "title" "sub" "video" "cta" "stats"; row-gap: 12px; }
+      /* 1222 디자인 고도화 — 모바일 히어로 순서: 제목·설명 다음에 주 버튼을 먼저(첫 화면에서 바로 누를 수 있게) → 영상 → 요약 */
+      .nx-hero-grid { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "title" "sub" "cta" "video" "stats"; row-gap: 12px; }
       .nx-eyebrow { grid-area: eyebrow; margin: 0 0 2px; font-size: 10px; }
       .nx-hero-title { grid-area: title; font-size: clamp(21px, 5.6vw, 28px); line-height: 1.26; }
       .nx-hero-sub { grid-area: sub; margin: 0; font-size: 14px; line-height: 1.62; }

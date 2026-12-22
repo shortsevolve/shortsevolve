@@ -558,13 +558,13 @@ img,svg{max-width:100%}
 .brandtxt strong{font-size:15px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
 .brandtxt span{font-size:9.5px; font-weight:800; letter-spacing:.14em; color:var(--muted)}
 .chip{flex:0 0 auto; margin-inline-start:auto; display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; background:var(--accentsoft); border:1px solid var(--accentline); color:var(--accent); font-size:10.5px; font-weight:900; letter-spacing:.08em}
-.langbar{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; margin:14px 0 0}
-.langbtn{min-height:44px; padding:0 2px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink2); font:inherit; font-size:11.5px; font-weight:800; cursor:pointer; line-height:1}
-.langbtn:hover{border-color:var(--accentline)}
+.langbar{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; margin:14px 0 0}
+.langbtn{min-height:44px; padding:0 2px; border:1px solid transparent; border-radius:10px; background:transparent; color:var(--ink2); font:inherit; font-size:11.5px; font-weight:800; cursor:pointer; line-height:1}
+.langbtn:hover{background:var(--accentsoft); color:var(--accent)}
 .langbtn.is-on{background:var(--accent); border-color:var(--accent); color:var(--accentcontrast)}
-.theme-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:8px 0 0}
-.themebtn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:0 8px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink2); font:inherit; font-size:11.5px; font-weight:800; cursor:pointer; line-height:1}
-.themebtn:hover{border-color:var(--accentline)}
+.theme-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; margin:0}
+.themebtn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:0 8px; border:1px solid transparent; border-radius:10px; background:transparent; color:var(--ink2); font:inherit; font-size:11.5px; font-weight:800; cursor:pointer; line-height:1}
+.themebtn:hover{background:var(--accentsoft)}
 .themebtn.is-on{background:var(--accentsoft); border-color:var(--accentline); color:var(--accent)}
 .tdot{display:inline-block; width:10px; height:10px; border-radius:50%; flex:0 0 auto}
 .tdot-g{background:#34D399}
@@ -745,8 +745,6 @@ CARD_JS = r"""
   /* 다른 샘플 페이지로 프리셋 유지 이동 */
   var hubLink = document.getElementById('hubLink');
   if (hubLink) hubLink.setAttribute('href', '/deals/sample-hub/?preset=' + preset);
-  var portLink = document.getElementById('portLink');
-  if (portLink) portLink.setAttribute('href', '/deals/sample-hub/?preset=' + preset);
 
   /* 3단계 테마 (그린·라이트·다크) */
   var themebtns = document.querySelectorAll('[data-set-theme]');
@@ -964,7 +962,6 @@ def _card_html(payload):
     <header class="card-head">
       <span class="mark" id="brandMark" data-p="mark" aria-hidden="true">{b['mark']}</span>
       <div class="brandtxt"><strong data-p="brand">{t['brand']}</strong><span data-p="brandSub">{b['brandSub']}</span></div>
-      <span class="chip">DEMO</span>
     </header>
     <nav class="langbar" role="group" aria-label="Language · 7 languages">
       {_langbar()}
@@ -996,7 +993,6 @@ def _card_html(payload):
       <button type="button" class="save" id="qrBtn">▦ <span data-i18n="qr_btn">{UI['qr_btn']['ko']}</span></button>
     </div>
     <a class="solid-btn" id="hubLink" href="/deals/sample-hub/?preset=a"><span data-i18n="link_hub">{UI['link_hub']['ko']}</span></a>
-    <a class="text-link" id="portLink" href="/deals/sample-hub/?preset=a"><span data-i18n="link_hub_alt">{UI['link_hub_alt']['ko']}</span></a>
   </main>
   <p class="foot" data-i18n="footnote">{UI['footnote']['ko']}</p>
 </div>
@@ -1068,7 +1064,6 @@ def _hub_html(payload):
     <header class="hub-head">
       <span class="mark" data-p="mark" aria-hidden="true">{b['mark']}</span>
       <div class="brandtxt"><strong data-p="brand">{t['brand']}</strong><span data-p="brandSub">{b['brandSub']}</span></div>
-      <span class="chip">DEMO</span>
     </header>
     <nav class="langbar" role="group" aria-label="Language · 7 languages">
       {_langbar()}
