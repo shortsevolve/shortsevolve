@@ -112,7 +112,7 @@ def check_lang_page_common(code, html):
         f"{code}: expected {EXPECTED_HREFLANG} hreflang alternates (ko + 13 + x-default), got {html.count('rel=\"alternate\" hreflang=')}"
     for h in ["ko"] + LANGS + ["x-default"]:
         assert f'hreflang="{h}"' in html, f"{code}: hreflang {h} missing"
-    sw = re.search(r'<nav class="langs"[^>]*>(.*?)</nav>', html, re.S)
+    sw = re.search(r'<nav class="lang-nav"[^>]*>(.*?)</nav>', html, re.S)
     assert sw and sw.group(1).count("<a href=") == len(ALL), f"{code}: language switcher must list 14 languages"
     for c, path in [("ko", "/deals/")] + [(c, f"/deals/{c}/") for c in LANGS]:
         assert f'href="{path}"' in sw.group(1), f"{code}: language switcher missing {c} ({path})"

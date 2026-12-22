@@ -88,13 +88,21 @@
   .nav-partner:hover{background:var(--coral); transform:translateY(-1px)}
   .nav-partner:active{transform:none}
 
-  /* ── 언어 레일 (14개국어 · 가로 스크롤 칩) ── */
-  .lang-rail{border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(252,250,244,.65), rgba(245,247,243,0))}
-  .langs{display:flex; align-items:center; gap:6px; width:min(1120px,100% - 40px); margin-inline:auto; padding:7px 0; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch}
-  .langs::-webkit-scrollbar{display:none}
-  .langs a{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-height:30px; padding:0 11px; border-radius:999px; border:1px solid var(--line); font-size:11.5px; font-weight:700; line-height:1; text-decoration:none; color:var(--muted); background:var(--paper); white-space:nowrap; transition:border-color .16s ease, color .16s ease, background-color .16s ease}
-  .langs a:hover{border-color:var(--gold2); color:var(--ink)}
-  .langs a.active{background:var(--ink); color:#F8EEDB; border-color:var(--ink); font-weight:800}
+  /* ── 언어 레일 (14개국어 · 글롭 드롭다운) ── */
+  .lang-rail{border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(252,250,244,.65), rgba(245,247,243,0)); z-index:55}
+  .lang-nav{position:relative; display:flex; align-items:center; justify-content:flex-end; width:min(1120px,100% - 40px); margin-inline:auto; padding:7px 0}
+  .lang-toggle{display:inline-flex; align-items:center; gap:7px; min-height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:11.5px; font-weight:800; line-height:1; letter-spacing:.01em; cursor:pointer; white-space:nowrap; transition:border-color .16s ease, color .16s ease, background-color .16s ease, box-shadow .16s ease}
+  .lang-toggle:hover, .lang-toggle[aria-expanded="true"]{border-color:var(--gold2)}
+  .lang-toggle[aria-expanded="true"]{box-shadow:0 10px 24px -16px rgba(0,0,0,.45)}
+  .lang-globe{flex:none; color:var(--gold2)}
+  .lang-caret{flex:none; color:var(--muted); transition:transform .18s ease}
+  .lang-toggle[aria-expanded="true"] .lang-caret{transform:rotate(180deg)}
+  .lang-menu{position:absolute; inset-inline-end:0; top:calc(100% - 1px); z-index:70; display:grid; grid-template-columns:1fr 1fr; gap:2px; min-width:320px; max-height:min(66vh,420px); overflow:auto; margin:0; padding:8px; list-style:none; border-radius:16px; border:1px solid var(--goldline); background:var(--paper); box-shadow:var(--shadow-lg); text-align:start}
+  .lang-menu[hidden]{display:none}
+  .lang-menu li{margin:0}
+  .lang-menu a{display:flex; align-items:center; min-height:38px; padding:0 12px; border-radius:10px; font-size:12.5px; font-weight:700; line-height:1.25; color:var(--ink2); text-decoration:none; white-space:nowrap; transition:background-color .14s ease, color .14s ease}
+  .lang-menu a:hover{background:var(--goldsoft); color:var(--ink)}
+  .lang-menu a.active{background:var(--ink); color:#F8EEDB; font-weight:800}
 
   /* ── 히어로: 카피 + 3D 모션 로고 쇼케이스 글래스 뷰어 ── */
   .hero{position:relative; padding:30px 0 10px; overflow:hidden}
@@ -272,8 +280,10 @@
   @media (max-width:860px){
     :root{ --navh:52px; }
     .wrap{width:min(1120px,100% - 30px)}
-    .langs{width:min(1120px,100% - 30px); padding:6px 0}
-    .langs a{min-height:44px; padding:0 13px; font-size:12px}
+    .lang-nav{width:min(1120px,100% - 30px); padding:6px 0}
+    .lang-toggle{min-height:40px; padding:0 13px; font-size:12px}
+    .lang-menu{min-width:min(330px,calc(100vw - 30px)); max-height:min(62vh,400px)}
+    .lang-menu a{min-height:44px; font-size:13px}
     .brand-txt span{display:none}
     .brand-txt strong{font-size:13px}
     .brand img{width:28px; height:28px}
@@ -366,8 +376,11 @@
   html[data-theme="dark"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(52,211,153,.10) 0%, rgba(5,28,22,0) 70%) no-repeat, var(--bg)}
   html[data-theme="dark"] .topbar{background:rgba(5,28,22,.88)}
   html[data-theme="dark"] .lang-rail{background:linear-gradient(180deg, rgba(9,45,36,.6), rgba(5,28,22,0))}
-  html[data-theme="dark"] .langs a{background:var(--paper); color:var(--muted)}
-  html[data-theme="dark"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; border-color:var(--gold)}
+  html[data-theme="dark"] .lang-toggle{background:var(--paper); color:var(--ink); border-color:var(--line)}
+  html[data-theme="dark"] .lang-menu{background:#0C342A; border-color:var(--goldline)}
+  html[data-theme="dark"] .lang-menu a{color:var(--ink2)}
+  html[data-theme="dark"] .lang-menu a:hover{background:rgba(229,199,107,.14); color:#F2FBF7}
+  html[data-theme="dark"] .lang-menu a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   html[data-theme="dark"] .nav-partner{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   html[data-theme="dark"] .nav-partner:hover{background:#C9472F; color:#fff}
   html[data-theme="dark"] .hero-tag{background:rgba(242,251,247,.06)}
@@ -418,8 +431,11 @@
   html[data-theme="green"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(110,231,183,.12) 0%, rgba(11,78,61,0) 70%) no-repeat, var(--bg)}
   html[data-theme="green"] .topbar{background:rgba(11,78,61,.92)}
   html[data-theme="green"] .lang-rail{background:linear-gradient(180deg, rgba(15,86,68,.6), rgba(11,78,61,0))}
-  html[data-theme="green"] .langs a{background:var(--paper); color:var(--muted)}
-  html[data-theme="green"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; border-color:var(--gold)}
+  html[data-theme="green"] .lang-toggle{background:var(--paper); color:var(--ink); border-color:var(--line)}
+  html[data-theme="green"] .lang-menu{background:#11614E; border-color:var(--goldline)}
+  html[data-theme="green"] .lang-menu a{color:var(--ink2)}
+  html[data-theme="green"] .lang-menu a:hover{background:rgba(229,199,107,.16); color:#F2FBF7}
+  html[data-theme="green"] .lang-menu a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   html[data-theme="green"] .nav-partner{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   html[data-theme="green"] .nav-partner:hover{background:#C9472F; color:#fff}
   html[data-theme="green"] .hero-tag{background:rgba(234,251,243,.10)}
@@ -459,9 +475,9 @@
   /* ── 아랍어 RTL · 다국어 조판 보정 (14개국어) ── */
   html[dir="rtl"] *{letter-spacing:0!important}
   html[dir="rtl"] body{direction:rtl; font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif; line-height:1.75}
-  html[dir="rtl"] .langs, html[dir="rtl"] .gate-tabs, html[dir="rtl"] .trust-in, html[dir="rtl"] .foot-top, html[dir="rtl"] .sec-head{flex-direction:row}
+  html[dir="rtl"] .lang-nav, html[dir="rtl"] .gate-tabs, html[dir="rtl"] .trust-in, html[dir="rtl"] .foot-top, html[dir="rtl"] .sec-head{flex-direction:row}
   html[dir="rtl"] .hero-kicker{flex-direction:row-reverse}
-  html[dir="rtl"] .btn, html[dir="rtl"] .nav-partner, html[dir="rtl"] .langs a, html[dir="rtl"] .gate-tab{text-align:center}
+  html[dir="rtl"] .btn, html[dir="rtl"] .nav-partner, html[dir="rtl"] .lang-menu a, html[dir="rtl"] .gate-tab{text-align:center}
   html[dir="rtl"] .panel input, html[dir="rtl"] .panel select{text-align:right}
   html[dir="rtl"] .td-field select{padding:11px 13px 11px 34px; background-position:18px 20px,13px 20px}
   html[dir="rtl"] .panel input[name="email"]{direction:ltr; text-align:left}
@@ -886,21 +902,8 @@
   </div>
 </header>
 <div class="lang-rail">
-  <nav class="langs" aria-label="Language">
-      <a href="/deals/">한국어</a>
-      <a href="/deals/en/">English</a>
-      <a href="/deals/ja/">日本語</a>
-      <a href="/deals/zh/" class="active">中文</a>
-      <a href="/deals/es/">Español</a>
-      <a href="/deals/fr/">Français</a>
-      <a href="/deals/hi/">हिन्दी</a>
-      <a href="/deals/de/">Deutsch</a>
-      <a href="/deals/ar/">العربية</a>
-      <a href="/deals/pt/">Português</a>
-      <a href="/deals/it/">Italiano</a>
-      <a href="/deals/th/">ไทย</a>
-      <a href="/deals/id/">Bahasa Indonesia</a>
-      <a href="/deals/vi/">Tiếng Việt</a>
+  <nav class="lang-nav" aria-label="Language">
+      <button type="button" class="lang-toggle" aria-expanded="false" aria-controls="langMenu" aria-haspopup="true"><svg class="lang-globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"></path></svg><span class="lang-cur">中文</span><svg class="lang-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg><span class="sr-only"> — Language</span></button><ul class="lang-menu" id="langMenu" hidden><li><a href="/deals/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/deals/en/" lang="en" hreflang="en">English</a></li><li><a href="/deals/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/deals/zh/" class="active" aria-current="true" lang="zh" hreflang="zh">中文</a></li><li><a href="/deals/es/" lang="es" hreflang="es">Español</a></li><li><a href="/deals/fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="/deals/hi/" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="/deals/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/deals/ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="/deals/pt/" lang="pt" hreflang="pt">Português</a></li><li><a href="/deals/it/" lang="it" hreflang="it">Italiano</a></li><li><a href="/deals/th/" lang="th" hreflang="th">ไทย</a></li><li><a href="/deals/id/" lang="id" hreflang="id">Bahasa Indonesia</a></li><li><a href="/deals/vi/" lang="vi" hreflang="vi">Tiếng Việt</a></li></ul>
   </nav>
 </div>
 <main>
@@ -915,7 +918,7 @@
       <figure class="hero-cf">
         <span class="cf-halo" aria-hidden="true"></span>
         <div class="cf-frame">
-          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg" width="720" height="1280" aria-label="会动的3D动态标志 + 电子名片 — Shorts Evolve · 3D动态标志展示">
+          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg" width="720" height="1280" aria-label="3D标志 + 电子名片 — Shorts Evolve · 3D动态标志展示">
             <source src="/deals/assets/starter-showcase-15s.mp4" type="video/mp4">
           </video>
           <span class="cf-glass" aria-hidden="true"></span>
@@ -924,7 +927,7 @@
           <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
           <span class="cf-pill"><i aria-hidden="true"></i>3D动态标志展示</span>
         </div>
-        <figcaption><i aria-hidden="true">▶</i> 会动的3D动态标志 + 电子名片 · <b>3D动态标志展示</b></figcaption>
+        <figcaption><i aria-hidden="true">▶</i> 3D标志 + 电子名片</figcaption>
       </figure>
     </div>
   </section>
@@ -1052,7 +1055,7 @@
   <section class="td-sec" id="apply" aria-labelledby="tdPayTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">04</span>FREE RESERVATION · 0 WON</p>
+        <p class="kicker"><span class="sec-idx">04</span>免费预约 · 0元</p>
         <h2 id="tdPayTitle">免费预约指引 — 先付款0元</h2>
       </div>
       <div class="td-pay">
@@ -1901,6 +1904,37 @@
       e.preventDefault();
     });
     paint(root.getAttribute('data-theme') || DEFAULT);
+  })();
+  </script>
+  <script>/* se-lang-menu — 14개국어 글롭 드롭다운 (버튼 1개 · 바깥 클릭/Esc 닫힘 · ↑↓ 이동) */
+  (function () {
+    var t = document.querySelector('.lang-toggle'), m = document.querySelector('.lang-menu');
+    if (!t || !m) return;
+    function setOpen(open) {
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      m.hidden = !open;
+    }
+    t.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var willOpen = t.getAttribute('aria-expanded') !== 'true';
+      setOpen(willOpen);
+      if (willOpen) { var cur = m.querySelector('a.active') || m.querySelector('a'); if (cur) cur.focus({ preventScroll: true }); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!m.hidden && !m.contains(e.target) && !t.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !m.hidden) { setOpen(false); t.focus(); }
+    });
+    m.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      var links = Array.prototype.slice.call(m.querySelectorAll('a'));
+      var i = links.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      var n = e.key === 'ArrowDown' ? (i + 1) % links.length : (i - 1 + links.length) % links.length;
+      links[n].focus();
+    });
   })();
   </script>
 

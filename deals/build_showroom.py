@@ -344,7 +344,7 @@ UI_EXTRA = {
     "en": {
         "partner_short": "Partners ↗",
         "tag_partner": "Official Partner Products", "tag_ship": "Free Shipping", "tag_zero": "$0 Open Alert · No Card",
-        "cf_cap": "Living 3D Motion Logo + Digital Card", "cf_sec": "3D Motion Logo Showcase", "cf_pill": "3D MOTION LOGO SHOWCASE",
+        "cf_cap": "3D Logo + Digital Card", "cf_sec": "3D Motion Logo Showcase", "cf_pill": "3D MOTION LOGO SHOWCASE",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Today's 5 Players", "show_note": "Official partner products · all free shipping",
         "chip_ship": "Free Shipping", "chip_launch": "Revealed at Launch",
         "price_sub": "$0 free launch reservation", "badge_notify": "Open Alert", "badge_buy": "Buy Now",
@@ -367,7 +367,7 @@ UI_EXTRA = {
     "ja": {
         "partner_short": "出店申請 ↗",
         "tag_partner": "公式提携社商品", "tag_ship": "送料無料", "tag_zero": "0円オープン通知・カード不要",
-        "cf_cap": "生きて動く3Dロゴ + 名刺", "cf_sec": "3Dモーションロゴショーケース", "cf_pill": "3Dモーションロゴショーケース",
+        "cf_cap": "3Dロゴ + 名刺", "cf_sec": "3Dモーションロゴショーケース", "cf_pill": "3Dモーションロゴショーケース",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "今日の5人の主役", "show_note": "公式提携社商品・すべて送料無料",
         "chip_ship": "送料無料", "chip_launch": "公開準備中",
         "price_sub": "0円 無料オープン通知", "badge_notify": "オープン通知", "badge_buy": "今すぐ購入",
@@ -390,7 +390,7 @@ UI_EXTRA = {
     "zh": {
         "partner_short": "合作入驻 ↗",
         "tag_partner": "官方合作品牌商品", "tag_ship": "全场包邮", "tag_zero": "0元开售提醒 · 无需绑卡",
-        "cf_cap": "会动的3D动态标志 + 电子名片", "cf_sec": "3D动态标志展示", "cf_pill": "3D动态标志展示",
+        "cf_cap": "3D标志 + 电子名片", "cf_sec": "3D动态标志展示", "cf_pill": "3D动态标志展示",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "今日5位主角", "show_note": "官方合作商品 · 全部包邮",
         "chip_ship": "包邮", "chip_launch": "开售时公布",
         "price_sub": "0元 开售提醒", "badge_notify": "开售提醒", "badge_buy": "立即购买",
@@ -413,7 +413,7 @@ UI_EXTRA = {
     "es": {
         "partner_short": "Socios ↗",
         "tag_partner": "Productos de socios oficiales", "tag_ship": "Envío gratis", "tag_zero": "Aviso de apertura $0 · Sin tarjeta",
-        "cf_cap": "Logo 3D en movimiento + Tarjeta digital", "cf_sec": "Muestra de logo 3D en movimiento", "cf_pill": "Muestra de logo 3D en movimiento",
+        "cf_cap": "Logo 3D + Tarjeta digital", "cf_sec": "Muestra de logo 3D en movimiento", "cf_pill": "Muestra de logo 3D en movimiento",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Los 5 protagonistas de hoy", "show_note": "Productos de socios oficiales · envío gratis",
         "chip_ship": "Envío gratis", "chip_launch": "Al lanzamiento",
         "price_sub": "Aviso de apertura $0", "badge_notify": "Avisarme", "badge_buy": "Comprar ya",
@@ -436,7 +436,7 @@ UI_EXTRA = {
     "fr": {
         "partner_short": "Partenaires ↗",
         "tag_partner": "Produits de partenaires officiels", "tag_ship": "Livraison offerte", "tag_zero": "Alerte d’ouverture 0 $ · Sans carte",
-        "cf_cap": "Logo 3D animé + Carte de visite numérique", "cf_sec": "Vitrine de logo 3D animé", "cf_pill": "Vitrine de logo 3D animé",
+        "cf_cap": "Logo 3D + Carte de visite", "cf_sec": "Vitrine de logo 3D animé", "cf_pill": "Vitrine de logo 3D animé",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Les 5 vedettes du jour", "show_note": "Produits partenaires officiels · livraison offerte",
         "chip_ship": "Livraison offerte", "chip_launch": "À l’ouverture",
         "price_sub": "Alerte d’ouverture 0 $", "badge_notify": "M’alerter", "badge_buy": "Acheter",
@@ -459,7 +459,7 @@ UI_EXTRA = {
     "hi": {
         "partner_short": "साझेदार ↗",
         "tag_partner": "आधिकारिक साझेदार उत्पाद", "tag_ship": "निःशुल्क डिलीवरी", "tag_zero": "$0 लॉन्च अलर्ट · कार्ड नहीं",
-        "cf_cap": "जीवंत 3D मोशन लोगो + डिजिटल कार्ड", "cf_sec": "3D मोशन लोगो शोकेस", "cf_pill": "3D मोशन लोगो शोकेस",
+        "cf_cap": "3D लोगो + डिजिटल कार्ड", "cf_sec": "3D मोशन लोगो शोकेस", "cf_pill": "3D मोशन लोगो शोकेस",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "आज के 5 सितारे", "show_note": "आधिकारिक साझेदार उत्पाद · सभी निःशुल्क डिलीवरी",
         "chip_ship": "निःशुल्क डिलीवरी", "chip_launch": "लॉन्च पर घोषित",
         "price_sub": "$0 निःशुल्क लॉन्च अलर्ट", "badge_notify": "अलर्ट पाएँ", "badge_buy": "अभी खरीदें",
@@ -482,7 +482,7 @@ UI_EXTRA = {
     "de": {
         "partner_short": "Partner ↗",
         "tag_partner": "Offizielle Partnerprodukte", "tag_ship": "Kostenloser Versand", "tag_zero": "Start-Alarm 0 $ · Keine Karte",
-        "cf_cap": "Lebendiges 3D-Bewegungslogo + Digitale Visitenkarte", "cf_sec": "3D-Bewegungslogo-Showcase", "cf_pill": "3D-Bewegungslogo-Showcase",
+        "cf_cap": "3D-Logo + Digitale Karte", "cf_sec": "3D-Bewegungslogo-Showcase", "cf_pill": "3D-Bewegungslogo-Showcase",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Die 5 Protagonisten von heute", "show_note": "Offizielle Partnerprodukte · alle mit kostenlosem Versand",
         "chip_ship": "Kostenloser Versand", "chip_launch": "Preis zum Start",
         "price_sub": "Kostenloser Start-Alarm ($0)", "badge_notify": "Benachrichtigen", "badge_buy": "Jetzt kaufen",
@@ -505,7 +505,7 @@ UI_EXTRA = {
     "ar": {
         "partner_short": "الشركاء ←",
         "tag_partner": "منتجات الشركاء الرسميين", "tag_ship": "توصيل مجاني", "tag_zero": "تنبيه الإطلاق $0 · بدون بطاقة",
-        "cf_cap": "شعار ثلاثي الأبعاد متحرك + بطاقة رقمية", "cf_sec": "عرض الشعار المتحرك ثلاثي الأبعاد", "cf_pill": "عرض الشعار المتحرك ثلاثي الأبعاد",
+        "cf_cap": "شعار 3D + بطاقة رقمية", "cf_sec": "عرض الشعار المتحرك ثلاثي الأبعاد", "cf_pill": "عرض الشعار المتحرك ثلاثي الأبعاد",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "نجوم اليوم الخمسة", "show_note": "منتجات الشركاء الرسميين · جميعها بتوصيل مجاني",
         "chip_ship": "توصيل مجاني", "chip_launch": "يُعلن عند الإطلاق",
         "price_sub": "تنبيه إطلاق مجاني ($0)", "badge_notify": "أبلغني", "badge_buy": "اشترِ الآن",
@@ -528,7 +528,7 @@ UI_EXTRA = {
     "pt": {
         "partner_short": "Parceiros ↗",
         "tag_partner": "Produtos de parceiros oficiais", "tag_ship": "Frete grátis", "tag_zero": "Aviso de abertura $0 · Sem cartão",
-        "cf_cap": "Logo 3D em movimento + Cartão digital", "cf_sec": "Showcase de logo 3D em movimento", "cf_pill": "Showcase de logo 3D em movimento",
+        "cf_cap": "Logo 3D + Cartão digital", "cf_sec": "Showcase de logo 3D em movimento", "cf_pill": "Showcase de logo 3D em movimento",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Os 5 protagonistas de hoje", "show_note": "Produtos de parceiros oficiais · frete grátis para todos",
         "chip_ship": "Frete grátis", "chip_launch": "Divulgado no lançamento",
         "price_sub": "Aviso de abertura $0", "badge_notify": "Avise-me", "badge_buy": "Comprar agora",
@@ -551,7 +551,7 @@ UI_EXTRA = {
     "it": {
         "partner_short": "Partner ↗",
         "tag_partner": "Prodotti di partner ufficiali", "tag_ship": "Spedizione gratuita", "tag_zero": "Avviso di apertura $0 · Nessuna carta",
-        "cf_cap": "Logo 3D in movimento + Biglietto digitale", "cf_sec": "Showcase del logo 3D in movimento", "cf_pill": "Showcase del logo 3D in movimento",
+        "cf_cap": "Logo 3D + Biglietto digitale", "cf_sec": "Showcase del logo 3D in movimento", "cf_pill": "Showcase del logo 3D in movimento",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "I 5 protagonisti di oggi", "show_note": "Prodotti di partner ufficiali · tutti in spedizione gratuita",
         "chip_ship": "Spedizione gratuita", "chip_launch": "Svelato al lancio",
         "price_sub": "Avviso di apertura $0", "badge_notify": "Avvisami", "badge_buy": "Compra ora",
@@ -574,7 +574,7 @@ UI_EXTRA = {
     "th": {
         "partner_short": "พาร์ตเนอร์ ↗",
         "tag_partner": "สินค้าพาร์ตเนอร์ทางการ", "tag_ship": "ส่งฟรี", "tag_zero": "แจ้งเตือนเปิดตัว $0 · ไม่ใช้บัตร",
-        "cf_cap": "โลโก้ 3D เคลื่อนไหวมีชีวิต + นามบัตรดิจิทัล", "cf_sec": "โชว์เคสโลโก้ 3D เคลื่อนไหว", "cf_pill": "โชว์เคสโลโก้ 3D เคลื่อนไหว",
+        "cf_cap": "โลโก้ 3D + นามบัตรดิจิทัล", "cf_sec": "โชว์เคสโลโก้ 3D เคลื่อนไหว", "cf_pill": "โชว์เคสโลโก้ 3D เคลื่อนไหว",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "5 ดาวเด่นวันนี้", "show_note": "สินค้าพาร์ตเนอร์ทางการ · ส่งฟรีทุกรายการ",
         "chip_ship": "ส่งฟรี", "chip_launch": "ประกาศราคาเมื่อเปิดตัว",
         "price_sub": "แจ้งเตือนเปิดตัวฟรี ($0)", "badge_notify": "แจ้งเตือนฉัน", "badge_buy": "ซื้อเลย",
@@ -597,7 +597,7 @@ UI_EXTRA = {
     "id": {
         "partner_short": "Partner ↗",
         "tag_partner": "Produk Partner Resmi", "tag_ship": "Gratis Ongkir", "tag_zero": "Notifikasi Pembukaan $0 · Tanpa Kartu",
-        "cf_cap": "Logo 3D Bergerak yang Hidup + Kartu Nama Digital", "cf_sec": "Showcase Logo 3D Bergerak", "cf_pill": "Showcase Logo 3D Bergerak",
+        "cf_cap": "Logo 3D + Kartu Nama Digital", "cf_sec": "Showcase Logo 3D Bergerak", "cf_pill": "Showcase Logo 3D Bergerak",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "5 Bintang Hari Ini", "show_note": "Produk partner resmi · semua gratis ongkir",
         "chip_ship": "Gratis ongkir", "chip_launch": "Diumumkan saat peluncuran",
         "price_sub": "Notifikasi pembukaan gratis ($0)", "badge_notify": "Beri Tahu Saya", "badge_buy": "Beli Sekarang",
@@ -620,7 +620,7 @@ UI_EXTRA = {
     "vi": {
         "partner_short": "Đối tác ↗",
         "tag_partner": "Sản phẩm đối tác chính thức", "tag_ship": "Miễn phí giao hàng", "tag_zero": "Thông báo mở bán $0 · Không cần thẻ",
-        "cf_cap": "Logo 3D chuyển động sống động + Danh thiếp số", "cf_sec": "Showcase logo 3D chuyển động", "cf_pill": "Showcase logo 3D chuyển động",
+        "cf_cap": "Logo 3D + Danh thiếp số", "cf_sec": "Showcase logo 3D chuyển động", "cf_pill": "Showcase logo 3D chuyển động",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "5 ngôi sao hôm nay", "show_note": "Sản phẩm đối tác chính thức · tất cả miễn phí giao hàng",
         "chip_ship": "Miễn phí giao hàng", "chip_launch": "Công bố khi ra mắt",
         "price_sub": "Thông báo mở bán miễn phí ($0)", "badge_notify": "Thông báo cho tôi", "badge_buy": "Mua ngay",
@@ -797,6 +797,28 @@ def build_lang_switcher(current_code):
     return "\n      ".join(items)
 
 
+def build_lang_dropdown(current_code):
+    """14개국어 — 글롭 아이콘 + 현재 언어 버튼 하나로 접히는 드롭다운(글래스 메뉴)."""
+    cur_name = "한국어" if current_code == "ko" else LANGS[current_code]["name"]
+    items = []
+    ko_cls = ' class="active" aria-current="true"' if current_code == "ko" else ''
+    items.append(f'<li><a href="/deals/"{ko_cls} lang="ko" hreflang="ko">한국어</a></li>')
+    for code, info in LANGS.items():
+        cls = ' class="active" aria-current="true"' if code == current_code else ''
+        items.append(f'<li><a href="{info["path"]}"{cls} lang="{code}" hreflang="{code}">{esc(info["name"])}</a></li>')
+    globe = ('<svg class="lang-globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+             'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path>'
+             '<path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"></path></svg>')
+    caret = ('<svg class="lang-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+             'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<path d="M6 9l6 6 6-6"></path></svg>')
+    return ('<button type="button" class="lang-toggle" aria-expanded="false" aria-controls="langMenu" aria-haspopup="true">'
+            + globe + f'<span class="lang-cur">{esc(cur_name)}</span>' + caret
+            + '<span class="sr-only"> — Language</span></button>'
+            + '<ul class="lang-menu" id="langMenu" hidden>' + "".join(items) + '</ul>')
+
+
 def _brand_name(data, s):
     if s.get("brand"):
         return s["brand"]
@@ -926,13 +948,21 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .nav-partner:hover{background:var(--coral); transform:translateY(-1px)}
   .nav-partner:active{transform:none}
 
-  /* ── 언어 레일 (14개국어 · 가로 스크롤 칩) ── */
-  .lang-rail{border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(252,250,244,.65), rgba(245,247,243,0))}
-  .langs{display:flex; align-items:center; gap:6px; width:min(1120px,100% - 40px); margin-inline:auto; padding:7px 0; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch}
-  .langs::-webkit-scrollbar{display:none}
-  .langs a{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-height:30px; padding:0 11px; border-radius:999px; border:1px solid var(--line); font-size:11.5px; font-weight:700; line-height:1; text-decoration:none; color:var(--muted); background:var(--paper); white-space:nowrap; transition:border-color .16s ease, color .16s ease, background-color .16s ease}
-  .langs a:hover{border-color:var(--gold2); color:var(--ink)}
-  .langs a.active{background:var(--ink); color:#F8EEDB; border-color:var(--ink); font-weight:800}
+  /* ── 언어 레일 (14개국어 · 글롭 드롭다운) ── */
+  .lang-rail{border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(252,250,244,.65), rgba(245,247,243,0)); z-index:55}
+  .lang-nav{position:relative; display:flex; align-items:center; justify-content:flex-end; width:min(1120px,100% - 40px); margin-inline:auto; padding:7px 0}
+  .lang-toggle{display:inline-flex; align-items:center; gap:7px; min-height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:11.5px; font-weight:800; line-height:1; letter-spacing:.01em; cursor:pointer; white-space:nowrap; transition:border-color .16s ease, color .16s ease, background-color .16s ease, box-shadow .16s ease}
+  .lang-toggle:hover, .lang-toggle[aria-expanded="true"]{border-color:var(--gold2)}
+  .lang-toggle[aria-expanded="true"]{box-shadow:0 10px 24px -16px rgba(0,0,0,.45)}
+  .lang-globe{flex:none; color:var(--gold2)}
+  .lang-caret{flex:none; color:var(--muted); transition:transform .18s ease}
+  .lang-toggle[aria-expanded="true"] .lang-caret{transform:rotate(180deg)}
+  .lang-menu{position:absolute; inset-inline-end:0; top:calc(100% - 1px); z-index:70; display:grid; grid-template-columns:1fr 1fr; gap:2px; min-width:320px; max-height:min(66vh,420px); overflow:auto; margin:0; padding:8px; list-style:none; border-radius:16px; border:1px solid var(--goldline); background:var(--paper); box-shadow:var(--shadow-lg); text-align:start}
+  .lang-menu[hidden]{display:none}
+  .lang-menu li{margin:0}
+  .lang-menu a{display:flex; align-items:center; min-height:38px; padding:0 12px; border-radius:10px; font-size:12.5px; font-weight:700; line-height:1.25; color:var(--ink2); text-decoration:none; white-space:nowrap; transition:background-color .14s ease, color .14s ease}
+  .lang-menu a:hover{background:var(--goldsoft); color:var(--ink)}
+  .lang-menu a.active{background:var(--ink); color:#F8EEDB; font-weight:800}
 
   /* ── 히어로: 카피 + 3D 모션 로고 쇼케이스 글래스 뷰어 ── */
   .hero{position:relative; padding:30px 0 10px; overflow:hidden}
@@ -1110,8 +1140,10 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   @media (max-width:860px){
     :root{ --navh:52px; }
     .wrap{width:min(1120px,100% - 30px)}
-    .langs{width:min(1120px,100% - 30px); padding:6px 0}
-    .langs a{min-height:44px; padding:0 13px; font-size:12px}
+    .lang-nav{width:min(1120px,100% - 30px); padding:6px 0}
+    .lang-toggle{min-height:40px; padding:0 13px; font-size:12px}
+    .lang-menu{min-width:min(330px,calc(100vw - 30px)); max-height:min(62vh,400px)}
+    .lang-menu a{min-height:44px; font-size:13px}
     .brand-txt span{display:none}
     .brand-txt strong{font-size:13px}
     .brand img{width:28px; height:28px}
@@ -1204,8 +1236,11 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   html[data-theme="dark"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(52,211,153,.10) 0%, rgba(5,28,22,0) 70%) no-repeat, var(--bg)}
   html[data-theme="dark"] .topbar{background:rgba(5,28,22,.88)}
   html[data-theme="dark"] .lang-rail{background:linear-gradient(180deg, rgba(9,45,36,.6), rgba(5,28,22,0))}
-  html[data-theme="dark"] .langs a{background:var(--paper); color:var(--muted)}
-  html[data-theme="dark"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; border-color:var(--gold)}
+  html[data-theme="dark"] .lang-toggle{background:var(--paper); color:var(--ink); border-color:var(--line)}
+  html[data-theme="dark"] .lang-menu{background:#0C342A; border-color:var(--goldline)}
+  html[data-theme="dark"] .lang-menu a{color:var(--ink2)}
+  html[data-theme="dark"] .lang-menu a:hover{background:rgba(229,199,107,.14); color:#F2FBF7}
+  html[data-theme="dark"] .lang-menu a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   html[data-theme="dark"] .nav-partner{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   html[data-theme="dark"] .nav-partner:hover{background:#C9472F; color:#fff}
   html[data-theme="dark"] .hero-tag{background:rgba(242,251,247,.06)}
@@ -1256,8 +1291,11 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   html[data-theme="green"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(110,231,183,.12) 0%, rgba(11,78,61,0) 70%) no-repeat, var(--bg)}
   html[data-theme="green"] .topbar{background:rgba(11,78,61,.92)}
   html[data-theme="green"] .lang-rail{background:linear-gradient(180deg, rgba(15,86,68,.6), rgba(11,78,61,0))}
-  html[data-theme="green"] .langs a{background:var(--paper); color:var(--muted)}
-  html[data-theme="green"] .langs a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; border-color:var(--gold)}
+  html[data-theme="green"] .lang-toggle{background:var(--paper); color:var(--ink); border-color:var(--line)}
+  html[data-theme="green"] .lang-menu{background:#11614E; border-color:var(--goldline)}
+  html[data-theme="green"] .lang-menu a{color:var(--ink2)}
+  html[data-theme="green"] .lang-menu a:hover{background:rgba(229,199,107,.16); color:#F2FBF7}
+  html[data-theme="green"] .lang-menu a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   html[data-theme="green"] .nav-partner{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   html[data-theme="green"] .nav-partner:hover{background:#C9472F; color:#fff}
   html[data-theme="green"] .hero-tag{background:rgba(234,251,243,.10)}
@@ -1297,9 +1335,9 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   /* ── 아랍어 RTL · 다국어 조판 보정 (14개국어) ── */
   html[dir="rtl"] *{letter-spacing:0!important}
   html[dir="rtl"] body{direction:rtl; font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif; line-height:1.75}
-  html[dir="rtl"] .langs, html[dir="rtl"] .gate-tabs, html[dir="rtl"] .trust-in, html[dir="rtl"] .foot-top, html[dir="rtl"] .sec-head{flex-direction:row}
+  html[dir="rtl"] .lang-nav, html[dir="rtl"] .gate-tabs, html[dir="rtl"] .trust-in, html[dir="rtl"] .foot-top, html[dir="rtl"] .sec-head{flex-direction:row}
   html[dir="rtl"] .hero-kicker{flex-direction:row-reverse}
-  html[dir="rtl"] .btn, html[dir="rtl"] .nav-partner, html[dir="rtl"] .langs a, html[dir="rtl"] .gate-tab{text-align:center}
+  html[dir="rtl"] .btn, html[dir="rtl"] .nav-partner, html[dir="rtl"] .lang-menu a, html[dir="rtl"] .gate-tab{text-align:center}
   html[dir="rtl"] .panel input, html[dir="rtl"] .panel select{text-align:right}
   html[dir="rtl"] .td-field select{padding:11px 13px 11px 34px; background-position:18px 20px,13px 20px}
   html[dir="rtl"] .panel input[name="email"]{direction:ltr; text-align:left}
@@ -1381,6 +1419,37 @@ THEME_JS = """  <script>/* se-theme-switch — 3단계 테마 [그린 | 라이�
       e.preventDefault();
     });
     paint(root.getAttribute('data-theme') || DEFAULT);
+  })();
+  </script>
+  <script>/* se-lang-menu — 14개국어 글롭 드롭다운 (버튼 1개 · 바깥 클릭/Esc 닫힘 · ↑↓ 이동) */
+  (function () {
+    var t = document.querySelector('.lang-toggle'), m = document.querySelector('.lang-menu');
+    if (!t || !m) return;
+    function setOpen(open) {
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      m.hidden = !open;
+    }
+    t.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var willOpen = t.getAttribute('aria-expanded') !== 'true';
+      setOpen(willOpen);
+      if (willOpen) { var cur = m.querySelector('a.active') || m.querySelector('a'); if (cur) cur.focus({ preventScroll: true }); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!m.hidden && !m.contains(e.target) && !t.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !m.hidden) { setOpen(false); t.focus(); }
+    });
+    m.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      var links = Array.prototype.slice.call(m.querySelectorAll('a'));
+      var i = links.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      var n = e.key === 'ArrowDown' ? (i + 1) % links.length : (i - 1 + links.length) % links.length;
+      links[n].focus();
+    });
   })();
   </script>
 """
@@ -1621,7 +1690,7 @@ def render_lang_page(data, code, ui):
     mode = data.get("mode", "standby")
     robots = '<meta name="robots" content="noindex, nofollow">' if mode == "standby" else '<meta name="robots" content="index, follow">'
     hreflang = build_hreflang()
-    switcher = build_lang_switcher(code)
+    switcher = build_lang_dropdown(code)
     jsonld = build_json_ld(data, code)
     ext = UI_EXTRA.get(code) or UI_EXTRA["en"]
     u = dict(ui)
@@ -1672,7 +1741,7 @@ def render_lang_page(data, code, ui):
   </div>
 </header>
 <div class="lang-rail">
-  <nav class="langs" aria-label="Language">
+  <nav class="lang-nav" aria-label="Language">
       {switcher}
   </nav>
 </div>
@@ -1701,7 +1770,7 @@ def render_lang_page(data, code, ui):
           <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
           <span class="cf-pill"><i aria-hidden="true"></i>{esc(ext["cf_pill"])}</span>
         </div>
-        <figcaption><i aria-hidden="true">▶</i> {esc(ext["cf_cap"])} · <b>{esc(ext["cf_sec"])}</b></figcaption>
+        <figcaption><i aria-hidden="true">▶</i> {esc(ext["cf_cap"])}</figcaption>
       </figure>
     </div>
   </section>
@@ -1834,9 +1903,6 @@ def render_lang_page(data, code, ui):
         if (btn) btn.click();
       }});
     }}
-    var rail = document.querySelector('.langs');
-    var cur = rail && rail.querySelector('a.active');
-    if (rail && cur) {{ try {{ var rr = rail.getBoundingClientRect(), cr = cur.getBoundingClientRect(); rail.scrollLeft += (cr.left - rr.left) - (rr.width - cr.width) / 2; }} catch (e) {{}} }}
   }})();
 </script>
 {_modal_html(u, close_label)}
@@ -1849,7 +1915,7 @@ def render_lang_page(data, code, ui):
 UI_EXTRA["ko"] = {
     "partner_short": "제휴사 입점 ↗",
     "tag_partner": "공식 제휴사 상품", "tag_ship": "무료배송", "tag_zero": "결제 0원 오픈 알림",
-    "cf_cap": "살아 움직이는 3D 로고 + 명함", "cf_sec": "3D 모션 로고 쇼케이스", "cf_pill": "3D 모션 로고 쇼케이스",
+    "cf_cap": "3D 로고 + 명함", "cf_sec": "3D 모션 로고 쇼케이스", "cf_pill": "3D 모션 로고 쇼케이스",
     "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "오늘의 5인 선수", "show_note": "공식 제휴사 상품 · 전부 무료배송",
     "chip_ship": "무료배송", "chip_launch": "입점 확정 후 공개",
     "price_sub": "결제 0원 오픈 알림", "badge_notify": "오픈 알림", "badge_buy": "바로 구매",
@@ -2008,7 +2074,7 @@ def render_ko_slot_page(data, s):
   </div>
 </header>
 <div class="lang-rail">
-  <nav class="langs" aria-label="Language">{build_lang_switcher("ko")}</nav>
+  <nav class="lang-nav" aria-label="Language">{build_lang_dropdown("ko")}</nav>
 </div>
 <main>
   <section class="hero" aria-labelledby="heroTitle">
@@ -2035,7 +2101,7 @@ def render_ko_slot_page(data, s):
           <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
           <span class="cf-pill"><i aria-hidden="true"></i>3D 모션 로고 쇼케이스</span>
         </div>
-        <figcaption><i aria-hidden="true">▶</i> 살아 움직이는 3D 로고 + 명함 · <b>3D 모션 로고 쇼케이스</b></figcaption>
+        <figcaption><i aria-hidden="true">▶</i> 3D 로고 + 명함</figcaption>
       </figure>
     </div>
   </section>
@@ -2730,7 +2796,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
           <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
           <span class="cf-pill"><i aria-hidden="true"></i>3D 모션 로고 쇼케이스</span>
         </div>
-        <figcaption><i aria-hidden="true">▶</i> 살아 움직이는 3D 로고 + 명함 · <b>3D 모션 로고 쇼케이스</b></figcaption>
+        <figcaption><i aria-hidden="true">▶</i> 3D 로고 + 명함</figcaption>
       </figure>
     </div>
   </section>
@@ -4370,11 +4436,7 @@ def render_td_page(data, code, slot=None):
     if slot2:
         jsonld = jsonld + "\n" + _td2_jsonld(data, slot2, code, canonical + "#deal2")
 
-    rail_items = ['<a href="/deals/"' + (' class="active"' if code == "ko" else '') + '>한국어</a>']
-    for c, info in LANGS.items():
-        cls = ' class="active"' if c == code else ''
-        rail_items.append(f'<a href="{info["path"]}"{cls}>{esc(info["name"])}</a>')
-    rail = "\n      ".join(rail_items)
+    rail = build_lang_dropdown(code)
 
     tags = "".join(f'<span class="hero-tag">{esc(x)}</span>' for x in t["tags"])
     units = t["units"]
@@ -4555,7 +4617,7 @@ def render_td_page(data, code, slot=None):
   </div>
 </header>
 <div class="lang-rail">
-  <nav class="langs" aria-label="Language">
+  <nav class="lang-nav" aria-label="Language">
       {rail}
   </nav>
 </div>
@@ -4580,7 +4642,7 @@ def render_td_page(data, code, slot=None):
           <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
           <span class="cf-pill"><i aria-hidden="true"></i>{esc(ext["cf_pill"])}</span>
         </div>
-        <figcaption><i aria-hidden="true">▶</i> {esc(ext["cf_cap"])} · <b>{esc(ext["cf_sec"])}</b></figcaption>
+        <figcaption><i aria-hidden="true">▶</i> {esc(ext["cf_cap"])}</figcaption>
       </figure>
     </div>
   </section>
@@ -4965,10 +5027,7 @@ def render_logo2_slot_page(data, slot2):
     p2_price = _td_money(slot2.get("price_krw"), "ko")
     p2_regular = _td_money(slot2.get("price_regular_krw"), "ko")
 
-    rail_items = ['<a href="/deals/" class="active">한국어</a>']
-    for c, info in LANGS.items():
-        rail_items.append(f'<a href="{info["path"]}">{esc(info["name"])}</a>')
-    rail = "\n      ".join(rail_items)
+    rail = build_lang_dropdown("ko")
 
     tags = "".join(f'<span class="hero-tag">{esc(x)}</span>' for x in lp.get("tags", []))
     what_html = "\n        ".join(
@@ -5046,7 +5105,7 @@ def render_logo2_slot_page(data, slot2):
   </div>
 </header>
 <div class="lang-rail">
-  <nav class="langs" aria-label="Language">
+  <nav class="lang-nav" aria-label="Language">
       {rail}
   </nav>
 </div>
