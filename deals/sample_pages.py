@@ -80,6 +80,15 @@ UI = {
         "Scannez pour ouvrir cette carte numérique de démonstration.",
         "स्कैन करें और यह डेमो डिजिटल कार्ड खोलें।",
     ),
+    "qr_desc_hub": bt(
+        "스캔하면 이 데모 링크허브가 열립니다.",
+        "Scan to open this demo link hub.",
+        "スキャンするとこのデモリンクハブが開きます。",
+        "扫码即可打开本演示链接中心。",
+        "Escanea para abrir este hub de enlaces de demostración.",
+        "Scannez pour ouvrir ce hub de liens de démonstration.",
+        "स्कैन करें और यह डेमो लिंक हब खोलें।",
+    ),
     "close": bt(
         "닫기", "Close", "閉じる", "关闭", "Cerrar", "Fermer", "बंद करें",
     ),
@@ -816,7 +825,7 @@ HUB_JS = r"""
     }
     document.title = (cur.basics.docHub[lang] || '') + ' | EVOLVE GATE';
     txt('#qrTitle', UI.qr_title[lang]);
-    txt('#qrDesc', UI.qr_desc[lang]);
+    txt('#qrDesc', UI.qr_desc_hub[lang]);
   }
 
   var toastEl = document.getElementById('toast');
@@ -1097,7 +1106,7 @@ def _hub_html(payload):
     <button class="modal-x" type="button" aria-label="{UI['close']['ko']}" data-qr-close>✕</button>
     <h2 id="qrTitle">{UI['qr_title']['ko']}</h2>
     <div class="qr-box" id="qrBox">{b['hubQr']}</div>
-    <p class="modal-desc" id="qrDesc">{UI['qr_desc']['ko']}</p>
+    <p class="modal-desc" id="qrDesc">{UI['qr_desc_hub']['ko']}</p>
   </div>
 </div>
 

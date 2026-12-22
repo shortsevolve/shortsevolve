@@ -1,0 +1,4 @@
+{
+  "_note": "실제 고객 후기·질문만 등록합니다. 가짜 후기·허위 수치 절대 금지. 각 항목: {id, type: review|question, name, date: YYYY-MM-DD, text, helpful(실제 도움돼요 수)}. 실제 후기가 들어오면 여기에 추가하고 build_showroom.py를 다시 실행하세요.",
+  "reviews": []
+}

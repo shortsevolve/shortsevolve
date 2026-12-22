@@ -916,7 +916,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .topbar{position:sticky; top:0; z-index:60; background:rgba(252,249,243,.9); -webkit-backdrop-filter:blur(18px) saturate(1.25); backdrop-filter:blur(18px) saturate(1.25); border-bottom:1px solid var(--line)}
   .topbar::before{content:""; position:absolute; left:0; right:0; top:0; height:1px; pointer-events:none; background:linear-gradient(90deg,transparent 2%, var(--gold2) 24%, #C9A548 50%, var(--gold2) 76%, transparent 98%); opacity:.65}
   .nav{display:flex; align-items:center; gap:10px; min-height:var(--navh)}
-  .brand{display:flex; align-items:center; gap:10px; min-width:0; text-decoration:none; color:inherit}
+  .brand{display:flex; align-items:center; gap:10px; min-width:44px; min-height:44px; text-decoration:none; color:inherit}
   .brand img{width:32px; height:32px; border-radius:50%; object-fit:cover; flex:0 0 auto; box-shadow:0 0 0 1px var(--goldline), 0 6px 14px -8px rgba(0,0,0,.5)}
   .brand-txt{display:flex; flex-direction:column; line-height:1.12; min-width:0}
   .brand-txt strong{font-size:14px; font-weight:900; letter-spacing:.02em; white-space:nowrap; color:var(--ink)}
@@ -2156,7 +2156,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
   /* ── 상단 바 ── */
   .topbar{position:sticky; top:0; z-index:60; background:rgba(252,249,243,.9); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-bottom:1px solid var(--line)}
   .nav{display:flex; align-items:center; gap:10px; height:var(--navh)}
-  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand{display:flex; align-items:center; gap:10px; min-width:44px; min-height:44px}
   .brand img{width:32px; height:32px; border-radius:50%; object-fit:cover; flex:0 0 auto; box-shadow:0 0 0 1px var(--gold-line)}
   .brand-txt{display:flex; flex-direction:column; line-height:1.15; min-width:0}
   .brand-txt strong{font-size:14px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
@@ -3366,6 +3366,24 @@ def _td_fmt(s, **kw):
     return out
 
 
+TD_REVIEWS_FILE = os.path.join(BASE_DIR, "reviews.json")
+_TD_REVIEWS = None
+
+
+def _td_reviews():
+    """실제 고객 후기·질문만 (reviews.json). 가짜 후기·허위 수치 금지 — 비어 있으면 빈 배열."""
+    global _TD_REVIEWS
+    if _TD_REVIEWS is None:
+        try:
+            with open(TD_REVIEWS_FILE, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+            items = raw.get("reviews") if isinstance(raw, dict) else raw
+            _TD_REVIEWS = [r for r in (items or []) if isinstance(r, dict) and str(r.get("text") or "").strip()]
+        except Exception:
+            _TD_REVIEWS = []
+    return _TD_REVIEWS
+
+
 def _td_short_dt(iso):
     try:
         return datetime.fromisoformat(iso).astimezone(KST).strftime("%m.%d %H:%M")
@@ -3436,16 +3454,12 @@ TD_CSS = r"""
   .td-pay-price b{font-size:28px; font-weight:900; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums}
   .td-pay-price s{font-size:13px; color:var(--muted2)}
   .td-pay .btn{margin-top:16px}
-  .td-bank{display:flex; flex-direction:column}
-  .td-bank-name{margin:0; font-size:13px; color:var(--ink2)}
-  .td-bank-name b{font-weight:800; color:var(--ink)}
-  .td-acct{margin:10px 0 0; font-size:clamp(22px,4vw,30px); font-weight:900; letter-spacing:.04em; color:var(--ink); line-height:1.2}
-  .td-copy{margin-top:12px; min-height:44px; padding:0 14px; border-radius:12px; border:1px solid var(--goldline); background:var(--paper); color:var(--ink); font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; transition:border-color .16s ease, color .16s ease, background-color .16s ease}
-  .td-copy:hover{border-color:var(--gold2); color:var(--gold2)}
-  .td-copy.is-copied{border-color:var(--gold2); background:var(--goldsoft); color:var(--gold2)}
-  .td-bank-meta{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:4px}
-  .td-bank-meta p{margin:0; font-size:11.5px; line-height:1.65; color:var(--muted)}
-  .td-bank-meta b{color:var(--ink); font-weight:800; font-size:12px}
+  .td-flow{display:flex; flex-direction:column}
+  .td-flow-list{margin:12px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px}
+  .td-flow-list li{display:flex; align-items:center; gap:10px; padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--paper); min-width:0}
+  .td-flow-n{flex:0 0 auto; display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--goldsoft); border:1px solid var(--goldline); color:var(--gold2); font-size:12px; font-weight:900; line-height:1; direction:ltr}
+  .td-flow-list b{font-size:13px; font-weight:800; line-height:1.45; color:var(--ink); overflow-wrap:anywhere}
+  .td-flow .td-note{margin-top:12px}
 
   /* ── 타임딜 신청 모달 ── */
   .td-field{display:block; margin-top:10px; min-width:0}
@@ -3509,11 +3523,43 @@ TD_CSS = r"""
   .td-shot-btn:hover{background:var(--coral)}
   html[data-theme="dark"] .td-shot-btn, html[data-theme="green"] .td-shot-btn{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   .td-shot-frame:focus-visible, .td-shot-btn:focus-visible, .td-preset:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
-  .td-motion-panel{width:min(400px,100%); text-align:center}
+  .td-motion-panel{width:min(420px,100%); text-align:center}
   .td-motion-panel h2{padding-inline-end:40px}
   .td-motion-panel video{display:block; width:min(260px,100%); max-height:58vh; margin:14px auto 0; border-radius:16px; background:#071F19; object-fit:contain}
+  .td-motion-more{margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
+  .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
+  .td-motion-more video{width:min(150px,56%); margin-top:8px}
   .td-gallery-cta{margin-top:16px}
-  .td-done-bank{margin:12px 0 0; padding:10px 12px; border-radius:12px; border:1px dashed var(--goldline); background:var(--goldsoft); font-size:12.5px; font-weight:800; color:var(--ink)}
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건) ── */
+  .td-reviews{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
+  .td-review-list{min-height:180px}
+  .td-review-count{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.03em}
+  .td-review-empty{margin-top:14px; padding:22px 14px; border:1px dashed var(--goldline); border-radius:16px; text-align:center; background:var(--goldsoft)}
+  .td-review-empty[hidden]{display:none}
+  .td-review-empty-ic{display:inline-grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--paper); border:1px solid var(--goldline); font-size:18px; color:var(--gold2)}
+  .td-review-empty b{display:block; margin-top:10px; font-size:15px; font-weight:800; color:var(--ink)}
+  .td-review-empty p{margin:4px 0 0; font-size:12.5px; font-weight:700; color:var(--muted)}
+  .td-review-card{padding:14px 14px 12px; margin-top:10px; border:1px solid var(--line); border-radius:16px; background:var(--paper); min-width:0}
+  .td-review-meta{display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; min-width:0}
+  .td-review-type{display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; background:var(--goldsoft); border:1px solid var(--goldline); color:var(--gold2); font-size:10.5px; font-weight:800}
+  .td-review-meta b{font-size:12.5px; font-weight:800; color:var(--ink); overflow-wrap:anywhere}
+  .td-review-date{font-size:11px; font-weight:600; color:var(--muted2)}
+  .td-review-text{margin:8px 0 0; font-size:13px; line-height:1.65; color:var(--ink2); white-space:pre-wrap; overflow-wrap:anywhere}
+  .td-review-like{display:inline-flex; align-items:center; gap:6px; margin-top:10px; min-height:40px; padding:0 12px; border:1px solid var(--goldline); border-radius:999px; background:var(--paper); color:var(--ink); font:inherit; font-size:12px; font-weight:800; cursor:pointer}
+  .td-review-like:hover{border-color:var(--gold2); color:var(--gold2)}
+  .td-review-like.is-on{border-color:var(--gold2); background:var(--goldsoft); color:var(--gold2)}
+  .td-review-like-n{font-variant-numeric:tabular-nums; direction:ltr}
+  .td-review-form-title{margin:0; font-size:17px; font-weight:800; color:var(--ink)}
+  .td-review-form-note{margin:6px 0 0; font-size:12px; line-height:1.6; color:var(--muted)}
+  .td-review-types{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+  .td-review-types label{display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:999px; background:var(--paper); font-size:12.5px; font-weight:800; color:var(--ink2); cursor:pointer}
+  .td-review-types input{width:18px; height:18px; accent-color:var(--coral)}
+  .td-review-types label:has(input:checked){border-color:var(--gold2); background:var(--goldsoft); color:var(--ink)}
+  .td-review-form-wrap textarea{width:100%; min-height:110px; padding:11px 13px; border:1px solid var(--line); border-radius:11px; font:inherit; font-size:14px; line-height:1.55; background:var(--paper); color:var(--ink); resize:vertical}
+  .td-review-form-wrap textarea:focus{outline:none; border-color:var(--gold2); box-shadow:0 0 0 3px rgba(169,133,75,.16)}
+  .td-review-form-wrap .td-field.has-error textarea{border-color:var(--danger); box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+  .td-review-done{margin:12px 0 0; padding:10px 12px; border-radius:12px; border:1px solid var(--goldline); background:var(--goldsoft); font-size:12.5px; font-weight:800; color:var(--ink)}
+  .td-review-done[hidden]{display:none}
   .td-fallback{margin-top:10px; display:flex; flex-direction:column; gap:6px}
   .td-fallback a{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:12px; background:var(--paper); font-size:12.5px; font-weight:800; color:var(--ink)}
   .biz{margin:14px 0 0; font-size:11px; line-height:1.7; color:var(--muted2)}
@@ -3527,6 +3573,7 @@ TD_CSS = r"""
     .td-body{padding:22px 20px 24px}
     .td-days{grid-template-columns:1fr}
     .td-pay{grid-template-columns:1fr}
+    .td-reviews{grid-template-columns:1fr}
     .td-panel{padding:20px 16px}
     .td-sec{padding-top:30px}
     .td-timer-grid{gap:6px}
@@ -3568,12 +3615,10 @@ TD_CSS = r"""
     .td-day-date{font-size:12px}
     .td-tier-range{font-size:12px}
     .td-price-note, .td-price-alt{font-size:12px}
-    .td-bank-meta p{font-size:12px}
     .td-now{min-height:36px; font-size:12px}
     .td-gate-tab, .td-chip{min-height:44px}
     .td-now-chip{min-height:26px; font-size:10.5px}
     .td-shot-no{width:20px; height:20px; font-size:10px}
-    .td-copy{min-height:48px}
     .td-tier-label{min-height:30px; font-size:12px}
     .source-link, .td-steps-chip{min-height:44px}
     .hero-kicker{font-size:11.5px; letter-spacing:.06em}
@@ -3628,12 +3673,16 @@ TD_CSS = r"""
     .td-hero h1{font-size:clamp(25px,6.6vw,30px)}
     .td-hero .hero-tag{font-size:12px; min-height:0; padding:0}
     .td-shot-cta{display:none}
+    .td-review-like{min-height:44px; font-size:13px}
+    .td-review-text{font-size:14px}
+    .td-review-form-wrap textarea{font-size:16px}
+    .td-flow-list b{font-size:14px}
   }
 """
 
 TD_JS = r"""
 <script>
-/* ── 1호 72시간 타임딜: 카운트다운 · 기간별 진행 표시 · 계좌 복사 · 신청 모달 ── */
+/* ── 1호 72시간 타임딜: 무료 예약 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 무료 예약 신청 · 후기/질문 ── */
 (function () {
   'use strict';
   var TD = window.__SE_TD__ || {};
@@ -3723,30 +3772,6 @@ TD_JS = r"""
   }
   if (isFinite(startMs) && isFinite(endMs)) { tick(); setInterval(tick, 1000); }
 
-  /* 계좌번호 원터치 복사 */
-  function fallbackCopy(v) {
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = v; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-    } catch (e) {}
-  }
-  function flashCopied(b) {
-    if (!b.getAttribute('data-label')) b.setAttribute('data-label', b.textContent);
-    var old = b.getAttribute('data-label');
-    b.textContent = I.copied_btn || 'Copied';
-    b.classList.add('is-copied');
-    setTimeout(function () { b.textContent = old; b.classList.remove('is-copied'); }, 1800);
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
-    b.addEventListener('click', function () {
-      var val = b.getAttribute('data-copy') || '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(function () { flashCopied(b); }, function () { fallbackCopy(val); flashCopied(b); });
-      } else { fallbackCopy(val); flashCopied(b); }
-    });
-  });
-
   /* ── 실제 체험 샘플: 샘플 A·B·C 프리셋 탭 + 5초 3D 모션 로고 모달 ── */
   var SM = TD.samples || {};
   var presetTabs = Array.prototype.slice.call(document.querySelectorAll('[data-td-preset]'));
@@ -3772,10 +3797,12 @@ TD_JS = r"""
   var mModal = document.getElementById('tdMotionModal');
   if (mModal) {
     var mVideo = document.getElementById('tdMotionVideo');
+    var mSample = document.getElementById('tdMotionSample');
     var openMotion = function () {
       mModal.classList.add('open');
       mModal.setAttribute('aria-hidden', 'false');
       document.documentElement.style.overflow = 'hidden';
+      if (mSample) { try { mSample.pause(); mSample.currentTime = 0; } catch (e) {} }
       if (mVideo) { try { mVideo.currentTime = 0; var mp = mVideo.play(); if (mp && mp.catch) mp.catch(function () {}); } catch (e) {} }
     };
     var closeMotion = function () {
@@ -3783,12 +3810,112 @@ TD_JS = r"""
       mModal.setAttribute('aria-hidden', 'true');
       document.documentElement.style.overflow = '';
       if (mVideo) { try { mVideo.pause(); } catch (e) {} }
+      if (mSample) { try { mSample.pause(); } catch (e) {} }
     };
     Array.prototype.forEach.call(document.querySelectorAll('[data-td-motion-open]'), function (b) { b.addEventListener('click', openMotion); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-td-motion-close]'), function (b) { b.addEventListener('click', closeMotion); });
     mModal.addEventListener('click', function (e) { if (e.target === mModal) closeMotion(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && mModal.classList.contains('open')) closeMotion();
+    });
+  }
+
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건 · 데이터는 reviews.json) ── */
+  var RV = Array.isArray(TD.reviews) ? TD.reviews : [];
+  var rvList = document.getElementById('tdReviewItems');
+  var rvEmpty = document.getElementById('tdReviewEmpty');
+  var rvCount = document.getElementById('tdReviewCount');
+  function rvEsc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function rvLiked(id) { try { return localStorage.getItem('se_td_like_' + id) === '1'; } catch (e) { return false; } }
+  function rvRender() {
+    if (rvCount) rvCount.textContent = String(I.review_count || '').replace('{n}', RV.length);
+    if (rvEmpty) rvEmpty.hidden = RV.length > 0;
+    if (!rvList) return;
+    rvList.innerHTML = RV.map(function (r) {
+      var liked = rvLiked(r.id);
+      var n = Number(r.helpful || 0) + (liked ? 1 : 0);
+      return '<article class="td-review-card" data-review-id="' + rvEsc(r.id) + '">' +
+        '<div class="td-review-meta"><span class="td-review-type">' + rvEsc(r.type === 'question' ? I.review_type_q : I.review_type_review) + '</span>' +
+        '<b>' + rvEsc(r.name || I.review_anon) + '</b><span class="td-review-date" dir="ltr">' + rvEsc(r.date || '') + '</span></div>' +
+        '<p class="td-review-text">' + rvEsc(r.text || '') + '</p>' +
+        '<button type="button" class="td-review-like' + (liked ? ' is-on' : '') + '" data-review-like="' + rvEsc(r.id) + '" aria-pressed="' + (liked ? 'true' : 'false') + '">' +
+        (liked ? rvEsc(I.review_helpful_on) : rvEsc(I.review_helpful)) + ' <span class="td-review-like-n">' + n + '</span></button></article>';
+    }).join('');
+    Array.prototype.forEach.call(rvList.querySelectorAll('[data-review-like]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-review-like');
+        var on = !rvLiked(id);
+        try { if (on) localStorage.setItem('se_td_like_' + id, '1'); else localStorage.removeItem('se_td_like_' + id); } catch (e) {}
+        if (window.gtag) { try { gtag('event', 'review_helpful', { review_id: id, on: on ? 1 : 0, code: TD.code }); } catch (e) {} }
+        rvRender();
+      });
+    });
+  }
+  if (rvList) rvRender();
+  var rForm = document.getElementById('tdReviewForm');
+  if (rForm) {
+    var rErr = document.getElementById('tdReviewErr'), rSubmit = document.getElementById('tdReviewSubmit');
+    var rAgree = document.getElementById('tdReviewAgree'), rDone = document.getElementById('tdReviewDone');
+    var rFallback = document.getElementById('tdReviewFallback'), rFallbackMail = document.getElementById('tdReviewFallbackMail');
+    rForm.addEventListener('input', function (e) {
+      if (rErr) rErr.hidden = true;
+      var bx = e.target && e.target.closest ? e.target.closest('.td-field') : null;
+      if (bx) bx.classList.remove('has-error');
+    });
+    rForm.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      if (rErr) rErr.hidden = true;
+      if (rDone) rDone.hidden = true;
+      var getv = function (k) { var el = rForm.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
+      var rname = getv('rname'), rcontent = getv('rcontent');
+      var typeEl = rForm.querySelector('input[name="rtype"]:checked');
+      var rtype = typeEl ? typeEl.value : 'review';
+      if (!rcontent) {
+        if (rErr) { rErr.textContent = I.review_err_content; rErr.hidden = false; }
+        var cbox = rForm.elements.namedItem('rcontent');
+        if (cbox) { try { cbox.closest('.td-field').classList.add('has-error'); cbox.focus(); } catch (e) {} }
+        return;
+      }
+      if (!rAgree || !rAgree.checked) {
+        if (rErr) { rErr.textContent = I.review_err_agree; rErr.hidden = false; }
+        try { rAgree.focus(); } catch (e) {}
+        return;
+      }
+      var payload = {
+        _subject: '[후기·질문] ' + TD.title + ' — ' + (rname || I.review_anon),
+        _gotcha: '',
+        '신청 구분': 'deals 고객 후기·질문',
+        '구분': rtype === 'question' ? '질문' : '후기',
+        '이름': rname || I.review_anon,
+        '내용': rcontent,
+        '신청 위치': 'deals 후기·질문 (' + TD.code + ')',
+        '개인정보 동의': '동의',
+        email: '', name: rname || I.review_anon, phone: ''
+      };
+      rSubmit.disabled = true; rSubmit.textContent = I.review_sending;
+      try {
+        var res = await fetch('https://flowform.to/shortsevolve.ai@gmail.com', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload)
+        });
+        var out = await res.json().catch(function () { return {}; });
+        if (!res.ok || String(out.success) === 'false') throw new Error('send failed');
+        if (window.gtag) { try { gtag('event', 'review_submit', { type: rtype, code: TD.code }); } catch (e) {} }
+        rForm.reset();
+        if (rFallback) rFallback.hidden = true;
+        if (rDone) rDone.hidden = false;
+      } catch (e) {
+        if (rErr) { rErr.textContent = I.review_err_send; rErr.hidden = false; }
+        if (rFallback) rFallback.hidden = false;
+        if (rFallbackMail) {
+          var rbody = (rtype === 'question' ? I.review_type_q : I.review_type_review) + '\n' + (rname || '') + '\n' + rcontent;
+          rFallbackMail.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent('[후기·질문] ' + TD.title) + '&body=' + encodeURIComponent(rbody);
+        }
+      }
+      rSubmit.disabled = false; rSubmit.textContent = I.review_submit;
     });
   }
 
@@ -3851,7 +3978,6 @@ TD_JS = r"""
     var yt = g('youtube'), ig = g('instagram'), tk = g('tiktok'), fb = g('facebook'), web = g('website');
     var themeEl = form.elements.namedItem('theme');
     var theme = themeEl && themeEl.value ? themeEl.value : (I.theme_default || '');
-    var payer = g('payer');
     var RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     function fail(fieldId) {
       var box = fieldId ? document.getElementById(fieldId) : null;
@@ -3869,7 +3995,7 @@ TD_JS = r"""
     var payload = {
       _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
       _gotcha: '',
-      '신청 구분': '에볼브 게이트 1호 72시간 타임딜',
+      '신청 구분': '에볼브 게이트 1호 무료 예약',
       '상품': TD.title,
       '성함': name,
       '휴대폰 번호': phone,
@@ -3884,9 +4010,8 @@ TD_JS = r"""
       '페이스북': fb || '-',
       '블로그/홈페이지': web || '-',
       '희망 테마': theme || '-',
-      '입금자명': payer || '-',
       '남기실 말': memo || '-',
-      '신청 위치': 'deals 타임딜 (' + TD.code + ')',
+      '신청 위치': 'deals 무료 예약 (' + TD.code + ')',
       '개인정보 동의': '동의',
       email: email, name: name, phone: phone
     };
@@ -3908,7 +4033,7 @@ TD_JS = r"""
         var body = TD.title + '\n' + I.f_name + ': ' + name + '\n' + I.f_phone + ': ' + phone + '\n' + I.f_email + ': ' + email +
           '\n' + I.f_role + ': ' + (role || '-') + '\n' + I.f_brand + ': ' + (brand || '-') + '\n' + I.f_address + ': ' + (address || '-') + '\n' + I.f_kakao + ': ' + (kakao || '-') +
           '\n' + I.links_legend + ' — ' + I.f_youtube + ': ' + (yt || '-') + ' / ' + I.f_instagram + ': ' + (ig || '-') + ' / ' + I.f_tiktok + ': ' + (tk || '-') + ' / ' + I.f_facebook + ': ' + (fb || '-') + ' / ' + I.f_website + ': ' + (web || '-') +
-          '\n' + I.f_theme + ': ' + (theme || '-') + ' · ' + I.f_payer + ': ' + (payer || '-') + '\n' + I.f_memo + ': ' + (memo || '-');
+          '\n' + I.f_theme + ': ' + (theme || '-') + '\n' + I.f_memo + ': ' + (memo || '-');
         fallbackMail.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(TD.mailSubject + ' ' + TD.title) + '&body=' + encodeURIComponent(body);
       }
     }
@@ -3963,6 +4088,7 @@ def _td_jsonld(data, code, t, canonical):
 def render_td_page(data, code, slot=None):
     td = data.get("timedeal") or {}
     t = _td_i18n(code)
+    reviews = _td_reviews()
     ext = UI_EXTRA.get(code) or UI_EXTRA["en"]
     mode = data.get("mode", "standby")
     indexable = bool(td.get("indexable"))
@@ -4042,8 +4168,6 @@ def render_td_page(data, code, slot=None):
     faq_html = "\n          ".join(
         f'<details><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in t["faq"])
 
-    bank = td.get("bank") or {}
-    acct = bank.get("account", "")
     biz_no = td.get("business_number", "")
     pb_btn = ext.get("pb_btn") or "제휴사 입점 신청 →"
     company = "쇼츠 에볼브" if code == "ko" else "SHORTS EVOLVE"
@@ -4051,10 +4175,12 @@ def render_td_page(data, code, slot=None):
     js_days = [{"n": d["day"], "start": d["from"], "end": d["to"],
                 "revisions": d.get("revisions"), "hours": d.get("delivery_hours")} for d in days]
     js_i18n = {k: t[k] for k in ("timer_running", "timer_before", "timer_ended", "timer_hold", "timer_hold_window", "units", "now_prefix", "ended_note",
-                                  "day_label", "day_now", "rev_cap", "rev_n", "delivery", "copied_btn",
+                                  "day_label", "day_now", "rev_cap", "rev_n", "delivery",
                                   "submit", "sending", "err_form", "err_agree", "err_send", "f_name", "f_phone", "f_email", "f_memo",
                                   "f_role", "f_brand", "f_address", "f_kakao", "links_legend", "f_youtube", "f_instagram", "f_tiktok", "f_facebook", "f_website",
-                                  "f_theme", "theme_default", "f_payer", "hold_btn", "hold_note")}
+                                  "f_theme", "theme_default", "hold_btn", "hold_note",
+                                  "review_count", "review_type_review", "review_type_q", "review_anon", "review_helpful", "review_helpful_on",
+                                  "review_err_content", "review_err_agree", "review_err_send", "review_sending", "review_submit", "review_done")}
     samples_js = {
         p: {"card": f"/deals/sample-card/?preset={p}", "hub": f"/deals/sample-hub/?preset={p}",
             "cardImg": f"/deals/assets/td-sample-card-{p}.jpg", "hubImg": f"/deals/assets/td-sample-hub-{p}.jpg"}
@@ -4062,8 +4188,8 @@ def render_td_page(data, code, slot=None):
     }
     js_data = {
         "code": code, "start": td.get("starts_at"), "end": td.get("ends_at"), "hold": hold, "days": js_days, "i18n": js_i18n,
-        "samples": samples_js,
-        "title": t["title"], "mailSubject": "[72H TIME DEAL]" if code != "ko" else "[타임딜 신청]",
+        "samples": samples_js, "reviews": reviews,
+        "title": t["title"], "mailSubject": "[FREE RESERVATION]" if code != "ko" else "[무료 예약 신청]",
     }
     js_data_txt = json.dumps(js_data, ensure_ascii=False).replace("</", "<\\/")
 
@@ -4203,7 +4329,7 @@ def render_td_page(data, code, slot=None):
         </figure>
         <figure class="td-shot">
           <button type="button" class="td-shot-frame is-motion" data-td-motion-open aria-label="{esc(t["gallery_btn_motion"])}">
-            <img src="/deals/assets/td-sample-motion.webp" alt="{esc(t["gallery_motion_t"])} — {esc(t["gallery_motion_s"])}" width="360" height="640" loading="lazy" decoding="async">
+            <img src="/deals/assets/yacht-3d-motion-poster.jpg" alt="{esc(t["gallery_motion_t"])} — {esc(t["gallery_motion_s"])}" width="720" height="1280" loading="lazy" decoding="async">
             <span class="td-shot-play" aria-hidden="true">▶</span>
             <span class="td-shot-cta" aria-hidden="true">{esc(t["gallery_btn_motion"])}</span>
           </button>
@@ -4268,16 +4394,15 @@ def render_td_page(data, code, slot=None):
           <p class="td-price-note">{esc(t["price_note"])}</p>
           <button class="btn" type="button" data-td-open>{esc(t["apply_btn"])} <span aria-hidden="true">{arrow}</span></button>
         </div>
-        <div class="td-panel td-bank">
-          <p class="td-kicker">{esc(t["bank_label"])}</p>
-          <p class="td-bank-name"><b>{esc(t["bank_name"])}</b> · {esc(t["holder_label"])} {esc(t["holder_name"])}</p>
-          <p class="td-acct td-num" id="tdAcct" dir="ltr">{esc(acct)}</p>
-          <button class="td-copy" type="button" id="tdCopy" data-copy="{esc(acct)}">{esc(t["copy_btn"])}</button>
-          <div class="td-bank-meta">
-            <p><span>{esc(t["biz_label"])}</span> <b class="td-num" dir="ltr">{esc(biz_no)}</b></p>
-            <p>{esc(t["price_note"])}</p>
-            <p>{esc(t["intl_note"])}</p>
-          </div>
+        <div class="td-panel td-flow">
+          <p class="td-kicker">{esc(t["flow_kicker"])}</p>
+          <ol class="td-flow-list">
+            <li><span class="td-flow-n" aria-hidden="true">1</span><b>{esc(t["step1"])}</b></li>
+            <li><span class="td-flow-n" aria-hidden="true">2</span><b>{esc(t["step2"])}</b></li>
+            <li><span class="td-flow-n" aria-hidden="true">3</span><b>{esc(t["step3"])}</b></li>
+          </ol>
+          <p class="td-note">{esc(t["flow_note"])}</p>
+          <p class="td-note">{esc(t["biz_label"])} <b class="td-num" dir="ltr">{esc(biz_no)}</b> · {esc(t["intl_note"])}</p>
         </div>
       </div>
     </div>
@@ -4302,6 +4427,47 @@ def render_td_page(data, code, slot=None):
         </div>
         <div class="faq">
           {faq_html}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="td-sec" id="reviews" aria-labelledby="tdReviewsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">06</span>{esc(t["review_kicker"])}</p>
+        <h2 id="tdReviewsTitle">{esc(t["review_title"])}</h2>
+        <span class="sec-note">{esc(t["review_note"])}</span>
+      </div>
+      <div class="td-reviews">
+        <div class="td-panel td-review-list" id="tdReviewList" aria-live="polite">
+          <p class="td-review-count" id="tdReviewCount">{esc(_td_fmt(t["review_count"], n=len(reviews)))}</p>
+          <div id="tdReviewItems"></div>
+          <div class="td-review-empty" id="tdReviewEmpty">
+            <span class="td-review-empty-ic" aria-hidden="true">✍</span>
+            <b>{esc(t["review_empty_t"])}</b>
+            <p>{esc(t["review_empty_s"])}</p>
+          </div>
+        </div>
+        <div class="td-panel td-review-form-wrap">
+          <h3 class="td-review-form-title">{esc(t["review_form_title"])}</h3>
+          <p class="td-review-form-note">{esc(t["review_form_note"])}</p>
+          <form id="tdReviewForm" novalidate>
+            <div class="td-review-types" role="radiogroup" aria-label="{esc(t["review_type_lbl"])}">
+              <label><input type="radio" name="rtype" value="review" checked><span>{esc(t["review_type_review"])}</span></label>
+              <label><input type="radio" name="rtype" value="question"><span>{esc(t["review_type_q"])}</span></label>
+            </div>
+            <label class="td-field"><span>{esc(t["review_name"])}</span><input name="rname" type="text" maxlength="40" placeholder="{esc(t["review_ph_name"])}"></label>
+            <label class="td-field" id="tdFReviewContent"><span>{esc(t["review_content"])}</span><textarea name="rcontent" rows="4" maxlength="1000" placeholder="{esc(t["review_ph_content"])}"></textarea></label>
+            <label class="td-check"><input type="checkbox" id="tdReviewAgree" name="ragree" value="1"><span>{t["review_agree"]}</span></label>
+            <p class="panel-err" id="tdReviewErr" role="alert" hidden></p>
+            <button class="btn" type="submit" id="tdReviewSubmit">{esc(t["review_submit"])}</button>
+            <div class="td-fallback" id="tdReviewFallback" hidden>
+              <a id="tdReviewFallbackMail" href="mailto:shortsevolve.ai@gmail.com">{esc(t["mail_btn"])}</a>
+              <a href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">{esc(t["dm_btn"])}</a>
+            </div>
+            <p class="td-review-done" id="tdReviewDone" role="status" hidden>{esc(t["review_done"])}</p>
+          </form>
         </div>
       </div>
     </div>
@@ -4352,7 +4518,7 @@ def render_td_page(data, code, slot=None):
           <label class="td-field td-span" id="tdFEmail"><span>{esc(t["f_email"])}</span><input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" dir="ltr"></label>
         </div>
         <details class="td-more" id="tdMore">
-          <summary><span>{esc(t["grp_opt"])} <em>· {esc(t["opt_badge"])}</em></span></summary>
+          <summary><span>{esc(t["grp_opt"])}</span></summary>
           <div class="td-more-body">
             <p class="td-more-note">{esc(t["grp_opt_note"])}</p>
             <div class="td-grid">
@@ -4370,13 +4536,12 @@ def render_td_page(data, code, slot=None):
               <label class="td-field td-span"><span>{esc(t["f_website"])}</span><input name="website" type="url" maxlength="200" inputmode="url" dir="ltr" placeholder="https://..."></label>
             </div>
             <div class="td-grid">
-              <label class="td-field"><span>{esc(t["f_theme"])}</span><select name="theme">
+              <label class="td-field td-span"><span>{esc(t["f_theme"])}</span><select name="theme">
                 <option value="">{esc(t["theme_default"])}</option>
                 <option value="그린">{esc(t["theme_green"])}</option>
                 <option value="라이트">{esc(t["theme_light"])}</option>
                 <option value="다크">{esc(t["theme_dark"])}</option>
               </select></label>
-              <label class="td-field"><span>{esc(t["f_payer"])}</span><input name="payer" type="text" maxlength="40"></label>
             </div>
             <label class="td-field td-span"><span>{esc(t["f_memo"])}</span><input name="memo" type="text" maxlength="160" placeholder="{esc(t["memo_ph"])}"></label>
             <p class="td-note">{esc(t["logo_note"])}</p>
@@ -4395,8 +4560,6 @@ def render_td_page(data, code, slot=None):
       <p class="mark" aria-hidden="true">✓</p>
       <h2 id="tdDoneTitle">{esc(t["done_title"])}</h2>
       <p class="modal-desc">{esc(t["done_desc"])}</p>
-      <p class="td-done-bank">{esc(t["done_bank"])}</p>
-      <button class="btn" type="button" id="tdDoneCopy" data-copy="{esc(acct)}">{esc(t["copy_btn"])}</button>
       <button class="panel-close" type="button" data-td-close>{esc(t["close"])}</button>
     </div>
   </div>
@@ -4405,12 +4568,18 @@ def render_td_page(data, code, slot=None):
 <div class="modal td-motion-modal" id="tdMotionModal" role="dialog" aria-modal="true" aria-labelledby="tdMotionTitle" aria-hidden="true">
   <div class="panel td-motion-panel" role="document">
     <button class="panel-x" type="button" aria-label="{esc(t["close"])}" data-td-motion-close>✕</button>
-    <p class="panel-kicker">5-SECOND 3D MOTION LOGO</p>
+    <p class="panel-kicker">REAL PRODUCTION EXAMPLE · 5-SECOND 3D MOTION LOGO</p>
     <h2 id="tdMotionTitle">{esc(t["motion_title"])}</h2>
-    <video id="tdMotionVideo" controls playsinline loop preload="none" poster="/deals/assets/td-sample-motion.webp" width="360" height="640">
-      <source src="/deals/assets/se-3d-motion-logo-5s.mp4" type="video/mp4">
+    <video id="tdMotionVideo" controls playsinline loop preload="none" poster="/deals/assets/yacht-3d-motion-poster.jpg" width="720" height="1280">
+      <source src="/deals/assets/yacht-3d-motion-logo-5s.mp4" type="video/mp4">
     </video>
     <p class="modal-desc">{esc(t["motion_desc"])}</p>
+    <div class="td-motion-more">
+      <p class="td-motion-more-lbl">{esc(t["motion_more_lbl"])}</p>
+      <video id="tdMotionSample" controls playsinline loop preload="none" poster="/deals/assets/td-sample-motion.webp" width="360" height="640">
+        <source src="/deals/assets/se-3d-motion-logo-5s.mp4" type="video/mp4">
+      </video>
+    </div>
   </div>
 </div>
 
