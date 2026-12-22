@@ -373,18 +373,18 @@ UI_EXTRA = {
         "price_sub": "0円 無料オープン通知", "badge_notify": "オープン通知", "badge_buy": "今すぐ購入",
         "bundle_k": "3・4・5点セット特典", "bundle_full": "1社の商品を3点・4点・5点でまとめてご注文いただくと、追加割引・特典・送料無料が一緒に解放されます。", "bundle_mini": "3・4・5点セット特典・公開時に解禁",
         "cta_note": "オープン通知は無料で、お支払い情報はいただきません · 公式提携社商品の確定後、メールで最優先にご案内します。",
-        "coming_desc": "公式提携社の入荷確定後に最優先で公開されます", "coming_label": "17秒CF動画 公開準備中",
-        "trust_1": "30秒 無料オープン通知", "trust_2": "入荷確定時にご案内", "trust_3": "決済リンク送付・送料無料",
+        "coming_desc": "公式提携社の出店確定後に最優先で公開されます", "coming_label": "17秒CF動画 公開準備中",
+        "trust_1": "30秒 無料オープン通知", "trust_2": "出店確定時にご案内", "trust_3": "決済リンク送付・送料無料",
         "faq_title": "よくある質問",
         "faq": [
             ("オープン通知は本当に無料ですか？", "はい、オープン通知は無料です。お名前・ご連絡先・メールアドレスのみで、カード情報はいただきません。予約だけでは決済されず、公式提携社商品の確定後にお送りする決済リンクでご自身が決済された時点でのみ決済されます。"),
-            ("配送・送料無料はどうなりますか？", "入荷が確定した商品はすべて送料無料です。決済後2〜3営業日以内に発送し（土日・祝日を除く）、追跡番号をメールでお知らせします。海外配送は商品公開時に別途ご案内します。"),
+            ("配送・送料無料はどうなりますか？", "出店が確定した商品はすべて送料無料です。決済後2〜3営業日以内に発送し（土日・祝日を除く）、追跡番号をメールでお知らせします。海外配送は商品公開時に別途ご案内します。"),
             ("7日間の交換・返品はどう申請しますか？", "お受け取り後7日以内に交換・返品をご依頼いただけます。不良・誤配送・破損は当方が全額負担して対応し、お客様都合の場合は往復送料をご負担いただきます。お問い合わせ shortsevolve.ai@gmail.com。"),
             ("予約・注文のキャンセルはどうしますか？", "オープン通知の予約は無料のため、キャンセルしても費用は発生しません。メールでお知らせいただければすぐに手続きします。ご注文後のキャンセルは発送前まで可能で、お受け取り後は7日間の交換・返品規定に従って処理します。"),
         ],
-        "pb_title": "公式提携社の入荷", "pb_terms": "委託手数料 0% · 月2回精算", "pb_btn": "パートナー入荷申請 →",
+        "pb_title": "公式パートナー募集", "pb_terms": "委託手数料 0% · 月2回精算", "pb_btn": "パートナー募集に応募 →",
         "dock_cta": "オープン通知", "dock_coming": "準備中",
-        "foot_home": "ホーム", "foot_privacy": "プライバシーポリシー", "foot_terms": "利用規約", "foot_partner": "パートナー入荷登録",
+        "foot_home": "ホーム", "foot_privacy": "プライバシーポリシー", "foot_terms": "利用規約", "foot_partner": "パートナー登録",
         "close": "閉じる",
     },
     "zh": {
@@ -1861,7 +1861,7 @@ UI_EXTRA["ko"] = {
         ("오픈 알림은 정말 무료인가요?", "네, 오픈 알림 신청은 무료입니다. 성함·연락처·이메일만 받으며 카드 정보는 받지 않습니다. 예약만으로는 결제되지 않고, 공식 제휴사 상품 입점이 확정된 뒤 보내드리는 결제 링크에서 직접 결제하실 때만 결제됩니다."),
         ("배송과 무료배송은 어떻게 되나요?", "입점이 확정된 모든 상품은 무료배송입니다. 결제 후 2~3영업일 안에 국내 택배로 출고하며(주말·공휴일 제외), 송장 번호는 문자로 알려드립니다. 해외 배송은 상품 공개 시 별도로 안내드립니다."),
         ("7일 교환·환불은 어떻게 요청하나요?", "수령 후 7일 안에 교환·환불을 요청하실 수 있습니다. 하자·오배송·파손은 저희가 전액 부담하고 직접 처리하며, 단순 변심은 왕복 배송비를 고객이 부담합니다. 문의 010-3358-0158 · shortsevolve.ai@gmail.com."),
-        ("예약·주문 취소는 어떻게 하나요?", "오픈 알림 예약은 무료이므로 취소하셔도 비용이 발생하지 않습니다. 전화나 이메일로 알려 주시면 바로 정리해 드립니다. 주문 후 취소는 출고 전까지 가능하며, 수령 후에는 7일 교환·환불 규정에 따라 처리합니다. 결제는 국내 계좌이체(케이뱅크)와 해외 PayPal 결제 모두 동일한 환불 원칙을 적용합니다."),
+        ("예약·주문 취소는 어떻게 하나요?", "오픈 알림 예약은 무료이므로 취소하셔도 비용이 발생하지 않습니다. 전화나 이메일로 알려 주시면 바로 정리해 드립니다. 주문 후 취소는 출고 전까지 가능하며, 수령 후에는 7일 교환·환불 규정에 따라 처리합니다. 결제는 국내 계좌이체와 해외 PayPal 결제 모두 동일한 환불 원칙을 적용합니다."),
     ],
     "pb_title": "공식 제휴사 입점", "pb_terms": "위탁수수료 0% · 월 2회 정산", "pb_btn": "제휴사 입점 신청 →",
     "dock_cta": "오픈 알림", "dock_coming": "준비 중",
@@ -1877,7 +1877,7 @@ KO_FAQ_HTML_BOLD = [
     ("7일 교환·환불은 어떻게 요청하나요?",
      "수령 후 <b>7일 안에 교환·환불</b>을 요청하실 수 있습니다. 하자·오배송·파손은 저희가 전액 부담하고 직접 처리하며, 단순 변심은 왕복 배송비를 고객이 부담합니다. 문의 010-3358-0158 · shortsevolve.ai@gmail.com."),
     ("예약·주문 취소는 어떻게 하나요?",
-     "오픈 알림 예약은 무료이므로 취소하셔도 <b>비용이 발생하지 않습니다</b>. 전화나 이메일로 알려 주시면 바로 정리해 드립니다. 주문 후 취소는 출고 전까지 가능하며, 수령 후에는 7일 교환·환불 규정에 따라 처리합니다. 결제는 국내 계좌이체(케이뱅크)와 해외 PayPal 결제 모두 동일한 환불 원칙을 적용합니다."),
+     "오픈 알림 예약은 무료이므로 취소하셔도 <b>비용이 발생하지 않습니다</b>. 전화나 이메일로 알려 주시면 바로 정리해 드립니다. 주문 후 취소는 출고 전까지 가능하며, 수령 후에는 7일 교환·환불 규정에 따라 처리합니다. 결제는 국내 계좌이체와 해외 PayPal 결제 모두 동일한 환불 원칙을 적용합니다."),
 ]
 
 
@@ -3399,6 +3399,8 @@ TD_CSS = r"""
   .td-card{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); background:var(--paper); border:1px solid var(--goldline); border-radius:26px; overflow:hidden; box-shadow:var(--shadow-lg)}
   .td-media{padding:22px; background:linear-gradient(180deg,var(--goldsoft),transparent); display:flex; align-items:center; border-inline-end:1px solid var(--goldline); min-width:0}
   .td-media img{width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; border-radius:16px; border:1px solid var(--goldline); box-shadow:var(--shadow)}
+  .td-media-wrap{position:relative; width:100%; min-width:0}
+  .td-media-badge{position:absolute; left:50%; bottom:10px; transform:translateX(-50%); display:inline-flex; align-items:center; justify-content:center; width:max-content; max-width:calc(100% - 18px); padding:7px 14px; border-radius:999px; background:rgba(12,38,30,.94); color:#F8EEDB; border:1.5px solid var(--gold2); font-size:13px; font-weight:800; line-height:1.3; letter-spacing:-.01em; text-align:center; white-space:normal; overflow-wrap:anywhere; box-shadow:0 8px 22px rgba(0,0,0,.32); pointer-events:none}
   .td-body{padding:30px 34px 30px; display:flex; flex-direction:column; min-width:0}
   .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
@@ -3495,6 +3497,9 @@ TD_CSS = r"""
   .panel .panel-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--gold2)}
   .panel .mark{margin:0 0 6px; width:38px; height:38px; display:grid; place-items:center; border-radius:50%; background:var(--goldsoft); color:var(--gold2); font-weight:900}
   .panel .btn{margin-top:14px; width:100%}
+  .btn[disabled], .btn:disabled, button[disabled]{opacity:.55; cursor:not-allowed; box-shadow:none}
+  .btn[disabled]:hover, .btn:disabled:hover{background:var(--ink); color:#F8EEDB; transform:none}
+  html[data-theme="dark"] .btn[disabled]:hover, html[data-theme="dark"] .btn:disabled:hover, html[data-theme="green"] .btn[disabled]:hover, html[data-theme="green"] .btn:disabled:hover{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   /* ── 실제 체험 샘플 갤러리 — 샘플 A·B·C 프리셋 탭 · 체험 버튼 · 5초 3D 모션 로고 모달 ── */
   .td-gallery-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; margin:26px 0 10px}
   .td-gallery-head .td-kicker{margin:0}
@@ -3525,6 +3530,7 @@ TD_CSS = r"""
   .td-shot-frame:focus-visible, .td-shot-btn:focus-visible, .td-preset:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
   .td-motion-panel{width:min(420px,100%); text-align:center}
   .td-motion-panel h2{padding-inline-end:40px}
+  .td-motion-panel .panel-kicker{padding-inline-end:40px}
   .td-motion-panel video{display:block; width:min(260px,100%); max-height:58vh; margin:14px auto 0; border-radius:16px; background:#071F19; object-fit:contain}
   .td-motion-more{margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
@@ -3715,7 +3721,11 @@ TD_JS = r"""
 
   function ruleOf(d) {
     var rv = d.revisions;
-    var rev = (rv == null || rv === '' || isNaN(Number(rv))) ? (I.rev_cap || '') : fmt(I.rev_n, rv);
+    var rev;
+    if (rv == null || rv === '' || isNaN(Number(rv))) rev = I.rev_cap || '';
+    else if (String(rv) === '1' && I.rev_1) rev = I.rev_1;
+    else if (String(rv) === '2' && I.rev_2) rev = I.rev_2;
+    else rev = fmt(I.rev_n, rv);
     return rev + ' · ' + fmt(I.delivery, d.hours);
   }
   function setActiveDay(now, state) {
@@ -4134,6 +4144,8 @@ def render_td_page(data, code, slot=None):
             rev = t.get("rev_cap", t["rev_n"])
         elif rev_num == 1 and t.get("rev_1"):
             rev = t["rev_1"]
+        elif rev_num == 2 and t.get("rev_2"):
+            rev = t["rev_2"]
         else:
             rev = _td_fmt(t["rev_n"], n=rev_num)
         rule = rev + " · " + _td_fmt(t["delivery"], n=d["delivery_hours"])
@@ -4181,6 +4193,8 @@ def render_td_page(data, code, slot=None):
                                   "f_theme", "theme_default", "hold_btn", "hold_note",
                                   "review_count", "review_type_review", "review_type_q", "review_anon", "review_helpful", "review_helpful_on",
                                   "review_err_content", "review_err_agree", "review_err_send", "review_sending", "review_submit", "review_done")}
+    js_i18n["rev_1"] = t.get("rev_1", "")
+    js_i18n["rev_2"] = t.get("rev_2", "")
     samples_js = {
         p: {"card": f"/deals/sample-card/?preset={p}", "hub": f"/deals/sample-hub/?preset={p}",
             "cardImg": f"/deals/assets/td-sample-card-{p}.jpg", "hubImg": f"/deals/assets/td-sample-hub-{p}.jpg"}
@@ -4277,7 +4291,10 @@ def render_td_page(data, code, slot=None):
       </div>
       <article class="td-card" id="dealCard">
         <div class="td-media">
-          <img src="/deals/assets/starter-time-deal.jpg" alt="{esc(t["title"])}" width="1200" height="630" decoding="async">
+          <div class="td-media-wrap">
+            <img src="/deals/assets/starter-time-deal.jpg" alt="{esc(t["title"])}" width="1200" height="630" decoding="async">
+            <span class="td-media-badge">{esc(t["price_main"])} · {esc(t["deal_label"])}</span>
+          </div>
         </div>
         <div class="td-body">
           <div class="body-top">

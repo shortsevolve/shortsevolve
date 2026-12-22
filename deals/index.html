@@ -482,6 +482,8 @@
   .td-card{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); background:var(--paper); border:1px solid var(--goldline); border-radius:26px; overflow:hidden; box-shadow:var(--shadow-lg)}
   .td-media{padding:22px; background:linear-gradient(180deg,var(--goldsoft),transparent); display:flex; align-items:center; border-inline-end:1px solid var(--goldline); min-width:0}
   .td-media img{width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; border-radius:16px; border:1px solid var(--goldline); box-shadow:var(--shadow)}
+  .td-media-wrap{position:relative; width:100%; min-width:0}
+  .td-media-badge{position:absolute; left:50%; bottom:10px; transform:translateX(-50%); display:inline-flex; align-items:center; justify-content:center; width:max-content; max-width:calc(100% - 18px); padding:7px 14px; border-radius:999px; background:rgba(12,38,30,.94); color:#F8EEDB; border:1.5px solid var(--gold2); font-size:13px; font-weight:800; line-height:1.3; letter-spacing:-.01em; text-align:center; white-space:normal; overflow-wrap:anywhere; box-shadow:0 8px 22px rgba(0,0,0,.32); pointer-events:none}
   .td-body{padding:30px 34px 30px; display:flex; flex-direction:column; min-width:0}
   .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
@@ -578,6 +580,9 @@
   .panel .panel-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--gold2)}
   .panel .mark{margin:0 0 6px; width:38px; height:38px; display:grid; place-items:center; border-radius:50%; background:var(--goldsoft); color:var(--gold2); font-weight:900}
   .panel .btn{margin-top:14px; width:100%}
+  .btn[disabled], .btn:disabled, button[disabled]{opacity:.55; cursor:not-allowed; box-shadow:none}
+  .btn[disabled]:hover, .btn:disabled:hover{background:var(--ink); color:#F8EEDB; transform:none}
+  html[data-theme="dark"] .btn[disabled]:hover, html[data-theme="dark"] .btn:disabled:hover, html[data-theme="green"] .btn[disabled]:hover, html[data-theme="green"] .btn:disabled:hover{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   /* ── 실제 체험 샘플 갤러리 — 샘플 A·B·C 프리셋 탭 · 체험 버튼 · 5초 3D 모션 로고 모달 ── */
   .td-gallery-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; margin:26px 0 10px}
   .td-gallery-head .td-kicker{margin:0}
@@ -608,6 +613,7 @@
   .td-shot-frame:focus-visible, .td-shot-btn:focus-visible, .td-preset:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
   .td-motion-panel{width:min(420px,100%); text-align:center}
   .td-motion-panel h2{padding-inline-end:40px}
+  .td-motion-panel .panel-kicker{padding-inline-end:40px}
   .td-motion-panel video{display:block; width:min(260px,100%); max-height:58vh; margin:14px auto 0; border-radius:16px; background:#071F19; object-fit:contain}
   .td-motion-more{margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
@@ -896,7 +902,10 @@
       </div>
       <article class="td-card" id="dealCard">
         <div class="td-media">
-          <img src="/deals/assets/starter-time-deal.jpg" alt="[무료 예약] 7개국어 디지털 명함 + 링크허브 1+1 스타터 — 선착순 100명" width="1200" height="630" decoding="async">
+          <div class="td-media-wrap">
+            <img src="/deals/assets/starter-time-deal.jpg" alt="[무료 예약] 7개국어 디지털 명함 + 링크허브 1+1 스타터 — 선착순 100명" width="1200" height="630" decoding="async">
+            <span class="td-media-badge">선결제 0원 · 무료 예약</span>
+          </div>
         </div>
         <div class="td-body">
           <div class="body-top">
@@ -1208,7 +1217,7 @@
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "ko", "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "hold": true, "days": [{"n": 1, "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-23T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "무료 예약 마감까지 남은 시간", "timer_before": "무료 예약 오픈까지 남은 시간", "timer_ended": "이번 무료 예약이 마감되었습니다", "timer_hold": "무료 예약 오픈 대기 · 최종 검수 후 개시", "timer_hold_window": "오픈 일정 · 최종 검수 후 공지", "units": ["일", "시간", "분", "초"], "now_prefix": "지금 예약하면", "ended_note": "이번 무료 예약은 마감되었습니다. 다음 예약을 기다려 주세요.", "day_label": "{n}일차", "day_now": "진행 중", "rev_cap": "수정 3회", "rev_n": "수정 {n}회", "delivery": "{n}시간 내 납품", "submit": "무료 예약 신청하기", "sending": "보내는 중…", "err_form": "성함·연락처·이메일을 확인해 주세요.", "err_agree": "개인정보 수집·이용 동의에 체크해 주세요.", "err_send": "지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.", "f_name": "성함", "f_phone": "연락처 (휴대폰 번호)", "f_email": "이메일", "f_memo": "남기실 말", "f_role": "직함 / 한 줄 소개", "f_brand": "브랜드 / 업체명", "f_address": "사업장 주소 (오시는 길)", "f_kakao": "카카오톡 / 상담 링크", "links_legend": "5대 링크 (있는 것만)", "f_youtube": "유튜브", "f_instagram": "인스타그램", "f_tiktok": "틱톡", "f_facebook": "페이스북", "f_website": "블로그 / 홈페이지", "f_theme": "희망 테마", "theme_default": "추천해 주세요", "hold_btn": "오픈 대기 중 — 최종 검수 완료 후 접수 개시", "hold_note": "지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 무료 예약할 수 있습니다. 혜택과 조건은 오픈 시점에 동일하게 적용됩니다.", "review_count": "등록된 후기 {n}건", "review_type_review": "후기", "review_type_q": "질문", "review_anon": "익명", "review_helpful": "도움돼요", "review_helpful_on": "도움돼요 ✓", "review_err_content": "내용을 적어 주세요.", "review_err_agree": "개인정보 수집·이용 동의에 체크해 주세요.", "review_err_send": "지금 등록이 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 이메일로 보내 주세요.", "review_sending": "보내는 중…", "review_submit": "후기 · 질문 등록하기", "review_done": "접수되었습니다. 확인 후 게시해 드리겠습니다."}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}}, "reviews": [], "title": "[무료 예약] 7개국어 디지털 명함 + 링크허브 1+1 스타터 — 선착순 100명", "mailSubject": "[무료 예약 신청]"};</script>
+<script>window.__SE_TD__ = {"code": "ko", "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "hold": true, "days": [{"n": 1, "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-23T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "무료 예약 마감까지 남은 시간", "timer_before": "무료 예약 오픈까지 남은 시간", "timer_ended": "이번 무료 예약이 마감되었습니다", "timer_hold": "무료 예약 오픈 대기 · 최종 검수 후 개시", "timer_hold_window": "오픈 일정 · 최종 검수 후 공지", "units": ["일", "시간", "분", "초"], "now_prefix": "지금 예약하면", "ended_note": "이번 무료 예약은 마감되었습니다. 다음 예약을 기다려 주세요.", "day_label": "{n}일차", "day_now": "진행 중", "rev_cap": "수정 3회", "rev_n": "수정 {n}회", "delivery": "{n}시간 내 납품", "submit": "무료 예약 신청하기", "sending": "보내는 중…", "err_form": "성함·연락처·이메일을 확인해 주세요.", "err_agree": "개인정보 수집·이용 동의에 체크해 주세요.", "err_send": "지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.", "f_name": "성함", "f_phone": "연락처 (휴대폰 번호)", "f_email": "이메일", "f_memo": "남기실 말", "f_role": "직함 / 한 줄 소개", "f_brand": "브랜드 / 업체명", "f_address": "사업장 주소 (오시는 길)", "f_kakao": "카카오톡 / 상담 링크", "links_legend": "5대 링크 (있는 것만)", "f_youtube": "유튜브", "f_instagram": "인스타그램", "f_tiktok": "틱톡", "f_facebook": "페이스북", "f_website": "블로그 / 홈페이지", "f_theme": "희망 테마", "theme_default": "추천해 주세요", "hold_btn": "오픈 대기 중 — 최종 검수 완료 후 접수 개시", "hold_note": "지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 무료 예약할 수 있습니다. 혜택과 조건은 오픈 시점에 동일하게 적용됩니다.", "review_count": "등록된 후기 {n}건", "review_type_review": "후기", "review_type_q": "질문", "review_anon": "익명", "review_helpful": "도움돼요", "review_helpful_on": "도움돼요 ✓", "review_err_content": "내용을 적어 주세요.", "review_err_agree": "개인정보 수집·이용 동의에 체크해 주세요.", "review_err_send": "지금 등록이 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 이메일로 보내 주세요.", "review_sending": "보내는 중…", "review_submit": "후기 · 질문 등록하기", "review_done": "접수되었습니다. 확인 후 게시해 드리겠습니다.", "rev_1": "수정 1회", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}}, "reviews": [], "title": "[무료 예약] 7개국어 디지털 명함 + 링크허브 1+1 스타터 — 선착순 100명", "mailSubject": "[무료 예약 신청]"};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 무료 예약 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 무료 예약 신청 · 후기/질문 ── */
@@ -1244,7 +1253,11 @@
 
   function ruleOf(d) {
     var rv = d.revisions;
-    var rev = (rv == null || rv === '' || isNaN(Number(rv))) ? (I.rev_cap || '') : fmt(I.rev_n, rv);
+    var rev;
+    if (rv == null || rv === '' || isNaN(Number(rv))) rev = I.rev_cap || '';
+    else if (String(rv) === '1' && I.rev_1) rev = I.rev_1;
+    else if (String(rv) === '2' && I.rev_2) rev = I.rev_2;
+    else rev = fmt(I.rev_n, rv);
     return rev + ' · ' + fmt(I.delivery, d.hours);
   }
   function setActiveDay(now, state) {

@@ -482,6 +482,8 @@
   .td-card{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); background:var(--paper); border:1px solid var(--goldline); border-radius:26px; overflow:hidden; box-shadow:var(--shadow-lg)}
   .td-media{padding:22px; background:linear-gradient(180deg,var(--goldsoft),transparent); display:flex; align-items:center; border-inline-end:1px solid var(--goldline); min-width:0}
   .td-media img{width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; border-radius:16px; border:1px solid var(--goldline); box-shadow:var(--shadow)}
+  .td-media-wrap{position:relative; width:100%; min-width:0}
+  .td-media-badge{position:absolute; left:50%; bottom:10px; transform:translateX(-50%); display:inline-flex; align-items:center; justify-content:center; width:max-content; max-width:calc(100% - 18px); padding:7px 14px; border-radius:999px; background:rgba(12,38,30,.94); color:#F8EEDB; border:1.5px solid var(--gold2); font-size:13px; font-weight:800; line-height:1.3; letter-spacing:-.01em; text-align:center; white-space:normal; overflow-wrap:anywhere; box-shadow:0 8px 22px rgba(0,0,0,.32); pointer-events:none}
   .td-body{padding:30px 34px 30px; display:flex; flex-direction:column; min-width:0}
   .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
@@ -578,6 +580,9 @@
   .panel .panel-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--gold2)}
   .panel .mark{margin:0 0 6px; width:38px; height:38px; display:grid; place-items:center; border-radius:50%; background:var(--goldsoft); color:var(--gold2); font-weight:900}
   .panel .btn{margin-top:14px; width:100%}
+  .btn[disabled], .btn:disabled, button[disabled]{opacity:.55; cursor:not-allowed; box-shadow:none}
+  .btn[disabled]:hover, .btn:disabled:hover{background:var(--ink); color:#F8EEDB; transform:none}
+  html[data-theme="dark"] .btn[disabled]:hover, html[data-theme="dark"] .btn:disabled:hover, html[data-theme="green"] .btn[disabled]:hover, html[data-theme="green"] .btn:disabled:hover{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   /* ── 실제 체험 샘플 갤러리 — 샘플 A·B·C 프리셋 탭 · 체험 버튼 · 5초 3D 모션 로고 모달 ── */
   .td-gallery-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; margin:26px 0 10px}
   .td-gallery-head .td-kicker{margin:0}
@@ -608,6 +613,7 @@
   .td-shot-frame:focus-visible, .td-shot-btn:focus-visible, .td-preset:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
   .td-motion-panel{width:min(420px,100%); text-align:center}
   .td-motion-panel h2{padding-inline-end:40px}
+  .td-motion-panel .panel-kicker{padding-inline-end:40px}
   .td-motion-panel video{display:block; width:min(260px,100%); max-height:58vh; margin:14px auto 0; border-radius:16px; background:#071F19; object-fit:contain}
   .td-motion-more{margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
@@ -896,7 +902,10 @@
       </div>
       <article class="td-card" id="dealCard">
         <div class="td-media">
-          <img src="/deals/assets/starter-time-deal.jpg" alt="[Prenotazione gratuita] Biglietto digitale 7 lingue + Hub di link 1+1 Starter — Primi 100" width="1200" height="630" decoding="async">
+          <div class="td-media-wrap">
+            <img src="/deals/assets/starter-time-deal.jpg" alt="[Prenotazione gratuita] Biglietto digitale 7 lingue + Hub di link 1+1 Starter — Primi 100" width="1200" height="630" decoding="async">
+            <span class="td-media-badge">$0 in anticipo · Prenotazione gratuita</span>
+          </div>
         </div>
         <div class="td-body">
           <div class="body-top">
@@ -1208,7 +1217,7 @@
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "it", "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "hold": true, "days": [{"n": 1, "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-23T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "Tempo rimasto alla chiusura delle prenotazioni gratuite", "timer_before": "Tempo all'apertura delle prenotazioni gratuite", "timer_ended": "Le prenotazioni gratuite sono chiuse", "timer_hold": "Prenotazione gratuita in attesa · apre dopo la verifica finale", "timer_hold_window": "Calendario di apertura · annunciato dopo la verifica finale", "units": ["gg", "h", "min", "s"], "now_prefix": "Prenota ora →", "ended_note": "Questa prenotazione gratuita è chiusa. Ti aspettiamo alla prossima.", "day_label": "Giorno {n}", "day_now": "In corso", "rev_cap": "3 modifiche", "rev_n": "{n} modifiche", "delivery": "Consegna in {n} ore", "submit": "Prenota gratis", "sending": "Invio…", "err_form": "Controlla nome, contatto ed email.", "err_agree": "Spunta la casella di consenso per continuare.", "err_send": "L'invio è momentaneamente rallentato. Riprova o usa un'opzione sotto.", "f_name": "Nome", "f_phone": "Telefono / Messaggistica", "f_email": "Email", "f_memo": "Nota", "f_role": "Ruolo / presentazione in una riga", "f_brand": "Marchio / nome dell'attività", "f_address": "Indirizzo (come arrivare)", "f_kakao": "KakaoTalk / link di contatto", "links_legend": "5 link (solo quelli che hai)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "Blog / sito web", "f_theme": "Tema preferito", "theme_default": "Consigliami", "hold_btn": "Presto aperto — prenotazioni dopo la verifica finale", "hold_note": "Verifica finale in corso. Appena aperto, potrai prenotare gratis da questo modulo; vantaggi e condizioni restano gli stessi all'apertura.", "review_count": "{n} recensioni pubblicate", "review_type_review": "Recensione", "review_type_q": "Domanda", "review_anon": "Anonimo", "review_helpful": "Utile", "review_helpful_on": "Utile ✓", "review_err_content": "Scrivi il messaggio.", "review_err_agree": "Spunta il consenso.", "review_err_send": "L'invio è momentaneamente rallentato. Riprova o invia via email.", "review_sending": "Invio…", "review_submit": "Pubblica recensione · domanda", "review_done": "Ricevuto. Lo pubblicheremo dopo verifica."}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}}, "reviews": [], "title": "[Prenotazione gratuita] Biglietto digitale 7 lingue + Hub di link 1+1 Starter — Primi 100", "mailSubject": "[FREE RESERVATION]"};</script>
+<script>window.__SE_TD__ = {"code": "it", "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "hold": true, "days": [{"n": 1, "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-23T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "Tempo rimasto alla chiusura delle prenotazioni gratuite", "timer_before": "Tempo all'apertura delle prenotazioni gratuite", "timer_ended": "Le prenotazioni gratuite sono chiuse", "timer_hold": "Prenotazione gratuita in attesa · apre dopo la verifica finale", "timer_hold_window": "Calendario di apertura · annunciato dopo la verifica finale", "units": ["gg", "h", "min", "s"], "now_prefix": "Prenota ora →", "ended_note": "Questa prenotazione gratuita è chiusa. Ti aspettiamo alla prossima.", "day_label": "Giorno {n}", "day_now": "In corso", "rev_cap": "3 modifiche", "rev_n": "{n} modifiche", "delivery": "Consegna in {n} ore", "submit": "Prenota gratis", "sending": "Invio…", "err_form": "Controlla nome, contatto ed email.", "err_agree": "Spunta la casella di consenso per continuare.", "err_send": "L'invio è momentaneamente rallentato. Riprova o usa un'opzione sotto.", "f_name": "Nome", "f_phone": "Telefono / Messaggistica", "f_email": "Email", "f_memo": "Nota", "f_role": "Ruolo / presentazione in una riga", "f_brand": "Marchio / nome dell'attività", "f_address": "Indirizzo (come arrivare)", "f_kakao": "KakaoTalk / link di contatto", "links_legend": "5 link (solo quelli che hai)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "Blog / sito web", "f_theme": "Tema preferito", "theme_default": "Consigliami", "hold_btn": "Presto aperto — prenotazioni dopo la verifica finale", "hold_note": "Verifica finale in corso. Appena aperto, potrai prenotare gratis da questo modulo; vantaggi e condizioni restano gli stessi all'apertura.", "review_count": "{n} recensioni pubblicate", "review_type_review": "Recensione", "review_type_q": "Domanda", "review_anon": "Anonimo", "review_helpful": "Utile", "review_helpful_on": "Utile ✓", "review_err_content": "Scrivi il messaggio.", "review_err_agree": "Spunta il consenso.", "review_err_send": "L'invio è momentaneamente rallentato. Riprova o invia via email.", "review_sending": "Invio…", "review_submit": "Pubblica recensione · domanda", "review_done": "Ricevuto. Lo pubblicheremo dopo verifica.", "rev_1": "1 modifica", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}}, "reviews": [], "title": "[Prenotazione gratuita] Biglietto digitale 7 lingue + Hub di link 1+1 Starter — Primi 100", "mailSubject": "[FREE RESERVATION]"};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 무료 예약 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 무료 예약 신청 · 후기/질문 ── */
@@ -1244,7 +1253,11 @@
 
   function ruleOf(d) {
     var rv = d.revisions;
-    var rev = (rv == null || rv === '' || isNaN(Number(rv))) ? (I.rev_cap || '') : fmt(I.rev_n, rv);
+    var rev;
+    if (rv == null || rv === '' || isNaN(Number(rv))) rev = I.rev_cap || '';
+    else if (String(rv) === '1' && I.rev_1) rev = I.rev_1;
+    else if (String(rv) === '2' && I.rev_2) rev = I.rev_2;
+    else rev = fmt(I.rev_n, rv);
     return rev + ' · ' + fmt(I.delivery, d.hours);
   }
   function setActiveDay(now, state) {
