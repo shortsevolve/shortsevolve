@@ -96,7 +96,7 @@
   .langs a:hover{border-color:var(--gold2); color:var(--ink)}
   .langs a.active{background:var(--ink); color:#F8EEDB; border-color:var(--ink); font-weight:800}
 
-  /* ── 히어로: 카피 + 15초 3D 모션 로고 쇼케이스 글래스 뷰어 ── */
+  /* ── 히어로: 카피 + 3D 모션 로고 쇼케이스 글래스 뷰어 ── */
   .hero{position:relative; padding:30px 0 10px; overflow:hidden}
   .hero::before{content:""; position:absolute; inset:-30px -8% -20px; pointer-events:none; background-image:linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size:56px 56px; -webkit-mask-image:radial-gradient(110% 90% at 30% 24%, #000 0%, rgba(0,0,0,.5) 46%, transparent 76%); mask-image:radial-gradient(110% 90% at 30% 24%, #000 0%, rgba(0,0,0,.5) 46%, transparent 76%)}
   .hero::after{content:""; position:absolute; inset:0; pointer-events:none; z-index:0; background:radial-gradient(540px 320px at 88% 40%, var(--glow-gold) 0%, transparent 70%), radial-gradient(460px 300px at 4% 6%, var(--glow-emerald) 0%, transparent 72%)}
@@ -521,6 +521,8 @@
   .td-tier:first-child{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
   .td-tier-top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
   .td-tier-label{display:inline-flex; align-items:center; min-height:26px; padding:0 11px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:11px; font-weight:800; letter-spacing:.04em}
+  /* 그린·다크 테마: --ink가 밝은 색(#F2FBF7)이라 배지 글자가 묻힘 → 골드 배경 + 다크 글자(그린 11.4:1 · 다크 9.0:1) */
+  html[data-theme="green"] .td-tier-label, html[data-theme="dark"] .td-tier-label{background:var(--gold); color:#14110A}
   .td-tier-range{font-size:11.5px; font-weight:800; color:var(--gold2)}
   .td-tier-perks{margin:2px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px}
   .td-tier-perks li{position:relative; padding-inline-start:20px; font-size:13px; font-weight:700; line-height:1.55; color:var(--ink2)}
@@ -661,7 +663,7 @@
     "priceCurrency": "USD",
     "price": "75",
     "priceValidUntil": "2026-12-25T09:00:00+09:00",
-    "availability": "https://schema.org/InStock",
+    "availability": "https://schema.org/OutOfStock",
     "itemCondition": "https://schema.org/NewCondition",
     "seller": {
       "@type": "Organization",
@@ -753,16 +755,16 @@
       <figure class="hero-cf">
         <span class="cf-halo" aria-hidden="true"></span>
         <div class="cf-frame">
-          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg" width="720" height="1280" aria-label="会动的3D动态标志 + 电子名片 — Shorts Evolve 15s showcase">
+          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg" width="720" height="1280" aria-label="会动的3D动态标志 + 电子名片 — Shorts Evolve · 3D动态标志展示">
             <source src="/deals/assets/starter-showcase-15s.mp4" type="video/mp4">
           </video>
           <span class="cf-glass" aria-hidden="true"></span>
           <span class="cf-sheen" aria-hidden="true"></span>
           <span class="cf-corner cf-corner-tl" aria-hidden="true"></span>
           <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
-          <span class="cf-pill"><i aria-hidden="true"></i>15秒</span>
+          <span class="cf-pill"><i aria-hidden="true"></i>3D动态标志展示</span>
         </div>
-        <figcaption><i aria-hidden="true">▶</i> 会动的3D动态标志 + 电子名片 <b>15秒</b></figcaption>
+        <figcaption><i aria-hidden="true">▶</i> 会动的3D动态标志 + 电子名片 · <b>3D动态标志展示</b></figcaption>
       </figure>
     </div>
   </section>

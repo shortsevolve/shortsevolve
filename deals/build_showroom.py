@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Shorts Evolve · Evolve Gate (에볼브 게이트) Global Showroom Engine  v3.0
-(Luxury boutique v3.0 · glass-bezel 15s 3D-logo starter showcase viewer · 3-step theme · 14 languages · Korean main generated too)
+(Luxury boutique v3.0 · glass-bezel 3D-logo starter showcase viewer · 3-step theme · 14 languages · Korean main generated too)
 ========================================================================
 Reads  deals/products.json  and compiles:
 
@@ -339,12 +339,12 @@ LANGS = {
     }
 }
 
-# ── v3.0 UI 확장 문구 (13개국어 · 히어로 태그 · 15초 3D 로고 쇼케이스 캡션 · 3·4·5 묶음 혜택 · 신뢰 바 · FAQ · 제휴 배너 · 도크) ──
+# ── v3.0 UI 확장 문구 (13개국어 · 히어로 태그 · 3D 모션 로고 쇼케이스 캡션 · 3·4·5 묶음 혜택 · 신뢰 바 · FAQ · 제휴 배너 · 도크) ──
 UI_EXTRA = {
     "en": {
         "partner_short": "Partners ↗",
         "tag_partner": "Official Partner Products", "tag_ship": "Free Shipping", "tag_zero": "$0 Open Alert · No Card",
-        "cf_cap": "Living 3D Motion Logo + Digital Card", "cf_sec": "15s", "cf_pill": "15 SEC",
+        "cf_cap": "Living 3D Motion Logo + Digital Card", "cf_sec": "3D Motion Logo Showcase", "cf_pill": "3D MOTION LOGO SHOWCASE",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Today's 5 Players", "show_note": "Official partner products · all free shipping",
         "chip_ship": "Free Shipping", "chip_launch": "Revealed at Launch",
         "price_sub": "$0 free launch reservation", "badge_notify": "Open Alert", "badge_buy": "Buy Now",
@@ -367,7 +367,7 @@ UI_EXTRA = {
     "ja": {
         "partner_short": "出店申請 ↗",
         "tag_partner": "公式提携社商品", "tag_ship": "送料無料", "tag_zero": "0円オープン通知・カード不要",
-        "cf_cap": "生きて動く3Dロゴ + 名刺", "cf_sec": "15秒", "cf_pill": "15秒",
+        "cf_cap": "生きて動く3Dロゴ + 名刺", "cf_sec": "3Dモーションロゴショーケース", "cf_pill": "3Dモーションロゴショーケース",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "今日の5人の主役", "show_note": "公式提携社商品・すべて送料無料",
         "chip_ship": "送料無料", "chip_launch": "公開準備中",
         "price_sub": "0円 無料オープン通知", "badge_notify": "オープン通知", "badge_buy": "今すぐ購入",
@@ -390,7 +390,7 @@ UI_EXTRA = {
     "zh": {
         "partner_short": "合作入驻 ↗",
         "tag_partner": "官方合作品牌商品", "tag_ship": "全场包邮", "tag_zero": "0元开售提醒 · 无需绑卡",
-        "cf_cap": "会动的3D动态标志 + 电子名片", "cf_sec": "15秒", "cf_pill": "15秒",
+        "cf_cap": "会动的3D动态标志 + 电子名片", "cf_sec": "3D动态标志展示", "cf_pill": "3D动态标志展示",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "今日5位主角", "show_note": "官方合作商品 · 全部包邮",
         "chip_ship": "包邮", "chip_launch": "开售时公布",
         "price_sub": "0元 开售提醒", "badge_notify": "开售提醒", "badge_buy": "立即购买",
@@ -413,7 +413,7 @@ UI_EXTRA = {
     "es": {
         "partner_short": "Socios ↗",
         "tag_partner": "Productos de socios oficiales", "tag_ship": "Envío gratis", "tag_zero": "Aviso de apertura $0 · Sin tarjeta",
-        "cf_cap": "Logo 3D en movimiento + Tarjeta digital", "cf_sec": "15 s", "cf_pill": "15 s",
+        "cf_cap": "Logo 3D en movimiento + Tarjeta digital", "cf_sec": "Muestra de logo 3D en movimiento", "cf_pill": "Muestra de logo 3D en movimiento",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Los 5 protagonistas de hoy", "show_note": "Productos de socios oficiales · envío gratis",
         "chip_ship": "Envío gratis", "chip_launch": "Al lanzamiento",
         "price_sub": "Aviso de apertura $0", "badge_notify": "Avisarme", "badge_buy": "Comprar ya",
@@ -436,7 +436,7 @@ UI_EXTRA = {
     "fr": {
         "partner_short": "Partenaires ↗",
         "tag_partner": "Produits de partenaires officiels", "tag_ship": "Livraison offerte", "tag_zero": "Alerte d’ouverture 0 $ · Sans carte",
-        "cf_cap": "Logo 3D animé + Carte de visite numérique", "cf_sec": "15 s", "cf_pill": "15 s",
+        "cf_cap": "Logo 3D animé + Carte de visite numérique", "cf_sec": "Vitrine de logo 3D animé", "cf_pill": "Vitrine de logo 3D animé",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Les 5 vedettes du jour", "show_note": "Produits partenaires officiels · livraison offerte",
         "chip_ship": "Livraison offerte", "chip_launch": "À l’ouverture",
         "price_sub": "Alerte d’ouverture 0 $", "badge_notify": "M’alerter", "badge_buy": "Acheter",
@@ -459,7 +459,7 @@ UI_EXTRA = {
     "hi": {
         "partner_short": "साझेदार ↗",
         "tag_partner": "आधिकारिक साझेदार उत्पाद", "tag_ship": "निःशुल्क डिलीवरी", "tag_zero": "$0 लॉन्च अलर्ट · कार्ड नहीं",
-        "cf_cap": "जीवंत 3D मोशन लोगो + डिजिटल कार्ड", "cf_sec": "15 सेकंड", "cf_pill": "15 सेकंड",
+        "cf_cap": "जीवंत 3D मोशन लोगो + डिजिटल कार्ड", "cf_sec": "3D मोशन लोगो शोकेस", "cf_pill": "3D मोशन लोगो शोकेस",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "आज के 5 सितारे", "show_note": "आधिकारिक साझेदार उत्पाद · सभी निःशुल्क डिलीवरी",
         "chip_ship": "निःशुल्क डिलीवरी", "chip_launch": "लॉन्च पर घोषित",
         "price_sub": "$0 निःशुल्क लॉन्च अलर्ट", "badge_notify": "अलर्ट पाएँ", "badge_buy": "अभी खरीदें",
@@ -482,7 +482,7 @@ UI_EXTRA = {
     "de": {
         "partner_short": "Partner ↗",
         "tag_partner": "Offizielle Partnerprodukte", "tag_ship": "Kostenloser Versand", "tag_zero": "Start-Alarm 0 $ · Keine Karte",
-        "cf_cap": "Lebendiges 3D-Bewegungslogo + Digitale Visitenkarte", "cf_sec": "15 Sek.", "cf_pill": "15 Sek.",
+        "cf_cap": "Lebendiges 3D-Bewegungslogo + Digitale Visitenkarte", "cf_sec": "3D-Bewegungslogo-Showcase", "cf_pill": "3D-Bewegungslogo-Showcase",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Die 5 Protagonisten von heute", "show_note": "Offizielle Partnerprodukte · alle mit kostenlosem Versand",
         "chip_ship": "Kostenloser Versand", "chip_launch": "Preis zum Start",
         "price_sub": "Kostenloser Start-Alarm ($0)", "badge_notify": "Benachrichtigen", "badge_buy": "Jetzt kaufen",
@@ -505,7 +505,7 @@ UI_EXTRA = {
     "ar": {
         "partner_short": "الشركاء ←",
         "tag_partner": "منتجات الشركاء الرسميين", "tag_ship": "توصيل مجاني", "tag_zero": "تنبيه الإطلاق $0 · بدون بطاقة",
-        "cf_cap": "شعار ثلاثي الأبعاد متحرك + بطاقة رقمية", "cf_sec": "15 ثانية", "cf_pill": "15 ثانية",
+        "cf_cap": "شعار ثلاثي الأبعاد متحرك + بطاقة رقمية", "cf_sec": "عرض الشعار المتحرك ثلاثي الأبعاد", "cf_pill": "عرض الشعار المتحرك ثلاثي الأبعاد",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "نجوم اليوم الخمسة", "show_note": "منتجات الشركاء الرسميين · جميعها بتوصيل مجاني",
         "chip_ship": "توصيل مجاني", "chip_launch": "يُعلن عند الإطلاق",
         "price_sub": "تنبيه إطلاق مجاني ($0)", "badge_notify": "أبلغني", "badge_buy": "اشترِ الآن",
@@ -528,7 +528,7 @@ UI_EXTRA = {
     "pt": {
         "partner_short": "Parceiros ↗",
         "tag_partner": "Produtos de parceiros oficiais", "tag_ship": "Frete grátis", "tag_zero": "Aviso de abertura $0 · Sem cartão",
-        "cf_cap": "Logo 3D em movimento + Cartão digital", "cf_sec": "15 s", "cf_pill": "15 s",
+        "cf_cap": "Logo 3D em movimento + Cartão digital", "cf_sec": "Showcase de logo 3D em movimento", "cf_pill": "Showcase de logo 3D em movimento",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "Os 5 protagonistas de hoje", "show_note": "Produtos de parceiros oficiais · frete grátis para todos",
         "chip_ship": "Frete grátis", "chip_launch": "Divulgado no lançamento",
         "price_sub": "Aviso de abertura $0", "badge_notify": "Avise-me", "badge_buy": "Comprar agora",
@@ -551,7 +551,7 @@ UI_EXTRA = {
     "it": {
         "partner_short": "Partner ↗",
         "tag_partner": "Prodotti di partner ufficiali", "tag_ship": "Spedizione gratuita", "tag_zero": "Avviso di apertura $0 · Nessuna carta",
-        "cf_cap": "Logo 3D in movimento + Biglietto digitale", "cf_sec": "15 s", "cf_pill": "15 s",
+        "cf_cap": "Logo 3D in movimento + Biglietto digitale", "cf_sec": "Showcase del logo 3D in movimento", "cf_pill": "Showcase del logo 3D in movimento",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "I 5 protagonisti di oggi", "show_note": "Prodotti di partner ufficiali · tutti in spedizione gratuita",
         "chip_ship": "Spedizione gratuita", "chip_launch": "Svelato al lancio",
         "price_sub": "Avviso di apertura $0", "badge_notify": "Avvisami", "badge_buy": "Compra ora",
@@ -574,7 +574,7 @@ UI_EXTRA = {
     "th": {
         "partner_short": "พาร์ตเนอร์ ↗",
         "tag_partner": "สินค้าพาร์ตเนอร์ทางการ", "tag_ship": "ส่งฟรี", "tag_zero": "แจ้งเตือนเปิดตัว $0 · ไม่ใช้บัตร",
-        "cf_cap": "โลโก้ 3D เคลื่อนไหวมีชีวิต + นามบัตรดิจิทัล", "cf_sec": "15 วินาที", "cf_pill": "15 วินาที",
+        "cf_cap": "โลโก้ 3D เคลื่อนไหวมีชีวิต + นามบัตรดิจิทัล", "cf_sec": "โชว์เคสโลโก้ 3D เคลื่อนไหว", "cf_pill": "โชว์เคสโลโก้ 3D เคลื่อนไหว",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "5 ดาวเด่นวันนี้", "show_note": "สินค้าพาร์ตเนอร์ทางการ · ส่งฟรีทุกรายการ",
         "chip_ship": "ส่งฟรี", "chip_launch": "ประกาศราคาเมื่อเปิดตัว",
         "price_sub": "แจ้งเตือนเปิดตัวฟรี ($0)", "badge_notify": "แจ้งเตือนฉัน", "badge_buy": "ซื้อเลย",
@@ -597,7 +597,7 @@ UI_EXTRA = {
     "id": {
         "partner_short": "Partner ↗",
         "tag_partner": "Produk Partner Resmi", "tag_ship": "Gratis Ongkir", "tag_zero": "Notifikasi Pembukaan $0 · Tanpa Kartu",
-        "cf_cap": "Logo 3D Bergerak yang Hidup + Kartu Nama Digital", "cf_sec": "15 dtk", "cf_pill": "15 dtk",
+        "cf_cap": "Logo 3D Bergerak yang Hidup + Kartu Nama Digital", "cf_sec": "Showcase Logo 3D Bergerak", "cf_pill": "Showcase Logo 3D Bergerak",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "5 Bintang Hari Ini", "show_note": "Produk partner resmi · semua gratis ongkir",
         "chip_ship": "Gratis ongkir", "chip_launch": "Diumumkan saat peluncuran",
         "price_sub": "Notifikasi pembukaan gratis ($0)", "badge_notify": "Beri Tahu Saya", "badge_buy": "Beli Sekarang",
@@ -620,7 +620,7 @@ UI_EXTRA = {
     "vi": {
         "partner_short": "Đối tác ↗",
         "tag_partner": "Sản phẩm đối tác chính thức", "tag_ship": "Miễn phí giao hàng", "tag_zero": "Thông báo mở bán $0 · Không cần thẻ",
-        "cf_cap": "Logo 3D chuyển động sống động + Danh thiếp số", "cf_sec": "15 giây", "cf_pill": "15 giây",
+        "cf_cap": "Logo 3D chuyển động sống động + Danh thiếp số", "cf_sec": "Showcase logo 3D chuyển động", "cf_pill": "Showcase logo 3D chuyển động",
         "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "5 ngôi sao hôm nay", "show_note": "Sản phẩm đối tác chính thức · tất cả miễn phí giao hàng",
         "chip_ship": "Miễn phí giao hàng", "chip_launch": "Công bố khi ra mắt",
         "price_sub": "Thông báo mở bán miễn phí ($0)", "badge_notify": "Thông báo cho tôi", "badge_buy": "Mua ngay",
@@ -934,7 +934,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .langs a:hover{border-color:var(--gold2); color:var(--ink)}
   .langs a.active{background:var(--ink); color:#F8EEDB; border-color:var(--ink); font-weight:800}
 
-  /* ── 히어로: 카피 + 15초 3D 모션 로고 쇼케이스 글래스 뷰어 ── */
+  /* ── 히어로: 카피 + 3D 모션 로고 쇼케이스 글래스 뷰어 ── */
   .hero{position:relative; padding:30px 0 10px; overflow:hidden}
   .hero::before{content:""; position:absolute; inset:-30px -8% -20px; pointer-events:none; background-image:linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size:56px 56px; -webkit-mask-image:radial-gradient(110% 90% at 30% 24%, #000 0%, rgba(0,0,0,.5) 46%, transparent 76%); mask-image:radial-gradient(110% 90% at 30% 24%, #000 0%, rgba(0,0,0,.5) 46%, transparent 76%)}
   .hero::after{content:""; position:absolute; inset:0; pointer-events:none; z-index:0; background:radial-gradient(540px 320px at 88% 40%, var(--glow-gold) 0%, transparent 70%), radial-gradient(460px 300px at 4% 6%, var(--glow-emerald) 0%, transparent 72%)}
@@ -1688,7 +1688,7 @@ def render_lang_page(data, code, ui):
       <figure class="hero-cf">
         <span class="cf-halo" aria-hidden="true"></span>
         <div class="cf-frame">
-          <video id="brandCf" controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg" width="720" height="1280" aria-label="{esc(ext['cf_cap'])} — Shorts Evolve 15s showcase">
+          <video id="brandCf" controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg" width="720" height="1280" aria-label="{esc(ext['cf_cap'])} — Shorts Evolve · {esc(ext['cf_sec'])}">
             <source src="/deals/assets/starter-showcase-15s.mp4" type="video/mp4">
           </video>
           <span class="cf-glass" aria-hidden="true"></span>
@@ -1697,7 +1697,7 @@ def render_lang_page(data, code, ui):
           <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
           <span class="cf-pill"><i aria-hidden="true"></i>{esc(ext["cf_pill"])}</span>
         </div>
-        <figcaption><i aria-hidden="true">▶</i> {esc(ext["cf_cap"])} <b>{esc(ext["cf_sec"])}</b></figcaption>
+        <figcaption><i aria-hidden="true">▶</i> {esc(ext["cf_cap"])} · <b>{esc(ext["cf_sec"])}</b></figcaption>
       </figure>
     </div>
   </section>
@@ -1845,7 +1845,7 @@ def render_lang_page(data, code, ui):
 UI_EXTRA["ko"] = {
     "partner_short": "제휴사 입점 ↗",
     "tag_partner": "공식 제휴사 상품", "tag_ship": "무료배송", "tag_zero": "결제 0원 오픈 알림",
-    "cf_cap": "살아 움직이는 3D 로고 + 명함", "cf_sec": "15초", "cf_pill": "15초",
+    "cf_cap": "살아 움직이는 3D 로고 + 명함", "cf_sec": "3D 모션 로고 쇼케이스", "cf_pill": "3D 모션 로고 쇼케이스",
     "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "오늘의 5인 선수", "show_note": "공식 제휴사 상품 · 전부 무료배송",
     "chip_ship": "무료배송", "chip_launch": "입점 확정 후 공개",
     "price_sub": "결제 0원 오픈 알림", "badge_notify": "오픈 알림", "badge_buy": "바로 구매",
@@ -2029,9 +2029,9 @@ def render_ko_slot_page(data, s):
           <span class="cf-sheen" aria-hidden="true"></span>
           <span class="cf-corner cf-corner-tl" aria-hidden="true"></span>
           <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
-          <span class="cf-pill"><i aria-hidden="true"></i>15초</span>
+          <span class="cf-pill"><i aria-hidden="true"></i>3D 모션 로고 쇼케이스</span>
         </div>
-        <figcaption><i aria-hidden="true">▶</i> 살아 움직이는 3D 로고 + 명함 <b>15초</b></figcaption>
+        <figcaption><i aria-hidden="true">▶</i> 살아 움직이는 3D 로고 + 명함 · <b>3D 모션 로고 쇼케이스</b></figcaption>
       </figure>
     </div>
   </section>
@@ -2090,7 +2090,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F7F3">
 <title>에볼브 게이트 · 평범한 제품도 명품·왕자로 진화하는 럭셔리 글로벌 쇼룸 | 쇼츠 에볼브</title>
-<meta name="description" content="에볼브 게이트(Evolve Gate)는 이 문을 통과하면 평범한 제품도 명품·왕자로 진화하는 글로벌 공식 제휴사 쇼룸입니다. 15초 3D 모션 로고 쇼케이스와 오늘의 5인 선수 1+4 쇼케이스. 지금은 결제 0원 오픈 알림만 받고 있습니다.">
+<meta name="description" content="에볼브 게이트(Evolve Gate)는 이 문을 통과하면 평범한 제품도 명품·왕자로 진화하는 글로벌 공식 제휴사 쇼룸입니다. 3D 모션 로고 쇼케이스와 오늘의 5인 선수 1+4 쇼케이스. 지금은 결제 0원 오픈 알림만 받고 있습니다.">
 <link rel="canonical" href="https://shortsevolve.com/deals/">
 <link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/">
 <link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/">
@@ -2174,7 +2174,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
   .theme-toggle[aria-pressed="true"]{background:var(--gold-soft); border-color:var(--gold-line); color:var(--gold-2)}
   .theme-toggle:active{transform:none}
 
-  /* ── 히어로 (다이어트 · 좌: 소개 / 우: 15초 3D 모션 로고 쇼케이스 슬롯) ── */
+  /* ── 히어로 (다이어트 · 좌: 소개 / 우: 3D 모션 로고 쇼케이스 슬롯) ── */
   .hero{padding:30px 0 8px}
   .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) clamp(124px,19vw,212px); gap:clamp(14px,3vw,36px); align-items:center}
   .hero-copy{min-width:0}
@@ -2555,7 +2555,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
 
   /* ══════════════════════════════════════════════════════════
      v2 · 하이엔드 럭셔리 부티크 고도화 (2026-12-21) — 에메랄드·골드 글래스 아틀리에
-     · 유지: 3단계 테마(그린·라이트·다크) / [01|02|03|04|05] 탭 / 1+4 / 3·4·5 묶음 / 15초 3D 모션 로고 쇼케이스 / noindex
+     · 유지: 3단계 테마(그린·라이트·다크) / [01|02|03|04|05] 탭 / 1+4 / 3·4·5 묶음 / 3D 모션 로고 쇼케이스 / noindex
      ══════════════════════════════════════════════════════════ */
   :root{
     --gold:#7E6117; --gold-2:#7E6117; --muted:#525A4E; --muted-2:#5E6659;
@@ -2581,7 +2581,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
   .topbar::before{content:""; position:absolute; left:0; right:0; top:0; height:1px; pointer-events:none; background:linear-gradient(90deg,transparent 2%, var(--gold) 24%, #C9A548 50%, var(--gold) 76%, transparent 98%); opacity:.7}
   .brand img{box-shadow:0 0 0 1px var(--gold-line), 0 6px 14px -8px rgba(0,0,0,.5)}
 
-  /* ── 히어로: 그리드·글로우 + 15초 3D 모션 로고 쇼케이스 글래스 베젤 ── */
+  /* ── 히어로: 그리드·글로우 + 3D 모션 로고 쇼케이스 글래스 베젤 ── */
   .hero{position:relative; overflow:hidden}
   .hero::before{content:""; position:absolute; inset:-30px -8% -20px; pointer-events:none; background-image:linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size:56px 56px; -webkit-mask-image:radial-gradient(110% 90% at 30% 24%, #000 0%, rgba(0,0,0,.5) 46%, transparent 76%); mask-image:radial-gradient(110% 90% at 30% 24%, #000 0%, rgba(0,0,0,.5) 46%, transparent 76%)}
   .hero::after{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(540px 320px at 88% 40%, var(--glow-gold) 0%, transparent 70%), radial-gradient(460px 300px at 4% 6%, var(--glow-emerald) 0%, transparent 72%)}
@@ -2701,7 +2701,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
 </header>
 
 <main>
-  <!-- 히어로: 소개 + 15초 3D 모션 로고 쇼케이스 영상 슬롯 -->
+  <!-- 히어로: 소개 + 3D 모션 로고 쇼케이스 영상 슬롯 -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -2724,9 +2724,9 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
           <span class="cf-sheen" aria-hidden="true"></span>
           <span class="cf-corner cf-corner-tl" aria-hidden="true"></span>
           <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
-          <span class="cf-pill"><i aria-hidden="true"></i>15초</span>
+          <span class="cf-pill"><i aria-hidden="true"></i>3D 모션 로고 쇼케이스</span>
         </div>
-        <figcaption><i aria-hidden="true">▶</i> 살아 움직이는 3D 로고 + 명함 <b>15초</b></figcaption>
+        <figcaption><i aria-hidden="true">▶</i> 살아 움직이는 3D 로고 + 명함 · <b>3D 모션 로고 쇼케이스</b></figcaption>
       </figure>
     </div>
   </section>
@@ -3247,6 +3247,8 @@ window.addEventListener('hashchange', function () {
 def build_feed_xml(data, currency="KRW"):
     now_rfc = datetime.now(KST).strftime("%a, %d %b %Y %H:%M:%S %z")
     live = data.get("mode", "standby") == "live"
+    # 타임딜 오픈 보류(hold) 중에는 구매 불가 상태 — 피드·JSON-LD 모두 out_of_stock
+    hold = _td_on(data) and bool((data.get("timedeal") or {}).get("hold"))
     items = []
     for s in data.get("slots", []):
         if not s.get("active") or not live:
@@ -3259,8 +3261,9 @@ def build_feed_xml(data, currency="KRW"):
         gtin_block = f'      <g:gtin>{esc(s["gtin"])}</g:gtin>\n' if s.get("gtin") else '      <g:identifier_exists>no</g:identifier_exists>\n'
         brand = _brand_name(data, s)
         brand_block = f'      <g:brand>{esc(brand)}</g:brand>\n' if brand else ''
+        avail = "out_of_stock" if hold else _offer_availability(s)
         avail_date = ''
-        if _offer_availability(s) == "preorder" and s.get("availability_date"):
+        if avail == "preorder" and s.get("availability_date"):
             avail_date = f'      <g:availability_date>{esc(s["availability_date"])}</g:availability_date>\n'
         items.append(f'''    <item>
       <g:id>{esc(s["id"])}</g:id>
@@ -3269,7 +3272,7 @@ def build_feed_xml(data, currency="KRW"):
       <link>{esc(link)}</link>
       <g:image_link>{esc(s["image"])}</g:image_link>
       <g:price>{esc(price_val)}</g:price>
-      <g:availability>{esc(_offer_availability(s))}</g:availability>
+      <g:availability>{esc(avail)}</g:availability>
 {avail_date}      <g:condition>new</g:condition>
 {brand_block}{gtin_block}      <g:adult>no</g:adult>
     </item>''')
@@ -3417,6 +3420,8 @@ TD_CSS = r"""
   .td-tier:first-child{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
   .td-tier-top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
   .td-tier-label{display:inline-flex; align-items:center; min-height:26px; padding:0 11px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:11px; font-weight:800; letter-spacing:.04em}
+  /* 그린·다크 테마: --ink가 밝은 색(#F2FBF7)이라 배지 글자가 묻힘 → 골드 배경 + 다크 글자(그린 11.4:1 · 다크 9.0:1) */
+  html[data-theme="green"] .td-tier-label, html[data-theme="dark"] .td-tier-label{background:var(--gold); color:#14110A}
   .td-tier-range{font-size:11.5px; font-weight:800; color:var(--gold2)}
   .td-tier-perks{margin:2px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px}
   .td-tier-perks li{position:relative; padding-inline-start:20px; font-size:13px; font-weight:700; line-height:1.55; color:var(--ink2)}
@@ -3798,6 +3803,7 @@ TD_JS = r"""
 
 def _td_jsonld(data, code, t, canonical):
     td = data.get("timedeal") or {}
+    hold = bool(td.get("hold"))
     cur = "KRW" if code == "ko" else "USD"
     price = td.get("deal_krw") if code == "ko" else td.get("deal_usd")
     prod = {
@@ -3809,7 +3815,7 @@ def _td_jsonld(data, code, t, canonical):
         "offers": {
             "@type": "Offer", "url": canonical, "priceCurrency": cur, "price": str(price),
             "priceValidUntil": td.get("ends_at", ""),
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/OutOfStock" if hold else "https://schema.org/InStock",
             "itemCondition": "https://schema.org/NewCondition",
             "seller": {"@type": "Organization", "name": "쇼츠 에볼브" if code == "ko" else "SHORTS EVOLVE"},
         },
@@ -3983,7 +3989,7 @@ def render_td_page(data, code, slot=None):
       <figure class="hero-cf">
         <span class="cf-halo" aria-hidden="true"></span>
         <div class="cf-frame">
-          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg" width="720" height="1280" aria-label="{esc(ext['cf_cap'])} — Shorts Evolve 15s showcase">
+          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg" width="720" height="1280" aria-label="{esc(ext['cf_cap'])} — Shorts Evolve · {esc(ext['cf_sec'])}">
             <source src="/deals/assets/starter-showcase-15s.mp4" type="video/mp4">
           </video>
           <span class="cf-glass" aria-hidden="true"></span>
@@ -3992,7 +3998,7 @@ def render_td_page(data, code, slot=None):
           <span class="cf-corner cf-corner-br" aria-hidden="true"></span>
           <span class="cf-pill"><i aria-hidden="true"></i>{esc(ext["cf_pill"])}</span>
         </div>
-        <figcaption><i aria-hidden="true">▶</i> {esc(ext["cf_cap"])} <b>{esc(ext["cf_sec"])}</b></figcaption>
+        <figcaption><i aria-hidden="true">▶</i> {esc(ext["cf_cap"])} · <b>{esc(ext["cf_sec"])}</b></figcaption>
       </figure>
     </div>
   </section>
