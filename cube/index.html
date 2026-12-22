@@ -36,7 +36,7 @@
 
   <style>
     /* ============================================================
-       트랙 1 · B2B 하이엔드 AI 영상 · GEO 쇼룸 스튜디오
+       트랙 1 · B2B 하이엔드 영상 · GEO 쇼룸 스튜디오
        Deep Obsidian #080B12 / Dark Navy #0E131F · Champagne Gold #D4AF37 / #E5C76B · White #F8FAFC
        ============================================================ */
     :root {
@@ -154,7 +154,7 @@
     .theme-switch .ts-d { background: #051C16; box-shadow: inset 0 0 0 1px rgba(242,251,247,.55); }
     @media (max-width: 640px) {
       .theme-switch { padding: 2px; gap: 1px; }
-      .theme-switch button { min-width: 24px; min-height: 24px; padding: 0 5px; }
+      .theme-switch button { min-width: 44px; min-height: 44px; padding: 0 5px; }
       .theme-switch button span { display: none; }
       .theme-switch .ts-dot { display: block; }
     }
@@ -457,8 +457,10 @@
       .brand-name span { font-size: 7.5px; letter-spacing: .26em; }
       .head-actions { gap: 6px; }
       .theme-toggle { width: 32px; height: 32px; }
-      .head-cta { height: 36px; padding: 0 14px; font-size: 12.5px; }
-      .menu-btn { width: 32px; height: 32px; }
+      .head-cta { height: 44px; padding: 0 12px; font-size: 12px; }
+      .menu-btn { width: 44px; height: 44px; }
+      .brand { min-height: 44px; }
+      .brand-name span { display: none; }
       .hero { min-height: calc(100svh - var(--head-h)); }
       .hero-inner { padding: 44px 0 40px; }
       .badge { padding: 7px 14px; font-size: 10.5px; letter-spacing: .12em; }
@@ -466,6 +468,8 @@
       .hero-sub { margin-top: 22px; font-size: 14px; line-height: 1.75; }
       .hero-cta { margin-top: 28px; display: grid; grid-template-columns: 1fr; width: 100%; }
       .hero-cta .btn { width: 100%; }
+      .rs-link, .more-link, .bp-cta { min-height: 44px; display: inline-flex; align-items: center; }
+      .consult-x { width: 44px; height: 44px; }
       .hero-index { grid-template-columns: repeat(2, 1fr); }
       .hero-index span { padding: 14px 8px; font-size: 11.5px; justify-content: flex-start; }
       .hero-index span:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
@@ -480,6 +484,9 @@
       .cube-quote { padding: 16px 0; }
       .cube-sign { text-align: left; }
     }
+    @media (max-width: 480px) {
+      .site-head .head-cta { display: none; }
+    }
     @media (max-width: 400px) {
       .wrap { width: calc(100% - 28px); }
       .head-inner { gap: 10px; }
@@ -488,8 +495,9 @@
       .brand-name strong { font-size: 12.5px; }
       .brand-name span { font-size: 7px; letter-spacing: .22em; }
       .head-actions { gap: 4px; }
-      .theme-toggle, .menu-btn { width: 30px; height: 30px; }
+      .theme-toggle, .menu-btn { width: 44px; height: 44px; }
       .head-cta { padding: 0 11px; font-size: 12px; }
+      .brand-name strong { font-size: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -686,6 +694,14 @@
       .process-step { white-space: normal; }
       .process-note { white-space: normal; }
     }
+
+    @media (max-width: 640px) {
+      .badge, .rs-num, .block-label, .bp-kicker, th, .bp-table th, .cb-kicker, .consult-kicker, .cf-kicker,
+      .field-req, .field-opt, .consult-privacy, .foot-tag, .bp-note, .bp-spec span, .block-foot span,
+      .bp-code, .hero-cta-note, .hero-index span { font-size: 11px; }
+      .lang-nowrap { white-space: nowrap; }
+      .hero-cta-note a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -774,7 +790,7 @@
         "name": "비용은 어떻게 되나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "네 개의 블록 단품으로 나뉩니다. AI 영상(A)은 A-1 80만 원부터, 5채널 확산(B)은 채널당 10만 원(5채널 50만 원), 14개국어 쇼룸·GEO(C)는 홈페이지 30만 원부터(14개국어 풀 옵션 130만 원), 구글 쇼핑(D)은 글로벌 몰당 10만 원(5개국 50만 원)입니다. 네 블록을 모두 붙인 A·B·C·D 완전체는 470만 원($3,460)입니다. 필요한 블록만 골라 붙이시면 되고, 모두 세팅 후 인계이며 월 대행은 없습니다. 부가세는 별도입니다."
+          "text": "네 개의 블록 단품으로 나뉩니다. 17초 영상(A)은 A-1 80만 원부터, 5채널 확산(B)은 채널당 10만 원(5채널 50만 원), 14개국어 쇼룸·GEO(C)는 홈페이지 30만 원부터(14개국어 풀 옵션 130만 원), 구글 쇼핑(D)은 글로벌 몰당 10만 원(5개국 50만 원)입니다. 네 블록을 모두 붙인 A·B·C·D 완전체는 470만 원($3,460)입니다. 필요한 블록만 골라 붙이시면 되고, 모두 세팅 후 인계이며 월 대행은 없습니다. 부가세는 별도입니다."
         }
       },
       {
@@ -782,7 +798,7 @@
         "name": "제공해 주시는 홈페이지는 일반 홈페이지와 무엇이 다른가요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "흔한 서비스용 홈페이지가 아니라 챗GPT·퍼플렉시티·제미나이 같은 AI 검색 엔진이 귀사의 영상과 강점을 먼저 읽고 고객에게 추천하도록 설계한 AI 검색 최적화(GEO) 쇼룸입니다. 질문형 글·표·FAQ·구조화 데이터로 AI가 인용할 근거를 페이지 안에 남기고, 도메인·서버는 평생 무료입니다."
+          "text": "포털 검색 1위를 다투는 시대는 끝났습니다. 챗GPT·퍼플렉시티·제미나이 같은 차세대 추천 엔진(GEO)이 귀사의 영상과 강점을 먼저 읽고 고객에게 직접 추천하는 시대 — 아마존 등 폐쇄형 몰과 겹치지 않는 비어 있는 블루오션 시장을 선점하는 14개국어 GEO 무기입니다. 질문형 글·표·FAQ·구조화 데이터로 추천 엔진이 인용할 근거를 페이지 안에 남기고, 도메인·서버는 평생 무료입니다."
         }
       },
       {
@@ -795,10 +811,10 @@
       },
       {
         "@type": "Question",
-        "name": "AI 검색 구조는 무엇인가요?",
+        "name": "추천 엔진(GEO) 검색 구조는 무엇인가요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "공식 홈페이지에 질문형 콘텐츠·FAQ·구조화 데이터를 갖추고, 모든 채널의 정보를 같게 맞추는 작업입니다. 그래야 ChatGPT·클로드·네이버 AI가 귀사를 답변의 근거로 인용합니다."
+          "text": "공식 홈페이지에 질문형 콘텐츠·FAQ·구조화 데이터를 갖추고, 모든 채널의 정보를 같게 맞추는 작업입니다. 그래야 ChatGPT·클로드·네이버 추천 엔진이 귀사를 답변의 근거로 인용합니다."
         }
       },
       {
@@ -911,7 +927,7 @@
             <span class="rs-num">STEP 3</span>
             <span class="rs-letter" aria-hidden="true">C</span>
             <h3>14개국어 쇼룸 · GEO</h3>
-            <p>AI 검색이 먼저 읽고 추천하는 14개국어 쇼룸. C 풀 옵션에는 「63초 기업 마스터 쇼릴」 1편과 전용 로고 제작 + 살아 움직이는 5초 3D 모션 로고 선물이 포함됩니다.</p>
+            <p>검색 1위가 아니라 차세대 추천 엔진(GEO)이 직접 찾아와 고객에게 추천하는 14개국어 쇼룸 — 아마존 등 폐쇄형 몰과 겹치지 않는 비어 있는 블루오션을 선점합니다. C 풀 옵션에는 「63초 기업 마스터 쇼릴」 1편과 전용 로고 제작 + 살아 움직이는 5초 3D 모션 로고 선물이 포함됩니다.</p>
             <p class="rs-price">130만 원 <small>14개국어 풀 옵션</small></p>
             <a class="rs-link" href="#blocks" data-block-jump="c">C 상세·가격표 보기<span aria-hidden="true">→</span></a>
           </li>
@@ -945,7 +961,7 @@
             <span class="block-letter" aria-hidden="true">A</span>
             <span class="block-label">17초 영상</span>
             <span class="block-title">17초 시선 강탈 영상</span>
-            <span class="block-desc">대본·제작·검수·자막·사운드까지, 촬영 없이 완성하는 AI 광고 쇼츠. 첫 3초에 시선을 잡습니다.</span>
+            <span class="block-desc">대본·제작·검수·자막·사운드까지, 촬영 없이 완성하는 17초 광고 쇼츠. 첫 5초에 시선을 잡습니다.</span>
             <span class="block-foot"><span>A-1 시작</span><b>80만 원부터</b></span>
           </button>
           <button class="block-card abcd-b" type="button" role="tab" id="block-tab-b" aria-selected="false" tabindex="-1" aria-controls="block-panel-b" data-block-tab="b" aria-label="B. 5채널 확산 — 상세 내용과 가격표 보기">
@@ -958,8 +974,8 @@
           <button class="block-card abcd-c" type="button" role="tab" id="block-tab-c" aria-selected="false" tabindex="-1" aria-controls="block-panel-c" data-block-tab="c" aria-label="C. 14개국어 쇼룸·GEO — 상세 내용과 가격표 보기">
             <span class="block-letter" aria-hidden="true">C</span>
             <span class="block-label">14개국어 쇼룸·GEO</span>
-            <span class="block-title">AI가 먼저 읽고 추천하는 쇼룸</span>
-            <span class="block-desc">한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어·독일어·아랍어(RTL)·포르투갈어·이탈리아어·태국어·인도네시아어·베트남어 14개국어 쇼룸과 구조화 데이터로 AI 검색에 인용되도록 설계합니다.</span>
+            <span class="block-title">추천 엔진이 먼저 읽고 찾아오는 쇼룸</span>
+            <span class="block-desc">한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어·독일어·아랍어(RTL)·포르투갈어·이탈리아어·태국어·인도네시아어·베트남어 14개국어 쇼룸과 구조화 데이터로 차세대 추천 엔진(GEO)이 인용하도록 설계합니다.</span>
             <span class="block-foot"><span>C-1 쇼룸</span><b>30만 원부터</b></span>
           </button>
           <button class="block-card abcd-d" type="button" role="tab" id="block-tab-d" aria-selected="false" tabindex="-1" aria-controls="block-panel-d" data-block-tab="d" aria-label="D. 구글 쇼핑 — 상세 내용과 가격표 보기">
@@ -979,8 +995,8 @@
         <div class="block-panels">
         <section class="block-panel abcd-a" id="block-panel-a" role="tabpanel" aria-labelledby="block-tab-a" tabindex="0" data-block-panel="a">
               <header class="bp-head">
-                <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">A</span>AI VIDEO · DETAIL &amp; PRICE</p>
-                <h3 class="bp-title">17초 시선 강탈 AI 영상 — 상세 내용과 가격표</h3>
+                <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">A</span>17S VIDEO · DETAIL &amp; PRICE</p>
+                <h3 class="bp-title">17초 시선 강탈 영상 — 상세 내용과 가격표</h3>
                 <p class="bp-lead">촬영팀이 매장에 오지 않습니다. 대본·제작·검수·자막·목소리·사운드까지 저희가 하고, 병원·매장 사진과 짧은 영상만 보내 주시면 됩니다. 첫 3초에 시선을 잡고, 마지막 3초에 상호와 예약 동선을 고정합니다.</p>
               </header>
               <div class="bp-grid">
@@ -998,7 +1014,7 @@
                   <p class="bp-block-title">가격표</p>
                   <div class="bp-table-wrap">
                     <table class="bp-table">
-                      <caption>표 A. AI 영상 단가 · 부가세 별도 · 세팅 후 인계</caption>
+                      <caption>표 A. 17초 영상 단가 · 부가세 별도 · 세팅 후 인계</caption>
                       <thead><tr><th>코드</th><th>구성</th><th>금액</th></tr></thead>
                       <tbody>
                         <tr><td class="bp-code">A-1</td><td><span class="bp-name">가볍게 시작</span><span class="bp-desc">본편 2편 + 17초 서비스 1편</span></td><td class="bp-price">80만 원</td></tr>
@@ -1033,7 +1049,7 @@
                   <ul class="bp-list">
                     <li><b>채널 개설·연결</b> — 유튜브(B-1) · 인스타그램(B-2) · 틱톡(B-3) · 페이스북(B-4) · 스레드(B-5)</li>
                     <li><b>프로필 일치</b> — 채널 이름·소개글·연락처·영업시간 한 글자까지 통일</li>
-                    <li><b>SEO·GEO 설명란 세팅</b> — 검색과 AI가 읽는 설명란·키워드·구조화 정보 세팅</li>
+                    <li><b>SEO·GEO 설명란 세팅</b> — 검색과 추천 엔진이 읽는 설명란·키워드·구조화 정보 세팅</li>
                     <li><b>규격 배포</b> — 비율·해시태그·썸네일을 채널 규격에 맞춰 완성본 확산</li>
                     <li><b>운영 인계</b> — 무엇을 언제 올리는지 운영법까지 설명 후 인계, 월 대행 없음</li>
                   </ul>
@@ -1072,14 +1088,14 @@
               <header class="bp-head">
                 <p class="bp-kicker"><span class="bp-letter" aria-hidden="true">C</span>14-LANGUAGE SHOWROOM · GEO · DETAIL &amp; PRICE</p>
                 <h3 class="bp-title">14개국어 쇼룸 · GEO — 상세 내용과 가격표</h3>
-                <p class="bp-lead">흔한 서비스용 홈페이지가 아니라, 챗GPT·퍼플렉시티·제미나이 같은 AI 검색 엔진이 귀사의 영상과 강점을 먼저 읽고 고객에게 추천하도록 설계한 AI 검색 최적화(GEO) 쇼룸입니다. 한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어·독일어·아랍어(RTL)·포르투갈어·이탈리아어·태국어·인도네시아어·베트남어 14개국어 페이지와 구조화 데이터(JSON-LD)로 AI가 인용할 근거를 페이지 안에 남깁니다.</p>
+                <p class="bp-lead">포털 검색 1위를 다투는 시대는 끝났습니다. 챗GPT·퍼플렉시티·제미나이 같은 차세대 추천 엔진(GEO)이 귀사의 영상과 강점을 먼저 읽고 고객에게 직접 추천하는 시대 — 아마존 등 폐쇄형 몰과 겹치지 않는 비어 있는 블루오션 시장을 선점하는 14개국어 GEO 무기입니다. 한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어·독일어·아랍어(RTL)·포르투갈어·이탈리아어·태국어·인도네시아어·베트남어 14개국어 페이지와 구조화 데이터(JSON-LD)로 추천 엔진이 인용할 근거를 페이지 안에 남깁니다.</p>
               </header>
               <div class="bp-grid">
                 <div>
                   <p class="bp-block-title">하는 일</p>
                   <ul class="bp-list">
-                    <li><b>14개국어 쇼룸</b> — 한국어 기본 + 영어·<wbr>일본어·<wbr>중국어·<wbr>스페인어·<wbr>프랑스어·<wbr>힌디어·<wbr>독일어·<wbr>아랍어(RTL)·<wbr>포르투갈어·<wbr>이탈리아어·<wbr>태국어·<wbr>인도네시아어·<wbr>베트남어 (KR·<wbr>EN·<wbr>JA·<wbr>ZH·<wbr>ES·<wbr>FR·<wbr>HI·<wbr>DE·<wbr>AR(RTL)·<wbr>PT·<wbr>IT·<wbr>TH·<wbr>ID·<wbr>VI)</li>
-                    <li><b>AI 검색 구조</b> — 질문형 소제목·표·FAQ·구조화 데이터(JSON-LD)로 AI가 인용할 근거를 명시</li>
+                    <li><b>14개국어 쇼룸</b> — 한국어 기본 + 영어·<wbr>일본어·<wbr>중국어·<wbr>스페인어·<wbr>프랑스어·<wbr>힌디어·<wbr>독일어·<wbr>아랍어(RTL)·<wbr>포르투갈어·<wbr>이탈리아어·<wbr>태국어·<wbr>인도네시아어·<wbr>베트남어 (<span class="lang-nowrap">KR</span>·<wbr><span class="lang-nowrap">EN</span>·<wbr><span class="lang-nowrap">JA</span>·<wbr><span class="lang-nowrap">ZH</span>·<wbr><span class="lang-nowrap">ES</span>·<wbr><span class="lang-nowrap">FR</span>·<wbr><span class="lang-nowrap">HI</span>·<wbr><span class="lang-nowrap">DE</span>·<wbr><span class="lang-nowrap">AR(RTL)</span>·<wbr><span class="lang-nowrap">PT</span>·<wbr><span class="lang-nowrap">IT</span>·<wbr><span class="lang-nowrap">TH</span>·<wbr><span class="lang-nowrap">ID</span>·<wbr><span class="lang-nowrap">VI</span>)</li>
+                    <li><b>추천 엔진(GEO) 검색 구조</b> — 질문형 소제목·표·FAQ·구조화 데이터(JSON-LD)로 추천 엔진이 인용할 근거를 명시</li>
                     <li><b>국내외 결제</b> — 국내 계좌·PG / 해외 PayPal·해외카드 연동</li>
                     <li><b>도메인·서버 평생 무료</b> — 5일 안정화 후 운영법까지 완전 인수인계, 이후 월 관리비 0원</li>
                     <li><b>선택 혜택</b> — C-1 구입 고객께 실시간 라이브 방송 버튼 무료 세팅(Google Meet 최대 100인·방장 단독 송출)</li>
@@ -1092,7 +1108,7 @@
                       <caption>표 C. 14개국어 쇼룸·GEO 단가 · 부가세 별도 · 세팅 후 인계</caption>
                       <thead><tr><th>코드</th><th>품목</th><th>금액</th></tr></thead>
                       <tbody>
-                        <tr><td class="bp-code">C-1</td><td><span class="bp-name">기본 홈페이지 · 미니 쇼룸</span><span class="bp-desc">AI가 읽고 인용하는 매장 · 소개·상품 3~5개 기본 뼈대 · 도메인·서버 무료</span></td><td class="bp-price">30만 원</td></tr>
+                        <tr><td class="bp-code">C-1</td><td><span class="bp-name">기본 홈페이지 · 미니 쇼룸</span><span class="bp-desc">추천 엔진이 읽고 인용하는 매장 · 소개·상품 3~5개 기본 뼈대 · 도메인·서버 무료</span></td><td class="bp-price">30만 원</td></tr>
                         <tr><td class="bp-code">C-2</td><td><span class="bp-name">외국어 페이지 추가 (14개국어 일괄)</span><span class="bp-desc">한국어 포함 14개국어 일괄 60만 원 (14개국어 쇼룸 합계 90만 원)</span></td><td class="bp-price">일괄 60만 원</td></tr>
                         <tr><td class="bp-code">C-3</td><td><span class="bp-name">국내 결제 연동</span><span class="bp-desc">무통장·세금계산서·네이버/국내 PG</span></td><td class="bp-price">10만 원</td></tr>
                         <tr><td class="bp-code">C-4</td><td><span class="bp-name">해외 결제 연동</span><span class="bp-desc">PayPal·해외카드·Apple Pay</span></td><td class="bp-price">10만 원</td></tr>
@@ -1112,7 +1128,7 @@
                 <div class="bp-spec"><span>언어</span><strong>한·영·일·중·스·프·힌디·독·아랍(RTL)·포·이·태·인도네시아·베트남 14개국어</strong></div>
                 <div class="bp-spec"><span>인계</span><strong>5일 안정화 후 완전 인수인계 · 월 관리비 0원</strong></div>
                 <div class="bp-spec"><span>도메인·서버</span><strong>평생 무료</strong></div>
-                <div class="bp-spec"><span>AI 검색</span><strong>질문형 소제목·표·FAQ·구조화 데이터</strong></div>
+                <div class="bp-spec"><span>추천 엔진(GEO)</span><strong>질문형 소제목·표·FAQ·구조화 데이터</strong></div>
               </div>
               <div class="bp-foot">
                 <p class="bp-note">모든 모듈은 세팅 후 인계 기준이며 부가세는 별도입니다. 영상 구매 여부와 관계없이 C 풀 옵션을 진행하시는 모든 고객께 「63초 기업 마스터 쇼릴」 1편과 전용 로고 제작 + 살아 움직이는 5초 3D 모션 로고를 함께 드립니다.</p>
@@ -1131,7 +1147,7 @@
                   <p class="bp-block-title">하는 일</p>
                   <ul class="bp-list">
                     <li><b>상품 피드</b> — 가격·재고·배송비·이미지 규격에 맞춘 표준 피드 생성·연결</li>
-                    <li><b>구조화 데이터</b> — Product·Offer·VideoObject JSON-LD로 상품 정보를 AI와 검색에 명시</li>
+                    <li><b>구조화 데이터</b> — Product·Offer·VideoObject JSON-LD로 상품 정보를 추천 엔진과 검색에 명시</li>
                     <li><b>판매자 센터</b> — 구글 판매자 센터 연결과 검색·쇼핑 탭 상품 카드 노출 세팅</li>
                     <li><b>글로벌 몰</b> — 아마존 US·월마트·알리바바닷컴·라쿠텐·쇼피 5대 글로벌 몰을 몰마다 독립 단품으로 개설·세팅·상품 등록 연결 후 인계</li>
                     <li><b>심사·점검</b> — 피드 승인과 노출 상태를 확인하고 운영법 인계</li>
@@ -1148,7 +1164,8 @@
                         <tr><td class="bp-code">D-2</td><td><span class="bp-name">월마트 (Walmart)</span><span class="bp-desc">월마트 셀러센터 세팅 · 상품 등록 연결 · 몰당 10만 원</span></td><td class="bp-price">10만 원</td></tr>
                         <tr><td class="bp-code">D-3</td><td><span class="bp-name">알리바바닷컴 (Alibaba.com)</span><span class="bp-desc">알리바바 셀러 세팅 · 상품 등록 연결 · 몰당 10만 원</span></td><td class="bp-price">10만 원</td></tr>
                         <tr><td class="bp-code">D-4</td><td><span class="bp-name">라쿠텐 (Rakuten)</span><span class="bp-desc">라쿠텐 출점 세팅 · 상품 등록 연결 · 몰당 10만 원</span></td><td class="bp-price">10만 원</td></tr>
-                        <tr class="is-total"><td class="bp-code">D-5</td><td><span class="bp-name">쇼피 (Shopee) · 5대 글로벌 몰 묶음</span><span class="bp-desc">아마존·월마트·알리바바·라쿠텐·쇼피 일괄 세팅 · 구글 쇼핑 전단지 포함</span></td><td class="bp-price">50만 원</td></tr>
+                        <tr><td class="bp-code">D-5</td><td><span class="bp-name">쇼피 (Shopee)</span><span class="bp-desc">쇼피 셀러 등록 세팅 · 상품 등록 연결 · 몰당 10만 원</span></td><td class="bp-price">10만 원</td></tr>
+                        <tr class="is-total"><td class="bp-code">D 묶음</td><td><span class="bp-name">5대 글로벌 몰 묶음</span><span class="bp-desc">아마존 US·월마트·알리바바닷컴·라쿠텐·쇼피 5개 몰 일괄 세팅 · 구글 쇼핑 전단지 포함</span></td><td class="bp-price">50만 원</td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -1205,10 +1222,10 @@
         </header>
         <div class="faq-list">
             <details class="faq-item"><summary>확장 패키지는 어떻게 붙이나요?</summary><p>1단계 영상(A)으로 시작해, 성과에 따라 B(5채널 확산, 50만 원) · C(14개국어 쇼룸·GEO, 130만 원) · D(구글 쇼핑 글로벌 몰, 몰당 10만 원)를 단계별로 붙입니다. 필요한 단계만 골라 붙이시면 되고, 네 단계를 모두 붙인 A·B·C·D 완전체는 470만 원($3,460)입니다. 모두 세팅 후 인계이며 월 대행은 없습니다.</p></details>
-            <details class="faq-item"><summary>비용은 어떻게 되나요?</summary><p>네 개의 블록 단품으로 나뉩니다. AI 영상(A)은 A-1 80만 원부터, 5채널 확산(B)은 채널당 10만 원(5채널 50만 원), 14개국어 쇼룸·GEO(C)는 홈페이지 30만 원부터(14개국어 풀 옵션 130만 원), 구글 쇼핑(D)은 글로벌 몰당 10만 원(5개국 50만 원)입니다. 네 블록을 모두 붙인 A·B·C·D 완전체는 470만 원($3,460)입니다. 필요한 블록만 골라 붙이시면 되고, 모두 세팅 후 인계이며 월 대행은 없습니다. 부가세는 별도입니다.</p></details>
-            <details class="faq-item"><summary>제공해 주시는 홈페이지는 일반 홈페이지와 무엇이 다른가요?</summary><p>흔한 서비스용 홈페이지가 아니라 챗GPT·퍼플렉시티·제미나이 같은 AI 검색 엔진이 귀사의 영상과 강점을 먼저 읽고 고객에게 추천하도록 설계한 AI 검색 최적화(GEO) 쇼룸입니다. 질문형 글·표·FAQ·구조화 데이터로 AI가 인용할 근거를 페이지 안에 남기고, 도메인·서버는 평생 무료입니다.</p></details>
+            <details class="faq-item"><summary>비용은 어떻게 되나요?</summary><p>네 개의 블록 단품으로 나뉩니다. 17초 영상(A)은 A-1 80만 원부터, 5채널 확산(B)은 채널당 10만 원(5채널 50만 원), 14개국어 쇼룸·GEO(C)는 홈페이지 30만 원부터(14개국어 풀 옵션 130만 원), 구글 쇼핑(D)은 글로벌 몰당 10만 원(5개국 50만 원)입니다. 네 블록을 모두 붙인 A·B·C·D 완전체는 470만 원($3,460)입니다. 필요한 블록만 골라 붙이시면 되고, 모두 세팅 후 인계이며 월 대행은 없습니다. 부가세는 별도입니다.</p></details>
+            <details class="faq-item"><summary>제공해 주시는 홈페이지는 일반 홈페이지와 무엇이 다른가요?</summary><p>포털 검색 1위를 다투는 시대는 끝났습니다. 챗GPT·퍼플렉시티·제미나이 같은 차세대 추천 엔진(GEO)이 귀사의 영상과 강점을 먼저 읽고 고객에게 직접 추천하는 시대 — 아마존 등 폐쇄형 몰과 겹치지 않는 비어 있는 블루오션 시장을 선점하는 14개국어 GEO 무기입니다. 질문형 글·표·FAQ·구조화 데이터로 추천 엔진이 인용할 근거를 페이지 안에 남기고, 도메인·서버는 평생 무료입니다.</p></details>
             <details class="faq-item"><summary>어느 채널에 올려 주나요?</summary><p>유튜브·인스타그램·틱톡·페이스북·스레드 5채널(B)과 공식 홈페이지 쇼룸을 기준으로 규격에 맞춰 배포합니다. 채널 세팅과 프로필·소개 정리도 함께 진행합니다.</p></details>
-            <details class="faq-item"><summary>AI 검색 구조는 무엇인가요?</summary><p>공식 홈페이지에 질문형 콘텐츠·FAQ·구조화 데이터를 갖추고, 모든 채널의 정보를 같게 맞추는 작업입니다. 그래야 ChatGPT·클로드·네이버 AI가 귀사를 답변의 근거로 인용합니다.</p></details>
+            <details class="faq-item"><summary>추천 엔진(GEO) 검색 구조는 무엇인가요?</summary><p>공식 홈페이지에 질문형 콘텐츠·FAQ·구조화 데이터를 갖추고, 모든 채널의 정보를 같게 맞추는 작업입니다. 그래야 ChatGPT·클로드·네이버 추천 엔진이 귀사를 답변의 근거로 인용합니다.</p></details>
             <details class="faq-item"><summary>C 풀 옵션의 63초 기업 마스터 쇼릴·3D 모션 로고 선물은 무엇인가요?</summary><p>C-1~C-6 여섯 모듈 전체(C 풀 옵션, 130만 원)를 진행하시는 고객께 「63초 기업 마스터 쇼릴」 1편과 「전용 로고 제작 + 살아 움직이는 5초 3D 모션 로고」를 특별 선물로 함께 제작해 드립니다. 영상 구매 여부와 관계없이 C 풀 옵션을 진행하시는 모든 고객께 드립니다.</p></details>
             <details class="faq-item"><summary>구글 쇼핑(D)은 무엇을 해 주나요?</summary><p>상품 피드와 구조화 데이터(Product·Offer)를 구글 판매자 센터와 글로벌 몰에 연결해, 구글 검색과 쇼핑 탭에서 상품 카드가 바로 보이게 만듭니다. 글로벌 몰·국가별 세팅은 몰당 10만 원, 5개국 묶음은 50만 원입니다. 이미 계정이 있는 몰은 연결·정리만 상담에서 조정합니다.</p></details>
         </div>
@@ -1344,9 +1361,9 @@
           <span class="field-top"><span class="field-label">회사명 / 업체명</span><span class="field-opt">선택</span></span>
           <input name="brand" type="text" maxlength="80" autocomplete="organization" placeholder="예: OO치과, OO프랜차이즈">
         </label>
-        <label class="field" id="cf-interest">
+        <label class="field">
           <span class="field-top"><span class="field-label">관심 블록</span><span class="field-opt">선택</span></span>
-          <select name="interest">
+          <select id="cf-interest" name="interest">
             <option value="">선택해 주세요</option>
             <option value="A · 17초 쇼츠 영상">A · 17초 쇼츠 영상</option>
             <option value="B · 5채널 확산">B · 5채널 확산</option>
@@ -1407,18 +1424,21 @@
         };
         const consent = form.elements.namedItem('consent');
         const consentWrap = consent && consent.closest ? consent.closest('.consult-consent') : null;
+        let warnAt = 0;
         const resetForm = () => {
           form.hidden = false; done.hidden = true; errorBox.hidden = true; fallback.hidden = true;
           form.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
           if (submit) { submit.disabled = false; submit.textContent = submitLabel; }
         };
-        form.addEventListener('input', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); });
+        form.addEventListener('input', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); if (errorBox && !errorBox.hidden && !warnAt && /을 입력|를 입력|정확히 입력|체크해 주세요/.test(errorBox.textContent)) errorBox.hidden = true; });
+        form.addEventListener('change', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); if (errorBox && !errorBox.hidden && !warnAt && /을 입력|를 입력|정확히 입력|체크해 주세요/.test(errorBox.textContent)) errorBox.hidden = true; });
         if (consent) consent.addEventListener('change', () => { if (consentWrap) consentWrap.classList.remove('has-error'); if (consent.checked && !errorBox.hidden && /동의 항목에 체크|consent box/.test(errorBox.textContent)) errorBox.hidden = true; });
         const warn = (field, message) => {
           const box = field && field.closest ? field.closest('.field') : null;
           if (box) box.classList.add('has-error');
-          errorBox.textContent = message; errorBox.hidden = false;
+          errorBox.textContent = message; errorBox.hidden = false; warnAt = Date.now();
           try { field.focus({ preventScroll: false }); } catch (e) {}
+          setTimeout(() => { warnAt = 0; }, 0);
         };
         form.addEventListener('submit', async event => {
           event.preventDefault();

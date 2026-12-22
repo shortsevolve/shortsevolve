@@ -739,7 +739,7 @@
       .process-in { flex-direction: column; align-items: flex-start; padding: 16px 0; gap: 9px; }
       .process-step { white-space: normal; }
       .process-note { white-space: normal; }
-      .works-filter { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 20px; padding: 0 16px 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .works-filter { flex-wrap: wrap; overflow-x: visible; margin: 0 0 20px; padding: 0; }
       .works-filter::-webkit-scrollbar { display: none; }
       .works-filter button { flex: 0 0 auto; min-height: 36px; padding: 0 14px; font-size: 12.5px; }
     }
@@ -1374,7 +1374,7 @@
           <ul class="reel-points">
             <li><b>01</b><span><strong>17초 회사 브랜드 CF</strong>처음 보는 분도 17초면 충분한 쇼츠 에볼브 공식 브랜드 필름</span></li>
             <li><b>02</b><span><strong>16초 크리스탈 큐브</strong>하나의 핵에서 네 갈래 빛으로 퍼졌다 다시 하나로 모이는 16초 3D 영상</span></li>
-            <li><b>03</b><span><strong>14개국어 자막과 엔드카드</strong>14개 국어 자막 기본 포함, 마지막 3초 공식 엔드카드까지</span></li>
+            <li><b>03</b><span><strong>14개국어 자막과 엔드카드</strong>14개국어 자막 기본 포함, 마지막 3초 공식 엔드카드까지</span></li>
           </ul>
         </div>
         <figure class="reel-player">
@@ -1862,9 +1862,9 @@
           <span class="field-top"><span class="field-label">회사명 / 업체명</span><span class="field-opt">선택</span></span>
           <input name="brand" type="text" maxlength="80" autocomplete="organization" placeholder="예: OO치과, OO프랜차이즈">
         </label>
-        <label class="field" id="cf-interest">
+        <label class="field">
           <span class="field-top"><span class="field-label">관심 패키지</span><span class="field-opt">선택</span></span>
-          <select name="interest">
+          <select id="cf-interest" name="interest">
             <option value="">선택해 주세요</option>
             <option value="17초 무료 샘플 신청">17초 무료 샘플 신청 (먼저 받기)</option>
             <option value="A-1 · 17초 쇼츠 2편 (80만 원)">A-1 · 17초 쇼츠 2편 (80만 원)</option>
@@ -1947,18 +1947,21 @@
         };
         const consent = form.elements.namedItem('consent');
         const consentWrap = consent && consent.closest ? consent.closest('.consult-consent') : null;
+        let warnAt = 0;
         const resetForm = () => {
           form.hidden = false; done.hidden = true; errorBox.hidden = true; fallback.hidden = true;
           form.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
           if (submit) { submit.disabled = false; submit.textContent = submitLabel; }
         };
-        form.addEventListener('input', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); });
+        form.addEventListener('input', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); if (errorBox && !errorBox.hidden && !warnAt && /을 입력|를 입력|정확히 입력|체크해 주세요/.test(errorBox.textContent)) errorBox.hidden = true; });
+        form.addEventListener('change', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); if (errorBox && !errorBox.hidden && !warnAt && /을 입력|를 입력|정확히 입력|체크해 주세요/.test(errorBox.textContent)) errorBox.hidden = true; });
         if (consent) consent.addEventListener('change', () => { if (consentWrap) consentWrap.classList.remove('has-error'); if (consent.checked && !errorBox.hidden && /동의 항목에 체크|consent box/.test(errorBox.textContent)) errorBox.hidden = true; });
         const warn = (field, message) => {
           const box = field && field.closest ? field.closest('.field') : null;
           if (box) box.classList.add('has-error');
-          errorBox.textContent = message; errorBox.hidden = false;
+          errorBox.textContent = message; errorBox.hidden = false; warnAt = Date.now();
           try { field.focus({ preventScroll: false }); } catch (e) {}
+          setTimeout(() => { warnAt = 0; }, 0);
         };
         form.addEventListener('submit', async event => {
           event.preventDefault();
