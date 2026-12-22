@@ -64,8 +64,10 @@
 
 - `timedeal`: `enabled`, `indexable`(검색 개방 플래그 — `false` 이면 14개국어 `noindex, nofollow` 유지), `starts_at`·`ends_at`(ISO +09:00, 72시간 카운트다운), `days`(1·2·3일차 `revisions`·`delivery_hours`), `tiers`(선착순 구간 `from`·`to`·`count`·`perks` 토큰 `base`/`logo`/`posts`), `bank.account`, `business_number`
 - `timedeal_i18n/{ko,en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi}.json`: 페이지 문구 81키(히어로·상품·타이머·기간별·구간별·입금·FAQ 4문·신청 모달). 구간 사은품 문구는 `tiers[].perks` 토큰과 `perk_*` 문구를 조합하므로 구간·인원이 바뀌면 `products.json` 의 `tiers` 만 고치면 됩니다.
-- 상품 카드 이미지: `deals/assets/starter-time-deal.jpg` (1200×630)
+- 상품 카드 이미지: `deals/assets/starter-time-deal.jpg` (1200×630) · 2호 `deals/assets/logo-3d-motion-deal.jpg` (1200×630)
 - 타이머·기간별 진행 표시·계좌번호 원터치 복사·신청 모달(flowform `shortsevolve.ai@gmail.com`)·3단계 테마·아랍어 RTL은 생성 페이지에 포함됩니다.
+- **2호 상품(SE-TD-02)**: `slots`에 2번째 active 슬롯(예: `SE-TD-02` · `logo-3d-motion` · 49,000원/$39)을 두면 14개국어 메인 페이지에 2호 섹션(`#deal2`, 2호 신청 모달 `#tdModal2`)이 함께 생성되고, `feed.xml`·`feed-en.xml`에 2 item이 나갑니다. 2호 슬롯은 `render_logo2_slot_page`로 한국어 전용 랜딩(`/deals/{slug}/`)이 생성됩니다. 2호 문구는 `timedeal_i18n/{code}.json`의 `p2` 키, 한국어 랜딩 문구는 `ko.json`의 `logo_page` 키에 있습니다.
+- **예약 폼 잠금**: `TD.hold || phase !== 'live'`(09:00 오픈 전 `before` · `12-26 09:00` 이후 `ended` · `hold`)이면 `openModal()`과 제출 핸들러가 모두 차단되고 잠금 안내 패널(`#tdPanelNotice` · `#td2PanelNotice`)을 보여 줍니다. 안내 문구는 `timedeal_i18n/{code}.json`의 `lock_*` 키.
 
 ## 테스트
 

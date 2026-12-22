@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T00:32:25+09:00",
+  "generated_at": "2026-12-23T02:36:45+09:00",
   "mode": "live",
   "company_id": "shorts-evolve",
   "company_name": "쇼츠 에볼브",
@@ -7,7 +7,8 @@
     "mode": "one_table",
     "enabled": false,
     "order": [
-      "starter-1plus1"
+      "starter-1plus1",
+      "logo-3d-motion"
     ],
     "interval_days": 1,
     "start_date": "",
@@ -25,6 +26,18 @@
       },
       "price_krw": 99000,
       "price_usd": 75
+    },
+    {
+      "slot": 2,
+      "id": "SE-TD-02",
+      "slug": "logo-3d-motion",
+      "active": true,
+      "title": {
+        "ko": "[72시간 타임딜] 2호 · 전용 로고 + 5초 3D 모션 로고 단품 — 49,000원",
+        "en": "[72-Hour Time Deal] Deal 02 — Custom Logo + 5-Second 3D Motion Logo (Single) — ₩49,000"
+      },
+      "price_krw": 49000,
+      "price_usd": 39
     }
   ]
 }

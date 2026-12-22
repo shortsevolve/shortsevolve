@@ -3262,7 +3262,11 @@ def build_feed_xml(data, currency="KRW"):
             continue
         loc = s["i18n"]["ko"] if currency == "KRW" else s["i18n"]["en"]
         price_val = f'{int(s["price_krw"])} KRW' if currency == "KRW" else f'{s["price_usd"]:.2f} USD'
-        link = f'https://shortsevolve.com/deals/{s["slug"]}/' if currency == "KRW" else f'https://shortsevolve.com/deals/en/'
+        if currency == "KRW":
+            link = f'https://shortsevolve.com/deals/{s["slug"]}/'
+        else:
+            _main_td = (data.get("timedeal") or {}).get("id")
+            link = 'https://shortsevolve.com/deals/en/' + ('' if s.get("id") == _main_td else '#deal2')
         gtin_block = f'      <g:gtin>{esc(s["gtin"])}</g:gtin>\n' if s.get("gtin") else '      <g:identifier_exists>no</g:identifier_exists>\n'
         brand = _brand_name(data, s)
         brand_block = f'      <g:brand>{esc(brand)}</g:brand>\n' if brand else ''
@@ -3414,6 +3418,8 @@ TD_CSS = r"""
   .td-save{flex:0 0 auto; display:inline-flex; align-items:center; min-height:30px; padding:0 12px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:11px; font-weight:800; white-space:nowrap}
   .td-price-note{margin:6px 0 0; font-size:11.5px; font-weight:600; color:var(--muted)}
   .td-price-alt{margin:4px 0 0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .td-p2-note{margin:10px 0 0; padding:10px 12px; border:1px dashed var(--goldline); border-radius:10px; background:var(--goldsoft); font-size:11.5px; line-height:1.65; color:var(--ink2)}
+  .td-card-p2 .td-media-badge{font-size:12px}
   .td-body .cta-wrap{margin-top:18px; padding-top:0}
   .td-sec{padding-top:40px}
   .td-panel{background:var(--paper); border:1px solid var(--goldline); border-radius:22px; box-shadow:var(--shadow); padding:26px 24px; min-width:0}
@@ -3702,6 +3708,34 @@ TD_JS = r"""
   var startMs = Date.parse(TD.start), endMs = Date.parse(TD.end);
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function fmt(s, n) { return String(s == null ? '' : s).replace('{n}', n); }
+  /* 09:00 오픈 전(before)·종료 후(ended)·hold 상태에서는 예약 폼을 실제 차단한다 */
+  function tdPhase() {
+    if (TD.hold) return 'hold';
+    var now = Date.now();
+    if (!isFinite(startMs) || !isFinite(endMs)) return 'ended';
+    if (now < startMs) return 'before';
+    if (now >= endMs) return 'ended';
+    return 'live';
+  }
+  function tdLockCopy(phase) {
+    if (phase === 'hold') return { t: I.lock_hold_title || I.timer_hold || '', d: I.lock_hold_desc || I.hold_note || '' };
+    if (phase === 'before') return { t: I.lock_before_title || I.timer_before || '', d: I.lock_before_desc || I.timer_before || '' };
+    return { t: I.lock_ended_title || I.timer_ended || '', d: I.lock_ended_desc || I.ended_note || '' };
+  }
+  function tdShowNotice(prefix, phase) {
+    var pForm = document.getElementById(prefix + 'PanelForm');
+    var pDone = document.getElementById(prefix + 'PanelDone');
+    var pNotice = document.getElementById(prefix + 'PanelNotice');
+    var tEl = document.getElementById(prefix + 'NoticeTitle');
+    var dEl = document.getElementById(prefix + 'NoticeDesc');
+    var copy = tdLockCopy(phase);
+    if (pForm) pForm.hidden = true;
+    if (pDone) pDone.hidden = true;
+    if (pNotice) pNotice.hidden = false;
+    if (tEl) tEl.textContent = copy.t;
+    if (dEl) dEl.textContent = copy.d;
+    return pNotice;
+  }
 
   function tdPad2(n) { return (n < 10 ? '0' : '') + n; }
   function tdFmtDate(ms) {
@@ -3935,6 +3969,115 @@ TD_JS = r"""
     });
   }
 
+  /* ── 2호 로고 단품 무료 예약 모달 ── */
+  var modal2 = document.getElementById('tdModal2');
+  if (modal2) {
+    var P2 = TD.p2 || {};
+    var form2 = document.getElementById('td2Form'), err2 = document.getElementById('td2Err'), submit2 = document.getElementById('td2Submit');
+    var pForm2 = document.getElementById('td2PanelForm'), pDone2 = document.getElementById('td2PanelDone');
+    var fallback2 = document.getElementById('td2Fallback'), fallbackMail2 = document.getElementById('td2FallbackMail');
+    var agree2 = document.getElementById('td2Agree');
+    var lastFocus2 = null;
+    var p2Title = TD.p2title || '';
+    function openModal2() {
+      lastFocus2 = document.activeElement;
+      var phase2 = tdPhase();
+      if (TD.hold || phase2 !== 'live') {
+        tdShowNotice('td2', phase2);
+        if (submit2) submit2.disabled = true;
+        modal2.classList.add('open');
+        modal2.setAttribute('aria-hidden', 'false');
+        document.documentElement.style.overflow = 'hidden';
+        return;
+      }
+      var noticeEl2 = document.getElementById('td2PanelNotice');
+      if (noticeEl2) noticeEl2.hidden = true;
+      if (form2) { form2.reset(); form2.hidden = false; }
+      if (pDone2) pDone2.hidden = true;
+      if (pForm2) pForm2.hidden = false;
+      if (err2) err2.hidden = true;
+      if (fallback2) fallback2.hidden = true;
+      if (submit2) { submit2.disabled = false; submit2.textContent = P2.submit || ''; }
+      if (form2) Array.prototype.forEach.call(form2.querySelectorAll('.has-error'), function (el) { el.classList.remove('has-error'); });
+      modal2.classList.add('open');
+      modal2.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      setTimeout(function () { try { form2.elements.namedItem('name').focus({ preventScroll: true }); } catch (e) {} }, 60);
+    }
+    function closeModal2() {
+      modal2.classList.remove('open');
+      modal2.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      if (lastFocus2 && lastFocus2.focus) { try { lastFocus2.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-td2-open]'), function (b) {
+      b.addEventListener('click', function () {
+        if (window.gtag) { try { gtag('event', 'td2_apply_click', { code: TD.code }); } catch (e) {} }
+        openModal2();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-td2-close]'), function (b) { b.addEventListener('click', closeModal2); });
+    modal2.addEventListener('click', function (e) { if (e.target === modal2) closeModal2(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal2.classList.contains('open')) closeModal2(); });
+    if (form2) form2.addEventListener('input', function (e) { var box = e.target.closest ? e.target.closest('.td-field') : null; if (box) box.classList.remove('has-error'); });
+    if (form2) form2.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      if (err2) err2.hidden = true;
+      var ph = tdPhase();
+      if (TD.hold || ph !== 'live') { tdShowNotice('td2', ph); if (submit2) submit2.disabled = true; return; }
+      var g2 = function (k) { var el = form2.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
+      var name = g2('name'), phone = g2('phone'), email = g2('email'), brand = g2('brand'), memo = g2('memo');
+      var RE2 = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      function fail2(fieldId) {
+        var box = fieldId ? document.getElementById(fieldId) : null;
+        if (box) { box.classList.add('has-error'); var inp = box.querySelector('input'); if (inp) { try { inp.focus({ preventScroll: false }); } catch (e) {} } }
+        if (err2) { err2.textContent = I.err_form; err2.hidden = false; }
+      }
+      if (!name) return fail2('td2FName');
+      if (!phone) return fail2('td2FPhone');
+      if (!RE2.test(email)) return fail2('td2FEmail');
+      if (!agree2 || !agree2.checked) {
+        if (err2) { err2.textContent = I.err_agree; err2.hidden = false; }
+        if (agree2) { try { agree2.focus({ preventScroll: false }); } catch (e) {} }
+        return;
+      }
+      var payload2 = {
+        _subject: '[2호 로고 단품 무료 예약] ' + p2Title + ' — ' + name,
+        _gotcha: '',
+        '신청 구분': '에볼브 게이트 2호 로고 단품 무료 예약',
+        '상품': 'SE-TD-02 ' + p2Title,
+        '성함': name,
+        '휴대폰 번호': phone,
+        '이메일': email,
+        '브랜드/업체명': brand || '-',
+        '로고 참고 메모': memo || '-',
+        '신청 위치': 'deals 2호 로고 단품 (' + TD.code + ')',
+        '개인정보 동의': '동의',
+        email: email, name: name, phone: phone
+      };
+      submit2.disabled = true; submit2.textContent = I.sending || '';
+      try {
+        var res2 = await fetch('https://flowform.to/shortsevolve.ai@gmail.com', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload2)
+        });
+        var out2 = await res2.json().catch(function () { return {}; });
+        if (!res2.ok || String(out2.success) === 'false') throw new Error('send failed');
+        if (window.gtag) { try { gtag('event', 'generate_lead', { form_id: 'deals_logo2', item: p2Title }); } catch (e) {} }
+        if (pForm2) pForm2.hidden = true;
+        if (pDone2) pDone2.hidden = false;
+      } catch (e) {
+        submit2.disabled = false; submit2.textContent = P2.submit || '';
+        if (err2) { err2.textContent = I.err_send; err2.hidden = false; }
+        if (fallback2) fallback2.hidden = false;
+        if (fallbackMail2) {
+          var body2 = 'SE-TD-02 ' + p2Title + '\n' + I.f_name + ': ' + name + '\n' + I.f_phone + ': ' + phone + '\n' + I.f_email + ': ' + email +
+            '\n' + (P2.f_brand || '') + ': ' + (brand || '-') + '\n' + (P2.f_memo || '') + ': ' + (memo || '-');
+          fallbackMail2.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent('[2호 로고 단품 무료 예약] ' + p2Title) + '&body=' + encodeURIComponent(body2);
+        }
+      }
+    });
+  }
+
   /* 신청 모달 */
   var modal = document.getElementById('tdModal');
   if (!modal) return;
@@ -3946,19 +4089,25 @@ TD_JS = r"""
 
   function openModal() {
     lastFocus = document.activeElement;
+    var _phase = tdPhase();
+    if (TD.hold || _phase !== 'live') {
+      tdShowNotice('td', _phase);
+      if (submit) submit.disabled = true;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      return;
+    }
+    var noticeEl = document.getElementById('tdPanelNotice');
+    if (noticeEl) noticeEl.hidden = true;
     if (form) { form.reset(); form.hidden = false; }
     if (pDone) pDone.hidden = true;
     if (pForm) pForm.hidden = false;
     if (err) err.hidden = true;
     if (fallback) fallback.hidden = true;
     var holdNote = document.getElementById('tdHoldNote');
-    if (TD.hold) {
-      if (holdNote) holdNote.hidden = false;
-      if (submit) { submit.disabled = true; submit.textContent = I.hold_btn || 'Opening soon'; }
-    } else {
-      if (holdNote) holdNote.hidden = true;
-      if (submit) { submit.disabled = false; submit.textContent = TD.i18n.submit; }
-    }
+    if (holdNote) holdNote.hidden = true;
+    if (submit) { submit.disabled = false; submit.textContent = TD.i18n.submit; }
     Array.prototype.forEach.call(form.querySelectorAll('.has-error'), function (el) { el.classList.remove('has-error'); });
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -3987,7 +4136,8 @@ TD_JS = r"""
   if (form) form.addEventListener('submit', async function (ev) {
     ev.preventDefault();
     if (err) err.hidden = true;
-    if (TD.hold) { if (submit) { submit.disabled = true; submit.textContent = I.hold_btn || 'Opening soon'; } return; }
+    var _ph = tdPhase();
+    if (TD.hold || _ph !== 'live') { tdShowNotice('td', _ph); if (submit) submit.disabled = true; return; }
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
     var role = g('role'), brand = g('brand'), address = g('address'), kakao = g('kakao');
@@ -4101,6 +4251,94 @@ def _td_jsonld(data, code, t, canonical):
             '<script type="application/ld+json">\n' + d2 + '\n</script>')
 
 
+def _td_slot2(data):
+    """2호 상품 슬롯(타임딜 1호가 아닌 active 슬롯) — 없으면 None."""
+    td = data.get("timedeal") or {}
+    main_id = td.get("id")
+    for s in data.get("slots", []):
+        if s.get("active") and s.get("id") != main_id:
+            return s
+    return None
+
+
+def _td_money(v, code):
+    if v is None:
+        return ""
+    if code == "ko":
+        return f"{int(round(float(v))):,}원"
+    return f"${float(v):g}"
+
+
+def _td2_jsonld(data, slot2, code, canonical):
+    td = data.get("timedeal") or {}
+    hold = bool(td.get("hold"))
+    cur = "KRW" if code == "ko" else "USD"
+    price = slot2.get("price_krw") if code == "ko" else slot2.get("price_usd")
+    loc = (slot2.get("i18n") or {}).get(code) or (slot2.get("i18n") or {}).get("ko") or {}
+    prod = {
+        "@context": "https://schema.org", "@type": "Product",
+        "name": loc.get("title", ""), "description": loc.get("line", ""),
+        "image": [slot2.get("image", "")],
+        "sku": slot2.get("id", "SE-TD-02"),
+        "brand": {"@type": "Brand", "name": "쇼츠 에볼브" if code == "ko" else "SHORTS EVOLVE"},
+        "offers": {
+            "@type": "Offer", "url": canonical, "priceCurrency": cur, "price": str(price),
+            "priceValidUntil": td.get("ends_at", ""),
+            "availability": "https://schema.org/OutOfStock" if hold else "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+            "seller": {"@type": "Organization", "name": "쇼츠 에볼브" if code == "ko" else "SHORTS EVOLVE"},
+        },
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(prod, ensure_ascii=False, indent=2).replace("</", "<\\/") + '\n</script>'
+
+
+def _td2_modal_html(t, p2):
+    """2호 로고 단품 무료 예약 모달 (14개국어 공용) — 잠금 안내 패널 포함."""
+    return f'''<div class="modal" id="tdModal2" role="dialog" aria-modal="true" aria-labelledby="td2ModalTitle" aria-hidden="true">
+  <div class="panel" role="document">
+    <button class="panel-x" type="button" aria-label="{esc(t["close"])}" data-td2-close>✕</button>
+    <div id="td2PanelNotice" hidden>
+      <p class="panel-kicker">{esc(p2.get("modal_kicker", ""))}</p>
+      <h2 id="td2NoticeTitle"></h2>
+      <p class="modal-desc" id="td2NoticeDesc"></p>
+      <button class="panel-close" type="button" data-td2-close>{esc(t["close"])}</button>
+    </div>
+    <div id="td2PanelForm">
+      <p class="panel-kicker">{esc(p2.get("modal_kicker", ""))}</p>
+      <h2 id="td2ModalTitle">{esc(p2.get("modal_title", ""))}</h2>
+      <p class="modal-desc">{esc(p2.get("modal_desc", ""))}</p>
+      <form id="td2Form" novalidate>
+        <p class="td-grp-lbl">{esc(t["grp_req"])}<span>3</span></p>
+        <div class="td-grid">
+          <label class="td-field" id="td2FName"><span>{esc(t["f_name"])}</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
+          <label class="td-field" id="td2FPhone"><span>{esc(t["f_phone"])}</span><input name="phone" type="tel" maxlength="24" inputmode="tel" autocomplete="tel" dir="ltr"></label>
+          <label class="td-field td-span" id="td2FEmail"><span>{esc(t["f_email"])}</span><input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" dir="ltr"></label>
+        </div>
+        <div class="td-grid">
+          <label class="td-field td-span"><span>{esc(p2.get("f_brand", ""))}</span><input name="brand" type="text" maxlength="80" autocomplete="organization"></label>
+          <label class="td-field td-span"><span>{esc(p2.get("f_memo", ""))}</span><input name="memo" type="text" maxlength="160" placeholder="{esc(p2.get("memo_ph", ""))}"></label>
+        </div>
+        <label class="td-check"><input type="checkbox" id="td2Agree" name="agree" value="1"><span>{t["agree"]}</span></label>
+        <p class="panel-err" id="td2Err" role="alert" hidden></p>
+        <button class="btn" type="submit" id="td2Submit">{esc(p2.get("submit", ""))}</button>
+        <div class="td-fallback" id="td2Fallback" hidden>
+          <a id="td2FallbackMail" href="mailto:shortsevolve.ai@gmail.com">{esc(t["mail_btn"])}</a>
+          <a href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">{esc(t["dm_btn"])}</a>
+        </div>
+      </form>
+    </div>
+    <div id="td2PanelDone" hidden>
+      <p class="mark" aria-hidden="true">✓</p>
+      <h2 id="td2DoneTitle">{esc(p2.get("done_title", ""))}</h2>
+      <p class="modal-desc">{esc(p2.get("done_desc", ""))}</p>
+      <button class="panel-close" type="button" data-td2-close>{esc(t["close"])}</button>
+    </div>
+  </div>
+</div>
+
+'''
+
+
 def render_td_page(data, code, slot=None):
     td = data.get("timedeal") or {}
     t = _td_i18n(code)
@@ -4109,6 +4347,8 @@ def render_td_page(data, code, slot=None):
     mode = data.get("mode", "standby")
     indexable = bool(td.get("indexable"))
     hold = bool(td.get("hold"))
+    slot2 = _td_slot2(data)
+    p2 = (t.get("p2") or {}) if slot2 else {}
     robots = '<meta name="robots" content="index, follow">' if (mode == "live" and indexable) else '<meta name="robots" content="noindex, nofollow">'
     direction = "rtl" if code in RTL_LANGS else "ltr"
     arrow = "&#8592;" if direction == "rtl" else "&#8594;"
@@ -4127,6 +4367,8 @@ def render_td_page(data, code, slot=None):
         canonical = f"{SITE}{page_path}"
         hreflang = build_hreflang()
     jsonld = _td_jsonld(data, code, t, canonical)
+    if slot2:
+        jsonld = jsonld + "\n" + _td2_jsonld(data, slot2, code, canonical + "#deal2")
 
     rail_items = ['<a href="/deals/"' + (' class="active"' if code == "ko" else '') + '>한국어</a>']
     for c, info in LANGS.items():
@@ -4136,6 +4378,57 @@ def render_td_page(data, code, slot=None):
 
     tags = "".join(f'<span class="hero-tag">{esc(x)}</span>' for x in t["tags"])
     units = t["units"]
+
+    p2_block = ""
+    modal2_html = ""
+    p2_title = ""
+    if slot2:
+        p2_loc = (slot2.get("i18n") or {}).get(code) or (slot2.get("i18n") or {}).get("ko") or {}
+        p2_title = p2_loc.get("title", "")
+        p2_line = p2_loc.get("line", "")
+        p2_img = slot2.get("image", "")
+        p2_price = _td_money(slot2.get("price_krw") if code == "ko" else slot2.get("price_usd"), code)
+        p2_regular = _td_money(slot2.get("price_regular_krw") if code == "ko" else slot2.get("price_regular_usd"), code)
+        p2_block = f'''  <section class="td-sec" id="deal2" aria-labelledby="tdDeal2Title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">05</span>{esc(p2.get("kicker", ""))}</p>
+        <h2 id="tdDeal2Title">{esc(p2.get("heading", ""))}</h2>
+        <span class="sec-note">{esc(p2.get("note", ""))}</span>
+      </div>
+      <article class="td-card td-card-p2" id="dealCard2">
+        <div class="td-media">
+          <div class="td-media-wrap">
+            <img src="{esc(p2_img)}" alt="{esc(p2_title)}" width="1200" height="630" loading="lazy" decoding="async">
+            <span class="td-media-badge">{esc(p2.get("badge", ""))}</span>
+          </div>
+        </div>
+        <div class="td-body">
+          <div class="body-top">
+            <span class="gate-badge">{esc(p2.get("badge", ""))}</span>
+          </div>
+          <h3 class="td-name">{esc(p2_title)}</h3>
+          <p class="td-line">{esc(p2_line)}</p>
+          <p class="td-p2-note">{esc(p2.get("starter_note", ""))}</p>
+          <div class="td-price-row">
+            <div>
+              <p class="td-price-old"><span>{esc(t["regular_label"])}</span> <s>{esc(p2_regular)}</s></p>
+              <p class="td-price-now">{esc(p2_price)}</p>
+              <p class="td-price-note">{esc(p2.get("price_note", ""))}</p>
+            </div>
+            <span class="td-save">{esc(t["deal_label"])}</span>
+          </div>
+          <div class="cta-wrap">
+            <button class="btn" type="button" id="td2MainCta" data-td2-open>{esc(p2.get("cta", ""))} <span aria-hidden="true">{arrow}</span></button>
+            <p class="cta-note">{esc(p2.get("cta_note", ""))}</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+'''
+        modal2_html = _td2_modal_html(t, p2)
 
     days = td.get("days") or []
     days_html = []
@@ -4199,6 +4492,8 @@ def render_td_page(data, code, slot=None):
                                   "f_theme", "theme_default", "hold_btn", "hold_note",
                                   "review_count", "review_type_review", "review_type_q", "review_anon", "review_helpful", "review_helpful_on",
                                   "review_err_content", "review_err_agree", "review_err_send", "review_sending", "review_submit", "review_done")}
+    for _lk in ("lock_before_title", "lock_before_desc", "lock_ended_title", "lock_ended_desc", "lock_hold_title", "lock_hold_desc"):
+        js_i18n[_lk] = t.get(_lk, "")
     js_i18n["rev_1"] = t.get("rev_1", "")
     js_i18n["rev_2"] = t.get("rev_2", "")
     samples_js = {
@@ -4210,6 +4505,7 @@ def render_td_page(data, code, slot=None):
         "code": code, "start": td.get("starts_at"), "end": td.get("ends_at"), "hold": hold, "days": js_days, "i18n": js_i18n,
         "samples": samples_js, "reviews": reviews,
         "title": t["title"], "mailSubject": "[FREE RESERVATION]" if code != "ko" else "[무료 예약 신청]",
+        "p2": p2, "p2title": p2_title,
     }
     js_data_txt = json.dumps(js_data, ensure_ascii=False).replace("</", "<\\/")
 
@@ -4433,6 +4729,7 @@ def render_td_page(data, code, slot=None):
     </div>
   </section>
 
+  {p2_block}
   <section class="trust-bar" aria-label="{esc(t["pay_title"])}">
     <div class="wrap trust-in">
       <span class="trust-step"><b aria-hidden="true">1</b>{esc(t["step1"])}</span>
@@ -4447,7 +4744,7 @@ def render_td_page(data, code, slot=None):
     <div class="wrap">
       <div class="faq-wrap">
         <div class="sec-head">
-          <p class="kicker"><span class="sec-idx">05</span>FAQ</p>
+          <p class="kicker"><span class="sec-idx">06</span>FAQ</p>
           <h2 id="faqTitle">{esc(t["faq_title"])}</h2>
         </div>
         <div class="faq">
@@ -4460,7 +4757,7 @@ def render_td_page(data, code, slot=None):
   <section class="td-sec" id="reviews" aria-labelledby="tdReviewsTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">06</span>{esc(t["review_kicker"])}</p>
+        <p class="kicker"><span class="sec-idx">07</span>{esc(t["review_kicker"])}</p>
         <h2 id="tdReviewsTitle">{esc(t["review_title"])}</h2>
         <span class="sec-note">{esc(t["review_note"])}</span>
       </div>
@@ -4530,6 +4827,12 @@ def render_td_page(data, code, slot=None):
 <div class="modal" id="tdModal" role="dialog" aria-modal="true" aria-labelledby="tdModalTitle" aria-hidden="true">
   <div class="panel" role="document">
     <button class="panel-x" type="button" aria-label="{esc(t["close"])}" data-td-close>✕</button>
+    <div id="tdPanelNotice" hidden>
+      <p class="panel-kicker">{esc(t["modal_kicker"])}</p>
+      <h2 id="tdNoticeTitle"></h2>
+      <p class="modal-desc" id="tdNoticeDesc"></p>
+      <button class="panel-close" type="button" data-td-close>{esc(t["close"])}</button>
+    </div>
     <div id="tdPanelForm">
       <p class="panel-kicker">{esc(t["modal_kicker"])}</p>
       <h2 id="tdModalTitle">{esc(t["modal_title"])}</h2>
@@ -4590,7 +4893,7 @@ def render_td_page(data, code, slot=None):
   </div>
 </div>
 
-<div class="modal td-motion-modal" id="tdMotionModal" role="dialog" aria-modal="true" aria-labelledby="tdMotionTitle" aria-hidden="true">
+{modal2_html}<div class="modal td-motion-modal" id="tdMotionModal" role="dialog" aria-modal="true" aria-labelledby="tdMotionTitle" aria-hidden="true">
   <div class="panel td-motion-panel" role="document">
     <button class="panel-x" type="button" aria-label="{esc(t["close"])}" data-td-motion-close>✕</button>
     <p class="panel-kicker">REAL PRODUCTION EXAMPLE · 5-SECOND 3D MOTION LOGO</p>
@@ -4616,6 +4919,324 @@ def render_td_page(data, code, slot=None):
 </body>
 </html>
 '''
+
+
+
+LP_CSS = r"""
+  .lp-examples{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+  .lp-examples .td-shot-frame{aspect-ratio:9/16; cursor:default}
+  .lp-examples video{display:block; width:100%; height:100%; object-fit:cover; background:#071F19; border-radius:14px}
+  .lp-what{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  .lp-what .td-tier p{margin:8px 0 0; font-size:13px; line-height:1.65; color:var(--ink2)}
+  .lp-what .td-tier-top{align-items:center}
+  @media (max-width:860px){.lp-what{grid-template-columns:1fr}}
+  @media (max-width:600px){.lp-examples{grid-template-columns:1fr}}
+"""
+
+
+def render_logo2_slot_page(data, slot2):
+    """2호(SE-TD-02) 전용 한국어 상품 랜딩 — /deals/logo-3d-motion/."""
+    td = data.get("timedeal") or {}
+    t = _td_i18n("ko")
+    p2 = t.get("p2") or {}
+    lp = t.get("logo_page") or {}
+    hold = bool(td.get("hold"))
+    mode = data.get("mode", "standby")
+    indexable = bool(td.get("indexable"))
+    robots = '<meta name="robots" content="index, follow">' if (mode == "live" and indexable) else '<meta name="robots" content="noindex, nofollow">'
+    canonical = f"{SITE}/deals/{slot2['slug']}/"
+    alts = [f'<link rel="alternate" hreflang="ko" href="{canonical}">']
+    for c, info in LANGS.items():
+        alts.append(f'<link rel="alternate" hreflang="{c}" href="{SITE}{info["path"]}">')
+    alts.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}/deals/en/">')
+    hreflang = "\n".join(alts)
+    ext = UI_EXTRA["ko"]
+
+    prod_ld = _td2_jsonld(data, slot2, "ko", canonical)
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in lp.get("faq", [])]}
+    faq_ld_txt = json.dumps(faq_ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    jsonld = prod_ld + '\n<script type="application/ld+json">\n' + faq_ld_txt + '\n</script>'
+
+    loc = (slot2.get("i18n") or {}).get("ko") or {}
+    p2_title = loc.get("title", "")
+    p2_line = loc.get("line", "")
+    p2_img = slot2.get("image", "")
+    p2_price = _td_money(slot2.get("price_krw"), "ko")
+    p2_regular = _td_money(slot2.get("price_regular_krw"), "ko")
+
+    rail_items = ['<a href="/deals/" class="active">한국어</a>']
+    for c, info in LANGS.items():
+        rail_items.append(f'<a href="{info["path"]}">{esc(info["name"])}</a>')
+    rail = "\n      ".join(rail_items)
+
+    tags = "".join(f'<span class="hero-tag">{esc(x)}</span>' for x in lp.get("tags", []))
+    what_html = "\n        ".join(
+        f'<article class="td-tier"><div class="td-tier-top"><span class="td-tier-label">0{i}</span><span class="td-tier-range">{esc(rng)}</span></div><p class="td-day-rule">{esc(wt)}</p><p>{esc(wd)}</p></article>'
+        for i, (wt, wd, rng) in enumerate(lp.get("what", []), start=1))
+    faq_html = "\n          ".join(
+        f'<details><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in lp.get("faq", []))
+    steps_html = "\n            ".join(
+        f'<li><span class="td-flow-n" aria-hidden="true">{i}</span><b>{esc(s)}</b></li>' for i, s in enumerate(lp.get("steps", []), start=1))
+
+    units = t["units"]
+    zero_txt = "--" if hold else "00"
+    unit_labels = "".join(
+        f'<div class="td-unit"><b class="td-num" id="td{u}">{zero_txt}</b><span>{esc(lbl)}</span></div>'
+        for u, lbl in zip(("D", "H", "M", "S"), units))
+
+    js_i18n = {k: t.get(k, "") for k in (
+        "timer_running", "timer_before", "timer_ended", "timer_hold", "timer_hold_window", "now_prefix", "ended_note",
+        "day_label", "day_now", "rev_cap", "rev_n", "delivery",
+        "submit", "sending", "err_form", "err_agree", "err_send", "f_name", "f_phone", "f_email", "f_memo",
+        "lock_before_title", "lock_before_desc", "lock_ended_title", "lock_ended_desc", "lock_hold_title", "lock_hold_desc",
+        "review_count", "review_type_review", "review_type_q", "review_anon", "review_helpful", "review_helpful_on",
+        "review_err_content", "review_err_agree", "review_err_send", "review_sending", "review_submit", "review_done")}
+    js_i18n["units"] = units
+    js_i18n["rev_1"] = t.get("rev_1", "")
+    js_i18n["rev_2"] = t.get("rev_2", "")
+    js_data = {
+        "code": "ko", "start": td.get("starts_at"), "end": td.get("ends_at"), "hold": hold, "days": [],
+        "i18n": js_i18n, "samples": {}, "reviews": [],
+        "p2": p2, "p2title": p2_title,
+        "title": p2_title, "mailSubject": "[2호 로고 단품 무료 예약]",
+    }
+    js_data_txt = json.dumps(js_data, ensure_ascii=False).replace("</", "<\\/")
+    modal2_html = _td2_modal_html(t, p2)
+
+    return f'''<!doctype html>
+<html lang="ko" dir="ltr" data-theme="light">
+<head>
+{THEME_INIT}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-SFYTT2GVT5');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7F3">
+{robots}
+<meta name="generator" content="{GENERATOR_MARK}">
+<title>{esc(lp.get("html_title", p2_title))}</title>
+<meta name="description" content="{esc(lp.get("meta_desc", p2_line))}">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="EVOLVE GATE · 에볼브 게이트">
+<meta property="og:title" content="{esc(lp.get("html_title", p2_title))}">
+<meta property="og:description" content="{esc(lp.get("meta_desc", p2_line))}">
+<meta property="og:url" content="{esc(canonical)}">
+<meta property="og:image" content="{esc(p2_img)}">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="https://shortsevolve.com/llms.txt">
+<link rel="canonical" href="{esc(canonical)}">
+{hreflang}
+<link rel="icon" href="/deals/assets/logo.jpg">
+<style>{CARD_CSS}{TD_CSS}{LP_CSS}</style>
+{jsonld}
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="/deals/" aria-label="EVOLVE GATE">
+      <img src="/deals/assets/logo.jpg" alt="EVOLVE GATE" width="32" height="32">
+      <span class="brand-txt"><strong>EVOLVE GATE</strong><span>GLOBAL BOUTIQUE</span></span>
+    </a>
+    <span class="nav-spacer"></span>
+    {theme_btn("ko")}
+    <a class="nav-partner" href="/deals/partner/">{esc(ext["partner_short"])}</a>
+  </div>
+</header>
+<div class="lang-rail">
+  <nav class="langs" aria-label="Language">
+      {rail}
+  </nav>
+</div>
+<main>
+  <section class="hero td-hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">{esc(lp.get("kicker", ""))}</p>
+        <h1 id="heroTitle">{lp.get("h1", "")}</h1>
+        <p class="hero-lead">{lp.get("lead", "")}</p>
+        <div class="hero-tags">{tags}</div>
+      </div>
+      <figure class="hero-cf">
+        <span class="cf-halo" aria-hidden="true"></span>
+        <div class="cf-frame">
+          <video controls playsinline preload="metadata" poster="/deals/assets/yacht-3d-motion-poster.jpg" width="720" height="1280" aria-label="5초 3D 모션 로고 실제 제작 예시 — 요트 공유 동호회">
+            <source src="/deals/assets/yacht-3d-motion-logo-5s.mp4" type="video/mp4">
+          </video>
+          <span class="cf-glass" aria-hidden="true"></span>
+          <span class="cf-sheen" aria-hidden="true"></span>
+          <span class="cf-pill"><i aria-hidden="true"></i>5-SECOND 3D MOTION LOGO</span>
+        </div>
+        <figcaption><i aria-hidden="true">▶</i> 실제 제작 예시 · 요트 공유 동호회 · <b>5초 3D 모션 로고</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="showcase" id="showcase" aria-labelledby="showTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">01</span>{esc(p2.get("kicker", ""))}</p>
+        <h2 id="showTitle">{esc(p2.get("heading", ""))}</h2>
+      </div>
+      <article class="td-card td-card-p2" id="dealCard2">
+        <div class="td-media">
+          <div class="td-media-wrap">
+            <img src="{esc(p2_img)}" alt="{esc(p2_title)}" width="1200" height="630" decoding="async">
+            <span class="td-media-badge">{esc(p2.get("badge", ""))}</span>
+          </div>
+        </div>
+        <div class="td-body">
+          <div class="body-top">
+            <span class="gate-badge">{esc(p2.get("badge", ""))}</span>
+          </div>
+          <h3 class="td-name">{esc(p2_title)}</h3>
+          <p class="td-line">{esc(p2_line)}</p>
+          <p class="td-p2-note">{esc(p2.get("starter_note", ""))}</p>
+          <div class="td-price-row">
+            <div>
+              <p class="td-price-old"><span>{esc(t["regular_label"])}</span> <s>{esc(p2_regular)}</s></p>
+              <p class="td-price-now">{esc(p2_price)}</p>
+              <p class="td-price-note">{esc(p2.get("price_note", ""))}</p>
+            </div>
+            <span class="td-save">{esc(t["deal_label"])}</span>
+          </div>
+          <div class="cta-wrap">
+            <button class="btn" type="button" id="td2MainCta" data-td2-open>{esc(p2.get("cta", ""))} <span aria-hidden="true">&#8594;</span></button>
+            <p class="cta-note">{esc(p2.get("cta_note", ""))}</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="td-sec" id="examples" aria-labelledby="lpExTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">02</span>REAL PRODUCTION EXAMPLES</p>
+        <h2 id="lpExTitle">{esc(lp.get("examples_title", ""))}</h2>
+        <span class="sec-note">{esc(lp.get("examples_note", ""))}</span>
+      </div>
+      <div class="lp-examples">
+        <figure class="td-shot">
+          <div class="td-shot-frame">
+            <video controls playsinline preload="metadata" poster="/deals/assets/yacht-3d-motion-poster.jpg" width="720" height="1280" aria-label="5초 3D 모션 로고 실제 제작 예시 — 요트 공유 동호회">
+              <source src="/deals/assets/yacht-3d-motion-logo-5s.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">①</span><span class="td-shot-txt"><b>요트 공유 동호회</b><span>실제 제작 예시 · 5초 3D 모션 로고</span></span></figcaption>
+        </figure>
+        <figure class="td-shot">
+          <div class="td-shot-frame">
+            <video controls playsinline preload="metadata" poster="/deals/assets/td-sample-motion.webp" width="360" height="640" aria-label="샘플 — 쇼츠 에볼브 5초 3D 모션 로고">
+              <source src="/deals/assets/se-3d-motion-logo-5s.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">②</span><span class="td-shot-txt"><b>샘플 · 쇼츠 에볼브</b><span>5초 3D 모션 로고</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="td-sec" id="what" aria-labelledby="lpWhatTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">03</span>WHAT'S INCLUDED</p>
+        <h2 id="lpWhatTitle">{esc(lp.get("what_title", ""))}</h2>
+      </div>
+      <div class="lp-what">
+        {what_html}
+      </div>
+    </div>
+  </section>
+
+  <section class="td-sec" id="timer" aria-labelledby="tdTimerTitle">
+    <div class="wrap">
+      <div class="td-panel td-timer" id="tdTimer">
+        <p class="td-kicker">{esc(t["timer_kicker"])}</p>
+        <h2 id="tdTimerTitle">{esc(t["timer_hold"] if hold else t["timer_running"])}</h2>
+        <p class="td-timer-window" id="tdTimerWindow" dir="ltr">{esc(t["timer_hold_window"] if hold else t["timer_window"])}</p>
+        <div class="td-timer-grid" role="timer" aria-live="off">{unit_labels}</div>
+        <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
+        <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>{esc(t["now_prefix"])}</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
+        <p class="td-ended" id="tdEndedNote" hidden>{esc(t["ended_note"])}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="td-sec" id="apply" aria-labelledby="lpPayTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">04</span>HOW IT WORKS</p>
+        <h2 id="lpPayTitle">{esc(lp.get("steps_title", ""))}</h2>
+      </div>
+      <div class="td-pay">
+        <div class="td-panel td-pay-info">
+          <p class="td-pay-desc">{esc(p2.get("modal_desc", ""))}</p>
+          <div class="td-pay-price"><span>{esc(t["deal_label"])}</span><b>{esc(p2_price)}</b><s>{esc(p2_regular)}</s></div>
+          <p class="td-price-note">{esc(p2.get("price_note", ""))}</p>
+          <p class="td-p2-note">{esc(p2.get("starter_note", ""))}</p>
+          <button class="btn" type="button" data-td2-open>{esc(p2.get("cta", ""))} <span aria-hidden="true">&#8594;</span></button>
+        </div>
+        <div class="td-panel td-flow">
+          <p class="td-kicker">{esc(p2.get("modal_kicker", ""))}</p>
+          <ol class="td-flow-list">
+            {steps_html}
+          </ol>
+          <p class="td-note">{esc(t["flow_note"])}</p>
+          <p class="td-note">{esc(t["biz_label"])} <b class="td-num" dir="ltr">601-03-37655</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-sec" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="faq-wrap">
+        <div class="sec-head">
+          <p class="kicker"><span class="sec-idx">05</span>FAQ</p>
+          <h2 id="faqTitle">{esc(lp.get("faq_title", ""))}</h2>
+        </div>
+        <div class="faq">
+          {faq_html}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partner-banner" aria-label="{esc(ext["pb_title"])}">
+    <div class="wrap">
+      <p class="pb-text"><b>{esc(ext["pb_title"])}</b><span class="dot">·</span>{esc(ext["pb_terms"])}</p>
+      <a class="pb-btn" href="/deals/partner/">{esc(ext.get("pb_btn") or "제휴사 입점 신청 →")}</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span dir="ltr">© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
+      <div class="foot-links">
+        <a href="/deals/privacy/">{esc(ext["foot_privacy"])}</a>
+        <a href="/deals/terms/">{esc(ext["foot_terms"])}</a>
+        <a href="/deals/partner/">{esc(ext["foot_partner"])}</a>
+      </div>
+    </div>
+    <p class="biz"><b>쇼츠 에볼브</b> · <b>{esc(t["biz_label"])}</b> <span dir="ltr">601-03-37655</span> · <span dir="ltr">010-3358-0158</span></p>
+  </div>
+</footer>
+
+{modal2_html}
+<script>window.__SE_TD__ = {js_data_txt};</script>
+{TD_JS}
+{THEME_JS}
+<script src="/config/se-track.js" defer></script>
+<script src="/config/se-chat.js" defer></script>
+</body>
+</html>
+'''
+
 
 
 def main():
@@ -4644,7 +5265,10 @@ def main():
             out_dir = os.path.join(BASE_DIR, s["slug"])
             os.makedirs(out_dir, exist_ok=True)
             with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-                f.write(render_td_page(data, "ko", slot=s))
+                if s.get("id") == "SE-TD-02":
+                    f.write(render_logo2_slot_page(data, s))
+                else:
+                    f.write(render_td_page(data, "ko", slot=s))
     else:
         # Korean main /deals/index.html — same engine, same design tokens (v3.0)
         with open(os.path.join(BASE_DIR, "index.html"), "w", encoding="utf-8") as f:

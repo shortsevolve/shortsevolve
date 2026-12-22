@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1",
   "mode": "live",
-  "updated_at": "2026-12-23T00:35:00+09:00",
+  "updated_at": "2026-12-23T02:45:00+09:00",
   "brand": {
     "name_ko": "쇼츠 에볼브",
     "name_en": "SHORTS EVOLVE",
@@ -16,13 +16,14 @@
     "logo": "https://shortsevolve.com/deals/assets/logo.jpg",
     "country": "KR",
     "max_products": 5,
-    "description": "쇼츠 에볼브 1호 자체 디지털 상품 — 7개국어 디지털 명함 + 링크허브 1+1 스타터 72시간 타임딜"
+    "description": "쇼츠 에볼브 자체 디지털 상품 2종 — 1호 7개국어 디지털 명함 + 링크허브 1+1 스타터(99,000원) · 2호 전용 로고 + 5초 3D 모션 로고 단품(49,000원) · 72시간 타임딜"
   },
   "rotation": {
     "mode": "one_table",
     "enabled": false,
     "order": [
-      "starter-1plus1"
+      "starter-1plus1",
+      "logo-3d-motion"
     ],
     "interval_days": 1,
     "start_date": "",
@@ -111,6 +112,86 @@
         "vi": {
           "title": "[Ưu đãi 72 giờ] Danh thiếp số 7 ngôn ngữ + Hub liên kết 1+1 Starter",
           "line": "Bộ starter kết hợp danh thiếp di động 7 ngôn ngữ (lưu .vcf, gọi, KakaoTalk, chỉ đường) và hub 5 liên kết theo combo 1+1. Phí hàng tháng $0, sở hữu trọn đời, có 3 giao diện và mã QR."
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "id": "SE-TD-02",
+      "slug": "logo-3d-motion",
+      "active": true,
+      "global_shipping": true,
+      "brand": "쇼츠 에볼브",
+      "gtin": "",
+      "availability": "in stock",
+      "availability_date": "",
+      "price_krw": 49000,
+      "price_usd": 39,
+      "price_regular_krw": 100000,
+      "price_regular_usd": 79,
+      "image": "https://shortsevolve.com/deals/assets/logo-3d-motion-deal.jpg",
+      "video": {
+        "enabled": false,
+        "url": "",
+        "poster": "",
+        "duration_iso": "PT5S"
+      },
+      "i18n": {
+        "ko": {
+          "title": "[72시간 타임딜] 2호 · 전용 로고 + 5초 3D 모션 로고 단품 — 49,000원",
+          "line": "로고와 5초 3D 모션 로고만 필요한 분을 위한 별개 단품입니다. 브랜드에 맞춘 전용 로고 1종과 5초 동안 살아 움직이는 3D 모션 로고 1종을 제작해 드립니다. 1호 스타터의 얼리버드 사은품과는 별개의 상품입니다."
+        },
+        "en": {
+          "title": "[72-Hour Time Deal] Deal 02 — Custom Logo + 5-Second 3D Motion Logo (Single) — ₩49,000",
+          "line": "A separate single item for anyone who needs only a logo and a 5-second 3D motion logo. You get one custom logo matched to your brand plus one 5-second animated 3D motion logo, made by hand and checked before delivery. This is a standalone product, separate from the Deal 01 starter early-bird gift."
+        },
+        "ja": {
+          "title": "【72時間タイムセール】第2弾 · 専用ロゴ + 5秒3Dモーションロゴ 単品 — 49,000ウォン",
+          "line": "ロゴと5秒3Dモーションロゴだけ必要な方向けの別単品です。ブランドに合わせた専用ロゴ1種と、5秒間動く3Dモーションロゴ1種を制作します。第1弾スターターのアーリーバード特典とは別の商品です。"
+        },
+        "zh": {
+          "title": "【72小时限时特卖】第2号 · 专属标志 + 5秒3D动态标志 单件 — 49,000韩元",
+          "line": "专为只需要标志和5秒3D动态标志的客户准备的独立单件。为您制作1款贴合品牌的专属标志和1款5秒动态3D标志。本商品与第1号入门套装的早鸟赠品相互独立。"
+        },
+        "es": {
+          "title": "[Oferta 72 horas] Producto 02 — Logo personalizado + logo animado 3D de 5 s (unidad suelta) — 49.000 KRW",
+          "line": "Unidad suelta para quien solo necesita un logo y un logo animado 3D de 5 segundos. Incluye un logo personalizado para tu marca y un logo animado 3D de 5 segundos, hechos a mano y revisados antes de la entrega. Es un producto independiente del regalo early bird del starter 01."
+        },
+        "fr": {
+          "title": "[Offre 72 heures] Produit 02 — Logo personnalisé + logo animé 3D de 5 s (unité seule) — 49 000 KRW",
+          "line": "Unité seule pour ceux qui n'ont besoin que d'un logo et d'un logo animé 3D de 5 secondes. Vous recevez un logo personnalisé adapté à votre marque et un logo animé 3D de 5 secondes, réalisés à la main et vérifiés avant livraison. Produit indépendant du cadeau early bird du starter 01."
+        },
+        "hi": {
+          "title": "[72-घंटे टाइम डील] प्रोडक्ट 02 — कस्टम लोगो + 5-सेकंड 3D मोशन लोगो (सिंगल) — 49,000 KRW",
+          "line": "उन लोगों के लिए अलग सिंगल आइटम जिन्हें सिर्फ़ लोगो और 5-सेकंड 3D मोशन लोगो चाहिए। आपके ब्रांड के अनुसार 1 कस्टम लोगो और 5 सेकंड तक चलने वाला 1 3D मोशन लोगो हाथ से बनाकर, जाँच के बाद दिया जाता है। यह प्रोडक्ट 01 स्टार्टर के अर्ली-बर्ड गिफ़्ट से अलग स्वतंत्र उत्पाद है।"
+        },
+        "de": {
+          "title": "[72-Stunden-Deal] Produkt 02 — Individuelles Logo + 5-Sekunden-3D-Bewegungslogo (Einzelstück) — 49.000 KRW",
+          "line": "Ein eigenständiges Einzelstück für alle, die nur ein Logo und ein 5-Sekunden-3D-Bewegungslogo brauchen. Sie erhalten ein auf Ihre Marke abgestimmtes individuelles Logo und ein 5 Sekunden langes 3D-Bewegungslogo, von Hand gefertigt und vor der Lieferung geprüft. Ein separates Produkt, unabhängig vom Early-Bird-Geschenk des Starters 01."
+        },
+        "ar": {
+          "title": "[عرض 72 ساعة] المنتج 02 — شعار مخصص + شعار حركة ثلاثي الأبعاد مدته 5 ثوانٍ (منتج منفرد) — 49,000 وون",
+          "line": "منتج منفرد لمن يحتاج فقط إلى شعار وشعار حركة ثلاثي الأبعاد مدته 5 ثوانٍ. تحصل على شعار مخصص واحد يناسب علامتك التجارية وشعار حركة ثلاثي الأبعاد واحد مدته 5 ثوانٍ، يُصنع يدويًا ويُراجع قبل التسليم. منتج مستقل عن هدية الحجز المبكر للباقة 01."
+        },
+        "pt": {
+          "title": "[Oferta 72 horas] Produto 02 — Logo personalizado + logo animado 3D de 5 s (avulso) — 49.000 KRW",
+          "line": "Item avulso para quem precisa apenas de um logo e de um logo animado 3D de 5 segundos. Você recebe um logo personalizado para a sua marca e um logo animado 3D de 5 segundos, feitos à mão e conferidos antes da entrega. Produto independente do brinde early bird do starter 01."
+        },
+        "it": {
+          "title": "[Offerta 72 ore] Prodotto 02 — Logo personalizzato + logo animato 3D di 5 s (articolo singolo) — 49.000 KRW",
+          "line": "Articolo singolo per chi ha bisogno solo di un logo e di un logo animato 3D di 5 secondi. Ricevi un logo personalizzato per il tuo marchio e un logo animato 3D di 5 secondi, realizzati a mano e verificati prima della consegna. Prodotto indipendente dall'omaggio early bird dello starter 01."
+        },
+        "th": {
+          "title": "[ดีล 72 ชั่วโมง] สินค้า 02 — โลโก้เฉพาะแบรนด์ + โลโก้เคลื่อนไหว 3D 5 วินาที (ชิ้นเดียว) — 49,000 วอน",
+          "line": "สินค้าชิ้นเดียวสำหรับคนที่ต้องการเพียงโลโก้และโลโก้เคลื่อนไหว 3D 5 วินาที รับโลโก้เฉพาะแบรนด์ 1 แบบ และโลโก้เคลื่อนไหว 3D 5 วินาที 1 แบบ ผลิตด้วยมือและตรวจสอบก่อนส่งมอบ เป็นสินค้าแยกต่างหากจากของแถม early bird ของสตาร์ทเตอร์ 01"
+        },
+        "id": {
+          "title": "[Promo 72 Jam] Produk 02 — Logo khusus + logo animasi 3D 5 detik (satuan) — 49.000 KRW",
+          "line": "Item satuan untuk yang hanya membutuhkan logo dan logo animasi 3D 5 detik. Anda mendapat satu logo khusus sesuai merek dan satu logo animasi 3D 5 detik, dibuat manual dan diperiksa sebelum dikirim. Produk ini terpisah dari bonus early bird starter 01."
+        },
+        "vi": {
+          "title": "[Ưu đãi 72 giờ] Sản phẩm 02 — Logo riêng + logo chuyển động 3D 5 giây (riêng lẻ) — 49.000 KRW",
+          "line": "Sản phẩm riêng lẻ dành cho người chỉ cần logo và logo chuyển động 3D 5 giây. Bạn nhận 1 logo riêng theo thương hiệu và 1 logo chuyển động 3D 5 giây, làm thủ công và kiểm tra trước khi giao. Sản phẩm tách biệt với quà early bird của gói khởi đầu 01."
         }
       }
     }
