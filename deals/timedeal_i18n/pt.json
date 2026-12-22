@@ -1,6 +1,6 @@
 {
   "html_title": "EVOLVE GATE · Oferta relâmpago de 72 horas — Cartão digital em 7 idiomas + Hub de links 1+1 Starter por $75 | SHORTS EVOLVE",
-  "meta_desc": "Preço normal $150 → $75 só por 72 horas. Cartão digital em 7 idiomas + hub de links 1+1. Dia 1: alterações ilimitadas e entrega em 24h. Primeiros 100: bônus por faixa. 22 dez 09:00 – 25 dez 09:00 KST.",
+  "meta_desc": "Preço normal $150 → $75 só por 72 horas. Cartão digital em 7 idiomas + hub de links 1+1. Dia 1: 3 alterações e entrega em 24h. Primeiros 100: bônus por faixa. 22 dez 09:00 – 25 dez 09:00 KST.",
   "kicker": "EVOLVE GATE · OFERTA 01 · 72 HORAS",
   "h1": "Cartão digital em 7 idiomas + hub de links,<br><em>$75</em> só por 72 horas",
   "lead": "O starter de <b>$150</b> por <b>$75</b> durante 72 horas. Cartão digital em 7 idiomas e hub de 5 links em pacote 1+1, com 3 temas e hospedagem grátis para sempre.",
@@ -39,7 +39,6 @@
   "day_note": "As alterações e o prazo de entrega variam conforme o momento da solicitação.",
   "day_label": "Dia {n}",
   "day_now": "Em andamento",
-  "rev_unlimited": "Alterações ilimitadas",
   "rev_n": "{n} alterações",
   "delivery": "Entrega em {n}h",
   "tier_kicker": "FIRST COME · 100",
@@ -73,7 +72,7 @@
     ],
     [
       "Qual a diferença entre os períodos?",
-      "Conforme o momento da solicitação: Dia 1 (22 dez 09:00–23 dez 09:00) alterações ilimitadas e entrega em 24h; Dia 2 (23 dez 09:00–24 dez 09:00) 2 alterações e entrega em 48h; Dia 3 (24 dez 09:00–25 dez 09:00) 1 alteração e entrega em 72h."
+      "Conforme o momento da solicitação: Dia 1 (22 dez 09:00–23 dez 09:00) 3 alterações e entrega em 24h; Dia 2 (23 dez 09:00–24 dez 09:00) 2 alterações e entrega em 48h; Dia 3 (24 dez 09:00–25 dez 09:00) 1 alteração e entrega em 72h."
     ],
     [
       "Como funcionam os bônus dos primeiros 100?",
@@ -107,12 +106,27 @@
   "dock_cta": "Solicitar",
   "dock_name": "Oferta 72 horas · $75",
   "gallery_kicker": "INCLUDED PREVIEW · Prévia do que está incluído",
-  "gallery_note": "Três telas reais — cartão digital móvel, hub de 5 links e logo animado 3D de 5 segundos.",
+  "gallery_note": "Escolha a amostra A, B ou C e toque num botão para abrir uma demonstração real e interativa.",
   "gallery_card_t": "Cartão digital móvel",
-  "gallery_card_s": "Tela real · /card/",
+  "gallery_card_s": "Toque para testar · 7 idiomas · .vcf · QR",
   "gallery_hub_t": "Hub de 5 links",
-  "gallery_hub_s": "Tela real · /hub/",
+  "gallery_hub_s": "Toque para testar · 5 canais",
   "gallery_motion_t": "Logo animado 3D 5 s",
-  "gallery_motion_s": "Logo próprio em movimento",
-  "gallery_alt": "Prévia do incluído — cartão digital móvel, hub de 5 links e logo animado 3D de 5 segundos"
+  "gallery_motion_s": "Toque para ampliar · 5 s",
+  "gallery_alt": "Prévia do incluído — cartão digital móvel, hub de 5 links e logo animado 3D de 5 segundos",
+  "rev_cap": "3 alterações",
+  "timer_hold": "Oferta em espera · abre após a revisão final",
+  "timer_hold_window": "Agenda de abertura · anunciada após a revisão final",
+  "gallery_btn_card": "Toque para testar o cartão ↗",
+  "gallery_btn_hub": "Toque para testar o hub ↗",
+  "gallery_btn_motion": "Toque para ver em grande ↗",
+  "motion_title": "Logo 3D animado de 5 segundos",
+  "motion_desc": "Criamos o logo da sua marca assim (presente exclusivo para os 30 primeiros)",
+  "preset_label_a": "Amostra A · Freelancer",
+  "preset_name_a": "Diretora Seoyeon Kim · Studio Soom",
+  "preset_label_b": "Amostra B · Autônomo",
+  "preset_name_b": "Proprietário Minjun Park · Moment Roastery",
+  "preset_label_c": "Amostra C · Empresa e profissional",
+  "preset_name_c": "Dohyun Lee · Dohyun Partners",
+  "gallery_cta": "Receber meu cartão e hub assim → Solicitar a oferta"
 }

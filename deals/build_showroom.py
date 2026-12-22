@@ -3452,20 +3452,38 @@ TD_CSS = r"""
   .panel .panel-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--gold2)}
   .panel .mark{margin:0 0 6px; width:38px; height:38px; display:grid; place-items:center; border-radius:50%; background:var(--goldsoft); color:var(--gold2); font-weight:900}
   .panel .btn{margin-top:14px; width:100%}
-  /* ── 포함 내역 미리보기 갤러리 3장 (모바일 전자명함 · 5링크 통합 링크허브 · 5초 3D 모션 로고) ── */
-  .td-gallery-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; margin:26px 0 12px}
+  /* ── 실제 체험 샘플 갤러리 — 샘플 A·B·C 프리셋 탭 · 체험 버튼 · 5초 3D 모션 로고 모달 ── */
+  .td-gallery-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; margin:26px 0 10px}
   .td-gallery-head .td-kicker{margin:0}
   .td-gallery-note{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2); line-height:1.55}
+  .td-presets{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 0 12px}
+  .td-preset{display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0; min-height:54px; padding:9px 12px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--ink); font:inherit; text-align:start; cursor:pointer; transition:border-color .16s ease, background-color .16s ease}
+  .td-preset:hover{border-color:var(--gold2)}
+  .td-preset .td-preset-k{font-size:10px; font-weight:800; letter-spacing:.04em; color:var(--gold2)}
+  .td-preset b{font-size:12px; font-weight:800; line-height:1.35; color:var(--ink); overflow-wrap:anywhere}
+  .td-preset.is-on{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper)); box-shadow:0 0 0 1px var(--goldline)}
   .td-gallery{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
-  .td-shot{margin:0; min-width:0; display:flex; flex-direction:column; gap:9px}
-  .td-shot-frame{position:relative; aspect-ratio:9/16; border-radius:20px; overflow:hidden; border:1px solid var(--goldline); background:var(--paper); box-shadow:var(--shadow); min-width:0}
-  .td-shot-frame img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center}
+  .td-shot{margin:0; min-width:0; display:flex; flex-direction:column; gap:8px}
+  .td-shot-frame{position:relative; display:block; width:100%; aspect-ratio:9/16; padding:0; border:1px solid var(--goldline); border-radius:20px; overflow:hidden; background:var(--paper); box-shadow:var(--shadow); min-width:0; cursor:pointer; font:inherit; color:inherit; text-decoration:none}
+  button.td-shot-frame{appearance:none; -webkit-appearance:none; text-align:inherit}
+  .td-shot-frame img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .25s var(--ease)}
+  .td-shot-frame:hover img{transform:scale(1.03)}
   .td-shot-frame.is-motion{background:#071F19}
+  .td-shot-play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:rgba(255,253,249,.92); color:#1D1A16; font-size:19px; line-height:1; box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .td-shot-cta{position:absolute; left:8px; right:8px; bottom:8px; display:flex; align-items:center; justify-content:center; min-height:34px; padding:5px 8px; border-radius:10px; background:rgba(29,26,22,.9); color:#F8EEDB; font-size:10.5px; font-weight:800; line-height:1.25; text-align:center}
   .td-shot-cap{display:flex; align-items:flex-start; gap:7px; min-width:0}
   .td-shot-no{flex:0 0 auto; display:inline-grid; place-items:center; width:20px; height:20px; margin-top:1px; border-radius:50%; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:11px; font-weight:800; line-height:1; direction:ltr}
   .td-shot-txt{display:flex; flex-direction:column; min-width:0}
   .td-shot-txt b{font-size:12.5px; font-weight:800; color:var(--ink); line-height:1.35; letter-spacing:-.01em; overflow-wrap:anywhere}
   .td-shot-txt span{font-size:10.5px; font-weight:600; color:var(--muted2); line-height:1.4; overflow-wrap:anywhere}
+  .td-shot-btn{display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; padding:8px 10px; border:0; border-radius:12px; background:var(--ink); color:#F8EEDB; font:inherit; font-size:12px; font-weight:800; line-height:1.3; text-align:center; text-decoration:none; cursor:pointer; transition:background-color .16s ease}
+  .td-shot-btn:hover{background:var(--coral)}
+  html[data-theme="dark"] .td-shot-btn, html[data-theme="green"] .td-shot-btn{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
+  .td-shot-frame:focus-visible, .td-shot-btn:focus-visible, .td-preset:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .td-motion-panel{width:min(400px,100%); text-align:center}
+  .td-motion-panel h2{padding-inline-end:40px}
+  .td-motion-panel video{display:block; width:min(260px,100%); max-height:58vh; margin:14px auto 0; border-radius:16px; background:#071F19; object-fit:contain}
+  .td-gallery-cta{margin-top:16px}
   .td-done-bank{margin:12px 0 0; padding:10px 12px; border-radius:12px; border:1px dashed var(--goldline); background:var(--goldsoft); font-size:12.5px; font-weight:800; color:var(--ink)}
   .td-fallback{margin-top:10px; display:flex; flex-direction:column; gap:6px}
   .td-fallback a{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:12px; background:var(--paper); font-size:12.5px; font-weight:800; color:var(--ink)}
@@ -3490,17 +3508,33 @@ TD_CSS = r"""
     .td-day-rule{font-size:14px}
     .td-tier{padding:16px 14px}
     .td-gallery-head{margin:20px 0 10px}
-    .td-gallery{gap:8px}
-    .td-shot{gap:7px}
-    .td-shot-frame{border-radius:14px}
+    .td-gallery-note{font-size:10.5px; line-height:1.45}
+    .td-presets{gap:6px}
+    .td-preset{padding:8px 9px}
+    .td-preset .td-preset-k{font-size:9.5px}
+    .td-preset b{font-size:11px}
     .td-shot-cap{gap:4px}
     .td-shot-no{width:16px; height:16px; font-size:8.5px}
-    .td-shot-txt b{font-size:10.5px; line-height:1.3; letter-spacing:0}
-    .td-shot-txt span{font-size:9px; line-height:1.35}
-    .td-gallery-note{font-size:10.5px; line-height:1.45}
+  }
+  @media (max-width:600px){
+    .td-gallery{grid-template-columns:1fr; gap:12px}
+    .td-shot{display:grid; grid-template-columns:112px minmax(0,1fr); grid-template-areas:"frame cap" "frame btn"; column-gap:12px; row-gap:8px; align-items:center; padding:12px; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:var(--shadow)}
+    .td-shot-frame{grid-area:frame; aspect-ratio:9/16; border-radius:14px; align-self:start}
+    .td-shot-cap{grid-area:cap; align-self:end}
+    .td-shot-btn{grid-area:btn; align-self:start; min-height:48px; font-size:13.5px; border-radius:14px; padding:8px 12px}
+    .td-shot-cta{display:none}
+    .td-shot-play{width:42px; height:42px; font-size:15px}
+    .td-shot-txt b{font-size:14.5px; line-height:1.35; letter-spacing:-.01em}
+    .td-shot-txt span{font-size:11.5px; line-height:1.45}
+    .td-presets{grid-template-columns:1fr; gap:6px}
+    .td-preset{flex-direction:row; align-items:center; justify-content:flex-start; gap:8px; min-height:46px; padding:8px 12px}
+    .td-preset .td-preset-k{flex:0 0 auto}
+    .td-preset b{font-size:12px}
+    .td-gallery-cta{margin-top:12px; min-height:54px; font-size:14.5px}
   }
   @media (max-width:340px){
     .td-shot-txt span{display:none}
+    .td-shot{grid-template-columns:80px minmax(0,1fr)}
   }
 """
 
@@ -3524,7 +3558,8 @@ TD_JS = r"""
   var dayData = TD.days || [];
 
   function ruleOf(d) {
-    var rev = (d.revisions === 'unlimited' || d.revisions == null) ? I.rev_unlimited : fmt(I.rev_n, d.revisions);
+    var rv = d.revisions;
+    var rev = (rv == null || rv === '' || isNaN(Number(rv))) ? (I.rev_cap || '') : fmt(I.rev_n, rv);
     return rev + ' · ' + fmt(I.delivery, d.hours);
   }
   function setActiveDay(now, state) {
@@ -3549,6 +3584,14 @@ TD_JS = r"""
   }
   function tick() {
     var now = Date.now();
+    if (TD.hold) {
+      if (titleEl) titleEl.textContent = I.timer_hold || I.timer_before;
+      [dEl, hEl, mEl, sEl].forEach(function (el) { if (el) el.textContent = '--'; });
+      if (prog) prog.style.width = '0%';
+      if (endedEl) endedEl.hidden = true;
+      setActiveDay(now, 'hold');
+      return;
+    }
     var state = now < startMs ? 'before' : (now >= endMs ? 'ended' : 'running');
     if (state === 'ended') {
       if (titleEl) titleEl.textContent = I.timer_ended;
@@ -3596,6 +3639,51 @@ TD_JS = r"""
       } else { fallbackCopy(val); flashCopied(b); }
     });
   });
+
+  /* ── 실제 체험 샘플: 샘플 A·B·C 프리셋 탭 + 5초 3D 모션 로고 모달 ── */
+  var SM = TD.samples || {};
+  var presetTabs = Array.prototype.slice.call(document.querySelectorAll('[data-td-preset]'));
+  function setPreset(p) {
+    if (!SM[p]) return;
+    presetTabs.forEach(function (t) {
+      var on = t.getAttribute('data-td-preset') === p;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var cl = document.getElementById('tdShotCardLink'), cb = document.getElementById('tdShotCardBtn'), ci = document.getElementById('tdShotCardImg');
+    var hl = document.getElementById('tdShotHubLink'), hb = document.getElementById('tdShotHubBtn'), hi = document.getElementById('tdShotHubImg');
+    if (cl) cl.setAttribute('href', SM[p].card);
+    if (cb) cb.setAttribute('href', SM[p].card);
+    if (ci) ci.setAttribute('src', SM[p].cardImg);
+    if (hl) hl.setAttribute('href', SM[p].hub);
+    if (hb) hb.setAttribute('href', SM[p].hub);
+    if (hi) hi.setAttribute('src', SM[p].hubImg);
+  }
+  presetTabs.forEach(function (t) {
+    t.addEventListener('click', function () { setPreset(t.getAttribute('data-td-preset')); });
+  });
+  var mModal = document.getElementById('tdMotionModal');
+  if (mModal) {
+    var mVideo = document.getElementById('tdMotionVideo');
+    var openMotion = function () {
+      mModal.classList.add('open');
+      mModal.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      if (mVideo) { try { mVideo.currentTime = 0; var mp = mVideo.play(); if (mp && mp.catch) mp.catch(function () {}); } catch (e) {} }
+    };
+    var closeMotion = function () {
+      mModal.classList.remove('open');
+      mModal.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      if (mVideo) { try { mVideo.pause(); } catch (e) {} }
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-td-motion-open]'), function (b) { b.addEventListener('click', openMotion); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-td-motion-close]'), function (b) { b.addEventListener('click', closeMotion); });
+    mModal.addEventListener('click', function (e) { if (e.target === mModal) closeMotion(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mModal.classList.contains('open')) closeMotion();
+    });
+  }
 
   /* 신청 모달 */
   var modal = document.getElementById('tdModal');
@@ -3743,6 +3831,7 @@ def render_td_page(data, code, slot=None):
     ext = UI_EXTRA.get(code) or UI_EXTRA["en"]
     mode = data.get("mode", "standby")
     indexable = bool(td.get("indexable"))
+    hold = bool(td.get("hold"))
     robots = '<meta name="robots" content="index, follow">' if (mode == "live" and indexable) else '<meta name="robots" content="noindex, nofollow">'
     direction = "rtl" if code in RTL_LANGS else "ltr"
     arrow = "&#8592;" if direction == "rtl" else "&#8594;"
@@ -3776,7 +3865,11 @@ def render_td_page(data, code, slot=None):
     for d in days:
         n = d["day"]
         rev_raw = d.get("revisions")
-        rev = t["rev_unlimited"] if (rev_raw is None or str(rev_raw).lower() in ("unlimited", "-1", "inf") or rev_raw == 0) else _td_fmt(t["rev_n"], n=rev_raw)
+        try:
+            rev_num = int(rev_raw)
+        except (TypeError, ValueError):
+            rev_num = 0
+        rev = _td_fmt(t["rev_n"], n=rev_num) if rev_num > 0 else t.get("rev_cap", t["rev_n"])
         rule = rev + " · " + _td_fmt(t["delivery"], n=d["delivery_hours"])
         days_html.append(
             f'<article class="td-day" data-td-day="{n}" data-start="{esc(d["from"])}" data-end="{esc(d["to"])}">'
@@ -3813,17 +3906,24 @@ def render_td_page(data, code, slot=None):
 
     js_days = [{"n": d["day"], "start": d["from"], "end": d["to"],
                 "revisions": d.get("revisions"), "hours": d.get("delivery_hours")} for d in days]
-    js_i18n = {k: t[k] for k in ("timer_running", "timer_before", "timer_ended", "units", "now_prefix", "ended_note",
-                                  "day_label", "day_now", "rev_unlimited", "rev_n", "delivery", "copied_btn",
+    js_i18n = {k: t[k] for k in ("timer_running", "timer_before", "timer_ended", "timer_hold", "timer_hold_window", "units", "now_prefix", "ended_note",
+                                  "day_label", "day_now", "rev_cap", "rev_n", "delivery", "copied_btn",
                                   "submit", "sending", "err_form", "err_agree", "err_send", "f_name", "f_phone", "f_email", "f_memo")}
+    samples_js = {
+        p: {"card": f"/deals/sample-card/?preset={p}", "hub": f"/deals/sample-hub/?preset={p}",
+            "cardImg": f"/deals/assets/td-sample-card-{p}.jpg", "hubImg": f"/deals/assets/td-sample-hub-{p}.jpg"}
+        for p in ("a", "b", "c")
+    }
     js_data = {
-        "code": code, "start": td.get("starts_at"), "end": td.get("ends_at"), "days": js_days, "i18n": js_i18n,
+        "code": code, "start": td.get("starts_at"), "end": td.get("ends_at"), "hold": hold, "days": js_days, "i18n": js_i18n,
+        "samples": samples_js,
         "title": t["title"], "mailSubject": "[72H TIME DEAL]" if code != "ko" else "[타임딜 신청]",
     }
     js_data_txt = json.dumps(js_data, ensure_ascii=False).replace("</", "<\\/")
 
+    zero_txt = "--" if hold else "00"
     unit_labels = "".join(
-        f'<div class="td-unit"><b class="td-num" id="td{u}">00</b><span>{esc(lbl)}</span></div>'
+        f'<div class="td-unit"><b class="td-num" id="td{u}">{zero_txt}</b><span>{esc(lbl)}</span></div>'
         for u, lbl in zip(("D", "H", "M", "S"), units))
 
     return f'''<!doctype html>
@@ -3933,20 +4033,39 @@ def render_td_page(data, code, slot=None):
         <p class="td-kicker">{esc(t["gallery_kicker"])}</p>
         <p class="td-gallery-note">{esc(t["gallery_note"])}</p>
       </div>
+      <div class="td-presets" role="tablist" aria-label="{esc(t["gallery_kicker"])}">
+        <button type="button" class="td-preset is-on" role="tab" aria-selected="true" data-td-preset="a"><span class="td-preset-k">{esc(t["preset_label_a"])}</span><b>{esc(t["preset_name_a"])}</b></button>
+        <button type="button" class="td-preset" role="tab" aria-selected="false" data-td-preset="b"><span class="td-preset-k">{esc(t["preset_label_b"])}</span><b>{esc(t["preset_name_b"])}</b></button>
+        <button type="button" class="td-preset" role="tab" aria-selected="false" data-td-preset="c"><span class="td-preset-k">{esc(t["preset_label_c"])}</span><b>{esc(t["preset_name_c"])}</b></button>
+      </div>
       <div class="td-gallery" role="group" aria-label="{esc(t["gallery_alt"])}">
         <figure class="td-shot">
-          <div class="td-shot-frame"><img src="/deals/assets/td-sample-card.jpg" alt="{esc(t["gallery_card_t"])} — {esc(t["gallery_card_s"])}" width="780" height="1387" loading="lazy" decoding="async"></div>
+          <a class="td-shot-frame" id="tdShotCardLink" href="/deals/sample-card/?preset=a" target="_blank" rel="noopener">
+            <img id="tdShotCardImg" src="/deals/assets/td-sample-card-a.jpg" alt="{esc(t["gallery_card_t"])} — {esc(t["gallery_card_s"])}" width="780" height="1387" loading="lazy" decoding="async">
+            <span class="td-shot-cta" aria-hidden="true">{esc(t["gallery_btn_card"])}</span>
+          </a>
           <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">①</span><span class="td-shot-txt"><b>{esc(t["gallery_card_t"])}</b><span>{esc(t["gallery_card_s"])}</span></span></figcaption>
+          <a class="td-shot-btn" id="tdShotCardBtn" href="/deals/sample-card/?preset=a" target="_blank" rel="noopener">{esc(t["gallery_btn_card"])}</a>
         </figure>
         <figure class="td-shot">
-          <div class="td-shot-frame"><img src="/deals/assets/td-sample-hub.jpg" alt="{esc(t["gallery_hub_t"])} — {esc(t["gallery_hub_s"])}" width="780" height="1387" loading="lazy" decoding="async"></div>
+          <a class="td-shot-frame" id="tdShotHubLink" href="/deals/sample-hub/?preset=a" target="_blank" rel="noopener">
+            <img id="tdShotHubImg" src="/deals/assets/td-sample-hub-a.jpg" alt="{esc(t["gallery_hub_t"])} — {esc(t["gallery_hub_s"])}" width="780" height="1387" loading="lazy" decoding="async">
+            <span class="td-shot-cta" aria-hidden="true">{esc(t["gallery_btn_hub"])}</span>
+          </a>
           <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">②</span><span class="td-shot-txt"><b>{esc(t["gallery_hub_t"])}</b><span>{esc(t["gallery_hub_s"])}</span></span></figcaption>
+          <a class="td-shot-btn" id="tdShotHubBtn" href="/deals/sample-hub/?preset=a" target="_blank" rel="noopener">{esc(t["gallery_btn_hub"])}</a>
         </figure>
         <figure class="td-shot">
-          <div class="td-shot-frame is-motion"><img src="/deals/assets/td-sample-motion.webp" alt="{esc(t["gallery_motion_t"])} — {esc(t["gallery_motion_s"])}" width="360" height="640" loading="lazy" decoding="async"></div>
+          <button type="button" class="td-shot-frame is-motion" data-td-motion-open aria-label="{esc(t["gallery_btn_motion"])}">
+            <img src="/deals/assets/td-sample-motion.webp" alt="{esc(t["gallery_motion_t"])} — {esc(t["gallery_motion_s"])}" width="360" height="640" loading="lazy" decoding="async">
+            <span class="td-shot-play" aria-hidden="true">▶</span>
+            <span class="td-shot-cta" aria-hidden="true">{esc(t["gallery_btn_motion"])}</span>
+          </button>
           <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">③</span><span class="td-shot-txt"><b>{esc(t["gallery_motion_t"])}</b><span>{esc(t["gallery_motion_s"])}</span></span></figcaption>
+          <button type="button" class="td-shot-btn" data-td-motion-open>{esc(t["gallery_btn_motion"])}</button>
         </figure>
       </div>
+      <button class="btn td-gallery-cta" type="button" id="tdGalleryCta" data-td-open>{esc(t["gallery_cta"])}</button>
     </div>
   </section>
 
@@ -3954,8 +4073,8 @@ def render_td_page(data, code, slot=None):
     <div class="wrap">
       <div class="td-panel td-timer" id="tdTimer">
         <p class="td-kicker">{esc(t["timer_kicker"])}</p>
-        <h2 id="tdTimerTitle">{esc(t["timer_running"])}</h2>
-        <p class="td-timer-window" dir="ltr">{esc(t["timer_window"])}</p>
+        <h2 id="tdTimerTitle">{esc(t["timer_hold"] if hold else t["timer_running"])}</h2>
+        <p class="td-timer-window" dir="ltr">{esc(t["timer_hold_window"] if hold else t["timer_window"])}</p>
         <div class="td-timer-grid" role="timer" aria-live="off">{unit_labels}</div>
         <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
         <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>{esc(t["now_prefix"])}</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
@@ -4103,6 +4222,18 @@ def render_td_page(data, code, slot=None):
   </div>
 </div>
 
+<div class="modal td-motion-modal" id="tdMotionModal" role="dialog" aria-modal="true" aria-labelledby="tdMotionTitle" aria-hidden="true">
+  <div class="panel td-motion-panel" role="document">
+    <button class="panel-x" type="button" aria-label="{esc(t["close"])}" data-td-motion-close>✕</button>
+    <p class="panel-kicker">5-SECOND 3D MOTION LOGO</p>
+    <h2 id="tdMotionTitle">{esc(t["motion_title"])}</h2>
+    <video id="tdMotionVideo" controls playsinline loop preload="none" poster="/deals/assets/td-sample-motion.webp" width="360" height="640">
+      <source src="/deals/assets/se-3d-motion-logo-5s.mp4" type="video/mp4">
+    </video>
+    <p class="modal-desc">{esc(t["motion_desc"])}</p>
+  </div>
+</div>
+
 <script>window.__SE_TD__ = {js_data_txt};</script>
 {TD_JS}
 {THEME_JS}
@@ -4167,7 +4298,16 @@ def main():
     with open(os.path.join(BASE_DIR, "feed-en.xml"), "w", encoding="utf-8") as f:
         f.write(build_feed_xml(data, "USD"))
 
-    print(f"Built 13 global language pages + Korean main + {len(active)} Korean slot page(s) + rotation.json + feed.xml + feed-en.xml "
+    # 실제 체험 샘플 페이지 — 샘플 A·B·C (/deals/sample-card/ · /deals/sample-hub/) · noindex, nofollow
+    sample_msg = ""
+    try:
+        import sample_pages
+        sample_pages.write_sample_pages(BASE_DIR)
+        sample_msg = " + sample-card + sample-hub"
+    except Exception as e:
+        print("WARN: sample pages not written:", e)
+
+    print(f"Built 13 global language pages + Korean main + {len(active)} Korean slot page(s) + rotation.json + feed.xml + feed-en.xml{sample_msg} "
           f"(mode={mode}, active={len(active)}/{len(data.get('slots', []))}, languages={len(ALL_LANG_CODES)})")
 
 

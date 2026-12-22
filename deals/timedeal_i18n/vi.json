@@ -1,6 +1,6 @@
 {
   "html_title": "EVOLVE GATE · Ưu đãi 72 giờ — Danh thiếp số 7 ngôn ngữ + Hub liên kết 1+1 Starter $75 | SHORTS EVOLVE",
-  "meta_desc": "Giá gốc $150 → $75 chỉ trong 72 giờ. Danh thiếp số 7 ngôn ngữ + hub liên kết 1+1. Ngày 1: sửa không giới hạn, giao trong 24 giờ. 100 người đầu tiên nhận quà theo bậc. 22/12 09:00 – 25/12 09:00 KST.",
+  "meta_desc": "Giá gốc $150 → $75 chỉ trong 72 giờ. Danh thiếp số 7 ngôn ngữ + hub liên kết 1+1. Ngày 1: sửa 3 lần, giao trong 24 giờ. 100 người đầu tiên nhận quà theo bậc. 22/12 09:00 – 25/12 09:00 KST.",
   "kicker": "EVOLVE GATE · ƯU ĐÃI 01 · 72 GIỜ",
   "h1": "Danh thiếp số 7 ngôn ngữ + hub liên kết,<br>chỉ 72 giờ <em>$75</em>",
   "lead": "Gói starter giá <b>$150</b> nay chỉ <b>$75</b> trong 72 giờ. Danh thiếp số 7 ngôn ngữ và hub 5 liên kết theo combo 1+1, kèm 3 giao diện và hosting miễn phí trọn đời.",
@@ -39,7 +39,6 @@
   "day_note": "Số lần sửa và thời hạn giao khác nhau tùy thời điểm bạn đăng ký.",
   "day_label": "Ngày {n}",
   "day_now": "Đang diễn ra",
-  "rev_unlimited": "Sửa không giới hạn",
   "rev_n": "Sửa {n} lần",
   "delivery": "Giao trong {n} giờ",
   "tier_kicker": "FIRST COME · 100",
@@ -73,7 +72,7 @@
     ],
     [
       "Quyền lợi từng giai đoạn khác nhau thế nào?",
-      "Theo thời điểm đăng ký: Ngày 1 (22/12 09:00–23/12 09:00) sửa không giới hạn, giao trong 24 giờ; Ngày 2 (23/12 09:00–24/12 09:00) sửa 2 lần, giao trong 48 giờ; Ngày 3 (24/12 09:00–25/12 09:00) sửa 1 lần, giao trong 72 giờ."
+      "Theo thời điểm đăng ký: Ngày 1 (22/12 09:00–23/12 09:00) sửa 3 lần, giao trong 24 giờ; Ngày 2 (23/12 09:00–24/12 09:00) sửa 2 lần, giao trong 48 giờ; Ngày 3 (24/12 09:00–25/12 09:00) sửa 1 lần, giao trong 72 giờ."
     ],
     [
       "Quà cho 100 người đầu được trao thế nào?",
@@ -107,12 +106,27 @@
   "dock_cta": "Đăng ký ưu đãi",
   "dock_name": "Ưu đãi 72 giờ · $75",
   "gallery_kicker": "INCLUDED PREVIEW · Xem trước nội dung",
-  "gallery_note": "Ba màn hình thực tế — danh thiếp số di động, hub 5 liên kết và logo 3D chuyển động 5 giây.",
+  "gallery_note": "Chọn mẫu A, B hoặc C rồi nhấn nút để mở phần demo thật, dùng được ngay.",
   "gallery_card_t": "Danh thiếp số di động",
-  "gallery_card_s": "Màn hình thật · /card/",
+  "gallery_card_s": "Nhấn để trải nghiệm · 7 ngôn ngữ · .vcf · QR",
   "gallery_hub_t": "Hub 5 liên kết",
-  "gallery_hub_s": "Màn hình thật · /hub/",
+  "gallery_hub_s": "Nhấn để trải nghiệm · 5 liên kết",
   "gallery_motion_t": "Logo 3D 5 giây",
-  "gallery_motion_s": "Logo riêng chuyển động",
-  "gallery_alt": "Xem trước nội dung — danh thiếp số, hub 5 liên kết và logo 3D chuyển động 5 giây"
+  "gallery_motion_s": "Nhấn để xem lớn · 5 giây",
+  "gallery_alt": "Xem trước nội dung — danh thiếp số, hub 5 liên kết và logo 3D chuyển động 5 giây",
+  "rev_cap": "Sửa 3 lần",
+  "timer_hold": "Ưu đãi tạm chờ · mở sau khi duyệt cuối",
+  "timer_hold_window": "Lịch mở · thông báo sau khi duyệt cuối",
+  "gallery_btn_card": "Nhấn để trải nghiệm danh thiếp ↗",
+  "gallery_btn_hub": "Nhấn để trải nghiệm hub ↗",
+  "gallery_btn_motion": "Nhấn để xem cỡ lớn ↗",
+  "motion_title": "Logo 3D chuyển động 5 giây",
+  "motion_desc": "Chúng tôi thiết kế logo thương hiệu của bạn như thế này (quà tặng dành riêng cho 30 người đầu tiên)",
+  "preset_label_a": "Mẫu A · Freelancer",
+  "preset_name_a": "Giám đốc Seoyeon Kim · Studio Soom",
+  "preset_label_b": "Mẫu B · Hộ kinh doanh",
+  "preset_name_b": "Chủ tiệm Minjun Park · Moment Roastery",
+  "preset_label_c": "Mẫu C · Doanh nghiệp & chuyên gia",
+  "preset_name_c": "Dohyun Lee · Dohyun Partners",
+  "gallery_cta": "Nhận danh thiếp và hub của tôi như thế này → Đăng ký ưu đãi"
 }

@@ -1,6 +1,6 @@
 {
   "html_title": "EVOLVE GATE · Offre flash 72 heures — Carte de visite numérique 7 langues + Hub de liens 1+1, 75 $ | SHORTS EVOLVE",
-  "meta_desc": "Prix normal 150 $ → 75 $ pendant 72 heures. Carte numérique 7 langues + hub de liens 1+1. Jour 1 : retouches illimitées, livraison en 24 h. 100 premiers : bonus par palier. 22 déc. 09:00 – 25 déc. 09:00 KST.",
+  "meta_desc": "Prix normal 150 $ → 75 $ pendant 72 heures. Carte numérique 7 langues + hub de liens 1+1. Jour 1 : 3 retouches, livraison en 24 h. 100 premiers : bonus par palier. 22 déc. 09:00 – 25 déc. 09:00 KST.",
   "kicker": "EVOLVE GATE · OFFRE 01 · 72 HEURES",
   "h1": "Carte de visite numérique 7 langues + hub de liens,<br><em>75 $</em> pendant 72 heures",
   "lead": "Le starter à <b>150 $</b> passe à <b>75 $</b> pendant 72 heures. Carte numérique en 7 langues et hub de 5 liens en pack 1+1, avec 3 thèmes et hébergement gratuit à vie.",
@@ -39,7 +39,6 @@
   "day_note": "Le nombre de retouches et le délai dépendent du moment de votre demande.",
   "day_label": "Jour {n}",
   "day_now": "En cours",
-  "rev_unlimited": "Retouches illimitées",
   "rev_n": "{n} retouches",
   "delivery": "Livraison sous {n} h",
   "tier_kicker": "FIRST COME · 100",
@@ -73,7 +72,7 @@
     ],
     [
       "Quelle différence entre les périodes ?",
-      "Selon la date de demande : Jour 1 (22/12 09:00–23/12 09:00) retouches illimitées et livraison sous 24 h ; Jour 2 (23/12 09:00–24/12 09:00) 2 retouches et livraison sous 48 h ; Jour 3 (24/12 09:00–25/12 09:00) 1 retouche et livraison sous 72 h."
+      "Selon la date de demande : Jour 1 (22/12 09:00–23/12 09:00) 3 retouches et livraison sous 24 h ; Jour 2 (23/12 09:00–24/12 09:00) 2 retouches et livraison sous 48 h ; Jour 3 (24/12 09:00–25/12 09:00) 1 retouche et livraison sous 72 h."
     ],
     [
       "Comment fonctionnent les bonus des 100 premiers ?",
@@ -107,12 +106,27 @@
   "dock_cta": "Demander",
   "dock_name": "Offre 72 heures · 75 $",
   "gallery_kicker": "INCLUDED PREVIEW · Aperçu de ce qui est inclus",
-  "gallery_note": "Trois écrans réels — carte numérique mobile, hub de 5 liens et logo animé 3D de 5 secondes.",
+  "gallery_note": "Choisissez l'échantillon A, B ou C puis touchez un bouton pour ouvrir une démo réellement interactive.",
   "gallery_card_t": "Carte numérique mobile",
-  "gallery_card_s": "Écran réel · /card/",
+  "gallery_card_s": "Touchez pour essayer · 7 langues · .vcf · QR",
   "gallery_hub_t": "Hub de 5 liens",
-  "gallery_hub_s": "Écran réel · /hub/",
+  "gallery_hub_s": "Touchez pour essayer · 5 liens",
   "gallery_motion_t": "Logo animé 3D 5 s",
-  "gallery_motion_s": "Logo dédié en mouvement",
-  "gallery_alt": "Aperçu — carte numérique mobile, hub de 5 liens et logo animé 3D de 5 secondes"
+  "gallery_motion_s": "Touchez pour agrandir · 5 s",
+  "gallery_alt": "Aperçu — carte numérique mobile, hub de 5 liens et logo animé 3D de 5 secondes",
+  "rev_cap": "3 retouches",
+  "timer_hold": "Offre en attente · ouverture après la vérification finale",
+  "timer_hold_window": "Calendrier d'ouverture · annoncé après la vérification finale",
+  "gallery_btn_card": "Touchez pour essayer la carte ↗",
+  "gallery_btn_hub": "Touchez pour essayer le hub ↗",
+  "gallery_btn_motion": "Touchez pour voir en grand ↗",
+  "motion_title": "Logo 3D animé de 5 secondes",
+  "motion_desc": "Nous réalisons le logo de votre marque ainsi (cadeau réservé aux 30 premiers)",
+  "preset_label_a": "Échantillon A · Freelance",
+  "preset_name_a": "Directrice Seoyeon Kim · Studio Soom",
+  "preset_label_b": "Échantillon B · Indépendant",
+  "preset_name_b": "Gérant Minjun Park · Moment Roastery",
+  "preset_label_c": "Échantillon C · Entreprise et professionnel",
+  "preset_name_c": "Dohyun Lee · Dohyun Partners",
+  "gallery_cta": "Recevoir ma carte et mon hub comme ça → Demander l'offre"
 }

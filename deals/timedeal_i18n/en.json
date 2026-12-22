@@ -1,6 +1,6 @@
 {
   "html_title": "EVOLVE GATE · 72-Hour Time Deal — 7-Language Digital Business Card + Link Hub 1+1 Starter, $75 | SHORTS EVOLVE",
-  "meta_desc": "Regular $150 → $75 for 72 hours only. 7-language digital business card + link hub 1+1 starter. Day 1: unlimited revisions, 24h delivery. First 100 applicants get tiered bonuses. Dec 22 09:00 – Dec 25 09:00 KST.",
+  "meta_desc": "Regular $150 → $75 for 72 hours only. 7-language digital business card + link hub 1+1 starter. Day 1: 3 revisions, 24h delivery. First 100 applicants get tiered bonuses. Dec 22 09:00 – Dec 25 09:00 KST.",
   "kicker": "EVOLVE GATE · DEAL 01 · 72-HOUR TIME DEAL",
   "h1": "7-language digital business card + link hub,<br><em>$75</em> for 72 hours only",
   "lead": "The regular <b>$150</b> starter is yours for <b>$75</b> during this 72-hour time deal. A 7-language digital business card plus a 5-link hub in a 1+1 bundle, finished with 3 theme tones and lifetime free hosting.",
@@ -39,7 +39,6 @@
   "day_note": "Revision allowance and delivery time depend on when you apply.",
   "day_label": "Day {n}",
   "day_now": "Live now",
-  "rev_unlimited": "Unlimited revisions",
   "rev_n": "{n} revisions",
   "delivery": "Delivery within {n}h",
   "tier_kicker": "FIRST COME · 100",
@@ -73,7 +72,7 @@
     ],
     [
       "How do the period benefits differ?",
-      "Based on when you apply: Day 1 (Dec 22 09:00–Dec 23 09:00) unlimited revisions and delivery within 24h; Day 2 (Dec 23 09:00–Dec 24 09:00) 2 revisions and delivery within 48h; Day 3 (Dec 24 09:00–Dec 25 09:00) 1 revision and delivery within 72h."
+      "Based on when you apply: Day 1 (Dec 22 09:00–Dec 23 09:00) 3 revisions and delivery within 24h; Day 2 (Dec 23 09:00–Dec 24 09:00) 2 revisions and delivery within 48h; Day 3 (Dec 24 09:00–Dec 25 09:00) 1 revision and delivery within 72h."
     ],
     [
       "How do the first-100 bonuses work?",
@@ -107,12 +106,27 @@
   "dock_cta": "Apply now",
   "dock_name": "72-hour time deal · $75",
   "gallery_kicker": "INCLUDED PREVIEW · What you get",
-  "gallery_note": "Three real screens — mobile digital card, 5-link hub and the animated 5-second 3D motion logo.",
+  "gallery_note": "Pick sample A, B or C, then tap a button to open a live, interactive sample you can actually use.",
   "gallery_card_t": "Mobile Digital Card",
-  "gallery_card_s": "Live screen · /card/",
+  "gallery_card_s": "Tap to try · 7 languages · .vcf · QR",
   "gallery_hub_t": "5-Link Integrated Hub",
-  "gallery_hub_s": "Live screen · /hub/",
+  "gallery_hub_s": "Tap to try · 5 channel links",
   "gallery_motion_t": "5-Second 3D Motion Logo",
-  "gallery_motion_s": "Animated custom logo",
-  "gallery_alt": "Included preview — mobile digital card, 5-link hub and animated 5-second 3D motion logo"
+  "gallery_motion_s": "Tap to play full size · 5 sec",
+  "gallery_alt": "Included preview — mobile digital card, 5-link hub and animated 5-second 3D motion logo",
+  "rev_cap": "3 revisions",
+  "timer_hold": "Time deal on hold · opens after final review",
+  "timer_hold_window": "Opening schedule · announced after final review",
+  "gallery_btn_card": "Tap to try the digital card ↗",
+  "gallery_btn_hub": "Tap to try the link hub ↗",
+  "gallery_btn_motion": "Tap to watch full size ↗",
+  "motion_title": "5-Second 3D Motion Logo",
+  "motion_desc": "We craft your own brand logo like this (exclusive gift for the first 30 applicants)",
+  "preset_label_a": "Sample A · Freelancer",
+  "preset_name_a": "Director Seoyeon Kim · Studio Soom",
+  "preset_label_b": "Sample B · Local business",
+  "preset_name_b": "Owner Minjun Park · Moment Roastery",
+  "preset_label_c": "Sample C · Corporate & pro",
+  "preset_name_c": "Dohyun Lee · Dohyun Partners",
+  "gallery_cta": "Get my card & link hub like this → Apply for the time deal"
 }

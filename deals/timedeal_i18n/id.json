@@ -1,6 +1,6 @@
 {
   "html_title": "EVOLVE GATE · Promo 72 Jam — Kartu Nama Digital 7 Bahasa + Hub Tautan 1+1 Starter $75 | SHORTS EVOLVE",
-  "meta_desc": "Harga normal $150 → $75 hanya 72 jam. Kartu nama digital 7 bahasa + hub tautan 1+1. Hari 1: revisi tanpa batas, kirim dalam 24 jam. 100 pendaftar pertama dapat bonus bertingkat. 22 Des 09:00 – 25 Des 09:00 KST.",
+  "meta_desc": "Harga normal $150 → $75 hanya 72 jam. Kartu nama digital 7 bahasa + hub tautan 1+1. Hari 1: 3 kali revisi, kirim dalam 24 jam. 100 pendaftar pertama dapat bonus bertingkat. 22 Des 09:00 – 25 Des 09:00 KST.",
   "kicker": "EVOLVE GATE · PENAWARAN 01 · 72 JAM",
   "h1": "Kartu nama digital 7 bahasa + hub tautan,<br><em>$75</em> hanya 72 jam",
   "lead": "Paket starter <b>$150</b> kini <b>$75</b> selama 72 jam. Kartu nama digital 7 bahasa dan hub 5 tautan dalam paket 1+1, dengan 3 tema dan hosting gratis selamanya.",
@@ -39,7 +39,6 @@
   "day_note": "Jumlah revisi dan waktu kirim berbeda sesuai waktu pendaftaran.",
   "day_label": "Hari {n}",
   "day_now": "Berlangsung",
-  "rev_unlimited": "Revisi tanpa batas",
   "rev_n": "{n} kali revisi",
   "delivery": "Kirim dalam {n} jam",
   "tier_kicker": "FIRST COME · 100",
@@ -73,7 +72,7 @@
     ],
     [
       "Apa bedanya manfaat tiap periode?",
-      "Berdasarkan waktu pendaftaran: Hari 1 (22 Des 09:00–23 Des 09:00) revisi tanpa batas dan kirim dalam 24 jam; Hari 2 (23 Des 09:00–24 Des 09:00) 2 kali revisi dan kirim dalam 48 jam; Hari 3 (24 Des 09:00–25 Des 09:00) 1 kali revisi dan kirim dalam 72 jam."
+      "Berdasarkan waktu pendaftaran: Hari 1 (22 Des 09:00–23 Des 09:00) 3 kali revisi dan kirim dalam 24 jam; Hari 2 (23 Des 09:00–24 Des 09:00) 2 kali revisi dan kirim dalam 48 jam; Hari 3 (24 Des 09:00–25 Des 09:00) 1 kali revisi dan kirim dalam 72 jam."
     ],
     [
       "Bagaimana bonus 100 pertama dibagikan?",
@@ -107,12 +106,27 @@
   "dock_cta": "Daftar promo",
   "dock_name": "Promo 72 jam · $75",
   "gallery_kicker": "INCLUDED PREVIEW · Pratinjau isi paket",
-  "gallery_note": "Tiga layar asli — kartu nama digital, hub 5 tautan, dan logo animasi 3D 5 detik.",
+  "gallery_note": "Pilih sampel A, B, atau C lalu ketuk tombol untuk membuka demo nyata yang bisa langsung dicoba.",
   "gallery_card_t": "Kartu Nama Digital",
-  "gallery_card_s": "Layar asli · /card/",
+  "gallery_card_s": "Ketuk untuk coba · 7 bahasa · .vcf · QR",
   "gallery_hub_t": "Hub 5 Tautan",
-  "gallery_hub_s": "Layar asli · /hub/",
+  "gallery_hub_s": "Ketuk untuk coba · 5 tautan",
   "gallery_motion_t": "Logo Animasi 3D 5 Detik",
-  "gallery_motion_s": "Logo khusus yang bergerak",
-  "gallery_alt": "Pratinjau isi — kartu nama digital, hub 5 tautan, dan logo animasi 3D 5 detik"
+  "gallery_motion_s": "Ketuk untuk perbesar · 5 dtk",
+  "gallery_alt": "Pratinjau isi — kartu nama digital, hub 5 tautan, dan logo animasi 3D 5 detik",
+  "rev_cap": "3 kali revisi",
+  "timer_hold": "Promo menunggu · dibuka setelah verifikasi akhir",
+  "timer_hold_window": "Jadwal pembukaan · diumumkan setelah verifikasi akhir",
+  "gallery_btn_card": "Ketuk untuk coba kartu ↗",
+  "gallery_btn_hub": "Ketuk untuk coba hub ↗",
+  "gallery_btn_motion": "Ketuk untuk tonton besar ↗",
+  "motion_title": "Logo 3D bergerak 5 detik",
+  "motion_desc": "Kami membuat logo merek Anda seperti ini (hadiah khusus untuk 30 pendaftar pertama)",
+  "preset_label_a": "Sampel A · Pekerja lepas",
+  "preset_name_a": "Direktur Seoyeon Kim · Studio Soom",
+  "preset_label_b": "Sampel B · Usaha mandiri",
+  "preset_name_b": "Pemilik Minjun Park · Moment Roastery",
+  "preset_label_c": "Sampel C · Perusahaan & profesional",
+  "preset_name_c": "Dohyun Lee · Dohyun Partners",
+  "gallery_cta": "Dapatkan kartu & hub saya seperti ini → Daftar promo"
 }

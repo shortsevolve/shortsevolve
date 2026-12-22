@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1",
   "mode": "live",
-  "updated_at": "2026-12-22T03:36:15+09:00",
+  "updated_at": "2026-12-22T09:15:00+09:00",
   "brand": {
     "name_ko": "쇼츠 에볼브",
     "name_en": "SHORTS EVOLVE",
@@ -117,6 +117,8 @@
   ],
   "timedeal": {
     "enabled": true,
+    "hold": true,
+    "hold_note": "타임딜 오픈 대기 — 최종 검수 후 개시 (카운트다운 스톱)",
     "id": "SE-TD-01",
     "starts_at": "2026-12-22T09:00:00+09:00",
     "ends_at": "2026-12-25T09:00:00+09:00",
@@ -130,7 +132,7 @@
         "day": 1,
         "from": "2026-12-22T09:00:00+09:00",
         "to": "2026-12-23T09:00:00+09:00",
-        "revisions": "unlimited",
+        "revisions": 3,
         "delivery_hours": 24
       },
       {

@@ -72,6 +72,9 @@ def run_case(name, data, expect_fail=False):
     tmp = tempfile.mkdtemp(prefix="se_engine_")
     try:
         shutil.copy(ENGINE, os.path.join(tmp, "build_showroom.py"))
+        sp = os.path.join(HERE, "sample_pages.py")
+        if os.path.isfile(sp):
+            shutil.copy(sp, os.path.join(tmp, "sample_pages.py"))
         with open(os.path.join(tmp, "products.json"), "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False)
         r = subprocess.run([sys.executable, os.path.join(tmp, "build_showroom.py")],
@@ -86,7 +89,8 @@ def run_case(name, data, expect_fail=False):
         def rd(p):
             return open(os.path.join(tmp, p), encoding="utf-8").read()
         res["ko_slot_dirs"] = sorted(d for d in os.listdir(tmp)
-                                     if os.path.isdir(os.path.join(tmp, d)) and d not in LANGS)
+                                     if os.path.isdir(os.path.join(tmp, d)) and d not in LANGS
+                                     and d not in ("sample-card", "sample-hub", "__pycache__", "assets", "timedeal_i18n", "partner", "privacy", "terms"))
         res["files"] = {c: rd(os.path.join(c, "index.html")) for c in LANGS}
         res["feed_kr"] = rd("feed.xml")
         res["feed_en"] = rd("feed-en.xml")
@@ -171,14 +175,16 @@ def main():
     ko_main = os.path.join(HERE, "index.html")
     if os.path.isfile(ko_main):
         ko_html = open(ko_main, encoding="utf-8").read()
-        sel = re.search(r'<select id="langSelect"[^>]*>(.*?)</select>', ko_html, re.S)
-        assert sel, "/deals/index.html: language selector missing"
-        assert sel.group(1).count("<option") == 14, "/deals/index.html: language selector must offer 14 languages"
-        for path in ["/deals/"] + [f"/deals/{c}/" for c in LANGS]:
-            assert f'value="{path}"' in sel.group(1), f"/deals/index.html: language option {path} missing"
-        assert ko_html.count('rel="alternate" hreflang=') == EXPECTED_HREFLANG, \
-            "/deals/index.html: expected 15 hreflang alternates"
-        assert 'content="noindex, nofollow"' in ko_html, "/deals/index.html: standby must stay noindex"
+        # 타임딜 레이어(timedeal.enabled)로 생성된 /deals/index.html 은 lang-rail(14개국어) 구조이므로 langSelect 검사는 standby 정적 페이지만
+        if '<select id="langSelect"' in ko_html:
+            sel = re.search(r'<select id="langSelect"[^>]*>(.*?)</select>', ko_html, re.S)
+            assert sel, "/deals/index.html: language selector missing"
+            assert sel.group(1).count("<option") == 14, "/deals/index.html: language selector must offer 14 languages"
+            for path in ["/deals/"] + [f"/deals/{c}/" for c in LANGS]:
+                assert f'value="{path}"' in sel.group(1), f"/deals/index.html: language option {path} missing"
+            assert ko_html.count('rel="alternate" hreflang=') == EXPECTED_HREFLANG, \
+                "/deals/index.html: expected 15 hreflang alternates"
+            assert 'content="noindex, nofollow"' in ko_html, "/deals/index.html: standby must stay noindex"
     assert "<item>" not in r["feed_kr"] and "<item>" not in r["feed_en"], "standby feed must be empty"
     assert r["ko_slot_dirs"] == [], "standby must not generate slot pages"
     assert r["rotation"]["mode"] == "standby"

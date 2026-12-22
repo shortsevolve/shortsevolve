@@ -1,0 +1,1113 @@
+# -*- coding: utf-8 -*-
+"""
+에볼브 게이트 /deals/ '실제 체험 샘플' — 샘플 A·B·C 3종 업종별 데모
+========================================================================
+/deals/sample-card/  모바일 전자명함 체험 (7개국어 전환 · .vcf 저장 · QR · 연락 버튼 · 허브 이동)
+/deals/sample-hub/   5링크 통합 링크허브 체험 (5개 채널 · 바로 이용하기 · 17초 홍보영상 모달 · 명함 이동)
+
+- 모든 페이지 noindex, nofollow · se-track.js 포함 · 'AI' 단어 0 · 옛 사업장 주소 0 · 가짜 후기 0
+- 상단에 '가상의 체험용 데모 샘플' 안내 고정
+- ?preset=a|b|c · ?lang=ko|en|ja|zh|es|fr|hi 지원
+- build_showroom.py 의 main() 에서 write_sample_pages(BASE_DIR) 로 호출 · 재빌드에도 유지
+"""
+import json
+import os
+
+try:
+    import segno
+except Exception:  # pragma: no cover
+    segno = None
+
+LANGS7 = ["ko", "en", "ja", "zh", "es", "fr", "hi"]
+LANG_LABEL = {
+    "ko": "한국어", "en": "English", "ja": "日本語", "zh": "中文",
+    "es": "Español", "fr": "Français", "hi": "हिन्दी",
+}
+LANG_SHORT = {"ko": "KR", "en": "EN", "ja": "JP", "zh": "CN", "es": "ES", "fr": "FR", "hi": "HI"}
+
+
+def bt(a, b, c, d, e, f, g):
+    """7개국어 튜플 → {lang: value}"""
+    return dict(zip(LANGS7, (a, b, c, d, e, f, g)))
+
+
+# ── 공통 UI 문구 (7개국어) ────────────────────────────────────────────────
+UI = {
+    "demo_banner": bt(
+        "가상의 체험용 데모 샘플 · 실제 고객·후기가 아닙니다",
+        "Fictional demo sample · not a real customer or review",
+        "架空の体験用デモサンプル・実在の顧客や口コミではありません",
+        "虚拟体验用演示样例 · 并非真实客户或评价",
+        "Muestra ficticia de demostración · no es un cliente ni una reseña real",
+        "Échantillon de démonstration fictif · ni client ni avis réel",
+        "काल्पनिक डेमो सैंपल · वास्तविक ग्राहक या समीक्षा नहीं",
+    ),
+    "card_kicker": bt(
+        "DIGITAL BUSINESS CARD · 체험용 데모 명함",
+        "DIGITAL BUSINESS CARD · demo",
+        "デジタル名刺・体験デモ",
+        "电子名片 · 体验演示",
+        "TARJETA DIGITAL · demo",
+        "CARTE NUMÉRIQUE · démo",
+        "डिजिटल विज़िटिंग कार्ड · डेमो",
+    ),
+    "hub_kicker": bt(
+        "5-LINK HUB · 체험용 데모 링크허브",
+        "5-LINK HUB · demo",
+        "5リンクハブ・体験デモ",
+        "5链接中心 · 体验演示",
+        "HUB DE 5 ENLACES · demo",
+        "HUB DE 5 LIENS · démo",
+        "5-लिंक हब · डेमो",
+    ),
+    "save_vcf": bt(
+        "연락처 저장 (.vcf)", "Save contact (.vcf)", "連絡先を保存 (.vcf)", "保存联系人 (.vcf)",
+        "Guardar contacto (.vcf)", "Enregistrer le contact (.vcf)", "संपर्क सहेजें (.vcf)",
+    ),
+    "qr_btn": bt(
+        "QR 코드 보기", "Show QR code", "QRコードを見る", "查看二维码",
+        "Ver código QR", "Voir le QR code", "QR कोड देखें",
+    ),
+    "qr_title": bt(
+        "QR 코드", "QR code", "QRコード", "二维码", "Código QR", "QR code", "QR कोड",
+    ),
+    "qr_desc": bt(
+        "스캔하면 이 데모 전자명함이 열립니다.",
+        "Scan to open this demo digital card.",
+        "スキャンするとこのデモ名刺が開きます。",
+        "扫码即可打开本演示电子名片。",
+        "Escanea para abrir esta tarjeta digital de demostración.",
+        "Scannez pour ouvrir cette carte numérique de démonstration.",
+        "स्कैन करें और यह डेमो डिजिटल कार्ड खोलें।",
+    ),
+    "close": bt(
+        "닫기", "Close", "閉じる", "关闭", "Cerrar", "Fermer", "बंद करें",
+    ),
+    "theme_green": bt(
+        "그린", "Green", "グリーン", "绿色", "Verde", "Vert", "ग्रीन",
+    ),
+    "theme_light": bt(
+        "라이트", "Light", "ライト", "浅色", "Claro", "Clair", "लाइट",
+    ),
+    "theme_dark": bt(
+        "다크", "Dark", "ダーク", "深色", "Oscuro", "Sombre", "डार्क",
+    ),
+    "act_call": bt(
+        "전화 상담", "Call", "電話相談", "电话咨询", "Llamar", "Appeler", "कॉल करें",
+    ),
+    "act_email": bt(
+        "이메일", "Email", "メール", "电子邮件", "Correo", "E-mail", "ईमेल",
+    ),
+    "act_kakao": bt(
+        "카카오톡 상담", "KakaoTalk chat", "KakaoTalk相談", "KakaoTalk咨询",
+        "Chat de KakaoTalk", "Chat KakaoTalk", "KakaoTalk चैट",
+    ),
+    "act_insta": bt(
+        "인스타 DM", "Instagram DM", "インスタDM", "Instagram 私信",
+        "DM de Instagram", "DM Instagram", "Instagram DM",
+    ),
+    "toast_act": bt(
+        "데모 샘플입니다 — 실제 상품에서는 대표님의 채널로 바로 연결됩니다.",
+        "Demo sample — in the live product this opens the owner's real channel.",
+        "デモサンプルです — 実際の商品では本人のチャンネルに直接つながります。",
+        "这是演示样例 — 正式产品中将直接打开代表的真实渠道。",
+        "Es una demo: en el producto real abre el canal real del propietario.",
+        "Ceci est une démo — dans le produit réel, ce bouton ouvre le canal du propriétaire.",
+        "यह डेमो सैंपल है — असली उत्पाद में यह सीधे मालिक के चैनल पर ले जाता है।",
+    ),
+    "toast_vcf": bt(
+        "체험용 .vcf 명함 파일을 저장했습니다.",
+        "Demo .vcf contact file downloaded.",
+        "体験用.vcf名刺ファイルを保存しました。",
+        "已下载体验用 .vcf 名片文件。",
+        "Se ha descargado el archivo .vcf de demostración.",
+        "Fichier .vcf de démonstration téléchargé.",
+        "डेमो .vcf संपर्क फ़ाइल डाउनलोड हो गई।",
+    ),
+    "toast_chan": bt(
+        "데모 샘플입니다 — 실제 상품에서는 대표님의 {name}(으)로 바로 연결됩니다.",
+        "Demo sample — in the live product this opens the owner's {name}.",
+        "デモサンプルです — 実際の商品では{name}に直接つながります。",
+        "演示样例 — 正式产品中将直接打开代表的{name}。",
+        "Demo: en el producto real se abre el {name} del propietario.",
+        "Démo — dans le produit réel, ceci ouvre le {name} du propriétaire.",
+        "डेमो सैंपल — असली उत्पाद में यह मालिक के {name} पर ले जाता है।",
+    ),
+    "link_hub": bt(
+        "5링크 통합 링크허브 체험 →",
+        "Try the 5-link hub →",
+        "5リンク統合ハブを体験 →",
+        "体验5链接聚合中心 →",
+        "Probar el hub de 5 enlaces →",
+        "Essayer le hub de 5 liens →",
+        "5-लिंक हब आज़माएँ →",
+    ),
+        "link_card": bt(
+        "전자명함 체험으로 이동 →",
+        "Go to the digital card demo →",
+        "デジタル名刺の体験へ →",
+        "前往电子名片体验 →",
+        "Ir a la demo de la tarjeta digital →",
+        "Aller à la démo de la carte numérique →",
+        "डिजिटल कार्ड डेमो पर जाएँ →",
+    ),
+    "quick_title": bt(
+        "바로 이용하기", "Quick actions", "すぐ使う", "快捷入口",
+        "Acciones rápidas", "Accès rapide", "तुरंत उपयोग करें",
+    ),
+    "channels_title": bt(
+        "5개 채널 바로가기", "5 channels", "5つのチャンネル", "5个渠道入口",
+        "5 canales", "5 canaux", "5 चैनल",
+    ),
+    "vcf_note": bt(
+        "가상의 체험용 데모 샘플입니다.",
+        "Fictional demo sample.",
+        "架空の体験用デモサンプルです。",
+        "虚拟体验用演示样例。",
+        "Muestra ficticia de demostración.",
+        "Échantillon de démonstration fictif.",
+        "काल्पनिक डेमो सैंपल।",
+    ),
+    "footnote": bt(
+        "가상의 체험용 데모 샘플입니다. 실제 고객·후기·실적이 아니며, 모든 버튼은 데모용으로 동작합니다.",
+        "Fictional demo sample. Not a real customer, review or result; every button works for demonstration only.",
+        "架空の体験用デモサンプルです。実在の顧客・口コミ・実績ではなく、すべてのボタンはデモ用に動作します。",
+        "这是虚拟体验用演示样例，并非真实客户、评价或业绩，所有按钮仅供演示。",
+        "Muestra ficticia de demostración. No es un cliente, reseña ni resultado real; todos los botones funcionan solo para la demo.",
+        "Échantillon de démonstration fictif. Ni client, ni avis, ni résultat réel ; tous les boutons fonctionnent uniquement pour la démo.",
+        "काल्पनिक डेमो सैंपल। कोई वास्तविक ग्राहक, समीक्षा या परिणाम नहीं; सभी बटन केवल डेमो के लिए हैं।",
+    ),
+}
+
+
+# ── 샘플 프리셋 A·B·C ─────────────────────────────────────────────────────
+PRESETS = {
+    "a": {
+        "slug": "studio-soom",
+        "basics": {
+            "mark": "숨", "brandSub": "STUDIO SOOM",
+            "job": "PILATES · REHAB · FITNESS",
+            "phone": "010-0000-0000", "email": "hello@studio-soom.example",
+            "avatar": bt("서", "S", "ソ", "瑞", "S", "S", "स"),
+            "docCard": bt(
+                "체험용 데모 전자명함 — 김서연 원장 · 스튜디오 숨",
+                "Demo digital card — Seoyeon Kim · Studio Soom",
+                "体験用デモ名刺 — キム・ソヨン院長・スタジオ・スム",
+                "体验用电子名片 — 金瑞妍院长 · 工作室 SOOM",
+                "Tarjeta digital de demostración — Seoyeon Kim · Studio Soom",
+                "Carte numérique de démonstration — Seoyeon Kim · Studio Soom",
+                "डेमो डिजिटल कार्ड — सोयॉन किम · स्टूडियो सूम",
+            ),
+            "docHub": bt(
+                "체험용 데모 링크허브 — 김서연 원장 · 스튜디오 숨",
+                "Demo link hub — Seoyeon Kim · Studio Soom",
+                "体験用デモリンクハブ — キム・ソヨン院長・スタジオ・スム",
+                "体验用链接中心 — 金瑞妍院长 · 工作室 SOOM",
+                "Hub de enlaces de demostración — Seoyeon Kim · Studio Soom",
+                "Hub de liens de démonstration — Seoyeon Kim · Studio Soom",
+                "डेमो लिंक हब — सोयॉन किम · स्टूडियो सूम",
+            ),
+        },
+        "t": {
+            "brand": bt("스튜디오 숨", "Studio Soom", "スタジオ・スム", "Studio Soom",
+                        "Studio Soom", "Studio Soom", "Studio Soom"),
+            "name": bt("김서연", "Seoyeon Kim", "キム・ソヨン", "金瑞妍",
+                       "Seoyeon Kim", "Seoyeon Kim", "सोयॉन किम"),
+            "role": bt("원장", "Director", "院長", "院长", "Directora", "Directrice", "निदेशक"),
+            "tagline": bt(
+                "몸의 균형을 되찾는 1:1 필라테스 & 재활 운동",
+                "1:1 Pilates and rehab training that restores your balance",
+                "体のバランスを取り戻す1対1ピラティス＆リハビリ運動",
+                "找回身体平衡的1对1普拉提与康复训练",
+                "Pilates y rehabilitación 1:1 para recuperar tu equilibrio",
+                "Pilates et rééducation en 1:1 pour retrouver votre équilibre",
+                "शरीर का संतुलन लौटाने वाली 1:1 पिलेट्स और रिहैब ट्रेनिंग",
+            ),
+            "intro": bt(
+                "10년 경력의 재활·체형 전문가가 운영하는 소규모 스튜디오입니다. 1:1 개인 수업과 4인 그룹 수업을 운영하며, 수업 예약과 상담을 카카오톡으로 받습니다.",
+                "A boutique studio run by a rehabilitation and posture specialist with 10 years of experience. 1:1 private and 4-person group classes, with bookings and questions answered on KakaoTalk.",
+                "リハビリ・姿勢専門の10年目の指導者が運営する少人数スタジオ。1対1の個人レッスンと4人のグループレッスンを提供し、予約と相談はKakaoTalkで受け付けています。",
+                "由拥有10年经验的康复与体态专家经营的小型工作室，开设1对1私教课和4人小班课，课程预约与咨询均通过KakaoTalk受理。",
+                "Un estudio boutique dirigido por una especialista en rehabilitación y postura con 10 años de experiencia. Clases privadas 1:1 y grupales de 4 personas; reservas y consultas por KakaoTalk.",
+                "Un studio intimiste dirigé par une spécialiste en rééducation et posture forte de 10 ans d'expérience. Cours particuliers 1:1 et en groupe de 4, réservations et questions par KakaoTalk.",
+                "10 वर्षों के अनुभव वाली रिहैब और पोस्चर विशेषज्ञ द्वारा संचालित एक छोटा स्टूडियो। 1:1 निजी और 4 लोगों की ग्रुप क्लास; बुकिंग और सलाह KakaoTalk पर।",
+            ),
+            "link_portfolio": bt(
+                "수업 프로그램·시간표 보기 →",
+                "See classes & timetable →",
+                "レッスン内容・時間割を見る →",
+                "查看课程与时间表 →",
+                "Ver clases y horarios →",
+                "Voir les cours et horaires →",
+                "क्लास और समय-सारणी देखें →",
+            ),
+            "q1": bt("수업 예약", "Book a class", "レッスン予約", "预约课程",
+                     "Reservar clase", "Réserver un cours", "क्लास बुक करें"),
+            "q2": bt("카톡 상담", "KakaoTalk chat", "KakaoTalk相談", "KakaoTalk 咨询",
+                     "Consulta por KakaoTalk", "Échange KakaoTalk", "KakaoTalk पर सलाह"),
+            "q3": bt("오시는 길", "Directions", "アクセス", "来访路线",
+                     "Cómo llegar", "Itinéraire", "पहुँचने का रास्ता"),
+            "c1n": bt("공식 홈페이지", "Official website", "公式サイト", "官方网站", "Web oficial", "Site officiel", "आधिकारिक वेबसाइट"),
+            "c1s": bt("수업 프로그램·시간표", "Classes & timetable", "レッスン内容・時間割", "课程与时间表", "Clases y horarios", "Cours et horaires", "क्लास और समय-सारणी"),
+            "c2n": bt("유튜브", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube"),
+            "c2s": bt("동작 교정 영상", "Exercise & posture videos", "動きの矯正動画", "动作矫正视频",
+                      "Videos de corrección postural", "Vidéos de correction posturale", "एक्सरसाइज़ और पोस्चर वीडियो"),
+            "c3n": bt("인스타그램", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram"),
+            "c3s": bt("수업 현장·일상", "Class moments & daily life", "レッスンの様子・日常", "课堂日常",
+                      "Clases y día a día", "Cours et quotidien", "क्लास की झलकियाँ और रोज़मर्रा"),
+            "c4n": bt("수업 예약", "Class booking", "レッスン予約", "课程预约", "Reserva de clase", "Réservation de cours", "क्लास बुकिंग"),
+            "c4s": bt("온라인 예약 페이지", "Online booking page", "オンライン予約ページ", "在线预约页面",
+                      "Página de reserva en línea", "Page de réservation en ligne", "ऑनलाइन बुकिंग पेज"),
+            "c5n": bt("카카오톡·전화", "KakaoTalk · Phone", "KakaoTalk・電話", "KakaoTalk·电话",
+                      "KakaoTalk · Teléfono", "KakaoTalk · Téléphone", "KakaoTalk · फ़ोन"),
+            "c5s": bt("수업 상담 연결", "Class inquiries", "レッスン相談", "课程咨询",
+                      "Consultas de clases", "Questions sur les cours", "क्लास संबंधी सलाह"),
+        },
+    },
+    "b": {
+        "slug": "moment-roastery",
+        "basics": {
+            "mark": "M", "brandSub": "MOMENT ROASTERY",
+            "job": "SPECIALTY COFFEE ROASTERY",
+            "phone": "010-0000-0000", "email": "hello@moment-roastery.example",
+            "avatar": bt("민", "M", "ミ", "民", "M", "M", "मि"),
+            "docCard": bt(
+                "체험용 데모 전자명함 — 박민준 대표 · 모먼트 로스터리",
+                "Demo digital card — Minjun Park · Moment Roastery",
+                "体験用デモ名刺 — パク・ミンジュン代表・モーメントロースタリー",
+                "体验用电子名片 — 朴民俊主理人 · MOMENT ROASTERY",
+                "Tarjeta digital de demostración — Minjun Park · Moment Roastery",
+                "Carte numérique de démonstration — Minjun Park · Moment Roastery",
+                "डेमो डिजिटल कार्ड — मिनजून पार्क · मोमेंट रोस्टरी",
+            ),
+            "docHub": bt(
+                "체험용 데모 링크허브 — 박민준 대표 · 모먼트 로스터리",
+                "Demo link hub — Minjun Park · Moment Roastery",
+                "体験用デモリンクハブ — パク・ミンジュン代表・モーメントロースタリー",
+                "体验用链接中心 — 朴民俊主理人 · MOMENT ROASTERY",
+                "Hub de enlaces de demostración — Minjun Park · Moment Roastery",
+                "Hub de liens de démonstration — Minjun Park · Moment Roastery",
+                "डेमो लिंक हब — मिनजून पार्क · मोमेंट रोस्टरी",
+            ),
+        },
+        "t": {
+            "brand": bt("모먼트 로스터리", "Moment Roastery", "モーメントロースタリー", "Moment Roastery",
+                        "Moment Roastery", "Moment Roastery", "Moment Roastery"),
+            "name": bt("박민준", "Minjun Park", "パク・ミンジュン", "朴民俊",
+                       "Minjun Park", "Minjun Park", "मिनजून पार्क"),
+            "role": bt("대표", "Owner", "代表", "主理人", "Propietario", "Gérant", "संस्थापक"),
+            "tagline": bt(
+                "매일 아침 직접 로스팅하는 스페셜티 커피",
+                "Specialty coffee, roasted fresh every morning",
+                "毎朝自家焙煎するスペシャルティコーヒー",
+                "每天清晨自主烘焙的精品咖啡",
+                "Café de especialidad tostado cada mañana",
+                "Café de spécialité torréfié chaque matin",
+                "हर सुबह खुद रोस्ट की जाने वाली स्पेशल्टी कॉफ़ी",
+            ),
+            "intro": bt(
+                "성수동 골목의 15석 소형 로스터리입니다. 싱글 오리진 원두와 시그니처 라떼, 예약 가능한 창가 자리를 준비해 두었습니다.",
+                "A 15-seat roastery tucked in a Seongsu alley. Single-origin beans, a signature latte, and window seats you can reserve.",
+                "聖水洞の路地裏にある15席の小さなロースタリー。シングルオリジンの豆と看板ラテ、予約できる窓際席をご用意しています。",
+                "位于圣水洞小巷的15座小型烘焙咖啡馆。提供单一产地咖啡豆、招牌拿铁，以及可预约的窗边座位。",
+                "Una tostadora de 15 asientos en un callejón de Seongsu. Granos de origen único, nuestro latte de la casa y asientos junto a la ventana con reserva.",
+                "Une torréfaction de 15 places nichée dans une ruelle de Seongsu. Cafés d'origine unique, latte signature et places côté fenêtre réservables.",
+                "सॉन्गसू की एक गली में 15 सीटों की छोटी रोस्टरी। सिंगल-ओरिजिन बीन्स, सिग्नेचर लाटे और बुक करने योग्य खिड़की वाली सीटें।",
+            ),
+            "link_portfolio": bt(
+                "매장 메뉴·스토어 보기 →",
+                "See menu & store →",
+                "メニュー・ストアを見る →",
+                "查看菜单与商店 →",
+                "Ver menú y tienda →",
+                "Voir la carte et la boutique →",
+                "मेन्यू और स्टोर देखें →",
+            ),
+            "q1": bt("매장 위치", "Store location", "店舗の場所", "门店位置",
+                     "Ubicación", "Localisation", "स्टोर का पता"),
+            "q2": bt("좌석 예약", "Reserve a seat", "席の予約", "预约座位",
+                     "Reservar mesa", "Réserver une place", "सीट बुक करें"),
+            "q3": bt("원두 스토어", "Bean store", "豆のストア", "咖啡豆商店",
+                     "Tienda de café", "Boutique de cafés", "बीन स्टोर"),
+            "c1n": bt("공식 홈페이지", "Official website", "公式サイト", "官方网站", "Web oficial", "Site officiel", "आधिकारिक वेबसाइट"),
+            "c1s": bt("매장 소개·메뉴·예약", "About, menu & booking", "店舗紹介・メニュー・予約", "门店介绍·菜单·预约",
+                      "Local, menú y reserva", "Le lieu, la carte et la réservation", "स्टोर, मेन्यू और बुकिंग"),
+            "c2n": bt("유튜브", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube"),
+            "c2s": bt("로스팅 영상", "Roasting videos", "焙煎の動画", "烘焙视频",
+                      "Videos de tostado", "Vidéos de torréfaction", "रोस्टिंग वीडियो"),
+            "c3n": bt("인스타그램", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram"),
+            "c3s": bt("신메뉴·매장 소식", "New drinks & store news", "新メニュー・店舗情報", "新饮品与门店动态",
+                      "Novedades y noticias", "Nouveautés et actus", "नए ड्रिंक और स्टोर की ख़बरें"),
+            "c4n": bt("스마트스토어", "Smart Store", "Smart Store", "Smart Store", "Smart Store", "Smart Store", "Smart Store"),
+            "c4s": bt("원두·굿즈 구매", "Buy beans & goods", "豆・グッズを購入", "购买咖啡豆与周边",
+                      "Comprar café y productos", "Acheter cafés et objets", "बीन्स और गुड्स खरीदें"),
+            "c5n": bt("카카오톡·전화", "KakaoTalk · Phone", "KakaoTalk・電話", "KakaoTalk·电话",
+                      "KakaoTalk · Teléfono", "KakaoTalk · Téléphone", "KakaoTalk · फ़ोन"),
+            "c5s": bt("매장 위치·영업시간", "Location & opening hours", "店舗の場所・営業時間", "门店位置与营业时间",
+                      "Ubicación y horario", "Adresse et horaires", "पता और खुलने का समय"),
+        },
+    },
+    "c": {
+        "slug": "dohyun-partners",
+        "basics": {
+            "mark": "D", "brandSub": "DOHYUN PARTNERS",
+            "job": "BRAND STRATEGY · B2B PARTNERSHIPS",
+            "phone": "010-0000-0000", "email": "hello@dohyun-partners.example",
+            "avatar": bt("도", "D", "ド", "道", "D", "D", "दो"),
+            "docCard": bt(
+                "체험용 데모 전자명함 — 이도현 대표 · 도현 파트너스",
+                "Demo digital card — Dohyun Lee · Dohyun Partners",
+                "体験用デモ名刺 — イ・ドヒョン代表・ドヒョンパートナーズ",
+                "体验用电子名片 — 李道贤代表 · 道贤合伙人",
+                "Tarjeta digital de demostración — Dohyun Lee · Dohyun Partners",
+                "Carte numérique de démonstration — Dohyun Lee · Dohyun Partners",
+                "डेमो डिजिटल कार्ड — दोह्योन ली · दोह्योन पार्टनर्स",
+            ),
+            "docHub": bt(
+                "체험용 데모 링크허브 — 이도현 대표 · 도현 파트너스",
+                "Demo link hub — Dohyun Lee · Dohyun Partners",
+                "体験用デモリンクハブ — イ・ドヒョン代表・ドヒョンパートナーズ",
+                "体验用链接中心 — 李道贤代表 · 道贤合伙人",
+                "Hub de enlaces de demostración — Dohyun Lee · Dohyun Partners",
+                "Hub de liens de démonstration — Dohyun Lee · Dohyun Partners",
+                "डेमो लिंक हब — दोह्योन ली · दोह्योन पार्टनर्स",
+            ),
+        },
+        "t": {
+            "brand": bt("도현 파트너스", "Dohyun Partners", "ドヒョンパートナーズ", "Dohyun Partners",
+                        "Dohyun Partners", "Dohyun Partners", "Dohyun Partners"),
+            "name": bt("이도현", "Dohyun Lee", "イ・ドヒョン", "李道贤",
+                       "Dohyun Lee", "Dohyun Lee", "दोह्योन ली"),
+            "role": bt("대표 파트너", "Managing Partner", "代表パートナー", "执行合伙人",
+                       "Socio director", "Associé-gérant", "प्रबंध भागीदार"),
+            "tagline": bt(
+                "성장 기업을 위한 브랜드 전략·B2B 제휴 컨설팅",
+                "Brand strategy and B2B partnership consulting for growing companies",
+                "成長企業のためのブランド戦略・B2B提携コンサルティング",
+                "为成长型企业提供品牌战略与B2B合作咨询",
+                "Consultoría en estrategia de marca y alianzas B2B para empresas en crecimiento",
+                "Conseil en stratégie de marque et partenariats B2B pour entreprises en croissance",
+                "बढ़ती कंपनियों के लिए ब्रांड रणनीति और B2B पार्टनरशिप कंसल्टिंग",
+            ),
+            "intro": bt(
+                "제조·유통·B2B 소프트웨어 기업의 브랜드 전략과 제휴 구조를 설계합니다. 프로젝트 견적과 제휴 문의를 메일로 받습니다.",
+                "We design brand strategy and partnership structures for manufacturing, distribution and B2B software companies. Request a quote or partnership proposal by email.",
+                "製造・流通・B2Bソフトウェア企業のブランド戦略と提携構造を設計します。見積もりや提携のご相談はメールで承ります。",
+                "为制造、流通及B2B软件企业设计品牌战略与合作架构，欢迎通过邮件索取报价或洽谈合作。",
+                "Diseñamos estrategia de marca y estructuras de alianza para empresas de manufactura, distribución y software B2B. Solicite presupuesto o propuesta de colaboración por correo.",
+                "Nous concevons la stratégie de marque et les structures de partenariat des entreprises industrielles, de distribution et de logiciels B2B. Demandes de devis ou de partenariat par e-mail.",
+                "हम मैन्युफ़ैक्चरिंग, डिस्ट्रिब्यूशन और B2B सॉफ़्टवेयर कंपनियों के लिए ब्रांड रणनीति और पार्टनरशिप स्ट्रक्चर बनाते हैं। कोटेशन या साझेदारी के लिए ईमेल करें।",
+            ),
+            "link_portfolio": bt(
+                "포트폴리오·프로젝트 보기 →",
+                "See portfolio & projects →",
+                "ポートフォリオ・実績を見る →",
+                "查看作品集与项目 →",
+                "Ver portafolio y proyectos →",
+                "Voir le portfolio et les projets →",
+                "पोर्टफ़ोलियो और प्रोजेक्ट देखें →",
+            ),
+            "q1": bt("견적·제휴 문의", "Quote & partnership", "見積・提携の相談", "报价与合作咨询",
+                     "Presupuesto y alianzas", "Devis et partenariats", "कोटेशन और साझेदारी"),
+            "q2": bt("포트폴리오", "Portfolio", "ポートフォリオ", "作品集",
+                     "Portafolio", "Portfolio", "पोर्टफ़ोलियो"),
+            "q3": bt("공식 홈페이지", "Official website", "公式サイト", "官方网站",
+                     "Web oficial", "Site officiel", "आधिकारिक वेबसाइट"),
+            "c1n": bt("공식 홈페이지", "Official website", "公式サイト", "官方网站",
+                      "Web oficial", "Site officiel", "आधिकारिक वेबसाइट"),
+            "c1s": bt("회사 소개·서비스", "Company & services", "会社紹介・サービス", "公司介绍与服务",
+                      "Empresa y servicios", "Entreprise et services", "कंपनी और सेवाएँ"),
+            "c2n": bt("유튜브", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube"),
+            "c2s": bt("인사이트 영상", "Insight videos", "インサイト動画", "洞察视频",
+                      "Videos de análisis", "Vidéos d'analyse", "इनसाइट वीडियो"),
+            "c3n": bt("인스타그램", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram"),
+            "c3s": bt("소식·행사", "News & events", "お知らせ・イベント", "动态与活动",
+                      "Noticias y eventos", "Actus et événements", "ख़बरें और इवेंट"),
+            "c4n": bt("포트폴리오·견적", "Portfolio & quote", "ポートフォリオ・見積", "作品集与报价",
+                      "Portafolio y presupuesto", "Portfolio et devis", "पोर्टफ़ोलियो और कोटेशन"),
+            "c4s": bt("프로젝트 사례·견적 문의", "Project cases & quote request", "プロジェクト事例・見積相談", "项目案例与报价咨询",
+                      "Casos y solicitud de presupuesto", "Études de cas et demande de devis", "प्रोजेक्ट केस और कोटेशन अनुरोध"),
+            "c5n": bt("카카오톡·전화", "KakaoTalk · Phone", "KakaoTalk・電話", "KakaoTalk·电话",
+                      "KakaoTalk · Teléfono", "KakaoTalk · Téléphone", "KakaoTalk · फ़ोन"),
+            "c5s": bt("대표번호 연결", "Main line", "代表番号につながる", "直达代表电话",
+                      "Línea principal", "Ligne principale", "मुख्य नंबर से जुड़ें"),
+        },
+    },
+}
+
+PRESET_ORDER = ["a", "b", "c"]
+CHANNEL_ICONS = ["IG", "YT", "TK", "KK", "BL"]  # a: IG·YT·TK·KK·BL / b: IG·BL·ST·MP·YT / c: WB·PF·YT·BL·IG (아래에서 프리셋별로 지정)
+CHANNEL_ICON_MAP = {
+    "a": ["WB", "YT", "IG", "BK", "KK"],
+    "b": ["WB", "YT", "IG", "ST", "KK"],
+    "c": ["WB", "YT", "IG", "PF", "KK"],
+}
+QUICK_ICON_MAP = {
+    "a": ["◷", "✉", "⌖"],
+    "b": ["⌖", "◷", "▣"],
+    "c": ["✉", "▤", "◍"],
+}
+
+
+def _qr_svg(url):
+    if segno is None:
+        return ""
+    return segno.make(url, error="m").svg_inline(scale=3, border=2)
+
+
+def _build_payload():
+    payload = {"ui": UI, "order": PRESET_ORDER, "presets": {}}
+    for p in PRESET_ORDER:
+        pr = PRESETS[p]
+        t = pr["t"]
+        basics = dict(pr["basics"])
+        basics["phone"] = pr["basics"]["phone"]
+        basics["email"] = pr["basics"]["email"]
+        basics["cardUrl"] = "https://shortsevolve.com/deals/sample-card/?preset=" + p
+        basics["hubUrl"] = "https://shortsevolve.com/deals/sample-hub/?preset=" + p
+        basics["cardQr"] = _qr_svg(basics["cardUrl"])
+        basics["hubQr"] = _qr_svg(basics["hubUrl"])
+        t_lang = {lang: {k: t[k][lang] for k in t} for lang in LANGS7}
+        for lang in LANGS7:
+            t_lang[lang]["avatar"] = basics["avatar"][lang]
+            t_lang[lang]["mark"] = basics["mark"]
+            t_lang[lang]["brandSub"] = basics["brandSub"]
+            t_lang[lang]["job"] = basics["job"]
+        payload["presets"][p] = {
+            "slug": pr["slug"],
+            "basics": basics,
+            "t": t_lang,
+            "icons": CHANNEL_ICON_MAP[p],
+            "quickIcons": QUICK_ICON_MAP[p],
+        }
+    return payload
+
+
+# ── 공통 CSS (샘플 체험 페이지 전용 · 모바일 390 우선 · 가로 넘침 0) ─────────
+SAMPLE_CSS = r"""
+:root, html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F5F7F3; --paper:#FFFDF9; --ink:#1D1A16; --ink2:#4A4237; --muted:#5E6659;
+  --gold:#7E6117; --goldsoft:#EFEBDD; --goldline:rgba(138,106,30,.30);
+  --line:#E2E8E1; --accent:#0E7A4F; --accentsoft:#E7F3EC; --accentline:rgba(14,122,79,.28);
+  --accentcontrast:#fff; --ctabg:#1D1A16; --ctafg:#F8EEDB;
+  --shadow:0 16px 40px rgba(46,60,48,.08);
+}
+body[data-preset="b"]{--accent:#8A4B2A; --accentsoft:#F6EDE6; --accentline:rgba(138,75,42,.28);}
+body[data-preset="c"]{--accent:#1D3A6B; --accentsoft:#E9EEF7; --accentline:rgba(29,58,107,.28);}
+html[data-theme="green"]{
+  color-scheme:dark;
+  --bg:#0B4E3D; --paper:#0E5846; --ink:#F2FBF7; --ink2:#D7F3E8; --muted:#C6E8DB;
+  --gold:#A7F3D0; --goldsoft:rgba(167,243,208,.12); --goldline:rgba(167,243,208,.34);
+  --line:rgba(234,251,243,.16); --accent:#A7F3D0; --accentsoft:rgba(110,231,183,.14); --accentline:rgba(110,231,183,.46);
+  --accentcontrast:#04211A; --ctabg:linear-gradient(180deg,#A7F3D0,#6EE7B7); --ctafg:#04211A;
+  --shadow:0 24px 60px rgba(0,0,0,.3);
+}
+html[data-theme="green"] body[data-preset="b"]{--accent:#F3C48F; --accentsoft:rgba(243,196,143,.14); --accentline:rgba(243,196,143,.46);}
+html[data-theme="green"] body[data-preset="c"]{--accent:#B7D0FF; --accentsoft:rgba(183,208,255,.14); --accentline:rgba(183,208,255,.46);}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#051C16; --paper:#0A2A21; --ink:#F1F7F3; --ink2:#C9E4D8; --muted:#A8C4B8;
+  --gold:#3FD7A0; --goldsoft:rgba(63,215,160,.12); --goldline:rgba(63,215,160,.30);
+  --line:rgba(63,215,160,.20); --accent:#3FD7A0; --accentsoft:rgba(63,215,160,.12); --accentline:rgba(63,215,160,.42);
+  --accentcontrast:#04120D; --ctabg:linear-gradient(180deg,#5FE3B4,#2FCB97); --ctafg:#04120D;
+  --shadow:0 24px 60px rgba(0,0,0,.5);
+}
+html[data-theme="dark"] body[data-preset="b"]{--accent:#F2B27A; --accentsoft:rgba(242,178,122,.12); --accentline:rgba(242,178,122,.42);}
+html[data-theme="dark"] body[data-preset="c"]{--accent:#8FB8FF; --accentsoft:rgba(143,184,255,.12); --accentline:rgba(143,184,255,.42);}
+body, .card, .hub, .act, .save, .chan, .langbtn, .themebtn, .solid-btn, .modal-panel{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:break-word;}
+a{color:inherit; text-decoration:none}
+button{font-family:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.demo-bar{position:sticky; top:0; z-index:70; display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:9px 14px; background:#1D1A16; color:#F8EEDB; font-size:11.5px; font-weight:700; line-height:1.45; text-align:center}
+.demo-dot{flex:0 0 auto; display:inline-flex; align-items:center; padding:2px 7px; border-radius:999px; background:#C4452C; color:#fff; font-size:9.5px; font-weight:900; letter-spacing:.08em}
+.wrap{width:min(480px,100% - 28px); margin:0 auto; padding:14px 0 34px}
+.topline{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 2px 12px}
+.back{display:inline-flex; align-items:center; min-height:36px; padding:0 11px; border:1px solid var(--line); border-radius:999px; background:var(--paper); font-size:11.5px; font-weight:800; color:var(--ink2)}
+.back:hover{border-color:var(--accentline); color:var(--accent)}
+.topline-title{font-size:9.5px; font-weight:800; letter-spacing:.16em; color:var(--muted)}
+.card, .hub{background:var(--paper); border:1px solid var(--goldline); border-radius:24px; box-shadow:var(--shadow); padding:20px 18px 20px; min-width:0}
+.card-head, .hub-head{display:flex; align-items:center; gap:10px; min-width:0}
+.mark{flex:0 0 auto; display:inline-grid; place-items:center; width:44px; height:44px; border-radius:14px; background:var(--accent); color:var(--accentcontrast); font-size:17px; font-weight:900; letter-spacing:-.02em}
+.brandtxt{display:flex; flex-direction:column; min-width:0}
+.brandtxt strong{font-size:15px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+.brandtxt span{font-size:9.5px; font-weight:800; letter-spacing:.14em; color:var(--muted)}
+.chip{flex:0 0 auto; margin-inline-start:auto; display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; background:var(--accentsoft); border:1px solid var(--accentline); color:var(--accent); font-size:9.5px; font-weight:900; letter-spacing:.08em}
+.langbar{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; margin:14px 0 0}
+.langbtn{min-height:38px; padding:0 2px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink2); font:inherit; font-size:10.5px; font-weight:800; cursor:pointer; line-height:1}
+.langbtn:hover{border-color:var(--accentline)}
+.langbtn.is-on{background:var(--accent); border-color:var(--accent); color:var(--accentcontrast)}
+.theme-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:8px 0 0}
+.themebtn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:36px; padding:0 6px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink2); font:inherit; font-size:10.5px; font-weight:800; cursor:pointer; line-height:1}
+.themebtn:hover{border-color:var(--accentline)}
+.themebtn.is-on{background:var(--accentsoft); border-color:var(--accentline); color:var(--accent)}
+.tdot{display:inline-block; width:10px; height:10px; border-radius:50%; flex:0 0 auto}
+.tdot-g{background:#34D399}
+.tdot-l{background:#F8F5EE; box-shadow:inset 0 0 0 1px rgba(18,21,28,.28)}
+.tdot-d{background:#051C16; box-shadow:inset 0 0 0 1px rgba(242,251,247,.55)}
+.kicker{margin:16px 0 0; font-size:9.5px; font-weight:800; letter-spacing:.16em; color:var(--gold)}
+.person{display:flex; align-items:center; gap:12px; margin-top:8px; min-width:0}
+.avatar{flex:0 0 auto; display:inline-grid; place-items:center; width:58px; height:58px; border-radius:50%; background:var(--accentsoft); border:1px solid var(--accentline); color:var(--accent); font-size:21px; font-weight:900}
+.who{display:flex; flex-direction:column; min-width:0}
+.role{font-size:11px; font-weight:800; color:var(--accent)}
+h1{margin:0; font-size:clamp(24px,7vw,30px); line-height:1.2; letter-spacing:-.03em; font-weight:900}
+.job{font-size:9.5px; font-weight:800; letter-spacing:.12em; color:var(--muted)}
+.tagline{margin:12px 0 0; font-size:16.5px; font-weight:800; line-height:1.45; letter-spacing:-.02em; color:var(--ink)}
+.intro{margin:6px 0 0; font-size:12.5px; line-height:1.7; color:var(--muted)}
+.actions{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:16px}
+.act{display:flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:8px 10px; border:1px solid var(--line); border-radius:13px; background:var(--paper); color:var(--ink); font:inherit; font-size:12px; font-weight:800; cursor:pointer; text-align:center; line-height:1.3}
+.act:hover{border-color:var(--accentline); background:var(--accentsoft)}
+.save-row{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:8px}
+.save{display:flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:8px 10px; border:1px dashed var(--goldline); border-radius:13px; background:var(--goldsoft); color:var(--ink); font:inherit; font-size:11.5px; font-weight:800; cursor:pointer; text-align:center; line-height:1.3}
+.save:hover{border-style:solid; border-color:var(--gold)}
+.solid-btn{display:flex; align-items:center; justify-content:center; min-height:50px; margin-top:12px; padding:10px 14px; border-radius:15px; background:var(--ctabg); color:var(--ctafg); font-size:13.5px; font-weight:800; text-align:center; transition:background-color .16s ease}
+.solid-btn:hover{opacity:.92}
+.text-link{display:flex; align-items:center; justify-content:center; min-height:44px; margin-top:4px; font-size:12px; font-weight:800; color:var(--accent); text-align:center}
+.text-link:hover{text-decoration:underline}
+.foot{margin:14px 4px 0; font-size:10.5px; line-height:1.6; color:var(--muted); text-align:center}
+.sec-h{margin:20px 0 8px; font-size:12px; font-weight:900; letter-spacing:-.01em; color:var(--ink)}
+.quick{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px}
+.quick button{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:66px; padding:7px 4px; border:1px solid var(--accentline); border-radius:14px; background:var(--accentsoft); color:var(--ink); font:inherit; font-size:11px; font-weight:800; text-align:center; cursor:pointer; line-height:1.3}
+.quick button:hover{background:var(--paper)}
+.quick .qi{font-size:16px; line-height:1}
+.channels{display:flex; flex-direction:column; gap:7px}
+.chan{display:flex; align-items:center; gap:10px; width:100%; min-height:58px; padding:8px 12px 8px 9px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--ink); font:inherit; text-align:left; cursor:pointer}
+.chan:hover{border-color:var(--accentline); background:var(--accentsoft)}
+.chan-ic{flex:0 0 auto; display:inline-grid; place-items:center; width:36px; height:36px; border-radius:11px; background:var(--accentsoft); border:1px solid var(--accentline); color:var(--accent); font-size:10.5px; font-weight:900; letter-spacing:.02em}
+.chan-txt{display:flex; flex-direction:column; min-width:0; flex:1 1 auto}
+.chan-txt b{font-size:13px; font-weight:800; line-height:1.35}
+.chan-txt span{font-size:10.5px; color:var(--muted); line-height:1.4}
+.chan-arrow{flex:0 0 auto; font-size:13px; font-weight:900; color:var(--accent)}
+.video-btn{display:flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:50px; margin-top:14px; padding:10px 14px; border:1px solid var(--accentline); border-radius:15px; background:var(--accentsoft); color:var(--accent); font:inherit; font-size:13px; font-weight:900; cursor:pointer}
+.video-btn:hover{background:var(--paper)}
+/* toast */
+.toast{position:fixed; left:50%; bottom:20px; z-index:200; transform:translate(-50%,14px); max-width:min(390px,calc(100% - 28px)); padding:11px 15px; border-radius:14px; background:#1D1A16; color:#F8EEDB; font-size:12px; font-weight:700; line-height:1.5; text-align:center; box-shadow:0 18px 40px rgba(0,0,0,.3); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease}
+.toast.is-on{opacity:1; transform:translate(-50%,0)}
+/* modal */
+.modal{position:fixed; inset:0; z-index:220; display:none; place-items:center; padding:16px}
+.modal.open{display:grid}
+.modal::before{content:""; position:absolute; inset:0; background:rgba(20,16,10,.6); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px)}
+.modal-panel{position:relative; width:min(360px,100%); max-height:90vh; overflow:auto; background:var(--paper); border:1px solid var(--goldline); border-radius:22px; padding:24px 20px 20px; box-shadow:0 40px 100px rgba(20,15,8,.35); text-align:center}.modal-panel h2{margin:0; padding:0 34px; font-size:18px; font-weight:900; letter-spacing:-.02em; line-height:1.35}
+.modal-x{position:absolute; top:10px; inset-inline-end:10px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--muted); font-size:14px; line-height:1; cursor:pointer; display:grid; place-items:center}
+.modal-x:hover{color:var(--ink); border-color:var(--accentline)}
+.qr-box{display:grid; place-items:center; width:210px; max-width:100%; margin:14px auto 0; padding:10px; background:#fff; border:1px solid var(--line); border-radius:16px}
+.qr-box svg{display:block; width:100%; height:auto}
+.modal-desc{margin:10px 0 0; font-size:12px; line-height:1.65; color:var(--muted)}
+.modal-panel video{display:block; width:min(250px,100%); max-height:56vh; margin:14px auto 0; border-radius:16px; background:#071F19; object-fit:contain}
+.modal-panel .panel-kicker{margin:0 0 4px; font-size:9.5px; font-weight:800; letter-spacing:.16em; color:var(--gold)}
+@keyframes pop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:scale(1)}}
+.modal.open .modal-panel{animation:pop .18s ease}
+@media (max-width:360px){
+  .langbtn{font-size:9.5px; min-height:34px}
+  .quick button{font-size:10px}
+  .act{font-size:11px}
+  .save{font-size:10.5px}
+}
+"""
+
+
+CARD_JS = r"""
+<script>
+(function () {
+  'use strict';
+  var PAYLOAD = window.__SAMPLE_DATA__;
+  var UI = PAYLOAD.ui, P = PAYLOAD.presets;
+  var qs = new URLSearchParams(location.search);
+  var preset = String(qs.get('preset') || 'a').toLowerCase();
+  if (!P[preset]) preset = 'a';
+  var lang = String(qs.get('lang') || 'ko').toLowerCase();
+  if (!UI.toast_act[lang]) lang = 'ko';
+  var cur = P[preset];
+  document.body.setAttribute('data-preset', preset);
+  var topTitle = document.querySelector('.topline-title');
+  if (topTitle) topTitle.textContent = 'EVOLVE GATE · SAMPLE ' + preset.toUpperCase();
+
+  function txt(sel, v) { var el = document.querySelector(sel); if (el) el.textContent = v; }
+
+  function setLang(l) {
+    lang = UI.toast_act[l] ? l : 'ko';
+    document.documentElement.lang = lang;
+    var i, list;
+    list = document.querySelectorAll('[data-i18n]');
+    for (i = 0; i < list.length; i++) {
+      var k = list[i].getAttribute('data-i18n');
+      if (UI[k] && UI[k][lang]) list[i].textContent = UI[k][lang];
+    }
+    list = document.querySelectorAll('[data-p]');
+    for (i = 0; i < list.length; i++) {
+      var pk = list[i].getAttribute('data-p');
+      if (cur.t[lang][pk] != null) list[i].textContent = cur.t[lang][pk];
+    }
+    var lb = document.querySelectorAll('[data-lang]');
+    for (i = 0; i < lb.length; i++) {
+      var on = lb[i].getAttribute('data-lang') === lang;
+      lb[i].classList.toggle('is-on', on);
+      lb[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    document.title = (cur.basics.docCard[lang] || '') + ' | EVOLVE GATE';
+    txt('#qrTitle', UI.qr_title[lang]);
+    txt('#qrDesc', UI.qr_desc[lang]);
+  }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2800);
+  }
+
+  /* 7개국어 전환 */
+  var langButtons = document.querySelectorAll('[data-lang]');
+  Array.prototype.forEach.call(langButtons, function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+
+  /* 연락 버튼 — 데모 토스트 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-act]'), function (b) {
+    b.addEventListener('click', function () { toast(UI.toast_act[lang]); });
+  });
+
+  /* 연락처 저장 (.vcf) — 실제 파일 생성 */
+  var vcfBtn = document.getElementById('vcfBtn');
+  if (vcfBtn) vcfBtn.addEventListener('click', function () {
+    var t = cur.t[lang], b = cur.basics;
+    var esc = function (s) { return String(s || '').replace(/[\r\n]+/g, ' ').replace(/([,;\\])/g, '\\$1'); };
+    var lines = [
+      'BEGIN:VCARD', 'VERSION:3.0',
+      'N:' + esc(t.name) + ';;;;', 'FN:' + esc(t.name),
+      'ORG:' + esc(t.brand), 'TITLE:' + esc(t.role),
+      'TEL;TYPE=CELL:' + esc(b.phone), 'EMAIL:' + esc(b.email),
+      'URL:' + esc(b.cardUrl), 'NOTE:' + esc(UI.vcf_note[lang]),
+      'END:VCARD'
+    ];
+    var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/vcard;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = cur.slug + '_demo.vcf';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast(UI.toast_vcf[lang]);
+  });
+
+  /* QR 모달 */
+  var qrModal = document.getElementById('qrModal');
+  var qrBox = document.getElementById('qrBox');
+  var lastFocus = null;
+  function openQr() {
+    lastFocus = document.activeElement;
+    qrBox.innerHTML = cur.basics.cardQr;
+    qrModal.classList.add('open');
+    qrModal.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function closeQr() {
+    qrModal.classList.remove('open');
+    qrModal.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  var qrBtn = document.getElementById('qrBtn');
+  if (qrBtn) qrBtn.addEventListener('click', openQr);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qr-close]'), function (b) { b.addEventListener('click', closeQr); });
+  qrModal.addEventListener('click', function (e) { if (e.target === qrModal) closeQr(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && qrModal.classList.contains('open')) closeQr();
+  });
+
+  /* 다른 샘플 페이지로 프리셋 유지 이동 */
+  var hubLink = document.getElementById('hubLink');
+  if (hubLink) hubLink.setAttribute('href', '/deals/sample-hub/?preset=' + preset);
+  var portLink = document.getElementById('portLink');
+  if (portLink) portLink.setAttribute('href', '/deals/sample-hub/?preset=' + preset);
+
+  /* 3단계 테마 (그린·라이트·다크) */
+  var themebtns = document.querySelectorAll('[data-set-theme]');
+  function setTheme(t) {
+    if (t !== 'green' && t !== 'light' && t !== 'dark') t = 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    Array.prototype.forEach.call(themebtns, function (b) {
+      var on = b.getAttribute('data-set-theme') === t;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    try { localStorage.setItem('se-sample-theme', t); } catch (e) {}
+  }
+  Array.prototype.forEach.call(themebtns, function (b) {
+    b.addEventListener('click', function () { setTheme(b.getAttribute('data-set-theme')); });
+  });
+  var savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('se-sample-theme') || 'light'; } catch (e) {}
+  setTheme(savedTheme);
+
+  setLang(lang);
+})();
+</script>
+"""
+
+
+HUB_JS = r"""
+<script>
+(function () {
+  'use strict';
+  var PAYLOAD = window.__SAMPLE_DATA__;
+  var UI = PAYLOAD.ui, P = PAYLOAD.presets;
+  var qs = new URLSearchParams(location.search);
+  var preset = String(qs.get('preset') || 'a').toLowerCase();
+  if (!P[preset]) preset = 'a';
+  var lang = String(qs.get('lang') || 'ko').toLowerCase();
+  if (!UI.toast_act[lang]) lang = 'ko';
+  var cur = P[preset];
+  document.body.setAttribute('data-preset', preset);
+  var topTitle = document.querySelector('.topline-title');
+  if (topTitle) topTitle.textContent = 'EVOLVE GATE · SAMPLE ' + preset.toUpperCase();
+
+  function txt(sel, v) { var el = document.querySelector(sel); if (el) el.textContent = v; }
+
+  function setLang(l) {
+    lang = UI.toast_act[l] ? l : 'ko';
+    document.documentElement.lang = lang;
+    var i, list;
+    list = document.querySelectorAll('[data-i18n]');
+    for (i = 0; i < list.length; i++) {
+      var k = list[i].getAttribute('data-i18n');
+      if (UI[k] && UI[k][lang]) list[i].textContent = UI[k][lang];
+    }
+    list = document.querySelectorAll('[data-p]');
+    for (i = 0; i < list.length; i++) {
+      var pk = list[i].getAttribute('data-p');
+      if (cur.t[lang][pk] != null) list[i].textContent = cur.t[lang][pk];
+    }
+    var lb = document.querySelectorAll('[data-lang]');
+    for (i = 0; i < lb.length; i++) {
+      var on = lb[i].getAttribute('data-lang') === lang;
+      lb[i].classList.toggle('is-on', on);
+      lb[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    document.title = (cur.basics.docHub[lang] || '') + ' | EVOLVE GATE';
+    txt('#qrTitle', UI.qr_title[lang]);
+    txt('#qrDesc', UI.qr_desc[lang]);
+  }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2800);
+  }
+  function chanToast(name) { toast(UI.toast_chan[lang].replace('{name}', name)); }
+
+  var langButtons = document.querySelectorAll('[data-lang]');
+  Array.prototype.forEach.call(langButtons, function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+
+  /* 5개 채널 버튼 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-chan]'), function (b) {
+    b.addEventListener('click', function () {
+      chanToast(cur.t[lang]['c' + b.getAttribute('data-chan') + 'n']);
+    });
+  });
+
+  /* 연락처 저장 (.vcf) */
+  var vcfBtn = document.getElementById('vcfBtn');
+  if (vcfBtn) vcfBtn.addEventListener('click', function () {
+    var t = cur.t[lang], b = cur.basics;
+    var esc = function (s) { return String(s || '').replace(/[\r\n]+/g, ' ').replace(/([,;\\])/g, '\\$1'); };
+    var lines = [
+      'BEGIN:VCARD', 'VERSION:3.0',
+      'N:' + esc(t.name) + ';;;;', 'FN:' + esc(t.name),
+      'ORG:' + esc(t.brand), 'TITLE:' + esc(t.role),
+      'TEL;TYPE=CELL:' + esc(b.phone), 'EMAIL:' + esc(b.email),
+      'URL:' + esc(b.hubUrl), 'NOTE:' + esc(UI.vcf_note[lang]),
+      'END:VCARD'
+    ];
+    var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/vcard;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = cur.slug + '_hub_demo.vcf';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast(UI.toast_vcf[lang]);
+  });
+
+  /* QR 모달 */
+  var qrModal = document.getElementById('qrModal');
+  var qrBox = document.getElementById('qrBox');
+  var lastFocus = null;
+  function openQr() {
+    lastFocus = document.activeElement;
+    qrBox.innerHTML = cur.basics.hubQr;
+    qrModal.classList.add('open');
+    qrModal.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function closeQr() {
+    qrModal.classList.remove('open');
+    qrModal.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  var qrBtn = document.getElementById('qrBtn');
+  if (qrBtn) qrBtn.addEventListener('click', openQr);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qr-close]'), function (b) { b.addEventListener('click', closeQr); });
+  qrModal.addEventListener('click', function (e) { if (e.target === qrModal) closeQr(); });
+
+  /* 홍보영상 모달 없음 — 5링크 허브는 고객 채널 5개만 */
+  var cardLink = document.getElementById('cardLink');
+  if (cardLink) cardLink.setAttribute('href', '/deals/sample-card/?preset=' + preset);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && qrModal.classList.contains('open')) closeQr();
+  });
+
+  /* 3단계 테마 (그린·라이트·다크) */
+  var themebtns = document.querySelectorAll('[data-set-theme]');
+  function setTheme(t) {
+    if (t !== 'green' && t !== 'light' && t !== 'dark') t = 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    Array.prototype.forEach.call(themebtns, function (b) {
+      var on = b.getAttribute('data-set-theme') === t;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    try { localStorage.setItem('se-sample-theme', t); } catch (e) {}
+  }
+  Array.prototype.forEach.call(themebtns, function (b) {
+    b.addEventListener('click', function () { setTheme(b.getAttribute('data-set-theme')); });
+  });
+  var savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('se-sample-theme') || 'light'; } catch (e) {}
+  setTheme(savedTheme);
+
+  setLang(lang);
+})();
+</script>
+"""
+
+
+def _langbar():
+    out = []
+    for l in LANGS7:
+        on = " is-on" if l == "ko" else ""
+        pressed = "true" if l == "ko" else "false"
+        out.append(
+            f'<button type="button" class="langbtn{on}" data-lang="{l}" aria-pressed="{pressed}" '
+            f'aria-label="{LANG_LABEL[l]}" lang="{l}">{LANG_SHORT[l]}</button>'
+        )
+    return "\n      ".join(out)
+
+
+def _json_for_script(obj):
+    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+
+
+def _card_html(payload):
+    p = payload["presets"]["a"]
+    t = p["t"]["ko"]
+    b = p["basics"]
+    return f"""<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F7F3">
+<title>{b['docCard']['ko']} | EVOLVE GATE</title>
+<meta name="description" content="7개국어 디지털 명함 실제 체험용 데모 샘플 — 가상의 인물입니다.">
+<link rel="icon" href="/deals/assets/logo.jpg">
+<style>{SAMPLE_CSS}</style>
+</head>
+<body data-page="card" data-preset="a">
+<div class="demo-bar" role="note"><span class="demo-dot" aria-hidden="true">DEMO</span><span data-i18n="demo_banner">{UI['demo_banner']['ko']}</span></div>
+<div class="wrap">
+  <div class="topline">
+    <a class="back" href="/deals/">← /deals/</a>
+    <span class="topline-title">EVOLVE GATE · SAMPLE A</span>
+  </div>
+  <main class="card" id="sampleCard">
+    <header class="card-head">
+      <span class="mark" id="brandMark" data-p="mark" aria-hidden="true">{b['mark']}</span>
+      <div class="brandtxt"><strong data-p="brand">{t['brand']}</strong><span data-p="brandSub">{b['brandSub']}</span></div>
+      <span class="chip">DEMO</span>
+    </header>
+    <nav class="langbar" role="group" aria-label="Language · 7 languages">
+      {_langbar()}
+    </nav>
+    <div class="theme-row" role="group" aria-label="Theme">
+      <button type="button" class="themebtn" data-set-theme="green" aria-pressed="false"><i class="tdot tdot-g" aria-hidden="true"></i><span data-i18n="theme_green">{UI['theme_green']['ko']}</span></button>
+      <button type="button" class="themebtn is-on" data-set-theme="light" aria-pressed="true"><i class="tdot tdot-l" aria-hidden="true"></i><span data-i18n="theme_light">{UI['theme_light']['ko']}</span></button>
+      <button type="button" class="themebtn" data-set-theme="dark" aria-pressed="false"><i class="tdot tdot-d" aria-hidden="true"></i><span data-i18n="theme_dark">{UI['theme_dark']['ko']}</span></button>
+    </div>
+    <p class="kicker" data-i18n="card_kicker">{UI['card_kicker']['ko']}</p>
+    <div class="person">
+      <span class="avatar" data-p="avatar" aria-hidden="true">{b['avatar']['ko']}</span>
+      <div class="who">
+        <span class="role" id="role" data-p="role">{t['role']}</span>
+        <h1 id="name" data-p="name">{t['name']}</h1>
+        <span class="job" data-p="job">{b['job']}</span>
+      </div>
+    </div>
+    <p class="tagline" id="tagline" data-p="tagline">{t['tagline']}</p>
+    <p class="intro" id="intro" data-p="intro">{t['intro']}</p>
+    <div class="actions" role="group" aria-label="Contact">
+      <button type="button" class="act" data-act="call"><span aria-hidden="true">☎</span> <span data-i18n="act_call">{UI['act_call']['ko']}</span></button>
+      <button type="button" class="act" data-act="email"><span aria-hidden="true">✉</span> <span data-i18n="act_email">{UI['act_email']['ko']}</span></button>
+      <button type="button" class="act" data-act="kakao"><span aria-hidden="true">💬</span> <span data-i18n="act_kakao">{UI['act_kakao']['ko']}</span></button>
+      <button type="button" class="act" data-act="insta"><span aria-hidden="true">◎</span> <span data-i18n="act_insta">{UI['act_insta']['ko']}</span></button>
+    </div>
+    <div class="save-row">
+      <button type="button" class="save" id="vcfBtn">▤ <span data-i18n="save_vcf">{UI['save_vcf']['ko']}</span></button>
+      <button type="button" class="save" id="qrBtn">▦ <span data-i18n="qr_btn">{UI['qr_btn']['ko']}</span></button>
+    </div>
+    <a class="solid-btn" id="hubLink" href="/deals/sample-hub/?preset=a"><span data-i18n="link_hub">{UI['link_hub']['ko']}</span></a>
+    <a class="text-link" id="portLink" href="/deals/sample-hub/?preset=a"><span data-p="link_portfolio">{t['link_portfolio']}</span></a>
+  </main>
+  <p class="foot" data-i18n="footnote">{UI['footnote']['ko']}</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" aria-hidden="true">
+  <div class="modal-panel" role="document">
+    <button class="modal-x" type="button" aria-label="{UI['close']['ko']}" data-qr-close>✕</button>
+    <h2 id="qrTitle">{UI['qr_title']['ko']}</h2>
+    <div class="qr-box" id="qrBox">{b['cardQr']}</div>
+    <p class="modal-desc" id="qrDesc">{UI['qr_desc']['ko']}</p>
+  </div>
+</div>
+
+<script>window.__SAMPLE_DATA__ = {_json_for_script(payload)};</script>
+{CARD_JS}
+<script src="/config/se-track.js" defer></script>
+</body>
+</html>
+"""
+
+
+def _hub_html(payload):
+    p = payload["presets"]["a"]
+    t = p["t"]["ko"]
+    b = p["basics"]
+    icons = p["icons"]
+    quick_icons = p["quickIcons"]
+    chans = []
+    for i in range(5):
+        n = i + 1
+        chans.append(
+            f'<button type="button" class="chan" data-chan="{n}">'
+            f'<span class="chan-ic" aria-hidden="true">{icons[i]}</span>'
+            f'<span class="chan-txt"><b data-p="c{n}n">{t["c" + str(n) + "n"]}</b>'
+            f'<span data-p="c{n}s">{t["c" + str(n) + "s"]}</span></span>'
+            f'<span class="chan-arrow" aria-hidden="true">→</span>'
+            f'</button>'
+        )
+    chans_html = "\n      ".join(chans)
+    qui = []
+    for n in range(1, 4):
+        qui.append(
+            f'<button type="button" data-quick="{n}"><span class="qi" aria-hidden="true">{quick_icons[n - 1]}</span>'
+            f'<span data-p="q{n}">{t["q" + str(n)]}</span></button>'
+        )
+    quick_html = "\n      ".join(qui)
+    return f"""<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F7F3">
+<title>{b['docHub']['ko']} | EVOLVE GATE</title>
+<meta name="description" content="5링크 통합 링크허브 실제 체험용 데모 샘플 — 가상의 인물입니다.">
+<link rel="icon" href="/deals/assets/logo.jpg">
+<style>{SAMPLE_CSS}</style>
+</head>
+<body data-page="hub" data-preset="a">
+<div class="demo-bar" role="note"><span class="demo-dot" aria-hidden="true">DEMO</span><span data-i18n="demo_banner">{UI['demo_banner']['ko']}</span></div>
+<div class="wrap">
+  <div class="topline">
+    <a class="back" href="/deals/">← /deals/</a>
+    <span class="topline-title">EVOLVE GATE · SAMPLE A</span>
+  </div>
+  <main class="hub" id="sampleHub">
+    <header class="hub-head">
+      <span class="mark" data-p="mark" aria-hidden="true">{b['mark']}</span>
+      <div class="brandtxt"><strong data-p="brand">{t['brand']}</strong><span data-p="brandSub">{b['brandSub']}</span></div>
+      <span class="chip">DEMO</span>
+    </header>
+    <nav class="langbar" role="group" aria-label="Language · 7 languages">
+      {_langbar()}
+    </nav>
+    <div class="theme-row" role="group" aria-label="Theme">
+      <button type="button" class="themebtn" data-set-theme="green" aria-pressed="false"><i class="tdot tdot-g" aria-hidden="true"></i><span data-i18n="theme_green">{UI['theme_green']['ko']}</span></button>
+      <button type="button" class="themebtn is-on" data-set-theme="light" aria-pressed="true"><i class="tdot tdot-l" aria-hidden="true"></i><span data-i18n="theme_light">{UI['theme_light']['ko']}</span></button>
+      <button type="button" class="themebtn" data-set-theme="dark" aria-pressed="false"><i class="tdot tdot-d" aria-hidden="true"></i><span data-i18n="theme_dark">{UI['theme_dark']['ko']}</span></button>
+    </div>
+    <p class="kicker" data-i18n="hub_kicker">{UI['hub_kicker']['ko']}</p>
+    <h1><span id="name" data-p="name">{t['name']}</span> <span class="role" data-p="role" style="font-size:13px">{t['role']}</span></h1>
+    <p class="tagline" id="tagline" data-p="tagline">{t['tagline']}</p>
+    <p class="intro" id="intro" data-p="intro">{t['intro']}</p>
+    <h2 class="sec-h" data-i18n="channels_title">{UI['channels_title']['ko']}</h2>
+    <div class="channels">
+      {chans_html}
+    </div>
+    <div class="save-row" style="margin-top:14px">
+      <button type="button" class="save" id="vcfBtn">▤ <span data-i18n="save_vcf">{UI['save_vcf']['ko']}</span></button>
+      <button type="button" class="save" id="qrBtn">▦ <span data-i18n="qr_btn">{UI['qr_btn']['ko']}</span></button>
+    </div>
+    <a class="solid-btn" id="cardLink" href="/deals/sample-card/?preset=a"><span data-i18n="link_card">{UI['link_card']['ko']}</span></a>
+  </main>
+  <p class="foot" data-i18n="footnote">{UI['footnote']['ko']}</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" aria-hidden="true">
+  <div class="modal-panel" role="document">
+    <button class="modal-x" type="button" aria-label="{UI['close']['ko']}" data-qr-close>✕</button>
+    <h2 id="qrTitle">{UI['qr_title']['ko']}</h2>
+    <div class="qr-box" id="qrBox">{b['hubQr']}</div>
+    <p class="modal-desc" id="qrDesc">{UI['qr_desc']['ko']}</p>
+  </div>
+</div>
+
+<script>window.__SAMPLE_DATA__ = {_json_for_script(payload)};</script>
+{HUB_JS}
+<script src="/config/se-track.js" defer></script>
+</body>
+</html>
+"""
+
+
+def write_sample_pages(base_dir):
+    """deals/sample-card/index.html · deals/sample-hub/index.html 생성 (noindex, nofollow)."""
+    payload = _build_payload()
+    card_dir = os.path.join(base_dir, "sample-card")
+    hub_dir = os.path.join(base_dir, "sample-hub")
+    os.makedirs(card_dir, exist_ok=True)
+    os.makedirs(hub_dir, exist_ok=True)
+    with open(os.path.join(card_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(_card_html(payload))
+    with open(os.path.join(hub_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(_hub_html(payload))
+    return [os.path.join(card_dir, "index.html"), os.path.join(hub_dir, "index.html")]
+
+
+if __name__ == "__main__":
+    import sys
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = write_sample_pages(here)
+    print("Wrote:", out)

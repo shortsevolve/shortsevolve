@@ -10,11 +10,11 @@
 <meta name="theme-color" content="#F5F7F3">
 <meta name="robots" content="noindex, nofollow">
 <title>EVOLVE GATE · 72小时限时特卖 — 7语种电子名片 + 链接中心 1+1 入门套装 $75 | SHORTS EVOLVE</title>
-<meta name="description" content="原价 $150 → 72小时限时 $75。7语种电子名片 + 链接中心 1+1 入门套装。第1天无限修改·24小时内交付，前100名分档赠礼。2026.12.22 09:00 ~ 12.25 09:00 KST。">
+<meta name="description" content="原价 $150 → 72小时限时 $75。7语种电子名片 + 链接中心 1+1 入门套装。第1天修改3次·24小时内交付，前100名分档赠礼。2026.12.22 09:00 ~ 12.25 09:00 KST。">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="EVOLVE GATE · 에볼브 게이트">
 <meta property="og:title" content="EVOLVE GATE · 72小时限时特卖 — 7语种电子名片 + 链接中心 1+1 入门套装 $75 | SHORTS EVOLVE">
-<meta property="og:description" content="原价 $150 → 72小时限时 $75。7语种电子名片 + 链接中心 1+1 入门套装。第1天无限修改·24小时内交付，前100名分档赠礼。2026.12.22 09:00 ~ 12.25 09:00 KST。">
+<meta property="og:description" content="原价 $150 → 72小时限时 $75。7语种电子名片 + 链接中心 1+1 入门套装。第1天修改3次·24小时内交付，前100名分档赠礼。2026.12.22 09:00 ~ 12.25 09:00 KST。">
 <meta property="og:url" content="https://shortsevolve.com/deals/zh/">
 <meta property="og:image" content="https://shortsevolve.com/deals/assets/starter-time-deal.jpg">
 <meta property="og:locale" content="zh_CN">
@@ -556,20 +556,38 @@
   .panel .panel-kicker{margin:0 0 6px; font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--gold2)}
   .panel .mark{margin:0 0 6px; width:38px; height:38px; display:grid; place-items:center; border-radius:50%; background:var(--goldsoft); color:var(--gold2); font-weight:900}
   .panel .btn{margin-top:14px; width:100%}
-  /* ── 포함 내역 미리보기 갤러리 3장 (모바일 전자명함 · 5링크 통합 링크허브 · 5초 3D 모션 로고) ── */
-  .td-gallery-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; margin:26px 0 12px}
+  /* ── 실제 체험 샘플 갤러리 — 샘플 A·B·C 프리셋 탭 · 체험 버튼 · 5초 3D 모션 로고 모달 ── */
+  .td-gallery-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; margin:26px 0 10px}
   .td-gallery-head .td-kicker{margin:0}
   .td-gallery-note{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2); line-height:1.55}
+  .td-presets{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 0 12px}
+  .td-preset{display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0; min-height:54px; padding:9px 12px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--ink); font:inherit; text-align:start; cursor:pointer; transition:border-color .16s ease, background-color .16s ease}
+  .td-preset:hover{border-color:var(--gold2)}
+  .td-preset .td-preset-k{font-size:10px; font-weight:800; letter-spacing:.04em; color:var(--gold2)}
+  .td-preset b{font-size:12px; font-weight:800; line-height:1.35; color:var(--ink); overflow-wrap:anywhere}
+  .td-preset.is-on{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper)); box-shadow:0 0 0 1px var(--goldline)}
   .td-gallery{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
-  .td-shot{margin:0; min-width:0; display:flex; flex-direction:column; gap:9px}
-  .td-shot-frame{position:relative; aspect-ratio:9/16; border-radius:20px; overflow:hidden; border:1px solid var(--goldline); background:var(--paper); box-shadow:var(--shadow); min-width:0}
-  .td-shot-frame img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center}
+  .td-shot{margin:0; min-width:0; display:flex; flex-direction:column; gap:8px}
+  .td-shot-frame{position:relative; display:block; width:100%; aspect-ratio:9/16; padding:0; border:1px solid var(--goldline); border-radius:20px; overflow:hidden; background:var(--paper); box-shadow:var(--shadow); min-width:0; cursor:pointer; font:inherit; color:inherit; text-decoration:none}
+  button.td-shot-frame{appearance:none; -webkit-appearance:none; text-align:inherit}
+  .td-shot-frame img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .25s var(--ease)}
+  .td-shot-frame:hover img{transform:scale(1.03)}
   .td-shot-frame.is-motion{background:#071F19}
+  .td-shot-play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:rgba(255,253,249,.92); color:#1D1A16; font-size:19px; line-height:1; box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .td-shot-cta{position:absolute; left:8px; right:8px; bottom:8px; display:flex; align-items:center; justify-content:center; min-height:34px; padding:5px 8px; border-radius:10px; background:rgba(29,26,22,.9); color:#F8EEDB; font-size:10.5px; font-weight:800; line-height:1.25; text-align:center}
   .td-shot-cap{display:flex; align-items:flex-start; gap:7px; min-width:0}
   .td-shot-no{flex:0 0 auto; display:inline-grid; place-items:center; width:20px; height:20px; margin-top:1px; border-radius:50%; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:11px; font-weight:800; line-height:1; direction:ltr}
   .td-shot-txt{display:flex; flex-direction:column; min-width:0}
   .td-shot-txt b{font-size:12.5px; font-weight:800; color:var(--ink); line-height:1.35; letter-spacing:-.01em; overflow-wrap:anywhere}
   .td-shot-txt span{font-size:10.5px; font-weight:600; color:var(--muted2); line-height:1.4; overflow-wrap:anywhere}
+  .td-shot-btn{display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; padding:8px 10px; border:0; border-radius:12px; background:var(--ink); color:#F8EEDB; font:inherit; font-size:12px; font-weight:800; line-height:1.3; text-align:center; text-decoration:none; cursor:pointer; transition:background-color .16s ease}
+  .td-shot-btn:hover{background:var(--coral)}
+  html[data-theme="dark"] .td-shot-btn, html[data-theme="green"] .td-shot-btn{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
+  .td-shot-frame:focus-visible, .td-shot-btn:focus-visible, .td-preset:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .td-motion-panel{width:min(400px,100%); text-align:center}
+  .td-motion-panel h2{padding-inline-end:40px}
+  .td-motion-panel video{display:block; width:min(260px,100%); max-height:58vh; margin:14px auto 0; border-radius:16px; background:#071F19; object-fit:contain}
+  .td-gallery-cta{margin-top:16px}
   .td-done-bank{margin:12px 0 0; padding:10px 12px; border-radius:12px; border:1px dashed var(--goldline); background:var(--goldsoft); font-size:12.5px; font-weight:800; color:var(--ink)}
   .td-fallback{margin-top:10px; display:flex; flex-direction:column; gap:6px}
   .td-fallback a{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:12px; background:var(--paper); font-size:12.5px; font-weight:800; color:var(--ink)}
@@ -594,17 +612,33 @@
     .td-day-rule{font-size:14px}
     .td-tier{padding:16px 14px}
     .td-gallery-head{margin:20px 0 10px}
-    .td-gallery{gap:8px}
-    .td-shot{gap:7px}
-    .td-shot-frame{border-radius:14px}
+    .td-gallery-note{font-size:10.5px; line-height:1.45}
+    .td-presets{gap:6px}
+    .td-preset{padding:8px 9px}
+    .td-preset .td-preset-k{font-size:9.5px}
+    .td-preset b{font-size:11px}
     .td-shot-cap{gap:4px}
     .td-shot-no{width:16px; height:16px; font-size:8.5px}
-    .td-shot-txt b{font-size:10.5px; line-height:1.3; letter-spacing:0}
-    .td-shot-txt span{font-size:9px; line-height:1.35}
-    .td-gallery-note{font-size:10.5px; line-height:1.45}
+  }
+  @media (max-width:600px){
+    .td-gallery{grid-template-columns:1fr; gap:12px}
+    .td-shot{display:grid; grid-template-columns:112px minmax(0,1fr); grid-template-areas:"frame cap" "frame btn"; column-gap:12px; row-gap:8px; align-items:center; padding:12px; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:var(--shadow)}
+    .td-shot-frame{grid-area:frame; aspect-ratio:9/16; border-radius:14px; align-self:start}
+    .td-shot-cap{grid-area:cap; align-self:end}
+    .td-shot-btn{grid-area:btn; align-self:start; min-height:48px; font-size:13.5px; border-radius:14px; padding:8px 12px}
+    .td-shot-cta{display:none}
+    .td-shot-play{width:42px; height:42px; font-size:15px}
+    .td-shot-txt b{font-size:14.5px; line-height:1.35; letter-spacing:-.01em}
+    .td-shot-txt span{font-size:11.5px; line-height:1.45}
+    .td-presets{grid-template-columns:1fr; gap:6px}
+    .td-preset{flex-direction:row; align-items:center; justify-content:flex-start; gap:8px; min-height:46px; padding:8px 12px}
+    .td-preset .td-preset-k{flex:0 0 auto}
+    .td-preset b{font-size:12px}
+    .td-gallery-cta{margin-top:12px; min-height:54px; font-size:14.5px}
   }
   @media (max-width:340px){
     .td-shot-txt span{display:none}
+    .td-shot{grid-template-columns:80px minmax(0,1fr)}
   }
 </style>
 <script type="application/ld+json">
@@ -654,7 +688,7 @@
       "name": "分时段权益有何不同？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "以申请时间为准：第1天（12/22 09:00–12/23 09:00）无限修改、24小时内交付；第2天（12/23 09:00–12/24 09:00）修改2次、48小时内交付；第3天（12/24 09:00–12/25 09:00）修改1次、72小时内交付。"
+        "text": "以申请时间为准：第1天（12/22 09:00–12/23 09:00）修改3次、24小时内交付；第2天（12/23 09:00–12/24 09:00）修改2次、48小时内交付；第3天（12/24 09:00–12/25 09:00）修改1次、72小时内交付。"
       }
     },
     {
@@ -767,22 +801,41 @@
       </article>
       <div class="td-gallery-head">
         <p class="td-kicker">INCLUDED PREVIEW · 包含内容预览</p>
-        <p class="td-gallery-note">三种真实画面 — 手机电子名片 · 5链接聚合中心 · 动态5秒3D动态Logo。</p>
+        <p class="td-gallery-note">选择样例A·B·C后点击按钮，即可打开可亲手操作的实时体验画面。</p>
+      </div>
+      <div class="td-presets" role="tablist" aria-label="INCLUDED PREVIEW · 包含内容预览">
+        <button type="button" class="td-preset is-on" role="tab" aria-selected="true" data-td-preset="a"><span class="td-preset-k">样例A · 自由职业</span><b>金瑞妍院长 · STUDIO SOOM</b></button>
+        <button type="button" class="td-preset" role="tab" aria-selected="false" data-td-preset="b"><span class="td-preset-k">样例B · 个体经营</span><b>朴民俊主理人 · MOMENT ROASTERY</b></button>
+        <button type="button" class="td-preset" role="tab" aria-selected="false" data-td-preset="c"><span class="td-preset-k">样例C · 企业·专业服务</span><b>李道贤代表 · 道贤合伙人</b></button>
       </div>
       <div class="td-gallery" role="group" aria-label="包含内容预览3种 — 手机电子名片、5链接聚合中心、动态5秒3D动态Logo">
         <figure class="td-shot">
-          <div class="td-shot-frame"><img src="/deals/assets/td-sample-card.jpg" alt="手机电子名片 — 真实画面 · /card/" width="780" height="1387" loading="lazy" decoding="async"></div>
-          <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">①</span><span class="td-shot-txt"><b>手机电子名片</b><span>真实画面 · /card/</span></span></figcaption>
+          <a class="td-shot-frame" id="tdShotCardLink" href="/deals/sample-card/?preset=a" target="_blank" rel="noopener">
+            <img id="tdShotCardImg" src="/deals/assets/td-sample-card-a.jpg" alt="手机电子名片 — 点击体验 · 7语种·保存联系人·二维码" width="780" height="1387" loading="lazy" decoding="async">
+            <span class="td-shot-cta" aria-hidden="true">点击体验电子名片 ↗</span>
+          </a>
+          <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">①</span><span class="td-shot-txt"><b>手机电子名片</b><span>点击体验 · 7语种·保存联系人·二维码</span></span></figcaption>
+          <a class="td-shot-btn" id="tdShotCardBtn" href="/deals/sample-card/?preset=a" target="_blank" rel="noopener">点击体验电子名片 ↗</a>
         </figure>
         <figure class="td-shot">
-          <div class="td-shot-frame"><img src="/deals/assets/td-sample-hub.jpg" alt="5链接聚合中心 — 真实画面 · /hub/" width="780" height="1387" loading="lazy" decoding="async"></div>
-          <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">②</span><span class="td-shot-txt"><b>5链接聚合中心</b><span>真实画面 · /hub/</span></span></figcaption>
+          <a class="td-shot-frame" id="tdShotHubLink" href="/deals/sample-hub/?preset=a" target="_blank" rel="noopener">
+            <img id="tdShotHubImg" src="/deals/assets/td-sample-hub-a.jpg" alt="5链接聚合中心 — 点击体验 · 5个渠道链接" width="780" height="1387" loading="lazy" decoding="async">
+            <span class="td-shot-cta" aria-hidden="true">点击体验链接中心 ↗</span>
+          </a>
+          <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">②</span><span class="td-shot-txt"><b>5链接聚合中心</b><span>点击体验 · 5个渠道链接</span></span></figcaption>
+          <a class="td-shot-btn" id="tdShotHubBtn" href="/deals/sample-hub/?preset=a" target="_blank" rel="noopener">点击体验链接中心 ↗</a>
         </figure>
         <figure class="td-shot">
-          <div class="td-shot-frame is-motion"><img src="/deals/assets/td-sample-motion.webp" alt="5秒3D动态Logo — 会动的专属Logo" width="360" height="640" loading="lazy" decoding="async"></div>
-          <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">③</span><span class="td-shot-txt"><b>5秒3D动态Logo</b><span>会动的专属Logo</span></span></figcaption>
+          <button type="button" class="td-shot-frame is-motion" data-td-motion-open aria-label="点击放大观看 ↗">
+            <img src="/deals/assets/td-sample-motion.webp" alt="5秒3D动态Logo — 点击放大播放 · 5秒" width="360" height="640" loading="lazy" decoding="async">
+            <span class="td-shot-play" aria-hidden="true">▶</span>
+            <span class="td-shot-cta" aria-hidden="true">点击放大观看 ↗</span>
+          </button>
+          <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">③</span><span class="td-shot-txt"><b>5秒3D动态Logo</b><span>点击放大播放 · 5秒</span></span></figcaption>
+          <button type="button" class="td-shot-btn" data-td-motion-open>点击放大观看 ↗</button>
         </figure>
       </div>
+      <button class="btn td-gallery-cta" type="button" id="tdGalleryCta" data-td-open>领取这样完成的我的名片与链接中心 → 申请限时特卖</button>
     </div>
   </section>
 
@@ -790,9 +843,9 @@
     <div class="wrap">
       <div class="td-panel td-timer" id="tdTimer">
         <p class="td-kicker">72-HOUR COUNTDOWN</p>
-        <h2 id="tdTimerTitle">距特卖结束还剩</h2>
-        <p class="td-timer-window" dir="ltr">2026.12.22 09:00 ~ 12.25 09:00（KST）</p>
-        <div class="td-timer-grid" role="timer" aria-live="off"><div class="td-unit"><b class="td-num" id="tdD">00</b><span>天</span></div><div class="td-unit"><b class="td-num" id="tdH">00</b><span>时</span></div><div class="td-unit"><b class="td-num" id="tdM">00</b><span>分</span></div><div class="td-unit"><b class="td-num" id="tdS">00</b><span>秒</span></div></div>
+        <h2 id="tdTimerTitle">限时特卖等待开启 · 最终审核后开始</h2>
+        <p class="td-timer-window" dir="ltr">开启时间 · 最终审核后公布</p>
+        <div class="td-timer-grid" role="timer" aria-live="off"><div class="td-unit"><b class="td-num" id="tdD">--</b><span>天</span></div><div class="td-unit"><b class="td-num" id="tdH">--</b><span>时</span></div><div class="td-unit"><b class="td-num" id="tdM">--</b><span>分</span></div><div class="td-unit"><b class="td-num" id="tdS">--</b><span>秒</span></div></div>
         <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
         <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>现在申请可享</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
         <p class="td-ended" id="tdEndedNote" hidden>本期限时特卖已结束，敬请期待下一期。</p>
@@ -808,7 +861,7 @@
         <span class="sec-note">根据申请时间不同，修改次数与交付时限不同。</span>
       </div>
       <div class="td-days">
-        <article class="td-day" data-td-day="1" data-start="2026-12-22T09:00:00+09:00" data-end="2026-12-23T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">第1天</span><span class="td-now-chip" hidden>进行中</span></div><p class="td-day-rule">无限修改 · 24小时内交付</p><p class="td-day-date" dir="ltr">12.22 09:00 – 12.23 09:00</p></article>
+        <article class="td-day" data-td-day="1" data-start="2026-12-22T09:00:00+09:00" data-end="2026-12-23T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">第1天</span><span class="td-now-chip" hidden>进行中</span></div><p class="td-day-rule">修改3次 · 24小时内交付</p><p class="td-day-date" dir="ltr">12.22 09:00 – 12.23 09:00</p></article>
         <article class="td-day" data-td-day="2" data-start="2026-12-23T09:00:00+09:00" data-end="2026-12-24T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">第2天</span><span class="td-now-chip" hidden>进行中</span></div><p class="td-day-rule">修改2次 · 48小时内交付</p><p class="td-day-date" dir="ltr">12.23 09:00 – 12.24 09:00</p></article>
         <article class="td-day" data-td-day="3" data-start="2026-12-24T09:00:00+09:00" data-end="2026-12-25T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">第3天</span><span class="td-now-chip" hidden>进行中</span></div><p class="td-day-rule">修改1次 · 72小时内交付</p><p class="td-day-date" dir="ltr">12.24 09:00 – 12.25 09:00</p></article>
       </div>
@@ -876,7 +929,7 @@
         </div>
         <div class="faq">
           <details><summary>特卖价格和包含内容是什么？</summary><div class="a">原价 $150（电子名片 $75 + 链接中心 $75）的入门套装，72小时限时 $75（不含税）。包含7语种电子名片（.vcf 保存联系人·电话·路线导航）与5链接聚合中心 1+1，以及3档主题、终身免费托管设置和二维码。韩国价格为 ₩99,000（原价 ₩200,000）。</div></details>
-          <details><summary>分时段权益有何不同？</summary><div class="a">以申请时间为准：第1天（12/22 09:00–12/23 09:00）无限修改、24小时内交付；第2天（12/23 09:00–12/24 09:00）修改2次、48小时内交付；第3天（12/24 09:00–12/25 09:00）修改1次、72小时内交付。</div></details>
+          <details><summary>分时段权益有何不同？</summary><div class="a">以申请时间为准：第1天（12/22 09:00–12/23 09:00）修改3次、24小时内交付；第2天（12/23 09:00–12/24 09:00）修改2次、48小时内交付；第3天（12/24 09:00–12/25 09:00）修改1次、72小时内交付。</div></details>
           <details><summary>前100名赠礼如何发放？</summary><div class="a">按申请顺序分为第1~100位各档，在基础1+1上叠加该档额外赠礼。详情请见上方「前100名分档赠礼」。满100名之前可能提前结束。</div></details>
           <details><summary>付款、税单和退款如何办理？</summary><div class="a">请向 K Bank 100223567388（户名：장시헌）转账 ₩99,000（不含税）并提交申请表，确认到账后开始制作。可凭营业执照号 601-03-37655 开具税单（法人·个人）。交付前可全额退款；交付后错字、错误链接免费修改。</div></details>
         </div>
@@ -945,7 +998,19 @@
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "zh", "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "days": [{"n": 1, "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-23T09:00:00+09:00", "revisions": "unlimited", "hours": 24}, {"n": 2, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "距特卖结束还剩", "timer_before": "距特卖开始还剩", "timer_ended": "限时特卖已结束", "units": ["天", "时", "分", "秒"], "now_prefix": "现在申请可享", "ended_note": "本期限时特卖已结束，敬请期待下一期。", "day_label": "第{n}天", "day_now": "进行中", "rev_unlimited": "无限修改", "rev_n": "修改{n}次", "delivery": "{n}小时内交付", "copied_btn": "已复制", "submit": "发送申请表", "sending": "发送中…", "err_form": "请检查姓名、联系方式和邮箱。", "err_agree": "请勾选个人信息收集·使用同意。", "err_send": "目前提交稍有延迟，请再按一次或使用下方方式联系我们。", "f_name": "姓名", "f_phone": "联系方式（手机号）", "f_email": "邮箱", "f_memo": "留言"}, "title": "【72小时限时特卖】7语种电子名片 + 链接中心 1+1 入门套装", "mailSubject": "[72H TIME DEAL]"};</script>
+<div class="modal td-motion-modal" id="tdMotionModal" role="dialog" aria-modal="true" aria-labelledby="tdMotionTitle" aria-hidden="true">
+  <div class="panel td-motion-panel" role="document">
+    <button class="panel-x" type="button" aria-label="关闭" data-td-motion-close>✕</button>
+    <p class="panel-kicker">5-SECOND 3D MOTION LOGO</p>
+    <h2 id="tdMotionTitle">5秒3D动态标志</h2>
+    <video id="tdMotionVideo" controls playsinline loop preload="none" poster="/deals/assets/td-sample-motion.webp" width="360" height="640">
+      <source src="/deals/assets/se-3d-motion-logo-5s.mp4" type="video/mp4">
+    </video>
+    <p class="modal-desc">将您的品牌标志这样呈现（前30名专属赠品）</p>
+  </div>
+</div>
+
+<script>window.__SE_TD__ = {"code": "zh", "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "hold": true, "days": [{"n": 1, "start": "2026-12-22T09:00:00+09:00", "end": "2026-12-23T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "距特卖结束还剩", "timer_before": "距特卖开始还剩", "timer_ended": "限时特卖已结束", "timer_hold": "限时特卖等待开启 · 最终审核后开始", "timer_hold_window": "开启时间 · 最终审核后公布", "units": ["天", "时", "分", "秒"], "now_prefix": "现在申请可享", "ended_note": "本期限时特卖已结束，敬请期待下一期。", "day_label": "第{n}天", "day_now": "进行中", "rev_cap": "修改3次", "rev_n": "修改{n}次", "delivery": "{n}小时内交付", "copied_btn": "已复制", "submit": "发送申请表", "sending": "发送中…", "err_form": "请检查姓名、联系方式和邮箱。", "err_agree": "请勾选个人信息收集·使用同意。", "err_send": "目前提交稍有延迟，请再按一次或使用下方方式联系我们。", "f_name": "姓名", "f_phone": "联系方式（手机号）", "f_email": "邮箱", "f_memo": "留言"}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}}, "title": "【72小时限时特卖】7语种电子名片 + 链接中心 1+1 入门套装", "mailSubject": "[72H TIME DEAL]"};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 카운트다운 · 기간별 진행 표시 · 계좌 복사 · 신청 모달 ── */
@@ -966,7 +1031,8 @@
   var dayData = TD.days || [];
 
   function ruleOf(d) {
-    var rev = (d.revisions === 'unlimited' || d.revisions == null) ? I.rev_unlimited : fmt(I.rev_n, d.revisions);
+    var rv = d.revisions;
+    var rev = (rv == null || rv === '' || isNaN(Number(rv))) ? (I.rev_cap || '') : fmt(I.rev_n, rv);
     return rev + ' · ' + fmt(I.delivery, d.hours);
   }
   function setActiveDay(now, state) {
@@ -991,6 +1057,14 @@
   }
   function tick() {
     var now = Date.now();
+    if (TD.hold) {
+      if (titleEl) titleEl.textContent = I.timer_hold || I.timer_before;
+      [dEl, hEl, mEl, sEl].forEach(function (el) { if (el) el.textContent = '--'; });
+      if (prog) prog.style.width = '0%';
+      if (endedEl) endedEl.hidden = true;
+      setActiveDay(now, 'hold');
+      return;
+    }
     var state = now < startMs ? 'before' : (now >= endMs ? 'ended' : 'running');
     if (state === 'ended') {
       if (titleEl) titleEl.textContent = I.timer_ended;
@@ -1038,6 +1112,51 @@
       } else { fallbackCopy(val); flashCopied(b); }
     });
   });
+
+  /* ── 실제 체험 샘플: 샘플 A·B·C 프리셋 탭 + 5초 3D 모션 로고 모달 ── */
+  var SM = TD.samples || {};
+  var presetTabs = Array.prototype.slice.call(document.querySelectorAll('[data-td-preset]'));
+  function setPreset(p) {
+    if (!SM[p]) return;
+    presetTabs.forEach(function (t) {
+      var on = t.getAttribute('data-td-preset') === p;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var cl = document.getElementById('tdShotCardLink'), cb = document.getElementById('tdShotCardBtn'), ci = document.getElementById('tdShotCardImg');
+    var hl = document.getElementById('tdShotHubLink'), hb = document.getElementById('tdShotHubBtn'), hi = document.getElementById('tdShotHubImg');
+    if (cl) cl.setAttribute('href', SM[p].card);
+    if (cb) cb.setAttribute('href', SM[p].card);
+    if (ci) ci.setAttribute('src', SM[p].cardImg);
+    if (hl) hl.setAttribute('href', SM[p].hub);
+    if (hb) hb.setAttribute('href', SM[p].hub);
+    if (hi) hi.setAttribute('src', SM[p].hubImg);
+  }
+  presetTabs.forEach(function (t) {
+    t.addEventListener('click', function () { setPreset(t.getAttribute('data-td-preset')); });
+  });
+  var mModal = document.getElementById('tdMotionModal');
+  if (mModal) {
+    var mVideo = document.getElementById('tdMotionVideo');
+    var openMotion = function () {
+      mModal.classList.add('open');
+      mModal.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      if (mVideo) { try { mVideo.currentTime = 0; var mp = mVideo.play(); if (mp && mp.catch) mp.catch(function () {}); } catch (e) {} }
+    };
+    var closeMotion = function () {
+      mModal.classList.remove('open');
+      mModal.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      if (mVideo) { try { mVideo.pause(); } catch (e) {} }
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-td-motion-open]'), function (b) { b.addEventListener('click', openMotion); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-td-motion-close]'), function (b) { b.addEventListener('click', closeMotion); });
+    mModal.addEventListener('click', function (e) { if (e.target === mModal) closeMotion(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mModal.classList.contains('open')) closeMotion();
+    });
+  }
 
   /* 신청 모달 */
   var modal = document.getElementById('tdModal');
