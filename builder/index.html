@@ -1848,7 +1848,7 @@
     .nxi-copy { flex: 0 0 auto; min-height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--blk-line, var(--line)); background: var(--surface); color: var(--blk-ink, var(--ink)); font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
     .nxi-copy.is-locked { opacity: .72; }
     .nxi-pre { margin: 0; padding: 11px 12px; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: var(--mono); font-size: 11.5px; line-height: 1.65; color: var(--body, var(--ink)); max-height: 300px; overflow: auto; }
-    .nxi-pre.is-locked { max-height: 150px; color: var(--muted); }
+    .nxi-pre.is-locked { max-height: 210px; color: var(--muted); }
     .nxi-lbl { margin: 10px 0 0; padding: 0 12px; font-size: 11.5px; font-weight: 800; color: var(--ink-2, var(--ink)); letter-spacing: .02em; }
     /* 명함 + 5링크 허브 생성기 섹션 */
     .nxi-ch { margin: 14px 12px 6px; padding: 16px 14px 14px; border: 1.5px solid var(--blk-line, var(--line)); border-radius: 18px; background: linear-gradient(170deg, var(--blk-soft, var(--bg)) 0%, var(--surface) 46%); }
@@ -1860,6 +1860,15 @@
     .nxi-ch-form, .nxi-ch-prev { min-width: 0; }
     .nxi-ch-form .nxi-grid { padding: 0; }
     .nxi-ch-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    /* 1222 보안·단가 보완 — 카드허브 입구 단품 가격·구분 안내(셀프 키트 20,000원 ($19) · 1+1 / 대행 99,000원 vs 셀프 20,000원) */
+    .nxi-ch-price { margin: 10px 0 0; padding: 10px 12px 11px; border-radius: 12px; border: 1.5px solid var(--blk-line, var(--line)); background: var(--blk-soft, var(--surface)); }
+    .nxi-ch-price .ncp-main { margin: 0; font-size: clamp(14px, 1.5vw, 16px); font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.4; }
+    .nxi-ch-price .ncp-main b { color: var(--blk-ink, var(--ink)); font-weight: 900; }
+    .nxi-ch-price .ncp-main i { font-style: normal; font-weight: 800; color: var(--muted); font-size: .88em; }
+    .nxi-ch-price .ncp-sub { margin: 3px 0 0; font-size: 12px; line-height: 1.55; color: var(--body, var(--muted)); }
+    .nxi-ch-price .ncp-sub b { color: var(--ink); font-weight: 800; }
+    .nxi-entry-price { opacity: 1 !important; }
+    .nxi-entry-price strong { color: #FDE68A; font-size: 12.5px; font-weight: 900; }
     .nxi-btn-main { background: var(--c-c, var(--blk, #0B6B4A)); color: #fff; min-height: 46px; }
     .nxi-btn-main:hover { filter: brightness(1.06); }
     .nxi-btn-ghost { background: var(--surface); color: var(--ink); border: 1.5px solid var(--blk-line, var(--line)); min-height: 46px; white-space: normal; }
@@ -1872,7 +1881,7 @@
     .nxi-code { margin-top: 10px; border: 1px solid var(--blk-line, var(--line)); border-radius: 14px; background: var(--surface); overflow: hidden; }
     /* cardhub 단독 입구 (?mode=cardhub · #cardhub) */
     .nxi-entry { display: none; }
-    body.nxi-cardhub-mode .nxi-entry { display: block; background: var(--ink); color: #fff; padding: 12px 0; }
+    body.nxi-cardhub-mode .nxi-entry { display: block; background: #0F172A; color: #fff; padding: 12px 0; }
     .nxi-entry-in { width: min(1180px, 100% - 28px); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
     .nxi-entry b { font-size: 15px; font-weight: 850; letter-spacing: -.02em; }
     .nxi-entry span { font-size: 12px; opacity: .82; }
@@ -1882,6 +1891,7 @@
     body.nxi-cardhub-mode #panelC { display: block !important; }
     body.nxi-cardhub-mode #cubeStage { padding-top: 12px; }
     body.nxi-cardhub-mode .nxi-ch { margin: 0 12px 10px; }
+    #cardHubBuilder { scroll-margin-top: 72px; }
     @media (max-width: 860px) {
       .nxi-ch-grid { grid-template-columns: 1fr; }
       .nxi-frame { height: 460px; }
@@ -1918,7 +1928,7 @@
 
 <div class="nxi-entry" id="chEntryBar" hidden>
   <div class="nxi-entry-in">
-    <div><b>명함 + 5링크 허브 셀프 생성기</b> &nbsp;<span>성함·연락처·링크만 넣으면 명함(.vcf)과 5링크 허브가 바로 생성됩니다.</span></div>
+    <div><b>명함 + 5링크 허브 셀프 생성기</b> &nbsp;<span class="nxi-entry-price"><strong>셀프 키트 20,000원 ($19) · 1+1(명함+5링크허브)</strong> · 대행 99,000원 vs 셀프 20,000원</span> &nbsp;<span>성함·연락처·링크만 넣으면 명함(.vcf)과 5링크 허브가 바로 생성됩니다.</span></div>
     <a href="/builder/">전체 4색 큐브 보기 →</a>
   </div>
 </div>
@@ -2189,9 +2199,13 @@
         <!-- 🪪 C-5 + C-6 모바일 명함 · 5링크 허브 생성기 (2026-12-22) -->
         <section class="nxi-ch" id="cardHubBuilder" aria-labelledby="chTitle">
           <div class="nxi-ch-head">
-            <p class="nxi-kicker">C-5 + C-6 · 모바일 명함(.vcf) + 5링크 통합 허브 — C 블록 13만 원에 포함</p>
+            <p class="nxi-kicker">C-5 + C-6 · 모바일 명함(.vcf) + 5링크 통합 허브</p>
             <h3 id="chTitle">명함 + 5링크 허브 만들기</h3>
             <p class="nxi-sub">성함·연락처·링크를 <b>한 번만</b> 입력하면 <b>명함 HTML(.vcf 포함)</b>과 <b>5링크 허브 HTML</b>이 바로 생성됩니다. 미리보기로 확인하고 7일 무료 체험 링크 신청 또는 C 블록 담기로 이어가세요.</p>
+            <div class="nxi-ch-price" role="note" aria-label="셀프 키트 단품 가격·대행 구분 안내">
+              <p class="ncp-main"><b>셀프 키트 20,000원</b> <i>($19)</i> · 1+1(명함+5링크허브)</p>
+              <p class="ncp-sub"><b>대행 99,000원</b>(7개국어·세팅까지 맡김) <b>vs 셀프 20,000원 ($19)</b>(직접 올리는 명함 + 5링크 허브 HTML 2종) · C 블록(13만 원)에도 포함</p>
+            </div>
           </div>
           <div class="nxi-ch-grid">
             <div class="nxi-ch-form">
@@ -2232,8 +2246,8 @@
                 <iframe id="chFrame" class="nxi-frame" title="모바일 명함 · 5링크 허브 미리보기" sandbox="allow-scripts allow-same-origin allow-popups allow-downloads"></iframe>
               </div>
               <div class="nxi-code">
-                <div class="nxi-code-head"><span>원본 HTML 코드 (.vcf 포함) — 미리보기</span><button type="button" class="nxi-copy is-locked" id="chCopyBtn">🔒 코드 복사 — 확정·입금 후</button></div>
-                <pre id="chCodeOut" class="nxi-pre is-locked">이름을 입력하고 [명함 · 5링크 허브 생성 →]을 누르면 여기에 원본 HTML 코드가 표시됩니다. 원본 HTML 다운로드·전체 코드 복사는 7일 체험 후 C 블록 확정·입금 시 100% 열립니다.</pre>
+                <div class="nxi-code-head"><span>HTML 코드 구조 미리보기 (.vcf 포함) — 원본 전체는 확정·입금 후</span><button type="button" class="nxi-copy is-locked" id="chCopyBtn">🔒 코드 복사 — 확정·입금 후</button></div>
+                <pre id="chCodeOut" class="nxi-pre is-locked">이름을 입력하고 [명함 · 5링크 허브 생성 →]을 누르면 여기에 코드 구조(앞 5줄)만 미리 보입니다. 원본 HTML 전체 복사·다운로드는 7일 체험 후 C 블록 확정·입금 시 100% 열립니다.</pre>
               </div>
             </div>
           </div>
@@ -6220,12 +6234,26 @@ CLOSE_SCRIPT + '\n' +
       }).join('');
       return '<!doctype html><html lang="ko" data-theme="' + d.theme + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(d.brand) + ' · 5링크 허브</title><style>' + chCss() + '</style></head><body><div class="wrap"><main class="card"><span class="mark">' + initial + '</span><p class="brand">' + esc(d.brand) + '</p><h1 class="name">' + esc(d.name) + '</h1>' + (d.role ? '<p class="role">' + esc(d.role) + '</p>' : '') + (d.tagline ? '<p class="tag">' + esc(d.tagline) + '</p>' : '') + '<div class="btns"><a class="btn main" href="#links">5개 채널 바로가기 ↓</a><button type="button" class="btn" onclick="saveVcf()">연락처 저장 (.vcf)</button>' + chQuickHtml(d) + '</div><p class="sec" id="links">5개 채널</p><div class="list">' + rows + '</div>' + (d.address ? '<p class="sec">오시는 길</p><p class="tag" style="margin-top:4px">' + esc(d.address) + '</p>' : '') + '</main><p class="foot">명함 + 5링크 허브 셀프 키트 · ' + new Date().getFullYear() + '</p></div>' + chVcfScript(d) + '</body></html>';
     }
+    /* 🔒 잠금 상태: 코드 박스에는 원본 HTML 전체를 넣지 않고 앞 5줄 구조 미리보기만 표시 (원본 코드 유출 차단 · iframe 미리보기는 시각 확인용으로 유지) */
+    function chOutline(html) {
+      var s = String(html);
+      var title = (s.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
+      var htmlTag = (s.match(/<html[^>]*>/) || ['<html>'])[0];
+      var total = s.length.toLocaleString('ko-KR');
+      return ['<!doctype html>', htmlTag,
+        '<head>  <meta charset="utf-8">  <meta name="viewport" …>  <title>' + title + '</title>  <style> … (스타일 생략)</style></head>',
+        '<body>  <main class="card"> 이름 · 직함 · 연락처 저장(.vcf) · 5대 링크 </main>',
+        '  <' + 'script> … 연락처 저장(.vcf) 스크립트<' + '/script></body></html>',
+        '',
+        '🔒 구조 미리보기 — 앞 5줄만 표시합니다 (원본 전체 ' + total + '자).',
+        '원본 HTML 전체 복사·다운로드는 7일 체험 후 C 블록 확정·입금 시 100% 열립니다.'].join('\n');
+    }
     function chRefresh() {
       var d = chData();
       CH.cardHtml = chCardHtml(d); CH.hubHtml = chHubHtml(d);
       var html = CH.tab === 'hub' ? CH.hubHtml : CH.cardHtml;
       var f = $('chFrame'); if (f) f.srcdoc = html;
-      var code = $('chCodeOut'); if (code) code.textContent = html;
+      var code = $('chCodeOut'); if (code) code.textContent = chOutline(html);
     }
     function chSetTab(t) {
       CH.tab = t === 'hub' ? 'hub' : 'card';
