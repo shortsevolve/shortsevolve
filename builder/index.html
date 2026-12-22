@@ -6838,9 +6838,25 @@ CLOSE_SCRIPT + '\n' +
     /* =========================================================
        2026-12-22 · B·D 유료 잠금 (맛보기 무료 + 개별 1만 원 결제 해제)
        · 최신 공식 가입 직통 링크 · 칸별 1초 복사 자판기 · 계정 정지 방지 안전 팁
-       잠금 해제: /builder/?paid=B · ?paid=D · ?paid=BD · ?paid=B:유튜브,인스타그램 · ?paid=D:아마존 US,쇼피
+       · 잠금 해제는 결제 확인 후 발급한 비공개 키의 SHA-256 해시 대조로만 처리한다.
        ========================================================= */
     var BD_PAID_KEY = 'se_bd_paid_v1';
+    /* 결제 확인 후 발급한 비공개 키의 SHA-256 해시 → 열리는 범위. 평문 키는 소스에 두지 않는다. */
+    var BD_KEY_HASHES = {
+      'fc82dde4a6806578d25b24b73a14bf1e7b4a12c226c2c25835bbbcc565c92a77': { B: ['*'], D: ['*'] },
+      '41c2d3c89ed37de637c7cf0b34e1f0a4449928aa0814aae17857d9b3c56d18b2': { B: ['*'] },
+      '755f4b01d5cfb8856d2ab239567f178ea06836c1e9cf5cbad6d0eb1642ff66c8': { D: ['*'] },
+      '293e8c4ba8b241e8f0bae82727191394fda9ec960575821c87664d7dd381d403': { B: ['유튜브'] },
+      '408ea1fe13bb401065d4ffbfa846acb9ba21bc2a90d0c89007420feec5bfdd00': { B: ['인스타그램'] },
+      'c4daaec7ee1e5ae4f1da59f483f485dc5cd32893031157f922d4c867f98ce3d1': { B: ['스레드'] },
+      'b8f3befb63e963abe1bd027b1986bb77ab9331d3ed12709d9b265c2b0e785466': { B: ['페이스북'] },
+      '5c790ed67163ba65256db3e81bbfb862155dba807418a512098ec7b722a7244c': { B: ['틱톡'] },
+      '841edc843d63cf4b109c6932ab192589bb015df7a64b634b20455fa7da545b0e': { D: ['아마존 US'] },
+      'c3ebefb2755570e2949814d3e3d59a60ea47ed89a3ec517be4f560b2aa9372c1': { D: ['월마트'] },
+      '6ec530cb331e69cde486dd3b7bb93f384a3e98ec7baf1d53dec816f5987ceb46': { D: ['알리바바닷컴'] },
+      'e353700eab0f2903b465c3a6fc1236070b8dd285e00c1d1163b07997655fea08': { D: ['라쿠텐'] },
+      '10882be31129223125e1ae3be50e88079ec9bcc72fa46234ae655dcc839c0808': { D: ['쇼피'] }
+    };
     var BD_ITEMS = { B: ['유튜브', '인스타그램', '스레드', '페이스북', '틱톡'], D: ['아마존 US', '월마트', '알리바바닷컴', '라쿠텐', '쇼피'] };
     var bdPaid = { B: {}, D: {} };
 
@@ -6959,42 +6975,43 @@ CLOSE_SCRIPT + '\n' +
       '쇼피': ['사업자등록증', '대표자 신분증', '은행 계좌(본인·법인 명의)', '이메일·휴대폰 인증', '셀러 센터 계정(KR 또는 국가별)', '샵 이름·로고·소개', '상품 이미지 5장 이상', '상품명·카테고리·속성', '배송·반품 정책']
     };
 
-    function bdNormalizePaid(raw) {
-      var out = { B: {}, D: {} };
-      String(raw || '').split('&').forEach(function (part) {
-        part = part.trim(); if (!part) return;
-        if (/^(all|both|full|bd|1|on|yes)$/i.test(part)) { out.B['*'] = true; out.D['*'] = true; return; }
-        if (/^b$/i.test(part)) { out.B['*'] = true; return; }
-        if (/^d$/i.test(part)) { out.D['*'] = true; return; }
-        var m = part.match(/^([BDbd])(?::(.*))?$/);
-        if (!m) return;
-        var blk = m[1].toUpperCase();
-        if (!m[2]) { out[blk]['*'] = true; return; }
-        m[2].split(/[,|\/]+/).forEach(function (it) {
-          it = it.trim(); if (!it) return;
-          if (it === '*' || it.toLowerCase() === 'all') { out[blk]['*'] = true; return; }
-          var hit = BD_ITEMS[blk].filter(function (x) { return x.toLowerCase() === it.toLowerCase(); })[0];
-          if (hit) out[blk][hit] = true;
-        });
-      });
-      return out;
-    }
-    function bdParseUrlPaid() {
+    function bdSha256Hex(text) {
       try {
-        var qs = new URLSearchParams(location.search);
-        var raw = qs.get('paid');
-        if (raw == null) raw = qs.get('unlock');
-        if (raw == null) return false;
-        if (/^(off|none|reset|0)$/i.test(raw.trim())) {
-          bdPaid = { B: {}, D: {} };
-          try { localStorage.removeItem(BD_PAID_KEY); } catch (e) {}
-          return false;
-        }
-        var add = bdNormalizePaid(raw);
-        ['B', 'D'].forEach(function (k) { for (var it in add[k]) if (add[k][it]) bdPaid[k][it] = true; });
-        try { localStorage.setItem(BD_PAID_KEY, JSON.stringify(bdPaid)); } catch (e) {}
-        return bdAnyPaid('B') || bdAnyPaid('D');
-      } catch (e) { return false; }
+        if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) return Promise.resolve('');
+        var bytes = new TextEncoder().encode(String(text));
+        return window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+          var a = new Uint8Array(buf), hex = '';
+          for (var i = 0; i < a.length; i++) hex += ('0' + a[i].toString(16)).slice(-2);
+          return hex;
+        });
+      } catch (e) { return Promise.resolve(''); }
+    }
+    function bdApplyPaid(add) {
+      ['B', 'D'].forEach(function (k) { for (var it in add[k]) if (add[k][it]) bdPaid[k][it] = true; });
+      try { localStorage.setItem(BD_PAID_KEY, JSON.stringify(bdPaid)); } catch (e) {}
+    }
+    function bdParseUrlKey() {
+      var key = '';
+      try { key = new URLSearchParams(location.search).get('key') || ''; } catch (e) {}
+      if (!key) return Promise.resolve(false);
+      return bdSha256Hex(key).then(function (hex) {
+        var g = (hex && Object.prototype.hasOwnProperty.call(BD_KEY_HASHES, hex)) ? BD_KEY_HASHES[hex] : null;
+        if (!g) return false;
+        var add = { B: {}, D: {} };
+        ['B', 'D'].forEach(function (blk) {
+          (g[blk] || []).forEach(function (it) {
+            if (it === '*') add[blk]['*'] = true;
+            else if (BD_ITEMS[blk].indexOf(it) !== -1) add[blk][it] = true;
+          });
+        });
+        if (!Object.keys(add.B).length && !Object.keys(add.D).length) return false;
+        bdApplyPaid(add);
+        try {
+          var u = new URL(location.href); u.searchParams.delete('key');
+          if (window.history && history.replaceState) history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+        } catch (e) {}
+        return true;
+      });
     }
     function bdLoadStoredPaid() {
       try {
@@ -7853,7 +7870,6 @@ var QRGen = (function () {
     }
     function initDetailKits() {
       bdLoadStoredPaid();
-      var fromUrl = bdParseUrlPaid();
       renderBD('B'); renderBD('D');
       ['panelB', 'panelD'].forEach(function (pid) {
         var p = $(pid); if (!p) return;
@@ -7892,14 +7908,16 @@ var QRGen = (function () {
           return;
         }
       });
-      if (fromUrl) {
+      bdParseUrlKey().then(function (matched) {
+        if (!matched) return;
+        renderBD('B'); renderBD('D');
         var ub = bdAnyPaid('B'), ud = bdAnyPaid('D');
         var fullB = BD_ITEMS.B.every(function (it) { return bdIsPaid('B', it); });
         var fullD = BD_ITEMS.D.every(function (it) { return bdIsPaid('D', it); });
         var nm = ub && ud ? 'B·D' : (ub ? 'B' : 'D');
         var allUnlocked = (ub ? fullB : true) && (ud ? fullD : true);
         showToast('✅ 결제 확인 모드 — ' + nm + (allUnlocked ? ' 잠금이 해제되었습니다.' : ' 결제한 항목만 열렸습니다.'));
-      }
+      });
       var bc = $('bKitCopy'); if (bc) bc.addEventListener('click', function () {
         if (!bdAnyPaid('B')) { showToast('🔒 채널당 1만 원 결제 후 전체 복사가 열립니다.', true); openOrder('B', bdOpenOrderMsg('B')); return; }
         copyText(bKitText(), '5채널 최적화 세팅 템플릿을 복사했어요.', bc);
