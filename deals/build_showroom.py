@@ -1485,6 +1485,7 @@ MODAL_TPL = """
     })();
   </script>
   <script src="/config/se-track.js" defer></script>
+  <script src="/config/se-chat.js" defer></script>
 """
 
 
@@ -3243,6 +3244,7 @@ window.addEventListener('hashchange', function () {
 })();
 </script>
 <script src="/config/se-track.js" defer></script>
+<script src="/config/se-chat.js" defer></script>
 </body>
 </html>
 '''
@@ -4604,6 +4606,7 @@ def render_td_page(data, code, slot=None):
 {TD_JS}
 {THEME_JS}
 <script src="/config/se-track.js" defer></script>
+<script src="/config/se-chat.js" defer></script>
 </body>
 </html>
 '''
