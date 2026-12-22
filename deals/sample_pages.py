@@ -771,6 +771,11 @@ HUB_JS = r"""
   document.body.setAttribute('data-preset', preset);
   var topTitle = document.querySelector('.topline-title');
   if (topTitle) topTitle.textContent = 'EVOLVE GATE · SAMPLE ' + preset.toUpperCase();
+  var icEls = document.querySelectorAll('[data-chan-ic]');
+  for (var ii = 0; ii < icEls.length; ii++) {
+    var idx = parseInt(icEls[ii].getAttribute('data-chan-ic'), 10) - 1;
+    if (cur.icons && cur.icons[idx]) icEls[ii].textContent = cur.icons[idx];
+  }
 
   function txt(sel, v) { var el = document.querySelector(sel); if (el) el.textContent = v; }
 
@@ -1009,7 +1014,7 @@ def _hub_html(payload):
         n = i + 1
         chans.append(
             f'<button type="button" class="chan" data-chan="{n}">'
-            f'<span class="chan-ic" aria-hidden="true">{icons[i]}</span>'
+            f'<span class="chan-ic" aria-hidden="true" data-chan-ic="{n}">{icons[i]}</span>'
             f'<span class="chan-txt"><b data-p="c{n}n">{t["c" + str(n) + "n"]}</b>'
             f'<span data-p="c{n}s">{t["c" + str(n) + "s"]}</span></span>'
             f'<span class="chan-arrow" aria-hidden="true">→</span>'

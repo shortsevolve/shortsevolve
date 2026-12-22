@@ -170,11 +170,11 @@ h1{margin:0; font-size:clamp(24px,7vw,30px); line-height:1.2; letter-spacing:-.0
     <p class="intro" id="intro" data-p="intro">10년 경력의 재활·체형 전문가가 운영하는 소규모 스튜디오입니다. 1:1 개인 수업과 4인 그룹 수업을 운영하며, 수업 예약과 상담을 카카오톡으로 받습니다.</p>
     <h2 class="sec-h" data-i18n="channels_title">5개 채널 바로가기</h2>
     <div class="channels">
-      <button type="button" class="chan" data-chan="1"><span class="chan-ic" aria-hidden="true">WB</span><span class="chan-txt"><b data-p="c1n">공식 홈페이지</b><span data-p="c1s">수업 프로그램·시간표</span></span><span class="chan-arrow" aria-hidden="true">→</span></button>
-      <button type="button" class="chan" data-chan="2"><span class="chan-ic" aria-hidden="true">YT</span><span class="chan-txt"><b data-p="c2n">유튜브</b><span data-p="c2s">동작 교정 영상</span></span><span class="chan-arrow" aria-hidden="true">→</span></button>
-      <button type="button" class="chan" data-chan="3"><span class="chan-ic" aria-hidden="true">IG</span><span class="chan-txt"><b data-p="c3n">인스타그램</b><span data-p="c3s">수업 현장·일상</span></span><span class="chan-arrow" aria-hidden="true">→</span></button>
-      <button type="button" class="chan" data-chan="4"><span class="chan-ic" aria-hidden="true">BK</span><span class="chan-txt"><b data-p="c4n">수업 예약</b><span data-p="c4s">온라인 예약 페이지</span></span><span class="chan-arrow" aria-hidden="true">→</span></button>
-      <button type="button" class="chan" data-chan="5"><span class="chan-ic" aria-hidden="true">KK</span><span class="chan-txt"><b data-p="c5n">카카오톡·전화</b><span data-p="c5s">수업 상담 연결</span></span><span class="chan-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="chan" data-chan="1"><span class="chan-ic" aria-hidden="true" data-chan-ic="1">WB</span><span class="chan-txt"><b data-p="c1n">공식 홈페이지</b><span data-p="c1s">수업 프로그램·시간표</span></span><span class="chan-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="chan" data-chan="2"><span class="chan-ic" aria-hidden="true" data-chan-ic="2">YT</span><span class="chan-txt"><b data-p="c2n">유튜브</b><span data-p="c2s">동작 교정 영상</span></span><span class="chan-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="chan" data-chan="3"><span class="chan-ic" aria-hidden="true" data-chan-ic="3">IG</span><span class="chan-txt"><b data-p="c3n">인스타그램</b><span data-p="c3s">수업 현장·일상</span></span><span class="chan-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="chan" data-chan="4"><span class="chan-ic" aria-hidden="true" data-chan-ic="4">BK</span><span class="chan-txt"><b data-p="c4n">수업 예약</b><span data-p="c4s">온라인 예약 페이지</span></span><span class="chan-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="chan" data-chan="5"><span class="chan-ic" aria-hidden="true" data-chan-ic="5">KK</span><span class="chan-txt"><b data-p="c5n">카카오톡·전화</b><span data-p="c5s">수업 상담 연결</span></span><span class="chan-arrow" aria-hidden="true">→</span></button>
     </div>
     <div class="save-row" style="margin-top:14px">
       <button type="button" class="save" id="vcfBtn">▤ <span data-i18n="save_vcf">연락처 저장 (.vcf)</span></button>
@@ -212,6 +212,11 @@ h1{margin:0; font-size:clamp(24px,7vw,30px); line-height:1.2; letter-spacing:-.0
   document.body.setAttribute('data-preset', preset);
   var topTitle = document.querySelector('.topline-title');
   if (topTitle) topTitle.textContent = 'EVOLVE GATE · SAMPLE ' + preset.toUpperCase();
+  var icEls = document.querySelectorAll('[data-chan-ic]');
+  for (var ii = 0; ii < icEls.length; ii++) {
+    var idx = parseInt(icEls[ii].getAttribute('data-chan-ic'), 10) - 1;
+    if (cur.icons && cur.icons[idx]) icEls[ii].textContent = cur.icons[idx];
+  }
 
   function txt(sel, v) { var el = document.querySelector(sel); if (el) el.textContent = v; }
 
