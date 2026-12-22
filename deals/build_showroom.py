@@ -3526,10 +3526,12 @@ TD_CSS = r"""
   .td-shot-txt{display:flex; flex-direction:column; min-width:0}
   .td-shot-txt b{font-size:12.5px; font-weight:800; color:var(--ink); line-height:1.35; letter-spacing:-.01em; overflow-wrap:anywhere}
   .td-shot-txt span{font-size:10.5px; font-weight:600; color:var(--muted2); line-height:1.4; overflow-wrap:anywhere}
+  .td-shot-easy{margin:0; padding:9px 11px; border:1px solid var(--goldline); border-inline-start:3px solid var(--gold2); border-radius:10px; background:var(--goldsoft); font-size:11.5px; font-weight:600; line-height:1.6; color:var(--ink2); overflow-wrap:anywhere}
   .td-shot-btn{display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; padding:8px 10px; border:0; border-radius:12px; background:var(--ink); color:#F8EEDB; font:inherit; font-size:12px; font-weight:800; line-height:1.3; text-align:center; text-decoration:none; cursor:pointer; transition:background-color .16s ease}
   .td-shot-btn:hover{background:var(--coral)}
   html[data-theme="dark"] .td-shot-btn, html[data-theme="green"] .td-shot-btn{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   .td-shot-frame:focus-visible, .td-shot-btn:focus-visible, .td-preset:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  @media (min-width:601px){.td-shot-btn{margin-top:auto}}
   .td-motion-panel{width:min(420px,100%); text-align:center}
   .td-motion-panel h2{padding-inline-end:40px}
   .td-motion-panel .panel-kicker{padding-inline-end:40px}
@@ -3603,6 +3605,8 @@ TD_CSS = r"""
   @media (max-width:600px){
     .td-gallery{grid-template-columns:1fr; gap:12px}
     .td-shot{display:grid; grid-template-columns:136px minmax(0,1fr); grid-template-areas:"frame cap" "frame btn"; column-gap:14px; row-gap:8px; align-items:center; padding:12px; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:var(--shadow)}
+    .td-shot:has(> .td-shot-easy){grid-template-areas:"frame cap" "frame btn" "easy easy"}
+    .td-shot-easy{grid-area:easy; padding:10px 11px; font-size:12.5px; line-height:1.6}
     .td-shot-frame{grid-area:frame; aspect-ratio:9/16; border-radius:14px; align-self:start}
     .td-shot-cap{grid-area:cap; align-self:end}
     .td-shot-btn{grid-area:btn; align-self:start; min-height:50px; font-size:14px; border-radius:14px; padding:8px 12px; box-shadow:0 8px 18px rgba(169,133,75,.22)}
@@ -4344,6 +4348,7 @@ def render_td_page(data, code, slot=None):
             <span class="td-shot-cta" aria-hidden="true">{esc(t["gallery_btn_hub"])}</span>
           </a>
           <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">②</span><span class="td-shot-txt"><b>{esc(t["gallery_hub_t"])}</b><span>{esc(t["gallery_hub_s"])}</span></span></figcaption>
+          <p class="td-shot-easy">{esc(t["gallery_hub_easy"])}</p>
           <a class="td-shot-btn" id="tdShotHubBtn" href="/deals/sample-hub/?preset=a" target="_blank" rel="noopener">{esc(t["gallery_btn_hub"])}</a>
         </figure>
         <figure class="td-shot">
@@ -4353,6 +4358,7 @@ def render_td_page(data, code, slot=None):
             <span class="td-shot-cta" aria-hidden="true">{esc(t["gallery_btn_motion"])}</span>
           </button>
           <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">③</span><span class="td-shot-txt"><b>{esc(t["gallery_motion_t"])}</b><span>{esc(t["gallery_motion_s"])}</span></span></figcaption>
+          <p class="td-shot-easy">{esc(t["gallery_motion_easy"])}</p>
           <button type="button" class="td-shot-btn" data-td-motion-open>{esc(t["gallery_btn_motion"])}</button>
         </figure>
       </div>
