@@ -1931,6 +1931,33 @@
       .nxi-frame { height: 420px; }
     }
 
+    /* ── 1222 B·D 유료 잠금 · 최신 공식 직통 링크 · 1초 복사 자판기 · 안전 팁 ── */
+    .bd-panel { margin-top: 4px; }
+    .bd-badge { flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--blk-line, var(--line)); background: var(--blk-soft, var(--bg)); color: var(--blk-ink, var(--ink)); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .bd-badge.is-open { background: var(--blk, #0B6B4A); color: #fff; border-color: transparent; }
+    .bd-direct-list { margin: 0; padding: 9px 10px 11px 30px; display: grid; gap: 8px; font-size: 12.5px; color: var(--body, var(--ink)); }
+    .bd-direct-list li { min-width: 0; }
+    .bd-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; font-weight: 800; color: var(--ink); }
+    .bd-item-head em { font-style: normal; font-weight: 600; font-size: 11px; color: var(--muted); }
+    .bd-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bd-link { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 11px; border-radius: 10px; border: 1px solid var(--blk-line, var(--line)); background: var(--surface); color: var(--blk-ink, var(--ink)); font: inherit; font-size: 11.5px; font-weight: 800; text-decoration: none; line-height: 1.3; cursor: pointer; }
+    .bd-link:hover { filter: brightness(1.04); }
+    .bd-link.is-primary { background: var(--blk, #0B6B4A); border-color: transparent; color: #fff; }
+    .bd-link.is-locked { background: var(--bg); color: var(--muted); border-style: dashed; opacity: .88; }
+    .bd-how { margin: 4px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted); }
+    .bd-lock { margin-top: 12px; padding: 13px 14px; border-radius: 14px; border: 1.5px dashed var(--blk-line, var(--line)); background: linear-gradient(160deg, var(--blk-soft, var(--bg)) 0%, var(--surface) 78%); }
+    .bd-lock strong { display: block; font-size: 13px; font-weight: 850; color: var(--ink); line-height: 1.45; }
+    .bd-lock p { margin: 6px 0 0; font-size: 11.5px; line-height: 1.65; color: var(--body, var(--muted)); }
+    .bd-lock .bd-lock-btn { margin-top: 10px; min-height: 44px; padding: 0 14px; border-radius: 11px; border: 0; background: var(--blk, #0B6B4A); color: #fff; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .bd-vend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 9px 10px 10px; }
+    .bd-vend-btn { min-height: 44px; padding: 6px 8px; border-radius: 11px; border: 1.5px solid var(--blk-line, var(--line)); background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; font-weight: 800; line-height: 1.35; cursor: pointer; text-align: center; word-break: keep-all; }
+    .bd-vend-btn.is-locked { background: var(--bg); color: var(--muted); border-style: dashed; }
+    .bd-vend-btn.done { background: var(--blk, #0B6B4A); color: #fff; border-color: transparent; }
+    .bd-safe ul { margin: 0; padding: 10px 14px 12px 30px; display: grid; gap: 5px; font-size: 11.5px; line-height: 1.6; color: var(--body, var(--ink)); }
+    .bd-safe li b { color: var(--ink); }
+    .bd-open-note { margin: 10px 12px 0; padding: 8px 11px; border-radius: 11px; background: var(--blk-soft, var(--bg)); border: 1px solid var(--blk-line, var(--line)); font-size: 11.5px; line-height: 1.6; color: var(--body, var(--ink)); }
+    @media (max-width: 520px) { .bd-vend-grid { grid-template-columns: 1fr; } }
+
     @media (max-width: 768px) {
       .nxi-copy { min-height: 44px !important; }
       .om-legal a, .om-privacy a { display: inline-block; min-height: 44px; line-height: 44px; }
@@ -2187,20 +2214,35 @@
             <div class="nxi-field nxi-span"><label for="bHandleThread">스레드 핸들 / 주소</label><input id="bHandleThread" type="text" maxlength="120" placeholder="@shortsevolve · https://threads.net/@..."></div>
             <div class="nxi-field nxi-span"><label for="bHandleFacebook">페이스북 페이지 주소</label><input id="bHandleFacebook" type="text" maxlength="120" placeholder="https://facebook.com/..."></div>
             <div class="nxi-field nxi-span"><label for="bHandleTiktok">틱톡 핸들 / 주소</label><input id="bHandleTiktok" type="text" maxlength="120" placeholder="@shortsevolve · https://tiktok.com/@..."></div>
+            <div class="nxi-field nxi-span"><label for="bShowroomLink">쇼룸 · 대표 링크 (쇼룸 링크 복사에 사용)</label><input id="bShowroomLink" type="url" maxlength="200" inputmode="url" placeholder="https://... (C 블록 쇼룸 주소 · 스마트스토어 · 예약 링크)"></div>
           </div>
         </details>
-        <div class="nx-step-head"><span class="n">STEP 2</span>확인 · 미리보기 <em>채널 최적화 키트에 담긴 제공 항목 3가지를 확인하고, 내 채널 세팅 템플릿을 확인하세요</em></div>
+        <div class="nx-step-head"><span class="n">STEP 2</span>확인 · 미리보기 <em>1번 유튜브 맛보기는 무료 — 나머지 4채널 직통 링크 · 칸별 복사 자판기 · 안전 팁은 결제 후 열립니다</em></div>
         <div class="nx-provide">
           <strong>최적화 제공 항목 3가지</strong>
           <ul>
             <li><b>채널명 · 프로필 소개글 · 검색 설명란</b> — 내 브랜드와 상품 키워드에 맞춰 다시 씁니다.</li>
             <li><b>해시태그 · 대표 키워드 · 업로드 제목 템플릿</b> — 채널별 컨셉과 업로드 루틴까지 정리합니다.</li>
-            <li><b>안전 업로드 체크리스트</b> — 계정 개설 대행이 아닌, 운영 중인 내 채널 설정에 붙여 넣는 셀프 키트입니다.</li>
+            <li><b>안전 업로드 체크리스트 · 계정 정지 방지 안전 팁</b> — 계정 개설 대행이 아닌, 운영 중인 내 채널 설정에 붙여 넣는 셀프 키트입니다.</li>
           </ul>
         </div>
-        <div class="nxi-kit-card">
-          <div class="nxi-kit-head"><strong>내 5채널 최적화 세팅 템플릿 (실시간)</strong><button type="button" class="nxi-copy" id="bKitCopy">복사하기</button></div>
-          <pre id="bKitOut" class="nxi-pre">채널을 체크하고 위 [5채널 세부 설정]을 입력하면 채널별 채널명·소개글·해시태그·고정 글 템플릿과 체크리스트가 여기에 자동으로 만들어집니다.</pre>
+        <div class="bd-panel" id="bBD" data-bd-block="B">
+          <div class="nxi-kit-card">
+            <div class="nxi-kit-head"><strong>①~⑤ 5대 채널 최신 공식 직통 링크</strong><span class="bd-badge" id="bDirectBadge">맛보기 1번 무료</span></div>
+            <ol class="bd-direct-list" id="bDirectList"></ol>
+          </div>
+          <div class="bd-lock" id="bLockBox" hidden></div>
+          <div class="nxi-kit-card">
+            <div class="nxi-kit-head"><strong>칸별 1초 복사 자판기 · 내 5채널 세팅 템플릿</strong><button type="button" class="nxi-copy is-locked" id="bKitCopy">🔒 전체 복사</button></div>
+            <div class="bd-vend-grid" id="bVendBtns">
+              <button type="button" class="bd-vend-btn is-locked" data-bd="B" data-field="name">🔒 채널명 복사</button>
+              <button type="button" class="bd-vend-btn is-locked" data-bd="B" data-field="bio">🔒 소개글/바이오 복사</button>
+              <button type="button" class="bd-vend-btn is-locked" data-bd="B" data-field="link">🔒 쇼룸 링크 복사</button>
+              <button type="button" class="bd-vend-btn is-locked" data-bd="B" data-field="post">🔒 첫 게시물·해시태그 복사</button>
+            </div>
+            <pre id="bKitOut" class="nxi-pre is-locked">채널을 체크하면 1번 유튜브 맛보기가 여기에 표시됩니다. 전체 세팅 템플릿은 개별 결제 후 열립니다.</pre>
+          </div>
+          <div class="nxi-kit-card bd-safe" id="bSafetyCard" hidden></div>
         </div>
         <div class="nx-step-head nx-step3"><span class="n">STEP 3</span>장바구니 담기 <em>고른 채널을 확인하고 담아 주세요</em></div>
         <div class="nx-add-row">
@@ -2233,7 +2275,7 @@
           <p class="ncc-kicker">C 블록 13만 원 · 대행가 130만 원의 1/10</p>
           <p class="ncc-title">C 블록이 하는 일 — 14개국어 쇼룸 + 국내외 결제 + 모바일 명함·링크허브 셀프 키트</p>
           <p class="ncc-eq">홈피 <b>3만</b> + 14개국어 <b>6만</b> + 국내결제 <b>1만</b> + 해외결제 <b>1만</b> + 모바일 명함 <b>1만</b> + 링크허브 <b>1만</b> = <b>13만 원</b></p>
-          <p class="ncc-note"><b>모바일 명함(1만 원 상당)·링크허브(1만 원 상당) 셀프 키트 포함</b> — 6칸 입력으로 14개국어 쇼룸을 만들고, 국내외 결제 버튼과 모바일 명함·링크허브까지 한 번에 세팅합니다.</p>
+          <p class="ncc-note"><b>모바일 명함(1만 원 상당)·링크허브(1만 원 상당) 셀프 키트 포함</b> — 6칸 입력으로 14개국어 쇼룸을 만들고, 국내외 결제 버튼과 모바일 명함·링크허브까지 한 번에 세팅합니다. 생성되는 쇼룸 안에는 구매자 상호·대표자·이메일·전화가 들어간 <b>기본 이용약관 · 개인정보처리방침 · 문의 동의 체크박스</b>도 자동으로 삽입됩니다.</p>
         </div>
         <!-- C 블록 상단 가이드: 60초 따라하기 영상 슬롯 + 3분 매뉴얼 바로가기 + 내 브랜드로 새로 쓰기 -->
         <div class="nx-c-guide" id="cGuideCard" aria-label="C 블록 초보자 가이드">
@@ -2405,6 +2447,17 @@
             <div class="en-names-field"><label for="fProductEn">영문 상품명</label><input id="fProductEn" type="text" maxlength="80" autocomplete="off" placeholder="예: Gold Membership (2-Year)"></div>
           </div>
         </div>
+
+        <div class="en-names" id="legalInfoBox">
+          <p class="en-names-title">🧾 사업자 정보 <span class="opt">선택 — 쇼룸 이용약관 · 개인정보처리방침 · 문의 폼에 자동 입력</span></p>
+          <p class="hint" id="legalInfoHint">상호는 1번 칸의 브랜드/상호명을 그대로 쓰고, 대표자·이메일·전화번호를 입력하면 14개국어 쇼룸 안에 기본 이용약관 · 개인정보처리방침 · 문의 동의 체크박스가 자동으로 채워집니다.</p>
+          <div class="en-names-grid">
+            <div class="en-names-field"><label for="fOwner">대표자 / 담당자</label><input id="fOwner" type="text" maxlength="40" autocomplete="name" placeholder="예: 홍길동"></div>
+            <div class="en-names-field"><label for="fEmail">이메일</label><input id="fEmail" type="email" maxlength="80" inputmode="email" autocomplete="email" placeholder="hello@example.com"></div>
+            <div class="en-names-field"><label for="fPhone">전화번호</label><input id="fPhone" type="tel" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
+          </div>
+          <p class="hint" id="legalInfoNote">표준 기본 양식으로 자동 생성됩니다 — 실제 사업 내용·관할에 맞게 검토 후 사용해 주세요.</p>
+        </div>
       </section>
 
       <section class="block" aria-labelledby="hPayType">
@@ -2481,7 +2534,7 @@
           <div class="preview-wrap" id="previewWrap">
             <div class="preview-shell" id="previewShell">
               <div class="pv-bar" aria-hidden="true"><i></i><i></i><i></i><span>showroom preview · 14 languages</span></div>
-              <iframe id="previewFrame" title="14개국어 쇼룸 실시간 미리보기" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
+              <iframe id="previewFrame" title="14개국어 쇼룸 실시간 미리보기" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation allow-forms"></iframe>
             </div>
             <div class="lock-layer" id="previewLock" hidden>
               <div class="lock-box" role="alertdialog" aria-labelledby="previewLockTitle">
@@ -2763,9 +2816,10 @@
             <div class="nxi-field nxi-span"><label for="dGtin">GTIN(바코드) 보유 여부</label>
               <select id="dGtin"><option>있음</option><option>없음 — 몰별 예외 신청 필요</option></select>
             </div>
+            <div class="nxi-field nxi-span"><label for="dFeature">핵심 특징·소구점 (쉼표로 구분)</label><input id="dFeature" type="text" maxlength="200" placeholder="예: 방수 30m, 스테인리스 소재, 2년 보증"></div>
           </div>
         </details>
-        <div class="nx-step-head"><span class="n">STEP 2</span>확인 · 미리보기 <em>셀프 키트에 담긴 제공 항목 3가지를 확인하고, 몰별 입점 세팅 체크리스트를 확인하세요</em></div>
+        <div class="nx-step-head"><span class="n">STEP 2</span>확인 · 미리보기 <em>1번 아마존 US 맛보기는 무료 — 나머지 4대 몰 직통 링크 · 칸별 복사 자판기 · 필수 서류 체크리스트는 결제 후 열립니다</em></div>
         <div class="nx-provide">
           <strong>셀프 키트 제공 항목 3가지</strong>
           <ul>
@@ -2774,9 +2828,22 @@
             <li><b>몰별 SEO 상품명 · 태그 · 등록 순서 3단계</b> — 각 몰 판매자 센터 등록 순서까지 안내합니다. 결제·쇼룸(PayPal) 연동은 C 블록에서 다룹니다.</li>
           </ul>
         </div>
-        <div class="nxi-kit-card">
-          <div class="nxi-kit-head"><strong>몰별 입점 세팅 템플릿 · 체크리스트 (실시간)</strong><button type="button" class="nxi-copy" id="dKitCopy">복사하기</button></div>
-          <pre id="dKitOut" class="nxi-pre">입점할 몰을 체크하고 위 [입점 세부 설정]을 입력하면 몰별 KYC 서류·피드 규격·상품명 템플릿·등록 순서 체크리스트가 여기에 자동으로 만들어집니다.</pre>
+        <div class="bd-panel" id="dBD" data-bd-block="D">
+          <div class="nxi-kit-card">
+            <div class="nxi-kit-head"><strong>①~⑤ 5대 글로벌 몰 최신 공식 직통 링크</strong><span class="bd-badge" id="dDirectBadge">맛보기 1번 무료</span></div>
+            <ol class="bd-direct-list" id="dDirectList"></ol>
+          </div>
+          <div class="bd-lock" id="dLockBox" hidden></div>
+          <div class="nxi-kit-card">
+            <div class="nxi-kit-head"><strong>칸별 1초 복사 자판기 · 몰별 입점 세팅 템플릿</strong><button type="button" class="nxi-copy is-locked" id="dKitCopy">🔒 전체 복사</button></div>
+            <div class="bd-vend-grid" id="dVendBtns">
+              <button type="button" class="bd-vend-btn is-locked" data-bd="D" data-field="title">🔒 영문/현지어 제목 복사</button>
+              <button type="button" class="bd-vend-btn is-locked" data-bd="D" data-field="feature">🔒 핵심 특징 복사</button>
+              <button type="button" class="bd-vend-btn is-locked" data-bd="D" data-field="desc">🔒 상세 설명 복사</button>
+              <button type="button" class="bd-vend-btn is-locked" data-bd="D" data-field="docs">🔒 필수 서류 체크리스트</button>
+            </div>
+            <pre id="dKitOut" class="nxi-pre is-locked">몰을 체크하면 1번 아마존 US 맛보기가 여기에 표시됩니다. 전체 입점 세팅 템플릿은 개별 결제 후 열립니다.</pre>
+          </div>
         </div>
         <div class="nx-step-head nx-step3"><span class="n">STEP 3</span>장바구니 담기 <em>고른 몰을 확인하고 담아 주세요 — 5대 몰 전체 5만 원</em></div>
         <div class="nx-add-row">
@@ -2932,6 +2999,362 @@
       th: { htmlLang: "th", short: "TH", title: "ไทย", badge: "โชว์รูมทางการ", priceLabel: "ราคา", secure: "คุณจะถูกนำไปยังลิงก์ทางการอย่างปลอดภัย", videoTitle: "ชมก่อนในวิดีโอสั้น 17 วินาที", videoNote: "ตั้งแต่ฮุก 5 วินาทีแรกจนถึงการ์ดปิดท้าย 17 วินาที — สร้างวิดีโอเฉพาะสำหรับโชว์รูมนี้ด้วยชุดออกแบบวิดีโอ A", videoSteps: "0–5 วิ ฮุก → 6–11 วิ เปรียบเทียบจุดเด่น → 12–17 วิ การ์ดปิดท้าย", faqTitle: "คำถามที่พบบ่อย", made: "สร้างด้วย NEXT EVOLVE สมาร์ทเว็บบิลเดอร์", videoOpen: "เปิดวิดีโอในแท็บใหม่", imgTitle: "พื้นที่รูปสินค้า", imgNote: "ใส่ URL รูปสินค้าเพื่อแสดงที่นี่" },
       id: { htmlLang: "id", short: "ID", title: "Bahasa Indonesia", badge: "SHOWROOM RESMI", priceLabel: "Harga", secure: "Anda akan diarahkan dengan aman ke tautan resmi.", videoTitle: "Lihat dulu dalam video singkat 17 detik", videoNote: "Dari hook 5 detik hingga endcard 17 detik — buat video khusus untuk showroom ini dengan Kit Desain Video A.", videoSteps: "0–5 dtk hook → 6–11 dtk perbandingan inti → 12–17 dtk endcard", faqTitle: "Pertanyaan Umum", made: "Dibuat dengan NEXT EVOLVE Smart Web Builder", videoOpen: "Buka video di tab baru", imgTitle: "Area gambar produk", imgNote: "Masukkan URL foto produk untuk menampilkannya di sini" },
       vi: { htmlLang: "vi", short: "VI", title: "Tiếng Việt", badge: "SHOWROOM CHÍNH THỨC", priceLabel: "Giá", secure: "Bạn sẽ được chuyển an toàn đến trang chính thức.", videoTitle: "Xem trước trong video ngắn 17 giây", videoNote: "Từ móc câu 5 giây đến thẻ cuối 17 giây — tạo video riêng cho showroom này bằng Bộ thiết kế video A.", videoSteps: "0–5 giây móc câu → 6–11 giây so sánh chính → 12–17 giây thẻ cuối", faqTitle: "Câu hỏi thường gặp", made: "Được tạo bằng NEXT EVOLVE Smart Web Builder", videoOpen: "Mở video trong tab mới", imgTitle: "Khu vực ảnh sản phẩm", imgNote: "Thêm URL ảnh sản phẩm để hiển thị tại đây" }
+    };
+    /* =========================================================
+       2026-12-22 · C 쇼룸 HTML 자동 삽입 — 구매자 기본 이용약관 · 개인정보처리방침 · 문의 동의 체크박스 (14개국어)
+       {brand} {product} {owner} {email} {phone} 자리표시자는 쇼룸 스크립트가 구매자 입력값으로 치환합니다.
+       ========================================================= */
+    var SH_LEGAL = {
+      ko: {
+        legalTitle: "이용약관 · 개인정보처리방침", openTerms: "이용약관 보기", openPrivacy: "개인정보처리방침 보기", close: "닫기",
+        termsTitle: "이용약관", privacyTitle: "개인정보처리방침", bizTitle: "사업자 정보", bizOwner: "대표자", bizEmail: "이메일", bizPhone: "전화",
+        terms: [
+          "제1조(목적) 본 약관은 {brand}(이하 “판매자”)이 운영하는 본 쇼룸에서 제공하는 상품·서비스의 이용 조건과 절차를 정합니다.",
+          "제2조(사업자 정보) 상호 {brand} · 대표자 {owner} · 이메일 {email} · 전화 {phone}",
+          "제3조(주문·결제) 이용자는 쇼룸의 구매·예약 버튼을 통해 주문하며, 결제는 연결된 공식 결제 페이지에서 진행됩니다.",
+          "제4조(제공) 상품·서비스의 제공 시기와 방법은 상품 안내 및 결제 페이지에 표시된 내용에 따릅니다.",
+          "제5조(청약철회·환불) 관련 법령에 따라 이용 개시 전에는 청약철회가 가능하며, 디지털 콘텐츠는 이용 개시 후 제한될 수 있습니다.",
+          "제6조(개인정보) 판매자는 주문·문의 응대에 필요한 최소한의 정보만 수집·이용하며, 자세한 내용은 개인정보처리방침에 따릅니다.",
+          "제7조(문의·분쟁) 본 약관에 관한 문의는 {email} · {phone}로 연락해 주세요. 분쟁은 판매자 소재지의 관련 법령과 절차에 따릅니다."
+        ],
+        privacy: [
+          "1. 수집 항목: 문의·주문 시 이름, 이메일, 전화번호, 문의 내용",
+          "2. 수집 목적: 주문·문의 응대, 상품·서비스 안내",
+          "3. 보유 기간: 목적 달성 후 지체 없이 파기 (관계 법령에 따라 보존이 필요한 경우 해당 기간 보존)",
+          "4. 제3자 제공: 법령에 근거한 경우를 제외하고 제공하지 않습니다. 결제는 연결된 결제 대행사에서 처리됩니다.",
+          "5. 이용자의 권리: 열람·정정·삭제·처리정지를 요청할 수 있습니다. 문의: {email}",
+          "6. 보호 책임자: {owner} · {email} · {phone}"
+        ],
+        askTitle: "문의하기", askNote: "궁금한 점을 남겨 주시면 판매자가 답변드립니다.", askName: "이름", askContact: "이메일 또는 연락처", askMessage: "문의 내용",
+        askAgree: "개인정보 수집·이용 및 문의 응대에 동의합니다. (필수)", askAgreeErr: "개인정보 수집·이용에 동의해 주세요.", askFieldsErr: "이름·연락처·문의 내용을 모두 입력해 주세요.",
+        askSubmit: "문의 보내기", askSuccess: "문의 내용이 정리되었습니다. 아래 버튼으로 판매자 이메일로 보내 주세요.", askMail: "이메일로 문의 보내기", askCopy: "문의 내용 복사", askCopied: "문의 내용을 복사했습니다.",
+        askNoEmail: "판매자 이메일이 아직 등록되지 않았습니다. 아래 문의 내용을 복사해 판매자에게 전달해 주세요.", askCopyFail: "복사에 실패했어요. 문의 내용을 길게 눌러 직접 복사해 주세요."
+      },
+      en: {
+        legalTitle: "Terms · Privacy", openTerms: "View Terms", openPrivacy: "View Privacy Policy", close: "Close",
+        termsTitle: "Terms of Service", privacyTitle: "Privacy Policy", bizTitle: "Seller Information", bizOwner: "Representative", bizEmail: "Email", bizPhone: "Phone",
+        terms: [
+          "1. Purpose — These terms set out the conditions and procedure for using the products and services offered in this showroom operated by {brand} (the “Seller”).",
+          "2. Seller information — {brand} · Representative: {owner} · Email: {email} · Phone: {phone}",
+          "3. Orders and payment — You place an order through the showroom's buy or booking button, and payment is completed on the linked official checkout page.",
+          "4. Delivery — The timing and method of providing products or services follow the information shown on the product page and checkout page.",
+          "5. Cancellation and refunds — Where permitted by applicable law, you may cancel before use begins; for digital content, cancellation may be restricted after use begins.",
+          "6. Personal data — The Seller collects and uses only the minimum information needed to handle orders and inquiries, as described in the Privacy Policy.",
+          "7. Contact and disputes — Questions about these terms: {email} · {phone}. Disputes are handled under the applicable laws and procedures of the Seller's jurisdiction."
+        ],
+        privacy: [
+          "1. Data collected — Name, email, phone number and message content when you submit an inquiry or order.",
+          "2. Purpose — Responding to orders and inquiries and providing product or service information.",
+          "3. Retention — Destroyed without delay after the purpose is fulfilled, unless retention is required by law.",
+          "4. Third parties — Not provided except as required by law. Payment is processed by the linked payment provider.",
+          "5. Your rights — You may request access, correction, deletion or restriction. Contact: {email}",
+          "6. Contact — {owner} · {email} · {phone}"
+        ],
+        askTitle: "Contact", askNote: "Leave a question and the Seller will reply.", askName: "Name", askContact: "Email or phone", askMessage: "Message",
+        askAgree: "I agree to the collection and use of my personal data to handle this inquiry. (Required)", askAgreeErr: "Please agree to the collection and use of personal data.", askFieldsErr: "Please fill in your name, contact and message.",
+        askSubmit: "Send inquiry", askSuccess: "Your inquiry is ready. Use the button below to send it to the Seller by email.", askMail: "Send by email", askCopy: "Copy message", askCopied: "Message copied.",
+        askNoEmail: "The Seller's email is not registered yet. Please copy the message below and send it to the Seller.", askCopyFail: "Copy failed. Please select and copy the message manually."
+      },
+      ja: {
+        legalTitle: "利用規約・プライバシーポリシー", openTerms: "利用規約を見る", openPrivacy: "プライバシーポリシーを見る", close: "閉じる",
+        termsTitle: "利用規約", privacyTitle: "プライバシーポリシー", bizTitle: "事業者情報", bizOwner: "代表者", bizEmail: "メール", bizPhone: "電話",
+        terms: [
+          "第1条（目的）本規約は、{brand}（以下「販売者」）が運営する本ショールームで提供する商品・サービスの利用条件と手続きを定めます。",
+          "第2条（事業者情報）屋号 {brand}・代表者 {owner}・メール {email}・電話 {phone}",
+          "第3条（注文・決済）利用者はショールームの購入・予約ボタンから注文し、決済はリンク先の公式決済ページで行われます。",
+          "第4条（提供）商品・サービスの提供時期と方法は、商品案内および決済ページの表示に従います。",
+          "第5条（キャンセル・返金）関連法令に従い、利用開始前はキャンセルが可能です。デジタルコンテンツは利用開始後に制限される場合があります。",
+          "第6条（個人情報）販売者は注文・お問い合わせ対応に必要な最小限の情報のみを収集・利用し、詳細はプライバシーポリシーに従います。",
+          "第7条（お問い合わせ・紛争）本規約に関するお問い合わせ: {email}・{phone}。紛争は販売者所在地の関連法令と手続きに従います。"
+        ],
+        privacy: [
+          "1. 取得する情報: お問い合わせ・ご注文時の氏名、メールアドレス、電話番号、お問い合わせ内容",
+          "2. 利用目的: ご注文・お問い合わせへの対応、商品・サービスのご案内",
+          "3. 保有期間: 目的達成後、遅滞なく破棄します（法令により保存が必要な場合は当該期間保存）。",
+          "4. 第三者提供: 法令に基づく場合を除き提供しません。決済は連携する決済事業者が処理します。",
+          "5. 利用者の権利: 開示・訂正・削除・利用停止を請求できます。お問い合わせ: {email}",
+          "6. 管理責任者: {owner}・{email}・{phone}"
+        ],
+        askTitle: "お問い合わせ", askNote: "ご質問を残していただければ販売者がお答えします。", askName: "お名前", askContact: "メールまたは電話番号", askMessage: "お問い合わせ内容",
+        askAgree: "個人情報の収集・利用およびお問い合わせ対応に同意します。（必須）", askAgreeErr: "個人情報の収集・利用に同意してください。", askFieldsErr: "お名前・連絡先・お問い合わせ内容をすべて入力してください。",
+        askSubmit: "送信する", askSuccess: "お問い合わせ内容をまとめました。下のボタンから販売者のメールで送信してください。", askMail: "メールで送信", askCopy: "内容をコピー", askCopied: "お問い合わせ内容をコピーしました。",
+        askNoEmail: "販売者のメールアドレスがまだ登録されていません。下の内容をコピーして販売者へお送りください。", askCopyFail: "コピーに失敗しました。内容を長押しして手動でコピーしてください。"
+      },
+      zh: {
+        legalTitle: "服务条款 · 隐私政策", openTerms: "查看服务条款", openPrivacy: "查看隐私政策", close: "关闭",
+        termsTitle: "服务条款", privacyTitle: "隐私政策", bizTitle: "经营者信息", bizOwner: "负责人", bizEmail: "邮箱", bizPhone: "电话",
+        terms: [
+          "第1条（目的）本条款规定 {brand}（以下“销售方”）运营的本展厅所提供商品和服务的使用条件与流程。",
+          "第2条（经营者信息）商号 {brand} · 负责人 {owner} · 邮箱 {email} · 电话 {phone}",
+          "第3条（下单与支付）用户通过展厅的购买或预约按钮下单，支付在链接的官方支付页面完成。",
+          "第4条（提供）商品和服务的提供时间与方式以商品页面和支付页面的说明为准。",
+          "第5条（取消与退款）依相关法律，使用开始前可取消；数字内容在使用开始后可能受到限制。",
+          "第6条（个人信息）销售方仅收集和利用处理订单与咨询所需的最少信息，详情见隐私政策。",
+          "第7条（咨询与争议）有关本条款的咨询：{email} · {phone}。争议按销售方所在地的相关法律与程序处理。"
+        ],
+        privacy: [
+          "1. 收集项目：咨询或下单时的姓名、邮箱、电话、咨询内容",
+          "2. 收集目的：处理订单与咨询、提供商品与服务信息",
+          "3. 保存期限：达到目的后立即销毁（法律要求保存的，按规定期限保存）。",
+          "4. 向第三方提供：除法律要求外不提供。支付由链接的支付机构处理。",
+          "5. 用户权利：可要求查阅、更正、删除或停止处理。联系：{email}",
+          "6. 负责人：{owner} · {email} · {phone}"
+        ],
+        askTitle: "咨询", askNote: "请留下您的问题，销售方会为您答复。", askName: "姓名", askContact: "邮箱或电话", askMessage: "咨询内容",
+        askAgree: "同意收集和利用个人信息以处理本次咨询。（必选）", askAgreeErr: "请同意收集和利用个人信息。", askFieldsErr: "请填写姓名、联系方式和咨询内容。",
+        askSubmit: "发送咨询", askSuccess: "咨询内容已整理好。请用下方按钮通过邮箱发送给销售方。", askMail: "通过邮箱发送", askCopy: "复制内容", askCopied: "已复制咨询内容。",
+        askNoEmail: "销售方邮箱尚未登记。请复制下方内容并发送给销售方。", askCopyFail: "复制失败。请长按内容手动复制。"
+      },
+      es: {
+        legalTitle: "Términos · Privacidad", openTerms: "Ver términos", openPrivacy: "Ver política de privacidad", close: "Cerrar",
+        termsTitle: "Términos del servicio", privacyTitle: "Política de privacidad", bizTitle: "Información del vendedor", bizOwner: "Responsable", bizEmail: "Correo", bizPhone: "Teléfono",
+        terms: [
+          "1. Objeto — Estas condiciones regulan el uso de los productos y servicios ofrecidos en este showroom operado por {brand} (el «Vendedor»).",
+          "2. Datos del Vendedor — {brand} · Responsable: {owner} · Correo: {email} · Teléfono: {phone}",
+          "3. Pedidos y pago — El pedido se realiza con el botón de compra o reserva y el pago se completa en la página oficial enlazada.",
+          "4. Entrega — El plazo y la forma de entrega se indican en la ficha del producto y en la página de pago.",
+          "5. Cancelación y reembolsos — Según la ley aplicable, puede cancelar antes de iniciar el uso; en contenidos digitales puede limitarse tras el inicio del uso.",
+          "6. Datos personales — El Vendedor solo recoge lo mínimo necesario para atender pedidos y consultas, según la Política de Privacidad.",
+          "7. Contacto y disputas — Consultas: {email} · {phone}. Las disputas se rigen por la legislación aplicable en la jurisdicción del Vendedor."
+        ],
+        privacy: [
+          "1. Datos recogidos — Nombre, correo, teléfono y contenido de la consulta al enviar una consulta o pedido.",
+          "2. Finalidad — Atender pedidos y consultas e informar sobre productos o servicios.",
+          "3. Conservación — Se eliminan sin demora al cumplir su finalidad, salvo obligación legal.",
+          "4. Terceros — No se ceden salvo obligación legal. El pago lo procesa el proveedor enlazado.",
+          "5. Sus derechos — Puede solicitar acceso, rectificación, supresión o limitación. Contacto: {email}",
+          "6. Responsable — {owner} · {email} · {phone}"
+        ],
+        askTitle: "Contacto", askNote: "Déjenos su consulta y el Vendedor le responderá.", askName: "Nombre", askContact: "Correo o teléfono", askMessage: "Consulta",
+        askAgree: "Acepto la recogida y el uso de mis datos personales para atender esta consulta. (Obligatorio)", askAgreeErr: "Acepte la recogida y el uso de datos personales.", askFieldsErr: "Complete nombre, contacto y consulta.",
+        askSubmit: "Enviar consulta", askSuccess: "Su consulta está lista. Use el botón de abajo para enviarla al Vendedor por correo.", askMail: "Enviar por correo", askCopy: "Copiar consulta", askCopied: "Consulta copiada.",
+        askNoEmail: "El correo del Vendedor aún no está registrado. Copie el texto y envíelo al Vendedor.", askCopyFail: "No se pudo copiar. Seleccione y copie el texto manualmente."
+      },
+      fr: {
+        legalTitle: "Conditions · Confidentialité", openTerms: "Voir les conditions", openPrivacy: "Voir la politique de confidentialité", close: "Fermer",
+        termsTitle: "Conditions d'utilisation", privacyTitle: "Politique de confidentialité", bizTitle: "Informations du vendeur", bizOwner: "Responsable", bizEmail: "E-mail", bizPhone: "Téléphone",
+        terms: [
+          "1. Objet — Ces conditions fixent les modalités d'utilisation des produits et services proposés dans ce showroom exploité par {brand} (le « Vendeur »).",
+          "2. Informations du Vendeur — {brand} · Responsable : {owner} · E-mail : {email} · Téléphone : {phone}",
+          "3. Commandes et paiement — La commande se passe via le bouton d'achat ou de réservation ; le paiement s'effectue sur la page officielle liée.",
+          "4. Fourniture — Les délais et modalités sont indiqués sur la fiche produit et la page de paiement.",
+          "5. Annulation et remboursement — Conformément à la loi, l'annulation est possible avant le début de l'utilisation ; pour les contenus numériques, elle peut être limitée après le début d'utilisation.",
+          "6. Données personnelles — Le Vendeur ne collecte que le minimum nécessaire aux commandes et demandes, selon la Politique de confidentialité.",
+          "7. Contact et litiges — Questions : {email} · {phone}. Les litiges relèvent des lois applicables de la juridiction du Vendeur."
+        ],
+        privacy: [
+          "1. Données collectées — Nom, e-mail, téléphone et contenu du message lors d'une demande ou commande.",
+          "2. Finalité — Répondre aux commandes et demandes et informer sur les produits ou services.",
+          "3. Conservation — Supprimées sans délai après la finalité, sauf obligation légale.",
+          "4. Tiers — Non communiquées sauf obligation légale. Le paiement est traité par le prestataire lié.",
+          "5. Vos droits — Accès, rectification, suppression ou limitation sur demande. Contact : {email}",
+          "6. Responsable — {owner} · {email} · {phone}"
+        ],
+        askTitle: "Contact", askNote: "Laissez votre question, le Vendeur vous répondra.", askName: "Nom", askContact: "E-mail ou téléphone", askMessage: "Message",
+        askAgree: "J'accepte la collecte et l'utilisation de mes données personnelles pour traiter cette demande. (Obligatoire)", askAgreeErr: "Veuillez accepter la collecte et l'utilisation des données personnelles.", askFieldsErr: "Veuillez renseigner le nom, le contact et le message.",
+        askSubmit: "Envoyer la demande", askSuccess: "Votre demande est prête. Utilisez le bouton ci-dessous pour l'envoyer au Vendeur par e-mail.", askMail: "Envoyer par e-mail", askCopy: "Copier le message", askCopied: "Message copié.",
+        askNoEmail: "L'e-mail du Vendeur n'est pas encore enregistré. Copiez le message ci-dessous et envoyez-le au Vendeur.", askCopyFail: "Échec de la copie. Sélectionnez le message et copiez-le manuellement."
+      },
+      hi: {
+        legalTitle: "शर्तें · गोपनीयता", openTerms: "शर्तें देखें", openPrivacy: "गोपनीयता नीति देखें", close: "बंद करें",
+        termsTitle: "सेवा शर्तें", privacyTitle: "गोपनीयता नीति", bizTitle: "विक्रेता जानकारी", bizOwner: "प्रतिनिधि", bizEmail: "ईमेल", bizPhone: "फ़ोन",
+        terms: [
+          "1. उद्देश्य — ये शर्तें {brand} (“विक्रेता”) द्वारा संचालित इस शोरूम में दी जाने वाली वस्तुओं और सेवाओं के उपयोग की शर्तें और प्रक्रिया तय करती हैं।",
+          "2. विक्रेता की जानकारी — {brand} · प्रतिनिधि: {owner} · ईमेल: {email} · फ़ोन: {phone}",
+          "3. ऑर्डर और भुगतान — ऑर्डर शोरूम के खरीद/बुकिंग बटन से किया जाता है और भुगतान लिंक किए गए आधिकारिक पेमेंट पेज पर होता है।",
+          "4. वितरण — वस्तु या सेवा देने का समय और तरीका उत्पाद पेज और भुगतान पेज पर दी गई जानकारी के अनुसार होता है।",
+          "5. रद्दीकरण और रिफ़ंड — लागू कानून के अनुसार उपयोग शुरू होने से पहले रद्द किया जा सकता है; डिजिटल सामग्री में उपयोग शुरू होने के बाद सीमा हो सकती है।",
+          "6. व्यक्तिगत जानकारी — विक्रेता केवल ऑर्डर और पूछताछ के लिए आवश्यक न्यूनतम जानकारी एकत्र करता है, विवरण गोपनीयता नीति में है।",
+          "7. संपर्क और विवाद — पूछताछ: {email} · {phone}। विवाद विक्रेता के क्षेत्राधिकार के लागू कानूनों के अनुसार हल होंगे।"
+        ],
+        privacy: [
+          "1. एकत्र जानकारी — पूछताछ या ऑर्डर के समय नाम, ईमेल, फ़ोन नंबर और संदेश।",
+          "2. उद्देश्य — ऑर्डर और पूछताछ का उत्तर देना तथा उत्पाद/सेवा की जानकारी देना।",
+          "3. अवधि — उद्देश्य पूरा होने पर तुरंत मिटा दी जाती है, सिवाय कानूनी आवश्यकता के।",
+          "4. तीसरे पक्ष — कानूनी आवश्यकता को छोड़कर साझा नहीं की जाती। भुगतान लिंक किए गए पेमेंट प्रदाता द्वारा होता है।",
+          "5. आपके अधिकार — देखने, सुधारने, हटाने या रोकने का अनुरोध कर सकते हैं। संपर्क: {email}",
+          "6. संपर्क अधिकारी — {owner} · {email} · {phone}"
+        ],
+        askTitle: "संपर्क", askNote: "अपना प्रश्न छोड़ें, विक्रेता उत्तर देगा।", askName: "नाम", askContact: "ईमेल या फ़ोन", askMessage: "संदेश",
+        askAgree: "मैं इस पूछताछ के लिए अपनी व्यक्तिगत जानकारी एकत्र और उपयोग करने से सहमत हूँ। (आवश्यक)", askAgreeErr: "कृपया व्यक्तिगत जानकारी के संग्रह और उपयोग से सहमत हों।", askFieldsErr: "कृपया नाम, संपर्क और संदेश भरें।",
+        askSubmit: "पूछताछ भेजें", askSuccess: "आपकी पूछताछ तैयार है। नीचे के बटन से विक्रेता के ईमेल पर भेजें।", askMail: "ईमेल से भेजें", askCopy: "संदेश कॉपी करें", askCopied: "संदेश कॉपी हो गया।",
+        askNoEmail: "विक्रेता का ईमेल अभी दर्ज नहीं है। नीचे का संदेश कॉपी कर विक्रेता को भेजें।", askCopyFail: "कॉपी विफल। संदेश को चुनकर मैन्युअल रूप से कॉपी करें।"
+      },
+      de: {
+        legalTitle: "Bedingungen · Datenschutz", openTerms: "Bedingungen ansehen", openPrivacy: "Datenschutzerklärung ansehen", close: "Schließen",
+        termsTitle: "Nutzungsbedingungen", privacyTitle: "Datenschutzerklärung", bizTitle: "Verkäuferangaben", bizOwner: "Vertretung", bizEmail: "E-Mail", bizPhone: "Telefon",
+        terms: [
+          "1. Zweck — Diese Bedingungen regeln die Nutzung der Produkte und Leistungen in diesem Showroom von {brand} („Verkäufer“).",
+          "2. Verkäuferangaben — {brand} · Vertretung: {owner} · E-Mail: {email} · Telefon: {phone}",
+          "3. Bestellung und Zahlung — Die Bestellung erfolgt über die Kauf- oder Buchungsschaltfläche; die Zahlung wird auf der verlinkten offiziellen Zahlungsseite abgeschlossen.",
+          "4. Bereitstellung — Zeitpunkt und Art der Bereitstellung richten sich nach den Angaben auf der Produkt- und Zahlungsseite.",
+          "5. Widerruf und Erstattung — Nach geltendem Recht ist ein Widerruf vor Nutzungsbeginn möglich; bei digitalen Inhalten kann er nach Nutzungsbeginn eingeschränkt sein.",
+          "6. Personenbezogene Daten — Der Verkäufer erhebt nur die für Bestellungen und Anfragen nötigen Mindestdaten gemäß der Datenschutzerklärung.",
+          "7. Kontakt und Streitfälle — Anfragen: {email} · {phone}. Streitfälle richten sich nach dem anwendbaren Recht am Sitz des Verkäufers."
+        ],
+        privacy: [
+          "1. Erhobene Daten — Name, E-Mail, Telefonnummer und Nachrichteninhalt bei Anfrage oder Bestellung.",
+          "2. Zweck — Bearbeitung von Bestellungen und Anfragen sowie Information über Produkte und Leistungen.",
+          "3. Speicherdauer — Löschung unverzüglich nach Zweckerreichung, soweit keine gesetzliche Aufbewahrungspflicht besteht.",
+          "4. Dritte — Keine Weitergabe außer bei gesetzlicher Pflicht. Zahlungen verarbeitet der verlinkte Zahlungsanbieter.",
+          "5. Ihre Rechte — Auskunft, Berichtigung, Löschung oder Einschränkung auf Anfrage. Kontakt: {email}",
+          "6. Verantwortlich — {owner} · {email} · {phone}"
+        ],
+        askTitle: "Kontakt", askNote: "Hinterlassen Sie Ihre Frage, der Verkäufer antwortet Ihnen.", askName: "Name", askContact: "E-Mail oder Telefon", askMessage: "Nachricht",
+        askAgree: "Ich stimme der Erhebung und Nutzung meiner Daten zur Bearbeitung dieser Anfrage zu. (Erforderlich)", askAgreeErr: "Bitte stimmen Sie der Erhebung und Nutzung personenbezogener Daten zu.", askFieldsErr: "Bitte Name, Kontakt und Nachricht ausfüllen.",
+        askSubmit: "Anfrage senden", askSuccess: "Ihre Anfrage ist fertig. Senden Sie sie unten per E-Mail an den Verkäufer.", askMail: "Per E-Mail senden", askCopy: "Nachricht kopieren", askCopied: "Nachricht kopiert.",
+        askNoEmail: "Die E-Mail des Verkäufers ist noch nicht hinterlegt. Bitte kopieren Sie die Nachricht und senden Sie sie an den Verkäufer.", askCopyFail: "Kopieren fehlgeschlagen. Bitte die Nachricht markieren und manuell kopieren."
+      },
+      ar: {
+        legalTitle: "الشروط · الخصوصية", openTerms: "عرض الشروط", openPrivacy: "عرض سياسة الخصوصية", close: "إغلاق",
+        termsTitle: "شروط الخدمة", privacyTitle: "سياسة الخصوصية", bizTitle: "معلومات البائع", bizOwner: "المسؤول", bizEmail: "البريد", bizPhone: "الهاتف",
+        terms: [
+          "1. الغرض — تنظم هذه الشروط أحكام وإجراءات استخدام المنتجات والخدمات المعروضة في هذا المعرض الذي يديره {brand} (“البائع”).",
+          "2. بيانات البائع — {brand} · المسؤول: {owner} · البريد: {email} · الهاتف: {phone}",
+          "3. الطلب والدفع — يتم الطلب عبر زر الشراء أو الحجز، ويُستكمل الدفع في صفحة الدفع الرسمية المرتبطة.",
+          "4. التوريد — يتبع موعد وأسلوب تقديم المنتج أو الخدمة ما هو مذكور في صفحة المنتج وصفحة الدفع.",
+          "5. الإلغاء والاسترداد — وفقًا للقانون المعمول به يمكن الإلغاء قبل بدء الاستخدام، وقد يكون مقيدًا للمحتوى الرقمي بعد بدء الاستخدام.",
+          "6. البيانات الشخصية — يجمع البائع الحد الأدنى من المعلومات اللازمة للطلبات والاستفسارات وفق سياسة الخصوصية.",
+          "7. التواصل والنزاعات — الاستفسارات: {email} · {phone}. تُحل النزاعات وفق القوانين المعمول بها في نطاق اختصاص البائع."
+        ],
+        privacy: [
+          "1. البيانات المجمعة — الاسم والبريد الإلكتروني ورقم الهاتف ومحتوى الرسالة عند الاستفسار أو الطلب.",
+          "2. الغرض — الرد على الطلبات والاستفسارات وتقديم معلومات المنتجات والخدمات.",
+          "3. مدة الاحتفاظ — تُحذف فور انتهاء الغرض ما لم يوجد التزام قانوني بالاحتفاظ.",
+          "4. الأطراف الثالثة — لا تُشارك إلا إذا اقتضى القانون ذلك. تتم المدفوعات عبر مزود الدفع المرتبط.",
+          "5. حقوقك — يمكنك طلب الاطلاع أو التصحيح أو الحذف أو التقييد. التواصل: {email}",
+          "6. المسؤول — {owner} · {email} · {phone}"
+        ],
+        askTitle: "تواصل معنا", askNote: "اترك سؤالك وسيرد عليك البائع.", askName: "الاسم", askContact: "البريد أو الهاتف", askMessage: "الرسالة",
+        askAgree: "أوافق على جمع واستخدام بياناتي الشخصية لمعالجة هذا الاستفسار. (مطلوب)", askAgreeErr: "يرجى الموافقة على جمع واستخدام البيانات الشخصية.", askFieldsErr: "يرجى إدخال الاسم ووسيلة التواصل والرسالة.",
+        askSubmit: "إرسال الاستفسار", askSuccess: "استفسارك جاهز. استخدم الزر أدناه لإرساله إلى البائع عبر البريد.", askMail: "إرسال بالبريد", askCopy: "نسخ الرسالة", askCopied: "تم نسخ الرسالة.",
+        askNoEmail: "لم يُسجَّل بريد البائع بعد. انسخ الرسالة أدناه وأرسلها إلى البائع.", askCopyFail: "فشل النسخ. يرجى تحديد الرسالة ونسخها يدويًا."
+      },
+      pt: {
+        legalTitle: "Termos · Privacidade", openTerms: "Ver termos", openPrivacy: "Ver política de privacidade", close: "Fechar",
+        termsTitle: "Termos de Serviço", privacyTitle: "Política de Privacidade", bizTitle: "Dados do Vendedor", bizOwner: "Responsável", bizEmail: "E-mail", bizPhone: "Telefone",
+        terms: [
+          "1. Objetivo — Estes termos definem as condições e o procedimento de uso dos produtos e serviços oferecidos neste showroom operado por {brand} (o “Vendedor”).",
+          "2. Dados do Vendedor — {brand} · Responsável: {owner} · E-mail: {email} · Telefone: {phone}",
+          "3. Pedidos e pagamento — O pedido é feito pelo botão de compra ou reserva e o pagamento é concluído na página oficial vinculada.",
+          "4. Fornecimento — O prazo e a forma de entrega seguem as informações da página do produto e do pagamento.",
+          "5. Cancelamento e reembolso — Conforme a lei aplicável, é possível cancelar antes do início do uso; em conteúdo digital pode haver restrição após o início.",
+          "6. Dados pessoais — O Vendedor coleta apenas o mínimo necessário para pedidos e atendimento, conforme a Política de Privacidade.",
+          "7. Contato e disputas — Dúvidas: {email} · {phone}. Disputas seguem a legislação aplicável na jurisdição do Vendedor."
+        ],
+        privacy: [
+          "1. Dados coletados — Nome, e-mail, telefone e teor da mensagem ao enviar uma consulta ou pedido.",
+          "2. Finalidade — Responder a pedidos e consultas e informar sobre produtos ou serviços.",
+          "3. Retenção — Excluídos sem demora após a finalidade, salvo obrigação legal.",
+          "4. Terceiros — Não compartilhados salvo obrigação legal. O pagamento é processado pelo provedor vinculado.",
+          "5. Seus direitos — Pode solicitar acesso, correção, exclusão ou limitação. Contato: {email}",
+          "6. Responsável — {owner} · {email} · {phone}"
+        ],
+        askTitle: "Contato", askNote: "Deixe sua dúvida e o Vendedor responderá.", askName: "Nome", askContact: "E-mail ou telefone", askMessage: "Mensagem",
+        askAgree: "Concordo com a coleta e o uso dos meus dados pessoais para atender esta consulta. (Obrigatório)", askAgreeErr: "Concorde com a coleta e o uso dos dados pessoais.", askFieldsErr: "Preencha nome, contato e mensagem.",
+        askSubmit: "Enviar consulta", askSuccess: "Sua consulta está pronta. Use o botão abaixo para enviá-la ao Vendedor por e-mail.", askMail: "Enviar por e-mail", askCopy: "Copiar mensagem", askCopied: "Mensagem copiada.",
+        askNoEmail: "O e-mail do Vendedor ainda não está cadastrado. Copie a mensagem abaixo e envie ao Vendedor.", askCopyFail: "Falha ao copiar. Selecione a mensagem e copie manualmente."
+      },
+      it: {
+        legalTitle: "Termini · Privacy", openTerms: "Vedi termini", openPrivacy: "Vedi informativa privacy", close: "Chiudi",
+        termsTitle: "Termini di servizio", privacyTitle: "Informativa sulla privacy", bizTitle: "Dati del Venditore", bizOwner: "Referente", bizEmail: "E-mail", bizPhone: "Telefono",
+        terms: [
+          "1. Oggetto — Questi termini stabiliscono condizioni e procedura d'uso dei prodotti e servizi offerti in questo showroom gestito da {brand} (il «Venditore»).",
+          "2. Dati del Venditore — {brand} · Referente: {owner} · E-mail: {email} · Telefono: {phone}",
+          "3. Ordini e pagamento — L'ordine si effettua con il pulsante di acquisto o prenotazione; il pagamento si completa nella pagina ufficiale collegata.",
+          "4. Fornitura — Tempi e modalità seguono le indicazioni della pagina prodotto e della pagina di pagamento.",
+          "5. Recesso e rimborsi — Secondo la legge applicabile è possibile recedere prima dell'inizio dell'uso; per i contenuti digitali può essere limitato dopo l'inizio dell'uso.",
+          "6. Dati personali — Il Venditore raccoglie solo il minimo necessario per ordini e richieste, come da Informativa sulla privacy.",
+          "7. Contatti e controversie — Domande: {email} · {phone}. Le controversie seguono le leggi applicabili nella giurisdizione del Venditore."
+        ],
+        privacy: [
+          "1. Dati raccolti — Nome, e-mail, telefono e contenuto del messaggio in caso di richiesta o ordine.",
+          "2. Finalità — Gestire ordini e richieste e fornire informazioni su prodotti o servizi.",
+          "3. Conservazione — Cancellati senza ritardo dopo la finalità, salvo obblighi di legge.",
+          "4. Terzi — Non comunicati salvo obblighi di legge. Il pagamento è gestito dal fornitore collegato.",
+          "5. I tuoi diritti — Puoi chiedere accesso, rettifica, cancellazione o limitazione. Contatto: {email}",
+          "6. Referente — {owner} · {email} · {phone}"
+        ],
+        askTitle: "Contatti", askNote: "Lascia la tua domanda, il Venditore ti risponderà.", askName: "Nome", askContact: "E-mail o telefono", askMessage: "Messaggio",
+        askAgree: "Accetto la raccolta e l'uso dei miei dati personali per gestire questa richiesta. (Obbligatorio)", askAgreeErr: "Accetta la raccolta e l'uso dei dati personali.", askFieldsErr: "Compila nome, contatto e messaggio.",
+        askSubmit: "Invia richiesta", askSuccess: "La tua richiesta è pronta. Usa il pulsante sotto per inviarla al Venditore via e-mail.", askMail: "Invia via e-mail", askCopy: "Copia messaggio", askCopied: "Messaggio copiato.",
+        askNoEmail: "L'e-mail del Venditore non è ancora registrata. Copia il messaggio e invialo al Venditore.", askCopyFail: "Copia non riuscita. Seleziona il messaggio e copialo manualmente."
+      },
+      th: {
+        legalTitle: "ข้อกำหนด · ความเป็นส่วนตัว", openTerms: "ดูข้อกำหนด", openPrivacy: "ดูนโยบายความเป็นส่วนตัว", close: "ปิด",
+        termsTitle: "ข้อกำหนดการให้บริการ", privacyTitle: "นโยบายความเป็นส่วนตัว", bizTitle: "ข้อมูลผู้ขาย", bizOwner: "ผู้รับผิดชอบ", bizEmail: "อีเมล", bizPhone: "โทรศัพท์",
+        terms: [
+          "1. วัตถุประสงค์ — ข้อกำหนดเหล่านี้กำหนดเงื่อนไขและขั้นตอนการใช้สินค้าและบริการในโชว์รูมนี้ซึ่งดำเนินการโดย {brand} (“ผู้ขาย”)",
+          "2. ข้อมูลผู้ขาย — {brand} · ผู้รับผิดชอบ: {owner} · อีเมล: {email} · โทรศัพท์: {phone}",
+          "3. การสั่งซื้อและการชำระเงิน — สั่งซื้อผ่านปุ่มซื้อหรือจอง และชำระเงินในหน้าชำระเงินทางการที่เชื่อมโยง",
+          "4. การให้บริการ — ระยะเวลาและวิธีการเป็นไปตามข้อมูลในหน้าสินค้าและหน้าชำระเงิน",
+          "5. การยกเลิกและคืนเงิน — ตามกฎหมายที่ใช้บังคับสามารถยกเลิกก่อนเริ่มใช้งาน และเนื้อหาดิจิทัลอาจถูกจำกัดหลังเริ่มใช้งาน",
+          "6. ข้อมูลส่วนบุคคล — ผู้ขายเก็บเฉพาะข้อมูลขั้นต่ำที่จำเป็นต่อการสั่งซื้อและการตอบคำถาม ตามนโยบายความเป็นส่วนตัว",
+          "7. ติดต่อและข้อพิพาท — สอบถาม: {email} · {phone} ข้อพิพาทเป็นไปตามกฎหมายในเขตอำนาจของผู้ขาย"
+        ],
+        privacy: [
+          "1. ข้อมูลที่เก็บ — ชื่อ อีเมล หมายเลขโทรศัพท์ และข้อความเมื่อส่งคำถามหรือสั่งซื้อ",
+          "2. วัตถุประสงค์ — ตอบคำถามและจัดการคำสั่งซื้อ และให้ข้อมูลสินค้าและบริการ",
+          "3. ระยะเวลาจัดเก็บ — ลบโดยไม่ชักช้าเมื่อบรรลุวัตถุประสงค์ เว้นแต่กฎหมายกำหนดให้เก็บ",
+          "4. บุคคลที่สาม — ไม่เปิดเผยเว้นแต่กฎหมายกำหนด การชำระเงินดำเนินการโดยผู้ให้บริการชำระเงินที่เชื่อมโยง",
+          "5. สิทธิของท่าน — ขอเข้าถึง แก้ไข ลบ หรือจำกัดการประมวลผลได้ ติดต่อ: {email}",
+          "6. ผู้รับผิดชอบ — {owner} · {email} · {phone}"
+        ],
+        askTitle: "ติดต่อสอบถาม", askNote: "ฝากคำถามไว้ ผู้ขายจะตอบกลับให้", askName: "ชื่อ", askContact: "อีเมลหรือเบอร์โทร", askMessage: "ข้อความ",
+        askAgree: "ฉันยินยอมให้เก็บและใช้ข้อมูลส่วนบุคคลเพื่อตอบคำถามนี้ (จำเป็น)", askAgreeErr: "กรุณายินยอมให้เก็บและใช้ข้อมูลส่วนบุคคล", askFieldsErr: "กรุณากรอกชื่อ ช่องทางติดต่อ และข้อความ",
+        askSubmit: "ส่งคำถาม", askSuccess: "เตรียมคำถามเรียบร้อยแล้ว กดปุ่มด้านล่างเพื่อส่งอีเมลถึงผู้ขาย", askMail: "ส่งทางอีเมล", askCopy: "คัดลอกข้อความ", askCopied: "คัดลอกข้อความแล้ว",
+        askNoEmail: "อีเมลของผู้ขายยังไม่ได้ลงทะเบียน กรุณาคัดลอกข้อความด้านล่างและส่งให้ผู้ขาย", askCopyFail: "คัดลอกไม่สำเร็จ กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง"
+      },
+      id: {
+        legalTitle: "Ketentuan · Privasi", openTerms: "Lihat ketentuan", openPrivacy: "Lihat kebijakan privasi", close: "Tutup",
+        termsTitle: "Ketentuan Layanan", privacyTitle: "Kebijakan Privasi", bizTitle: "Informasi Penjual", bizOwner: "Penanggung jawab", bizEmail: "Email", bizPhone: "Telepon",
+        terms: [
+          "1. Tujuan — Ketentuan ini mengatur syarat dan prosedur penggunaan produk dan layanan di showroom ini yang dikelola oleh {brand} (“Penjual”).",
+          "2. Informasi Penjual — {brand} · Penanggung jawab: {owner} · Email: {email} · Telepon: {phone}",
+          "3. Pesanan dan pembayaran — Pesanan dilakukan melalui tombol beli atau reservasi dan pembayaran diselesaikan di halaman pembayaran resmi yang tertaut.",
+          "4. Penyediaan — Waktu dan cara penyediaan mengikuti informasi di halaman produk dan halaman pembayaran.",
+          "5. Pembatalan dan pengembalian dana — Sesuai hukum yang berlaku, pembatalan dapat dilakukan sebelum penggunaan dimulai; untuk konten digital dapat dibatasi setelah penggunaan dimulai.",
+          "6. Data pribadi — Penjual hanya mengumpulkan data minimum yang diperlukan untuk pesanan dan pertanyaan sesuai Kebijakan Privasi.",
+          "7. Kontak dan sengketa — Pertanyaan: {email} · {phone}. Sengketa mengikuti hukum yang berlaku di yurisdiksi Penjual."
+        ],
+        privacy: [
+          "1. Data yang dikumpulkan — Nama, email, nomor telepon, dan isi pesan saat mengirim pertanyaan atau pesanan.",
+          "2. Tujuan — Menjawab pesanan dan pertanyaan serta memberikan informasi produk atau layanan.",
+          "3. Penyimpanan — Dihapus tanpa penundaan setelah tujuan tercapai, kecuali diwajibkan hukum.",
+          "4. Pihak ketiga — Tidak dibagikan kecuali diwajibkan hukum. Pembayaran diproses oleh penyedia pembayaran yang tertaut.",
+          "5. Hak Anda — Dapat meminta akses, koreksi, penghapusan, atau pembatasan. Kontak: {email}",
+          "6. Penanggung jawab — {owner} · {email} · {phone}"
+        ],
+        askTitle: "Hubungi", askNote: "Tinggalkan pertanyaan Anda dan Penjual akan menjawab.", askName: "Nama", askContact: "Email atau telepon", askMessage: "Pesan",
+        askAgree: "Saya setuju pengumpulan dan penggunaan data pribadi untuk menangani pertanyaan ini. (Wajib)", askAgreeErr: "Harap setujui pengumpulan dan penggunaan data pribadi.", askFieldsErr: "Harap isi nama, kontak, dan pesan.",
+        askSubmit: "Kirim pertanyaan", askSuccess: "Pertanyaan Anda sudah siap. Gunakan tombol di bawah untuk mengirimnya ke Penjual lewat email.", askMail: "Kirim lewat email", askCopy: "Salin pesan", askCopied: "Pesan disalin.",
+        askNoEmail: "Email Penjual belum terdaftar. Salin pesan di bawah dan kirimkan ke Penjual.", askCopyFail: "Gagal menyalin. Pilih pesan dan salin secara manual."
+      },
+      vi: {
+        legalTitle: "Điều khoản · Quyền riêng tư", openTerms: "Xem điều khoản", openPrivacy: "Xem chính sách quyền riêng tư", close: "Đóng",
+        termsTitle: "Điều khoản dịch vụ", privacyTitle: "Chính sách quyền riêng tư", bizTitle: "Thông tin Người bán", bizOwner: "Phụ trách", bizEmail: "Email", bizPhone: "Điện thoại",
+        terms: [
+          "1. Mục đích — Điều khoản này quy định điều kiện và thủ tục sử dụng sản phẩm, dịch vụ tại showroom do {brand} (“Người bán”) vận hành.",
+          "2. Thông tin Người bán — {brand} · Phụ trách: {owner} · Email: {email} · Điện thoại: {phone}",
+          "3. Đặt hàng và thanh toán — Đơn hàng được tạo qua nút mua hoặc đặt lịch; thanh toán hoàn tất trên trang thanh toán chính thức được liên kết.",
+          "4. Cung cấp — Thời gian và cách thức cung cấp theo thông tin trên trang sản phẩm và trang thanh toán.",
+          "5. Hủy và hoàn tiền — Theo pháp luật áp dụng, có thể hủy trước khi bắt đầu sử dụng; với nội dung số có thể bị hạn chế sau khi bắt đầu sử dụng.",
+          "6. Dữ liệu cá nhân — Người bán chỉ thu thập thông tin tối thiểu cần thiết cho đơn hàng và yêu cầu, theo Chính sách quyền riêng tư.",
+          "7. Liên hệ và tranh chấp — Thắc mắc: {email} · {phone}. Tranh chấp theo pháp luật áp dụng tại nơi Người bán đặt trụ sở."
+        ],
+        privacy: [
+          "1. Dữ liệu thu thập — Họ tên, email, số điện thoại và nội dung tin nhắn khi gửi yêu cầu hoặc đặt hàng.",
+          "2. Mục đích — Phản hồi đơn hàng, yêu cầu và cung cấp thông tin sản phẩm, dịch vụ.",
+          "3. Thời gian lưu — Xóa ngay khi hoàn thành mục đích, trừ khi pháp luật yêu cầu lưu giữ.",
+          "4. Bên thứ ba — Không cung cấp trừ khi pháp luật yêu cầu. Thanh toán do đơn vị thanh toán liên kết xử lý.",
+          "5. Quyền của bạn — Có thể yêu cầu truy cập, chỉnh sửa, xóa hoặc hạn chế xử lý. Liên hệ: {email}",
+          "6. Phụ trách — {owner} · {email} · {phone}"
+        ],
+        askTitle: "Liên hệ", askNote: "Để lại câu hỏi, Người bán sẽ phản hồi bạn.", askName: "Họ tên", askContact: "Email hoặc điện thoại", askMessage: "Nội dung",
+        askAgree: "Tôi đồng ý việc thu thập và sử dụng dữ liệu cá nhân để xử lý yêu cầu này. (Bắt buộc)", askAgreeErr: "Vui lòng đồng ý việc thu thập và sử dụng dữ liệu cá nhân.", askFieldsErr: "Vui lòng nhập họ tên, liên hệ và nội dung.",
+        askSubmit: "Gửi câu hỏi", askSuccess: "Nội dung đã sẵn sàng. Dùng nút bên dưới để gửi đến email Người bán.", askMail: "Gửi bằng email", askCopy: "Sao chép nội dung", askCopied: "Đã sao chép nội dung.",
+        askNoEmail: "Email của Người bán chưa được đăng ký. Hãy sao chép nội dung bên dưới và gửi cho Người bán.", askCopyFail: "Sao chép thất bại. Hãy chọn nội dung và sao chép thủ công."
+      }
     };
     var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', es: 'Español', fr: 'Français', hi: 'हिन्दी', de: 'Deutsch', ar: 'العربية', pt: 'Português', it: 'Italiano', th: 'ไทย', id: 'Bahasa Indonesia', vi: 'Tiếng Việt' };
 
@@ -4362,6 +4785,7 @@
     var els = {
       brand: $('fBrand'), product: $('fProduct'), price: $('fPrice'), image: $('fImage'), link: $('fLink'), video: $('fVideo'),
       brandEn: $('fBrandEn'), productEn: $('fProductEn'),
+      owner: $('fOwner'), email: $('fEmail'), phone: $('fPhone'),
       thumb: $('thumbImg'), banner: $('demoBanner'), readiness: $('readiness'),
       previewShell: $('previewShell'), frame: $('previewFrame'), langName: $('previewLangName'),
       downloadBtn: $('downloadBtn'), downloadNote: $('downloadNote'),
@@ -4523,6 +4947,9 @@
       var sampleMode = isPresetSample();
       var brandEn = (els.brandEn && els.brandEn.value.trim()) || '';
       var productEn = (els.productEn && els.productEn.value.trim()) || '';
+      var owner = (els.owner && els.owner.value.trim()) || '';
+      var email = (els.email && els.email.value.trim()) || '';
+      var phone = (els.phone && els.phone.value.trim()) || '';
       var i18n = {};
       for (var i = 0; i < LANG_ORDER.length; i++) {
         var lang = LANG_ORDER[i];
@@ -4553,6 +4980,7 @@
         brand: brand, brandRaw: brandRaw, brandEnRaw: brandEn, product: product, productRaw: productRaw, productEnRaw: productEn,
         price: price, priceRaw: priceRaw, priceParsed: parsed,
         sampleMode: sampleMode, isEmpty: isInputEmpty(),
+        owner: owner, email: email, phone: phone,
         link: link, image: image, imgIsLocal: !!state.imgLocalData,
         video: video, videoRaw: els.video.value.trim(),
         i18n: i18n
@@ -4659,8 +5087,9 @@
       var payload = JSON.stringify({
         initialLang: initialLang,
         brand: d.brand, product: d.product, price: d.price,
+        owner: d.owner || d.brand, email: d.email || '', phone: d.phone || '',
         image: d.image, link: d.link || '',
-        i18n: d.i18n, labels: SH_LABELS, langOrder: LANG_ORDER
+        i18n: d.i18n, labels: SH_LABELS, legal: SH_LEGAL, langOrder: LANG_ORDER
       }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
       var li = d.i18n[initialLang] || ko;
@@ -4677,6 +5106,60 @@
       var year = new Date().getFullYear();
       var hasImg = !!d.image;
       var initL = SH_LABELS[initialLang] || SH_LABELS.ko;
+      /* 구매자 기본 이용약관 · 개인정보처리방침 · 문의 동의 체크박스 자동 삽입 (초기 언어로 렌더) */
+      var initG = SH_LEGAL[initialLang] || SH_LEGAL.ko;
+      var legalVals = { brand: lbrand, owner: d.owner || d.brand, email: d.email || '—', phone: d.phone || '—' };
+      function legalFill(s) {
+        return String(s).replace(/\{brand\}/g, legalVals.brand).replace(/\{owner\}/g, legalVals.owner).replace(/\{email\}/g, legalVals.email).replace(/\{phone\}/g, legalVals.phone);
+      }
+      function legalParas(arr) { return (arr || []).map(function (s) { return '<p>' + esc(legalFill(s)) + '</p>'; }).join(''); }
+      var legalSectionHtml =
+        '<section class="legal" id="shLegal" aria-labelledby="shLegalTitle">\n' +
+        '  <div class="legal-card">\n' +
+        '    <h2 id="shLegalTitle" data-i18n="legalTitle">' + esc(initG.legalTitle) + '</h2>\n' +
+        '    <p class="bizinfo" id="shBizInfo"></p>\n' +
+        '    <div class="legal-btns">\n' +
+        '      <button type="button" class="legal-btn" data-sh-open="terms" data-i18n="openTerms">' + esc(initG.openTerms) + '</button>\n' +
+        '      <button type="button" class="legal-btn" data-sh-open="privacy" data-i18n="openPrivacy">' + esc(initG.openPrivacy) + '</button>\n' +
+        '    </div>\n' +
+        '  </div>\n' +
+        '</section>\n';
+      var askSectionHtml =
+        '<section class="ask" id="shAsk" aria-labelledby="shAskTitle">\n' +
+        '  <h2 id="shAskTitle" data-i18n="askTitle">' + esc(initG.askTitle) + '</h2>\n' +
+        '  <p class="ask-note" data-i18n="askNote">' + esc(initG.askNote) + '</p>\n' +
+        '  <form id="shAskForm" class="ask-form" novalidate>\n' +
+        '    <div class="ask-row"><label for="shAskName" data-i18n="askName">' + esc(initG.askName) + '</label><input id="shAskName" name="name" type="text" maxlength="60" autocomplete="name"></div>\n' +
+        '    <div class="ask-row"><label for="shAskContact" data-i18n="askContact">' + esc(initG.askContact) + '</label><input id="shAskContact" name="contact" type="text" maxlength="100" autocomplete="email"></div>\n' +
+        '    <div class="ask-row"><label for="shAskMsg" data-i18n="askMessage">' + esc(initG.askMessage) + '</label><textarea id="shAskMsg" name="message" rows="4" maxlength="1000"></textarea></div>\n' +
+        '    <label class="ask-agree"><input id="shAgree" name="agree" type="checkbox"><span data-i18n="askAgree">' + esc(initG.askAgree) + '</span></label>\n' +
+        '    <button type="button" class="legal-btn ask-policy" data-sh-open="privacy" data-i18n="openPrivacy">' + esc(initG.openPrivacy) + '</button>\n' +
+        '    <p class="ask-err" id="shAskErr" role="alert" hidden></p>\n' +
+        '    <button type="submit" class="ask-submit" id="shAskSubmit" data-i18n="askSubmit">' + esc(initG.askSubmit) + '</button>\n' +
+        '    <div class="ask-done" id="shAskDone" hidden>\n' +
+        '      <p id="shAskDoneMsg"></p>\n' +
+        '      <div class="ask-done-btns">\n' +
+        '        <a class="ask-submit ask-mail" id="shAskMail" href="#" hidden data-i18n="askMail">' + esc(initG.askMail) + '</a>\n' +
+        '        <button type="button" class="legal-btn" id="shAskCopy" data-i18n="askCopy">' + esc(initG.askCopy) + '</button>\n' +
+        '      </div>\n' +
+        '    </div>\n' +
+        '  </form>\n' +
+        '</section>\n';
+      var modalsHtml =
+        '<div class="sh-modal" id="shTermsModal" role="dialog" aria-modal="true" aria-labelledby="shTermsTitle" hidden>\n' +
+        '  <div class="sh-modal-box">\n' +
+        '    <div class="sh-modal-head"><h2 id="shTermsTitle" data-i18n="termsTitle">' + esc(initG.termsTitle) + '</h2><button type="button" class="sh-modal-x" aria-label="' + esc(initG.close) + '">✕</button></div>\n' +
+        '    <div class="sh-modal-body" id="shTermsBody">' + legalParas(initG.terms) + '</div>\n' +
+        '    <button type="button" class="legal-btn sh-modal-close" data-sh-close="1" data-i18n="close">' + esc(initG.close) + '</button>\n' +
+        '  </div>\n' +
+        '</div>\n' +
+        '<div class="sh-modal" id="shPrivacyModal" role="dialog" aria-modal="true" aria-labelledby="shPrivacyTitle" hidden>\n' +
+        '  <div class="sh-modal-box">\n' +
+        '    <div class="sh-modal-head"><h2 id="shPrivacyTitle" data-i18n="privacyTitle">' + esc(initG.privacyTitle) + '</h2><button type="button" class="sh-modal-x" aria-label="' + esc(initG.close) + '">✕</button></div>\n' +
+        '    <div class="sh-modal-body" id="shPrivacyBody">' + legalParas(initG.privacy) + '</div>\n' +
+        '    <button type="button" class="legal-btn sh-modal-close" data-sh-close="1" data-i18n="close">' + esc(initG.close) + '</button>\n' +
+        '  </div>\n' +
+        '</div>\n';
       var imgPhHtml = '<div class="ph" id="shImgPh"' + (hasImg ? ' hidden' : '') + '><span class="ph-ico" aria-hidden="true">🖼</span><strong data-i18n="imgTitle">' + esc(initL.imgTitle) + '</strong><span data-i18n="imgNote">' + esc(initL.imgNote) + '</span></div>';
       var hasVideo = !!(d.video && d.video.url);
       var videoMediaHtml = '';
@@ -4788,6 +5271,43 @@ faviconLink +
 '  html[lang="hi"] body{font-family:"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;line-height:1.75;word-break:normal;overflow-wrap:anywhere}\n' +
 
 '  html[lang="th"] body{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.7;word-break:normal;overflow-wrap:anywhere}\n' +
+
+'  /* ── 구매자 기본 이용약관 · 개인정보처리방침 · 문의 동의 체크박스 (자동 삽입) ── */\n' +
+'  .legal,.ask{margin-top:34px}\n' +
+'  .legal-card,.ask{position:relative;padding:22px 20px;border-radius:22px;border:1px solid rgba(52,211,153,.26);background:linear-gradient(160deg,rgba(11,59,46,.72),rgba(6,42,34,.55))}\n' +
+'  .legal-card h2,.ask h2{margin:0 0 8px;font-size:19px;letter-spacing:-.02em;color:#F2FBF6}\n' +
+'  .bizinfo{margin:0 0 12px;font-size:12.5px;line-height:1.7;color:#A9C9BD;overflow-wrap:anywhere}\n' +
+'  .legal-btns{display:flex;flex-wrap:wrap;gap:8px}\n' +
+'  .legal-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:11px;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.1);color:#CDEFE4;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;text-align:center}\n' +
+'  .legal-btn:hover{background:rgba(52,211,153,.18)}\n' +
+'  .ask-note{margin:0 0 12px;font-size:13px;color:#A9C9BD}\n' +
+'  .ask-form{display:grid;gap:10px}\n' +
+'  .ask-row{display:grid;gap:4px}\n' +
+'  .ask-row label{font-size:12px;font-weight:800;color:#CDEFE4}\n' +
+'  .ask-row input,.ask-row textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:11px;border:1px solid rgba(242,251,246,.2);background:rgba(6,42,34,.6);color:#F2FBF6;font:inherit;font-size:14px;line-height:1.5}\n' +
+'  .ask-row textarea{min-height:96px;resize:vertical}\n' +
+'  .ask-agree{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.6;color:#DDF6EC;cursor:pointer}\n' +
+'  .ask-agree input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:#34D399}\n' +
+'  .ask-policy{justify-self:start}\n' +
+'  .ask-err{margin:0;font-size:12.5px;font-weight:800;color:#FCA5A5}\n' +
+'  .ask-err[hidden],.ask-done[hidden],.ask-mail[hidden]{display:none}\n' +
+'  .ask-submit{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:13px;border:0;background:linear-gradient(135deg,#12A876,#0B8A5F);color:#fff;font:inherit;font-size:15px;font-weight:900;cursor:pointer;text-align:center;text-decoration:none}\n' +
+'  .ask-done{padding:14px;border-radius:14px;border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08)}\n' +
+'  .ask-done p{margin:0 0 10px;font-size:13px;line-height:1.65;color:#DDF6EC}\n' +
+'  .ask-done-btns{display:flex;flex-wrap:wrap;gap:8px}\n' +
+'  .ask-mail{min-height:44px;font-size:13.5px;padding:0 16px}\n' +
+'  .sh-modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,16,12,.72)}\n' +
+'  .sh-modal[hidden]{display:none}\n' +
+'  .sh-modal-box{width:min(680px,100%);max-height:86vh;display:flex;flex-direction:column;border-radius:20px;border:1px solid rgba(52,211,153,.35);background:#082E24;color:#F2FBF6;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}\n' +
+'  .sh-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(242,251,246,.1)}\n' +
+'  .sh-modal-head h2{margin:0;font-size:17px;color:#F7FFFB;overflow-wrap:anywhere}\n' +
+'  .sh-modal-x{width:40px;height:40px;border-radius:11px;border:1px solid rgba(242,251,246,.18);background:rgba(242,251,246,.06);color:#F2FBF6;font-size:16px;font-weight:900;cursor:pointer;flex:0 0 auto}\n' +
+'  .sh-modal-body{padding:14px 16px;overflow:auto;font-size:13px;line-height:1.75;color:#CDEFE4}\n' +
+'  .sh-modal-body p{margin:0 0 10px;overflow-wrap:anywhere}\n' +
+'  .sh-modal-body p:last-child{margin-bottom:0}\n' +
+'  .sh-modal-close{margin:12px 16px 16px;align-self:flex-end}\n' +
+'  body.sh-modal-open{overflow:hidden}\n' +
+'  @media(max-width:760px){.legal-card,.ask{padding:18px 15px;border-radius:18px}.sh-modal-box{max-height:90vh}}\n' +
 '</style>\n' +
 '</head>\n' +
 '<body>\n' +
@@ -4823,22 +5343,71 @@ faviconLink +
 '    <h2 data-i18n="faqTitle">' + esc(SH_LABELS.ko.faqTitle) + '</h2>\n' +
 '    <div id="shFaq"></div>\n' +
 '  </section>\n' +
+legalSectionHtml +
+askSectionHtml +
 '</main>\n' +
 '<footer class="sh-foot">\n' +
 '  <span id="shFootName">' + brandEsc + ' · ' + productEsc + '</span>\n' +
 '  <span data-i18n="made">' + esc(SH_LABELS.ko.made) + '</span>\n' +
 '</footer>\n' +
+modalsHtml +
 '<script>\n' +
 '(function(){\n' +
 '  var SE = ' + payload + ';\n' +
 '  var root = document.documentElement;\n' +
 '  var cur = SE.initialLang || "ko";\n' +
 '  function tr(lang){ return SE.i18n[lang] || SE.i18n.ko; }\n' +
+'  function legalTpl(s, c){\n' +
+'    return String(s).replace(/\\{brand\\}/g, c.brand || SE.brand).replace(/\\{product\\}/g, c.product || SE.product).replace(/\\{owner\\}/g, SE.owner || c.brand || SE.brand).replace(/\\{email\\}/g, SE.email || "—").replace(/\\{phone\\}/g, SE.phone || "—");\n' +
+'  }\n' +
+'  function renderLegal(lang){\n' +
+'    var c = tr(lang); var G = (SE.legal && (SE.legal[lang] || SE.legal.ko)) || {};\n' +
+'    var bi = document.getElementById("shBizInfo");\n' +
+'    if(bi) bi.textContent = (c.brand || SE.brand) + " · " + (G.bizOwner || "") + " " + (SE.owner || c.brand || SE.brand) + " · " + (G.bizEmail || "") + " " + (SE.email || "—") + " · " + (G.bizPhone || "") + " " + (SE.phone || "—");\n' +
+'    function fill(id, arr){ var el = document.getElementById(id); if(!el) return; el.innerHTML = ""; (arr || []).forEach(function(x){ var p = document.createElement("p"); p.textContent = legalTpl(x, c); el.appendChild(p); }); }\n' +
+'    fill("shTermsBody", G.terms); fill("shPrivacyBody", G.privacy);\n' +
+'    var xs = document.querySelectorAll(".sh-modal-x"); for(var xi=0;xi<xs.length;xi++) xs[xi].setAttribute("aria-label", G.close || "Close");\n' +
+'  }\n' +
+'  function closeModals(){ var ms = document.querySelectorAll(".sh-modal"); for(var mi=0;mi<ms.length;mi++) ms[mi].hidden = true; document.body.classList.remove("sh-modal-open"); }\n' +
+'  function openModal(id){ var m = document.getElementById(id); if(!m) return; m.hidden = false; document.body.classList.add("sh-modal-open"); var x = m.querySelector(".sh-modal-x"); if(x){ try{ x.focus(); }catch(e){} } }\n' +
+'  document.addEventListener("click", function(ev){\n' +
+'    var t = ev.target; if(!t || !t.closest) return;\n' +
+'    var op = t.closest("[data-sh-open]"); if(op){ ev.preventDefault(); openModal(op.getAttribute("data-sh-open") === "terms" ? "shTermsModal" : "shPrivacyModal"); return; }\n' +
+'    if(t.closest("[data-sh-close]") || t.closest(".sh-modal-x") || t.classList.contains("sh-modal")){ ev.preventDefault(); closeModals(); }\n' +
+'  });\n' +
+'  document.addEventListener("keydown", function(ev){ if(ev.key === "Escape") closeModals(); });\n' +
+'  var askForm = document.getElementById("shAskForm");\n' +
+'  if(askForm){\n' +
+'    askForm.addEventListener("submit", function(ev){\n' +
+'      ev.preventDefault();\n' +
+'      var G = (SE.legal && (SE.legal[cur] || SE.legal.ko)) || {};\n' +
+'      var nm = (document.getElementById("shAskName").value || "").trim();\n' +
+'      var ct2 = (document.getElementById("shAskContact").value || "").trim();\n' +
+'      var ms = (document.getElementById("shAskMsg").value || "").trim();\n' +
+'      var ag = document.getElementById("shAgree");\n' +
+'      var err = document.getElementById("shAskErr");\n' +
+'      var done = document.getElementById("shAskDone");\n' +
+'      done.hidden = true; err.hidden = true; err.textContent = "";\n' +
+'      if(!nm || !ct2 || !ms){ err.textContent = G.askFieldsErr || ""; err.hidden = false; try{ (nm ? (ct2 ? document.getElementById("shAskMsg") : document.getElementById("shAskContact")) : document.getElementById("shAskName")).focus(); }catch(e){} return; }\n' +
+'      if(!ag.checked){ err.textContent = G.askAgreeErr || ""; err.hidden = false; try{ ag.focus(); }catch(e){} return; }\n' +
+'      var c2 = tr(cur);\n' +
+'      var subject = "[" + (c2.brand || SE.brand) + "] " + (G.askTitle || "Inquiry") + " — " + nm;\n' +
+'      var body = nm + " / " + ct2 + "\\n\\n" + ms;\n' +
+'      var mail = document.getElementById("shAskMail");\n' +
+'      if(mail){ if(SE.email){ mail.hidden = false; mail.setAttribute("href", "mailto:" + SE.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body)); } else { mail.hidden = true; mail.setAttribute("href", "#"); } }\n' +
+'      var dm = document.getElementById("shAskDoneMsg"); if(dm) dm.textContent = (G.askSuccess || "") + (SE.email ? "" : " " + (G.askNoEmail || ""));\n' +
+'      var cb = document.getElementById("shAskCopy");\n' +
+'      if(cb) cb.onclick = function(){ var txt = subject + "\\n" + body; function ok(){ cb.textContent = G.askCopied || "Copied"; setTimeout(function(){ cb.textContent = G.askCopy || "Copy"; }, 1600); } function fb(){ try{ var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.left = "-9999px"; document.body.appendChild(ta); ta.select(); var r = document.execCommand("copy"); document.body.removeChild(ta); if(r) ok(); }catch(e){} } if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok, fb); } else { fb(); } };\n' +
+'      done.hidden = false;\n' +
+'      try{ done.scrollIntoView({ block: "nearest" }); }catch(e){}\n' +
+'    });\n' +
+'  }\n' +
 '  function setLang(lang){\n' +
 '    if(!SE.i18n[lang]) lang = "ko";\n' +
 '    cur = lang;\n' +
 '    var c = tr(lang);\n' +
 '    var L = SE.labels[lang] || SE.labels.ko;\n' +
+'    var G2 = (SE.legal && (SE.legal[lang] || SE.legal.ko)) || {}; for(var gk in G2){ if(typeof G2[gk] === "string" && !L[gk]) L[gk] = G2[gk]; }\n' +
 '    root.setAttribute("lang", L.htmlLang || lang);\n' +
 
 '    root.setAttribute("dir", L.rtl ? "rtl" : "ltr");\n' +
@@ -4852,6 +5421,7 @@ faviconLink +
 '    if(L.badge) document.title = (c.brand || SE.brand) + " · " + (c.product || SE.product) + " | " + L.badge;\n' +
 '    var els = document.querySelectorAll("[data-i18n]");\n' +
 '    for(var i=0;i<els.length;i++){ var k = els[i].getAttribute("data-i18n"); if(L[k]) els[i].textContent = L[k]; }\n' +
+'    renderLegal(lang);\n' +
 '    var faq = document.getElementById("shFaq");\n' +
 '    if(faq){\n' +
 '      faq.innerHTML = "";\n' +
@@ -5193,7 +5763,7 @@ CLOSE_SCRIPT + '\n' +
     }
 
     // 일반 입력 (실시간)
-    ['brand', 'product', 'price', 'link', 'video', 'brandEn', 'productEn'].forEach(function (k) {
+    ['brand', 'product', 'price', 'link', 'video', 'brandEn', 'productEn', 'owner', 'email', 'phone'].forEach(function (k) {
       if (!els[k]) return;
       els[k].addEventListener('input', function () { state.dirty = true; renderAll(); });
     });
@@ -5308,6 +5878,7 @@ CLOSE_SCRIPT + '\n' +
     function clearBuilder(silent) {
       els.brand.value = ''; els.product.value = ''; els.price.value = ''; els.image.value = ''; els.link.value = ''; els.video.value = '';
       if (els.brandEn) els.brandEn.value = ''; if (els.productEn) els.productEn.value = '';
+      if (els.owner) els.owner.value = ''; if (els.email) els.email.value = ''; if (els.phone) els.phone.value = '';
       clearTimeout(state.imgTimer); ++state.imgToken;
       state.imgStatus = 'none'; state.imgProbeUrl = ''; state.imgUrl = ''; state.imgW = 0; state.imgH = 0;
       state.imgLocalData = null; state.imgLocalName = '';
@@ -5952,6 +6523,9 @@ CLOSE_SCRIPT + '\n' +
         if (hasC) {
           html += '<div class="om-box"><strong>🔒 원본 HTML 파일 100% 인계 안내</strong><br>입금이 확인되면 14개국어 원본 HTML 파일 전체(GEO JSON-LD 내장)를 이메일로 100% 인계해 드립니다. 원본 HTML 다운로드·전체 코드 복사는 확정·입금 완료 후 제공됩니다.</div>';
         }
+        if (lines.some(function (l) { return l.k === 'B' || l.k === 'D'; })) {
+          html += '<div class="om-box"><strong>🔓 B·D 잠금 해제 안내</strong><br>입금이 확인되면 결제하신 ' + (lines.some(function (l) { return l.k === 'B'; }) ? '채널(B)' : '') + (lines.some(function (l) { return l.k === 'B'; }) && lines.some(function (l) { return l.k === 'D'; }) ? '·' : '') + (lines.some(function (l) { return l.k === 'D'; }) ? '몰(D)' : '') + '의 직통 링크 전체 · 칸별 1초 복사 자판기' + (lines.some(function (l) { return l.k === 'B'; }) ? ' · 계정 정지 방지 안전 팁' : ' · 필수 서류 체크리스트') + '가 열리는 <b>전용 잠금 해제 링크</b>를 이메일로 보내드립니다.</div>';
+        }
         html += '<div class="om-box"><strong>📄 함께 받는 안내서</strong><br>결제 확인 후 받는 원본 HTML과 함께 더블클릭하면 바로 열리는 큰 글씨 안내서 <b>처음_시작하기.html</b> 1장(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 들어 있습니다.</div>';
       }
       html += '<p style="margin:0;font-size:11px;color:#64748B">문의: 010-3358-0158 · shortsevolve.ai@gmail.com · 쇼츠 에볼브 제작총괄 팀장 한유진</p>';
@@ -6025,6 +6599,7 @@ CLOSE_SCRIPT + '\n' +
           '쇼룸 대표 이미지': shopImg,
           '쇼룸 결제·예약 링크': d.link || '-',
           '쇼룸 CF 영상 URL': d.videoRaw || '-',
+          '쇼룸 사업자 정보(약관·문의)': (d.owner || '-') + ' / ' + (d.email || '-') + ' / ' + (d.phone || '-'),
           '쇼룸 결제 버튼 방식': state.paytype === 'kr' ? '한국형 (스마트스토어·계좌이체)' : '글로벌형 (PayPal·Stripe·자사몰)'
         });
         var payload = Object.assign({
@@ -6184,6 +6759,195 @@ CLOSE_SCRIPT + '\n' +
       return [nxiVal('aIndustry'), nxiVal('aTarget'), nxiVal('aPoint'), nxiVal('aTone')];
     }
 
+    /* =========================================================
+       2026-12-22 · B·D 유료 잠금 (맛보기 무료 + 개별 1만 원 결제 해제)
+       · 최신 공식 가입 직통 링크 · 칸별 1초 복사 자판기 · 계정 정지 방지 안전 팁
+       잠금 해제: /builder/?paid=B · ?paid=D · ?paid=BD · ?paid=B:유튜브,인스타그램 · ?paid=D:아마존 US,쇼피
+       ========================================================= */
+    var BD_PAID_KEY = 'se_bd_paid_v1';
+    var BD_ITEMS = { B: ['유튜브', '인스타그램', '스레드', '페이스북', '틱톡'], D: ['아마존 US', '월마트', '알리바바닷컴', '라쿠텐', '쇼피'] };
+    var bdPaid = { B: {}, D: {} };
+
+    /* 최신 공식 가입·설정 직통 링크 — 2026-12-22 실제 접속(HTTP 200)·공식 문서로 확인한 주소만 사용 */
+    var B_DIRECT = {
+      '유튜브': {
+        tag: '채널 개설 · 프로필 편집',
+        main: { label: '유튜브 채널 개설', url: 'https://www.youtube.com/create_channel' },
+        links: [
+          { label: 'YouTube Studio (프로필 편집)', url: 'https://studio.youtube.com/' },
+          { label: '핸들 설정', url: 'https://www.youtube.com/handle' },
+          { label: '채널 개설 도움말', url: 'https://support.google.com/youtube/answer/1646861' }
+        ],
+        how: '구글 로그인 → 프로필 → 채널 만들기 → 이름·핸들 입력. 프로필 편집은 YouTube Studio > 맞춤설정 > 기본 정보.'
+      },
+      '인스타그램': {
+        tag: '가입 · 프로필 편집 · 비즈니스 전환',
+        main: { label: '인스타그램 가입', url: 'https://www.instagram.com/accounts/emailsignup/' },
+        links: [
+          { label: '프로필 편집', url: 'https://www.instagram.com/accounts/edit/' },
+          { label: '비즈니스 전환 도움말', url: 'https://help.instagram.com/502981923235522' }
+        ],
+        how: '가입 후 프로필 편집에서 이름·소개·링크 입력. 비즈니스 전환은 설정 > 계정 유형 및 도구 > 프로페셔널 계정으로 전환.'
+      },
+      '스레드': {
+        tag: '시작 · 프로필 · 설정',
+        main: { label: '스레드 시작 (가입·로그인)', url: 'https://www.threads.com/' },
+        links: [
+          { label: '스레드 설정', url: 'https://www.threads.com/settings' },
+          { label: '프로필 편집 도움말', url: 'https://help.instagram.com/759628745637994/' }
+        ],
+        how: '인스타그램 또는 페이스북 계정으로 로그인 → 프로필 > 프로필 편집에서 소개·링크 입력.'
+      },
+      '페이스북': {
+        tag: '페이지 만들기 · 비즈니스 관리',
+        main: { label: '페이스북 페이지 만들기·관리', url: 'https://www.facebook.com/pages/' },
+        links: [
+          { label: 'Meta Business Suite', url: 'https://business.facebook.com/' }
+        ],
+        how: '로그인 → 페이지 → 만들기 → 페이지 이름·카테고리·소개 입력. 게시물 예약·메시지는 Meta Business Suite에서 관리.'
+      },
+      '틱톡': {
+        tag: '가입 · 비즈니스 계정 · 프로필',
+        main: { label: '틱톡 가입', url: 'https://www.tiktok.com/signup' },
+        links: [
+          { label: '비즈니스 계정 안내', url: 'https://getstarted.tiktok.com/Business-accounts' },
+          { label: '프로필 편집 도움말', url: 'https://www.tiktok.com/support/faq_detail?category=web_account' },
+          { label: 'TikTok for Business', url: 'https://business.tiktok.com/' }
+        ],
+        how: '가입 → 프로필 > 프로필 편집에서 이름·소개 입력. 비즈니스 계정은 설정 > 계정 > 비즈니스 계정으로 전환.'
+      }
+    };
+
+    var D_DIRECT = {
+      '아마존 US': {
+        tag: '미국 셀러 가입 · Seller Central',
+        main: { label: '아마존 US 판매 시작 (Sign up)', url: 'https://sell.amazon.com/' },
+        links: [
+          { label: 'Seller Central 로그인', url: 'https://sellercentral.amazon.com/' },
+          { label: '판매자 등록 가이드', url: 'https://sell.amazon.com/sell/registration-guide' }
+        ],
+        how: 'sell.amazon.com → Sign up → 판매 플랜 선택 → 사업자·판매자·결제 정보 입력 → 신원 확인.'
+      },
+      '월마트': {
+        tag: '마켓플레이스 신청 · Seller Center',
+        main: { label: '월마트 마켓플레이스 시작 (Join)', url: 'https://marketplace.walmart.com/' },
+        links: [
+          { label: 'Seller Center 로그인', url: 'https://seller.walmart.com/' },
+          { label: '셀러 등록 가이드', url: 'https://marketplace.walmart.com/seller-registration-guide/' }
+        ],
+        how: 'marketplace.walmart.com → Join Marketplace → 사업자·정산 정보 입력 → 배송 방식 → 카탈로그 등록.'
+      },
+      '알리바바닷컴': {
+        tag: 'B2B 셀러 시작 · 로그인',
+        main: { label: '알리바바닷컴 셀러 시작', url: 'https://seller.alibaba.com/' },
+        links: [
+          { label: '셀러 로그인', url: 'https://login.alibaba.com/' }
+        ],
+        how: 'seller.alibaba.com → 가입·플랜 선택 → 사업자 인증(Business Verification) → 스토어·상품 등록.'
+      },
+      '라쿠텐': {
+        tag: '이치바 출점 신청 · 신청 로그인',
+        main: { label: '라쿠텐 이치바 출점 신청', url: 'https://www.rakuten.co.jp/ec/' },
+        links: [
+          { label: '출점 신청 로그인', url: 'https://ecappfrm.rakuten.co.jp/entry/login' },
+          { label: '출점 서류·주의사항', url: 'https://www.rakuten.co.jp/ec/open/attention/' }
+        ],
+        how: 'rakuten.co.jp/ec → 출점 신청 → 기본·상품·계약 정보 입력 → 서류 제출 → 심사(1주~1개월) → RMS 계정 발급.'
+      },
+      '쇼피': {
+        tag: '한국 셀러 센터 · SG 셀러 센터',
+        main: { label: '쇼피 한국 셀러 센터', url: 'https://seller.shopee.kr/' },
+        links: [
+          { label: '쇼피 SG 셀러 센터', url: 'https://seller.shopee.sg/' }
+        ],
+        how: '셀러 센터 가입 → KYC(사업자등록증·대표 신분증·계좌) → 샵 정보 → 상품 업로드 → 배송 설정.'
+      }
+    };
+
+    var B_SAFETY_TIPS = [
+      '<b>가입 직후 24~48시간</b>은 팔로우·DM·댓글을 거의 하지 마세요. 하루 팔로우+언팔로우 합계 50건 이하(신규 계정은 10건 이하)로 천천히 늘리세요.',
+      '<b>같은 기기·같은 와이파이</b>에서 여러 계정을 번갈아 로그인하지 마세요. 한 기기당 내 계정 1개로 운영하는 것이 안전합니다.',
+      '<b>프로필 링크는 1개만</b> — 단축 URL·추적 파라미터를 남발하지 말고, 쇼룸·공식 링크를 그대로 붙이세요.',
+      '<b>2단계 인증(2단계 확인)</b>을 먼저 켜고, 새 기기 로그인은 바로 본인 인증으로 승인하세요.',
+      '<b>자동화 도구(대량 팔로우·댓글 봇)</b>는 사용하지 마세요. 같은 문구를 반복 복사·붙여넣기하는 것도 스팸 필터에 걸립니다.',
+      '<b>원본 콘텐츠만</b> 올리세요 — 타사 영상·음악 무단 재업로드, 워터마크 제거물, 저작권 경고를 받은 자료는 계정 정지 사유입니다.',
+      '<b>이메일·전화 인증을 마친 뒤</b> 프로필을 편집하세요. 이름·핸들 변경은 횟수 제한(14일 내 2회 등)이 있으니 천천히 확정하세요.',
+      '<b>접속 국가·VPN을 자주 바꾸지 말고</b>, 해외 로그인 알림이 오면 즉시 비밀번호를 변경하세요.'
+    ];
+
+    var D_DOCS_BASE = {
+      '아마존 US': ['사업자등록증·법인 설립 증명서(영문)', '대표자 신분증(여권 또는 운전면허증)', '은행 계좌 정보(본인·법인 명의)', '국제 결제 가능한 신용카드', '세금 정보(W-8BEN / W-9)', '영문 거주지 주소 증빙(최근 180일 이내 은행·카드 명세서)', 'GTIN/UPC(없으면 GTIN 예외 신청)', '대표 상품 이미지 2000px 이상 5장', '상품명 200자 이내·불릿 5개·상세 설명'],
+      '월마트': ['사업자등록증·사업자 번호(EIN 또는 세금 ID)', '대표자 신분증', '결제(정산) 수취 계좌·결제 처리업체 계정', '미국 세금 정보(W-9 / W-8BEN)', '영문 업체명·주소 증빙 자료', 'GTIN/UPC(없으면 예외 신청)', '상품 이미지 4장 이상', '반품·배송 정책(미국 내 반품 주소)', '상품명 100자 이내·필수 속성'],
+      '알리바바닷컴': ['사업자등록증(영문)', '대표자 신분증', '회사 명의 은행 계좌', '회사 소개서·명함', '판매 플랜 선택·결제', '사업자 인증(Business Verification) 서류', 'MOQ·도매 단가·무역 조건(FOB/CIF)', '상품 이미지·인증서(원산지·시험성적서)', '상품명 키워드·상세 설명(영문)'],
+      '라쿠텐': ['출점 신청서(웹 입력)', '등기사항전부증명서(법인) / 사업자등록·개업 증명(개인)', '대표자 인감증명·주민등록등본(개인사업자)', '상품 사진·상세 정보', '판매 관련 허가·자격 서류(해당 시)', '연락 가능한 유선 전화번호', '판매 플랜 선택·계약 정보', '출점 심사(1주~1개월) 후 RMS 계정 발급', '일본어 상품명·상세 설명'],
+      '쇼피': ['사업자등록증', '대표자 신분증', '은행 계좌(본인·법인 명의)', '이메일·휴대폰 인증', '셀러 센터 계정(KR 또는 국가별)', '샵 이름·로고·소개', '상품 이미지 5장 이상', '상품명·카테고리·속성', '배송·반품 정책']
+    };
+
+    function bdNormalizePaid(raw) {
+      var out = { B: {}, D: {} };
+      String(raw || '').split('&').forEach(function (part) {
+        part = part.trim(); if (!part) return;
+        if (/^(all|both|full|bd|1|on|yes)$/i.test(part)) { out.B['*'] = true; out.D['*'] = true; return; }
+        if (/^b$/i.test(part)) { out.B['*'] = true; return; }
+        if (/^d$/i.test(part)) { out.D['*'] = true; return; }
+        var m = part.match(/^([BDbd])(?::(.*))?$/);
+        if (!m) return;
+        var blk = m[1].toUpperCase();
+        if (!m[2]) { out[blk]['*'] = true; return; }
+        m[2].split(/[,|\/]+/).forEach(function (it) {
+          it = it.trim(); if (!it) return;
+          if (it === '*' || it.toLowerCase() === 'all') { out[blk]['*'] = true; return; }
+          var hit = BD_ITEMS[blk].filter(function (x) { return x.toLowerCase() === it.toLowerCase(); })[0];
+          if (hit) out[blk][hit] = true;
+        });
+      });
+      return out;
+    }
+    function bdParseUrlPaid() {
+      try {
+        var qs = new URLSearchParams(location.search);
+        var raw = qs.get('paid');
+        if (raw == null) raw = qs.get('unlock');
+        if (raw == null) return false;
+        if (/^(off|none|reset|0)$/i.test(raw.trim())) {
+          bdPaid = { B: {}, D: {} };
+          try { localStorage.removeItem(BD_PAID_KEY); } catch (e) {}
+          return false;
+        }
+        var add = bdNormalizePaid(raw);
+        ['B', 'D'].forEach(function (k) { for (var it in add[k]) if (add[k][it]) bdPaid[k][it] = true; });
+        try { localStorage.setItem(BD_PAID_KEY, JSON.stringify(bdPaid)); } catch (e) {}
+        return bdAnyPaid('B') || bdAnyPaid('D');
+      } catch (e) { return false; }
+    }
+    function bdLoadStoredPaid() {
+      try {
+        var raw = localStorage.getItem(BD_PAID_KEY);
+        if (!raw) return;
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          ['B', 'D'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') { for (var it in o[k]) if (o[k][it]) bdPaid[k][it] = true; } });
+        }
+      } catch (e) {}
+    }
+    function bdIsPaid(block, item) { return !!(bdPaid[block] && (bdPaid[block]['*'] || (item && bdPaid[block][item]))); }
+    function bdAnyPaid(block) { return !!(bdPaid[block] && Object.keys(bdPaid[block]).length); }
+
+    function bdBrand() { return (($('fBrand') && $('fBrand').value) || '').trim() || '내 브랜드'; }
+    function bdProduct() { return (($('fProduct') && $('fProduct').value) || '').trim() || '대표 상품'; }
+    function bdSelected(block) {
+      var attr = block === 'B' ? 'data-channel' : 'data-mall';
+      return [].map.call(document.querySelectorAll('[' + attr + ']:checked'), function (x) { return x.getAttribute(attr); })
+        .filter(function (x) { return BD_ITEMS[block].indexOf(x) !== -1; });
+    }
+    function bdPaidList(block) { return BD_ITEMS[block].filter(function (x) { return bdIsPaid(block, x); }); }
+    function bdKitItems(block, onlyPaid) {
+      var sel = bdSelected(block);
+      if (!sel.length) sel = BD_ITEMS[block].slice();
+      if (onlyPaid) sel = sel.filter(function (x) { return bdIsPaid(block, x); });
+      return sel;
+    }
+
     /* ---------- B · 5채널 최적화 세팅 템플릿 ---------- */
     function bCleanTag(s) { return String(s == null ? '' : s).replace(/[^0-9A-Za-z\uAC00-\uD7A3]/g, ''); }
     function bTagWords(s) {
@@ -6203,15 +6967,11 @@ CLOSE_SCRIPT + '\n' +
       list.forEach(function (w) { add(w); });
       return out;
     }
-    function bKitText() {
-      var chans = [].map.call(document.querySelectorAll('[data-channel]:checked'), function (x) { return x.getAttribute('data-channel'); });
-      if (!chans.length) return '최적화할 채널을 하나 이상 체크하고 위 [5채널 세부 설정]을 입력하면 채널별 세팅 템플릿이 여기에 자동으로 만들어집니다.';
-      var brand = (($('fBrand') && $('fBrand').value) || '').trim() || '내 브랜드';
-      var product = (($('fProduct') && $('fProduct').value) || '').trim() || '대표 상품';
+    function bCtx() {
+      var brand = bdBrand(), product = bdProduct();
       var ind = nxiVal('bIndustry'), tgt = nxiVal('bTarget'), pt = nxiVal('bPoint'), tone = nxiVal('bTone');
       var handles = { '유튜브': nxiVal('bHandleYoutube'), '인스타그램': nxiVal('bHandleInstagram'), '스레드': nxiVal('bHandleThread'), '페이스북': nxiVal('bHandleFacebook'), '틱톡': nxiVal('bHandleTiktok') };
-
-      // 해시태그: 공백···쉼표·특수문자를 정제하고 중복을 제거해 깨짐 없는 10개
+      // 해시태그: 공백·쉼표·특수문자를 정제하고 중복을 제거해 깨짐 없는 10개
       var cand = [brand, product].concat(bTagWords(ind), bTagWords(tgt));
       var prim = bTagWords(ind)[0] || bTagWords(product)[0];
       if (prim) cand.push(prim + '추천');
@@ -6220,60 +6980,100 @@ CLOSE_SCRIPT + '\n' +
       cand = cand.concat(bTagWords(product), bTagWords(pt));
       cand = cand.concat(['브랜드스타그램', '추천', '일상', '정보', '신상품', '이벤트', '후기', '꿀팁']);
       var tagList = bHashtags(cand).slice(0, 10);
-      var tags = tagList.join(' ');
-
-      // 입력된 세부 설정만 출력 (미입력 자리표시 문구 없음)
-      var out = ['[B · 5채널 최적화 세팅 템플릿] ' + brand + ' · ' + product];
+      var link = nxiVal('bShowroomLink') || (($('fLink') && $('fLink').value) || '').trim();
+      return { brand: brand, product: product, ind: ind, tgt: tgt, pt: pt, tone: tone, handles: handles, tagList: tagList, tags: tagList.join(' '), link: link };
+    }
+    function bChannelData(ch, x) {
+      var o = { ch: ch, name: '', bio: '', desc: '', post: '', extra: '', handle: x.handles[ch] || '', link: x.link || '' };
+      if (ch === '유튜브') {
+        o.name = x.brand + ' | ' + x.product + (x.ind ? ' (' + x.ind + ')' : '');
+        o.bio = (x.tgt ? x.tgt + josa('를', x.tgt) + ' 위한 ' : '') + x.brand + '. ' + (x.pt ? x.pt + '. ' : '') + (x.tone ? x.tone + josa('으로', x.tone) + ' 전합니다.' : '공식 유튜브 채널입니다.');
+        o.desc = [x.product, x.ind, x.pt].filter(Boolean).join(' · ');
+        o.post = '[' + (x.tgt ? x.tgt + ' 필독] ' : '') + x.product + ' 17초 요약 | ' + x.brand + '\n' + x.tags;
+        o.extra = '고정 댓글: "' + (x.pt ? x.pt + ' ' : '') + '더 궁금하면 채널 소개 링크를 확인하세요."';
+      } else if (ch === '인스타그램') {
+        o.name = x.brand + ' ' + x.product + (x.ind ? ' (' + x.ind + ')' : '');
+        o.bio = [x.pt, '상담·예약은 링크에서' + (x.tgt ? ' (' + x.tgt + ')' : '')].filter(Boolean).join(' | ');
+        o.post = '① 대표 상품 소개 — ' + x.product + (x.pt ? ' · ' + x.pt : '') + '\n' + x.tags;
+        o.extra = '고정 게시물 3개: ① 대표 상품 소개 ② 후기·사례 ③ 가격·문의 안내';
+      } else if (ch === '스레드') {
+        o.name = x.brand + ' · ' + x.product;
+        o.bio = [x.brand, x.pt, x.tone].filter(Boolean).join(' · ');
+        o.post = '"' + (x.tgt ? x.tgt + (hasBatchim(x.tgt) ? '이라면' : '라면') : '지금') + ' 꼭 알아야 할 ' + x.product + ' 3가지 — 오늘은 1번."\n' + x.tags;
+        o.extra = '이어지는 글: ② ' + (x.pt || '핵심 소구점') + ' ③ 신청·예약 방법';
+      } else if (ch === '페이스북') {
+        o.name = x.brand + (x.ind ? ' (' + x.ind + ')' : '');
+        o.bio = [x.brand + ' 공식 페이지', x.ind, x.pt].filter(Boolean).join(' | ');
+        o.post = '대표 상품 ' + x.product + ' 소개 + 링크 + 자주 묻는 질문 3개\n' + x.tags;
+        o.extra = 'CTA 버튼: 지금 문의하기(메시지) 또는 링크 열기';
+      } else {
+        o.name = x.brand + ' · ' + x.product;
+        o.bio = [x.tgt ? x.tgt + ' 필독' : '', x.pt].filter(Boolean).join(' ');
+        o.post = [x.tgt ? x.tgt + ' 필독' : '', x.pt].filter(Boolean).join(' ') + (x.tagList.length ? ' ' + x.tagList.slice(0, 3).join(' ') : '') + '\n' + x.tags;
+        o.extra = '캡션 템플릿(1~2줄)';
+      }
+      return o;
+    }
+    function bTasteText() {
+      var x = bCtx(), o = bChannelData('유튜브', x);
+      return ['[맛보기 · 1번 유튜브]',
+        '· 채널명: ' + o.name,
+        '· 소개글/바이오: "' + o.bio + '"',
+        '',
+        '🔒 채널당 1만 원 / 몰당 1만 원 개별 결제 시 전체 오픈',
+        '나머지 4채널(인스타그램·스레드·페이스북·틱톡) 직통 링크 · 칸별 복사 자판기 · 안전 팁은 결제 후 열립니다.'].join('\n');
+    }
+    function bKitText() {
+      var x = bCtx();
+      var chans = bdKitItems('B', true);
+      if (!chans.length) return bTasteText();
+      var out = ['[B · 5채널 최적화 세팅 템플릿] ' + x.brand + ' · ' + x.product];
       var meta = [];
-      if (ind) meta.push('■ 업종: ' + ind);
-      if (tgt) meta.push('■ 타겟 고객: ' + tgt);
+      if (x.ind) meta.push('■ 업종: ' + x.ind);
+      if (x.tgt) meta.push('■ 타겟 고객: ' + x.tgt);
       if (meta.length) out.push(meta.join(' / '));
-      if (pt) out.push('■ 핵심 소구점: ' + pt);
-      if (tone) out.push('■ 원하는 톤: ' + tone);
-      if (!ind && !tgt && !pt && !tone) out.push('※ [5채널 세부 설정]을 펼쳐 업종·타겟 고객·핵심 소구점·톤을 입력하면 채널별 소개글·제목·캡션에 자동으로 반영됩니다.');
+      if (x.pt) out.push('■ 핵심 소구점: ' + x.pt);
+      if (x.tone) out.push('■ 원하는 톤: ' + x.tone);
+      if (!x.ind && !x.tgt && !x.pt && !x.tone) out.push('※ [5채널 세부 설정]을 펼쳐 업종·타겟 고객·핵심 소구점·톤을 입력하면 채널별 소개글·제목·캡션에 자동으로 반영됩니다.');
       out.push('');
-
-      chans.forEach(function (ch) {
-        var h = handles[ch] || '(핸들·주소 미입력)';
-        out.push('── ' + ch + ' ──');
-        if (ch === '유튜브') {
-          out.push('· 채널명: ' + brand + ' | ' + product + (ind ? ' (' + ind + ')' : ''));
-          var ytBio = (tgt ? tgt + josa('를', tgt) + ' 위한 ' : '') + brand + '. ' + (pt ? pt + '. ' : '') + (tone ? tone + josa('으로', tone) + ' 전합니다.' : '공식 유튜브 채널입니다.');
-          out.push('· 소개글(150자): "' + ytBio + '"');
-          out.push('· 설명란 첫 줄: ' + [product, ind, pt].filter(Boolean).join(' · '));
-          out.push('· 태그: ' + tags);
-          out.push('· 업로드 제목 템플릿: ' + (tgt ? '[' + tgt + ' 필독] ' : '') + product + ' 17초 요약 | ' + brand);
-          out.push('· 고정 댓글: "' + (pt ? pt + ' ' : '') + '더 궁금하면 채널 소개 링크를 확인하세요."');
-        } else if (ch === '인스타그램') {
-          out.push('· 이름/검색명: ' + brand + ' ' + product + (ind ? ' (' + ind + ')' : ''));
-          out.push('· 바이오(150자): ' + [pt, '상담·예약은 링크에서' + (tgt ? ' (' + tgt + ')' : '')].filter(Boolean).join(' | '));
-          out.push('· 해시태그 10개: ' + tags);
-          out.push('· 고정 게시물 3개: ① 대표 상품 소개 ② 후기·사례 ③ 가격·문의 안내');
-        } else if (ch === '스레드') {
-          out.push('· 프로필 소개: ' + [brand, pt, tone].filter(Boolean).join(' · '));
-          out.push('· 첫 글 템플릿: "' + (tgt ? tgt + (hasBatchim(tgt) ? '이라면' : '라면') : '지금') + ' 꼭 알아야 할 ' + product + ' 3가지 — 오늘은 1번."');
-          out.push('· 이어지는 글: ② ' + (pt || '핵심 소구점') + ' ③ 신청·예약 방법');
-        } else if (ch === '페이스북') {
-          out.push('· 페이지 소개: ' + [brand + ' 공식 페이지', ind, pt].filter(Boolean).join(' | '));
-          out.push('· 고정 게시물: 대표 상품 ' + product + ' 소개 + 링크 + 자주 묻는 질문 3개');
-          out.push('· CTA 버튼: 지금 문의하기(메시지) 또는 링크 열기');
-        } else if (ch === '틱톡') {
-          out.push('· 프로필 이름: ' + brand + ' · ' + product);
-          out.push('· 캡션 템플릿(1~2줄): "' + [tgt ? tgt + ' 필독' : '', pt].filter(Boolean).join(' ') + (tagList.length ? ' ' + tagList.slice(0, 3).join(' ') : '') + '"');
-          out.push('· 해시태그: ' + tags);
-        }
-        out.push('· 핸들/링크: ' + h);
+      chans.forEach(function (ch, i) {
+        var o = bChannelData(ch, x);
+        out.push('── ' + (i + 1) + '. ' + ch + ' ──');
+        out.push('· 채널명: ' + o.name);
+        out.push('· 소개글/바이오: "' + o.bio + '"');
+        if (ch === '유튜브') out.push('· 설명란 첫 줄: ' + o.desc);
+        if (o.extra) out.push('· ' + o.extra);
+        out.push('· 첫 게시물·해시태그: ' + o.post.replace(/\n/g, ' / '));
+        out.push('· 핸들/링크: ' + (o.handle || '(핸들·주소 미입력)'));
+        out.push('· 쇼룸 링크: ' + (o.link || '(쇼룸·대표 링크 미입력 — [5채널 세부 설정]에서 입력)'));
         out.push('· 안전 업로드 체크리스트: [ ] 프로필 사진 = 로고 [ ] 이름·소개글 저장 [ ] 고정 글/댓글 1개 [ ] 업로드 3회 예약');
         out.push('');
       });
       out.push('※ 계정 개설 대행이 아닌, 운영 중인 내 채널 설정에 붙여 넣는 셀프 키트입니다.');
       return out.join('\n');
     }
-    function renderBKit() { var el = $('bKitOut'); if (el) el.textContent = bKitText(); }
+    function bVendText(field) {
+      var x = bCtx();
+      var chans = bdKitItems('B', true);
+      if (!chans.length) return null;
+      var lines = [];
+      chans.forEach(function (ch) {
+        var o = bChannelData(ch, x);
+        if (field === 'name') lines.push(ch + ': ' + o.name);
+        else if (field === 'bio') lines.push(ch + ': "' + o.bio + '"');
+        else if (field === 'link') lines.push(ch + ': ' + (o.link || '(쇼룸·대표 링크 미입력)'));
+        else if (field === 'post') lines.push('[' + ch + ']\n' + o.post + (o.extra ? '\n' + o.extra : ''));
+      });
+      return lines.join('\n\n');
+    }
 
     /* ---------- D · 5대 글로벌 몰 입점 세팅 템플릿 · 체크리스트 ---------- */
     var D_MALL_REGION = { '아마존 US': '미국', '월마트': '미국', '알리바바닷컴': '글로벌(B2B)', '라쿠텐': '일본', '쇼피': '동남아·대만' };
     var D_ALT_MALL = { '미국': '아마존 US·월마트', '일본': '라쿠텐', '동남아': '쇼피', '중동': '알리바바닷컴', '유럽': '아마존 US(해외배송)·알리바바닷컴', '글로벌 전체': '알리바바닷컴' };
+    var D_SELLER_EN = { '법인사업자': 'Corporation', '개인사업자': 'Sole Proprietor', '사업자 준비 중': 'Business in preparation' };
+    var D_LOGI_EN = { '직접배송': 'Seller-fulfilled shipping', 'FBA·WFS (몰 물류)': 'Marketplace fulfillment (FBA/WFS)', '3PL': '3PL warehouse' };
+    var D_MALL_LANG = { '아마존 US': 'en', '월마트': 'en', '알리바바닷컴': 'en', '라쿠텐': 'ja', '쇼피': 'en' };
+
     function dRegionConflict(mall, country) {
       if (!country || country === '글로벌 전체') return false;
       if (mall === '아마존 US' || mall === '월마트') return country !== '미국';
@@ -6281,58 +7081,248 @@ CLOSE_SCRIPT + '\n' +
       if (mall === '쇼피') return country !== '동남아';
       return false;
     }
+    function dCtx() {
+      var brand = bdBrand(), product = bdProduct();
+      var brandEn = (($('fBrandEn') && $('fBrandEn').value) || '').trim() || brand;
+      var productEn = (($('fProductEn') && $('fProductEn').value) || '').trim() || product;
+      var feats = nxiVal('dFeature').split(/[,\n;·]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+      return {
+        brand: brand, product: product, brandEn: brandEn, productEn: productEn,
+        country: nxiVal('dCountry'), seller: nxiVal('dSeller') || '법인사업자',
+        cat: nxiVal('dCategory'), price: nxiVal('dPrice'), sku: nxiVal('dSku'),
+        logi: nxiVal('dLogistics') || '직접배송', gtin: nxiVal('dGtin') || '있음', feats: feats
+      };
+    }
+    function dDocsText(m, x) {
+      var items = (D_DOCS_BASE[m] || []).slice(0);
+      if (x.gtin && x.gtin.indexOf('없음') === 0) items.push('GTIN 미보유 — 몰별 예외 신청 문구 준비');
+      var out = ['[' + m + ' · 필수 서류 체크리스트]'];
+      items.forEach(function (s) { out.push('[ ] ' + s); });
+      return out.join('\n');
+    }
+    function dMallData(m, x) {
+      var feats = x.feats.slice(0);
+      var o = { m: m, lang: D_MALL_LANG[m] || 'en', title: '', note: '', features: '', desc: '', docs: '' };
+      var f0 = feats[0] || '';
+      if (m === '아마존 US') {
+        o.title = [x.brandEn, x.productEn, x.cat, f0].filter(Boolean).join(' — ');
+        o.note = '200자 이내 · 최저가·무료배송·베스트 등 프로모션 문구 금지';
+      } else if (m === '월마트') {
+        o.title = [x.brandEn, x.productEn, x.cat].filter(Boolean).join(' — ') + (f0 ? ' (' + f0 + ')' : '');
+        o.note = '100자 이내 · 필수 속성·이미지 4장 이상';
+      } else if (m === '알리바바닷컴') {
+        o.title = [x.productEn, x.cat, x.brandEn].filter(Boolean).join(' ') + ' — Wholesale / B2B Supply';
+        o.note = '영문 키워드형 · MOQ·도매 단가·FOB/CIF 조건을 함께 적으세요';
+      } else if (m === '라쿠텐') {
+        o.title = '【楽天市場】' + [x.brandEn, x.productEn, x.cat].filter(Boolean).join(' ') + (f0 ? ' ' + f0 : '');
+        o.note = '일본어 키워드를 앞쪽에 — 전각 40자 전후 권장';
+      } else {
+        o.title = [x.brandEn, x.productEn, x.cat, f0].filter(Boolean).join(' — ');
+        o.note = '키워드형 60자 전후 · 이미지 5장 이상';
+      }
+      var fe = [];
+      if (o.lang === 'ja') {
+        fe.push('・商品名: ' + x.productEn);
+        fe.push('・ブランド: ' + x.brandEn);
+        if (x.cat) fe.push('・カテゴリ: ' + x.cat);
+        if (feats.length) fe.push('・特徴: ' + feats.join(' / '));
+        if (x.price) fe.push('・販売価格: ' + x.price);
+        fe.push('・発送: ' + x.logi + ' / 販売者: ' + x.seller);
+        fe.push('・GTIN: ' + x.gtin);
+      } else {
+        fe.push('• Product: ' + x.productEn);
+        fe.push('• Brand: ' + x.brandEn);
+        if (x.cat) fe.push('• Category: ' + x.cat);
+        if (feats.length) fe.push('• Key features: ' + feats.join('; '));
+        if (x.price) fe.push('• Price: ' + x.price);
+        fe.push('• Fulfillment: ' + (D_LOGI_EN[x.logi] || x.logi));
+        fe.push('• Seller type: ' + (D_SELLER_EN[x.seller] || x.seller));
+        fe.push('• GTIN/UPC: ' + x.gtin);
+      }
+      o.features = fe.join('\n');
+      var de = [];
+      if (o.lang === 'ja') {
+        de.push(x.brandEn + ' ' + x.productEn);
+        de.push('');
+        de.push(x.productEn + ' は ' + x.brandEn + (x.cat ? ' の「' + x.cat + '」カテゴリ' : '') + ' の商品です。');
+        if (feats.length) { de.push(''); de.push('【特徴】'); feats.forEach(function (f) { de.push('・' + f); }); }
+        de.push('');
+        de.push('【商品情報】');
+        de.push('・ブランド: ' + x.brandEn);
+        if (x.cat) de.push('・カテゴリ: ' + x.cat);
+        if (x.price) de.push('・販売価格: ' + x.price);
+        de.push('・発送方法: ' + x.logi);
+        de.push('・販売者: ' + x.seller);
+        de.push('・GTIN: ' + x.gtin);
+        de.push('');
+        de.push('※ 価格・在庫・発送日は最新のものを記載してください。');
+      } else {
+        de.push(x.brandEn + ' ' + x.productEn);
+        de.push('');
+        de.push(x.productEn + ' by ' + x.brandEn + (x.cat ? ' — ' + x.cat : '') + '.');
+        if (feats.length) { de.push(''); de.push('Highlights'); feats.forEach(function (f) { de.push('- ' + f); }); }
+        de.push('');
+        de.push('Product details');
+        de.push('- Brand: ' + x.brandEn);
+        if (x.cat) de.push('- Category: ' + x.cat);
+        if (x.price) de.push('- Price: ' + x.price);
+        de.push('- Shipping: ' + (D_LOGI_EN[x.logi] || x.logi));
+        de.push('- Seller: ' + (D_SELLER_EN[x.seller] || x.seller));
+        de.push('- GTIN/UPC: ' + x.gtin);
+        de.push('');
+        de.push('Note: confirm the current price, stock and shipping times before publishing.');
+      }
+      o.desc = de.join('\n');
+      o.docs = dDocsText(m, x);
+      return o;
+    }
+    function dTasteText() {
+      var x = dCtx(), o = dMallData('아마존 US', x);
+      return ['[맛보기 · 1번 아마존 US]',
+        '· 영문 제목: ' + o.title,
+        '· 핵심 특징: ' + (x.feats[0] || x.cat || x.productEn),
+        '',
+        '🔒 채널당 1만 원 / 몰당 1만 원 개별 결제 시 전체 오픈',
+        '나머지 4대 몰(월마트·알리바바닷컴·라쿠텐·쇼피) 직통 링크 · 칸별 복사 자판기 · 필수 서류 체크리스트는 결제 후 열립니다.'].join('\n');
+    }
     function dKitText() {
-      var malls = [].map.call(document.querySelectorAll('[data-mall]:checked'), function (x) { return x.getAttribute('data-mall'); });
-      if (!malls.length) return '입점할 몰을 하나 이상 체크하고 위 [입점 세부 설정]을 입력하면 몰별 KYC 서류·피드 규격·상품명 템플릿·등록 순서 체크리스트가 여기에 자동으로 만들어집니다.';
-      var brand = (($('fBrand') && $('fBrand').value) || '').trim() || '내 브랜드';
-      var product = (($('fProduct') && $('fProduct').value) || '').trim() || '대표 상품';
-      var country = nxiVal('dCountry');
-      var seller = nxiVal('dSeller') || '법인사업자';
-      var cat = nxiVal('dCategory');
-      var price = nxiVal('dPrice');
-      var sku = nxiVal('dSku');
-      var logi = nxiVal('dLogistics') || '직접배송';
-      var gtin = nxiVal('dGtin') || '있음';
-
-      var out = [
-        '[D · 5대 글로벌 몰 입점 세팅 템플릿] ' + brand + ' · ' + product,
-        '※ 실물 상품 수출·물류 전용 키트입니다 — 무형 서비스·회원권은 A·B·C 블록 위주로 추천합니다.'
-      ];
-      var m1 = ['■ 목표 국가/시장: ' + (country || '미선택 — 몰 본래 권역 기준'), '■ 판매자 유형: ' + seller];
-      if (cat) m1.push('■ 카테고리: ' + cat);
-      out.push(m1.join(' / '));
-      var m2 = [];
-      if (price) m2.push('■ 목표 판매가: ' + price);
-      if (sku) m2.push('■ SKU 수: ' + sku);
-      m2.push('■ 물류: ' + logi);
-      m2.push('■ GTIN: ' + gtin);
-      out.push(m2.join(' / '));
-      out.push('');
-      var itemLine = '· 내 상품: ' + [product, cat, price, (sku ? 'SKU ' + sku + '개' : ''), '물류 ' + logi, 'GTIN ' + gtin].filter(Boolean).join(' · ');
-
+      var malls = bdKitItems('D', true);
+      if (!malls.length) return dTasteText();
+      var x = dCtx();
       var guides = {
         '아마존 US': ['KYC: 법인·개인 사업자 서류, 신용카드, 세금 인터뷰(W-8BEN) 준비', '셀러 플랜: Professional(월 $39.99) — 40개 이상 SKU면 유리', 'GTIN: 상품별 UPC/EAN — 없으면 GTIN 예외 신청 또는 브랜드 등록', '피드: feed.xml 상품명(200자 이내)·5개 불릿·대표 이미지 2000px 이상·가격·재고', '등록 순서: ① 셀러 센터 가입 ② 카테고리 승인 ③ 상품 등록(템플릿 업로드) ④ FBA/FBM 배송 설정 ⑤ 광고·쿠폰'],
         '월마트': ['KYC: 사업자등록증, EIN/세금 정보, 은행 계좌, 국세청 확인', 'WFS(월마트 물류) 또는 셀러 자체 배송 선택 — WFS는 2일 배송 배지', 'GTIN: UPC/EAN 필수(없으면 예외 신청)', '피드: 상품명 100자 이내, 주요 속성·제품 이미지 4장 이상, 가격·재고', '등록 순서: ① 파트너 신청 ② 승인 후 Seller Center ③ 카테고리 세금 설정 ④ 아이템 업로드 ⑤ 배송·반품 정책 설정'],
         '알리바바닷컴': ['KYC: 사업자등록증, 대표 신분증, 회사 계좌, 명함·회사 소개서', 'B2B: MOQ(최소주문수량)·도매 단가·무역 조건(FOB/CIF) 설정', '상품: 제목 키워드(영문)·대표 이미지·인증서(원산지·시험성적서 있으면)', '응답률: 문의 24시간 내 회신 — RFQ 입찰 참여', '등록 순서: ① 계정 가입 ② KYC 인증 ③ 스토어 페이지 세팅 ④ 상품 등록 ⑤ RFQ·메시지 관리'],
-        '라쿠텐': ['출점: 일본 사업자 등록 또는 해외 출점 신청 — 심사·월 출점료 있음', '서류: 사업자등록증, 결제 정보, 상품 정보', '상품명: 일본어 키워드 우선 — ' + product + ' 일본어 표기 검수', '피드: 상품 이미지 4장 이상, 상품 설명·사양·배송일', '등록 순서: ① 출점 신청 ② 심사·계약 ③ 상품 등록 ④ 페이지·쿠폰 세팅 ⑤ 판매 개시'],
+        '라쿠텐': ['출점: 일본 사업자 등록 또는 해외 출점 신청 — 심사·월 출점료 있음', '서류: 사업자등록증, 결제 정보, 상품 정보', '상품명: 일본어 키워드 우선 — ' + x.product + ' 일본어 표기 검수', '피드: 상품 이미지 4장 이상, 상품 설명·사양·배송일', '등록 순서: ① 출점 신청 ② 심사·계약 ③ 상품 등록 ④ 페이지·쿠폰 세팅 ⑤ 판매 개시'],
         '쇼피': ['KYC: 사업자등록증, 대표 신분증, 은행 계좌, 이메일·휴대폰 인증', '입점 사이트: 쇼피의 본래 권역인 동남아·대만·라틴아메리카 사이트(국가별 셀러 센터)', '가격: 원화·SGD·USD · 무료배송 프로그램·할인 설정', '상품: 제목은 키워드형, 이미지 5장 이상, 카테고리·속성', '등록 순서: ① 셀러 센터 가입 ② KYC ③ 상품 업로드(대량 업로드) ④ 배송·택배 설정 ⑤ Shopee Feed·광고']
       };
+      var out = [
+        '[D · 5대 글로벌 몰 입점 세팅 템플릿] ' + x.brand + ' · ' + x.product,
+        '※ 실물 상품 수출·물류 전용 키트입니다 — 무형 서비스·회원권은 A·B·C 블록 위주로 추천합니다.'
+      ];
+      var m1 = ['■ 목표 국가/시장: ' + (x.country || '미선택 — 몰 본래 권역 기준'), '■ 판매자 유형: ' + x.seller];
+      if (x.cat) m1.push('■ 카테고리: ' + x.cat);
+      out.push(m1.join(' / '));
+      var m2 = [];
+      if (x.price) m2.push('■ 목표 판매가: ' + x.price);
+      if (x.sku) m2.push('■ SKU 수: ' + x.sku);
+      m2.push('■ 물류: ' + x.logi);
+      m2.push('■ GTIN: ' + x.gtin);
+      out.push(m2.join(' / '));
+      out.push('');
+      var itemLine = '· 내 상품: ' + [x.product, x.cat, x.price, (x.sku ? 'SKU ' + x.sku + '개' : ''), '물류 ' + x.logi, 'GTIN ' + x.gtin].filter(Boolean).join(' · ');
       malls.forEach(function (m) {
+        var md = dMallData(m, x);
         out.push('── ' + m + ' ──');
-        out.push('· 몰 본래 권역: ' + (D_MALL_REGION[m] || '글로벌') + (country ? ' · 목표 국가: ' + country : ' · 목표 국가: 미선택'));
+        out.push('· 몰 본래 권역: ' + (D_MALL_REGION[m] || '글로벌') + (x.country ? ' · 목표 국가: ' + x.country : ' · 목표 국가: 미선택'));
         out.push(itemLine);
-        if (dRegionConflict(m, country)) {
-          out.push('· ⚠ 권역 안내: 목표 국가(' + country + ')는 ' + m + '의 본래 권역(' + D_MALL_REGION[m] + ')과 다릅니다 — ' + m + '에서는 본래 권역(' + D_MALL_REGION[m] + ') 기준으로 준비하고, ' + country + ' 판매는 ' + (D_ALT_MALL[country] || '해당 국가 몰') + ' 쪽을 함께 검토하세요.');
+        if (dRegionConflict(m, x.country)) {
+          out.push('· ⚠ 권역 안내: 목표 국가(' + x.country + ')는 ' + m + '의 본래 권역(' + D_MALL_REGION[m] + ')과 다릅니다 — ' + m + '에서는 본래 권역(' + D_MALL_REGION[m] + ') 기준으로 준비하고, ' + x.country + ' 판매는 ' + (D_ALT_MALL[x.country] || '해당 국가 몰') + ' 쪽을 함께 검토하세요.');
         }
+        out.push('· 영문/현지어 제목: ' + md.title + (md.note ? '  (' + md.note + ')' : ''));
+        out.push('· 핵심 특징:\n' + md.features.split('\n').map(function (s) { return '  ' + s; }).join('\n'));
+        out.push('· 상세 설명:\n' + md.desc.split('\n').map(function (s) { return '  ' + s; }).join('\n'));
         (guides[m] || []).forEach(function (g) { out.push('· ' + g); });
-        out.push('· 체크리스트: [ ] 사업자·KYC 서류 [ ] GTIN/UPC [ ] 상품 이미지 5장 [ ] 가격·통화·배송 [ ] 피드 규격 확인 [ ] 등록 후 노출 점검');
+        out.push('· 필수 서류 체크리스트:\n' + md.docs.split('\n').map(function (s) { return '  ' + s; }).join('\n'));
         out.push('');
       });
       out.push('※ 결제·쇼룸(PayPal) 연동은 C 블록에서 다룹니다. 부가세·관세·규제는 몰별 최신 안내를 확인하세요.');
       return out.join('\n');
     }
-    function renderDKit() { var el = $('dKitOut'); if (el) el.textContent = dKitText(); }
+    function dVendText(field) {
+      var x = dCtx();
+      var malls = bdKitItems('D', true);
+      if (!malls.length) return null;
+      return malls.map(function (m) {
+        var o = dMallData(m, x);
+        if (field === 'title') return '[' + m + ' · 제목]\n' + o.title + (o.note ? '\n※ ' + o.note : '');
+        if (field === 'feature') return '[' + m + ' · 핵심 특징]\n' + o.features;
+        if (field === 'desc') return '[' + m + ' · 상세 설명]\n' + o.desc;
+        return o.docs;
+      }).join('\n\n');
+    }
 
+    /* ---------- B·D 잠금 UI 렌더 ---------- */
+    function bdLinkHtml(block, item, obj, idx, active) {
+      var h = '<li data-bd-item="' + esc(item) + '">';
+      h += '<div class="bd-item-head"><span>' + (idx + 1) + '. ' + esc(item) + '</span><em>' + esc(obj.tag) + '</em>' + (active ? '' : ' <span class="bd-badge">🔒 결제 후 열림</span>') + '</div>';
+      h += '<div class="bd-links">';
+      if (active) {
+        h += '<a class="bd-link is-primary" href="' + esc(obj.main.url) + '" target="_blank" rel="noopener noreferrer">' + esc(obj.main.label) + ' ↗</a>';
+        (obj.links || []).forEach(function (l) {
+          h += '<a class="bd-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' ↗</a>';
+        });
+      } else {
+        h += '<button type="button" class="bd-link is-locked" data-bd-lock="' + block + '">🔒 ' + esc(obj.main.label) + ' — 결제 후 열림</button>';
+      }
+      h += '</div>';
+      if (active) h += '<p class="bd-how">' + esc(obj.how) + '</p>';
+      else h += '<p class="bd-how">🔒 ' + esc(item) + ' 직통 링크는 결제 후 열립니다 — 1번 ' + esc(BD_ITEMS[block][0]) + ' 맛보기만 무료 공개.</p>';
+      h += '</li>';
+      return h;
+    }
+    function bdLockHtml(block, anyPaid) {
+      var isB = block === 'B';
+      var unit = isB ? '채널당 1만 원' : '몰당 1만 원';
+      var p = anyPaid
+        ? '결제하신 항목만 열려 있습니다. 나머지 ' + (isB ? '채널' : '몰') + '도 ' + unit + ' 결제 후 열립니다.'
+        : (isB ? '1번 유튜브만 무료 맛보기로 열려 있습니다.' : '1번 아마존 US만 무료 맛보기로 열려 있습니다.') +
+          ' 전체 세팅/등록 패키지(직통 링크 전체 · 칸별 1초 복사 자판기' + (isB ? ' · 계정 정지 방지 안전 팁' : ' · 필수 서류 체크리스트 전체') + ')는 ' + unit + ' 결제·잠금 해제 후 열립니다.';
+      return '<strong>🔒 채널당 1만 원 / 몰당 1만 원 개별 결제 시 전체 오픈</strong>' +
+        '<p>' + p + '</p>' +
+        '<button type="button" class="bd-lock-btn" data-bd-open="' + block + '">🔓 ' + (isB ? 'B · 5채널 최적화 결제하고 전체 열기' : 'D · 5대 글로벌 몰 결제하고 전체 열기') + ' (' + unit + ')</button>';
+    }
+    function renderBD(block) {
+      var isB = block === 'B';
+      var items = BD_ITEMS[block];
+      var direct = isB ? B_DIRECT : D_DIRECT;
+      var listEl = $(isB ? 'bDirectList' : 'dDirectList');
+      var lockEl = $(isB ? 'bLockBox' : 'dLockBox');
+      var badge = $(isB ? 'bDirectBadge' : 'dDirectBadge');
+      var vendBadge = $(isB ? 'bVendBadge' : 'dVendBadge');
+      if (!listEl) return;
+      var html = '';
+      items.forEach(function (it, i) { html += bdLinkHtml(block, it, direct[it], i, bdIsPaid(block, it) || i === 0); });
+      listEl.innerHTML = html;
+      var allPaid = items.every(function (it) { return bdIsPaid(block, it); });
+      var anyPaid = bdAnyPaid(block);
+      if (badge) { badge.textContent = allPaid ? '✅ 결제 확인 · 전체 열림' : (anyPaid ? '일부 결제 확인 · 나머지 🔒' : '맛보기 1번 무료'); badge.classList.toggle('is-open', allPaid); }
+      if (lockEl) {
+        lockEl.hidden = allPaid;
+        if (!allPaid) lockEl.innerHTML = bdLockHtml(block, anyPaid);
+      }
+      var vendWrap = $(isB ? 'bVendBtns' : 'dVendBtns');
+      if (vendWrap) {
+        [].forEach.call(vendWrap.querySelectorAll('.bd-vend-btn'), function (b) {
+          b.classList.remove('done'); b.removeAttribute('data-label');
+          b.classList.toggle('is-locked', !anyPaid);
+          if (!anyPaid) { if (b.textContent.indexOf('🔒') !== 0) b.textContent = '🔒 ' + b.textContent.replace(/^🔒\s*/, ''); }
+          else { b.textContent = b.textContent.replace(/^🔒\s*/, ''); }
+        });
+      }
+      if (vendBadge) { vendBadge.textContent = anyPaid ? '✅ 결제 확인 · 복사 열림' : '🔒 결제 후 열림'; vendBadge.classList.toggle('is-open', anyPaid); }
+      var kitCopy = $(isB ? 'bKitCopy' : 'dKitCopy');
+      if (kitCopy) { kitCopy.classList.remove('done'); kitCopy.removeAttribute('data-label'); kitCopy.classList.toggle('is-locked', !anyPaid); kitCopy.textContent = allPaid ? '전체 복사' : (anyPaid ? '복사 (결제 항목)' : '🔒 전체 복사'); }
+      var out = $(isB ? 'bKitOut' : 'dKitOut');
+      if (out) {
+        out.classList.toggle('is-locked', !anyPaid);
+        out.textContent = anyPaid ? (isB ? bKitText() : dKitText()) : (isB ? bTasteText() : dTasteText());
+      }
+      if (isB) {
+        var sc = $('bSafetyCard');
+        if (sc) {
+          sc.hidden = !anyPaid;
+          if (anyPaid) sc.innerHTML = '<div class="nxi-kit-head"><strong>🛡 계정 정지 방지 안전 팁</strong><span class="bd-badge is-open">포함</span></div><ul>' + B_SAFETY_TIPS.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+        }
+      }
+    }
+    function renderBKit() { renderBD('B'); }
+    function renderDKit() { renderBD('D'); }
+    function bdOpenOrderMsg(block) {
+      return block === 'B'
+        ? '🔒 B 5채널 최적화 — 선택하신 채널을 1만 원에 결제하면 직통 링크 전체 · 칸별 복사 자판기 · 계정 정지 방지 안전 팁이 이 화면에서 바로 열립니다.'
+        : '🔒 D 5대 글로벌 몰 — 선택하신 몰을 1만 원에 결제하면 직통 링크 전체 · 칸별 복사 자판기 · 필수 서류 체크리스트가 이 화면에서 바로 열립니다.';
+    }
 
     /* ── QR 코드 생성기 (바이트 모드 · ECC M/L · 버전 1~10) — 외부 라이브러리 없이 SVG로 직접 그림 ── */
 /* QR 코드 생성 (외부 라이브러리 없이 SVG) — 바이트 모드 · ECC M/L · 버전 1~10 */
@@ -6725,9 +7715,10 @@ var QRGen = (function () {
       if (a[3]) aParts.push('톤: ' + a[3]);
       if (aParts.length) out['A 영상 상세 설정'] = aParts.join(' / ');
       var chans = [].map.call(document.querySelectorAll('[data-channel]:checked'), function (x) { return x.getAttribute('data-channel'); });
-      if (chans.length) out['B 5채널 세부 설정'] = chans.join('·') + ' / 업종: ' + (nxiVal('bIndustry') || '-') + ' / 타겟: ' + (nxiVal('bTarget') || '-') + ' / 소구점: ' + (nxiVal('bPoint') || '-') + ' / 톤: ' + (nxiVal('bTone') || '-') + ' / 핸들: ' + [nxiVal('bHandleYoutube'), nxiVal('bHandleInstagram'), nxiVal('bHandleThread'), nxiVal('bHandleFacebook'), nxiVal('bHandleTiktok')].filter(Boolean).join(' , ');
+      if (chans.length) out['B 5채널 세부 설정'] = chans.join('·') + ' / 업종: ' + (nxiVal('bIndustry') || '-') + ' / 타겟: ' + (nxiVal('bTarget') || '-') + ' / 소구점: ' + (nxiVal('bPoint') || '-') + ' / 톤: ' + (nxiVal('bTone') || '-') + ' / 핸들: ' + [nxiVal('bHandleYoutube'), nxiVal('bHandleInstagram'), nxiVal('bHandleThread'), nxiVal('bHandleFacebook'), nxiVal('bHandleTiktok')].filter(Boolean).join(' , ') + ' / 쇼룸 링크: ' + (nxiVal('bShowroomLink') || '-');
       var malls = [].map.call(document.querySelectorAll('[data-mall]:checked'), function (x) { return x.getAttribute('data-mall'); });
-      if (malls.length) out['D 입점 세부 설정'] = malls.join('·') + ' / 국가: ' + (nxiVal('dCountry') || '-') + ' / 판매자: ' + (nxiVal('dSeller') || '-') + ' / 카테고리: ' + (nxiVal('dCategory') || '-') + ' / 가격: ' + (nxiVal('dPrice') || '-') + ' / SKU: ' + (nxiVal('dSku') || '-') + ' / 물류: ' + (nxiVal('dLogistics') || '-') + ' / GTIN: ' + (nxiVal('dGtin') || '-');
+      if (malls.length) out['D 입점 세부 설정'] = malls.join('·') + ' / 국가: ' + (nxiVal('dCountry') || '-') + ' / 판매자: ' + (nxiVal('dSeller') || '-') + ' / 카테고리: ' + (nxiVal('dCategory') || '-') + ' / 가격: ' + (nxiVal('dPrice') || '-') + ' / SKU: ' + (nxiVal('dSku') || '-') + ' / 물류: ' + (nxiVal('dLogistics') || '-') + ' / GTIN: ' + (nxiVal('dGtin') || '-') + ' / 핵심 특징: ' + (nxiVal('dFeature') || '-');
+      if (nxiVal('fOwner') || nxiVal('fEmail') || nxiVal('fPhone')) out['쇼룸 사업자 정보(약관·문의)'] = '대표자·담당자: ' + (nxiVal('fOwner') || '-') + ' / 이메일: ' + (nxiVal('fEmail') || '-') + ' / 전화번호: ' + (nxiVal('fPhone') || '-');
       if (nxiVal('chName')) {
         var cd = chData();
         out['명함·5링크 허브 입력'] = '성함: ' + cd.name + ' / 직함: ' + (cd.role || '-') + ' / 업체명: ' + cd.brand + ' / 연락처: ' + (cd.phone || '-') + ' / 이메일: ' + (cd.email || '-') + ' / 소개: ' + (cd.tagline || '-') + ' / 주소: ' + (cd.address || '-') + ' / 카톡: ' + (cd.kakao || '-') + ' / 링크: ' + cd.links.map(function (l) { return l.label + '=' + l.url; }).join(' , ') + ' / 테마: ' + cd.theme;
@@ -6735,16 +7726,55 @@ var QRGen = (function () {
       return out;
     }
     function initDetailKits() {
-      renderBKit(); renderDKit();
+      bdLoadStoredPaid();
+      var fromUrl = bdParseUrlPaid();
+      renderBD('B'); renderBD('D');
       ['panelB', 'panelD'].forEach(function (pid) {
         var p = $(pid); if (!p) return;
-        p.addEventListener('input', function () { if (pid === 'panelB') renderBKit(); else renderDKit(); });
-        p.addEventListener('change', function () { if (pid === 'panelB') renderBKit(); else renderDKit(); });
+        p.addEventListener('input', function () { if (pid === 'panelB') renderBD('B'); else renderBD('D'); });
+        p.addEventListener('change', function () { if (pid === 'panelB') renderBD('B'); else renderBD('D'); });
       });
-      ['bIndustry', 'bTarget', 'bPoint', 'bTone', 'bHandleYoutube', 'bHandleInstagram', 'bHandleThread', 'bHandleFacebook', 'bHandleTiktok'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('input', renderBKit); });
-      ['dCountry', 'dSeller', 'dCategory', 'dPrice', 'dSku', 'dLogistics', 'dGtin'].forEach(function (id) { var el = $(id); if (el) { el.addEventListener('input', renderDKit); el.addEventListener('change', renderDKit); } });
-      var bc = $('bKitCopy'); if (bc) bc.addEventListener('click', function () { copyText(bKitText(), '5채널 최적화 세팅 템플릿을 복사했어요.', bc); });
-      var dc = $('dKitCopy'); if (dc) dc.addEventListener('click', function () { copyText(dKitText(), '몰별 입점 세팅 템플릿을 복사했어요.', dc); });
+      ['bIndustry', 'bTarget', 'bPoint', 'bTone', 'bHandleYoutube', 'bHandleInstagram', 'bHandleThread', 'bHandleFacebook', 'bHandleTiktok', 'bShowroomLink'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('input', renderBKit); });
+      ['dCountry', 'dSeller', 'dCategory', 'dPrice', 'dSku', 'dLogistics', 'dGtin', 'dFeature'].forEach(function (id) { var el = $(id); if (el) { el.addEventListener('input', renderDKit); el.addEventListener('change', renderDKit); } });
+      // C 입력값(브랜드·상품·영문명·결제 링크)이 바뀌면 B·D 자판기도 즉시 갱신
+      ['fBrand', 'fProduct', 'fBrandEn', 'fProductEn', 'fLink'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('input', function () { renderBD('B'); renderBD('D'); }); });
+      // B·D 잠금 클릭 → 주문서 · 결제한 항목만 복사 자판기 동작
+      document.addEventListener('click', function (ev) {
+        var t = ev.target; if (!t || !t.closest) return;
+        var lk = t.closest('[data-bd-lock]');
+        if (lk) {
+          var blk = lk.getAttribute('data-bd-lock');
+          showToast('🔒 ' + (blk === 'B' ? '채널당 1만 원' : '몰당 1만 원') + ' 결제 후 열립니다 — 주문서를 열었어요.', true);
+          openOrder(blk, bdOpenOrderMsg(blk));
+          return;
+        }
+        var op = t.closest('[data-bd-open]');
+        if (op) { var b2 = op.getAttribute('data-bd-open'); openOrder(b2, bdOpenOrderMsg(b2)); return; }
+        var vb = t.closest('.bd-vend-btn');
+        if (vb) {
+          var blk2 = vb.getAttribute('data-bd'), field = vb.getAttribute('data-field');
+          if (!bdAnyPaid(blk2)) {
+            showToast('🔒 ' + (blk2 === 'B' ? '채널당 1만 원' : '몰당 1만 원') + ' 결제 후 복사 자판기가 열립니다.', true);
+            openOrder(blk2, bdOpenOrderMsg(blk2));
+            return;
+          }
+          var txt = blk2 === 'B' ? bVendText(field) : dVendText(field);
+          if (txt == null) { showToast(blk2 === 'B' ? '결제한 채널을 먼저 체크해 주세요.' : '결제한 몰을 먼저 체크해 주세요.', true); return; }
+          var label = { name: '채널명', bio: '소개글/바이오', link: '쇼룸 링크', post: '첫 게시물·해시태그', title: '영문/현지어 제목', feature: '핵심 특징', desc: '상세 설명', docs: '필수 서류 체크리스트' }[field] || '내용';
+          copyText(txt, label + ' 복사 완료 — 열린 화면에 그대로 붙여넣으세요.', vb);
+          if (window.gtag) { try { gtag('event', 'builder_bd_vend_copy', { block: blk2, field: field }); } catch (e) {} }
+          return;
+        }
+      });
+      if (fromUrl) showToast('✅ 결제 확인 모드 — B·D 잠금이 해제되었습니다.');
+      var bc = $('bKitCopy'); if (bc) bc.addEventListener('click', function () {
+        if (!bdAnyPaid('B')) { showToast('🔒 채널당 1만 원 결제 후 전체 복사가 열립니다.', true); openOrder('B', bdOpenOrderMsg('B')); return; }
+        copyText(bKitText(), '5채널 최적화 세팅 템플릿을 복사했어요.', bc);
+      });
+      var dc = $('dKitCopy'); if (dc) dc.addEventListener('click', function () {
+        if (!bdAnyPaid('D')) { showToast('🔒 몰당 1만 원 결제 후 전체 복사가 열립니다.', true); openOrder('D', bdOpenOrderMsg('D')); return; }
+        copyText(dKitText(), '몰별 입점 세팅 템플릿을 복사했어요.', dc);
+      });
     }
     function initCardHub() {
       var sec = $('cardHubBuilder'); if (!sec) return;
