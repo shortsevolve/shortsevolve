@@ -749,17 +749,12 @@
     baseBottom = b;
     setBottom(baseBottom + ((panel && !panel.hidden) ? 0 : dodgePx));
   }
-  /* ── 모바일(≤640px): 도움말 버튼이 본문 버튼·입력칸을 가리면 스크롤이 멈춘 뒤 빈 자리로 비켜준다 ── */
+  /* ── 도움말 버튼이 본문 버튼·입력칸을 가리면 스크롤이 멈춘 뒤 빈 자리로 비켜준다 (모바일·데스크톱 공통) ── */
   function dodgeFab() {
     dodgeTimer = 0;
     if (!root || !fab || fab.style.display === 'none') return;
     if (panel && !panel.hidden) return;
     var vw = window.innerWidth || document.documentElement.clientWidth || 0;
-    if (vw > 640) {
-      if (root.getAttribute('data-dodge') === 'away') root.removeAttribute('data-dodge');
-      if (dodgePx) { dodgePx = 0; setBottom(baseBottom); }
-      return;
-    }
     var vh = window.innerHeight || document.documentElement.clientHeight || 0;
     var fabH = fab.offsetHeight || 44;
     var fabW = fab.offsetWidth || 95;
