@@ -77,7 +77,7 @@
    "Sau khi đặt chỗ, chúng tôi gửi hướng dẫn sản xuất & thanh toán qua email; khi thanh toán ₩99,000 (chưa gồm VAT · US$75 quốc tế) sẽ bắt đầu sản xuất. Xuất hóa đơn (doanh nghiệp/cá nhân) với mã số 601-03-37655. Hoàn tiền toàn bộ trước khi giao; sau khi giao, sửa liên kết sai và lỗi chính tả do chúng tôi sản xuất miễn phí, không trừ vào 3 lần sửa."
   ]
  ],
- "modal_kicker": "FREE RESERVATION · $0 TRẢ TRƯỚC",
+ "modal_kicker": "ĐẶT CHỖ MIỄN PHÍ · $0 TRẢ TRƯỚC",
  "modal_title": "Biểu mẫu đặt chỗ miễn phí",
  "modal_desc": "Chỉ cần họ tên, số điện thoại và email là đặt chỗ miễn phí xong. Bây giờ bạn không trả gì — chúng tôi gửi hướng dẫn sản xuất & thanh toán qua email theo thứ tự đặt chỗ. Điền thêm thông tin sản xuất bên dưới để chúng tôi bắt đầu mà không cần hỏi thêm.",
  "f_name": "Họ tên",
@@ -194,7 +194,7 @@
   "price_note": "Chưa gồm VAT · ưu đãi 72 giờ · sau khi đặt, hướng dẫn sản xuất & thanh toán gửi qua email",
   "cta": "Đặt trước logo riêng lẻ (miễn phí)",
   "cta_note": "0 $ ngay bây giờ · hướng dẫn sản xuất & thanh toán qua email theo thứ tự đặt trước",
-  "modal_kicker": "SẢN PHẨM 02 · LOGO SINGLE · ĐẶT TRƯỚC MIỄN PHÍ",
+  "modal_kicker": "SẢN PHẨM 02 · LOGO RIÊNG LẺ · ĐẶT TRƯỚC MIỄN PHÍ",
   "modal_title": "Sản phẩm 02 — Logo riêng + logo chuyển động 3D 5 giây: đặt trước miễn phí",
   "modal_desc": "Chỉ cần tên, số điện thoại và email để đặt trước miễn phí logo riêng lẻ 02. Chúng tôi gửi hướng dẫn sản xuất & thanh toán qua email theo thứ tự đặt trước.",
   "f_brand": "Thương hiệu / tên doanh nghiệp",
