@@ -406,8 +406,9 @@
   var CSS =
     '.sechat-root{position:fixed;right:0;bottom:0;left:0;z-index:90;pointer-events:none;font-family:inherit;color:#F2FBF7;line-height:1.5;text-align:left}' +
     '.sechat-root *,.sechat-root *::before,.sechat-root *::after{box-sizing:border-box}' +
-    '.sechat-fab{pointer-events:auto;position:fixed;right:16px;bottom:calc(var(--sechat-bottom,16px) + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(229,199,107,.6);background:linear-gradient(135deg,#0B4E3D 0%,#0E6B52 100%);color:#F2FBF7;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;box-shadow:0 12px 28px rgba(5,28,22,.34);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}' +
+    '.sechat-fab{pointer-events:auto;position:fixed;right:16px;bottom:calc(var(--sechat-bottom,16px) + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(229,199,107,.6);background:linear-gradient(135deg,#0B4E3D 0%,#0E6B52 100%);color:#F2FBF7;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;box-shadow:0 12px 28px rgba(5,28,22,.34);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,bottom .2s ease}' +
     '.sechat-fab:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(5,28,22,.42)}' +
+    '.sechat-root[data-dodge="away"] .sechat-fab{opacity:0;visibility:hidden;pointer-events:none}' +
     '.sechat-fab:focus-visible{outline:2px solid #E5C76B;outline-offset:3px}' +
     '.sechat-fab svg{width:18px;height:18px;flex:0 0 auto;display:block}' +
     '.sechat-root[data-tone="lux"] .sechat-fab{min-height:38px;padding:0 14px 0 11px;font-size:11.5px;font-weight:700;letter-spacing:.08em;background:rgba(6,26,20,.72);border-color:rgba(212,175,55,.5);color:#F4EFE2;box-shadow:0 8px 22px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}' +
@@ -660,6 +661,7 @@
   /* ── 열기 / 닫기 ──────────────────────────────────────── */
   function openPanel() {
     panel.hidden = false;
+    if (root) setBottom(baseBottom);
     fab.setAttribute('aria-expanded', 'true');
     fab.style.display = 'none';
     bodyEl.innerHTML = '';
@@ -675,6 +677,7 @@
     panel.hidden = true;
     fab.setAttribute('aria-expanded', 'false');
     fab.style.display = '';
+    window.setTimeout(dodgeFab, 60);
   }
 
   /* ── Tawk.to 실시간 채팅 (지연 로드 + 기본 런처 숨김) ── */
@@ -721,6 +724,12 @@
 
   /* ── 하단 고정 바 높이에 맞춰 버튼·패널 위치 보정 ─────── */
   var barRaf = 0;
+  var baseBottom = 16;
+  var dodgePx = 0;
+  var dodgeTimer = 0;
+  function setBottom(px) {
+    if (root) root.style.setProperty('--sechat-bottom', Math.round(px) + 'px');
+  }
   function measureBars() {
     barRaf = 0;
     var b = 16;
@@ -737,12 +746,77 @@
         }
       }
     } catch (e) {}
-    if (root) root.style.setProperty('--sechat-bottom', b + 'px');
+    baseBottom = b;
+    setBottom(baseBottom + ((panel && !panel.hidden) ? 0 : dodgePx));
+  }
+  /* ── 모바일(≤640px): 도움말 버튼이 본문 버튼·입력칸을 가리면 스크롤이 멈춘 뒤 빈 자리로 비켜준다 ── */
+  function dodgeFab() {
+    dodgeTimer = 0;
+    if (!root || !fab || fab.style.display === 'none') return;
+    if (panel && !panel.hidden) return;
+    var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+    if (vw > 640) {
+      if (root.getAttribute('data-dodge') === 'away') root.removeAttribute('data-dodge');
+      if (dodgePx) { dodgePx = 0; setBottom(baseBottom); }
+      return;
+    }
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    var fabH = fab.offsetHeight || 44;
+    var fabW = fab.offsetWidth || 95;
+    var right = parseFloat(window.getComputedStyle(fab).right) || 12;
+    var x2 = vw - right;
+    var x1 = x2 - fabW;
+    var rects = [];
+    var sel = 'a[href],button,input,select,textarea,summary,[role="tab"]';
+    var list;
+    try { list = document.querySelectorAll(sel); } catch (e) { list = []; }
+    for (var i = 0; i < list.length; i++) {
+      var n = list[i];
+      if (n.closest && n.closest('.sechat-root')) continue;
+      var r = n.getBoundingClientRect();
+      if (r.width < 6 || r.height < 6) continue;
+      if (r.bottom < 0 || r.top > vh) continue;
+      if (r.right <= x1 - 4 || r.left >= x2 + 4) continue;
+      rects.push({ t: Math.min(r.top, r.bottom), b: Math.max(r.top, r.bottom) });
+    }
+    var base = baseBottom;
+    var maxUp = Math.min(480, Math.round(vh * 0.55));
+    var chosen = base;
+    var found = false;
+    for (var up = 0; up <= maxUp; up += 6) {
+      var d = base + up;
+      var fb = vh - d;
+      var ft = fb - fabH;
+      if (ft < 70) break;
+      var hit = false;
+      for (var j = 0; j < rects.length; j++) {
+        var rr = rects[j];
+        if (rr.b > ft - 8 && rr.t < fb + 8) { hit = true; break; }
+      }
+      if (!hit) { chosen = d; found = true; break; }
+    }
+    if (!found) {
+      /* 비켜설 빈 자리가 없으면(꽉 찬 카드 묶음 등) 잠시 숨겨 본문 조작을 가리지 않는다 */
+      if (dodgePx) { dodgePx = 0; setBottom(baseBottom); }
+      if (root.getAttribute('data-dodge') !== 'away') root.setAttribute('data-dodge', 'away');
+      return;
+    }
+    if (root.getAttribute('data-dodge') === 'away') root.removeAttribute('data-dodge');
+    var px = Math.max(0, Math.round(chosen - base));
+    if (px !== dodgePx) {
+      dodgePx = px;
+      setBottom(baseBottom + dodgePx);
+    }
+  }
+  function queueDodge() {
+    if (dodgeTimer) window.clearTimeout(dodgeTimer);
+    dodgeTimer = window.setTimeout(dodgeFab, 150);
   }
   function queueMeasure() {
     if (barRaf) return;
     var raf = window.requestAnimationFrame || function (fn) { return window.setTimeout(fn, 50); };
     barRaf = raf(measureBars);
+    queueDodge();
   }
   function watchBars() {
     window.addEventListener('scroll', queueMeasure, { passive: true });
@@ -758,6 +832,7 @@
       }
     } catch (e) {}
     measureBars();
+    queueDodge();
   }
 
   /* ── 시작 ─────────────────────────────────────────────── */

@@ -1557,6 +1557,22 @@
     html[data-theme="green"] .nx-hero-cta { background: linear-gradient(180deg, #F3DF98 0%, #E5C76B 100%); color: #123328; box-shadow: 0 18px 34px -16px rgba(229, 199, 107, .55), inset 0 1px 0 rgba(255, 255, 255, .45); }
     html[data-theme="green"] .nx-hero-cta:hover { background: linear-gradient(180deg, #F7E5A6 0%, #E9CE77 100%); }
 
+    /* ── v8 (2026-12-22) · 히어로 개편 — 검색의 종말, 추천의 시대 (골드·에메랄드 강조 + 핵심 3포인트) ── */
+    :root { --hero-gold: #8F6B26; --hero-gold-soft: rgba(169, 133, 75, .14); --hero-gold-line: rgba(169, 133, 75, .36); --hero-em: #0B6B4A; --hero-em-soft: rgba(11, 107, 74, .10); --hero-em-line: rgba(11, 107, 74, .30); }
+    html[data-theme="dark"] { --hero-gold: #F0D98A; --hero-gold-soft: rgba(240, 217, 138, .12); --hero-gold-line: rgba(240, 217, 138, .32); --hero-em: #6EE7B7; --hero-em-soft: rgba(110, 231, 183, .12); --hero-em-line: rgba(110, 231, 183, .30); }
+    html[data-theme="green"] { --hero-gold: #F0D98A; --hero-gold-soft: rgba(240, 217, 138, .14); --hero-gold-line: rgba(240, 217, 138, .36); --hero-em: #8FEFCC; --hero-em-soft: rgba(143, 239, 204, .12); --hero-em-line: rgba(143, 239, 204, .30); }
+    .nx-hero-title .h1-line { display: block; }
+    .nx-hero-title .acc-gold { color: var(--hero-gold); }
+    .nx-hero-title .acc-em { color: var(--hero-em); }
+    .nx-hero-title .h1-keep { display: inline-block; white-space: nowrap; }
+    .nx-points { list-style: none; display: grid; gap: 7px; width: 100%; max-width: 760px; margin: 16px 0 0; padding: 0; }
+    .nx-point { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 10px; align-items: start; padding: 10px 13px 10px 11px; border-radius: 13px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--glass) 0%, transparent 100%); box-shadow: 0 12px 26px -24px rgba(15, 23, 42, .5); }
+    .nx-point .nxp-n { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 8px; background: var(--hero-em-soft); border: 1px solid var(--hero-em-line); color: var(--hero-em); font-size: 12px; font-weight: 900; line-height: 1; }
+    .nx-point .nxp-t { display: block; font-size: 13px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1.4; }
+    .nx-point .nxp-d { margin: 3px 0 0; font-size: 12px; font-weight: 500; line-height: 1.6; letter-spacing: -.01em; color: var(--body); word-break: keep-all; }
+    .nx-point .nxp-d b { font-weight: 800; color: var(--ink); }
+    .nx-point .nxp-d .em { font-weight: 800; color: var(--hero-em); }
+
     /* ── 25초 소개 영상: 글래스 프레임 · 코너 브래킷 · 라벨 ── */
     .nx-video { position: relative; }
     .nx-video-frame { position: relative; max-width: 288px; padding: 7px; border-radius: 30px; background: linear-gradient(160deg, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .42) 100%); border: 1px solid var(--line); box-shadow: 0 36px 74px -32px rgba(15, 23, 42, .55), inset 0 1px 0 rgba(255, 255, 255, .7); }
@@ -1765,10 +1781,14 @@
     @media (max-width: 860px) {
       .nx-hero { padding: 20px 0 14px; }
       /* 1222 디자인 고도화 — 모바일 히어로 순서: 제목·설명 다음에 주 버튼을 먼저(첫 화면에서 바로 누를 수 있게) → 영상 → 요약 */
-      .nx-hero-grid { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "title" "sub" "cta" "video" "stats"; row-gap: 12px; }
+      .nx-hero-grid { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "title" "points" "cta" "video" "stats"; row-gap: 12px; }
       .nx-eyebrow { grid-area: eyebrow; margin: 0 0 2px; font-size: 10px; }
       .nx-hero-title { grid-area: title; font-size: clamp(21px, 5.6vw, 28px); line-height: 1.26; }
       .nx-hero-sub { grid-area: sub; margin: 0; font-size: 14px; line-height: 1.62; }
+      .nx-points { grid-area: points; margin: 0; gap: 6px; }
+      .nx-point { padding: 9px 11px 9px 10px; border-radius: 12px; column-gap: 9px; }
+      .nx-point .nxp-t { font-size: 12.5px; }
+      .nx-point .nxp-d { font-size: 11.5px; line-height: 1.55; }
       .nx-video { grid-area: video; }
       .nx-video-frame { max-width: 216px; padding: 6px; border-radius: 26px; }
       .nx-video-frame video { border-radius: 20px; }
@@ -1876,6 +1896,12 @@
     .a-guide4 ol li b { display: block; margin-bottom: 2px; color: var(--ink); font-weight: 800; }
     .a-guide4 .ag-note { margin: 10px 14px 14px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
     .nx-d-realnotebar { margin: 0 0 10px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: 12px; font-weight: 700; line-height: 1.55; color: var(--ink); }
+    .nx-d-intangbar { margin: 0 0 10px; padding: 9px 12px; border-radius: 12px; border: 1px solid #FCD34D; background: #FFFBEB; font-size: 12px; font-weight: 700; line-height: 1.55; color: #78350F; }
+    .nx-d-intangbar b { font-weight: 800; color: #92400E; }
+    html[data-theme="dark"] .nx-d-intangbar { background: rgba(245,158,11,.12); border-color: rgba(251,191,36,.36); color: #FDE68A; }
+    html[data-theme="dark"] .nx-d-intangbar b { color: #FCD34D; }
+    html[data-theme="green"] .nx-d-intangbar { background: rgba(245,158,11,.14); border-color: rgba(251,191,36,.40); color: #FDE68A; }
+    html[data-theme="green"] .nx-d-intangbar b { color: #FCD34D; }
     .ug-doc-link { display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--blk-line, var(--line)); background: var(--surface); color: var(--blk-ink, var(--ink)); font-size: 12px; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
     @media (max-width: 520px) { .en-names-grid { grid-template-columns: 1fr; } }
     /* 명함 + 5링크 허브 생성기 섹션 */
@@ -2006,9 +2032,35 @@
   <section class="nx-hero" aria-labelledby="nxHeroTitle">
     <div class="wrap nx-hero-grid">
       <div class="nx-hero-copy">
-        <p class="nx-eyebrow"><span class="nx-eyebrow-dot" aria-hidden="true"></span>NEXT EVOLVE · 4색 큐브 셀프 스토어</p>
-        <h1 class="nx-hero-title" id="nxHeroTitle">결제부터 하지 마세요. 전문가가 짜 놓은 쇼룸 틀에 내 상품을 직접 올려 <span class="accent">7일간 먼저 써 보고, 만족할 때만 내 것으로 확정하세요.</span></h1>
-        <p class="nx-hero-sub">내 상품 <b>필수 3칸</b>(브랜드·상품·판매가)만 채우면 14개국어 쇼룸이 지금 바로 완성됩니다 — 사진·링크·CF 영상 <b>선택 3칸</b>(총 6칸)을 더하면 더 풍성해집니다. 포털 검색 1위 시대는 끝나고, 차세대 추천 엔진(GEO)이 직접 찾아와 고객에게 추천하는 시대 — 아마존 등 폐쇄형 몰과 겹치지 않는 비어 있는 블루오션을 선점하는 14개국어 GEO 무기입니다. 7일 무료로 운영해 본 뒤, 그 쇼룸 그대로 평생 소장하세요.</p>
+        <p class="nx-eyebrow"><span class="nx-eyebrow-dot" aria-hidden="true"></span>NEXT EVOLVE · 검색의 종말, 추천의 시대</p>
+        <h1 class="nx-hero-title" id="nxHeroTitle">
+          <span class="h1-line">검색 1위의 시대는 끝났습니다.</span>
+          <span class="h1-line">대형 몰이 막아 둔 <span class="acc-gold">14개국 블루오션</span>,</span>
+          <span class="h1-line"><span class="h1-keep">지금 1분 만에</span> <span class="h1-keep acc-em">내 쇼룸을 세우세요.</span></span>
+        </h1>
+        <ul class="nx-points" aria-label="넥스트 에볼브 핵심 3가지">
+          <li class="nx-point">
+            <span class="nxp-n" aria-hidden="true">①</span>
+            <div>
+              <strong class="nxp-t">1~2년 골든타임</strong>
+              <p class="nxp-d">고객이 직접 검색하던 시대는 지나고, 추천 엔진이 상품을 직접 골라 바치는 시대입니다. 대형 몰이 막아 둔 지금, 먼저 깃발 꽂는 브랜드가 시장을 가져갑니다.</p>
+            </div>
+          </li>
+          <li class="nx-point">
+            <span class="nxp-n" aria-hidden="true">②</span>
+            <div>
+              <strong class="nxp-t">일반 홈페이지가 아닙니다</strong>
+              <p class="nxp-d">필수 3칸만 넣으면 14개국어 쇼룸·글로벌 추천 엔진 구조·약관·문의 폼까지 <b>1분 만에 자동 완성</b>됩니다. (대행가 470만 원 풀 세팅 → <b>셀프 1/10 가격</b>)</p>
+            </div>
+          </li>
+          <li class="nx-point">
+            <span class="nxp-n" aria-hidden="true">③</span>
+            <div>
+              <strong class="nxp-t">먼저 7일 써 보고 결정</strong>
+              <p class="nxp-d">결제부터 하지 마세요. <span class="em">14개국어 쇼룸(C)은 7일간 공짜로 먼저 돌려 보고</span>, 마음에 들 때만 평생 내 것으로 확정하세요.</p>
+            </div>
+          </li>
+        </ul>
         <a class="hero-cta nx-hero-cta" href="#cubePicker">4색 큐브 골라보기 ↓</a>
         <ul class="nx-hstats" aria-label="넥스트 에볼브 핵심 요약">
           <li class="nx-hstat"><span class="hs-n">01</span><strong>7일 무료 체험</strong><em>C 쇼룸 먼저 써보기</em></li>
@@ -2217,7 +2269,7 @@
             <div class="nxi-field nxi-span"><label for="bShowroomLink">쇼룸 · 대표 링크 (쇼룸 링크 복사에 사용)</label><input id="bShowroomLink" type="url" maxlength="200" inputmode="url" placeholder="https://... (C 블록 쇼룸 주소 · 스마트스토어 · 예약 링크)"></div>
           </div>
         </details>
-        <div class="nx-step-head"><span class="n">STEP 2</span>확인 · 미리보기 <em>1번 유튜브 맛보기는 무료 — 나머지 4채널 직통 링크 · 칸별 복사 자판기 · 안전 팁은 결제 후 열립니다</em></div>
+        <div class="nx-step-head"><span class="n">STEP 2</span>확인 · 미리보기 <em id="bStep2Sub">1번 유튜브 맛보기는 무료 — 나머지 4채널 직통 링크 · 칸별 복사 자판기 · 안전 팁은 결제 후 열립니다</em></div>
         <div class="nx-provide">
           <strong>최적화 제공 항목 3가지</strong>
           <ul>
@@ -2784,6 +2836,7 @@
       </div>
       <div class="nx-panel-body">
         <p class="nx-d-realnotebar" role="note" aria-label="D 블록 실물 상품 전용 안내">📦 <b>실물 상품 수출·물류 전용</b> 키트입니다 — 무형 서비스·회원권은 A·B·C 블록 위주로 추천합니다.</p>
+        <p class="nx-d-intangbar" id="dIntangibleWarn" role="status" hidden>⚠️ <b>무형·회원권 상품이 감지되었습니다</b> — D 블록은 실물 상품 수출·물류 전용입니다. 무형 서비스·회원권은 A·B·C 블록 위주로 준비해 주세요.</p>
         <div class="nx-step-rail" aria-label="D 블록 사용 순서">
           <span class="nx-step-pill"><b>1</b>선택 · 입력</span><span class="nx-step-arrow" aria-hidden="true">→</span>
           <span class="nx-step-pill"><b>2</b>확인 · 미리보기</span><span class="nx-step-arrow" aria-hidden="true">→</span>
@@ -2816,10 +2869,10 @@
             <div class="nxi-field nxi-span"><label for="dGtin">GTIN(바코드) 보유 여부</label>
               <select id="dGtin"><option>있음</option><option>없음 — 몰별 예외 신청 필요</option></select>
             </div>
-            <div class="nxi-field nxi-span"><label for="dFeature">핵심 특징·소구점 (쉼표로 구분)</label><input id="dFeature" type="text" maxlength="200" placeholder="예: 방수 30m, 스테인리스 소재, 2년 보증"></div>
+            <div class="nxi-field nxi-span"><label for="dFeature">핵심 특징·소구점 (쉼표로 구분) <span style="font-weight:600;color:var(--muted);font-size:10.5px">영어/현지어 입력 권장</span></label><input id="dFeature" type="text" maxlength="200" placeholder="예: waterproof 30m, stainless steel, 2-year warranty — 영어/현지어 입력 권장"></div>
           </div>
         </details>
-        <div class="nx-step-head"><span class="n">STEP 2</span>확인 · 미리보기 <em>1번 아마존 US 맛보기는 무료 — 나머지 4대 몰 직통 링크 · 칸별 복사 자판기 · 필수 서류 체크리스트는 결제 후 열립니다</em></div>
+        <div class="nx-step-head"><span class="n">STEP 2</span>확인 · 미리보기 <em id="dStep2Sub">1번 아마존 US 맛보기는 무료 — 나머지 4대 몰 직통 링크 · 칸별 복사 자판기 · 필수 서류 체크리스트는 결제 후 열립니다</em></div>
         <div class="nx-provide">
           <strong>셀프 키트 제공 항목 3가지</strong>
           <ul>
@@ -3009,7 +3062,7 @@
         legalTitle: "이용약관 · 개인정보처리방침", openTerms: "이용약관 보기", openPrivacy: "개인정보처리방침 보기", close: "닫기",
         termsTitle: "이용약관", privacyTitle: "개인정보처리방침", bizTitle: "사업자 정보", bizOwner: "대표자", bizEmail: "이메일", bizPhone: "전화",
         terms: [
-          "제1조(목적) 본 약관은 {brand}(이하 “판매자”)이 운영하는 본 쇼룸에서 제공하는 상품·서비스의 이용 조건과 절차를 정합니다.",
+          "제1조(목적) 본 약관은 {brand}(이하 “판매자”)가 운영하는 본 쇼룸에서 제공하는 상품·서비스의 이용 조건과 절차를 정합니다.",
           "제2조(사업자 정보) 상호 {brand} · 대표자 {owner} · 이메일 {email} · 전화 {phone}",
           "제3조(주문·결제) 이용자는 쇼룸의 구매·예약 버튼을 통해 주문하며, 결제는 연결된 공식 결제 페이지에서 진행됩니다.",
           "제4조(제공) 상품·서비스의 제공 시기와 방법은 상품 안내 및 결제 페이지에 표시된 내용에 따릅니다.",
@@ -3360,7 +3413,7 @@
 
     var PRESETS = [
       {
-        id: 'brand', icon: '💎', label: '실물 제품/브랜드 쇼룸',
+        id: 'brand', icon: '💎', label: '실물 제품/브랜드 쇼룸', neutralOnOverride: true,
         sample: { brand: '루미홈', product: '무선 미니 가습기', price: '49,000원', image: '', link: '' },
         sampleI18n: {
           ko: { brand: '루미홈', product: '무선 미니 가습기', price: '49,000원' },
@@ -4714,6 +4767,10 @@
     function hasBatchim(word) {
       var s = String(word == null ? '' : word).trim();
       if (!s) return null;
+      // 끝에 괄호·따옴표가 붙으면 그 앞 글자로 받침 판정 ("골드 멤버십 (2년)" → 년)
+      var t = s.replace(/[\s\)\]\}"'”’»]+$/g, '');
+      if (!t) return null;
+      s = t;
       var ch = s.charAt(s.length - 1), code = ch.charCodeAt(0);
       if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 !== 0;
       if (code >= 48 && code <= 57) return '013678'.indexOf(ch) !== -1;
@@ -4945,6 +5002,8 @@
       var vin = videoInfo(els.video.value);
       var video = vin.ok ? { url: vin.url, kind: vin.kind, id: vin.id } : null;
       var sampleMode = isPresetSample();
+      var overrideNeutral = !!(state.presetId && !sampleMode && preset && preset.neutralOnOverride);
+      var copyPreset = overrideNeutral ? GENERIC_TEMPLATE : preset;
       var brandEn = (els.brandEn && els.brandEn.value.trim()) || '';
       var productEn = (els.productEn && els.productEn.value.trim()) || '';
       var owner = (els.owner && els.owner.value.trim()) || '';
@@ -4953,7 +5012,7 @@
       var i18n = {};
       for (var i = 0; i < LANG_ORDER.length; i++) {
         var lang = LANG_ORDER[i];
-        var c = preset.copy[lang] || preset.copy.ko;
+        var c = copyPreset.copy[lang] || copyPreset.copy.ko;
         var sb = brand, sp = product, spr = price;
         if (sampleMode && preset.sampleI18n && preset.sampleI18n[lang]) {
           sb = preset.sampleI18n[lang].brand || brand;
@@ -4976,7 +5035,7 @@
         };
       }
       return {
-        preset: preset, presetId: preset.id, presetLabel: preset.label, hasPreset: !!state.presetId,
+        preset: copyPreset, presetId: copyPreset.id, presetLabel: copyPreset.label, hasPreset: !!state.presetId && !overrideNeutral, overrideNeutral: overrideNeutral,
         brand: brand, brandRaw: brandRaw, brandEnRaw: brandEn, product: product, productRaw: productRaw, productEnRaw: productEn,
         price: price, priceRaw: priceRaw, priceParsed: parsed,
         sampleMode: sampleMode, isEmpty: isInputEmpty(),
@@ -5137,7 +5196,7 @@
         '    <p class="ask-err" id="shAskErr" role="alert" hidden></p>\n' +
         '    <button type="submit" class="ask-submit" id="shAskSubmit" data-i18n="askSubmit">' + esc(initG.askSubmit) + '</button>\n' +
         '    <div class="ask-done" id="shAskDone" hidden>\n' +
-        '      <p id="shAskDoneMsg"></p>\n' +
+        '      <p id="shAskDoneMsg" data-i18n="askSuccess"></p>\n' +
         '      <div class="ask-done-btns">\n' +
         '        <a class="ask-submit ask-mail" id="shAskMail" href="#" hidden data-i18n="askMail">' + esc(initG.askMail) + '</a>\n' +
         '        <button type="button" class="legal-btn" id="shAskCopy" data-i18n="askCopy">' + esc(initG.askCopy) + '</button>\n' +
@@ -5277,6 +5336,7 @@ faviconLink +
 '  .legal-card,.ask{position:relative;padding:22px 20px;border-radius:22px;border:1px solid rgba(52,211,153,.26);background:linear-gradient(160deg,rgba(11,59,46,.72),rgba(6,42,34,.55))}\n' +
 '  .legal-card h2,.ask h2{margin:0 0 8px;font-size:19px;letter-spacing:-.02em;color:#F2FBF6}\n' +
 '  .bizinfo{margin:0 0 12px;font-size:12.5px;line-height:1.7;color:#A9C9BD;overflow-wrap:anywhere}\n' +
+'  .bizinfo bdi,.legal-card p bdi{unicode-bidi:isolate;white-space:nowrap}\n' +
 '  .legal-btns{display:flex;flex-wrap:wrap;gap:8px}\n' +
 '  .legal-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:11px;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.1);color:#CDEFE4;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;text-align:center}\n' +
 '  .legal-btn:hover{background:rgba(52,211,153,.18)}\n' +
@@ -5360,11 +5420,22 @@ modalsHtml +
 '  function legalTpl(s, c){\n' +
 '    return String(s).replace(/\\{brand\\}/g, c.brand || SE.brand).replace(/\\{product\\}/g, c.product || SE.product).replace(/\\{owner\\}/g, SE.owner || c.brand || SE.brand).replace(/\\{email\\}/g, SE.email || "—").replace(/\\{phone\\}/g, SE.phone || "—");\n' +
 '  }\n' +
+'  function putLtr(parent, txt){\n' +
+'    var em = SE.email || "", ph = SE.phone || ""; var s = String(txt), i = 0, guard = 0;\n' +
+'    while(guard++ < 40){\n' +
+'      var ae = em ? s.indexOf(em, i) : -1; var ap = ph ? s.indexOf(ph, i) : -1; if(ae < 0 && ap < 0) break;\n' +
+'      var k = (ae >= 0 && (ap < 0 || ae <= ap)) ? "e" : "p"; var at = k === "e" ? ae : ap; var tok = k === "e" ? em : ph;\n' +
+'      if(at > i) parent.appendChild(document.createTextNode(s.slice(i, at)));\n' +
+'      var bd = document.createElement("bdi"); bd.setAttribute("dir", "ltr"); bd.textContent = tok; parent.appendChild(bd);\n' +
+'      i = at + tok.length;\n' +
+'    }\n' +
+'    if(i < s.length) parent.appendChild(document.createTextNode(s.slice(i)));\n' +
+'  }\n' +
 '  function renderLegal(lang){\n' +
 '    var c = tr(lang); var G = (SE.legal && (SE.legal[lang] || SE.legal.ko)) || {};\n' +
 '    var bi = document.getElementById("shBizInfo");\n' +
-'    if(bi) bi.textContent = (c.brand || SE.brand) + " · " + (G.bizOwner || "") + " " + (SE.owner || c.brand || SE.brand) + " · " + (G.bizEmail || "") + " " + (SE.email || "—") + " · " + (G.bizPhone || "") + " " + (SE.phone || "—");\n' +
-'    function fill(id, arr){ var el = document.getElementById(id); if(!el) return; el.innerHTML = ""; (arr || []).forEach(function(x){ var p = document.createElement("p"); p.textContent = legalTpl(x, c); el.appendChild(p); }); }\n' +
+'    if(bi){ bi.textContent = ""; putLtr(bi, (c.brand || SE.brand) + " · " + (G.bizOwner || "") + " " + (SE.owner || c.brand || SE.brand) + " · " + (G.bizEmail || "") + " " + (SE.email || "—") + " · " + (G.bizPhone || "") + " " + (SE.phone || "—")); }\n' +
+'    function fill(id, arr){ var el = document.getElementById(id); if(!el) return; el.innerHTML = ""; (arr || []).forEach(function(x){ var p = document.createElement("p"); putLtr(p, legalTpl(x, c)); el.appendChild(p); }); }\n' +
 '    fill("shTermsBody", G.terms); fill("shPrivacyBody", G.privacy);\n' +
 '    var xs = document.querySelectorAll(".sh-modal-x"); for(var xi=0;xi<xs.length;xi++) xs[xi].setAttribute("aria-label", G.close || "Close");\n' +
 '  }\n' +
@@ -5421,6 +5492,8 @@ modalsHtml +
 '    if(L.badge) document.title = (c.brand || SE.brand) + " · " + (c.product || SE.product) + " | " + L.badge;\n' +
 '    var els = document.querySelectorAll("[data-i18n]");\n' +
 '    for(var i=0;i<els.length;i++){ var k = els[i].getAttribute("data-i18n"); if(L[k]) els[i].textContent = L[k]; }\n' +
+'    var dmEl = document.getElementById("shAskDoneMsg"); var dnEl = document.getElementById("shAskDone");\n' +
+'    if(dmEl && dnEl && !dnEl.hidden){ dmEl.textContent = (G2.askSuccess || "") + (SE.email ? "" : " " + (G2.askNoEmail || "")); }\n' +
 '    renderLegal(lang);\n' +
 '    var faq = document.getElementById("shFaq");\n' +
 '    if(faq){\n' +
@@ -5639,11 +5712,14 @@ CLOSE_SCRIPT + '\n' +
     function updateBanner() {
       var empty = isInputEmpty();
       var isSample = isPresetSample();
+      var overrideNeutral = !isSample && !!state.presetId && !!activePreset().neutralOnOverride;
       els.banner.textContent = empty
         ? '아직 입력 전이에요 — 왼쪽 6칸에 브랜드명·상품명·판매가를 입력하면 오른쪽 14개국어 쇼룸이 바로 완성됩니다.'
         : (isSample
           ? '예시 입력값으로 채워져 있어요 — [내 브랜드로 새로 쓰기 ↺]를 누르면 6칸이 비워지고 내 정보로 고쳐 쓸 수 있어요.'
-          : '내 입력값으로 편집 중 — 바꾸는 즉시 쇼룸·프롬프트·JSON-LD가 자동으로 갱신됩니다.');
+          : (overrideNeutral
+            ? '프리셋 예시 문구(가습기 전용)를 내 입력값에 맞춰 중립 기본 문구로 자동 전환했어요 — 예시를 그대로 보려면 [프리셋]을 다시 눌러 주세요.'
+            : '내 입력값으로 편집 중 — 바꾸는 즉시 쇼룸·프롬프트·JSON-LD가 자동으로 갱신됩니다.'));
     }
     function updateLangNote(d) {
       var el = $('langNote');
@@ -6524,7 +6600,7 @@ CLOSE_SCRIPT + '\n' +
           html += '<div class="om-box"><strong>🔒 원본 HTML 파일 100% 인계 안내</strong><br>입금이 확인되면 14개국어 원본 HTML 파일 전체(GEO JSON-LD 내장)를 이메일로 100% 인계해 드립니다. 원본 HTML 다운로드·전체 코드 복사는 확정·입금 완료 후 제공됩니다.</div>';
         }
         if (lines.some(function (l) { return l.k === 'B' || l.k === 'D'; })) {
-          html += '<div class="om-box"><strong>🔓 B·D 잠금 해제 안내</strong><br>입금이 확인되면 결제하신 ' + (lines.some(function (l) { return l.k === 'B'; }) ? '채널(B)' : '') + (lines.some(function (l) { return l.k === 'B'; }) && lines.some(function (l) { return l.k === 'D'; }) ? '·' : '') + (lines.some(function (l) { return l.k === 'D'; }) ? '몰(D)' : '') + '의 직통 링크 전체 · 칸별 1초 복사 자판기' + (lines.some(function (l) { return l.k === 'B'; }) ? ' · 계정 정지 방지 안전 팁' : ' · 필수 서류 체크리스트') + '가 열리는 <b>전용 잠금 해제 링크</b>를 이메일로 보내드립니다.</div>';
+          html += '<div class="om-box"><strong>🔓 B·D 잠금 해제 안내</strong><br>입금이 확인되면 결제하신 ' + (lines.some(function (l) { return l.k === 'B'; }) ? '채널(B)' : '') + (lines.some(function (l) { return l.k === 'B'; }) && lines.some(function (l) { return l.k === 'D'; }) ? '·' : '') + (lines.some(function (l) { return l.k === 'D'; }) ? '몰(D)' : '') + '의 결제한 항목 직통 링크 · 칸별 1초 복사 자판기' + (lines.some(function (l) { return l.k === 'B'; }) ? ' · 계정 정지 방지 안전 팁' : ' · 필수 서류 체크리스트') + '가 열리는 <b>전용 잠금 해제 링크</b>를 이메일로 보내드립니다.</div>';
         }
         html += '<div class="om-box"><strong>📄 함께 받는 안내서</strong><br>결제 확인 후 받는 원본 HTML과 함께 더블클릭하면 바로 열리는 큰 글씨 안내서 <b>처음_시작하기.html</b> 1장(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 들어 있습니다.</div>';
       }
@@ -6950,14 +7026,22 @@ CLOSE_SCRIPT + '\n' +
 
     /* ---------- B · 5채널 최적화 세팅 템플릿 ---------- */
     function bCleanTag(s) { return String(s == null ? '' : s).replace(/[^0-9A-Za-z\uAC00-\uD7A3]/g, ''); }
+    function bTagBad(t) {
+      // 숫자로 시작하거나 숫자+단위만 있는 토큰은 해시태그로 어색해 제외 (#2년, #30, #50대 …)
+      if (!t) return true;
+      if (/^[0-9]/.test(t)) return true;
+      if (/^[0-9]+(?:년|월|일|원|%|대|개|명|회|차|분|초|시간|km|kg|cm|mm|m|만|천|억|층|호)$/i.test(t)) return true;
+      return false;
+    }
     function bTagWords(s) {
-      return String(s == null ? '' : s).split(/[^0-9A-Za-z\uAC00-\uD7A3]+/).filter(function (w) { return w.length >= 2; });
+      return String(s == null ? '' : s).split(/[^0-9A-Za-z\uAC00-\uD7A3]+/).filter(function (w) { return w.length >= 2 && !bTagBad(w); });
     }
     function bHashtags(list) {
       var out = [], seen = {};
       function add(w) {
         var t = bCleanTag(w);
         if (!t || t.length < 2) return;
+        if (bTagBad(t)) return;
         if (t.length > 24) t = t.slice(0, 24);
         var key = t.toLowerCase();
         if (seen[key]) return;
@@ -7008,8 +7092,9 @@ CLOSE_SCRIPT + '\n' +
         o.extra = 'CTA 버튼: 지금 문의하기(메시지) 또는 링크 열기';
       } else {
         o.name = x.brand + ' · ' + x.product;
-        o.bio = [x.tgt ? x.tgt + ' 필독' : '', x.pt].filter(Boolean).join(' ');
-        o.post = [x.tgt ? x.tgt + ' 필독' : '', x.pt].filter(Boolean).join(' ') + (x.tagList.length ? ' ' + x.tagList.slice(0, 3).join(' ') : '') + '\n' + x.tags;
+        var tkLead = [x.tgt ? x.tgt + ' 필독' : '', x.pt].filter(Boolean).join(' ') || (x.brand + ' 공식 틱톡 채널 · ' + x.product);
+        o.bio = tkLead;
+        o.post = tkLead + (x.tagList.length ? ' ' + x.tagList.slice(0, 3).join(' ') : '') + '\n' + x.tags;
         o.extra = '캡션 템플릿(1~2줄)';
       }
       return o;
@@ -7020,8 +7105,8 @@ CLOSE_SCRIPT + '\n' +
         '· 채널명: ' + o.name,
         '· 소개글/바이오: "' + o.bio + '"',
         '',
-        '🔒 채널당 1만 원 / 몰당 1만 원 개별 결제 시 전체 오픈',
-        '나머지 4채널(인스타그램·스레드·페이스북·틱톡) 직통 링크 · 칸별 복사 자판기 · 안전 팁은 결제 후 열립니다.'].join('\n');
+        '🔒 채널당 1만 원 · 몰당 1만 원 — 결제한 항목만 열립니다 (5개 전체 5만 원)',
+        '나머지 4채널(인스타그램·스레드·페이스북·틱톡) 직통 링크 · 칸별 복사 자판기 · 안전 팁은 해당 채널 결제 후 열립니다.'].join('\n');
     }
     function bKitText() {
       var x = bCtx();
@@ -7072,6 +7157,24 @@ CLOSE_SCRIPT + '\n' +
     var D_ALT_MALL = { '미국': '아마존 US·월마트', '일본': '라쿠텐', '동남아': '쇼피', '중동': '알리바바닷컴', '유럽': '아마존 US(해외배송)·알리바바닷컴', '글로벌 전체': '알리바바닷컴' };
     var D_SELLER_EN = { '법인사업자': 'Corporation', '개인사업자': 'Sole Proprietor', '사업자 준비 중': 'Business in preparation' };
     var D_LOGI_EN = { '직접배송': 'Seller-fulfilled shipping', 'FBA·WFS (몰 물류)': 'Marketplace fulfillment (FBA/WFS)', '3PL': '3PL warehouse' };
+    var D_SELLER_JA = { '법인사업자': '法人事業者', '개인사업자': '個人事業主', '사업자 준비 중': '事業者準備中' };
+    var D_LOGI_JA = { '직접배송': '直接配送', 'FBA·WFS (몰 물류)': 'モール物流（FBA/WFS）', '3PL': '3PL倉庫' };
+    var D_GTIN_EN = { '있음': 'Yes (UPC/EAN)', '없음 — 몰별 예외 신청 필요': 'No — GTIN exemption required per marketplace' };
+    var D_GTIN_JA = { '있음': 'あり（登録済み）', '없음 — 몰별 예외 신청 필요': 'なし（モール別にGTIN適用除外の申請が必要）' };
+    function dLogiLabel(x, lang) {
+      if (lang === 'ja') return D_LOGI_JA[x.logi] || D_LOGI_EN[x.logi] || x.logi;
+      return D_LOGI_EN[x.logi] || D_LOGI_JA[x.logi] || x.logi;
+    }
+    function dSellerLabel(x, lang) {
+      if (lang === 'ja') return D_SELLER_JA[x.seller] || D_SELLER_EN[x.seller] || x.seller;
+      return D_SELLER_EN[x.seller] || D_SELLER_JA[x.seller] || x.seller;
+    }
+    function dGtinLabel(x, lang) {
+      var g = x.gtin || '';
+      var none = g.indexOf('없음') === 0;
+      if (lang === 'ja') return D_GTIN_JA[g] || D_GTIN_EN[g] || (none ? D_GTIN_JA['없음 — 몰별 예외 신청 필요'] : g);
+      return D_GTIN_EN[g] || D_GTIN_JA[g] || (none ? D_GTIN_EN['없음 — 몰별 예외 신청 필요'] : g);
+    }
     var D_MALL_LANG = { '아마존 US': 'en', '월마트': 'en', '알리바바닷컴': 'en', '라쿠텐': 'ja', '쇼피': 'en' };
 
     function dRegionConflict(mall, country) {
@@ -7127,17 +7230,17 @@ CLOSE_SCRIPT + '\n' +
         if (x.cat) fe.push('・カテゴリ: ' + x.cat);
         if (feats.length) fe.push('・特徴: ' + feats.join(' / '));
         if (x.price) fe.push('・販売価格: ' + x.price);
-        fe.push('・発送: ' + x.logi + ' / 販売者: ' + x.seller);
-        fe.push('・GTIN: ' + x.gtin);
+        fe.push('・発送: ' + dLogiLabel(x, 'ja') + ' / 販売者: ' + dSellerLabel(x, 'ja'));
+        fe.push('・GTIN: ' + dGtinLabel(x, 'ja'));
       } else {
         fe.push('• Product: ' + x.productEn);
         fe.push('• Brand: ' + x.brandEn);
         if (x.cat) fe.push('• Category: ' + x.cat);
         if (feats.length) fe.push('• Key features: ' + feats.join('; '));
         if (x.price) fe.push('• Price: ' + x.price);
-        fe.push('• Fulfillment: ' + (D_LOGI_EN[x.logi] || x.logi));
-        fe.push('• Seller type: ' + (D_SELLER_EN[x.seller] || x.seller));
-        fe.push('• GTIN/UPC: ' + x.gtin);
+        fe.push('• Fulfillment: ' + dLogiLabel(x, 'en'));
+        fe.push('• Seller type: ' + dSellerLabel(x, 'en'));
+        fe.push('• GTIN/UPC: ' + dGtinLabel(x, 'en'));
       }
       o.features = fe.join('\n');
       var de = [];
@@ -7151,9 +7254,9 @@ CLOSE_SCRIPT + '\n' +
         de.push('・ブランド: ' + x.brandEn);
         if (x.cat) de.push('・カテゴリ: ' + x.cat);
         if (x.price) de.push('・販売価格: ' + x.price);
-        de.push('・発送方法: ' + x.logi);
-        de.push('・販売者: ' + x.seller);
-        de.push('・GTIN: ' + x.gtin);
+        de.push('・発送方法: ' + dLogiLabel(x, 'ja'));
+        de.push('・販売者: ' + dSellerLabel(x, 'ja'));
+        de.push('・GTIN: ' + dGtinLabel(x, 'ja'));
         de.push('');
         de.push('※ 価格・在庫・発送日は最新のものを記載してください。');
       } else {
@@ -7166,9 +7269,9 @@ CLOSE_SCRIPT + '\n' +
         de.push('- Brand: ' + x.brandEn);
         if (x.cat) de.push('- Category: ' + x.cat);
         if (x.price) de.push('- Price: ' + x.price);
-        de.push('- Shipping: ' + (D_LOGI_EN[x.logi] || x.logi));
-        de.push('- Seller: ' + (D_SELLER_EN[x.seller] || x.seller));
-        de.push('- GTIN/UPC: ' + x.gtin);
+        de.push('- Shipping: ' + dLogiLabel(x, 'en'));
+        de.push('- Seller: ' + dSellerLabel(x, 'en'));
+        de.push('- GTIN/UPC: ' + dGtinLabel(x, 'en'));
         de.push('');
         de.push('Note: confirm the current price, stock and shipping times before publishing.');
       }
@@ -7182,8 +7285,8 @@ CLOSE_SCRIPT + '\n' +
         '· 영문 제목: ' + o.title,
         '· 핵심 특징: ' + (x.feats[0] || x.cat || x.productEn),
         '',
-        '🔒 채널당 1만 원 / 몰당 1만 원 개별 결제 시 전체 오픈',
-        '나머지 4대 몰(월마트·알리바바닷컴·라쿠텐·쇼피) 직통 링크 · 칸별 복사 자판기 · 필수 서류 체크리스트는 결제 후 열립니다.'].join('\n');
+        '🔒 채널당 1만 원 · 몰당 1만 원 — 결제한 항목만 열립니다 (5개 전체 5만 원)',
+        '나머지 4대 몰(월마트·알리바바닷컴·라쿠텐·쇼피) 직통 링크 · 칸별 복사 자판기 · 필수 서류 체크리스트는 해당 몰 결제 후 열립니다.'].join('\n');
     }
     function dKitText() {
       var malls = bdKitItems('D', true);
@@ -7264,16 +7367,23 @@ CLOSE_SCRIPT + '\n' +
     function bdLockHtml(block, anyPaid) {
       var isB = block === 'B';
       var unit = isB ? '채널당 1만 원' : '몰당 1만 원';
+      var sel = bdSelected(block);
+      var n = sel.length;
+      var first = BD_ITEMS[block][0];
+      var btn = n > 0
+        ? '🔓 선택한 ' + (isB ? '채널 ' : '몰 ') + n + '개 결제하고 열기 (' + won(n * BLOCKS[block].dig) + ')'
+        : '🔓 ' + first + (isB ? ' 1채널' : ' 1몰') + ' 결제하고 열기 (1만 원) · 5개 전체 5만 원';
       var p = anyPaid
-        ? '결제하신 항목만 열려 있습니다. 나머지 ' + (isB ? '채널' : '몰') + '도 ' + unit + ' 결제 후 열립니다.'
+        ? '결제하신 항목만 열려 있습니다. 나머지 ' + (isB ? '채널' : '몰') + '은 체크한 뒤 ' + unit + ' 결제로 열립니다 (5개 전체 5만 원).'
         : (isB ? '1번 유튜브만 무료 맛보기로 열려 있습니다.' : '1번 아마존 US만 무료 맛보기로 열려 있습니다.') +
-          ' 전체 세팅/등록 패키지(직통 링크 전체 · 칸별 1초 복사 자판기' + (isB ? ' · 계정 정지 방지 안전 팁' : ' · 필수 서류 체크리스트 전체') + ')는 ' + unit + ' 결제·잠금 해제 후 열립니다.';
-      return '<strong>🔒 채널당 1만 원 / 몰당 1만 원 개별 결제 시 전체 오픈</strong>' +
+          ' 위에서 ' + (isB ? '채널' : '몰') + '을 체크하고 버튼을 누르면 결제한 ' + (isB ? '채널' : '몰') + '만 열립니다 — ' + unit + ', 5개 전체 5만 원.';
+      return '<strong>🔒 ' + unit + ' — 결제한 ' + (isB ? '채널' : '몰') + '만 열립니다 (5개 전체 5만 원)</strong>' +
         '<p>' + p + '</p>' +
-        '<button type="button" class="bd-lock-btn" data-bd-open="' + block + '">🔓 ' + (isB ? 'B · 5채널 최적화 결제하고 전체 열기' : 'D · 5대 글로벌 몰 결제하고 전체 열기') + ' (' + unit + ')</button>';
+        '<button type="button" class="bd-lock-btn" data-bd-open="' + block + '">' + btn + '</button>';
     }
     function renderBD(block) {
       var isB = block === 'B';
+      if (block === 'D') updateDIntangible();
       var items = BD_ITEMS[block];
       var direct = isB ? B_DIRECT : D_DIRECT;
       var listEl = $(isB ? 'bDirectList' : 'dDirectList');
@@ -7287,6 +7397,16 @@ CLOSE_SCRIPT + '\n' +
       var allPaid = items.every(function (it) { return bdIsPaid(block, it); });
       var anyPaid = bdAnyPaid(block);
       if (badge) { badge.textContent = allPaid ? '✅ 결제 확인 · 전체 열림' : (anyPaid ? '일부 결제 확인 · 나머지 🔒' : '맛보기 1번 무료'); badge.classList.toggle('is-open', allPaid); }
+      var step2Sub = $(isB ? 'bStep2Sub' : 'dStep2Sub');
+      if (step2Sub) {
+        step2Sub.textContent = allPaid
+          ? '✅ 결제 확인 — 5' + (isB ? '채널 직통 링크 · 칸별 복사 자판기 · 안전 팁' : '대 몰 직통 링크 · 칸별 복사 자판기 · 필수 서류 체크리스트') + ' 모두 열렸습니다'
+          : (anyPaid
+            ? '결제 확인 ' + items.filter(function (it) { return bdIsPaid(block, it); }).length + '/' + items.length + (isB ? '채널' : '몰') + ' 열림 — 나머지는 체크 후 ' + (isB ? '채널당 1만 원' : '몰당 1만 원') + ' 결제로 열립니다 (5개 전체 5만 원)'
+            : (isB
+              ? '1번 유튜브 맛보기는 무료 — 나머지 4채널 직통 링크 · 칸별 복사 자판기 · 안전 팁은 결제 후 열립니다'
+              : '1번 아마존 US 맛보기는 무료 — 나머지 4대 몰 직통 링크 · 칸별 복사 자판기 · 필수 서류 체크리스트는 결제 후 열립니다'));
+      }
       if (lockEl) {
         lockEl.hidden = allPaid;
         if (!allPaid) lockEl.innerHTML = bdLockHtml(block, anyPaid);
@@ -7316,12 +7436,18 @@ CLOSE_SCRIPT + '\n' +
         }
       }
     }
+    var D_INTANGIBLE_RE = /(회원권|회원제|멤버십|멤버쉽|멤버스|정기권|이용권|구독|티켓|승선권|패스|쿠폰|강의|수강|컨설팅|컨설턴트|대행|클래스|아카데미|투어|상담권|체험권|회원 모집)/;
+    function updateDIntangible() {
+      var el = $('dIntangibleWarn'); if (!el) return;
+      var txt = ((els.brand && els.brand.value) || '') + ' ' + ((els.product && els.product.value) || '');
+      el.hidden = !D_INTANGIBLE_RE.test(txt);
+    }
     function renderBKit() { renderBD('B'); }
     function renderDKit() { renderBD('D'); }
     function bdOpenOrderMsg(block) {
       return block === 'B'
-        ? '🔒 B 5채널 최적화 — 선택하신 채널을 1만 원에 결제하면 직통 링크 전체 · 칸별 복사 자판기 · 계정 정지 방지 안전 팁이 이 화면에서 바로 열립니다.'
-        : '🔒 D 5대 글로벌 몰 — 선택하신 몰을 1만 원에 결제하면 직통 링크 전체 · 칸별 복사 자판기 · 필수 서류 체크리스트가 이 화면에서 바로 열립니다.';
+        ? '🔒 B 5채널 최적화 — 채널당 1만 원, 결제한 채널만 열립니다 (5개 전체 5만 원). 결제하면 그 채널의 직통 링크 · 칸별 1초 복사 자판기 · 계정 정지 방지 안전 팁이 이 화면에서 바로 열립니다.'
+        : '🔒 D 5대 글로벌 몰 — 몰당 1만 원, 결제한 몰만 열립니다 (5개 전체 5만 원). 결제하면 그 몰의 직통 링크 · 칸별 1초 복사 자판기 · 필수 서류 체크리스트가 이 화면에서 바로 열립니다.';
     }
 
     /* ── QR 코드 생성기 (바이트 모드 · ECC M/L · 버전 1~10) — 외부 라이브러리 없이 SVG로 직접 그림 ── */
@@ -7766,7 +7892,14 @@ var QRGen = (function () {
           return;
         }
       });
-      if (fromUrl) showToast('✅ 결제 확인 모드 — B·D 잠금이 해제되었습니다.');
+      if (fromUrl) {
+        var ub = bdAnyPaid('B'), ud = bdAnyPaid('D');
+        var fullB = BD_ITEMS.B.every(function (it) { return bdIsPaid('B', it); });
+        var fullD = BD_ITEMS.D.every(function (it) { return bdIsPaid('D', it); });
+        var nm = ub && ud ? 'B·D' : (ub ? 'B' : 'D');
+        var allUnlocked = (ub ? fullB : true) && (ud ? fullD : true);
+        showToast('✅ 결제 확인 모드 — ' + nm + (allUnlocked ? ' 잠금이 해제되었습니다.' : ' 결제한 항목만 열렸습니다.'));
+      }
       var bc = $('bKitCopy'); if (bc) bc.addEventListener('click', function () {
         if (!bdAnyPaid('B')) { showToast('🔒 채널당 1만 원 결제 후 전체 복사가 열립니다.', true); openOrder('B', bdOpenOrderMsg('B')); return; }
         copyText(bKitText(), '5채널 최적화 세팅 템플릿을 복사했어요.', bc);
