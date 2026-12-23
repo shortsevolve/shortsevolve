@@ -125,26 +125,42 @@
     .face-contacts a{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:12.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
     .face-contacts a:hover{border-color:var(--gold-line)}
 
-    /* ── 4개 문 ── */
+    /* ── 4개 문 — 4색 보석 갤러리 (① 에메랄드 · ② 샴페인골드×에스프레소 · ③ 코발트×테크화이트 · ④ 순백×실버크리스탈) ── */
     .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 9px;padding:0 2px}
     .sec-h h2{margin:0;font-size:13px;letter-spacing:.02em;font-weight:850}
     .sec-h .k{margin:0;color:var(--gold);font-size:9.5px;font-weight:800;letter-spacing:.18em}
-    .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 16px}
-    .door{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:108px;padding:13px 13px 12px;border-radius:17px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);transition:transform .15s ease,border-color .15s ease}
-    .door:hover{border-color:var(--gold-line)} .door:active{transform:scale(.99)}
-    .door .no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2);font-family:var(--serif);font-size:11px;font-weight:700;line-height:1}
-    .door .dk{margin:0;font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
-    .door .dt{margin:3px 0 0;font-size:15.5px;font-weight:850;letter-spacing:-.03em;line-height:1.25;word-break:keep-all}
-    .door .dd{margin:3px 0 0;font-size:11px;color:var(--muted);line-height:1.4;word-break:keep-all}
-    .door .go{position:absolute;right:11px;bottom:11px;font-size:15px;font-weight:900;color:var(--gold)}
-    .door.d1{background:linear-gradient(140deg,#0F3F2F 0%,#14553F 60%,#0C3628 100%);color:#F6EFE0;border-color:rgba(233,197,106,.45)}
-    .door.d1 .dk{color:#E9C56A} .door.d1 .dd{color:rgba(246,239,224,.75)} .door.d1 .no{border-color:rgba(233,197,106,.55);color:#E9C56A} .door.d1 .go{color:#E9C56A}
-    .door.d2{background:linear-gradient(150deg,#FBEFD2,#F2E0B6);border-color:rgba(156,118,36,.55);color:#0D3528}
-    .door.d2 .dk{color:#8A6720} .door.d2 .dd{color:rgba(13,53,40,.72)} .door.d2 .no{border-color:rgba(156,118,36,.5);color:#8A6720} .door.d2 .go{color:#8A6720}
-    .door.d3{background:var(--surface);border-color:rgba(29,78,216,.36)}
-    .door.d3 .dk,.door.d3 .go{color:#1D4ED8} .door.d3 .no{border-color:rgba(29,78,216,.45);color:#1D4ED8}
-    .door.d4{background:var(--surface);border-color:rgba(15,77,56,.34)}
-    .door.d4 .dk,.door.d4 .go{color:var(--accent)} .door.d4 .no{border-color:rgba(15,77,56,.4);color:var(--accent)}
+    .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+    .door{--gem-a:#0A3B2C;--gem-b:#115842;--gem-line:rgba(167,243,208,.45);--gem-ink:#F4FCF8;--gem-sub:rgba(233,252,243,.84);--gem-accent:#B9F5DA;--gem-glow:rgba(110,231,183,.30);--gem-shadow:rgba(6,78,59,.55);--gem-sheen:rgba(190,255,225,.26);--gem-num:#052E1F;--gem-num-a:#C9FBE3;--gem-num-b:#5FD6A7;--gem-delay:0s;
+      position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:7px;min-height:126px;padding:12px 13px 12px;border-radius:18px;border:1px solid var(--gem-line);color:var(--gem-ink);
+      background:radial-gradient(105% 80% at 100% 0%,var(--gem-glow) 0%,rgba(255,255,255,0) 58%),linear-gradient(148deg,var(--gem-a) 0%,var(--gem-b) 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(0,0,0,.10),0 14px 26px -18px var(--gem-shadow),0 2px 5px rgba(80,58,28,.06);
+      transition:transform .18s ease,box-shadow .18s ease}
+    .door::before{content:"";position:absolute;z-index:-1;top:-55%;left:-30%;width:160%;height:120%;pointer-events:none;
+      background:linear-gradient(112deg,transparent 41%,var(--gem-sheen) 47%,rgba(255,255,255,.5) 50%,var(--gem-sheen) 53%,transparent 59%);
+      transform:translateX(-60%) rotate(-10deg);opacity:0;animation:gemShine 9s cubic-bezier(.4,0,.2,1) infinite;animation-delay:var(--gem-delay)}
+    @keyframes gemShine{0%,70%{transform:translateX(-60%) rotate(-10deg);opacity:0}77%{opacity:.9}89%{opacity:.9}98%,100%{transform:translateX(60%) rotate(-10deg);opacity:0}}
+    .door:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 20px 32px -16px var(--gem-shadow),0 3px 8px rgba(80,58,28,.10)}
+    .door:active{transform:scale(.99)}
+    .door-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .door-body{display:block;flex:1 1 auto}
+    .door .no{display:inline-grid;place-items:center;width:23px;height:23px;flex:none;font-family:var(--serif);font-size:11px;font-weight:700;line-height:1;color:var(--gem-num);
+      background:linear-gradient(135deg,var(--gem-num-a) 0%,var(--gem-num-b) 100%);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+    .door .gem{width:27px;height:27px;flex:none;overflow:visible;filter:drop-shadow(0 4px 5px rgba(0,0,0,.22))}
+    .door .dk{display:block;margin:0;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1.35;color:var(--gem-accent)}
+    .door .dt{display:block;margin:3px 0 0;font-size:15px;font-weight:850;letter-spacing:-.03em;line-height:1.22;word-break:keep-all;color:var(--gem-ink)}
+    .door .dt .nw{white-space:nowrap}
+    .door .dd{display:block;margin:4px 0 0;padding-right:15px;font-size:10.8px;line-height:1.42;color:var(--gem-sub);word-break:keep-all}
+    .door .go{position:absolute;right:11px;bottom:9px;font-size:14px;font-weight:900;color:var(--gem-accent)}
+    /* ① 본진 — 딥 에메랄드 × 민트 보석 */
+    .door.d1{--gem-a:#0A3B2C;--gem-b:#115842;--gem-line:rgba(167,243,208,.45);--gem-ink:#F4FCF8;--gem-sub:rgba(233,252,243,.84);--gem-accent:#B9F5DA;--gem-glow:rgba(110,231,183,.30);--gem-shadow:rgba(6,78,59,.55);--gem-sheen:rgba(190,255,225,.26);--gem-num:#052E1F;--gem-num-a:#C9FBE3;--gem-num-b:#5FD6A7;--gem-delay:0s}
+    /* ② 에볼브 게이트 — 샴페인 골드 × 에스프레소 보석 */
+    .door.d2{--gem-a:#FDF7E6;--gem-b:#EFDCA9;--gem-line:rgba(166,124,42,.62);--gem-ink:#33240F;--gem-sub:#5C4523;--gem-accent:#7A5410;--gem-glow:rgba(255,255,255,.78);--gem-shadow:rgba(156,118,36,.45);--gem-sheen:rgba(255,255,255,.55);--gem-num:#3A2708;--gem-num-a:#F6D98C;--gem-num-b:#C9972F;--gem-delay:1.4s}
+    /* ③ 넥스트 에볼브 — 코발트 블루 × 테크 화이트 보석 */
+    .door.d3{--gem-a:#FFFFFF;--gem-b:#E1EBFF;--gem-line:rgba(29,78,216,.5);--gem-ink:#0F172A;--gem-sub:#475569;--gem-accent:#1D4ED8;--gem-glow:rgba(191,219,254,.6);--gem-shadow:rgba(29,78,216,.38);--gem-sheen:rgba(255,255,255,.85);--gem-num:#FFFFFF;--gem-num-a:#3B82F6;--gem-num-b:#1D4ED8;--gem-delay:2.8s}
+    /* ④ AI 추천 진단서 — 순백 × 실버 크리스탈 보석 (메탈릭 실버 테두리) */
+    .door.d4{--gem-a:#FFFFFF;--gem-b:#DDE6F0;--gem-line:transparent;--gem-ink:#1E293B;--gem-sub:#516176;--gem-accent:#44556B;--gem-glow:rgba(255,255,255,.95);--gem-shadow:rgba(100,116,139,.38);--gem-sheen:rgba(255,255,255,.95);--gem-num:#1E293B;--gem-num-a:#F8FAFC;--gem-num-b:#A9B8CA;--gem-delay:4.2s;
+      border:1.5px solid transparent;
+      background:radial-gradient(105% 80% at 100% 0%,var(--gem-glow) 0%,rgba(255,255,255,0) 58%) padding-box,linear-gradient(150deg,#FFFFFF 0%,#F1F5F9 55%,#DDE6F0 100%) padding-box,linear-gradient(135deg,#FFFFFF 0%,#8494A8 28%,#EEF2F7 52%,#78889D 78%,#FFFFFF 100%) border-box}
 
     /* ── 공식 채널 ── */
     .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
@@ -203,7 +219,7 @@
     .done-desc{margin:7px 0 18px;color:var(--muted);font-size:12.5px;line-height:1.6;word-break:keep-all}
     .done-mail{display:inline-block;padding:11px 16px;border:1px solid var(--line);border-radius:12px;color:var(--text);font-size:12.5px;font-weight:750}
     .done-close{display:block;width:100%;min-height:50px;margin-top:10px;border:0;border-radius:13px;background:#F3EDE0;color:var(--text);font-family:inherit;font-size:14px;font-weight:750;cursor:pointer}
-    @media(max-width:360px){.doors{gap:7px}.door{min-height:100px;padding:11px}.door .dt{font-size:14px}}
+    @media(max-width:360px){.doors{gap:8px}.door{min-height:120px;padding:11px 11px 10px}.door .dt{font-size:14px}.door .dd{font-size:10.3px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
   </style>
@@ -240,23 +256,63 @@
     <div class="sec-h"><h2>4개 문 · 어디서든 바로</h2><p class="k">4 DOORS</p></div>
     <nav class="doors" aria-label="쇼츠 에볼브 4개 문">
       <a class="door d1" href="https://shortsevolve.com/">
-        <span class="no" aria-hidden="true">1</span>
-        <span><p class="dk">① 본진 · 영상 스튜디오</p><p class="dt">쇼츠 에볼브 홈</p><p class="dd">17초 쇼츠 · 470만 원 완전체 큐브</p></span>
+        <span class="door-top">
+          <span class="no" aria-hidden="true">1</span>
+          <svg class="gem" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="hubGem1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0FFF8"/><stop offset=".45" stop-color="#6EE7B7"/><stop offset=".78" stop-color="#0E7A5C"/><stop offset="1" stop-color="#064E3B"/></linearGradient></defs>
+            <path d="M12 5h16l8 11-16 19L4 16z" fill="url(#hubGem1)"/>
+            <path d="M12 5l4 11H4z" fill="#fff" opacity=".4"/>
+            <path d="M28 5l-4 11h12z" fill="#fff" opacity=".2"/>
+            <path d="M16 16h8l-4 19z" fill="#fff" opacity=".26"/>
+            <path d="M4 16h32" stroke="#fff" stroke-opacity=".62" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="door-body"><span class="dk">① 본진 · 영상 스튜디오</span><span class="dt">쇼츠 에볼브 홈</span><span class="dd">17초 쇼츠 · 470만 원 완전체 큐브</span></span>
         <span class="go" aria-hidden="true">→</span>
       </a>
       <a class="door d2" href="https://shortsevolve.com/deals/">
-        <span class="no" aria-hidden="true">2</span>
-        <span><p class="dk">② 에볼브 게이트</p><p class="dt">에볼브 게이트 쇼룸</p><p class="dd">0원 무료 예약 · 72시간 타임딜</p></span>
+        <span class="door-top">
+          <span class="no" aria-hidden="true">2</span>
+          <svg class="gem" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="hubGem2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF2"/><stop offset=".4" stop-color="#F3D88E"/><stop offset=".76" stop-color="#C9972F"/><stop offset="1" stop-color="#7A5410"/></linearGradient></defs>
+            <path d="M12 5h16l8 11-16 19L4 16z" fill="url(#hubGem2)"/>
+            <path d="M12 5l4 11H4z" fill="#fff" opacity=".5"/>
+            <path d="M28 5l-4 11h12z" fill="#4A3106" opacity=".16"/>
+            <path d="M16 16h8l-4 19z" fill="#fff" opacity=".3"/>
+            <path d="M4 16h32" stroke="#7A5410" stroke-opacity=".45" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="door-body"><span class="dk">② 에볼브 게이트</span><span class="dt">에볼브 게이트 쇼룸</span><span class="dd">0원 무료 예약 · 72시간 타임딜</span></span>
         <span class="go" aria-hidden="true">→</span>
       </a>
       <a class="door d3" href="https://shortsevolve.com/builder/">
-        <span class="no" aria-hidden="true">3</span>
-        <span><p class="dk">③ 넥스트 에볼브</p><p class="dt">넥스트 에볼브 셀프 빌더</p><p class="dd">47만 원 · 7일 무료 체험 · 4색 큐브</p></span>
+        <span class="door-top">
+          <span class="no" aria-hidden="true">3</span>
+          <svg class="gem" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="hubGem3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#93C5FD"/><stop offset=".76" stop-color="#2563EB"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient></defs>
+            <path d="M12 5h16l8 11-16 19L4 16z" fill="url(#hubGem3)"/>
+            <path d="M12 5l4 11H4z" fill="#fff" opacity=".45"/>
+            <path d="M28 5l-4 11h12z" fill="#fff" opacity=".24"/>
+            <path d="M16 16h8l-4 19z" fill="#fff" opacity=".3"/>
+            <path d="M4 16h32" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="door-body"><span class="dk">③ 넥스트 에볼브</span><span class="dt">넥스트 에볼브 <span class="nw">셀프 빌더</span></span><span class="dd">47만 원 · 7일 무료 체험 · 4색 큐브</span></span>
         <span class="go" aria-hidden="true">→</span>
       </a>
       <a class="door d4" href="https://shortsevolve.com/check/">
-        <span class="no" aria-hidden="true">4</span>
-        <span><p class="dk">④ AI 추천 점수 진단</p><p class="dt">AI 추천 인바디 진단</p><p class="dd">1분 무료 · 5축 100점</p></span>
+        <span class="door-top">
+          <span class="no" aria-hidden="true">4</span>
+          <svg class="gem" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="hubGem4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#DCE7F2"/><stop offset=".74" stop-color="#8FA6BD"/><stop offset="1" stop-color="#5B6B80"/></linearGradient></defs>
+            <path d="M12 5h16l8 11-16 19L4 16z" fill="url(#hubGem4)"/>
+            <path d="M12 5l4 11H4z" fill="#fff" opacity=".8"/>
+            <path d="M28 5l-4 11h12z" fill="#fff" opacity=".5"/>
+            <path d="M16 16h8l-4 19z" fill="#fff" opacity=".55"/>
+            <path d="M4 16h32" stroke="#4B5C72" stroke-opacity=".55" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="door-body"><span class="dk">④ AI 추천 진단서</span><span class="dt">AI 추천 진단서 (무료)</span><span class="dd">1분 무료 · 5축 100점 정밀 리포트</span></span>
         <span class="go" aria-hidden="true">→</span>
       </a>
     </nav>
