@@ -267,7 +267,7 @@
   .dock.on{transform:translateY(0); visibility:visible; transition:transform .22s ease}
   .dock-in{display:flex; align-items:center; gap:12px; width:min(560px,100% - 28px); margin-inline:auto; padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
   .dock-txt{min-width:0; line-height:1.3}
-  .dock-txt span{display:block; font-size:10.5px; font-weight:600; color:#B8AA93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dock-txt span{display:block; font-size:10.5px; font-weight:600; color:#B8AA93; white-space:normal; overflow-wrap:anywhere; line-height:1.25}
   .dock-txt b{display:block; font-size:14px; font-weight:800; letter-spacing:-.02em; margin-top:2px; color:#F8EEDB; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .dock .dock-cta{margin-inline-start:auto; flex:0 0 auto; min-height:44px; padding:0 16px; border:0; border-radius:12px; background:var(--coral); color:#fff; font:inherit; font-size:13px; font-weight:800; cursor:pointer}
   @media (min-width:761px){ .dock{display:none} }
@@ -1029,7 +1029,7 @@
           <form class="mlo-custom" id="mloForm" autocomplete="off">
             <label class="mlo-c-lbl" for="mloInput">พิมพ์ชื่อแบรนด์ของคุณ</label>
             <div class="mlo-c-row">
-              <input id="mloInput" type="text" maxlength="18" placeholder="เช่น คลินิกยิ้มสวย, คาเฟ่ลูน่า" aria-label="พิมพ์ชื่อแบรนด์ของคุณ">
+              <input id="mloInput" type="text" maxlength="18" placeholder="เช่น ร้านคุณ" aria-label="พิมพ์ชื่อแบรนด์ของคุณ">
               <button type="submit" class="mlo-c-btn" id="mloGo">พรีวิว 3D 3 วินาที</button>
             </div>
             <p class="mlo-c-note">โลโก้ที่เห็นคือสไตล์จริงที่กำลังเคลื่อนไหว ไฟล์ทางการ (PNG ความละเอียดสูง · MP4 คลีน) ส่งมอบหลังจองฟรีและยืนยันการชำระแล้ว</p>

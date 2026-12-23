@@ -1225,7 +1225,7 @@
   var CSS =
     '.sechat-root{position:fixed;right:0;bottom:0;left:0;z-index:90;pointer-events:none;font-family:inherit;color:#F2FBF7;line-height:1.5;text-align:left}' +
     '.sechat-root *,.sechat-root *::before,.sechat-root *::after{box-sizing:border-box}' +
-    '.sechat-fab{pointer-events:auto;position:fixed;right:16px;bottom:calc(var(--sechat-bottom,16px) + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(229,199,107,.6);background:linear-gradient(135deg,#0B4E3D 0%,#0E6B52 100%);color:#F2FBF7;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;box-shadow:0 12px 28px rgba(5,28,22,.34);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,bottom .2s ease}' +
+    '.sechat-fab{pointer-events:auto;position:fixed;right:16px;bottom:calc(var(--sechat-bottom,16px) + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(229,199,107,.6);background:linear-gradient(135deg,#0B4E3D 0%,#0E6B52 100%);color:#F2FBF7;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;box-shadow:0 12px 28px rgba(5,28,22,.34);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}' +
     '.sechat-fab:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(5,28,22,.42)}' +
     '.sechat-root[data-dodge="away"] .sechat-fab{opacity:0;visibility:hidden;pointer-events:none}' +
     '.sechat-fab:focus-visible{outline:2px solid #E5C76B;outline-offset:3px}' +
@@ -1600,7 +1600,8 @@
   }
   function measureBars() {
     barRaf = 0;
-    var b = 16;
+    var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+    var b = vw <= 640 ? 24 : 16;
     try {
       var vh = window.innerHeight || document.documentElement.clientHeight || 0;
       var bars = document.querySelectorAll('.mbar, .dock, .nx-bar');
@@ -1685,7 +1686,7 @@
       var hit = false;
       for (var j = 0; j < rects.length; j++) {
         var rr = rects[j];
-        if (rr.b > ft - 8 && rr.t < fb + 8) { hit = true; break; }
+        if (rr.b > ft - 14 && rr.t < fb + 14) { hit = true; break; }
       }
       if (!hit) { chosen = d; found = true; break; }
     }

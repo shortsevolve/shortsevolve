@@ -1038,7 +1038,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .cta-note{margin:10px 0 0; font-size:11px; line-height:1.65; color:var(--muted2); text-align:center}
   .card form{margin:0}
 
-  /* ── COMING SOON 슬롯 · 샴페인 골드 럭셔리 카드 ── */
+  /* ── 타임딜 슬롯 · 샴페인 골드 럭셔리 카드 ── */
   .coming{position:relative; width:100%; height:100%; min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:22px 16px; text-align:center; overflow:hidden;
     background:radial-gradient(120% 78% at 50% 0%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 56%), linear-gradient(158deg,#FBF4E4 0%,#F2E2C4 46%,#E4CDA0 100%)}
   .coming::before{content:""; position:absolute; inset:10px; border:1px solid rgba(var(--gold-rgb),.4); border-radius:11px; pointer-events:none}
@@ -1127,7 +1127,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .dock.on{transform:translateY(0); visibility:visible; transition:transform .22s ease}
   .dock-in{display:flex; align-items:center; gap:12px; width:min(560px,100% - 28px); margin-inline:auto; padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
   .dock-txt{min-width:0; line-height:1.3}
-  .dock-txt span{display:block; font-size:10.5px; font-weight:600; color:#B8AA93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dock-txt span{display:block; font-size:10.5px; font-weight:600; color:#B8AA93; white-space:normal; overflow-wrap:anywhere; line-height:1.25}
   .dock-txt b{display:block; font-size:14px; font-weight:800; letter-spacing:-.02em; margin-top:2px; color:#F8EEDB; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .dock .dock-cta{margin-inline-start:auto; flex:0 0 auto; min-height:44px; padding:0 16px; border:0; border-radius:12px; background:var(--coral); color:#fff; font:inherit; font-size:13px; font-weight:800; cursor:pointer}
   @media (min-width:761px){ .dock{display:none} }
@@ -2383,7 +2383,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
   .dock.on{transform:translateY(0); visibility:visible; transition:transform .22s ease}
   .dock-in{display:flex; align-items:center; gap:12px; width:min(560px,100% - 28px); margin-inline:auto; padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
   .dock-txt{min-width:0; line-height:1.3}
-  .dock-txt span{display:block; font-size:10.5px; font-weight:600; color:#B8AA93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dock-txt span{display:block; font-size:10.5px; font-weight:600; color:#B8AA93; white-space:normal; overflow-wrap:anywhere; line-height:1.25}
   .dock-txt b{display:block; font-size:14px; font-weight:800; letter-spacing:-.02em; margin-top:2px; color:#F8EEDB}
   .dock .dock-cta{margin-left:auto; flex:0 0 auto; padding:11px 16px; border:0; border-radius:12px; background:var(--coral); color:#fff; font:inherit; font-size:13px; font-weight:800; cursor:pointer}
   @media (min-width:761px){ .dock{display:none} }
@@ -4353,7 +4353,7 @@ MLO_I18N = {
     "m2": "고정 메탈 광택",
     "m3": "입체 등장·스파크",
     "cLbl": "내 상호 입력해 보기",
-    "cPh": "예: 강남스마일치과, 카페루나",
+    "cPh": "예: 강남스마일치과",
     "cBtn": "3초 3D 미리보기",
     "cNote": "미리보기 속 로고가 실제로 움직이는 스타일입니다. 정식 파일(고해상도 PNG·MP4 클린본)은 무료 예약 후 입금 확인 뒤 전달됩니다.",
     "pick": "이 스타일로 예약하기 →",
@@ -4377,7 +4377,7 @@ MLO_I18N = {
     "m2": "Fixed metal gloss",
     "m3": "3D pop-in · sparks",
     "cLbl": "Type your brand name",
-    "cPh": "e.g. Gangnam Smile Dental, Café Luna",
+    "cPh": "e.g. Smile Dental",
     "cBtn": "3s 3D preview",
     "cNote": "The logo you see here is the actual style in motion. The official file (high-res PNG · clean MP4) is delivered after free reservation and payment confirmation.",
     "pick": "Reserve with this style →",
@@ -4401,7 +4401,7 @@ MLO_I18N = {
     "m2": "固定メタル光沢",
     "m3": "立体登場・スパーク",
     "cLbl": "自社名を入力して体験",
-    "cPh": "例：江南スマイル歯科、カフェ ルナ",
+    "cPh": "例：江南歯科",
     "cBtn": "3秒3Dプレビュー",
     "cNote": "プレビューに映るロゴが実際に動くスタイルです。正式ファイル（高解像度PNG・クリーンMP4）は無料予約後、入金確認後に納品します。",
     "pick": "このスタイルで予約する →",
@@ -4425,7 +4425,7 @@ MLO_I18N = {
     "m2": "固定金属光泽",
     "m3": "立体登场·星光",
     "cLbl": "输入您的品牌名试试",
-    "cPh": "例：江南微笑牙科、Luna 咖啡",
+    "cPh": "例：微笑牙科",
     "cBtn": "3秒3D预览",
     "cNote": "预览中的 Logo 就是实际运行的动效样式。正式文件（高清PNG·干净MP4）在免费预约并确认到账后交付。",
     "pick": "用此样式预约 →",
@@ -4449,7 +4449,7 @@ MLO_I18N = {
     "m2": "Brillo metálico fijo",
     "m3": "Entrada 3D · destellos",
     "cLbl": "Escribe tu nombre de marca",
-    "cPh": "Ej.: Clínica Dental Sonrisa, Café Luna",
+    "cPh": "Ej.: Clínica",
     "cBtn": "Vista previa 3D (3 s)",
     "cNote": "El logo que ves es el estilo real en movimiento. El archivo oficial (PNG en alta resolución · MP4 limpio) se entrega tras la reserva gratuita y la confirmación del pago.",
     "pick": "Reservar con este estilo →",
@@ -4473,7 +4473,7 @@ MLO_I18N = {
     "m2": "Brillance métal fixe",
     "m3": "Apparition 3D · étincelles",
     "cLbl": "Saisissez votre nom de marque",
-    "cPh": "Ex. : Clinique Dentaire Sourire, Café Luna",
+    "cPh": "Ex. : Clinique",
     "cBtn": "Aperçu 3D 3 s",
     "cNote": "Le logo affiché est le style réel en mouvement. Le fichier officiel (PNG haute résolution · MP4 propre) est livré après la réservation gratuite et la confirmation du paiement.",
     "pick": "Réserver avec ce style →",
@@ -4497,7 +4497,7 @@ MLO_I18N = {
     "m2": "फ़िक्स्ड मेटल चमक",
     "m3": "3D उभरकर आना · चिंगारी",
     "cLbl": "अपना ब्रांड नाम लिखें",
-    "cPh": "उदा.: गंगनम स्माइल डेंटल, कैफ़े लूना",
+    "cPh": "उदा. क्लिनिक",
     "cBtn": "3 सेकंड 3D प्रीव्यू",
     "cNote": "यहाँ दिख रहा लोगो असली चलता स्टाइल है। आधिकारिक फ़ाइल (हाई-रेज़ PNG · क्लीन MP4) मुफ़्त आरक्षण और भुगतान की पुष्टि के बाद दी जाती है।",
     "pick": "इसी स्टाइल से आरक्षण करें →",
@@ -4521,7 +4521,7 @@ MLO_I18N = {
     "m2": "Fixierter Metallglanz",
     "m3": "3D-Auftritt · Funken",
     "cLbl": "Eigenen Markennamen eingeben",
-    "cPh": "z. B. Zahnklinik Lächeln, Café Luna",
+    "cPh": "z. B. Zahnklinik",
     "cBtn": "3s-3D-Vorschau",
     "cNote": "Das gezeigte Logo ist der echte Stil in Bewegung. Die offizielle Datei (hochauflösendes PNG · sauberes MP4) wird nach kostenloser Reservierung und Zahlungsbestätigung geliefert.",
     "pick": "Mit diesem Stil reservieren →",
@@ -4545,7 +4545,7 @@ MLO_I18N = {
     "m2": "لمعة معدنية ثابتة",
     "m3": "ظهور ثلاثي الأبعاد · شرارات",
     "cLbl": "اكتب اسم علامتك",
-    "cPh": "مثال: عيادة الابتسامة، مقهى لونا",
+    "cPh": "مثال: عيادتي",
     "cBtn": "معاينة ثلاثية الأبعاد 3 ثوانٍ",
     "cNote": "الشعار الظاهر هو النمط الحقيقي أثناء الحركة. يُسلَّم الملف الرسمي (PNG عالي الدقة · MP4 نظيف) بعد الحجز المجاني وتأكيد الدفع.",
     "pick": "احجز بهذا النمط →",
@@ -4569,7 +4569,7 @@ MLO_I18N = {
     "m2": "Brilho metálico fixo",
     "m3": "Entrada 3D · faíscas",
     "cLbl": "Digite o nome da sua marca",
-    "cPh": "Ex.: Clínica Sorriso, Café Luna",
+    "cPh": "Ex.: Clínica",
     "cBtn": "Prévia 3D de 3 s",
     "cNote": "O logo exibido é o estilo real em movimento. O arquivo oficial (PNG em alta resolução · MP4 limpo) é entregue após a reserva gratuita e a confirmação do pagamento.",
     "pick": "Reservar com este estilo →",
@@ -4593,7 +4593,7 @@ MLO_I18N = {
     "m2": "Lucentezza metallica fissa",
     "m3": "Ingresso 3D · scintille",
     "cLbl": "Scrivi il nome del tuo marchio",
-    "cPh": "Es.: Clinica Sorriso, Caffè Luna",
+    "cPh": "Es.: Clinica",
     "cBtn": "Anteprima 3D di 3 s",
     "cNote": "Il logo mostrato è lo stile reale in movimento. Il file ufficiale (PNG ad alta risoluzione · MP4 pulito) viene consegnato dopo la prenotazione gratuita e la conferma del pagamento.",
     "pick": "Prenota con questo stile →",
@@ -4617,7 +4617,7 @@ MLO_I18N = {
     "m2": "เงาโลหะนิ่ง",
     "m3": "โผล่ 3D · ประกาย",
     "cLbl": "พิมพ์ชื่อแบรนด์ของคุณ",
-    "cPh": "เช่น คลินิกยิ้มสวย, คาเฟ่ลูน่า",
+    "cPh": "เช่น ร้านคุณ",
     "cBtn": "พรีวิว 3D 3 วินาที",
     "cNote": "โลโก้ที่เห็นคือสไตล์จริงที่กำลังเคลื่อนไหว ไฟล์ทางการ (PNG ความละเอียดสูง · MP4 คลีน) ส่งมอบหลังจองฟรีและยืนยันการชำระแล้ว",
     "pick": "จองสไตล์นี้ →",
@@ -4641,7 +4641,7 @@ MLO_I18N = {
     "m2": "Kilap metalik diam",
     "m3": "Muncul 3D · percikan",
     "cLbl": "Ketik nama merek Anda",
-    "cPh": "mis. Klinik Senyum, Kafe Luna",
+    "cPh": "mis. Klinik",
     "cBtn": "Pratinjau 3D 3 detik",
     "cNote": "Logo yang tampil adalah gaya asli yang sedang bergerak. File resmi (PNG resolusi tinggi · MP4 bersih) dikirim setelah reservasi gratis dan konfirmasi pembayaran.",
     "pick": "Reservasi dengan gaya ini →",
@@ -4665,7 +4665,7 @@ MLO_I18N = {
     "m2": "Bóng kim loại cố định",
     "m3": "Nổi 3D · tia lửa",
     "cLbl": "Nhập tên thương hiệu của bạn",
-    "cPh": "VD: Nha khoa Nụ Cười, Café Luna",
+    "cPh": "VD: Nha khoa",
     "cBtn": "Xem trước 3D 3 giây",
     "cNote": "Logo bạn thấy là kiểu thật đang chuyển động. File chính thức (PNG độ phân giải cao · MP4 sạch) được giao sau khi đặt chỗ miễn phí và xác nhận thanh toán.",
     "pick": "Đặt chỗ với kiểu này →",
