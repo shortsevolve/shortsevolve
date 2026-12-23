@@ -47,221 +47,57 @@
   :root {
     color-scheme: light;
     --navy: #0A1128;
-    --navy-2: #101C38;
     --paper: #FAF7F1;
-    --paper-2: #F1EADD;
     --white: #FFFFFF;
     --ink: #14110E;
-    --ink-2: #3A332B;
     --muted: #6C6459;
-    --muted-dark: #AEBAD3;
     --gold: #D4AF37;
     --gold-deep: #A8843C;
-    --gold-soft: #F3E7CE;
     --line: rgba(20, 17, 14, .12);
-    --line-dark: rgba(212, 175, 55, .26);
-    --sans: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --max: 1120px;
-    --r: 16px;
+    --sans: Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Liberation Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; scroll-padding-top: 78px; -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.68;
-    word-break: keep-all;
-    overflow-wrap: break-word;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; min-height: 100vh;
+    background: linear-gradient(180deg, #FCFEF4 0%, #F5F8E8 55%, #F8F3E6 100%);
+    color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6;
+    word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
   }
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
-  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 1.18; }
-  p { margin: 0; }
-  .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
-  .caps { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; }
+  a { color: inherit; }
+  .wrap { width: min(560px, calc(100% - 32px)); margin-inline: auto; }
 
-  /* ---------- ribbon ---------- */
-  .ribbon { background: #071022; color: #E9DCAF; border-bottom: 1px solid rgba(212, 175, 55, .18); font-size: 12px; letter-spacing: .01em; }
-  .ribbon .wrap { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; justify-content: center; padding: 9px 0; text-align: center; }
-  .ribbon b { color: #fff; font-weight: 800; }
-  .ribbon .dot { color: var(--gold); }
-  @media (max-width: 560px) { .ribbon .dot { display: none; } .ribbon .wrap { gap: 2px 6px; } }
-
-  /* ---------- header ---------- */
-  header.site {
-    position: sticky; top: 0; z-index: 40;
-    background: rgba(10, 17, 40, .94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line-dark);
-  }
-  .bar { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; }
-  .brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .16); object-fit: cover; }
-  .brand span { display: grid; line-height: 1.1; }
-  .brand strong { font-size: 12px; letter-spacing: .16em; font-weight: 800; }
-  .brand small { font-size: 8.5px; letter-spacing: .22em; color: var(--muted-dark); }
-  .nav { display: flex; align-items: center; gap: 22px; font-size: 13.5px; color: #D6DEEE; }
-  .nav a.navx { display: none; }
-  .nav a:not(.mini):hover { color: var(--gold); }
-  .nav .mini {
-    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 15px;
-    border-radius: 999px; background: var(--gold); color: #14110E; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em;
-  }
-  .nav a.mini, .nav a.mini:link, .nav a.mini:visited,
-  .nav a.mini:hover, .nav a.mini:focus, .nav a.mini:active {
-    color: #14110E !important; -webkit-text-fill-color: #14110E; text-decoration: none;
-  }
-  @media (min-width: 860px) {
-    .nav a.navx { display: inline; }
-    .nav .mini { border-radius: 6px; padding: 0 18px; min-height: 42px; }
+  header.site { background: #080F22; border-bottom: 1px solid rgba(212, 175, 55, .26); padding: 10px 0 9px; }
+  .bar { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+  .brand { display: inline-flex; align-items: center; justify-content: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
+  .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255, 255, 255, .18); }
+  .brand-name { font-size: 15px; letter-spacing: .22em; font-weight: 800; white-space: nowrap; }
+  .langbar { display: flex; align-items: center; gap: 2px; width: 100%; padding: 3px; border: 1px solid rgba(212, 175, 55, .40); border-radius: 10px; background: rgba(255, 255, 255, .05); }
+  .langbar a { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 2px; border-radius: 7px; font-size: 11.5px; font-weight: 800; line-height: 1; letter-spacing: 0; color: #CFD9EE; text-decoration: none; white-space: nowrap; }
+  .langbar a:hover { color: #fff; }
+  .langbar a[aria-current="page"] { background: var(--gold); color: #14110E; box-shadow: 0 2px 8px rgba(212, 175, 55, .35); }
+  @media (min-width: 520px) {
+    .bar { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+    .langbar { width: auto; }
+    .langbar a { flex: 0 0 auto; padding: 0 9px; }
+    .brand { justify-content: flex-start; }
   }
 
-  /* ---------- hero ---------- */
-  .hero {
-    position: relative; color: #F4F7FF; overflow: hidden;
-    background:
-      radial-gradient(1000px 520px at 82% -10%, rgba(212, 175, 55, .20), transparent 62%),
-      radial-gradient(760px 420px at 4% 108%, rgba(37, 99, 235, .16), transparent 60%),
-      linear-gradient(180deg, #0A1128 0%, #0B1428 100%);
-    padding: 34px 0 46px;
-  }
-  .hero::after {
-    content: ""; position: absolute; inset: auto 0 0 0; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, .5), transparent);
-  }
-  .hero-grid { display: grid; gap: 26px; }
-  .kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 800; }
-  .kicker::before { content: ""; width: 24px; height: 1px; background: var(--gold); }
-  .hero h1 { margin-top: 14px; font-size: clamp(29px, 8.2vw, 52px); letter-spacing: -.04em; }
-  .hero h1 em { font-style: normal; color: var(--gold); }
-  .deck { margin-top: 16px; font-size: 15.5px; line-height: 1.72; color: #C6D0E6; max-width: 46ch; }
-  .freebox {
-    display: flex; gap: 11px; align-items: flex-start;
-    margin-top: 20px; padding: 14px 16px;
-    border: 1px solid rgba(212, 175, 55, .55); border-radius: 12px;
-    background: rgba(212, 175, 55, .10);
-    font-size: 13.5px; line-height: 1.55; color: #F0E6C8;
-  }
-  .freebox .tick { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: #14110E; font-size: 12px; font-weight: 900; }
-  .freebox b { color: #fff; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 54px; padding: 0 24px; border-radius: 10px;
-    border: 1px solid transparent; font-size: 15.5px; font-weight: 800; letter-spacing: -.02em;
-    transition: background .16s, color .16s, border-color .16s, transform .16s;
-  }
-  .btn:active { transform: translateY(1px); }
-  .btn-gold { background: var(--gold); color: #14110E; box-shadow: 0 10px 26px rgba(212, 175, 55, .22); }
-  .btn-gold:hover { background: #E4C255; }
-  .btn-line { border-color: rgba(255, 255, 255, .30); color: #F4F7FF; }
-  .btn-line:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
-  .hero-actions .btn { flex: 1 1 auto; }
-  @media (min-width: 560px) { .hero-actions .btn { flex: 0 0 auto; } }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .12); }
-  .facts div { font-size: 11.5px; color: var(--muted-dark); line-height: 1.4; }
-  .facts b { display: block; font-size: 19px; font-weight: 800; color: var(--gold); letter-spacing: -.02em; margin-bottom: 2px; }
-
-  .hero-media figure { margin: 0; position: relative; border: 1px solid var(--line-dark); border-radius: var(--r); overflow: hidden; background: #050A16; }
-  .hero-media img, .hero-media iframe { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 0; display: block; }
-  .play {
-    position: absolute; inset: 0; display: grid; place-items: center; gap: 0;
-    background: linear-gradient(180deg, rgba(5, 10, 22, .12) 0%, rgba(5, 10, 22, .55) 100%);
-    border: 0; width: 100%; text-align: center; color: #fff;
-  }
-  .play-inner { display: grid; justify-items: center; gap: 12px; }
-  .play-icon { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: rgba(212, 175, 55, .95); color: #14110E; font-size: 22px; padding-left: 4px; box-shadow: 0 12px 30px rgba(0, 0, 0, .45); }
-  .play-label { font-size: 12.5px; font-weight: 800; letter-spacing: .02em; background: rgba(5, 10, 22, .62); padding: 7px 12px; border-radius: 999px; backdrop-filter: blur(4px); }
-  .hero-media figcaption { margin-top: 10px; font-size: 11.5px; color: var(--muted-dark); display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; }
-  @media (min-width: 900px) {
-    .hero { padding: 56px 0 62px; }
-    .hero-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, .78fr); gap: 54px; align-items: center; }
-    .facts { grid-template-columns: repeat(4, 1fr); }
-  }
-
-  /* ---------- light sections ---------- */
-  section { padding: clamp(46px, 9vw, 80px) 0; }
-  .sec-head { max-width: 640px; }
-  .sec-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--gold-deep); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; }
-  .sec-kicker::before { content: ""; width: 22px; height: 1px; background: var(--gold-deep); }
-  h2 { margin-top: 12px; font-size: clamp(25px, 6.4vw, 38px); }
-  .lead { margin-top: 12px; font-size: 15.5px; line-height: 1.72; color: var(--muted); }
-
-  /* three cuts */
-  .shots { display: grid; grid-auto-flow: column; grid-auto-columns: 76%; gap: 12px; margin-top: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
-  .shots::-webkit-scrollbar { height: 4px; }
-  .shots::-webkit-scrollbar-thumb { background: rgba(20, 17, 14, .18); border-radius: 4px; }
-  .shot { scroll-snap-align: start; }
-  .shot figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #0B1428; }
-  .shot img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-  .shot h3 { margin-top: 12px; font-size: 16px; letter-spacing: -.03em; }
-  .shot p { margin-top: 3px; font-size: 13px; color: var(--muted); line-height: 1.55; }
-  .swipe-hint { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
-  @media (min-width: 760px) {
-    .shots { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 20px; overflow: visible; }
-    .swipe-hint { display: none; }
-    .shot h3 { font-size: 17px; }
-  }
-
-  /* how it works */
-  .how { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .how-grid { display: grid; gap: 26px; }
-  .how-media figure { margin: 0; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: #050A16; }
-  .how-media img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-  .how-media figcaption { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
-  .points { display: grid; gap: 18px; margin-top: 22px; }
-  .point { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
-  .point .num { font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--gold-deep); padding-top: 3px; border-top: 2px solid var(--gold); }
-  .point h3 { font-size: 16px; }
-  .point p { margin-top: 4px; font-size: 13.5px; color: var(--muted); line-height: 1.62; }
-  @media (min-width: 860px) {
-    .how-grid { grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: 52px; align-items: center; }
-    .points { margin-top: 26px; gap: 22px; }
-  }
-
-  /* uses */
-  .uses { padding-top: 0; }
-  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
-  .chip { display: flex; align-items: center; gap: 10px; padding: 14px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 13.5px; font-weight: 700; }
-  .chip i { font-style: normal; font-size: 15px; }
-  @media (min-width: 700px) { .chips { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
-
-  /* ---------- reservation ---------- */
-  .reserve { background: linear-gradient(180deg, var(--paper-2) 0%, #F7F1E4 100%); border-top: 1px solid var(--line); }
-  .reserve-grid { display: grid; gap: 26px; margin-top: 24px; }
-  .card {
-    background: var(--white); border: 1px solid var(--line); border-radius: 18px;
-    box-shadow: 0 18px 44px rgba(20, 17, 14, .07); padding: 22px 18px;
-    border-top: 3px solid var(--gold);
-  }
-  .card-title { font-size: 17px; }
-  .card-sub { margin-top: 6px; font-size: 13px; color: var(--muted); }
-  form { margin-top: 18px; display: grid; gap: 16px; }
+  main { padding: 18px 0 22px; }
+  h1 { margin: 0 0 12px; text-align: center; font-size: clamp(20px, 5.6vw, 27px); font-weight: 800; letter-spacing: -.03em; line-height: 1.25; color: var(--navy); }
+  .card { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 20px; box-shadow: 0 18px 44px rgba(10, 17, 40, .08); padding: 18px 15px; }
+  form { display: grid; gap: 13px; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   legend { padding: 0; }
-  .flabel { display: flex; align-items: baseline; gap: 7px; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 7px; }
-  .flabel .req { font-size: 10.5px; font-weight: 800; color: #B0452B; background: #FBEDE7; border-radius: 4px; padding: 2px 6px; letter-spacing: .02em; }
-  .flabel .opt { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
-  input[type="text"], textarea {
-    display: block; width: 100%; padding: 14px 14px; border: 1px solid rgba(20, 17, 14, .18); border-radius: 11px;
-    background: #FDFCF9; color: var(--ink); font-family: inherit; font-size: 16px; line-height: 1.45;
-    -webkit-appearance: none; appearance: none; transition: border-color .15s, box-shadow .15s;
-  }
-  input[type="text"]::placeholder, textarea::placeholder { color: #A79E90; }
-  input[type="text"]:focus, textarea:focus { border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(212, 175, 55, .18); outline: none; }
-  textarea { resize: vertical; min-height: 84px; }
-  .has-error input[type="text"], .has-error textarea { border-color: #B0452B; }
-  .has-error .flabel { color: #B0452B; }
-  .choices { display: grid; gap: 8px; }
-  .choice { position: relative; display: flex; align-items: center; gap: 10px; padding: 13px 13px; border: 1px solid rgba(20, 17, 14, .16); border-radius: 11px; background: #FDFCF9; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: border-color .15s, background .15s; }
+  .flabel { display: flex; align-items: baseline; gap: 7px; margin-bottom: 6px; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+  .flabel .req { flex: 0 0 auto; font-size: 10px; font-weight: 800; color: #B0452B; background: #FBEDE7; border-radius: 4px; padding: 2px 5px; letter-spacing: .02em; }
+  input[type="text"] { display: block; width: 100%; padding: 13px 13px; border: 1px solid rgba(20, 17, 14, .18); border-radius: 11px; background: #FDFCF9; color: var(--ink); font-family: inherit; font-size: 16px; line-height: 1.4; -webkit-appearance: none; appearance: none; transition: border-color .15s, box-shadow .15s; }
+  input[type="text"]::placeholder { color: #A79E90; opacity: 1; }
+  input[type="text"]:focus { outline: none; border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(212, 175, 55, .18); }
+  .choices { display: grid; gap: 7px; }
+  .choice { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid rgba(20, 17, 14, .16); border-radius: 11px; background: #FDFCF9; font-size: 14px; font-weight: 700; line-height: 1.4; cursor: pointer; transition: border-color .15s, background .15s; }
+  .choice > span:last-child { min-width: 0; }
   .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .choice .mark { flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(20, 17, 14, .3); display: grid; place-items: center; }
   .choice .mark::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: transparent; }
@@ -269,90 +105,32 @@
   .choice input:checked ~ .mark::after { background: var(--gold-deep); }
   .choice:has(input:checked) { border-color: var(--gold-deep); background: #FFFBEF; }
   .choice input:focus-visible ~ .mark { outline: 3px solid var(--gold); outline-offset: 2px; }
-  .choice small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
-  @media (min-width: 420px) { .choices.three { grid-template-columns: repeat(3, 1fr); } .choices.three .choice { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 11px; font-size: 13.5px; } }
-  .form-note { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
-  .submit {
-    width: 100%; min-height: 58px; border: 0; border-radius: 12px;
-    background: var(--ink); color: #fff; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em;
-    box-shadow: 0 12px 26px rgba(20, 17, 14, .16);
-  }
-  .submit:hover { background: #000; }
+  .consent { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--muted); cursor: pointer; }
+  .consent input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--gold-deep); cursor: pointer; }
+  .consent b { color: var(--ink); font-weight: 800; }
+  .has-error input[type="text"] { border-color: #B0452B; }
+  .has-error .choice { border-color: #B0452B; }
+  .has-error .consent, .has-error .flabel { color: #B0452B; }
+  .err { margin: 0; border-radius: 10px; background: #FBEDE7; border: 1px solid #E6C3B6; color: #9A3B24; font-size: 12.5px; line-height: 1.5; padding: 10px 12px; }
+  .submit { width: 100%; min-height: 54px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #12203F 0%, #0A1128 100%); color: #fff; font-family: inherit; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; box-shadow: 0 12px 26px rgba(10, 17, 40, .20); cursor: pointer; }
+  .submit:hover { background: #050B1C; }
   .submit[disabled] { opacity: .62; cursor: progress; }
-  .err { border-radius: 10px; background: #FBEDE7; border: 1px solid #E6C3B6; color: #9A3B24; font-size: 13px; line-height: 1.55; padding: 11px 13px; }
   .fallback { display: grid; gap: 8px; }
-  .fallback a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; font-weight: 800; background: #FDFCF9; }
-  .fallback a:hover { border-color: var(--gold-deep); }
+  .fallback a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; font-weight: 800; background: #FDFCF9; text-decoration: none; }
+  .done { display: grid; justify-items: center; gap: 8px; padding: 12px 4px 6px; text-align: center; }
+  .done-mark { width: 50px; height: 50px; border-radius: 50%; background: var(--gold); color: #14110E; display: grid; place-items: center; font-size: 24px; font-weight: 900; }
+  .done h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; }
+  .done p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
 
-  .done { display: grid; gap: 10px; padding: 8px 2px 4px; }
-  .done-mark { width: 52px; height: 52px; border-radius: 50%; background: var(--gold); color: #14110E; display: grid; place-items: center; font-size: 24px; font-weight: 900; }
-  .done h3 { font-size: 20px; letter-spacing: -.035em; }
-  .done p { font-size: 14px; color: var(--muted); line-height: 1.65; }
-  .done .again { margin-top: 6px; justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--gold-deep); border-bottom: 1px solid rgba(168, 132, 60, .4); padding-bottom: 2px; }
+  footer { padding: 4px 0 24px; color: var(--muted); font-size: 10.5px; line-height: 1.65; text-align: center; }
+  footer p { margin: 0; }
+  footer p + p { margin-top: 4px; opacity: .82; }
+  footer a { color: inherit; }
 
-  .why { display: grid; gap: 12px; align-content: start; }
-  .why-card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .7); }
-  .why-card h3 { font-size: 14.5px; letter-spacing: -.02em; }
-  .why-card p { margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.62; }
-  .why-card b { color: var(--gold-deep); }
-  @media (min-width: 900px) {
-    .reserve-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 40px; align-items: start; }
-    .card { padding: 30px 28px; }
-    .why { padding-top: 6px; }
-  }
-
-  /* faq */
-  .faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }
-  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 15px 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--gold-deep); font-weight: 400; flex: 0 0 auto; }
-  .faq details[open] summary::after { content: "–"; }
-  .faq p { padding: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.7; max-width: 62ch; }
-
-  /* studio banner + footer */
-  .studio { background: var(--navy); color: #DCE4F5; padding: 26px 0; }
-  .studio-in { display: grid; gap: 10px; align-items: center; }
-  .studio p { font-size: 12.5px; line-height: 1.65; color: #B9C4DC; }
-  .studio b { color: #fff; font-weight: 800; }
-  .studio a { color: var(--gold); font-weight: 800; overflow-wrap: anywhere; }
-  .studio a:hover { color: #E9DCAF; }
-  @media (min-width: 820px) {
-    .studio-in { grid-template-columns: 1fr auto; gap: 24px; }
-    .studio .studio-mail { justify-self: end; }
-  }
-  footer { background: #071022; color: #8E9BB8; padding: 30px 0 34px; font-size: 12px; line-height: 1.7; }
-  .foot-in { display: grid; gap: 14px; }
-  .foot-brand { display: flex; align-items: center; gap: 10px; color: #fff; }
-  .foot-brand img { width: 30px; height: 30px; border-radius: 7px; }
-  .foot-brand strong { font-size: 11.5px; letter-spacing: .16em; }
-  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-  .foot-links a:hover { color: var(--gold); }
-  .foot-note { color: #6C7A96; font-size: 11px; }
-  @media (min-width: 760px) {
-    .foot-in { grid-template-columns: 1fr auto; align-items: start; }
-    .foot-links { justify-self: end; }
-    .foot-note { grid-column: 1 / -1; }
-  }
-
-  /* mobile sticky bar */
-  .sticky {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-    display: flex; gap: 10px; align-items: center; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(7, 16, 34, .96); border-top: 1px solid var(--line-dark);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    transform: translateY(120%); transition: transform .22s ease;
-  }
-  .sticky.on { transform: translateY(0); }
-  .sticky .st { flex: 1; line-height: 1.25; color: #E7ECF7; font-size: 11.5px; }
-  .sticky .st b { display: block; font-size: 13px; color: #fff; font-weight: 800; letter-spacing: -.02em; }
-  .sticky a { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 10px; background: var(--gold); color: #14110E; font-size: 13.5px; font-weight: 800; }
-  @media (min-width: 860px) { .sticky { display: none; } }
-  @media (max-width: 859px) { body { padding-bottom: 74px; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .sticky { transition: none; }
-    .btn { transition: none; }
+  @media (min-width: 520px) {
+    main { padding: 30px 0 30px; }
+    .card { padding: 26px 24px; }
+    form { gap: 16px; }
   }
 </style>
 <script type="application/ld+json">
@@ -366,12 +144,25 @@
       "url": "https://shortsevolve.com/tape/hi/",
       "inLanguage": "hi",
       "description": "LightShield अंधेरी सड़कों और बारिश वाली शामों के लिए रात की सेफ़्टी लाइन है। बैग, जैकेट, साइकिल या स्ट्रोलर पर एक पट्टी, और हेडलाइट पड़ते ही आपकी जगह सबसे पहले दिख जाती है। पहले प्रोडक्शन बैच से पहले का मुफ़्त प्री-ऑर्डर — कोई भुगतान नहीं, कोई एडवांस नहीं।",
-      "dateModified": "2026-12-15",
-      "isPartOf": { "@type": "WebSite", "name": "Shorts Evolve", "url": "https://shortsevolve.com/" },
-      "publisher": { "@type": "Organization", "name": "Shorts Evolve", "email": "shortsevolve.ai@gmail.com", "url": "https://shortsevolve.com/" },
-      "about": { "@id": "https://shortsevolve.com/tape/hi/#brand" },
-      "audience": { "@type": "PeopleAudience", "audienceType": "रात में पैदल चलने, साइकिल चलाने, स्ट्रोलर धकेलने और कुत्ते घुमाने वाले लोग" },
-      "mainEntity": { "@id": "https://shortsevolve.com/tape/hi/#faq" }
+      "dateModified": "2026-12-23",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Shorts Evolve",
+        "url": "https://shortsevolve.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Shorts Evolve",
+        "email": "shortsevolve.ai@gmail.com",
+        "url": "https://shortsevolve.com/"
+      },
+      "about": {
+        "@id": "https://shortsevolve.com/tape/hi/#brand"
+      },
+      "audience": {
+        "@type": "PeopleAudience",
+        "audienceType": "रात में पैदल चलने, साइकिल चलाने, स्ट्रोलर धकेलने और कुत्ते घुमाने वाले लोग"
+      }
     },
     {
       "@type": "Brand",
@@ -382,216 +173,23 @@
       "image": "https://shortsevolve.com/tape/assets/hero-night.jpg",
       "logo": "https://shortsevolve.com/hub/logo.jpg",
       "url": "https://shortsevolve.com/tape/hi/",
-      "sameAs": ["https://shortsevolve.com/tape/", "https://shortsevolve.com/tape/en/"]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://shortsevolve.com/tape/hi/#faq",
-      "inLanguage": "hi",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "अभी कुछ देना है",
-          "acceptedAnswer": { "@type": "Answer", "text": "नहीं। यह मुफ़्त प्री-ऑर्डर का दौर है — न भुगतान, न एडवांस। आप सिर्फ़ नाम और संपर्क दर्ज करा रहे हैं, और स्टॉक पक्का होने पर आप तय करेंगे कि खरीदना है या नहीं।" }
-        },
-        {
-          "@type": "Question",
-          "name": "कब तक मिलेगा",
-          "acceptedAnswer": { "@type": "Answer", "text": "पहले बैच का शेड्यूल तय होते ही हम उसी क्रम में संपर्क करते हैं जिस क्रम में नाम आए थे। तारीख़ तय होने से पहले हम वादा नहीं करते — और जब तय होगी, सबसे पहले आपको पता चलेगा।" }
-        },
-        {
-          "@type": "Question",
-          "name": "साइज़, रंग और कीमत",
-          "acceptedAnswer": { "@type": "Answer", "text": "इस पेज पर कोई कीमत नहीं दिखाई गई है। पहला बैच पक्का होते ही हम ख़ासियत, रंग, पैक में क्या आएगा और कीमत बताएँगे, तब आप तय कर सकते हैं। अभी हम सिर्फ़ मात्रा और इस्तेमाल पूछते हैं।" }
-        },
-        {
-          "@type": "Question",
-          "name": "कहाँ-कहाँ लगा सकते हैं",
-          "acceptedAnswer": { "@type": "Answer", "text": "जैकेट, बैग, साइकिल, स्कूटर, स्ट्रोलर, कुत्ते का हार्नेस, वर्कवियर — कोई भी सपाट सतह जहाँ रोशनी पड़े। सतहें अलग होती हैं, इसलिए लगाने का तरीका स्टॉक की खबर के साथ भेजा जाएगा।" }
-        },
-        {
-          "@type": "Question",
-          "name": "मेरे देश में डिलीवरी होगी",
-          "acceptedAnswer": { "@type": "Answer", "text": "हम पहले दुनिया भर से दिलचस्पी जुटा रहे हैं। कुछ भेजने से पहले आपके देश के डिलीवरी विकल्प आपसे मिलकर तय किए जाएँगे, और अभी कुछ नहीं लिया जाता।" }
-        },
-        {
-          "@type": "Question",
-          "name": "मेरी जानकारी का क्या होगा",
-          "acceptedAnswer": { "@type": "Answer", "text": "यह सिर्फ़ स्टॉक की खबर भेजने के लिए इस्तेमाल होती है, किसी और काम के लिए नहीं। हमें ईमेल कीजिए, हम आपकी एंट्री तुरंत हटा देंगे।" }
-        }
+      "sameAs": [
+        "https://shortsevolve.com/tape/",
+        "https://shortsevolve.com/tape/en/"
       ]
     }
   ]
 }
 </script>
-
-  <style id="se-i18n-20261215">
-    body{word-break:normal;overflow-wrap:break-word}
-  </style>
-<style id="se-deploy-20261214">
-    .se-deadline{display:block;position:relative;z-index:31;margin:0;background:linear-gradient(90deg,#7E1A1A,#BB241C 52%,#7E1A1A);color:#FFF;text-align:center;font-size:13px;line-height:1.55;padding:9px 18px;letter-spacing:-.01em;word-break:keep-all;font-weight:500}
-    .se-deadline b{color:#FFE6A4;font-weight:850}
-    .se-deadline span.se-dl{display:inline-block;margin:0 6px;opacity:.55}
-    @media(max-width:640px){.se-deadline{font-size:11.5px;padding:8px 12px;line-height:1.5}}
-    .lang-switch{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid rgba(212,175,55,.45);border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap;color:#F6F8FF;background:rgba(255,255,255,.06);text-decoration:none;line-height:1}
-    .lang-switch .on{color:#F0DCA8}
-    .lang-switch .sep{opacity:.4}
-    .lang-switch:hover{border-color:#D4AF37}
-    @media(max-width:640px){.topbar .brand-name{display:none}.lang-switch{font-size:10px;padding:5px 8px;gap:4px}}
-    /* official 3-step intake process */
-    .se-steps{margin:16px 0;padding:15px 16px;border:1px solid rgba(182,141,64,.42);border-radius:15px;background:rgba(212,175,55,.07);text-align:left}
-    .se-steps-t{margin:0 0 9px;font-size:10.5px;font-weight:850;letter-spacing:.14em;color:#C39A4A}
-    .se-steps ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
-    .se-steps li{font-size:12.5px;line-height:1.55;word-break:keep-all;color:inherit}
-    .se-steps li b{display:inline-block;min-width:42px;color:#C39A4A;font-weight:850}
-    .se-steps li em{display:block;margin-left:42px;font-style:normal;font-size:11px;opacity:.72;margin-top:2px}
-    @media(max-width:480px){.se-steps li{font-size:12px}.se-steps li b{min-width:38px}.se-steps li em{margin-left:38px}}
-    .se-phonelink{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:inherit;text-decoration:none;border-bottom:1px solid rgba(182,141,64,.45)}
-    .se-phonelink:hover{border-bottom-color:#D4AF37}
-    .se-phone-abroad{font-size:.86em;font-weight:600;opacity:.72}
-    .se-price-note{margin:10px 0 0;font-size:11.5px;line-height:1.7;color:inherit;opacity:.85;word-break:keep-all}
-    .se-price-note b{color:#C39A4A;font-weight:850}
-    .lang-row{margin:14px 0 0;display:flex}
-    .identity .lang-switch{margin-left:auto}
-    .se-modal-deadline{margin:0 0 12px;padding:8px 11px;border-radius:10px;background:rgba(187,36,28,.14);border:1px solid rgba(187,36,28,.42);color:#FFC9A0;font-size:11.5px;font-weight:750;line-height:1.5;word-break:keep-all;text-align:center}
-  </style>
-
-<!-- 2026-12-14 디자인 정비: 모바일 헤더 겹침 해결 + 상단 배너 정돈 + 화사한 라임/네이비/골드 톤 -->
-  <style id="se-design-20261214">
-    :root {
-      --lime: #C6F53C;
-      --lime-2: #DEFF86;
-      --lime-deep: #A6D91C;
-      --navy-ink: #0A1128;
-    }
-
-    /* ---------- top announce bar (B2B 마감 배너 대체) ---------- */
-    .se-deadline { display: none !important; }
-    .announce {
-      position: relative; z-index: 32;
-      background: linear-gradient(96deg, #E6FFAC 0%, #D2FA64 44%, #C3F02E 100%);
-      color: var(--navy-ink);
-      border-bottom: 1px solid rgba(10, 17, 40, .14);
-    }
-    .announce-in { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 0; text-align: center; }
-    .announce-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #0A1128; opacity: .78; box-shadow: 0 0 0 3px rgba(10, 17, 40, .09); }
-    .announce p { margin: 0; font-size: 12px; line-height: 1.5; letter-spacing: -.01em; font-weight: 600; word-break: keep-all; }
-    .announce b { font-weight: 800; color: #060D20; }
-    .announce-sep { margin: 0 5px; opacity: .45; }
-    @media (max-width: 640px) {
-      .announce-in { padding: 8px 0; gap: 6px; }
-      .announce p { font-size: 11px; line-height: 1.5; }
-      .announce-dot { display: none; }
-      .announce-sep { display: none; }
-      .announce p > span:last-child { display: block; margin-top: 1px; }
-    }
-
-    /* ---------- header: 로고·버튼·언어 절대 겹침 없게 ---------- */
-    header.site {
-      background: rgba(8, 15, 36, .95);
-      box-shadow: 0 1px 0 rgba(198, 245, 60, .16), 0 10px 30px rgba(5, 10, 24, .18);
-    }
-    .bar {
-      display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
-      gap: 10px; min-height: 60px; padding: 6px 0;
-    }
-    .brand { flex: 0 1 auto; min-width: 0; gap: 9px; }
-    .brand span { display: grid; min-width: 0; line-height: 1.06; }
-    .brand strong, .brand small { white-space: nowrap; }
-    .brand img { border-color: rgba(198, 245, 60, .30); }
-    .nav { flex: 0 0 auto; gap: 12px; white-space: nowrap; }
-    .nav .mini { white-space: nowrap; box-shadow: 0 6px 16px rgba(212, 175, 55, .26); }
-    @media (max-width: 760px) {
-      .bar { min-height: 54px; gap: 8px; padding: 5px 0; }
-      .brand { gap: 8px; }
-      .brand img { width: 26px; height: 26px; border-radius: 7px; }
-      .brand strong { font-size: 11px; letter-spacing: .10em; }
-      .brand small { font-size: 7.5px; letter-spacing: .12em; }
-      .nav { gap: 7px; }
-      .nav .mini { min-height: 36px; padding: 0 12px; font-size: 11px; letter-spacing: -.02em; box-shadow: 0 4px 12px rgba(212, 175, 55, .22); }
-      .lang-switch { font-size: 9.5px; padding: 5px 7px; gap: 3px; border-radius: 8px; }
-    }
-    @media (max-width: 355px) {
-      .bar { flex-wrap: wrap; row-gap: 6px; padding: 7px 0; }
-      .brand small { display: none; }
-      .nav { margin-left: auto; }
-    }
-
-    /* ---------- hero: 밤을 밝히는 라임 포인트 ---------- */
-    .hero {
-      background:
-        radial-gradient(900px 520px at 88% -14%, rgba(198, 245, 60, .14), transparent 62%),
-        radial-gradient(760px 460px at 0% 106%, rgba(212, 175, 55, .18), transparent 64%),
-        linear-gradient(180deg, #0A1128 0%, #0B1734 100%);
-    }
-    .deck { color: #CBD6EE; }
-    .freebox {
-      background: rgba(198, 245, 60, .10);
-      border-color: rgba(198, 245, 60, .45);
-      color: #EAF3D2;
-    }
-    .freebox .tick { background: var(--lime); color: #0A1128; }
-    .btn-gold { background: var(--gold); box-shadow: 0 12px 28px rgba(212, 175, 55, .26); }
-    .btn-gold:hover { background: #E4C255; }
-
-    /* ---------- 밝고 여백 넉넉한 섹션 ---------- */
-    .reserve { background: linear-gradient(180deg, #FCFEF4 0%, #F5F8E8 52%, #F8F3E6 100%); }
-    .card { border-radius: 20px; box-shadow: 0 20px 50px rgba(10, 17, 40, .08); }
-    .why-card { background: #fff; border-radius: 16px; border: 1px solid rgba(10, 17, 40, .09); box-shadow: 0 8px 22px rgba(10, 17, 40, .05); }
-    .chip { background: #fff; border-radius: 14px; border: 1px solid rgba(10, 17, 40, .10); transition: border-color .15s, box-shadow .15s; }
-    .chip i { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: rgba(198, 245, 60, .30); font-size: 14px; }
-    .chip:hover { border-color: rgba(166, 217, 28, .65); box-shadow: 0 8px 20px rgba(10, 17, 40, .06); }
-    .submit { background: linear-gradient(180deg, #12203F 0%, #0A1128 100%); box-shadow: 0 14px 28px rgba(10, 17, 40, .20); }
-    .submit:hover { background: #050B1C; }
-    .studio { background: linear-gradient(120deg, #0A1128 0%, #0C1830 100%); }
-  </style>
-<style id="se-lang-20261215">
-    /* 2026-12-15: 7개 국어 전환 바 (KR·EN·日本語·中文·हिन्दी·ES·FR) — 390px·320px 겹침/가로스크롤 0 */
-    .bar > .nav { margin-left: auto; }
-    .langbar { display: inline-flex; align-items: center; gap: 2px; padding: 3px; flex: 0 0 auto;
-      border: 1px solid rgba(212,175,55,.42); border-radius: 999px; background: rgba(255,255,255,.05); }
-    .langbar a { display: inline-flex; align-items: center; justify-content: center; min-height: 26px; padding: 0 9px;
-      border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1; letter-spacing: .02em;
-      color: #CFD9EE; text-decoration: none; white-space: nowrap; }
-    .langbar a:hover { color: #fff; }
-    .langbar a[aria-current="page"] { background: var(--gold, #D4AF37); color: #14110E; box-shadow: 0 2px 8px rgba(212,175,55,.35); }
-    @media (max-width: 980px) {
-      .bar { flex-wrap: wrap; row-gap: 5px; padding-bottom: 5px; }
-      .brand { flex: 0 1 auto; }
-      .langbar { order: 9; flex: 1 0 100%; gap: 0; padding: 3px; border-radius: 10px; margin: 0; }
-      .langbar a { flex: 1 1 0; min-height: 30px; padding: 0 2px; font-size: 11.5px; letter-spacing: 0; }
-      html { scroll-padding-top: 112px; }
-    }
-    @media (max-width: 360px) {
-      .langbar a { font-size: 11px; }
-      .brand strong { font-size: 10.5px; }
-      .nav .mini { padding: 0 10px; }
-    }
-  </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C0D10'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='%23E5C158'%3ES/E%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<div class="announce" role="note" aria-label="LightShield का मुफ़्त प्री-ऑर्डर">
-  <div class="wrap announce-in">
-    <span class="announce-dot" aria-hidden="true"></span>
-    <p><b>पहले प्रोडक्शन बैच से पहले मुफ़्त प्री-ऑर्डर खुला है</b><span class="announce-sep" aria-hidden="true">·</span><span><b>आज ₹0</b> &middot; कोई भुगतान नहीं &middot; स्टॉक पक्का होते ही सबसे पहले खबर</span></p>
-  </div>
-</div>
-
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="../../" aria-label="Shorts Evolve">
-      <img src="../../hub/logo.jpg" alt="" width="32" height="32" decoding="async">
-      <span><strong class="notranslate" translate="no">LIGHTSHIELD</strong><small>BY SHORTS EVOLVE</small></span>
+    <a class="brand" href="../" aria-label="LightShield">
+      <img src="../assets/lightshield-mark.png" alt="" width="40" height="40">
+      <span class="brand-name notranslate" translate="no">LIGHTSHIELD</span>
     </a>
-    <nav class="nav" aria-label="मुख्य मेन्यू">
-      <a class="navx" href="#cuts">प्रोडक्ट</a>
-      <a class="navx" href="#how">कैसे काम करता है</a>
-      <a class="navx" href="#uses">कहाँ लगाएँ</a>
-      <a class="navx" href="#faq">सवाल</a>
-      <a class="mini" href="#reserve">मुफ़्त प्री-ऑर्डर</a>
-    </nav>
-    <div class="langbar" role="group" aria-label="भाषा">
+    <nav class="langbar" role="group" aria-label="भाषा">
       <a href="../" hreflang="ko" lang="ko" aria-label="한국어 (Korean)">KR</a>
       <a href="../en/" hreflang="en" lang="en" aria-label="English">EN</a>
       <a href="../ja/" hreflang="ja" lang="ja" aria-label="日本語 (Japanese)">日本語</a>
@@ -599,373 +197,94 @@
       <a href="../hi/" hreflang="hi" lang="hi" aria-label="हिन्दी (Hindi, India)" aria-current="page">हिन्दी</a>
       <a href="../es/" hreflang="es" lang="es" aria-label="Español">ES</a>
       <a href="../fr/" hreflang="fr" lang="fr" aria-label="Français">FR</a>
-    </div>
+    </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero" id="top" aria-labelledby="h1">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">LightShield · रात की सुरक्षा का ब्रांड</p>
-        <h1 id="h1">रोशनी पड़ते ही <em>आप कहाँ हैं</em>, वह पहले दिख जाता है</h1>
-        <p class="deck">अंधेरी सड़कें, बारिश वाली शाम। बैग, जैकेट, साइकिल या स्ट्रोलर पर बस एक पट्टी — और जैसे ही किसी गाड़ी की हेडलाइट आप पर पड़ती है, आपकी जगह सबसे पहले सामने आ जाती है। दबाने के लिए कोई स्विच नहीं, चार्ज करने के लिए कोई बैटरी नहीं।</p>
+  <div class="wrap">
+    <h1 id="pageTitle">मुफ़्त प्री-ऑर्डर · पार्टनर रजिस्ट्रेशन</h1>
 
-        <div class="freebox">
-          <span class="tick" aria-hidden="true">✓</span>
-          <p><b>LightShield अभी पहले प्रोडक्शन बैच से पहले के मुफ़्त प्री-ऑर्डर दौर में है।</b><br><b>आज ₹0</b> — न भुगतान, न एडवांस। सिर्फ़ नाम और संपर्क छोड़िए, स्टॉक पक्का होते ही आपको सबसे पहले खबर मिलेगी।</p>
+    <section class="card" aria-labelledby="pageTitle">
+      <form id="tapeForm" novalidate>
+        <div class="frow" id="fName">
+          <label class="flabel" for="name">नाम या उपनाम <span class="req">ज़रूरी</span></label>
+          <input id="name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="जैसे: Ananya / night_rider">
         </div>
 
-        <div class="hero-actions">
-          <a class="btn btn-gold" href="#reserve">मुफ़्त प्री-ऑर्डर कीजिए <span aria-hidden="true">→</span></a>
-          <a class="btn btn-line" href="https://www.youtube.com/shorts/i5KCjeXKgSo" target="_blank" rel="noopener noreferrer">22 सेकंड की फ़िल्म देखिए</a>
+        <div class="frow" id="fContact">
+          <label class="flabel" for="contact">ईमेल या संपर्क <span class="req">ज़रूरी</span></label>
+          <input id="contact" name="contact" type="text" maxlength="80" inputmode="email" autocomplete="email" placeholder="जैसे: ईमेल या +91 98765 43210">
         </div>
 
-        <div class="facts">
-          <div><b>₹0</b>न एडवांस, न भुगतान</div>
-          <div><b>रेट्रो-रिफ़्लेक्टिव</b>रोशनी वापस भेजता है</div>
-          <div><b>3 विकल्प</b>अपनी मात्रा चुनिए</div>
-          <div><b>क्रम से खबर</b>जिस क्रम में नाम, उसी क्रम में</div>
-        </div>
-      </div>
-
-      <div class="hero-media">
-        <figure>
-          <img src="../assets/hero-night.jpg" alt="बारिश की रात, जैकेट पर लगी LightShield की सेफ़्टी लाइन हेडलाइट पड़ते ही चमक उठती है" width="720" height="740" fetchpriority="high" decoding="async">
-          <button class="play" type="button" id="playBtn" aria-label="LightShield की फ़िल्म देखिए (22 सेकंड)">
-            <span class="play-inner">
-              <span class="play-icon" aria-hidden="true">▶</span>
-              <span class="play-label">22 सेकंड में समझिए</span>
-            </span>
-          </button>
-        </figure>
-        <figcaption>
-          <span>Shorts Evolve · @shortsevolvekr</span>
-          <span>फ़िल्म · 22 सेकंड</span>
-        </figcaption>
-      </div>
-    </div>
-  </section>
-
-  <section class="reserve" id="reserve" aria-labelledby="reserveTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">मुफ़्त प्री-ऑर्डर</p>
-        <h2 id="reserveTitle">मुफ़्त प्री-ऑर्डर · स्टॉक अलर्ट</h2>
-        <p class="lead">न भुगतान, न एडवांस — बस नाम और संपर्क। पहला प्रोडक्शन बैच पक्का होते ही हम उसी क्रम में लोगों से संपर्क करते हैं जिस क्रम में उन्होंने नाम दिया, और तब आप तय करते हैं कि लेना है या नहीं।</p>
-      </div>
-
-      <div class="reserve-grid">
-        <div class="card">
-          <h3 class="card-title">प्री-ऑर्डर फ़ॉर्म</h3>
-          <p class="card-sub">चार छोटे खाने — लगभग 30 सेकंड।</p>
-
-          <form id="tapeForm" novalidate>
-            <div class="frow" id="fName">
-              <label class="flabel" for="name">नाम या उपनाम <span class="req">ज़रूरी</span></label>
-              <input id="name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="जैसे: Ananya Sharma / night_rider">
-            </div>
-
-            <div class="frow" id="fContact">
-              <label class="flabel" for="contact">ईमेल या मोबाइल नंबर <span class="req">ज़रूरी</span></label>
-              <input id="contact" name="contact" type="text" maxlength="80" inputmode="email" autocomplete="email" placeholder="जैसे: ananya@example.com / +91 98765 43210">
-            </div>
-
-            <fieldset class="frow" id="fQty">
-              <legend class="flabel">कितनी रोल चाहिए <span class="req">ज़रूरी</span></legend>
-              <div class="choices three">
-                <label class="choice"><input type="radio" name="qty" value="1 roll"><span class="mark" aria-hidden="true"></span><span>1 रोल<small>सिर्फ़ अपने लिए</small></span></label>
-                <label class="choice"><input type="radio" name="qty" value="2-3 rolls (family set)"><span class="mark" aria-hidden="true"></span><span>2–3 रोल<small>पूरे परिवार के लिए</small></span></label>
-                <label class="choice"><input type="radio" name="qty" value="5+ rolls"><span class="mark" aria-hidden="true"></span><span>5+ रोल<small>टीम या दुकान के लिए</small></span></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="frow" id="fUse">
-              <legend class="flabel">किस काम के लिए <span class="req">ज़रूरी</span></legend>
-              <div class="choices three">
-                <label class="choice"><input type="radio" name="use" value="Commuting & walks"><span class="mark" aria-hidden="true"></span><span>पैदल और सफ़र<small>बैग, जैकेट</small></span></label>
-                <label class="choice"><input type="radio" name="use" value="Bike & scooter"><span class="mark" aria-hidden="true"></span><span>साइकिल और स्कूटर<small>पीठ, बाज़ू</small></span></label>
-                <label class="choice"><input type="radio" name="use" value="Workwear & vehicles"><span class="mark" aria-hidden="true"></span><span>काम और गाड़ियाँ<small>साइट, डिलीवरी</small></span></label>
-              </div>
-            </fieldset>
-
-            <div class="frow" id="fMemo">
-              <label class="flabel" for="memo">और कुछ <span class="opt">वैकल्पिक</span></label>
-              <textarea id="memo" name="memo" rows="3" maxlength="400" placeholder="कोई सवाल हो, या कोई ख़ास साइज़ चाहिए — यहाँ लिख दीजिए।"></textarea>
-            </div>
-
-            <p class="form-note">आपका नाम और संपर्क सिर्फ़ स्टॉक की खबर भेजने के लिए इस्तेमाल होते हैं। हम कभी भुगतान की जानकारी नहीं माँगते, और आप कभी भी अपनी एंट्री हटाने को कह सकते हैं।</p>
-
-            <p class="err" id="formError" role="alert" hidden></p>
-
-            <button class="submit" id="submitBtn" type="submit">मेरा मुफ़्त प्री-ऑर्डर दर्ज कीजिए</button>
-
-            <div class="fallback" id="fallback" hidden>
-              <a id="mailLink" href="mailto:shortsevolve.ai@gmail.com">✉ ईमेल से भेजिए</a>
-              <a href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">💬 Instagram DM से भेजिए</a>
-            </div>
-          </form>
-
-          <div class="done" id="done" hidden>
-            <span class="done-mark" aria-hidden="true">✓</span>
-            <h3 tabindex="-1" id="doneTitle">आपका प्री-ऑर्डर दर्ज हो गया</h3>
-            <p>स्टॉक पक्का होते ही आप सबसे पहले जानने वालों में होंगे।</p>
-            <p>न भुगतान, न एडवांस। हम सिर्फ़ उसी संपर्क का इस्तेमाल करेंगे जो आपने दिया।</p>
-            <a class="again" href="https://www.youtube.com/shorts/i5KCjeXKgSo" target="_blank" rel="noopener noreferrer">इंतज़ार में 22 सेकंड की फ़िल्म देखिए <span aria-hidden="true">↗</span></a>
+        <fieldset class="frow" id="fPurpose">
+          <legend class="flabel">उद्देश्य <span class="req">ज़रूरी</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="purpose" value="व्यक्तिगत खरीद (स्टॉक अलर्ट)"><span class="mark" aria-hidden="true"></span><span>व्यक्तिगत खरीद (स्टॉक अलर्ट)</span></label>
+            <label class="choice"><input type="radio" name="purpose" value="मेरी दुकान में साथ बेचना (कैंपिंग · साइकिल · बेबी)"><span class="mark" aria-hidden="true"></span><span>मेरी दुकान में साथ बेचना (कैंपिंग · साइकिल · बेबी)</span></label>
+            <label class="choice"><input type="radio" name="purpose" value="ऑनलाइन रीसेलर पार्टनर"><span class="mark" aria-hidden="true"></span><span>ऑनलाइन रीसेलर पार्टनर</span></label>
           </div>
+        </fieldset>
+
+        <div class="frow" id="fConsent">
+          <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" value="1"><span>मैं अपनी जानकारी के संग्रह और उपयोग से सहमत हूँ <b>(सिर्फ़ स्टॉक अलर्ट के लिए · ज़रूरी)</b></span></label>
         </div>
 
-        <aside class="why" aria-label="मुफ़्त प्री-ऑर्डर के बारे में">
-          <div class="why-card">
-            <h3>अभी पैसे क्यों नहीं लगते</h3>
-            <p>हम अभी पहले प्रोडक्शन बैच से पहले हैं, यानी यह <b>माँग जानने का चरण</b> है। हम पहले जानना चाहते हैं कि लोगों को असल में कितनी रोल चाहिए, तभी माल मँगाएँगे — इसलिए इस समय कुछ भी नहीं लिया जाता।</p>
-          </div>
-          <div class="why-card">
-            <h3>नाम देने पर खरीदना ज़रूरी है</h3>
-            <p>नहीं। इससे आप सिर्फ़ <b>स्टॉक अलर्ट सूची</b> में जुड़ते हैं। हमारे संपर्क करने के बाद आप तय करते हैं कि यह आपके लिए सही है या नहीं।</p>
-          </div>
-          <div class="why-card">
-            <h3>संपर्क कब होगा</h3>
-            <p>पहले बैच का शेड्यूल तय होते ही, <b>उसी क्रम में जिस क्रम में नाम आए थे</b>। तारीख़ तय होने से पहले हम कोई वादा नहीं करते।</p>
-          </div>
-          <div class="why-card">
-            <h3>भारत से भी प्री-ऑर्डर हो सकता है</h3>
-            <p>हाँ। हम दुनिया भर से दिलचस्पी जुटा रहे हैं। कुछ भेजने से पहले आपके देश के डिलीवरी विकल्प आपसे मिलकर तय किए जाएँगे, और अभी कुछ भी नहीं लिया जाता।</p>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
+        <p class="err" id="formError" role="alert" hidden></p>
 
-  <section id="cuts">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">सिर्फ़ एक पट्टी क्यों</p>
-        <h2>अंधेरी सड़क पर एक लाइन क्या करती है</h2>
-        <p class="lead">सिर्फ़ स्ट्रीट लाइट से आप आसानी से नहीं दिखते। LightShield को वहाँ लगाइए जहाँ रोशनी पहुँच सके — फिर वह अपने आप चमकता दिखता है।</p>
-      </div>
+        <button class="submit" id="submitBtn" type="submit">मेरा मुफ़्त प्री-ऑर्डर दर्ज कीजिए</button>
 
-      <div class="shots">
-        <div class="shot">
-          <figure><img src="../assets/cut-bike.jpg" alt="रात में साइकिल चलाते व्यक्ति की पीठ और बाज़ू पर लगी LightShield सेफ़्टी लाइन रोशनी में चमक रही है" width="720" height="820" loading="lazy" decoding="async"></figure>
-          <h3>साइकिल और स्कूटर</h3>
-          <p>पीठ और बाज़ुओं पर एक-एक लाइन — ठीक वहीं जहाँ पीछे से आती गाड़ी सबसे पहले देखती है।</p>
+        <div class="fallback" id="fallback" hidden>
+          <a id="mailLink" href="mailto:shortsevolve.ai@gmail.com">✉ ईमेल से भेजिए</a>
+          <a href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">💬 Instagram DM से भेजिए</a>
         </div>
-        <div class="shot">
-          <figure><img src="../assets/cut-dog.jpg" alt="रात की सैर पर कुत्ते के हार्नेस पर लगी LightShield सेफ़्टी लाइन रोशनी में चमक रही है" width="720" height="820" loading="lazy" decoding="async"></figure>
-          <h3>कुत्ते और स्ट्रोलर</h3>
-          <p>हार्नेस या स्ट्रोलर के आगे-पीछे। बोनट में छिप जाने वाले छोटों के लिए यह सबसे ज़रूरी है।</p>
-        </div>
-        <div class="shot">
-          <figure><img src="../assets/cut-bag.jpg" alt="बारिश की रात, सड़क पार करते समय बैग पर लगी LightShield सेफ़्टी लाइन चमक रही है" width="720" height="820" loading="lazy" decoding="async"></figure>
-          <h3>बैग और जैकेट</h3>
-          <p>स्कूल या ऑफ़िस के बैग पर दो लाइनें, और पीछे की गाड़ी आपको कहीं पहले देख लेती है।</p>
-        </div>
-      </div>
-      <p class="swipe-hint">तीनों देखने के लिए स्वाइप कीजिए।</p>
-    </div>
-  </section>
+      </form>
 
-  <section class="how" id="how">
-    <div class="wrap how-grid">
-      <div class="how-media">
-        <figure>
-          <img src="../assets/tape-macro.jpg" alt="अंधेरे में क्लोज़-अप: जहाँ रोशनी की किरण पड़ती है, वहीं LightShield सेफ़्टी लाइन चमक उठती है" width="720" height="820" loading="lazy" decoding="async">
-        </figure>
-        <figcaption>रेट्रो-रिफ़्लेक्टिव: सिर्फ़ वही हिस्सा चमकता है जहाँ रोशनी पड़ती है।</figcaption>
+      <div class="done" id="done" hidden>
+        <span class="done-mark" aria-hidden="true">✓</span>
+        <h2 tabindex="-1" id="doneTitle">आपका प्री-ऑर्डर दर्ज हो गया</h2>
+        <p>स्टॉक पक्का होते ही आप सबसे पहले जानने वालों में होंगे।</p>
       </div>
-
-      <div>
-        <p class="sec-kicker">कैसे काम करता है</p>
-        <h2>काटिए, चिपकाइए, जितना चाहिए उतना</h2>
-        <div class="points">
-          <div class="point">
-            <span class="num">01</span>
-            <div>
-              <h3>यह रोशनी को वहीं वापस भेजती है जहाँ से आई</h3>
-              <p>यह खुद रोशनी नहीं बनाती। जो रोशनी इस पर पड़ती है — हेडलाइट, स्ट्रीट लाइट — उसे स्रोत की ओर लौटा देती है। इसीलिए अंधेरे में दूर से दिखती है।</p>
-            </div>
-          </div>
-          <div class="point">
-            <span class="num">02</span>
-            <div>
-              <h3>कैंची से काटिए, फिर चिपका दीजिए</h3>
-              <p>जितनी लंबाई चाहिए काटिए और जैकेट, बैग, साइकिल या स्ट्रोलर पर लगा दीजिए। न चार्जिंग, न स्विच, न कोई ऐप।</p>
-            </div>
-          </div>
-          <div class="point">
-            <span class="num">03</span>
-            <div>
-              <h3>एक रोल पूरे घर के लिए</h3>
-              <p>यह रोल में आती है, इसलिए एक ही व्यक्ति पर ख़त्म नहीं होती। बच्चे का बैग, माँ-पापा की जैकेट, साइकिल — सब उसी एक रोल से।</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="uses" id="uses">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">कहाँ लगाते हैं</p>
-        <h2>लोग इसे कहाँ लगाते हैं</h2>
-        <p class="lead">जहाँ भी सपाट जगह हो और रोशनी पहुँच सके। प्री-ऑर्डर के समय लोग सबसे ज़्यादा यही इस्तेमाल चुनते हैं।</p>
-      </div>
-      <div class="chips">
-        <div class="chip"><i aria-hidden="true">🎒</i>स्कूल और रात की सैर</div>
-        <div class="chip"><i aria-hidden="true">🚲</i>साइकिल और स्कूटर</div>
-        <div class="chip"><i aria-hidden="true">🦺</i>वर्कवियर और गाड़ियाँ</div>
-        <div class="chip"><i aria-hidden="true">👶</i>स्ट्रोलर और बच्चों के बैग</div>
-        <div class="chip"><i aria-hidden="true">🐕</i>कुत्तों के हार्नेस</div>
-        <div class="chip"><i aria-hidden="true">🏕️</i>कैंपिंग और मछली पकड़ने का सामान</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="faq" id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">सवाल-जवाब</p>
-        <h2>अक्सर पूछे जाने वाले सवाल</h2>
-      </div>
-      <div style="margin-top:20px">
-        <details>
-          <summary>अभी कुछ देना है</summary>
-          <p>नहीं। यह मुफ़्त प्री-ऑर्डर का दौर है — न भुगतान, न एडवांस। आप सिर्फ़ नाम और संपर्क दर्ज करा रहे हैं, और स्टॉक पक्का होने पर आप तय करेंगे कि खरीदना है या नहीं।</p>
-        </details>
-        <details>
-          <summary>कब तक मिलेगा</summary>
-          <p>पहले बैच का शेड्यूल तय होते ही हम उसी क्रम में संपर्क करते हैं जिस क्रम में नाम आए थे। तारीख़ तय होने से पहले हम वादा नहीं करते — और जब तय होगी, सबसे पहले आपको पता चलेगा।</p>
-        </details>
-        <details>
-          <summary>साइज़, रंग और कीमत</summary>
-          <p>इस पेज पर कोई कीमत नहीं दिखाई गई है। पहला बैच पक्का होते ही हम ख़ासियत, रंग, पैक में क्या आएगा और कीमत बताएँगे, तब आप तय कर सकते हैं। अभी हम सिर्फ़ मात्रा और इस्तेमाल पूछते हैं।</p>
-        </details>
-        <details>
-          <summary>कहाँ-कहाँ लगा सकते हैं</summary>
-          <p>जैकेट, बैग, साइकिल, स्कूटर, स्ट्रोलर, कुत्ते का हार्नेस, वर्कवियर — कोई भी सपाट सतह जहाँ रोशनी पड़े। सतहें अलग होती हैं, इसलिए लगाने का तरीका स्टॉक की खबर के साथ भेजा जाएगा।</p>
-        </details>
-        <details>
-          <summary>मेरे देश में डिलीवरी होगी</summary>
-          <p>हम पहले दुनिया भर से दिलचस्पी जुटा रहे हैं। कुछ भेजने से पहले आपके देश के डिलीवरी विकल्प आपसे मिलकर तय किए जाएँगे, और अभी कुछ नहीं लिया जाता।</p>
-        </details>
-        <details>
-          <summary>मेरी जानकारी का क्या होगा</summary>
-          <p>यह सिर्फ़ स्टॉक की खबर भेजने के लिए इस्तेमाल होती है, किसी और काम के लिए नहीं। हमें ईमेल कीजिए, हम आपकी एंट्री तुरंत हटा देंगे।</p>
-        </details>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
-<div class="studio">
-  <div class="wrap studio-in">
-    <p><b>यह पेज Shorts Evolve के AI शोरूम सिस्टम से बनाया गया है।</b><br>प्रोडक्ट की तस्वीरें और फ़िल्म हमारी अपनी हैं। यह पेज पहले प्रोडक्शन बैच से पहले मुफ़्त प्री-ऑर्डर लेता है और कोई भुगतान नहीं लेता।</p>
-    <p class="studio-mail">अपने प्रोडक्ट की बिक्री और शोरूम निर्माण<br><a href="mailto:shortsevolve.ai@gmail.com">shortsevolve.ai@gmail.com</a></p>
-  </div>
-</div>
-
 <footer>
-  <div class="wrap foot-in">
-    <div class="foot-brand">
-      <img src="../../hub/logo.jpg" alt="" width="30" height="30" loading="lazy" decoding="async">
-      <strong class="notranslate" translate="no">SHORTS EVOLVE</strong>
-    </div>
-    <div class="foot-links">
-      <a href="mailto:shortsevolve.ai@gmail.com">ईमेल</a>
-      <a href="https://www.instagram.com/shortsevolve" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://www.youtube.com/@shortsevolvekr" target="_blank" rel="noopener noreferrer">YouTube</a>
-      <a href="../../hub/">Shorts Evolve हब</a>
-    </div>
-    <p class="foot-note">© 2026 Shorts Evolve. LightShield, Shorts Evolve का रात की सुरक्षा के लिए बनाया गया ब्रांड है। यह पेज पहले प्रोडक्शन बैच से पहले का मुफ़्त प्री-ऑर्डर नोटिस है; कोई भुगतान या एडवांस नहीं लिया जाता। आपकी दी हुई जानकारी सिर्फ़ स्टॉक अलर्ट के लिए इस्तेमाल होती है।</p>
-    <p class="cookie-note" style="margin:8px 0 0;font-size:11px;line-height:1.7;letter-spacing:normal;word-break:keep-all;opacity:.8">यह साइट विज़िट आँकड़ों के लिए Google Analytics के कुकीज़ इस्तेमाल करती है; किसी की पहचान बताने वाली जानकारी नहीं जुटाई जाती।</p>
+  <div class="wrap">
+    <p>© 2026 Shorts Evolve · LightShield · <a href="mailto:shortsevolve.ai@gmail.com">shortsevolve.ai@gmail.com</a></p>
+    <p>यह साइट विज़िट आँकड़ों के लिए Google Analytics के कुकीज़ इस्तेमाल करती है; किसी की पहचान बताने वाली जानकारी नहीं जुटाई जाती।</p>
   </div>
 </footer>
-
-<div class="sticky" id="stickyBar" aria-hidden="true">
-  <div class="st">
-    <b>मुफ़्त प्री-ऑर्डर · आज ₹0</b>
-    स्टॉक पक्का होते ही सबसे पहले खबर
-  </div>
-  <a href="#reserve">प्री-ऑर्डर</a>
-</div>
 
 <script>
 (function () {
   'use strict';
-
-  /* ---------- film: click to embed ---------- */
-  var playBtn = document.getElementById('playBtn');
-  if (playBtn) {
-    playBtn.addEventListener('click', function () {
-      var figure = playBtn.closest('figure');
-      if (!figure) return;
-      var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/i5KCjeXKgSo?autoplay=1&playsinline=1&rel=0&modestbranding=1';
-      frame.title = 'LightShield की फ़िल्म (22 सेकंड)';
-      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      frame.allowFullscreen = true;
-      frame.setAttribute('loading', 'eager');
-      figure.innerHTML = '';
-      figure.appendChild(frame);
-      frame.focus();
-    });
-  }
-
-  /* ---------- mobile sticky CTA ---------- */
-  var bar = document.getElementById('stickyBar');
-  var reserve = document.getElementById('reserve');
-  if (bar && reserve && 'IntersectionObserver' in window) {
-    var inReserve = false;
-    var passHero = false;
-    var sync = function () {
-      var on = passHero && !inReserve;
-      bar.classList.toggle('on', on);
-      bar.setAttribute('aria-hidden', on ? 'false' : 'true');
-    };
-    new IntersectionObserver(function (entries) {
-      inReserve = entries[0].isIntersecting;
-      sync();
-    }, { rootMargin: '0px 0px -35% 0px' }).observe(reserve);
-    var sentinel = document.querySelector('.hero');
-    if (sentinel) {
-      new IntersectionObserver(function (entries) {
-        passHero = !entries[0].isIntersecting;
-        sync();
-      }, { threshold: 0 }).observe(sentinel);
-    }
-  }
-
-  /* ---------- pre-order form ---------- */
   var form = document.getElementById('tapeForm');
   if (!form) return;
   var LEAD_ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
+  var SUBMIT_LABEL = "मेरा मुफ़्त प्री-ऑर्डर दर्ज कीजिए";
+  var SENDING_LABEL = "भेजा जा रहा है…";
   var done = document.getElementById('done');
   var doneTitle = document.getElementById('doneTitle');
   var submitBtn = document.getElementById('submitBtn');
   var errorBox = document.getElementById('formError');
   var fallback = document.getElementById('fallback');
   var mailLink = document.getElementById('mailLink');
-  var SUBMIT_LABEL = 'मेरा मुफ़्त प्री-ऑर्डर दर्ज कीजिए';
-  var SENDING_LABEL = 'भेजा जा रहा है…';
 
   var nameEl = document.getElementById('name');
   var contactEl = document.getElementById('contact');
-  var memoEl = document.getElementById('memo');
+  var consentEl = document.getElementById('consent');
 
   var clearError = function (id) {
     var row = document.getElementById(id);
     if (row) row.classList.remove('has-error');
   };
 
-  ['name', 'contact', 'memo'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener('input', function () { clearError('f' + id.charAt(0).toUpperCase() + id.slice(1)); });
-  });
+  nameEl.addEventListener('input', function () { clearError('fName'); });
+  contactEl.addEventListener('input', function () { clearError('fContact'); });
+  consentEl.addEventListener('change', function () { clearError('fConsent'); });
   form.addEventListener('change', function (e) {
-    if (e.target.name === 'qty') clearError('fQty');
-    if (e.target.name === 'use') clearError('fUse');
+    if (e.target.name === 'purpose') clearError('fPurpose');
   });
 
   var warn = function (rowId, message, focusEl) {
@@ -995,40 +314,37 @@
     event.preventDefault();
     errorBox.hidden = true;
     fallback.hidden = true;
-    ['fName', 'fContact', 'fQty', 'fUse'].forEach(clearError);
+    ['fName', 'fContact', 'fPurpose', 'fConsent'].forEach(clearError);
 
     var name = nameEl.value.trim();
     var contact = contactEl.value.trim();
-    var memo = memoEl.value.trim();
-    var qtyEl = form.querySelector('input[name="qty"]:checked');
-    var useEl = form.querySelector('input[name="use"]:checked');
-    var qty = qtyEl ? qtyEl.value : '';
-    var use = useEl ? useEl.value : '';
+    var purposeEl = form.querySelector('input[name="purpose"]:checked');
+    var purpose = purposeEl ? purposeEl.value : '';
+    var agreed = consentEl.checked;
 
-    if (name.length < 1) return warn('fName', 'कृपया नाम या उपनाम लिखिए।', nameEl);
-    if (!contact) return warn('fContact', 'कृपया ईमेल या मोबाइल नंबर लिखिए।', contactEl);
+    if (name.length < 1) return warn('fName', "कृपया नाम या उपनाम लिखिए।", nameEl);
+    if (!contact) return warn('fContact', "कृपया ईमेल या संपर्क लिखिए।", contactEl);
     var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
     var isPhone = /^[0-9+\-\s()]{9,20}$/.test(contact) && contact.replace(/[^0-9]/g, '').length >= 9;
-    if (!isEmail && !isPhone) return warn('fContact', 'कृपया ईमेल या फ़ोन नंबर जाँचिए। जैसे: ananya@example.com / +91 98765 43210', contactEl);
-    if (!qty) return warn('fQty', 'कृपया मात्रा चुनिए।', form.querySelector('input[name="qty"]'));
-    if (!use) return warn('fUse', 'कृपया चुनिए कि इसे किस काम के लिए लेंगे।', form.querySelector('input[name="use"]'));
+    if (!isEmail && !isPhone) return warn('fContact', "कृपया ईमेल या फ़ोन नंबर जाँचिए। जैसे: ईमेल या +91 98765 43210", contactEl);
+    if (!purpose) return warn('fPurpose', "कृपया उद्देश्य चुनिए।", form.querySelector('input[name="purpose"]'));
+    if (!agreed) return warn('fConsent', "कृपया अपनी जानकारी के संग्रह और उपयोग से सहमति दीजिए।", consentEl);
 
     var when = kstNow();
-    var subject = '[LightShield · HI] Free Pre-Order — ' + name + ' · ' + qty;
+    var subject = "[LightShield · HI] Free Pre-Order — " + name + ' · ' + purpose;
     var payload = {
       _subject: subject,
       _gotcha: '',
-      'Name': name,
-      'Contact': contact,
-      'Quantity': qty,
-      'Use': use,
-      'Notes': memo || '-',
-      'Received (KST)': when,
-      'Page': '/tape/hi/ · HI'
+      "Name": name,
+      "Contact": contact,
+      "Purpose": purpose,
+      "Consent": "Agreed",
+      "Received (KST)": when,
+      "Page": "/tape/hi/ · HI"
     };
     if (isEmail) payload.email = contact;
 
-    var mailBody = 'Name: ' + name + '\nContact: ' + contact + '\nQuantity: ' + qty + '\nUse: ' + use + '\nNotes: ' + (memo || '-') + '\nReceived: ' + when + ' (KST)\nPage: /tape/hi/';
+    var mailBody = "Name" + ': ' + name + '\n' + "Contact" + ': ' + contact + '\n' + "Purpose" + ': ' + purpose + '\n' + "Consent" + ': ' + "Agreed" + '\n' + "Received" + ': ' + when + ' (KST)';
     mailLink.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(mailBody);
 
     submitBtn.disabled = true;
@@ -1049,14 +365,13 @@
     } catch (error) {
       submitBtn.disabled = false;
       submitBtn.textContent = SUBMIT_LABEL;
-      errorBox.textContent = 'अभी भेजा नहीं जा सका। कृपया एक बार फिर दबाइए, या नीचे दिए तरीक़े से भेजिए — हम तुरंत दर्ज कर लेंगे।';
+      errorBox.textContent = "अभी भेजा नहीं जा सका। कृपया एक बार फिर दबाइए, या नीचे दिए तरीक़े से भेजिए — हम तुरंत दर्ज कर लेंगे।";
       errorBox.hidden = false;
       fallback.hidden = false;
     }
   });
 })();
 </script>
-
 
 <script>/* __instrument_1215 */
 /* 2026-12-15: 유입 경로(src·utm)와 클릭 지점을 GA4 이벤트로 남긴다. */

@@ -44,221 +44,57 @@
   :root {
     color-scheme: light;
     --navy: #0A1128;
-    --navy-2: #101C38;
     --paper: #FAF7F1;
-    --paper-2: #F1EADD;
     --white: #FFFFFF;
     --ink: #14110E;
-    --ink-2: #3A332B;
     --muted: #6C6459;
-    --muted-dark: #AEBAD3;
     --gold: #D4AF37;
     --gold-deep: #A8843C;
-    --gold-soft: #F3E7CE;
     --line: rgba(20, 17, 14, .12);
-    --line-dark: rgba(212, 175, 55, .26);
-    --sans: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --max: 1120px;
-    --r: 16px;
+    --sans: Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Liberation Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; scroll-padding-top: 78px; -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.68;
-    word-break: keep-all;
-    overflow-wrap: break-word;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; min-height: 100vh;
+    background: linear-gradient(180deg, #FCFEF4 0%, #F5F8E8 55%, #F8F3E6 100%);
+    color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6;
+    word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
   }
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
-  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 1.18; }
-  p { margin: 0; }
-  .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
-  .caps { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; }
+  a { color: inherit; }
+  .wrap { width: min(560px, calc(100% - 32px)); margin-inline: auto; }
 
-  /* ---------- ribbon ---------- */
-  .ribbon { background: #071022; color: #E9DCAF; border-bottom: 1px solid rgba(212, 175, 55, .18); font-size: 12px; letter-spacing: .01em; }
-  .ribbon .wrap { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; justify-content: center; padding: 9px 0; text-align: center; }
-  .ribbon b { color: #fff; font-weight: 800; }
-  .ribbon .dot { color: var(--gold); }
-  @media (max-width: 560px) { .ribbon .dot { display: none; } .ribbon .wrap { gap: 2px 6px; } }
-
-  /* ---------- header ---------- */
-  header.site {
-    position: sticky; top: 0; z-index: 40;
-    background: rgba(10, 17, 40, .94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line-dark);
-  }
-  .bar { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; }
-  .brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .16); object-fit: cover; }
-  .brand span { display: grid; line-height: 1.1; }
-  .brand strong { font-size: 12px; letter-spacing: .16em; font-weight: 800; }
-  .brand small { font-size: 8.5px; letter-spacing: .22em; color: var(--muted-dark); }
-  .nav { display: flex; align-items: center; gap: 22px; font-size: 13.5px; color: #D6DEEE; }
-  .nav a.navx { display: none; }
-  .nav a:not(.mini):hover { color: var(--gold); }
-  .nav .mini {
-    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 15px;
-    border-radius: 999px; background: var(--gold); color: #14110E; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em;
-  }
-  .nav a.mini, .nav a.mini:link, .nav a.mini:visited,
-  .nav a.mini:hover, .nav a.mini:focus, .nav a.mini:active {
-    color: #14110E !important; -webkit-text-fill-color: #14110E; text-decoration: none;
-  }
-  @media (min-width: 860px) {
-    .nav a.navx { display: inline; }
-    .nav .mini { border-radius: 6px; padding: 0 18px; min-height: 42px; }
+  header.site { background: #080F22; border-bottom: 1px solid rgba(212, 175, 55, .26); padding: 10px 0 9px; }
+  .bar { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+  .brand { display: inline-flex; align-items: center; justify-content: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
+  .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255, 255, 255, .18); }
+  .brand-name { font-size: 15px; letter-spacing: .22em; font-weight: 800; white-space: nowrap; }
+  .langbar { display: flex; align-items: center; gap: 2px; width: 100%; padding: 3px; border: 1px solid rgba(212, 175, 55, .40); border-radius: 10px; background: rgba(255, 255, 255, .05); }
+  .langbar a { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 2px; border-radius: 7px; font-size: 11.5px; font-weight: 800; line-height: 1; letter-spacing: 0; color: #CFD9EE; text-decoration: none; white-space: nowrap; }
+  .langbar a:hover { color: #fff; }
+  .langbar a[aria-current="page"] { background: var(--gold); color: #14110E; box-shadow: 0 2px 8px rgba(212, 175, 55, .35); }
+  @media (min-width: 520px) {
+    .bar { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+    .langbar { width: auto; }
+    .langbar a { flex: 0 0 auto; padding: 0 9px; }
+    .brand { justify-content: flex-start; }
   }
 
-  /* ---------- hero ---------- */
-  .hero {
-    position: relative; color: #F4F7FF; overflow: hidden;
-    background:
-      radial-gradient(1000px 520px at 82% -10%, rgba(212, 175, 55, .20), transparent 62%),
-      radial-gradient(760px 420px at 4% 108%, rgba(37, 99, 235, .16), transparent 60%),
-      linear-gradient(180deg, #0A1128 0%, #0B1428 100%);
-    padding: 34px 0 46px;
-  }
-  .hero::after {
-    content: ""; position: absolute; inset: auto 0 0 0; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, .5), transparent);
-  }
-  .hero-grid { display: grid; gap: 26px; }
-  .kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 800; }
-  .kicker::before { content: ""; width: 24px; height: 1px; background: var(--gold); }
-  .hero h1 { margin-top: 14px; font-size: clamp(29px, 8.2vw, 52px); letter-spacing: -.04em; }
-  .hero h1 em { font-style: normal; color: var(--gold); }
-  .deck { margin-top: 16px; font-size: 15.5px; line-height: 1.72; color: #C6D0E6; max-width: 46ch; }
-  .freebox {
-    display: flex; gap: 11px; align-items: flex-start;
-    margin-top: 20px; padding: 14px 16px;
-    border: 1px solid rgba(212, 175, 55, .55); border-radius: 12px;
-    background: rgba(212, 175, 55, .10);
-    font-size: 13.5px; line-height: 1.55; color: #F0E6C8;
-  }
-  .freebox .tick { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: #14110E; font-size: 12px; font-weight: 900; }
-  .freebox b { color: #fff; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 54px; padding: 0 24px; border-radius: 10px;
-    border: 1px solid transparent; font-size: 15.5px; font-weight: 800; letter-spacing: -.02em;
-    transition: background .16s, color .16s, border-color .16s, transform .16s;
-  }
-  .btn:active { transform: translateY(1px); }
-  .btn-gold { background: var(--gold); color: #14110E; box-shadow: 0 10px 26px rgba(212, 175, 55, .22); }
-  .btn-gold:hover { background: #E4C255; }
-  .btn-line { border-color: rgba(255, 255, 255, .30); color: #F4F7FF; }
-  .btn-line:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
-  .hero-actions .btn { flex: 1 1 auto; }
-  @media (min-width: 560px) { .hero-actions .btn { flex: 0 0 auto; } }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .12); }
-  .facts div { font-size: 11.5px; color: var(--muted-dark); line-height: 1.4; }
-  .facts b { display: block; font-size: 19px; font-weight: 800; color: var(--gold); letter-spacing: -.02em; margin-bottom: 2px; }
-
-  .hero-media figure { margin: 0; position: relative; border: 1px solid var(--line-dark); border-radius: var(--r); overflow: hidden; background: #050A16; }
-  .hero-media img, .hero-media iframe { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 0; display: block; }
-  .play {
-    position: absolute; inset: 0; display: grid; place-items: center; gap: 0;
-    background: linear-gradient(180deg, rgba(5, 10, 22, .12) 0%, rgba(5, 10, 22, .55) 100%);
-    border: 0; width: 100%; text-align: center; color: #fff;
-  }
-  .play-inner { display: grid; justify-items: center; gap: 12px; }
-  .play-icon { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: rgba(212, 175, 55, .95); color: #14110E; font-size: 22px; padding-left: 4px; box-shadow: 0 12px 30px rgba(0, 0, 0, .45); }
-  .play-label { font-size: 12.5px; font-weight: 800; letter-spacing: .02em; background: rgba(5, 10, 22, .62); padding: 7px 12px; border-radius: 999px; backdrop-filter: blur(4px); }
-  .hero-media figcaption { margin-top: 10px; font-size: 11.5px; color: var(--muted-dark); display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; }
-  @media (min-width: 900px) {
-    .hero { padding: 56px 0 62px; }
-    .hero-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, .78fr); gap: 54px; align-items: center; }
-    .facts { grid-template-columns: repeat(4, 1fr); }
-  }
-
-  /* ---------- light sections ---------- */
-  section { padding: clamp(46px, 9vw, 80px) 0; }
-  .sec-head { max-width: 640px; }
-  .sec-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--gold-deep); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; }
-  .sec-kicker::before { content: ""; width: 22px; height: 1px; background: var(--gold-deep); }
-  h2 { margin-top: 12px; font-size: clamp(25px, 6.4vw, 38px); }
-  .lead { margin-top: 12px; font-size: 15.5px; line-height: 1.72; color: var(--muted); }
-
-  /* three cuts */
-  .shots { display: grid; grid-auto-flow: column; grid-auto-columns: 76%; gap: 12px; margin-top: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
-  .shots::-webkit-scrollbar { height: 4px; }
-  .shots::-webkit-scrollbar-thumb { background: rgba(20, 17, 14, .18); border-radius: 4px; }
-  .shot { scroll-snap-align: start; }
-  .shot figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #0B1428; }
-  .shot img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-  .shot h3 { margin-top: 12px; font-size: 16px; letter-spacing: -.03em; }
-  .shot p { margin-top: 3px; font-size: 13px; color: var(--muted); line-height: 1.55; }
-  .swipe-hint { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
-  @media (min-width: 760px) {
-    .shots { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 20px; overflow: visible; }
-    .swipe-hint { display: none; }
-    .shot h3 { font-size: 17px; }
-  }
-
-  /* how it works */
-  .how { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .how-grid { display: grid; gap: 26px; }
-  .how-media figure { margin: 0; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: #050A16; }
-  .how-media img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-  .how-media figcaption { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
-  .points { display: grid; gap: 18px; margin-top: 22px; }
-  .point { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
-  .point .num { font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--gold-deep); padding-top: 3px; border-top: 2px solid var(--gold); }
-  .point h3 { font-size: 16px; }
-  .point p { margin-top: 4px; font-size: 13.5px; color: var(--muted); line-height: 1.62; }
-  @media (min-width: 860px) {
-    .how-grid { grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: 52px; align-items: center; }
-    .points { margin-top: 26px; gap: 22px; }
-  }
-
-  /* uses */
-  .uses { padding-top: 0; }
-  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
-  .chip { display: flex; align-items: center; gap: 10px; padding: 14px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 13.5px; font-weight: 700; }
-  .chip i { font-style: normal; font-size: 15px; }
-  @media (min-width: 700px) { .chips { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
-
-  /* ---------- reservation ---------- */
-  .reserve { background: linear-gradient(180deg, var(--paper-2) 0%, #F7F1E4 100%); border-top: 1px solid var(--line); }
-  .reserve-grid { display: grid; gap: 26px; margin-top: 24px; }
-  .card {
-    background: var(--white); border: 1px solid var(--line); border-radius: 18px;
-    box-shadow: 0 18px 44px rgba(20, 17, 14, .07); padding: 22px 18px;
-    border-top: 3px solid var(--gold);
-  }
-  .card-title { font-size: 17px; }
-  .card-sub { margin-top: 6px; font-size: 13px; color: var(--muted); }
-  form { margin-top: 18px; display: grid; gap: 16px; }
+  main { padding: 18px 0 22px; }
+  h1 { margin: 0 0 12px; text-align: center; font-size: clamp(20px, 5.6vw, 27px); font-weight: 800; letter-spacing: -.03em; line-height: 1.25; color: var(--navy); }
+  .card { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 20px; box-shadow: 0 18px 44px rgba(10, 17, 40, .08); padding: 18px 15px; }
+  form { display: grid; gap: 13px; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   legend { padding: 0; }
-  .flabel { display: flex; align-items: baseline; gap: 7px; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 7px; }
-  .flabel .req { font-size: 10.5px; font-weight: 800; color: #B0452B; background: #FBEDE7; border-radius: 4px; padding: 2px 6px; letter-spacing: .02em; }
-  .flabel .opt { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
-  input[type="text"], textarea {
-    display: block; width: 100%; padding: 14px 14px; border: 1px solid rgba(20, 17, 14, .18); border-radius: 11px;
-    background: #FDFCF9; color: var(--ink); font-family: inherit; font-size: 16px; line-height: 1.45;
-    -webkit-appearance: none; appearance: none; transition: border-color .15s, box-shadow .15s;
-  }
-  input[type="text"]::placeholder, textarea::placeholder { color: #A79E90; }
-  input[type="text"]:focus, textarea:focus { border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(212, 175, 55, .18); outline: none; }
-  textarea { resize: vertical; min-height: 84px; }
-  .has-error input[type="text"], .has-error textarea { border-color: #B0452B; }
-  .has-error .flabel { color: #B0452B; }
-  .choices { display: grid; gap: 8px; }
-  .choice { position: relative; display: flex; align-items: center; gap: 10px; padding: 13px 13px; border: 1px solid rgba(20, 17, 14, .16); border-radius: 11px; background: #FDFCF9; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: border-color .15s, background .15s; }
+  .flabel { display: flex; align-items: baseline; gap: 7px; margin-bottom: 6px; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+  .flabel .req { flex: 0 0 auto; font-size: 10px; font-weight: 800; color: #B0452B; background: #FBEDE7; border-radius: 4px; padding: 2px 5px; letter-spacing: .02em; }
+  input[type="text"] { display: block; width: 100%; padding: 13px 13px; border: 1px solid rgba(20, 17, 14, .18); border-radius: 11px; background: #FDFCF9; color: var(--ink); font-family: inherit; font-size: 16px; line-height: 1.4; -webkit-appearance: none; appearance: none; transition: border-color .15s, box-shadow .15s; }
+  input[type="text"]::placeholder { color: #A79E90; opacity: 1; }
+  input[type="text"]:focus { outline: none; border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(212, 175, 55, .18); }
+  .choices { display: grid; gap: 7px; }
+  .choice { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid rgba(20, 17, 14, .16); border-radius: 11px; background: #FDFCF9; font-size: 14px; font-weight: 700; line-height: 1.4; cursor: pointer; transition: border-color .15s, background .15s; }
+  .choice > span:last-child { min-width: 0; }
   .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .choice .mark { flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(20, 17, 14, .3); display: grid; place-items: center; }
   .choice .mark::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: transparent; }
@@ -266,90 +102,32 @@
   .choice input:checked ~ .mark::after { background: var(--gold-deep); }
   .choice:has(input:checked) { border-color: var(--gold-deep); background: #FFFBEF; }
   .choice input:focus-visible ~ .mark { outline: 3px solid var(--gold); outline-offset: 2px; }
-  .choice small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
-  @media (min-width: 420px) { .choices.three { grid-template-columns: repeat(3, 1fr); } .choices.three .choice { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 11px; font-size: 13.5px; } }
-  .form-note { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
-  .submit {
-    width: 100%; min-height: 58px; border: 0; border-radius: 12px;
-    background: var(--ink); color: #fff; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em;
-    box-shadow: 0 12px 26px rgba(20, 17, 14, .16);
-  }
-  .submit:hover { background: #000; }
+  .consent { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--muted); cursor: pointer; }
+  .consent input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--gold-deep); cursor: pointer; }
+  .consent b { color: var(--ink); font-weight: 800; }
+  .has-error input[type="text"] { border-color: #B0452B; }
+  .has-error .choice { border-color: #B0452B; }
+  .has-error .consent, .has-error .flabel { color: #B0452B; }
+  .err { margin: 0; border-radius: 10px; background: #FBEDE7; border: 1px solid #E6C3B6; color: #9A3B24; font-size: 12.5px; line-height: 1.5; padding: 10px 12px; }
+  .submit { width: 100%; min-height: 54px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #12203F 0%, #0A1128 100%); color: #fff; font-family: inherit; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; box-shadow: 0 12px 26px rgba(10, 17, 40, .20); cursor: pointer; }
+  .submit:hover { background: #050B1C; }
   .submit[disabled] { opacity: .62; cursor: progress; }
-  .err { border-radius: 10px; background: #FBEDE7; border: 1px solid #E6C3B6; color: #9A3B24; font-size: 13px; line-height: 1.55; padding: 11px 13px; }
   .fallback { display: grid; gap: 8px; }
-  .fallback a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; font-weight: 800; background: #FDFCF9; }
-  .fallback a:hover { border-color: var(--gold-deep); }
+  .fallback a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; font-weight: 800; background: #FDFCF9; text-decoration: none; }
+  .done { display: grid; justify-items: center; gap: 8px; padding: 12px 4px 6px; text-align: center; }
+  .done-mark { width: 50px; height: 50px; border-radius: 50%; background: var(--gold); color: #14110E; display: grid; place-items: center; font-size: 24px; font-weight: 900; }
+  .done h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; }
+  .done p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
 
-  .done { display: grid; gap: 10px; padding: 8px 2px 4px; }
-  .done-mark { width: 52px; height: 52px; border-radius: 50%; background: var(--gold); color: #14110E; display: grid; place-items: center; font-size: 24px; font-weight: 900; }
-  .done h3 { font-size: 20px; letter-spacing: -.035em; }
-  .done p { font-size: 14px; color: var(--muted); line-height: 1.65; }
-  .done .again { margin-top: 6px; justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--gold-deep); border-bottom: 1px solid rgba(168, 132, 60, .4); padding-bottom: 2px; }
+  footer { padding: 4px 0 24px; color: var(--muted); font-size: 10.5px; line-height: 1.65; text-align: center; }
+  footer p { margin: 0; }
+  footer p + p { margin-top: 4px; opacity: .82; }
+  footer a { color: inherit; }
 
-  .why { display: grid; gap: 12px; align-content: start; }
-  .why-card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .7); }
-  .why-card h3 { font-size: 14.5px; letter-spacing: -.02em; }
-  .why-card p { margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.62; }
-  .why-card b { color: var(--gold-deep); }
-  @media (min-width: 900px) {
-    .reserve-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 40px; align-items: start; }
-    .card { padding: 30px 28px; }
-    .why { padding-top: 6px; }
-  }
-
-  /* faq */
-  .faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }
-  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 15px 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--gold-deep); font-weight: 400; flex: 0 0 auto; }
-  .faq details[open] summary::after { content: "–"; }
-  .faq p { padding: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.7; max-width: 62ch; }
-
-  /* studio banner + footer */
-  .studio { background: var(--navy); color: #DCE4F5; padding: 26px 0; }
-  .studio-in { display: grid; gap: 10px; align-items: center; }
-  .studio p { font-size: 12.5px; line-height: 1.65; color: #B9C4DC; }
-  .studio b { color: #fff; font-weight: 800; }
-  .studio a { color: var(--gold); font-weight: 800; overflow-wrap: anywhere; }
-  .studio a:hover { color: #E9DCAF; }
-  @media (min-width: 820px) {
-    .studio-in { grid-template-columns: 1fr auto; gap: 24px; }
-    .studio .studio-mail { justify-self: end; }
-  }
-  footer { background: #071022; color: #8E9BB8; padding: 30px 0 34px; font-size: 12px; line-height: 1.7; }
-  .foot-in { display: grid; gap: 14px; }
-  .foot-brand { display: flex; align-items: center; gap: 10px; color: #fff; }
-  .foot-brand img { width: 30px; height: 30px; border-radius: 7px; }
-  .foot-brand strong { font-size: 11.5px; letter-spacing: .16em; }
-  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-  .foot-links a:hover { color: var(--gold); }
-  .foot-note { color: #6C7A96; font-size: 11px; }
-  @media (min-width: 760px) {
-    .foot-in { grid-template-columns: 1fr auto; align-items: start; }
-    .foot-links { justify-self: end; }
-    .foot-note { grid-column: 1 / -1; }
-  }
-
-  /* mobile sticky bar */
-  .sticky {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-    display: flex; gap: 10px; align-items: center; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(7, 16, 34, .96); border-top: 1px solid var(--line-dark);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    transform: translateY(120%); transition: transform .22s ease;
-  }
-  .sticky.on { transform: translateY(0); }
-  .sticky .st { flex: 1; line-height: 1.25; color: #E7ECF7; font-size: 11.5px; }
-  .sticky .st b { display: block; font-size: 13px; color: #fff; font-weight: 800; letter-spacing: -.02em; }
-  .sticky a { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 10px; background: var(--gold); color: #14110E; font-size: 13.5px; font-weight: 800; }
-  @media (min-width: 860px) { .sticky { display: none; } }
-  @media (max-width: 859px) { body { padding-bottom: 74px; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .sticky { transition: none; }
-    .btn { transition: none; }
+  @media (min-width: 520px) {
+    main { padding: 30px 0 30px; }
+    .card { padding: 26px 24px; }
+    form { gap: 16px; }
   }
 </style>
 <script type="application/ld+json">
@@ -363,12 +141,25 @@
       "url": "https://shortsevolve.com/tape/es/",
       "inLanguage": "es",
       "description": "LightShield es una línea de seguridad nocturna para calles oscuras y noches de lluvia. Una tira en un bolso, un abrigo, una bici o un carrito muestra dónde estás en cuanto te alcanza un faro. Periodo de reserva gratuita antes de la primera tirada: 0 $ hoy, sin pago ni depósito.",
-      "dateModified": "2026-12-14",
-      "isPartOf": { "@type": "WebSite", "name": "Shorts Evolve", "url": "https://shortsevolve.com/" },
-      "publisher": { "@type": "Organization", "name": "Shorts Evolve", "email": "shortsevolve.ai@gmail.com", "url": "https://shortsevolve.com/" },
-      "about": { "@id": "https://shortsevolve.com/tape/es/#brand" },
-      "audience": { "@type": "PeopleAudience", "audienceType": "Personas que caminan, pedalean, empujan carritos o pasean perros de noche" },
-      "mainEntity": { "@id": "https://shortsevolve.com/tape/es/#faq" }
+      "dateModified": "2026-12-23",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Shorts Evolve",
+        "url": "https://shortsevolve.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Shorts Evolve",
+        "email": "shortsevolve.ai@gmail.com",
+        "url": "https://shortsevolve.com/"
+      },
+      "about": {
+        "@id": "https://shortsevolve.com/tape/es/#brand"
+      },
+      "audience": {
+        "@type": "PeopleAudience",
+        "audienceType": "Personas que caminan, pedalean, empujan carritos o pasean perros de noche"
+      }
     },
     {
       "@type": "Brand",
@@ -379,213 +170,22 @@
       "image": "https://shortsevolve.com/tape/assets/hero-night.jpg",
       "logo": "https://shortsevolve.com/hub/logo.jpg",
       "url": "https://shortsevolve.com/tape/es/",
-      "sameAs": ["https://shortsevolve.com/tape/"]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://shortsevolve.com/tape/es/#faq",
-      "inLanguage": "es",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Pago algo ahora?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. This is a free pre-order period — no payment, no deposit. You register a name and a contact, and when stock is confirmed you decide whether to buy." }
-        },
-        {
-          "@type": "Question",
-          "name": "When does LightShield arrive?",
-          "acceptedAnswer": { "@type": "Answer", "text": "People are contacted in the order they signed up as soon as the first production run is scheduled. No dates are promised before they are fixed; once they are, the people on the list hear first." }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Y las medidas, colores y el precio?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No prices are shown on the page. When the first run is confirmed, specs, colours, pack contents and the price are shared, and the decision is left to each person. The pre-order form asks only quantity and use." }
-        },
-        {
-          "@type": "Question",
-          "name": "Where can the LightShield line go?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Coats, bags, bikes, scooters, strollers, dog harnesses and workwear — anything flat that catches light. Surfaces differ, so fitting guidance comes with the stock news." }
-        },
-        {
-          "@type": "Question",
-          "name": "Does LightShield ship outside Korea?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Interest is being gathered worldwide first. Before anything ships, delivery options for the person's country are confirmed with them, and nothing is charged now." }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué pasa con mis datos?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Name and contact details are used only to send stock news, never for anything else, and an entry is deleted on request by email." }
-        }
+      "sameAs": [
+        "https://shortsevolve.com/tape/"
       ]
     }
   ]
 }
 </script>
-
-<style id="se-deploy-20261214">
-    .se-deadline{display:block;position:relative;z-index:31;margin:0;background:linear-gradient(90deg,#7E1A1A,#BB241C 52%,#7E1A1A);color:#FFF;text-align:center;font-size:13px;line-height:1.55;padding:9px 18px;letter-spacing:-.01em;word-break:keep-all;font-weight:500}
-    .se-deadline b{color:#FFE6A4;font-weight:850}
-    .se-deadline span.se-dl{display:inline-block;margin:0 6px;opacity:.55}
-    @media(max-width:640px){.se-deadline{font-size:11.5px;padding:8px 12px;line-height:1.5}}
-    .lang-switch{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid rgba(212,175,55,.45);border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap;color:#F6F8FF;background:rgba(255,255,255,.06);text-decoration:none;line-height:1}
-    .lang-switch .on{color:#F0DCA8}
-    .lang-switch .sep{opacity:.4}
-    .lang-switch:hover{border-color:#D4AF37}
-    @media(max-width:640px){.topbar .brand-name{display:none}.lang-switch{font-size:10px;padding:5px 8px;gap:4px}}
-    /* official 3-step intake process */
-    .se-steps{margin:16px 0;padding:15px 16px;border:1px solid rgba(182,141,64,.42);border-radius:15px;background:rgba(212,175,55,.07);text-align:left}
-    .se-steps-t{margin:0 0 9px;font-size:10.5px;font-weight:850;letter-spacing:.14em;color:#C39A4A}
-    .se-steps ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
-    .se-steps li{font-size:12.5px;line-height:1.55;word-break:keep-all;color:inherit}
-    .se-steps li b{display:inline-block;min-width:42px;color:#C39A4A;font-weight:850}
-    .se-steps li em{display:block;margin-left:42px;font-style:normal;font-size:11px;opacity:.72;margin-top:2px}
-    @media(max-width:480px){.se-steps li{font-size:12px}.se-steps li b{min-width:38px}.se-steps li em{margin-left:38px}}
-    .se-phonelink{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:inherit;text-decoration:none;border-bottom:1px solid rgba(182,141,64,.45)}
-    .se-phonelink:hover{border-bottom-color:#D4AF37}
-    .se-phone-abroad{font-size:.86em;font-weight:600;opacity:.72}
-    .se-price-note{margin:10px 0 0;font-size:11.5px;line-height:1.7;color:inherit;opacity:.85;word-break:keep-all}
-    .se-price-note b{color:#C39A4A;font-weight:850}
-    .lang-row{margin:14px 0 0;display:flex}
-    .identity .lang-switch{margin-left:auto}
-    .se-modal-deadline{margin:0 0 12px;padding:8px 11px;border-radius:10px;background:rgba(187,36,28,.14);border:1px solid rgba(187,36,28,.42);color:#FFC9A0;font-size:11.5px;font-weight:750;line-height:1.5;word-break:keep-all;text-align:center}
-  </style>
-
-<!-- 2026-12-14 디자인 정비: 모바일 헤더 겹침 해결 + 상단 배너 정돈 + 화사한 라임/네이비/골드 톤 -->
-  <style id="se-design-20261214">
-    :root {
-      --lime: #C6F53C;
-      --lime-2: #DEFF86;
-      --lime-deep: #A6D91C;
-      --navy-ink: #0A1128;
-    }
-
-    /* ---------- top announce bar (B2B 마감 배너 대체) ---------- */
-    .se-deadline { display: none !important; }
-    .announce {
-      position: relative; z-index: 32;
-      background: linear-gradient(96deg, #E6FFAC 0%, #D2FA64 44%, #C3F02E 100%);
-      color: var(--navy-ink);
-      border-bottom: 1px solid rgba(10, 17, 40, .14);
-    }
-    .announce-in { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 0; text-align: center; }
-    .announce-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #0A1128; opacity: .78; box-shadow: 0 0 0 3px rgba(10, 17, 40, .09); }
-    .announce p { margin: 0; font-size: 12px; line-height: 1.5; letter-spacing: -.01em; font-weight: 600; word-break: keep-all; }
-    .announce b { font-weight: 800; color: #060D20; }
-    .announce-sep { margin: 0 5px; opacity: .45; }
-    @media (max-width: 640px) {
-      .announce-in { padding: 8px 0; gap: 6px; }
-      .announce p { font-size: 11px; line-height: 1.5; }
-      .announce-dot { display: none; }
-      .announce-sep { display: none; }
-      .announce p > span:last-child { display: block; margin-top: 1px; }
-    }
-
-    /* ---------- header: 로고·버튼·언어 절대 겹침 없게 ---------- */
-    header.site {
-      background: rgba(8, 15, 36, .95);
-      box-shadow: 0 1px 0 rgba(198, 245, 60, .16), 0 10px 30px rgba(5, 10, 24, .18);
-    }
-    .bar {
-      display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
-      gap: 10px; min-height: 60px; padding: 6px 0;
-    }
-    .brand { flex: 0 1 auto; min-width: 0; gap: 9px; }
-    .brand span { display: grid; min-width: 0; line-height: 1.06; }
-    .brand strong, .brand small { white-space: nowrap; }
-    .brand img { border-color: rgba(198, 245, 60, .30); }
-    .nav { flex: 0 0 auto; gap: 12px; white-space: nowrap; }
-    .nav .mini { white-space: nowrap; box-shadow: 0 6px 16px rgba(212, 175, 55, .26); }
-    @media (max-width: 760px) {
-      .bar { min-height: 54px; gap: 8px; padding: 5px 0; }
-      .brand { gap: 8px; }
-      .brand img { width: 26px; height: 26px; border-radius: 7px; }
-      .brand strong { font-size: 11px; letter-spacing: .10em; }
-      .brand small { font-size: 7.5px; letter-spacing: .12em; }
-      .nav { gap: 7px; }
-      .nav .mini { min-height: 36px; padding: 0 12px; font-size: 11px; letter-spacing: -.02em; box-shadow: 0 4px 12px rgba(212, 175, 55, .22); }
-      .lang-switch { font-size: 9.5px; padding: 5px 7px; gap: 3px; border-radius: 8px; }
-    }
-    @media (max-width: 355px) {
-      .bar { flex-wrap: wrap; row-gap: 6px; padding: 7px 0; }
-      .brand small { display: none; }
-      .nav { margin-left: auto; }
-    }
-
-    /* ---------- hero: 밤을 밝히는 라임 포인트 ---------- */
-    .hero {
-      background:
-        radial-gradient(900px 520px at 88% -14%, rgba(198, 245, 60, .14), transparent 62%),
-        radial-gradient(760px 460px at 0% 106%, rgba(212, 175, 55, .18), transparent 64%),
-        linear-gradient(180deg, #0A1128 0%, #0B1734 100%);
-    }
-    .deck { color: #CBD6EE; }
-    .freebox {
-      background: rgba(198, 245, 60, .10);
-      border-color: rgba(198, 245, 60, .45);
-      color: #EAF3D2;
-    }
-    .freebox .tick { background: var(--lime); color: #0A1128; }
-    .btn-gold { background: var(--gold); box-shadow: 0 12px 28px rgba(212, 175, 55, .26); }
-    .btn-gold:hover { background: #E4C255; }
-
-    /* ---------- 밝고 여백 넉넉한 섹션 ---------- */
-    .reserve { background: linear-gradient(180deg, #FCFEF4 0%, #F5F8E8 52%, #F8F3E6 100%); }
-    .card { border-radius: 20px; box-shadow: 0 20px 50px rgba(10, 17, 40, .08); }
-    .why-card { background: #fff; border-radius: 16px; border: 1px solid rgba(10, 17, 40, .09); box-shadow: 0 8px 22px rgba(10, 17, 40, .05); }
-    .chip { background: #fff; border-radius: 14px; border: 1px solid rgba(10, 17, 40, .10); transition: border-color .15s, box-shadow .15s; }
-    .chip i { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: rgba(198, 245, 60, .30); font-size: 14px; }
-    .chip:hover { border-color: rgba(166, 217, 28, .65); box-shadow: 0 8px 20px rgba(10, 17, 40, .06); }
-    .submit { background: linear-gradient(180deg, #12203F 0%, #0A1128 100%); box-shadow: 0 14px 28px rgba(10, 17, 40, .20); }
-    .submit:hover { background: #050B1C; }
-    .studio { background: linear-gradient(120deg, #0A1128 0%, #0C1830 100%); }
-  </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C0D10'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='%23E5C158'%3ES/E%3C/text%3E%3C/svg%3E">
-<style id="se-lang-20261215">
-    /* 2026-12-15: 다국어 전환 바 (KR·EN·日本語·中文·हिन्दी) — 390px·320px 겹침/가로스크롤 0 */
-    .bar > .nav { margin-left: auto; }
-    .langbar { display: inline-flex; align-items: center; gap: 2px; padding: 3px; flex: 0 0 auto;
-      border: 1px solid rgba(212,175,55,.42); border-radius: 999px; background: rgba(255,255,255,.05); }
-    .langbar a { display: inline-flex; align-items: center; justify-content: center; min-height: 26px; padding: 0 9px;
-      border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1; letter-spacing: .02em;
-      color: #CFD9EE; text-decoration: none; white-space: nowrap; }
-    .langbar a:hover { color: #fff; }
-    .langbar a[aria-current="page"] { background: var(--gold, #D4AF37); color: #14110E; box-shadow: 0 2px 8px rgba(212,175,55,.35); }
-    @media (max-width: 980px) {
-      .bar { flex-wrap: wrap; row-gap: 5px; padding-bottom: 5px; }
-      .brand { flex: 0 1 auto; }
-      .langbar { order: 9; flex: 1 0 100%; gap: 0; padding: 3px; border-radius: 10px; margin: 0; }
-      .langbar a { flex: 1 1 0; min-height: 30px; padding: 0 2px; font-size: 11.5px; letter-spacing: 0; }
-      html { scroll-padding-top: 112px; }
-    }
-    @media (max-width: 360px) {
-      .langbar a { font-size: 11px; }
-      .brand strong { font-size: 10.5px; }
-      .nav .mini { padding: 0 10px; }
-    }
-  </style>
 </head>
 <body>
-<div class="announce" role="note" aria-label="Reserva gratuita de LightShield antes de la primera tirada">
-  <div class="wrap announce-in">
-    <span class="announce-dot" aria-hidden="true"></span>
-    <p><b>Reserva gratuita antes de la primera tirada de LightShield</b><span class="announce-sep" aria-hidden="true">·</span><span><b>$0</b> hoy &middot; sin pago &middot; te avisamos primero</span></p>
-  </div>
-</div>
-
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="../../" aria-label="Shorts Evolve">
-      <img src="../../hub/logo.jpg" alt="" width="32" height="32" decoding="async">
-      <span><strong class="notranslate" translate="no">LIGHTSHIELD</strong><small>DE SHORTS EVOLVE</small></span>
+    <a class="brand" href="../" aria-label="LightShield">
+      <img src="../assets/lightshield-mark.png" alt="" width="40" height="40">
+      <span class="brand-name notranslate" translate="no">LIGHTSHIELD</span>
     </a>
-    <nav class="nav" aria-label="Main menu">
-      <a class="navx" href="#cuts">Producto</a>
-      <a class="navx" href="#how">Cómo funciona</a>
-      <a class="navx" href="#uses">Dónde se pone</a>
-      <a class="navx" href="#faq">FAQ</a>
-      <a class="mini" href="#reserve">Reserva gratuita</a>
-    </nav>
-    <div class="langbar" role="group" aria-label="Language">
+    <nav class="langbar" role="group" aria-label="Idioma">
       <a href="../" hreflang="ko" lang="ko" aria-label="한국어 (Korean)">KR</a>
       <a href="../en/" hreflang="en" lang="en" aria-label="English">EN</a>
       <a href="../ja/" hreflang="ja" lang="ja" aria-label="日本語 (Japanese)">日本語</a>
@@ -593,372 +193,94 @@
       <a href="../hi/" hreflang="hi" lang="hi" aria-label="हिन्दी (Hindi, India)">हिन्दी</a>
       <a href="../es/" aria-current="page" hreflang="es" lang="es" aria-label="Español">ES</a>
       <a href="../fr/" hreflang="fr" lang="fr" aria-label="Français">FR</a>
-    </div>
+    </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero" id="top" aria-labelledby="h1">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">LightShield · Marca de seguridad nocturna</p>
-        <h1 id="h1">Una línea de seguridad nocturna que <em>se enciende</em> en el momento en que la luz la alcanza</h1>
-        <p class="deck">Calles oscuras, noches de lluvia. Una tira en un bolso, un abrigo, una bici o un carrito: en cuanto te alcanza un faro, tu silueta aparece primero. Sin interruptor. Sin batería que cargar.</p>
+  <div class="wrap">
+    <h1 id="pageTitle">Reserva gratuita · Alta de socio</h1>
 
-        <div class="freebox">
-          <span class="tick" aria-hidden="true">✓</span>
-          <p><b>LightShield está en su periodo de reserva gratuita, antes de la primera tirada de producción.</b><br><b>$0</b> hoy &mdash; sin pago ni depósito. Déjanos tu nombre y una forma de contactarte y serás el primero en saberlo cuando se confirme el stock.</p>
+    <section class="card" aria-labelledby="pageTitle">
+      <form id="tapeForm" novalidate>
+        <div class="frow" id="fName">
+          <label class="flabel" for="name">Nombre o apodo <span class="req">Obligatorio</span></label>
+          <input id="name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="p. ej. Alex Morgan / night_rider">
         </div>
 
-        <div class="hero-actions">
-          <a class="btn btn-gold" href="#reserve">Reservar gratis <span aria-hidden="true">→</span></a>
-          <a class="btn btn-line" href="https://www.youtube.com/shorts/i5KCjeXKgSo" target="_blank" rel="noopener noreferrer">Ver el vídeo de 22 s</a>
+        <div class="frow" id="fContact">
+          <label class="flabel" for="contact">Correo o contacto <span class="req">Obligatorio</span></label>
+          <input id="contact" name="contact" type="text" maxlength="80" inputmode="email" autocomplete="email" placeholder="p. ej. correo o +34 600 123 456">
         </div>
 
-        <div class="facts">
-          <div><b>$0</b>Sin pago ni depósito</div>
-          <div><b>Retrorreflectante</b>Devuelve la luz</div>
-          <div><b>3 opciones</b>Elige tu cantidad</div>
-          <div><b>Primero en la lista</b>Avisado por orden de llegada</div>
-        </div>
-      </div>
-
-      <div class="hero-media">
-        <figure>
-          <img src="../assets/hero-night.jpg" alt="Lluvia en una carretera nocturna: la línea de seguridad LightShield en una chaqueta recibe un faro y brilla" width="720" height="740" fetchpriority="high" decoding="async">
-          <button class="play" type="button" id="playBtn" aria-label="Reproducir el vídeo de LightShield (22 segundos)">
-            <span class="play-inner">
-              <span class="play-icon" aria-hidden="true">▶</span>
-              <span class="play-label">Míralo en 22 segundos</span>
-            </span>
-          </button>
-        </figure>
-        <figcaption>
-          <span>Shorts Evolve · @shortsevolvekr</span>
-          <span>Vídeo · 22 segundos</span>
-        </figcaption>
-      </div>
-    </div>
-  </section>
-
-  <section class="reserve" id="reserve" aria-labelledby="reserveTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">Reserva gratuita</p>
-        <h2 id="reserveTitle">Reserva gratuita · aviso de stock</h2>
-        <p class="lead">Sin pago ni depósito. Solo tu nombre y una forma de contactarte. Cuando se confirme la primera tirada avisamos por orden de inscripción y entonces decides si te interesa.</p>
-      </div>
-
-      <div class="reserve-grid">
-        <div class="card">
-          <h3 class="card-title">Formulario de reserva</h3>
-          <p class="card-sub">Cuatro campos cortos: unos 30 segundos.</p>
-
-          <form id="tapeForm" novalidate>
-            <div class="frow" id="fName">
-              <label class="flabel" for="name">Nombre o apodo <span class="req">Obligatorio</span></label>
-              <input id="name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="p. ej. Alex Morgan / night_rider">
-            </div>
-
-            <div class="frow" id="fContact">
-              <label class="flabel" for="contact">Correo o móvil <span class="req">Obligatorio</span></label>
-              <input id="contact" name="contact" type="text" maxlength="80" inputmode="email" autocomplete="email" placeholder="p. ej. alex@example.com / +34 600 123 456">
-            </div>
-
-            <fieldset class="frow" id="fQty">
-              <legend class="flabel">¿Cuántos rollos? <span class="req">Obligatorio</span></legend>
-              <div class="choices three">
-                <label class="choice"><input type="radio" name="qty" value="1 rollo"><span class="mark" aria-hidden="true"></span><span>1 rollo<small>Solo para mí</small></span></label>
-                <label class="choice"><input type="radio" name="qty" value="2-3 rolls (family set)"><span class="mark" aria-hidden="true"></span><span>2&ndash;3 rollos<small>Pack familia</small></span></label>
-                <label class="choice"><input type="radio" name="qty" value="5 rollos o más"><span class="mark" aria-hidden="true"></span><span>5 rollos o más<small>Equipo o tienda</small></span></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="frow" id="fUse">
-              <legend class="flabel">¿Para qué lo vas a usar? <span class="req">Obligatorio</span></legend>
-              <div class="choices three">
-                <label class="choice"><input type="radio" name="use" value="Commuting & walks"><span class="mark" aria-hidden="true"></span><span>Paseos y trayecto<small>Bolso, abrigo</small></span></label>
-                <label class="choice"><input type="radio" name="use" value="Bike & scooter"><span class="mark" aria-hidden="true"></span><span>Bici y patinete<small>Espalda, brazos</small></span></label>
-                <label class="choice"><input type="radio" name="use" value="Workwear & vehicles"><span class="mark" aria-hidden="true"></span><span>Trabajo y vehículos<small>Obra, reparto</small></span></label>
-              </div>
-            </fieldset>
-
-            <div class="frow" id="fMemo">
-              <label class="flabel" for="memo">Algo más <span class="opt">Opcional</span></label>
-              <textarea id="memo" name="memo" rows="3" maxlength="400" placeholder="Una duda o una medida que necesites: cuéntanoslo aquí."></textarea>
-            </div>
-
-            <p class="form-note">Tu nombre y tus datos de contacto se usan solo para avisarte del stock. Nunca pedimos datos de pago y puedes pedirnos que borremos tu registro cuando quieras.</p>
-
-            <p class="err" id="formError" role="alert" hidden></p>
-
-            <button class="submit" id="submitBtn" type="submit">Reservar gratis</button>
-
-            <div class="fallback" id="fallback" hidden>
-              <a id="mailLink" href="mailto:shortsevolve.ai@gmail.com">✉ Enviarlo por correo</a>
-              <a href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">💬 Enviarlo por DM de Instagram</a>
-            </div>
-          </form>
-
-          <div class="done" id="done" hidden>
-            <span class="done-mark" aria-hidden="true">✓</span>
-            <h3 tabindex="-1" id="doneTitle">¡Tu reserva de LightShield está registrada!</h3>
-            <p>Serás de los primeros en saberlo cuando se confirme el stock.</p>
-            <p>Sin pago ni depósito. Solo usaremos el contacto que nos diste.</p>
-            <a class="again" href="https://www.youtube.com/shorts/i5KCjeXKgSo" target="_blank" rel="noopener noreferrer">Mira el vídeo de 22 s mientras esperas <span aria-hidden="true">↗</span></a>
+        <fieldset class="frow" id="fPurpose">
+          <legend class="flabel">Motivo <span class="req">Obligatorio</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="purpose" value="Compra personal (aviso de stock)"><span class="mark" aria-hidden="true"></span><span>Compra personal (aviso de stock)</span></label>
+            <label class="choice"><input type="radio" name="purpose" value="Vender en mi tienda (cámping · bici · bebé)"><span class="mark" aria-hidden="true"></span><span>Vender en mi tienda (cámping · bici · bebé)</span></label>
+            <label class="choice"><input type="radio" name="purpose" value="Socio revendedor online"><span class="mark" aria-hidden="true"></span><span>Socio revendedor online</span></label>
           </div>
+        </fieldset>
+
+        <div class="frow" id="fConsent">
+          <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" value="1"><span>Acepto la recogida y el uso de mis datos personales <b>(solo para avisos de stock · obligatorio)</b></span></label>
         </div>
 
-        <aside class="why" aria-label="Sobre la reserva gratuita">
-          <div class="why-card">
-            <h3>¿Por qué no se cobra nada?</h3>
-            <p>Todavía estamos antes de la primera tirada, así que esta es la <b>fase de sondeo de demanda</b>. Queremos saber cuántos rollos necesita la gente de verdad antes de traerlos; por eso ahora no se cobra nada.</p>
-          </div>
-          <div class="why-card">
-            <h3>¿Tengo que comprar si me apunto?</h3>
-            <p>No. Esto te pone en la <b>lista de aviso de stock</b>. Cuando te contactemos, decides si te conviene.</p>
-          </div>
-          <div class="why-card">
-            <h3>¿Cuándo me vais a contactar?</h3>
-            <p>En cuanto se programe la primera tirada, <b>por orden de llegada de las solicitudes</b>. No prometemos una fecha antes de que esté fijada.</p>
-          </div>
-          <div class="why-card">
-            <h3>¿Puedo pedir desde fuera de Corea?</h3>
-            <p>Sí: estamos reuniendo interés de todo el mundo. Antes de enviar nada confirmamos contigo las opciones de entrega de tu país, y ahora no se cobra nada.</p>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
+        <p class="err" id="formError" role="alert" hidden></p>
 
-  <section id="cuts">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">Por qué una tira</p>
-        <h2>Lo que hace una línea en una calle oscura</h2>
-        <p class="lead">Las farolas solas no te hacen fácil de ver. Pon la línea LightShield donde la luz pueda alcanzarla y parecerá que brilla por sí sola.</p>
-      </div>
+        <button class="submit" id="submitBtn" type="submit">Reservar gratis</button>
 
-      <div class="shots">
-        <div class="shot">
-          <figure><img src="../assets/cut-bike.jpg" alt="Un ciclista de noche con la línea de seguridad LightShield en la espalda y el brazo recibiendo la luz" width="720" height="820" loading="lazy" decoding="async"></figure>
-          <h3>Bici y patinete</h3>
-          <p>Una línea en la espalda y los brazos, justo donde te ve primero el coche que llega por detrás.</p>
+        <div class="fallback" id="fallback" hidden>
+          <a id="mailLink" href="mailto:shortsevolve.ai@gmail.com">✉ Enviarlo por correo</a>
+          <a href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">💬 Enviarlo por DM de Instagram</a>
         </div>
-        <div class="shot">
-          <figure><img src="../assets/cut-dog.jpg" alt="Un perro de paseo nocturno con la línea de seguridad LightShield en su arnés brillando con la luz" width="720" height="820" loading="lazy" decoding="async"></figure>
-          <h3>Perros y carritos</h3>
-          <p>Delante y detrás del arnés o del carrito. Importa sobre todo con los más pequeños, a los que el capó de un coche esconde.</p>
-        </div>
-        <div class="shot">
-          <figure><img src="../assets/cut-bag.jpg" alt="Una noche de lluvia: la línea de seguridad LightShield en un bolso brilla al cruzar un paso de cebra" width="720" height="820" loading="lazy" decoding="async"></figure>
-          <h3>Bolsos y abrigos</h3>
-          <p>Dos líneas en una mochila de colegio o de trayecto, y el coche de detrás te ve mucho antes.</p>
-        </div>
-      </div>
-      <p class="swipe-hint">Desliza para ver las tres.</p>
-    </div>
-  </section>
+      </form>
 
-  <section class="how" id="how">
-    <div class="wrap how-grid">
-      <div class="how-media">
-        <figure>
-          <img src="../assets/tape-macro.jpg" alt="Primer plano en la oscuridad: la línea de seguridad LightShield brilla donde la toca un haz de luz" width="720" height="820" loading="lazy" decoding="async">
-        </figure>
-        <figcaption>Retrorreflectante: solo la parte que toca la luz vuelve brillante.</figcaption>
+      <div class="done" id="done" hidden>
+        <span class="done-mark" aria-hidden="true">✓</span>
+        <h2 tabindex="-1" id="doneTitle">¡Tu reserva de LightShield está registrada!</h2>
+        <p>Serás de los primeros en saberlo cuando se confirme el stock.</p>
       </div>
-
-      <div>
-        <p class="sec-kicker">Cómo funciona</p>
-        <h2>Corta, pega y usa lo que necesites</h2>
-        <div class="points">
-          <div class="point">
-            <span class="num">01</span>
-            <div>
-              <h3>Devuelve la luz de donde vino</h3>
-              <p>No emite luz propia. Devuelve hacia su origen la luz que le llega: faros, farolas. Por eso se ve desde lejos en la oscuridad.</p>
-            </div>
-          </div>
-          <div class="point">
-            <span class="num">02</span>
-            <div>
-              <h3>Tijeras y listo</h3>
-              <p>Corta el largo que necesites y ponlo en un abrigo, un bolso, una bici o un carrito. Sin carga, sin interruptor, sin aplicación.</p>
-            </div>
-          </div>
-          <div class="point">
-            <span class="num">03</span>
-            <div>
-              <h3>Un rollo cubre toda la casa</h3>
-              <p>Llega en rollo, así que no se queda en una persona. La mochila del niño, el abrigo del adulto, la bici: todo del mismo rollo.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="uses" id="uses">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">Dónde se pone</p>
-        <h2>Dónde lo pone la gente</h2>
-        <p class="lead">En cualquier sitio plano que reciba luz. Estos son los usos que más se eligen al reservar.</p>
-      </div>
-      <div class="chips">
-        <div class="chip"><i aria-hidden="true">🎒</i>Colegio y paseos nocturnos</div>
-        <div class="chip"><i aria-hidden="true">🚲</i>Bici y patinete</div>
-        <div class="chip"><i aria-hidden="true">🦺</i>Ropa de trabajo y vehículos</div>
-        <div class="chip"><i aria-hidden="true">👶</i>Carritos y mochilas infantiles</div>
-        <div class="chip"><i aria-hidden="true">🐕</i>Arneses de perro</div>
-        <div class="chip"><i aria-hidden="true">🏕️</i>Equipo de acampada y pesca</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="faq" id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">Preguntas</p>
-        <h2>Preguntas frecuentes</h2>
-      </div>
-      <div style="margin-top:20px">
-        <details>
-          <summary>¿Pago algo ahora?</summary>
-          <p>No. Es un periodo de reserva gratuita: sin pago ni depósito. Registras un nombre y un contacto, y cuando se confirme el stock decides si compras.</p>
-        </details>
-        <details>
-          <summary>¿Cuándo llega?</summary>
-          <p>Avisamos por orden de inscripción en cuanto se programa la primera tirada. No prometemos fechas antes de que estén fijadas y, cuando lo estén, tú serás el primero en saberlo.</p>
-        </details>
-        <details>
-          <summary>¿Y las medidas, colores y el precio?</summary>
-          <p>En esta página no se muestra ningún precio. Cuando se confirme la primera tirada compartiremos especificaciones, colores, contenido del pack y precio, y entonces decides. Por ahora solo preguntamos cantidad y uso.</p>
-        </details>
-        <details>
-          <summary>¿Dónde se puede poner?</summary>
-          <p>Abrigos, bolsos, bicis, patinetes, carritos, arneses, ropa de trabajo: cualquier superficie plana que recoja luz. Las superficies cambian, así que la guía de colocación llega con el aviso de stock.</p>
-        </details>
-        <details>
-          <summary>¿Enviáis a mi país?</summary>
-          <p>Primero reunimos interés de todo el mundo. Antes de enviar nada confirmamos contigo las opciones de entrega de tu país, y ahora no se cobra nada.</p>
-        </details>
-        <details>
-          <summary>¿Qué pasa con mis datos?</summary>
-          <p>Solo se usan para avisarte del stock, nunca para otra cosa. Escríbenos y borramos tu registro de inmediato.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
-<div class="studio">
-  <div class="wrap studio-in">
-    <p><b>Esta página se creó con el sistema de escaparate con IA de Shorts Evolve.</b><br>Las fotos y el vídeo son producciones propias. Esta página toma reservas gratuitas antes de la primera tirada y no cobra ningún pago.</p>
-    <p class="studio-mail">Venta de producto propio y montaje de escaparate<br><a href="mailto:shortsevolve.ai@gmail.com">shortsevolve.ai@gmail.com</a></p>
-  </div>
-</div>
-
 <footer>
-  <div class="wrap foot-in">
-    <div class="foot-brand">
-      <img src="../../hub/logo.jpg" alt="" width="30" height="30" loading="lazy" decoding="async">
-      <strong class="notranslate" translate="no">SHORTS EVOLVE</strong>
-    </div>
-    <div class="foot-links">
-      <a href="mailto:shortsevolve.ai@gmail.com">Correo</a>
-      <a href="https://www.instagram.com/shortsevolve" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://www.youtube.com/@shortsevolvekr" target="_blank" rel="noopener noreferrer">YouTube</a>
-      <a href="../../hub/">Hub de Shorts Evolve</a>
-    </div>
-    <p class="foot-note">© 2026 Shorts Evolve. LightShield es una marca de seguridad nocturna creada por Shorts Evolve. Esta página es un aviso de reserva gratuita antes de la primera tirada; sin pago ni depósito. Los datos que envíes se usan solo para avisos de stock.</p>
-    <p class="cookie-note" style="margin:8px 0 0;font-size:11px;line-height:1.7;letter-spacing:normal;word-break:keep-all;opacity:.8">Este sitio usa cookies de Google Analytics para estadísticas de visita; no se recoge información que identifique personalmente.</p>
+  <div class="wrap">
+    <p>© 2026 Shorts Evolve · LightShield · <a href="mailto:shortsevolve.ai@gmail.com">shortsevolve.ai@gmail.com</a></p>
+    <p>Este sitio usa cookies de Google Analytics para estadísticas de visita; no se recoge información que identifique personalmente.</p>
   </div>
 </footer>
-
-<div class="sticky" id="stickyBar" aria-hidden="true">
-  <div class="st">
-    <b>Reserva gratuita · 0 $ hoy</b>
-    Te avisamos primero cuando llegue el stock
-  </div>
-  <a href="#reserve">Reservar</a>
-</div>
 
 <script>
 (function () {
   'use strict';
-
-  /* ---------- film: click to embed ---------- */
-  var playBtn = document.getElementById('playBtn');
-  if (playBtn) {
-    playBtn.addEventListener('click', function () {
-      var figure = playBtn.closest('figure');
-      if (!figure) return;
-      var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/i5KCjeXKgSo?autoplay=1&playsinline=1&rel=0&modestbranding=1';
-      frame.title = 'Vídeo de LightShield (español), 22 segundos';
-      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      frame.allowFullscreen = true;
-      frame.setAttribute('loading', 'eager');
-      figure.innerHTML = '';
-      figure.appendChild(frame);
-      frame.focus();
-    });
-  }
-
-  /* ---------- mobile sticky CTA ---------- */
-  var bar = document.getElementById('stickyBar');
-  var reserve = document.getElementById('reserve');
-  if (bar && reserve && 'IntersectionObserver' in window) {
-    var inReservar = false;
-    var passHero = false;
-    var sync = function () {
-      var on = passHero && !inReservar;
-      bar.classList.toggle('on', on);
-      bar.setAttribute('aria-hidden', on ? 'false' : 'true');
-    };
-    new IntersectionObserver(function (entries) {
-      inReservar = entries[0].isIntersecting;
-      sync();
-    }, { rootMargin: '0px 0px -35% 0px' }).observe(reserve);
-    var sentinel = document.querySelector('.hero');
-    if (sentinel) {
-      new IntersectionObserver(function (entries) {
-        passHero = !entries[0].isIntersecting;
-        sync();
-      }, { threshold: 0 }).observe(sentinel);
-    }
-  }
-
-  /* ---------- pre-order form ---------- */
   var form = document.getElementById('tapeForm');
   if (!form) return;
   var LEAD_ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
+  var SUBMIT_LABEL = "Reservar gratis";
+  var SENDING_LABEL = "Enviando…";
   var done = document.getElementById('done');
   var doneTitle = document.getElementById('doneTitle');
   var submitBtn = document.getElementById('submitBtn');
   var errorBox = document.getElementById('formError');
   var fallback = document.getElementById('fallback');
   var mailLink = document.getElementById('mailLink');
-  var SUBMIT_LABEL = 'Reservar gratis';
 
   var nameEl = document.getElementById('name');
   var contactEl = document.getElementById('contact');
-  var memoEl = document.getElementById('memo');
+  var consentEl = document.getElementById('consent');
 
   var clearError = function (id) {
     var row = document.getElementById(id);
     if (row) row.classList.remove('has-error');
   };
 
-  ['name', 'contact', 'memo'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener('input', function () { clearError('f' + id.charAt(0).toUpperCase() + id.slice(1)); });
-  });
+  nameEl.addEventListener('input', function () { clearError('fName'); });
+  contactEl.addEventListener('input', function () { clearError('fContact'); });
+  consentEl.addEventListener('change', function () { clearError('fConsent'); });
   form.addEventListener('change', function (e) {
-    if (e.target.name === 'qty') clearError('fQty');
-    if (e.target.name === 'use') clearError('fUse');
+    if (e.target.name === 'purpose') clearError('fPurpose');
   });
 
   var warn = function (rowId, message, focusEl) {
@@ -988,44 +310,41 @@
     event.preventDefault();
     errorBox.hidden = true;
     fallback.hidden = true;
-    ['fName', 'fContact', 'fQty', 'fUse'].forEach(clearError);
+    ['fName', 'fContact', 'fPurpose', 'fConsent'].forEach(clearError);
 
     var name = nameEl.value.trim();
     var contact = contactEl.value.trim();
-    var memo = memoEl.value.trim();
-    var qtyEl = form.querySelector('input[name="qty"]:checked');
-    var useEl = form.querySelector('input[name="use"]:checked');
-    var qty = qtyEl ? qtyEl.value : '';
-    var use = useEl ? useEl.value : '';
+    var purposeEl = form.querySelector('input[name="purpose"]:checked');
+    var purpose = purposeEl ? purposeEl.value : '';
+    var agreed = consentEl.checked;
 
-    if (name.length < 1) return warn('fName', 'Añade un nombre o apodo.', nameEl);
-    if (!contact) return warn('fContact', 'Añade un correo o un número de móvil.', contactEl);
-    var isCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
+    if (name.length < 1) return warn('fName', "Añade un nombre o apodo.", nameEl);
+    if (!contact) return warn('fContact', "Añade un correo o un contacto.", contactEl);
+    var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
     var isPhone = /^[0-9+\-\s()]{9,20}$/.test(contact) && contact.replace(/[^0-9]/g, '').length >= 9;
-    if (!isCorreo && !isPhone) return warn('fContact', 'Revisa el correo o el teléfono. p. ej. alex@example.com / +34 600 123 456', contactEl);
-    if (!qty) return warn('fQty', 'Elige una cantidad.', form.querySelector('input[name="qty"]'));
-    if (!use) return warn('fUse', 'Elige para qué lo vas a usar.', form.querySelector('input[name="use"]'));
+    if (!isEmail && !isPhone) return warn('fContact', "Revisa el correo o el teléfono. p. ej. correo o +34 600 123 456", contactEl);
+    if (!purpose) return warn('fPurpose', "Elige un motivo.", form.querySelector('input[name="purpose"]'));
+    if (!agreed) return warn('fConsent', "Acepta la recogida y el uso de tus datos.", consentEl);
 
     var when = kstNow();
-    var subject = '[LightShield · GLOBAL] Free Pre-Order — ' + name + ' · ' + qty;
+    var subject = "[LightShield · GLOBAL] Free Pre-Order — " + name + ' · ' + purpose;
     var payload = {
       _subject: subject,
       _gotcha: '',
-      'Name': name,
-      'Contact': contact,
-      'Quantity': qty,
-      'Use': use,
-      'Notes': memo || '-',
-      'Received (KST)': when,
-      'Page': 'LightShield Free Pre-Order (/tape/es/ · GLOBAL)'
+      "Name": name,
+      "Contact": contact,
+      "Purpose": purpose,
+      "Consent": "Agreed",
+      "Received (KST)": when,
+      "Page": "LightShield Free Pre-Order (/tape/es/ · GLOBAL)"
     };
-    if (isCorreo) payload.email = contact;
+    if (isEmail) payload.email = contact;
 
-    var mailBody = 'Name: ' + name + '\nContact: ' + contact + '\nQuantity: ' + qty + '\nUse: ' + use + '\nNotes: ' + (memo || '-') + '\nReceived: ' + when + ' (KST)\nPage: /tape/es/';
+    var mailBody = "Name" + ': ' + name + '\n' + "Contact" + ': ' + contact + '\n' + "Purpose" + ': ' + purpose + '\n' + "Consent" + ': ' + "Agreed" + '\n' + "Received" + ': ' + when + ' (KST)';
     mailLink.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(mailBody);
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Enviando…';
+    submitBtn.textContent = SENDING_LABEL;
 
     try {
       var response = await fetch(LEAD_ENDPOINT, {
@@ -1042,7 +361,7 @@
     } catch (error) {
       submitBtn.disabled = false;
       submitBtn.textContent = SUBMIT_LABEL;
-      errorBox.textContent = 'El envío no ha salido ahora mismo. Pulsa otra vez o usa una de las opciones de abajo y lo registramos de inmediato.';
+      errorBox.textContent = "El envío no ha salido ahora mismo. Pulsa otra vez o usa una de las opciones de abajo y lo registramos de inmediato.";
       errorBox.hidden = false;
       fallback.hidden = false;
     }
