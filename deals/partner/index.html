@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko" data-theme="light">
 <head>
+<script src="/config/se-lang-auto.js"></script>
 <script>/* se-theme-init — 에볼브 게이트 제휴사 입점 기본: 라이트 · 3단계(그린→라이트→다크) se-theme */ (function(){var t='light';try{t=localStorage.getItem('se-theme')||'light';}catch(e){}if(t!=='light'&&t!=='green'&&t!=='dark'){t='light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
@@ -840,6 +841,7 @@
   function pick() {
     try { var q = norm(new URLSearchParams(location.search).get('lang')); if (q) return q; } catch (e) {}
     try { var s = norm(localStorage.getItem(STORE)); if (s) return s; } catch (e) {}
+    try { var m = norm(localStorage.getItem('se_lang_manual') || sessionStorage.getItem('se_lang_manual')); if (m) return m; } catch (e) {}
     var nav = '';
     try { nav = (navigator.languages && navigator.languages[0]) || navigator.language || ''; } catch (e) {}
     var n = norm(nav);
@@ -910,6 +912,7 @@
       var l = this.getAttribute('data-lang');
       apply(l);
       try { localStorage.setItem(STORE, l); } catch (e) {}
+      try { localStorage.setItem('se_lang_manual', l); sessionStorage.setItem('se_lang_manual', l); } catch (e) {}
       try {
         var u = new URL(location.href);
         if (l === 'ko') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
