@@ -71,6 +71,7 @@
     --red:#FF9A8A;
     --red-line:rgba(255,142,122,.30);
     --red-soft:rgba(255,142,122,.08);
+    --emerald:#3DD69A;
     --max:1140px;
     --radius:20px;
     --head-h:64px;
@@ -117,6 +118,7 @@
     --red:#B42323;
     --red-line:rgba(180,35,35,.30);
     --red-soft:rgba(180,35,35,.07);
+    --emerald:#0B8A58;
   }
   html[data-theme="green"]{
     color-scheme: light;
@@ -159,9 +161,10 @@
     --red:#A02020;
     --red-line:rgba(160,32,32,.30);
     --red-soft:rgba(160,32,32,.07);
+    --emerald:#0B7F52;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{
     margin:0;
     background:
@@ -271,7 +274,7 @@
 
   /* ── 결과 ── */
   .result{border:1px solid var(--line-gold);border-radius:var(--radius);background:linear-gradient(180deg,var(--tint-1),var(--tint-2));padding:22px}
-  #geo-result,#global-result,#geo-score,#gl-score,#geo-ring,#gl-ring{scroll-margin-top:var(--stick-mt)}
+  #geo-result,#geo-capture,#global-result,#geo-score,#gl-score,#geo-ring,#gl-ring{scroll-margin-top:var(--stick-mt)}
   .res-top{display:flex;gap:20px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
   .gauge{position:relative;width:158px;height:158px;flex:0 0 auto}
   .gauge svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
@@ -301,6 +304,75 @@
   .ded .fix{font-size:11.5px;color:var(--muted);margin:0 0 5px}
   .ded a{font-size:11.5px;color:var(--gold-2);font-weight:700;border-bottom:1px solid var(--line-gold)}
   .allgood{border:1px solid var(--line-gold);background:var(--gold-soft);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--text-2);margin:0 0 17px}
+
+  /* ── GEO·AEO 5축 결과 — 인바디형 정밀 분석표 ── */
+  .avg-line{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+  .avg-line b{color:var(--text);font-weight:700}
+  .ind-note{margin:8px 0 0;font-size:12px;line-height:1.55;color:var(--text-2)}
+  .ind-note b{color:var(--gold-2);font-weight:800}
+  .res-block{margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
+  .res-k{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold-2);line-height:1.3}
+  .res-k .n{font-family:Georgia,"Times New Roman",serif;font-size:11px;letter-spacing:.02em;padding:2px 6px;border:1px solid var(--line-gold);border-radius:6px;flex:0 0 auto}
+  .res-k small{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:0;color:var(--muted);white-space:nowrap}
+  .res-k small b{color:var(--text);font-family:Georgia,"Times New Roman",serif;font-size:13px}
+  .in-line{margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft-bg);font-size:12px;line-height:1.65;color:var(--text-2)}
+  .in-line b{color:var(--gold-2);font-weight:700}
+  .rd-wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px;align-items:center;margin:0 0 10px}
+  .radar-svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;overflow:visible}
+  .rd-grid{fill:none;stroke:var(--tint-line);stroke-width:1}
+  .rd-outer{fill:rgba(var(--gold-rgb),.05);stroke:var(--emerald);stroke-width:1.6;stroke-dasharray:4 3}
+  .rd-axis{stroke:var(--line-2);stroke-width:1}
+  .rd-data{fill:rgba(255,142,122,.20);stroke:var(--red);stroke-width:2;stroke-linejoin:round}
+  .rd-dot{fill:var(--red)}
+  .rd-lab{fill:var(--text-2);font-size:9.5px;font-weight:700}
+  .rd-side{display:grid;gap:6px;min-width:0}
+  .rd-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+  .rd-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .rd-legend .lg-now{background:var(--red)}
+  .rd-legend .lg-100{background:var(--emerald)}
+  .rd-kv{display:flex;justify-content:space-between;gap:8px;margin:0;padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:var(--soft-bg);font-size:11px;color:var(--muted)}
+  .rd-kv b{color:var(--text);font-weight:700;text-align:right}
+  .res-block .bars{margin:0}
+  .why-line{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+  .why-line b{color:var(--gold-2)}
+  .bar-top em{font-style:normal}
+  .bar-top .bsub{font-size:9.5px;font-weight:800;letter-spacing:.05em;color:var(--faint);border:1px solid var(--line-2);border-radius:4px;padding:0 3px;margin-left:2px}
+  .bar-top .bz{font-size:10px;font-weight:800;padding:1px 5px;border-radius:5px;margin-left:1px}
+  .bar-top .bz-1{color:var(--red);background:var(--red-soft)}
+  .bar-top .bz-2{color:var(--gold-2);background:var(--gold-soft)}
+  .bar-top .bz-3{color:var(--emerald);background:rgba(60,200,150,.13)}
+  .ibar{position:relative;height:9px;border-radius:999px;overflow:hidden;background:linear-gradient(90deg,rgba(255,142,122,.20) 0 50%,rgba(var(--gold-rgb),.22) 50% 80%,rgba(60,200,150,.22) 80% 100%)}
+  .ibar i{position:relative;z-index:2;display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold-2));width:0;transition:width .7s ease}
+  .ibar .it{position:absolute;z-index:3;top:0;bottom:0;width:1px;background:var(--text-2);opacity:.32}
+  .iz-note{margin:9px 0 0;font-size:10.5px;color:var(--faint);line-height:1.5}
+  .gaps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+  .gap{display:flex;gap:9px;align-items:flex-start;padding:8px 11px;border:1px solid var(--red-line);background:var(--red-soft);border-radius:11px}
+  .gap .gp{flex:0 0 auto;min-width:42px;font-family:Georgia,"Times New Roman",serif;font-size:14px;font-weight:700;color:var(--red);line-height:1.4}
+  .gap .gx{min-width:0;font-size:12px;line-height:1.55;color:var(--text-2)}
+  .gap .gx>b{color:var(--text);font-size:12.5px}
+  .gap .gx .cur{color:var(--muted)}
+  .gap .gx .fix{display:block;margin-top:2px}
+  .gap .gx .fix em{font-style:normal;color:var(--gold-2);font-weight:800}
+  .gap .gx a{margin-left:4px;color:var(--gold-2);font-weight:700;border-bottom:1px solid var(--line-gold);white-space:nowrap}
+  .vs{display:grid;gap:8px;margin:0 0 12px}
+  .vs-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+  .vs-top b{font-family:Georgia,"Times New Roman",serif;font-size:14px;color:var(--text)}
+  .vs-bar{height:9px;border-radius:999px;background:var(--bar-bg);overflow:hidden}
+  .vs-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--gold));width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+  .vs-row.is-full .vs-bar i{width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+  .vs-row.is-full .vs-top{color:var(--gold-2);font-weight:700}
+  .vs-row.is-full .vs-top b{color:var(--gold-2)}
+  .punch{margin:0 0 12px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.5}
+  .punch b{color:var(--gold-2)}
+  legend .leg-sub{display:inline;font-weight:500;font-size:11px;color:var(--faint);letter-spacing:0}
+  .lab-sub{margin-left:5px;font-weight:500;font-size:11px;color:var(--faint)}
+  @media (max-width:640px){
+    .rd-wrap{grid-template-columns:1fr;gap:8px}
+    .rd-side{grid-template-columns:1fr 1fr;gap:6px}
+    .rd-legend{grid-column:1 / -1;justify-content:center}
+    .rd-side .why-line{grid-column:1 / -1}
+    .radar-svg{max-width:280px}
+  }
   .steps{list-style:none;margin:0 0 17px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .steps li{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:var(--soft-bg)}
   .steps .d{font-size:10.5px;color:var(--gold-2);font-weight:800;letter-spacing:.08em}
@@ -428,12 +500,15 @@
     .hero .sub{font-size:14px}
     .hero-cards{gap:9px}
     .hc{padding:16px 16px 14px}
-    .tab{padding:10px 11px;font-size:12px;gap:5px}
+    .tabs{gap:4px;padding:4px}
+    .tab{flex:1 1 0;min-width:0;padding:10px 4px;font-size:11.5px;gap:4px;letter-spacing:-.02em}
     .tab .num{display:none}
     .box,.result{padding:16px}
-    .res-top{gap:14px}
-    .gauge{width:124px;height:124px}
-    .g-num{font-size:34px}
+    .res-top{gap:12px}
+    .gauge{width:92px;height:92px}
+    .g-num{font-size:26px}
+    .g-unit{font-size:9px;letter-spacing:.1em}
+    .res-head{min-width:210px}
     .phone{padding:9px}
     .card{padding:18px 14px 13px}
   }
@@ -528,72 +603,87 @@
         <div>
           <span class="eyebrow">01 · GENERATIVE SEARCH CHECK</span>
           <h2>생성형 검색(GEO) 무료 진단</h2>
-          <p>우리 브랜드가 답변 엔진에 인용될 근거를 갖췄는지, 7문항으로 100점 점수표와 감점 요인을 확인합니다.</p>
+          <p>챗GPT·퍼플렉시티·제미나이가 우리 브랜드를 인용할 준비가 됐는지 <b>GEO·AEO 5축 100점</b>으로 진단합니다. 입력 요약 → 5축 레이더·막대그래프 → 100점 처방까지 한 화면에.</p>
         </div>
-        <span class="p-meta">7문항 · 약 40초 · 규칙 기반</span>
+        <span class="p-meta">7문항 · 약 40초 · 5축 100점</span>
       </div>
 
       <div class="grid2">
         <!-- 입력 -->
         <div class="box">
           <h3>7문항 체크</h3>
-          <p class="hint">같은 입력이면 누구나 같은 점수가 나옵니다. 점수표는 규칙 기반입니다.</p>
+          <p class="hint">같은 입력이면 같은 점수가 나옵니다. 5축 100점 · 규칙 기반.</p>
           <form id="geo-form" novalidate>
             <div class="field">
               <label for="g-brand">회사 · 브랜드명</label>
               <input id="g-brand" type="text" maxlength="40" placeholder="예: 온꿈 스페이스" autocomplete="organization">
             </div>
             <div class="field">
-              <label for="g-ind">업종</label>
+              <label for="g-ind">업종 <span class="lab-sub">17개 전문 업종</span></label>
               <select id="g-ind">
+                <option value="" disabled selected>업종을 선택해 주세요</option>
                 <option>병원·의원</option>
-                <option>뷰티·K-뷰티</option>
-                <option>프랜차이즈·기업</option>
-                <option>커머스·쇼핑몰</option>
-                <option>전문직·B2B</option>
+                <option>치과·한의원</option>
+                <option>뷰티·화장품(K-뷰티)</option>
+                <option>건강기능식품·바이오</option>
+                <option>식품·F&amp;B·카페</option>
+                <option>제조·공장·OEM</option>
+                <option>패션·잡화·주얼리</option>
+                <option>커머스·쇼핑몰·브랜드</option>
+                <option>프랜차이즈·가맹본부</option>
+                <option>반려동물·펫</option>
+                <option>유아·출산·키즈</option>
+                <option>교육·학원·출판</option>
+                <option>부동산·인테리어·건축</option>
+                <option>세무·회계·법무·컨설팅</option>
+                <option>IT·SaaS·스타트업</option>
+                <option>여행·숙박·레저</option>
+                <option>스포츠·피트니스</option>
                 <option>기타</option>
               </select>
             </div>
             <fieldset>
-              <legend>홈페이지 상태</legend>
+              <legend>1. AI 답변 인용 근거 (AEO) — 가격·FAQ 글이 있고 JSON-LD·llms.txt로 구조화했나요?</legend>
               <div class="opts">
-                <label class="opt"><input type="radio" name="g-site" value="none" checked><span>없음</span></label>
-                <label class="opt"><input type="radio" name="g-site" value="basic"><span>있음 · 소개형</span></label>
-                <label class="opt"><input type="radio" name="g-site" value="structured"><span>있음 · 질문형·표·FAQ·구조화</span></label>
+                <label class="opt"><input type="radio" name="g-aeo" value="25"><span>완비 · 질문형 글 + JSON-LD·llms.txt</span></label>
+                <label class="opt"><input type="radio" name="g-aeo" value="12" checked><span>일부 · 회사 소개 글만</span></label>
+                <label class="opt"><input type="radio" name="g-aeo" value="0"><span>없음</span></label>
               </div>
             </fieldset>
             <fieldset>
-              <legend>다국어 지원</legend>
-              <div class="opts">
-                <label class="opt"><input type="radio" name="g-lang" value="0" checked><span>국문만</span></label>
-                <label class="opt"><input type="radio" name="g-lang" value="8"><span>2~3개 국어</span></label>
-                <label class="opt"><input type="radio" name="g-lang" value="15"><span>7개 국어</span></label>
-                <label class="opt"><input type="radio" name="g-lang" value="22"><span>14개국어</span></label>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>운영 중인 채널 (복수 선택 · 개당 4점, 최대 20점)</legend>
+              <legend>2. 5대 채널 교차 신뢰 (GEO) — 운영 중인 채널 <span class="leg-sub">복수 선택 · 채널당 4점 · 최대 20점</span></legend>
               <div class="opts">
                 <label class="opt"><input type="checkbox" name="g-ch" value="yt"><span>유튜브</span></label>
                 <label class="opt"><input type="checkbox" name="g-ch" value="ig"><span>인스타그램</span></label>
                 <label class="opt"><input type="checkbox" name="g-ch" value="tt"><span>틱톡</span></label>
-                <label class="opt"><input type="checkbox" name="g-ch" value="blog"><span>블로그·카페</span></label>
-                <label class="opt"><input type="checkbox" name="g-ch" value="news"><span>뉴스레터·기사</span></label>
+                <label class="opt"><input type="checkbox" name="g-ch" value="fb"><span>페이스북</span></label>
+                <label class="opt"><input type="checkbox" name="g-ch" value="x"><span>X(트위터)</span></label>
+                <label class="opt"><input type="checkbox" name="g-ch" value="blog"><span>네이버 블로그·카페</span></label>
               </div>
             </fieldset>
             <fieldset>
-              <legend>인용 근거 — 가격·절차·위치·FAQ가 글로 정리돼 있나요?</legend>
+              <legend>3. 글로벌 다국어 대응 — 14개국어 AI 추천 커버리지 <span class="leg-sub">언어별 URL·hreflang</span></legend>
               <div class="opts">
-                <label class="opt"><input type="radio" name="g-proof" value="20"><span>있음 · 글로 정리</span></label>
-                <label class="opt"><input type="radio" name="g-proof" value="9" checked><span>일부 — 소개만</span></label>
-                <label class="opt"><input type="radio" name="g-proof" value="0"><span>없음</span></label>
+                <label class="opt"><input type="radio" name="g-lang" value="0" checked><span>국문만</span></label>
+                <label class="opt"><input type="radio" name="g-lang" value="7"><span>2~3개 국어</span></label>
+                <label class="opt"><input type="radio" name="g-lang" value="14"><span>7개 국어</span></label>
+                <label class="opt"><input type="radio" name="g-lang" value="20"><span>14개 국어</span></label>
               </div>
             </fieldset>
             <fieldset>
-              <legend>후기 · 사례 · 수치</legend>
+              <legend>4. AI 크롤러 · 비교 근거 — 챗GPT·퍼플렉시티 봇 허용(robots.txt·sitemap) + 리뷰·수치 인용</legend>
               <div class="opts">
-                <label class="opt"><input type="radio" name="g-review" value="10"><span>있음</span></label>
-                <label class="opt"><input type="radio" name="g-review" value="0" checked><span>없음</span></label>
+                <label class="opt"><input type="radio" name="g-crawl" value="20"><span>완비 · 봇 허용 + 리뷰·수치</span></label>
+                <label class="opt"><input type="radio" name="g-crawl" value="10"><span>일부 · 봇 허용만</span></label>
+                <label class="opt"><input type="radio" name="g-crawl" value="0" checked><span>모르겠음 / 차단</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>5. 즉시 전환 창구 — AI 답변 직후 결제·문의로 이어지는 쇼룸·전자명함·링크허브</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="g-conv" value="15"><span>완비 · 쇼룸 + 명함·문의 연결</span></label>
+                <label class="opt"><input type="radio" name="g-conv" value="7"><span>일부 · 홈페이지 문의 폼만</span></label>
+                <label class="opt"><input type="radio" name="g-conv" value="0" checked><span>없음</span></label>
               </div>
             </fieldset>
             <button class="btn gold big" type="submit">무료 점수 확인하기 →</button>
@@ -602,6 +692,7 @@
               <button class="btn ghost sm" type="reset" id="geo-reset">초기화</button>
             </div>
             <p class="form-err" id="geo-err" role="alert"></p>
+            <p class="rule">※ 결과는 입력값에 따른 참고용 자가 진단이며, 매출·검색 노출 시점을 약속하지 않습니다.</p>
           </form>
         </div>
 
@@ -609,7 +700,7 @@
         <div>
           <div class="empty" id="geo-empty">
             <div class="zero">00<small> / 100</small></div>
-            <p>왼쪽 7문항을 선택하고 <b>무료 점수 확인하기</b>를 누르면<br>점수표와 감점 요인 Top 3가 바로 나타납니다.</p>
+            <p>왼쪽 7문항을 선택하고 <b>무료 점수 확인하기</b>를 누르면<br>5축 레이더·막대그래프와 100점 처방이 바로 나타납니다.</p>
           </div>
 
           <div class="result" id="geo-result" hidden>
@@ -625,31 +716,54 @@
                 <span class="grade-chip" id="geo-chip">보완형</span>
                 <h3 id="geo-headline">지금 <em id="geo-lost">0</em>점을 놓치고 있습니다.</h3>
                 <p id="geo-verdict"></p>
+                <p class="avg-line" id="geo-avg"></p>
+                <p class="ind-note" id="geo-ind-note" hidden></p>
               </div>
             </div>
-            <div class="bars" id="geo-bars"></div>
-            <div id="geo-ded-wrap">
-              <h4 class="sec-t">지금 놓치고 있는 점수 — 감점 요인 Top 3</h4>
-              <ol class="deds" id="geo-ded-list"></ol>
+
+            <div class="res-block">
+              <h4 class="res-k"><span class="n">01</span>INPUT · 입력하신 조건</h4>
+              <p class="in-line" id="geo-in-line"></p>
             </div>
-            <h4 class="sec-t">90점대로 올리는 3단 로드맵</h4>
-            <ol class="steps">
-              <li><span class="d">0~3일</span><strong>0원 첫 페이지</strong><span>0원 GEO 전자명함으로 첫 인덱스와 「하는 일·키워드」를 열기</span></li>
-              <li><span class="d">1주</span><strong>인용 근거 · 다국어</strong><span>C-1 질문형 홈페이지(30만~) · C-2 14개국어 쇼룸(60만)</span></li>
-              <li><span class="d">2주</span><strong>채널 · 후기</strong><span>A-1 17초 영상(80만~) · B 5채널 · 후기·사례 페이지</span></li>
-            </ol>
-            <div class="ctas">
-              <button class="btn gold" type="button" data-goto="card">무료 GEO 전자명함 만들기 (0원) →</button>
-              <a class="btn" href="https://shortsevolve.com/cube/" target="_blank" rel="noopener">C-1 · C-2 쇼룸 보기 →</a>
-              <a class="btn ghost" href="https://shortsevolve.com/#contact" target="_blank" rel="noopener">17초 영상 상담 →</a>
+
+            <div class="res-block">
+              <h4 class="res-k"><span class="n">02</span>OUTPUT · 5축 정밀 분석<small>총 <b id="geo-out-total">0</b> / 100</small></h4>
+              <div class="rd-wrap">
+                <div id="geo-radar"></div>
+                <div class="rd-side">
+                  <div class="rd-legend"><span><i class="lg-now"></i>내 점수</span><span><i class="lg-100"></i>100점 목표</span></div>
+                  <p class="rd-kv"><span>최강축</span><b id="geo-strong">-</b></p>
+                  <p class="rd-kv"><span>최약축</span><b id="geo-weak">-</b></p>
+                  <p class="why-line" id="geo-why"></p>
+                </div>
+              </div>
+              <div class="bars" id="geo-bars"></div>
+              <p class="iz-note">구간 — 부족 0~49% · 적정 50~79% · 우수 80~100% · 목표는 각 축 만점</p>
             </div>
-            <div class="capture">
-              <strong>이 진단 결과를 메일로 받아 보시겠어요?</strong>
-              <span class="csub">점수표와 개선 순서를 보내 드립니다. 입력 정보는 진단 안내 목적으로만 사용합니다.</span>
+
+            <div class="res-block">
+              <h4 class="res-k"><span class="n">03</span>SOLUTION · 100점 처방</h4>
+              <ol class="gaps" id="geo-gaps"></ol>
+              <div class="vs">
+                <div class="vs-row"><div class="vs-top"><span>현재 점수</span><b id="geo-vs-now-n">0점</b></div><div class="vs-bar"><i id="geo-vs-now"></i></div></div>
+                <div class="vs-row is-full"><div class="vs-top"><span>쇼츠 에볼브 세팅 후 예상</span><b>100점</b></div><div class="vs-bar"><i></i></div></div>
+              </div>
+              <p class="punch" id="geo-punch">이 구멍을 <b>쇼츠 에볼브</b>가 메워 <b>100점</b>을 만듭니다.</p>
+              <div class="ctas">
+                <a class="btn gold" href="#geo-capture">10초 무료 진단 신청 →</a>
+                <a class="btn" href="https://shortsevolve.com/starter/" target="_blank" rel="noopener">9.9만 원 스타터 보기 →</a>
+                <a class="btn ghost" href="https://shortsevolve.com/#contact" target="_blank" rel="noopener">상담 문의 →</a>
+              </div>
+              <p class="iz-note">※ 업계 평균 55점은 쇼츠 에볼브 GEO 자가진단 참고 기준선이며 공식 통계가 아닙니다.</p>
+            </div>
+
+            <div class="capture" id="geo-capture">
+              <strong>10초 무료 진단 신청 — 점수표와 100점 처방을 메일로 받아 보시겠어요?</strong>
+              <span class="csub">입력 정보는 진단 안내 목적으로만 사용합니다.</span>
               <div class="cap-row">
                 <input id="geo-mail" type="email" placeholder="이메일 주소" autocomplete="email" aria-label="이메일 주소">
                 <label class="consent"><input type="checkbox" id="geo-consent"> 개인정보 수집·이용 동의</label>
-                <button class="btn gold sm" type="button" id="geo-send">결과 받기</button>
+                <button class="btn gold sm" type="button" id="geo-send">무료 진단 신청 (10초)</button>
               </div>
               <p class="msg" id="geo-msg" role="status"></p>
               <p class="pnote">수집 항목: 회사·브랜드명, 이메일 · 이용 목적: 진단 결과·상담 안내 · 보유·이용 기간: 목적 달성 또는 동의 철회 시까지 · 동의 거부·철회: 동의를 거부하시거나 언제든 철회하실 수 있으며, 이 경우 진단 결과 발송이 제한됩니다. · <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a></p>
@@ -923,7 +1037,7 @@
           <h3>① 점수 확인</h3>
           <p class="flead">가입·결제 없이 바로 확인</p>
           <ul class="flist">
-            <li><b>① 생성형 검색(GEO) 무료 점수 진단</b><span>7문항 40초 → 100점 점수표 · 감점 요인 Top 3 · 0원</span></li>
+            <li><b>① 생성형 검색(GEO) 무료 점수 진단</b><span>7문항 40초 → 5축 레이더·막대그래프 · 100점 처방 · 0원</span></li>
             <li><b>② 미국·14개국 수출 1분 진단</b><span>5문항 → 예상 진출 적합도 · 10일 세팅 로드맵 · 0원</span></li>
             <li><b>③ 무료 GEO 전자명함 (1개국어 셀프 체험판)</b><span>자동 생성 · 하단 배지 포함 · .vcf 연락처 저장 · HTML 내려받기 · 0원</span></li>
           </ul>
@@ -934,8 +1048,7 @@
           <h3>② 개선 로드맵</h3>
           <p class="flead">무엇을 먼저 고치면 되는지 차근차근</p>
           <ul class="flist">
-            <li><b>점수표와 감점 요인 Top 3</b><span>지금 놓치고 있는 점수와 이유, 보완 방법을 함께 안내합니다.</span></li>
-            <li><b>90점대로 올리는 3단 로드맵</b><span>0~3일 → 1주 → 2주 순서로 무엇부터 시작할지 보여 드립니다.</span></li>
+            <li><b>5축 처방 · 100점 로드맵</b><span>부족한 축을 쇼츠 에볼브가 어떻게 메우는지 100점 처방으로 안내합니다.</span></li>
             <li><b>전문가 1:1 GEO 진단 (선택 · 10,000원)</b><span>크몽·재능넷에서 원하시는 분만 신청 — 전문가가 직접 작성하는 1:1 GEO 진단 보고서 + 배지 없는 1개국어 전자명함</span></li>
           </ul>
           <div class="fout">→ 결과를 메일로 받아 보시고 천천히 검토하셔도 됩니다.</div>
@@ -1088,98 +1201,139 @@
      ① 생성형 검색(GEO) 진단
      ════════════════════════════════════════ */
   var GEO_GRADES = [
-    {min: 85, g: '선점형', v: '생성형 검색이 이미 인용하기 좋은 구조입니다. 남은 것은 채널과 숏폼으로 언급을 넓히는 일.'},
-    {min: 65, g: '성장형', v: '기본은 있습니다. 빈 곳 2~3개만 채우면 90점대에 들어옵니다.'},
-    {min: 45, g: '보완형', v: '인용할 근거가 부족합니다. 지금 놓치고 있는 점수가 큽니다.'},
-    {min: 0,  g: '출발 전', v: '검색과 추천에서 브랜드가 보이지 않는 상태입니다. 첫 페이지부터 시작하세요.'}
+    {min: 85, g: '우수', v: 'AI 검색이 이미 인용하기 좋은 구조입니다. 남은 것은 채널·언급을 넓히는 일.'},
+    {min: 65, g: '보통', v: '기본은 있습니다. 빈 축 2~3개만 채우면 90점대에 들어옵니다.'},
+    {min: 45, g: '부족', v: '인용할 근거가 부족합니다. 지금 놓치고 있는 점수가 큽니다.'},
+    {min: 0,  g: '위험', v: '검색과 추천에서 브랜드가 보이지 않는 상태입니다. 첫 페이지부터 시작하세요.'}
   ];
   function geoGrade(s){
     for (var i = 0; i < GEO_GRADES.length; i++) { if (s >= GEO_GRADES[i].min) return GEO_GRADES[i]; }
     return GEO_GRADES[GEO_GRADES.length - 1];
   }
 
+  /* 팔레트·매핑 — GEO·AEO 5축 100점 */
+  var GEO_AVG = 55;
+  var GEO_CH_NAMES = {yt:'유튜브', ig:'인스타그램', tt:'틱톡', fb:'페이스북', x:'X(트위터)', blog:'네이버 블로그·카페'};
+  var GEO_IND_NOTES = {
+    '병원·의원': '진료과목·가격·절차 FAQ와 지역명 키워드를 질문형으로 정리하면 추천 인용이 늘어납니다.',
+    '치과·한의원': '진료 항목별 가격·보험·치료 과정을 질문형 FAQ로 정리하면 지역 검색 인용이 늘어납니다.',
+    '뷰티·화장품(K-뷰티)': '성분·사용법·피부 타입 FAQ와 14개국어 쇼룸이 해외 AI 추천의 핵심입니다.',
+    '건강기능식품·바이오': '성분·함량·섭취법과 FDA·시험성적서 링크를 글로 정리해 신뢰 근거를 쌓으세요.',
+    '식품·F&B·카페': '메뉴·가격·원산지·영업시간·주차를 구조화 데이터로 정리하면 지역 추천에 잡힙니다.',
+    '제조·공장·OEM': '설비·생산능력·인증·납기 기준을 표로 정리하면 B2B 검색 인용이 늘어납니다.',
+    '패션·잡화·주얼리': '소재·사이즈·관리법·배송·반품 FAQ와 룩북 콘텐츠가 구매 전환을 만듭니다.',
+    '커머스·쇼핑몰·브랜드': '상품 스펙·가격·배송·반품 FAQ를 텍스트로 정리하면 상품 페이지가 AI 답변에 인용됩니다.',
+    '프랜차이즈·가맹본부': '창업 비용·교육·본사 지원을 표로 정리한 가맹 FAQ가 예비 창업자 검색에 잡힙니다.',
+    '반려동물·펫': '성분·연령별 급여량·주의사항·후기를 글로 정리하면 보호자 검색에 인용됩니다.',
+    '유아·출산·키즈': '월령별 사용법·안전 인증·소재를 정리한 FAQ가 부모 검색의 신뢰를 만듭니다.',
+    '교육·학원·출판': '과정·기간·비용·후기를 질문형으로 정리하면 학부모 검색에 잡힙니다.',
+    '부동산·인테리어·건축': '시공 사례·평수별 비용·기간·절차 표가 지역 검색 인용의 핵심입니다.',
+    '세무·회계·법무·컨설팅': '사례별 절차·비용·준비서류 FAQ를 정리하면 전문가 추천에 인용됩니다.',
+    'IT·SaaS·스타트업': '기능·요금제·도입 사례를 비교 표로 정리하면 도입 검토자의 검색에 잡힙니다.',
+    '여행·숙박·레저': '요금·위치·이용 시간·환불 규정을 구조화해 정리하면 예약 전 검색에 인용됩니다.',
+    '스포츠·피트니스': '수업·가격·시간표·강사진을 정리한 FAQ가 지역 회원 검색에 잡힙니다.',
+    '기타': '가격·절차·위치·FAQ를 글로 정리하고 구조화 데이터로 표시하는 것부터 시작하세요.'
+  };
+
   function geoRead(){
     var brand = $('#g-brand').value.trim();
     var ind = $('#g-ind').value;
-    var site = ($('input[name="g-site"]:checked') || {}).value || 'none';
+    var aeo = parseInt(($('input[name="g-aeo"]:checked') || {}).value || '0', 10);
     var lang = parseInt(($('input[name="g-lang"]:checked') || {}).value || '0', 10);
-    var chs = $$('input[name="g-ch"]:checked').length;
-    var proof = parseInt(($('input[name="g-proof"]:checked') || {}).value || '0', 10);
-    var review = parseInt(($('input[name="g-review"]:checked') || {}).value || '0', 10);
-    var siteSc = ({none: 0, basic: 10, structured: 28})[site];
+    var chEls = $$('input[name="g-ch"]:checked');
+    var chs = chEls.length;
+    var chNames = chEls.map(function(el){ return GEO_CH_NAMES[el.value] || el.value; });
     var chSc = Math.min(chs * 4, 20);
+    var crawl = parseInt(($('input[name="g-crawl"]:checked') || {}).value || '0', 10);
+    var conv = parseInt(($('input[name="g-conv"]:checked') || {}).value || '0', 10);
     return {
-      brand: brand, ind: ind, site: site, lang: lang, chs: chs, proof: proof, review: review,
-      siteSc: siteSc, chSc: chSc, total: siteSc + lang + chSc + proof + review
+      brand: brand, ind: ind, aeo: aeo, lang: lang, chs: chs, chNames: chNames, chSc: chSc,
+      crawl: crawl, conv: conv,
+      total: aeo + chSc + lang + crawl + conv
     };
   }
 
-  function geoDeducts(d){
-    var items = [];
-    if (d.siteSc < 28) {
-      items.push({
-        lost: 28 - d.siteSc,
-        title: d.site === 'none' ? '홈페이지 없음' : '소개형 홈페이지',
-        why: d.site === 'none'
-          ? '생성형 검색이 인용할 「근거 페이지」가 없습니다.'
-          : '가격·절차·위치·FAQ가 글이 아니라 「문의」로만 있습니다.',
-        fix: d.site === 'none'
-          ? '질문형 소제목·표·FAQ·구조화 데이터를 갖춘 C-1 홈페이지(30만 원부터)로 인용 근거를 채우고, 먼저 0원 GEO 전자명함으로 첫 페이지를 여세요.'
-          : 'C-1 홈페이지에 가격·절차·위치·FAQ를 표로 정리하면 인용 근거가 생깁니다.',
-        href: 'https://shortsevolve.com/cube/', label: 'C-1 홈페이지 보기 →'
-      });
-    }
-    if (d.proof < 20) {
-      items.push({
-        lost: 20 - d.proof,
-        title: d.proof === 0 ? '인용 근거 없음' : '인용 근거 일부 부족',
-        why: '답변 엔진이 그대로 인용할 문장(가격·절차·위치·FAQ)이 페이지 안에 없습니다.',
-        fix: '질문형 소제목 + 첫 문단 답 + 표 + FAQ + 구조화 데이터를 한 페이지에 넣습니다. C-1 홈페이지 30만 원부터.',
-        href: 'https://shortsevolve.com/cube/', label: 'C-1 홈페이지 보기 →'
-      });
-    }
-    if (d.lang < 22) {
-      items.push({
-        lost: 22 - d.lang,
-        title: d.lang === 0 ? '국문만 운영' : '다국어 부족',
-        why: '국문뿐이라 14개국 검색과 추천에서 브랜드 이름이 잡히지 않습니다.',
-        fix: 'C-2 14개국어 글로벌 쇼룸(60만 원)으로 같은 제품 페이지를 14개 국어로 엽니다.',
-        href: 'https://shortsevolve.com/cube/', label: 'C-2 14개국어 쇼룸 보기 →'
-      });
-    }
-    if (d.chSc < 20) {
-      items.push({
-        lost: 20 - d.chSc,
-        title: d.chs === 0 ? '운영 채널 없음' : '채널 부족',
-        why: '브랜드 언급이 쌓이지 않아 추천 순위에서 밀립니다.',
-        fix: 'A-1 17초 영상(80만 원~)과 B 5채널 세팅(채널당 10만 원)으로 채널 5곳을 채웁니다.',
-        href: 'https://shortsevolve.com/cube/', label: '17초 영상 · 5채널 보기 →'
-      });
-    }
-    if (d.review < 10) {
-      items.push({
-        lost: 10 - d.review,
-        title: '후기·사례·수치 없음',
-        why: '신뢰 근거가 없어 추천에서 다른 곳에 밀립니다.',
-        fix: '후기·사례·숫자를 1페이지에 정리해 신뢰 근거를 남깁니다.',
-        href: 'https://shortsevolve.com/#contact', label: '상담 문의 →'
-      });
-    }
-    items.sort(function(a, b){ return b.lost - a.lost; });
-    return items;
+  function geoAxes(d){
+    return [
+      {name: 'AI 답변 인용 근거', sub: 'AEO', val: d.aeo, max: 25},
+      {name: '5대 채널 교차 신뢰', sub: 'GEO', val: d.chSc, max: 20},
+      {name: '글로벌 다국어 대응', sub: '', val: d.lang, max: 20},
+      {name: 'AI 크롤러 · 비교 근거', sub: '', val: d.crawl, max: 20},
+      {name: '즉시 전환 창구', sub: '', val: d.conv, max: 15}
+    ];
   }
 
-  function renderGeoBars(d){
-    var rows = [
-      {label: '홈페이지 구조', val: d.siteSc, max: 28},
-      {label: '인용 근거 (가격·절차·위치·FAQ)', val: d.proof, max: 20},
-      {label: '다국어 지원', val: d.lang, max: 22},
-      {label: '숏폼 · 채널', val: d.chSc, max: 20},
-      {label: '후기 · 사례 · 수치', val: d.review, max: 10}
-    ];
+  function geoGaps(d){
+    var g = [];
+    if (d.aeo < 25) g.push({
+      lost: 25 - d.aeo, name: 'AI 답변 인용 근거', pt: d.aeo + '/25',
+      state: d.aeo === 0 ? '인용할 글 없음' : '회사 소개 글만',
+      fix: 'C-1 질문형 홈페이지로 가격·절차·FAQ를 <em>JSON-LD·llms.txt</em>까지 구조화',
+      href: 'https://shortsevolve.com/cube/', label: 'C-1 보기 →'
+    });
+    if (d.chSc < 20) g.push({
+      lost: 20 - d.chSc, name: '5대 채널 교차 신뢰', pt: d.chSc + '/20',
+      state: d.chs === 0 ? '운영 채널 없음' : '운영 ' + d.chs + '곳 · 5곳 필요',
+      fix: 'A-1 17초 영상 + B 5채널 세팅으로 유튜브·인스타·틱톡·페북·X <em>5곳 운영</em>',
+      href: 'https://shortsevolve.com/cube/', label: '5채널 보기 →'
+    });
+    if (d.lang < 20) g.push({
+      lost: 20 - d.lang, name: '글로벌 다국어 대응', pt: d.lang + '/20',
+      state: d.lang === 0 ? '국문만' : (d.lang === 7 ? '2~3개 국어' : '7개 국어'),
+      fix: 'C-2 14개국어 쇼룸(60만 원)으로 <em>14개 언어 hreflang 색인</em>',
+      href: 'https://shortsevolve.com/cube/', label: 'C-2 보기 →'
+    });
+    if (d.crawl < 20) g.push({
+      lost: 20 - d.crawl, name: 'AI 크롤러 · 비교 근거', pt: d.crawl + '/20',
+      state: d.crawl === 0 ? '봇 허용·리뷰·수치 미비' : '봇 허용만 · 리뷰·수치 없음',
+      fix: 'robots.txt·llms.txt 개방 + <em>리뷰·수치·비교 근거</em> 페이지 세팅',
+      href: 'https://shortsevolve.com/guide/', label: 'GEO 가이드 →'
+    });
+    if (d.conv < 15) g.push({
+      lost: 15 - d.conv, name: '즉시 전환 창구', pt: d.conv + '/15',
+      state: d.conv === 0 ? '전환 창구 없음' : '홈페이지 문의 폼만',
+      fix: '<em>0원 GEO 전자명함 + C-6 링크허브</em>로 AI 답변 직후 문의·결제까지 연결',
+      href: '/free/#card', label: '전자명함 →'
+    });
+    g.sort(function(a, b){ return b.lost - a.lost; });
+    return g;
+  }
+
+  /* 5각형 레이더 — 순수 SVG (외부 라이브러리 없음) */
+  function geoRadar(rows){
+    var cx = 130, cy = 108, R = 74;
+    var ang = [-90, -18, 54, 126, 198];
+    function pt(i, r){ var a = ang[i] * Math.PI / 180; return (cx + Math.cos(a) * r).toFixed(1) + ',' + (cy + Math.sin(a) * r).toFixed(1); }
+    var grid = [0.25, 0.5, 0.75].map(function(k){
+      return '<polygon class="rd-grid" points="' + ang.map(function(_, i){ return pt(i, R * k); }).join(' ') + '"/>';
+    }).join('');
+    var outer = ang.map(function(_, i){ return pt(i, R); }).join(' ');
+    var axes = ang.map(function(a, i){
+      var r = a * Math.PI / 180;
+      return '<line class="rd-axis" x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(r) * R).toFixed(1) + '" y2="' + (cy + Math.sin(r) * R).toFixed(1) + '"/>';
+    }).join('');
+    var pts = rows.map(function(a, i){ var k = Math.max(0, Math.min(1, a.val / a.max)); return pt(i, R * k); });
+    var dots = rows.map(function(a, i){
+      if (a.val <= 0) return '';
+      var xy = pts[i].split(',');
+      return '<circle class="rd-dot" cx="' + xy[0] + '" cy="' + xy[1] + '" r="2.5"/>';
+    }).join('');
+    var labs = ['인용 근거', '5대 채널', '다국어', 'AI 크롤러', '전환 창구'];
+    var lx = [130, 219, 186, 74, 41], ly = [15, 80, 186, 186, 80];
+    var lab = labs.map(function(t, i){ return '<text class="rd-lab" x="' + lx[i] + '" y="' + ly[i] + '" text-anchor="middle">' + t + '</text>'; }).join('');
+    return '<svg class="radar-svg" viewBox="0 0 260 198" role="img" aria-label="GEO·AEO 5축 레이더 차트 — 내 점수와 100점 목표 비교">' +
+      grid + '<polygon class="rd-outer" points="' + outer + '"/>' + axes +
+      '<polygon class="rd-data" points="' + pts.join(' ') + '"/>' + dots + lab + '</svg>';
+  }
+
+  function renderGeoBars(rows){
     $('#geo-bars').innerHTML = rows.map(function(r){
-      var pct = Math.round(r.val / r.max * 100);
-      return '<div class="bar-row"><div class="bar-top"><span>' + r.label + '</span><span><b>' + r.val + '</b> / ' + r.max + '</span></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+      var pct = r.max ? Math.round(r.val / r.max * 100) : 0;
+      var zone = pct >= 80 ? '3' : (pct >= 50 ? '2' : '1');
+      var zt = zone === '3' ? '우수' : (zone === '2' ? '적정' : '부족');
+      return '<div class="bar-row"><div class="bar-top"><span>' + r.name + (r.sub ? ' <em class="bsub">' + r.sub + '</em>' : '') + '</span>' +
+        '<span><b>' + r.val + '</b> / ' + r.max + ' <em class="bz bz-' + zone + '">' + zt + '</em></span></div>' +
+        '<div class="ibar"><i style="width:' + pct + '%"></i><span class="it" style="left:50%"></span><span class="it" style="left:80%"></span></div></div>';
     }).join('');
   }
 
@@ -1193,31 +1347,67 @@
     $('#geo-err').textContent = '';
     var grade = geoGrade(d.total);
     var lost = 100 - d.total;
-    var ded = geoDeducts(d);
+    var gaps = geoGaps(d);
+    var rows = geoAxes(d);
 
     $('#geo-empty').hidden = true;
     $('#geo-result').hidden = false;
     $('#geo-score').textContent = d.total;
+    $('#geo-out-total').textContent = d.total;
     $('#geo-ring').style.strokeDashoffset = String(GEO_C * (1 - d.total / 100));
     $('#geo-chip').textContent = grade.g + ' · ' + d.brand;
     if (lost > 0) {
       $('#geo-headline').innerHTML = '지금 <em id="geo-lost">' + lost + '</em>점을 놓치고 있습니다.';
     } else {
-      $('#geo-headline').textContent = '감점 요인이 없습니다 — 100점 만점입니다.';
+      $('#geo-headline').textContent = '5축 모두 만점 — 100점입니다.';
     }
     $('#geo-verdict').textContent = grade.v;
-    renderGeoBars(d);
 
-    if (ded.length) {
-      $('#geo-ded-wrap').hidden = false;
-      $('#geo-ded-list').innerHTML = ded.slice(0, 3).map(function(it){
-        return '<li class="ded"><div class="ded-top"><span class="minus">-' + it.lost + '점</span><strong>' + it.title + '</strong></div>' +
-          '<p>' + it.why + '</p><p class="fix">' + it.fix + '</p>' +
-          '<a href="' + it.href + '" target="_blank" rel="noopener">' + it.label + '</a></li>';
-      }).join('');
+    var diff = d.total - GEO_AVG;
+    var pos = diff >= 15 ? '상위권' : (diff >= -10 ? '평균권' : '하위권');
+    $('#geo-avg').innerHTML = '업계 평균 <b>' + GEO_AVG + '점</b> 대비 <b>' + (diff >= 0 ? '+' : '') + diff + '점</b> · ' + pos;
+
+    var indNote = $('#geo-ind-note');
+    if (d.ind && GEO_IND_NOTES[d.ind]) {
+      indNote.innerHTML = '<b>업종 맞춤</b> · ' + GEO_IND_NOTES[d.ind];
+      indNote.hidden = false;
     } else {
-      $('#geo-ded-wrap').hidden = true;
+      indNote.hidden = true;
+      indNote.textContent = '';
     }
+
+    var aeoL = {25: '완비 (질문형 글 + JSON-LD·llms.txt)', 12: '일부 (회사 소개 글만)', 0: '없음'}[d.aeo] || '-';
+    var langL = {0: '국문만', 7: '2~3개 국어', 14: '7개 국어', 20: '14개 국어'}[d.lang] || '-';
+    var crawlL = {20: '완비 (봇 허용 + 리뷰·수치)', 10: '일부 (봇 허용만)', 0: '모르겠음 / 차단'}[d.crawl] || '-';
+    var convL = {15: '완비 (쇼룸 + 명함·문의)', 7: '일부 (문의 폼만)', 0: '없음'}[d.conv] || '-';
+    var chL = d.chs ? d.chNames.join('·') + ' (' + d.chs + '곳)' : '없음';
+    $('#geo-in-line').innerHTML = '<b>업종</b> ' + esc(d.ind || '미선택') + ' · <b>인용 근거</b> ' + esc(aeoL) +
+      ' · <b>다국어</b> ' + esc(langL) + ' · <b>채널</b> ' + esc(chL) + ' · <b>AI 크롤러·비교</b> ' + esc(crawlL) + ' · <b>전환 창구</b> ' + esc(convL);
+
+    $('#geo-radar').innerHTML = geoRadar(rows);
+    renderGeoBars(rows);
+
+    var sorted = rows.slice().sort(function(a, b){ return (a.val / a.max) - (b.val / b.max); });
+    $('#geo-weak').textContent = sorted[0].name + ' ' + sorted[0].val + '/' + sorted[0].max;
+    $('#geo-strong').textContent = sorted[sorted.length - 1].name + ' ' + sorted[sorted.length - 1].val + '/' + sorted[sorted.length - 1].max;
+
+    var top = gaps[0];
+    var weakA = sorted[0];
+    $('#geo-why').innerHTML = top
+      ? '이 인풋 때문에 총 <b>' + d.total + '점</b>이 나왔습니다. 가장 약한 축은 <b>' + weakA.name + ' ' + weakA.val + '/' + weakA.max + '</b>.'
+      : '이 인풋 때문에 <b>100점</b>이 나왔습니다. 모든 축이 만점입니다.';
+
+    $('#geo-gaps').innerHTML = gaps.length ? gaps.slice(0, 3).map(function(g){
+      return '<li class="gap"><span class="gp">-' + g.lost + '점</span><div class="gx"><b>' + g.name + '</b> <span class="cur">' + g.pt + ' · ' + g.state + '</span>' +
+        '<span class="fix">→ ' + g.fix + ' · <em>' + g.pt.split('/')[1] + '점 완성</em><a href="' + g.href + '"' + (/^https?:/.test(g.href) ? ' target="_blank" rel="noopener"' : '') + '>' + g.label + '</a></span></div></li>';
+    }).join('') : '<li class="allgood">감점 없음 — 5축 모두 만점(100점)입니다.</li>';
+
+    $('#geo-vs-now').style.width = d.total + '%';
+    $('#geo-vs-now-n').textContent = d.total + '점';
+    $('#geo-punch').innerHTML = gaps.length
+      ? '이 구멍을 <b>쇼츠 에볼브</b>가 메워 <b>100점</b>을 만듭니다.'
+      : '이미 <b>100점</b>입니다. 이 구성을 그대로 세팅해 드립니다.';
+
     var r = $('#geo-result');
     if (r.scrollIntoView) r.scrollIntoView({behavior: 'smooth', block: 'start'});
     window.__geoLast = d;
@@ -1235,12 +1425,12 @@
   });
   $('#geo-sample').addEventListener('click', function(){
     $('#g-brand').value = '온꿈 스페이스';
-    $('#g-ind').value = '커머스·쇼핑몰';
-    $('input[name="g-site"][value="basic"]').checked = true;
-    $('input[name="g-lang"][value="8"]').checked = true;
+    $('#g-ind').value = '커머스·쇼핑몰·브랜드';
+    $('input[name="g-aeo"][value="12"]').checked = true;
+    $('input[name="g-lang"][value="7"]').checked = true;
     $$('input[name="g-ch"]').forEach(function(c){ c.checked = ['yt', 'ig', 'tt'].indexOf(c.value) >= 0; });
-    $('input[name="g-proof"][value="9"]').checked = true;
-    $('input[name="g-review"][value="10"]').checked = true;
+    $('input[name="g-crawl"][value="10"]').checked = true;
+    $('input[name="g-conv"][value="7"]').checked = true;
     runGeo();
   });
   $('#geo-send').addEventListener('click', function(){
@@ -1256,14 +1446,15 @@
     var prev = btn.textContent;
     btn.textContent = '보내는 중…';
     var grade = geoGrade(d.total);
-    var ded = geoDeducts(d).slice(0, 3).map(function(it){ return it.title + '(-' + it.lost + ')'; }).join(' / ');
+    var gapStr = geoGaps(d).slice(0, 3).map(function(g){ return g.name + '(-' + g.lost + ')'; }).join(' / ');
     saveLead({
       _subject: '[에볼브 링크 · GEO 진단] ' + (d.brand || '-') + ' · ' + d.total + '점 · ' + grade.g,
       '구분': '1단계①-GEO 진단',
       '회사·브랜드': d.brand || '-',
       '업종': d.ind || '-',
+      '운영 채널': (d.chNames && d.chNames.length ? d.chNames.join(', ') + ' (' + d.chs + '곳)' : '없음'),
       '점수·등급': d.total + '점 · ' + grade.g,
-      '감점 요인 Top 3': ded || '-',
+      '감점 요인 Top 3': gapStr || '-',
       '이메일': mail,
       '동의여부': '동의',
       Email: mail
@@ -1272,7 +1463,7 @@
       btn.textContent = prev;
       if (sent) {
         msg.className = 'msg';
-        msg.textContent = '접수되었습니다. 점수표와 개선 순서를 메일로 보내 드립니다.';
+        msg.textContent = '접수되었습니다. 점수표와 100점 처방을 메일로 보내 드립니다.';
         if (typeof gtag === 'function') gtag('event', 'lm_lead', { type: 'GEO', score: d.total });
       } else {
         msg.className = 'msg err';
