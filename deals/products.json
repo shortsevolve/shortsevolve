@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1",
   "mode": "live",
-  "updated_at": "2026-12-23T02:52:00+09:00",
+  "updated_at": "2026-12-24T04:35:00+09:00",
   "brand": {
     "name_ko": "쇼츠 에볼브",
     "name_en": "SHORTS EVOLVE",
@@ -16,13 +16,14 @@
     "logo": "https://shortsevolve.com/deals/assets/logo.jpg",
     "country": "KR",
     "max_products": 5,
-    "description": "쇼츠 에볼브 자체 디지털 상품 2종 — 1호 14개국어 디지털 명함 + 링크허브 1+1 스타터(99,000원) · 2호 전용 로고 + 5초 3D 모션 로고(49,000원) · 72시간 타임딜"
+    "description": "쇼츠 에볼브 자체 디지털 상품 3종 — 1호 14개국어 디지털 명함 + 링크허브 1+1 스타터(99,000원 · 24시간 먼저 써 보고 결제) · 2호 C 블록 14개국어 AI 웹 쇼룸(130,000원 · 72시간 먼저 써 보고 결제) · 3호 전용 로고 + 5초 3D 모션 로고(49,000원 · 시안 확인 후 결제) · 72시간 타임딜"
   },
   "rotation": {
     "mode": "one_table",
     "enabled": false,
     "order": [
       "starter-1plus1",
+      "showroom-72h",
       "logo-3d-motion"
     ],
     "interval_days": 1,
@@ -118,6 +119,86 @@
     {
       "slot": 2,
       "id": "SE-TD-02",
+      "slug": "showroom-72h",
+      "active": true,
+      "global_shipping": true,
+      "brand": "쇼츠 에볼브",
+      "gtin": "",
+      "availability": "in stock",
+      "availability_date": "",
+      "price_krw": 130000,
+      "price_usd": 99,
+      "price_regular_krw": 1300000,
+      "price_regular_usd": 999,
+      "image": "https://shortsevolve.com/deals/assets/showroom-72h-deal.jpg",
+      "video": {
+        "enabled": false,
+        "url": "",
+        "poster": "",
+        "duration_iso": "PT72H"
+      },
+      "i18n": {
+        "ko": {
+          "title": "[72시간 먼저 써 보고 결제] 2호 · 14개국어 AI 웹 쇼룸 — 130,000원 셀프 키트",
+          "line": "원가 0원·회수 100% 가능한 C 블록(14개국어 AI 웹 쇼룸)만 독립 상품으로 출격했습니다. 72시간(3일) 동안 우리 도메인 체험 링크로 먼저 써 보시고, 마음에 드실 때 결제하시면 원본 HTML 전체와 영구 링크를 100% 인계합니다. 쇼룸 본체(홈·상품·FAQ·약관) 14개국어 + 국내외 결제 연결 + 모바일 명함·링크허브 포함. 체험 중에는 원본 다운로드·코드 복사가 잠깁니다."
+        },
+        "en": {
+          "title": "[Try 72 hours, then pay] Deal 02 — 14-Language AI Web Showroom · ₩130,000 Self Kit",
+          "line": "Only the C Block (14-language AI web showroom) — zero cost, 100% recoverable — has launched as a standalone product. Try it for 72 hours (3 days) on our domain trial link, and when you love it, pay to receive the full original HTML and a permanent link. Showroom body (home, products, FAQ, terms) in 14 languages + domestic & global payment links + mobile card and link hub included. Original download and code copy stay locked during the trial."
+        },
+        "ja": {
+          "title": "【まず72時間試してから決済】第2弾 · 14言語AIウェブショールーム — 130,000ウォン セルフキット",
+          "line": "原価0円・回収100%可能なCブロック（14言語AIウェブショールーム）だけを独立商品として出撃しました。72時間（3日）、当社ドメインの体験リンクで先に試し、気に入ったら決済すると原本HTML全体と永久リンクを100%お渡しします。ショールーム本体（ホーム・商品・FAQ・規約）の14言語＋国内・海外決済＋モバイル名刺・リンクハブを含みます。体験中は原本ダウンロード・コードコピーはロックされます。"
+        },
+        "zh": {
+          "title": "【先试72小时再付款】第2号 · 14语种 AI 网页展厅 — 130,000韩元 自助套件",
+          "line": "只有零成本·100%可回收的 C 模块（14语种 AI 网页展厅）作为独立商品出击。先在我们的域名体验链接试用72小时（3天），满意后付款即100%交付完整原HTML与永久链接。含展厅本体（首页·商品·FAQ·条款）14语种 + 国内外汇款 + 手机名片·链接中心。试用期间原HTML下载与代码复制保持锁定。"
+        },
+        "es": {
+          "title": "[Pruebe 72 horas y luego pague] Producto 02 — Showroom web AI en 14 idiomas · Kit Self ₩130.000",
+          "line": "Solo el Bloque C (showroom web AI en 14 idiomas) — coste 0 y 100% recuperable — se lanzó como producto independiente. Pruébelo 72 horas (3 días) en nuestro enlace de prueba y, si le gusta, pague para recibir el HTML original completo y un enlace permanente al 100%. Incluye showroom (inicio, productos, FAQ, términos) en 14 idiomas + pagos nacionales e internacionales + tarjeta móvil y hub de enlaces. Durante la prueba, la descarga del original y la copia del código quedan bloqueadas."
+        },
+        "fr": {
+          "title": "[Essai 72 h puis paiement] Produit 02 — Showroom web IA en 14 langues · Kit Self ₩130 000",
+          "line": "Seul le Bloc C (showroom web IA en 14 langues) — coût 0, 100 % récupérable — est lancé en produit indépendant. Essayez-le 72 heures (3 jours) sur notre lien d'essai et, s'il vous plaît, payez pour recevoir tout le HTML original et un lien permanent à 100 %. Comprend le showroom (accueil, produits, FAQ, conditions) en 14 langues + paiements locaux et internationaux + carte mobile et hub de liens. Pendant l'essai, le téléchargement de l'original et la copie du code sont verrouillés."
+        },
+        "hi": {
+          "title": "[पहले 72 घंटे आज़माएँ, फिर भुगतान] प्रोडक्ट 02 — 14-भाषा AI वेब शोरूम · ₩130,000 सेल्फ़ किट",
+          "line": "केवल C ब्लॉक (14-भाषा AI वेब शोरूम) — लागत 0, 100% वसूली योग्य — एक स्वतंत्र उत्पाद के रूप में लॉन्च हुआ है। 72 घंटे (3 दिन) हमारे डोमेन ट्रायल लिंक पर आज़माएँ और पसंद आने पर भुगतान करके पूरा मूल HTML व स्थायी लिंक 100% प्राप्त करें। शोरूम बॉडी (होम, उत्पाद, FAQ, शर्तें) 14 भाषाओं में + घरेलू व अंतरराष्ट्रीय भुगतान + मोबाइल कार्ड व लिंक हब शामिल। ट्रायल के दौरान मूल डाउनलोड व कोड कॉपी लॉक रहते हैं।"
+        },
+        "de": {
+          "title": "[Erst 72 Stunden testen, dann zahlen] Produkt 02 — KI-Web-Showroom in 14 Sprachen · ₩130.000 Self-Kit",
+          "line": "Nur der C-Block (KI-Web-Showroom in 14 Sprachen) — 0 Kosten, 100 % einholbar — ist als eigenständiges Produkt gestartet. Testen Sie 72 Stunden (3 Tage) über unseren Domänen-Testlink und zahlen Sie, wenn es Ihnen gefällt, um das vollständige Original-HTML und einen dauerhaften Link zu 100 % zu erhalten. Inklusive Showroom (Start, Produkte, FAQ, AGB) in 14 Sprachen + nationale & internationale Zahlungen + mobile Karte und Link-Hub. Während des Tests bleiben Original-Download und Code-Kopieren gesperrt."
+        },
+        "ar": {
+          "title": "[جرّب 72 ساعة ثم ادفع] المنتج 02 — صالة عرض ويب بالذكاء الاصطناعي بـ14 لغة · حزمة ذاتية ₩130,000",
+          "line": "كتلة C فقط (صالة عرض ويب بالذكاء الاصطناعي بـ14 لغة) — بتكلفة 0 واسترداد 100% — انطلقت كمنتج مستقل. جرّبها 72 ساعة (3 أيام) عبر رابط التجربة على نطاقنا، وإذا أعجبك ادفع لتستلم كامل HTML الأصلي ورابطًا دائمًا بنسبة 100%. تشمل صالة العرض (الرئيسية، المنتجات، الأسئلة الشائعة، الشروط) بـ14 لغة + الدفع المحلي والدولي + بطاقة الجوال ومركز الروابط. أثناء التجربة يبقى تنزيل الأصل ونسخ الكود مقفلين."
+        },
+        "pt": {
+          "title": "[Experimente 72 horas e depois pague] Produto 02 — Showroom web de IA em 14 idiomas · Kit Self ₩130.000",
+          "line": "Só o Bloco C (showroom web de IA em 14 idiomas) — custo 0, 100% recuperável — estreou como produto independente. Experimente 72 horas (3 dias) no nosso link de teste e, se gostar, pague para receber todo o HTML original e um link permanente. Inclui showroom (início, produtos, FAQ, termos) em 14 idiomas + pagamentos nacionais e internacionais + cartão móvel e hub de links. Durante o teste, o download do original e a cópia do código ficam bloqueados."
+        },
+        "it": {
+          "title": "[Prova 72 ore e poi paga] Prodotto 02 — Showroom web IA in 14 lingue · Kit Self ₩130.000",
+          "line": "Solo il Blocco C (showroom web IA in 14 lingue) — costo 0, recupero 100% — è stato lanciato come prodotto indipendente. Provalo 72 ore (3 giorni) sul nostro link di prova e, se ti piace, paga per ricevere tutto l'HTML originale e un link permanente al 100%. Include showroom (home, prodotti, FAQ, termini) in 14 lingue + pagamenti nazionali e internazionali + biglietto mobile e hub di link. Durante la prova, download dell'originale e copia del codice restano bloccati."
+        },
+        "th": {
+          "title": "[ลองใช้ 72 ชั่วโมงก่อนแล้วค่อยจ่าย] สินค้า 02 — โชว์รูมเว็บ AI 14 ภาษา · ชุดเซลฟ์ ₩130,000",
+          "line": "เฉพาะบล็อก C (โชว์รูมเว็บ AI 14 ภาษา) — ต้นทุน 0 กู้คืนได้ 100% — ออกเป็นสินค้าอิสระแล้ว ลองใช้ 72 ชั่วโมง (3 วัน) ผ่านลิงก์ทดลองบนโดเมนของเรา พอใจแล้วค่อยจ่ายเพื่อรับ HTML ต้นฉบับทั้งหมดและลิงก์ถาวร 100% รวมโชว์รูม (หน้าแรก สินค้า FAQ ข้อกำหนด) 14 ภาษา + ชำระเงินในและต่างประเทศ + นามบัตรมือถือและฮับลิงก์ ระหว่างทดลองการดาวน์โหลดต้นฉบับและการคัดลอกโค้ดจะถูกล็อก"
+        },
+        "id": {
+          "title": "[Coba 72 jam lalu bayar] Produk 02 — Showroom web AI 14 bahasa · Kit Self ₩130.000",
+          "line": "Hanya Blok C (showroom web AI 14 bahasa) — biaya 0, 100% kembali — diluncurkan sebagai produk mandiri. Coba 72 jam (3 hari) lewat tautan uji coba domain kami dan, jika suka, bayar untuk menerima seluruh HTML asli dan tautan permanen 100%. Termasuk showroom (beranda, produk, FAQ, ketentuan) dalam 14 bahasa + pembayaran domestik & internasional + kartu mobile dan hub tautan. Selama uji coba, unduh asli dan salin kode terkunci."
+        },
+        "vi": {
+          "title": "[Dùng thử 72 giờ rồi thanh toán] Sản phẩm 02 — Showroom web AI 14 ngôn ngữ · Bộ Self ₩130.000",
+          "line": "Chỉ Khối C (showroom web AI 14 ngôn ngữ) — chi phí 0, thu hồi 100% — đã ra mắt thành sản phẩm độc lập. Dùng thử 72 giờ (3 ngày) qua liên kết dùng thử trên tên miền của chúng tôi, nếu thích hãy thanh toán để nhận toàn bộ HTML gốc và liên kết vĩnh viễn 100%. Gồm showroom (trang chủ, sản phẩm, FAQ, điều khoản) bằng 14 ngôn ngữ + thanh toán trong & ngoài nước + danh thiếp di động và hub liên kết. Trong thời gian dùng thử, tải bản gốc và sao chép mã bị khóa."
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "id": "SE-TD-03",
       "slug": "logo-3d-motion",
       "active": true,
       "global_shipping": true,
@@ -138,59 +219,59 @@
       },
       "i18n": {
         "ko": {
-          "title": "[72시간 타임딜] 2호 · 전용 로고 + 5초 3D 모션 로고",
+          "title": "[72시간 타임딜] 3호 · 전용 로고 + 5초 3D 모션 로고",
           "line": "로고와 5초 3D 모션 로고만 필요하신 분을 위한 전용 상품입니다. 브랜드에 맞춘 전용 로고 1종과 5초 동안 살아 움직이는 3D 모션 로고 1종을 제작해 드립니다. 1호 스타터의 얼리버드 사은품과는 별개의 상품입니다."
         },
         "en": {
-          "title": "[72-Hour Time Deal] Deal 02 — Custom Logo + 5-Second 3D Motion Logo",
+          "title": "[72-Hour Time Deal] Deal 03 — Custom Logo + 5-Second 3D Motion Logo",
           "line": "A dedicated product for anyone who needs only a logo and a 5-second 3D motion logo. You get one custom logo matched to your brand plus one 5-second animated 3D motion logo, made by hand and checked before delivery. A separate product from the Deal 01 starter early-bird gift."
         },
         "ja": {
-          "title": "【72時間タイムセール】第2弾 · 専用ロゴ + 5秒3Dモーションロゴ",
+          "title": "【72時間タイムセール】第3弾 · 専用ロゴ + 5秒3Dモーションロゴ",
           "line": "ロゴと5秒3Dモーションロゴだけ必要な方向けの専用商品です。ブランドに合わせた専用ロゴ1種と、5秒間動く3Dモーションロゴ1種を制作します。第1弾スターターのアーリーバード特典とは別の商品です。"
         },
         "zh": {
-          "title": "【72小时限时特卖】第2号 · 专属标志 + 5秒3D动态标志",
+          "title": "【72小时限时特卖】第3号 · 专属标志 + 5秒3D动态标志",
           "line": "专为只需要标志和5秒3D动态标志的客户准备的专属商品。为您制作1款贴合品牌的专属标志和1款5秒动态3D标志。本商品与第1号入门套装的早鸟赠品是分开的商品。"
         },
         "es": {
-          "title": "[Oferta 72 horas] Producto 02 — Logo personalizado + logo animado 3D de 5 s",
+          "title": "[Oferta 72 horas] Producto 03 — Logo personalizado + logo animado 3D de 5 s",
           "line": "Producto dedicado para quien solo necesita un logo y un logo animado 3D de 5 segundos. Incluye un logo personalizado para tu marca y un logo animado 3D de 5 segundos, hechos a mano y revisados antes de la entrega. Producto independiente del regalo early bird del starter 01."
         },
         "fr": {
-          "title": "[Offre 72 heures] Produit 02 — Logo personnalisé + logo animé 3D de 5 s",
+          "title": "[Offre 72 heures] Produit 03 — Logo personnalisé + logo animé 3D de 5 s",
           "line": "Produit dédié à ceux qui n'ont besoin que d'un logo et d'un logo animé 3D de 5 secondes. Vous recevez un logo personnalisé adapté à votre marque et un logo animé 3D de 5 secondes, réalisés à la main et vérifiés avant livraison. Produit distinct du cadeau early bird du starter 01."
         },
         "hi": {
-          "title": "[72-घंटे टाइम डील] प्रोडक्ट 02 — कस्टम लोगो + 5-सेकंड 3D मोशन लोगो",
+          "title": "[72-घंटे टाइम डील] प्रोडक्ट 03 — कस्टम लोगो + 5-सेकंड 3D मोशन लोगो",
           "line": "सिर्फ़ लोगो और 5-सेकंड 3D मोशन लोगो चाहिए उनके लिए समर्पित उत्पाद। आपके ब्रांड के अनुसार 1 कस्टम लोगो और 5 सेकंड तक चलने वाला 1 3D मोशन लोगो हाथ से बनाकर, जाँच के बाद दिया जाता है। यह प्रोडक्ट 01 स्टार्टर के अर्ली-बर्ड गिफ़्ट से अलग उत्पाद है।"
         },
         "de": {
-          "title": "[72-Stunden-Deal] Produkt 02 — Individuelles Logo + 5-Sekunden-3D-Bewegungslogo",
+          "title": "[72-Stunden-Deal] Produkt 03 — Individuelles Logo + 5-Sekunden-3D-Bewegungslogo",
           "line": "Ein eigenes Produkt für alle, die nur ein Logo und ein 5-Sekunden-3D-Bewegungslogo brauchen. Sie erhalten ein auf Ihre Marke abgestimmtes individuelles Logo und ein 5 Sekunden langes 3D-Bewegungslogo, von Hand gefertigt und vor der Lieferung geprüft. Ein separates Produkt, unabhängig vom Early-Bird-Geschenk des Starters 01."
         },
         "ar": {
-          "title": "[عرض 72 ساعة] المنتج 02 — شعار مخصص + شعار حركة ثلاثي الأبعاد مدته 5 ثوانٍ",
+          "title": "[عرض 72 ساعة] المنتج 03 — شعار مخصص + شعار حركة ثلاثي الأبعاد مدته 5 ثوانٍ",
           "line": "منتج خاص لمن يحتاج فقط إلى شعار وشعار حركة ثلاثي الأبعاد مدته 5 ثوانٍ. تحصل على شعار مخصص واحد يناسب علامتك التجارية وشعار حركة ثلاثي الأبعاد واحد مدته 5 ثوانٍ، يُصنع يدويًا ويُراجع قبل التسليم. منتج مستقل عن هدية الحجز المبكر للباقة 01."
         },
         "pt": {
-          "title": "[Oferta 72 horas] Produto 02 — Logo personalizado + logo animado 3D de 5 s",
+          "title": "[Oferta 72 horas] Produto 03 — Logo personalizado + logo animado 3D de 5 s",
           "line": "Produto dedicado para quem precisa apenas de um logo e de um logo animado 3D de 5 segundos. Você recebe um logo personalizado para a sua marca e um logo animado 3D de 5 segundos, feitos à mão e conferidos antes da entrega. Produto independente do brinde early bird do starter 01."
         },
         "it": {
-          "title": "[Offerta 72 ore] Prodotto 02 — Logo personalizzato + logo animato 3D di 5 s",
+          "title": "[Offerta 72 ore] Prodotto 03 — Logo personalizzato + logo animato 3D di 5 s",
           "line": "Prodotto dedicato a chi ha bisogno solo di un logo e di un logo animato 3D di 5 secondi. Ricevi un logo personalizzato per il tuo marchio e un logo animato 3D di 5 secondi, realizzati a mano e verificati prima della consegna. Prodotto indipendente dall'omaggio early bird dello starter 01."
         },
         "th": {
-          "title": "[ดีล 72 ชั่วโมง] สินค้า 02 — โลโก้เฉพาะแบรนด์ + โลโก้เคลื่อนไหว 3D 5 วินาที",
+          "title": "[ดีล 72 ชั่วโมง] สินค้า 03 — โลโก้เฉพาะแบรนด์ + โลโก้เคลื่อนไหว 3D 5 วินาที",
           "line": "สินค้าเฉพาะสำหรับคนที่ต้องการเพียงโลโก้และโลโก้เคลื่อนไหว 3D 5 วินาที รับโลโก้เฉพาะแบรนด์ 1 แบบ และโลโก้เคลื่อนไหว 3D 5 วินาที 1 แบบ ผลิตด้วยมือและตรวจสอบก่อนส่งมอบ เป็นสินค้าแยกต่างหากจากของแถม early bird ของสตาร์ทเตอร์ 01"
         },
         "id": {
-          "title": "[Promo 72 Jam] Produk 02 — Logo khusus + logo animasi 3D 5 detik",
+          "title": "[Promo 72 Jam] Produk 03 — Logo khusus + logo animasi 3D 5 detik",
           "line": "Produk khusus untuk yang hanya membutuhkan logo dan logo animasi 3D 5 detik. Anda mendapat satu logo khusus sesuai merek dan satu logo animasi 3D 5 detik, dibuat manual dan diperiksa sebelum dikirim. Produk ini terpisah dari bonus early bird starter 01."
         },
         "vi": {
-          "title": "[Ưu đãi 72 giờ] Sản phẩm 02 — Logo riêng + logo chuyển động 3D 5 giây",
+          "title": "[Ưu đãi 72 giờ] Sản phẩm 03 — Logo riêng + logo chuyển động 3D 5 giây",
           "line": "Sản phẩm riêng dành cho người chỉ cần logo và logo chuyển động 3D 5 giây. Bạn nhận 1 logo riêng theo thương hiệu và 1 logo chuyển động 3D 5 giây, làm thủ công và kiểm tra trước khi giao. Sản phẩm tách biệt với quà early bird của gói khởi đầu 01."
         }
       }

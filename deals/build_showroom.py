@@ -3223,6 +3223,7 @@ window.addEventListener('hashchange', function () {
 </script>
 <script src="/config/se-track.js" defer></script>
 <script src="/config/se-chat.js" defer></script>
+<script src="/config/se-viral-loop.js" defer></script>
 </body>
 </html>
 '''
@@ -3244,7 +3245,8 @@ def build_feed_xml(data, currency="KRW"):
             link = f'https://shortsevolve.com/deals/{s["slug"]}/'
         else:
             _main_td = (data.get("timedeal") or {}).get("id")
-            link = 'https://shortsevolve.com/deals/en/' + ('' if s.get("id") == _main_td else '#deal2')
+            _anchor = '' if s.get("id") == _main_td else ('#deal2' if s.get("id") == 'SE-TD-02' else '#deal3')
+            link = 'https://shortsevolve.com/deals/en/' + _anchor
         gtin_block = f'      <g:gtin>{esc(s["gtin"])}</g:gtin>\n' if s.get("gtin") else '      <g:identifier_exists>no</g:identifier_exists>\n'
         brand = _brand_name(data, s)
         brand_block = f'      <g:brand>{esc(brand)}</g:brand>\n' if brand else ''
@@ -3965,7 +3967,7 @@ TD_JS = r"""
     });
   }
 
-  /* ── 2호 시안 확인 후 결제 신청 모달 ── */
+  /* ── 3호 시안 확인 후 결제 신청 모달 ── */
   var modal2 = document.getElementById('tdModal2');
   if (modal2) {
     var P2 = TD.p2 || {};
@@ -4038,16 +4040,16 @@ TD_JS = r"""
         return;
       }
       var payload2 = {
-        _subject: '[2호 시안 확인 신청] ' + p2Title + ' — ' + name,
+        _subject: '[3호 시안 확인 신청] ' + p2Title + ' — ' + name,
         _gotcha: '',
-        '신청 구분': '에볼브 게이트 2호 시안 확인 신청',
-        '상품': 'SE-TD-02 ' + p2Title,
+        '신청 구분': '에볼브 게이트 3호 시안 확인 신청',
+        '상품': 'SE-TD-03 ' + p2Title,
         '성함': name,
         '휴대폰 번호': phone,
         '이메일': email,
         '브랜드/업체명': brand || '-',
         '로고 참고 메모': memo || '-',
-        '신청 위치': 'deals 2호 시안 확인 (' + TD.code + ')',
+        '신청 위치': 'deals 3호 시안 확인 (' + TD.code + ')',
         '개인정보 동의': '동의',
         email: email, name: name, phone: phone
       };
@@ -4068,7 +4070,7 @@ TD_JS = r"""
         if (fallbackMail2) {
           var body2 = 'SE-TD-02 ' + p2Title + '\n' + I.f_name + ': ' + name + '\n' + I.f_phone + ': ' + phone + '\n' + I.f_email + ': ' + email +
             '\n' + (P2.f_brand || '') + ': ' + (brand || '-') + '\n' + (P2.f_memo || '') + ': ' + (memo || '-');
-          fallbackMail2.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent('[2호 시안 확인 신청] ' + p2Title) + '&body=' + encodeURIComponent(body2);
+          fallbackMail2.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent('[3호 시안 확인 신청] ' + p2Title) + '&body=' + encodeURIComponent(body2);
         }
       }
     });
@@ -4248,13 +4250,67 @@ def _td_jsonld(data, code, t, canonical):
 
 
 def _td_slot2(data):
-    """2호 상품 슬롯(타임딜 1호가 아닌 active 슬롯) — 없으면 None."""
+    """2호 상품 슬롯(C 블록 14개국어 AI 웹 쇼룸 — 타임딜 1호가 아닌 첫 active 슬롯) — 없으면 None."""
     td = data.get("timedeal") or {}
     main_id = td.get("id")
     for s in data.get("slots", []):
         if s.get("active") and s.get("id") != main_id:
             return s
     return None
+
+
+def _td_slot3(data):
+    """3호 상품 슬롯(전용 로고 + 5초 3D 모션 로고) — 없으면 None."""
+    td = data.get("timedeal") or {}
+    main_id = td.get("id")
+    rest = [s for s in data.get("slots", []) if s.get("active") and s.get("id") != main_id]
+    return rest[1] if len(rest) > 1 else None
+
+
+def _viral_ld_json(reviews):
+    """실제 제출된 후기만 담는 Review/AggregateRating JSON-LD (가짜 후기·허위 별점 0건)."""
+    items = []
+    rated = []
+    for i, r in enumerate(reviews or []):
+        text = str(r.get("text") or r.get("reviewBody") or "").strip()
+        if not text:
+            continue
+        rev = {"@type": "Review", "reviewBody": text,
+               "author": {"@type": "Person", "name": str(r.get("name") or "Anonymous")}}
+        ts = str(r.get("ts") or r.get("date") or "").strip()
+        if ts[:10]:
+            rev["datePublished"] = ts[:10]
+        try:
+            rt = int(float(r.get("rating") or 0))
+        except Exception:
+            rt = 0
+        if 1 <= rt <= 5:
+            rev["reviewRating"] = {"@type": "Rating", "ratingValue": str(rt), "bestRating": "5", "worstRating": "1"}
+            rated.append(rt)
+        items.append({"@type": "ListItem", "position": i + 1, "item": rev})
+    graph = [{"@type": "ItemList", "name": "실제 체험 후기 (actual submitted reviews only)",
+              "numberOfItems": len(items), "itemListElement": items}]
+    if rated:
+        graph.append({"@type": "Product", "name": "쇼츠 에볼브",
+                      "aggregateRating": {"@type": "AggregateRating",
+                                          "ratingValue": f"{sum(rated) / len(rated):.1f}",
+                                          "reviewCount": len(rated), "bestRating": "5", "worstRating": "1"}})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+
+
+def _viral_block(track="general", code="ko", reviews=None):
+    """무한 순환 엔진(se-viral-loop.js) 마운트 + 정직한 Review JSON-LD 컨테이너."""
+    builtin = []
+    for r in (reviews or []):
+        t = str(r.get("text") or r.get("reviewBody") or "").strip()
+        if t:
+            builtin.append({"text": t, "name": str(r.get("name") or ""), "rating": r.get("rating") or 0,
+                            "ts": str(r.get("ts") or r.get("date") or "")})
+    btxt = json.dumps(builtin, ensure_ascii=False).replace("</", "<\\/")
+    ld = _viral_ld_json(builtin)
+    return (f'<div data-se-viral-loop data-track="{track}" data-lang="{code}"></div>\n'
+            f'<script type="application/json" id="se-viral-builtin-reviews">{btxt}</script>\n'
+            f'<script type="application/ld+json" id="se-viral-review-jsonld">{ld}</script>')
 
 
 def _td_money(v, code):
@@ -4865,7 +4921,9 @@ def render_td_page(data, code, slot=None):
     indexable = bool(td.get("indexable"))
     hold = bool(td.get("hold"))
     slot2 = _td_slot2(data)
+    slot3 = _td_slot3(data)
     p2 = (t.get("p2") or {}) if slot2 else {}
+    p3 = (t.get("p3") or {}) if slot3 else {}
     robots = '<meta name="robots" content="index, follow">' if (mode == "live" and indexable) else '<meta name="robots" content="noindex, nofollow">'
     direction = "rtl" if code in RTL_LANGS else "ltr"
     arrow = "&#8592;" if direction == "rtl" else "&#8594;"
@@ -4886,6 +4944,8 @@ def render_td_page(data, code, slot=None):
     jsonld = _td_jsonld(data, code, t, canonical)
     if slot2:
         jsonld = jsonld + "\n" + _td2_jsonld(data, slot2, code, canonical + "#deal2")
+    if slot3:
+        jsonld = jsonld + "\n" + _td2_jsonld(data, slot3, code, canonical + "#deal3")
 
     rail = build_lang_dropdown(code)
 
@@ -4893,8 +4953,10 @@ def render_td_page(data, code, slot=None):
     units = t["units"]
 
     p2_block = ""
+    p3_block = ""
     modal2_html = ""
     p2_title = ""
+    p3_title = ""
     if slot2:
         p2_loc = (slot2.get("i18n") or {}).get(code) or (slot2.get("i18n") or {}).get("ko") or {}
         p2_title = p2_loc.get("title", "")
@@ -4932,7 +4994,7 @@ def render_td_page(data, code, slot=None):
             <span class="td-save">{esc(p2.get("save_label") or t["deal_label"])}</span>
           </div>
           <div class="cta-wrap">
-            <button class="btn" type="button" id="td2MainCta" data-td2-open>{esc(p2.get("cta", ""))} <span aria-hidden="true">{arrow}</span></button>
+            <a class="btn" href="/deals/showroom-72h/">{esc(p2.get("cta", ""))} <span aria-hidden="true">{arrow}</span></a>
             <p class="cta-note">{esc(p2.get("cta_note", ""))}</p>
           </div>
         </div>
@@ -4941,7 +5003,53 @@ def render_td_page(data, code, slot=None):
   </section>
 
 '''
-        modal2_html = _td2_modal_html(t, p2)
+    if slot3:
+        p3_loc = (slot3.get("i18n") or {}).get(code) or (slot3.get("i18n") or {}).get("ko") or {}
+        p3_title = p3_loc.get("title", "")
+        p3_line = p3_loc.get("line", "")
+        p3_img = slot3.get("image", "")
+        p3_price = _td_money(slot3.get("price_krw") if code == "ko" else slot3.get("price_usd"), code)
+        p3_regular = _td_money(slot3.get("price_regular_krw") if code == "ko" else slot3.get("price_regular_usd"), code)
+        p3_block = f'''  <section class="td-sec" id="deal3" aria-labelledby="tdDeal3Title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">06</span>{esc(p3.get("kicker", ""))}</p>
+        <h2 id="tdDeal3Title">{esc(p3.get("heading", ""))}</h2>
+        <span class="sec-note">{esc(p3.get("note", ""))}</span>
+      </div>
+      <article class="td-card td-card-p2" id="dealCard3">
+        <div class="td-media">
+          <div class="td-media-wrap">
+            <img src="{esc(p3_img)}" alt="{esc(p3_title)}" width="1200" height="630" loading="lazy" decoding="async">
+            <span class="td-media-badge">{esc(p3.get("badge", ""))}</span>
+          </div>
+        </div>
+        <div class="td-body">
+          <div class="body-top">
+            <span class="gate-badge">{esc(p3.get("badge", ""))}</span>
+          </div>
+          <h3 class="td-name">{esc(p3_title)}</h3>
+          <p class="td-line">{esc(p3_line)}</p>
+          <p class="td-p2-note">{esc(p3.get("starter_note", ""))}</p>
+          <div class="td-price-row">
+            <div>
+              <p class="td-price-old"><span>{esc(t["regular_label"])}</span> <s>{esc(p3_regular)}</s></p>
+              <p class="td-price-now">{esc(p3_price)}</p>
+              <p class="td-price-note">{esc(p3.get("price_note", ""))}</p>
+            </div>
+            <span class="td-save">{esc(p3.get("save_label") or t["deal_label"])}</span>
+          </div>
+          <div class="cta-wrap">
+            <button class="btn" type="button" id="td3MainCta" data-td2-open>{esc(p3.get("cta", ""))} <span aria-hidden="true">{arrow}</span></button>
+            <p class="cta-note">{esc(p3.get("cta_note", ""))}</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+'''
+        modal2_html = _td2_modal_html(t, p3)
 
     days = td.get("days") or []
     days_html = []
@@ -4995,6 +5103,7 @@ def render_td_page(data, code, slot=None):
     biz_no = td.get("business_number", "")
     pb_btn = ext.get("pb_btn") or "제휴사 입점 신청 →"
     company = "쇼츠 에볼브" if code == "ko" else "SHORTS EVOLVE"
+    viral_block = _viral_block("general", code, reviews)
 
     js_days = [{"n": d["day"], "start": d["from"], "end": d["to"],
                 "revisions": d.get("revisions"), "hours": d.get("delivery_hours")} for d in days]
@@ -5018,7 +5127,7 @@ def render_td_page(data, code, slot=None):
         "code": code, "start": td.get("starts_at"), "end": td.get("ends_at"), "hold": hold, "days": js_days, "i18n": js_i18n,
         "samples": samples_js, "reviews": reviews,
         "title": t["title"], "mailSubject": "[24-HOUR TRIAL]" if code != "ko" else "[24시간 체험 신청]",
-        "p2": p2, "p2title": p2_title,
+        "p2": p3 or p2, "p2title": p3_title or p2_title,
         "mlo": {"memo": mlo["memo"]},
     }
     js_data_txt = json.dumps(js_data, ensure_ascii=False).replace("</", "<\\/")
@@ -5326,6 +5435,7 @@ def render_td_page(data, code, slot=None):
   </section>
 
   {p2_block}
+  {p3_block}
   <section class="faq-sec" id="faq" aria-labelledby="faqTitle">
     <div class="wrap">
       <div class="faq-wrap">
@@ -5380,6 +5490,8 @@ def render_td_page(data, code, slot=None):
       </div>
     </div>
   </section>
+
+  {viral_block}
 
   <section class="partner-banner" aria-label="{esc(ext["pb_title"])}">
     <div class="wrap">
@@ -5502,6 +5614,7 @@ def render_td_page(data, code, slot=None):
 {MLO_JS}
 <script src="/config/se-track.js" defer></script>
 <script src="/config/se-chat.js" defer></script>
+<script src="/config/se-viral-loop.js" defer></script>
 </body>
 </html>
 '''
@@ -5524,7 +5637,7 @@ def render_logo2_slot_page(data, slot2):
     """2호(SE-TD-02) 전용 한국어 상품 랜딩 — /deals/logo-3d-motion/."""
     td = data.get("timedeal") or {}
     t = _td_i18n("ko")
-    p2 = t.get("p2") or {}
+    p2 = t.get("p3") or {}
     lp = t.get("logo_page") or {}
     hold = bool(td.get("hold"))
     mode = data.get("mode", "standby")
@@ -5587,10 +5700,11 @@ def render_logo2_slot_page(data, slot2):
         "code": "ko", "start": td.get("starts_at"), "end": td.get("ends_at"), "hold": hold, "days": [],
         "i18n": js_i18n, "samples": {}, "reviews": [],
         "p2": p2, "p2title": p2_title,
-        "title": p2_title, "mailSubject": "[2호 시안 확인 신청]",
+        "title": p2_title, "mailSubject": "[3호 시안 확인 신청]",
     }
     js_data_txt = json.dumps(js_data, ensure_ascii=False).replace("</", "<\\/")
     modal2_html = _td2_modal_html(t, p2)
+    viral_block = _viral_block("general", "ko", _td_reviews())
 
     return f'''<!doctype html>
 <html lang="ko" dir="ltr" data-theme="light">
@@ -5792,6 +5906,8 @@ def render_logo2_slot_page(data, slot2):
     </div>
   </section>
 
+  {viral_block}
+
   <section class="partner-banner" aria-label="{esc(ext["pb_title"])}">
     <div class="wrap">
       <p class="pb-text"><b>{esc(ext["pb_title"])}</b><span class="dot">·</span>{esc(ext["pb_terms"])}</p>
@@ -5819,10 +5935,284 @@ def render_logo2_slot_page(data, slot2):
 {TD_JS}
 <script src="/config/se-track.js" defer></script>
 <script src="/config/se-chat.js" defer></script>
+<script src="/config/se-viral-loop.js" defer></script>
 </body>
 </html>
 '''
 
+
+
+SHOWROOM_LP_CSS = r"""
+  .sh-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,3vw,32px);align-items:center}
+  .sh-hero h1{font-size:clamp(30px,5vw,52px);line-height:1.16;letter-spacing:-.04em;margin:12px 0 0;font-weight:900}
+  .sh-hero h1 em{font-style:normal;color:var(--gold2)}
+  .sh-hero .hero-lead{margin:14px 0 0;font-size:15px;line-height:1.75;color:var(--ink2)}
+  .sh-shot{border-radius:22px;border:1px solid var(--goldline);overflow:hidden;box-shadow:var(--shadow-lg);background:var(--paper)}
+  .sh-shot img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+  .sh-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .sh-step{padding:18px 16px;border:1px solid var(--goldline);border-radius:18px;background:var(--paper);min-width:0}
+  .sh-step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#F8EEDB;font-size:12px;font-weight:900}
+  html[data-theme="dark"] .sh-step .n{background:var(--gold);color:#14110A}
+  .sh-step b{display:block;margin-top:10px;font-size:15px;font-weight:900;line-height:1.4}
+  .sh-step p{margin:6px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted);font-weight:600}
+  .sh-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+  .sh-item{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--paper);min-width:0}
+  .sh-item b{display:block;font-size:14.5px;font-weight:900;line-height:1.4}
+  .sh-item span{display:block;margin-top:5px;font-size:12.5px;line-height:1.6;color:var(--muted);font-weight:600}
+  .sh-alert{margin:14px 0 0;padding:12px 14px;border:1px dashed var(--goldline);border-radius:14px;background:var(--goldsoft);font-size:12.5px;line-height:1.65;font-weight:700;color:var(--ink2)}
+  @media (max-width:860px){.sh-hero-grid{grid-template-columns:1fr}.sh-steps,.sh-list{grid-template-columns:1fr}}
+"""
+
+
+def render_showroom_slot_page(data, slot):
+    """2호(SE-TD-02) 전용 한국어 상품 랜딩 — /deals/showroom-72h/ (C 블록 14개국어 AI 웹 쇼룸 · 72시간 먼저 써 보고 결제)."""
+    td = data.get("timedeal") or {}
+    t = _td_i18n("ko")
+    p2 = t.get("p2") or {}
+    hold = bool(td.get("hold"))
+    mode = data.get("mode", "standby")
+    indexable = bool(td.get("indexable"))
+    robots = '<meta name="robots" content="index, follow">' if (mode == "live" and indexable) else '<meta name="robots" content="noindex, nofollow">'
+    canonical = f"{SITE}/deals/{slot['slug']}/"
+    alts = [f'<link rel="alternate" hreflang="ko" href="{canonical}">']
+    for c, info in LANGS.items():
+        alts.append(f'<link rel="alternate" hreflang="{c}" href="{SITE}{info["path"]}">')
+    alts.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}/deals/en/">')
+    hreflang = "\n".join(alts)
+    ext = UI_EXTRA["ko"]
+    reviews = _td_reviews()
+    viral_block = _viral_block("showroom", "ko", reviews)
+
+    loc = (slot.get("i18n") or {}).get("ko") or {}
+    p_title = loc.get("title", "")
+    p_line = loc.get("line", "")
+    p_img = slot.get("image", "")
+    p_img_local = p_img.replace(SITE, "") if p_img.startswith(SITE) else p_img
+    p_price = _td_money(slot.get("price_krw"), "ko")
+    p_regular = _td_money(slot.get("price_regular_krw"), "ko")
+
+    faq = [
+        ("2호 14개국어 AI 웹 쇼룸은 무엇인가요?",
+         "홈·상품·FAQ·약관으로 이루어진 쇼룸 본체를 한국어 포함 14개국어로 만들고, 국내 결제(스마트스토어·계좌이체)와 해외 결제(PayPal), 모바일 명함·5링크 허브, GEO 구조화(JSON-LD·llms.txt·hreflang)까지 한 번에 세팅해 드리는 셀프 키트입니다. 130,000원(부가세 별도)이며 대행가 130만 원의 1/10입니다."),
+        ("72시간 먼저 써 보고 결제는 어떻게 하나요?",
+         "선결제 0원으로 체험을 신청하시면 우리 도메인의 전용 체험 링크(shortsevolve.com/trial/내주소/)를 72시간(3일) 동안 열어 드립니다. 기간 안에 먼저 써 보시고 마음에 드실 때 130,000원을 결제하시면 원본 HTML 파일 전체와 영구 링크를 100% 인계해 드립니다."),
+        ("체험 기간에는 무엇이 잠기나요?",
+         "체험 중에는 원본 HTML 다운로드와 전체 코드 복사가 잠깁니다. 우리 도메인 체험 링크 안에서 쇼룸 화면·14개국어 전환·결제 동선을 모두 써 보실 수 있고, 결제가 확인되면 원본 HTML 전체·큐브 계정·처음_시작하기 안내서를 드립니다."),
+        ("체험 만료가 가까워지면 알려 주나요?",
+         "네. 체험 만료 24시간 전과 1시간 전에 신청하신 이메일로 만료 임박 알림을 보내 드립니다. 알림을 받으신 뒤 기간 안에 결제하시면 작성하신 내용 그대로 이어서 인계해 드립니다."),
+        ("1호 스타터와 어떻게 다른가요?",
+         "1호는 14개국어 디지털 명함 + 링크허브(24시간 먼저 써 보고 결제 · 99,000원 대행 / 셀프 20,000원)이고, 2호는 C 블록 쇼룸 본체까지 통째로 만드는 상품(72시간 먼저 써 보고 결제 · 130,000원)입니다. 1호를 먼저 쓴 분은 20,000원 결제분을 차감한 차액 79,000원만 추가해 1호 대행으로 업그레이드하실 수 있습니다."),
+        ("타임딜 기간이 언제까지인가요?",
+         "2026년 12월 26일 09:00(KST)까지입니다. 신청 순서대로 안내드리므로 기간 안에 신청하시면 동일한 혜택이 적용됩니다."),
+    ]
+    faq_html = "\n          ".join(f'<details><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in faq)
+    faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
+                         "mainEntity": [{"@type": "Question", "name": q,
+                                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+                        ensure_ascii=False, indent=2).replace("</", "<\\/")
+    prod_ld = _td2_jsonld(data, slot, "ko", canonical)
+    jsonld = prod_ld + '\n<script type="application/ld+json">\n' + faq_ld + '\n</script>'
+
+    rail = build_lang_dropdown("ko")
+    tags = ["130,000원 셀프 키트 (부가세 별도)", "72시간(3일) 먼저 써 보고 결제", "원본 HTML은 결제 후 100% 인계", "14개국어 + 국내외 결제 + 명함·허브"]
+    tags_html = "".join(f'<span class="hero-tag">{esc(x)}</span>' for x in tags)
+
+    what = [
+        ("쇼룸 본체 14개국어", "홈·상품·FAQ·약관 페이지를 한국어 포함 14개국어(아랍어 RTL 포함)와 hreflang으로 세팅합니다.", "3만 + 6만"),
+        ("국내 결제 연결", "스마트스토어·계좌이체 등 국내 결제 버튼을 쇼룸의 [지금 구매하기]에 연결합니다.", "1만"),
+        ("해외 결제 연결", "PayPal 등 해외 결제 버튼을 연결해 14개국 방문자가 바로 결제하게 합니다.", "1만"),
+        ("모바일 명함 (.vcf)", "연락처 저장·전화·카카오톡·오시는 길이 들어간 14개국어 모바일 명함을 만듭니다.", "1만"),
+        ("5링크 허브", "유튜브·인스타그램·틱톡·페이스북·X(트위터) + 블로그를 한 페이지로 묶습니다.", "1만"),
+        ("GEO 구조화", "JSON-LD·llms.txt·질문형 FAQ로 AI 추천과 검색이 읽기 좋은 구조를 세팅합니다.", "포함"),
+    ]
+    what_html = "\n        ".join(
+        f'<article class="sh-item"><b>{esc(a)}</b><span>{esc(b)}</span><span><strong>{esc(c)}</strong></span></article>'
+        for a, b, c in what)
+
+    steps = [
+        ("선결제 0원 · 체험 신청", "성함·연락처·이메일만 적으시면 72시간 체험 링크를 이메일로 보내 드립니다."),
+        ("72시간(3일) 먼저 써 보기", "우리 도메인 체험 링크에서 14개국어 전환·결제 동선을 직접 써 보세요. 원본은 결제 후 인계합니다."),
+        ("마음에 드시면 결제 → 원본 인계", "130,000원을 결제하시면 원본 HTML 전체와 영구 링크를 100% 인계해 드립니다."),
+    ]
+    steps_html = "\n        ".join(
+        f'<article class="sh-step"><span class="n" aria-hidden="true">{i}</span><b>{esc(a)}</b><p>{esc(b)}</p></article>'
+        for i, (a, b) in enumerate(steps, start=1))
+
+    hold_hint = '<p class="sh-alert">지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 72시간 체험을 신청할 수 있습니다.</p>' if hold else ''
+
+    return f'''<!doctype html>
+<html lang="ko" dir="ltr" data-theme="light">
+<head>
+<script src="/config/se-lang-auto.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-SFYTT2GVT5');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7ECD2">
+{robots}
+<meta name="generator" content="{GENERATOR_MARK}">
+<title>2호 · 14개국어 AI 웹 쇼룸 — 72시간 먼저 써 보고 결제 · 130,000원 | 쇼츠 에볼브</title>
+<meta name="description" content="C 블록 14개국어 AI 웹 쇼룸을 독립 상품으로 출격. 선결제 0원으로 72시간(3일) 먼저 써 보시고 마음에 드실 때 130,000원 결제하면 원본 HTML 전체와 영구 링크를 100% 인계합니다. 원본 다운로드·코드 복사는 결제 후에만 열립니다.">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="EVOLVE GATE · 에볼브 게이트">
+<meta property="og:title" content="2호 · 14개국어 AI 웹 쇼룸 — 72시간 먼저 써 보고 결제">
+<meta property="og:description" content="선결제 0원 · 72시간(3일) 먼저 써 보고 결제 · 130,000원 셀프 키트 · 원본 HTML은 결제 후 인계">
+<meta property="og:url" content="{esc(canonical)}">
+<meta property="og:image" content="{esc(p_img)}">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="https://shortsevolve.com/llms.txt">
+<link rel="canonical" href="{esc(canonical)}">
+{hreflang}
+<link rel="icon" href="/deals/assets/logo.jpg">
+<style>{CARD_CSS}{TD_CSS}{SHOWROOM_LP_CSS}</style>
+{jsonld}
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="/deals/" aria-label="EVOLVE GATE">
+      <img src="/deals/assets/logo.jpg" alt="EVOLVE GATE" width="32" height="32">
+      <span class="brand-txt"><strong>EVOLVE GATE</strong><span>GLOBAL BOUTIQUE</span></span>
+    </a>
+    <span class="nav-spacer"></span>
+    <a class="nav-partner" href="/deals/partner/">{esc(ext["partner_short"])}</a>
+  </div>
+</header>
+<div class="lang-rail">
+  <nav class="lang-nav" aria-label="Language">
+      {rail}
+  </nav>
+</div>
+<main>
+  <section class="hero td-hero sh-hero" aria-labelledby="heroTitle">
+    <div class="wrap sh-hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">2호 상품 · C 블록 · 14개국어 AI 웹 쇼룸</p>
+        <h1 id="heroTitle">14개국어 AI 웹 쇼룸,<br><em>72시간 먼저 써 보고 결제</em></h1>
+        <p class="hero-lead"><b>선결제 0원</b>으로 72시간(3일) 동안 우리 도메인 체험 링크에서 먼저 써 보시고, 마음에 드실 때만 결제하세요. <b>원가 0원·회수 100% 가능한 C 블록</b>만 독립 상품으로 출격했습니다. 쇼룸 본체(홈·상품·FAQ·약관) 14개국어 + 국내외 결제 연결 + 모바일 명함·링크허브 + GEO 구조화까지 포함합니다.</p>
+        <div class="hero-tags">{tags_html}</div>
+      </div>
+      <figure class="sh-shot">
+        <img src="{esc(p_img_local)}" alt="2호 · 14개국어 AI 웹 쇼룸 — 72시간(3일) 먼저 써 보고 결제" width="1200" height="630" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <section class="td-sec" id="apply" aria-labelledby="shPriceTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">01</span>2호 상품 · 72시간 먼저 써 보고 결제</p>
+        <h2 id="shPriceTitle">{esc(p2.get("heading", ""))}</h2>
+        <span class="sec-note">{esc(p2.get("note", ""))}</span>
+      </div>
+      <article class="td-card td-card-p2" id="dealCard2">
+        <div class="td-media">
+          <div class="td-media-wrap">
+            <img src="{esc(p_img_local)}" alt="{esc(p_title)}" width="1200" height="630" decoding="async">
+            <span class="td-media-badge">{esc(p2.get("badge", ""))}</span>
+          </div>
+        </div>
+        <div class="td-body">
+          <div class="body-top"><span class="gate-badge">{esc(p2.get("badge", ""))}</span></div>
+          <h3 class="td-name">{esc(p_title)}</h3>
+          <p class="td-line">{esc(p_line)}</p>
+          <p class="td-p2-note">{esc(p2.get("starter_note", ""))}</p>
+          <div class="td-price-row">
+            <div>
+              <p class="td-price-old"><span>정가</span> <s>{esc(p_regular)}</s></p>
+              <p class="td-price-now">{esc(p_price)}</p>
+              <p class="td-price-note">{esc(p2.get("price_note", ""))}</p>
+            </div>
+            <span class="td-save">{esc(p2.get("save_label", ""))}</span>
+          </div>
+          <div class="cta-wrap">
+            <a class="btn" href="/deals/#apply" id="shApplyCta">72시간 먼저 써 보기 신청하기 <span aria-hidden="true">&#8594;</span></a>
+            <p class="cta-note">{esc(p2.get("cta_note", ""))}</p>
+          </div>
+          {hold_hint}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="td-sec" id="steps" aria-labelledby="shStepsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">02</span>72-HOUR TRY, THEN PAY</p>
+        <h2 id="shStepsTitle">선결제 0원 — 72시간(3일) 먼저 써 보는 3단계</h2>
+      </div>
+      <div class="sh-steps">
+        {steps_html}
+      </div>
+      <p class="sh-alert">⏰ 체험 만료 24시간 전과 1시간 전, 신청하신 이메일로 만료 임박 알림을 보내 드립니다. 체험 중에는 원본 HTML 다운로드·전체 코드 복사가 잠기고, 결제 완료 시에만 원본 파일과 영구 링크를 인계합니다.</p>
+    </div>
+  </section>
+
+  <section class="td-sec" id="what" aria-labelledby="shWhatTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">03</span>WHAT'S INCLUDED</p>
+        <h2 id="shWhatTitle">130,000원에 포함되는 것 — 대행가 130만 원의 1/10</h2>
+      </div>
+      <div class="sh-list">
+        {what_html}
+      </div>
+    </div>
+  </section>
+
+  <section class="td-sec" id="viral" aria-labelledby="shViralTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">04</span>GIVE &amp; TAKE · REVIEW → 3 TICKETS</p>
+        <h2 id="shViralTitle">후기 한 줄 → 지인 3분께 티켓 3장</h2>
+      </div>
+    </div>
+    {viral_block}
+  </section>
+
+  <section class="faq-sec" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="faq-wrap">
+        <div class="sec-head">
+          <p class="kicker"><span class="sec-idx">05</span>FAQ</p>
+          <h2 id="faqTitle">자주 묻는 질문</h2>
+        </div>
+        <div class="faq">
+          {faq_html}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partner-banner" aria-label="{esc(ext["pb_title"])}">
+    <div class="wrap">
+      <p class="pb-text"><b>{esc(ext["pb_title"])}</b><span class="dot">·</span>{esc(ext["pb_terms"])}</p>
+      <a class="pb-btn" href="/deals/partner/">제휴사 입점 신청 →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span dir="ltr">© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
+      <div class="foot-links">
+        <a href="/deals/privacy/">{esc(ext["foot_privacy"])}</a>
+        <a href="/deals/terms/">{esc(ext["foot_terms"])}</a>
+        <a href="/deals/partner/">{esc(ext["foot_partner"])}</a>
+      </div>
+    </div>
+    <p class="biz"><b>쇼츠 에볼브</b> · <b>{esc(t["biz_label"])}</b> <span dir="ltr">601-03-37655</span> · <span dir="ltr">shortsevolve.ai@gmail.com</span></p>
+  </div>
+</footer>
+
+<script src="/config/se-track.js" defer></script>
+<script src="/config/se-chat.js" defer></script>
+<script src="/config/se-viral-loop.js" defer></script>
+</body>
+</html>
+'''
 
 
 def main():
@@ -5851,8 +6241,10 @@ def main():
             out_dir = os.path.join(BASE_DIR, s["slug"])
             os.makedirs(out_dir, exist_ok=True)
             with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-                if s.get("id") == "SE-TD-02":
+                if s.get("slug") == "logo-3d-motion":
                     f.write(render_logo2_slot_page(data, s))
+                elif s.get("slug") == "showroom-72h":
+                    f.write(render_showroom_slot_page(data, s))
                 else:
                     f.write(render_td_page(data, "ko", slot=s))
     else:

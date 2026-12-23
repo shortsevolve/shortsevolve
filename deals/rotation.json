@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T04:13:04+09:00",
+  "generated_at": "2026-12-24T04:39:19+09:00",
   "mode": "live",
   "company_id": "shorts-evolve",
   "company_name": "쇼츠 에볼브",
@@ -8,6 +8,7 @@
     "enabled": false,
     "order": [
       "starter-1plus1",
+      "showroom-72h",
       "logo-3d-motion"
     ],
     "interval_days": 1,
@@ -30,11 +31,23 @@
     {
       "slot": 2,
       "id": "SE-TD-02",
+      "slug": "showroom-72h",
+      "active": true,
+      "title": {
+        "ko": "[72시간 먼저 써 보고 결제] 2호 · 14개국어 AI 웹 쇼룸 — 130,000원 셀프 키트",
+        "en": "[Try 72 hours, then pay] Deal 02 — 14-Language AI Web Showroom · ₩130,000 Self Kit"
+      },
+      "price_krw": 130000,
+      "price_usd": 99
+    },
+    {
+      "slot": 3,
+      "id": "SE-TD-03",
       "slug": "logo-3d-motion",
       "active": true,
       "title": {
-        "ko": "[72시간 타임딜] 2호 · 전용 로고 + 5초 3D 모션 로고",
-        "en": "[72-Hour Time Deal] Deal 02 — Custom Logo + 5-Second 3D Motion Logo"
+        "ko": "[72시간 타임딜] 3호 · 전용 로고 + 5초 3D 모션 로고",
+        "en": "[72-Hour Time Deal] Deal 03 — Custom Logo + 5-Second 3D Motion Logo"
       },
       "price_krw": 49000,
       "price_usd": 39
