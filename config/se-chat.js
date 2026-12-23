@@ -17,7 +17,7 @@
   if (/\/deals\/partner\//.test(PATH)) CTX = 'partner';
   else if (/^\/builder(\/|$)/.test(PATH)) CTX = 'builder';
   else if (/^\/deals(\/(ar|de|en|es|fr|hi|id|it|ja|pt|th|vi|zh))?(\/|$)/.test(PATH)) CTX = 'deals';
-  else if (/^\/(card|starter|free)(\/|$)/.test(PATH)) CTX = 'card';
+  else if (/^\/(card|starter|free|check)(\/|$)/.test(PATH)) CTX = 'card';
   else if (/^\/cube(\/|$)/.test(PATH)) CTX = 'cube';
   else if (/^\/hospital(\/|$)/.test(PATH)) CTX = 'hospital';
   else if (PATH === '/' || PATH === '/index.html' || /^\/global(\/|$)/.test(PATH) || /^\/guide(\/|$)/.test(PATH) || /^\/hub(\/|$)/.test(PATH)) CTX = 'home';
@@ -1631,7 +1631,7 @@
     var x1 = x2 - fabW;
     var rects = [];
     var freePage = (location.pathname || '').indexOf('/free') === 0;
-    var sel = 'a[href],button,input,select,textarea,summary,[role="tab"],.opt, .opt span, label.consent, #geo-radar svg, .rd-lab, .rd-wrap, .bar-row, .gaps, .vs, .punch, .p-head, .box, .result' + (freePage ? ', .hero, #funnel, footer.foot' : '');
+    var sel = 'a[href],button,input,select,textarea,summary,[role="tab"],.opt, .opt span, label.consent, #geo-radar svg, .rd-lab, .rd-wrap, .bar-row, .gaps, .vs, .punch, .p-head, .box, .result, .intro-foot, .rep-foot' + (freePage ? ', .hero, #funnel, footer.foot' : '');
     var list;
     try { list = document.querySelectorAll(sel); } catch (e) { list = []; }
     for (var i = 0; i < list.length; i++) {
