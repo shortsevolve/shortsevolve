@@ -1141,6 +1141,36 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
       .brand-name { display: none; }
       .head-cta { padding: 0 6px; font-size: 10.5px; }
     }
+
+    /* ============================================================
+       2026-12-23 02 GEO·AEO 전용 영상 — 3탭 (45초 GEO·AEO 요약 / 22초 GEO 2편 / 22초 GEO 1편)
+       탭 = 1줄 핵심 제목 카드 · 누르면 바로 재생 · 딥 에메랄드 × 루미너스 민트
+       ============================================================ */
+    .geo-film { background: radial-gradient(58% 64% at 12% 36%, var(--glow-gold), transparent 62%), linear-gradient(180deg, var(--bg), var(--bg-2)); border-bottom: 1px solid var(--line); }
+    .geo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); align-items: center; gap: clamp(40px, 7vw, 96px); }
+    .geo-copy h2 { margin: 16px 0 0; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.22; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
+    .geo-copy .lead { margin: 16px 0 0; max-width: 540px; color: var(--muted); font-size: 15px; line-height: 1.82; }
+    .geo-tabs { display: grid; gap: 10px; margin-top: 30px; }
+    .geo-tab { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; min-height: 66px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .2s ease; }
+    .geo-tab:hover { border-color: var(--line-gold); transform: translateX(3px); }
+    .geo-tab[aria-selected="true"] { border-color: var(--line-gold); background: linear-gradient(90deg, var(--gold-soft), transparent 84%), var(--glass-soft); box-shadow: 0 16px 38px rgba(0,0,0,.26), inset 0 0 0 1px var(--line-gold); }
+    html[data-theme="light"] .geo-tab[aria-selected="true"], html[data-theme="green"] .geo-tab[aria-selected="true"] { box-shadow: 0 12px 28px rgba(18,21,28,.12), inset 0 0 0 1px var(--line-gold); }
+    .geo-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .geo-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-gold); border-radius: 50%; background: var(--gold-soft); color: var(--gold-2); font-family: var(--serif); font-size: 11.5px; letter-spacing: .04em; }
+    .geo-tab[aria-selected="true"] .geo-num { background: linear-gradient(180deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--btn-ink); }
+    .geo-title { display: block; font-size: clamp(14px, 1.35vw, 17px); font-weight: 800; letter-spacing: -.03em; line-height: 1.4; word-break: keep-all; }
+    .geo-dur { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 28px; padding: 0 10px; border: 1px solid var(--line-gold); border-radius: 999px; background: var(--gold-soft); color: var(--gold-2); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+    .geo-tab[aria-selected="true"] .geo-dur { background: linear-gradient(180deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--btn-ink); }
+    @media (max-width: 960px) {
+      .geo-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+    @media (max-width: 640px) {
+      .geo-tabs { margin-top: 24px; gap: 8px; }
+      .geo-tab { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 11px; min-height: 60px; padding: 11px 13px; border-radius: 14px; }
+      .geo-num { width: 32px; height: 32px; font-size: 11px; }
+      .geo-title { font-size: 14px; }
+      .geo-dur { min-width: 42px; height: 26px; padding: 0 8px; font-size: 11px; }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -1216,6 +1246,69 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
     "width": 1080,
     "height": 1920,
     "inLanguage": "ko",
+    "publisher": {
+      "@type": "Organization",
+      "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
+      "url": "https://shortsevolve.com/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "포털 1등? 이제 AI는 안 봅니다 — 45초 GEO·AEO 요약",
+    "description": "포털 1등 경쟁 대신 AI가 직접 읽고 추천하는 구조를 짚는 쇼츠 에볼브 45초 GEO·AEO 요약 영상.",
+    "thumbnailUrl": ["https://shortsevolve.com/media/geo-aeo-45s-poster-540.jpg"],
+    "contentUrl": "https://shortsevolve.com/media/geo-aeo-45s.mp4",
+    "uploadDate": "2026-12-13",
+    "duration": "PT45S",
+    "width": 720,
+    "height": 1280,
+    "inLanguage": "ko",
+    "sameAs": ["https://www.youtube.com/shorts/xijo6Y6eMSE"],
+    "publisher": {
+      "@type": "Organization",
+      "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
+      "url": "https://shortsevolve.com/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "리뷰를 읽는 건 사람이 아닙니다 — 22초 GEO 2편",
+    "description": "포털 1등만 보던 AI가 이제는 작은 자사몰의 진짜 리뷰와 글을 직접 읽고 추천한다는 22초 GEO 2편 영상.",
+    "thumbnailUrl": ["https://shortsevolve.com/media/geo-2-22s-poster-540.jpg"],
+    "contentUrl": "https://shortsevolve.com/media/geo-2-22s.mp4",
+    "uploadDate": "2026-12-13",
+    "duration": "PT22S",
+    "width": 1080,
+    "height": 1920,
+    "inLanguage": "ko",
+    "sameAs": ["https://www.youtube.com/shorts/cAxleV7hCU8"],
+    "publisher": {
+      "@type": "Organization",
+      "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
+      "url": "https://shortsevolve.com/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "고객은 이제 검색하지 않습니다 — 22초 GEO 1편",
+    "description": "고객이 검색창이 아닌 AI에게 묻고, 영상과 쇼룸이 함께 뻗어나간다는 쇼츠 에볼브 22초 GEO 1편 영상.",
+    "thumbnailUrl": ["https://shortsevolve.com/media/geo-1-22s-poster-540.jpg"],
+    "contentUrl": "https://shortsevolve.com/media/geo-1-22s.mp4",
+    "uploadDate": "2026-12-13",
+    "duration": "PT22S",
+    "width": 1080,
+    "height": 1920,
+    "inLanguage": "ko",
+    "sameAs": ["https://www.youtube.com/shorts/d7BTSsIEKZw"],
     "publisher": {
       "@type": "Organization",
       "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
@@ -1327,6 +1420,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
         <a href="#showreel">쇼릴 · CF</a>
+        <a href="#geo-film">GEO · AEO</a>
         <a href="#pricing">영상 제작</a>
         <a href="#portfolio">포트폴리오</a>
         <a href="#cube-story">큐브 · 우정</a>
@@ -1339,6 +1433,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
     </div>
     <div class="mobile-menu" id="mobileMenu" hidden>
       <a href="#showreel">쇼릴 · CF <span aria-hidden="true">→</span></a>
+      <a href="#geo-film">GEO · AEO <span aria-hidden="true">→</span></a>
       <a href="#pricing">영상 제작 <span aria-hidden="true">→</span></a>
       <a href="#portfolio">포트폴리오 <span aria-hidden="true">→</span></a>
       <a href="#cube-story">큐브 · 우정 <span aria-hidden="true">→</span></a>
@@ -1450,11 +1545,66 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
       </div>
     </section>
 
+    <!-- GEO·AEO 전용 영상 — 3탭 (45초 GEO·AEO 요약 기본 / 22초 GEO 2편 / 22초 GEO 1편) · 01 공식 영상과 별도 섹션 -->
+    <section class="section geo-film" id="geo-film" aria-labelledby="geoFilmTitle">
+      <div class="wrap geo-grid" data-reel-player>
+        <div class="geo-copy">
+          <p class="kicker" data-num="02">GEO · AEO FILM</p>
+          <h2 id="geoFilmTitle">고객은 이제 검색하지 않고,<br><span class="gold">AI에게 묻습니다.</span></h2>
+          <p class="lead">GEO·AEO 대표 영상 3편 — 누르면 바로 재생됩니다.</p>
+          <div class="geo-tabs" role="tablist" aria-label="GEO·AEO 대표 영상 선택" aria-orientation="vertical" data-reel-tabs>
+            <button class="geo-tab" type="button" role="tab" id="geoTab-45" aria-controls="geoPane-45" aria-selected="true" data-reel-tab="45" data-caption="45초 GEO·AEO 요약 · 720×1280" aria-label="45초 GEO·AEO 요약 — 포털 1등? 이제 AI는 안 봅니다">
+              <span class="geo-num" aria-hidden="true">01</span>
+              <span class="geo-title">포털 1등? 이제 AI는 안 봅니다</span>
+              <span class="geo-dur">45초</span>
+            </button>
+            <button class="geo-tab" type="button" role="tab" id="geoTab-2" aria-controls="geoPane-2" aria-selected="false" tabindex="-1" data-reel-tab="2" data-caption="22초 GEO 2편 · 1080×1920" aria-label="22초 GEO 2편 — 리뷰를 읽는 건 사람이 아닙니다">
+              <span class="geo-num" aria-hidden="true">02</span>
+              <span class="geo-title">리뷰를 읽는 건 사람이 아닙니다</span>
+              <span class="geo-dur">22초</span>
+            </button>
+            <button class="geo-tab" type="button" role="tab" id="geoTab-1" aria-controls="geoPane-1" aria-selected="false" tabindex="-1" data-reel-tab="1" data-caption="22초 GEO 1편 · 1080×1920" aria-label="22초 GEO 1편 — 고객은 이제 검색하지 않습니다">
+              <span class="geo-num" aria-hidden="true">03</span>
+              <span class="geo-title">고객은 이제 검색하지 않습니다</span>
+              <span class="geo-dur">22초</span>
+            </button>
+          </div>
+        </div>
+        <figure class="reel-player geo-player">
+          <div class="reel-frame geo-frame">
+            <div class="reel-pane" id="geoPane-45" role="tabpanel" aria-labelledby="geoTab-45">
+              <video id="geoVideo45" controls playsinline autoplay muted preload="metadata" poster="./media/geo-aeo-45s-poster-540.jpg" width="720" height="1280" title="포털 1등? 이제 AI는 안 봅니다 — 45초 GEO·AEO 요약" aria-label="포털 1등 경쟁 대신 AI가 직접 읽고 추천하는 시대를 짚는 45초 GEO·AEO 요약 영상">
+                <source src="./media/geo-aeo-45s.mp4" type="video/mp4">
+                이 브라우저에서는 영상을 재생할 수 없습니다. <a href="./media/geo-aeo-45s.mp4">45초 GEO·AEO 요약 영상 열기</a>
+              </video>
+            </div>
+            <div class="reel-pane" id="geoPane-2" role="tabpanel" aria-labelledby="geoTab-2" hidden>
+              <video id="geoVideo2" controls playsinline muted preload="metadata" poster="./media/geo-2-22s-poster-540.jpg" width="1080" height="1920" title="리뷰를 읽는 건 사람이 아닙니다 — 22초 GEO 2편" aria-label="AI가 포털 1등이 아니라 자사몰의 진짜 리뷰와 글을 직접 읽고 추천한다는 22초 GEO 2편 영상">
+                <source src="./media/geo-2-22s.mp4" type="video/mp4">
+                이 브라우저에서는 영상을 재생할 수 없습니다. <a href="./media/geo-2-22s.mp4">22초 GEO 2편 영상 열기</a>
+              </video>
+            </div>
+            <div class="reel-pane" id="geoPane-1" role="tabpanel" aria-labelledby="geoTab-1" hidden>
+              <video id="geoVideo1" controls playsinline muted preload="metadata" poster="./media/geo-1-22s-poster-540.jpg" width="1080" height="1920" title="고객은 이제 검색하지 않습니다 — 22초 GEO 1편" aria-label="고객이 이제 검색창이 아닌 AI에게 묻고, 영상과 쇼룸이 함께 뻗어나간다는 22초 GEO 1편 영상">
+                <source src="./media/geo-1-22s.mp4" type="video/mp4">
+                이 브라우저에서는 영상을 재생할 수 없습니다. <a href="./media/geo-1-22s.mp4">22초 GEO 1편 영상 열기</a>
+              </video>
+            </div>
+          </div>
+          <div class="reel-bar">
+            <figcaption id="geoCaption" data-reel-caption>45초 GEO·AEO 요약 · 720×1280</figcaption>
+            <button class="sound-btn" id="geoSoundToggle" type="button" aria-pressed="false" aria-label="영상 소리 켜기" data-reel-sound>소리 켜기</button>
+          </div>
+          <p class="reel-policy">브라우저 정책상 자동재생은 무음으로 시작합니다 · <b>탭/클릭</b>으로 소리를 켤 수 있습니다.</p>
+        </figure>
+      </div>
+    </section>
+
     <!-- 영상 제작(A) — 17초 쇼츠 3종 가격 카드 -->
     <section class="section pricing" id="pricing" aria-labelledby="pricingTitle">
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker" data-num="02">VIDEO PRODUCTION · PRICING</p>
+          <p class="kicker" data-num="03">VIDEO PRODUCTION · PRICING</p>
           <h2 id="pricingTitle">17초 쇼츠 영상 제작 —<br><span class="gold">세 가지 패키지</span></h2>
           <p class="lead"><b>14개국어 자막 기본 포함.</b> 먼저 무료 17초 샘플로 퀄리티를 확인하십시오.</p>
         </header>
@@ -1526,7 +1676,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
         <!-- A·B·C·D 4색 시각 구분 — 독립 상품 / 묶음 가능 -->
         <div class="abcd-block" aria-labelledby="abcdTitle">
           <div class="abcd-head">
-            <p class="kicker" data-num="03">A · B · C · D — MODULAR STUDIO</p>
+            <p class="kicker" data-num="04">A · B · C · D — MODULAR STUDIO</p>
             <h3 id="abcdTitle">네 가지 상품, <span class="gold">따로 담아도</span> <span class="gold">한 몸으로 묶어도</span></h3>
             <p class="abcd-lead">각 상품은 <b>독립 상품</b>입니다. 필요한 것만 따로 담아도 되고, <b>A+B</b> / <b>C+D</b> / <b>A·B·C·D 완전체</b>로 묶어도 됩니다.</p>
           </div>
@@ -1584,7 +1734,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
     <section class="section portfolio" id="portfolio" aria-labelledby="portfolioTitle">
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker" data-num="04">SELECTED WORKS</p>
+          <p class="kicker" data-num="05">SELECTED WORKS</p>
           <h2 id="portfolioTitle">대표 작업</h2>
           <p class="lead">업종별 대표 샘플만 골라 담았습니다. 카드를 누르면 공식 쇼츠로 이동합니다.</p>
         </header>
@@ -1650,7 +1800,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
     <section class="section cube" id="cube-story" aria-labelledby="cubeStoryTitle">
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker" data-num="05">CRYSTAL CUBE · FRIENDSHIP</p>
+          <p class="kicker" data-num="06">CRYSTAL CUBE · FRIENDSHIP</p>
           <h2 id="cubeStoryTitle">하나의 핵에서 시작해,<br>우정으로 더 넓은 세상으로.</h2>
           <p class="lead">A·B·C·D가 다시 하나로 모이는 16초 크리스탈 큐브. 그리고 두 빛이 별이 되는 45초 우정 감독판.</p>
         </header>
@@ -1693,7 +1843,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
     <section class="section standards" id="standards" aria-labelledby="standardsTitle">
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker" data-num="06">STANDARD · CONTRACT · FAQ</p>
+          <p class="kicker" data-num="07">STANDARD · CONTRACT · FAQ</p>
           <h2 id="standardsTitle">제작·계약 기준과 <span class="gold">자주 묻는 질문</span></h2>
           <p class="lead">제작 스펙·흐름·결제·사용권 기준과 자주 묻는 질문.</p>
         </header>
@@ -1785,7 +1935,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
     <section class="contact-sec" id="contact" aria-labelledby="closingTitle">
       <div class="wrap contact-grid">
         <div class="contact-copy">
-          <p class="kicker" data-num="07">PROJECT INQUIRY</p>
+          <p class="kicker" data-num="08">PROJECT INQUIRY</p>
           <h2 id="closingTitle">다음 17초의 주인공은, <span class="gold">귀사</span>입니다.</h2>
           <p class="lead">성함·연락처·이메일만 남기시면, <b>17초 맞춤 샘플 1편</b>을 무료로 먼저 만들어 드립니다.</p>
           <ul class="contact-points">
