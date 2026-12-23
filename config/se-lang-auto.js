@@ -106,3 +106,59 @@
   } catch (e) {}
   window.SELangAuto = { key: KEY, supported: SUPPORTED };
 })();
+
+/* ③ 14개국어 드롭다운 토글 — button.lang-toggle[aria-controls] ↔ #langMenu
+   · 클릭하면 hidden 해제/복원 + aria-expanded 동기화
+   · 바깥 클릭·Esc 로 닫기 (여러 드롭다운이 있어도 한 번에 하나만 열림) */
+(function () {
+  'use strict';
+  function closeMenus(except) {
+    var btns = document.querySelectorAll('button.lang-toggle[aria-controls]');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (b === except) continue;
+      var id = b.getAttribute('aria-controls');
+      var m = id ? document.getElementById(id) : null;
+      if (m) m.hidden = true;
+      b.setAttribute('aria-expanded', 'false');
+    }
+  }
+  function closestBy(node, test) {
+    var t = node;
+    while (t && t !== document && t.nodeType === 1) {
+      if (test(t)) return t;
+      t = t.parentNode;
+    }
+    return null;
+  }
+  function isLangToggle(el) {
+    return el.tagName === 'BUTTON' && el.classList && el.classList.contains('lang-toggle');
+  }
+  function isLangMenu(el) {
+    return el.classList && el.classList.contains('lang-menu');
+  }
+  try {
+    document.addEventListener('click', function (ev) {
+      var btn = closestBy(ev.target, isLangToggle);
+      if (btn) {
+        var id = btn.getAttribute('aria-controls');
+        var menu = id ? document.getElementById(id) : null;
+        if (!menu) return;
+        var willOpen = menu.hidden;
+        closeMenus(btn);
+        menu.hidden = !willOpen;
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (willOpen) {
+          var first = menu.querySelector('a');
+          if (first) { try { first.focus(); } catch (e0) {} }
+        }
+        return;
+      }
+      if (closestBy(ev.target, isLangMenu)) return;
+      closeMenus(null);
+    }, false);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' || ev.key === 'Esc' || ev.keyCode === 27) closeMenus(null);
+    }, false);
+  } catch (e) {}
+})();

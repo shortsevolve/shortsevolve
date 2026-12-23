@@ -827,7 +827,7 @@
           </div>
           <div class="field">
             <label for="c-kakao">카카오톡 ID 또는 오픈채팅 주소 (선택)</label>
-            <input id="c-kakao" type="text" maxlength="80" placeholder="예: shortsevolve 또는 https://open.kakao.com/...">
+            <input id="c-kakao" type="text" maxlength="80" placeholder="예: shortsevolve / open.kakao.com">
           </div>
           <fieldset>
             <legend>테마 3색</legend>
@@ -882,7 +882,7 @@
           </div>
 
           <div class="upgrade">
-            <span class="eyebrow">0원 입구 · FREE TRIAL</span>
+            <span class="eyebrow">0원 입구 · 무료 체험</span>
             <h4>0원 전자명함은 1개국어 셀프 체험판입니다</h4>
             <p class="ulead">1개국어 셀프 체험판(자동 생성 · 하단 배지 포함)이며, 그대로 쓰셔도 됩니다. 다음 단계는 점수가 낮은 곳부터 채웁니다.</p>
             <ul>
@@ -1134,7 +1134,11 @@
       var t = $('#free');
       if (t && t.scrollIntoView) t.scrollIntoView({behavior: 'smooth', block: 'start'});
     }
-    try { history.replaceState(null, '', location.pathname + location.search + '#' + name); } catch (e) {}
+    try {
+      var qs = new URLSearchParams(location.search);
+      qs.set('tab', name);
+      history.replaceState(null, '', location.pathname + '?' + qs.toString());
+    } catch (e) {}
     if (typeof gtag === 'function') gtag('event', 'lm_start', { tab: name });
   }
   $$('.tab').forEach(function(b){
@@ -1616,6 +1620,10 @@
   $('#card-html').addEventListener('click', function(){
     download('card-preview.html', cardHtmlDoc(), 'text/html;charset=utf-8');
     toast('명함 HTML 1개를 내려받았습니다.');
+  });
+  ['v-tel', 'v-mail', 'v-kakao'].forEach(function(id){
+    var a = document.getElementById(id);
+    if (a) a.addEventListener('click', function(e){ if (a.getAttribute('href') === '#') e.preventDefault(); });
   });
   $('#v-kakao').addEventListener('click', function(e){
     var k = val('c-kakao');

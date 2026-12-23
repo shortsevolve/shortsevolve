@@ -1631,6 +1631,7 @@
     var x1 = x2 - fabW;
     var rects = [];
     var freePage = (location.pathname || '').indexOf('/free') === 0;
+    var isMobile = vw <= 640;
     var sel = 'a[href],button,input,select,textarea,summary,[role="tab"],.opt, .opt span, label.consent, #geo-radar svg, .rd-lab, .rd-wrap, .bar-row, .gaps, .vs, .punch, .p-head, .box, .result, .intro-foot, .rep-foot' + (freePage ? ', .hero, #funnel, footer.foot' : '');
     var list;
     try { list = document.querySelectorAll(sel); } catch (e) { list = []; }
@@ -1643,8 +1644,37 @@
       if (r.right <= x1 - 4 || r.left >= x2 + 4) continue;
       rects.push({ t: Math.min(r.top, r.bottom), b: Math.max(r.top, r.bottom) });
     }
+    /* 모바일(≤640px): 본문·제목 글자 줄과 겹치면 비켜설 자리를 찾는다(찾지 못하면 잠시 숨김) */
+    if (isMobile) {
+      try {
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        var tn;
+        while ((tn = walker.nextNode())) {
+          var tx = tn.nodeValue;
+          if (!tx || !/\S/.test(tx)) continue;
+          var pe = tn.parentElement;
+          if (!pe || !pe.getBoundingClientRect) continue;
+          if (pe.closest && pe.closest('.sechat-root')) continue;
+          var pr = pe.getBoundingClientRect();
+          if (pr.width < 4 || pr.height < 4 || pr.bottom < 0 || pr.top > vh) continue;
+          if (pr.right <= x1 - 4 || pr.left >= x2 + 4) continue;
+          var cs = window.getComputedStyle(pe);
+          if (cs.visibility === 'hidden' || cs.display === 'none' || cs.opacity === '0') continue;
+          var rng = document.createRange();
+          rng.selectNodeContents(tn);
+          var trs = rng.getClientRects();
+          for (var k = 0; k < trs.length; k++) {
+            var rr2 = trs[k];
+            if (rr2.width < 4 || rr2.height < 4) continue;
+            if (rr2.bottom < 0 || rr2.top > vh) continue;
+            if (rr2.right <= x1 - 4 || rr2.left >= x2 + 4) continue;
+            rects.push({ t: Math.min(rr2.top, rr2.bottom), b: Math.max(rr2.top, rr2.bottom) });
+          }
+        }
+      } catch (eTxt) {}
+    }
     var base = baseBottom;
-    var maxUp = Math.min(480, Math.round(vh * 0.55));
+    var maxUp = isMobile ? Math.min(160, Math.round(vh * 0.22)) : Math.min(480, Math.round(vh * 0.55));
     var chosen = base;
     var found = false;
     for (var up = 0; up <= maxUp; up += 6) {
