@@ -162,8 +162,9 @@
     .theme-switch .ts-d { background: linear-gradient(135deg, #0E2240 0 50%, #D6B46C 50% 100%); }
     .theme-switch button[aria-pressed="true"] .ts-dot { box-shadow: inset 0 0 0 1px rgba(8,30,24,.16), 0 0 0 2px var(--gold-soft); }
     @media (max-width: 640px) {
-      .theme-switch { padding: 2px; gap: 1px; }
-      .theme-switch button { min-width: 26px; min-height: 26px; padding: 0 5px; }
+      .theme-switch { padding: 5px; gap: 4px; }
+      .theme-switch button { position: relative; width: 28px; min-width: 28px; height: 28px; min-height: 28px; padding: 0; }
+      .theme-switch button::after { content: ""; position: absolute; inset: -8px; }
       .theme-switch button span { display: none; }
     }
     .head-cta { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 999px; background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--btn-ink); font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 8px 22px rgba(var(--gold-rgb),.22); transition: transform .2s ease, box-shadow .2s ease; }
@@ -378,6 +379,10 @@
     .cube-quote { margin: 24px 0 !important; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--gold-2) !important; font-size: clamp(15px, 1.5vw, 18px) !important; font-weight: 700; line-height: 1.7; letter-spacing: -.01em; text-align: center; }
     .cube-sign { margin: 22px 0 0 !important; color: var(--gold-2); font-size: 13px; font-weight: 700; line-height: 1.8; text-align: right; }
     .cube-sign span { display: block; color: var(--faint); font-size: 11px; font-weight: 500; }
+    .cube-tabs { margin: 0 0 10px; padding: 4px; background: var(--glass-soft); }
+    .cube-tabs .reel-tab { min-height: 40px; font-size: 11.5px; letter-spacing: .01em; }
+    .cube-hint { margin: 8px 0 0; color: var(--faint); font-size: 10.5px; line-height: 1.55; text-align: center; }
+    .cube-letter .cube-quote + h3 { margin-top: 26px; }
 
     /* ---------- 푸터 ---------- */
     .site-footer { padding: 44px 0 40px; background: var(--bg); border-top: 1px solid var(--line); }
@@ -1105,8 +1110,9 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
       .brand-mark { width: 30px; height: 30px; font-size: 12px; }
       .brand-name strong { font-size: 12.5px; letter-spacing: .04em; }
       .brand-name span { font-size: 7px; letter-spacing: .2em; }
-      .theme-switch { padding: 0 2px; gap: 0; }
-      .theme-switch button { min-width: 26px; min-height: 44px; padding: 0 3px; }
+      .theme-switch { padding: 5px; gap: 4px; }
+      .theme-switch button { position: relative; width: 28px; min-width: 28px; height: 28px; min-height: 28px; padding: 0; }
+      .theme-switch button::after { content: ""; position: absolute; inset: -8px; }
       .head-cta { height: 44px; padding: 0 9px; font-size: 11.5px; }
       .menu-btn { width: 44px; height: 44px; flex: 0 0 44px; }
       .sound-btn { min-height: 44px; padding: 10px 14px; }
@@ -1127,13 +1133,11 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
       .brand-mark { width: 28px; height: 28px; border-radius: 9px; font-size: 11px; }
       .brand-name strong { font-size: 12px; }
       .head-actions { gap: 4px; }
-      .theme-switch button { min-width: 25px; padding: 0 2px; }
       .head-cta { padding: 0 7px; font-size: 11px; }
       .works-filter { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
     }
     @media (max-width: 359px) {
       .brand-name { display: none; }
-      .theme-switch button { min-width: 23px; }
       .head-cta { padding: 0 6px; font-size: 10.5px; }
     }
   </style>
@@ -1190,6 +1194,26 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
     "duration": "PT16S",
     "width": 720,
     "height": 1280,
+    "inLanguage": "ko",
+    "publisher": {
+      "@type": "Organization",
+      "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
+      "url": "https://shortsevolve.com/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "어디로 가는가, 우리의 우정은 — 45초 우정 감독판",
+    "description": "두 개의 빛이 별자리가 되어 하나로 만나는 45초 감성 단편 — 쇼츠 에볼브 우정 감독판.",
+    "thumbnailUrl": ["https://shortsevolve.com/media/friendship-45s-poster-540.jpg"],
+    "contentUrl": "https://shortsevolve.com/media/friendship-45s-dc.mp4",
+    "uploadDate": "2026-12-18",
+    "duration": "PT45S",
+    "width": 1080,
+    "height": 1920,
     "inLanguage": "ko",
     "publisher": {
       "@type": "Organization",
@@ -1304,6 +1328,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
         <a href="#showreel">쇼릴 · CF</a>
         <a href="#pricing">영상 제작</a>
         <a href="#portfolio">포트폴리오</a>
+        <a href="#cube-story">큐브 · 우정</a>
         <a href="./guide/">매거진</a>
       </nav>
       <div class="head-actions">
@@ -1320,6 +1345,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
       <a href="#showreel">쇼릴 · CF <span aria-hidden="true">→</span></a>
       <a href="#pricing">영상 제작 <span aria-hidden="true">→</span></a>
       <a href="#portfolio">포트폴리오 <span aria-hidden="true">→</span></a>
+      <a href="#cube-story">큐브 · 우정 <span aria-hidden="true">→</span></a>
       <a href="./guide/">매거진 <span aria-hidden="true">→</span></a>
       <a href="#consult" data-consult-open aria-haspopup="dialog">상담·견적 문의 <span aria-hidden="true">→</span></a>
     </div>
@@ -1388,24 +1414,24 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
       </div>
     </section>
 
-    <!-- 공식 영상 — 영상 3종 전환 탭 (63초 통합 마스터 쇼릴 기본 / 17초 회사 브랜드 CF / 16초 크리스탈 큐브) -->
+    <!-- 공식 영상 — 영상 2종 전환 탭 (63초 통합 마스터 쇼릴 기본 / 17초 회사 브랜드 CF) -->
     <section class="section showreel" id="showreel" aria-labelledby="showreelTitle">
       <div class="wrap reel-grid">
         <div class="reel-copy">
           <p class="kicker" data-num="01">OFFICIAL BRAND FILM</p>
-          <h2 id="showreelTitle">63초로 전부 보고,<br>16초로 브랜드의 핵을 보십시오.</h2>
-          <p class="lead">업종별 18컷으로 압축한 63초 통합 마스터 쇼릴로 쇼츠 에볼브의 전모를 먼저 확인하고, 17초 회사 브랜드 CF와 하나의 핵에서 네 갈래 빛으로 퍼졌다 다시 하나의 완전체로 모이는 16초 크리스탈 큐브 영상으로 브랜드의 중심을 확인하십시오. 사운드까지 그대로 확인해 보세요.</p>
+          <h2 id="showreelTitle">63초로 전부 보고,<br>17초로 첫인상을 보십시오.</h2>
+          <p class="lead">업종별 18컷으로 압축한 63초 통합 마스터 쇼릴로 쇼츠 에볼브의 전모를 먼저 확인하고, 홍보에서 결제까지 한 번에 열리는 17초 회사 브랜드 CF로 첫인상을 확인하십시오. 사운드까지 그대로 확인해 보세요.</p>
           <ul class="reel-points">
             <li><b>01</b><span><strong>63초 통합 마스터 쇼릴</strong>크리스탈 큐브 오프닝부터 병원·클리닉, 프랜차이즈, 프리미엄 브랜드, K-뷰티, 라이트실드까지 18컷</span></li>
-            <li><b>02</b><span><strong>17초 브랜드 CF · 16초 크리스탈 큐브</strong>17초 회사 브랜드 필름과 하나의 핵에서 네 갈래 빛으로 퍼졌다 다시 하나로 모이는 16초 3D 영상</span></li>
+            <li><b>02</b><span><strong>17초 회사 브랜드 CF</strong>A 영상·B 5채널·C 쇼룸·D 글로벌, 14개국어 쇼룸을 17초에 요약한 공식 브랜드 필름</span></li>
             <li><b>03</b><span><strong>14개국어 자막과 엔드카드</strong>14개국어 자막 기본 포함, 마지막 3초 공식 엔드카드까지</span></li>
+            <li><b>04</b><span><strong>16초 크리스탈 큐브 · 45초 우정 감독판</strong>아래 「CRYSTAL CUBE · FRIENDSHIP」 섹션에서 2탭으로 이어서 확인하실 수 있습니다</span></li>
           </ul>
         </div>
-        <figure class="reel-player">
-          <div class="reel-tabs" role="tablist" aria-label="쇼츠 에볼브 공식 영상 선택">
+        <figure class="reel-player" data-reel-player>
+          <div class="reel-tabs" role="tablist" aria-label="쇼츠 에볼브 공식 영상 선택" data-reel-tabs>
             <button class="reel-tab" type="button" role="tab" id="reelTab-63" aria-controls="reelPane-63" aria-selected="true" data-reel-tab="63" data-caption="63초 통합 마스터 쇼릴 · 1080×1920"><span class="rt-full">63초 마스터 쇼릴</span><span class="rt-mini">63초 쇼릴</span></button>
             <button class="reel-tab" type="button" role="tab" id="reelTab-cf" aria-controls="reelPane-cf" aria-selected="false" tabindex="-1" data-reel-tab="cf" data-caption="17초 회사 브랜드 CF · 720×1280"><span class="rt-full">17초 브랜드 CF</span><span class="rt-mini">17초 CF</span></button>
-            <button class="reel-tab" type="button" role="tab" id="reelTab-cube" aria-controls="reelPane-cube" aria-selected="false" tabindex="-1" data-reel-tab="cube" data-caption="16초 크리스탈 큐브 · 720×1280"><span class="rt-full">16초 크리스탈 큐브</span><span class="rt-mini">16초 큐브</span></button>
           </div>
           <div class="reel-frame">
             <div class="reel-pane" id="reelPane-63" role="tabpanel" aria-labelledby="reelTab-63">
@@ -1420,16 +1446,10 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
                 이 브라우저에서는 영상을 재생할 수 없습니다. <a href="media/brand-cf-17s.mp4?v=83f789a3">17초 회사 브랜드 CF 영상 열기</a>
               </video>
             </div>
-            <div class="reel-pane" id="reelPane-cube" role="tabpanel" aria-labelledby="reelTab-cube" hidden>
-              <video id="cubeVideo" controls playsinline preload="metadata" muted poster="media/cube-story-poster-720.jpg" width="720" height="1280" title="크리스탈 큐브 제작기 — 하나의 핵, 4대 모듈 완전체 (16초)" aria-label="투명한 크리스탈 큐브 한가운데 붉은 에너지 핵이 타오르고, 그 빛이 네 개의 모듈로 퍼져 나갔다가 다시 하나의 완전체로 모이는 16초 영상">
-                <source src="media/cube-story-16s.mp4" type="video/mp4">
-                이 브라우저에서는 영상을 재생할 수 없습니다. <a href="media/cube-story-16s.mp4">16초 크리스탈 큐브 영상 열기</a>
-              </video>
-            </div>
           </div>
           <div class="reel-bar">
-            <figcaption id="reelCaption">63초 통합 마스터 쇼릴 · 1080×1920</figcaption>
-            <button class="sound-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="영상 소리 켜기">소리 켜기</button>
+            <figcaption id="reelCaption" data-reel-caption>63초 통합 마스터 쇼릴 · 1080×1920</figcaption>
+            <button class="sound-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="영상 소리 켜기" data-reel-sound>소리 켜기</button>
           </div>
           <p class="reel-policy">브라우저 정책상 자동재생은 무음으로 시작합니다 · <b>탭/클릭</b>으로 소리를 켤 수 있습니다.</p>
         </figure>
@@ -1670,11 +1690,54 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
       </div>
     </section>
 
+    <!-- 크리스탈 큐브 · 45초 우정 감독판 — 영상 2종 전환 탭 (16초 크리스탈 큐브 기본 / 45초 우정 감독판) -->
+    <section class="section cube" id="cube-story" aria-labelledby="cubeStoryTitle">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker" data-num="05">CRYSTAL CUBE · FRIENDSHIP</p>
+          <h2 id="cubeStoryTitle">하나의 핵에서 시작해,<br>우정으로 더 넓은 세상으로.</h2>
+          <p class="lead">A·B·C·D 네 모듈이 다시 하나로 모이는 16초 크리스탈 큐브, 그리고 두 빛이 만나 별이 되는 45초 우정 감독판을 나란히 담았습니다. 우리는 파트너와 '우정'으로 함께 가며, 이 큐브를 들고 더 넓은 글로벌 세상으로 함께 나아갑니다.</p>
+        </header>
+        <div class="cube-grid">
+          <figure class="cube-player" data-reel-player>
+            <div class="reel-tabs cube-tabs" role="tablist" aria-label="크리스탈 큐브 · 우정 감독판 영상 선택" data-reel-tabs>
+              <button class="reel-tab" type="button" role="tab" id="cubeTab-cube" aria-controls="cubePane-cube" aria-selected="true" data-reel-tab="cube" data-caption="16초 크리스탈 큐브 · 720×1280"><span class="rt-full">16초 크리스탈 큐브</span><span class="rt-mini">16초 큐브</span></button>
+              <button class="reel-tab" type="button" role="tab" id="cubeTab-friend" aria-controls="cubePane-friend" aria-selected="false" tabindex="-1" data-reel-tab="friend" data-caption="45초 우정 감독판 · 1080×1920"><span class="rt-full">45초 우정 감독판</span><span class="rt-mini">45초 우정</span></button>
+            </div>
+            <div class="cube-frame">
+              <div class="reel-pane" id="cubePane-cube" role="tabpanel" aria-labelledby="cubeTab-cube">
+                <video id="cubeVideo" controls playsinline preload="metadata" poster="./media/cube-story-poster-720.jpg" width="720" height="1280" title="크리스탈 큐브 제작기 — 하나의 핵, 4대 모듈 완전체 (16초)" aria-label="투명한 크리스탈 큐브 한가운데 붉은 에너지 핵이 타오르고, 그 빛이 네 개의 모듈로 퍼져 나갔다가 다시 하나의 완전체로 모이는 16초 영상">
+                  <source src="./media/cube-story-16s.mp4" type="video/mp4">
+                  이 브라우저에서는 영상을 재생할 수 없습니다. <a href="./media/cube-story-16s.mp4">16초 크리스탈 큐브 영상 열기</a>
+                </video>
+              </div>
+              <div class="reel-pane" id="cubePane-friend" role="tabpanel" aria-labelledby="cubeTab-friend" hidden>
+                <video id="friendVideo" controls playsinline preload="metadata" poster="./media/friendship-45s-poster-540.jpg" width="1080" height="1920" title="어디로 가는가, 우리의 우정은 — 45초 우정 감독판" aria-label="두 개의 빛이 별자리가 되어 하나로 만나는 45초 우정 감독판">
+                  <source src="./media/friendship-45s-dc.mp4" type="video/mp4">
+                  이 브라우저에서는 영상을 재생할 수 없습니다. <a href="./media/friendship-45s-dc.mp4">45초 우정 감독판 영상 열기</a>
+                </video>
+              </div>
+            </div>
+            <figcaption id="cubeCaption" data-reel-caption>16초 크리스탈 큐브 · 720×1280</figcaption>
+            <p class="cube-hint">위 버튼을 누르면 두 영상이 바로 전환돼 재생됩니다.</p>
+          </figure>
+          <div class="cube-letter">
+            <p class="cube-kicker">TWO FILMS · ONE HEART</p>
+            <h3>16초 크리스탈 큐브 — 하나의 핵, 네 개의 모듈</h3>
+            <p>투명한 크리스탈 큐브 한가운데 타오르는 붉은 태양, 그 빛이 A·B·C·D 네 모듈로 퍼져 나갔다가 다시 하나의 완전체로 모입니다. 일은 나뉘어 있지만 중심은 하나라는 뜻입니다.</p>
+            <p class="cube-quote">우리는 파트너와 '우정'으로 함께 가며,<br>이 큐브를 들고 더 넓은 글로벌 세상으로 함께 나아갑니다.</p>
+            <h3>45초 우정 감독판 — 어디로 가는가, 우리의 우정은</h3>
+            <p>잠시 떨어져 있어도 같은 하늘 아래 같은 빛으로, 어둠 속에서도 묵묵히 길을 비춰 주는 마음. 두 빛이 마침내 만나 별이 되는 45초 감성 단편입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 제작·계약 상세 기준 & FAQ -->
     <section class="section standards" id="standards" aria-labelledby="standardsTitle">
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker" data-num="05">STANDARD · CONTRACT · FAQ</p>
+          <p class="kicker" data-num="06">STANDARD · CONTRACT · FAQ</p>
           <h2 id="standardsTitle">제작·계약 기준과 <span class="gold">자주 묻는 질문</span></h2>
           <p class="lead">진행 전에 확인하실 제작 스펙·제작 흐름·결제·사용권 기준과 자주 묻는 질문을 한곳에 모았습니다.</p>
         </header>
@@ -1766,7 +1829,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
     <section class="contact-sec" id="contact" aria-labelledby="closingTitle">
       <div class="wrap contact-grid">
         <div class="contact-copy">
-          <p class="kicker" data-num="06">PROJECT INQUIRY</p>
+          <p class="kicker" data-num="07">PROJECT INQUIRY</p>
           <h2 id="closingTitle">다음 17초의 주인공은, <span class="gold">귀사</span>입니다.</h2>
           <p class="lead">담당자 성함·연락처·이메일만 남겨 주시면 확인 후 맞춤 견적을 안내드립니다. 원하시면 <b>17초 맞춤 샘플 1편</b>을 무료로 먼저 제작해 드립니다.</p>
           <ul class="contact-points">
@@ -2264,60 +2327,65 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
         if (e.target.closest('a')) { mm.hidden = true; mt.setAttribute('aria-expanded', 'false'); mt.setAttribute('aria-label', '메뉴 열기'); mt.textContent = '☰'; }
       });
     }
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-reel-tab]'));
-    var sb = document.getElementById('soundToggle');
-    var caption = document.getElementById('reelCaption');
-    var current = tabs.length ? tabs[0].getAttribute('data-reel-tab') : null;
-    function paneFor(key){ return document.getElementById('reelPane-' + key); }
-    function videoFor(key){ var p = paneFor(key); return p ? p.querySelector('video') : null; }
-    function syncSound(){
-      var v = current ? videoFor(current) : null;
-      if (!v || !sb) return;
-      var on = !v.muted;
-      sb.setAttribute('aria-pressed', on ? 'true' : 'false');
-      sb.setAttribute('aria-label', on ? '영상 소리 끄기' : '영상 소리 켜기');
-      sb.textContent = on ? '소리 끄기' : '소리 켜기';
-    }
-    function selectReel(key, focus){
-      tabs.forEach(function(t){
-        var sel = t.getAttribute('data-reel-tab') === key;
-        t.setAttribute('aria-selected', sel ? 'true' : 'false');
-        t.setAttribute('tabindex', sel ? '0' : '-1');
-        var pane = paneFor(t.getAttribute('data-reel-tab'));
-        if (pane) pane.hidden = !sel;
-        if (!sel) { var ov = videoFor(t.getAttribute('data-reel-tab')); if (ov) { try { ov.pause(); } catch (e) {} } }
-        if (sel && focus && t.focus) t.focus();
-      });
-      current = key;
-      var tab = tabs.filter(function(t){ return t.getAttribute('data-reel-tab') === key; })[0];
-      if (caption && tab) caption.textContent = tab.getAttribute('data-caption') || '';
-      var sv = videoFor(key);
-      if (sv) { try { var sp = sv.play(); if (sp && sp.catch) sp.catch(function(){}); } catch (e) {} }
-      syncSound();
-    }
-    tabs.forEach(function(t, i){
-      t.addEventListener('click', function(){ selectReel(t.getAttribute('data-reel-tab'), false); });
-      t.addEventListener('keydown', function(e){
-        var next = null;
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
-        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
-        else if (e.key === 'Home') next = tabs[0];
-        else if (e.key === 'End') next = tabs[tabs.length - 1];
-        if (!next) return;
-        e.preventDefault();
-        selectReel(next.getAttribute('data-reel-tab'), true);
-      });
-    });
-    if (sb) {
-      sb.addEventListener('click', function(){
-        var v = current ? videoFor(current) : null;
-        if (!v) return;
-        v.muted = !v.muted;
-        if (!v.muted && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+    var reelGroups = Array.prototype.slice.call(document.querySelectorAll('[data-reel-tabs]'));
+    reelGroups.forEach(function(group){
+      var player = group.closest('[data-reel-player]') || group.parentElement;
+      var tabs = Array.prototype.slice.call(group.querySelectorAll('[data-reel-tab]'));
+      if (!tabs.length) return;
+      var sb = player ? player.querySelector('[data-reel-sound]') : null;
+      var caption = player ? player.querySelector('[data-reel-caption]') : null;
+      var current = tabs[0].getAttribute('data-reel-tab');
+      function tabFor(key){ return tabs.filter(function(t){ return t.getAttribute('data-reel-tab') === key; })[0] || null; }
+      function paneFor(t){ return t ? document.getElementById(t.getAttribute('aria-controls')) : null; }
+      function videoFor(t){ var p = paneFor(t); return p ? p.querySelector('video') : null; }
+      function syncSound(){
+        var v = videoFor(tabFor(current));
+        if (!v || !sb) return;
+        var on = !v.muted;
+        sb.setAttribute('aria-pressed', on ? 'true' : 'false');
+        sb.setAttribute('aria-label', on ? '영상 소리 끄기' : '영상 소리 켜기');
+        sb.textContent = on ? '소리 끄기' : '소리 켜기';
+      }
+      function selectReel(key, focus, autoplay){
+        tabs.forEach(function(t){
+          var sel = t.getAttribute('data-reel-tab') === key;
+          t.setAttribute('aria-selected', sel ? 'true' : 'false');
+          t.setAttribute('tabindex', sel ? '0' : '-1');
+          var pane = paneFor(t);
+          if (pane) pane.hidden = !sel;
+          if (!sel) { var ov = videoFor(t); if (ov) { try { ov.pause(); } catch (e) {} } }
+          if (sel && focus && t.focus) t.focus();
+        });
+        current = key;
+        var tab = tabFor(key);
+        if (caption && tab) caption.textContent = tab.getAttribute('data-caption') || '';
+        if (autoplay) { var sv = videoFor(tab); if (sv) { try { var sp = sv.play(); if (sp && sp.catch) sp.catch(function(){}); } catch (e) {} } }
         syncSound();
+      }
+      tabs.forEach(function(t, i){
+        t.addEventListener('click', function(){ selectReel(t.getAttribute('data-reel-tab'), false, true); });
+        t.addEventListener('keydown', function(e){
+          var next = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (!next) return;
+          e.preventDefault();
+          selectReel(next.getAttribute('data-reel-tab'), true, true);
+        });
       });
-    }
-    if (tabs.length) selectReel(current, false);
+      if (sb) {
+        sb.addEventListener('click', function(){
+          var v = videoFor(tabFor(current));
+          if (!v) return;
+          v.muted = !v.muted;
+          if (!v.muted && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+          syncSound();
+        });
+      }
+      selectReel(current, false, false);
+    });
   })();
   </script>
   <script>/* 대표 작업 업종 필터 탭 — [전체 | 병원·클리닉 | 프랜차이즈 | 기업·브랜드] · [전체]는 대표 작업 11편 모두 노출 */
