@@ -123,7 +123,7 @@
     hospital: (function () {
       var c = genKo();
       c.items[0].a =
-        '<b>병원·클리닉 17~25초 전문 스튜디오 — 모듈형 패키지</b><br>' +
+        '<b>병원·클리닉 17~25초 AI 전문 스튜디오 — 모듈형 패키지</b><br>' +
         '• <b>A · 영상</b> — A-1 80만 원(본편 2편 + 17초 1편) / A-2 160만 원 / A-3 240만 원<br>' +
         '• <b>B · 5대 SNS 채널</b> — 채널당 10만 원 (5개 모두 50만 원)<br>' +
         '• <b>C · 14개국어 쇼룸·GEO</b> — C-1 30만 원부터 · C 풀 옵션 130만 원<br>' +
@@ -402,19 +402,19 @@
 
   /* ══════════════════════════════════════════════════════════════════
      구간별 메뉴 완전 분리 (ko · en) — 2026-12-23 지시
-     ① 스튜디오 (home · cube · general): 17초·63초 영상 스튜디오 · 모듈형 패키지(80~470만) · 납품/수정 기준 + 실시간 채팅
+     ① 스튜디오 (home · cube · general): 17초·63초 AI 영상 스튜디오 · 모듈형 패키지(80~470만) · 납품/수정 기준 + 실시간 채팅
      ② 명함·진단 (card · starter · free): 전자명함 사용법 · 5링크 링크허브 · GEO 진단 결과 활용·배지 제거 업그레이드 + 실시간 채팅
      ③ 에볼브 게이트 (deals): 99,000원 1호 구성 3가지 · 무료 예약·선불 절차 · 1만 원→89,000원 업그레이드/2호 로고 + 실시간 채팅
      ④ 셀프 빌더 (builder): 7일 무료 체험 · 4색 큐브 · 1초 복사/HTML 다운로드 + 실시간 채팅
      ══════════════════════════════════════════════════════════════════ */
   var STUDIO_VIDEO_KO =
-    '<b>쇼츠 에볼브 — 17초 쇼츠부터 가로 롱폼까지 전문 영상 제작 스튜디오</b><br>' +
+    '<b>쇼츠 에볼브 — 17초 쇼츠부터 가로 롱폼까지 AI 전문 영상 스튜디오</b><br>' +
     '• <b>17초 서비스</b> — 로고·사진 2~3장으로 촬영 없이 제작 · 14개국어 자막 기본 포함<br>' +
     '• <b>63초 기업 마스터 쇼릴</b> — 회사·브랜드 소개용(전체 C 옵션에 선물 포함)<br>' +
     '• <b>본편 22~25초</b> · 5채널 배포 · 14개국어 GEO 쇼룸까지 모듈로 조합<br>' +
     '• 무료 17초 맞춤 샘플 1편을 먼저 받아 보실 수 있습니다(Shorts Evolve 엔드마크 포함).';
   var STUDIO_VIDEO_EN =
-    '<b>Shorts Evolve — a specialist video studio from 17-second Shorts to landscape long-form</b><br>' +
+    '<b>Shorts Evolve — an AI film & short-form studio from 17-second Shorts to landscape long-form</b><br>' +
     '• <b>17-second service</b> — built from a logo and 2–3 photos, no shooting, 14-language subtitles included<br>' +
     '• <b>63-second corporate master showreel</b> — company and brand introduction (included as a gift in the full C option)<br>' +
     '• <b>Main cuts 22–25s</b> · 5-channel distribution · 14-language GEO showroom, combined as modules<br>' +
@@ -518,10 +518,10 @@
   function studioKo() {
     return {
       badge: '쇼츠 에볼브 스튜디오', fab: '실시간 채팅', title: '쇼츠 에볼브 스튜디오 상담 안내',
-      greet: '안녕하세요, 쇼츠 에볼브 제작총괄팀입니다.<br>영상 스튜디오·패키지·제작 기준을 바로 안내해 드립니다.',
+      greet: '안녕하세요, 쇼츠 에볼브 제작총괄팀입니다.<br>AI 전문 영상 스튜디오·패키지·제작 기준을 바로 안내해 드립니다.',
       foot: '안내 챗봇 · 담당자 실시간 1:1 채팅 연결', other: '다른 질문 선택', close: '상담 안내 닫기',
       items: [
-        { q: '17초·63초 영상 스튜디오 안내', a: STUDIO_VIDEO_KO, act: [{ label: '무료 17초 시안 신청서 열기 →', act: 'consult' }, { label: '홈페이지 보기 →', href: '/' }] },
+        { q: '17초·63초 AI 영상 스튜디오 안내', a: STUDIO_VIDEO_KO, act: [{ label: '무료 17초 시안 신청서 열기 →', act: 'consult' }, { label: '홈페이지 보기 →', href: '/' }] },
         { q: '모듈형 패키지 (80~470만 원)', a: GEN_PRICE_KO, act: [{ label: '전체 가격표 보기 →', href: '/cube/' }, { label: '무료 17초 시안 신청서 열기 →', act: 'consult' }] },
         { q: '납품·수정 기준', a: GEN_REV_KO, act: [{ label: '제작 표준·가격 안내 보기 →', href: '/guide/production-standard-price.html' }] },
         { q: '담당자 실시간 1:1 채팅 연결', live: true, a: GEN_LIVE_KO }
@@ -531,10 +531,10 @@
   function studioEn() {
     return {
       badge: 'Shorts Evolve Studio', fab: 'Help & chat', title: 'Shorts Evolve Studio help',
-      greet: 'Hello — this is the Shorts Evolve production team.<br>Instant answers on the video studio, packages and production standards.',
+      greet: 'Hello — this is the Shorts Evolve production team.<br>Instant answers on the AI film & short-form studio, packages and production standards.',
       foot: 'Help bot · Live 1:1 chat available', other: 'Choose another question', close: 'Close help',
       items: [
-        { q: '17s · 63s video studio', a: STUDIO_VIDEO_EN, act: [{ label: 'Open free 17s sample form →', act: 'consult' }] },
+        { q: '17s · 63s AI video studio', a: STUDIO_VIDEO_EN, act: [{ label: 'Open free 17s sample form →', act: 'consult' }] },
         { q: 'Modular packages (800k–4.7M KRW)', a: GEN_PRICE_EN, act: [{ label: 'See full price list →', href: '/cube/' }, { label: 'Open free 17s sample form →', act: 'consult' }] },
         { q: 'Delivery & revision policy', a: GEN_REV_EN, act: [{ label: 'Production standard & pricing guide →', href: '/guide/production-standard-price.html' }] },
         { q: 'Live 1:1 chat with our team', live: true, a: GEN_LIVE_EN }
