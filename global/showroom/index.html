@@ -10,10 +10,9 @@
   gtag('config', 'G-SFYTT2GVT5');
 </script>
   <meta charset="utf-8">
-<script>/* se-theme-init */ (function(){var t="light";try{t=localStorage.getItem("se-theme")||"light";}catch(e){}if(t!=="light"&&t!=="dark"&&t!=="green"){t="light";}document.documentElement.setAttribute("data-theme",t);})();</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#FAF7F1">
+  <meta name="theme-color" content="#F4ECE0">
   <title>AI-Discoverable Global Mini Showroom — Live Demo | Shorts Evolve</title>
   <meta name="description" content="A working AI-readable mini showroom: one to five products, each with its own 24.5-second video and a structured listing search engines and AI assistants can quote, plus an order request. Live demo.">
   <link rel="canonical" href="https://shortsevolve.com/global/showroom/">
@@ -35,7 +34,7 @@
   <meta name="twitter:image" content="https://shortsevolve.com/global/showroom/assets/og-showroom.jpg">
   <link rel="preload" as="image" href="./assets/perfume.jpg">
   <style>
-    :root, html[data-theme="light"] {
+    :root {
       color-scheme: light;
       --ink: #172A24; --ink-rgb: 23, 42, 36;
       --ink-2: #2E423A;
@@ -54,40 +53,6 @@
       --serif: "Didot", "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
       --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --max: 1180px;
-    }
-    html[data-theme="green"] {
-      color-scheme: light;
-      --ink: #0E2E24; --ink-rgb: 14, 46, 36;
-      --ink-2: #1F4838;
-      --paper: #E8F5EE; --paper-rgb: 232, 245, 238;
-      --paper-2: #DCEFE5; --paper2-rgb: 220, 239, 229;
-      --white: #FFFFFF;
-      --gold: #087A48;
-      --gold-lt: #077646;
-      --gold-soft: rgba(10, 135, 80, .12);
-      --muted: #3E6557;
-      --muted-2: #4F7565;
-      --danger: #9F0D0D;
-      --warn: #9A4A0B;
-      --line: rgba(14, 46, 36, .14);
-      --line-strong: rgba(14, 46, 36, .26);
-    }
-    html[data-theme="dark"] {
-      color-scheme: dark;
-      --ink: #F4F7FB; --ink-rgb: 244, 247, 251;
-      --ink-2: #C8D8EC;
-      --paper: #0A192F; --paper-rgb: 10, 25, 47;
-      --paper-2: #132B4F; --paper2-rgb: 19, 43, 79;
-      --white: #132B4F;
-      --gold: #D6B46C;
-      --gold-lt: #E6C98A;
-      --gold-soft: rgba(214, 180, 108, .16);
-      --muted: #9FB4D0;
-      --muted-2: #859BB9;
-      --danger: #FF9E9E;
-      --warn: #FFC9A0;
-      --line: rgba(244, 247, 251, .14);
-      --line-strong: rgba(244, 247, 251, .28);
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -108,23 +73,23 @@
     .caps { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
 
     /* ---------- demo ribbon ---------- */
-    .ribbon { background: var(--ink); color: var(--gold-soft); font-size: 11.5px; letter-spacing: .04em; }
+    .ribbon { background: var(--ink); color: var(--gold-soft); font-size: 11.5px; letter-spacing: .04em; padding-top: env(safe-area-inset-top, 0px); }
     .ribbon .wrap { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 8px 0; text-align: center; flex-wrap: wrap; }
     .ribbon b { color: var(--white); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; font-size: 10px; }
 
     /* ---------- header ---------- */
-    header.site { position: sticky; top: 0; z-index: 40; background: rgba(var(--paper-rgb), .92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-    .bar { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; }
+    header.site { position: sticky; top: 0; z-index: 40; padding-top: env(safe-area-inset-top, 0px); background: rgba(var(--paper-rgb), .92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .bar { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: nowrap; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; flex: 0 1 auto; white-space: nowrap; }
     .brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; border: 1px solid var(--line); }
     .brand span { display: grid; line-height: 1.12; }
     .brand strong { font-size: 12.5px; letter-spacing: .16em; font-weight: 700; }
     .brand small { font-size: 8.5px; letter-spacing: .24em; color: var(--muted); }
-    .nav { display: flex; align-items: center; gap: 26px; font-size: 13px; color: var(--ink-2); }
+    .nav { display: flex; align-items: center; gap: 26px; font-size: 13px; color: var(--ink-2); flex: 0 0 auto; white-space: nowrap; }
     .nav a { white-space: nowrap; }
     .nav a:hover { color: var(--gold); }
     .nav .sep { color: var(--line-strong); }
-    .bagbtn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--ink); background: transparent; padding: 9px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+    .bagbtn { display: inline-flex; align-items: center; flex: 0 0 auto; gap: 8px; border: 1px solid var(--ink); background: transparent; padding: 9px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
     .bagbtn:hover { background: var(--ink); color: var(--paper); }
     .bagbtn .count { min-width: 18px; height: 18px; border-radius: 999px; background: var(--gold); color: var(--white); font-size: 10.5px; display: inline-grid; place-items: center; padding: 0 5px; }
     @media (max-width: 940px) { .nav a.navx { display: none; } .nav { gap: 16px; } }
@@ -266,7 +231,7 @@
     .quote-card .cta-consent { margin: 10px 0 0; padding: 10px 12px; border: 1px solid rgba(var(--paper2-rgb), .35); border-radius: 8px; background: rgba(var(--paper2-rgb), .07); color: var(--paper-2); font-size: 11.5px; line-height: 1.6; text-align: left; display: flex; align-items: flex-start; gap: 10px; min-height: 44px; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .quote-card .cta-consent input[type="checkbox"] { flex: 0 0 22px; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--gold); cursor: pointer; }
     .quote-card .cta-consent span { flex: 1 1 auto; min-width: 0; }
-    .quote-card .cta-consent.has-error, html[data-theme] .quote-card .cta-consent.has-error { border-color: #E36A6A !important; box-shadow: 0 0 0 3px rgba(227,106,106,.16) !important; }
+    .quote-card .cta-consent.has-error { border-color: #E36A6A !important; box-shadow: 0 0 0 3px rgba(227,106,106,.16) !important; }
     .quote-card .cta-consent b { font-weight: 800; white-space: nowrap; }
     .quote-card .cta-consent-err { margin: 8px 0 0; color: var(--danger); font-size: 12px; font-weight: 700; line-height: 1.5; }
     .band .btn-line { border-color: rgba(var(--paper2-rgb), .4); color: var(--paper-2); }
@@ -282,7 +247,7 @@
     .faq p { margin: 0 0 20px; font-size: 14px; color: var(--muted); max-width: 72ch; }
 
     /* ---------- footer ---------- */
-    footer.site { border-top: 1px solid var(--line); background: var(--paper); padding: 34px 0 44px; }
+    footer.site { border-top: 1px solid var(--line); background: var(--paper); padding: 34px 0 calc(44px + env(safe-area-inset-bottom, 0px)); }
     .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center; }
     .foot p { margin: 0; font-size: 11.5px; color: var(--muted); }
     .foot nav { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; color: var(--ink-2); }
@@ -686,20 +651,6 @@
     .se-modal-deadline{margin:0 0 12px;padding:8px 11px;border-radius:10px;background:rgba(187,36,28,.14);border:1px solid rgba(187,36,28,.42);color:var(--warn);font-size:11.5px;font-weight:750;line-height:1.5;word-break:keep-all;text-align:center}
   </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C0D10'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='%23E5C158'%3ES/E%3C/text%3E%3C/svg%3E">
-  <style id="se-theme-20261215">
-    .se-theme { display: inline-flex; align-items: center; gap: 1px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(var(--ink-rgb), .05); }
-    .se-theme button { display: inline-flex; align-items: center; padding: 5px 8px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; line-height: 1; cursor: pointer; white-space: nowrap; transition: background-color .18s ease, color .18s ease; }
-    .se-theme button:hover { color: var(--ink); }
-    .se-theme button[aria-pressed="true"] { background: var(--gold); color: var(--paper); }
-    .se-theme button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .se-theme button[aria-pressed="true"] { color: var(--white); }
-    .se-theme [data-se-theme]::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(8, 30, 24, .16); }
-    .se-theme [data-se-theme="green"]::before { background: linear-gradient(135deg, #BFE6D3 0 50%, #FFFFFF 50% 100%); }
-    .se-theme [data-se-theme="light"]::before { background: linear-gradient(135deg, #EFE5D5 0 50%, #C9A24D 50% 100%); }
-    .se-theme [data-se-theme="dark"]::before { background: linear-gradient(135deg, #0E2240 0 50%, #D6B46C 50% 100%); }
-    html[data-theme="dark"] .ribbon { background: var(--paper-2); color: var(--gold); border-bottom: 1px solid var(--line); }
-    @media (max-width: 760px) { .se-theme button { padding: 4px 6px; font-size: 9px; } .se-theme button span { display: none; } .se-theme [data-se-theme]::before { margin-right: 0; } }
-  </style>
 </head>
 <body>
 
@@ -726,11 +677,6 @@
         <button class="bagbtn" type="button" id="bagOpen" aria-label="Open the safe bag">
           <span class="bt">Safe bag</span> <span class="count" id="bagCount">0</span>
         </button>
-              <div class="se-theme" role="group" aria-label="Colour theme (Soft Green · White · Deep Green)">
-          <button type="button" data-se-theme="green" aria-pressed="false" title="Soft Green — fresh mint with white cards"><span>Soft Green</span></button>
-          <button type="button" data-se-theme="light" aria-pressed="true" title="White — mist white with fresh green accent"><span>White</span></button>
-          <button type="button" data-se-theme="dark" aria-pressed="false" title="Deep Green — deep emerald & champagne gold"><span>Deep Green</span></button>
-        </div>
       </nav>
     </div>
   </header>
@@ -1672,32 +1618,6 @@
 })();
 </script>
 
-<script>/* se-theme-switch */
-(function(){
-  var root = document.documentElement, KEY = "se-theme";
-  var meta = document.querySelector('meta[name="theme-color"]');
-  var BG = { light: "#F4ECE0", green: "#E8F5EE", dark: "#0A192F" };
-  function paint(t){
-    if (t !== "light" && t !== "dark" && t !== "green") { t = "light"; }
-    root.setAttribute("data-theme", t);
-    if (meta) { meta.setAttribute("content", BG[t]); }
-    var b = document.querySelectorAll("[data-se-theme]");
-    for (var i = 0; i < b.length; i++) {
-      b[i].setAttribute("aria-pressed", b[i].getAttribute("data-se-theme") === t ? "true" : "false");
-    }
-    return t;
-  }
-  var list = document.querySelectorAll("[data-se-theme]");
-  for (var i = 0; i < list.length; i++) {
-    list[i].addEventListener("click", function(){
-      var t = paint(this.getAttribute("data-se-theme"));
-      try { localStorage.setItem(KEY, t); } catch (e) {}
-      if (window.gtag) { try { gtag("event", "theme_switch", { theme: t }); } catch (e) {} }
-    });
-  }
-  paint(root.getAttribute("data-theme") || "light");
-})();
-</script>
 
 <script>
 /* Free 17-second sample required consent checkbox — blocks the request link until ticked */

@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<script>/* se-theme-init */ (function(){var t="green";try{t=localStorage.getItem("se-theme")||"green";}catch(e){}if(t!=="light"&&t!=="dark"){t="green";}document.documentElement.setAttribute("data-theme",t);})();</script>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
@@ -12,7 +11,7 @@
   gtag('config', 'G-SFYTT2GVT5');
 </script>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#E8F5EE">
   <meta name="description" content="프랜차이즈 본사의 가맹점 모집부터 오픈 매장·신메뉴·주력 제품 홍보까지. 17초 AI 쇼츠 제작과 5대 SNS 채널 동시 배포, SEO/GEO 최적화를 한 팀으로 해결하는 프랜차이즈 전담 AI 전문 영상 스튜디오 쇼츠 에볼브.">
   <meta name="robots" content="index, follow">
@@ -61,23 +60,24 @@
     .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
     .topbar {
       position: sticky; top: 0; z-index: 20;
+      padding-top: env(safe-area-inset-top, 0px);
       border-bottom: 1px solid var(--se-c8);
       background: var(--se-c9); backdrop-filter: blur(16px);
     }
-    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: max-content; }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: nowrap; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; flex: 0 1 auto; white-space: nowrap; }
     .brand-mark {
       display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
       color: var(--gold); border: 1px solid var(--line); background: linear-gradient(145deg, var(--se-c10), var(--se-c11));
       font-size: 13px; font-weight: 800; letter-spacing: -.08em;
     }
     .brand-logo { object-fit: cover; background: var(--se-c1); }
-    .brand-name { display: grid; gap: 1px; line-height: 1.1; }
+    .brand-name { display: grid; gap: 1px; line-height: 1.1; min-width: 0; }
     .brand-name strong { font-size: 14px; letter-spacing: .035em; }
     .brand-name span { color: var(--gold); font-size: 9px; letter-spacing: .22em; }
-    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 34px); color: var(--se-c12); font-size: 13px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 34px); color: var(--se-c12); font-size: 13px; flex: 0 0 auto; white-space: nowrap; }
     .nav-links a:not(.nav-cta):hover { color: var(--gold); }
-    .nav-cta { padding: 11px 17px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 700; }
+    .nav-cta { display: inline-flex; align-items: center; flex: 0 0 auto; padding: 11px 17px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 700; white-space: nowrap; }
     .nav-cta:hover { background: var(--se-c13); }
     .nav-deal { display: inline-flex; align-items: center; gap: 6px; color: var(--gold); font-weight: 800; white-space: nowrap; }
     .nav-deal::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
@@ -262,7 +262,7 @@
     .contact-note { margin: 14px 0 0; color: var(--se-c93); font-size: 11.5px; line-height: 1.7; }
     .run-note { margin: 14px 0 0; padding: 13px 15px; border: 1px solid var(--se-c94); border-radius: 14px; background: var(--se-c95); color: var(--se-c39); font-size: 12px; line-height: 1.7; }
     .run-note .run-tag { display: block; margin-bottom: 4px; color: var(--gold); font-size: 12.5px; font-weight: 800; letter-spacing: .01em; }
-    footer { padding: 32px 0 38px; border-top: 1px solid var(--se-c8); color: var(--se-c96); font-size: 11px; letter-spacing: .08em; text-align: center; }
+    footer { padding: 32px 0 calc(38px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--se-c8); color: var(--se-c96); font-size: 11px; letter-spacing: .08em; text-align: center; }
     footer span { color: var(--se-c97); }
 
     @media (max-width: 900px) {
@@ -283,10 +283,11 @@
     }
     @media (max-width: 640px) {
       .wrap { width: min(var(--max), calc(100% - 34px)); }
-      .nav { min-height: 68px; }
-      .nav-links { gap: 12px; }
+      .nav { min-height: 62px; gap: 10px; padding: 7px 0; }
+      .nav-links { gap: 8px; }
       .nav-links a:not(.nav-cta) { display: none; }
-      .nav-cta { padding: 9px 12px; font-size: 11px; }
+      .nav-cta { display: inline-flex; align-items: center; padding: 9px 13px; font-size: 12px; line-height: 1.2; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
       .hero { padding: 58px 0 50px; }
       h1 { font-size: clamp(33px, 9.2vw, 45px); }
       .hero-sub { font-size: 15px; }
@@ -372,7 +373,7 @@
 .consult-consent{margin:10px 0 0;padding:10px 12px;border:1px solid var(--se-c65);border-radius:10px;background:var(--se-c73);color:var(--se-c5);font-size:12px;line-height:1.6;text-align:left;word-break:keep-all;display:flex;align-items:flex-start;gap:10px;min-height:44px;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .consult-consent input[type="checkbox"]{flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;accent-color:var(--gold,#D4AF37);cursor:pointer}
 .consult-consent span{flex:1 1 auto;min-width:0}
-.consult-consent.has-error,html[data-theme] .consult-consent.has-error{border-color:#E36A6A!important;box-shadow:0 0 0 3px rgba(227,106,106,.16)!important}
+.consult-consent.has-error{border-color:#E36A6A!important;box-shadow:0 0 0 3px rgba(227,106,106,.16)!important}
 .consult-consent b{color:var(--se-c4);font-weight:800;white-space:nowrap}
     .consult-done{padding:16px 0 4px;text-align:center}
     .done-mark{width:54px;height:54px;margin:0 auto 13px;display:grid;place-items:center;border:1px solid var(--se-c114);border-radius:50%;background:var(--se-c64);color:var(--gold);font-size:24px;font-weight:800}
@@ -724,22 +725,11 @@
     }
   </style>
 <style id="seThemeUI">
-    /* ===== 상단 테마 전환 스위치 (2026-12-15) ===== */
-    .se-theme { display: inline-flex; align-items: center; gap: 1px; padding: 3px; border: 1px solid var(--se-c65); border-radius: 999px; background: var(--se-c104); }
-    .se-theme button { display: inline-flex; align-items: center; padding: 5px 8px; border: 0; border-radius: 999px; background: transparent; color: var(--se-c6); font: inherit; font-size: 10px; font-weight: 850; letter-spacing: .02em; line-height: 1; cursor: pointer; white-space: nowrap; transition: background-color .18s ease, color .18s ease; }
-    .se-theme button:hover { color: var(--se-c5); }
-    .se-theme button[aria-pressed="true"] { background: var(--se-c82); color: var(--se-c5); }
-    .se-theme button:focus-visible { outline: 2px solid var(--se-c4); outline-offset: 2px; }
-    .se-theme [data-se-theme]::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(8, 30, 24, .16); }
-    .se-theme [data-se-theme="green"]::before { background: linear-gradient(135deg, #BFE6D3 0 50%, #FFFFFF 50% 100%); }
-    .se-theme [data-se-theme="light"]::before { background: linear-gradient(135deg, #EFE5D5 0 50%, #C9A24D 50% 100%); }
-    .se-theme [data-se-theme="dark"]::before { background: linear-gradient(135deg, #0E2240 0 50%, #D6B46C 50% 100%); }
-    .se-theme { box-shadow: inset 0 1px 2px rgba(0,0,0,.06), 0 1px 0 rgba(255,255,255,.20); }
-    @media (min-width: 1001px) { .topbar .nav { gap: 14px; } .topbar .nav-links { gap: 12px; font-size: 12.5px; } .topbar .nav-cta { padding: 10px 14px; } .topbar .nav .lang-switch { padding-left: 8px; padding-right: 8px; } .se-theme { margin-left: 2px; } }
+    /* ===== 헤더 1줄 고정 (옛 3색 테마 스위치 제거, 2026-12-23) ===== */
+    @media (min-width: 1001px) { .topbar .nav { gap: 14px; } .topbar .nav-links { gap: 12px; font-size: 12.5px; } .topbar .nav-cta { padding: 10px 14px; } .topbar .nav .lang-switch { padding-left: 8px; padding-right: 8px; } }
     .topbar .nav-links > a, .topbar .nav-links > button { white-space: nowrap; }
     @media (min-width: 1280px) { .topbar .nav-links { gap: 10px; font-size: 12px; } .topbar .nav .lang-switch { padding-left: 7px; padding-right: 7px; } }
-    @media (max-width: 640px) { .se-theme { padding: 2px; } .se-theme button { padding: 4px 6px; font-size: 9.5px; } .se-theme button span { display: none; } .se-theme [data-se-theme]::before { margin-right: 0; } }
-    html.se-theming, html.se-theming *, html.se-theming *::before, html.se-theming *::after { transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease !important; }
+    @media (max-width: 560px) { .nav { min-height: 62px; gap: 10px; padding: 7px 0; } .nav-links { gap: 8px; } .nav-cta { padding: 9px 13px; font-size: 12px; line-height: 1.2; } }
 
     /* ===== AI가 읽는 홈페이지 (GEO) ===== */
     .se-geo { border-top: 1px solid var(--se-c167); }
@@ -782,9 +772,7 @@
     .se-geo-band-s a:hover { color: var(--se-c109); }
 </style>
 <style id="seThemeVars">
-:root,:root[data-theme="green"]{color-scheme:light;--se-c1:#E8F5EE;--se-c2:#FFFFFF;--se-c3:#087A48;--se-c4:#077646;--se-c5:#0E2E24;--se-c6:#3E6557;--se-c7:rgba(10,135,80,.30);--se-c8:rgba(14,46,36,.08);--se-c9:rgba(232,245,238,.88);--se-c10:rgba(10,135,80,.28);--se-c11:rgba(255,255,255,.9);--se-c12:#163026;--se-c13:rgba(10,135,80,.10);--se-c14:rgba(10,135,80,.24);--se-c15:rgba(255,255,255,.46);--se-c16:rgba(232,245,238,0);--se-c17:rgba(14,46,36,.035);--se-c18:#0A7A49;--se-c19:#17332A;--se-c20:#0A8A52;--se-c21:rgba(10,135,80,.34);--se-c22:rgba(14,46,36,.2);--se-c23:rgba(255,255,255,.55);--se-c24:rgba(10,135,80,.65);--se-c25:rgba(10,135,80,.26);--se-c26:rgba(240,242,246,.88);--se-c27:rgba(0,0,0,.28);--se-c28:rgba(8,8,8,.045);--se-c29:rgba(10,135,80,.2);--se-c30:rgba(14,46,36,.07);--se-c31:#DCEFE5;--se-c32:rgba(0,0,0,.55);--se-c33:rgba(10,135,80,.66);--se-c34:#FFFFFF;--se-c35:#FFFFFF;--se-c36:#11241D;--se-c37:rgba(10,135,80,.5);--se-c38:rgba(232,245,238,.32);--se-c39:#1D3E33;--se-c40:rgba(14,46,36,.18);--se-c41:#10221B;--se-c42:rgba(10,135,80,.42);--se-c43:rgba(255,255,255,.94);--se-c44:rgba(10,135,80,.12);--se-c45:rgba(255,255,255,.32);--se-c46:rgba(255,255,255,.62);--se-c47:rgba(14,46,36,.06);--se-c48:rgba(14,46,36,.10);--se-c49:#2E453C;--se-c50:#314E43;--se-c51:#0A7A49;--se-c52:rgba(10,135,80,.7);--se-c53:#335044;--se-c54:rgba(0,0,0,.22);--se-c55:#177055;--se-c56:#FFFFFF;--se-c57:rgba(232,245,238,.72);--se-c58:#396957;--se-c59:rgba(10,135,80,.14);--se-c60:rgba(10,135,80,.20);--se-c61:rgba(14,46,36,.028);--se-c62:#FFFFFF;--se-c63:#FFFFFF;--se-c64:rgba(10,135,80,.16);--se-c65:rgba(10,135,80,.34);--se-c66:rgba(10,135,80,.45);--se-c67:rgba(10,135,80,.82);--se-c68:rgba(14,46,36,.09);--se-c69:rgba(255,255,255,.6);--se-c70:rgba(232,245,238,.45);--se-c71:rgba(232,245,238,.8);--se-c72:rgba(10,135,80,.35);--se-c73:rgba(10,135,80,.08);--se-c74:rgba(255,255,255,.35);--se-c75:rgba(255,255,255,.65);--se-c76:rgba(10,135,80,.23);--se-c77:rgba(255,255,255,.88);--se-c78:rgba(10,135,80,.62);--se-c79:#FFFFFF;--se-c80:rgba(0,0,0,.20);--se-c81:#142B23;--se-c82:rgba(10,135,80,.22);--se-c83:rgba(232,245,238,.42);--se-c84:#375A4C;--se-c85:rgba(10,135,80,.63);--se-c86:rgba(255,255,255,.42);--se-c87:rgba(14,46,36,.11);--se-c88:rgba(14,46,36,.1);--se-c89:rgba(255,255,255,.78);--se-c90:rgba(255,255,255,1);--se-c91:rgba(10,135,80,.14);--se-c92:#324C42;--se-c93:#2D3F37;--se-c94:rgba(10,135,80,.28);--se-c95:rgba(10,135,80,.07);--se-c96:#36564A;--se-c97:rgba(10,135,80,.75);--se-c98:rgba(221,225,235,.8);--se-c99:rgba(10,135,80,.32);--se-c100:#FFFFFF;--se-c101:#FFFFFF;--se-c102:rgba(0,0,0,.6);--se-c103:rgba(21,31,47,.18);--se-c104:rgba(8,8,8,.05);--se-c105:#27342F;--se-c106:#6E1515;--se-c107:rgba(110,21,21,.14);--se-c108:#9F0D0D;--se-c109:#0A7A49;--se-c110:rgba(21,31,47,.22);--se-c111:rgba(255,255,255,.75);--se-c112:#080808;--se-c113:rgba(10,135,80,.3);--se-c114:rgba(10,135,80,.55);--se-c115:rgba(8,8,8,.07);--se-c116:rgba(255,255,255,.72);--se-c117:#0A7A49;--se-c118:rgba(10,135,80,.26);--se-c119:#FFFFFF;--se-c120:#142A23;--se-c121:rgba(14,46,36,.12);--se-c122:rgba(235,237,243,.55);--se-c123:rgba(10,135,80,.24);--se-c124:#751818;--se-c125:#AE211A;--se-c126:#080808;--se-c127:rgba(8,8,8,.06);--se-c128:rgba(63,49,22,.42);--se-c129:#0F4330;--se-c130:rgba(63,49,22,.45);--se-c131:rgba(174,33,26,.14);--se-c132:rgba(174,33,26,.42);--se-c133:#A04C0D;--se-c134:rgba(10,150,90,.16);--se-c135:#1D190D;--se-c136:#2F2717;--se-c137:#FFFFFF;--se-c138:#646458;--se-c139:rgba(251,251,251,.14);--se-c140:#0A7A49;--se-c141:rgba(10,135,80,.10);--se-c142:rgba(10,135,80,.08);--se-c143:#E6E6E8;--se-c144:#F2F2F3;--se-c145:#FFFFFF;--se-c146:#131317;--se-c147:#3F3F49;--se-c148:rgba(8,8,8,.14);--se-c149:rgba(8,8,8,.10);--se-c150:#FFFFFF;--se-c151:#DCEFE5;--se-c152:#0E1E17;--se-c153:#121008;--se-c154:#352D1B;--se-c155:#6C5B35;--se-c156:#FFFFFF;--se-c157:#51401B;--se-c158:#80631C;--se-c159:#F8F8F8;--se-c160:#E1E1E3;--se-c161:#43434E;--se-c162:#14141A;--se-c163:#6A5310;--se-c164:#906F19;--se-c165:#DCEFE5;--se-c166:#E3E3E5;--se-c167:rgba(10,135,80,.18);--se-c168:rgba(232,245,238,.55);--se-c169:rgba(14,46,36,.16);--se-c170:rgba(244,245,244,.75);--se-c171:rgba(233,236,235,.55);--se-c172:rgba(10,135,80,.20);--se-c173:rgba(10,135,80,.055)}
-html[data-theme="light"]{color-scheme:light;--se-c1:#F4ECE0;--se-c2:#FBF7F0;--se-c3:#087A48;--se-c4:#077646;--se-c5:#172A24;--se-c6:#5C5F50;--se-c7:rgba(10,135,80,.30);--se-c8:rgba(110,88,54,.12);--se-c9:rgba(244,236,224,.88);--se-c10:rgba(10,135,80,.28);--se-c11:rgba(255,255,255,.9);--se-c12:#163026;--se-c13:rgba(10,135,80,.10);--se-c14:rgba(10,135,80,.24);--se-c15:rgba(255,255,255,.46);--se-c16:rgba(244,236,224,0);--se-c17:rgba(110,88,54,.05);--se-c18:#0A7A49;--se-c19:#17332A;--se-c20:#0A8A52;--se-c21:rgba(10,135,80,.34);--se-c22:rgba(110,88,54,.29);--se-c23:rgba(255,255,255,.55);--se-c24:rgba(10,135,80,.65);--se-c25:rgba(10,135,80,.26);--se-c26:rgba(251,247,240,.90);--se-c27:rgba(0,0,0,.28);--se-c28:rgba(8,8,8,.045);--se-c29:rgba(10,135,80,.2);--se-c30:rgba(110,88,54,.10);--se-c31:#EFE5D5;--se-c32:rgba(0,0,0,.55);--se-c33:rgba(10,135,80,.66);--se-c34:#FBF7F0;--se-c35:#FBF7F0;--se-c36:#11241D;--se-c37:rgba(10,135,80,.5);--se-c38:rgba(244,236,224,.32);--se-c39:#1D3E33;--se-c40:rgba(110,88,54,.26);--se-c41:#10221B;--se-c42:rgba(10,135,80,.42);--se-c43:rgba(255,255,255,.94);--se-c44:rgba(10,135,80,.12);--se-c45:rgba(255,255,255,.32);--se-c46:rgba(255,255,255,.62);--se-c47:rgba(110,88,54,.09);--se-c48:rgba(110,88,54,.14);--se-c49:#2E453C;--se-c50:#314E43;--se-c51:#0A7A49;--se-c52:rgba(10,135,80,.7);--se-c53:#335044;--se-c54:rgba(0,0,0,.22);--se-c55:#177055;--se-c56:#FBF7F0;--se-c57:rgba(244,236,224,.72);--se-c58:#396957;--se-c59:rgba(10,135,80,.14);--se-c60:rgba(10,135,80,.20);--se-c61:rgba(110,88,54,.04);--se-c62:#FBF7F0;--se-c63:#FBF7F0;--se-c64:rgba(10,135,80,.16);--se-c65:rgba(10,135,80,.34);--se-c66:rgba(10,135,80,.45);--se-c67:rgba(10,135,80,.82);--se-c68:rgba(110,88,54,.13);--se-c69:rgba(255,255,255,.6);--se-c70:rgba(244,236,224,.45);--se-c71:rgba(244,236,224,.8);--se-c72:rgba(10,135,80,.35);--se-c73:rgba(10,135,80,.08);--se-c74:rgba(255,255,255,.35);--se-c75:rgba(255,255,255,.65);--se-c76:rgba(10,135,80,.23);--se-c77:rgba(255,255,255,.88);--se-c78:rgba(10,135,80,.62);--se-c79:#FBF7F0;--se-c80:rgba(0,0,0,.20);--se-c81:#142B23;--se-c82:rgba(10,135,80,.22);--se-c83:rgba(244,236,224,.42);--se-c84:#375A4C;--se-c85:rgba(10,135,80,.63);--se-c86:rgba(255,255,255,.42);--se-c87:rgba(110,88,54,.16);--se-c88:rgba(110,88,54,.14);--se-c89:rgba(255,255,255,.78);--se-c90:rgba(255,255,255,1);--se-c91:rgba(10,135,80,.14);--se-c92:#324C42;--se-c93:#2D3F37;--se-c94:rgba(10,135,80,.28);--se-c95:rgba(10,135,80,.07);--se-c96:#36564A;--se-c97:rgba(10,135,80,.75);--se-c98:rgba(221,225,235,.8);--se-c99:rgba(10,135,80,.32);--se-c100:#FBF7F0;--se-c101:#FBF7F0;--se-c102:rgba(0,0,0,.6);--se-c103:rgba(21,31,47,.18);--se-c104:rgba(8,8,8,.05);--se-c105:#27342F;--se-c106:#6E1515;--se-c107:rgba(110,21,21,.14);--se-c108:#9F0D0D;--se-c109:#0A7A49;--se-c110:rgba(21,31,47,.22);--se-c111:rgba(255,255,255,.75);--se-c112:#080808;--se-c113:rgba(10,135,80,.3);--se-c114:rgba(10,135,80,.55);--se-c115:rgba(8,8,8,.07);--se-c116:rgba(255,255,255,.72);--se-c117:#0A7A49;--se-c118:rgba(10,135,80,.26);--se-c119:#FBF7F0;--se-c120:#142A23;--se-c121:rgba(110,88,54,.17);--se-c122:rgba(235,237,243,.55);--se-c123:rgba(10,135,80,.24);--se-c124:#751818;--se-c125:#AE211A;--se-c126:#080808;--se-c127:rgba(8,8,8,.06);--se-c128:rgba(63,49,22,.42);--se-c129:#0F4330;--se-c130:rgba(63,49,22,.45);--se-c131:rgba(174,33,26,.14);--se-c132:rgba(174,33,26,.42);--se-c133:#A04C0D;--se-c134:rgba(10,150,90,.16);--se-c135:#1D190D;--se-c136:#2F2717;--se-c137:#FBF7F0;--se-c138:#646458;--se-c139:rgba(251,251,251,.14);--se-c140:#0A7A49;--se-c141:rgba(10,135,80,.10);--se-c142:rgba(10,135,80,.08);--se-c143:#E6E6E8;--se-c144:#F2F2F3;--se-c145:#FBF7F0;--se-c146:#131317;--se-c147:#3F3F49;--se-c148:rgba(8,8,8,.14);--se-c149:rgba(8,8,8,.10);--se-c150:#FBF7F0;--se-c151:#EFE5D5;--se-c152:#0E1E17;--se-c153:#121008;--se-c154:#352D1B;--se-c155:#6C5B35;--se-c156:#FBF7F0;--se-c157:#51401B;--se-c158:#80631C;--se-c159:#F8F8F8;--se-c160:#E1E1E3;--se-c161:#43434E;--se-c162:#14141A;--se-c163:#6A5310;--se-c164:#906F19;--se-c165:#EFE5D5;--se-c166:#E3E3E5;--se-c167:rgba(10,135,80,.18);--se-c168:rgba(244,236,224,.55);--se-c169:rgba(110,88,54,.23);--se-c170:rgba(251,247,240,.75);--se-c171:rgba(243,238,228,.55);--se-c172:rgba(10,135,80,.20);--se-c173:rgba(10,135,80,.055)}
-html[data-theme="dark"]{color-scheme:dark;--se-c1:#0A192F;--se-c2:#132B4F;--se-c3:#8A6E36;--se-c4:#D6B46C;--se-c5:#F4F7FB;--se-c6:#9FB4D0;--se-c7:rgba(214,180,108,.30);--se-c8:rgba(244,247,251,.08);--se-c9:rgba(10,22,39,.88);--se-c10:rgba(214,180,108,.28);--se-c11:rgba(18,35,58,.9);--se-c12:#C8D8EC;--se-c13:rgba(214,180,108,.10);--se-c14:rgba(214,180,108,.24);--se-c15:rgba(18,35,58,.46);--se-c16:rgba(10,22,39,0);--se-c17:rgba(244,247,251,.035);--se-c18:#E6C98A;--se-c19:#C8D8EC;--se-c20:#C9A45C;--se-c21:rgba(214,180,108,.34);--se-c22:rgba(244,247,251,.2);--se-c23:rgba(18,35,58,.55);--se-c24:rgba(214,180,108,.65);--se-c25:rgba(214,180,108,.26);--se-c26:rgba(8,11,18,.88);--se-c27:rgba(0,0,0,.28);--se-c28:rgba(251,251,251,.045);--se-c29:rgba(214,180,108,.2);--se-c30:rgba(244,247,251,.07);--se-c31:#0E2240;--se-c32:rgba(0,0,0,.55);--se-c33:rgba(214,180,108,.66);--se-c34:#193663;--se-c35:#0D203C;--se-c36:#E6EBF6;--se-c37:rgba(214,180,108,.5);--se-c38:rgba(10,22,39,.32);--se-c39:#D3DDEC;--se-c40:rgba(244,247,251,.18);--se-c41:#E9EEF8;--se-c42:rgba(214,180,108,.42);--se-c43:rgba(18,35,58,.94);--se-c44:rgba(214,180,108,.12);--se-c45:rgba(18,35,58,.32);--se-c46:rgba(18,35,58,.62);--se-c47:rgba(244,247,251,.06);--se-c48:rgba(244,247,251,.10);--se-c49:#8A9EB9;--se-c50:#99AEC9;--se-c51:#F0DCA8;--se-c52:rgba(214,180,108,.7);--se-c53:#9DB1CC;--se-c54:rgba(0,0,0,.22);--se-c55:#6A5730;--se-c56:#16325C;--se-c57:rgba(10,22,39,.72);--se-c58:#BDCBE0;--se-c59:rgba(214,180,108,.14);--se-c60:rgba(214,180,108,.20);--se-c61:rgba(244,247,251,.028);--se-c62:#16325C;--se-c63:#0D203C;--se-c64:rgba(214,180,108,.16);--se-c65:rgba(214,180,108,.34);--se-c66:rgba(214,180,108,.45);--se-c67:rgba(214,180,108,.82);--se-c68:rgba(244,247,251,.09);--se-c69:rgba(18,35,58,.6);--se-c70:rgba(10,22,39,.45);--se-c71:rgba(10,22,39,.8);--se-c72:rgba(214,180,108,.35);--se-c73:rgba(214,180,108,.08);--se-c74:rgba(18,35,58,.35);--se-c75:rgba(18,35,58,.65);--se-c76:rgba(214,180,108,.23);--se-c77:rgba(18,35,58,.88);--se-c78:rgba(214,180,108,.62);--se-c79:#12294C;--se-c80:rgba(0,0,0,.20);--se-c81:#E2E8F4;--se-c82:rgba(214,180,108,.22);--se-c83:rgba(10,22,39,.42);--se-c84:#AABBD1;--se-c85:rgba(214,180,108,.63);--se-c86:rgba(18,35,58,.42);--se-c87:rgba(244,247,251,.11);--se-c88:rgba(244,247,251,.1);--se-c89:rgba(18,35,58,.78);--se-c90:rgba(18,35,58,1);--se-c91:rgba(214,180,108,.14);--se-c92:#99ADC6;--se-c93:#869AB4;--se-c94:rgba(214,180,108,.28);--se-c95:rgba(214,180,108,.07);--se-c96:#A7B9CF;--se-c97:rgba(214,180,108,.75);--se-c98:rgba(4,5,7,.8);--se-c99:rgba(214,180,108,.32);--se-c100:#193663;--se-c101:#10264A;--se-c102:rgba(0,0,0,.6);--se-c103:rgba(225,229,237,.18);--se-c104:rgba(251,251,251,.05);--se-c105:#7689A2;--se-c106:#E77777;--se-c107:rgba(231,119,119,.14);--se-c108:#FFB0B0;--se-c109:#F0DCA8;--se-c110:rgba(225,229,237,.22);--se-c111:rgba(12,16,22,.75);--se-c112:#FBFBFB;--se-c113:rgba(214,180,108,.3);--se-c114:rgba(214,180,108,.55);--se-c115:rgba(251,251,251,.07);--se-c116:rgba(18,35,58,.72);--se-c117:#E6C98A;--se-c118:rgba(214,180,108,.26);--se-c119:#12294C;--se-c120:#E2E8F4;--se-c121:rgba(244,247,251,.12);--se-c122:rgba(7,9,15,.55);--se-c123:rgba(214,180,108,.24);--se-c124:#821B1B;--se-c125:#BF251D;--se-c126:#FBFBFB;--se-c127:rgba(251,251,251,.06);--se-c128:rgba(191,149,70,.42);--se-c129:#D6B46C;--se-c130:rgba(191,149,70,.45);--se-c131:rgba(191,37,29,.14);--se-c132:rgba(191,37,29,.42);--se-c133:#FFD4B2;--se-c134:rgba(29,91,177,.16);--se-c135:#F5F3EE;--se-c136:#ECE9E0;--se-c137:#0E1017;--se-c138:#6F6F61;--se-c139:rgba(18,19,16,.14);--se-c140:#143D76;--se-c141:rgba(20,61,118,.10);--se-c142:rgba(20,61,118,.08);--se-c143:#060608;--se-c144:#0B0B0E;--se-c145:#0F1014;--se-c146:#F4F7FB;--se-c147:#9FB4D0;--se-c148:rgba(251,251,251,.14);--se-c149:rgba(251,251,251,.10);--se-c150:#16325C;--se-c151:#0E2240;--se-c152:#EAEFF8;--se-c153:#F9F8F5;--se-c154:#E9E5DB;--se-c155:#DED4BC;--se-c156:#151511;--se-c157:#CDAC66;--se-c158:#8E6D1F;--se-c159:#0E0E11;--se-c160:#040405;--se-c161:#43434E;--se-c162:#EEEEF1;--se-c163:#E9C765;--se-c164:#F3E3B7;--se-c165:#070D1B;--se-c166:#050506;--se-c167:rgba(214,180,108,.18);--se-c168:rgba(10,22,39,.55);--se-c169:rgba(244,247,251,.16);--se-c170:rgba(12,13,15,.75);--se-c171:rgba(7,8,10,.55);--se-c172:rgba(214,180,108,.20);--se-c173:rgba(214,180,108,.055)}
+:root{color-scheme:light;--se-c1:#E8F5EE;--se-c2:#FFFFFF;--se-c3:#087A48;--se-c4:#077646;--se-c5:#0E2E24;--se-c6:#3E6557;--se-c7:rgba(10,135,80,.30);--se-c8:rgba(14,46,36,.08);--se-c9:rgba(232,245,238,.88);--se-c10:rgba(10,135,80,.28);--se-c11:rgba(255,255,255,.9);--se-c12:#163026;--se-c13:rgba(10,135,80,.10);--se-c14:rgba(10,135,80,.24);--se-c15:rgba(255,255,255,.46);--se-c16:rgba(232,245,238,0);--se-c17:rgba(14,46,36,.035);--se-c18:#0A7A49;--se-c19:#17332A;--se-c20:#0A8A52;--se-c21:rgba(10,135,80,.34);--se-c22:rgba(14,46,36,.2);--se-c23:rgba(255,255,255,.55);--se-c24:rgba(10,135,80,.65);--se-c25:rgba(10,135,80,.26);--se-c26:rgba(240,242,246,.88);--se-c27:rgba(0,0,0,.28);--se-c28:rgba(8,8,8,.045);--se-c29:rgba(10,135,80,.2);--se-c30:rgba(14,46,36,.07);--se-c31:#DCEFE5;--se-c32:rgba(0,0,0,.55);--se-c33:rgba(10,135,80,.66);--se-c34:#FFFFFF;--se-c35:#FFFFFF;--se-c36:#11241D;--se-c37:rgba(10,135,80,.5);--se-c38:rgba(232,245,238,.32);--se-c39:#1D3E33;--se-c40:rgba(14,46,36,.18);--se-c41:#10221B;--se-c42:rgba(10,135,80,.42);--se-c43:rgba(255,255,255,.94);--se-c44:rgba(10,135,80,.12);--se-c45:rgba(255,255,255,.32);--se-c46:rgba(255,255,255,.62);--se-c47:rgba(14,46,36,.06);--se-c48:rgba(14,46,36,.10);--se-c49:#2E453C;--se-c50:#314E43;--se-c51:#0A7A49;--se-c52:rgba(10,135,80,.7);--se-c53:#335044;--se-c54:rgba(0,0,0,.22);--se-c55:#177055;--se-c56:#FFFFFF;--se-c57:rgba(232,245,238,.72);--se-c58:#396957;--se-c59:rgba(10,135,80,.14);--se-c60:rgba(10,135,80,.20);--se-c61:rgba(14,46,36,.028);--se-c62:#FFFFFF;--se-c63:#FFFFFF;--se-c64:rgba(10,135,80,.16);--se-c65:rgba(10,135,80,.34);--se-c66:rgba(10,135,80,.45);--se-c67:rgba(10,135,80,.82);--se-c68:rgba(14,46,36,.09);--se-c69:rgba(255,255,255,.6);--se-c70:rgba(232,245,238,.45);--se-c71:rgba(232,245,238,.8);--se-c72:rgba(10,135,80,.35);--se-c73:rgba(10,135,80,.08);--se-c74:rgba(255,255,255,.35);--se-c75:rgba(255,255,255,.65);--se-c76:rgba(10,135,80,.23);--se-c77:rgba(255,255,255,.88);--se-c78:rgba(10,135,80,.62);--se-c79:#FFFFFF;--se-c80:rgba(0,0,0,.20);--se-c81:#142B23;--se-c82:rgba(10,135,80,.22);--se-c83:rgba(232,245,238,.42);--se-c84:#375A4C;--se-c85:rgba(10,135,80,.63);--se-c86:rgba(255,255,255,.42);--se-c87:rgba(14,46,36,.11);--se-c88:rgba(14,46,36,.1);--se-c89:rgba(255,255,255,.78);--se-c90:rgba(255,255,255,1);--se-c91:rgba(10,135,80,.14);--se-c92:#324C42;--se-c93:#2D3F37;--se-c94:rgba(10,135,80,.28);--se-c95:rgba(10,135,80,.07);--se-c96:#36564A;--se-c97:rgba(10,135,80,.75);--se-c98:rgba(221,225,235,.8);--se-c99:rgba(10,135,80,.32);--se-c100:#FFFFFF;--se-c101:#FFFFFF;--se-c102:rgba(0,0,0,.6);--se-c103:rgba(21,31,47,.18);--se-c104:rgba(8,8,8,.05);--se-c105:#27342F;--se-c106:#6E1515;--se-c107:rgba(110,21,21,.14);--se-c108:#9F0D0D;--se-c109:#0A7A49;--se-c110:rgba(21,31,47,.22);--se-c111:rgba(255,255,255,.75);--se-c112:#080808;--se-c113:rgba(10,135,80,.3);--se-c114:rgba(10,135,80,.55);--se-c115:rgba(8,8,8,.07);--se-c116:rgba(255,255,255,.72);--se-c117:#0A7A49;--se-c118:rgba(10,135,80,.26);--se-c119:#FFFFFF;--se-c120:#142A23;--se-c121:rgba(14,46,36,.12);--se-c122:rgba(235,237,243,.55);--se-c123:rgba(10,135,80,.24);--se-c124:#751818;--se-c125:#AE211A;--se-c126:#080808;--se-c127:rgba(8,8,8,.06);--se-c128:rgba(63,49,22,.42);--se-c129:#0F4330;--se-c130:rgba(63,49,22,.45);--se-c131:rgba(174,33,26,.14);--se-c132:rgba(174,33,26,.42);--se-c133:#A04C0D;--se-c134:rgba(10,150,90,.16);--se-c135:#1D190D;--se-c136:#2F2717;--se-c137:#FFFFFF;--se-c138:#646458;--se-c139:rgba(251,251,251,.14);--se-c140:#0A7A49;--se-c141:rgba(10,135,80,.10);--se-c142:rgba(10,135,80,.08);--se-c143:#E6E6E8;--se-c144:#F2F2F3;--se-c145:#FFFFFF;--se-c146:#131317;--se-c147:#3F3F49;--se-c148:rgba(8,8,8,.14);--se-c149:rgba(8,8,8,.10);--se-c150:#FFFFFF;--se-c151:#DCEFE5;--se-c152:#0E1E17;--se-c153:#121008;--se-c154:#352D1B;--se-c155:#6C5B35;--se-c156:#FFFFFF;--se-c157:#51401B;--se-c158:#80631C;--se-c159:#F8F8F8;--se-c160:#E1E1E3;--se-c161:#43434E;--se-c162:#14141A;--se-c163:#6A5310;--se-c164:#906F19;--se-c165:#DCEFE5;--se-c166:#E3E3E5;--se-c167:rgba(10,135,80,.18);--se-c168:rgba(232,245,238,.55);--se-c169:rgba(14,46,36,.16);--se-c170:rgba(244,245,244,.75);--se-c171:rgba(233,236,235,.55);--se-c172:rgba(10,135,80,.20);--se-c173:rgba(10,135,80,.055)}
 </style>
 </head>
 <body>
@@ -804,11 +792,6 @@ html[data-theme="dark"]{color-scheme:dark;--se-c1:#0A192F;--se-c2:#132B4F;--se-c
         <a href="#modules">모듈 단가</a>
         <a class="nav-cta" href="#consult" data-consult-open aria-haspopup="dialog">본사 샘플 신청</a>
         <a class="lang-switch" href="../global/" hreflang="en" lang="en" aria-label="View this page in English"><span class="on">🇰🇷 KR</span><span class="sep">|</span><span>🇺🇸 EN</span></a>
-      <div class="se-theme" role="group" aria-label="테마 선택 (연한 그린·아이보리·진한 군청)">
-        <button type="button" data-se-theme="green" aria-pressed="true" title="연한 그린 — 민트 그린 바탕에 화이트 카드"><span>연한 그린</span></button>
-        <button type="button" data-se-theme="light" aria-pressed="false" title="아이보리 — 웜 아이보리 바탕에 프레시 그린·골드 포인트"><span>아이보리</span></button>
-        <button type="button" data-se-theme="dark" aria-pressed="false" title="진한 군청 — 미드나잇 네이비·샴페인 골드"><span>진한 군청</span></button>
-        </div>
       </nav>
     </div>
   </header>
@@ -1612,34 +1595,6 @@ html[data-theme="dark"]{color-scheme:dark;--se-c1:#0A192F;--se-c2:#132B4F;--se-c
 })();
 </script>
 
-<script>/* se-theme-switch */
-(function(){
-  var root = document.documentElement, KEY = "se-theme";
-  var meta = document.querySelector('meta[name="theme-color"]');
-  var BG = { green: "#E8F5EE", light: "#F4ECE0", dark: "#0A192F" };
-  function paint(t){
-    if (t !== "light" && t !== "dark") { t = "green"; }
-    root.setAttribute("data-theme", t);
-    root.classList.add("se-theming");
-    window.setTimeout(function(){ root.classList.remove("se-theming"); }, 460);
-    if (meta) { meta.setAttribute("content", BG[t]); }
-    var b = document.querySelectorAll("[data-se-theme]");
-    for (var i = 0; i < b.length; i++) {
-      b[i].setAttribute("aria-pressed", b[i].getAttribute("data-se-theme") === t ? "true" : "false");
-    }
-    return t;
-  }
-  var list = document.querySelectorAll("[data-se-theme]");
-  for (var i = 0; i < list.length; i++) {
-    list[i].addEventListener("click", function(){
-      var t = paint(this.getAttribute("data-se-theme"));
-      try { localStorage.setItem(KEY, t); } catch (e) {}
-      if (window.gtag) { try { gtag("event", "theme_switch", { theme: t }); } catch (e) {} }
-    });
-  }
-  paint(root.getAttribute("data-theme") || "green");
-})();
-</script>
 <script src="/config/se-track.js" defer></script>
 </body>
 </html>
