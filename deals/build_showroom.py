@@ -3512,7 +3512,7 @@ TD_CSS = r"""
   .td-gallery-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; margin:26px 0 10px}
   .td-gallery-head .td-kicker{margin:0}
   .td-gallery-note{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2); line-height:1.55}
-  .td-presets{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 0 12px}
+  .td-presets{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0 0 12px}
   .td-preset{display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0; min-height:54px; padding:9px 12px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--ink); font:inherit; text-align:start; cursor:pointer; transition:border-color .16s ease, background-color .16s ease}
   .td-preset:hover{border-color:var(--gold2)}
   .td-preset .td-preset-k{font-size:10px; font-weight:800; letter-spacing:.04em; color:var(--gold2)}
@@ -3601,7 +3601,7 @@ TD_CSS = r"""
     .td-tier{padding:16px 14px}
     .td-gallery-head{margin:20px 0 10px}
     .td-gallery-note{font-size:10.5px; line-height:1.45}
-    .td-presets{gap:6px}
+    .td-presets{grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
     .td-preset{padding:8px 9px}
     .td-preset .td-preset-k{font-size:9.5px}
     .td-preset b{font-size:11px}
@@ -4340,11 +4340,531 @@ def _td2_modal_html(t, p2):
 '''
 
 
+MLO_I18N = {
+  "ko": {
+    "title": "5초 3D 모션 로고 — 업종별 4종 쇼케이스",
+    "note": "업종별 샘플 로고 4종과 모션 스타일 3종을 눌러 바로 재생해 보세요. 원하시는 스타일을 골라 예약 시 요청하시면 그대로 탑재해 드립니다.",
+    "indLbl": "업종별 샘플 로고 ①~④",
+    "i1": "뷰티·프리랜서",
+    "i1s": "스튜디오 숨 · 로즈골드 / 웜 크림 3색",
+    "i2": "카페·자영업",
+    "i2s": "모먼트 로스터리 · 엠버 / 포레스트그린 3색",
+    "i3": "기업·병원·전문직",
+    "i3s": "도현 파트너스 · 딥네이비 / 샴페인골드 3색",
+    "i4": "글로벌·럭셔리",
+    "i4s": "쇼츠 에볼브 · 크리스탈 에메랄드 3색",
+    "mLbl": "모션 스타일 3종",
+    "m1": "360° 턴어라운드 회전",
+    "m2": "고정 메탈 광택",
+    "m3": "입체 등장·스파크",
+    "cLbl": "내 상호 입력해 보기",
+    "cPh": "예: 강남스마일치과, 카페루나",
+    "cBtn": "3초 3D 미리보기",
+    "cNote": "미리보기 속 로고가 실제로 움직이는 스타일입니다. 정식 파일(고해상도 PNG·MP4 클린본)은 무료 예약 후 입금 확인 뒤 전달됩니다.",
+    "pick": "이 스타일로 예약하기 →",
+    "memo": "3D 모션 로고 희망 스타일: ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "en": {
+    "title": "5-Second 3D Motion Logo — 4 Industry Showcase",
+    "note": "Tap any of the 4 industry sample logos and the 3 motion styles to play them right away. Pick the style you like and mention it when you reserve — we build it exactly that way.",
+    "indLbl": "Industry sample logos ①–④",
+    "i1": "Beauty · Freelancer",
+    "i1s": "Studio Soom · rose gold / warm cream 3-color",
+    "i2": "Café · Local business",
+    "i2s": "Moment Roastery · amber / forest green 3-color",
+    "i3": "Corporate · Clinic · Pro",
+    "i3s": "Dohyun Partners · deep navy / champagne gold 3-color",
+    "i4": "Global · Luxury",
+    "i4s": "Shorts Evolve · crystal emerald 3-color",
+    "mLbl": "3 motion styles",
+    "m1": "360° turn-around spin",
+    "m2": "Fixed metal gloss",
+    "m3": "3D pop-in · sparks",
+    "cLbl": "Type your brand name",
+    "cPh": "e.g. Gangnam Smile Dental, Café Luna",
+    "cBtn": "3s 3D preview",
+    "cNote": "The logo you see here is the actual style in motion. The official file (high-res PNG · clean MP4) is delivered after free reservation and payment confirmation.",
+    "pick": "Reserve with this style →",
+    "memo": "Preferred 3D motion logo style: ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "ja": {
+    "title": "5秒3Dモーションロゴ — 業種別4種ショーケース",
+    "note": "業種別サンプルロゴ4種とモーションスタイル3種を押すとすぐ再生されます。お好みのスタイルを選んでご予約時にお伝えいただければ、そのまま搭載して制作します。",
+    "indLbl": "業種別サンプルロゴ ①〜④",
+    "i1": "ビューティー・フリーランス",
+    "i1s": "スタジオ・スム · ローズゴールド / ウォームクリーム3色",
+    "i2": "カフェ・個人事業主",
+    "i2s": "モーメントロースタリー · アンバー / フォレストグリーン3色",
+    "i3": "企業・クリニック・専門職",
+    "i3s": "ドヒョンパートナーズ · ディープネイビー / シャンパンゴールド3色",
+    "i4": "グローバル・ラグジュアリー",
+    "i4s": "SHORTS EVOLVE · クリスタルエメラルド3色",
+    "mLbl": "モーションスタイル3種",
+    "m1": "360°ターンアラウンド回転",
+    "m2": "固定メタル光沢",
+    "m3": "立体登場・スパーク",
+    "cLbl": "自社名を入力して体験",
+    "cPh": "例：江南スマイル歯科、カフェ ルナ",
+    "cBtn": "3秒3Dプレビュー",
+    "cNote": "プレビューに映るロゴが実際に動くスタイルです。正式ファイル（高解像度PNG・クリーンMP4）は無料予約後、入金確認後に納品します。",
+    "pick": "このスタイルで予約する →",
+    "memo": "希望3Dモーションロゴスタイル：",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "zh": {
+    "title": "5秒3D动态Logo — 4种行业展厅",
+    "note": "点击4种行业样例Logo与3种动效风格即可立即播放。选中心仪的样式，在预约时告知即可按此样式制作。",
+    "indLbl": "行业样例 Logo ①~④",
+    "i1": "美业·自由职业",
+    "i1s": "STUDIO SOOM · 玫瑰金 / 暖奶油 3色",
+    "i2": "咖啡·个体经营",
+    "i2s": "MOMENT ROASTERY · 琥珀 / 森林绿 3色",
+    "i3": "企业·医院·专业服务",
+    "i3s": "道贤合伙人 · 深海军蓝 / 香槟金 3色",
+    "i4": "全球·奢华",
+    "i4s": "SHORTS EVOLVE · 水晶翡翠 3色",
+    "mLbl": "3种动效风格",
+    "m1": "360° 环绕旋转",
+    "m2": "固定金属光泽",
+    "m3": "立体登场·星光",
+    "cLbl": "输入您的品牌名试试",
+    "cPh": "例：江南微笑牙科、Luna 咖啡",
+    "cBtn": "3秒3D预览",
+    "cNote": "预览中的 Logo 就是实际运行的动效样式。正式文件（高清PNG·干净MP4）在免费预约并确认到账后交付。",
+    "pick": "用此样式预约 →",
+    "memo": "希望3D动态Logo样式：",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "es": {
+    "title": "Logo 3D animado de 5 s — muestra de 4 sectores",
+    "note": "Toca cualquiera de los 4 logos de sector y los 3 estilos de movimiento para reproducirlos al instante. Elige el estilo que te guste e indícalo al reservar: lo aplicamos tal cual.",
+    "indLbl": "Logos de muestra por sector ①–④",
+    "i1": "Belleza · Freelance",
+    "i1s": "Studio Soom · oro rosa / crema cálida (3 colores)",
+    "i2": "Café · Autónomo",
+    "i2s": "Moment Roastery · ámbar / verde bosque (3 colores)",
+    "i3": "Empresa · Clínica · Profesional",
+    "i3s": "Dohyun Partners · azul marino / oro champán (3 colores)",
+    "i4": "Global · Lujo",
+    "i4s": "Shorts Evolve · esmeralda cristal (3 colores)",
+    "mLbl": "3 estilos de movimiento",
+    "m1": "Giro 360°",
+    "m2": "Brillo metálico fijo",
+    "m3": "Entrada 3D · destellos",
+    "cLbl": "Escribe tu nombre de marca",
+    "cPh": "Ej.: Clínica Dental Sonrisa, Café Luna",
+    "cBtn": "Vista previa 3D (3 s)",
+    "cNote": "El logo que ves es el estilo real en movimiento. El archivo oficial (PNG en alta resolución · MP4 limpio) se entrega tras la reserva gratuita y la confirmación del pago.",
+    "pick": "Reservar con este estilo →",
+    "memo": "Estilo de logo 3D preferido: ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "fr": {
+    "title": "Logo 3D animé 5 s — vitrine 4 secteurs",
+    "note": "Touchez l’un des 4 logos par secteur et les 3 styles de mouvement pour les lire immédiatement. Choisissez le style qui vous plaît et indiquez-le à la réservation : nous le réalisons exactement ainsi.",
+    "indLbl": "Logos d’exemple par secteur ①–④",
+    "i1": "Beauté · Freelance",
+    "i1s": "Studio Soom · or rose / crème chaude (3 couleurs)",
+    "i2": "Café · Indépendant",
+    "i2s": "Moment Roastery · ambre / vert forêt (3 couleurs)",
+    "i3": "Entreprise · Clinique · Pro",
+    "i3s": "Dohyun Partners · bleu marine / or champagne (3 couleurs)",
+    "i4": "Global · Luxe",
+    "i4s": "Shorts Evolve · émeraude cristal (3 couleurs)",
+    "mLbl": "3 styles de mouvement",
+    "m1": "Rotation 360°",
+    "m2": "Brillance métal fixe",
+    "m3": "Apparition 3D · étincelles",
+    "cLbl": "Saisissez votre nom de marque",
+    "cPh": "Ex. : Clinique Dentaire Sourire, Café Luna",
+    "cBtn": "Aperçu 3D 3 s",
+    "cNote": "Le logo affiché est le style réel en mouvement. Le fichier officiel (PNG haute résolution · MP4 propre) est livré après la réservation gratuite et la confirmation du paiement.",
+    "pick": "Réserver avec ce style →",
+    "memo": "Style de logo 3D souhaité : ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "hi": {
+    "title": "5-सेकंड 3D मोशन लोगो — 4 उद्योग शोकेस",
+    "note": "4 उद्योग सैंपल लोगो और 3 मोशन स्टाइल पर दबाएँ और तुरंत चलता देखें। जो स्टाइल पसंद आए उसे चुनकर आरक्षण के समय बताएँ — हम उसी में बना देंगे।",
+    "indLbl": "उद्योग सैंपल लोगो ①–④",
+    "i1": "ब्यूटी · फ़्रीलांसर",
+    "i1s": "स्टूडियो सूम · रोज़ गोल्ड / वार्म क्रीम (3 रंग)",
+    "i2": "कैफ़े · स्थानीय व्यवसाय",
+    "i2s": "मोमेंट रोस्टरी · एम्बर / फ़ॉरेस्ट ग्रीन (3 रंग)",
+    "i3": "कॉर्पोरेट · क्लिनिक · पेशेवर",
+    "i3s": "दोह्योन पार्टनर्स · डीप नेवी / शैम्पेन गोल्ड (3 रंग)",
+    "i4": "ग्लोबल · लक्ज़री",
+    "i4s": "SHORTS EVOLVE · क्रिस्टल एमराल्ड (3 रंग)",
+    "mLbl": "3 मोशन स्टाइल",
+    "m1": "360° टर्नअराउंड घुमाव",
+    "m2": "फ़िक्स्ड मेटल चमक",
+    "m3": "3D उभरकर आना · चिंगारी",
+    "cLbl": "अपना ब्रांड नाम लिखें",
+    "cPh": "उदा.: गंगनम स्माइल डेंटल, कैफ़े लूना",
+    "cBtn": "3 सेकंड 3D प्रीव्यू",
+    "cNote": "यहाँ दिख रहा लोगो असली चलता स्टाइल है। आधिकारिक फ़ाइल (हाई-रेज़ PNG · क्लीन MP4) मुफ़्त आरक्षण और भुगतान की पुष्टि के बाद दी जाती है।",
+    "pick": "इसी स्टाइल से आरक्षण करें →",
+    "memo": "पसंदीदा 3D मोशन लोगो स्टाइल: ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "de": {
+    "title": "5-Sekunden-3D-Bewegungslogo — 4 Branchen-Showcase",
+    "note": "Tippen Sie auf eines der 4 Branchen-Logos und die 3 Bewegungsstile, um sie sofort abzuspielen. Wählen Sie Ihren Stil und nennen Sie ihn bei der Reservierung — wir setzen ihn genau so um.",
+    "indLbl": "Branchen-Beispiel-Logos ①–④",
+    "i1": "Beauty · Freelancer",
+    "i1s": "Studio Soom · Roségold / Warmcreme (3 Farben)",
+    "i2": "Café · Selbstständige",
+    "i2s": "Moment Roastery · Amber / Waldgrün (3 Farben)",
+    "i3": "Unternehmen · Klinik · Profis",
+    "i3s": "Dohyun Partners · Tiefnavy / Champagnergold (3 Farben)",
+    "i4": "Global · Luxus",
+    "i4s": "Shorts Evolve · Kristallemerald (3 Farben)",
+    "mLbl": "3 Bewegungsstile",
+    "m1": "360°-Drehung",
+    "m2": "Fixierter Metallglanz",
+    "m3": "3D-Auftritt · Funken",
+    "cLbl": "Eigenen Markennamen eingeben",
+    "cPh": "z. B. Zahnklinik Lächeln, Café Luna",
+    "cBtn": "3s-3D-Vorschau",
+    "cNote": "Das gezeigte Logo ist der echte Stil in Bewegung. Die offizielle Datei (hochauflösendes PNG · sauberes MP4) wird nach kostenloser Reservierung und Zahlungsbestätigung geliefert.",
+    "pick": "Mit diesem Stil reservieren →",
+    "memo": "Gewünschter 3D-Bewegungslogo-Stil: ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "ar": {
+    "title": "شعار ثلاثي الأبعاد متحرك 5 ثوانٍ — 4 نماذج حسب المجال",
+    "note": "اضغط على أي من شعارات المجالات الأربعة أو أنماط الحركة الثلاثة ليعمل فورًا. اختر النمط الذي يعجبك واذكره عند الحجز — ننفذه كما هو.",
+    "indLbl": "شعارات نموذجية حسب المجال ①–④",
+    "i1": "تجميل · عمل حر",
+    "i1s": "استوديو سوم · ذهبي وردي / كريمي دافئ (3 ألوان)",
+    "i2": "مقهى · عمل محلي",
+    "i2s": "مومنت روستري · عنبري / أخضر غابات (3 ألوان)",
+    "i3": "شركات · عيادات · محترفون",
+    "i3s": "دوهيون بارتنرز · كحلي عميق / ذهبي شامبانيا (3 ألوان)",
+    "i4": "عالمي · فاخر",
+    "i4s": "SHORTS EVOLVE · زمردي كريستالي (3 ألوان)",
+    "mLbl": "3 أنماط حركة",
+    "m1": "دوران 360°",
+    "m2": "لمعة معدنية ثابتة",
+    "m3": "ظهور ثلاثي الأبعاد · شرارات",
+    "cLbl": "اكتب اسم علامتك",
+    "cPh": "مثال: عيادة الابتسامة، مقهى لونا",
+    "cBtn": "معاينة ثلاثية الأبعاد 3 ثوانٍ",
+    "cNote": "الشعار الظاهر هو النمط الحقيقي أثناء الحركة. يُسلَّم الملف الرسمي (PNG عالي الدقة · MP4 نظيف) بعد الحجز المجاني وتأكيد الدفع.",
+    "pick": "احجز بهذا النمط →",
+    "memo": "نمط الشعار ثلاثي الأبعاد المطلوب: ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "pt": {
+    "title": "Logo 3D animado de 5 s — vitrine de 4 setores",
+    "note": "Toque em qualquer um dos 4 logos de setor e nos 3 estilos de movimento para reproduzi-los na hora. Escolha o estilo que gostar e informe na reserva: produzimos exatamente assim.",
+    "indLbl": "Logos de amostra por setor ①–④",
+    "i1": "Beleza · Freelancer",
+    "i1s": "Studio Soom · ouro rosé / creme quente (3 cores)",
+    "i2": "Café · Autônomo",
+    "i2s": "Moment Roastery · âmbar / verde floresta (3 cores)",
+    "i3": "Empresa · Clínica · Profissional",
+    "i3s": "Dohyun Partners · azul-marinho / ouro champanhe (3 cores)",
+    "i4": "Global · Luxo",
+    "i4s": "Shorts Evolve · esmeralda cristal (3 cores)",
+    "mLbl": "3 estilos de movimento",
+    "m1": "Giro 360°",
+    "m2": "Brilho metálico fixo",
+    "m3": "Entrada 3D · faíscas",
+    "cLbl": "Digite o nome da sua marca",
+    "cPh": "Ex.: Clínica Sorriso, Café Luna",
+    "cBtn": "Prévia 3D de 3 s",
+    "cNote": "O logo exibido é o estilo real em movimento. O arquivo oficial (PNG em alta resolução · MP4 limpo) é entregue após a reserva gratuita e a confirmação do pagamento.",
+    "pick": "Reservar com este estilo →",
+    "memo": "Estilo de logo 3D desejado: ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "it": {
+    "title": "Logo 3D animato di 5 s — vetrina di 4 settori",
+    "note": "Tocca uno dei 4 loghi di settore e i 3 stili di movimento per riprodurli subito. Scegli lo stile che preferisci e indicalo alla prenotazione: lo realizziamo esattamente così.",
+    "indLbl": "Loghi di esempio per settore ①–④",
+    "i1": "Bellezza · Freelance",
+    "i1s": "Studio Soom · oro rosa / crema calda (3 colori)",
+    "i2": "Caffè · Piccola impresa",
+    "i2s": "Moment Roastery · ambra / verde bosco (3 colori)",
+    "i3": "Aziende · Cliniche · Professionisti",
+    "i3s": "Dohyun Partners · blu navy / oro champagne (3 colori)",
+    "i4": "Globale · Lusso",
+    "i4s": "Shorts Evolve · smeraldo cristallo (3 colori)",
+    "mLbl": "3 stili di movimento",
+    "m1": "Rotazione 360°",
+    "m2": "Lucentezza metallica fissa",
+    "m3": "Ingresso 3D · scintille",
+    "cLbl": "Scrivi il nome del tuo marchio",
+    "cPh": "Es.: Clinica Sorriso, Caffè Luna",
+    "cBtn": "Anteprima 3D di 3 s",
+    "cNote": "Il logo mostrato è lo stile reale in movimento. Il file ufficiale (PNG ad alta risoluzione · MP4 pulito) viene consegnato dopo la prenotazione gratuita e la conferma del pagamento.",
+    "pick": "Prenota con questo stile →",
+    "memo": "Stile logo 3D desiderato: ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "th": {
+    "title": "โลโก้ 3D เคลื่อนไหว 5 วินาที — โชว์เคส 4 อุตสาหกรรม",
+    "note": "กดโลโก้ตัวอย่างทั้ง 4 อุตสาหกรรมและสไตล์การเคลื่อนไหว 3 แบบเพื่อเล่นทันที เลือกสไตล์ที่ชอบแล้วระบุตอนจอง พร้อมทำให้ตรงตามนั้น",
+    "indLbl": "โลโก้ตัวอย่างตามอุตสาหกรรม ①–④",
+    "i1": "ความงาม · ฟรีแลนซ์",
+    "i1s": "สตูดิโอ ซูม · โรสโกลด์ / ครีมอุ่น (3 สี)",
+    "i2": "คาเฟ่ · ธุรกิจส่วนตัว",
+    "i2s": "โมเมนต์ โรสเทอรี่ · อำพัน / เขียวฟอเรสต์ (3 สี)",
+    "i3": "องค์กร · คลินิก · วิชาชีพ",
+    "i3s": "โดฮยอน พาร์ทเนอร์ส · เนวี่เข้ม / ทองแชมเปญ (3 สี)",
+    "i4": "สากล · หรูหรา",
+    "i4s": "SHORTS EVOLVE · คริสตัลเอเมอรัลด์ (3 สี)",
+    "mLbl": "3 สไตล์การเคลื่อนไหว",
+    "m1": "หมุน 360°",
+    "m2": "เงาโลหะนิ่ง",
+    "m3": "โผล่ 3D · ประกาย",
+    "cLbl": "พิมพ์ชื่อแบรนด์ของคุณ",
+    "cPh": "เช่น คลินิกยิ้มสวย, คาเฟ่ลูน่า",
+    "cBtn": "พรีวิว 3D 3 วินาที",
+    "cNote": "โลโก้ที่เห็นคือสไตล์จริงที่กำลังเคลื่อนไหว ไฟล์ทางการ (PNG ความละเอียดสูง · MP4 คลีน) ส่งมอบหลังจองฟรีและยืนยันการชำระแล้ว",
+    "pick": "จองสไตล์นี้ →",
+    "memo": "สไตล์โลโก้ 3D ที่ต้องการ: ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "id": {
+    "title": "Logo 3D bergerak 5 detik — showcase 4 industri",
+    "note": "Ketuk salah satu dari 4 logo industri dan 3 gaya gerak untuk langsung memutarnya. Pilih gaya yang Anda suka dan sebutkan saat reservasi — kami buat persis seperti itu.",
+    "indLbl": "Logo contoh per industri ①–④",
+    "i1": "Kecantikan · Pekerja lepas",
+    "i1s": "Studio Soom · rose gold / krem hangat (3 warna)",
+    "i2": "Kafe · Usaha mandiri",
+    "i2s": "Moment Roastery · amber / hijau hutan (3 warna)",
+    "i3": "Perusahaan · Klinik · Profesional",
+    "i3s": "Dohyun Partners · navy tua / emas sampanye (3 warna)",
+    "i4": "Global · Mewah",
+    "i4s": "Shorts Evolve · zamrud kristal (3 warna)",
+    "mLbl": "3 gaya gerak",
+    "m1": "Putar 360°",
+    "m2": "Kilap metalik diam",
+    "m3": "Muncul 3D · percikan",
+    "cLbl": "Ketik nama merek Anda",
+    "cPh": "mis. Klinik Senyum, Kafe Luna",
+    "cBtn": "Pratinjau 3D 3 detik",
+    "cNote": "Logo yang tampil adalah gaya asli yang sedang bergerak. File resmi (PNG resolusi tinggi · MP4 bersih) dikirim setelah reservasi gratis dan konfirmasi pembayaran.",
+    "pick": "Reservasi dengan gaya ini →",
+    "memo": "Gaya logo 3D yang diinginkan: ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "vi": {
+    "title": "Logo 3D chuyển động 5 giây — showroom 4 ngành",
+    "note": "Nhấn bất kỳ logo ngành nào trong 4 mẫu và 3 kiểu chuyển động để xem ngay. Chọn kiểu bạn thích và ghi khi đặt chỗ — chúng tôi làm đúng như vậy.",
+    "indLbl": "Logo mẫu theo ngành ①–④",
+    "i1": "Làm đẹp · Freelancer",
+    "i1s": "Studio Soom · vàng hồng / kem ấm (3 màu)",
+    "i2": "Cà phê · Hộ kinh doanh",
+    "i2s": "Moment Roastery · hổ phách / xanh rừng (3 màu)",
+    "i3": "Doanh nghiệp · Phòng khám · Chuyên gia",
+    "i3s": "Dohyun Partners · xanh navy / vàng sâm panh (3 màu)",
+    "i4": "Toàn cầu · Sang trọng",
+    "i4s": "Shorts Evolve · lục bảo pha lê (3 màu)",
+    "mLbl": "3 kiểu chuyển động",
+    "m1": "Xoay 360°",
+    "m2": "Bóng kim loại cố định",
+    "m3": "Nổi 3D · tia lửa",
+    "cLbl": "Nhập tên thương hiệu của bạn",
+    "cPh": "VD: Nha khoa Nụ Cười, Café Luna",
+    "cBtn": "Xem trước 3D 3 giây",
+    "cNote": "Logo bạn thấy là kiểu thật đang chuyển động. File chính thức (PNG độ phân giải cao · MP4 sạch) được giao sau khi đặt chỗ miễn phí và xác nhận thanh toán.",
+    "pick": "Đặt chỗ với kiểu này →",
+    "memo": "Kiểu logo 3D mong muốn: ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  }
+}
+
+MLO_CSS = r"""
+  /* ── 5초 3D 모션 로고 쇼케이스 — 업종별 4종 × 모션 3종 × 내 상호 3초 맛보기 ── */
+  .mlo-sec{padding-top:6px}
+  .mlo-grid{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:clamp(14px,2.6vw,26px); align-items:start; margin-top:14px}
+  .mlo-stagecol{min-width:0}
+  .mlo-stage{position:relative; overflow:hidden; border-radius:22px; border:1px solid rgba(var(--gold-rgb),.30);
+    background:radial-gradient(120% 90% at 50% 10%, var(--mbg2,#40262D) 0%, var(--mbg1,#1B1214) 70%);
+    min-height:310px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    padding:30px 16px 36px; perspective:900px; -webkit-user-select:none; user-select:none; -webkit-user-drag:none; cursor:default;
+    box-shadow:0 22px 48px rgba(8,20,16,.16)}
+  .mlo-stage *{pointer-events:none; -webkit-user-drag:none; -webkit-user-select:none; user-select:none}
+  .mlo-halo{position:absolute; left:-10%; right:-10%; top:-34%; height:72%; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(255,255,255,.16), transparent 72%)}
+  .mlo-obj{position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; transform-style:preserve-3d}
+  .mlo-logo{position:relative; width:96px; height:96px; border-radius:26px; display:grid; place-items:center; overflow:hidden;
+    background:linear-gradient(145deg, var(--mc1,#B76E79) 0%, var(--mc3,#3A3236) 100%);
+    box-shadow:0 18px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.35);
+    transform-style:preserve-3d; will-change:transform}
+  .mlo-mark{font-size:34px; font-weight:900; letter-spacing:-.02em; color:var(--mc2,#F6D9DC); text-shadow:0 2px 10px rgba(0,0,0,.35); line-height:1; padding:0 6px; text-align:center; overflow:hidden}
+  .mlo-logo .mlo-sheen{position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(115deg, transparent 24%, rgba(255,255,255,.78) 45%, rgba(255,255,255,.18) 55%, transparent 72%); transform:translateX(-130%)}
+  .mlo-word{font-size:15px; font-weight:900; letter-spacing:.14em; color:#fff; text-align:center; text-shadow:0 2px 10px rgba(0,0,0,.5); max-width:92%; word-break:break-word}
+  .mlo-name{font-size:11px; font-weight:800; letter-spacing:.02em; color:var(--mc2,#F6D9DC); opacity:.95; text-align:center}
+  .mlo-pal{display:flex; gap:5px}
+  .mlo-pal i{width:11px; height:11px; border-radius:50%; box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+  .mlo-pal .p1{background:var(--mc1)} .mlo-pal .p2{background:var(--mc2)} .mlo-pal .p3{background:var(--mc3)}
+  .mlo-spark{position:absolute; width:7px; height:7px; border-radius:50%; background:#fff; opacity:0; pointer-events:none;
+    box-shadow:0 0 10px 2px var(--mc1,#fff)}
+  .mlo-spark.ms1{top:16%; left:18%} .mlo-spark.ms2{top:24%; right:16%} .mlo-spark.ms3{top:56%; left:10%}
+  .mlo-spark.ms4{bottom:20%; right:14%} .mlo-spark.ms5{bottom:14%; left:30%} .mlo-spark.ms6{top:40%; right:8%}
+  .mlo-wm{position:absolute; right:12px; bottom:9px; font-size:8.5px; font-weight:800; letter-spacing:.16em; color:rgba(255,255,255,.38); white-space:nowrap}
+  .mlo-stage[data-motion="turn"] .mlo-logo{animation:mloTurn 4.2s linear infinite}
+  .mlo-stage[data-motion="gloss"] .mlo-logo{animation:mloFloat 3.2s ease-in-out infinite}
+  .mlo-stage[data-motion="gloss"] .mlo-sheen{animation:mloSheen 2.4s ease-in-out infinite}
+  .mlo-stage[data-motion="spark"] .mlo-logo{animation:mloPop 3.4s cubic-bezier(.2,.7,.2,1) infinite}
+  .mlo-stage[data-motion="spark"] .mlo-spark{animation:mloSpark 1.9s ease-out infinite}
+  .mlo-stage[data-ind="3"] .mlo-spark{animation:mloSpark 1.9s ease-out infinite}
+  .mlo-spark.ms2{animation-delay:.3s} .mlo-spark.ms3{animation-delay:.6s} .mlo-spark.ms4{animation-delay:.9s}
+  .mlo-spark.ms5{animation-delay:1.2s} .mlo-spark.ms6{animation-delay:1.5s}
+  @keyframes mloTurn{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
+  @keyframes mloFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes mloSheen{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+  @keyframes mloPop{0%{opacity:0; transform:perspective(600px) rotateX(78deg) scale(.55)} 22%{opacity:1; transform:perspective(600px) rotateX(-8deg) scale(1.06)} 34%{transform:perspective(600px) rotateX(0) scale(1)} 86%{opacity:1; transform:none} 100%{opacity:0; transform:perspective(600px) translateZ(40px) scale(1.04)}}
+  @keyframes mloSpark{0%{opacity:0; transform:scale(.2) translateY(0)} 25%{opacity:1; transform:scale(1.15) translateY(-6px)} 100%{opacity:0; transform:scale(.5) translateY(-26px)}}
+  .mlo-custom{margin-top:10px; padding:12px 14px; border-radius:16px; border:1px solid var(--line); background:var(--paper)}
+  .mlo-c-lbl{display:block; font-size:11px; font-weight:900; letter-spacing:.06em; color:var(--gold2)}
+  .mlo-c-row{display:flex; gap:6px; margin-top:6px}
+  .mlo-c-row input{flex:1 1 auto; min-width:0; height:44px; padding:0 12px; border-radius:10px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; font-size:13px; font-weight:700}
+  .mlo-c-row input:focus-visible{outline:2px solid var(--gold2); outline-offset:1px}
+  .mlo-c-btn{flex:0 0 auto; height:44px; padding:0 14px; border-radius:10px; border:1px solid var(--gold2); background:var(--gold); color:#fff; font:inherit; font-size:12.5px; font-weight:900; cursor:pointer; white-space:nowrap}
+  .mlo-c-btn:hover{filter:brightness(1.06)}
+  .mlo-c-note{margin:8px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted)}
+  .mlo-side{min-width:0; display:flex; flex-direction:column; gap:8px}
+  .mlo-lbl{margin:0; font-size:10.5px; font-weight:900; letter-spacing:.12em; color:var(--gold2)}
+  .mlo-inds{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .mlo-ind{display:flex; align-items:center; gap:8px; text-align:left; padding:10px 11px; border-radius:12px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; cursor:pointer; transition:border-color .15s ease, background .15s ease}
+  .mlo-ind:hover{border-color:var(--goldline)}
+  .mlo-ind.is-on{border-color:var(--gold2); background:var(--goldsoft); box-shadow:inset 0 0 0 1px var(--gold2)}
+  .mlo-ind .mlo-no{flex:0 0 auto; font-size:13px; font-weight:900; color:var(--gold2)}
+  .mlo-ind .mlo-t{display:flex; flex-direction:column; min-width:0}
+  .mlo-ind b{font-size:12px; font-weight:900; line-height:1.3}
+  .mlo-ind i{font-style:normal; font-size:10px; line-height:1.35; color:var(--muted)}
+  .mlo-motions{display:flex; flex-wrap:wrap; gap:6px}
+  .mlo-mo{display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink2); font:inherit; font-size:12px; font-weight:800; cursor:pointer}
+  .mlo-mo:hover{border-color:var(--goldline)}
+  .mlo-mo.is-on{border-color:var(--gold2); background:var(--gold); color:#fff}
+  .mlo-mo .mlo-no{font-size:11px; font-weight:900}
+  .mlo-pick{align-self:flex-start; margin-top:4px}
+  .mlo-pick.btn{min-height:44px; padding:0 18px; font-size:12.5px}
+  @media (max-width:860px){ .mlo-grid{grid-template-columns:1fr} .mlo-stage{min-height:250px} }
+  @media (max-width:480px){ .mlo-ind{padding:8px 9px} .mlo-ind i{font-size:9.5px} .mlo-mo{font-size:11.5px; padding:0 11px; min-height:38px} .mlo-stage{min-height:230px; padding:24px 14px 32px} .mlo-logo{width:84px; height:84px; border-radius:22px} .mlo-mark{font-size:30px} .mlo-word{font-size:13.5px} }
+  @media (prefers-reduced-motion:reduce){.mlo-logo,.mlo-sheen,.mlo-spark{animation:none!important}}
+"""
+
+MLO_JS = r"""
+<script>
+/* ── 5초 3D 모션 로고 쇼케이스 — 업종 4종 · 모션 3종 · 내 상호 3초 맛보기 (우클릭·드래그 저장 방지 + SAMPLE 워터마크) ── */
+(function () {
+  'use strict';
+  var stage = document.getElementById('mloStage');
+  if (!stage) return;
+  var IND = [
+    { mark: '숨', word: 'STUDIO SOOM', name: '스튜디오 숨', motion: 'turn', c1: '#B76E79', c2: '#F6D9DC', c3: '#3A3236', bg1: '#1B1214', bg2: '#40262D' },
+    { mark: 'M', word: 'MOMENT ROASTERY', name: '모먼트 로스터리', motion: 'gloss', c1: '#B45309', c2: '#F1C98F', c3: '#0C3B2E', bg1: '#14110A', bg2: '#3A2A10' },
+    { mark: 'D', word: 'DOHYUN PARTNERS', name: '도현 파트너스', motion: 'spark', c1: '#C9A24D', c2: '#F3E4BF', c3: '#0F2544', bg1: '#070D19', bg2: '#1B3258' },
+    { mark: 'SE', word: 'SHORTS EVOLVE', name: '쇼츠 에볼브', motion: 'turn', c1: '#34D399', c2: '#D1FAE5', c3: '#064E3B', bg1: '#03211B', bg2: '#0B5244' }
+  ];
+  var markEl = document.getElementById('mloMark'), wordEl = document.getElementById('mloWord'), nameEl = document.getElementById('mloNameTxt');
+  var indBtns = Array.prototype.slice.call(document.querySelectorAll('.mlo-ind'));
+  var moBtns = Array.prototype.slice.call(document.querySelectorAll('.mlo-mo'));
+  var input = document.getElementById('mloInput'), form = document.getElementById('mloForm');
+  var pickBtn = document.getElementById('mloPick');
+  var TD = window.__SE_TD__ || {};
+  var memoPrefix = (TD.mlo && TD.mlo.memo) || '3D motion logo style: ';
+  var curInd = 0, curMotion = 'turn', custom = '';
+
+  function setPalette(p) {
+    stage.style.setProperty('--mc1', p.c1); stage.style.setProperty('--mc2', p.c2); stage.style.setProperty('--mc3', p.c3);
+    stage.style.setProperty('--mbg1', p.bg1); stage.style.setProperty('--mbg2', p.bg2);
+  }
+  function paintMotions() {
+    for (var i = 0; i < moBtns.length; i++) {
+      var on = moBtns[i].getAttribute('data-motion') === curMotion;
+      moBtns[i].classList.toggle('is-on', on);
+      moBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    stage.setAttribute('data-motion', curMotion);
+  }
+  function paintInds() {
+    for (var i = 0; i < indBtns.length; i++) {
+      var on = !custom && String(indBtns[i].getAttribute('data-ind')) === String(curInd);
+      indBtns[i].classList.toggle('is-on', on);
+      indBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    stage.setAttribute('data-ind', String(curInd));
+  }
+  function showIndustry(i) {
+    custom = '';
+    curInd = i;
+    var p = IND[i];
+    markEl.textContent = p.mark; wordEl.textContent = p.word; nameEl.textContent = p.name;
+    setPalette(p);
+    curMotion = p.motion;
+    paintInds(); paintMotions();
+    if (window.gtag) { try { gtag('event', 'mlo_ind', { ind: i }); } catch (e) {} }
+  }
+  function setMotion(m) { curMotion = m; paintMotions(); }
+  function makeMark(s) {
+    var t = s.replace(/\s+/g, ' ').trim();
+    var parts = t.split(' ');
+    if (parts.length > 1) return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+    if (/^[\x00-\x7F]+$/.test(t)) return t.replace(/[^0-9A-Za-z]/g, '').slice(0, 2).toUpperCase() || 'SE';
+    return t.charAt(0);
+  }
+  function restart() { stage.setAttribute('data-motion', 'none'); void stage.offsetWidth; paintMotions(); }
+
+  for (var i = 0; i < indBtns.length; i++) {
+    (function (b) { b.addEventListener('click', function () { showIndustry(Number(b.getAttribute('data-ind')) || 0); }); })(indBtns[i]);
+  }
+  for (var j = 0; j < moBtns.length; j++) {
+    (function (b) { b.addEventListener('click', function () { setMotion(b.getAttribute('data-motion') || 'turn'); if (window.gtag) { try { gtag('event', 'mlo_motion', { motion: curMotion }); } catch (e) {} } }); })(moBtns[j]);
+  }
+  if (form) form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = (input && input.value || '').replace(/\s+/g, ' ').trim();
+    if (!v) { if (input) input.focus(); return; }
+    custom = v;
+    markEl.textContent = makeMark(v);
+    wordEl.textContent = v.toUpperCase();
+    nameEl.textContent = v;
+    setPalette(IND[curInd]);
+    paintInds();
+    restart();
+    if (window.gtag) { try { gtag('event', 'mlo_custom_preview', { ind: curInd, motion: curMotion }); } catch (e) {} }
+  });
+  if (pickBtn) pickBtn.addEventListener('click', function () {
+    var indBtn = document.querySelector('.mlo-ind.is-on');
+    var indTxt = indBtn ? ((indBtn.querySelector('b') || indBtn).textContent || '').trim() : IND[curInd].name;
+    var moBtn = document.querySelector('.mlo-mo.is-on');
+    var moTxt = moBtn ? moBtn.textContent.replace(/\s+/g, ' ').trim() : '';
+    var who = custom ? (custom + ' (' + indTxt + ')') : indTxt;
+    var memo = (memoPrefix + who + ' · ' + moTxt).slice(0, 158);
+    var cta = document.getElementById('tdMainCta');
+    if (cta) cta.click();
+    var more = document.getElementById('tdMore');
+    if (more) more.open = true;
+    var inp = document.querySelector('#tdForm input[name="memo"]');
+    if (inp) inp.value = memo;
+    if (window.gtag) { try { gtag('event', 'mlo_pick', { ind: curInd, motion: curMotion, custom: custom ? 1 : 0 }); } catch (e) {} }
+  });
+  /* 무료 유출 방지 — 우클릭 · 드래그 저장 · 선택/복사 차단 */
+  ['contextmenu', 'dragstart', 'selectstart', 'copy'].forEach(function (ev) {
+    stage.addEventListener(ev, function (e) { e.preventDefault(); return false; });
+  });
+  showIndustry(0);
+})();
+</script>
+"""
+
+
 def render_td_page(data, code, slot=None):
     td = data.get("timedeal") or {}
     t = _td_i18n(code)
     reviews = _td_reviews()
     ext = UI_EXTRA.get(code) or UI_EXTRA["en"]
+    mlo = MLO_I18N.get(code) or MLO_I18N["en"]
     mode = data.get("mode", "standby")
     indexable = bool(td.get("indexable"))
     hold = bool(td.get("hold"))
@@ -4496,13 +5016,14 @@ def render_td_page(data, code, slot=None):
     samples_js = {
         p: {"card": f"/deals/sample-card/?preset={p}", "hub": f"/deals/sample-hub/?preset={p}",
             "cardImg": f"/deals/assets/td-sample-card-{p}.jpg", "hubImg": f"/deals/assets/td-sample-hub-{p}.jpg"}
-        for p in ("a", "b", "c")
+        for p in ("a", "b", "c", "d")
     }
     js_data = {
         "code": code, "start": td.get("starts_at"), "end": td.get("ends_at"), "hold": hold, "days": js_days, "i18n": js_i18n,
         "samples": samples_js, "reviews": reviews,
         "title": t["title"], "mailSubject": "[FREE RESERVATION]" if code != "ko" else "[무료 예약 신청]",
         "p2": p2, "p2title": p2_title,
+        "mlo": {"memo": mlo["memo"]},
     }
     js_data_txt = json.dumps(js_data, ensure_ascii=False).replace("</", "<\\/")
 
@@ -4510,6 +5031,69 @@ def render_td_page(data, code, slot=None):
     unit_labels = "".join(
         f'<div class="td-unit"><b class="td-num" id="td{u}">{zero_txt}</b><span>{esc(lbl)}</span></div>'
         for u, lbl in zip(("D", "H", "M", "S"), units))
+
+    mlo_inds = [
+        ("0", "①", mlo["i1"], mlo["i1s"]),
+        ("1", "②", mlo["i2"], mlo["i2s"]),
+        ("2", "③", mlo["i3"], mlo["i3s"]),
+        ("3", "④", mlo["i4"], mlo["i4s"]),
+    ]
+    mlo_inds_html = "\n            ".join(
+        f'<button type="button" class="mlo-ind{" is-on" if k == "0" else ""}" data-ind="{k}" aria-pressed="{"true" if k == "0" else "false"}">'
+        f'<span class="mlo-no" aria-hidden="true">{no}</span><span class="mlo-t"><b>{esc(t1)}</b><i>{esc(t2)}</i></span></button>'
+        for k, no, t1, t2 in mlo_inds)
+    mlo_html = f'''
+  <section class="td-sec mlo-sec" id="logoShowcase" aria-labelledby="mloTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">&#10022;</span>5-SECOND 3D MOTION LOGO &middot; 4 INDUSTRY SHOWCASE</p>
+        <h2 id="mloTitle">{esc(mlo["title"])}</h2>
+        <span class="sec-note">{esc(mlo["note"])}</span>
+      </div>
+      <div class="mlo-grid">
+        <div class="mlo-stagecol">
+          <div class="mlo-stage" id="mloStage" data-motion="turn" data-ind="0">
+            <span class="mlo-halo" aria-hidden="true"></span>
+            <div class="mlo-obj">
+              <div class="mlo-logo" id="mloLogo"><span class="mlo-mark" id="mloMark">숨</span><span class="mlo-sheen" aria-hidden="true"></span></div>
+              <div class="mlo-word" id="mloWord">STUDIO SOOM</div>
+              <div class="mlo-name" id="mloNameTxt">스튜디오 숨</div>
+              <div class="mlo-pal" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
+            </div>
+            <span class="mlo-spark ms1" aria-hidden="true"></span>
+            <span class="mlo-spark ms2" aria-hidden="true"></span>
+            <span class="mlo-spark ms3" aria-hidden="true"></span>
+            <span class="mlo-spark ms4" aria-hidden="true"></span>
+            <span class="mlo-spark ms5" aria-hidden="true"></span>
+            <span class="mlo-spark ms6" aria-hidden="true"></span>
+            <span class="mlo-wm" aria-hidden="true">{esc(mlo["wm"])}</span>
+          </div>
+          <form class="mlo-custom" id="mloForm" autocomplete="off">
+            <label class="mlo-c-lbl" for="mloInput">{esc(mlo["cLbl"])}</label>
+            <div class="mlo-c-row">
+              <input id="mloInput" type="text" maxlength="18" placeholder="{esc(mlo["cPh"])}" aria-label="{esc(mlo["cLbl"])}">
+              <button type="submit" class="mlo-c-btn" id="mloGo">{esc(mlo["cBtn"])}</button>
+            </div>
+            <p class="mlo-c-note">{esc(mlo["cNote"])}</p>
+          </form>
+        </div>
+        <div class="mlo-side">
+          <p class="mlo-lbl">{esc(mlo["indLbl"])}</p>
+          <div class="mlo-inds" role="group" aria-label="{esc(mlo["indLbl"])}">
+            {mlo_inds_html}
+          </div>
+          <p class="mlo-lbl">{esc(mlo["mLbl"])}</p>
+          <div class="mlo-motions" role="group" aria-label="{esc(mlo["mLbl"])}">
+            <button type="button" class="mlo-mo is-on" data-motion="turn" aria-pressed="true"><span class="mlo-no" aria-hidden="true">①</span>{esc(mlo["m1"])}</button>
+            <button type="button" class="mlo-mo" data-motion="gloss" aria-pressed="false"><span class="mlo-no" aria-hidden="true">②</span>{esc(mlo["m2"])}</button>
+            <button type="button" class="mlo-mo" data-motion="spark" aria-pressed="false"><span class="mlo-no" aria-hidden="true">③</span>{esc(mlo["m3"])}</button>
+          </div>
+          <button type="button" class="btn mlo-pick" id="mloPick">{esc(mlo["pick"])}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+'''
 
     return f'''<!doctype html>
 <html lang="{code}" dir="{direction}" data-theme="light">
@@ -4537,7 +5121,7 @@ def render_td_page(data, code, slot=None):
 <link rel="canonical" href="{esc(canonical)}">
 {hreflang}
 <link rel="icon" href="/deals/assets/logo.jpg">
-<style>{CARD_CSS}{TD_CSS}</style>
+<style>{CARD_CSS}{TD_CSS}{MLO_CSS}</style>
 {jsonld}
 </head>
 <body id="top">
@@ -4582,7 +5166,7 @@ def render_td_page(data, code, slot=None):
       </figure>
     </div>
   </section>
-
+{mlo_html}
   <section class="showcase" id="showcase" aria-labelledby="showTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -4645,6 +5229,7 @@ def render_td_page(data, code, slot=None):
         <button type="button" class="td-preset is-on" role="tab" aria-selected="true" data-td-preset="a"><span class="td-preset-k">{esc(t["preset_label_a"])}</span><b>{esc(t["preset_name_a"])}</b></button>
         <button type="button" class="td-preset" role="tab" aria-selected="false" data-td-preset="b"><span class="td-preset-k">{esc(t["preset_label_b"])}</span><b>{esc(t["preset_name_b"])}</b></button>
         <button type="button" class="td-preset" role="tab" aria-selected="false" data-td-preset="c"><span class="td-preset-k">{esc(t["preset_label_c"])}</span><b>{esc(t["preset_name_c"])}</b></button>
+        <button type="button" class="td-preset" role="tab" aria-selected="false" data-td-preset="d"><span class="td-preset-k">{esc(t["preset_label_d"])}</span><b>{esc(t["preset_name_d"])}</b></button>
       </div>
       <div class="td-gallery" role="group" aria-label="{esc(t["gallery_alt"])}">
         <figure class="td-shot">
@@ -4931,6 +5516,7 @@ def render_td_page(data, code, slot=None):
 
 <script>window.__SE_TD__ = {js_data_txt};</script>
 {TD_JS}
+{MLO_JS}
 {THEME_JS}
 <script src="/config/se-track.js" defer></script>
 <script src="/config/se-chat.js" defer></script>

@@ -107,7 +107,7 @@
  "dock_cta": "Đặt chỗ miễn phí",
  "dock_name": "Danh thiếp 7 ngôn ngữ+hub · $0 trả trước",
  "gallery_kicker": "INCLUDED PREVIEW · Xem trước nội dung",
- "gallery_note": "Chọn mẫu A, B hoặc C rồi nhấn nút để mở phần demo thật, dùng được ngay.",
+ "gallery_note": "Chọn mẫu A, B, C hoặc D rồi nhấn nút để mở phần demo thật, dùng được ngay.",
  "gallery_card_t": "Danh thiếp số di động",
  "gallery_card_s": "Nhấn để trải nghiệm · 7 ngôn ngữ · .vcf · QR",
  "gallery_hub_t": "Hub 5 liên kết",
@@ -222,5 +222,7 @@
  "inc_3_d": "Logo thương hiệu riêng với 3 phiên bản màu, cùng logo 3D chuyển động trong 5 giây",
  "inc_3_tag": "Early bird số 1–30",
  "upgrade_kicker": "Nâng cấp cho người đã mua ₩10.000",
- "upgrade_text": "Nếu bạn đã mua sản phẩm ₩10.000 trên Kmong hoặc Jaenung (báo cáo chẩn đoán GEO chính xác 1:1 từ chuyên gia + danh thiếp số 1 ngôn ngữ), bạn có thể nâng cấp lên Deal 01 giá ₩99.000 với toàn bộ ₩10.000 được trừ: ₩89.000."
+ "upgrade_text": "Nếu bạn đã mua sản phẩm ₩10.000 trên Kmong hoặc Jaenung (báo cáo chẩn đoán GEO chính xác 1:1 từ chuyên gia + danh thiếp số 1 ngôn ngữ), bạn có thể nâng cấp lên Deal 01 giá ₩99.000 với toàn bộ ₩10.000 được trừ: ₩89.000.",
+ "preset_label_d": "Mẫu D · Trendy & toàn cầu",
+ "preset_name_d": "Nhà sáng lập Yuna Choi · Lumière Shop"
 }

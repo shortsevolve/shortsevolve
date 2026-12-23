@@ -451,19 +451,105 @@ PRESETS = {
                       "Línea principal", "Ligne principale", "मुख्य नंबर से जुड़ें"),
         },
     },
+    "d": {
+        "slug": "lumiere-shop",
+        "basics": {
+            "mark": "L", "brandSub": "LUMIÈRE SHOP",
+            "job": "BEAUTY · LIFESTYLE SELECT SHOP",
+            "phone": "010-0000-0000", "email": "hello@lumiere-shop.example",
+            "avatar": bt("루", "L", "ル", "露", "L", "L", "लु"),
+            "docCard": bt(
+                "체험용 데모 전자명함 — 최유나 대표 · 루미에르 샵",
+                "Demo digital card — Yuna Choi · Lumière Shop",
+                "体験用デモ名刺 — チェ・ユナ代表・ルミエールショップ",
+                "体验用电子名片 — 崔宥娜代表 · LUMIÈRE SHOP",
+                "Tarjeta digital de demostración — Yuna Choi · Lumière Shop",
+                "Carte numérique de démonstration — Yuna Choi · Lumière Shop",
+                "डेमो डिजिटल कार्ड — यूना चोई · लुमियेर शॉप",
+            ),
+            "docHub": bt(
+                "체험용 데모 링크허브 — 최유나 대표 · 루미에르 샵",
+                "Demo link hub — Yuna Choi · Lumière Shop",
+                "体験用デモリンクハブ — チェ・ユナ代表・ルミエールショップ",
+                "体验用链接中心 — 崔宥娜代表 · LUMIÈRE SHOP",
+                "Hub de enlaces de demostración — Yuna Choi · Lumière Shop",
+                "Hub de liens de démonstration — Yuna Choi · Lumière Shop",
+                "डेमो लिंक हब — यूना चोई · लुमियेर शॉप",
+            ),
+        },
+        "t": {
+            "brand": bt("루미에르 샵", "Lumière Shop", "ルミエールショップ", "LUMIÈRE SHOP",
+                        "Lumière Shop", "Lumière Shop", "Lumière Shop"),
+            "name": bt("최유나", "Yuna Choi", "チェ・ユナ", "崔宥娜",
+                       "Yuna Choi", "Yuna Choi", "यूना चोई"),
+            "role": bt("대표", "Founder", "代表", "主理人", "Fundadora", "Fondatrice", "संस्थापक"),
+            "tagline": bt(
+                "매일을 반짝이게 하는 글로벌 뷰티 셀렉트 숍",
+                "A global beauty select shop that brightens every day",
+                "毎日を輝かせるグローバルビューティーセレクトショップ",
+                "让每一天闪闪发光的全球美妆买手店",
+                "Una select shop global de belleza que ilumina cada día",
+                "Un concept store beauté global qui illumine chaque jour",
+                "हर दिन को चमकाने वाला ग्लोबल ब्यूटी सेलेक्ट शॉप",
+            ),
+            "intro": bt(
+                "신상 뷰티·라이프스타일 아이템을 큐레이션하는 온라인 셀렉트 숍입니다. 인스타그램 DM과 카카오톡으로 주문·제휴 문의를 받습니다.",
+                "An online select shop curating new beauty and lifestyle items. Orders and partnership inquiries via Instagram DM and KakaoTalk.",
+                "新作のビューティー・ライフスタイルアイテムをキュレーションするオンラインセレクトショップ。ご注文・提携のご相談はInstagram DMとKakaoTalkで受け付けています。",
+                "精选新锐美妆与生活方式好物的线上买手店。订购与合作咨询通过 Instagram DM 和 KakaoTalk 受理。",
+                "Una tienda selecta online que selecciona novedades de belleza y lifestyle. Pedidos y consultas de colaboración por Instagram DM y KakaoTalk.",
+                "Une boutique en ligne qui sélectionne les nouveautés beauté et lifestyle. Commandes et partenariats par DM Instagram et KakaoTalk.",
+                "नई ब्यूटी और लाइफ़स्टाइल चीज़ों को चुनकर पेश करने वाली ऑनलाइन सेलेक्ट शॉप। ऑर्डर और साझेदारी की बातचीत Instagram DM और KakaoTalk पर।",
+            ),
+            "link_portfolio": bt(
+                "신상품 컬렉션 보기 →",
+                "See the new collection →",
+                "新作コレクションを見る →",
+                "查看新品系列 →",
+                "Ver la nueva colección →",
+                "Voir la nouvelle collection →",
+                "नया कलेक्शन देखें →",
+            ),
+            "q1": bt("신상품 문의", "New arrivals", "新作のお問い合わせ", "新品咨询",
+                     "Novedades", "Nouveautés", "नए प्रोडक्ट"),
+            "q2": bt("인스타 DM", "Instagram DM", "Instagram DM", "Instagram 私信",
+                     "DM de Instagram", "DM Instagram", "Instagram DM"),
+            "q3": bt("오시는 길", "Visit us", "アクセス", "来访路线",
+                     "Visítanos", "Nous rendre visite", "पहुँचने का रास्ता"),
+            "c1n": bt("공식 홈페이지", "Official website", "公式サイト", "官方网站", "Web oficial", "Site officiel", "आधिकारिक वेबसाइट"),
+            "c1s": bt("신상품 컬렉션", "New arrivals collection", "新作コレクション", "新品系列",
+                      "Colección de novedades", "Collection nouveautés", "नए प्रोडक्ट का कलेक्शन"),
+            "c2n": bt("유튜브", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube"),
+            "c2s": bt("언박싱·리뷰 영상", "Unboxing & review videos", "開封・レビュー動画", "开箱与测评视频",
+                      "Vídeos de unboxing y reseñas", "Vidéos unboxing et avis", "अनबॉक्सिंग और रिव्यू वीडियो"),
+            "c3n": bt("인스타그램", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram"),
+            "c3s": bt("신제품·이벤트", "New drops & events", "新商品・イベント", "新品与活动",
+                      "Novedades y eventos", "Nouveautés et événements", "नए प्रोडक्ट और इवेंट"),
+            "c4n": bt("제휴·입점 문의", "Brand partnership", "提携・入荷のご相談", "合作·入驻咨询",
+                      "Colaboración de marcas", "Partenariat de marque", "ब्रांड साझेदारी"),
+            "c4s": bt("브랜드 제휴 문의", "Brand partnership inquiries", "ブランド提携のご相談", "品牌合作咨询",
+                      "Consultas de colaboración entre marcas", "Demandes de partenariat de marque", "ब्रांड साझेदारी से जुड़ी बातचीत"),
+            "c5n": bt("카카오톡·전화", "KakaoTalk · Phone", "KakaoTalk・電話", "KakaoTalk·电话",
+                      "KakaoTalk · Teléfono", "KakaoTalk · Téléphone", "KakaoTalk · फ़ोन"),
+            "c5s": bt("주문 상담 연결", "Order inquiries", "ご注文のご相談", "订购咨询",
+                      "Consultas de pedidos", "Questions sur les commandes", "ऑर्डर संबंधी सलाह"),
+        },
+    },
 }
 
-PRESET_ORDER = ["a", "b", "c"]
+PRESET_ORDER = ["a", "b", "c", "d"]
 CHANNEL_ICONS = ["IG", "YT", "TK", "KK", "BL"]  # a: IG·YT·TK·KK·BL / b: IG·BL·ST·MP·YT / c: WB·PF·YT·BL·IG (아래에서 프리셋별로 지정)
 CHANNEL_ICON_MAP = {
     "a": ["WB", "YT", "IG", "BK", "KK"],
     "b": ["WB", "YT", "IG", "ST", "KK"],
     "c": ["WB", "YT", "IG", "PF", "KK"],
+    "d": ["WB", "IG", "YT", "BK", "KK"],
 }
 QUICK_ICON_MAP = {
     "a": ["◷", "✉", "⌖"],
     "b": ["⌖", "◷", "▣"],
     "c": ["✉", "▤", "◍"],
+    "d": ["♡", "✉", "↗"],
 }
 
 
@@ -519,8 +605,11 @@ SAMPLE_CSS = r"""
   --accentcontrast:#fff; --ctabg:#1D1A16; --ctafg:#F8EEDB;
   --shadow:0 16px 40px rgba(46,60,48,.08);
 }
-body[data-preset="b"]{--accent:#8A4B2A; --accentsoft:#F6EDE6; --accentline:rgba(138,75,42,.28);}
-body[data-preset="c"]{--accent:#1D3A6B; --accentsoft:#E9EEF7; --accentline:rgba(29,58,107,.28);}
+/* ── 샘플 A·B·C·D 업종별 3색 팔레트 (라이트 테마) ── */
+html[data-theme="light"] body[data-preset="a"]{--bg:#FBF6F3; --paper:#FFFFFF; --ink:#3A3236; --ink2:#5C4F55; --muted:#8B7A80; --gold:#B76E79; --goldsoft:#F9EBEC; --goldline:rgba(183,110,121,.30); --line:#F1E0DF; --accent:#B76E79; --accentsoft:#FBEDEE; --accentline:rgba(183,110,121,.32); --accentcontrast:#fff; --ctabg:linear-gradient(180deg,#CE8B95,#B76E79); --ctafg:#fff;}
+html[data-theme="light"] body[data-preset="b"]{--bg:#F3ECDF; --paper:#FFF9EF; --ink:#241A10; --ink2:#4B3928; --muted:#7C6650; --gold:#B45309; --goldsoft:#F8E6D0; --goldline:rgba(180,83,9,.28); --line:#EBD9BF; --accent:#B45309; --accentsoft:#F6E3CC; --accentline:rgba(180,83,9,.34); --accentcontrast:#fff; --ctabg:#0C3B2E; --ctafg:#FBF3E4;}
+html[data-theme="light"] body[data-preset="c"]{--bg:#F2F5F9; --paper:#FFFFFF; --ink:#0F2544; --ink2:#33465F; --muted:#6B7A8F; --gold:#C9A24D; --goldsoft:#F8F0DD; --goldline:rgba(201,162,77,.50); --line:#DCE3EC; --accent:#0F2544; --accentsoft:#EEF2F8; --accentline:rgba(15,37,68,.26); --accentcontrast:#fff; --ctabg:#0F2544; --ctafg:#F3E4BF;}
+html[data-theme="light"] body[data-preset="d"]{--bg:#FFF8F3; --paper:#FFFFFF; --ink:#2C1F2B; --ink2:#5A4553; --muted:#8B7683; --gold:#FB7185; --goldsoft:#FFEFF1; --goldline:rgba(251,113,133,.34); --line:#FFE2D9; --accent:#F97316; --accentsoft:#FFF1E6; --accentline:rgba(249,115,22,.30); --accentcontrast:#fff; --ctabg:linear-gradient(135deg,#FB7185,#F97316 58%,#10B981 130%); --ctafg:#fff;}
 html[data-theme="green"]{
   color-scheme:dark;
   --bg:#0B4E3D; --paper:#0E5846; --ink:#F2FBF7; --ink2:#D7F3E8; --muted:#C6E8DB;
@@ -529,8 +618,10 @@ html[data-theme="green"]{
   --accentcontrast:#04211A; --ctabg:linear-gradient(180deg,#A7F3D0,#6EE7B7); --ctafg:#04211A;
   --shadow:0 24px 60px rgba(0,0,0,.3);
 }
-html[data-theme="green"] body[data-preset="b"]{--accent:#F3C48F; --accentsoft:rgba(243,196,143,.14); --accentline:rgba(243,196,143,.46);}
-html[data-theme="green"] body[data-preset="c"]{--accent:#B7D0FF; --accentsoft:rgba(183,208,255,.14); --accentline:rgba(183,208,255,.46);}
+html[data-theme="green"] body[data-preset="a"]{--accent:#F0B7C0; --accentsoft:rgba(240,183,192,.14); --accentline:rgba(240,183,192,.46); --accentcontrast:#3A1E24; --gold:#F3C7CE; --goldsoft:rgba(240,183,192,.12); --goldline:rgba(240,183,192,.36);}
+html[data-theme="green"] body[data-preset="b"]{--accent:#F3C48F; --accentsoft:rgba(243,196,143,.14); --accentline:rgba(243,196,143,.46); --accentcontrast:#2A1808; --gold:#F3C48F; --goldsoft:rgba(243,196,143,.12); --goldline:rgba(243,196,143,.36);}
+html[data-theme="green"] body[data-preset="c"]{--accent:#D8C08A; --accentsoft:rgba(216,192,138,.14); --accentline:rgba(216,192,138,.46); --accentcontrast:#0F2544; --gold:#D8C08A; --goldsoft:rgba(216,192,138,.12); --goldline:rgba(216,192,138,.40);}
+html[data-theme="green"] body[data-preset="d"]{--accent:#FDBA74; --accentsoft:rgba(253,186,116,.14); --accentline:rgba(253,186,116,.46); --accentcontrast:#2B1E2A; --gold:#6EE7B7; --goldsoft:rgba(110,231,183,.12); --goldline:rgba(110,231,183,.40);}
 html[data-theme="dark"]{
   color-scheme:dark;
   --bg:#051C16; --paper:#0A2A21; --ink:#F1F7F3; --ink2:#C9E4D8; --muted:#A8C4B8;
@@ -539,8 +630,10 @@ html[data-theme="dark"]{
   --accentcontrast:#04120D; --ctabg:linear-gradient(180deg,#5FE3B4,#2FCB97); --ctafg:#04120D;
   --shadow:0 24px 60px rgba(0,0,0,.5);
 }
-html[data-theme="dark"] body[data-preset="b"]{--accent:#F2B27A; --accentsoft:rgba(242,178,122,.12); --accentline:rgba(242,178,122,.42);}
-html[data-theme="dark"] body[data-preset="c"]{--accent:#8FB8FF; --accentsoft:rgba(143,184,255,.12); --accentline:rgba(143,184,255,.42);}
+html[data-theme="dark"] body[data-preset="a"]{--accent:#F0B7C0; --accentsoft:rgba(240,183,192,.12); --accentline:rgba(240,183,192,.42); --accentcontrast:#3A1E24; --gold:#F3C7CE; --goldsoft:rgba(240,183,192,.10); --goldline:rgba(240,183,192,.32);}
+html[data-theme="dark"] body[data-preset="b"]{--accent:#F2B27A; --accentsoft:rgba(242,178,122,.12); --accentline:rgba(242,178,122,.42); --accentcontrast:#2A1808; --gold:#F2B27A; --goldsoft:rgba(242,178,122,.10); --goldline:rgba(242,178,122,.32);}
+html[data-theme="dark"] body[data-preset="c"]{--accent:#D8C08A; --accentsoft:rgba(216,192,138,.12); --accentline:rgba(216,192,138,.42); --accentcontrast:#0F2544; --gold:#D8C08A; --goldsoft:rgba(216,192,138,.10); --goldline:rgba(216,192,138,.34);}
+html[data-theme="dark"] body[data-preset="d"]{--accent:#FDBA74; --accentsoft:rgba(253,186,116,.12); --accentline:rgba(253,186,116,.42); --accentcontrast:#2B1E2A; --gold:#6EE7B7; --goldsoft:rgba(110,231,183,.10); --goldline:rgba(110,231,183,.34);}
 body, .card, .hub, .act, .save, .chan, .langbtn, .themebtn, .solid-btn, .modal-panel{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -631,6 +724,77 @@ h1{margin:0; font-size:clamp(24px,7vw,30px); line-height:1.2; letter-spacing:-.0
 .modal-panel .panel-kicker{margin:0 0 4px; font-size:9.5px; font-weight:800; letter-spacing:.16em; color:var(--gold)}
 @keyframes pop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:scale(1)}}
 .modal.open .modal-panel{animation:pop .18s ease}
+
+/* ══════════════════════════════════════════════════════════════════════
+   업종별 레이아웃 4종 — 색만 다른 복제가 아니라 카드 구조 자체가 다르게 보이도록
+   A 라운드·중앙 프로필 미니멀 / B 상단 컬러 배너·볼드·칩 / C 각진 직선·2열 스펙 그리드·골드 라인 / D 화사 그라데이션·필
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 샘플 A · 스튜디오 숨 — 둥글고 부드러운 라운드 카드 · 중앙 원형 프로필 · 여백 중심 미니멀 ── */
+body[data-preset="a"] .card, body[data-preset="a"] .hub{border-radius:34px; padding:26px 20px 24px;}
+body[data-preset="a"] .card-head, body[data-preset="a"] .hub-head{flex-direction:column; align-items:center; text-align:center; gap:10px;}
+body[data-preset="a"] .card-head .brandtxt, body[data-preset="a"] .hub-head .brandtxt{align-items:center; text-align:center;}
+body[data-preset="a"] .mark{width:54px; height:54px; border-radius:50%; font-size:20px;}
+body[data-preset="a"] .kicker, body[data-preset="a"] .tagline, body[data-preset="a"] .intro{text-align:center;}
+body[data-preset="a"] .person{flex-direction:column; align-items:center; text-align:center; gap:10px; margin-top:16px;}
+body[data-preset="a"] .who{align-items:center; text-align:center;}
+body[data-preset="a"] .avatar{width:88px; height:88px; font-size:32px; box-shadow:0 12px 26px rgba(183,110,121,.24);}
+body[data-preset="a"] .actions{gap:8px;}
+body[data-preset="a"] .act, body[data-preset="a"] .save{border-radius:999px;}
+body[data-preset="a"] .solid-btn{border-radius:999px;}
+body[data-preset="a"] .chan{border-radius:999px; padding-left:12px;}
+body[data-preset="a"] .chan-ic{border-radius:50%;}
+body[data-preset="a"] .quick button{border-radius:22px;}
+body[data-preset="a"] .langbar .langbtn{border-radius:999px;}
+
+/* ── 샘플 B · 모먼트 로스터리 — 상단 묵직한 컬러 배너 헤더 · 볼드 타이포 · 가로 칩 태그형 ── */
+body[data-preset="b"] .card, body[data-preset="b"] .hub{border-radius:14px; padding:0 18px 20px; overflow:hidden;}
+body[data-preset="b"] .card-head, body[data-preset="b"] .hub-head{margin:0 -18px; padding:24px 18px 20px; background:linear-gradient(135deg,#0C3B2E 0%,#155745 58%,#B45309 135%); color:#FBF3E4;}
+body[data-preset="b"] .card-head .brandtxt strong, body[data-preset="b"] .hub-head .brandtxt strong{color:#FBF3E4; font-size:19px; font-weight:900;}
+body[data-preset="b"] .card-head .brandtxt span, body[data-preset="b"] .hub-head .brandtxt span{color:#F1C98F;}
+body[data-preset="b"] .mark{background:#F5EBDC; color:#0C3B2E; border-radius:12px;}
+body[data-preset="b"] h1{font-size:clamp(27px,7.8vw,34px); font-weight:900; letter-spacing:-.04em;}
+body[data-preset="b"] .tagline{font-size:18px; font-weight:900;}
+body[data-preset="b"] .kicker{color:#B45309; letter-spacing:.2em;}
+body[data-preset="b"] .langbar{margin-top:14px;}
+body[data-preset="b"] .act, body[data-preset="b"] .save, body[data-preset="b"] .solid-btn, body[data-preset="b"] .chan{border-radius:8px;}
+body[data-preset="b"] .quick button{border-radius:8px; background:var(--paper); border:1px solid var(--accentline);}
+body[data-preset="b"] .save{border-style:solid;}
+body[data-preset="b"] .sec-h{border-left:4px solid #B45309; padding-left:8px;}
+
+/* ── 샘플 C · 도현 파트너스 — 절제된 직선 · 각진 모서리 · 2열 스펙 그리드 · 샴페인 골드 라인 ── */
+body[data-preset="c"] .card, body[data-preset="c"] .hub{border-radius:3px; border-color:rgba(201,162,77,.62); position:relative; overflow:hidden; padding-top:26px;}
+body[data-preset="c"] .card::before, body[data-preset="c"] .hub::before{content:""; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,#0F2544 0 30%,#C9A24D 30% 70%,#0F2544 70% 100%);}
+body[data-preset="c"] .mark{width:46px; height:46px; border-radius:2px; background:#0F2544; color:#E7CD8C; border:1px solid #C9A24D;}
+body[data-preset="c"] .brandtxt strong{letter-spacing:.08em; text-transform:uppercase;}
+body[data-preset="c"] h1{letter-spacing:-.005em; font-weight:800;}
+body[data-preset="c"] .kicker{letter-spacing:.24em;}
+body[data-preset="c"] .avatar{border-radius:2px; width:62px; height:62px; background:#0F2544; color:#E7CD8C; border:1px solid #C9A24D;}
+body[data-preset="c"] .actions{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; border:1px solid rgba(201,162,77,.60); border-radius:3px; overflow:hidden; background:#fff;}
+body[data-preset="c"] .actions .act{border:0; border-inline-end:1px solid rgba(201,162,77,.40); border-bottom:1px solid rgba(201,162,77,.40); border-radius:0; background:transparent; min-height:54px;}
+body[data-preset="c"] .actions .act:nth-child(2n){border-inline-end:0;}
+body[data-preset="c"] .actions .act:nth-last-child(-n+2){border-bottom:0;}
+body[data-preset="c"] .actions .act:hover{background:#F8F0DD;}
+body[data-preset="c"] .save{border-radius:3px;}
+body[data-preset="c"] .solid-btn{border-radius:3px; letter-spacing:.03em;}
+body[data-preset="c"] .chan{border-radius:3px;}
+body[data-preset="c"] .quick button{border-radius:3px; background:#fff;}
+body[data-preset="c"] .langbtn{border-radius:3px;}
+
+/* ── 샘플 D · 루미에르 샵 — 화사한 코랄피치·프레시 민트 그라데이션 · 필 칩 · 트렌디 ── */
+body[data-preset="d"] .card, body[data-preset="d"] .hub{border-radius:30px; background:linear-gradient(180deg,#FFFFFF 0%,#FFF6F1 52%,#F0FDF7 100%); border-color:rgba(251,113,133,.38);}
+body[data-preset="d"] .mark{border-radius:16px; background:linear-gradient(135deg,#FB7185,#F97316); color:#fff;}
+body[data-preset="d"] .kicker{color:#F97316;}
+body[data-preset="d"] .avatar{background:linear-gradient(135deg,#FFE4E6,#D1FAE5); border-color:rgba(16,185,129,.45); color:#C2410C;}
+body[data-preset="d"] .act{border-radius:999px; background:#FFF7F2;}
+body[data-preset="d"] .save{border-radius:999px; border-style:solid; background:#ECFDF5; border-color:rgba(16,185,129,.42);}
+body[data-preset="d"] .solid-btn{border-radius:999px; box-shadow:0 12px 26px rgba(251,113,133,.30);}
+body[data-preset="d"] .quick button{border-radius:20px; background:linear-gradient(135deg,#FFF1F2,#ECFDF5);}
+body[data-preset="d"] .chan{border-radius:999px; padding-left:14px;}
+body[data-preset="d"] .chan-ic{border-radius:50%;}
+body[data-preset="d"] .langbtn{border-radius:999px;}
+body[data-preset="d"] .langbtn.is-on{border-radius:999px;}
+
 @media (max-width:360px){
   .langbtn{font-size:11px; min-height:44px}
   .quick button{font-size:10px}

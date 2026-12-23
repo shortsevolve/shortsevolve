@@ -107,7 +107,7 @@
  "dock_cta": "免费预约申请",
  "dock_name": "7语种名片+链接中心 · 先付款0元",
  "gallery_kicker": "INCLUDED PREVIEW · 包含内容预览",
- "gallery_note": "选择样例A·B·C后点击按钮，即可打开可亲手操作的实时体验画面。",
+ "gallery_note": "选择样例A·B·C·D后点击按钮，即可打开可亲手操作的实时体验画面。",
  "gallery_card_t": "手机电子名片",
  "gallery_card_s": "点击体验 · 7语种·保存联系人·二维码",
  "gallery_hub_t": "5链接聚合中心",
@@ -222,5 +222,7 @@
  "inc_3_d": "将品牌专属Logo制作成3色配色版，并附带5秒灵动播放的3D动态Logo",
  "inc_3_tag": "前1~30名早鸟",
  "upgrade_kicker": "1万韩元买家升级",
- "upgrade_text": "在 Kmong·Jaenung 购买10,000韩元商品（专家1:1 GEO 精准诊断报告 + 1语种电子名片）的顾客，若办理1号商品99,000韩元，可全额抵扣原10,000韩元，以89,000韩元升级。"
+ "upgrade_text": "在 Kmong·Jaenung 购买10,000韩元商品（专家1:1 GEO 精准诊断报告 + 1语种电子名片）的顾客，若办理1号商品99,000韩元，可全额抵扣原10,000韩元，以89,000韩元升级。",
+ "preset_label_d": "样例D · 潮流·全球",
+ "preset_name_d": "崔宥娜代表 · LUMIÈRE SHOP"
 }

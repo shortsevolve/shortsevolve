@@ -107,7 +107,7 @@
  "dock_cta": "Réservation gratuite",
  "dock_name": "Carte 7 langues+hub · 0 $ d'avance",
  "gallery_kicker": "INCLUDED PREVIEW · Aperçu de ce qui est inclus",
- "gallery_note": "Choisissez l'échantillon A, B ou C puis touchez un bouton pour ouvrir une démo réellement interactive.",
+ "gallery_note": "Choisissez l'échantillon A, B, C ou D puis touchez un bouton pour ouvrir une démo réellement interactive.",
  "gallery_card_t": "Carte numérique mobile",
  "gallery_card_s": "Touchez pour essayer · 7 langues · .vcf · QR",
  "gallery_hub_t": "Hub de 5 liens",
@@ -222,5 +222,7 @@
  "inc_3_d": "Un logo de marque dédié en 3 versions de couleur, et un logo 3D animé de 5 secondes",
  "inc_3_tag": "Early bird n° 1–30",
  "upgrade_kicker": "Passage à l'offre pour les acheteurs à ₩10 000",
- "upgrade_text": "Si vous avez acheté le produit à ₩10 000 sur Kmong ou Jaenung (rapport de diagnostic GEO 1:1 d'expert + carte numérique en 1 langue), vous pouvez passer à l'offre 01 à ₩99 000 avec les ₩10 000 intégralement déduits : ₩89 000."
+ "upgrade_text": "Si vous avez acheté le produit à ₩10 000 sur Kmong ou Jaenung (rapport de diagnostic GEO 1:1 d'expert + carte numérique en 1 langue), vous pouvez passer à l'offre 01 à ₩99 000 avec les ₩10 000 intégralement déduits : ₩89 000.",
+ "preset_label_d": "Échantillon D · Tendance et global",
+ "preset_name_d": "Fondatrice Yuna Choi · Lumière Shop"
 }

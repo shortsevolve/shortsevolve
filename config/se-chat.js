@@ -13,13 +13,14 @@
   /* ── 맥락 · 톤 · 언어 판별 ─────────────────────────────── */
   var PATH = (location.pathname || '/').toLowerCase();
   var CTX = 'general';
+  /* 구간(CTX) 완전 분리 — 섞임·중복 0: partner / builder / deals(둘째) / card·starter·free(명함·진단) / cube·home(첫째 스튜디오) / hospital */
   if (/\/deals\/partner\//.test(PATH)) CTX = 'partner';
-  else if (/\/builder\//.test(PATH)) CTX = 'builder';
+  else if (/^\/builder(\/|$)/.test(PATH)) CTX = 'builder';
   else if (/^\/deals(\/(ar|de|en|es|fr|hi|id|it|ja|pt|th|vi|zh))?(\/|$)/.test(PATH)) CTX = 'deals';
-  else if (/^\/card(\/|$)/.test(PATH)) CTX = 'card';
+  else if (/^\/(card|starter|free)(\/|$)/.test(PATH)) CTX = 'card';
   else if (/^\/cube(\/|$)/.test(PATH)) CTX = 'cube';
   else if (/^\/hospital(\/|$)/.test(PATH)) CTX = 'hospital';
-  else if (PATH === '/' || PATH === '/index.html') CTX = 'home';
+  else if (PATH === '/' || PATH === '/index.html' || /^\/global(\/|$)/.test(PATH) || /^\/guide(\/|$)/.test(PATH) || /^\/hub(\/|$)/.test(PATH)) CTX = 'home';
   var TONE = (CTX === 'home' || CTX === 'cube') ? 'lux' : 'full';
 
   var SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi'];
@@ -399,6 +400,237 @@
     }
   };
 
+  /* ══════════════════════════════════════════════════════════════════
+     구간별 메뉴 완전 분리 (ko · en) — 2026-12-23 지시
+     ① 스튜디오 (home · cube · general): 17초·63초 영상 스튜디오 · 모듈형 패키지(80~470만) · 납품/수정 기준 + 실시간 채팅
+     ② 명함·진단 (card · starter · free): 전자명함 사용법 · 5링크 링크허브 · GEO 진단 결과 활용·배지 제거 업그레이드 + 실시간 채팅
+     ③ 에볼브 게이트 (deals): 99,000원 1호 구성 3가지 · 무료 예약·선불 절차 · 1만 원→89,000원 업그레이드/2호 로고 + 실시간 채팅
+     ④ 셀프 빌더 (builder): 7일 무료 체험 · 4색 큐브 · 1초 복사/HTML 다운로드 + 실시간 채팅
+     ══════════════════════════════════════════════════════════════════ */
+  var STUDIO_VIDEO_KO =
+    '<b>쇼츠 에볼브 — 17초 쇼츠부터 가로 롱폼까지 전문 영상 제작 스튜디오</b><br>' +
+    '• <b>17초 서비스</b> — 로고·사진 2~3장으로 촬영 없이 제작 · 14개국어 자막 기본 포함<br>' +
+    '• <b>63초 기업 마스터 쇼릴</b> — 회사·브랜드 소개용(전체 C 옵션에 선물 포함)<br>' +
+    '• <b>본편 22~25초</b> · 5채널 배포 · 14개국어 GEO 쇼룸까지 모듈로 조합<br>' +
+    '• 무료 17초 맞춤 샘플 1편을 먼저 받아 보실 수 있습니다(Shorts Evolve 엔드마크 포함).';
+  var STUDIO_VIDEO_EN =
+    '<b>Shorts Evolve — a specialist video studio from 17-second Shorts to landscape long-form</b><br>' +
+    '• <b>17-second service</b> — built from a logo and 2–3 photos, no shooting, 14-language subtitles included<br>' +
+    '• <b>63-second corporate master showreel</b> — company and brand introduction (included as a gift in the full C option)<br>' +
+    '• <b>Main cuts 22–25s</b> · 5-channel distribution · 14-language GEO showroom, combined as modules<br>' +
+    '• You can receive one free custom 17-second sample first (includes the Shorts Evolve endmark).';
+
+  var CARD_1_KO =
+    '<b>7개국어 디지털 명함 — 한 장으로 7개 언어</b><br>' +
+    '• 한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어 7개 언어로 바로 전환됩니다.<br>' +
+    '• 이름·직함·소개·연락처를 한 페이지에 담고, <b>.vcf 연락처 저장</b> 버튼으로 상대 휴대폰 주소록에 바로 저장됩니다.<br>' +
+    '• <b>QR 코드</b>를 스캔하면 명함이 즉시 열립니다.<br>' +
+    '• 월 이용료 0원 · 평생 소장 · 수정 요청은 담당자가 직접 처리합니다.';
+  var CARD_1_EN =
+    '<b>7-language digital card — one page, seven languages</b><br>' +
+    '• Switch instantly between Korean · English · Japanese · Chinese · Spanish · French · Hindi.<br>' +
+    '• Name, title, intro and contacts on one page — the <b>.vcf save</b> button adds you straight to the phone address book.<br>' +
+    '• Scan the <b>QR code</b> and the card opens instantly.<br>' +
+    '• $0 monthly fee · yours for life · edits handled directly by our team.';
+  var CARD_2_KO =
+    '<b>5링크 통합 링크허브</b><br>' +
+    '• 유튜브·인스타그램·틱톡·페이스북·블로그/홈페이지 <b>5개 링크를 한 페이지에</b> 모읍니다.<br>' +
+    '• 인스타그램·틱톡 프로필에는 링크를 1개만 넣을 수 있어서, 허브 주소 하나만 걸어 두면 5개 채널로 한 번에 연결됩니다.<br>' +
+    '• 버튼 하나로 전화·카카오톡·이메일 상담까지 바로 이어집니다.';
+  var CARD_2_EN =
+    '<b>5-link integrated link hub</b><br>' +
+    '• YouTube · Instagram · TikTok · Facebook · blog/website — <b>five links on one page</b>.<br>' +
+    '• Instagram and TikTok profiles allow only one link — post just the hub address and connect to all five channels at once.<br>' +
+    '• One tap opens call, KakaoTalk and email contact.';
+  var CARD_3_KO =
+    '<b>무료 GEO 진단 결과 활용 · 배지 제거 업그레이드</b><br>' +
+    '• 1분이면 우리 브랜드가 생성형 검색(GEO)에 잡히는지 무료 점수 진단을 받아 볼 수 있습니다.<br>' +
+    '• <b>0원(에볼브 링크)</b> — 1개국어 셀프 체험판 · 하단 <b>Powered by Evolve Link · Shorts Evolve 배지</b> 포함<br>' +
+    '• <b>10,000원(크몽·재능넷)</b> — 전문가 1:1 GEO 정밀 진단 보고서 + <b>배지 없는 1개국어 전자명함</b><br>' +
+    '• <b>99,000원(에볼브 게이트)</b> — 7개국어 디지털 명함 + 링크허브 + 3색 전용 로고 + 5초 3D 모션 로고 세트 · 10,000원 구매자는 차감 후 89,000원';
+  var CARD_3_EN =
+    '<b>GEO diagnosis results · badge-removal upgrade</b><br>' +
+    '• In about a minute, get a free score check on whether your brand is found in generative search (GEO).<br>' +
+    '• <b>$0 (Evolve Link)</b> — 1-language self-serve card · includes the bottom <b>Powered by Evolve Link · Shorts Evolve badge</b><br>' +
+    '• <b>10,000 KRW (Kmong · JaeNeungNet)</b> — expert 1:1 GEO diagnosis report + <b>badge-free 1-language digital card</b><br>' +
+    '• <b>99,000 KRW (Evolve Gate)</b> — 7-language digital card + link hub + 3-colour logo + 5s 3D motion logo set · 10,000 KRW buyers pay 89,000 KRW after deduction';
+
+  var DEALS_1_KO =
+    '<b>99,000원 1호 타임딜 — 이 3가지가 함께 들어갑니다</b> (부가세 별도 · 해외 US$75)<br>' +
+    '• <b>① 7개국어 디지털 명함</b> — .vcf 연락처 저장 · QR 코드<br>' +
+    '• <b>② 링크허브</b> — 5채널 통합 링크허브(본진 큐브 10만 원 단품 포함)<br>' +
+    '• <b>③ 전용 로고(3색 컬러 구성) + 5초 3D 모션 로고</b> — 선착순 1~30번 얼리버드 무료 제작<br>' +
+    '• 월 이용료 0원 · 평생 소장 · 선착순 100명 무료 예약';
+  var DEALS_1_EN =
+    '<b>Deal 1 time-deal · 99,000 KRW — these 3 come together</b> (VAT excluded · US$75 abroad)<br>' +
+    '• <b>① 7-language digital business card</b> — .vcf contact save · QR code<br>' +
+    '• <b>② Link hub</b> — 5-channel integrated link hub (includes the 100,000 KRW main-cube single product)<br>' +
+    '• <b>③ Custom logo (3-colour) + 5-second 3D motion logo</b> — free for early birds No. 1–30<br>' +
+    '• $0 monthly fee · yours for life · free reservation for the first 100';
+  var DEALS_2_KO =
+    '• <b>지금은 선결제 0원</b> — 무료 예약만 받습니다. 예약만으로는 결제가 이루어지지 않습니다.<br>' +
+    '• 예약 순서대로 이메일로 제작·결제 안내 → 입금 확인 후 100% 수작업·검수 제작 → 이메일 납품<br>' +
+    '• <b>1~30번 얼리버드</b>: 전용 로고(3색 컬러 구성) + 5초 3D 모션 로고 무료 / <b>31~100번</b>: 기본 1+1<br>' +
+    '• 기간별 혜택 — 1일차 수정 3회·24시간 내 납품 / 2일차 수정 2회·48시간 / 3일차 수정 1회·72시간<br>' +
+    '• 결과물 전달 전 전액 환불 가능 · 사업자등록번호 601-03-37655로 세금계산서 발행';
+  var DEALS_2_EN =
+    '• <b>$0 upfront now</b> — we only take free reservations; reserving alone never charges you.<br>' +
+    '• In reservation order: production and payment instructions by email → after payment confirmation, 100% hand-built and checked → delivered by email<br>' +
+    '• <b>No. 1–30 early bird</b>: custom logo (3 colours) + 5s 3D motion logo free / <b>No. 31–100</b>: base 1+1<br>' +
+    '• Day benefits — Day 1: 3 revisions · delivery within 24 h / Day 2: 2 revisions · 48 h / Day 3: 1 revision · 72 h<br>' +
+    '• Full refund any time before delivery · VAT invoice available (Business No. 601-03-37655)';
+  var DEALS_3_KO =
+    '• <b>업그레이드</b> — 크몽·재능넷에서 10,000원 상품(전문가 1:1 GEO 정밀 진단 보고서 + 배지 없는 1개국어 전자명함)을 구매하신 분이 1호 상품(99,000원)을 진행하시면 기존 10,000원을 전액 차감한 <b>89,000원</b>으로 업그레이드해 드립니다.<br>' +
+    '• <b>2호 로고 단품(49,000원)</b> — 전용 로고 + 5초 3D 모션 로고만 필요한 분을 위한 별개 상품입니다(1호 얼리버드 사은품과 중복 불가).<br>' +
+    '• 3D 모션 로고는 360° 턴어라운드 회전 · 고정 메탈 광택 · 입체 등장·스파크 3가지 스타일 중에서 고르실 수 있습니다.';
+  var DEALS_3_EN =
+    '• <b>Upgrade</b> — buyers of the 10,000 KRW product (Kmong · JaeNeungNet: expert 1:1 GEO diagnosis report + badge-free 1-language digital card) who proceed with Deal 1 (99,000 KRW) get the full 10,000 KRW deducted and upgrade for <b>89,000 KRW</b>.<br>' +
+    '• <b>Deal 2 logo single product (49,000 KRW)</b> — custom logo + 5s 3D motion logo only, a separate product (cannot be combined with the Deal 1 early-bird gift).<br>' +
+    '• 3D motion logos come in 3 styles: 360° turn-around spin · fixed metal gloss · 3D pop-in with sparks.';
+
+  var BLDR_1_KO =
+    '• C(쇼룸) 6칸 — 브랜드·상품·가격 등을 채우면 오른쪽 <b>14개국어 쇼룸 미리보기</b>가 실시간으로 만들어집니다.<br>' +
+    '• [7일 무료 체험 링크 신청]을 누르면 전용 임시 링크를 이메일로 보내 드립니다.<br>' +
+    '• 체험 기간에는 미리보기·1절·GEO 구조까지 열립니다.';
+  var BLDR_1_EN =
+    '• Fill the 6 fields (brand, product, price, etc.) and the <b>14-language showroom preview</b> builds in real time on the right.<br>' +
+    '• Press [7-day free trial link request] to receive a private trial link by email.<br>' +
+    '• During the trial, the preview, section 1 and the GEO structure are open.';
+  var BLDR_2_KO =
+    '• <b>A · 영상(레드)</b> — 0~5초 훅 프롬프트는 무료. 6~17초 본편 프롬프트·검수표는 A 블록(편당 4만 원) 후 열립니다.<br>' +
+    '• <b>B · 5채널(오렌지)</b> — 채널을 체크하면 1번 유튜브 맛보기가 무료. 나머지 4채널 링크·복사 자판기는 채널당 1만 원.<br>' +
+    '• <b>C · 쇼룸(블루)</b> — 6칸을 채우면 14개국어 쇼룸 미리보기 생성. 원본 HTML·전체 코드는 C 블록(13만 원) 확정·입금 후 100%.<br>' +
+    '• <b>D · 5대 몰(그린)</b> — 1번 아마존 US 맛보기는 무료. 나머지 4대 몰 링크·서류 체크리스트는 몰당 1만 원(5대 몰 5만 원).';
+  var BLDR_2_EN =
+    '• <b>A · Video (red)</b> — the 0–5s hook prompt is free; the 6–17s main prompt and checklist unlock after the A block (40,000 KRW per video).<br>' +
+    '• <b>B · 5 channels (orange)</b> — tick channels; the YouTube preview is free, the other 4 unlock at 10,000 KRW per channel.<br>' +
+    '• <b>C · Showroom (blue)</b> — fill the 6 fields and the 14-language showroom preview builds instantly; full code after the C block (130,000 KRW).<br>' +
+    '• <b>D · 5 marketplaces (green)</b> — the Amazon US preview is free, the remaining 4 at 10,000 KRW each (50,000 KRW for all 5).';
+  var BLDR_3_KO =
+    '• [복사하기] 버튼을 누르면 프롬프트·코드를 <b>1초 만에 복사</b>해 편집 앱·영상 툴 입력 칸에 그대로 붙여넣습니다.<br>' +
+    '• C 블록(13만 원)을 확정·입금하시면 <b>원본 HTML 다운로드 · 전체 코드 복사</b>가 100% 열립니다.<br>' +
+    '• 이미지가 안 보이면 사진 파일이 아니라 <b>이미지 주소(URL)</b>를 넣어 주세요.';
+  var BLDR_3_EN =
+    '• Press [Copy] to copy a prompt or code in one second — paste it straight into your editor or video tool.<br>' +
+    '• After the C block is confirmed and paid: <b>download the original HTML / copy the full code</b> unlocks 100%.<br>' +
+    '• If an image does not show, paste the image <b>URL</b> (not the file).';
+
+  function studioKo() {
+    return {
+      badge: '쇼츠 에볼브 스튜디오', fab: '실시간 채팅', title: '쇼츠 에볼브 스튜디오 상담 안내',
+      greet: '안녕하세요, 쇼츠 에볼브 제작총괄팀입니다.<br>영상 스튜디오·패키지·제작 기준을 바로 안내해 드립니다.',
+      foot: '안내 챗봇 · 담당자 실시간 1:1 채팅 연결', other: '다른 질문 선택', close: '상담 안내 닫기',
+      items: [
+        { q: '17초·63초 영상 스튜디오 안내', a: STUDIO_VIDEO_KO, act: [{ label: '무료 17초 시안 신청서 열기 →', act: 'consult' }, { label: '홈페이지 보기 →', href: '/' }] },
+        { q: '모듈형 패키지 (80~470만 원)', a: GEN_PRICE_KO, act: [{ label: '전체 가격표 보기 →', href: '/cube/' }, { label: '무료 17초 시안 신청서 열기 →', act: 'consult' }] },
+        { q: '납품·수정 기준', a: GEN_REV_KO, act: [{ label: '제작 표준·가격 안내 보기 →', href: '/guide/production-standard-price.html' }] },
+        { q: '담당자 실시간 1:1 채팅 연결', live: true, a: GEN_LIVE_KO }
+      ]
+    };
+  }
+  function studioEn() {
+    return {
+      badge: 'Shorts Evolve Studio', fab: 'Help & chat', title: 'Shorts Evolve Studio help',
+      greet: 'Hello — this is the Shorts Evolve production team.<br>Instant answers on the video studio, packages and production standards.',
+      foot: 'Help bot · Live 1:1 chat available', other: 'Choose another question', close: 'Close help',
+      items: [
+        { q: '17s · 63s video studio', a: STUDIO_VIDEO_EN, act: [{ label: 'Open free 17s sample form →', act: 'consult' }] },
+        { q: 'Modular packages (800k–4.7M KRW)', a: GEN_PRICE_EN, act: [{ label: 'See full price list →', href: '/cube/' }, { label: 'Open free 17s sample form →', act: 'consult' }] },
+        { q: 'Delivery & revision policy', a: GEN_REV_EN, act: [{ label: 'Production standard & pricing guide →', href: '/guide/production-standard-price.html' }] },
+        { q: 'Live 1:1 chat with our team', live: true, a: GEN_LIVE_EN }
+      ]
+    };
+  }
+  function cardKo() {
+    return {
+      badge: '명함·진단 안내', fab: '실시간 채팅', title: '명함·진단 안내',
+      greet: '안녕하세요, 에볼브 링크·명함 담당팀입니다.<br>전자명함·링크허브·GEO 진단에 대해 바로 안내해 드립니다.',
+      foot: '안내 챗봇 · 담당자 실시간 1:1 채팅 연결', other: '다른 질문 선택', close: '안내 닫기',
+      items: [
+        { q: '전자명함 사용법 (.vcf 저장·QR·7개국어)', a: CARD_1_KO, act: [{ label: '전자명함 체험하기 →', href: '/card/' }] },
+        { q: '5링크 통합 링크허브', a: CARD_2_KO, act: [{ label: '99,000원 스타터 보기 →', href: '/starter/' }] },
+        { q: 'GEO 진단 결과 활용 · 배지 제거 업그레이드', a: CARD_3_KO, act: [{ label: '무료 GEO 진단 받기 →', href: '/free/' }] },
+        { q: '담당자 실시간 1:1 채팅 연결', live: true, a: GEN_LIVE_KO }
+      ]
+    };
+  }
+  function cardEn() {
+    return {
+      badge: 'Card & GEO diagnosis', fab: 'Help & chat', title: 'Card & GEO diagnosis help',
+      greet: 'Hello — this is the Evolve Link and digital card team.<br>Instant answers on the digital card, link hub and GEO diagnosis.',
+      foot: 'Help bot · Live 1:1 chat available', other: 'Choose another question', close: 'Close help',
+      items: [
+        { q: 'Using the digital card (.vcf · QR · 7 languages)', a: CARD_1_EN, act: [{ label: 'Try the digital card →', href: '/card/' }] },
+        { q: '5-link integrated link hub', a: CARD_2_EN, act: [{ label: 'See the 99,000 KRW starter →', href: '/starter/' }] },
+        { q: 'GEO diagnosis results · badge-removal upgrade', a: CARD_3_EN, act: [{ label: 'Get the free GEO check →', href: '/free/' }] },
+        { q: 'Live 1:1 chat with our team', live: true, a: GEN_LIVE_EN }
+      ]
+    };
+  }
+  function dealsKo() {
+    return {
+      badge: '에볼브 게이트 상담', fab: '실시간 채팅', title: '에볼브 게이트 상담 안내',
+      greet: '안녕하세요, 에볼브 게이트 담당팀입니다.<br>99,000원 1호 무료 예약·업그레이드·2호 로고를 바로 안내해 드립니다.',
+      foot: '안내 챗봇 · 담당자 실시간 1:1 채팅 연결', other: '다른 질문 선택', close: '상담 안내 닫기',
+      items: [
+        { q: '99,000원 1호 구성 3가지', a: DEALS_1_KO, act: [{ label: '무료 예약 신청서 열기 →', act: 'deals' }] },
+        { q: '무료 예약 · 선불 절차', a: DEALS_2_KO, act: [{ label: '무료 예약 신청서 열기 →', act: 'deals' }] },
+        { q: '1만 원→89,000원 업그레이드 · 2호 로고', a: DEALS_3_KO, act: [{ label: '자주 묻는 질문 보기 →', act: 'scrollFaqDeals' }] },
+        { q: '담당자 실시간 1:1 채팅 연결', live: true, a: GEN_LIVE_KO }
+      ]
+    };
+  }
+  function dealsEn() {
+    return {
+      badge: 'Evolve Gate help', fab: 'Quick help', title: 'Evolve Gate help',
+      greet: 'Hello — this is the Evolve Gate team.<br>Instant answers on the 99,000 KRW Deal 1, upgrades and the Deal 2 logo.',
+      foot: 'Help bot · Live 1:1 chat available', other: 'Choose another question', close: 'Close help',
+      items: [
+        { q: 'What the 99,000 KRW Deal 1 includes (3 items)', a: DEALS_1_EN, act: [{ label: 'Open free reservation form →', act: 'deals' }] },
+        { q: 'Free reservation · upfront & payment steps', a: DEALS_2_EN, act: [{ label: 'Open free reservation form →', act: 'deals' }] },
+        { q: '10,000 → 89,000 KRW upgrade · Deal 2 logo', a: DEALS_3_EN, act: [{ label: 'Read the FAQ →', act: 'scrollFaqDeals' }] },
+        { q: 'Live 1:1 chat with our team', live: true, a: GEN_LIVE_EN }
+      ]
+    };
+  }
+  function builderKo() {
+    return {
+      badge: '넥스트 에볼브 셀프 빌더', fab: '도움말', title: '넥스트 에볼브 도움말',
+      greet: '넥스트 에볼브 진행 중 막히신 부분을 바로 도와드립니다.<br>어느 단계에서 막히셨나요?',
+      foot: '안내 챗봇 · 담당자 실시간 1:1 질문 연결', other: '다른 질문 선택', close: '도움말 닫기',
+      items: [
+        { q: '7일 무료 체험', a: BLDR_1_KO, act: [{ label: 'C 큐브 열기 →', act: 'builderC' }] },
+        { q: '4색 큐브 사용법 (A·B·C·D)', a: BLDR_2_KO, act: [{ label: 'A 큐브 →', act: 'builderA' }, { label: 'B 큐브 →', act: 'builderB' }, { label: 'D 큐브 →', act: 'builderD' }] },
+        { q: '1초 복사 · HTML 다운로드', a: BLDR_3_KO, act: [{ label: 'C 큐브 열기 →', act: 'builderC' }] },
+        { q: '담당자 실시간 1:1 채팅 연결', live: true, a: GEN_LIVE_KO }
+      ]
+    };
+  }
+  function builderEn() {
+    return {
+      badge: 'Next Evolve self-builder', fab: 'Help', title: 'Next Evolve help',
+      greet: 'Stuck somewhere in Next Evolve? Get an instant answer.<br>Which step is blocking you?',
+      foot: 'Help bot · Live 1:1 chat available', other: 'Choose another question', close: 'Close help',
+      items: [
+        { q: '7-day free trial', a: BLDR_1_EN, act: [{ label: 'Open C cube →', act: 'builderC' }] },
+        { q: '4-colour cubes (A · B · C · D)', a: BLDR_2_EN, act: [{ label: 'A cube →', act: 'builderA' }, { label: 'B cube →', act: 'builderB' }, { label: 'D cube →', act: 'builderD' }] },
+        { q: '1-second copy · HTML download', a: BLDR_3_EN, act: [{ label: 'Open C cube →', act: 'builderC' }] },
+        { q: 'Live 1:1 chat with our team', live: true, a: GEN_LIVE_EN }
+      ]
+    };
+  }
+
+  KO.general = KO.home = KO.cube = studioKo();
+  KO.card = cardKo(); KO.starter = cardKo(); KO.free = cardKo();
+  KO.deals = dealsKo(); KO.builder = builderKo();
+  EN.general = EN.home = EN.cube = studioEn();
+  EN.card = cardEn(); EN.starter = cardEn(); EN.free = cardEn();
+  EN.deals = dealsEn(); EN.builder = builderEn();
+  if (KO.hospital && !KO.hospital.badge) KO.hospital.badge = '병원·클리닉 상담';
+  if (KO.partner && !KO.partner.badge) KO.partner.badge = '제휴사 입점 안내';
+  if (EN.hospital && !EN.hospital.badge) EN.hospital.badge = 'Clinic help';
+  if (EN.partner && !EN.partner.badge) EN.partner.badge = 'Partner listing help';
+
   /* ── 12개국어(ja·zh·es·fr·hi·de·ar·pt·it·th·id·vi) 문구 사전 ──
      ko · en 은 위의 KO · EN 팩을 그대로 쓰고, 나머지 12개국어는 아래 LANG_T 로 생성한다. */
   var LANG_T = {
@@ -423,12 +655,12 @@
     "q4": "担当者とリアルタイム1:1チャット",
     "aLive": "担当者のリアルタイム1:1チャットに接続します。少々お待ちください。<br>ただいま担当者が不在の場合は、メールアドレスを一緒にご記入いただければ、確認後すぐにご返信します。",
     "dGreet": "こんにちは、SHORTS EVOLVE 制作チームです。<br>無料予約・料金・制作基準をすぐにご案内します。",
-    "dq1": "料金・パッケージ案内",
-    "da1": "<b>このページ — エボルブゲート 第1弾 無料予約<\/b><br>• 7言語デジタル名刺 + 5リンク統合リンクハブ 1+1スターター — タイムセール <b>99,000 KRW<\/b>(税別 · 海外 US$75)<br>• <b>事前決済0円<\/b> · 先着100名 無料予約(1〜30番アーリーバード: 専用ロゴ + 5秒3Dモーションロゴ無料)<br>• 予約順にメールで制作・お支払いのご案内 — お支払い前は0円です。<br><br><b>本格的な代行パッケージ(モジュール型)<\/b><br>• A-1 800,000 KRWから · B 1チャンネル 100,000 KRW · C-1 300,000 KRWから · C フル 1,300,000 KRW · D 1モール 100,000 KRW · フルパッケージ 4,700,000 KRW",
-    "dq2": "無料17秒サンプル申込",
-    "da2": "• ショーツエボルブ代行ラインの<b>無料17秒カスタムサンプル1本<\/b>は、ご担当者名・連絡先・メールアドレスとご希望のコンセプトをお知らせいただければ制作します。<br>• サンプルには Shorts Evolve のエンドマークが入り、ポートフォリオ掲載・PR利用にご同意いただく必要があります。<br>• 無料サンプルに無料修正は含まれず、サンプル制作自体の費用はかかりません。<br>• このページの無料予約(事前決済0円)は、7言語デジタル名刺 + リンクハブスターターが対象です。",
-    "dq3": "修正・納品基準",
-    "da3": "• <b>ショールームスターター<\/b> — 成果物の引き渡し前は全額返金可能です。引き渡し後は、誤ったリンクの修正と当社の制作ミスによる誤字を、修正回数の消費なしで無償修正します。<br>• <b>動画代行<\/b> — 合意した企画範囲(字幕・カット・速度・色味)内の修正は基本2回無料、3回目からは1回ごとに費用が発生します。企画の全面変更・再撮影は別途お見積りです。<br>• 完成品は検収・承認後に納品し、全額お支払い後、契約したチャンネル・目的・期間の範囲で商用利用権がお客様に帰属します。",
+    "dq1": "99,000 KRW 第1弾の構成3点",
+    "da1": "<b>第1弾タイムセール・99,000 KRW — この3つがセットです<\/b>(税別 · 海外 US$75)<br>• <b>① 7言語デジタル名刺<\/b> — .vcf連絡先保存 · QRコード<br>• <b>② リンクハブ<\/b> — 5チャンネル統合リンクハブ(本編キューブ10万ウォン単品を含む)<br>• <b>③ 専用ロゴ(3色カラー構成) + 5秒3Dモーションロゴ<\/b> — 先着1〜30番アーリーバード無料制作<br>• 月額0円 · 生涯所持 · 先着100名 無料予約",
+    "dq2": "無料予約・事前決済の流れ",
+    "da2": "• <b>今は事前決済0円<\/b> — 無料予約のみ受付中。予約だけでは決済されません。<br>• 予約順にメールで制作・決済のご案内 → 入金確認後に100%手作業・検品で制作 → メール納品<br>• <b>1〜30番アーリーバード<\/b>: 専用ロゴ(3色)+5秒3Dモーションロゴ無料 / <b>31〜100番<\/b>: 基本1+1<br>• 期間別特典 — 1日目 修正3回・24時間以内納品 / 2日目 修正2回・48時間 / 3日目 修正1回・72時間<br>• 納品前は全額返金可能 · 事業者登録番号 601-03-37655 で税金計算書発行",
+    "dq3": "1万ウォン→89,000 KRW アップグレード・第2弾ロゴ",
+    "da3": "• <b>アップグレード<\/b> — クモン・ジェヌンねっとで10,000 KRW商品(専門家1:1 GEO精密診断レポート + バッジなし1言語電子名刺)をご購入の方が第1弾(99,000 KRW)を進めると、10,000 KRWを全額差し引いた<b>89,000 KRW<\/b>でアップグレードできます。<br>• <b>第2弾ロゴ単品(49,000 KRW)<\/b> — 専用ロゴ + 5秒3Dモーションロゴのみの別商品(第1弾アーリーバード特典との重複不可)。<br>• 3Dモーションロゴは360°ターンアラウンド · 固定メタル光沢 · 立体登場・スパークの3スタイルから選べます。",
     "dq4": "担当者とリアルタイム1:1チャット",
     "daLive": "担当者のリアルタイム1:1チャットに接続します。少々お待ちください。<br>ただいま担当者が不在の場合は、メールアドレスを一緒にご記入いただければ、確認後すぐにご返信します。",
     "pFab": "出店相談",
@@ -443,7 +675,9 @@
     "pAct2": "ショールームサンプルを見る →",
     "pq3": "5項目のかんたん出店申込",
     "pa3": "• <b>事業者登録番号・Tax ID認証<\/b>後、<b>会社名・連絡先・メールアドレス・代表商品(またはホームページURL)<\/b>の4項目、計<b>5項目<\/b>と同意チェック1つで受付完了 — 10秒で終わります。<br>• 供給単価・商品の原本写真・精算口座は受付後にメールでやり取りします。<br>• 受付後2〜3日で審査し、選定された方にはメール・電話でご連絡します。",
-    "pAct3": "5項目の出店申込フォームを開く →"
+    "pAct3": "5項目の出店申込フォームを開く →",
+    "badge": "SHORTS EVOLVE スタジオ",
+    "dBadge": "EVOLVE GATE ご案内"
   },
   "zh": {
     "fab": "在线咨询",
@@ -466,12 +700,12 @@
     "q4": "与专员实时1:1聊天",
     "aLive": "正在为您接通专员的实时1:1聊天，请稍候。<br>若专员暂时不在，请一并留下邮箱地址，我们查看后会立即回复。",
     "dGreet": "您好，这里是 SHORTS EVOLVE 制作团队。<br>为您即时解答免费预约·价格·制作标准。",
-    "dq1": "价格·套餐介绍",
-    "da1": "<b>本页 — 进化门 第1号 免费预约<\/b><br>• 7语言数字名片 + 5链接整合链接中心 1+1 入门套件 — 限时特惠 <b>99,000 KRW<\/b>(不含税 · 海外 US$75)<br>• <b>先付款0元<\/b> · 前100名免费预约(1~30号早鸟：专属标志 + 5秒3D动态标志免费)<br>• 按预约顺序通过邮件通知制作·付款 — 付款前为0元。<br><br><b>正式代运营套餐(模块化)<\/b><br>• A-1 800,000 KRW起 · B 每渠道 100,000 KRW · C-1 300,000 KRW起 · C 完整 1,300,000 KRW · D 每商城 100,000 KRW · 完整套餐 4,700,000 KRW",
-    "dq2": "免费17秒样片申请",
-    "da2": "• 短视频进化代运营线的<b>免费17秒定制样片1条<\/b>，留下负责人姓名·联系方式·邮箱和想要的概念即可制作。<br>• 样片包含 Shorts Evolve 片尾标识，需同意用于作品集·宣传。<br>• 免费样片不含免费修改，样片制作本身不收费。<br>• 本页免费预约(先付款0元)针对7语言数字名片 + 链接中心入门套件。",
-    "dq3": "修改·交付标准",
-    "da3": "• <b>展厅入门套件<\/b> — 交付成果前可全额退款。交付后，错误链接的修正及我方制作错字，免费修正且不扣修改次数。<br>• <b>视频代运营<\/b> — 在商定的策划范围内(字幕·镜头·速度·色调)的修改基本2次免费，第3次起每次收费。策划全面变更·重拍另行报价。<br>• 成片经审核·批准后交付，全额付款后在约定的渠道·用途·期限内，商业使用权归您所有。",
+    "dq1": "99,000 KRW 第1号套餐含哪3项",
+    "da1": "<b>第1号限时特惠 · 99,000 KRW — 这3项一起包含<\/b>(不含税 · 海外 US$75)<br>• <b>① 7语言数字名片<\/b> — .vcf 保存联系人 · 二维码<br>• <b>② 链接中心<\/b> — 5渠道整合链接中心(含本馆立方体10万韩元单品)<br>• <b>③ 专属标志(3色配色) + 5秒3D动态Logo<\/b> — 前1~30名早鸟免费制作<br>• 月费0元 · 终身拥有 · 前100名免费预约",
+    "dq2": "免费预约·先付款流程",
+    "da2": "• <b>现在先付款0元<\/b> — 仅接受免费预约，仅预约不会扣款。<br>• 按预约顺序通过邮件告知制作·付款 → 确认到账后100%手工·检验制作 → 邮件交付<br>• <b>1~30号早鸟<\/b>：专属标志(3色)+5秒3D动态Logo免费 / <b>31~100号<\/b>：基础1+1<br>• 分日权益 — 第1天 修改3次·24小时内交付 / 第2天 修改2次·48小时 / 第3天 修改1次·72小时<br>• 交付前可全额退款 · 营业执照号 601-03-37655 可开具发票",
+    "dq3": "1万韩元→89,000 KRW 升级 · 第2号标志",
+    "da3": "• <b>升级<\/b> — 在 Kmong·JaeNeungNet 购买 10,000 KRW 商品(专家1:1 GEO 精准诊断报告 + 无徽标1语言电子名片)的客户办理第1号(99,000 KRW)时，可全额抵扣 10,000 KRW，以 <b>89,000 KRW<\/b> 升级。<br>• <b>第2号标志单品(49,000 KRW)<\/b> — 仅需专属标志 + 5秒3D动态Logo 的独立商品(不与第1号早鸟赠品叠加)。<br>• 3D动态Logo 可选 360° 环绕旋转 · 固定金属光泽 · 立体登场·星光 3种样式。",
     "dq4": "与专员实时1:1聊天",
     "daLive": "正在为您接通专员的实时1:1聊天，请稍候。<br>若专员暂时不在，请一并留下邮箱地址，我们查看后会立即回复。",
     "pFab": "入驻咨询",
@@ -486,7 +720,9 @@
     "pAct2": "查看展厅样例 →",
     "pq3": "5栏快速入驻申请",
     "pa3": "• <b>营业执照号·Tax ID认证<\/b>后，填写<b>公司名·联系方式·邮箱·代表商品(或官网地址)<\/b>4栏，共<b>5栏<\/b>加1个同意勾选即可提交 — 10秒完成。<br>• 供货单价·商品原图·结算账户在申请后通过邮件往来。<br>• 申请后2~3天审核，入选者将通过邮件·电话联系您。",
-    "pAct3": "打开5栏入驻申请表 →"
+    "pAct3": "打开5栏入驻申请表 →",
+    "badge": "SHORTS EVOLVE 工作室",
+    "dBadge": "EVOLVE GATE 咨询"
   },
   "es": {
     "fab": "Chat en vivo",
@@ -509,12 +745,12 @@
     "q4": "Chat en vivo 1:1 con el equipo",
     "aLive": "Te conectamos al chat en vivo 1:1 con nuestro equipo. Un momento, por favor.<br>Si no hay nadie disponible ahora, deja tu correo y te responderemos en cuanto lo veamos.",
     "dGreet": "Hola, somos el equipo de producción de Shorts Evolve.<br>Respuestas al instante sobre la reserva gratis, precios y condiciones de producción.",
-    "dq1": "Precios y paquetes",
-    "da1": "<b>En esta página — Evolve Gate reserva gratis n.º 01<\/b><br>• Tarjeta de visita digital en 7 idiomas + link hub 5 enlaces 1+1 starter — oferta flash <b>99,000 KRW<\/b> (IVA no incluido · US$75 internacional)<br>• <b>$0 por adelantado<\/b> · reserva gratis para los primeros 100 (n.º 1–30 early bird: logo exclusivo + logo 3D en movimiento de 5s gratis)<br>• Te enviamos por email los detalles de producción y pago en orden de reserva — no pagas nada hasta entonces.<br><br><b>Paquetes de agencia (modulares)<\/b><br>• A-1 desde 800,000 KRW · B 100,000 KRW/canal · C-1 desde 300,000 KRW · C completa 1,300,000 KRW · D 100,000 KRW/marketplace · paquete completo 4,700,000 KRW",
-    "dq2": "Muestra gratis de 17 segundos",
-    "da2": "• La <b>muestra personalizada de 17 segundos gratis<\/b> de la línea de agencia se hace cuando dejas tu nombre, teléfono, email y el concepto que quieres.<br>• Las muestras gratis incluyen la marca final de Shorts Evolve; se requiere consentimiento para usarla en portafolio y promoción.<br>• Las muestras gratis no incluyen revisiones gratuitas y no se cobra nada por la muestra.<br>• La reserva gratis de esta página ($0 por adelantado) es para la tarjeta digital en 7 idiomas + link hub starter.",
-    "dq3": "Política de revisiones y entrega",
-    "da3": "• <b>Showroom starter<\/b> — reembolso total antes de la entrega. Después de la entrega, los enlaces erróneos y nuestras erratas se corrigen sin coste (sin descontar revisiones).<br>• <b>Producción de vídeo<\/b> — 2 revisiones gratis dentro del alcance acordado (subtítulos, cortes, ritmo, color); desde la 3.ª, se cobra por ronda. Cambios totales de concepto y regrabaciones se cotizan aparte.<br>• Los vídeos finales se entregan tras revisión y aprobación; con el pago completo, los derechos de uso son tuyos dentro de los canales, fines y plazo acordados.",
+    "dq1": "Qué incluye la Oferta 1 de 99,000 KRW (3 piezas)",
+    "da1": "<b>Oferta flash n.º 1 · 99,000 KRW — estas 3 piezas van juntas<\/b> (IVA no incluido · US$75 internacional)<br>• <b>① Tarjeta digital en 7 idiomas<\/b> — guardar contacto .vcf · código QR<br>• <b>② Link hub<\/b> — hub de 5 canales integrado (incluye el producto individual del cubo principal de 100,000 KRW)<br>• <b>③ Logo exclusivo (3 colores) + logo 3D animado de 5 s<\/b> — gratis para los primeros n.º 1–30<br>• Cuota mensual $0 · tuyo para siempre · reserva gratis para los primeros 100",
+    "dq2": "Reserva gratis · pago por adelantado y pasos",
+    "da2": "• <b>Ahora $0 por adelantado<\/b> — solo tomamos reservas gratis; reservar no cobra nada.<br>• En orden de reserva: instrucciones de producción y pago por email → tras confirmar el pago, producción 100% manual y revisada → entrega por email<br>• <b>N.º 1–30 early bird<\/b>: logo exclusivo (3 colores) + logo 3D de 5 s gratis / <b>N.º 31–100<\/b>: 1+1 base<br>• Beneficios por día — día 1: 3 revisiones · entrega en 24 h / día 2: 2 revisiones · 48 h / día 3: 1 revisión · 72 h<br>• Reembolso total antes de la entrega · factura fiscal disponible (n.º de empresa 601-03-37655)",
+    "dq3": "Mejora 10,000 → 89,000 KRW · logo de la Oferta 2",
+    "da3": "• <b>Mejora<\/b> — quien compró el producto de 10,000 KRW (Kmong · JaeNeungNet: informe de diagnóstico GEO 1:1 + tarjeta digital en 1 idioma sin sello) y realiza la Oferta 1 (99,000 KRW) recibe el descuento íntegro de 10,000 KRW y paga <b>89,000 KRW<\/b>.<br>• <b>Logo Oferta 2 individual (49,000 KRW)<\/b> — solo logo exclusivo + logo 3D animado de 5 s, producto aparte (no se acumula con el regalo early bird de la Oferta 1).<br>• El logo 3D animado tiene 3 estilos: giro 360° · brillo metálico fijo · entrada 3D con destellos.",
     "dq4": "Chat en vivo 1:1 con el equipo",
     "daLive": "Te conectamos al chat en vivo 1:1 con nuestro equipo. Un momento, por favor.<br>Si no hay nadie disponible ahora, deja tu correo y te responderemos en cuanto lo veamos.",
     "pFab": "Baja de socios",
@@ -529,7 +765,9 @@
     "pAct2": "Ver muestra del escaparate →",
     "pq3": "Formulario rápido de 5 campos",
     "pa3": "• Verifica tu número de registro mercantil / Tax ID y completa 4 campos — nombre de empresa, teléfono, email, producto principal (o web) — más una casilla de consentimiento. <b>5 campos, 10 segundos.<\/b><br>• Precio de suministro, fotos originales y cuenta de liquidación se intercambian por email tras el envío.<br>• Revisamos en 2–3 días y contactamos a los socios seleccionados por email o teléfono.",
-    "pAct3": "Abrir formulario de 5 campos →"
+    "pAct3": "Abrir formulario de 5 campos →",
+    "badge": "Shorts Evolve Studio",
+    "dBadge": "Evolve Gate · Ayuda"
   },
   "fr": {
     "fab": "Chat en direct",
@@ -552,12 +790,12 @@
     "q4": "Chat en direct 1:1 avec l’équipe",
     "aLive": "Vous êtes mis en relation avec le chat en direct 1:1 de notre équipe. Un instant s’il vous plaît.<br>Si personne n’est disponible pour l’instant, laissez votre adresse email et nous vous répondrons dès que nous la verrons.",
     "dGreet": "Bonjour, ici l’équipe de production Shorts Evolve.<br>Réponses immédiates sur la réservation gratuite, les tarifs et les conditions de production.",
-    "dq1": "Tarifs et packs",
-    "da1": "<b>Sur cette page — Evolve Gate réservation gratuite n° 01<\/b><br>• Carte de visite numérique en 7 langues + link hub 5 liens 1+1 starter — offre flash <b>99,000 KRW<\/b> (TVA non incluse · US$75 à l’international)<br>• <b>$0 d’avance<\/b> · réservation gratuite pour les 100 premiers (n° 1–30 early bird : logo exclusif + logo 3D animé de 5s offerts)<br>• Les détails de production et de paiement vous sont envoyés par email dans l’ordre des réservations — aucun paiement avant cela.<br><br><b>Packs d’agence (modulaires)<\/b><br>• A-1 à partir de 800,000 KRW · B 100,000 KRW/canal · C-1 à partir de 300,000 KRW · C complète 1,300,000 KRW · D 100,000 KRW/marketplace · pack complet 4,700,000 KRW",
-    "dq2": "Échantillon gratuit de 17 secondes",
-    "da2": "• L’<b>échantillon personnalisé de 17 secondes gratuit<\/b> de la ligne agence est réalisé lorsque vous laissez votre nom, téléphone, email et le concept souhaité.<br>• Les échantillons gratuits comportent l’endmark Shorts Evolve ; un accord pour un usage portfolio/promotion est requis.<br>• Les échantillons gratuits n’incluent pas de modifications gratuites et rien n’est facturé pour l’échantillon.<br>• La réservation gratuite de cette page ($0 d’avance) concerne la carte de visite numérique en 7 langues + link hub starter.",
-    "dq3": "Politique de modifications et livraison",
-    "da3": "• <b>Showroom starter<\/b> — remboursement intégral avant la livraison. Après livraison, les liens erronés et nos fautes de frappe sont corrigés gratuitement (sans décompter les modifications).<br>• <b>Production vidéo<\/b> — 2 modifications gratuites dans le périmètre convenu (sous-titres, plans, rythme, couleur) ; à partir de la 3e, un forfait par tour s’applique. Changement complet de concept et nouveaux tournages sont devisés séparément.<br>• Les vidéos finales sont livrées après vérification et validation ; après paiement intégral, les droits d’usage vous appartiennent dans les canaux, l’usage et la durée convenus.",
+    "dq1": "Ce que comprend l’offre n°1 à 99,000 KRW (3 éléments)",
+    "da1": "<b>Vente flash n°1 · 99,000 KRW — ces 3 éléments sont réunis<\/b> (TVA non incluse · US$75 à l’international)<br>• <b>① Carte de visite numérique en 7 langues<\/b> — enregistrement .vcf · QR code<br>• <b>② Link hub<\/b> — hub de 5 canaux intégré (inclut le produit unitaire du cube principal à 100,000 KRW)<br>• <b>③ Logo sur mesure (3 couleurs) + logo 3D animé de 5 s<\/b> — offert aux n° 1–30 early bird<br>• 0 $/mois · à vie · réservation gratuite pour les 100 premiers",
+    "dq2": "Réservation gratuite · paiement à l’avance et étapes",
+    "da2": "• <b>0 $ d’avance pour l’instant<\/b> — nous ne prenons que des réservations gratuites ; réserver ne prélève rien.<br>• Dans l’ordre des réservations : consignes de production et de paiement par email → après confirmation du paiement, production 100 % manuelle et vérifiée → livraison par email<br>• <b>N° 1–30 early bird<\/b> : logo sur mesure (3 couleurs) + logo 3D animé 5 s offerts / <b>N° 31–100<\/b> : 1+1 de base<br>• Avantages par jour — jour 1 : 3 modifications · livraison sous 24 h / jour 2 : 2 modifications · 48 h / jour 3 : 1 modification · 72 h<br>• Remboursement intégral avant livraison · facture fiscale possible (n° d’entreprise 601-03-37655)",
+    "dq3": "Passerelle 10,000 → 89,000 KRW · logo de l’offre n°2",
+    "da3": "• <b>Passerelle<\/b> — les acheteurs du produit à 10,000 KRW (Kmong · JaeNeungNet : rapport de diagnostic GEO 1:1 + carte numérique en 1 langue sans badge) qui souscrivent l’offre n°1 (99,000 KRW) voient les 10,000 KRW déduits en totalité et paient <b>89,000 KRW<\/b>.<br>• <b>Logo de l’offre n°2 (49,000 KRW)<\/b> — logo sur mesure + logo 3D animé de 5 s uniquement, produit distinct (non cumulable avec le cadeau early bird de l’offre n°1).<br>• Le logo 3D animé existe en 3 styles : rotation 360° · brillance métal fixe · apparition 3D avec étincelles.",
     "dq4": "Chat en direct 1:1 avec l’équipe",
     "daLive": "Vous êtes mis en relation avec le chat en direct 1:1 de notre équipe. Un instant s’il vous plaît.<br>Si personne n’est disponible pour l’instant, laissez votre adresse email et nous vous répondrons dès que nous la verrons.",
     "pFab": "Devenir partenaire",
@@ -572,7 +810,9 @@
     "pAct2": "Voir un exemple de showroom →",
     "pq3": "Formulaire rapide en 5 champs",
     "pa3": "• Vérifiez votre numéro d’enregistrement d’entreprise / Tax ID, puis remplissez 4 champs — nom de l’entreprise, téléphone, email, produit principal (ou site web) — et une case de consentement. <b>5 champs, 10 secondes.<\/b><br>• Prix d’approvisionnement, photos originales et compte de règlement sont échangés par email après envoi.<br>• Nous examinons sous 2–3 jours et contactons les partenaires sélectionnés par email ou téléphone.",
-    "pAct3": "Ouvrir le formulaire en 5 champs →"
+    "pAct3": "Ouvrir le formulaire en 5 champs →",
+    "badge": "Shorts Evolve Studio",
+    "dBadge": "Evolve Gate · Aide"
   },
   "hi": {
     "fab": "लाइव चैट",
@@ -595,12 +835,12 @@
     "q4": "टीम से लाइव 1:1 चैट",
     "aLive": "आपको हमारी टीम की लाइव 1:1 चैट से जोड़ा जा रहा है। कृपया एक पल रुकें।<br>अभी कोई उपलब्ध न हो तो अपना ईमेल भी लिख दें, देखते ही हम जवाब देंगे।",
     "dGreet": "नमस्ते, यह SHORTS EVOLVE प्रोडक्शन टीम है।<br>मुफ़्त आरक्षण, कीमत और प्रोडक्शन मानक का तुरंत जवाब पाएँ।",
-    "dq1": "कीमतें और पैकेज",
-    "da1": "<b>इस पेज पर — इवॉल्व गेट मुफ़्त आरक्षण #01<\/b><br>• 7-भाषा डिजिटल कार्ड + 5-लिंक हब 1+1 स्टार्टर — टाइम डील <b>99,000 KRW<\/b> (टैक्स अलग · अंतरराष्ट्रीय US$75)<br>• <b>$0 अग्रिम<\/b> · पहले 100 के लिए मुफ़्त आरक्षण (क्रम 1–30 अर्ली बर्ड: कस्टम लोगो + 5-सेकंड 3D मोशन लोगो मुफ़्त)<br>• आरक्षण क्रम से ईमेल पर प्रोडक्शन और भुगतान जानकारी — भुगतान से पहले 0 रुपये।<br><br><b>एजेंसी पैकेज (मॉड्यूलर)<\/b><br>• A-1 800,000 KRW से · B 100,000 KRW/चैनल · C-1 300,000 KRW से · पूरा C 1,300,000 KRW · D 100,000 KRW/मार्केटप्लेस · पूरा पैकेज 4,700,000 KRW",
-    "dq2": "मुफ़्त 17-सेकंड सैंपल",
-    "da2": "• एजेंसी लाइन का <b>मुफ़्त 17-सेकंड कस्टम सैंपल<\/b> तब बनता है जब आप नाम, फ़ोन, ईमेल और मनचाहा कॉन्सेप्ट छोड़ते हैं।<br>• मुफ़्त सैंपल पर Shorts Evolve एंडमार्क रहता है; पोर्टफ़ोलियो/प्रचार उपयोग की सहमति ज़रूरी है।<br>• मुफ़्त सैंपल में मुफ़्त संशोधन शामिल नहीं हैं और सैंपल का कोई शुल्क नहीं है।<br>• इस पेज का मुफ़्त आरक्षण ($0 अग्रिम) 7-भाषा डिजिटल कार्ड + लिंक हब स्टार्टर के लिए है।",
-    "dq3": "संशोधन और डिलीवरी नियम",
-    "da3": "• <b>शोरूम स्टार्टर<\/b> — डिलीवरी से पहले पूरा रिफ़ंड। डिलीवरी के बाद गलत लिंक और हमारी टाइपिंग गलतियाँ मुफ़्त ठीक होती हैं (संशोधन गिनती नहीं घटती)।<br>• <b>वीडियो एजेंसी<\/b> — तय स्कोप (सबटाइटल, कट, गति, रंग) में 2 मुफ़्त संशोधन; तीसरी बार से प्रति राउंड शुल्क। पूरा कॉन्सेप्ट बदलना और दोबारा शूटिंग अलग कोटेशन।<br>• अंतिम वीडियो समीक्षा और स्वीकृति के बाद दिए जाते हैं; पूरा भुगतान होने पर तय चैनल, उद्देश्य और अवधि में उपयोग अधिकार आपके होते हैं।",
+    "dq1": "99,000 KRW डील 1 में क्या-क्या (3 चीज़ें)",
+    "da1": "<b>डील 1 टाइम डील · 99,000 KRW — ये 3 चीज़ें साथ आती हैं<\/b> (टैक्स अलग · विदेश US$75)<br>• <b>① 7-भाषा डिजिटल कार्ड<\/b> — .vcf कॉन्टैक्ट सेव · QR कोड<br>• <b>② लिंक हब<\/b> — 5-चैनल इंटीग्रेटेड लिंक हब (मेन क्यूब का 100,000 KRW सिंगल प्रोडक्ट शामिल)<br>• <b>③ कस्टम लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो<\/b> — क्रम 1–30 अर्ली बर्ड मुफ़्त<br>• मासिक शुल्क $0 · जीवनभर · पहले 100 के लिए मुफ़्त आरक्षण",
+    "dq2": "मुफ़्त आरक्षण · अग्रिम भुगतान और प्रक्रिया",
+    "da2": "• <b>अभी $0 अग्रिम<\/b> — सिर्फ़ मुफ़्त आरक्षण ले रहे हैं; सिर्फ़ आरक्षण से कोई शुल्क नहीं।<br>• आरक्षण क्रम से ईमेल पर प्रोडक्शन व भुगतान जानकारी → भुगतान की पुष्टि के बाद 100% हस्तनिर्मित व जाँच → ईमेल पर डिलीवरी<br>• <b>क्रम 1–30 अर्ली बर्ड<\/b>: कस्टम लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो मुफ़्त / <b>31–100<\/b>: बेस 1+1<br>• दिन के लाभ — दिन 1: 3 संशोधन · 24 घंटे में डिलीवरी / दिन 2: 2 संशोधन · 48 घंटे / दिन 3: 1 संशोधन · 72 घंटे<br>• डिलीवरी से पहले पूरा रिफ़ंड · बिज़नेस नंबर 601-03-37655 से टैक्स इनवॉइस",
+    "dq3": "10,000 → 89,000 KRW अपग्रेड · डील 2 लोगो",
+    "da3": "• <b>अपग्रेड<\/b> — Kmong · JaeNeungNet से 10,000 KRW का प्रोडक्ट (विशेषज्ञ 1:1 GEO डायग्नोसिस रिपोर्ट + बिना बैज 1-भाषा डिजिटल कार्ड) खरीदने वाले डील 1 (99,000 KRW) करें तो पूरे 10,000 KRW की छूट मिलकर <b>89,000 KRW<\/b> में अपग्रेड होगा।<br>• <b>डील 2 लोगो सिंगल (49,000 KRW)<\/b> — सिर्फ़ कस्टम लोगो + 5-सेकंड 3D मोशन लोगो, अलग प्रोडक्ट (डील 1 अर्ली बर्ड गिफ़्ट के साथ नहीं जुड़ता)।<br>• 3D मोशन लोगो के 3 स्टाइल: 360° घुमाव · फ़िक्स्ड मेटल चमक · 3D उभरकर आना और चिंगारी।",
     "dq4": "टीम से लाइव 1:1 चैट",
     "daLive": "आपको हमारी टीम की लाइव 1:1 चैट से जोड़ा जा रहा है। कृपया एक पल रुकें।<br>अभी कोई उपलब्ध न हो तो अपना ईमेल भी लिख दें, देखते ही हम जवाब देंगे।",
     "pFab": "पार्टनर सहायता",
@@ -615,7 +855,9 @@
     "pAct2": "शोरूम सैंपल देखें →",
     "pq3": "5-फ़ील्ड आसान लिस्टिंग फ़ॉर्म",
     "pa3": "• <b>बिज़नेस रजिस्ट्रेशन नंबर / Tax ID सत्यापित<\/b> करें, फिर 4 फ़ील्ड — कंपनी का नाम, फ़ोन, ईमेल, मुख्य उत्पाद (या वेबसाइट) — और एक सहमति चेकबॉक्स भरें। <b>5 फ़ील्ड, 10 सेकंड।<\/b><br>• सप्लाई कीमत, उत्पाद की असली फ़ोटो और सेटलमेंट खाता आवेदन के बाद ईमेल से लिए जाते हैं।<br>• हम 2–3 दिन में समीक्षा करते हैं और चयनित पार्टनर से ईमेल या फ़ोन पर संपर्क करते हैं।",
-    "pAct3": "5-फ़ील्ड लिस्टिंग फ़ॉर्म खोलें →"
+    "pAct3": "5-फ़ील्ड लिस्टिंग फ़ॉर्म खोलें →",
+    "badge": "Shorts Evolve स्टूडियो",
+    "dBadge": "Evolve Gate सहायता"
   },
   "de": {
     "fab": "Live-Chat",
@@ -638,12 +880,12 @@
     "q4": "Live-1:1-Chat mit unserem Team",
     "aLive": "Wir verbinden Sie mit dem Live-1:1-Chat unseres Teams. Einen Moment bitte.<br>Ist gerade niemand da, hinterlassen Sie bitte auch Ihre E-Mail-Adresse – wir antworten, sobald wir nachsehen.",
     "dGreet": "Hallo, hier ist das Shorts-Evolve-Produktionsteam.<br>Sofortige Antworten zu kostenloser Reservierung, Preisen und Produktionsstandards.",
-    "dq1": "Preise & Pakete",
-    "da1": "<b>Auf dieser Seite — Evolve Gate kostenlose Reservierung Nr. 01<\/b><br>• Digitale Visitenkarte in 7 Sprachen + 5-Link-Hub 1+1 Starter — Timedeal <b>99.000 KRW<\/b> (zzgl. MwSt. · international US$75)<br>• <b>0 $ im Voraus<\/b> · kostenlose Reservierung für die ersten 100 (Nr. 1–30 Early Bird: eigenes Logo + 5s-3D-Motion-Logo gratis)<br>• Produktions- und Zahlungsinfos per E-Mail in Reservierungsreihenfolge — vorher zahlen Sie nichts.<br><br><b>Agenturpakete (modular)<\/b><br>• A-1 ab 800.000 KRW · B 100.000 KRW/Kanal · C-1 ab 300.000 KRW · volles C 1.300.000 KRW · D 100.000 KRW/Marktplatz · Komplettpaket 4.700.000 KRW",
-    "dq2": "Kostenloses 17-Sekunden-Muster",
-    "da2": "• Das <b>kostenlose 17-Sekunden-Wunschmuster<\/b> der Agenturlinie entsteht, wenn Sie Name, Telefon, E-Mail und Wunschkonzept hinterlassen.<br>• Kostenlose Muster tragen das Shorts-Evolve-Endmark; Zustimmung zur Portfolio-/Werbenutzung ist erforderlich.<br>• Kostenlose Muster enthalten keine kostenlosen Korrekturen; für das Muster selbst wird nichts berechnet.<br>• Die kostenlose Reservierung auf dieser Seite (0 $ im Voraus) gilt für die 7-Sprachen-Visitenkarte + Link-Hub Starter.",
-    "dq3": "Korrektur- & Lieferbedingungen",
-    "da3": "• <b>Showroom Starter<\/b> — vor der Lieferung volle Rückerstattung. Nach Lieferung werden falsche Links und unsere Tippfehler kostenlos korrigiert (ohne Korrekturzähler).<br>• <b>Videoproduktion<\/b> — 2 kostenlose Korrekturen im vereinbarten Umfang (Untertitel, Schnitte, Tempo, Farbe); ab der 3. Runde fällt eine Gebühr an. Vollständige Konzeptänderungen und Neudrehs werden separat angeboten.<br>• Fertige Videos werden nach Prüfung und Freigabe geliefert; nach vollständiger Zahlung liegen die Nutzungsrechte bei Ihnen innerhalb der vereinbarten Kanäle, Zwecke und Laufzeit.",
+    "dq1": "Was Angebot 1 zu 99,000 KRW enthält (3 Teile)",
+    "da1": "<b>Angebot-1-Timedeal · 99,000 KRW — diese 3 Teile kommen zusammen<\/b> (zzgl. MwSt. · international US$75)<br>• <b>① Digitale Visitenkarte in 7 Sprachen<\/b> — .vcf-Kontakt speichern · QR-Code<br>• <b>② Link-Hub<\/b> — integrierter 5-Kanal-Link-Hub (inkl. Einzelprodukt Haupt-Cube 100,000 KRW)<br>• <b>③ Eigenes Logo (3 Farben) + 5s-3D-Motion-Logo<\/b> — für Early Birds Nr. 1–30 kostenlos<br>• 0 $/Monat · für immer · kostenlose Reservierung für die ersten 100",
+    "dq2": "Kostenlose Reservierung · Vorauszahlung & Ablauf",
+    "da2": "• <b>Jetzt 0 $ im Voraus<\/b> — wir nehmen nur kostenlose Reservierungen an; die Reservierung allein kostet nichts.<br>• In Reservierungsreihenfolge: Produktions- und Zahlungsinfos per E-Mail → nach Zahlungsbestätigung 100 % Handarbeit und Prüfung → Lieferung per E-Mail<br>• <b>Nr. 1–30 Early Bird<\/b>: eigenes Logo (3 Farben) + 5s-3D-Motion-Logo gratis / <b>Nr. 31–100<\/b>: Basis 1+1<br>• Tagesvorteile — Tag 1: 3 Korrekturen · Lieferung in 24 h / Tag 2: 2 Korrekturen · 48 h / Tag 3: 1 Korrektur · 72 h<br>• Vollerstattung vor Lieferung · Rechnung über Registernr. 601-03-37655",
+    "dq3": "Upgrade 10.000 → 89.000 KRW · Angebot-2-Logo",
+    "da3": "• <b>Upgrade<\/b> — Käufer des 10.000-KRW-Produkts (Kmong · JaeNeungNet: 1:1-GEO-Diagnosebericht + badgefrei 1-sprachige Visitenkarte), die Angebot 1 (99.000 KRW) wählen, bekommen die vollen 10.000 KRW abgezogen und zahlen <b>89.000 KRW<\/b>.<br>• <b>Angebot 2 Logo einzeln (49.000 KRW)<\/b> — nur eigenes Logo + 5s-3D-Motion-Logo, separates Produkt (nicht mit dem Early-Bird-Geschenk von Angebot 1 kombinierbar).<br>• 3D-Motion-Logos gibt es in 3 Stilen: 360°-Drehung · fixierter Metallglanz · 3D-Auftritt mit Funken.",
     "dq4": "Live-1:1-Chat mit unserem Team",
     "daLive": "Wir verbinden Sie mit dem Live-1:1-Chat unseres Teams. Einen Moment bitte.<br>Ist gerade niemand da, hinterlassen Sie bitte auch Ihre E-Mail-Adresse – wir antworten, sobald wir nachsehen.",
     "pFab": "Partner-Hilfe",
@@ -658,7 +900,9 @@
     "pAct2": "Showroom-Beispiel ansehen →",
     "pq3": "5-Felder-Schnellformular",
     "pa3": "• <b>Handelsregisternummer / Tax ID verifizieren<\/b>, dann 4 Felder — Firmenname, Telefon, E-Mail, Hauptprodukt (oder Website) — plus eine Zustimmungs-Checkbox. <b>5 Felder, 10 Sekunden.<\/b><br>• Lieferpreis, Originalproduktfotos und Abrechnungskonto werden nach Absenden per E-Mail ausgetauscht.<br>• Wir prüfen innerhalb von 2–3 Tagen und kontaktieren ausgewählte Partner per E-Mail oder Telefon.",
-    "pAct3": "5-Felder-Listing-Formular öffnen →"
+    "pAct3": "5-Felder-Listing-Formular öffnen →",
+    "badge": "Shorts Evolve Studio",
+    "dBadge": "Evolve Gate · Hilfe"
   },
   "ar": {
     "fab": "دردشة مباشرة",
@@ -681,12 +925,12 @@
     "q4": "دردشة مباشرة 1:1 مع الفريق",
     "aLive": "نوصلك الآن بالدردشة المباشرة 1:1 مع فريقنا. لحظة من فضلك.<br>إن لم يكن أحد متاحًا الآن فاترك بريدك الإلكتروني وسنرد فور اطّلاعنا.",
     "dGreet": "مرحبًا، هذا فريق إنتاج Shorts Evolve.<br>إجابات فورية عن الحجز المجاني والأسعار ومعايير الإنتاج.",
-    "dq1": "الأسعار والباقات",
-    "da1": "<b>في هذه الصفحة — إيفولڤ جيت الحجز المجاني رقم 01<\/b><br>• بطاقة عمل رقمية بـ7 لغات + مركز روابط 5 روابط 1+1 ستارتر — عرض محدود <b>99,000 KRW<\/b> (الضريبة غير مشمولة · خارجيًا US$75)<br>• <b>0 $ مقدمًا<\/b> · حجز مجاني لأول 100 (الترتيب 1–30 الحجز المبكر: شعار مخصص + شعار ثلاثي الأبعاد متحرك 5 ثوانٍ مجانًا)<br>• نرسل تفاصيل التنفيذ والدفع بالبريد حسب ترتيب الحجز — لا تدفع شيئًا قبل ذلك.<br><br><b>باقات الوكالة (مرنة)<\/b><br>• A-1 من 800,000 KRW · B 100,000 KRW للقناة · C-1 من 300,000 KRW · C الكامل 1,300,000 KRW · D 100,000 KRW للمتجر · الباقة الكاملة 4,700,000 KRW",
-    "dq2": "عينة مجانية 17 ثانية",
-    "da2": "• <b>عينة مخصصة مجانية 17 ثانية<\/b> من خط الوكالة تُصنع عند ترك الاسم والهاتف والبريد والفكرة المطلوبة.<br>• العينة المجانية تحمل علامة Shorts Evolve النهائية؛ ويلزم الموافقة على استخدامها في الأعمال الدعائية.<br>• العينة المجانية لا تشمل تعديلات مجانية ولا تُفرض أي تكلفة على العينة نفسها.<br>• الحجز المجاني في هذه الصفحة (0 $ مقدمًا) خاص ببطاقة العمل الرقمية بـ7 لغات + ستارتر مركز الروابط.",
-    "dq3": "سياسة التعديل والتسليم",
-    "da3": "• <b>ستارتر المعرض<\/b> — استرداد كامل قبل التسليم. وبعد التسليم تُصحَّح الروابط الخاطئة والأخطاء المطبعية من جانبنا مجانًا دون خصم من عدد التعديلات.<br>• <b>إنتاج الفيديو<\/b> — تعديلان مجانيان ضمن النطاق المتفق عليه (الترجمة، اللقطات، الإيقاع، اللون)؛ ومن الثالث رسوم لكل جولة. تغيير الفكرة بالكامل وإعادة التصوير تُسعَّر منفصلة.<br>• تُسلَّم النسخ النهائية بعد المراجعة والموافقة؛ وبعد السداد الكامل تنتقل حقوق الاستخدام إليك ضمن القنوات والغرض والمدة المتفق عليها.",
+    "dq1": "ماذا يشمل عرض 99,000 KRW رقم 1 (3 عناصر)",
+    "da1": "<b>عرض محدود رقم 1 · 99,000 KRW — هذه الثلاثة معًا<\/b> (الضريبة غير مشمولة · خارجيًا US$75)<br>• <b>① بطاقة عمل رقمية بـ7 لغات<\/b> — حفظ جهة الاتصال .vcf · رمز QR<br>• <b>② مركز الروابط<\/b> — مركز 5 قنوات متكامل (يشمل منتج المكعب الرئيسي المنفرد بـ100,000 KRW)<br>• <b>③ شعار مخصص (3 ألوان) + شعار ثلاثي الأبعاد متحرك 5 ثوانٍ<\/b> — مجانًا للحجز المبكر 1–30<br>• $0 شهريًا · ملك دائم · حجز مجاني لأول 100",
+    "dq2": "الحجز المجاني · الدفع المسبق والخطوات",
+    "da2": "• <b>الآن $0 مقدمًا<\/b> — نستقبل الحجوزات المجانية فقط؛ الحجز وحده لا يفرض أي مبلغ.<br>• حسب ترتيب الحجز: تفاصيل التنفيذ والدفع بالبريد → بعد تأكيد الدفع، تنفيذ يدوي 100% وفحص → تسليم بالبريد<br>• <b>الحجز المبكر 1–30<\/b>: شعار مخصص (3 ألوان) + شعار 3D متحرك 5 ثوانٍ مجانًا / <b>31–100<\/b>: 1+1 أساسي<br>• مزايا الأيام — اليوم 1: 3 تعديلات · تسليم خلال 24 ساعة / اليوم 2: تعديلان · 48 ساعة / اليوم 3: تعديل واحد · 72 ساعة<br>• استرداد كامل قبل التسليم · فاتورة ضريبية برقم السجل 601-03-37655",
+    "dq3": "الترقية 10,000 → 89,000 KRW · شعار العرض 2",
+    "da3": "• <b>الترقية<\/b> — من اشترى منتج 10,000 KRW (Kmong · JaeNeungNet: تقرير تشخيص GEO 1:1 + بطاقة رقمية بلغة واحدة بدون شعار) ثم تقدم بعرض 1 (99,000 KRW) تُخصم له 10,000 KRW كاملة ويدفع <b>89,000 KRW<\/b>.<br>• <b>شعار العرض 2 المنفرد (49,000 KRW)<\/b> — شعار مخصص + شعار 3D متحرك 5 ثوانٍ فقط، منتج منفصل (لا يجتمع مع هدية الحجز المبكر لعرض 1).<br>• للشعار ثلاثي الأبعاد 3 أنماط: دوران 360° · لمعة معدنية ثابتة · ظهور ثلاثي الأبعاد مع شرارات.",
     "dq4": "دردشة مباشرة 1:1 مع الفريق",
     "daLive": "نوصلك الآن بالدردشة المباشرة 1:1 مع فريقنا. لحظة من فضلك.<br>إن لم يكن أحد متاحًا الآن فاترك بريدك الإلكتروني وسنرد فور اطّلاعنا.",
     "pFab": "استفسار الشركاء",
@@ -701,7 +945,9 @@
     "pAct2": "عرض نموذج المعرض →",
     "pq3": "نموذج إدراج سريع من 5 خانات",
     "pa3": "• بعد <b>توثيق رقم السجل التجاري / Tax ID<\/b> املأ 4 خانات — اسم الشركة، الهاتف، البريد، المنتج الرئيسي (أو الموقع) — مع مربع موافقة واحد. <b>5 خانات، 10 ثوانٍ.<\/b><br>• سعر التوريد وصور المنتجات الأصلية وحساب التسوية تُتبادل بالبريد بعد الإرسال.<br>• نراجع خلال 2–3 أيام ونتواصل مع الشركاء المختارين بالبريد أو الهاتف.",
-    "pAct3": "فتح نموذج الإدراج بـ5 خانات →"
+    "pAct3": "فتح نموذج الإدراج بـ5 خانات →",
+    "badge": "استوديو Shorts Evolve",
+    "dBadge": "مساعدة Evolve Gate"
   },
   "pt": {
     "fab": "Chat ao vivo",
@@ -724,12 +970,12 @@
     "q4": "Chat ao vivo 1:1 com a equipe",
     "aLive": "Conectando você ao chat ao vivo 1:1 com a equipe. Só um instante.<br>Se não houver ninguém disponível agora, deixe seu e-mail e responderemos assim que verificarmos.",
     "dGreet": "Olá, aqui é a equipe de produção da Shorts Evolve.<br>Respostas na hora sobre reserva grátis, preços e padrões de produção.",
-    "dq1": "Preços e pacotes",
-    "da1": "<b>Nesta página — Evolve Gate reserva grátis n.º 01<\/b><br>• Cartão de visita digital em 7 idiomas + link hub 1+1 starter — oferta relâmpago <b>99.000 KRW<\/b> (impostos à parte · US$75 internacional)<br>• <b>US$0 adiantado<\/b> · reserva grátis para os primeiros 100 (n.º 1–30 early bird: logo exclusivo + logo 3D animado de 5s grátis)<br>• Detalhes de produção e pagamento por e-mail na ordem da reserva — nada é cobrado antes disso.<br><br><b>Pacotes de agência (modulares)<\/b><br>• A-1 a partir de 800.000 KRW · B 100.000 KRW/canal · C-1 a partir de 300.000 KRW · C completa 1.300.000 KRW · D 100.000 KRW/marketplace · pacote completo 4.700.000 KRW",
-    "dq2": "Amostra grátis de 17 segundos",
-    "da2": "• A <b>amostra personalizada grátis de 17 segundos<\/b> da linha de agência é feita quando você deixa nome, telefone, e-mail e o conceito desejado.<br>• As amostras grátis levam a marca final da Shorts Evolve; é necessário concordar com o uso em portfólio/divulgação.<br>• Amostras grátis não incluem revisões grátis e nada é cobrado pela amostra.<br>• A reserva grátis desta página (US$0 adiantado) vale para o cartão digital em 7 idiomas + link hub starter.",
-    "dq3": "Política de revisões e entrega",
-    "da3": "• <b>Showroom starter<\/b> — reembolso total antes da entrega. Depois da entrega, links errados e nossos erros de digitação são corrigidos sem custo (sem descontar revisões).<br>• <b>Produção de vídeo<\/b> — 2 revisões grátis dentro do escopo acordado (legendas, cortes, ritmo, cor); a partir da 3.ª, taxa por rodada. Mudança total de conceito e regravações são orçadas à parte.<br>• Os vídeos finais são entregues após revisão e aprovação; com o pagamento integral, os direitos de uso são seus nos canais, fins e prazo acordados.",
+    "dq1": "O que a Oferta 1 de 99.000 KRW inclui (3 itens)",
+    "da1": "<b>Oferta relâmpago n.º 1 · 99.000 KRW — estes 3 itens vêm juntos<\/b> (impostos à parte · US$75 internacional)<br>• <b>① Cartão digital em 7 idiomas<\/b> — salvar contato .vcf · QR code<br>• <b>② Link hub<\/b> — hub de 5 canais integrado (inclui o produto avulso do cubo principal de 100.000 KRW)<br>• <b>③ Logo exclusivo (3 cores) + logo 3D animado de 5 s<\/b> — grátis para os n.º 1–30 early bird<br>• Mensalidade $0 · seu para sempre · reserva grátis para os primeiros 100",
+    "dq2": "Reserva grátis · pagamento adiantado e etapas",
+    "da2": "• <b>Agora US$0 adiantado<\/b> — só recebemos reservas grátis; reservar não cobra nada.<br>• Na ordem da reserva: instruções de produção e pagamento por e-mail → após confirmar o pagamento, produção 100% manual e revisada → entrega por e-mail<br>• <b>N.º 1–30 early bird<\/b>: logo exclusivo (3 cores) + logo 3D de 5 s grátis / <b>N.º 31–100<\/b>: 1+1 base<br>• Benefícios por dia — dia 1: 3 revisões · entrega em 24 h / dia 2: 2 revisões · 48 h / dia 3: 1 revisão · 72 h<br>• Reembolso total antes da entrega · nota fiscal disponível (CNPJ 601-03-37655)",
+    "dq3": "Upgrade 10.000 → 89.000 KRW · logo da Oferta 2",
+    "da3": "• <b>Upgrade<\/b> — quem comprou o produto de 10.000 KRW (Kmong · JaeNeungNet: relatório de diagnóstico GEO 1:1 + cartão digital em 1 idioma sem selo) e faz a Oferta 1 (99.000 KRW) recebe os 10.000 KRW integralmente descontados e paga <b>89.000 KRW<\/b>.<br>• <b>Logo da Oferta 2 avulso (49.000 KRW)<\/b> — apenas logo exclusivo + logo 3D animado de 5 s, produto separado (não acumula com o brinde early bird da Oferta 1).<br>• O logo 3D animado tem 3 estilos: giro 360° · brilho metálico fixo · entrada 3D com faíscas.",
     "dq4": "Chat ao vivo 1:1 com a equipe",
     "daLive": "Conectando você ao chat ao vivo 1:1 com a equipe. Só um instante.<br>Se não houver ninguém disponível agora, deixe seu e-mail e responderemos assim que verificarmos.",
     "pFab": "Ajuda a parceiros",
@@ -744,7 +990,9 @@
     "pAct2": "Ver exemplo de showroom →",
     "pq3": "Formulário rápido de 5 campos",
     "pa3": "• Verifique seu número de registro comercial / Tax ID e preencha 4 campos — nome da empresa, telefone, e-mail, produto principal (ou site) — mais uma caixa de consentimento. <b>5 campos, 10 segundos.<\/b><br>• Preço de fornecimento, fotos originais e conta de liquidação são combinados por e-mail após o envio.<br>• Revisamos em 2–3 dias e contatamos os parceiros selecionados por e-mail ou telefone.",
-    "pAct3": "Abrir formulário de 5 campos →"
+    "pAct3": "Abrir formulário de 5 campos →",
+    "badge": "Shorts Evolve Studio",
+    "dBadge": "Evolve Gate · Ajuda"
   },
   "it": {
     "fab": "Chat dal vivo",
@@ -767,12 +1015,12 @@
     "q4": "Chat dal vivo 1:1 con il team",
     "aLive": "Ti stiamo collegando alla chat dal vivo 1:1 con il team. Un attimo.<br>Se ora non c’è nessuno disponibile, lascia la tua email e ti risponderemo appena controlliamo.",
     "dGreet": "Ciao, siamo il team di produzione di Shorts Evolve.<br>Risposte immediate su prenotazione gratuita, prezzi e standard di produzione.",
-    "dq1": "Prezzi e pacchetti",
-    "da1": "<b>In questa pagina — Evolve Gate prenotazione gratuita n. 01<\/b><br>• Biglietto da visita digitale in 7 lingue + link hub 1+1 starter — timedeal <b>99.000 KRW<\/b> (IVA esclusa · internazionale US$75)<br>• <b>$0 in anticipo<\/b> · prenotazione gratuita per i primi 100 (n. 1–30 early bird: logo dedicato + logo 3D animato da 5s gratis)<br>• Dettagli di produzione e pagamento via email in ordine di prenotazione — prima non paghi nulla.<br><br><b>Pacchetti agenzia (modulari)<\/b><br>• A-1 da 800.000 KRW · B 100.000 KRW/canale · C-1 da 300.000 KRW · C completa 1.300.000 KRW · D 100.000 KRW/marketplace · pacchetto completo 4.700.000 KRW",
-    "dq2": "Campione gratuito di 17 secondi",
-    "da2": "• Il <b>campione personalizzato gratuito di 17 secondi<\/b> della linea agenzia si realizza lasciando nome, telefono, email e il concept desiderato.<br>• I campioni gratuiti includono l’endmark Shorts Evolve; serve il consenso all’uso in portfolio/promozione.<br>• I campioni gratuiti non includono revisioni gratuite e nulla viene addebitato per il campione.<br>• La prenotazione gratuita di questa pagina ($0 in anticipo) riguarda il biglietto da visita digitale in 7 lingue + link hub starter.",
-    "dq3": "Politica di revisioni e consegna",
-    "da3": "• <b>Showroom starter<\/b> — rimborso totale prima della consegna. Dopo la consegna, link errati ed errori di battitura nostri vengono corretti gratis (senza scalare le revisioni).<br>• <b>Produzione video<\/b> — 2 revisioni gratuite nell’ambito concordato (sottotitoli, tagli, ritmo, colore); dalla 3ª si applica un costo per giro. Cambi totali di concept e nuove riprese sono quotati a parte.<br>• I video finali vengono consegnati dopo verifica e approvazione; con il pagamento integrale i diritti d’uso sono tuoi nei canali, finalità e durata concordati.",
+    "dq1": "Cosa include l’Offerta 1 da 99.000 KRW (3 elementi)",
+    "da1": "<b>Timedeal Offerta 1 · 99.000 KRW — questi 3 elementi insieme<\/b> (IVA esclusa · internazionale US$75)<br>• <b>① Biglietto digitale in 7 lingue<\/b> — salva contatto .vcf · codice QR<br>• <b>② Link hub<\/b> — hub integrato di 5 canali (include il prodotto singolo del cubo principale da 100.000 KRW)<br>• <b>③ Logo dedicato (3 colori) + logo 3D animato di 5 s<\/b> — gratis per gli early bird n. 1–30<br>• Canone $0 · tuo per sempre · prenotazione gratuita per i primi 100",
+    "dq2": "Prenotazione gratuita · pagamento anticipato e passi",
+    "da2": "• <b>Ora $0 in anticipo<\/b> — accettiamo solo prenotazioni gratuite; prenotare non addebita nulla.<br>• In ordine di prenotazione: istruzioni di produzione e pagamento via email → dopo la conferma del pagamento, produzione 100% manuale e verificata → consegna via email<br>• <b>N. 1–30 early bird<\/b>: logo dedicato (3 colori) + logo 3D di 5 s gratis / <b>N. 31–100<\/b>: 1+1 base<br>• Vantaggi per giorno — giorno 1: 3 revisioni · consegna in 24 h / giorno 2: 2 revisioni · 48 h / giorno 3: 1 revisione · 72 h<br>• Rimborso totale prima della consegna · fattura fiscale disponibile (n. azienda 601-03-37655)",
+    "dq3": "Upgrade 10.000 → 89.000 KRW · logo Offerta 2",
+    "da3": "• <b>Upgrade<\/b> — chi ha acquistato il prodotto da 10.000 KRW (Kmong · JaeNeungNet: report di diagnosi GEO 1:1 + biglietto digitale in 1 lingua senza badge) e sceglie l’Offerta 1 (99.000 KRW) ottiene l’intero sconto di 10.000 KRW e paga <b>89.000 KRW<\/b>.<br>• <b>Logo Offerta 2 singolo (49.000 KRW)<\/b> — solo logo dedicato + logo 3D animato di 5 s, prodotto separato (non cumulabile con l’omaggio early bird dell’Offerta 1).<br>• Il logo 3D animato ha 3 stili: rotazione 360° · lucentezza metallica fissa · ingresso 3D con scintille.",
     "dq4": "Chat dal vivo 1:1 con il team",
     "daLive": "Ti stiamo collegando alla chat dal vivo 1:1 con il team. Un attimo.<br>Se ora non c’è nessuno disponibile, lascia la tua email e ti risponderemo appena controlliamo.",
     "pFab": "Assistenza partner",
@@ -787,7 +1035,9 @@
     "pAct2": "Vedi esempio di showroom →",
     "pq3": "Modulo rapido in 5 campi",
     "pa3": "• Verifica il numero di registrazione commerciale / Tax ID, poi compila 4 campi — ragione sociale, telefono, email, prodotto principale (o sito) — più una casella di consenso. <b>5 campi, 10 secondi.<\/b><br>• Prezzo di fornitura, foto originali e conto di liquidazione si scambiano via email dopo l’invio.<br>• Valutiamo entro 2–3 giorni e contattiamo i partner selezionati via email o telefono.",
-    "pAct3": "Apri il modulo in 5 campi →"
+    "pAct3": "Apri il modulo in 5 campi →",
+    "badge": "Shorts Evolve Studio",
+    "dBadge": "Evolve Gate · Guida"
   },
   "th": {
     "fab": "แชทสด",
@@ -810,12 +1060,12 @@
     "q4": "แชทสด 1:1 กับทีมงาน",
     "aLive": "กำลังเชื่อมต่อแชทสด 1:1 กับทีมงาน โปรดรอสักครู่<br>ถ้าขณะนี้ไม่มีเจ้าหน้าที่ ฝากอีเมลไว้ด้วย แล้วเราจะตอบกลับทันทีที่ตรวจสอบ",
     "dGreet": "สวัสดี นี่คือทีมผลิต Shorts Evolve<br>ตอบทันทีเรื่องการจองฟรี ราคา และมาตรฐานการผลิต",
-    "dq1": "ราคาและแพ็กเกจ",
-    "da1": "<b>หน้านี้ — Evolve Gate จองฟรีลำดับที่ 01<\/b><br>• นามบัตรดิจิทัล 7 ภาษา + ลิงก์ฮับ 5 ลิงก์ 1+1 สตาร์ทเตอร์ — ดีลเร่งด่วน <b>99,000 KRW<\/b> (ไม่รวมภาษี · ต่างประเทศ US$75)<br>• <b>จ่ายล่วงหน้า $0<\/b> · จองฟรี 100 คนแรก (ลำดับ 1–30 early bird: โลโก้เฉพาะ + โลโก้ 3D เคลื่อนไหว 5 วิ ฟรี)<br>• ส่งรายละเอียดการผลิตและชำระทางอีเมลตามลำดับการจอง — ก่อนนั้นจ่าย 0<br><br><b>แพ็กเกจตัวแทน (โมดูล)<\/b><br>• A-1 เริ่ม 800,000 KRW · B ช่องละ 100,000 KRW · C-1 เริ่ม 300,000 KRW · C ครบ 1,300,000 KRW · D แห่งละ 100,000 KRW · ครบชุด 4,700,000 KRW",
-    "dq2": "ตัวอย่างฟรี 17 วินาที",
-    "da2": "• <b>ตัวอย่างเฉพาะ 17 วินาทีฟรี<\/b> ของสายตัวแทน ทำเมื่อฝากชื่อ เบอร์โทร อีเมล และคอนเซปต์ที่ต้องการ<br>• ตัวอย่างฟรีมีแบรนด์ท้าย Shorts Evolve และต้องยินยอมให้ใช้เผยแพร่ผลงาน<br>• ตัวอย่างฟรีไม่รวมการแก้ไขฟรี และไม่คิดค่าทำตัวอย่าง<br>• การจองฟรีในหน้านี้ (จ่ายล่วงหน้า $0) สำหรับนามบัตรดิจิทัล 7 ภาษา + ลิงก์ฮับสตาร์ทเตอร์",
-    "dq3": "เกณฑ์การแก้ไขและส่งมอบ",
-    "da3": "• <b>โชว์รูมสตาร์ทเตอร์<\/b> — คืนเงินเต็มจำนวนก่อนส่งมอบ หลังส่งมอบ แก้ลิงก์ผิดและคำผิดของเราให้ฟรีโดยไม่หักจำนวนครั้งแก้ไข<br>• <b>ผลิตวิดีโอ<\/b> — แก้ฟรี 2 ครั้งในขอบเขตที่ตกลง (คำบรรยาย คัต จังหวะ สี) ครั้งที่ 3 เป็นต้นไปคิดตามรอบ เปลี่ยนคอนเซปต์ทั้งหมดและถ่ายใหม่คิดแยก<br>• ส่งไฟล์จริงหลังตรวจสอบและอนุมัติ ชำระครบแล้วสิทธิ์การใช้งานเป็นของคุณตามช่องทาง วัตถุประสงค์ และระยะเวลาที่ตกลง",
+    "dq1": "ดีล 1 ราคา 99,000 KRW มีอะไรบ้าง (3 อย่าง)",
+    "da1": "<b>ดีลเร่งด่วน ดีล 1 · 99,000 KRW — สามอย่างนี้มาด้วยกัน<\/b> (ไม่รวมภาษี · ต่างประเทศ US$75)<br>• <b>① นามบัตรดิจิทัล 7 ภาษา<\/b> — บันทึกผู้ติดต่อ .vcf · QR โค้ด<br>• <b>② ลิงก์ฮับ<\/b> — ฮับรวม 5 ช่องทาง (รวมสินค้าเดี่ยวคิวบ์หลัก 100,000 KRW)<br>• <b>③ โลโก้เฉพาะ (3 สี) + โลโก้ 3D เคลื่อนไหว 5 วินาที<\/b> — ฟรีสำหรับ early bird ลำดับ 1–30<br>• รายเดือน $0 · เป็นเจ้าของตลอดชีพ · จองฟรี 100 คนแรก",
+    "dq2": "การจองฟรี · การจ่ายล่วงหน้าและขั้นตอน",
+    "da2": "• <b>ตอนนี้จ่ายล่วงหน้า $0<\/b> — รับเฉพาะการจองฟรี การจองอย่างเดียวไม่มีการคิดเงิน<br>• ตามลำดับการจอง: อีเมลแจ้งการผลิตและชำระ → เมื่อยืนยันยอด ผลิตและตรวจ 100% ด้วยมือ → ส่งมอบทางอีเมล<br>• <b>early bird 1–30<\/b>: โลโก้เฉพาะ (3 สี) + โลโก้ 3D 5 วิ ฟรี / <b>31–100<\/b>: 1+1 พื้นฐาน<br>• สิทธิประโยชน์ตามวัน — วันที่ 1: แก้ 3 ครั้ง · ส่งใน 24 ชม. / วันที่ 2: แก้ 2 ครั้ง · 48 ชม. / วันที่ 3: แก้ 1 ครั้ง · 72 ชม.<br>• คืนเงินเต็มก่อนส่งมอบ · ออกใบกำกับภาษีได้ (เลขทะเบียน 601-03-37655)",
+    "dq3": "อัปเกรด 10,000 → 89,000 KRW · โลโก้ดีล 2",
+    "da3": "• <b>อัปเกรด<\/b> — ผู้ที่ซื้อสินค้า 10,000 KRW (Kmong · JaeNeungNet: รายงานวินิจฉัย GEO 1:1 + นามบัตรดิจิทัล 1 ภาษาไม่มีป้าย) แล้วทำดีล 1 (99,000 KRW) จะหัก 10,000 KRW เต็มจำนวน เหลือ <b>89,000 KRW<\/b><br>• <b>โลโก้ดีล 2 แบบเดี่ยว (49,000 KRW)<\/b> — โลโก้เฉพาะ + โลโก้ 3D 5 วินาทีเท่านั้น เป็นสินค้าแยก (ไม่ซ้ำกับของแถม early bird ของดีล 1)<br>• โลโก้ 3D มี 3 สไตล์: หมุน 360° · เงาโลหะนิ่ง · โผล่ 3D พร้อมประกาย",
     "dq4": "แชทสด 1:1 กับทีมงาน",
     "daLive": "กำลังเชื่อมต่อแชทสด 1:1 กับทีมงาน โปรดรอสักครู่<br>ถ้าขณะนี้ไม่มีเจ้าหน้าที่ ฝากอีเมลไว้ด้วย แล้วเราจะตอบกลับทันทีที่ตรวจสอบ",
     "pFab": "ปรึกษาพาร์ทเนอร์",
@@ -830,7 +1080,9 @@
     "pAct2": "ดูตัวอย่างโชว์รูม →",
     "pq3": "แบบฟอร์มลงขาย 5 ช่อง",
     "pa3": "• <b>ยืนยันเลขทะเบียนการค้า / Tax ID<\/b> แล้วกรอก 4 ช่อง — ชื่อบริษัท เบอร์โทร อีเมล สินค้าหลัก (หรือเว็บไซต์) — และติ๊กยินยอม 1 ช่อง <b>รวม 5 ช่อง 10 วินาที<\/b><br>• ราคาส่ง รูปสินค้าต้นฉบับ และบัญชีรับเงิน แลกเปลี่ยนทางอีเมลหลังส่ง<br>• ตรวจสอบภายใน 2–3 วัน และติดต่อผู้ที่ได้รับคัดเลือกทางอีเมลหรือโทรศัพท์",
-    "pAct3": "เปิดแบบฟอร์มลงขาย 5 ช่อง →"
+    "pAct3": "เปิดแบบฟอร์มลงขาย 5 ช่อง →",
+    "badge": "สตูดิโอ Shorts Evolve",
+    "dBadge": "ช่วยเหลือ Evolve Gate"
   },
   "id": {
     "fab": "Chat langsung",
@@ -853,12 +1105,12 @@
     "q4": "Chat langsung 1:1 dengan tim",
     "aLive": "Menghubungkan Anda ke chat langsung 1:1 dengan tim kami. Mohon tunggu sebentar.<br>Jika saat ini tidak ada yang tersedia, tinggalkan email Anda dan kami balas begitu kami cek.",
     "dGreet": "Halo, ini tim produksi Shorts Evolve.<br>Jawaban instan untuk reservasi gratis, harga, dan standar produksi.",
-    "dq1": "Harga & paket",
-    "da1": "<b>Di halaman ini — Evolve Gate reservasi gratis No. 01<\/b><br>• Kartu nama digital 7 bahasa + link hub 5 tautan 1+1 starter — time-deal <b>99.000 KRW<\/b> (belum termasuk PPN · internasional US$75)<br>• <b>$0 di muka<\/b> · reservasi gratis untuk 100 pertama (No. 1–30 early bird: logo khusus + logo 3D bergerak 5 detik gratis)<br>• Detail produksi & pembayaran dikirim lewat email sesuai urutan reservasi — belum ada biaya sampai saat itu.<br><br><b>Paket agensi (modular)<\/b><br>• A-1 mulai 800.000 KRW · B 100.000 KRW/kanal · C-1 mulai 300.000 KRW · C lengkap 1.300.000 KRW · D 100.000 KRW/marketplace · paket lengkap 4.700.000 KRW",
-    "dq2": "Sampel gratis 17 detik",
-    "da2": "• <b>Sampel khusus 17 detik gratis<\/b> dari lini agensi dibuat setelah Anda meninggalkan nama, telepon, email dan konsep yang diinginkan.<br>• Sampel gratis memuat endmark Shorts Evolve; perlu persetujuan penggunaan portofolio/promosi.<br>• Sampel gratis tidak termasuk revisi gratis dan tidak ada biaya untuk sampelnya.<br>• Reservasi gratis di halaman ini ($0 di muka) untuk kartu nama digital 7 bahasa + link hub starter.",
-    "dq3": "Kebijakan revisi & pengiriman",
-    "da3": "• <b>Showroom starter<\/b> — refund penuh sebelum pengiriman. Setelah pengiriman, tautan salah dan salah ketik dari kami diperbaiki gratis tanpa mengurangi hitungan revisi.<br>• <b>Produksi video<\/b> — 2 revisi gratis dalam lingkup yang disepakati (subjudul, potongan, tempo, warna); mulai ke-3 biaya per putaran. Perubahan konsep menyeluruh dan syuting ulang dihitung terpisah.<br>• Video akhir dikirim setelah pemeriksaan dan persetujuan; setelah pelunasan, hak pakai adalah milik Anda dalam kanal, tujuan, dan jangka waktu yang disepakati.",
+    "dq1": "Isi Deal 1 seharga 99.000 KRW (3 item)",
+    "da1": "<b>Time-deal Deal 1 · 99.000 KRW — ketiganya datang bersama<\/b> (belum termasuk PPN · luar negeri US$75)<br>• <b>① Kartu nama digital 7 bahasa<\/b> — simpan kontak .vcf · kode QR<br>• <b>② Link hub<\/b> — hub 5 kanal terpadu (termasuk produk tunggal kubus utama 100.000 KRW)<br>• <b>③ Logo khusus (3 warna) + logo 3D bergerak 5 detik<\/b> — gratis untuk early bird No. 1–30<br>• Biaya bulanan $0 · milik selamanya · reservasi gratis untuk 100 pertama",
+    "dq2": "Reservasi gratis · pembayaran di muka dan tahapannya",
+    "da2": "• <b>Sekarang $0 di muka<\/b> — kami hanya menerima reservasi gratis; reservasi saja tidak menagih apa pun.<br>• Sesuai urutan reservasi: email berisi panduan produksi dan pembayaran → setelah konfirmasi pembayaran, produksi 100% manual dan diperiksa → dikirim lewat email<br>• <b>No. 1–30 early bird<\/b>: logo khusus (3 warna) + logo 3D 5 detik gratis / <b>No. 31–100<\/b>: 1+1 dasar<br>• Manfaat per hari — hari 1: 3 revisi · kirim dalam 24 jam / hari 2: 2 revisi · 48 jam / hari 3: 1 revisi · 72 jam<br>• Refund penuh sebelum dikirim · bisa terbit faktur pajak (No. usaha 601-03-37655)",
+    "dq3": "Upgrade 10.000 → 89.000 KRW · logo Deal 2",
+    "da3": "• <b>Upgrade<\/b> — pembeli produk 10.000 KRW (Kmong · JaeNeungNet: laporan diagnosis GEO 1:1 + kartu digital 1 bahasa tanpa lencana) yang mengambil Deal 1 (99.000 KRW) mendapat potongan penuh 10.000 KRW dan membayar <b>89.000 KRW<\/b>.<br>• <b>Logo Deal 2 tunggal (49.000 KRW)<\/b> — hanya logo khusus + logo 3D bergerak 5 detik, produk terpisah (tidak bisa digabung dengan hadiah early bird Deal 1).<br>• Logo 3D bergerak punya 3 gaya: putar 360° · kilap metalik diam · muncul 3D dengan percikan.",
     "dq4": "Chat langsung 1:1 dengan tim",
     "daLive": "Menghubungkan Anda ke chat langsung 1:1 dengan tim kami. Mohon tunggu sebentar.<br>Jika saat ini tidak ada yang tersedia, tinggalkan email Anda dan kami balas begitu kami cek.",
     "pFab": "Bantuan partner",
@@ -873,7 +1125,9 @@
     "pAct2": "Lihat contoh showroom →",
     "pq3": "Formulir pendaftaran 5 kolom",
     "pa3": "• Verifikasi nomor registrasi usaha / Tax ID, lalu isi 4 kolom — nama perusahaan, telepon, email, produk utama (atau website) — ditambah satu centang persetujuan. <b>5 kolom, 10 detik.<\/b><br>• Harga pasok, foto asli produk, dan rekening penyelesaian dipertukarkan lewat email setelah dikirim.<br>• Kami meninjau dalam 2–3 hari dan menghubungi partner terpilih lewat email atau telepon.",
-    "pAct3": "Buka formulir pendaftaran 5 kolom →"
+    "pAct3": "Buka formulir pendaftaran 5 kolom →",
+    "badge": "Studio Shorts Evolve",
+    "dBadge": "Bantuan Evolve Gate"
   },
   "vi": {
     "fab": "Chat trực tiếp",
@@ -896,12 +1150,12 @@
     "q4": "Chat trực tiếp 1:1 với đội ngũ",
     "aLive": "Đang kết nối bạn tới chat trực tiếp 1:1 của đội ngũ. Vui lòng chờ một chút.<br>Nếu hiện chưa có người, hãy để lại email, chúng tôi sẽ trả lời ngay khi kiểm tra.",
     "dGreet": "Xin chào, đây là đội sản xuất Shorts Evolve.<br>Trả lời ngay về đặt chỗ miễn phí, giá và tiêu chuẩn sản xuất.",
-    "dq1": "Giá và gói",
-    "da1": "<b>Trên trang này — Evolve Gate đặt chỗ miễn phí số 01<\/b><br>• Danh thiếp số 7 ngôn ngữ + link hub 5 liên kết 1+1 starter — deal chớp nhoáng <b>99.000 KRW<\/b> (chưa gồm VAT · quốc tế US$75)<br>• <b>$0 trả trước<\/b> · đặt chỗ miễn phí cho 100 người đầu (số 1–30 early bird: logo riêng + logo 3D chuyển động 5 giây miễn phí)<br>• Gửi chi tiết sản xuất và thanh toán qua email theo thứ tự đặt chỗ — trước đó bạn chưa trả gì.<br><br><b>Gói đại lý (mô-đun)<\/b><br>• A-1 từ 800.000 KRW · B 100.000 KRW/kênh · C-1 từ 300.000 KRW · C đầy đủ 1.300.000 KRW · D 100.000 KRW/sàn · gói đầy đủ 4.700.000 KRW",
-    "dq2": "Mẫu 17 giây miễn phí",
-    "da2": "• <b>Mẫu riêng 17 giây miễn phí<\/b> của dòng đại lý được làm khi bạn để lại tên, điện thoại, email và ý tưởng mong muốn.<br>• Mẫu miễn phí có endmark Shorts Evolve; cần đồng ý cho dùng vào hồ sơ năng lực/quảng bá.<br>• Mẫu miễn phí không gồm chỉnh sửa miễn phí và không thu phí làm mẫu.<br>• Đặt chỗ miễn phí trên trang này ($0 trả trước) áp dụng cho danh thiếp số 7 ngôn ngữ + link hub starter.",
-    "dq3": "Chính sách chỉnh sửa và bàn giao",
-    "da3": "• <b>Showroom starter<\/b> — hoàn tiền toàn bộ trước khi bàn giao. Sau bàn giao, liên kết sai và lỗi đánh máy của chúng tôi được sửa miễn phí (không trừ lượt chỉnh sửa).<br>• <b>Sản xuất video<\/b> — 2 lần chỉnh sửa miễn phí trong phạm vi đã thống nhất (phụ đề, cảnh, nhịp, màu); từ lần thứ 3 thu phí mỗi vòng. Đổi toàn bộ ý tưởng và quay lại báo giá riêng.<br>• Video hoàn chỉnh bàn giao sau kiểm tra và duyệt; sau khi thanh toán đủ, quyền sử dụng thuộc về bạn trong kênh, mục đích và thời hạn đã thống nhất.",
+    "dq1": "Deal 1 giá 99.000 KRW gồm những gì (3 mục)",
+    "da1": "<b>Deal chớp nhoáng số 1 · 99.000 KRW — ba mục này đi cùng nhau<\/b> (chưa gồm VAT · quốc tế US$75)<br>• <b>① Danh thiếp số 7 ngôn ngữ<\/b> — lưu danh bạ .vcf · mã QR<br>• <b>② Link hub<\/b> — hub 5 kênh tích hợp (gồm sản phẩm lẻ khối chính 100.000 KRW)<br>• <b>③ Logo riêng (3 màu) + logo 3D chuyển động 5 giây<\/b> — miễn phí cho early bird số 1–30<br>• Phí tháng $0 · sở hữu trọn đời · đặt chỗ miễn phí cho 100 người đầu",
+    "dq2": "Đặt chỗ miễn phí · trả trước và các bước",
+    "da2": "• <b>Hiện $0 trả trước<\/b> — chúng tôi chỉ nhận đặt chỗ miễn phí; đặt chỗ không thu phí.<br>• Theo thứ tự đặt chỗ: email hướng dẫn sản xuất và thanh toán → sau khi xác nhận thanh toán, sản xuất và kiểm tra 100% thủ công → giao qua email<br>• <b>Số 1–30 early bird<\/b>: logo riêng (3 màu) + logo 3D 5 giây miễn phí / <b>Số 31–100<\/b>: 1+1 cơ bản<br>• Quyền lợi theo ngày — ngày 1: sửa 3 lần · giao trong 24 giờ / ngày 2: sửa 2 lần · 48 giờ / ngày 3: sửa 1 lần · 72 giờ<br>• Hoàn tiền toàn bộ trước khi giao · xuất hóa đơn thuế (MST 601-03-37655)",
+    "dq3": "Nâng cấp 10.000 → 89.000 KRW · logo Deal 2",
+    "da3": "• <b>Nâng cấp<\/b> — khách đã mua sản phẩm 10.000 KRW (Kmong · JaeNeungNet: báo cáo chẩn đoán GEO 1:1 + danh thiếp số 1 ngôn ngữ không nhãn) khi làm Deal 1 (99.000 KRW) được trừ toàn bộ 10.000 KRW, còn <b>89.000 KRW<\/b>.<br>• <b>Logo Deal 2 lẻ (49.000 KRW)<\/b> — chỉ logo riêng + logo 3D chuyển động 5 giây, sản phẩm riêng (không cộng dồn với quà early bird của Deal 1).<br>• Logo 3D chuyển động có 3 kiểu: xoay 360° · bóng kim loại cố định · nổi 3D với tia lửa.",
     "dq4": "Chat trực tiếp 1:1 với đội ngũ",
     "daLive": "Đang kết nối bạn tới chat trực tiếp 1:1 của đội ngũ. Vui lòng chờ một chút.<br>Nếu hiện chưa có người, hãy để lại email, chúng tôi sẽ trả lời ngay khi kiểm tra.",
     "pFab": "Hỗ trợ đối tác",
@@ -916,13 +1170,15 @@
     "pAct2": "Xem mẫu showroom →",
     "pq3": "Biểu mẫu đăng bán 5 ô",
     "pa3": "• <b>Xác minh mã số đăng ký kinh doanh / Tax ID<\/b>, rồi điền 4 ô — tên công ty, điện thoại, email, sản phẩm chính (hoặc website) — và 1 ô đồng ý. <b>5 ô, 10 giây.<\/b><br>• Giá cung, ảnh gốc sản phẩm và tài khoản quyết toán trao đổi qua email sau khi gửi.<br>• Chúng tôi duyệt trong 2–3 ngày và liên hệ đối tác được chọn qua email hoặc điện thoại.",
-    "pAct3": "Mở biểu mẫu đăng bán 5 ô →"
+    "pAct3": "Mở biểu mẫu đăng bán 5 ô →",
+    "badge": "Studio Shorts Evolve",
+    "dBadge": "Hỗ trợ Evolve Gate"
   }
 };
 
   function buildLangPack(s) {
     var gen = {
-      fab: s.fab, title: s.title, greet: s.greet, foot: s.foot, other: s.other, close: s.close,
+      badge: s.badge || s.title, fab: s.fab, title: s.title, greet: s.greet, foot: s.foot, other: s.other, close: s.close,
       items: [
         { q: s.q1, a: s.a1, act: [{ label: s.lForm, act: 'consult' }, { label: s.lPrice, act: 'scrollFaqDeals' }] },
         { q: s.q2, a: s.a2, act: [{ label: s.lForm, act: 'consult' }] },
@@ -930,17 +1186,18 @@
         { q: s.q4, live: true, a: s.aLive }
       ]
     };
+    /* deals(둘째) — 99,000원 1호 구성 3가지 · 무료 예약·선불 절차 · 1만 원→89,000원 업그레이드/2호 로고 + 실시간 채팅만 */
     var deals = {
-      fab: s.fab, title: s.title, greet: s.dGreet, foot: s.foot, other: s.other, close: s.close,
+      badge: s.dBadge || s.title, fab: s.fab, title: s.title, greet: s.dGreet, foot: s.foot, other: s.other, close: s.close,
       items: [
-        { q: s.dq1, a: s.da1, act: [{ label: s.lFormDeals, act: 'deals' }, { label: s.lFaq, act: 'scrollFaqDeals' }] },
+        { q: s.dq1, a: s.da1, act: [{ label: s.lFormDeals, act: 'deals' }] },
         { q: s.dq2, a: s.da2, act: [{ label: s.lFormDeals, act: 'deals' }] },
         { q: s.dq3, a: s.da3, act: [{ label: s.lFaq, act: 'scrollFaqDeals' }] },
         { q: s.dq4, live: true, a: s.daLive }
       ]
     };
     var partner = {
-      fab: s.pFab, title: s.pTitle, greet: s.pGreet, foot: s.foot, other: s.other, close: s.pClose,
+      badge: s.pTitle, fab: s.pFab, title: s.pTitle, greet: s.pGreet, foot: s.foot, other: s.other, close: s.pClose,
       items: [
         { q: s.pq1, a: s.pa1, act: [{ label: s.pAct1, act: 'scrollGate' }] },
         { q: s.pq2, a: s.pa2, act: [{ label: s.pAct2, href: '/deals/' }] },
@@ -948,7 +1205,8 @@
         { q: s.dq4, live: true, a: s.daLive }
       ]
     };
-    return { general: gen, home: gen, cube: gen, card: gen, hospital: gen, builder: gen, deals: deals, partner: partner };
+    /* 12개국어 페이지는 /deals/{lang}/ · /deals/partner/ 뿐 — 나머지 구간은 한국어 전용 페이지라 studio 팩을 폴백으로 둔다 */
+    return { general: gen, home: gen, cube: gen, card: gen, starter: gen, free: gen, hospital: gen, builder: gen, deals: deals, partner: partner };
   }
 
   var PACKS = { ko: KO, en: EN };
@@ -1004,10 +1262,36 @@
     '.sechat-act.primary{background:#E5C76B;border-color:#E5C76B;color:#14251E}' +
     '.sechat-act.primary:hover{background:#F0D98A}' +
     '.sechat-foot{flex:0 0 auto;padding:8px 14px 10px;font-size:10.5px;color:#8FBFAD;border-top:1px solid rgba(242,251,247,.08);background:#061F19;letter-spacing:.01em}' +
+    '@media (max-width:600px){' +
+    '.sechat-panel{left:8px;right:8px;width:auto;max-height:min(86vh,760px);max-height:min(86dvh,760px);border-radius:16px}' +
+    '.sechat-head{padding:10px 12px}' +
+    '.sechat-body{padding:10px;gap:7px}' +
+    '.sechat-msg{font-size:12.5px;padding:9px 11px;line-height:1.58}' +
+    '.sechat-opts{gap:5px}' +
+    '.sechat-opt{padding:8px 10px;font-size:12px}' +
+    '.sechat-other{margin-top:4px;padding-top:6px}' +
+    '.sechat-act{padding:7px 10px;font-size:11.5px}' +
+    '.sechat-foot{padding:6px 12px 8px;font-size:9.5px}' +
+    '}' +
     '@media (max-width:480px){' +
-    '.sechat-panel{left:10px;right:10px;width:auto;max-height:min(70vh,560px);max-height:min(70dvh,560px)}' +
+    '.sechat-panel{left:8px;right:8px;width:auto;max-height:min(86vh,760px);max-height:min(86dvh,760px)}' +
     '.sechat-fab{right:12px}' +
     '}' +
+    '.sechat-root[data-active="1"] .sechat-opt{padding-top:7px;padding-bottom:7px}' +
+    '.sechat-ttl{display:flex; align-items:center; gap:6px; min-width:0; flex-wrap:wrap}' +
+    '.sechat-badge[hidden]{display:none}' +
+    '.sechat-badge{display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; border:1px solid rgba(229,199,107,.55); background:rgba(229,199,107,.16); color:#F6E7B8; font-size:9.5px; font-weight:900; letter-spacing:.03em; white-space:nowrap}' +
+    '.sechat-root[data-context="deals"] .sechat-badge{border-color:rgba(229,199,107,.6); background:rgba(229,199,107,.18); color:#F6E7B8}' +
+    '.sechat-root[data-context="card"] .sechat-badge{border-color:rgba(94,234,212,.55); background:rgba(94,234,212,.14); color:#99F6E4}' +
+    '.sechat-root[data-context="home"] .sechat-badge,.sechat-root[data-context="cube"] .sechat-badge,.sechat-root[data-context="general"] .sechat-badge{border-color:rgba(167,243,208,.5); background:rgba(167,243,208,.14); color:#A7F3D0}' +
+    '.sechat-root[data-context="builder"] .sechat-badge{border-color:rgba(147,197,253,.5); background:rgba(147,197,253,.14); color:#BFDBFE}' +
+    '.sechat-root[data-context="partner"] .sechat-badge{border-color:rgba(253,186,116,.5); background:rgba(253,186,116,.14); color:#FED7AA}' +
+    '.sechat-root[data-context="hospital"] .sechat-badge{border-color:rgba(196,181,253,.5); background:rgba(196,181,253,.14); color:#DDD6FE}' +
+    '.sechat-opt.sechat-opt--live{border-color:rgba(52,211,153,.65); background:linear-gradient(135deg,#0B5C45 0%,#0E7A55 65%,#12A06A 100%); color:#F2FBF7; font-weight:800}' +
+    '.sechat-opt.sechat-opt--live .sechat-opt-n{background:#34D399; color:#04211A}' +
+    '.sechat-opt.sechat-opt--live .sechat-opt-a{color:#A7F3D0}' +
+    '.sechat-opt.sechat-opt--live:hover{background:linear-gradient(135deg,#0E6B52 0%,#12916A 65%,#16B878 100%); border-color:#34D399}' +
+    '.sechat-msg.me{background:linear-gradient(135deg,#E5C76B,#C9A24D); color:#14251E; font-weight:800}' +
     '.sechat-root[data-lang="ar"] .sechat-panel,.sechat-root[data-lang="ar"] .sechat-msg,.sechat-root[data-lang="ar"] .sechat-opt{text-align:right}' +
     '@media (prefers-reduced-motion:reduce){.sechat-panel{animation:none}.sechat-fab{transition:none}}';
 
@@ -1060,7 +1344,7 @@
 
     var head = el('header', 'sechat-head');
     var brand = el('div', 'sechat-brand');
-    brand.innerHTML = '<strong id="sechatTitle">쇼츠 에볼브</strong><span class="sechat-brand-sub"></span>';
+    brand.innerHTML = '<span class="sechat-ttl"><strong id="sechatTitle">쇼츠 에볼브</strong><span class="sechat-badge" id="sechatBadge"></span></span><span class="sechat-brand-sub"></span>';
     var closeBtn = el('button', 'sechat-close', '✕');
     closeBtn.type = 'button';
     closeBtn.addEventListener('click', closePanel);
@@ -1090,6 +1374,8 @@
     root.setAttribute('data-lang', LANG);
     var brandEl = panel.querySelector('#sechatTitle');
     if (brandEl) brandEl.textContent = (LANG === 'ko') ? '쇼츠 에볼브' : 'SHORTS EVOLVE';
+    var badgeEl = panel.querySelector('#sechatBadge');
+    if (badgeEl) { badgeEl.textContent = c.badge || ''; badgeEl.hidden = !c.badge; }
     fab.querySelector('.sechat-fab-tx').textContent = c.fab;
     fab.setAttribute('aria-label', c.title);
     panel.querySelector('.sechat-brand-sub').textContent = c.title;
@@ -1100,6 +1386,16 @@
   function scrollBody() {
     try { bodyEl.scrollTop = bodyEl.scrollHeight; } catch (e) {}
   }
+  /* 답변 말풍선이 추가되면 맨 끝이 아니라 '그 답변의 첫 줄'이 보이도록 부드럽게 스크롤한다 */
+  function scrollToMsg(el) {
+    if (!el) { scrollBody(); return; }
+    try {
+      var top = el.getBoundingClientRect().top - bodyEl.getBoundingClientRect().top + bodyEl.scrollTop - 12;
+      if (top < 0) top = 0;
+      if (bodyEl.scrollTo) bodyEl.scrollTo({ top: top, behavior: 'smooth' });
+      else bodyEl.scrollTop = top;
+    } catch (e) { scrollBody(); }
+  }
 
   function addMsg(html, who) {
     var m = el('div', 'sechat-msg ' + (who === 'me' ? 'me' : 'bot'), html);
@@ -1109,13 +1405,20 @@
 
   function addOptions(withTopLabel) {
     var c = getContent();
+    /* 이전 선택지 블록은 지우고 항상 '지금 고를 수 있는' 최신 선택지 한 벌만 남긴다 (모바일 대화 영역 확보) */
+    try {
+      var oldOpts = bodyEl.querySelectorAll('.sechat-opts, .sechat-other');
+      for (var oi = 0; oi < oldOpts.length; oi++) {
+        if (oldOpts[oi].parentNode) oldOpts[oi].parentNode.removeChild(oldOpts[oi]);
+      }
+    } catch (e) {}
     if (withTopLabel) {
       var o = el('div', 'sechat-other', c.other);
       bodyEl.appendChild(o);
     }
     var wrap = el('div', 'sechat-opts');
     c.items.forEach(function (it, i) {
-      var b = el('button', 'sechat-opt');
+      var b = el('button', 'sechat-opt' + (it.live ? ' sechat-opt--live' : ''));
       b.type = 'button';
       b.setAttribute('role', 'button');
       b.innerHTML = '<span class="sechat-opt-n">' + (i + 1) + '</span><span class="sechat-opt-t"></span><span class="sechat-opt-a" aria-hidden="true">→</span>';
@@ -1131,7 +1434,7 @@
     var it = c.items[i];
     if (!it) return;
     addMsg(escapeHtml(it.q), 'me');
-    addMsg(it.a, 'bot');
+    var botMsg = addMsg(it.a, 'bot');
     if (it.act && it.act.length) {
       var acts = el('div', 'sechat-acts');
       it.act.forEach(function (a) {
@@ -1151,7 +1454,8 @@
       bodyEl.appendChild(acts);
     }
     addOptions(true);
-    scrollBody();
+    if (root) root.setAttribute('data-active', '1');
+    scrollToMsg(botMsg);
     if (it.live) {
       window.setTimeout(function () { openLiveChat(); }, 420);
     }

@@ -585,7 +585,7 @@
   .td-gallery-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; margin:26px 0 10px}
   .td-gallery-head .td-kicker{margin:0}
   .td-gallery-note{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2); line-height:1.55}
-  .td-presets{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 0 12px}
+  .td-presets{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0 0 12px}
   .td-preset{display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0; min-height:54px; padding:9px 12px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--ink); font:inherit; text-align:start; cursor:pointer; transition:border-color .16s ease, background-color .16s ease}
   .td-preset:hover{border-color:var(--gold2)}
   .td-preset .td-preset-k{font-size:10px; font-weight:800; letter-spacing:.04em; color:var(--gold2)}
@@ -674,7 +674,7 @@
     .td-tier{padding:16px 14px}
     .td-gallery-head{margin:20px 0 10px}
     .td-gallery-note{font-size:10.5px; line-height:1.45}
-    .td-presets{gap:6px}
+    .td-presets{grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
     .td-preset{padding:8px 9px}
     .td-preset .td-preset-k{font-size:9.5px}
     .td-preset b{font-size:11px}
@@ -770,6 +770,78 @@
     .td-review-form-wrap textarea{font-size:16px}
     .td-flow-list b{font-size:14px}
   }
+
+  /* ── 5초 3D 모션 로고 쇼케이스 — 업종별 4종 × 모션 3종 × 내 상호 3초 맛보기 ── */
+  .mlo-sec{padding-top:6px}
+  .mlo-grid{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:clamp(14px,2.6vw,26px); align-items:start; margin-top:14px}
+  .mlo-stagecol{min-width:0}
+  .mlo-stage{position:relative; overflow:hidden; border-radius:22px; border:1px solid rgba(var(--gold-rgb),.30);
+    background:radial-gradient(120% 90% at 50% 10%, var(--mbg2,#40262D) 0%, var(--mbg1,#1B1214) 70%);
+    min-height:310px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    padding:30px 16px 36px; perspective:900px; -webkit-user-select:none; user-select:none; -webkit-user-drag:none; cursor:default;
+    box-shadow:0 22px 48px rgba(8,20,16,.16)}
+  .mlo-stage *{pointer-events:none; -webkit-user-drag:none; -webkit-user-select:none; user-select:none}
+  .mlo-halo{position:absolute; left:-10%; right:-10%; top:-34%; height:72%; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(255,255,255,.16), transparent 72%)}
+  .mlo-obj{position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; transform-style:preserve-3d}
+  .mlo-logo{position:relative; width:96px; height:96px; border-radius:26px; display:grid; place-items:center; overflow:hidden;
+    background:linear-gradient(145deg, var(--mc1,#B76E79) 0%, var(--mc3,#3A3236) 100%);
+    box-shadow:0 18px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.35);
+    transform-style:preserve-3d; will-change:transform}
+  .mlo-mark{font-size:34px; font-weight:900; letter-spacing:-.02em; color:var(--mc2,#F6D9DC); text-shadow:0 2px 10px rgba(0,0,0,.35); line-height:1; padding:0 6px; text-align:center; overflow:hidden}
+  .mlo-logo .mlo-sheen{position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(115deg, transparent 24%, rgba(255,255,255,.78) 45%, rgba(255,255,255,.18) 55%, transparent 72%); transform:translateX(-130%)}
+  .mlo-word{font-size:15px; font-weight:900; letter-spacing:.14em; color:#fff; text-align:center; text-shadow:0 2px 10px rgba(0,0,0,.5); max-width:92%; word-break:break-word}
+  .mlo-name{font-size:11px; font-weight:800; letter-spacing:.02em; color:var(--mc2,#F6D9DC); opacity:.95; text-align:center}
+  .mlo-pal{display:flex; gap:5px}
+  .mlo-pal i{width:11px; height:11px; border-radius:50%; box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+  .mlo-pal .p1{background:var(--mc1)} .mlo-pal .p2{background:var(--mc2)} .mlo-pal .p3{background:var(--mc3)}
+  .mlo-spark{position:absolute; width:7px; height:7px; border-radius:50%; background:#fff; opacity:0; pointer-events:none;
+    box-shadow:0 0 10px 2px var(--mc1,#fff)}
+  .mlo-spark.ms1{top:16%; left:18%} .mlo-spark.ms2{top:24%; right:16%} .mlo-spark.ms3{top:56%; left:10%}
+  .mlo-spark.ms4{bottom:20%; right:14%} .mlo-spark.ms5{bottom:14%; left:30%} .mlo-spark.ms6{top:40%; right:8%}
+  .mlo-wm{position:absolute; right:12px; bottom:9px; font-size:8.5px; font-weight:800; letter-spacing:.16em; color:rgba(255,255,255,.38); white-space:nowrap}
+  .mlo-stage[data-motion="turn"] .mlo-logo{animation:mloTurn 4.2s linear infinite}
+  .mlo-stage[data-motion="gloss"] .mlo-logo{animation:mloFloat 3.2s ease-in-out infinite}
+  .mlo-stage[data-motion="gloss"] .mlo-sheen{animation:mloSheen 2.4s ease-in-out infinite}
+  .mlo-stage[data-motion="spark"] .mlo-logo{animation:mloPop 3.4s cubic-bezier(.2,.7,.2,1) infinite}
+  .mlo-stage[data-motion="spark"] .mlo-spark{animation:mloSpark 1.9s ease-out infinite}
+  .mlo-stage[data-ind="3"] .mlo-spark{animation:mloSpark 1.9s ease-out infinite}
+  .mlo-spark.ms2{animation-delay:.3s} .mlo-spark.ms3{animation-delay:.6s} .mlo-spark.ms4{animation-delay:.9s}
+  .mlo-spark.ms5{animation-delay:1.2s} .mlo-spark.ms6{animation-delay:1.5s}
+  @keyframes mloTurn{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
+  @keyframes mloFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes mloSheen{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+  @keyframes mloPop{0%{opacity:0; transform:perspective(600px) rotateX(78deg) scale(.55)} 22%{opacity:1; transform:perspective(600px) rotateX(-8deg) scale(1.06)} 34%{transform:perspective(600px) rotateX(0) scale(1)} 86%{opacity:1; transform:none} 100%{opacity:0; transform:perspective(600px) translateZ(40px) scale(1.04)}}
+  @keyframes mloSpark{0%{opacity:0; transform:scale(.2) translateY(0)} 25%{opacity:1; transform:scale(1.15) translateY(-6px)} 100%{opacity:0; transform:scale(.5) translateY(-26px)}}
+  .mlo-custom{margin-top:10px; padding:12px 14px; border-radius:16px; border:1px solid var(--line); background:var(--paper)}
+  .mlo-c-lbl{display:block; font-size:11px; font-weight:900; letter-spacing:.06em; color:var(--gold2)}
+  .mlo-c-row{display:flex; gap:6px; margin-top:6px}
+  .mlo-c-row input{flex:1 1 auto; min-width:0; height:44px; padding:0 12px; border-radius:10px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; font-size:13px; font-weight:700}
+  .mlo-c-row input:focus-visible{outline:2px solid var(--gold2); outline-offset:1px}
+  .mlo-c-btn{flex:0 0 auto; height:44px; padding:0 14px; border-radius:10px; border:1px solid var(--gold2); background:var(--gold); color:#fff; font:inherit; font-size:12.5px; font-weight:900; cursor:pointer; white-space:nowrap}
+  .mlo-c-btn:hover{filter:brightness(1.06)}
+  .mlo-c-note{margin:8px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted)}
+  .mlo-side{min-width:0; display:flex; flex-direction:column; gap:8px}
+  .mlo-lbl{margin:0; font-size:10.5px; font-weight:900; letter-spacing:.12em; color:var(--gold2)}
+  .mlo-inds{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .mlo-ind{display:flex; align-items:center; gap:8px; text-align:left; padding:10px 11px; border-radius:12px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; cursor:pointer; transition:border-color .15s ease, background .15s ease}
+  .mlo-ind:hover{border-color:var(--goldline)}
+  .mlo-ind.is-on{border-color:var(--gold2); background:var(--goldsoft); box-shadow:inset 0 0 0 1px var(--gold2)}
+  .mlo-ind .mlo-no{flex:0 0 auto; font-size:13px; font-weight:900; color:var(--gold2)}
+  .mlo-ind .mlo-t{display:flex; flex-direction:column; min-width:0}
+  .mlo-ind b{font-size:12px; font-weight:900; line-height:1.3}
+  .mlo-ind i{font-style:normal; font-size:10px; line-height:1.35; color:var(--muted)}
+  .mlo-motions{display:flex; flex-wrap:wrap; gap:6px}
+  .mlo-mo{display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink2); font:inherit; font-size:12px; font-weight:800; cursor:pointer}
+  .mlo-mo:hover{border-color:var(--goldline)}
+  .mlo-mo.is-on{border-color:var(--gold2); background:var(--gold); color:#fff}
+  .mlo-mo .mlo-no{font-size:11px; font-weight:900}
+  .mlo-pick{align-self:flex-start; margin-top:4px}
+  .mlo-pick.btn{min-height:44px; padding:0 18px; font-size:12.5px}
+  @media (max-width:860px){ .mlo-grid{grid-template-columns:1fr} .mlo-stage{min-height:250px} }
+  @media (max-width:480px){ .mlo-ind{padding:8px 9px} .mlo-ind i{font-size:9.5px} .mlo-mo{font-size:11.5px; padding:0 11px; min-height:38px} .mlo-stage{min-height:230px; padding:24px 14px 32px} .mlo-logo{width:84px; height:84px; border-radius:22px} .mlo-mark{font-size:30px} .mlo-word{font-size:13.5px} }
+  @media (prefers-reduced-motion:reduce){.mlo-logo,.mlo-sheen,.mlo-spark{animation:none!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -929,6 +1001,60 @@
     </div>
   </section>
 
+  <section class="td-sec mlo-sec" id="logoShowcase" aria-labelledby="mloTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">&#10022;</span>5-SECOND 3D MOTION LOGO &middot; 4 INDUSTRY SHOWCASE</p>
+        <h2 id="mloTitle">Logo 3D bergerak 5 detik — showcase 4 industri</h2>
+        <span class="sec-note">Ketuk salah satu dari 4 logo industri dan 3 gaya gerak untuk langsung memutarnya. Pilih gaya yang Anda suka dan sebutkan saat reservasi — kami buat persis seperti itu.</span>
+      </div>
+      <div class="mlo-grid">
+        <div class="mlo-stagecol">
+          <div class="mlo-stage" id="mloStage" data-motion="turn" data-ind="0">
+            <span class="mlo-halo" aria-hidden="true"></span>
+            <div class="mlo-obj">
+              <div class="mlo-logo" id="mloLogo"><span class="mlo-mark" id="mloMark">숨</span><span class="mlo-sheen" aria-hidden="true"></span></div>
+              <div class="mlo-word" id="mloWord">STUDIO SOOM</div>
+              <div class="mlo-name" id="mloNameTxt">스튜디오 숨</div>
+              <div class="mlo-pal" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
+            </div>
+            <span class="mlo-spark ms1" aria-hidden="true"></span>
+            <span class="mlo-spark ms2" aria-hidden="true"></span>
+            <span class="mlo-spark ms3" aria-hidden="true"></span>
+            <span class="mlo-spark ms4" aria-hidden="true"></span>
+            <span class="mlo-spark ms5" aria-hidden="true"></span>
+            <span class="mlo-spark ms6" aria-hidden="true"></span>
+            <span class="mlo-wm" aria-hidden="true">SAMPLE PREVIEW · SHORTS EVOLVE</span>
+          </div>
+          <form class="mlo-custom" id="mloForm" autocomplete="off">
+            <label class="mlo-c-lbl" for="mloInput">Ketik nama merek Anda</label>
+            <div class="mlo-c-row">
+              <input id="mloInput" type="text" maxlength="18" placeholder="mis. Klinik Senyum, Kafe Luna" aria-label="Ketik nama merek Anda">
+              <button type="submit" class="mlo-c-btn" id="mloGo">Pratinjau 3D 3 detik</button>
+            </div>
+            <p class="mlo-c-note">Logo yang tampil adalah gaya asli yang sedang bergerak. File resmi (PNG resolusi tinggi · MP4 bersih) dikirim setelah reservasi gratis dan konfirmasi pembayaran.</p>
+          </form>
+        </div>
+        <div class="mlo-side">
+          <p class="mlo-lbl">Logo contoh per industri ①–④</p>
+          <div class="mlo-inds" role="group" aria-label="Logo contoh per industri ①–④">
+            <button type="button" class="mlo-ind is-on" data-ind="0" aria-pressed="true"><span class="mlo-no" aria-hidden="true">①</span><span class="mlo-t"><b>Kecantikan · Pekerja lepas</b><i>Studio Soom · rose gold / krem hangat (3 warna)</i></span></button>
+            <button type="button" class="mlo-ind" data-ind="1" aria-pressed="false"><span class="mlo-no" aria-hidden="true">②</span><span class="mlo-t"><b>Kafe · Usaha mandiri</b><i>Moment Roastery · amber / hijau hutan (3 warna)</i></span></button>
+            <button type="button" class="mlo-ind" data-ind="2" aria-pressed="false"><span class="mlo-no" aria-hidden="true">③</span><span class="mlo-t"><b>Perusahaan · Klinik · Profesional</b><i>Dohyun Partners · navy tua / emas sampanye (3 warna)</i></span></button>
+            <button type="button" class="mlo-ind" data-ind="3" aria-pressed="false"><span class="mlo-no" aria-hidden="true">④</span><span class="mlo-t"><b>Global · Mewah</b><i>Shorts Evolve · zamrud kristal (3 warna)</i></span></button>
+          </div>
+          <p class="mlo-lbl">3 gaya gerak</p>
+          <div class="mlo-motions" role="group" aria-label="3 gaya gerak">
+            <button type="button" class="mlo-mo is-on" data-motion="turn" aria-pressed="true"><span class="mlo-no" aria-hidden="true">①</span>Putar 360°</button>
+            <button type="button" class="mlo-mo" data-motion="gloss" aria-pressed="false"><span class="mlo-no" aria-hidden="true">②</span>Kilap metalik diam</button>
+            <button type="button" class="mlo-mo" data-motion="spark" aria-pressed="false"><span class="mlo-no" aria-hidden="true">③</span>Muncul 3D · percikan</button>
+          </div>
+          <button type="button" class="btn mlo-pick" id="mloPick">Reservasi dengan gaya ini →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="showcase" id="showcase" aria-labelledby="showTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -985,12 +1111,13 @@
       </div>
       <div class="td-gallery-head">
         <p class="td-kicker">INCLUDED PREVIEW · Pratinjau isi paket</p>
-        <p class="td-gallery-note">Pilih sampel A, B, atau C lalu ketuk tombol untuk membuka demo nyata yang bisa langsung dicoba.</p>
+        <p class="td-gallery-note">Pilih sampel A, B, C, atau D lalu ketuk tombol untuk membuka demo nyata yang bisa langsung dicoba.</p>
       </div>
       <div class="td-presets" role="tablist" aria-label="INCLUDED PREVIEW · Pratinjau isi paket">
         <button type="button" class="td-preset is-on" role="tab" aria-selected="true" data-td-preset="a"><span class="td-preset-k">Sampel A · Pekerja lepas</span><b>Direktur Seoyeon Kim · Studio Soom</b></button>
         <button type="button" class="td-preset" role="tab" aria-selected="false" data-td-preset="b"><span class="td-preset-k">Sampel B · Usaha mandiri</span><b>Pemilik Minjun Park · Moment Roastery</b></button>
         <button type="button" class="td-preset" role="tab" aria-selected="false" data-td-preset="c"><span class="td-preset-k">Sampel C · Perusahaan &amp; profesional</span><b>Dohyun Lee · Dohyun Partners</b></button>
+        <button type="button" class="td-preset" role="tab" aria-selected="false" data-td-preset="d"><span class="td-preset-k">Sampel D · Trendi &amp; global</span><b>Pendiri Yuna Choi · Lumière Shop</b></button>
       </div>
       <div class="td-gallery" role="group" aria-label="Pratinjau isi ×3 — kartu nama digital, hub 5 tautan, contoh produksi nyata: logo 3D bergerak 5 detik Klub Berbagi Yacht">
         <figure class="td-shot">
@@ -1363,7 +1490,7 @@
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "id", "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "Sisa waktu hingga reservasi gratis ditutup", "timer_before": "Sisa waktu hingga reservasi gratis dibuka", "timer_ended": "Reservasi gratis ini sudah ditutup", "timer_hold": "Reservasi gratis menunggu · dibuka setelah verifikasi akhir", "timer_hold_window": "Jadwal pembukaan · diumumkan setelah verifikasi akhir", "units": ["hari", "jam", "mnt", "dtk"], "now_prefix": "Reservasi sekarang →", "ended_note": "Reservasi gratis ini sudah ditutup. Nantikan reservasi berikutnya.", "day_label": "Hari {n}", "day_now": "Berlangsung", "rev_cap": "3 kali revisi", "rev_n": "{n} kali revisi", "delivery": "Kirim dalam {n} jam", "submit": "Reservasi gratis", "sending": "Mengirim…", "err_form": "Periksa nama, kontak, dan email.", "err_agree": "Centang kotak persetujuan untuk melanjutkan.", "err_send": "Pengiriman sedang tertunda. Coba lagi atau gunakan salah satu opsi di bawah.", "f_name": "Nama", "f_phone": "Kontak (nomor HP)", "f_email": "Email", "f_memo": "Catatan", "f_role": "Jabatan / perkenalan satu baris", "f_brand": "Merek / nama usaha", "f_address": "Alamat usaha (petunjuk arah)", "f_kakao": "KakaoTalk / tautan kontak", "links_legend": "5 tautan (yang ada saja)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "Blog / situs web", "f_theme": "Tema pilihan", "theme_default": "Rekomendasikan", "hold_btn": "Segera dibuka — reservasi setelah tinjauan akhir", "hold_note": "Tinjauan akhir sedang berjalan. Begitu dibuka, Anda bisa reservasi gratis lewat formulir ini; manfaat dan ketentuannya sama saat dibuka.", "review_count": "{n} ulasan dipasang", "review_type_review": "Ulasan", "review_type_q": "Pertanyaan", "review_anon": "Anonim", "review_helpful": "Membantu", "review_helpful_on": "Membantu ✓", "review_err_content": "Tulis isinya.", "review_err_agree": "Centang persetujuan pengumpulan dan penggunaan data pribadi.", "review_err_send": "Pengiriman sedikit tertunda. Coba tekan sekali lagi atau kirim lewat email.", "review_sending": "Mengirim…", "review_submit": "Pasang ulasan · pertanyaan", "review_done": "Diterima. Akan kami pasang setelah diverifikasi.", "lock_before_title": "Dibuka 23 Desember, 09:00 KST", "lock_before_desc": "Reservasi gratis dibuka pada 23 Desember pukul 09:00 (KST). Setelah dibuka Anda dapat reservasi langsung dari formulir ini.", "lock_ended_title": "Reservasi gratis ini sudah ditutup", "lock_ended_desc": "Reservasi promo 72 jam sudah ditutup. Mohon tunggu reservasi berikutnya.", "lock_hold_title": "Segera dibuka — setelah peninjauan akhir", "lock_hold_desc": "Peninjauan akhir sedang berlangsung. Setelah dibuka, Anda dapat reservasi gratis dari formulir ini. Manfaat dan syarat tetap sama.", "rev_1": "1 kali revisi", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}}, "reviews": [], "title": "[Reservasi gratis] Kartu Nama Digital 7 Bahasa + Hub Tautan 1+1 Starter — 100 Pertama", "mailSubject": "[FREE RESERVATION]", "p2": {"kicker": "Produk 02 · Logo satuan $39", "heading": "Produk 02 — Logo khusus + logo animasi 3D 5 detik (item satuan)", "note": "Dijual terpisah dari starter 01 — untuk yang hanya butuh logo.", "badge": "$39 · Logo satuan", "starter_note": "※ Ini item satuan terpisah dari bonus early bird starter 01 (99.000 KRW, No. 1–30: logo khusus + logo animasi 3D 5 detik) dan tidak dapat digabung. Untuk yang hanya membutuhkan logo dan logo animasi 3D 5 detik.", "price_note": "Di luar PPN · promo 72 jam · setelah reservasi, detail produksi & pembayaran dikirim lewat email", "cta": "Reservasi logo satuan (gratis)", "cta_note": "$0 sekarang · detail produksi & pembayaran lewat email sesuai urutan reservasi", "modal_kicker": "PRODUK 02 · LOGO SATUAN · RESERVASI GRATIS", "modal_title": "Produk 02 — Logo khusus + logo animasi 3D 5 detik: reservasi gratis", "modal_desc": "Cukup nama, telepon, dan email untuk reservasi gratis logo satuan 02. Kami mengirim detail produksi & pembayaran lewat email sesuai urutan reservasi.", "f_brand": "Merek / nama usaha", "f_memo": "Catatan logo (opsional)", "memo_ph": "Contoh: warna yang diinginkan / gaya logo / ada gambar referensi", "submit": "Reservasi logo satuan (gratis)", "done_title": "Reservasi logo satuan 02 Anda sudah diterima", "done_desc": "Kami akan mengirim detail produksi & pembayaran lewat email sesuai urutan reservasi."}, "p2title": "[Promo 72 Jam] Produk 02 — Logo khusus + logo animasi 3D 5 detik (satuan)"};</script>
+<script>window.__SE_TD__ = {"code": "id", "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "Sisa waktu hingga reservasi gratis ditutup", "timer_before": "Sisa waktu hingga reservasi gratis dibuka", "timer_ended": "Reservasi gratis ini sudah ditutup", "timer_hold": "Reservasi gratis menunggu · dibuka setelah verifikasi akhir", "timer_hold_window": "Jadwal pembukaan · diumumkan setelah verifikasi akhir", "units": ["hari", "jam", "mnt", "dtk"], "now_prefix": "Reservasi sekarang →", "ended_note": "Reservasi gratis ini sudah ditutup. Nantikan reservasi berikutnya.", "day_label": "Hari {n}", "day_now": "Berlangsung", "rev_cap": "3 kali revisi", "rev_n": "{n} kali revisi", "delivery": "Kirim dalam {n} jam", "submit": "Reservasi gratis", "sending": "Mengirim…", "err_form": "Periksa nama, kontak, dan email.", "err_agree": "Centang kotak persetujuan untuk melanjutkan.", "err_send": "Pengiriman sedang tertunda. Coba lagi atau gunakan salah satu opsi di bawah.", "f_name": "Nama", "f_phone": "Kontak (nomor HP)", "f_email": "Email", "f_memo": "Catatan", "f_role": "Jabatan / perkenalan satu baris", "f_brand": "Merek / nama usaha", "f_address": "Alamat usaha (petunjuk arah)", "f_kakao": "KakaoTalk / tautan kontak", "links_legend": "5 tautan (yang ada saja)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "Blog / situs web", "f_theme": "Tema pilihan", "theme_default": "Rekomendasikan", "hold_btn": "Segera dibuka — reservasi setelah tinjauan akhir", "hold_note": "Tinjauan akhir sedang berjalan. Begitu dibuka, Anda bisa reservasi gratis lewat formulir ini; manfaat dan ketentuannya sama saat dibuka.", "review_count": "{n} ulasan dipasang", "review_type_review": "Ulasan", "review_type_q": "Pertanyaan", "review_anon": "Anonim", "review_helpful": "Membantu", "review_helpful_on": "Membantu ✓", "review_err_content": "Tulis isinya.", "review_err_agree": "Centang persetujuan pengumpulan dan penggunaan data pribadi.", "review_err_send": "Pengiriman sedikit tertunda. Coba tekan sekali lagi atau kirim lewat email.", "review_sending": "Mengirim…", "review_submit": "Pasang ulasan · pertanyaan", "review_done": "Diterima. Akan kami pasang setelah diverifikasi.", "lock_before_title": "Dibuka 23 Desember, 09:00 KST", "lock_before_desc": "Reservasi gratis dibuka pada 23 Desember pukul 09:00 (KST). Setelah dibuka Anda dapat reservasi langsung dari formulir ini.", "lock_ended_title": "Reservasi gratis ini sudah ditutup", "lock_ended_desc": "Reservasi promo 72 jam sudah ditutup. Mohon tunggu reservasi berikutnya.", "lock_hold_title": "Segera dibuka — setelah peninjauan akhir", "lock_hold_desc": "Peninjauan akhir sedang berlangsung. Setelah dibuka, Anda dapat reservasi gratis dari formulir ini. Manfaat dan syarat tetap sama.", "rev_1": "1 kali revisi", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[Reservasi gratis] Kartu Nama Digital 7 Bahasa + Hub Tautan 1+1 Starter — 100 Pertama", "mailSubject": "[FREE RESERVATION]", "p2": {"kicker": "Produk 02 · Logo satuan $39", "heading": "Produk 02 — Logo khusus + logo animasi 3D 5 detik (item satuan)", "note": "Dijual terpisah dari starter 01 — untuk yang hanya butuh logo.", "badge": "$39 · Logo satuan", "starter_note": "※ Ini item satuan terpisah dari bonus early bird starter 01 (99.000 KRW, No. 1–30: logo khusus + logo animasi 3D 5 detik) dan tidak dapat digabung. Untuk yang hanya membutuhkan logo dan logo animasi 3D 5 detik.", "price_note": "Di luar PPN · promo 72 jam · setelah reservasi, detail produksi & pembayaran dikirim lewat email", "cta": "Reservasi logo satuan (gratis)", "cta_note": "$0 sekarang · detail produksi & pembayaran lewat email sesuai urutan reservasi", "modal_kicker": "PRODUK 02 · LOGO SATUAN · RESERVASI GRATIS", "modal_title": "Produk 02 — Logo khusus + logo animasi 3D 5 detik: reservasi gratis", "modal_desc": "Cukup nama, telepon, dan email untuk reservasi gratis logo satuan 02. Kami mengirim detail produksi & pembayaran lewat email sesuai urutan reservasi.", "f_brand": "Merek / nama usaha", "f_memo": "Catatan logo (opsional)", "memo_ph": "Contoh: warna yang diinginkan / gaya logo / ada gambar referensi", "submit": "Reservasi logo satuan (gratis)", "done_title": "Reservasi logo satuan 02 Anda sudah diterima", "done_desc": "Kami akan mengirim detail produksi & pembayaran lewat email sesuai urutan reservasi."}, "p2title": "[Promo 72 Jam] Produk 02 — Logo khusus + logo animasi 3D 5 detik (satuan)", "mlo": {"memo": "Gaya logo 3D yang diinginkan: "}};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 무료 예약 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 무료 예약 신청 · 후기/질문 ── */
@@ -1882,6 +2009,110 @@
     io.observe(mainCta);
   }
   if (dockCta) dockCta.addEventListener('click', openModal);
+})();
+</script>
+
+
+<script>
+/* ── 5초 3D 모션 로고 쇼케이스 — 업종 4종 · 모션 3종 · 내 상호 3초 맛보기 (우클릭·드래그 저장 방지 + SAMPLE 워터마크) ── */
+(function () {
+  'use strict';
+  var stage = document.getElementById('mloStage');
+  if (!stage) return;
+  var IND = [
+    { mark: '숨', word: 'STUDIO SOOM', name: '스튜디오 숨', motion: 'turn', c1: '#B76E79', c2: '#F6D9DC', c3: '#3A3236', bg1: '#1B1214', bg2: '#40262D' },
+    { mark: 'M', word: 'MOMENT ROASTERY', name: '모먼트 로스터리', motion: 'gloss', c1: '#B45309', c2: '#F1C98F', c3: '#0C3B2E', bg1: '#14110A', bg2: '#3A2A10' },
+    { mark: 'D', word: 'DOHYUN PARTNERS', name: '도현 파트너스', motion: 'spark', c1: '#C9A24D', c2: '#F3E4BF', c3: '#0F2544', bg1: '#070D19', bg2: '#1B3258' },
+    { mark: 'SE', word: 'SHORTS EVOLVE', name: '쇼츠 에볼브', motion: 'turn', c1: '#34D399', c2: '#D1FAE5', c3: '#064E3B', bg1: '#03211B', bg2: '#0B5244' }
+  ];
+  var markEl = document.getElementById('mloMark'), wordEl = document.getElementById('mloWord'), nameEl = document.getElementById('mloNameTxt');
+  var indBtns = Array.prototype.slice.call(document.querySelectorAll('.mlo-ind'));
+  var moBtns = Array.prototype.slice.call(document.querySelectorAll('.mlo-mo'));
+  var input = document.getElementById('mloInput'), form = document.getElementById('mloForm');
+  var pickBtn = document.getElementById('mloPick');
+  var TD = window.__SE_TD__ || {};
+  var memoPrefix = (TD.mlo && TD.mlo.memo) || '3D motion logo style: ';
+  var curInd = 0, curMotion = 'turn', custom = '';
+
+  function setPalette(p) {
+    stage.style.setProperty('--mc1', p.c1); stage.style.setProperty('--mc2', p.c2); stage.style.setProperty('--mc3', p.c3);
+    stage.style.setProperty('--mbg1', p.bg1); stage.style.setProperty('--mbg2', p.bg2);
+  }
+  function paintMotions() {
+    for (var i = 0; i < moBtns.length; i++) {
+      var on = moBtns[i].getAttribute('data-motion') === curMotion;
+      moBtns[i].classList.toggle('is-on', on);
+      moBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    stage.setAttribute('data-motion', curMotion);
+  }
+  function paintInds() {
+    for (var i = 0; i < indBtns.length; i++) {
+      var on = !custom && String(indBtns[i].getAttribute('data-ind')) === String(curInd);
+      indBtns[i].classList.toggle('is-on', on);
+      indBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    stage.setAttribute('data-ind', String(curInd));
+  }
+  function showIndustry(i) {
+    custom = '';
+    curInd = i;
+    var p = IND[i];
+    markEl.textContent = p.mark; wordEl.textContent = p.word; nameEl.textContent = p.name;
+    setPalette(p);
+    curMotion = p.motion;
+    paintInds(); paintMotions();
+    if (window.gtag) { try { gtag('event', 'mlo_ind', { ind: i }); } catch (e) {} }
+  }
+  function setMotion(m) { curMotion = m; paintMotions(); }
+  function makeMark(s) {
+    var t = s.replace(/\s+/g, ' ').trim();
+    var parts = t.split(' ');
+    if (parts.length > 1) return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+    if (/^[\x00-\x7F]+$/.test(t)) return t.replace(/[^0-9A-Za-z]/g, '').slice(0, 2).toUpperCase() || 'SE';
+    return t.charAt(0);
+  }
+  function restart() { stage.setAttribute('data-motion', 'none'); void stage.offsetWidth; paintMotions(); }
+
+  for (var i = 0; i < indBtns.length; i++) {
+    (function (b) { b.addEventListener('click', function () { showIndustry(Number(b.getAttribute('data-ind')) || 0); }); })(indBtns[i]);
+  }
+  for (var j = 0; j < moBtns.length; j++) {
+    (function (b) { b.addEventListener('click', function () { setMotion(b.getAttribute('data-motion') || 'turn'); if (window.gtag) { try { gtag('event', 'mlo_motion', { motion: curMotion }); } catch (e) {} } }); })(moBtns[j]);
+  }
+  if (form) form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = (input && input.value || '').replace(/\s+/g, ' ').trim();
+    if (!v) { if (input) input.focus(); return; }
+    custom = v;
+    markEl.textContent = makeMark(v);
+    wordEl.textContent = v.toUpperCase();
+    nameEl.textContent = v;
+    setPalette(IND[curInd]);
+    paintInds();
+    restart();
+    if (window.gtag) { try { gtag('event', 'mlo_custom_preview', { ind: curInd, motion: curMotion }); } catch (e) {} }
+  });
+  if (pickBtn) pickBtn.addEventListener('click', function () {
+    var indBtn = document.querySelector('.mlo-ind.is-on');
+    var indTxt = indBtn ? ((indBtn.querySelector('b') || indBtn).textContent || '').trim() : IND[curInd].name;
+    var moBtn = document.querySelector('.mlo-mo.is-on');
+    var moTxt = moBtn ? moBtn.textContent.replace(/\s+/g, ' ').trim() : '';
+    var who = custom ? (custom + ' (' + indTxt + ')') : indTxt;
+    var memo = (memoPrefix + who + ' · ' + moTxt).slice(0, 158);
+    var cta = document.getElementById('tdMainCta');
+    if (cta) cta.click();
+    var more = document.getElementById('tdMore');
+    if (more) more.open = true;
+    var inp = document.querySelector('#tdForm input[name="memo"]');
+    if (inp) inp.value = memo;
+    if (window.gtag) { try { gtag('event', 'mlo_pick', { ind: curInd, motion: curMotion, custom: custom ? 1 : 0 }); } catch (e) {} }
+  });
+  /* 무료 유출 방지 — 우클릭 · 드래그 저장 · 선택/복사 차단 */
+  ['contextmenu', 'dragstart', 'selectstart', 'copy'].forEach(function (ev) {
+    stage.addEventListener(ev, function (e) { e.preventDefault(); return false; });
+  });
+  showIndustry(0);
 })();
 </script>
 
