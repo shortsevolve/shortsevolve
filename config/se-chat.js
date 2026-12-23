@@ -1630,7 +1630,7 @@
     var x2 = vw - right;
     var x1 = x2 - fabW;
     var rects = [];
-    var sel = 'a[href],button,input,select,textarea,summary,[role="tab"],.opt, .opt span, label.consent, #geo-radar svg, .rd-lab, .rd-wrap, .bar-row, .gaps, .vs, .punch';
+    var sel = 'a[href],button,input,select,textarea,summary,[role="tab"],.opt, .opt span, label.consent, #geo-radar svg, .rd-lab, .rd-wrap, .bar-row, .gaps, .vs, .punch, .p-head, .box, .result';
     var list;
     try { list = document.querySelectorAll(sel); } catch (e) { list = []; }
     for (var i = 0; i < list.length; i++) {
