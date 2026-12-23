@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SFYTT2GVT5');
+</script>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080B12'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23D4AF37'%3ESE%3C/text%3E%3C/svg%3E">
+<script>/* se-theme-init */ (function(){var t="green";try{t=localStorage.getItem("se-theme")||"green";}catch(e){}if(t!=="light"&&t!=="dark"){t="green";}document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A192F">
+  <meta name="description" content="AI 추천 진단서(무료)의 5축 기준으로 폐쇄형 대형 몰과 14개국어 GEO 쇼룸의 구조를 비교합니다. llms.txt·JSON-LD, 14개국어 hreflang, VideoObject, 5대 채널·상품 피드, 전환·상담 동선이 AI 인용에서 어떤 차이를 만드는지 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://shortsevolve.com/magazine/ai-recommendation-5axis-geo-showroom.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="쇼츠 에볼브 GEO 매거진">
+  <meta property="og:title" content="AI 추천 진단서 5축 기준과 14개국어 GEO 쇼룸 — 폐쇄형 대형 몰과 AI 추천 구조 비교 | 쇼츠 에볼브 GEO 매거진">
+  <meta property="og:description" content="AI 추천 진단서(무료)의 5축 기준으로 폐쇄형 대형 몰과 14개국어 GEO 쇼룸의 구조를 비교합니다. llms.txt·JSON-LD, 14개국어 hreflang, VideoObject, 5대 채널·상품 피드, 전환·상담 동선이 AI 인용에서 어떤 차이를 만드는지 정리했습니다.">
+  <meta property="og:url" content="https://shortsevolve.com/magazine/ai-recommendation-5axis-geo-showroom.html">
+  <meta property="og:image" content="https://shortsevolve.com/hub/logo.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 추천 진단서 5축 기준과 14개국어 GEO 쇼룸 — 폐쇄형 대형 몰과 AI 추천 구조 비교 | 쇼츠 에볼브 GEO 매거진">
+  <meta name="twitter:description" content="AI 추천 진단서(무료)의 5축 기준으로 폐쇄형 대형 몰과 14개국어 GEO 쇼룸의 구조를 비교합니다. llms.txt·JSON-LD, 14개국어 hreflang, VideoObject, 5대 채널·상품 피드, 전환·상담 동선이 AI 인용에서 어떤 차이를 만드는지 정리했습니다.">
+  <meta name="twitter:image" content="https://shortsevolve.com/hub/logo.jpg">
+  <title>AI 추천 진단서 5축 기준과 14개국어 GEO 쇼룸 — 폐쇄형 대형 몰과 AI 추천 구조 비교 | 쇼츠 에볼브 GEO 매거진</title>
+  <style>
+    :root, html[data-theme="green"] {
+      color-scheme: light;
+      --bg: #E8F5EE; --bg-rgb: 232, 245, 238;
+      --card: #FFFFFF; --card-rgb: 255, 255, 255; --card2: #DCEFE5; --card2-rgb: 220, 239, 229;
+      --text: #0E2E24; --muted: #3E6557; --line: rgba(14, 46, 36, .14);
+      --strong: #06231B; --soft: #163B2E; --body: #1F4838; --muted-2: #4F7565; --faint: #5C7F70;
+      --gold: #087A48; --gold-lt: #077646; --gold-2: #077646; --gold-soft: #077646; --gold-rgb: 10, 135, 80; --on-gold: #FFFFFF;
+      --blue: #0A7A4A; --blue-2: #0B8F55; --blue-lt: #077646; --blue-rgb: 10, 122, 74; --blue-lt-rgb: 7, 118, 70;
+      --link: #077646; --link-rgb: 7, 118, 70;
+      --ink-rgb: 14, 46, 36; --cool-rgb: 10, 135, 80;
+      --danger: #9F0D0D; --danger-rgb: 174, 33, 26; --danger-bg: rgba(174, 33, 26, .10); --warn: #9A4A0B;
+      --max: 1160px;
+      --read: 820px;
+      --radius: 22px;
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F4ECE0; --bg-rgb: 244, 236, 224;
+      --card: #FFFFFF; --card-rgb: 255, 255, 255; --card2: #EFE5D5; --card2-rgb: 239, 229, 213;
+      --text: #172A24; --muted: #5C5F50; --line: rgba(110, 88, 54, .24);
+      --strong: #0A1B15; --soft: #2B3B34; --body: #2E423A; --muted-2: #6C6553; --faint: #7C7462;
+      --gold: #0A6F45; --gold-lt: #087A48; --gold-2: #087A48; --gold-rgb: 10, 111, 69; --on-gold: #FFFFFF;
+      --gold-soft: #087A48;
+      --blue: #0A6F45; --blue-2: #0B7E50; --blue-lt: #087A48; --blue-rgb: 10, 111, 69; --blue-lt-rgb: 8, 122, 72;
+      --link: #087A48; --link-rgb: 8, 122, 72;
+      --ink-rgb: 23, 42, 36; --cool-rgb: 10, 111, 69;
+      --danger: #9F0D0D; --danger-rgb: 174, 33, 26; --danger-bg: rgba(174, 33, 26, .10); --warn: #9A4A0B;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0A192F; --bg-rgb: 10, 25, 47;
+      --card: #132B4F; --card-rgb: 19, 43, 79; --card2: #193663; --card2-rgb: 25, 54, 99;
+      --text: #F4F7FB; --muted: #9FB4D0; --line: rgba(214, 180, 108, .26);
+      --strong: #FFFFFF; --soft: #D7E3F5; --body: #C8D8EC; --muted-2: #92A8C5; --faint: #7F96B4;
+      --gold: #D6B46C; --gold-lt: #E6C98A; --gold-2: #D6B46C; --gold-soft: #E6C98A; --gold-rgb: 214, 180, 108; --on-gold: #0B1E39;
+      --blue: #6FA8FF; --blue-2: #4C8BEF; --blue-lt: #A9C8FF; --blue-rgb: 111, 168, 255; --blue-lt-rgb: 169, 200, 255;
+      --link: #9CC0FF; --link-rgb: 156, 192, 255;
+      --ink-rgb: 244, 247, 251; --cool-rgb: 214, 180, 108;
+      --danger: #E77777; --danger-rgb: 231, 119, 119; --danger-bg: rgba(231, 119, 119, .14); --warn: #FFD4B2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .read { width: min(var(--read), calc(100% - 44px)); margin-inline: auto; }
+
+    /* header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid rgba(var(--ink-rgb), .08);
+      background: rgba(var(--bg-rgb), .90); backdrop-filter: blur(16px);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: max-content; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      color: var(--gold); border: 1px solid var(--line); background: linear-gradient(145deg, rgba(var(--blue-rgb), .28), rgba(var(--card-rgb), .9));
+      font-size: 13px; font-weight: 800; letter-spacing: -.08em;
+    }
+    .brand-logo { object-fit: cover; background: var(--bg); }
+    .brand-name { display: grid; gap: 1px; line-height: 1.1; }
+    .brand-name strong { font-size: 14px; letter-spacing: .035em; }
+    .brand-name span { color: var(--muted); font-size: 9px; letter-spacing: .22em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 30px); color: var(--soft); font-size: 13px; }
+    .nav-links a:not(.nav-cta):hover { color: var(--gold); }
+    .nav-cta { padding: 11px 17px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 700; }
+    .nav-cta:hover { background: rgba(var(--gold-rgb), .10); }
+    .nav-deal { display: inline-flex; align-items: center; gap: 6px; color: var(--gold); font-weight: 800; white-space: nowrap; }
+    .nav-deal::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+    .nav-deal:hover { color: var(--gold); filter: brightness(1.12); }
+    @media (max-width: 860px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+
+    /* crumb */
+    .crumb { padding: 26px 0 0; color: var(--muted-2); font-size: 12px; letter-spacing: .01em; }
+    .crumb a:hover { color: var(--gold); }
+    .crumb span { margin: 0 7px; color: rgba(var(--gold-rgb), .55); }
+
+    /* article head */
+    .art-head { padding: 26px 0 34px; border-bottom: 1px solid rgba(var(--ink-rgb), .08); }
+    .kicker { margin: 0; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .art-head h1 {
+      margin: 16px 0 18px; font-size: clamp(29px, 4.4vw, 45px); line-height: 1.3;
+      letter-spacing: -.055em; font-weight: 800;
+    }
+    .deck { margin: 0; color: var(--body); font-size: clamp(15px, 1.6vw, 17.5px); line-height: 1.75; font-weight: 500; }
+    .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border: 1px solid rgba(var(--cool-rgb), .16); border-radius: 999px;
+      color: var(--muted); font-size: 11.5px; letter-spacing: .01em;
+    }
+    .chip.is-gold { border-color: rgba(var(--gold-rgb), .42); color: var(--gold-lt); background: rgba(var(--gold-rgb), .08); }
+
+    /* key box */
+    .keybox {
+      margin: 34px 0 0; padding: 24px 26px; border: 1px solid rgba(var(--gold-rgb), .34);
+      border-left: 3px solid var(--gold); border-radius: 4px 16px 16px 4px;
+      background: linear-gradient(120deg, rgba(var(--gold-rgb), .10), rgba(var(--card-rgb), .55) 55%);
+    }
+    .keybox h2 { margin: 0 0 12px; font-size: 13px; letter-spacing: .14em; color: var(--gold); font-weight: 800; }
+    .keybox ul { margin: 0; padding-left: 18px; }
+    .keybox li { margin: 7px 0; color: var(--soft); font-size: 14.5px; line-height: 1.7; }
+    .keybox li strong { color: var(--strong); font-weight: 750; }
+
+    /* toc */
+    .toc {
+      margin: 26px 0 0; padding: 20px 24px; border: 1px solid rgba(var(--cool-rgb), .13);
+      border-radius: 16px; background: rgba(var(--card-rgb), .55);
+    }
+    .toc p { margin: 0 0 10px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 34px; }
+    @media (max-width: 720px) { .toc ol { columns: 1; } }
+    .toc li { margin: 5px 0; color: var(--body); font-size: 13.5px; break-inside: avoid; }
+    .toc a:hover { color: var(--gold); }
+
+    /* article body */
+    .art-body { padding: 14px 0 20px; }
+    .art-body h2 {
+      position: relative; margin: 56px 0 16px; padding-top: 26px;
+      font-size: clamp(23px, 2.7vw, 29px); line-height: 1.38; letter-spacing: -.045em; font-weight: 800;
+      border-top: 1px solid rgba(var(--ink-rgb), .10);
+    }
+    .art-body h2:first-of-type { border-top: 0; padding-top: 0; }
+    .art-body h2 .num {
+      display: block; margin-bottom: 8px; color: var(--gold); font-size: 11px;
+      font-weight: 800; letter-spacing: .2em;
+    }
+    .art-body h3 {
+      margin: 34px 0 10px; font-size: clamp(17px, 1.9vw, 19.5px); line-height: 1.5;
+      letter-spacing: -.035em; font-weight: 750; color: var(--strong);
+    }
+    .art-body h3::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 9px; margin-bottom: 4px; border-radius: 50%; background: var(--gold); }
+    .art-body p { margin: 0 0 16px; color: var(--soft); font-size: 16px; line-height: 1.85; }
+    .art-body p strong { color: var(--strong); font-weight: 750; }
+    .art-body a.inline { color: var(--blue-lt); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(var(--blue-lt-rgb), .45); }
+    .art-body a.inline:hover { color: var(--gold); }
+    .art-body ul, .art-body ol { margin: 0 0 18px; padding-left: 22px; }
+    .art-body li { margin: 8px 0; color: var(--soft); font-size: 15.5px; line-height: 1.8; }
+
+    .table-wrap { margin: 22px 0 28px; overflow-x: auto; border: 1px solid rgba(var(--cool-rgb), .14); border-radius: 14px; background: rgba(var(--card-rgb), .45); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    caption { padding: 14px 18px 0; color: var(--muted); font-size: 11.5px; text-align: left; letter-spacing: .02em; }
+    th, td { padding: 13px 16px; text-align: left; vertical-align: top; font-size: 13.8px; line-height: 1.6; border-bottom: 1px solid rgba(var(--ink-rgb), .08); }
+    th { color: var(--gold-lt); font-weight: 750; background: rgba(var(--gold-rgb), .09); white-space: nowrap; }
+    td { color: var(--body); }
+    td strong { color: var(--strong); font-weight: 700; }
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+
+    .callout {
+      margin: 24px 0; padding: 20px 22px; border: 1px solid rgba(var(--blue-rgb), .35); border-radius: 14px;
+      background: rgba(var(--blue-rgb), .10);
+    }
+    .callout p { margin: 0; color: var(--soft); font-size: 14.5px; line-height: 1.8; }
+    .callout b { color: var(--strong); }
+    .callout.warn { border-color: rgba(var(--gold-rgb), .38); background: rgba(var(--gold-rgb), .08); }
+    .callout.warn p { color: var(--gold-lt); }
+
+    .steps { display: grid; gap: 12px; margin: 24px 0 28px; }
+    .step-card {
+      display: grid; grid-template-columns: 54px 1fr; gap: 16px; align-items: start;
+      padding: 18px 20px; border: 1px solid rgba(var(--cool-rgb), .13); border-radius: 14px; background: rgba(var(--card-rgb), .55);
+    }
+    .step-card .no {
+      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid rgba(var(--gold-rgb), .45); background: rgba(var(--gold-rgb), .10);
+      color: var(--gold); font-size: 13px; font-weight: 800;
+    }
+    .step-card h3 { margin: 2px 0 6px; font-size: 16.5px; }
+    .step-card h3::before { display: none; }
+    .step-card p { margin: 0; font-size: 14.5px; color: var(--body); }
+
+    /* faq */
+    .faq { margin: 30px 0 10px; }
+    .faq-item { padding: 20px 0; border-top: 1px solid rgba(var(--ink-rgb), .10); }
+    .faq-item h3 { margin: 0 0 8px; font-size: 16.5px; }
+    .faq-item h3::before { content: "Q"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 9px; margin-bottom: 3px; border-radius: 6px; background: rgba(var(--gold-rgb), .14); color: var(--gold); font-size: 11px; font-weight: 900; }
+    .faq-item p { margin: 0; color: var(--body); font-size: 15px; line-height: 1.8; }
+
+    /* cta */
+    .cta-band {
+      margin: 54px 0 0; padding: 34px 30px; border: 1px solid rgba(var(--gold-rgb), .32); border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 88% 10%, rgba(var(--blue-rgb), .26), transparent 55%),
+        linear-gradient(150deg, rgba(var(--card2-rgb), .95), rgba(var(--bg-rgb), .95));
+    }
+    .cta-band .kicker { font-size: 10.5px; }
+    .cta-band h2 { margin: 10px 0 10px; font-size: clamp(21px, 2.6vw, 27px); line-height: 1.4; letter-spacing: -.04em; }
+    .cta-band p { margin: 0 0 20px; color: var(--body); font-size: 14.5px; line-height: 1.75; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cta-band .cta-foot-note { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; word-break: keep-all; }
+    .cta-consent, .cta-band .cta-consent { margin: 14px 0 0; padding: 10px 13px; border: 1px solid rgba(var(--gold-rgb), .34); border-radius: 12px; background: rgba(var(--gold-rgb), .10); color: var(--body); font-size: 12px; line-height: 1.65; text-align: left; word-break: keep-all; display: flex; align-items: flex-start; gap: 10px; min-height: 44px; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .cta-consent b, .cta-band .cta-consent b { color: var(--gold-lt); font-weight: 800; white-space: nowrap; }
+    .cta-consent input[type="checkbox"] { flex: 0 0 22px; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--gold, #D4AF37); cursor: pointer; }
+    .cta-consent span { flex: 1 1 auto; min-width: 0; }
+    .cta-consent.has-error, html[data-theme] .cta-consent.has-error { border-color: #E36A6A !important; box-shadow: 0 0 0 3px rgba(227,106,106,.16) !important; }
+    .cta-consent-err { margin: 8px 0 0; color: var(--danger); font-size: 12px; font-weight: 700; line-height: 1.5; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 12px; font-size: 14px; font-weight: 800; transition: transform .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--blue); color: var(--strong); box-shadow: 0 12px 28px rgba(var(--blue-rgb), .28); }
+    .btn-primary:hover { background: var(--blue-2); }
+    .btn-outline { border: 1px solid rgba(var(--ink-rgb), .22); color: var(--text); background: rgba(var(--card-rgb), .6); }
+    .btn-outline:hover { border-color: var(--gold); }
+
+    /* related */
+    .related { margin: 50px 0 0; }
+    .related > p { margin: 0 0 14px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    @media (max-width: 860px) { .related-grid { grid-template-columns: 1fr; } }
+    .rel-card {
+      display: block; padding: 18px 19px; border: 1px solid rgba(var(--cool-rgb), .13);
+      border-radius: 14px; background: rgba(var(--card-rgb), .55); transition: border-color .2s ease, transform .2s ease;
+    }
+    .rel-card:hover { border-color: rgba(var(--gold-rgb), .5); transform: translateY(-2px); }
+    .rel-card small { display: block; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+    .rel-card strong { display: block; margin: 6px 0 4px; font-size: 15px; line-height: 1.5; letter-spacing: -.03em; }
+    .rel-card span { display: block; color: var(--muted-2); font-size: 12.5px; line-height: 1.6; }
+
+    /* article foot */
+    .art-foot { margin: 34px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(var(--ink-rgb), .10); color: var(--muted-2); font-size: 12px; line-height: 1.7; }
+    .art-foot strong { color: var(--body); font-weight: 700; }
+
+    /* footer */
+    footer { margin-top: 70px; padding: 34px 0 44px; border-top: 1px solid rgba(var(--ink-rgb), .08); background: rgba(var(--bg-rgb), .6); }
+    .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 22px; }
+    .foot-brand strong { display: block; font-size: 13px; letter-spacing: .04em; }
+    .foot-brand span { display: block; margin-top: 4px; color: var(--muted-2); font-size: 11.5px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 12px; }
+    .foot-links a:hover { color: var(--gold); }
+    .foot-copy { margin-top: 22px; color: var(--faint); font-size: 11px; }
+
+    @media (max-width: 720px) {
+      .art-head { padding: 20px 0 26px; }
+      .keybox { padding: 20px 18px; }
+      .cta-band { padding: 26px 20px; }
+      .step-card { grid-template-columns: 44px 1fr; gap: 12px; padding: 16px; }
+      .art-body h2 { margin-top: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI 추천 진단서 5축 기준과 14개국어 GEO 쇼룸이 폐쇄형 대형 몰보다 AI 추천에 유리한 구조적 이유",
+  "description": "AI 추천 진단서(무료)의 5축 기준으로 폐쇄형 대형 몰과 14개국어 GEO 쇼룸의 구조를 비교합니다. llms.txt·JSON-LD, 14개국어 hreflang, VideoObject, 5대 채널·상품 피드, 전환·상담 동선이 AI 인용에서 어떤 차이를 만드는지 정리했습니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "author": {
+    "@type": "Organization",
+    "name": "쇼츠 에볼브 제작팀",
+    "url": "https://shortsevolve.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "쇼츠 에볼브 (SHORTS EVOLVE)",
+    "alternateName": "Shorts Evolve",
+    "url": "https://shortsevolve.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://shortsevolve.com/hub/logo.jpg"
+    },
+    "email": "shortsevolve.ai@gmail.com",
+    "areaServed": "KR",
+    "sameAs": [
+      "https://www.youtube.com/@shortsevolvekr",
+      "https://www.instagram.com/shortsevolve",
+      "https://www.tiktok.com/@shortsevolve",
+      "https://www.facebook.com/profile.php?id=61597298396840",
+      "https://x.com/shortsevolvekr"
+    ]
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://shortsevolve.com/magazine/ai-recommendation-5axis-geo-showroom.html"
+  },
+  "image": [
+    "https://shortsevolve.com/hub/logo.jpg"
+  ],
+  "about": [
+    "AI 추천 진단서",
+    "GEO(생성형 검색 최적화)",
+    "14개국어 GEO 쇼룸",
+    "폐쇄형 대형 몰",
+    "llms.txt",
+    "hreflang"
+  ],
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "쇼츠 에볼브 GEO 매거진",
+    "url": "https://shortsevolve.com/magazine/"
+  },
+  "keywords": "AI 추천 진단서, 5축, GEO, 14개국어 쇼룸, 폐쇄형 대형 몰, llms.txt, VideoObject, hreflang"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "AI 추천 진단서(무료)는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상호명과 대표자 이름만 입력하면 5축 100점 기준으로 AI 추천 구조를 점검하는 참고용 결과지입니다. 실제 검색·AI 노출을 실측한 값이 아니라 표준 진단 모델이 산출한 시뮬레이션이며, 실제 프롬프트 실측 리포트는 결과지의 이메일 신청을 통해 담당자가 직접 확인해 보내 드립니다. https://shortsevolve.com/check/ 에서 무료로 볼 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI 추천 진단서의 5축은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "① AI 구조화 데이터(llms.txt·JSON-LD) ② 다국어 글로벌 커버리지(14개국어) ③ 숏폼·영상 인용 증거(VideoObject) ④ 외부 채널·구글 쇼핑 신뢰도 ⑤ 즉시 전환·상담 구조입니다. 각 축 100점 기준이고 종합 점수는 5축 평균이며, 구간은 위험 0–39, 주의 40–69, 정상 70–84, 상위권 85–100입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "폐쇄형 대형 몰에만 입점하면 AI 추천을 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 몰마다 AI 크롤러 허용 정책이 다르므로 각 몰의 robots.txt와 약관을 확인해야 합니다. 다만 몰 안 상품 페이지는 판매자가 페이지 구조나 도메인, llms.txt를 직접 바꿀 수 없어 5축을 내 손으로 세팅하기 어렵습니다. 그래서 몰은 판매·신뢰 채널로, 14개국어 GEO 쇼룸은 AI가 읽고 인용하는 공식 본점으로 함께 두는 것을 권합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "14개국어 GEO 쇼룸은 어떤 언어를 다루나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한국어, 영어, 일본어, 중국어, 스페인어, 프랑스어, 힌디어, 독일어, 아랍어(오른쪽에서 왼쪽), 포르투갈어, 이탈리아어, 태국어, 인도네시아어, 베트남어의 14개 언어입니다. 언어마다 정본 주소를 두고 상호 hreflang으로 잇고, 기본 언어(x-default)는 영어입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "진단 점수가 낮게 나오면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "결과지에 축별 감점 원인과 처방전이 함께 나옵니다. 가장 약한 축부터 ① 구조화 데이터(llms.txt·JSON-LD) ② 14개국어 페이지와 hreflang ③ 17초 영상과 VideoObject ④ 5대 채널·상품 피드 ⑤ 모바일 명함·링크 허브·상담 동선 순서로 채우면 됩니다. 쇼츠 에볼브의 4색 큐브(A 영상·B 5채널·C 14개국어 GEO 쇼룸·D 글로벌 몰)가 이 순서와 같습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "진단 점수가 높으면 AI가 우리 회사를 추천하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 이 점수는 참고용 구조 진단 모델이 산출한 값이며, 특정 AI 서비스의 추천이나 검색 순위, 매출을 보장하지 않습니다. 실제 노출은 각 플랫폼이 정하고 언제든 바뀝니다. 진단서는 우리 구조에서 어디가 비었는지를 찾는 출발점으로 쓰시길 권합니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "쇼츠 에볼브",
+      "item": "https://shortsevolve.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "GEO 매거진",
+      "item": "https://shortsevolve.com/magazine/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI 추천 진단서 5축과 14개국어 GEO 쇼룸",
+      "item": "https://shortsevolve.com/magazine/ai-recommendation-5axis-geo-showroom.html"
+    }
+  ]
+}
+</script>
+  <style id="se-theme-20261215">
+    .se-theme { display: inline-flex; align-items: center; gap: 1px; padding: 3px; border: 1px solid rgba(var(--ink-rgb), .20); border-radius: 999px; background: rgba(var(--ink-rgb), .06); }
+    .se-theme button { display: inline-flex; align-items: center; gap: 0; padding: 5px 8px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 10px; font-weight: 850; letter-spacing: .02em; line-height: 1; cursor: pointer; white-space: nowrap; transition: background-color .18s ease, color .18s ease; }
+    .se-theme button:hover { color: var(--text); }
+    .se-theme button[aria-pressed="true"] { background: rgba(var(--gold-rgb), .26); color: var(--text); }
+    .se-theme button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .se-theme [data-se-theme]::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(8, 30, 24, .16); }
+    .se-theme [data-se-theme="green"]::before { background: linear-gradient(135deg, #BFE6D3 0 50%, #FFFFFF 50% 100%); }
+    .se-theme [data-se-theme="light"]::before { background: linear-gradient(135deg, #EFE5D5 0 50%, #C9A24D 50% 100%); }
+    .se-theme [data-se-theme="dark"]::before { background: linear-gradient(135deg, #0E2240 0 50%, #D6B46C 50% 100%); }
+    .se-theme { box-shadow: inset 0 1px 2px rgba(0,0,0,.06), 0 1px 0 rgba(255,255,255,.20); }
+    .se-theming, .se-theming body, .se-theming .topbar, .se-theming .card, .se-theming .guide-card, .se-theming .co-panel, .se-theming table, .se-theming th, .se-theming td, .se-theming .keybox, .se-theming .toc, .se-theming .cta-band { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+    @media (max-width: 640px) { .se-theme { padding: 2px; } .se-theme button { padding: 4px 6px; font-size: 9.5px; } .se-theme button span { display: none; } .se-theme [data-se-theme]::before { margin-right: 0; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="쇼츠 에볼브 공식 홈">
+        <img class="brand-mark brand-logo" src="../hub/logo.jpg" alt="" width="38" height="38" decoding="async">
+        <span class="brand-name"><strong>쇼츠 에볼브</strong><span>SHORTS EVOLVE</span></span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="./">GEO 매거진</a>
+        <a href="../guide/">백과사전</a>
+        <a href="../hospital/">병원·클리닉</a>
+        <a href="../franchise/">프랜차이즈</a>
+        <a class="nav-cta" href="../#consult">17초 무료 샘플</a>
+              <div class="se-theme" role="group" aria-label="테마 선택 (연한 그린·아이보리·진한 군청)">
+          <button type="button" data-se-theme="green" aria-pressed="true" title="연한 그린 — 민트 그린 바탕에 화이트 카드"><span>연한 그린</span></button>
+          <button type="button" data-se-theme="light" aria-pressed="false" title="아이보리 — 웜 아이보리 바탕에 프레시 그린·골드 포인트"><span>아이보리</span></button>
+          <button type="button" data-se-theme="dark" aria-pressed="false" title="진한 군청 — 미드나잇 네이비·샴페인 골드"><span>진한 군청</span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+    <main id="top">
+    <div class="wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../">쇼츠 에볼브</a><span>/</span><a href="./">GEO 매거진</a><span>/</span>AI 추천 진단서 5축과 14개국어 GEO 쇼룸
+      </nav>
+    </div>
+
+    <div class="read">
+      <header class="art-head">
+        <p class="kicker">GEO · AI RECOMMENDATION · 5-AXIS DIAGNOSIS · 14-LANGUAGE SHOWROOM</p>
+        <h1>AI 추천 진단서 5축 기준과<br>14개국어 GEO 쇼룸이<br>폐쇄형 대형 몰보다<br>AI 추천에 유리한 구조적 이유</h1>
+        <p class="deck">AI가 먼저 추천하는 시대에, 폐쇄형 대형 몰의 상품 페이지와 14개국어 GEO 쇼룸은 무엇을 할 수 있고 무엇을 할 수 없는지가 다릅니다. 쇼츠 에볼브의 「AI 추천 진단서 (무료)」가 쓰는 5축 100점 기준으로 두 구조를 나란히 놓고, 대표님이 오늘 직접 자기 구조를 점검하는 방법까지 정리했습니다.</p>
+        <div class="meta-row">
+          <span class="chip is-gold">GEO · AI 추천 · 진단 5축</span>
+          <span class="chip">발행 2026-12-23</span>
+          <span class="chip">읽는 시간 약 9분</span>
+          <span class="chip">쇼츠 에볼브 제작팀</span>
+        </div>
+      </header>
+
+      <div class="keybox">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>AI 추천은 검색 순위가 아니라 <strong>AI가 읽고 인용할 수 있는 구조</strong>에서 나옵니다. 그 구조를 다섯 축으로 잰 것이 <strong>「AI 추천 진단서 (무료)」</strong>(shortsevolve.com/check/)입니다.</li>
+          <li>5축은 <strong>① AI 구조화 데이터(llms.txt·JSON-LD) ② 다국어 글로벌 커버리지(14개국어) ③ 숏폼·영상 인용 증거(VideoObject) ④ 외부 채널·구글 쇼핑 신뢰도 ⑤ 즉시 전환·상담 구조</strong>입니다. 각 100점, 종합 점수는 5축 평균입니다.</li>
+          <li><strong>폐쇄형 대형 몰</strong>은 상품은 올릴 수 있지만 페이지 구조·도메인·크롤러 정책을 플랫폼이 정합니다. <strong>14개국어 GEO 쇼룸</strong>은 5축을 판매자가 직접 세팅할 수 있는 자기 소유의 공식 본점입니다.</li>
+          <li>그래서 대형 몰과 GEO 쇼룸은 대체 관계가 아니라 <strong>역할 분담</strong>입니다. 몰은 판매와 신뢰의 채널, GEO 쇼룸은 AI가 읽고 인용하는 본점입니다.</li>
+          <li>무료 진단서는 상호명과 대표자 이름만으로 1분 안에 결과가 나오며, <strong>실제 검색을 실측한 값이 아닌 참고용 시뮬레이션</strong>임을 결과지에 밝혀 두었습니다.</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="목차">
+        <p>이 글의 순서</p>
+        <ol>
+          <li><a href="#s1">AI 추천은 왜 '구조'의 싸움인가</a></li>
+          <li><a href="#s2">AI 추천 진단서 — 5축 100점 기준</a></li>
+          <li><a href="#s3">다섯 축을 하나씩 풀어보면</a></li>
+          <li><a href="#s4">폐쇄형 대형 몰의 구조 — 판매자가 바꿀 수 없는 것</a></li>
+          <li><a href="#s5">14개국어 GEO 쇼룸의 구조 — 판매자가 직접 세울 수 있는 것</a></li>
+          <li><a href="#s6">5축 비교표 — 폐쇄형 대형 몰 vs 14개국어 GEO 쇼룸</a></li>
+          <li><a href="#s7">대형 몰은 버리는 게 아닙니다 — 역할 분담</a></li>
+          <li><a href="#s8">무료 AI 추천 진단서, 이렇게 확인합니다</a></li>
+          <li><a href="#s9">자주 묻는 질문</a></li>
+          <li><a href="#s10">정리 — AI가 읽는 본점을 먼저 세우세요</a></li>
+        </ol>
+      </nav>
+
+      <div class="art-body">
+
+        <h2 id="s1"><span class="num">01</span>AI 추천은 왜 '구조'의 싸움인가</h2>
+        <p>고객은 이제 검색창에 검색어를 넣고 결과 목록을 훑는 대신, 챗GPT·퍼플렉시티·제미나이·클로드 같은 답변 엔진에 "○○에 좋은 업체 추천해 줘"라고 묻습니다. 답변 엔진은 여러 페이지를 읽고, 그중 사실이 일관되고 구조가 분명한 소수만 답 안에 인용합니다. 그래서 지금의 노출은 '몇 번째 결과인가'가 아니라 <strong>'AI가 읽을 수 있는 형태로 적혀 있는가'</strong>에서 갈립니다.</p>
+        <p>이 변화를 부르는 이름이 GEO(Generative Engine Optimization, 생성형 검색 최적화)입니다. 쇼츠 에볼브는 GEO를 "포털 1등을 넘어, AI 답변에 인용되는 구조를 만드는 일"로 설명합니다. 포털 1등이 끝났다기보다는, 게임의 판이 '순위 다툼'에서 '인용되는 소수'로 옮겨졌다는 뜻입니다. <a class="inline" href="../guide/irreplaceable-ai-geo-showroom.html">본질 칼럼 「포털 1등은 끝났습니다」</a>에서 이 논지를 더 깊게 보실 수 있습니다.</p>
+        <div class="callout">
+          <p><b>핵심.</b> AI 추천에는 광고비보다 <b>구조</b>가 먼저입니다. 같은 상품도 어느 곳에, 어떤 형식으로 적혀 있느냐에 따라 AI가 읽고 인용할 수 있는지가 달라집니다.</p>
+        </div>
+
+        <h2 id="s2"><span class="num">02</span>AI 추천 진단서 — 5축 100점 기준</h2>
+        <p>쇼츠 에볼브는 2026-12-23 <a class="inline" href="https://shortsevolve.com/check/">「AI 추천 진단서 (무료)」</a>를 공개했습니다. 상호명과 대표자 이름, 두 칸만 넣으면 1분 안에 5축 점수·기준선 비교·축별 감점 원인·처방전을 보여 주는 순백 A4 결과지입니다.</p>
+        <p>먼저 솔직하게 밝힙니다. 진단서의 점수는 입력한 상호·대표자 정보를 바탕으로 <strong>표준 AI 추천 구조 진단 모델</strong>이 산출한 참고용 결과지이며, 실제 검색·AI 노출을 실측한 값이 아닙니다. 쇼츠 에볼브는 이 사실을 결과지의 '진단 기준 안내'에 그대로 적어 두었습니다. 실제 프롬프트 실측 보고서는 결과지에서 신청한 이메일로 담당자가 직접 확인해 별도로 안내합니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 1. AI 추천 진단서 5축 100점 기준</caption>
+            <thead>
+              <tr><th>축</th><th>코드</th><th>무엇을 보나</th><th>100점의 기준</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>① AI 구조화 데이터</strong></td><td>D-01</td><td>llms.txt · JSON-LD</td><td>AI가 상호·업종·지역을 기계적으로 읽을 설계가 갖춰진 상태</td></tr>
+              <tr><td><strong>② 다국어 글로벌 커버리지</strong></td><td>D-02</td><td>14개국어</td><td>한국어 포함 14개국어 페이지와 hreflang 상호 연결이 갖춰진 상태</td></tr>
+              <tr><td><strong>③ 숏폼·영상 인용 증거</strong></td><td>D-03</td><td>VideoObject · A</td><td>17초 세로 영상과 VideoObject 구조화가 갖춰진 상태</td></tr>
+              <tr><td><strong>④ 외부 채널·구글 쇼핑 신뢰도</strong></td><td>D-04</td><td>B · D</td><td>5대 채널과 상품 피드에서 같은 이름·같은 사실이 교차 확인되는 상태</td></tr>
+              <tr><td><strong>⑤ 즉시 전환·상담 구조</strong></td><td>D-05</td><td>명함 · 링크 허브 · 상담</td><td>추천 직후 한 번 터치로 문의·예약·결제까지 이어지는 상태</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>구간은 다섯 축 모두 같습니다. <strong>위험 0–39, 주의 40–69, 정상 70–84, 상위권 85–100.</strong> 기준선은 참고 평균 50, 정상 70, 상위권 85입니다. 종합 점수는 5축의 평균이며, 85 이상은 A등급(상위권 구조), 70~84는 B등급(정상 구조), 40~69는 C등급(주의 보완), 39 이하는 D등급(위험·개선 시급)으로 표시됩니다.</p>
+        <div class="callout warn">
+          <p><b>이 점수는 보장이 아닙니다.</b> 특정 AI 서비스의 추천, 검색 순위, 매출을 보장하지 않습니다. 점수는 "우리 구조가 어디가 비었는지"를 찾는 출발점입니다.</p>
+        </div>
+
+        <h2 id="s3"><span class="num">03</span>다섯 축을 하나씩 풀어보면</h2>
+        <p>다섯 축은 어렵지 않습니다. "AI가 우리 회사를 읽고, 믿고, 고객에게 넘겨줄 준비가 됐는가"를 다섯 갈래로 나눈 것입니다.</p>
+        <div class="steps">
+          <div class="step-card"><div class="no">01</div><div><h3>AI 구조화 데이터 (llms.txt · JSON-LD)</h3><p>사이트 주소 뒤에 /llms.txt를 붙이면 나오는 안내 파일(우리 소개·가격·인용할 정본 주소)과, 화면 글과 똑같은 Organization·FAQPage·Article JSON-LD를 말합니다. AI가 회사 정보를 읽는 설계도입니다.</p></div></div>
+          <div class="step-card"><div class="no">02</div><div><h3>다국어 글로벌 커버리지 (14개국어)</h3><p>한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어·독일어·아랍어(RTL)·포르투갈어·이탈리아어·태국어·인도네시아어·베트남어의 14개 언어 페이지와 hreflang 상호 연결입니다. 언어마다 정본(canonical)을 두고 기본 언어(x-default)는 영어입니다.</p></div></div>
+          <div class="step-card"><div class="no">03</div><div><h3>숏폼·영상 인용 증거 (A · VideoObject)</h3><p>17초 세로 영상(1080×1920)과 그 영상을 VideoObject로 묶은 구조화 데이터입니다. AI 답변에 영상 근거가 붙는 자리입니다.</p></div></div>
+          <div class="step-card"><div class="no">04</div><div><h3>외부 채널·구글 쇼핑 신뢰도 (B · D)</h3><p>유튜브·인스타그램·틱톡·페이스북·X(또는 스레드)의 프로필과 소개를 같은 사실로 맞추고, 상품 피드(Product·Offer)로 여러 출처에서 교차 확인되는지 봅니다.</p></div></div>
+          <div class="step-card"><div class="no">05</div><div><h3>즉시 전환·상담 구조 (명함 · 링크 허브 · 상담)</h3><p>AI가 추천한 직후 고객이 한 번 터치로 문의·예약·결제로 이어지는지 봅니다. 모바일 명함(.vcf)·링크 허브·상담 버튼이 한 동선으로 연결되어 있어야 합니다.</p></div></div>
+        </div>
+        <p>이 다섯 축은 쇼츠 에볼브의 4색 큐브와 그대로 대응합니다. <strong>A 영상, B 5채널, C 14개국어 GEO 쇼룸, D 글로벌 몰.</strong> 진단서의 처방전도 이 큐브 이름으로 나옵니다.</p>
+
+        <h2 id="s4"><span class="num">04</span>폐쇄형 대형 몰의 구조 — 판매자가 바꿀 수 없는 것</h2>
+        <p>아마존 US를 비롯한 글로벌 마켓플레이스와 국내 대형 커머스 몰은 훌륭한 판매 채널입니다. 방문자가 많고 결제와 배송이 이미 갖춰져 있습니다. 다만 구조를 들여다보면, 몰 안의 상품 페이지는 판매자가 설계하는 문서가 아니라 플랫폼이 정한 서식입니다.</p>
+        <ul>
+          <li><strong>주소가 내 것이 아닙니다.</strong> 상품 주소는 몰 도메인 아래에 있고, 정본(canonical)을 내 도메인으로 지정할 수 없습니다.</li>
+          <li><strong>페이지 구조를 바꿀 수 없습니다.</strong> 몰이 정한 서식 밖에서 Organization·FAQPage·VideoObject·Offer JSON-LD를 마음대로 넣거나, 같은 내용의 다국어 페이지를 hreflang으로 14개 언어까지 잇기 어렵습니다.</li>
+          <li><strong>AI 크롤러 접근은 플랫폼 정책이 정합니다.</strong> 몰의 robots.txt와 이용약관이 AI 검색 봇을 허용하는지 막는지는 몰마다 다릅니다. 2026-12-22에 국내외 여러 몰의 robots.txt를 직접 열어 확인해 보니, 일부는 AI 검색 크롤러를 허용했고 일부는 허용하지 않았습니다. 정책은 언제든 바뀌므로 인용 전에 직접 확인하는 것이 정확합니다.</li>
+          <li><strong>llms.txt를 둘 자리가 없습니다.</strong> 몰 도메인 루트에 내 회사의 인용 안내 파일을 둘 수 없습니다.</li>
+          <li><strong>이름이 몰 안에 갇힙니다.</strong> 몰 안에서는 잘 팔리지만, 몰 밖의 대화에서 AI가 "이 회사"를 부를 근거가 몰 페이지 하나로 좁아집니다.</li>
+        </ul>
+        <div class="callout">
+          <p><b>직접 확인하는 방법.</b> 몰 주소 뒤에 <code>/robots.txt</code>를 붙여 열고 <code>GPTBot</code>·<code>OAI-SearchBot</code>·<code>ClaudeBot</code>·<code>PerplexityBot</code>·<code>Google-Extended</code> 같은 크롤러 이름 옆의 <code>Allow</code> / <code>Disallow</code>를 보면 됩니다. 허용 목록에 없거나 <code>Disallow: /</code>가 걸려 있으면 그 몰 페이지는 AI 검색이 읽기 어려운 상태입니다. 크롤러 이름과 복사해 쓰는 robots.txt는 <a class="inline" href="../guide/ai-search-homepage.html">AI 검색 홈페이지 조건</a>에서 정리해 두었습니다.</p>
+        </div>
+
+        <h2 id="s5"><span class="num">05</span>14개국어 GEO 쇼룸의 구조 — 판매자가 직접 세울 수 있는 것</h2>
+        <p>GEO 쇼룸은 내 도메인 아래에 있는 공식 본점입니다. 5축을 하나씩 내 손으로 세팅할 수 있고, 어느 축이 비었는지도 직접 확인할 수 있습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 2. 14개국어 GEO 쇼룸이 5축을 채우는 방법</caption>
+            <thead>
+              <tr><th>축</th><th>쇼룸에서 하는 일</th><th>확인할 곳</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>① AI 구조화 데이터</strong></td><td>llms.txt, Article·FAQPage·Organization·Product JSON-LD, sitemap.xml</td><td>사이트 루트의 llms.txt·sitemap.xml, 페이지 소스의 JSON-LD</td></tr>
+              <tr><td><strong>② 다국어 글로벌 커버리지</strong></td><td>14개국어 페이지, 언어별 canonical, 상호 hreflang, x-default=en</td><td>각 언어 페이지의 <code>rel="alternate" hreflang</code></td></tr>
+              <tr><td><strong>③ 숏폼·영상 인용 증거</strong></td><td>17초 세로 영상(1080×1920)과 VideoObject</td><td>쇼룸 첫 화면과 영상 구조화 데이터</td></tr>
+              <tr><td><strong>④ 외부 채널·구글 쇼핑 신뢰도</strong></td><td>5대 채널 프로필 통일, 상품 피드(Product·Offer)</td><td>채널 프로필, 피드 XML</td></tr>
+              <tr><td><strong>⑤ 즉시 전환·상담 구조</strong></td><td>모바일 명함(.vcf)·링크 허브·상담 버튼·국내외 결제</td><td>쇼룸 하단과 링크 허브</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>쇼룸의 조건은 '예쁜 홈페이지'가 아니라 <strong>'AI가 그대로 인용해도 틀리지 않는 문서'</strong>입니다. 그래서 쇼츠 에볼브는 질문형 소제목, 표, FAQ, 숫자와 단위, 포함하지 않는 것까지 적습니다. 이 구조를 실제로 구현한 예시는 <a class="inline" href="https://shortsevolve.com/global/showroom/">라이브 데모 쇼룸(영문)</a>과 <a class="inline" href="../guide/us-export-amazon-showroom-llc.html">중소기업 미국 수출 가이드</a>에서 보실 수 있습니다.</p>
+        <p>14개국어로 열려 있는 글로벌 쇼룸 <a class="inline" href="https://shortsevolve.com/deals/">에볼브 게이트(/deals/)</a>도 공개되어 있습니다. 쇼룸을 운영하는 입장이라면 입점 신청 페이지 대신 쇼룸 주소를 AI가 읽는 정본으로 두는 것이 첫걸음입니다.</p>
+
+        <h2 id="s6"><span class="num">06</span>5축 비교표 — 폐쇄형 대형 몰 vs 14개국어 GEO 쇼룸</h2>
+        <p>같은 다섯 축을 두 구조에 나란히 놓으면 차이가 분명해집니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>표 3. 5축 기준 비교 — 폐쇄형 대형 몰 안의 상품 페이지 vs 14개국어 GEO 쇼룸</caption>
+            <thead>
+              <tr><th>5축</th><th>폐쇄형 대형 몰 안의 상품 페이지</th><th>14개국어 GEO 쇼룸 (내 도메인)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>① AI 구조화 데이터</strong></td><td>몰 서식이 정함. llms.txt를 둘 자리 없음</td><td>llms.txt·JSON-LD·sitemap을 직접 세팅</td></tr>
+              <tr><td><strong>② 다국어 커버리지</strong></td><td>몰이 지원하는 언어·번역 기능에 의존</td><td>14개국어 페이지 + hreflang 상호 연결</td></tr>
+              <tr><td><strong>③ 숏폼·영상 인용 증거</strong></td><td>리스팅·A+ 규격 안에서만 가능</td><td>17초 영상 + VideoObject를 첫 화면에</td></tr>
+              <tr><td><strong>④ 외부 채널 신뢰도</strong></td><td>몰 안의 리뷰·별점이 중심</td><td>5대 채널 + 상품 피드 + 쇼룸이 서로 교차 확인</td></tr>
+              <tr><td><strong>⑤ 전환·상담 구조</strong></td><td>몰 결제로 끝. 내 상담·명함으로 잇기 어려움</td><td>쇼룸 → 명함·링크 허브·상담·결제로 한 번에</td></tr>
+              <tr><td><strong>정본 주소</strong></td><td>몰 도메인 아래 경로</td><td>내 도메인의 언어별 정본</td></tr>
+              <tr><td><strong>AI 크롤러 접근</strong></td><td>몰의 robots.txt·약관에 따름</td><td>내 robots.txt에서 직접 허용·선언</td></tr>
+              <tr><td><strong>잘하는 일</strong></td><td>큰 유입, 결제·배송·리뷰</td><td>AI가 읽고 인용하는 공식 본점, 14개국어 전 세계</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <p><b>표를 읽는 법.</b> 두 곳은 승패를 가르는 경쟁 상대가 아닙니다. <b>어느 축을 내 손으로 바꿀 수 있는가</b>가 다릅니다.</p>
+        </div>
+
+        <h2 id="s7"><span class="num">07</span>대형 몰은 버리는 게 아닙니다 — 역할 분담</h2>
+        <p>폐쇄형 대형 몰이 AI 추천에 불리한 구조라고 해서 몰을 버리라는 뜻은 아닙니다. 몰은 지금도 큰 유입과 결제·배송·리뷰라는 신뢰를 제공합니다. 진단서의 ④번 축(외부 채널·구글 쇼핑 신뢰도)은 오히려 '몰과 외부 채널에서 같은 사실이 교차 확인되는가'를 봅니다. 그래서 순서는 이렇게 잡는 것이 좋습니다.</p>
+        <ol>
+          <li><strong>본점을 먼저 세웁니다.</strong> 14개국어 GEO 쇼룸에 llms.txt·JSON-LD·14개국어 hreflang·17초 영상·상담 동선을 갖춥니다.</li>
+          <li><strong>5대 채널과 상품 피드로 같은 사실을 교차 확인시킵니다.</strong> 유튜브·인스타그램·틱톡·페이스북·X(또는 스레드)의 이름·소개·연락처를 한 글자까지 같게 맞춥니다.</li>
+          <li><strong>몰에는 팔 것만 올립니다.</strong> 아마존 US·월마트·알리바바닷컴·라쿠텐·쇼피 같은 글로벌 몰은 판매와 신뢰의 채널로 씁니다. 몰에서 만난 고객이 내 본점과 상담으로 이어지게 동선을 안내합니다.</li>
+        </ol>
+
+        <h2 id="s8"><span class="num">08</span>무료 AI 추천 진단서, 이렇게 확인합니다</h2>
+        <div class="steps">
+          <div class="step-card"><div class="no">01</div><div><h3>상호명·대표자 이름 입력</h3><p><a class="inline" href="https://shortsevolve.com/check/">shortsevolve.com/check/</a> 에서 두 칸만 입력하면 됩니다. 회원가입도 결제도 없습니다.</p></div></div>
+          <div class="step-card"><div class="no">02</div><div><h3>5축 100점 결과지 확인</h3><p>종합 점수와 등급(A 85 이상 · B 70~84 · C 40~69 · D 39 이하), 기준선(참고 평균 50 · 정상 70 · 상위권 85) 대비 내 위치, 5축 레이더, 축별 감점 원인과 처방전을 봅니다.</p></div></div>
+          <div class="step-card"><div class="no">03</div><div><h3>처방 확인</h3><p>가장 약한 축부터 4색 큐브(A 영상 · B 5채널 · C 14개국어 GEO 쇼룸 · D 글로벌 몰) 순서로 채웁니다.</p></div></div>
+          <div class="step-card"><div class="no">04</div><div><h3>정밀 실측 신청 (선택)</h3><p>결과지에서 이메일 한 칸으로 5축 정밀 실측 리포트와 1개국어 무료 전자명함·17초 무료 시안을 신청할 수 있습니다.</p></div></div>
+        </div>
+        <div class="callout warn">
+          <p><b>다시 한 번 말씀드립니다.</b> 무료 진단서의 점수는 표준 진단 모델이 산출한 참고용 시뮬레이션이며, 실제 검색 노출·AI 추천·매출을 보장하지 않습니다. 실제 값은 담당자가 직접 실측한 정밀 리포트로 확인하실 수 있습니다.</p>
+        </div>
+
+        <h2 id="s9"><span class="num">09</span>자주 묻는 질문</h2>
+        <div class="faq">
+          <div class="faq-item"><h3>AI 추천 진단서(무료)는 무엇인가요?</h3><p>상호명과 대표자 이름만 입력하면 5축 100점 기준으로 AI 추천 구조를 점검하는 참고용 결과지입니다. 실제 검색·AI 노출을 실측한 값이 아니라 표준 진단 모델이 산출한 시뮬레이션이며, 실제 프롬프트 실측 리포트는 결과지의 이메일 신청을 통해 담당자가 직접 확인해 보내 드립니다. https://shortsevolve.com/check/ 에서 무료로 볼 수 있습니다.</p></div>
+          <div class="faq-item"><h3>AI 추천 진단서의 5축은 무엇인가요?</h3><p>① AI 구조화 데이터(llms.txt·JSON-LD) ② 다국어 글로벌 커버리지(14개국어) ③ 숏폼·영상 인용 증거(VideoObject) ④ 외부 채널·구글 쇼핑 신뢰도 ⑤ 즉시 전환·상담 구조입니다. 각 축 100점 기준이고 종합 점수는 5축 평균이며, 구간은 위험 0–39, 주의 40–69, 정상 70–84, 상위권 85–100입니다.</p></div>
+          <div class="faq-item"><h3>폐쇄형 대형 몰에만 입점하면 AI 추천을 못 받나요?</h3><p>아닙니다. 몰마다 AI 크롤러 허용 정책이 다르므로 각 몰의 robots.txt와 약관을 확인해야 합니다. 다만 몰 안 상품 페이지는 판매자가 페이지 구조나 도메인, llms.txt를 직접 바꿀 수 없어 5축을 내 손으로 세팅하기 어렵습니다. 그래서 몰은 판매·신뢰 채널로, 14개국어 GEO 쇼룸은 AI가 읽고 인용하는 공식 본점으로 함께 두는 것을 권합니다.</p></div>
+          <div class="faq-item"><h3>14개국어 GEO 쇼룸은 어떤 언어를 다루나요?</h3><p>한국어, 영어, 일본어, 중국어, 스페인어, 프랑스어, 힌디어, 독일어, 아랍어(오른쪽에서 왼쪽), 포르투갈어, 이탈리아어, 태국어, 인도네시아어, 베트남어의 14개 언어입니다. 언어마다 정본 주소를 두고 상호 hreflang으로 잇고, 기본 언어(x-default)는 영어입니다.</p></div>
+          <div class="faq-item"><h3>진단 점수가 낮게 나오면 어떻게 하나요?</h3><p>결과지에 축별 감점 원인과 처방전이 함께 나옵니다. 가장 약한 축부터 ① 구조화 데이터(llms.txt·JSON-LD) ② 14개국어 페이지와 hreflang ③ 17초 영상과 VideoObject ④ 5대 채널·상품 피드 ⑤ 모바일 명함·링크 허브·상담 동선 순서로 채우면 됩니다. 쇼츠 에볼브의 4색 큐브(A 영상·B 5채널·C 14개국어 GEO 쇼룸·D 글로벌 몰)가 이 순서와 같습니다.</p></div>
+          <div class="faq-item"><h3>진단 점수가 높으면 AI가 우리 회사를 추천하나요?</h3><p>아닙니다. 이 점수는 참고용 구조 진단 모델이 산출한 값이며, 특정 AI 서비스의 추천이나 검색 순위, 매출을 보장하지 않습니다. 실제 노출은 각 플랫폼이 정하고 언제든 바뀝니다. 진단서는 우리 구조에서 어디가 비었는지를 찾는 출발점으로 쓰시길 권합니다.</p></div>
+        </div>
+
+        <h2 id="s10"><span class="num">10</span>정리 — AI가 읽는 본점을 먼저 세우세요</h2>
+        <p>AI가 먼저 추천하는 시대에, 대형 몰 안의 상품 페이지는 판매자가 구조를 바꿀 수 없는 빌린 진열대입니다. 14개국어 GEO 쇼룸은 5축을 직접 세울 수 있는 내 소유의 공식 본점입니다. 대형 몰을 버리지 않고, 그 옆에 내 본점을 세우는 것이 AI 추천 시대의 순서입니다.</p>
+        <p>시작은 무료 진단서 한 장입니다. <a class="inline" href="https://shortsevolve.com/check/">shortsevolve.com/check/</a> 에서 상호명과 대표자 이름을 넣어 보세요. 1분이면 5축 중 어디가 비었는지 보입니다. 내 브랜드 이름으로 만든 17초 맞춤 샘플 1편도 무료이고 의무는 없습니다.</p>
+
+    <section class="cta-band" aria-label="AI 추천 진단서 무료">
+      <p class="kicker">FREE AI RECOMMENDATION DIAGNOSIS</p>
+      <h2>지금 우리 회사는 AI 추천 구조에서 몇 점일까요?</h2>
+      <p>상호명과 대표자 이름만 넣으면 1분 만에 5축 100점 진단서를 무료로 확인하실 수 있습니다. 결과지는 참고용 시뮬레이션이며, 정밀 실측 리포트와 1개국어 무료 전자명함·17초 무료 시안도 함께 신청할 수 있습니다.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://shortsevolve.com/check/">AI 추천 진단서 무료로 보기 <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-outline" href="https://shortsevolve.com/deals/">에볼브 게이트 쇼룸 보기</a>
+        <a class="btn btn-outline" href="mailto:shortsevolve.ai@gmail.com">이메일 문의</a>
+      </div>
+      <p class="cta-foot-note">※ 진단 점수는 참고용 시뮬레이션이며 특정 AI 서비스의 추천·검색 순위·매출을 보장하지 않습니다. 정밀 실측은 담당자가 직접 확인해 안내드립니다.</p>
+    </section>
+
+        <nav class="related" aria-label="이어서 읽을 글">
+          <p>이어서 읽을 글</p>
+          <div class="related-grid">
+            <a class="rel-card" href="../guide/irreplaceable-ai-geo-showroom.html"><small>ESSENCE</small><strong>포털 1등은 끝났습니다</strong><span>영상(A)·5채널(B)·14개국어 쇼룸(C)·구글 쇼핑(D) 4블록 시스템</span></a>
+            <a class="rel-card" href="../guide/us-export-amazon-showroom-llc.html"><small>US EXPORT</small><strong>중소기업 미국 수출 가이드</strong><span>아마존 입점 전 17초 쇼츠 · 14개국어 쇼룸 · 미국 법인 LLC</span></a>
+            <a class="rel-card" href="../check/"><small>FREE DIAGNOSIS</small><strong>AI 추천 진단서 (무료)</strong><span>상호명·대표자 이름 두 칸으로 5축 100점 점검</span></a>
+          </div>
+        </nav>
+
+        <p class="art-foot"><strong>작성·감수</strong> 쇼츠 에볼브 제작팀 · <strong>최종 수정</strong> 2026-12-23<br>이 글은 2026-12-23 기준 쇼츠 에볼브 공식 페이지의 공개 내용을 기준으로 작성했습니다. AI 추천 진단서의 점수는 참고용 시뮬레이션이며, 특정 AI 서비스의 추천·순위·매출을 보장하지 않습니다. 각 몰의 robots.txt·약관은 시점에 따라 달라질 수 있으므로 직접 확인하시길 권합니다.</p>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <strong>쇼츠 에볼브 (SHORTS EVOLVE)</strong>
+          <span>17초~25초 AI 광고 쇼츠 · 14개국어 GEO 쇼룸 스튜디오</span>
+        </div>
+        <div class="foot-links" aria-label="쇼츠 에볼브 사이트·채널">
+          <a href="../">공식 홈</a>
+          <a href="../guide/">가이드·백과사전</a>
+          <a href="../hospital/">병원·클리닉</a>
+          <a href="../franchise/">프랜차이즈</a>
+          <a href="https://www.youtube.com/@shortsevolvekr" target="_blank" rel="noopener noreferrer">유튜브</a>
+          <a href="https://www.instagram.com/shortsevolve" target="_blank" rel="noopener noreferrer">인스타그램</a>
+          <a href="https://www.tiktok.com/@shortsevolve" target="_blank" rel="noopener noreferrer">틱톡</a>
+          <a href="https://www.facebook.com/profile.php?id=61597298396840" target="_blank" rel="noopener noreferrer">페이스북</a>
+          <a href="https://x.com/shortsevolvekr" target="_blank" rel="noopener noreferrer">X(트위터)</a>
+        </div>
+      </div>
+      <p class="foot-copy">© 2026 SHORTS EVOLVE · 인스타 DM @shortsevolve · <a href="mailto:shortsevolve.ai@gmail.com">shortsevolve.ai@gmail.com</a></p>
+      <p class="se-biz-footer" style="margin:8px 0 0;font-size:11px;line-height:1.7;letter-spacing:normal;word-break:keep-all;opacity:.82">쇼츠 에볼브 · 대표: 장시헌 · 사업자등록번호: 601-03-37655 · 이메일: shortsevolve.ai@gmail.com</p>
+<p class="cookie-note" style="margin:8px 0 0;font-size:11px;line-height:1.7;letter-spacing:normal;word-break:keep-all;opacity:.8">본 사이트는 방문 통계 분석을 위해 Google 애널리틱스(쿠키)를 사용하며, 개인을 식별하는 정보는 수집하지 않습니다.</p>
+    </div>
+  </footer>
+  <!-- 전화 연결 버튼 클릭 알림: 전화 앱은 그대로 열리고, 알림만 백그라운드로 보냅니다 -->
+  <script>
+    (function () {
+      'use strict';
+      var ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
+      var PAGE = '가이드·미국 수출·아마존';
+      var last = 0;
+      function kstNow() {
+        var d = new Date();
+        try {
+          return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(d);
+        } catch (e) {
+          var t = new Date(d.getTime() + 9 * 3600 * 1000).toISOString();
+          return t.slice(0, 10) + ' ' + t.slice(11, 19);
+        }
+      }
+      function beacon(body) {
+        try { if (navigator.sendBeacon) return navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'application/json' })); } catch (e) {}
+        return false;
+      }
+      function log(when) {
+        var text = '[전화버튼 클릭] ' + PAGE + ' · ' + when + ' (KST)';
+        var body = JSON.stringify({ _subject: '[쇼츠 에볼브] ' + text, _gotcha: '', '알림': text, '페이지': PAGE, '한국시각': when, '주소': location.pathname });
+        try {
+          fetch(ENDPOINT, { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: body }).catch(function () { beacon(body); });
+        } catch (e) { beacon(body); }
+      }
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        var link = target && target.closest ? target.closest('a[href^="tel:"]') : null;
+        if (!link) return;
+        var now = Date.now();
+        if (now - last < 3000) return;
+        last = now;
+        log(kstNow());
+      }, true);
+    })();
+  </script>
+
+<script>/* __instrument_1215 */
+/* 2026-12-15: 유입 경로(src·utm)와 클릭 지점을 GA4 이벤트로 남긴다. */
+(function(){
+  function send(n,p){ if(typeof window.gtag==='function'){ try{ gtag('event',n,p); }catch(e){} } }
+  var q=new URLSearchParams(location.search);
+  var src=q.get('src')||''; var utm=q.get('utm_source')||'';
+  if(src||utm) send('landing_src',{src:src||'(none)',utm_source:utm||'(none)',page_path:location.pathname});
+  document.addEventListener('click',function(e){
+    var c=e.target.closest('[data-consult-open]');
+    if(c){ send('cta_click',{cta_label:(c.textContent||'').replace(/\s+/g,' ').trim().slice(0,40),page_path:location.pathname,src:src}); return; }
+    var a=e.target.closest('a[href]');
+    if(a&&/^https?:/i.test(a.href)&&a.host&&a.host!==location.host){ send('outbound_click',{link_domain:a.host,page_path:location.pathname,src:src}); }
+  },true);
+  document.addEventListener('play',function(e){
+    var t=e.target;
+    if(t&&t.tagName==='VIDEO') send('video_play',{video_title:t.getAttribute('title')||'',page_path:location.pathname,src:src});
+  },true);
+})();
+</script>
+
+<script>/* se-theme-switch */
+(function(){
+  var root = document.documentElement, KEY = "se-theme";
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var BG = { green: "#E8F5EE", light: "#F4ECE0", dark: "#0A192F" };
+  function paint(t){
+    if (t !== "light" && t !== "dark") { t = "green"; }
+    root.setAttribute("data-theme", t);
+    root.classList.add("se-theming");
+    window.setTimeout(function(){ root.classList.remove("se-theming"); }, 460);
+    if (meta) { meta.setAttribute("content", BG[t]); }
+    var b = document.querySelectorAll("[data-se-theme]");
+    for (var i = 0; i < b.length; i++) {
+      b[i].setAttribute("aria-pressed", b[i].getAttribute("data-se-theme") === t ? "true" : "false");
+    }
+    return t;
+  }
+  var list = document.querySelectorAll("[data-se-theme]");
+  for (var i = 0; i < list.length; i++) {
+    list[i].addEventListener("click", function(){
+      var t = paint(this.getAttribute("data-se-theme"));
+      try { localStorage.setItem(KEY, t); } catch (e) {}
+      if (window.gtag) { try { gtag("event", "theme_switch", { theme: t }); } catch (e) {} }
+    });
+  }
+  paint(root.getAttribute("data-theme") || "green");
+})();
+</script>
+
+<script>
+/* 무료 17초 샘플 필수 동의 체크박스 — 미체크 시 신청 링크 이동 차단 */
+(function () {
+  var box = document.getElementById('ctaConsent');
+  var err = document.getElementById('ctaConsentError');
+  var links = document.querySelectorAll('a.btn-primary[href="../#consult"]');
+  if (!box || !links.length) return;
+  var wrap = box.closest ? box.closest('.cta-consent') : null;
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (e) {
+      if (box.checked) return;
+      e.preventDefault();
+      if (wrap) wrap.classList.add('has-error');
+      if (err) err.hidden = false;
+      try { box.focus({ preventScroll: false }); } catch (e2) {}
+    });
+  }
+  box.addEventListener('change', function () {
+    if (!box.checked) return;
+    if (wrap) wrap.classList.remove('has-error');
+    if (err) err.hidden = true;
+  });
+})();
+</script>
+<script src="/config/se-track.js" defer></script>
+<script src="/config/se-chat.js" defer></script>
+</body>
+</html>
