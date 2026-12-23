@@ -248,7 +248,7 @@
     .pay-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }.pay-card{ display: flex; flex-direction: column; gap: 6px; padding: 13px 14px; border-radius: 15px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }.pay-card.intl{ border-color: var(--c-c-line); background: linear-gradient(160deg, var(--blue-soft), var(--surface) 62%); }.pay-card.kr{ border-color: var(--c-d-line); background: linear-gradient(160deg, var(--c-d-soft), var(--surface) 62%); }.pay-tag{ display: inline-flex; align-self: flex-start; align-items: center; height: 21px; padding: 0 8px; border-radius: 999px; font-size: 10px; font-weight: 800; }.pay-card.intl .pay-tag{ background: var(--blue-soft-2); color: var(--blue-ink); }.pay-card.kr .pay-tag{ background: var(--c-d-soft); color: var(--c-d-ink); }.pay-card h3{ margin: 1px 0 0; font-size: 15px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }.pay-card p{ margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--body); }.pay-btn{ margin-top: 3px; align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 14px; border-radius: 9px; border: 0; color: #fff; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }.pay-btn.intl{ background: #1D4ED8; box-shadow: 0 10px 20px -10px rgba(29, 78, 216, .7); }.pay-btn.intl:hover{ background: #1E40AF; }.pay-btn.kr{ background: #059669; box-shadow: 0 10px 20px -10px rgba(5, 150, 105, .7); }.pay-btn.kr:hover{ background: #1E40AF; }.pay-meta{ margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.55; }.pay-meta code{ font-family: var(--mono); font-size: 10px; padding: 1px 5px; border-radius: 5px; background: var(--bg-2); color: var(--ink-2); }/* demo section head */
     .demo-head{ padding: 26px 0 2px; }.demo-legend{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }.dl{ display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 11px; font-weight: 700; color: var(--body); box-shadow: var(--shadow-sm); }.dl b{ display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; color: #fff; font-size: 10.5px; font-weight: 900; }.dl.a b{ background: var(--c-a); }.dl.b b{ background: var(--c-b); }.dl.c b{ background: var(--c-c); }.dl.d b{ background: var(--c-d); }.demo-head + .builder{ padding-top: 12px; }/* paytype selector inside the builder form */
     .paytype{ display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }.pt-btn{ display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); font: inherit; text-align: left; cursor: pointer; }.pt-btn[aria-pressed="true"]{ border-color: var(--blue-ink); background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }.pt-flag{ font-size: 17px; line-height: 1; }.pt-btn strong{ display: block; font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.25; }.pt-btn em{ display: block; font-style: normal; font-size: 10px; color: var(--muted); line-height: 1.3; }.pt-hint{ margin: 7px 1px 0; font-size: 10.5px; color: var(--muted); line-height: 1.55; }/* C trial banner + lock layer */
-    .trial-banner{ display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 10px 11px; border-radius: 12px; border: 1px solid var(--blue-line); background: linear-gradient(100deg, var(--blue-soft) 0%, var(--surface) 80%); }.trial-banner[data-state="active"]{ border-color: var(--blue-ink); background: linear-gradient(100deg, var(--blue-soft-2) 0%, var(--surface) 85%); }.trial-banner[data-state="expired"]{ border-color: var(--danger-line); background: linear-gradient(100deg, var(--danger-soft) 0%, var(--surface) 85%); }.tb-ico{ display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 16px; flex: 0 0 auto; }.tb-body{ flex: 1 1 auto; min-width: 0; }.tb-body strong{ display: block; font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }.tb-body span{ display: block; font-size: 10.5px; color: var(--body); line-height: 1.5; }.tb-right{ display: flex; align-items: center; gap: 6px; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; }.tb-count{ display: inline-grid; place-items: center; min-height: 34px; padding: 0 9px; border-radius: 9px; background: #0F172A; color: #fff; font-size: 13px; font-weight: 900; letter-spacing: .01em; white-space: nowrap; }.trial-banner[data-state="expired"] .tb-count{ background: #B91C1C; }.tb-btn{ min-height: 34px; padding: 5px 11px; border-radius: 9px; border: 1px solid var(--blue); background: var(--blue); color: #fff; font: inherit; font-size: 11px; font-weight: 800; line-height: 1.3; text-align: center; cursor: pointer; white-space: normal; }.tb-btn:hover{ background: var(--blue-dark); }.trial-banner[data-state="active"] .tb-btn{ background: #fff; color: var(--blue-ink); }.trial-banner[data-state="expired"] .tb-btn{ border-color: #B91C1C; background: #B91C1C; }.preview-wrap{ position: relative; }.preview-wrap.is-locked #previewFrame{ filter: blur(7px) saturate(.7); pointer-events: none; user-select: none; }.lock-layer{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; border-radius: 14px; background: rgba(15, 23, 42, .46); z-index: 3; }.lock-box{ width: 100%; max-width: 340px; padding: 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 24px 50px -18px rgba(15, 23, 42, .5); text-align: center; }.lock-ico{ display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--danger-soft); border: 1px solid var(--danger-line); font-size: 19px; }.lock-box strong{ display: block; margin-top: 8px; font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }.lock-box p{ margin: 6px 0 10px; font-size: 11.5px; line-height: 1.6; color: var(--body); }.lock-btn{ display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 13px; border: 0; border-radius: 9px; background: var(--blue); color: #fff; font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }.lock-btn:hover{ background: var(--blue-dark); }.lock-btn.sm{ min-height: 32px; padding: 0 11px; font-size: 11px; }/* A / C demo locks */
+    .trial-banner{ display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 10px 11px; border-radius: 12px; border: 1px solid var(--blue-line); background: linear-gradient(100deg, var(--blue-soft) 0%, var(--surface) 80%); }.trial-banner[data-state="active"]{ border-color: var(--blue-ink); background: linear-gradient(100deg, var(--blue-soft-2) 0%, var(--surface) 85%); }.trial-banner[data-state="expired"]{ border-color: var(--danger-line); background: linear-gradient(100deg, var(--danger-soft) 0%, var(--surface) 85%); }.tb-ico{ display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 16px; flex: 0 0 auto; }.tb-body{ flex: 1 1 auto; min-width: 0; }.tb-body strong{ display: block; font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }.tb-body span{ display: block; font-size: 10.5px; color: var(--body); line-height: 1.5; }.tb-right{ display: flex; align-items: center; gap: 6px; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; }.tb-count{ display: inline-grid; place-items: center; min-height: 34px; padding: 0 9px; border-radius: 9px; background: #0F172A; color: #fff; font-size: 13px; font-weight: 900; letter-spacing: .01em; white-space: nowrap; }.trial-banner[data-state="expired"] .tb-count{ background: #B91C1C; }.tb-btn{ min-height: 34px; padding: 5px 11px; border-radius: 9px; border: 1px solid var(--blue); background: var(--blue); color: #fff; font: inherit; font-size: 11px; font-weight: 800; line-height: 1.3; text-align: center; cursor: pointer; white-space: normal; }.tb-btn:hover{ background: var(--blue-dark); }.trial-banner[data-state="active"] .tb-btn{ background: #fff; color: var(--blue-ink); }.trial-banner[data-state="expired"] .tb-btn{ border-color: #B91C1C; background: #B91C1C; }.preview-wrap{ position: relative; }.preview-wrap.is-locked #previewFrame{ filter: blur(7px) saturate(.7); pointer-events: none; user-select: none; }.lock-layer{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; border-radius: 14px; background: rgba(15, 23, 42, .46); z-index: 3; }.lock-box{ width: 100%; max-width: 340px; padding: 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 24px 50px -18px rgba(15, 23, 42, .5); text-align: center; }.lock-ico{ display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--danger-soft); border: 1px solid var(--danger-line); font-size: 19px; }.lock-box strong{ display: block; margin-top: 8px; font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }.lock-box p{ margin: 6px 0 10px; font-size: 11.5px; line-height: 1.6; color: var(--body); }.lock-btn{ display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 13px; border: 0; border-radius: 9px; background: var(--blue); color: #fff; font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }.lock-btn:hover{ background: var(--blue-dark); }.lock-btn.sm{ min-height: 32px; padding: 0 11px; font-size: 11px; }.lock-box{ max-height: calc(100% - 4px); overflow-y: auto; }.lock-box .lock-kicker{ display: block; margin: 8px 0 0; font-size: 10.5px; font-weight: 800; color: var(--danger); letter-spacing: .02em; line-height: 1.4; }.lock-box strong#previewLockTitle{ display: block; margin-top: 4px; font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; line-height: 1.4; }.lock-perks{ list-style: none; margin: 9px 0 0; padding: 0; display: grid; gap: 5px; text-align: left; }.lock-perks li{ display: flex; gap: 6px; align-items: flex-start; padding: 6px 8px; border-radius: 9px; font-size: 11px; line-height: 1.45; font-weight: 700; overflow-wrap: anywhere; }.lock-perks li > span:first-child{ flex: 0 0 auto; }.lock-perks .lk-no{ background: var(--danger-soft); border: 1px solid var(--danger-line); color: #8A2B17; }.lock-perks .lk-no > span:last-child{ text-decoration: line-through; text-decoration-color: rgba(138,43,23,.5); }.lock-perks .lk-yes{ background: var(--blue-soft); border: 1px solid var(--blue-line); color: #0A3F30; }.lock-box .lock-grace{ display: block; margin: 8px 0 0; font-size: 10.5px; font-weight: 800; color: #B23A22; font-variant-numeric: tabular-nums; }.lock-box .lock-grace.is-over{ color: var(--muted); }.lock-box .lock-desc{ margin: 7px 0 8px; font-size: 11px; line-height: 1.55; color: var(--body); }.lock-later{ display: block; margin: 7px auto 0; padding: 4px 8px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 11px; font-weight: 700; text-decoration: underline; cursor: pointer; }/* A / C demo locks */
     .alock-bar{ display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 9px 11px; border-radius: 11px; border: 1px solid var(--c-a-line); background: linear-gradient(100deg, var(--c-a-soft), var(--surface) 85%); }.alock-meter{ width: 70px; height: 8px; border-radius: 999px; background: var(--c-a-line); overflow: hidden; flex: 0 0 auto; }.alock-meter i{ display: block; height: 100%; width: 30%; border-radius: 999px; background: linear-gradient(90deg, var(--c-a), #FB7185); }.alock-bar strong{ display: block; font-size: 11.5px; font-weight: 800; color: var(--c-a-ink); }.alock-bar span{ display: block; font-size: 10.5px; color: var(--body); line-height: 1.45; }.prompt-card.is-locked pre{ max-height: 118px; overflow: hidden; color: var(--muted); -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 100%); mask-image: linear-gradient(180deg, #000 42%, transparent 100%); }.code-card.is-locked pre{ max-height: none; overflow: visible; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; color: var(--muted); user-select: none; -webkit-user-select: none; }.prompt-lock{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; border-top: 1px dashed var(--line); background: linear-gradient(180deg, #FFFBEB, #fff); }.pl-t{ flex: 1 1 200px; min-width: 0; }.pl-t span{ display: block; font-size: 11.5px; font-weight: 800; color: var(--c-b-ink); }.pl-t p{ margin: 2px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; }.btn-copy.is-locked{ background: var(--bg-2); border-color: var(--line); color: var(--muted); }.btn-copy.is-locked:hover{ background: var(--line); }.geo-lock{ border-top: 1px dashed var(--line); }.geo-lock .pl-t span{ color: var(--c-c-ink); }.free-flag{ display: inline-flex; align-items: center; height: 19px; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--c-a-soft); border: 1px solid var(--c-a-line); color: var(--c-a-ink); font-size: 9.5px; font-weight: 800; white-space: nowrap; }/* B · D kit preview (locked) */
     .kit-lock{ padding: 24px 0 0; }.kit-lock .sec-head{ margin-bottom: 0; }.kit-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }.kit-card{ --blk: var(--c-b); --blk-soft: var(--c-b-soft); --blk-line: var(--c-b-line); --blk-ink: var(--c-b-ink); display: flex; flex-direction: column; gap: 8px; padding: 13px 14px; border-radius: 15px; border: 1.5px solid var(--blk-line); border-left: 5px solid var(--blk); background: var(--surface); box-shadow: var(--shadow-sm); }.kit-card.blk-d{ --blk: var(--c-d); --blk-soft: var(--c-d-soft); --blk-line: var(--c-d-line); --blk-ink: var(--c-d-ink); }.kit-head{ display: flex; gap: 9px; align-items: flex-start; }.kit-head h3{ margin: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }.kit-head p{ margin: 2px 0 0; font-size: 10.5px; color: var(--muted); font-weight: 600; }.kit-lockchip{ display: inline-flex; align-items: center; height: 19px; padding: 0 6px; border-radius: 999px; background: var(--blk-soft); border: 1px solid var(--blk-line); color: var(--blk-ink); font-size: 9.5px; font-weight: 800; }.kit-list{ margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: 11.5px; color: var(--body); line-height: 1.55; }.kit-list strong{ color: var(--ink); font-weight: 700; }.kit-foot{ margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 10.5px; color: var(--muted); font-weight: 600; }.kit-add{ min-height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--blk-line); background: var(--blk-soft); color: var(--blk-ink); font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }.kit-add:hover{ background: var(--blk); color: #fff; }/* order modal */
     body.om-open{ overflow: hidden; }.order-modal{ position: fixed; inset: 0; z-index: 95; display: flex; padding: 18px 12px; overflow-y: auto; }.om-backdrop{ position: fixed; inset: 0; background: rgba(15, 23, 42, .58); }.om-card{ position: relative; width: min(560px, 100%); margin: auto; background: var(--surface); border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 30px 80px -20px rgba(15, 23, 42, .6); padding: 20px 20px 18px; }.om-x{ position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 14px; cursor: pointer; }.om-x:hover{ color: var(--ink); background: var(--bg); }.om-kicker{ margin: 0; color: var(--blue-ink); font-size: 10px; font-weight: 800; letter-spacing: .14em; }.om-head h2{ margin: 4px 24px 2px 0; font-size: 20px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }.om-head p{ margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.55; }.om-summary{ margin: 12px 0; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); display: grid; gap: 6px; }.om-sum-lines{ display: grid; gap: 4px; }.om-sum-line{ display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--body); font-weight: 600; }.om-sum-line b{ color: var(--ink); font-weight: 800; }.om-sum-line .p{ color: var(--muted); font-weight: 600; white-space: nowrap; }.om-sum-total{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 8px; border-top: 1px dashed var(--line-2); font-size: 11.5px; }.om-sum-total s{ color: var(--muted); }.om-sum-total strong{ font-size: 16px; font-weight: 900; color: var(--blue-ink); letter-spacing: -.02em; }.om-sum-total .dc-badge{ height: 22px; font-size: 10.5px; padding: 0 8px; }.om-sum-cube{ margin: 0; font-size: 11px; font-weight: 800; color: var(--c-a-ink); }.om-pay{ display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }.om-pay-opt{ display: flex; align-items: flex-start; gap: 7px; padding: 8px 9px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; }.om-pay-opt:has(input:checked){ border-color: var(--blue-ink); background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }.om-pay-opt input{ margin: 3px 0 0; accent-color: var(--blue-ink); }.om-pay-opt strong{ display: block; font-size: 11.5px; font-weight: 800; color: var(--ink); }.om-pay-opt em{ display: block; font-style: normal; font-size: 10px; color: var(--muted); line-height: 1.35; }.om-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }.om-field{ display: flex; flex-direction: column; gap: 3px; }.om-field.om-full{ grid-column: 1 / -1; }.om-field label{ font-size: 11px; font-weight: 700; color: var(--ink-2); }.om-field label b{ color: var(--c-a); font-weight: 800; font-size: 10px; margin-left: 2px; }.om-field label span{ color: var(--faint); font-weight: 600; font-size: 10px; margin-left: 3px; }.om-field input, .om-field textarea{ width: 100%; min-height: 40px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line-2); font: inherit; font-size: 13px; color: var(--ink); background: var(--field); outline: none; resize: vertical; }.om-field textarea{ min-height: 56px; }.om-field input:focus, .om-field textarea:focus{ border-color: var(--blue-2); box-shadow: 0 0 0 3px rgba(37, 99, 235, .16); }.om-field.has-error input{ border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }.om-err{ margin: 8px 0 0; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--danger-line); background: var(--danger-soft); color: var(--danger); font-size: 11px; font-weight: 700; line-height: 1.5; }.om-submit{ width: 100%; margin-top: 10px; min-height: 46px; border: 0; border-radius: 11px; background: linear-gradient(180deg, #2563EB, #1D4ED8); color: #fff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 24px -12px rgba(29, 78, 216, .7); }.om-slug-prev{ margin: 2px 0 0; font-size: 11px; color: var(--muted); line-height: 1.45; }.om-slug-prev strong{ color: var(--blue-ink); word-break: break-all; }.om-slug-warn{ margin: 4px 0 0; font-size: 11.5px; font-weight: 700; line-height: 1.45; color: var(--danger); }.om-slug-hint{ margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }.om-slug-hint b{ color: var(--ink); font-weight: 800; }.om-trial-shop{ font-size: 11px; line-height: 1.6; color: var(--body); }.om-trial-shop strong{ display: block; font-size: 11.5px; color: var(--ink); }.om-trial-shop b{ color: var(--ink-2); }.om-trial-shop .omts-price{ font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }.om-trial-link{ margin: 0; font-size: 12px; font-weight: 800; color: var(--blue-ink); word-break: break-all; }.om-submit:disabled{ opacity: .6; cursor: wait; }.om-privacy{ margin: 8px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.55; }.om-done{ text-align: center; padding: 6px 0 2px; }.om-done-ico{ display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--c-d-soft); border: 1px solid var(--c-d-line); color: var(--c-d); font-size: 22px; font-weight: 900; }.om-done h3{ margin: 8px 0 4px; font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }.om-order-no{ margin: 0 0 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); }.om-done-body{ text-align: left; display: grid; gap: 8px; font-size: 12px; color: var(--body); line-height: 1.65; }.om-box{ padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--bg); }.om-box strong{ color: var(--ink); }.om-box code{ font-family: var(--mono); font-size: 11.5px; }.om-bank{ margin-top: 5px; padding: 8px 10px; border-radius: 9px; background: var(--c-d-soft); border: 1px solid var(--c-d-line); font-size: 12px; font-weight: 700; color: var(--c-d-ink); }.om-again{ margin-top: 12px; min-height: 40px; padding: 0 18px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }/* ── 첫 큐브 찾기 표지판 (상단 4줄) ── */
@@ -1139,7 +1139,7 @@
           <div class="trial-banner" id="trialBanner" data-state="idle" aria-live="polite">
             <div class="tb-ico" aria-hidden="true">⏳</div>
             <div class="tb-body">
-              <span style="display:block;margin:0 0 4px;font-size:11.5px;font-weight:800;color:var(--muted)">쇼츠 에볼브 <b>2호 상품</b> · C 블록 15개국어 AI 웹 쇼룸 — 72시간(3일) 먼저 써 보고 결제 · <a href="/deals/showroom-72h/" style="text-decoration:underline">2호 상세 보기 →</a></span>
+              <span id="trialSub" style="display:block;margin:0 0 4px;font-size:11.5px;font-weight:800;color:var(--muted)">쇼츠 에볼브 <b>2호 상품</b> · C 블록 15개국어 AI 웹 쇼룸 — 72시간(3일) 먼저 써 보고 결제 · <a href="/deals/showroom-72h/" style="text-decoration:underline">2호 상세 보기 →</a></span>
               <strong id="trialTitle">C 블록 · 72시간(3일) 먼저 써 보기 링크</strong>
               <span id="trialText">72시간(3일) 먼저 써 보기는 전용 임시 링크(shortsevolve.com/trial/lumi-home/)로 먼저 열어 드립니다. 미확정 시 72시간(3일) 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계 — 원본 HTML 다운로드·전체 코드 복사는 확정·입금 후 제공됩니다.</span>
             </div>
@@ -1154,11 +1154,20 @@
               <iframe id="previewFrame" title="15개국어 쇼룸 실시간 미리보기" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation allow-forms"></iframe>
             </div>
             <div class="lock-layer" id="previewLock" hidden>
-              <div class="lock-box" role="alertdialog" aria-labelledby="previewLockTitle">
+              <div class="lock-box" role="alertdialog" aria-modal="true" aria-labelledby="previewLockTitle">
                 <span class="lock-ico" aria-hidden="true">🔒</span>
-                <strong id="previewLockTitle">체험 72시간 종료 — 화면이 잠겼습니다</strong>
-                <p>72시간(3일) 체험 기간이 끝나 전용 임시 링크(shortsevolve.com/trial/lumi-home/)도 함께 만료됩니다. C 블록(13만 원) 입금이 확정되면 내가 만든 쇼룸의 원본 HTML 파일 전체를 100% 인계해 드립니다.</p>
-                <button type="button" class="lock-btn" data-order-open="C">C 블록 입금 확정 · 원본 HTML 100% 인계 (13만 원)</button>
+                <p class="lock-kicker" id="previewLockKicker">체험 72시간 종료 — 화면이 잠겼습니다</p>
+                <strong id="previewLockTitle">잠깐만요! 지금 결제하지 않으시면 아래 4가지 혜택이 모두 사라집니다</strong>
+                <ul class="lock-perks" id="previewLockPerks">
+                  <li class="lk-no"><span aria-hidden="true">❌</span><span>15개국어 글로벌 쇼룸/명함 임시 링크 즉시 정지</span></li>
+                  <li class="lk-no"><span aria-hidden="true">❌</span><span>국내·해외 결제 버튼 및 24시간 주문 창구 중단</span></li>
+                  <li class="lk-no"><span aria-hidden="true">❌</span><span>챗GPT·제미나이·퍼플렉시티 AI 추천 연결 구조 및 모바일 명함·5링크 허브 초기화(제로 복귀)</span></li>
+                  <li class="lk-yes"><span aria-hidden="true">✅</span><span>지금 결제하시면 방금까지 쓰시던 모든 세팅과 원본 HTML 파일(로고·3D 모션 포함 시 원본)을 1초 만에 그대로 평생 소장!</span></li>
+                </ul>
+                <p class="lock-grace" id="previewLockGrace"></p>
+                <p class="lock-desc" id="previewLockDesc">72시간(3일) 체험 기간이 끝나 전용 임시 링크(shortsevolve.com/trial/lumi-home/)도 함께 만료됩니다. C 블록(13만 원) 입금이 확정되면 내가 만든 쇼룸의 원본 HTML 파일 전체를 100% 인계해 드립니다.</p>
+                <button type="button" class="lock-btn" id="previewLockPay" data-order-open="C">C 블록 입금 확정 · 원본 HTML 100% 인계 (13만 원)</button>
+                <button type="button" class="lock-later" id="previewLockLater">나중에 결제할게요</button>
               </div>
             </div>
           </div>
@@ -1621,6 +1630,7 @@
 
 
   <script src="../config/payment-config.js"></script>
+  <script src="../config/trial-i18n.js"></script>
 
   <script>
   (function () {
@@ -5179,6 +5189,25 @@ CLOSE_SCRIPT + '\n' +
 
     /* ---------- C 블록 72시간(3일) 먼저 써 보기 링크 + D-Day 카운트다운 ---------- */
     var trial = { status: 'idle', daysLeft: TRIAL_DAYS, end: 0, slug: '' };
+    var trialLockDismissed = false;
+    function trialDict() {
+      try {
+        if (window.SETrialI18n) {
+          var lg = window.SETrialI18n.detect();
+          return { lang: lg, t: window.SETrialI18n.get(lg) };
+        }
+      } catch (e) {}
+      return { lang: 'ko', t: null };
+    }
+    function trialClock(ms) {
+      if (ms < 0) ms = 0;
+      var s = Math.floor(ms / 1000), d = Math.floor(s / 86400); s -= d * 86400;
+      var h = Math.floor(s / 3600); s -= h * 3600;
+      var m = Math.floor(s / 60); s -= m * 60;
+      function p(n) { return ('0' + n).slice(-2); }
+      if (d > 0) return 'D-' + d + ' · ' + p(h) + ':' + p(m) + ':' + p(s);
+      return p(h) + ':' + p(m) + ':' + p(s);
+    }
     function readTrialRecord() {
       try {
         var raw = localStorage.getItem(TRIAL_KEY);
@@ -5209,24 +5238,55 @@ CLOSE_SCRIPT + '\n' +
       banner.setAttribute('data-state', trial.status);
       var count = $('trialCount'), title = $('trialTitle'), text = $('trialText'), btn = $('trialStartBtn');
       var locked = trial.status === 'expired';
+      if (!locked) trialLockDismissed = false;
       var linkTxt = 'shortsevolve.com/trial/' + (trial.slug || '업체명') + '/';
+      var TD = trialDict(), L = TD.t, isKo = (TD.lang === 'ko' || !L);
       $('previewWrap').classList.toggle('is-locked', locked);
-      $('previewLock').hidden = !locked;
+      $('previewLock').hidden = !locked || trialLockDismissed;
+
+      /* 체험 만료 잠금 창 — 사라지는 혜택 4가지 (15개국어 · config/trial-i18n.js) */
+      if (L) {
+        var pk = $('previewLockKicker'), pt = $('previewLockTitle'), pp = $('previewLockPerks'),
+            pd = $('previewLockDesc'), pg = $('previewLockGrace'), pb = $('previewLockPay'), pl = $('previewLockLater');
+        if (pk) pk.textContent = L.bdLockKicker;
+        if (pt) pt.textContent = L.lockTitle;
+        if (pp) pp.innerHTML = '<li class="lk-no"><span aria-hidden="true">❌</span><span>' + esc(L.b1) + '</span></li>'
+          + '<li class="lk-no"><span aria-hidden="true">❌</span><span>' + esc(L.b2) + '</span></li>'
+          + '<li class="lk-no"><span aria-hidden="true">❌</span><span>' + esc(L.b3) + '</span></li>'
+          + '<li class="lk-yes"><span aria-hidden="true">✅</span><span>' + esc(L.b4) + '</span></li>';
+        if (pd) pd.textContent = L.bdLockDesc.replace('{link}', linkTxt);
+        if (pb) pb.textContent = L.bdLockPay;
+        if (pl) pl.textContent = L.bdLockLater;
+        if (pg) {
+          var graceLeft = trial.end + 2 * DAY_MS - Date.now();
+          if (trial.status === 'expired' && graceLeft > 0) {
+            pg.textContent = L.graceLeft.replace('{time}', trialClock(graceLeft)); pg.classList.remove('is-over');
+          } else {
+            pg.textContent = trial.status === 'expired' ? L.graceOver : ''; pg.classList.toggle('is-over', trial.status === 'expired');
+          }
+        }
+        var sub = $('trialSub');
+        if (sub && !isKo) sub.innerHTML = 'Shorts Evolve · <b>Deal 02</b> · C Block 15-language AI web showroom — 72-hour try-first · <a href="/deals/showroom-72h/" style="text-decoration:underline">Deal 02 details →</a>';
+        var tba = $('trialApplyBtn');
+        if (tba && !isKo) tba.textContent = L.bdIdleBtn;
+      }
+
       if (trial.status === 'idle') {
         count.hidden = true; count.textContent = '';
-        title.textContent = 'C 블록 · 72시간(3일) 먼저 써 보기 링크';
-        text.textContent = '72시간(3일) 먼저 써 보기는 전용 임시 링크(shortsevolve.com/trial/lumi-home/)로 먼저 열어 드립니다. 미확정 시 72시간(3일) 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계 — 원본 HTML 다운로드·전체 코드 복사는 확정·입금 후 제공됩니다.';
-        btn.textContent = '🚀 72시간 먼저 써 보기 신청'; btn.hidden = false;
+        title.textContent = (L && L.bdIdleTitle) || 'C 블록 · 72시간(3일) 먼저 써 보기 링크';
+        text.textContent = (L && L.bdIdleText) || '72시간(3일) 먼저 써 보기는 전용 임시 링크(shortsevolve.com/trial/lumi-home/)로 먼저 열어 드립니다. 미확정 시 72시간(3일) 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계 — 원본 HTML 다운로드·전체 코드 복사는 확정·입금 후 제공됩니다.';
+        btn.textContent = (L && L.bdIdleBtn) || '🚀 72시간 먼저 써 보기 신청'; btn.hidden = false;
       } else if (trial.status === 'active') {
-        count.hidden = false; count.textContent = 'D-' + trial.daysLeft + ' 남음';
-        title.textContent = '72시간 먼저 써 보기 신청됨 — D-' + trial.daysLeft + ' (' + fmtDay(trial.end) + ' 종료)';
-        text.textContent = '전용 임시 링크 ' + linkTxt + ' 를 이메일로 보내드립니다. 72시간(3일) 동안 실제 홈페이지처럼 지인·SNS에 공유해 운영해 보세요. 미확정 시 72시간(3일) 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계.';
-        btn.textContent = '입금 확정하고 원본 파일 받기'; btn.hidden = false;
+        count.hidden = false;
+        count.textContent = L ? L.bdCountLeft.replace('{n}', trial.daysLeft) : ('D-' + trial.daysLeft + ' 남음');
+        title.textContent = L ? L.bdActiveTitle.replace('{d}', trial.daysLeft).replace('{date}', fmtDay(trial.end)) : ('72시간 먼저 써 보기 신청됨 — D-' + trial.daysLeft + ' (' + fmtDay(trial.end) + ' 종료)');
+        text.textContent = L ? L.bdActiveText.replace('{link}', linkTxt) : ('전용 임시 링크 ' + linkTxt + ' 를 이메일로 보내드립니다. 72시간(3일) 동안 실제 홈페이지처럼 지인·SNS에 공유해 운영해 보세요. 미확정 시 72시간(3일) 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계.');
+        btn.textContent = (L && L.bdActiveBtn) || '입금 확정하고 원본 파일 받기'; btn.hidden = false;
       } else {
-        count.hidden = false; count.textContent = 'D-0 종료';
-        title.textContent = '72시간(3일) 체험 기간이 종료되었습니다';
-        text.textContent = '체험 기간이 끝나 전용 임시 링크(' + linkTxt + ')와 미리보기가 잠겼습니다. C 블록(13만 원) 입금이 확정되면 원본 HTML 파일 전체를 100% 인계해 드립니다.';
-        btn.textContent = '입금 확정하고 원본 파일 받기'; btn.hidden = false;
+        count.hidden = false; count.textContent = (L && L.bdCountEnd) || 'D-0 종료';
+        title.textContent = (L && L.bdExpiredTitle) || '72시간(3일) 체험 기간이 종료되었습니다';
+        text.textContent = L ? L.bdExpiredText.replace('{link}', linkTxt) : ('체험 기간이 끝나 전용 임시 링크(' + linkTxt + ')와 미리보기가 잠겼습니다. C 블록(13만 원) 입금이 확정되면 원본 HTML 파일 전체를 100% 인계해 드립니다.');
+        btn.textContent = (L && L.bdExpiredBtn) || '입금 확정하고 원본 파일 받기'; btn.hidden = false;
       }
     }
     function initTrial() {
@@ -5238,13 +5298,16 @@ CLOSE_SCRIPT + '\n' +
         } else if (trial.status === 'active') {
           openOrder('C', 'C 블록 입금이 확정되면 72시간(3일) 체험 후에도 영구 유지되고 원본 HTML 파일 전체를 100% 인계해 드립니다.');
         } else {
+          trialLockDismissed = false;
           openOrder('C', 'C 블록(13만 원) 입금이 확인되면 원본 HTML 파일 전체와 이용 안내를 이메일로 100% 인계해 드립니다.');
         }
       });
+      var lockLater = $('previewLockLater');
+      if (lockLater) lockLater.addEventListener('click', function () { trialLockDismissed = true; $('previewLock').hidden = true; });
       setInterval(function () {
         var before = trial.status + ':' + trial.daysLeft;
         computeTrial();
-        if (before !== (trial.status + ':' + trial.daysLeft)) renderTrial();
+        if (before !== (trial.status + ':' + trial.daysLeft) || trial.status === 'expired') renderTrial();
       }, 60000);
     }
 
