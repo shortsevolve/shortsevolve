@@ -558,6 +558,27 @@
       .p-desc, .fnote, .hint, .pt-hint, .tn, .dc-badge, .dl-meta, .dl-meta span { font-size: 11px; }
       .om-pay-opt input { width: 20px; height: 20px; }
     }
+    /* ── 골든타임 알람 (체험 만료 24시간 전) — 테마 독립 골드 카드 ── */
+    .golden{position:fixed; inset:0; z-index:260; display:flex; align-items:center; justify-content:center; padding:16px; overflow-y:auto}
+    .golden-back{position:fixed; inset:0; background:rgba(24,20,14,.48); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+    .golden-card{position:relative; z-index:1; width:100%; max-width:440px; min-width:0; margin:auto; padding:clamp(18px,3vw,26px) clamp(16px,3vw,24px) clamp(15px,3vw,20px); border-radius:24px; background:linear-gradient(175deg,#FFFBF0 0%, #FFFFFF 58%); border:1px solid #E7D4A8; box-shadow:0 34px 80px -26px rgba(40,30,10,.62), 0 0 0 5px rgba(185,138,46,.08); text-align:center; animation:goldenIn .34s cubic-bezier(.22,.7,.25,1) both}
+    @keyframes goldenIn{from{opacity:0; transform:translateY(16px) scale(.96)} to{opacity:1; transform:none}}
+    .golden-glow{position:absolute; inset:0 0 auto 0; height:120px; border-radius:24px 24px 50% 50%; background:radial-gradient(70% 100% at 50% 0%, rgba(243,210,124,.5), transparent 72%); pointer-events:none}
+    .golden-badge{position:relative; margin:0 auto; display:inline-flex; align-items:center; justify-content:center; min-height:30px; padding:4px 13px; border-radius:999px; background:linear-gradient(100deg,#FBF3DF 0%, #F4DFA6 100%); border:1px solid #E7D4A8; color:#7A5A12; font-size:11.5px; font-weight:900; letter-spacing:.01em; line-height:1.3; overflow-wrap:anywhere}
+    .golden-title{position:relative; margin:10px 0 0; font-size:clamp(19px,3.1vw,24px); font-weight:900; letter-spacing:-.025em; line-height:1.3; color:#1A1712; text-wrap:balance; overflow-wrap:anywhere}
+    .golden-left{display:inline-flex; align-items:center; justify-content:center; margin:10px 0 0; min-height:30px; padding:3px 12px; border-radius:10px; background:#0A3F30; color:#F6E9C4; font-size:12.5px; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:.01em; overflow-wrap:anywhere}
+    .golden-body{position:relative; margin:12px 0 0; font-size:13px; line-height:1.72; color:#3D362B; overflow-wrap:anywhere}
+    .golden-body b{color:#0A3F30; font-weight:900; background:linear-gradient(transparent 62%, rgba(243,210,124,.55) 0); padding:0 1px}
+    .golden-perks{list-style:none; margin:13px 0 0; padding:0; display:grid; gap:6px; text-align:start}
+    .golden-perks li{display:flex; align-items:flex-start; gap:8px; padding:8px 11px; border-radius:12px; background:#FFFBF0; border:1px solid #EFDFBC; font-size:12px; line-height:1.45; font-weight:700; color:#4A3D20; overflow-wrap:anywhere}
+    .golden-perks li i{flex:0 0 auto; display:grid; place-items:center; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#B98A2E; color:#fff; font-style:normal; font-size:10.5px; font-weight:900; line-height:1}
+    .golden-actions{display:grid; gap:8px; margin-top:15px}
+    .golden-cta{display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; padding:8px 14px; border:0; border-radius:14px; background:linear-gradient(100deg,#C2942F 0%, #8A6618 100%); color:#fff; font-size:14px; font-weight:900; line-height:1.28; letter-spacing:-.01em; cursor:pointer; box-shadow:0 16px 34px -16px rgba(138,102,24,.75); overflow-wrap:anywhere}
+    .golden-cta:hover{filter:brightness(1.04)}
+    .golden-later{display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:44px; padding:6px 12px; border:0; border-radius:12px; background:transparent; color:#6E6555; font-size:12.5px; font-weight:800; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+    .golden-later:hover{color:#1A1712}
+    .golden-note{margin:8px 0 0; font-size:11px; line-height:1.55; color:#6E6555; overflow-wrap:anywhere}
+    @media (prefers-reduced-motion: reduce){ .golden-card{animation:none} }
   </style>
 </head>
 <body>
@@ -1628,6 +1649,24 @@
     </div>
   </div>
 
+
+  <!-- 골든타임 알람 (체험 만료 24시간 전) -->
+  <div class="golden" id="goldenModal" hidden>
+    <div class="golden-back" id="goldenBack"></div>
+    <div class="golden-card" role="dialog" aria-modal="true" aria-labelledby="goldenTitle" aria-describedby="goldenBody">
+      <div class="golden-glow" aria-hidden="true"></div>
+      <p class="golden-badge" id="goldenBadge">⏰ 체험 마감이 다가오고 있어요</p>
+      <h2 class="golden-title" id="goldenTitle">곧 체험 기간이 끝납니다</h2>
+      <p class="golden-left" id="goldenLeft">⏳ 마감까지 00:00:00</p>
+      <p class="golden-body" id="goldenBody"></p>
+      <ul class="golden-perks" id="goldenPerks"></ul>
+      <div class="golden-actions">
+        <button class="golden-cta" id="goldenCta" type="button">지금 소장하고 영구 링크 받기 →</button>
+        <button class="golden-later" id="goldenLater" type="button">조금 더 둘러볼게요</button>
+      </div>
+      <p class="golden-note" id="goldenNote"></p>
+    </div>
+  </div>
 
   <script src="../config/payment-config.js"></script>
   <script src="../config/trial-i18n.js"></script>
@@ -4921,6 +4960,10 @@ CLOSE_SCRIPT + '\n' +
     var TRIAL_KEY = 'se_cube_c_trial_v1';
     var TRIAL_DAYS = 3;
     var DAY_MS = 86400000;
+    var GOLDEN_MS = 24 * 3600 * 1000; /* 72h 쇼룸 체험 = 만료 24시간 전 골든타임 */
+    var GOLDEN_KEY = 'se_cube_c_trial_golden_seen_v1';
+    var goldenForced = false;
+    try { goldenForced = new URLSearchParams(location.search).get('golden') === '1'; } catch (e) {}
     var ORDER_ENDPOINT = 'https://flowform.to/shortsevolve.ai@gmail.com';
 
     function won(m) {
@@ -5188,8 +5231,9 @@ CLOSE_SCRIPT + '\n' +
     }
 
     /* ---------- C 블록 72시간(3일) 먼저 써 보기 링크 + D-Day 카운트다운 ---------- */
-    var trial = { status: 'idle', daysLeft: TRIAL_DAYS, end: 0, slug: '' };
+    var trial = { status: 'idle', daysLeft: TRIAL_DAYS, end: 0, slug: '', left: 0 };
     var trialLockDismissed = false;
+    var trialGoldenShown = false;
     function trialDict() {
       try {
         if (window.SETrialI18n) {
@@ -5198,6 +5242,50 @@ CLOSE_SCRIPT + '\n' +
         }
       } catch (e) {}
       return { lang: 'ko', t: null };
+    }
+    /* ── 골든타임 알람 (만료 24시간 전) ── */
+    function trialGoldenSeen() {
+      try {
+        var raw = localStorage.getItem(GOLDEN_KEY);
+        if (!raw) return false;
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') return Number(o.exp) === Math.round(trial.end);
+        return raw === String(Math.round(trial.end));
+      } catch (e) { return false; }
+    }
+    function markTrialGoldenSeen() {
+      try { localStorage.setItem(GOLDEN_KEY, JSON.stringify({ exp: Math.round(trial.end), at: Date.now() })); } catch (e) {}
+    }
+    function trialGoldenInZone() {
+      if (trial.status !== 'active') return false;
+      if (goldenForced) return true;
+      return trial.left > 0 && trial.left <= GOLDEN_MS;
+    }
+    function fillTrialGolden() {
+      var TDg = trialDict(), Lg = TDg.t;
+      if (!Lg) return;
+      var set = function (id, v) { var el = $(id); if (el) el.textContent = v; };
+      set('goldenBadge', Lg.goldenBadge);
+      set('goldenTitle', Lg.goldenTitle);
+      set('goldenCta', Lg.goldenCta);
+      set('goldenLater', Lg.goldenLater);
+      set('goldenNote', Lg.goldenNote);
+      var gb = $('goldenBody'); if (gb) gb.innerHTML = Lg.goldenBody;
+      var ps = [Lg.goldenP1, Lg.goldenP2, Lg.goldenP3, Lg.goldenP4], h = '';
+      for (var i = 0; i < ps.length; i++) h += '<li><i aria-hidden="true">✓</i><span>' + esc(ps[i]) + '</span></li>';
+      var gp = $('goldenPerks'); if (gp) gp.innerHTML = h;
+    }
+    function showTrialGolden() {
+      var gm = $('goldenModal'); if (!gm || !gm.hidden) return;
+      fillTrialGolden();
+      gm.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+    function hideTrialGolden(remember) {
+      var gm = $('goldenModal'); if (!gm || gm.hidden) return;
+      gm.hidden = true;
+      if ($('orderModal').hidden) document.body.style.overflow = '';
+      if (remember) markTrialGoldenSeen();
     }
     function trialClock(ms) {
       if (ms < 0) ms = 0;
@@ -5219,10 +5307,11 @@ CLOSE_SCRIPT + '\n' +
     function computeTrial(now) {
       now = now || Date.now();
       var o = readTrialRecord();
-      if (!o) { trial.status = 'idle'; trial.daysLeft = TRIAL_DAYS; trial.end = 0; trial.slug = ''; return trial; }
+      if (!o) { trial.status = 'idle'; trial.daysLeft = TRIAL_DAYS; trial.end = 0; trial.slug = ''; trial.left = 0; return trial; }
       trial.slug = o.slug || '';
       trial.end = o.start + TRIAL_DAYS * DAY_MS;
       var left = trial.end - now;
+      trial.left = left > 0 ? left : 0;
       if (left <= 0) { trial.status = 'expired'; trial.daysLeft = 0; }
       else { trial.status = 'active'; trial.daysLeft = Math.ceil(left / DAY_MS); }
       return trial;
@@ -5270,6 +5359,9 @@ CLOSE_SCRIPT + '\n' +
         var tba = $('trialApplyBtn');
         if (tba && !isKo) tba.textContent = L.bdIdleBtn;
       }
+      /* 체험 중에는 '미확정 시 자동 만료' 문구가 붙은 하단 신청 버튼을 숨긴다 (초기~중기 압박 문구 0건) */
+      var tbaBtn = $('trialApplyBtn');
+      if (tbaBtn) tbaBtn.hidden = trial.status !== 'idle';
 
       if (trial.status === 'idle') {
         count.hidden = true; count.textContent = '';
@@ -5279,14 +5371,27 @@ CLOSE_SCRIPT + '\n' +
       } else if (trial.status === 'active') {
         count.hidden = false;
         count.textContent = L ? L.bdCountLeft.replace('{n}', trial.daysLeft) : ('D-' + trial.daysLeft + ' 남음');
-        title.textContent = L ? L.bdActiveTitle.replace('{d}', trial.daysLeft).replace('{date}', fmtDay(trial.end)) : ('72시간 먼저 써 보기 신청됨 — D-' + trial.daysLeft + ' (' + fmtDay(trial.end) + ' 종료)');
-        text.textContent = L ? L.bdActiveText.replace('{link}', linkTxt) : ('전용 임시 링크 ' + linkTxt + ' 를 이메일로 보내드립니다. 72시간(3일) 동안 실제 홈페이지처럼 지인·SNS에 공유해 운영해 보세요. 미확정 시 72시간(3일) 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계.');
+        title.textContent = L ? (L.bdSoftTitle || L.bdActiveTitle).replace('{d}', trial.daysLeft).replace('{date}', fmtDay(trial.end)) : ('72시간 먼저 써 보기 진행 중 — ' + fmtDay(trial.end) + '까지');
+        text.textContent = L ? (L.bdSoftText || L.bdActiveText).replace('{link}', linkTxt) : ('전용 임시 링크 ' + linkTxt + ' 에서 72시간(3일) 동안 실제 홈페이지처럼 마음껏 꾸미고 공유해 보세요. 입금이 확정되면 원본 HTML 파일을 100% 인계해 드립니다.');
         btn.textContent = (L && L.bdActiveBtn) || '입금 확정하고 원본 파일 받기'; btn.hidden = false;
       } else {
         count.hidden = false; count.textContent = (L && L.bdCountEnd) || 'D-0 종료';
         title.textContent = (L && L.bdExpiredTitle) || '72시간(3일) 체험 기간이 종료되었습니다';
         text.textContent = L ? L.bdExpiredText.replace('{link}', linkTxt) : ('체험 기간이 끝나 전용 임시 링크(' + linkTxt + ')와 미리보기가 잠겼습니다. C 블록(13만 원) 입금이 확정되면 원본 HTML 파일 전체를 100% 인계해 드립니다.');
         btn.textContent = (L && L.bdExpiredBtn) || '입금 확정하고 원본 파일 받기'; btn.hidden = false;
+      }
+
+      /* 골든타임 알람 — 만료 24시간 전(72h 쇼룸) 구간에서 1회 자동 표시 · ?golden=1 테스트 강제 */
+      var gm = $('goldenModal');
+      if (gm) {
+        if (trial.status === 'expired') { if (!gm.hidden) hideTrialGolden(false); }
+        else if (trialGoldenInZone()) {
+          if (!trialGoldenShown && (goldenForced || !trialGoldenSeen())) { trialGoldenShown = true; showTrialGolden(); }
+          if (!gm.hidden) {
+            var gl = $('goldenLeft');
+            if (gl && L) gl.textContent = '⏳ ' + L.goldenLeft.replace('{time}', trialClock(Math.max(0, trial.end - Date.now())));
+          }
+        }
       }
     }
     function initTrial() {
@@ -5304,10 +5409,25 @@ CLOSE_SCRIPT + '\n' +
       });
       var lockLater = $('previewLockLater');
       if (lockLater) lockLater.addEventListener('click', function () { trialLockDismissed = true; $('previewLock').hidden = true; });
+      var gLater = $('goldenLater'), gBack = $('goldenBack'), gCta = $('goldenCta');
+      if (gLater) gLater.addEventListener('click', function () { hideTrialGolden(true); });
+      if (gBack) gBack.addEventListener('click', function () { hideTrialGolden(true); });
+      if (gCta) gCta.addEventListener('click', function () {
+        hideTrialGolden(true);
+        if (window.gtag) { try { gtag('event', 'builder_golden_cta'); } catch (e) {} }
+        openOrder('C', '골든타임 알람 — C 블록(13만 원) 입금이 확정되면 15개국어 쇼룸과 원본 HTML 파일 전체를 100% 평생 소장하실 수 있습니다. 주문서를 보내 주시면 결제 링크 또는 입금 안내를 회신해 드립니다.');
+      });
+      setInterval(function () {
+        var gm = $('goldenModal');
+        if (!gm || gm.hidden) return;
+        var TDk = trialDict(), Lk = TDk.t, glk = $('goldenLeft');
+        if (glk && Lk) glk.textContent = '⏳ ' + Lk.goldenLeft.replace('{time}', trialClock(Math.max(0, trial.end - Date.now())));
+      }, 1000);
       setInterval(function () {
         var before = trial.status + ':' + trial.daysLeft;
+        var wasGolden = trialGoldenInZone();
         computeTrial();
-        if (before !== (trial.status + ':' + trial.daysLeft) || trial.status === 'expired') renderTrial();
+        if (before !== (trial.status + ':' + trial.daysLeft) || trial.status === 'expired' || wasGolden !== trialGoldenInZone()) renderTrial();
       }, 60000);
     }
 
@@ -5779,6 +5899,7 @@ CLOSE_SCRIPT + '\n' +
         }
       });
       document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && !$('goldenModal').hidden) { hideTrialGolden(true); return; }
         if (ev.key === 'Escape' && !$('orderModal').hidden) closeOrder();
         if (ev.key === 'Tab' && !$('orderModal').hidden) {
           var card = document.querySelector('#orderModal .om-card');

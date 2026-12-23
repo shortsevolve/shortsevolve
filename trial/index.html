@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#FFFDF8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>체험 링크 | 쇼츠 에볼브</title>
-<meta name="description" content="쇼츠 에볼브 후불 체험 링크 — 체험 남은 시간을 확인하고, 만료 시 사라지는 혜택 4가지를 지금 결제로 지키세요.">
+<meta name="description" content="쇼츠 에볼브 후불 체험 링크 — 체험 남은 시간을 확인하고, 체험이 끝나기 전에 평생 소장하세요.">
 <style>
   :root{
     --bg:#FFFDF8; --paper:#FFFFFF; --ink:#1A1712; --ink2:#3D362B; --muted:#6E6555;
@@ -67,6 +67,9 @@
 
   /* ── trial strip ── */
   .trial-strip{border-bottom:1px solid var(--goldline); background:linear-gradient(100deg, var(--goldsoft) 0%, #FFFDF8 78%)}
+  .trial-strip[data-state="golden"]{border-bottom-color:var(--gold); background:linear-gradient(100deg,#FBEFD0 0%, #FFFDF8 78%)}
+  .trial-strip[data-state="golden"] .strip-ico{border-color:var(--gold); background:#FFF8E6}
+  .trial-strip[data-state="golden"] .strip-clock{background:var(--gold2); color:#fff}
   .trial-strip[data-state="expired"]{border-bottom-color:var(--coralline); background:linear-gradient(100deg, var(--coralsoft) 0%, #FFFDF8 82%)}
   .strip-in{display:flex; align-items:center; gap:10px 12px; flex-wrap:wrap; padding:9px 0}
   .strip-ico{display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:var(--paper); border:1px solid var(--goldline); font-size:17px; flex:0 0 auto}
@@ -266,6 +269,28 @@
   .modal-quick{margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
   .fx-toast{margin:6px 0 0; font-size:11.5px; font-weight:800; color:var(--em2)}
 
+  /* ── 골든타임 알람 (체험 만료 6시간 전 · 24시간 전) — 테마 독립 골드 카드 ── */
+  .golden{position:fixed; inset:0; z-index:260; display:flex; align-items:center; justify-content:center; padding:16px; overflow-y:auto}
+  .golden-back{position:fixed; inset:0; background:rgba(24,20,14,.48); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+  .golden-card{position:relative; z-index:1; width:100%; max-width:440px; min-width:0; margin:auto; padding:clamp(18px,3vw,26px) clamp(16px,3vw,24px) clamp(15px,3vw,20px); border-radius:24px; background:linear-gradient(175deg,#FFFBF0 0%, #FFFFFF 58%); border:1px solid #E7D4A8; box-shadow:0 34px 80px -26px rgba(40,30,10,.62), 0 0 0 5px rgba(185,138,46,.08); text-align:center; animation:goldenIn .34s cubic-bezier(.22,.7,.25,1) both}
+  @keyframes goldenIn{from{opacity:0; transform:translateY(16px) scale(.96)} to{opacity:1; transform:none}}
+  .golden-glow{position:absolute; inset:0 0 auto 0; height:120px; border-radius:24px 24px 50% 50%; background:radial-gradient(70% 100% at 50% 0%, rgba(243,210,124,.5), transparent 72%); pointer-events:none}
+  .golden-badge{position:relative; margin:0 auto; display:inline-flex; align-items:center; justify-content:center; min-height:30px; padding:4px 13px; border-radius:999px; background:linear-gradient(100deg,#FBF3DF 0%, #F4DFA6 100%); border:1px solid #E7D4A8; color:#7A5A12; font-size:11.5px; font-weight:900; letter-spacing:.01em; line-height:1.3; overflow-wrap:anywhere}
+  .golden-title{position:relative; margin:10px 0 0; font-size:clamp(19px,3.1vw,24px); font-weight:900; letter-spacing:-.025em; line-height:1.3; color:#1A1712; text-wrap:balance; overflow-wrap:anywhere}
+  .golden-left{display:inline-flex; align-items:center; justify-content:center; margin:10px 0 0; min-height:30px; padding:3px 12px; border-radius:10px; background:#0A3F30; color:#F6E9C4; font-size:12.5px; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:.01em; overflow-wrap:anywhere}
+  .golden-body{position:relative; margin:12px 0 0; font-size:13px; line-height:1.72; color:#3D362B; overflow-wrap:anywhere}
+  .golden-body b{color:#0A3F30; font-weight:900; background:linear-gradient(transparent 62%, rgba(243,210,124,.55) 0); padding:0 1px}
+  .golden-perks{list-style:none; margin:13px 0 0; padding:0; display:grid; gap:6px; text-align:start}
+  .golden-perks li{display:flex; align-items:flex-start; gap:8px; padding:8px 11px; border-radius:12px; background:#FFFBF0; border:1px solid #EFDFBC; font-size:12px; line-height:1.45; font-weight:700; color:#4A3D20; overflow-wrap:anywhere}
+  .golden-perks li i{flex:0 0 auto; display:grid; place-items:center; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#B98A2E; color:#fff; font-style:normal; font-size:10.5px; font-weight:900; line-height:1}
+  .golden-actions{display:grid; gap:8px; margin-top:15px}
+  .golden-cta{display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; padding:8px 14px; border:0; border-radius:14px; background:linear-gradient(100deg,#C2942F 0%, #8A6618 100%); color:#fff; font-size:14px; font-weight:900; line-height:1.28; letter-spacing:-.01em; cursor:pointer; box-shadow:0 16px 34px -16px rgba(138,102,24,.75); overflow-wrap:anywhere}
+  .golden-cta:hover{filter:brightness(1.04)}
+  .golden-later{display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:44px; padding:6px 12px; border:0; border-radius:12px; background:transparent; color:#6E6555; font-size:12.5px; font-weight:800; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+  .golden-later:hover{color:#1A1712}
+  .golden-note{margin:8px 0 0; font-size:11px; line-height:1.55; color:#6E6555; overflow-wrap:anywhere}
+  @media (prefers-reduced-motion: reduce){ .golden-card{animation:none} }
+
   @media(max-width:420px){
     .brand-mark{width:28px; height:28px; font-size:11px}
     .brand-txt strong{font-size:12px}
@@ -354,7 +379,7 @@
     <p class="toast" id="assetToast" role="status" hidden></p>
   </section>
 
-  <section class="perks-sec" id="perksSec" aria-labelledby="perksHead">
+  <section class="perks-sec" id="perksSec" aria-labelledby="perksHead" hidden>
     <p class="pk-kicker" id="perksKicker">체험 기간이 끝났습니다</p>
     <h2 id="perksHead">잠깐만요! 지금 결제하지 않으시면 아래 4가지 혜택이 모두 사라집니다</h2>
     <ul class="perks big" id="perksList"></ul>
@@ -424,6 +449,24 @@
   </div>
 </div>
 
+<!-- 골든타임 알람 (체험 만료 6시간 전 · 24시간 전) -->
+<div class="golden" id="goldenModal" hidden>
+  <div class="golden-back" id="goldenBack"></div>
+  <div class="golden-card" role="dialog" aria-modal="true" aria-labelledby="goldenTitle" aria-describedby="goldenBody">
+    <div class="golden-glow" aria-hidden="true"></div>
+    <p class="golden-badge" id="goldenBadge">⏰ 체험 마감이 다가오고 있어요</p>
+    <h2 class="golden-title" id="goldenTitle">곧 체험 기간이 끝납니다</h2>
+    <p class="golden-left" id="goldenLeft">⏳ 마감까지 00:00:00</p>
+    <p class="golden-body" id="goldenBody"></p>
+    <ul class="golden-perks" id="goldenPerks"></ul>
+    <div class="golden-actions">
+      <button class="golden-cta" id="goldenCta" type="button">지금 소장하고 영구 링크 받기 →</button>
+      <button class="golden-later" id="goldenLater" type="button">조금 더 둘러볼게요</button>
+    </div>
+    <p class="golden-note" id="goldenNote"></p>
+  </div>
+</div>
+
 <script src="../config/trial-i18n.js"></script>
 <script>
 (function () {
@@ -467,6 +510,10 @@
   var GRACE_MS = 48 * 3600 * 1000;
   var graceEnd = expAt + GRACE_MS;
   var isExpired = forced || now0 >= expAt;
+  var expExplicit = !!parseExp(q.get('exp'));
+  var goldenForced = q.get('golden') === '1';
+  var GOLDEN_MS = (type === 'card' ? 6 : 24) * 3600 * 1000; /* 24h 명함 = 만료 6시간 전 · 72h 쇼룸 = 만료 24시간 전 */
+  var GOLDEN_KEY = 'se_trial_golden_seen_v1';
 
   /* ── language picker ── */
   (function initLangSel() {
@@ -503,8 +550,10 @@
   function states() {
     var now = Date.now();
     var expired = forced || now >= expAt;
+    var left = expAt - now;
+    var golden = !expired && (goldenForced || (left > 0 && left <= GOLDEN_MS));
     var graceLeft = graceEnd - now;
-    return { now: now, expired: expired, graceLeft: graceLeft };
+    return { now: now, expired: expired, left: left, golden: golden, graceLeft: graceLeft };
   }
 
   /* ── copy ── */
@@ -519,6 +568,50 @@
       h += '<li class="perk ' + (yes ? 'yes' : 'no') + '"><span class="perk-ic" aria-hidden="true">' + (yes ? '✅' : '❌') + '</span><span class="perk-tx">' + esc(lines[i]) + '</span></li>';
     }
     return h;
+  }
+
+  /* ── golden-time alarm (만료 6시간 전 · 24시간 전) ── */
+  var goldenShown = false;
+  function goldenSeen() {
+    try {
+      var raw = localStorage.getItem(GOLDEN_KEY);
+      if (!raw) return false;
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        if (expExplicit) return Number(o.exp) === Math.round(expAt);
+        return o.exp === 'dyn' && o.type === type;
+      }
+      return raw === String(Math.round(expAt));
+    } catch (e) { return false; }
+  }
+  function markGoldenSeen() {
+    try {
+      localStorage.setItem(GOLDEN_KEY, JSON.stringify({ exp: expExplicit ? Math.round(expAt) : 'dyn', type: type, at: Date.now() }));
+    } catch (e) {}
+  }
+  function fillGolden() {
+    $('goldenBadge').textContent = T.goldenBadge;
+    $('goldenTitle').textContent = T.goldenTitle;
+    $('goldenBody').innerHTML = T.goldenBody;
+    $('goldenCta').textContent = T.goldenCta;
+    $('goldenLater').textContent = T.goldenLater;
+    $('goldenNote').textContent = T.goldenNote;
+    var ps = [T.goldenP1, T.goldenP2, T.goldenP3, T.goldenP4], h = '';
+    for (var i = 0; i < ps.length; i++) h += '<li><i aria-hidden="true">✓</i><span>' + esc(ps[i]) + '</span></li>';
+    $('goldenPerks').innerHTML = h;
+  }
+  function showGolden() {
+    fillGolden();
+    if ($('goldenModal').hidden) {
+      $('goldenModal').hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+  }
+  function hideGolden(remember) {
+    if ($('goldenModal').hidden) return;
+    $('goldenModal').hidden = true;
+    if ($('payModal').hidden) document.body.style.overflow = '';
+    if (remember) markGoldenSeen();
   }
 
   /* ── pay links ── */
@@ -675,6 +768,7 @@
     $('footNote').textContent = T.lockedNote;
     updateClock();
     renderPreview();
+    if (!$('goldenModal').hidden) fillGolden();
   }
 
   /* ── clock + state ── */
@@ -683,7 +777,7 @@
     var s = states();
     var strip = $('trialStrip');
     var expired = s.expired;
-    strip.setAttribute('data-state', expired ? 'expired' : 'active');
+    strip.setAttribute('data-state', expired ? 'expired' : (s.golden ? 'golden' : 'active'));
     $('stripIco').textContent = expired ? '⌛' : '⏳';
     $('lockMiniClock').textContent = '⏳ ' + (s.graceLeft > 0 ? T.graceLeft.replace('{time}', fmtClock(s.graceLeft)) : T.graceOver);
     if (!expired) {
@@ -700,6 +794,7 @@
     var overlay = $('lockOverlay'), card = $('lockCard'), mini = $('lockMini');
     stage.classList.toggle('is-expired', expired);
     $('perksSec').classList.toggle('is-expired', expired);
+    $('perksSec').hidden = !expired; /* 초기~중기·골든타임에는 압박 문구 숨김 — 만료 후에만 '사라지는 혜택' 표시 */
     $('perksKicker').hidden = !expired;
     if (expired) {
       overlay.hidden = false;
@@ -707,15 +802,28 @@
       card.hidden = lockDismissed;
       mini.hidden = !lockDismissed;
       if (lastExpired !== true) { lockDismissed = false; lastExpired = true; }
+      if (!$('goldenModal').hidden) hideGolden(false);
     } else {
       overlay.hidden = true;
       card.hidden = true;
       mini.hidden = true;
       lastExpired = false;
+      /* 골든타임 알람 — 만료 전 0<남은시간<=6h(명함)/24h(쇼룸) 구간에서 1회 자동 표시 (?golden=1 테스트 강제) */
+      if (s.golden) {
+        if (!goldenShown && (goldenForced || !goldenSeen())) { goldenShown = true; showGolden(); }
+        if (!$('goldenModal').hidden) $('goldenLeft').textContent = '⏳ ' + T.goldenLeft.replace('{time}', fmtClock(s.left));
+      }
     }
   }
 
   /* ── events ── */
+  $('goldenLater').addEventListener('click', function () { hideGolden(true); });
+  $('goldenBack').addEventListener('click', function () { hideGolden(true); });
+  $('goldenCta').addEventListener('click', function () {
+    hideGolden(true);
+    try { gtag('event', 'trial_golden_cta', { brand: brandName, type: type }); } catch (e) {}
+    openPay('paypal');
+  });
   $('lockLater').addEventListener('click', function () { lockDismissed = true; updateClock(); });
   $('lockMiniBtn').addEventListener('click', function () { lockDismissed = false; updateClock(); });
   $('stripPay').addEventListener('click', function () { openPay('paypal'); });
@@ -768,7 +876,9 @@
   $('tabPaypal').addEventListener('click', function () { setTab('paypal'); });
   $('tabBank').addEventListener('click', function () { setTab('bank'); });
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && !$('payModal').hidden) closePay();
+    if (ev.key !== 'Escape') return;
+    if (!$('goldenModal').hidden) { hideGolden(true); return; }
+    if (!$('payModal').hidden) closePay();
   });
 
   /* copy account */
