@@ -504,6 +504,23 @@
   .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
   .td-line{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.72}
+  /* ── 1호 상품 구성 3가지 · 1만 원 구매자 업그레이드 ── */
+  .td-inc{margin-top:18px; padding:20px 22px 18px; border:1px solid var(--goldline); border-radius:22px; background:linear-gradient(180deg,var(--goldsoft),var(--paper)); box-shadow:var(--shadow)}
+  .td-inc .td-kicker{margin:0 0 4px}
+  .td-inc-title{margin:0; font-size:clamp(17px,2.2vw,21px); font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.4; text-wrap:balance}
+  .td-inc-list{margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+  .td-inc-item{display:flex; align-items:flex-start; gap:10px; padding:14px 14px 13px; border:1px solid var(--line); border-radius:16px; background:var(--paper); min-width:0}
+  .td-inc-no{flex:0 0 auto; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:14px; font-weight:800; line-height:1; direction:ltr}
+  .td-inc-txt{display:flex; flex-direction:column; gap:3px; min-width:0}
+  .td-inc-txt b{font-size:14px; font-weight:800; line-height:1.42; color:var(--ink); letter-spacing:-.01em; overflow-wrap:anywhere}
+  .td-inc-txt > span{font-size:11.5px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .td-inc-tag{display:inline-flex; align-items:center; align-self:flex-start; width:max-content; max-width:100%; min-height:20px; padding:0 8px; margin-top:2px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:9.5px; font-weight:800; letter-spacing:.02em; line-height:1.3; white-space:normal}
+  .td-inc-up{display:flex; align-items:flex-start; flex-wrap:wrap; gap:6px 8px; margin:14px 0 0; padding:12px 14px; border:1px dashed var(--goldline); border-radius:14px; background:var(--paper); font-size:12.5px; line-height:1.65; color:var(--ink2); font-weight:600}
+  .td-inc-up-k{flex:0 0 auto; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:10px; font-weight:800; letter-spacing:.02em; white-space:nowrap}
+  html[data-theme="green"] .td-inc-up-k, html[data-theme="dark"] .td-inc-up-k{background:var(--gold); color:#14110A}
+  .td-inc-up-txt{flex:1 1 240px; min-width:0}
+  .td-tier-up{margin-top:14px}
+  @media (max-width:860px){ .td-inc-list{grid-template-columns:1fr} .td-inc{padding:16px 14px 14px} }
   .td-price-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line); flex-wrap:wrap}
   .td-price-old{margin:0; display:flex; align-items:baseline; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted2)}
   .td-price-old s{text-decoration:line-through; font-size:14px}
@@ -855,6 +872,22 @@
         "@type": "Answer",
         "text": "After you reserve, we email production & payment details; payment of 99,000 won (VAT excluded · US$75 international) starts production. Tax invoices (company or individual) can be issued under business number 601-03-37655. Full refund is available before delivery; after delivery, wrong links and typos from our production are fixed free of charge without counting against the 3 revisions."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What exactly is included in Deal 01 for ₩99,000?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All three are included: ① 7-language digital business card (Korean, English, Japanese, Chinese, Spanish, French, Hindi; .vcf contact save, QR code) ② Link Hub (includes the 5-channel link hub listed separately for ₩100,000 at our main Cube — YouTube, Instagram, TikTok, Facebook, blog/homepage) ③ Custom logo (3 colour versions) + 5-second 3D motion logo (early bird No. 1–30). No. 31–100 get the base 1+1 (①+②)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I bought the ₩10,000 product on Kmong or Jaenung — can I upgrade to Deal 01?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ₩0 (Evolve Link) is a 1-language self-service trial (auto-generated, with a bottom badge); ₩10,000 (Kmong/Jaenung) is a 1:1 expert GEO precision diagnosis report + a badge-free 1-language digital card; ₩99,000 (Evolve Gate) is the full set: 7-language digital card + link hub + 3-colour custom logo + 5-second 3D motion logo. If you bought the ₩10,000 product and proceed with Deal 01 at ₩99,000, we verify the purchase and deduct the full ₩10,000 — ₩89,000. Leave 'bought the ₩10,000 product' in the memo when you reserve."
+      }
     }
   ]
 }
@@ -967,6 +1000,25 @@
           </div>
         </div>
       </article>
+      <div class="td-inc" id="tdIncluded" aria-labelledby="tdIncTitle">
+        <p class="td-kicker">WHAT&#x27;S INCLUDED · DEAL 01</p>
+        <h3 class="td-inc-title" id="tdIncTitle">Deal 01 (₩99,000) includes all three of these</h3>
+        <ol class="td-inc-list">
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">1</span>
+            <div class="td-inc-txt"><b>① 7-Language Digital Business Card</b><span>Korean · English · Japanese · Chinese · Spanish · French · Hindi mobile card · .vcf contact save · QR code</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">2</span>
+            <div class="td-inc-txt"><b>② Link Hub (includes the ₩100,000 standalone at our main Cube)</b><span>5-channel link hub — YouTube, Instagram, TikTok, Facebook and blog/homepage on one page</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">3</span>
+            <div class="td-inc-txt"><b>③ Custom logo (3 colour versions) + 5-second 3D motion logo</b><span>A custom brand logo in 3 colour versions, plus a 5-second animated 3D motion logo</span><span class="td-inc-tag">Early bird No. 1–30</span></div>
+          </li>
+        </ol>
+        <p class="td-inc-up"><span class="td-inc-up-k">₩10,000 buyer upgrade</span><span class="td-inc-up-txt">If you bought the ₩10,000 product on Kmong or Jaenung (1:1 expert GEO precision diagnosis report + 1-language digital card), you can upgrade to Deal 01 at ₩99,000 with the full ₩10,000 deducted — ₩89,000.</span></p>
+      </div>
       <div class="td-gallery-head">
         <p class="td-kicker">INCLUDED PREVIEW · What you get</p>
         <p class="td-gallery-note">Pick sample A, B or C, then tap a button to open a live, interactive sample you can actually use.</p>
@@ -1049,6 +1101,7 @@
         <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">Tier 1</span><span class="td-tier-range">No. 1–30 · 30 people</span></div><ul class="td-tier-perks"><li>Base 1+1 (7-language digital card + link hub)</li><li>Custom logo design + free 5-second animated 3D motion logo</li></ul></article>
         <article class="td-tier" data-td-tier="2"><div class="td-tier-top"><span class="td-tier-label">Tier 2</span><span class="td-tier-range">No. 31–100 · 70 people</span></div><ul class="td-tier-perks"><li>Base 1+1 (7-language digital card + link hub)</li></ul></article>
       </div>
+      <p class="td-inc-up td-tier-up"><span class="td-inc-up-k">₩10,000 buyer upgrade</span><span class="td-inc-up-txt">If you bought the ₩10,000 product on Kmong or Jaenung (1:1 expert GEO precision diagnosis report + 1-language digital card), you can upgrade to Deal 01 at ₩99,000 with the full ₩10,000 deducted — ₩89,000.</span></p>
     </div>
   </section>
 
@@ -1140,6 +1193,8 @@
           <details><summary>How do the per-period benefits differ?</summary><div class="a">Based on your reservation time: Day 1 (0–24h after opening) 3 revisions · delivery within 24h; Day 2 (24–48h) 2 revisions · delivery within 48h; Day 3 (48–72h) 1 revision · delivery within 72h.</div></details>
           <details><summary>How do the first-100 benefits work?</summary><div class="a">Reservations are split into tiers by order, No. 1–100. No. 1–30 early bird adds a custom logo design and a 5-second animated 3D motion logo to the base 1+1 for free; No. 31–100 gets the base 1+1. It may close early once 100 are filled.</div></details>
           <details><summary>How do payment, tax invoice and refunds work?</summary><div class="a">After you reserve, we email production &amp; payment details; payment of 99,000 won (VAT excluded · US$75 international) starts production. Tax invoices (company or individual) can be issued under business number 601-03-37655. Full refund is available before delivery; after delivery, wrong links and typos from our production are fixed free of charge without counting against the 3 revisions.</div></details>
+          <details><summary>What exactly is included in Deal 01 for ₩99,000?</summary><div class="a">All three are included: ① 7-language digital business card (Korean, English, Japanese, Chinese, Spanish, French, Hindi; .vcf contact save, QR code) ② Link Hub (includes the 5-channel link hub listed separately for ₩100,000 at our main Cube — YouTube, Instagram, TikTok, Facebook, blog/homepage) ③ Custom logo (3 colour versions) + 5-second 3D motion logo (early bird No. 1–30). No. 31–100 get the base 1+1 (①+②).</div></details>
+          <details><summary>I bought the ₩10,000 product on Kmong or Jaenung — can I upgrade to Deal 01?</summary><div class="a">Yes. ₩0 (Evolve Link) is a 1-language self-service trial (auto-generated, with a bottom badge); ₩10,000 (Kmong/Jaenung) is a 1:1 expert GEO precision diagnosis report + a badge-free 1-language digital card; ₩99,000 (Evolve Gate) is the full set: 7-language digital card + link hub + 3-colour custom logo + 5-second 3D motion logo. If you bought the ₩10,000 product and proceed with Deal 01 at ₩99,000, we verify the purchase and deduct the full ₩10,000 — ₩89,000. Leave &#x27;bought the ₩10,000 product&#x27; in the memo when you reserve.</div></details>
         </div>
       </div>
     </div>

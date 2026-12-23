@@ -75,6 +75,14 @@
   [
    "Zahlung, Rechnung und Rückerstattung?",
    "Nach Ihrer Reservierung senden wir die Produktions- und Zahlungsinfos per E-Mail; mit Zahlung von ₩99,000 (zzgl. MwSt. · 75 $ US international) beginnt die Produktion. Rechnung für Firmen und Privatpersonen unter der Steuernummer 601-03-37655. Vor der Lieferung volle Rückerstattung; nach der Lieferung korrigieren wir falsche Links und Fehler aus unserer Produktion kostenlos, ohne sie von den 3 Korrekturen abzuziehen."
+  ],
+  [
+   "Was genau ist in Deal 01 für ₩99.000 enthalten?",
+   "Alle drei Leistungen: ① digitale Visitenkarte in 7 Sprachen (Koreanisch, Englisch, Japanisch, Chinesisch, Spanisch, Französisch, Hindi; .vcf-Kontaktspeicherung, QR-Code) ② Link-Hub (inkl. des 5-Kanal-Link-Hubs, der im Haupt-Cube einzeln ₩100.000 kostet — YouTube, Instagram, TikTok, Facebook, Blog/Website) ③ eigenes Logo (3 Farbvarianten) + animiertes 5-Sekunden-3D-Logo (Early Bird Nr. 1–30). Nr. 31–100 erhalten das Basis-1+1 (①+②)."
+  ],
+  [
+   "Ich habe zuerst das ₩10.000-Produkt auf Kmong oder Jaenung gekauft – kann ich auf Deal 01 upgraden?",
+   "Ja. ₩0 (Evolve Link) ist eine 1-sprachige Selbstbedienungs-Testversion (automatisch erstellt, mit unterem Badge); ₩10.000 (Kmong/Jaenung) ist der 1:1-GEO-Präzisionsdiagnose-Bericht eines Experten + eine badge-freie 1-sprachige digitale Karte; ₩99.000 (Evolve Gate) ist das Komplettpaket: 7-sprachige digitale Karte + Link-Hub + 3-Farben-Logo + 5-Sekunden-3D-Logo. Käufer des ₩10.000-Produkts erhalten beim Deal 01 (₩99.000) nach Prüfung des Kaufs die vollen ₩10.000 angerechnet – ₩89.000. Schreiben Sie bei der Reservierung „Käufer des ₩10.000-Produkts“ in das Memo."
   ]
  ],
  "modal_kicker": "KOSTENLOSE RESERVIERUNG · 0 $ IM VORAUS",
@@ -203,5 +211,16 @@
   "submit": "Logo-Einzelstück reservieren (kostenlos)",
   "done_title": "Ihre Reservierung für das Logo-Einzelstück 02 ist eingegangen",
   "done_desc": "Wir senden Produktions- und Zahlungshinweise per E-Mail in der Reihenfolge der Reservierungen."
- }
+ },
+ "inc_kicker": "ENTHALTEN · DEAL 01",
+ "inc_title": "Deal 01 (₩99.000) enthält alle drei Leistungen",
+ "inc_1_t": "① Digitale Visitenkarte in 7 Sprachen",
+ "inc_1_d": "Mobile Karte in Koreanisch, Englisch, Japanisch, Chinesisch, Spanisch, Französisch und Hindi · .vcf-Kontaktspeicherung · QR-Code",
+ "inc_2_t": "② Link-Hub (inkl. Einzelprodukt für ₩100.000 aus dem Haupt-Cube)",
+ "inc_2_d": "5-Kanal-Link-Hub — YouTube, Instagram, TikTok, Facebook und Blog/Website auf einer Seite",
+ "inc_3_t": "③ Eigenes Logo (3 Farbvarianten) + animiertes 5-Sekunden-3D-Logo",
+ "inc_3_d": "Markenlogo in 3 Farbvarianten und ein 5 Sekunden langes, animiertes 3D-Bewegungslogo",
+ "inc_3_tag": "Early Bird Nr. 1–30",
+ "upgrade_kicker": "Upgrade für ₩10.000-Käufer",
+ "upgrade_text": "Wenn Sie das ₩10.000-Produkt auf Kmong oder Jaenung gekauft haben (1:1-GEO-Präzisionsdiagnose-Bericht eines Experten + digitale Karte in 1 Sprache), können Sie auf Deal 01 (₩99.000) umsteigen und die vollen ₩10.000 anrechnen lassen – ₩89.000."
 }

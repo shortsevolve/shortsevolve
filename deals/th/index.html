@@ -504,6 +504,23 @@
   .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
   .td-line{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.72}
+  /* ── 1호 상품 구성 3가지 · 1만 원 구매자 업그레이드 ── */
+  .td-inc{margin-top:18px; padding:20px 22px 18px; border:1px solid var(--goldline); border-radius:22px; background:linear-gradient(180deg,var(--goldsoft),var(--paper)); box-shadow:var(--shadow)}
+  .td-inc .td-kicker{margin:0 0 4px}
+  .td-inc-title{margin:0; font-size:clamp(17px,2.2vw,21px); font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.4; text-wrap:balance}
+  .td-inc-list{margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+  .td-inc-item{display:flex; align-items:flex-start; gap:10px; padding:14px 14px 13px; border:1px solid var(--line); border-radius:16px; background:var(--paper); min-width:0}
+  .td-inc-no{flex:0 0 auto; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:14px; font-weight:800; line-height:1; direction:ltr}
+  .td-inc-txt{display:flex; flex-direction:column; gap:3px; min-width:0}
+  .td-inc-txt b{font-size:14px; font-weight:800; line-height:1.42; color:var(--ink); letter-spacing:-.01em; overflow-wrap:anywhere}
+  .td-inc-txt > span{font-size:11.5px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .td-inc-tag{display:inline-flex; align-items:center; align-self:flex-start; width:max-content; max-width:100%; min-height:20px; padding:0 8px; margin-top:2px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:9.5px; font-weight:800; letter-spacing:.02em; line-height:1.3; white-space:normal}
+  .td-inc-up{display:flex; align-items:flex-start; flex-wrap:wrap; gap:6px 8px; margin:14px 0 0; padding:12px 14px; border:1px dashed var(--goldline); border-radius:14px; background:var(--paper); font-size:12.5px; line-height:1.65; color:var(--ink2); font-weight:600}
+  .td-inc-up-k{flex:0 0 auto; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:10px; font-weight:800; letter-spacing:.02em; white-space:nowrap}
+  html[data-theme="green"] .td-inc-up-k, html[data-theme="dark"] .td-inc-up-k{background:var(--gold); color:#14110A}
+  .td-inc-up-txt{flex:1 1 240px; min-width:0}
+  .td-tier-up{margin-top:14px}
+  @media (max-width:860px){ .td-inc-list{grid-template-columns:1fr} .td-inc{padding:16px 14px 14px} }
   .td-price-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line); flex-wrap:wrap}
   .td-price-old{margin:0; display:flex; align-items:baseline; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted2)}
   .td-price-old s{text-decoration:line-through; font-size:14px}
@@ -855,6 +872,22 @@
         "@type": "Answer",
         "text": "หลังจอง เราส่งรายละเอียดการผลิตและการชำระทางอีเมล เมื่อชำระ ₩99,000 (ยังไม่รวม VAT · ต่างประเทศ US$75) จึงเริ่มผลิต ออกใบกำกับภาษี (นิติบุคคล·บุคคล) ได้ด้วยเลขทะเบียน 601-03-37655 คืนเงินเต็มจำนวนก่อนส่งมอบ หลังส่งมอบแก้ลิงก์ผิดและคำผิดจากการผลิตของเราให้ฟรีโดยไม่หักจาก 3 ครั้ง"
       }
+    },
+    {
+      "@type": "Question",
+      "name": "ดีล 01 ราคา ₩99,000 มีอะไรรวมอยู่บ้าง?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "รวมทั้ง 3 อย่าง: ① นามบัตรดิจิทัล 7 ภาษา (เกาหลี อังกฤษ ญี่ปุ่น จีน สเปน ฝรั่งเศส ฮินดี, บันทึกผู้ติดต่อ .vcf, QR โค้ด) ② ฮับลิงก์ (รวมฮับลิงก์ 5 ช่องทางที่ขายเดี่ยว ₩100,000 ใน Cube หลัก — YouTube, Instagram, TikTok, Facebook, บล็อก/เว็บไซต์) ③ โลโก้เฉพาะ (3 แบบสี) + โลโก้ 3D เคลื่อนไหว 5 วินาที (อีร์ลีเบิร์ดลำดับ 1–30) ลำดับ 31–100 ได้รับสิทธิ์พื้นฐาน 1+1 (①+②)"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ซื้อสินค้า ₩10,000 ที่ Kmong หรือ Jaenung มาก่อน อัพเกรดเป็นดีล 01 ได้ไหม?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ได้ ₩0 (Evolve Link) คือฉบับทดลอง 1 ภาษาที่ทำเองได้ (สร้างอัตโนมัติ มีป้ายด้านล่าง) ₩10,000 (Kmong/Jaenung) คือรายงานวินิจฉัย GEO แม่นยำ 1:1 โดยผู้เชี่ยวชาญ + นามบัตรดิจิทัล 1 ภาษาแบบไม่มีป้าย ₩99,000 (Evolve Gate) คือชุดเต็ม: นามบัตรดิจิทัล 7 ภาษา + ฮับลิงก์ + โลโก้เฉพาะ 3 สี + โลโก้ 3D เคลื่อนไหว 5 วินาที ผู้ซื้อสินค้า ₩10,000 เมื่อสมัครดีล 01 ราคา ₩99,000 หลังตรวจสอบประวัติการซื้อแล้วจะหัก ₩10,000 ให้เต็มจำนวน เหลือ ₩89,000 กรุณาเขียน 'ผู้ซื้อสินค้า ₩10,000' ในช่องบันทึกหมายเหตุตอนจอง"
+      }
     }
   ]
 }
@@ -967,6 +1000,25 @@
           </div>
         </div>
       </article>
+      <div class="td-inc" id="tdIncluded" aria-labelledby="tdIncTitle">
+        <p class="td-kicker">สิ่งที่รวมอยู่ · ดีล 01</p>
+        <h3 class="td-inc-title" id="tdIncTitle">ดีล 01 (₩99,000) รวมทั้ง 3 อย่างนี้</h3>
+        <ol class="td-inc-list">
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">1</span>
+            <div class="td-inc-txt"><b>① นามบัตรดิจิทัล 7 ภาษา</b><span>นามบัตรมือถือ เกาหลี · อังกฤษ · ญี่ปุ่น · จีน · สเปน · ฝรั่งเศส · ฮินดี · บันทึกผู้ติดต่อ .vcf · QR โค้ด</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">2</span>
+            <div class="td-inc-txt"><b>② ฮับลิงก์ (รวมสินค้าเดี่ยว ₩100,000 ของ Cube หลัก)</b><span>ฮับลิงก์ 5 ช่องทาง — YouTube · Instagram · TikTok · Facebook · บล็อก/เว็บไซต์ ในหน้าเดียว</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">3</span>
+            <div class="td-inc-txt"><b>③ โลโก้เฉพาะ (3 แบบสี) + โลโก้ 3D เคลื่อนไหว 5 วินาที</b><span>โลโก้แบรนด์เฉพาะ 3 แบบสี และโลโก้ 3D เคลื่อนไหว 5 วินาที</span><span class="td-inc-tag">อีร์ลีเบิร์ดลำดับ 1–30</span></div>
+          </li>
+        </ol>
+        <p class="td-inc-up"><span class="td-inc-up-k">อัพเกรดสำหรับผู้ซื้อ ₩10,000</span><span class="td-inc-up-txt">หากคุณซื้อสินค้า ₩10,000 ที่ Kmong หรือ Jaenung (รายงานวินิจฉัย GEO แม่นยำ 1:1 โดยผู้เชี่ยวชาญ + นามบัตรดิจิทัล 1 ภาษา) เมื่อสมัครดีล 01 ราคา ₩99,000 จะหัก ₩10,000 เดิมให้เต็มจำนวน เหลือ ₩89,000</span></p>
+      </div>
       <div class="td-gallery-head">
         <p class="td-kicker">INCLUDED PREVIEW · ตัวอย่างสิ่งที่ได้รับ</p>
         <p class="td-gallery-note">เลือกตัวอย่าง A B หรือ C แล้วกดปุ่มเพื่อเปิดตัวอย่างจริงที่กดใช้งานได้ทันที</p>
@@ -1049,6 +1101,7 @@
         <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">ช่วงที่ 1</span><span class="td-tier-range">ลำดับ 1–30 · 30 คน</span></div><ul class="td-tier-perks"><li>พื้นฐาน 1+1 (นามบัตรดิจิทัล 7 ภาษา + ฮับลิงก์)</li><li>ออกแบบโลโก้เฉพาะ + โลโก้ 3D เคลื่อนไหว 5 วินาที ฟรี</li></ul></article>
         <article class="td-tier" data-td-tier="2"><div class="td-tier-top"><span class="td-tier-label">ช่วงที่ 2</span><span class="td-tier-range">ลำดับ 31–100 · 70 คน</span></div><ul class="td-tier-perks"><li>พื้นฐาน 1+1 (นามบัตรดิจิทัล 7 ภาษา + ฮับลิงก์)</li></ul></article>
       </div>
+      <p class="td-inc-up td-tier-up"><span class="td-inc-up-k">อัพเกรดสำหรับผู้ซื้อ ₩10,000</span><span class="td-inc-up-txt">หากคุณซื้อสินค้า ₩10,000 ที่ Kmong หรือ Jaenung (รายงานวินิจฉัย GEO แม่นยำ 1:1 โดยผู้เชี่ยวชาญ + นามบัตรดิจิทัล 1 ภาษา) เมื่อสมัครดีล 01 ราคา ₩99,000 จะหัก ₩10,000 เดิมให้เต็มจำนวน เหลือ ₩89,000</span></p>
     </div>
   </section>
 
@@ -1140,6 +1193,8 @@
           <details><summary>สิทธิประโยชน์แต่ละช่วงต่างกันอย่างไร?</summary><div class="a">ตามเวลาที่จอง: วันที่ 1 (หลังเปิด 0–24 ชม.) แก้ไข 3 ครั้ง ส่งภายใน 24 ชม.; วันที่ 2 (24–48 ชม.) แก้ไข 2 ครั้ง ส่งภายใน 48 ชม.; วันที่ 3 (48–72 ชม.) แก้ไข 1 ครั้ง ส่งภายใน 72 ชม.</div></details>
           <details><summary>สิทธิประโยชน์ 100 คนแรกได้อย่างไร?</summary><div class="a">การจองถูกแบ่งตามลำดับ 1–100 เป็นช่วง 1–30 อีร์ลีเบิร์ดได้เพิ่มโลโก้เฉพาะและโลโก้ 3D เคลื่อนไหว 5 วินาทีฟรีจาก 1+1 พื้นฐาน ส่วน 31–100 ได้ 1+1 พื้นฐาน อาจปิดก่อนครบ 100 คน</div></details>
           <details><summary>การชำระเงิน ใบกำกับภาษี และการคืนเงิน?</summary><div class="a">หลังจอง เราส่งรายละเอียดการผลิตและการชำระทางอีเมล เมื่อชำระ ₩99,000 (ยังไม่รวม VAT · ต่างประเทศ US$75) จึงเริ่มผลิต ออกใบกำกับภาษี (นิติบุคคล·บุคคล) ได้ด้วยเลขทะเบียน 601-03-37655 คืนเงินเต็มจำนวนก่อนส่งมอบ หลังส่งมอบแก้ลิงก์ผิดและคำผิดจากการผลิตของเราให้ฟรีโดยไม่หักจาก 3 ครั้ง</div></details>
+          <details><summary>ดีล 01 ราคา ₩99,000 มีอะไรรวมอยู่บ้าง?</summary><div class="a">รวมทั้ง 3 อย่าง: ① นามบัตรดิจิทัล 7 ภาษา (เกาหลี อังกฤษ ญี่ปุ่น จีน สเปน ฝรั่งเศส ฮินดี, บันทึกผู้ติดต่อ .vcf, QR โค้ด) ② ฮับลิงก์ (รวมฮับลิงก์ 5 ช่องทางที่ขายเดี่ยว ₩100,000 ใน Cube หลัก — YouTube, Instagram, TikTok, Facebook, บล็อก/เว็บไซต์) ③ โลโก้เฉพาะ (3 แบบสี) + โลโก้ 3D เคลื่อนไหว 5 วินาที (อีร์ลีเบิร์ดลำดับ 1–30) ลำดับ 31–100 ได้รับสิทธิ์พื้นฐาน 1+1 (①+②)</div></details>
+          <details><summary>ซื้อสินค้า ₩10,000 ที่ Kmong หรือ Jaenung มาก่อน อัพเกรดเป็นดีล 01 ได้ไหม?</summary><div class="a">ได้ ₩0 (Evolve Link) คือฉบับทดลอง 1 ภาษาที่ทำเองได้ (สร้างอัตโนมัติ มีป้ายด้านล่าง) ₩10,000 (Kmong/Jaenung) คือรายงานวินิจฉัย GEO แม่นยำ 1:1 โดยผู้เชี่ยวชาญ + นามบัตรดิจิทัล 1 ภาษาแบบไม่มีป้าย ₩99,000 (Evolve Gate) คือชุดเต็ม: นามบัตรดิจิทัล 7 ภาษา + ฮับลิงก์ + โลโก้เฉพาะ 3 สี + โลโก้ 3D เคลื่อนไหว 5 วินาที ผู้ซื้อสินค้า ₩10,000 เมื่อสมัครดีล 01 ราคา ₩99,000 หลังตรวจสอบประวัติการซื้อแล้วจะหัก ₩10,000 ให้เต็มจำนวน เหลือ ₩89,000 กรุณาเขียน &#x27;ผู้ซื้อสินค้า ₩10,000&#x27; ในช่องบันทึกหมายเหตุตอนจอง</div></details>
         </div>
       </div>
     </div>

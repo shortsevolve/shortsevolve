@@ -504,6 +504,23 @@
   .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
   .td-line{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.72}
+  /* ── 1호 상품 구성 3가지 · 1만 원 구매자 업그레이드 ── */
+  .td-inc{margin-top:18px; padding:20px 22px 18px; border:1px solid var(--goldline); border-radius:22px; background:linear-gradient(180deg,var(--goldsoft),var(--paper)); box-shadow:var(--shadow)}
+  .td-inc .td-kicker{margin:0 0 4px}
+  .td-inc-title{margin:0; font-size:clamp(17px,2.2vw,21px); font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.4; text-wrap:balance}
+  .td-inc-list{margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+  .td-inc-item{display:flex; align-items:flex-start; gap:10px; padding:14px 14px 13px; border:1px solid var(--line); border-radius:16px; background:var(--paper); min-width:0}
+  .td-inc-no{flex:0 0 auto; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:14px; font-weight:800; line-height:1; direction:ltr}
+  .td-inc-txt{display:flex; flex-direction:column; gap:3px; min-width:0}
+  .td-inc-txt b{font-size:14px; font-weight:800; line-height:1.42; color:var(--ink); letter-spacing:-.01em; overflow-wrap:anywhere}
+  .td-inc-txt > span{font-size:11.5px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .td-inc-tag{display:inline-flex; align-items:center; align-self:flex-start; width:max-content; max-width:100%; min-height:20px; padding:0 8px; margin-top:2px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:9.5px; font-weight:800; letter-spacing:.02em; line-height:1.3; white-space:normal}
+  .td-inc-up{display:flex; align-items:flex-start; flex-wrap:wrap; gap:6px 8px; margin:14px 0 0; padding:12px 14px; border:1px dashed var(--goldline); border-radius:14px; background:var(--paper); font-size:12.5px; line-height:1.65; color:var(--ink2); font-weight:600}
+  .td-inc-up-k{flex:0 0 auto; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:10px; font-weight:800; letter-spacing:.02em; white-space:nowrap}
+  html[data-theme="green"] .td-inc-up-k, html[data-theme="dark"] .td-inc-up-k{background:var(--gold); color:#14110A}
+  .td-inc-up-txt{flex:1 1 240px; min-width:0}
+  .td-tier-up{margin-top:14px}
+  @media (max-width:860px){ .td-inc-list{grid-template-columns:1fr} .td-inc{padding:16px 14px 14px} }
   .td-price-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line); flex-wrap:wrap}
   .td-price-old{margin:0; display:flex; align-items:baseline; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted2)}
   .td-price-old s{text-decoration:line-through; font-size:14px}
@@ -855,6 +872,22 @@
         "@type": "Answer",
         "text": "आरक्षण के बाद हम ईमेल पर निर्माण व भुगतान की जानकारी भेजते हैं; ₩99,000 (VAT अलग · अंतरराष्ट्रीय US$75) का भुगतान करते ही निर्माण शुरू होता है। व्यवसाय पंजीकरण सं. 601-03-37655 से कंपनी/व्यक्ति के लिए टैक्स इनवॉइस उपलब्ध। डिलीवरी से पहले पूरा रिफंड; डिलीवरी के बाद गलत लिंक और हमारी बनावट की वर्तनी गलतियाँ 3 बदलावों में गिने बिना मुफ़्त सुधारी जाती हैं।"
       }
+    },
+    {
+      "@type": "Question",
+      "name": "₩99,000 की डील 01 में ठीक क्या शामिल है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "तीनों शामिल हैं: ① 7-भाषा डिजिटल विज़िटिंग कार्ड (कोरियाई, अंग्रेज़ी, जापानी, चीनी, स्पेनिश, फ़्रेंच, हिंदी; .vcf संपर्क सेव, QR कोड) ② लिंक हब (मुख्य Cube पर ₩100,000 में अलग बिकने वाला 5-चैनल लिंक हब शामिल — YouTube, Instagram, TikTok, Facebook, ब्लॉग/वेबसाइट) ③ कस्टम लोगो (3 रंग संस्करण) + 5 सेकंड का 3D मोशन लोगो (अर्ली बर्ड नं. 1–30)। नं. 31–100 को बेस 1+1 (①+②) मिलता है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "मैंने पहले Kmong या Jaenung पर ₩10,000 का उत्पाद खरीदा है, क्या मैं डील 01 में अपग्रेड कर सकता हूँ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "हाँ। ₩0 (Evolve Link) 1-भाषा स्वयं करने वाला ट्रायल है (स्वतः जनरेट, नीचे बैज सहित); ₩10,000 (Kmong/Jaenung) में विशेषज्ञ की 1:1 GEO सटीक जाँच रिपोर्ट + बिना बैज वाला 1-भाषा डिजिटल कार्ड है; ₩99,000 (Evolve Gate) पूरा सेट है: 7-भाषा डिजिटल कार्ड + लिंक हब + 3-रंग कस्टम लोगो + 5 सेकंड का 3D मोशन लोगो। ₩10,000 का उत्पाद खरीदने वाले डील 01 (₩99,000) में आते हैं तो खरीद की पुष्टि के बाद पूरे ₩10,000 की छूट मिलती है — ₩89,000। आरक्षण के समय नोट में '₩10,000 उत्पाद खरीदार' लिखें।"
+      }
     }
   ]
 }
@@ -967,6 +1000,25 @@
           </div>
         </div>
       </article>
+      <div class="td-inc" id="tdIncluded" aria-labelledby="tdIncTitle">
+        <p class="td-kicker">इस्में क्या शामिल है · डील 01</p>
+        <h3 class="td-inc-title" id="tdIncTitle">₩99,000 की डील 01 में ये तीनों शामिल हैं</h3>
+        <ol class="td-inc-list">
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">1</span>
+            <div class="td-inc-txt"><b>① 7-भाषा डिजिटल विज़िटिंग कार्ड</b><span>कोरियाई · अंग्रेज़ी · जापानी · चीनी · स्पेनिश · फ़्रेंच · हिंदी मोबाइल कार्ड · .vcf संपर्क सेव · QR कोड</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">2</span>
+            <div class="td-inc-txt"><b>② लिंक हब (मुख्य Cube का ₩100,000 स्टैंडअलोन शामिल)</b><span>5-चैनल लिंक हब — YouTube, Instagram, TikTok, Facebook और ब्लॉग/वेबसाइट, एक ही पेज पर</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">3</span>
+            <div class="td-inc-txt"><b>③ कस्टम लोगो (3 रंग संस्करण) + 5 सेकंड का 3D मोशन लोगो</b><span>ब्रांड का कस्टम लोगो 3 रंग संस्करणों में और 5 सेकंड का एनिमेटेड 3D मोशन लोगो</span><span class="td-inc-tag">अर्ली बर्ड नं. 1–30</span></div>
+          </li>
+        </ol>
+        <p class="td-inc-up"><span class="td-inc-up-k">₩10,000 खरीदार अपग्रेड</span><span class="td-inc-up-txt">अगर आपने Kmong या Jaenung पर ₩10,000 का उत्पाद खरीदा है (विशेषज्ञ 1:1 GEO सटीक जाँच रिपोर्ट + 1-भाषा डिजिटल कार्ड), तो डील 01 (₩99,000) में शामिल होने पर पूरे ₩10,000 की छूट मिलकर ₩89,000 में अपग्रेड हो जाएगा।</span></p>
+      </div>
       <div class="td-gallery-head">
         <p class="td-kicker">INCLUDED PREVIEW · शामिल चीज़ों की झलक</p>
         <p class="td-gallery-note">सैंपल A, B या C चुनें और बटन दबाएँ — सच में चलने वाला इंटरैक्टिव डेमो खुलेगा।</p>
@@ -1049,6 +1101,7 @@
         <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">टियर 1</span><span class="td-tier-range">नं. 1–30 · 30 लोग</span></div><ul class="td-tier-perks"><li>बेस 1+1 (7-भाषा डिजिटल कार्ड + लिंक हब)</li><li>कस्टम लोगो डिज़ाइन + 5 सेकंड का एनिमेटेड 3D मोशन लोगो मुफ़्त</li></ul></article>
         <article class="td-tier" data-td-tier="2"><div class="td-tier-top"><span class="td-tier-label">टियर 2</span><span class="td-tier-range">नं. 31–100 · 70 लोग</span></div><ul class="td-tier-perks"><li>बेस 1+1 (7-भाषा डिजिटल कार्ड + लिंक हब)</li></ul></article>
       </div>
+      <p class="td-inc-up td-tier-up"><span class="td-inc-up-k">₩10,000 खरीदार अपग्रेड</span><span class="td-inc-up-txt">अगर आपने Kmong या Jaenung पर ₩10,000 का उत्पाद खरीदा है (विशेषज्ञ 1:1 GEO सटीक जाँच रिपोर्ट + 1-भाषा डिजिटल कार्ड), तो डील 01 (₩99,000) में शामिल होने पर पूरे ₩10,000 की छूट मिलकर ₩89,000 में अपग्रेड हो जाएगा।</span></p>
     </div>
   </section>
 
@@ -1140,6 +1193,8 @@
           <details><summary>अवधि के अनुसार लाभ में क्या अंतर है?</summary><div class="a">आरक्षण समय के आधार पर: दिन 1 (ओपनिंग के 0–24 घंटे बाद) 3 बदलाव और 24 घंटे में डिलीवरी; दिन 2 (24–48 घंटे बाद) 2 बदलाव और 48 घंटे में डिलीवरी; दिन 3 (48–72 घंटे बाद) 1 बदलाव और 72 घंटे में डिलीवरी।</div></details>
           <details><summary>पहले 100 के लाभ कैसे मिलते हैं?</summary><div class="a">आरक्षण क्रम 1 से 100 तक टियर में बँटा है। क्रमांक 1–30 अर्ली बर्ड को बेस 1+1 के साथ कस्टम लोगो डिज़ाइन और 5 सेकंड का एनिमेटेड 3D मोशन लोगो मुफ़्त मिलता है; क्रमांक 31–100 को बेस 1+1 मिलता है। 100 पूरे होने से पहले भी बंद हो सकता है।</div></details>
           <details><summary>भुगतान, टैक्स इनवॉइस और रिफंड कैसे होगा?</summary><div class="a">आरक्षण के बाद हम ईमेल पर निर्माण व भुगतान की जानकारी भेजते हैं; ₩99,000 (VAT अलग · अंतरराष्ट्रीय US$75) का भुगतान करते ही निर्माण शुरू होता है। व्यवसाय पंजीकरण सं. 601-03-37655 से कंपनी/व्यक्ति के लिए टैक्स इनवॉइस उपलब्ध। डिलीवरी से पहले पूरा रिफंड; डिलीवरी के बाद गलत लिंक और हमारी बनावट की वर्तनी गलतियाँ 3 बदलावों में गिने बिना मुफ़्त सुधारी जाती हैं।</div></details>
+          <details><summary>₩99,000 की डील 01 में ठीक क्या शामिल है?</summary><div class="a">तीनों शामिल हैं: ① 7-भाषा डिजिटल विज़िटिंग कार्ड (कोरियाई, अंग्रेज़ी, जापानी, चीनी, स्पेनिश, फ़्रेंच, हिंदी; .vcf संपर्क सेव, QR कोड) ② लिंक हब (मुख्य Cube पर ₩100,000 में अलग बिकने वाला 5-चैनल लिंक हब शामिल — YouTube, Instagram, TikTok, Facebook, ब्लॉग/वेबसाइट) ③ कस्टम लोगो (3 रंग संस्करण) + 5 सेकंड का 3D मोशन लोगो (अर्ली बर्ड नं. 1–30)। नं. 31–100 को बेस 1+1 (①+②) मिलता है।</div></details>
+          <details><summary>मैंने पहले Kmong या Jaenung पर ₩10,000 का उत्पाद खरीदा है, क्या मैं डील 01 में अपग्रेड कर सकता हूँ?</summary><div class="a">हाँ। ₩0 (Evolve Link) 1-भाषा स्वयं करने वाला ट्रायल है (स्वतः जनरेट, नीचे बैज सहित); ₩10,000 (Kmong/Jaenung) में विशेषज्ञ की 1:1 GEO सटीक जाँच रिपोर्ट + बिना बैज वाला 1-भाषा डिजिटल कार्ड है; ₩99,000 (Evolve Gate) पूरा सेट है: 7-भाषा डिजिटल कार्ड + लिंक हब + 3-रंग कस्टम लोगो + 5 सेकंड का 3D मोशन लोगो। ₩10,000 का उत्पाद खरीदने वाले डील 01 (₩99,000) में आते हैं तो खरीद की पुष्टि के बाद पूरे ₩10,000 की छूट मिलती है — ₩89,000। आरक्षण के समय नोट में &#x27;₩10,000 उत्पाद खरीदार&#x27; लिखें।</div></details>
         </div>
       </div>
     </div>

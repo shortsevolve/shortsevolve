@@ -504,6 +504,23 @@
   .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
   .td-line{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.72}
+  /* ── 1호 상품 구성 3가지 · 1만 원 구매자 업그레이드 ── */
+  .td-inc{margin-top:18px; padding:20px 22px 18px; border:1px solid var(--goldline); border-radius:22px; background:linear-gradient(180deg,var(--goldsoft),var(--paper)); box-shadow:var(--shadow)}
+  .td-inc .td-kicker{margin:0 0 4px}
+  .td-inc-title{margin:0; font-size:clamp(17px,2.2vw,21px); font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.4; text-wrap:balance}
+  .td-inc-list{margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+  .td-inc-item{display:flex; align-items:flex-start; gap:10px; padding:14px 14px 13px; border:1px solid var(--line); border-radius:16px; background:var(--paper); min-width:0}
+  .td-inc-no{flex:0 0 auto; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:14px; font-weight:800; line-height:1; direction:ltr}
+  .td-inc-txt{display:flex; flex-direction:column; gap:3px; min-width:0}
+  .td-inc-txt b{font-size:14px; font-weight:800; line-height:1.42; color:var(--ink); letter-spacing:-.01em; overflow-wrap:anywhere}
+  .td-inc-txt > span{font-size:11.5px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .td-inc-tag{display:inline-flex; align-items:center; align-self:flex-start; width:max-content; max-width:100%; min-height:20px; padding:0 8px; margin-top:2px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:9.5px; font-weight:800; letter-spacing:.02em; line-height:1.3; white-space:normal}
+  .td-inc-up{display:flex; align-items:flex-start; flex-wrap:wrap; gap:6px 8px; margin:14px 0 0; padding:12px 14px; border:1px dashed var(--goldline); border-radius:14px; background:var(--paper); font-size:12.5px; line-height:1.65; color:var(--ink2); font-weight:600}
+  .td-inc-up-k{flex:0 0 auto; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:10px; font-weight:800; letter-spacing:.02em; white-space:nowrap}
+  html[data-theme="green"] .td-inc-up-k, html[data-theme="dark"] .td-inc-up-k{background:var(--gold); color:#14110A}
+  .td-inc-up-txt{flex:1 1 240px; min-width:0}
+  .td-tier-up{margin-top:14px}
+  @media (max-width:860px){ .td-inc-list{grid-template-columns:1fr} .td-inc{padding:16px 14px 14px} }
   .td-price-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line); flex-wrap:wrap}
   .td-price-old{margin:0; display:flex; align-items:baseline; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted2)}
   .td-price-old s{text-decoration:line-through; font-size:14px}
@@ -855,6 +872,22 @@
         "@type": "Answer",
         "text": "预约后，按我们邮件发送的制作·付款指引支付 ₩99,000（不含税 · 海外 US$75）即开始制作。可凭营业执照号 601-03-37655 开具税单（法人·个人）。交付前可全额退款；交付后错误链接以及因我方制作产生的错字，不计入修改3次，免费修正。"
       }
+    },
+    {
+      "@type": "Question",
+      "name": "1号商品99,000韩元具体包含什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "① 7语种电子名片（韩语·英语·日语·中文·西班牙语·法语·印地语，.vcf 联系人保存·二维码）② 链接中心（含本店 Cube 5渠道链接中心10万韩元单品 — YouTube·Instagram·TikTok·Facebook·博客/主页）③ 专属Logo（3色配色版）+ 5秒3D动态Logo（前1~30名早鸟）——以上3项全部包含。第31~100名适用基础1+1（①+②）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "我先在 Kmong·Jaenung 购买了10,000韩元商品，可以升级到1号商品吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。0元（Evolve Link）是1语种自助体验版（自动生成·含底部徽标），10,000韩元（Kmong·Jaenung）是专家1:1 GEO 精准诊断报告 + 无徽标的1语种电子名片，99,000韩元（Evolve Gate）是7语种电子名片 + 链接中心 + 3色专属Logo + 5秒3D动态Logo 全套。购买10,000韩元商品的顾客办理1号商品99,000韩元时，经购买记录确认后，可全额抵扣原10,000韩元，以89,000韩元升级。预约时请在留言中写“10,000韩元商品买家”。"
+      }
     }
   ]
 }
@@ -967,6 +1000,25 @@
           </div>
         </div>
       </article>
+      <div class="td-inc" id="tdIncluded" aria-labelledby="tdIncTitle">
+        <p class="td-kicker">1号商品构成 · WHAT&#x27;S INCLUDED</p>
+        <h3 class="td-inc-title" id="tdIncTitle">99,000韩元的1号商品包含以下3项</h3>
+        <ol class="td-inc-list">
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">1</span>
+            <div class="td-inc-txt"><b>① 7语种电子名片</b><span>韩语·英语·日语·中文·西班牙语·法语·印地语 7语种手机名片 · .vcf 联系人保存 · 二维码</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">2</span>
+            <div class="td-inc-txt"><b>② 链接中心（含本店 Cube 10万韩元单品）</b><span>5渠道整合链接中心 — 把 YouTube·Instagram·TikTok·Facebook·博客/主页 5个链接集中在一页</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">3</span>
+            <div class="td-inc-txt"><b>③ 专属Logo（3色配色版）+ 5秒3D动态Logo</b><span>将品牌专属Logo制作成3色配色版，并附带5秒灵动播放的3D动态Logo</span><span class="td-inc-tag">前1~30名早鸟</span></div>
+          </li>
+        </ol>
+        <p class="td-inc-up"><span class="td-inc-up-k">1万韩元买家升级</span><span class="td-inc-up-txt">在 Kmong·Jaenung 购买10,000韩元商品（专家1:1 GEO 精准诊断报告 + 1语种电子名片）的顾客，若办理1号商品99,000韩元，可全额抵扣原10,000韩元，以89,000韩元升级。</span></p>
+      </div>
       <div class="td-gallery-head">
         <p class="td-kicker">INCLUDED PREVIEW · 包含内容预览</p>
         <p class="td-gallery-note">选择样例A·B·C后点击按钮，即可打开可亲手操作的实时体验画面。</p>
@@ -1049,6 +1101,7 @@
         <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">第1档</span><span class="td-tier-range">第1~30位 · 30名</span></div><ul class="td-tier-perks"><li>基础1+1（7语种电子名片 + 链接中心）</li><li>专属Logo设计 + 5秒3D动态Logo免费制作</li></ul></article>
         <article class="td-tier" data-td-tier="2"><div class="td-tier-top"><span class="td-tier-label">第2档</span><span class="td-tier-range">第31~100位 · 70名</span></div><ul class="td-tier-perks"><li>基础1+1（7语种电子名片 + 链接中心）</li></ul></article>
       </div>
+      <p class="td-inc-up td-tier-up"><span class="td-inc-up-k">1万韩元买家升级</span><span class="td-inc-up-txt">在 Kmong·Jaenung 购买10,000韩元商品（专家1:1 GEO 精准诊断报告 + 1语种电子名片）的顾客，若办理1号商品99,000韩元，可全额抵扣原10,000韩元，以89,000韩元升级。</span></p>
     </div>
   </section>
 
@@ -1140,6 +1193,8 @@
           <details><summary>分时段权益有何不同？</summary><div class="a">以预约时间为准：第1天（开始后0~24小时）修改3次、24小时内交付；第2天（24~48小时）修改2次、48小时内交付；第3天（48~72小时）修改1次、72小时内交付。</div></details>
           <details><summary>前100名权益如何获得？</summary><div class="a">按预约顺序分为1~100号各档。1~30号早鸟在基础1+1上免费加赠专属Logo设计与5秒3D动态Logo；31~100号适用基础1+1。满100名可能提前结束。</div></details>
           <details><summary>付款、税单和退款如何办理？</summary><div class="a">预约后，按我们邮件发送的制作·付款指引支付 ₩99,000（不含税 · 海外 US$75）即开始制作。可凭营业执照号 601-03-37655 开具税单（法人·个人）。交付前可全额退款；交付后错误链接以及因我方制作产生的错字，不计入修改3次，免费修正。</div></details>
+          <details><summary>1号商品99,000韩元具体包含什么？</summary><div class="a">① 7语种电子名片（韩语·英语·日语·中文·西班牙语·法语·印地语，.vcf 联系人保存·二维码）② 链接中心（含本店 Cube 5渠道链接中心10万韩元单品 — YouTube·Instagram·TikTok·Facebook·博客/主页）③ 专属Logo（3色配色版）+ 5秒3D动态Logo（前1~30名早鸟）——以上3项全部包含。第31~100名适用基础1+1（①+②）。</div></details>
+          <details><summary>我先在 Kmong·Jaenung 购买了10,000韩元商品，可以升级到1号商品吗？</summary><div class="a">可以。0元（Evolve Link）是1语种自助体验版（自动生成·含底部徽标），10,000韩元（Kmong·Jaenung）是专家1:1 GEO 精准诊断报告 + 无徽标的1语种电子名片，99,000韩元（Evolve Gate）是7语种电子名片 + 链接中心 + 3色专属Logo + 5秒3D动态Logo 全套。购买10,000韩元商品的顾客办理1号商品99,000韩元时，经购买记录确认后，可全额抵扣原10,000韩元，以89,000韩元升级。预约时请在留言中写“10,000韩元商品买家”。</div></details>
         </div>
       </div>
     </div>

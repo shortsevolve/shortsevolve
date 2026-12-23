@@ -504,6 +504,23 @@
   .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
   .td-line{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.72}
+  /* ── 1호 상품 구성 3가지 · 1만 원 구매자 업그레이드 ── */
+  .td-inc{margin-top:18px; padding:20px 22px 18px; border:1px solid var(--goldline); border-radius:22px; background:linear-gradient(180deg,var(--goldsoft),var(--paper)); box-shadow:var(--shadow)}
+  .td-inc .td-kicker{margin:0 0 4px}
+  .td-inc-title{margin:0; font-size:clamp(17px,2.2vw,21px); font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.4; text-wrap:balance}
+  .td-inc-list{margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+  .td-inc-item{display:flex; align-items:flex-start; gap:10px; padding:14px 14px 13px; border:1px solid var(--line); border-radius:16px; background:var(--paper); min-width:0}
+  .td-inc-no{flex:0 0 auto; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:14px; font-weight:800; line-height:1; direction:ltr}
+  .td-inc-txt{display:flex; flex-direction:column; gap:3px; min-width:0}
+  .td-inc-txt b{font-size:14px; font-weight:800; line-height:1.42; color:var(--ink); letter-spacing:-.01em; overflow-wrap:anywhere}
+  .td-inc-txt > span{font-size:11.5px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .td-inc-tag{display:inline-flex; align-items:center; align-self:flex-start; width:max-content; max-width:100%; min-height:20px; padding:0 8px; margin-top:2px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:9.5px; font-weight:800; letter-spacing:.02em; line-height:1.3; white-space:normal}
+  .td-inc-up{display:flex; align-items:flex-start; flex-wrap:wrap; gap:6px 8px; margin:14px 0 0; padding:12px 14px; border:1px dashed var(--goldline); border-radius:14px; background:var(--paper); font-size:12.5px; line-height:1.65; color:var(--ink2); font-weight:600}
+  .td-inc-up-k{flex:0 0 auto; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:10px; font-weight:800; letter-spacing:.02em; white-space:nowrap}
+  html[data-theme="green"] .td-inc-up-k, html[data-theme="dark"] .td-inc-up-k{background:var(--gold); color:#14110A}
+  .td-inc-up-txt{flex:1 1 240px; min-width:0}
+  .td-tier-up{margin-top:14px}
+  @media (max-width:860px){ .td-inc-list{grid-template-columns:1fr} .td-inc{padding:16px 14px 14px} }
   .td-price-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line); flex-wrap:wrap}
   .td-price-old{margin:0; display:flex; align-items:baseline; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted2)}
   .td-price-old s{text-decoration:line-through; font-size:14px}
@@ -855,6 +872,22 @@
         "@type": "Answer",
         "text": "Sau khi đặt chỗ, chúng tôi gửi hướng dẫn sản xuất & thanh toán qua email; khi thanh toán ₩99,000 (chưa gồm VAT · US$75 quốc tế) sẽ bắt đầu sản xuất. Xuất hóa đơn (doanh nghiệp/cá nhân) với mã số 601-03-37655. Hoàn tiền toàn bộ trước khi giao; sau khi giao, sửa liên kết sai và lỗi chính tả do chúng tôi sản xuất miễn phí, không trừ vào 3 lần sửa."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Deal 01 giá ₩99.000 bao gồm chính xác những gì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bao gồm cả ba: ① danh thiếp số 7 ngôn ngữ (Hàn, Anh, Nhật, Trung, Tây Ban Nha, Pháp, Hindi; lưu danh bạ .vcf, mã QR) ② hub liên kết (bao gồm hub liên kết 5 kênh bán lẻ ₩100.000 tại Cube chính — YouTube, Instagram, TikTok, Facebook, blog/website) ③ logo riêng (3 phiên bản màu) + logo 3D chuyển động 5 giây (early bird số 1–30). Số 31–100 nhận gói cơ bản 1+1 (①+②)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tôi đã mua sản phẩm ₩10.000 trên Kmong hoặc Jaenung trước — tôi có thể nâng cấp lên Deal 01 không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. ₩0 (Evolve Link) là bản dùng thử 1 ngôn ngữ tự làm (tạo tự động, có huy hiệu phía dưới); ₩10.000 (Kmong/Jaenung) là báo cáo chẩn đoán GEO chính xác 1:1 từ chuyên gia + danh thiếp số 1 ngôn ngữ không có huy hiệu; ₩99.000 (Evolve Gate) là bộ đầy đủ: danh thiếp số 7 ngôn ngữ + hub liên kết + logo riêng 3 màu + logo 3D chuyển động 5 giây. Người đã mua sản phẩm ₩10.000 khi làm Deal 01 giá ₩99.000 sẽ được trừ toàn bộ ₩10.000 sau khi xác nhận giao dịch — còn ₩89.000. Vui lòng ghi 'người mua sản phẩm ₩10.000' vào ô ghi chú khi đặt chỗ."
+      }
     }
   ]
 }
@@ -967,6 +1000,25 @@
           </div>
         </div>
       </article>
+      <div class="td-inc" id="tdIncluded" aria-labelledby="tdIncTitle">
+        <p class="td-kicker">BAO GỒM · DEAL 01</p>
+        <h3 class="td-inc-title" id="tdIncTitle">Deal 01 (₩99.000) bao gồm cả ba mục này</h3>
+        <ol class="td-inc-list">
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">1</span>
+            <div class="td-inc-txt"><b>① Danh thiếp số 7 ngôn ngữ</b><span>Danh thiếp di động Hàn · Anh · Nhật · Trung · Tây Ban Nha · Pháp · Hindi · lưu danh bạ .vcf · mã QR</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">2</span>
+            <div class="td-inc-txt"><b>② Hub liên kết (bao gồm sản phẩm lẻ ₩100.000 của Cube chính)</b><span>Hub liên kết 5 kênh — YouTube, Instagram, TikTok, Facebook và blog/website trong một trang</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">3</span>
+            <div class="td-inc-txt"><b>③ Logo riêng (3 phiên bản màu) + logo 3D chuyển động 5 giây</b><span>Logo thương hiệu riêng với 3 phiên bản màu, cùng logo 3D chuyển động trong 5 giây</span><span class="td-inc-tag">Early bird số 1–30</span></div>
+          </li>
+        </ol>
+        <p class="td-inc-up"><span class="td-inc-up-k">Nâng cấp cho người đã mua ₩10.000</span><span class="td-inc-up-txt">Nếu bạn đã mua sản phẩm ₩10.000 trên Kmong hoặc Jaenung (báo cáo chẩn đoán GEO chính xác 1:1 từ chuyên gia + danh thiếp số 1 ngôn ngữ), bạn có thể nâng cấp lên Deal 01 giá ₩99.000 với toàn bộ ₩10.000 được trừ: ₩89.000.</span></p>
+      </div>
       <div class="td-gallery-head">
         <p class="td-kicker">INCLUDED PREVIEW · Xem trước nội dung</p>
         <p class="td-gallery-note">Chọn mẫu A, B hoặc C rồi nhấn nút để mở phần demo thật, dùng được ngay.</p>
@@ -1049,6 +1101,7 @@
         <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">Bậc 1</span><span class="td-tier-range">STT 1–30 · 30 người</span></div><ul class="td-tier-perks"><li>Gói cơ bản 1+1 (danh thiếp số 7 ngôn ngữ + hub liên kết)</li><li>Thiết kế logo riêng + logo 3D chuyển động 5 giây miễn phí</li></ul></article>
         <article class="td-tier" data-td-tier="2"><div class="td-tier-top"><span class="td-tier-label">Bậc 2</span><span class="td-tier-range">STT 31–100 · 70 người</span></div><ul class="td-tier-perks"><li>Gói cơ bản 1+1 (danh thiếp số 7 ngôn ngữ + hub liên kết)</li></ul></article>
       </div>
+      <p class="td-inc-up td-tier-up"><span class="td-inc-up-k">Nâng cấp cho người đã mua ₩10.000</span><span class="td-inc-up-txt">Nếu bạn đã mua sản phẩm ₩10.000 trên Kmong hoặc Jaenung (báo cáo chẩn đoán GEO chính xác 1:1 từ chuyên gia + danh thiếp số 1 ngôn ngữ), bạn có thể nâng cấp lên Deal 01 giá ₩99.000 với toàn bộ ₩10.000 được trừ: ₩89.000.</span></p>
     </div>
   </section>
 
@@ -1140,6 +1193,8 @@
           <details><summary>Quyền lợi từng giai đoạn khác nhau thế nào?</summary><div class="a">Tính theo thời điểm đặt chỗ: Ngày 1 (0–24 giờ sau khi mở) sửa 3 lần, giao trong 24 giờ; Ngày 2 (24–48 giờ) sửa 2 lần, giao trong 48 giờ; Ngày 3 (48–72 giờ) sửa 1 lần, giao trong 72 giờ.</div></details>
           <details><summary>Quyền lợi 100 người đầu được trao thế nào?</summary><div class="a">Đặt chỗ được chia theo thứ tự số 1–100. Số 1–30 early bird được thêm thiết kế logo riêng và logo 3D chuyển động 5 giây miễn phí trên nền 1+1 cơ bản; số 31–100 nhận 1+1 cơ bản. Có thể đóng sớm khi đủ 100.</div></details>
           <details><summary>Thanh toán, hóa đơn và hoàn tiền?</summary><div class="a">Sau khi đặt chỗ, chúng tôi gửi hướng dẫn sản xuất &amp; thanh toán qua email; khi thanh toán ₩99,000 (chưa gồm VAT · US$75 quốc tế) sẽ bắt đầu sản xuất. Xuất hóa đơn (doanh nghiệp/cá nhân) với mã số 601-03-37655. Hoàn tiền toàn bộ trước khi giao; sau khi giao, sửa liên kết sai và lỗi chính tả do chúng tôi sản xuất miễn phí, không trừ vào 3 lần sửa.</div></details>
+          <details><summary>Deal 01 giá ₩99.000 bao gồm chính xác những gì?</summary><div class="a">Bao gồm cả ba: ① danh thiếp số 7 ngôn ngữ (Hàn, Anh, Nhật, Trung, Tây Ban Nha, Pháp, Hindi; lưu danh bạ .vcf, mã QR) ② hub liên kết (bao gồm hub liên kết 5 kênh bán lẻ ₩100.000 tại Cube chính — YouTube, Instagram, TikTok, Facebook, blog/website) ③ logo riêng (3 phiên bản màu) + logo 3D chuyển động 5 giây (early bird số 1–30). Số 31–100 nhận gói cơ bản 1+1 (①+②).</div></details>
+          <details><summary>Tôi đã mua sản phẩm ₩10.000 trên Kmong hoặc Jaenung trước — tôi có thể nâng cấp lên Deal 01 không?</summary><div class="a">Có. ₩0 (Evolve Link) là bản dùng thử 1 ngôn ngữ tự làm (tạo tự động, có huy hiệu phía dưới); ₩10.000 (Kmong/Jaenung) là báo cáo chẩn đoán GEO chính xác 1:1 từ chuyên gia + danh thiếp số 1 ngôn ngữ không có huy hiệu; ₩99.000 (Evolve Gate) là bộ đầy đủ: danh thiếp số 7 ngôn ngữ + hub liên kết + logo riêng 3 màu + logo 3D chuyển động 5 giây. Người đã mua sản phẩm ₩10.000 khi làm Deal 01 giá ₩99.000 sẽ được trừ toàn bộ ₩10.000 sau khi xác nhận giao dịch — còn ₩89.000. Vui lòng ghi &#x27;người mua sản phẩm ₩10.000&#x27; vào ô ghi chú khi đặt chỗ.</div></details>
         </div>
       </div>
     </div>

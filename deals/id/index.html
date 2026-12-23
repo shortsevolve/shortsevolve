@@ -504,6 +504,23 @@
   .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
   .td-line{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.72}
+  /* ── 1호 상품 구성 3가지 · 1만 원 구매자 업그레이드 ── */
+  .td-inc{margin-top:18px; padding:20px 22px 18px; border:1px solid var(--goldline); border-radius:22px; background:linear-gradient(180deg,var(--goldsoft),var(--paper)); box-shadow:var(--shadow)}
+  .td-inc .td-kicker{margin:0 0 4px}
+  .td-inc-title{margin:0; font-size:clamp(17px,2.2vw,21px); font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.4; text-wrap:balance}
+  .td-inc-list{margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+  .td-inc-item{display:flex; align-items:flex-start; gap:10px; padding:14px 14px 13px; border:1px solid var(--line); border-radius:16px; background:var(--paper); min-width:0}
+  .td-inc-no{flex:0 0 auto; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:14px; font-weight:800; line-height:1; direction:ltr}
+  .td-inc-txt{display:flex; flex-direction:column; gap:3px; min-width:0}
+  .td-inc-txt b{font-size:14px; font-weight:800; line-height:1.42; color:var(--ink); letter-spacing:-.01em; overflow-wrap:anywhere}
+  .td-inc-txt > span{font-size:11.5px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .td-inc-tag{display:inline-flex; align-items:center; align-self:flex-start; width:max-content; max-width:100%; min-height:20px; padding:0 8px; margin-top:2px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:9.5px; font-weight:800; letter-spacing:.02em; line-height:1.3; white-space:normal}
+  .td-inc-up{display:flex; align-items:flex-start; flex-wrap:wrap; gap:6px 8px; margin:14px 0 0; padding:12px 14px; border:1px dashed var(--goldline); border-radius:14px; background:var(--paper); font-size:12.5px; line-height:1.65; color:var(--ink2); font-weight:600}
+  .td-inc-up-k{flex:0 0 auto; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:10px; font-weight:800; letter-spacing:.02em; white-space:nowrap}
+  html[data-theme="green"] .td-inc-up-k, html[data-theme="dark"] .td-inc-up-k{background:var(--gold); color:#14110A}
+  .td-inc-up-txt{flex:1 1 240px; min-width:0}
+  .td-tier-up{margin-top:14px}
+  @media (max-width:860px){ .td-inc-list{grid-template-columns:1fr} .td-inc{padding:16px 14px 14px} }
   .td-price-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line); flex-wrap:wrap}
   .td-price-old{margin:0; display:flex; align-items:baseline; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted2)}
   .td-price-old s{text-decoration:line-through; font-size:14px}
@@ -855,6 +872,22 @@
         "@type": "Answer",
         "text": "Setelah reservasi kami mengirim detail produksi & pembayaran lewat email; setelah membayar ₩99,000 (belum termasuk PPN · US$75 internasional) produksi dimulai. Faktur pajak (perusahaan/pribadi) tersedia dengan nomor 601-03-37655. Pengembalian dana penuh sebelum pengiriman; setelah pengiriman, tautan yang salah dan salah ketik dari produksi kami diperbaiki gratis tanpa dipotong dari 3 revisi."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Apa saja yang termasuk dalam Deal 01 seharga ₩99.000?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ketiga hal ini termasuk: ① kartu nama digital 7 bahasa (Korea, Inggris, Jepang, Mandarin, Spanyol, Prancis, Hindi; simpan kontak .vcf, kode QR) ② hub tautan (termasuk hub tautan 5 kanal yang dijual terpisah ₩100.000 di Cube utama — YouTube, Instagram, TikTok, Facebook, blog/situs) ③ logo khusus (3 versi warna) + logo 3D bergerak 5 detik (early bird No. 1–30). No. 31–100 mendapat dasar 1+1 (①+②)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Saya sudah beli produk ₩10.000 di Kmong atau Jaenung — apakah bisa upgrade ke Deal 01?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bisa. ₩0 (Evolve Link) adalah versi uji coba 1 bahasa buat sendiri (dibuat otomatis, dengan badge di bawah); ₩10.000 (Kmong/Jaenung) adalah laporan diagnosis GEO presisi 1:1 dari ahli + kartu digital 1 bahasa tanpa badge; ₩99.000 (Evolve Gate) adalah paket lengkap: kartu digital 7 bahasa + hub tautan + logo khusus 3 warna + logo 3D bergerak 5 detik. Pembeli produk ₩10.000 yang lanjut ke Deal 01 seharga ₩99.000, setelah pembelian diverifikasi, mendapat potongan penuh ₩10.000 — ₩89.000. Tulis 'pembeli produk ₩10.000' di kolom catatan saat reservasi."
+      }
     }
   ]
 }
@@ -967,6 +1000,25 @@
           </div>
         </div>
       </article>
+      <div class="td-inc" id="tdIncluded" aria-labelledby="tdIncTitle">
+        <p class="td-kicker">YANG TERMASUK · DEAL 01</p>
+        <h3 class="td-inc-title" id="tdIncTitle">Deal 01 (₩99.000) mencakup ketiga hal ini</h3>
+        <ol class="td-inc-list">
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">1</span>
+            <div class="td-inc-txt"><b>① Kartu nama digital 7 bahasa</b><span>Kartu seluler Korea · Inggris · Jepang · Mandarin · Spanyol · Prancis · Hindi · simpan kontak .vcf · kode QR</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">2</span>
+            <div class="td-inc-txt"><b>② Hub tautan (termasuk produk terpisah ₩100.000 dari Cube utama)</b><span>Hub tautan 5 kanal — YouTube, Instagram, TikTok, Facebook, dan blog/situs dalam satu halaman</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">3</span>
+            <div class="td-inc-txt"><b>③ Logo khusus (3 versi warna) + logo 3D bergerak 5 detik</b><span>Logo merek khusus dalam 3 versi warna, plus logo 3D bergerak selama 5 detik</span><span class="td-inc-tag">Early bird No. 1–30</span></div>
+          </li>
+        </ol>
+        <p class="td-inc-up"><span class="td-inc-up-k">Upgrade pembeli ₩10.000</span><span class="td-inc-up-txt">Jika Anda membeli produk ₩10.000 di Kmong atau Jaenung (laporan diagnosis GEO presisi 1:1 dari ahli + kartu digital 1 bahasa), Anda bisa upgrade ke Deal 01 seharga ₩99.000 dengan potongan penuh ₩10.000: ₩89.000.</span></p>
+      </div>
       <div class="td-gallery-head">
         <p class="td-kicker">INCLUDED PREVIEW · Pratinjau isi paket</p>
         <p class="td-gallery-note">Pilih sampel A, B, atau C lalu ketuk tombol untuk membuka demo nyata yang bisa langsung dicoba.</p>
@@ -1049,6 +1101,7 @@
         <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">Tingkat 1</span><span class="td-tier-range">No. 1–30 · 30 orang</span></div><ul class="td-tier-perks"><li>Dasar 1+1 (kartu digital 7 bahasa + hub tautan)</li><li>Desain logo khusus + logo 3D bergerak 5 detik gratis</li></ul></article>
         <article class="td-tier" data-td-tier="2"><div class="td-tier-top"><span class="td-tier-label">Tingkat 2</span><span class="td-tier-range">No. 31–100 · 70 orang</span></div><ul class="td-tier-perks"><li>Dasar 1+1 (kartu digital 7 bahasa + hub tautan)</li></ul></article>
       </div>
+      <p class="td-inc-up td-tier-up"><span class="td-inc-up-k">Upgrade pembeli ₩10.000</span><span class="td-inc-up-txt">Jika Anda membeli produk ₩10.000 di Kmong atau Jaenung (laporan diagnosis GEO presisi 1:1 dari ahli + kartu digital 1 bahasa), Anda bisa upgrade ke Deal 01 seharga ₩99.000 dengan potongan penuh ₩10.000: ₩89.000.</span></p>
     </div>
   </section>
 
@@ -1140,6 +1193,8 @@
           <details><summary>Apa bedanya manfaat tiap periode?</summary><div class="a">Berdasarkan waktu reservasi: Hari 1 (0–24 jam setelah dibuka) 3 revisi dan kirim dalam 24 jam; Hari 2 (24–48 jam) 2 revisi dan kirim dalam 48 jam; Hari 3 (48–72 jam) 1 revisi dan kirim dalam 72 jam.</div></details>
           <details><summary>Bagaimana manfaat 100 pertama dibagikan?</summary><div class="a">Reservasi dibagi menurut urutan No. 1–100. No. 1–30 early bird mendapat tambahan desain logo khusus dan logo 3D bergerak 5 detik gratis di atas 1+1 dasar; No. 31–100 mendapat 1+1 dasar. Bisa ditutup lebih awal saat mencapai 100.</div></details>
           <details><summary>Pembayaran, faktur pajak, dan pengembalian dana?</summary><div class="a">Setelah reservasi kami mengirim detail produksi &amp; pembayaran lewat email; setelah membayar ₩99,000 (belum termasuk PPN · US$75 internasional) produksi dimulai. Faktur pajak (perusahaan/pribadi) tersedia dengan nomor 601-03-37655. Pengembalian dana penuh sebelum pengiriman; setelah pengiriman, tautan yang salah dan salah ketik dari produksi kami diperbaiki gratis tanpa dipotong dari 3 revisi.</div></details>
+          <details><summary>Apa saja yang termasuk dalam Deal 01 seharga ₩99.000?</summary><div class="a">Ketiga hal ini termasuk: ① kartu nama digital 7 bahasa (Korea, Inggris, Jepang, Mandarin, Spanyol, Prancis, Hindi; simpan kontak .vcf, kode QR) ② hub tautan (termasuk hub tautan 5 kanal yang dijual terpisah ₩100.000 di Cube utama — YouTube, Instagram, TikTok, Facebook, blog/situs) ③ logo khusus (3 versi warna) + logo 3D bergerak 5 detik (early bird No. 1–30). No. 31–100 mendapat dasar 1+1 (①+②).</div></details>
+          <details><summary>Saya sudah beli produk ₩10.000 di Kmong atau Jaenung — apakah bisa upgrade ke Deal 01?</summary><div class="a">Bisa. ₩0 (Evolve Link) adalah versi uji coba 1 bahasa buat sendiri (dibuat otomatis, dengan badge di bawah); ₩10.000 (Kmong/Jaenung) adalah laporan diagnosis GEO presisi 1:1 dari ahli + kartu digital 1 bahasa tanpa badge; ₩99.000 (Evolve Gate) adalah paket lengkap: kartu digital 7 bahasa + hub tautan + logo khusus 3 warna + logo 3D bergerak 5 detik. Pembeli produk ₩10.000 yang lanjut ke Deal 01 seharga ₩99.000, setelah pembelian diverifikasi, mendapat potongan penuh ₩10.000 — ₩89.000. Tulis &#x27;pembeli produk ₩10.000&#x27; di kolom catatan saat reservasi.</div></details>
         </div>
       </div>
     </div>

@@ -504,6 +504,23 @@
   .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
   .td-line{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.72}
+  /* ── 1호 상품 구성 3가지 · 1만 원 구매자 업그레이드 ── */
+  .td-inc{margin-top:18px; padding:20px 22px 18px; border:1px solid var(--goldline); border-radius:22px; background:linear-gradient(180deg,var(--goldsoft),var(--paper)); box-shadow:var(--shadow)}
+  .td-inc .td-kicker{margin:0 0 4px}
+  .td-inc-title{margin:0; font-size:clamp(17px,2.2vw,21px); font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.4; text-wrap:balance}
+  .td-inc-list{margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+  .td-inc-item{display:flex; align-items:flex-start; gap:10px; padding:14px 14px 13px; border:1px solid var(--line); border-radius:16px; background:var(--paper); min-width:0}
+  .td-inc-no{flex:0 0 auto; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:14px; font-weight:800; line-height:1; direction:ltr}
+  .td-inc-txt{display:flex; flex-direction:column; gap:3px; min-width:0}
+  .td-inc-txt b{font-size:14px; font-weight:800; line-height:1.42; color:var(--ink); letter-spacing:-.01em; overflow-wrap:anywhere}
+  .td-inc-txt > span{font-size:11.5px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .td-inc-tag{display:inline-flex; align-items:center; align-self:flex-start; width:max-content; max-width:100%; min-height:20px; padding:0 8px; margin-top:2px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:9.5px; font-weight:800; letter-spacing:.02em; line-height:1.3; white-space:normal}
+  .td-inc-up{display:flex; align-items:flex-start; flex-wrap:wrap; gap:6px 8px; margin:14px 0 0; padding:12px 14px; border:1px dashed var(--goldline); border-radius:14px; background:var(--paper); font-size:12.5px; line-height:1.65; color:var(--ink2); font-weight:600}
+  .td-inc-up-k{flex:0 0 auto; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:10px; font-weight:800; letter-spacing:.02em; white-space:nowrap}
+  html[data-theme="green"] .td-inc-up-k, html[data-theme="dark"] .td-inc-up-k{background:var(--gold); color:#14110A}
+  .td-inc-up-txt{flex:1 1 240px; min-width:0}
+  .td-tier-up{margin-top:14px}
+  @media (max-width:860px){ .td-inc-list{grid-template-columns:1fr} .td-inc{padding:16px 14px 14px} }
   .td-price-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line); flex-wrap:wrap}
   .td-price-old{margin:0; display:flex; align-items:baseline; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted2)}
   .td-price-old s{text-decoration:line-through; font-size:14px}
@@ -855,6 +872,22 @@
         "@type": "Answer",
         "text": "Tras reservar le enviamos por email las instrucciones de producción y pago; al pagar ₩99,000 (IVA no incluido · US$75 internacional) empieza la producción. Factura fiscal para empresas y particulares con el N.º 601-03-37655. Reembolso total antes de la entrega; tras la entrega corregimos los enlaces erróneos y las erratas de nuestra producción gratis, sin descontar de las 3 revisiones."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué incluye exactamente el Deal 01 de ₩99,000?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Incluye las tres cosas: ① tarjeta digital en 7 idiomas (coreano, inglés, japonés, chino, español, francés e hindi; guardar contacto .vcf, código QR) ② Hub de enlaces (incluye el hub de 5 canales que se vende individualmente por ₩100,000 en el Cube principal: YouTube, Instagram, TikTok, Facebook, blog/web) ③ Logo exclusivo (3 versiones de color) + logo 3D animado de 5 segundos (early bird N.º 1–30). Del N.º 31 al 100 se aplica la base 1+1 (①+②)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Compré primero el producto de ₩10,000 en Kmong o Jaenung, ¿puedo mejorar al Deal 01?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. ₩0 (Evolve Link) es una versión de prueba de 1 idioma para hacer uno mismo (generación automática, con insignia inferior); ₩10,000 (Kmong/Jaenung) es informe de diagnóstico GEO 1:1 del experto + tarjeta digital de 1 idioma sin insignia; ₩99,000 (Evolve Gate) es el conjunto completo: tarjeta digital en 7 idiomas + hub de enlaces + logo exclusivo en 3 colores + logo 3D animado de 5 segundos. Si compraste el producto de ₩10,000 y pasas al Deal 01 de ₩99,000, tras verificar la compra te descontamos los ₩10,000 completos: ₩89,000. Al reservar, escribe «comprador del producto de ₩10,000» en el recuadro de notas."
+      }
     }
   ]
 }
@@ -967,6 +1000,25 @@
           </div>
         </div>
       </article>
+      <div class="td-inc" id="tdIncluded" aria-labelledby="tdIncTitle">
+        <p class="td-kicker">QUÉ INCLUYE · DEAL 01</p>
+        <h3 class="td-inc-title" id="tdIncTitle">El Deal 01 (₩99,000) incluye estas tres cosas</h3>
+        <ol class="td-inc-list">
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">1</span>
+            <div class="td-inc-txt"><b>① Tarjeta digital en 7 idiomas</b><span>Tarjeta móvil en coreano, inglés, japonés, chino, español, francés e hindi · guardar contacto .vcf · código QR</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">2</span>
+            <div class="td-inc-txt"><b>② Hub de enlaces (incluye el producto individual de ₩100,000 del Cube principal)</b><span>Hub de enlaces de 5 canales: YouTube, Instagram, TikTok, Facebook y blog/web en una sola página</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">3</span>
+            <div class="td-inc-txt"><b>③ Logo exclusivo (3 versiones de color) + logo 3D animado de 5 segundos</b><span>Logo de marca exclusivo en 3 versiones de color y un logo 3D animado de 5 segundos</span><span class="td-inc-tag">Early bird N.º 1–30</span></div>
+          </li>
+        </ol>
+        <p class="td-inc-up"><span class="td-inc-up-k">Mejora para compradores de ₩10,000</span><span class="td-inc-up-txt">Si compraste el producto de ₩10,000 en Kmong o Jaenung (informe de diagnóstico GEO 1:1 del experto + tarjeta digital en 1 idioma), puedes pasar al Deal 01 de ₩99,000 descontando el ₩10,000 completo: pagas ₩89,000.</span></p>
+      </div>
       <div class="td-gallery-head">
         <p class="td-kicker">INCLUDED PREVIEW · Vista previa de lo incluido</p>
         <p class="td-gallery-note">Elige la muestra A, B o C y pulsa un botón para abrir una demo real e interactiva.</p>
@@ -1049,6 +1101,7 @@
         <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">Tramo 1</span><span class="td-tier-range">N.º 1–30 · 30 personas</span></div><ul class="td-tier-perks"><li>Base 1+1 (tarjeta digital 7 idiomas + hub de enlaces)</li><li>Diseño de logo exclusivo + logo 3D animado de 5 segundos gratis</li></ul></article>
         <article class="td-tier" data-td-tier="2"><div class="td-tier-top"><span class="td-tier-label">Tramo 2</span><span class="td-tier-range">N.º 31–100 · 70 personas</span></div><ul class="td-tier-perks"><li>Base 1+1 (tarjeta digital 7 idiomas + hub de enlaces)</li></ul></article>
       </div>
+      <p class="td-inc-up td-tier-up"><span class="td-inc-up-k">Mejora para compradores de ₩10,000</span><span class="td-inc-up-txt">Si compraste el producto de ₩10,000 en Kmong o Jaenung (informe de diagnóstico GEO 1:1 del experto + tarjeta digital en 1 idioma), puedes pasar al Deal 01 de ₩99,000 descontando el ₩10,000 completo: pagas ₩89,000.</span></p>
     </div>
   </section>
 
@@ -1140,6 +1193,8 @@
           <details><summary>¿En qué se diferencian las ventajas por período?</summary><div class="a">Según el momento de la reserva: Día 1 (0–24 h tras la apertura) 3 cambios y entrega en 24 h; Día 2 (24–48 h) 2 cambios y entrega en 48 h; Día 3 (48–72 h) 1 cambio y entrega en 72 h.</div></details>
           <details><summary>¿Cómo funcionan las ventajas de los primeros 100?</summary><div class="a">Las reservas se ordenan del 1 al 100 en tramos. Los N.º 1–30 early bird suman al 1+1 base un diseño de logo exclusivo y un logo 3D animado de 5 segundos gratis; los N.º 31–100 reciben el 1+1 base. Puede cerrarse antes de llegar a 100.</div></details>
           <details><summary>¿Cómo funcionan el pago, la factura y el reembolso?</summary><div class="a">Tras reservar le enviamos por email las instrucciones de producción y pago; al pagar ₩99,000 (IVA no incluido · US$75 internacional) empieza la producción. Factura fiscal para empresas y particulares con el N.º 601-03-37655. Reembolso total antes de la entrega; tras la entrega corregimos los enlaces erróneos y las erratas de nuestra producción gratis, sin descontar de las 3 revisiones.</div></details>
+          <details><summary>¿Qué incluye exactamente el Deal 01 de ₩99,000?</summary><div class="a">Incluye las tres cosas: ① tarjeta digital en 7 idiomas (coreano, inglés, japonés, chino, español, francés e hindi; guardar contacto .vcf, código QR) ② Hub de enlaces (incluye el hub de 5 canales que se vende individualmente por ₩100,000 en el Cube principal: YouTube, Instagram, TikTok, Facebook, blog/web) ③ Logo exclusivo (3 versiones de color) + logo 3D animado de 5 segundos (early bird N.º 1–30). Del N.º 31 al 100 se aplica la base 1+1 (①+②).</div></details>
+          <details><summary>Compré primero el producto de ₩10,000 en Kmong o Jaenung, ¿puedo mejorar al Deal 01?</summary><div class="a">Sí. ₩0 (Evolve Link) es una versión de prueba de 1 idioma para hacer uno mismo (generación automática, con insignia inferior); ₩10,000 (Kmong/Jaenung) es informe de diagnóstico GEO 1:1 del experto + tarjeta digital de 1 idioma sin insignia; ₩99,000 (Evolve Gate) es el conjunto completo: tarjeta digital en 7 idiomas + hub de enlaces + logo exclusivo en 3 colores + logo 3D animado de 5 segundos. Si compraste el producto de ₩10,000 y pasas al Deal 01 de ₩99,000, tras verificar la compra te descontamos los ₩10,000 completos: ₩89,000. Al reservar, escribe «comprador del producto de ₩10,000» en el recuadro de notas.</div></details>
         </div>
       </div>
     </div>

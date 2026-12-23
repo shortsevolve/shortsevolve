@@ -75,6 +75,14 @@
   [
    "Paiement, facture et remboursement ?",
    "Après la réservation, nous envoyons par e-mail les consignes de production et de paiement ; le paiement de ₩99,000 (hors taxes · 75 $ US à l'international) lance la production. Facture fiscale pour entreprises et particuliers avec le n° 601-03-37655. Remboursement intégral avant livraison ; après livraison, les liens erronés et les fautes issues de notre production sont corrigés gratuitement, sans décompter des 3 retouches."
+  ],
+  [
+   "Que comprend exactement l'offre 01 à ₩99 000 ?",
+   "Les trois éléments sont inclus : ① carte numérique en 7 langues (coréen, anglais, japonais, chinois, espagnol, français, hindi ; enregistrement .vcf, code QR) ② hub de liens (inclut le hub 5 canaux vendu seul ₩100 000 sur le Cube principal : YouTube, Instagram, TikTok, Facebook, blog/site) ③ logo dédié (3 versions de couleur) + logo 3D animé de 5 secondes (early bird n° 1–30). Les n° 31 à 100 reçoivent l'offre de base 1+1 (①+②)."
+  ],
+  [
+   "J'ai d'abord acheté le produit à ₩10 000 sur Kmong ou Jaenung, puis-je passer à l'offre 01 ?",
+   "Oui. ₩0 (Evolve Link) est une version d'essai en 1 langue à faire soi-même (génération automatique, badge en bas) ; ₩10 000 (Kmong/Jaenung) est le rapport de diagnostic GEO 1:1 d'expert + une carte numérique en 1 langue sans badge ; ₩99 000 (Evolve Gate) est le pack complet : carte numérique en 7 langues + hub de liens + logo dédié 3 couleurs + logo 3D animé de 5 secondes. Si vous avez acheté le produit à ₩10 000 et passez à l'offre 01 à ₩99 000, après vérification de l'achat, les ₩10 000 sont déduits intégralement : ₩89 000. Indiquez « acheteur du produit à ₩10 000 » dans le mémo lors de la réservation."
   ]
  ],
  "modal_kicker": "RÉSERVATION GRATUITE · 0 $ D'AVANCE",
@@ -203,5 +211,16 @@
   "submit": "Réserver le logo seul (gratuit)",
   "done_title": "Votre réservation du logo seul 02 a été reçue",
   "done_desc": "Nous vous enverrons les instructions de production et de paiement par e-mail dans l'ordre des réservations."
- }
+ },
+ "inc_kicker": "CE QUI EST INCLUS · OFFRE 01",
+ "inc_title": "L'offre 01 (₩99 000) comprend ces trois éléments",
+ "inc_1_t": "① Carte de visite numérique en 7 langues",
+ "inc_1_d": "Carte mobile en coréen, anglais, japonais, chinois, espagnol, français et hindi · enregistrement .vcf · code QR",
+ "inc_2_t": "② Hub de liens (inclut le produit seul à ₩100 000 du Cube principal)",
+ "inc_2_d": "Hub de liens 5 canaux — YouTube, Instagram, TikTok, Facebook et blog/site sur une seule page",
+ "inc_3_t": "③ Logo dédié (3 versions de couleur) + logo 3D animé de 5 secondes",
+ "inc_3_d": "Un logo de marque dédié en 3 versions de couleur, et un logo 3D animé de 5 secondes",
+ "inc_3_tag": "Early bird n° 1–30",
+ "upgrade_kicker": "Passage à l'offre pour les acheteurs à ₩10 000",
+ "upgrade_text": "Si vous avez acheté le produit à ₩10 000 sur Kmong ou Jaenung (rapport de diagnostic GEO 1:1 d'expert + carte numérique en 1 langue), vous pouvez passer à l'offre 01 à ₩99 000 avec les ₩10 000 intégralement déduits : ₩89 000."
 }

@@ -504,6 +504,23 @@
   .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
   .td-line{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.72}
+  /* ── 1호 상품 구성 3가지 · 1만 원 구매자 업그레이드 ── */
+  .td-inc{margin-top:18px; padding:20px 22px 18px; border:1px solid var(--goldline); border-radius:22px; background:linear-gradient(180deg,var(--goldsoft),var(--paper)); box-shadow:var(--shadow)}
+  .td-inc .td-kicker{margin:0 0 4px}
+  .td-inc-title{margin:0; font-size:clamp(17px,2.2vw,21px); font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.4; text-wrap:balance}
+  .td-inc-list{margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+  .td-inc-item{display:flex; align-items:flex-start; gap:10px; padding:14px 14px 13px; border:1px solid var(--line); border-radius:16px; background:var(--paper); min-width:0}
+  .td-inc-no{flex:0 0 auto; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:14px; font-weight:800; line-height:1; direction:ltr}
+  .td-inc-txt{display:flex; flex-direction:column; gap:3px; min-width:0}
+  .td-inc-txt b{font-size:14px; font-weight:800; line-height:1.42; color:var(--ink); letter-spacing:-.01em; overflow-wrap:anywhere}
+  .td-inc-txt > span{font-size:11.5px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .td-inc-tag{display:inline-flex; align-items:center; align-self:flex-start; width:max-content; max-width:100%; min-height:20px; padding:0 8px; margin-top:2px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:9.5px; font-weight:800; letter-spacing:.02em; line-height:1.3; white-space:normal}
+  .td-inc-up{display:flex; align-items:flex-start; flex-wrap:wrap; gap:6px 8px; margin:14px 0 0; padding:12px 14px; border:1px dashed var(--goldline); border-radius:14px; background:var(--paper); font-size:12.5px; line-height:1.65; color:var(--ink2); font-weight:600}
+  .td-inc-up-k{flex:0 0 auto; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:10px; font-weight:800; letter-spacing:.02em; white-space:nowrap}
+  html[data-theme="green"] .td-inc-up-k, html[data-theme="dark"] .td-inc-up-k{background:var(--gold); color:#14110A}
+  .td-inc-up-txt{flex:1 1 240px; min-width:0}
+  .td-tier-up{margin-top:14px}
+  @media (max-width:860px){ .td-inc-list{grid-template-columns:1fr} .td-inc{padding:16px 14px 14px} }
   .td-price-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line); flex-wrap:wrap}
   .td-price-old{margin:0; display:flex; align-items:baseline; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted2)}
   .td-price-old s{text-decoration:line-through; font-size:14px}
@@ -855,6 +872,22 @@
         "@type": "Answer",
         "text": "Nach Ihrer Reservierung senden wir die Produktions- und Zahlungsinfos per E-Mail; mit Zahlung von ₩99,000 (zzgl. MwSt. · 75 $ US international) beginnt die Produktion. Rechnung für Firmen und Privatpersonen unter der Steuernummer 601-03-37655. Vor der Lieferung volle Rückerstattung; nach der Lieferung korrigieren wir falsche Links und Fehler aus unserer Produktion kostenlos, ohne sie von den 3 Korrekturen abzuziehen."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Was genau ist in Deal 01 für ₩99.000 enthalten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Alle drei Leistungen: ① digitale Visitenkarte in 7 Sprachen (Koreanisch, Englisch, Japanisch, Chinesisch, Spanisch, Französisch, Hindi; .vcf-Kontaktspeicherung, QR-Code) ② Link-Hub (inkl. des 5-Kanal-Link-Hubs, der im Haupt-Cube einzeln ₩100.000 kostet — YouTube, Instagram, TikTok, Facebook, Blog/Website) ③ eigenes Logo (3 Farbvarianten) + animiertes 5-Sekunden-3D-Logo (Early Bird Nr. 1–30). Nr. 31–100 erhalten das Basis-1+1 (①+②)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ich habe zuerst das ₩10.000-Produkt auf Kmong oder Jaenung gekauft – kann ich auf Deal 01 upgraden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. ₩0 (Evolve Link) ist eine 1-sprachige Selbstbedienungs-Testversion (automatisch erstellt, mit unterem Badge); ₩10.000 (Kmong/Jaenung) ist der 1:1-GEO-Präzisionsdiagnose-Bericht eines Experten + eine badge-freie 1-sprachige digitale Karte; ₩99.000 (Evolve Gate) ist das Komplettpaket: 7-sprachige digitale Karte + Link-Hub + 3-Farben-Logo + 5-Sekunden-3D-Logo. Käufer des ₩10.000-Produkts erhalten beim Deal 01 (₩99.000) nach Prüfung des Kaufs die vollen ₩10.000 angerechnet – ₩89.000. Schreiben Sie bei der Reservierung „Käufer des ₩10.000-Produkts“ in das Memo."
+      }
     }
   ]
 }
@@ -967,6 +1000,25 @@
           </div>
         </div>
       </article>
+      <div class="td-inc" id="tdIncluded" aria-labelledby="tdIncTitle">
+        <p class="td-kicker">ENTHALTEN · DEAL 01</p>
+        <h3 class="td-inc-title" id="tdIncTitle">Deal 01 (₩99.000) enthält alle drei Leistungen</h3>
+        <ol class="td-inc-list">
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">1</span>
+            <div class="td-inc-txt"><b>① Digitale Visitenkarte in 7 Sprachen</b><span>Mobile Karte in Koreanisch, Englisch, Japanisch, Chinesisch, Spanisch, Französisch und Hindi · .vcf-Kontaktspeicherung · QR-Code</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">2</span>
+            <div class="td-inc-txt"><b>② Link-Hub (inkl. Einzelprodukt für ₩100.000 aus dem Haupt-Cube)</b><span>5-Kanal-Link-Hub — YouTube, Instagram, TikTok, Facebook und Blog/Website auf einer Seite</span></div>
+          </li>
+          <li class="td-inc-item">
+            <span class="td-inc-no" aria-hidden="true">3</span>
+            <div class="td-inc-txt"><b>③ Eigenes Logo (3 Farbvarianten) + animiertes 5-Sekunden-3D-Logo</b><span>Markenlogo in 3 Farbvarianten und ein 5 Sekunden langes, animiertes 3D-Bewegungslogo</span><span class="td-inc-tag">Early Bird Nr. 1–30</span></div>
+          </li>
+        </ol>
+        <p class="td-inc-up"><span class="td-inc-up-k">Upgrade für ₩10.000-Käufer</span><span class="td-inc-up-txt">Wenn Sie das ₩10.000-Produkt auf Kmong oder Jaenung gekauft haben (1:1-GEO-Präzisionsdiagnose-Bericht eines Experten + digitale Karte in 1 Sprache), können Sie auf Deal 01 (₩99.000) umsteigen und die vollen ₩10.000 anrechnen lassen – ₩89.000.</span></p>
+      </div>
       <div class="td-gallery-head">
         <p class="td-kicker">INCLUDED PREVIEW · Vorschau des Inhalts</p>
         <p class="td-gallery-note">Wählen Sie Beispiel A, B oder C und tippen Sie auf einen Button – eine echte, interaktive Demo öffnet sich.</p>
@@ -1049,6 +1101,7 @@
         <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">Stufe 1</span><span class="td-tier-range">Nr. 1–30 · 30 Personen</span></div><ul class="td-tier-perks"><li>Basis 1+1 (digitale Karte 7 Sprachen + Link-Hub)</li><li>Eigenes Logo-Design + animiertes 5-Sekunden-3D-Bewegungslogo gratis</li></ul></article>
         <article class="td-tier" data-td-tier="2"><div class="td-tier-top"><span class="td-tier-label">Stufe 2</span><span class="td-tier-range">Nr. 31–100 · 70 Personen</span></div><ul class="td-tier-perks"><li>Basis 1+1 (digitale Karte 7 Sprachen + Link-Hub)</li></ul></article>
       </div>
+      <p class="td-inc-up td-tier-up"><span class="td-inc-up-k">Upgrade für ₩10.000-Käufer</span><span class="td-inc-up-txt">Wenn Sie das ₩10.000-Produkt auf Kmong oder Jaenung gekauft haben (1:1-GEO-Präzisionsdiagnose-Bericht eines Experten + digitale Karte in 1 Sprache), können Sie auf Deal 01 (₩99.000) umsteigen und die vollen ₩10.000 anrechnen lassen – ₩89.000.</span></p>
     </div>
   </section>
 
@@ -1140,6 +1193,8 @@
           <details><summary>Wie unterscheiden sich die Zeitraum-Vorteile?</summary><div class="a">Je nach Reservierungszeitpunkt: Tag 1 (0–24 h nach Start) 3 Korrekturen und Lieferung in 24 h; Tag 2 (24–48 h) 2 Korrekturen und Lieferung in 48 h; Tag 3 (48–72 h) 1 Korrektur und Lieferung in 72 h.</div></details>
           <details><summary>Wie funktionieren die Vorteile der ersten 100?</summary><div class="a">Die Reservierungen werden nach Reihenfolge von 1 bis 100 in Stufen geteilt. Nr. 1–30 Early Bird erhalten zusätzlich zur Basis 1+1 ein eigenes Logo-Design und ein animiertes 5-Sekunden-3D-Bewegungslogo gratis; Nr. 31–100 erhalten die Basis 1+1. Es kann früher enden, sobald 100 erreicht sind.</div></details>
           <details><summary>Zahlung, Rechnung und Rückerstattung?</summary><div class="a">Nach Ihrer Reservierung senden wir die Produktions- und Zahlungsinfos per E-Mail; mit Zahlung von ₩99,000 (zzgl. MwSt. · 75 $ US international) beginnt die Produktion. Rechnung für Firmen und Privatpersonen unter der Steuernummer 601-03-37655. Vor der Lieferung volle Rückerstattung; nach der Lieferung korrigieren wir falsche Links und Fehler aus unserer Produktion kostenlos, ohne sie von den 3 Korrekturen abzuziehen.</div></details>
+          <details><summary>Was genau ist in Deal 01 für ₩99.000 enthalten?</summary><div class="a">Alle drei Leistungen: ① digitale Visitenkarte in 7 Sprachen (Koreanisch, Englisch, Japanisch, Chinesisch, Spanisch, Französisch, Hindi; .vcf-Kontaktspeicherung, QR-Code) ② Link-Hub (inkl. des 5-Kanal-Link-Hubs, der im Haupt-Cube einzeln ₩100.000 kostet — YouTube, Instagram, TikTok, Facebook, Blog/Website) ③ eigenes Logo (3 Farbvarianten) + animiertes 5-Sekunden-3D-Logo (Early Bird Nr. 1–30). Nr. 31–100 erhalten das Basis-1+1 (①+②).</div></details>
+          <details><summary>Ich habe zuerst das ₩10.000-Produkt auf Kmong oder Jaenung gekauft – kann ich auf Deal 01 upgraden?</summary><div class="a">Ja. ₩0 (Evolve Link) ist eine 1-sprachige Selbstbedienungs-Testversion (automatisch erstellt, mit unterem Badge); ₩10.000 (Kmong/Jaenung) ist der 1:1-GEO-Präzisionsdiagnose-Bericht eines Experten + eine badge-freie 1-sprachige digitale Karte; ₩99.000 (Evolve Gate) ist das Komplettpaket: 7-sprachige digitale Karte + Link-Hub + 3-Farben-Logo + 5-Sekunden-3D-Logo. Käufer des ₩10.000-Produkts erhalten beim Deal 01 (₩99.000) nach Prüfung des Kaufs die vollen ₩10.000 angerechnet – ₩89.000. Schreiben Sie bei der Reservierung „Käufer des ₩10.000-Produkts“ in das Memo.</div></details>
         </div>
       </div>
     </div>

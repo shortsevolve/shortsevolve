@@ -75,6 +75,14 @@
   [
    "How do payment, tax invoice and refunds work?",
    "After you reserve, we email production & payment details; payment of 99,000 won (VAT excluded · US$75 international) starts production. Tax invoices (company or individual) can be issued under business number 601-03-37655. Full refund is available before delivery; after delivery, wrong links and typos from our production are fixed free of charge without counting against the 3 revisions."
+  ],
+  [
+   "What exactly is included in Deal 01 for ₩99,000?",
+   "All three are included: ① 7-language digital business card (Korean, English, Japanese, Chinese, Spanish, French, Hindi; .vcf contact save, QR code) ② Link Hub (includes the 5-channel link hub listed separately for ₩100,000 at our main Cube — YouTube, Instagram, TikTok, Facebook, blog/homepage) ③ Custom logo (3 colour versions) + 5-second 3D motion logo (early bird No. 1–30). No. 31–100 get the base 1+1 (①+②)."
+  ],
+  [
+   "I bought the ₩10,000 product on Kmong or Jaenung — can I upgrade to Deal 01?",
+   "Yes. ₩0 (Evolve Link) is a 1-language self-service trial (auto-generated, with a bottom badge); ₩10,000 (Kmong/Jaenung) is a 1:1 expert GEO precision diagnosis report + a badge-free 1-language digital card; ₩99,000 (Evolve Gate) is the full set: 7-language digital card + link hub + 3-colour custom logo + 5-second 3D motion logo. If you bought the ₩10,000 product and proceed with Deal 01 at ₩99,000, we verify the purchase and deduct the full ₩10,000 — ₩89,000. Leave 'bought the ₩10,000 product' in the memo when you reserve."
   ]
  ],
  "modal_kicker": "FREE RESERVATION · $0 UPFRONT",
@@ -203,5 +211,16 @@
   "submit": "Reserve the logo single (free)",
   "done_title": "Your Deal 02 logo single reservation has been received",
   "done_desc": "We will email production & payment details in reservation order."
- }
+ },
+ "inc_kicker": "WHAT'S INCLUDED · DEAL 01",
+ "inc_title": "Deal 01 (₩99,000) includes all three of these",
+ "inc_1_t": "① 7-Language Digital Business Card",
+ "inc_1_d": "Korean · English · Japanese · Chinese · Spanish · French · Hindi mobile card · .vcf contact save · QR code",
+ "inc_2_t": "② Link Hub (includes the ₩100,000 standalone at our main Cube)",
+ "inc_2_d": "5-channel link hub — YouTube, Instagram, TikTok, Facebook and blog/homepage on one page",
+ "inc_3_t": "③ Custom logo (3 colour versions) + 5-second 3D motion logo",
+ "inc_3_d": "A custom brand logo in 3 colour versions, plus a 5-second animated 3D motion logo",
+ "inc_3_tag": "Early bird No. 1–30",
+ "upgrade_kicker": "₩10,000 buyer upgrade",
+ "upgrade_text": "If you bought the ₩10,000 product on Kmong or Jaenung (1:1 expert GEO precision diagnosis report + 1-language digital card), you can upgrade to Deal 01 at ₩99,000 with the full ₩10,000 deducted — ₩89,000."
 }

@@ -75,6 +75,14 @@
   [
    "Thanh toán, hóa đơn và hoàn tiền?",
    "Sau khi đặt chỗ, chúng tôi gửi hướng dẫn sản xuất & thanh toán qua email; khi thanh toán ₩99,000 (chưa gồm VAT · US$75 quốc tế) sẽ bắt đầu sản xuất. Xuất hóa đơn (doanh nghiệp/cá nhân) với mã số 601-03-37655. Hoàn tiền toàn bộ trước khi giao; sau khi giao, sửa liên kết sai và lỗi chính tả do chúng tôi sản xuất miễn phí, không trừ vào 3 lần sửa."
+  ],
+  [
+   "Deal 01 giá ₩99.000 bao gồm chính xác những gì?",
+   "Bao gồm cả ba: ① danh thiếp số 7 ngôn ngữ (Hàn, Anh, Nhật, Trung, Tây Ban Nha, Pháp, Hindi; lưu danh bạ .vcf, mã QR) ② hub liên kết (bao gồm hub liên kết 5 kênh bán lẻ ₩100.000 tại Cube chính — YouTube, Instagram, TikTok, Facebook, blog/website) ③ logo riêng (3 phiên bản màu) + logo 3D chuyển động 5 giây (early bird số 1–30). Số 31–100 nhận gói cơ bản 1+1 (①+②)."
+  ],
+  [
+   "Tôi đã mua sản phẩm ₩10.000 trên Kmong hoặc Jaenung trước — tôi có thể nâng cấp lên Deal 01 không?",
+   "Có. ₩0 (Evolve Link) là bản dùng thử 1 ngôn ngữ tự làm (tạo tự động, có huy hiệu phía dưới); ₩10.000 (Kmong/Jaenung) là báo cáo chẩn đoán GEO chính xác 1:1 từ chuyên gia + danh thiếp số 1 ngôn ngữ không có huy hiệu; ₩99.000 (Evolve Gate) là bộ đầy đủ: danh thiếp số 7 ngôn ngữ + hub liên kết + logo riêng 3 màu + logo 3D chuyển động 5 giây. Người đã mua sản phẩm ₩10.000 khi làm Deal 01 giá ₩99.000 sẽ được trừ toàn bộ ₩10.000 sau khi xác nhận giao dịch — còn ₩89.000. Vui lòng ghi 'người mua sản phẩm ₩10.000' vào ô ghi chú khi đặt chỗ."
   ]
  ],
  "modal_kicker": "ĐẶT CHỖ MIỄN PHÍ · $0 TRẢ TRƯỚC",
@@ -203,5 +211,16 @@
   "submit": "Đặt trước logo riêng lẻ (miễn phí)",
   "done_title": "Đã nhận đặt trước logo riêng lẻ 02 của bạn",
   "done_desc": "Chúng tôi sẽ gửi hướng dẫn sản xuất & thanh toán qua email theo thứ tự đặt trước."
- }
+ },
+ "inc_kicker": "BAO GỒM · DEAL 01",
+ "inc_title": "Deal 01 (₩99.000) bao gồm cả ba mục này",
+ "inc_1_t": "① Danh thiếp số 7 ngôn ngữ",
+ "inc_1_d": "Danh thiếp di động Hàn · Anh · Nhật · Trung · Tây Ban Nha · Pháp · Hindi · lưu danh bạ .vcf · mã QR",
+ "inc_2_t": "② Hub liên kết (bao gồm sản phẩm lẻ ₩100.000 của Cube chính)",
+ "inc_2_d": "Hub liên kết 5 kênh — YouTube, Instagram, TikTok, Facebook và blog/website trong một trang",
+ "inc_3_t": "③ Logo riêng (3 phiên bản màu) + logo 3D chuyển động 5 giây",
+ "inc_3_d": "Logo thương hiệu riêng với 3 phiên bản màu, cùng logo 3D chuyển động trong 5 giây",
+ "inc_3_tag": "Early bird số 1–30",
+ "upgrade_kicker": "Nâng cấp cho người đã mua ₩10.000",
+ "upgrade_text": "Nếu bạn đã mua sản phẩm ₩10.000 trên Kmong hoặc Jaenung (báo cáo chẩn đoán GEO chính xác 1:1 từ chuyên gia + danh thiếp số 1 ngôn ngữ), bạn có thể nâng cấp lên Deal 01 giá ₩99.000 với toàn bộ ₩10.000 được trừ: ₩89.000."
 }

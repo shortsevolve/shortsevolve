@@ -75,6 +75,14 @@
   [
    "¿Cómo funcionan el pago, la factura y el reembolso?",
    "Tras reservar le enviamos por email las instrucciones de producción y pago; al pagar ₩99,000 (IVA no incluido · US$75 internacional) empieza la producción. Factura fiscal para empresas y particulares con el N.º 601-03-37655. Reembolso total antes de la entrega; tras la entrega corregimos los enlaces erróneos y las erratas de nuestra producción gratis, sin descontar de las 3 revisiones."
+  ],
+  [
+   "¿Qué incluye exactamente el Deal 01 de ₩99,000?",
+   "Incluye las tres cosas: ① tarjeta digital en 7 idiomas (coreano, inglés, japonés, chino, español, francés e hindi; guardar contacto .vcf, código QR) ② Hub de enlaces (incluye el hub de 5 canales que se vende individualmente por ₩100,000 en el Cube principal: YouTube, Instagram, TikTok, Facebook, blog/web) ③ Logo exclusivo (3 versiones de color) + logo 3D animado de 5 segundos (early bird N.º 1–30). Del N.º 31 al 100 se aplica la base 1+1 (①+②)."
+  ],
+  [
+   "Compré primero el producto de ₩10,000 en Kmong o Jaenung, ¿puedo mejorar al Deal 01?",
+   "Sí. ₩0 (Evolve Link) es una versión de prueba de 1 idioma para hacer uno mismo (generación automática, con insignia inferior); ₩10,000 (Kmong/Jaenung) es informe de diagnóstico GEO 1:1 del experto + tarjeta digital de 1 idioma sin insignia; ₩99,000 (Evolve Gate) es el conjunto completo: tarjeta digital en 7 idiomas + hub de enlaces + logo exclusivo en 3 colores + logo 3D animado de 5 segundos. Si compraste el producto de ₩10,000 y pasas al Deal 01 de ₩99,000, tras verificar la compra te descontamos los ₩10,000 completos: ₩89,000. Al reservar, escribe «comprador del producto de ₩10,000» en el recuadro de notas."
   ]
  ],
  "modal_kicker": "RESERVA GRATUITA · $0 POR ADELANTADO",
@@ -203,5 +211,16 @@
   "submit": "Reservar el logo suelto (gratis)",
   "done_title": "Tu reserva del logo suelto 02 ha sido recibida",
   "done_desc": "Te enviaremos las instrucciones de producción y pago por correo según el orden de reserva."
- }
+ },
+ "inc_kicker": "QUÉ INCLUYE · DEAL 01",
+ "inc_title": "El Deal 01 (₩99,000) incluye estas tres cosas",
+ "inc_1_t": "① Tarjeta digital en 7 idiomas",
+ "inc_1_d": "Tarjeta móvil en coreano, inglés, japonés, chino, español, francés e hindi · guardar contacto .vcf · código QR",
+ "inc_2_t": "② Hub de enlaces (incluye el producto individual de ₩100,000 del Cube principal)",
+ "inc_2_d": "Hub de enlaces de 5 canales: YouTube, Instagram, TikTok, Facebook y blog/web en una sola página",
+ "inc_3_t": "③ Logo exclusivo (3 versiones de color) + logo 3D animado de 5 segundos",
+ "inc_3_d": "Logo de marca exclusivo en 3 versiones de color y un logo 3D animado de 5 segundos",
+ "inc_3_tag": "Early bird N.º 1–30",
+ "upgrade_kicker": "Mejora para compradores de ₩10,000",
+ "upgrade_text": "Si compraste el producto de ₩10,000 en Kmong o Jaenung (informe de diagnóstico GEO 1:1 del experto + tarjeta digital en 1 idioma), puedes pasar al Deal 01 de ₩99,000 descontando el ₩10,000 completo: pagas ₩89,000."
 }
