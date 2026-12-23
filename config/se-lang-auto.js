@@ -1,4 +1,4 @@
-/* Shorts Evolve — 방문자 브라우저 언어 자동 감지 → 14개국어 페이지 자동 전환 (se-lang-auto.js)
+/* Shorts Evolve — 방문자 브라우저 언어 자동 감지 → 15개국어 페이지 자동 전환 (se-lang-auto.js)
    ---------------------------------------------------------------------------------------
    · 한국어 기본(루트) 페이지(/deals/, /tape/, /)에 들어온 외국어 브라우저를 해당 언어 경로로 자동 전환
      예) navigator.language = ja-JP → /deals/ja/ · de-DE → /deals/de/ · pl-PL(미지원) → en
@@ -13,12 +13,12 @@
 (function () {
   'use strict';
   try {
-    var SUPPORTED = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi'];
+    var SUPPORTED = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi', 'nl'];
     var ROUTES = {
       '/deals/': {
         en: '/deals/en/', ja: '/deals/ja/', zh: '/deals/zh/', es: '/deals/es/', fr: '/deals/fr/',
         hi: '/deals/hi/', de: '/deals/de/', ar: '/deals/ar/', pt: '/deals/pt/', it: '/deals/it/',
-        th: '/deals/th/', id: '/deals/id/', vi: '/deals/vi/'
+        th: '/deals/th/', id: '/deals/id/', vi: '/deals/vi/', nl: '/deals/nl/'
       },
       '/tape/': {
         en: '/tape/en/', ja: '/tape/ja/', zh: '/tape/zh/', es: '/tape/es/', fr: '/tape/fr/', hi: '/tape/hi/'
@@ -74,12 +74,12 @@
   } catch (err) {}
 })();
 
-/* ② 수동 언어 선택 기록 — 상단 언어 스위처(14개국어 드롭다운 · 테이프 언어바 · KR/EN 토글 등)의
+/* ② 수동 언어 선택 기록 — 상단 언어 스위처(15개국어 드롭다운 · 테이프 언어바 · KR/EN 토글 등)의
    <a lang="…"> 링크를 누르면 'se_lang_manual' 에 저장해, 다음부터 강제 자동 전환을 멈춘다. */
 (function () {
   'use strict';
   var KEY = 'se_lang_manual';
-  var SUPPORTED = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi'];
+  var SUPPORTED = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi', 'nl'];
   function save(code) {
     if (code && SUPPORTED.indexOf(code) > -1) {
       try { localStorage.setItem(KEY, code); } catch (e) {}
@@ -107,7 +107,7 @@
   window.SELangAuto = { key: KEY, supported: SUPPORTED };
 })();
 
-/* ③ 14개국어 드롭다운 토글 — button.lang-toggle[aria-controls] ↔ #langMenu
+/* ③ 15개국어 드롭다운 토글 — button.lang-toggle[aria-controls] ↔ #langMenu
    · 클릭하면 hidden 해제/복원 + aria-expanded 동기화
    · 바깥 클릭·Esc 로 닫기 (여러 드롭다운이 있어도 한 번에 하나만 열림) */
 (function () {

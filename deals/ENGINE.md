@@ -11,7 +11,7 @@
 | `deals/products.json` | 지금 라이브에 쓰는 데이터. 현재는 `mode: "standby"`, 슬롯 01~05 전부 자리 표시(준비 중). |
 | `deals/products.example.json` | 한 회사 4개 상품 패키지 + 로테이션 템플릿(자리 표시용 예시, 실제 상품 아님). 복사해서 씁니다. |
 | `deals/products.schema.json` | 위 JSON의 구조 정의(JSON Schema 2020-12). |
-| `deals/build_showroom.py` | 변환 엔진(v3.0 · 에메랄드·골드 글래스 아틀리에 럭셔리 부티크 1+4 쇼룸 · 20초 CF 글래스 베젤 뷰어 · 3·4·5 묶음 혜택 · FAQ 아코디언 · 14개국어 · 아랍어 RTL · 한국어 메인까지 자동 생성). `python3 deals/build_showroom.py` 로 실행. |
+| `deals/build_showroom.py` | 변환 엔진(v3.0 · 에메랄드·골드 글래스 아틀리에 럭셔리 부티크 1+4 쇼룸 · 20초 CF 글래스 베젤 뷰어 · 3·4·5 묶음 혜택 · FAQ 아코디언 · 15개국어 · 아랍어 RTL · 한국어 메인까지 자동 생성). `python3 deals/build_showroom.py` 로 실행. |
 | `deals/test_engine.py` | 엔진 격리 테스트(임시 폴더에서 3개·5개 패키지, 초과 슬롯 오류 등 검증 — 라이브 파일 무변경). |
 | `deals/rotation.json` | 엔진이 만드는 로테이션 목록(런타임에서 읽을 수 있음). |
 | `deals/feed.xml` · `feed-en.xml` | 구글 판매자 센터용 KRW / USD 상품 피드. |
@@ -30,14 +30,14 @@
      - `price_krw`, `price_usd` (둘 다 0보다 커야 함 — 한국어 외 13개 국어 페이지는 USD로 표시)
      - `global_shipping: true` 인 슬롯만 USD 피드(`feed-en.xml`)에 들어감
      - `image` (절대 URL), `video` (`enabled: true` + `url` + `poster` + `duration_iso`)
-     - `i18n`: `ko, en, ja, zh, es, fr, hi, de, ar, pt, it, th, id, vi` 14개 언어 각각 `title`·`line`
+     - `i18n`: `ko, en, ja, zh, es, fr, hi, de, ar, pt, it, th, id, vi` 15개 언어 각각 `title`·`line`
    - `rotation`: `enabled: true`, `order`(슬러 slug 3~5개, 노출 순서), `interval_days`(보통 1), `start_date`(ISO, 예: `2026-12-22T09:00:00+09:00`)
 3. `mode` 를 `"live"` 로 바꾼다.
 4. 실행:
    ```
    python3 deals/build_showroom.py
    ```
-   - 경고(`WARN:`)가 나오면 내용을 확인한다. 슬롯 6개 이상·14개 언어 누락·가격 0 등은 오류로 멈춘다.
+   - 경고(`WARN:`)가 나오면 내용을 확인한다. 슬롯 6개 이상·15개 언어 누락·가격 0 등은 오류로 멈춘다.
 5. 결과 확인:
    - 13개 국어 페이지: `deals/{en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi}/index.html` — `active` 슬롯 카드, `Product`/`VideoObject` JSON-LD, `index, follow` 로 전환됨
    - 한국어 상품 랜딩: `deals/{slug}/index.html` (active 슬롯만)
@@ -60,13 +60,13 @@
 
 ## 1호 72시간 타임딜 레이어 (timedeal)
 
-`products.json` 에 `timedeal.enabled: true` 를 넣으면 `build_showroom.py` 가 일반 1+4 쇼룸 대신 **타임딜 전용 페이지**를 14개국어(한국어 `/deals/` + 13개 언어 + 한국어 상품 랜딩 `/deals/{slug}/`)로 생성합니다.
+`products.json` 에 `timedeal.enabled: true` 를 넣으면 `build_showroom.py` 가 일반 1+4 쇼룸 대신 **타임딜 전용 페이지**를 15개국어(한국어 `/deals/` + 13개 언어 + 한국어 상품 랜딩 `/deals/{slug}/`)로 생성합니다.
 
-- `timedeal`: `enabled`, `indexable`(검색 개방 플래그 — `false` 이면 14개국어 `noindex, nofollow` 유지), `starts_at`·`ends_at`(ISO +09:00, 72시간 카운트다운), `days`(1·2·3일차 `revisions`·`delivery_hours`), `tiers`(선착순 구간 `from`·`to`·`count`·`perks` 토큰 `base`/`logo`/`posts`), `bank.account`, `business_number`
+- `timedeal`: `enabled`, `indexable`(검색 개방 플래그 — `false` 이면 15개국어 `noindex, nofollow` 유지), `starts_at`·`ends_at`(ISO +09:00, 72시간 카운트다운), `days`(1·2·3일차 `revisions`·`delivery_hours`), `tiers`(선착순 구간 `from`·`to`·`count`·`perks` 토큰 `base`/`logo`/`posts`), `bank.account`, `business_number`
 - `timedeal_i18n/{ko,en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi}.json`: 페이지 문구 81키(히어로·상품·타이머·기간별·구간별·입금·FAQ 4문·신청 모달). 구간 사은품 문구는 `tiers[].perks` 토큰과 `perk_*` 문구를 조합하므로 구간·인원이 바뀌면 `products.json` 의 `tiers` 만 고치면 됩니다.
 - 상품 카드 이미지: `deals/assets/starter-time-deal.jpg` (1200×630) · 2호 `deals/assets/logo-3d-motion-deal.jpg` (1200×630)
 - 타이머·기간별 진행 표시·계좌번호 원터치 복사·신청 모달(flowform `shortsevolve.ai@gmail.com`)·3단계 테마·아랍어 RTL은 생성 페이지에 포함됩니다.
-- **2호 상품(SE-TD-02)**: `slots`에 2번째 active 슬롯(예: `SE-TD-02` · `logo-3d-motion` · 49,000원/$39)을 두면 14개국어 메인 페이지에 2호 섹션(`#deal2`, 2호 신청 모달 `#tdModal2`)이 함께 생성되고, `feed.xml`·`feed-en.xml`에 2 item이 나갑니다. 2호 슬롯은 `render_logo2_slot_page`로 한국어 전용 랜딩(`/deals/{slug}/`)이 생성됩니다. 2호 문구는 `timedeal_i18n/{code}.json`의 `p2` 키, 한국어 랜딩 문구는 `ko.json`의 `logo_page` 키에 있습니다.
+- **2호 상품(SE-TD-02)**: `slots`에 2번째 active 슬롯(예: `SE-TD-02` · `logo-3d-motion` · 49,000원/$39)을 두면 15개국어 메인 페이지에 2호 섹션(`#deal2`, 2호 신청 모달 `#tdModal2`)이 함께 생성되고, `feed.xml`·`feed-en.xml`에 2 item이 나갑니다. 2호 슬롯은 `render_logo2_slot_page`로 한국어 전용 랜딩(`/deals/{slug}/`)이 생성됩니다. 2호 문구는 `timedeal_i18n/{code}.json`의 `p2` 키, 한국어 랜딩 문구는 `ko.json`의 `logo_page` 키에 있습니다.
 - **예약 폼 잠금**: `TD.hold || phase !== 'live'`(09:00 오픈 전 `before` · `12-26 09:00` 이후 `ended` · `hold`)이면 `openModal()`과 제출 핸들러가 모두 차단되고 잠금 안내 패널(`#tdPanelNotice` · `#td2PanelNotice`)을 보여 줍니다. 안내 문구는 `timedeal_i18n/{code}.json`의 `lock_*` 키.
 
 ## 테스트

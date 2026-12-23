@@ -1,5 +1,5 @@
 {
-  "_howto": "에볼브 게이트 한 회사 3~5개 상품 패키지 템플릿입니다. 모든 값은 자리 표시용 예시(실제 상품 아님)이며 active=false·mode=standby 상태입니다. 실제 상품이 확정되면 이 파일을 deals/products.json 으로 복사해 값(회사 정보·상품 14개 언어명·가격·이미지·영상·slug)을 채우고 active=true·mode=live 로 바꾼 뒤 `python3 deals/build_showroom.py` 를 실행하세요. 자세한 절차는 deals/ENGINE.md 를 보세요.",
+  "_howto": "에볼브 게이트 한 회사 3~5개 상품 패키지 템플릿입니다. 모든 값은 자리 표시용 예시(실제 상품 아님)이며 active=false·mode=standby 상태입니다. 실제 상품이 확정되면 이 파일을 deals/products.json 으로 복사해 값(회사 정보·상품 15개 언어명·가격·이미지·영상·slug)을 채우고 active=true·mode=live 로 바꾼 뒤 `python3 deals/build_showroom.py` 를 실행하세요. 자세한 절차는 deals/ENGINE.md 를 보세요.",
   "schema_version": "2.1",
   "mode": "standby",
   "updated_at": "2026-12-20T05:40:00+09:00",
@@ -22,7 +22,12 @@
   "rotation": {
     "mode": "one_table",
     "enabled": false,
-    "order": ["example-product-1", "example-product-2", "example-product-3", "example-product-4"],
+    "order": [
+      "example-product-1",
+      "example-product-2",
+      "example-product-3",
+      "example-product-4"
+    ],
     "interval_days": 1,
     "start_date": "",
     "timezone": "Asia/Seoul"
@@ -46,23 +51,73 @@
       "price_krw": 0,
       "price_usd": 0,
       "image": "https://shortsevolve.com/deals/assets/logo.jpg",
-      "video": { "enabled": false, "url": "", "poster": "", "duration_iso": "PT17S" },
+      "video": {
+        "enabled": false,
+        "url": "",
+        "poster": "",
+        "duration_iso": "PT17S"
+      },
       "i18n": {
-        "ko": { "title": "예시 상품 1 (실제 상품 아님)", "line": "템플릿 자리 표시용 문구입니다. 실제 상품 한 줄 소개로 바꾸세요." },
-        "en": { "title": "Example Product 1 (placeholder — not a real product)", "line": "Template placeholder line. Replace with the real one-line product description." },
-        "ja": { "title": "サンプル商品1（実際の商品ではありません）", "line": "テンプレート用の仮テキストです。実際の商品説明に置き換えてください。" },
-        "zh": { "title": "示例商品1（并非真实商品）", "line": "模板占位文字，请替换为实际商品简介。" },
-        "es": { "title": "Producto de ejemplo 1 (no es un producto real)", "line": "Texto de plantilla. Sustitúyalo por la descripción real del producto." },
-        "fr": { "title": "Produit d'exemple 1 (pas un vrai produit)", "line": "Texte de modèle. Remplacez-le par la vraie description du produit." },
-        "hi": { "title": "उदाहरण उत्पाद 1 (वास्तविक उत्पाद नहीं)", "line": "यह टेम्पलेट के लिए प्लेसहोल्डर पंक्ति है। इसे वास्तविक उत्पाद विवरण से बदलें।" },
-        "de": { "title": "Beispielprodukt 1 (kein echtes Produkt)", "line": "Platzhaltertext für die Vorlage. Ersetzen Sie ihn durch eine echte Produktbeschreibung." },
-        "ar": { "title": "منتج تجريبي 1 (ليس منتجًا حقيقيًا)", "line": "نص تجريبي للقالب. استبدله بوصف حقيقي للمنتج." },
-        "pt": { "title": "Produto de exemplo 1 (não é um produto real)", "line": "Texto de modelo. Substitua pela descrição real do produto." },
-        "it": { "title": "Prodotto di esempio 1 (non è un prodotto reale)", "line": "Testo segnaposto del modello. Sostituiscilo con la descrizione reale del prodotto." },
-        "th": { "title": "สินค้าตัวอย่าง 1 (ไม่ใช่สินค้าจริง)", "line": "ข้อความตัวอย่างสำหรับเทมเพลต โปรดแทนที่ด้วยคำอธิบายสินค้าจริง" },
-        "id": { "title": "Contoh Produk 1 (bukan produk nyata)", "line": "Teks placeholder templat. Ganti dengan deskripsi produk yang sebenarnya." },
-        "vi": { "title": "Sản phẩm mẫu 1 (không phải sản phẩm thật)", "line": "Văn bản giữ chỗ của mẫu. Hãy thay bằng mô tả sản phẩm thực tế." }
-
+        "ko": {
+          "title": "예시 상품 1 (실제 상품 아님)",
+          "line": "템플릿 자리 표시용 문구입니다. 실제 상품 한 줄 소개로 바꾸세요."
+        },
+        "en": {
+          "title": "Example Product 1 (placeholder — not a real product)",
+          "line": "Template placeholder line. Replace with the real one-line product description."
+        },
+        "ja": {
+          "title": "サンプル商品1（実際の商品ではありません）",
+          "line": "テンプレート用の仮テキストです。実際の商品説明に置き換えてください。"
+        },
+        "zh": {
+          "title": "示例商品1（并非真实商品）",
+          "line": "模板占位文字，请替换为实际商品简介。"
+        },
+        "es": {
+          "title": "Producto de ejemplo 1 (no es un producto real)",
+          "line": "Texto de plantilla. Sustitúyalo por la descripción real del producto."
+        },
+        "fr": {
+          "title": "Produit d'exemple 1 (pas un vrai produit)",
+          "line": "Texte de modèle. Remplacez-le par la vraie description du produit."
+        },
+        "hi": {
+          "title": "उदाहरण उत्पाद 1 (वास्तविक उत्पाद नहीं)",
+          "line": "यह टेम्पलेट के लिए प्लेसहोल्डर पंक्ति है। इसे वास्तविक उत्पाद विवरण से बदलें।"
+        },
+        "de": {
+          "title": "Beispielprodukt 1 (kein echtes Produkt)",
+          "line": "Platzhaltertext für die Vorlage. Ersetzen Sie ihn durch eine echte Produktbeschreibung."
+        },
+        "ar": {
+          "title": "منتج تجريبي 1 (ليس منتجًا حقيقيًا)",
+          "line": "نص تجريبي للقالب. استبدله بوصف حقيقي للمنتج."
+        },
+        "pt": {
+          "title": "Produto de exemplo 1 (não é um produto real)",
+          "line": "Texto de modelo. Substitua pela descrição real do produto."
+        },
+        "it": {
+          "title": "Prodotto di esempio 1 (non è un prodotto reale)",
+          "line": "Testo segnaposto del modello. Sostituiscilo con la descrizione reale del prodotto."
+        },
+        "th": {
+          "title": "สินค้าตัวอย่าง 1 (ไม่ใช่สินค้าจริง)",
+          "line": "ข้อความตัวอย่างสำหรับเทมเพลต โปรดแทนที่ด้วยคำอธิบายสินค้าจริง"
+        },
+        "id": {
+          "title": "Contoh Produk 1 (bukan produk nyata)",
+          "line": "Teks placeholder templat. Ganti dengan deskripsi produk yang sebenarnya."
+        },
+        "vi": {
+          "title": "Sản phẩm mẫu 1 (không phải sản phẩm thật)",
+          "line": "Văn bản giữ chỗ của mẫu. Hãy thay bằng mô tả sản phẩm thực tế."
+        },
+        "nl": {
+          "title": "Voorbeeldproduct 1 (placeholder — geen echt product)",
+          "line": "Sjabloon-placeholderregel. Vervang door de echte productbeschrijving in één regel."
+        }
       }
     },
     {
@@ -78,23 +133,73 @@
       "price_krw": 0,
       "price_usd": 0,
       "image": "https://shortsevolve.com/deals/assets/logo.jpg",
-      "video": { "enabled": false, "url": "", "poster": "", "duration_iso": "PT17S" },
+      "video": {
+        "enabled": false,
+        "url": "",
+        "poster": "",
+        "duration_iso": "PT17S"
+      },
       "i18n": {
-        "ko": { "title": "예시 상품 2 (실제 상품 아님)", "line": "템플릿 자리 표시용 문구입니다. 실제 상품 한 줄 소개로 바꾸세요." },
-        "en": { "title": "Example Product 2 (placeholder — not a real product)", "line": "Template placeholder line. Replace with the real one-line product description." },
-        "ja": { "title": "サンプル商品2（実際の商品ではありません）", "line": "テンプレート用の仮テキストです。実際の商品説明に置き換えてください。" },
-        "zh": { "title": "示例商品2（并非真实商品）", "line": "模板占位文字，请替换为实际商品简介。" },
-        "es": { "title": "Producto de ejemplo 2 (no es un producto real)", "line": "Texto de plantilla. Sustitúyalo por la descripción real del producto." },
-        "fr": { "title": "Produit d'exemple 2 (pas un vrai produit)", "line": "Texte de modèle. Remplacez-le par la vraie description du produit." },
-        "hi": { "title": "उदाहरण उत्पाद 2 (वास्तविक उत्पाद नहीं)", "line": "यह टेम्पलेट के लिए प्लेसहोल्डर पंक्ति है। इसे वास्तविक उत्पाद विवरण से बदलें।" },
-        "de": { "title": "Beispielprodukt 2 (kein echtes Produkt)", "line": "Platzhaltertext für die Vorlage. Ersetzen Sie ihn durch eine echte Produktbeschreibung." },
-        "ar": { "title": "منتج تجريبي 2 (ليس منتجًا حقيقيًا)", "line": "نص تجريبي للقالب. استبدله بوصف حقيقي للمنتج." },
-        "pt": { "title": "Produto de exemplo 2 (não é um produto real)", "line": "Texto de modelo. Substitua pela descrição real do produto." },
-        "it": { "title": "Prodotto di esempio 2 (non è un prodotto reale)", "line": "Testo segnaposto del modello. Sostituiscilo con la descrizione reale del prodotto." },
-        "th": { "title": "สินค้าตัวอย่าง 2 (ไม่ใช่สินค้าจริง)", "line": "ข้อความตัวอย่างสำหรับเทมเพลต โปรดแทนที่ด้วยคำอธิบายสินค้าจริง" },
-        "id": { "title": "Contoh Produk 2 (bukan produk nyata)", "line": "Teks placeholder templat. Ganti dengan deskripsi produk yang sebenarnya." },
-        "vi": { "title": "Sản phẩm mẫu 2 (không phải sản phẩm thật)", "line": "Văn bản giữ chỗ của mẫu. Hãy thay bằng mô tả sản phẩm thực tế." }
-
+        "ko": {
+          "title": "예시 상품 2 (실제 상품 아님)",
+          "line": "템플릿 자리 표시용 문구입니다. 실제 상품 한 줄 소개로 바꾸세요."
+        },
+        "en": {
+          "title": "Example Product 2 (placeholder — not a real product)",
+          "line": "Template placeholder line. Replace with the real one-line product description."
+        },
+        "ja": {
+          "title": "サンプル商品2（実際の商品ではありません）",
+          "line": "テンプレート用の仮テキストです。実際の商品説明に置き換えてください。"
+        },
+        "zh": {
+          "title": "示例商品2（并非真实商品）",
+          "line": "模板占位文字，请替换为实际商品简介。"
+        },
+        "es": {
+          "title": "Producto de ejemplo 2 (no es un producto real)",
+          "line": "Texto de plantilla. Sustitúyalo por la descripción real del producto."
+        },
+        "fr": {
+          "title": "Produit d'exemple 2 (pas un vrai produit)",
+          "line": "Texte de modèle. Remplacez-le par la vraie description du produit."
+        },
+        "hi": {
+          "title": "उदाहरण उत्पाद 2 (वास्तविक उत्पाद नहीं)",
+          "line": "यह टेम्पलेट के लिए प्लेसहोल्डर पंक्ति है। इसे वास्तविक उत्पाद विवरण से बदलें।"
+        },
+        "de": {
+          "title": "Beispielprodukt 2 (kein echtes Produkt)",
+          "line": "Platzhaltertext für die Vorlage. Ersetzen Sie ihn durch eine echte Produktbeschreibung."
+        },
+        "ar": {
+          "title": "منتج تجريبي 2 (ليس منتجًا حقيقيًا)",
+          "line": "نص تجريبي للقالب. استبدله بوصف حقيقي للمنتج."
+        },
+        "pt": {
+          "title": "Produto de exemplo 2 (não é um produto real)",
+          "line": "Texto de modelo. Substitua pela descrição real do produto."
+        },
+        "it": {
+          "title": "Prodotto di esempio 2 (non è un prodotto reale)",
+          "line": "Testo segnaposto del modello. Sostituiscilo con la descrizione reale del prodotto."
+        },
+        "th": {
+          "title": "สินค้าตัวอย่าง 2 (ไม่ใช่สินค้าจริง)",
+          "line": "ข้อความตัวอย่างสำหรับเทมเพลต โปรดแทนที่ด้วยคำอธิบายสินค้าจริง"
+        },
+        "id": {
+          "title": "Contoh Produk 2 (bukan produk nyata)",
+          "line": "Teks placeholder templat. Ganti dengan deskripsi produk yang sebenarnya."
+        },
+        "vi": {
+          "title": "Sản phẩm mẫu 2 (không phải sản phẩm thật)",
+          "line": "Văn bản giữ chỗ của mẫu. Hãy thay bằng mô tả sản phẩm thực tế."
+        },
+        "nl": {
+          "title": "Voorbeeldproduct 2 (placeholder — geen echt product)",
+          "line": "Sjabloon-placeholderregel. Vervang door de echte productbeschrijving in één regel."
+        }
       }
     },
     {
@@ -110,23 +215,73 @@
       "price_krw": 0,
       "price_usd": 0,
       "image": "https://shortsevolve.com/deals/assets/logo.jpg",
-      "video": { "enabled": false, "url": "", "poster": "", "duration_iso": "PT17S" },
+      "video": {
+        "enabled": false,
+        "url": "",
+        "poster": "",
+        "duration_iso": "PT17S"
+      },
       "i18n": {
-        "ko": { "title": "예시 상품 3 (실제 상품 아님)", "line": "템플릿 자리 표시용 문구입니다. 실제 상품 한 줄 소개로 바꾸세요." },
-        "en": { "title": "Example Product 3 (placeholder — not a real product)", "line": "Template placeholder line. Replace with the real one-line product description." },
-        "ja": { "title": "サンプル商品3（実際の商品ではありません）", "line": "テンプレート用の仮テキストです。実際の商品説明に置き換えてください。" },
-        "zh": { "title": "示例商品3（并非真实商品）", "line": "模板占位文字，请替换为实际商品简介。" },
-        "es": { "title": "Producto de ejemplo 3 (no es un producto real)", "line": "Texto de plantilla. Sustitúyalo por la descripción real del producto." },
-        "fr": { "title": "Produit d'exemple 3 (pas un vrai produit)", "line": "Texte de modèle. Remplacez-le par la vraie description du produit." },
-        "hi": { "title": "उदाहरण उत्पाद 3 (वास्तविक उत्पाद नहीं)", "line": "यह टेम्पलेट के लिए प्लेसहोल्डर पंक्ति है। इसे वास्तविक उत्पाद विवरण से बदलें।" },
-        "de": { "title": "Beispielprodukt 3 (kein echtes Produkt)", "line": "Platzhaltertext für die Vorlage. Ersetzen Sie ihn durch eine echte Produktbeschreibung." },
-        "ar": { "title": "منتج تجريبي 3 (ليس منتجًا حقيقيًا)", "line": "نص تجريبي للقالب. استبدله بوصف حقيقي للمنتج." },
-        "pt": { "title": "Produto de exemplo 3 (não é um produto real)", "line": "Texto de modelo. Substitua pela descrição real do produto." },
-        "it": { "title": "Prodotto di esempio 3 (non è un prodotto reale)", "line": "Testo segnaposto del modello. Sostituiscilo con la descrizione reale del prodotto." },
-        "th": { "title": "สินค้าตัวอย่าง 3 (ไม่ใช่สินค้าจริง)", "line": "ข้อความตัวอย่างสำหรับเทมเพลต โปรดแทนที่ด้วยคำอธิบายสินค้าจริง" },
-        "id": { "title": "Contoh Produk 3 (bukan produk nyata)", "line": "Teks placeholder templat. Ganti dengan deskripsi produk yang sebenarnya." },
-        "vi": { "title": "Sản phẩm mẫu 3 (không phải sản phẩm thật)", "line": "Văn bản giữ chỗ của mẫu. Hãy thay bằng mô tả sản phẩm thực tế." }
-
+        "ko": {
+          "title": "예시 상품 3 (실제 상품 아님)",
+          "line": "템플릿 자리 표시용 문구입니다. 실제 상품 한 줄 소개로 바꾸세요."
+        },
+        "en": {
+          "title": "Example Product 3 (placeholder — not a real product)",
+          "line": "Template placeholder line. Replace with the real one-line product description."
+        },
+        "ja": {
+          "title": "サンプル商品3（実際の商品ではありません）",
+          "line": "テンプレート用の仮テキストです。実際の商品説明に置き換えてください。"
+        },
+        "zh": {
+          "title": "示例商品3（并非真实商品）",
+          "line": "模板占位文字，请替换为实际商品简介。"
+        },
+        "es": {
+          "title": "Producto de ejemplo 3 (no es un producto real)",
+          "line": "Texto de plantilla. Sustitúyalo por la descripción real del producto."
+        },
+        "fr": {
+          "title": "Produit d'exemple 3 (pas un vrai produit)",
+          "line": "Texte de modèle. Remplacez-le par la vraie description du produit."
+        },
+        "hi": {
+          "title": "उदाहरण उत्पाद 3 (वास्तविक उत्पाद नहीं)",
+          "line": "यह टेम्पलेट के लिए प्लेसहोल्डर पंक्ति है। इसे वास्तविक उत्पाद विवरण से बदलें।"
+        },
+        "de": {
+          "title": "Beispielprodukt 3 (kein echtes Produkt)",
+          "line": "Platzhaltertext für die Vorlage. Ersetzen Sie ihn durch eine echte Produktbeschreibung."
+        },
+        "ar": {
+          "title": "منتج تجريبي 3 (ليس منتجًا حقيقيًا)",
+          "line": "نص تجريبي للقالب. استبدله بوصف حقيقي للمنتج."
+        },
+        "pt": {
+          "title": "Produto de exemplo 3 (não é um produto real)",
+          "line": "Texto de modelo. Substitua pela descrição real do produto."
+        },
+        "it": {
+          "title": "Prodotto di esempio 3 (non è un prodotto reale)",
+          "line": "Testo segnaposto del modello. Sostituiscilo con la descrizione reale del prodotto."
+        },
+        "th": {
+          "title": "สินค้าตัวอย่าง 3 (ไม่ใช่สินค้าจริง)",
+          "line": "ข้อความตัวอย่างสำหรับเทมเพลต โปรดแทนที่ด้วยคำอธิบายสินค้าจริง"
+        },
+        "id": {
+          "title": "Contoh Produk 3 (bukan produk nyata)",
+          "line": "Teks placeholder templat. Ganti dengan deskripsi produk yang sebenarnya."
+        },
+        "vi": {
+          "title": "Sản phẩm mẫu 3 (không phải sản phẩm thật)",
+          "line": "Văn bản giữ chỗ của mẫu. Hãy thay bằng mô tả sản phẩm thực tế."
+        },
+        "nl": {
+          "title": "Voorbeeldproduct 3 (placeholder — geen echt product)",
+          "line": "Sjabloon-placeholderregel. Vervang door de echte productbeschrijving in één regel."
+        }
       }
     },
     {
@@ -142,23 +297,73 @@
       "price_krw": 0,
       "price_usd": 0,
       "image": "https://shortsevolve.com/deals/assets/logo.jpg",
-      "video": { "enabled": false, "url": "", "poster": "", "duration_iso": "PT17S" },
+      "video": {
+        "enabled": false,
+        "url": "",
+        "poster": "",
+        "duration_iso": "PT17S"
+      },
       "i18n": {
-        "ko": { "title": "예시 상품 4 (실제 상품 아님)", "line": "템플릿 자리 표시용 문구입니다. 실제 상품 한 줄 소개로 바꾸세요." },
-        "en": { "title": "Example Product 4 (placeholder — not a real product)", "line": "Template placeholder line. Replace with the real one-line product description." },
-        "ja": { "title": "サンプル商品4（実際の商品ではありません）", "line": "テンプレート用の仮テキストです。実際の商品説明に置き換えてください。" },
-        "zh": { "title": "示例商品4（并非真实商品）", "line": "模板占位文字，请替换为实际商品简介。" },
-        "es": { "title": "Producto de ejemplo 4 (no es un producto real)", "line": "Texto de plantilla. Sustitúyalo por la descripción real del producto." },
-        "fr": { "title": "Produit d'exemple 4 (pas un vrai produit)", "line": "Texte de modèle. Remplacez-le par la vraie description du produit." },
-        "hi": { "title": "उदाहरण उत्पाद 4 (वास्तविक उत्पाद नहीं)", "line": "यह टेम्पलेट के लिए प्लेसहोल्डर पंक्ति है। इसे वास्तविक उत्पाद विवरण से बदलें।" },
-        "de": { "title": "Beispielprodukt 4 (kein echtes Produkt)", "line": "Platzhaltertext für die Vorlage. Ersetzen Sie ihn durch eine echte Produktbeschreibung." },
-        "ar": { "title": "منتج تجريبي 4 (ليس منتجًا حقيقيًا)", "line": "نص تجريبي للقالب. استبدله بوصف حقيقي للمنتج." },
-        "pt": { "title": "Produto de exemplo 4 (não é um produto real)", "line": "Texto de modelo. Substitua pela descrição real do produto." },
-        "it": { "title": "Prodotto di esempio 4 (non è un prodotto reale)", "line": "Testo segnaposto del modello. Sostituiscilo con la descrizione reale del prodotto." },
-        "th": { "title": "สินค้าตัวอย่าง 4 (ไม่ใช่สินค้าจริง)", "line": "ข้อความตัวอย่างสำหรับเทมเพลต โปรดแทนที่ด้วยคำอธิบายสินค้าจริง" },
-        "id": { "title": "Contoh Produk 4 (bukan produk nyata)", "line": "Teks placeholder templat. Ganti dengan deskripsi produk yang sebenarnya." },
-        "vi": { "title": "Sản phẩm mẫu 4 (không phải sản phẩm thật)", "line": "Văn bản giữ chỗ của mẫu. Hãy thay bằng mô tả sản phẩm thực tế." }
-
+        "ko": {
+          "title": "예시 상품 4 (실제 상품 아님)",
+          "line": "템플릿 자리 표시용 문구입니다. 실제 상품 한 줄 소개로 바꾸세요."
+        },
+        "en": {
+          "title": "Example Product 4 (placeholder — not a real product)",
+          "line": "Template placeholder line. Replace with the real one-line product description."
+        },
+        "ja": {
+          "title": "サンプル商品4（実際の商品ではありません）",
+          "line": "テンプレート用の仮テキストです。実際の商品説明に置き換えてください。"
+        },
+        "zh": {
+          "title": "示例商品4（并非真实商品）",
+          "line": "模板占位文字，请替换为实际商品简介。"
+        },
+        "es": {
+          "title": "Producto de ejemplo 4 (no es un producto real)",
+          "line": "Texto de plantilla. Sustitúyalo por la descripción real del producto."
+        },
+        "fr": {
+          "title": "Produit d'exemple 4 (pas un vrai produit)",
+          "line": "Texte de modèle. Remplacez-le par la vraie description du produit."
+        },
+        "hi": {
+          "title": "उदाहरण उत्पाद 4 (वास्तविक उत्पाद नहीं)",
+          "line": "यह टेम्पलेट के लिए प्लेसहोल्डर पंक्ति है। इसे वास्तविक उत्पाद विवरण से बदलें।"
+        },
+        "de": {
+          "title": "Beispielprodukt 4 (kein echtes Produkt)",
+          "line": "Platzhaltertext für die Vorlage. Ersetzen Sie ihn durch eine echte Produktbeschreibung."
+        },
+        "ar": {
+          "title": "منتج تجريبي 4 (ليس منتجًا حقيقيًا)",
+          "line": "نص تجريبي للقالب. استبدله بوصف حقيقي للمنتج."
+        },
+        "pt": {
+          "title": "Produto de exemplo 4 (não é um produto real)",
+          "line": "Texto de modelo. Substitua pela descrição real do produto."
+        },
+        "it": {
+          "title": "Prodotto di esempio 4 (non è un prodotto reale)",
+          "line": "Testo segnaposto del modello. Sostituiscilo con la descrizione reale del prodotto."
+        },
+        "th": {
+          "title": "สินค้าตัวอย่าง 4 (ไม่ใช่สินค้าจริง)",
+          "line": "ข้อความตัวอย่างสำหรับเทมเพลต โปรดแทนที่ด้วยคำอธิบายสินค้าจริง"
+        },
+        "id": {
+          "title": "Contoh Produk 4 (bukan produk nyata)",
+          "line": "Teks placeholder templat. Ganti dengan deskripsi produk yang sebenarnya."
+        },
+        "vi": {
+          "title": "Sản phẩm mẫu 4 (không phải sản phẩm thật)",
+          "line": "Văn bản giữ chỗ của mẫu. Hãy thay bằng mô tả sản phẩm thực tế."
+        },
+        "nl": {
+          "title": "Voorbeeldproduct 4 (placeholder — geen echt product)",
+          "line": "Sjabloon-placeholderregel. Vervang door de echte productbeschrijving in één regel."
+        }
       }
     }
   ]

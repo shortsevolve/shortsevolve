@@ -16,7 +16,7 @@
     "logo": "https://shortsevolve.com/deals/assets/logo.jpg",
     "country": "KR",
     "max_products": 5,
-    "description": "쇼츠 에볼브 자체 디지털 상품 3종 — 1호 14개국어 디지털 명함 + 링크허브 1+1 스타터(99,000원 · 24시간 먼저 써 보고 결제) · 2호 C 블록 14개국어 AI 웹 쇼룸(130,000원 · 72시간 먼저 써 보고 결제) · 3호 전용 로고 + 5초 3D 모션 로고(49,000원 · 시안 확인 후 결제) · 72시간 타임딜"
+    "description": "쇼츠 에볼브 자체 디지털 상품 3종 — 1호 15개국어 디지털 명함 + 링크허브 1+1 스타터(99,000원 · 24시간 먼저 써 보고 결제) · 2호 C 블록 15개국어 AI 웹 쇼룸(130,000원 · 72시간 먼저 써 보고 결제) · 3호 전용 로고 + 5초 3D 모션 로고(49,000원 · 시안 확인 후 결제) · 72시간 타임딜"
   },
   "rotation": {
     "mode": "one_table",
@@ -59,60 +59,64 @@
       },
       "i18n": {
         "ko": {
-          "title": "[72시간 타임딜] 14개국어 디지털 명함 + 링크허브 1+1 스타터",
-          "line": "14개국어 모바일 명함(.vcf 연락처 저장·전화·카카오톡·오시는 길)과 5링크 통합 링크허브를 1+1로 묶은 스타터 키트. 선착순 30명 얼리버드에게 3색 전용 로고 + 5초 3D 모션 로고를 추가 증정합니다. 월 이용료 0원·평생 소장, 3단계 테마와 QR 코드까지 포함됩니다."
+          "title": "[72시간 타임딜] 15개국어 디지털 명함 + 링크허브 1+1 스타터",
+          "line": "15개국어 모바일 명함(.vcf 연락처 저장·전화·카카오톡·오시는 길)과 5링크 통합 링크허브를 1+1로 묶은 스타터 키트. 선착순 30명 얼리버드에게 3색 전용 로고 + 5초 3D 모션 로고를 추가 증정합니다. 월 이용료 0원·평생 소장, 3단계 테마와 QR 코드까지 포함됩니다."
         },
         "en": {
-          "title": "[72-Hour Time Deal] 14-Language Digital Business Card + Link Hub 1+1 Starter",
-          "line": "A starter kit pairing a 14-language mobile business card (.vcf save, call, KakaoTalk, directions) with a 5-link hub in a 1+1 bundle. The first 30 early-bird customers also get a custom 3-color logo + a 5-second 3D motion logo free. $0 monthly fee, lifetime ownership, 3 theme tones and a QR code included."
+          "title": "[72-Hour Time Deal] 15-Language Digital Business Card + Link Hub 1+1 Starter",
+          "line": "A starter kit pairing a 15-language mobile business card (.vcf save, call, KakaoTalk, directions) with a 5-link hub in a 1+1 bundle. The first 30 early-bird customers also get a custom 3-color logo + a 5-second 3D motion logo free. $0 monthly fee, lifetime ownership, 3 theme tones and a QR code included."
         },
         "ja": {
-          "title": "【72時間タイムセール】14言語デジタル名刺 + リンクハブ 1+1 スターター",
-          "line": "14言語のモバイル名刺（.vcf連絡先保存・電話・KakaoTalk・道案内）と5リンク統合リンクハブを1+1で束ねたスターターキット。月額0円・生涯保有、3段階テーマとQRコード付き。"
+          "title": "【72時間タイムセール】15言語デジタル名刺 + リンクハブ 1+1 スターター",
+          "line": "15言語のモバイル名刺（.vcf連絡先保存・電話・KakaoTalk・道案内）と5リンク統合リンクハブを1+1で束ねたスターターキット。月額0円・生涯保有、3段階テーマとQRコード付き。"
         },
         "zh": {
           "title": "【72小时限时特卖】14语种电子名片 + 链接中心 1+1 入门套装",
           "line": "14语种手机名片（.vcf 一键保存联系人·电话·KakaoTalk·路线导航）与5链接聚合中心 1+1 组合的入门套装。月费0元·终身拥有，含3档主题与二维码。"
         },
         "es": {
-          "title": "[Oferta 72 horas] Tarjeta digital 14 idiomas + Hub de enlaces 1+1 Starter",
-          "line": "Kit starter que combina una tarjeta de visita móvil en 14 idiomas (guardar .vcf, llamar, KakaoTalk, cómo llegar) con un hub de 5 enlaces en pack 1+1. Cuota mensual $0, para siempre, 3 temas y código QR incluidos."
+          "title": "[Oferta 72 horas] Tarjeta digital 15 idiomas + Hub de enlaces 1+1 Starter",
+          "line": "Kit starter que combina una tarjeta de visita móvil en 15 idiomas (guardar .vcf, llamar, KakaoTalk, cómo llegar) con un hub de 5 enlaces en pack 1+1. Cuota mensual $0, para siempre, 3 temas y código QR incluidos."
         },
         "fr": {
-          "title": "[Offre 72 heures] Carte de visite numérique 14 langues + Hub de liens 1+1 Starter",
-          "line": "Kit starter associant une carte de visite mobile en 14 langues (enregistrer le .vcf, appeler, KakaoTalk, itinéraire) et un hub de 5 liens en pack 1+1. 0 $ de mensualité, à vie, 3 thèmes et QR code inclus."
+          "title": "[Offre 72 heures] Carte de visite numérique 15 langues + Hub de liens 1+1 Starter",
+          "line": "Kit starter associant une carte de visite mobile en 15 langues (enregistrer le .vcf, appeler, KakaoTalk, itinéraire) et un hub de 5 liens en pack 1+1. 0 $ de mensualité, à vie, 3 thèmes et QR code inclus."
         },
         "hi": {
-          "title": "[72-घंटे टाइम डील] 14-भाषा डिजिटल विज़िटिंग कार्ड + लिंक हब 1+1 स्टार्टर",
-          "line": "14 भाषाओं में मोबाइल विज़िटिंग कार्ड (.vcf सेव, कॉल, KakaoTalk, रास्ता) और 5-लिंक हब का 1+1 स्टार्टर किट। मासिक शुल्क $0, आजीवन, 3 थीम टोन और QR कोड शामिल।"
+          "title": "[72-घंटे टाइम डील] 15-भाषा डिजिटल विज़िटिंग कार्ड + लिंक हब 1+1 स्टार्टर",
+          "line": "15 भाषाओं में मोबाइल विज़िटिंग कार्ड (.vcf सेव, कॉल, KakaoTalk, रास्ता) और 5-लिंक हब का 1+1 स्टार्टर किट। मासिक शुल्क $0, आजीवन, 3 थीम टोन और QR कोड शामिल।"
         },
         "de": {
-          "title": "[72-Stunden-Deal] Digitale Visitenkarte 14 Sprachen + Link-Hub 1+1 Starter",
-          "line": "Starter-Kit aus mobiler Visitenkarte in 14 Sprachen (.vcf speichern, Anruf, KakaoTalk, Anfahrt) und 5-Link-Hub als 1+1. 0 $ Monatsgebühr, lebenslang, 3 Farbthemen und QR-Code inklusive."
+          "title": "[72-Stunden-Deal] Digitale Visitenkarte 15 Sprachen + Link-Hub 1+1 Starter",
+          "line": "Starter-Kit aus mobiler Visitenkarte in 15 Sprachen (.vcf speichern, Anruf, KakaoTalk, Anfahrt) und 5-Link-Hub als 1+1. 0 $ Monatsgebühr, lebenslang, 3 Farbthemen und QR-Code inklusive."
         },
         "ar": {
-          "title": "[عرض 72 ساعة] بطاقة عمل رقمية بـ14 لغة + مركز روابط 1+1 للبداية",
-          "line": "حزمة بداية تجمع بطاقة عمل هاتفية بـ14 لغة (حفظ جهة الاتصال .vcf، اتصال، KakaoTalk، الاتجاهات) مع مركز روابط من 5 روابط بتركيبة 1+1. رسوم شهرية 0 دولار، ملكية دائمة، 3 ثيمات ورمز QR مشمول."
+          "title": "[عرض 72 ساعة] بطاقة عمل رقمية بـ15 لغة + مركز روابط 1+1 للبداية",
+          "line": "حزمة بداية تجمع بطاقة عمل هاتفية بـ15 لغة (حفظ جهة الاتصال .vcf، اتصال، KakaoTalk، الاتجاهات) مع مركز روابط من 5 روابط بتركيبة 1+1. رسوم شهرية 0 دولار، ملكية دائمة، 3 ثيمات ورمز QR مشمول."
         },
         "pt": {
-          "title": "[Oferta 72 horas] Cartão digital 14 idiomas + Hub de links 1+1 Starter",
-          "line": "Kit starter que une cartão de visita móvel em 14 idiomas (salvar .vcf, ligar, KakaoTalk, direções) e hub de 5 links em 1+1. Mensalidade $0, para sempre, 3 temas e QR code incluídos."
+          "title": "[Oferta 72 horas] Cartão digital 15 idiomas + Hub de links 1+1 Starter",
+          "line": "Kit starter que une cartão de visita móvel em 15 idiomas (salvar .vcf, ligar, KakaoTalk, direções) e hub de 5 links em 1+1. Mensalidade $0, para sempre, 3 temas e QR code incluídos."
         },
         "it": {
-          "title": "[Offerta 72 ore] Biglietto digitale 14 lingue + Hub di link 1+1 Starter",
-          "line": "Kit starter che unisce biglietto da visita mobile in 14 lingue (salva .vcf, chiama, KakaoTalk, indicazioni) e hub da 5 link in 1+1. Canone $0, per sempre, 3 temi e QR code inclusi."
+          "title": "[Offerta 72 ore] Biglietto digitale 15 lingue + Hub di link 1+1 Starter",
+          "line": "Kit starter che unisce biglietto da visita mobile in 15 lingue (salva .vcf, chiama, KakaoTalk, indicazioni) e hub da 5 link in 1+1. Canone $0, per sempre, 3 temi e QR code inclusi."
         },
         "th": {
-          "title": "[ดีล 72 ชั่วโมง] นามบัตรดิจิทัล 14 ภาษา + ฮับลิงก์ 1+1 สตาร์ทเตอร์",
-          "line": "ชุดสตาร์ทเตอร์ที่รวมนามบัตรมือถือ 14 ภาษา (บันทึก .vcf·โทร·KakaoTalk·เส้นทาง) กับฮับ 5 ลิงก์แบบ 1+1 ค่าบริการรายเดือน $0 เป็นเจ้าของตลอดชีพ พร้อม 3 ธีมและ QR โค้ด"
+          "title": "[ดีล 72 ชั่วโมง] นามบัตรดิจิทัล 15 ภาษา + ฮับลิงก์ 1+1 สตาร์ทเตอร์",
+          "line": "ชุดสตาร์ทเตอร์ที่รวมนามบัตรมือถือ 15 ภาษา (บันทึก .vcf·โทร·KakaoTalk·เส้นทาง) กับฮับ 5 ลิงก์แบบ 1+1 ค่าบริการรายเดือน $0 เป็นเจ้าของตลอดชีพ พร้อม 3 ธีมและ QR โค้ด"
         },
         "id": {
           "title": "[Promo 72 Jam] Kartu Nama Digital 14 Bahasa + Hub Tautan 1+1 Starter",
-          "line": "Kit starter yang menggabungkan kartu nama ponsel 14 bahasa (simpan .vcf, telepon, KakaoTalk, rute) dan hub 5 tautan dalam paket 1+1. Biaya bulanan $0, milik selamanya, 3 tema dan kode QR termasuk."
+          "line": "Kit starter yang menggabungkan kartu nama ponsel 15 bahasa (simpan .vcf, telepon, KakaoTalk, rute) dan hub 5 tautan dalam paket 1+1. Biaya bulanan $0, milik selamanya, 3 tema dan kode QR termasuk."
         },
         "vi": {
-          "title": "[Ưu đãi 72 giờ] Danh thiếp số 14 ngôn ngữ + Hub liên kết 1+1 Starter",
-          "line": "Bộ starter kết hợp danh thiếp di động 14 ngôn ngữ (lưu .vcf, gọi, KakaoTalk, chỉ đường) và hub 5 liên kết theo combo 1+1. Phí hàng tháng $0, sở hữu trọn đời, có 3 giao diện và mã QR."
+          "title": "[Ưu đãi 72 giờ] Danh thiếp số 15 ngôn ngữ + Hub liên kết 1+1 Starter",
+          "line": "Bộ starter kết hợp danh thiếp di động 15 ngôn ngữ (lưu .vcf, gọi, KakaoTalk, chỉ đường) và hub 5 liên kết theo combo 1+1. Phí hàng tháng $0, sở hữu trọn đời, có 3 giao diện và mã QR."
+        },
+        "nl": {
+          "title": "[72-uurs tijdsdeal] Digitaal visitekaartje + linkhub 1+1 in 15 talen",
+          "line": "Een starterskit die een mobiel visitekaartje in 15 talen (.vcf opslaan, bellen, KakaoTalk, routebeschrijving) combineert met een linkhub van 5 links in een 1+1-bundel. De eerste 30 early bird-klanten krijgen gratis een logo op maat in 3 kleuren + een 3D-bewegingslogo van 5 seconden. $0 per maand, levenslang eigendom, 3 themakleuren en een QR-code inbegrepen."
         }
       }
     },
@@ -139,60 +143,64 @@
       },
       "i18n": {
         "ko": {
-          "title": "[72시간 먼저 써 보고 결제] 2호 · 14개국어 AI 웹 쇼룸 — 130,000원 셀프 키트",
-          "line": "원가 0원·회수 100% 가능한 C 블록(14개국어 AI 웹 쇼룸)만 독립 상품으로 출격했습니다. 72시간(3일) 동안 우리 도메인 체험 링크로 먼저 써 보시고, 마음에 드실 때 결제하시면 원본 HTML 전체와 영구 링크를 100% 인계합니다. 쇼룸 본체(홈·상품·FAQ·약관) 14개국어 + 국내외 결제 연결 + 모바일 명함·링크허브 포함. 체험 중에는 원본 다운로드·코드 복사가 잠깁니다."
+          "title": "[72시간 먼저 써 보고 결제] 2호 · 15개국어 AI 웹 쇼룸 — 130,000원 셀프 키트",
+          "line": "원가 0원·회수 100% 가능한 C 블록(15개국어 AI 웹 쇼룸)만 독립 상품으로 출격했습니다. 72시간(3일) 동안 우리 도메인 체험 링크로 먼저 써 보시고, 마음에 드실 때 결제하시면 원본 HTML 전체와 영구 링크를 100% 인계합니다. 쇼룸 본체(홈·상품·FAQ·약관) 15개국어 + 국내외 결제 연결 + 모바일 명함·링크허브 포함. 체험 중에는 원본 다운로드·코드 복사가 잠깁니다."
         },
         "en": {
-          "title": "[Try 72 hours, then pay] Deal 02 — 14-Language AI Web Showroom · ₩130,000 Self Kit",
-          "line": "Only the C Block (14-language AI web showroom) — zero cost, 100% recoverable — has launched as a standalone product. Try it for 72 hours (3 days) on our domain trial link, and when you love it, pay to receive the full original HTML and a permanent link. Showroom body (home, products, FAQ, terms) in 14 languages + domestic & global payment links + mobile card and link hub included. Original download and code copy stay locked during the trial."
+          "title": "[Try 72 hours, then pay] Deal 02 — 15-Language AI Web Showroom · ₩130,000 Self Kit",
+          "line": "Only the C Block (15-language AI web showroom) — zero cost, 100% recoverable — has launched as a standalone product. Try it for 72 hours (3 days) on our domain trial link, and when you love it, pay to receive the full original HTML and a permanent link. Showroom body (home, products, FAQ, terms) in 15 languages + domestic & global payment links + mobile card and link hub included. Original download and code copy stay locked during the trial."
         },
         "ja": {
-          "title": "【まず72時間試してから決済】第2弾 · 14言語AIウェブショールーム — 130,000ウォン セルフキット",
-          "line": "原価0円・回収100%可能なCブロック（14言語AIウェブショールーム）だけを独立商品として出撃しました。72時間（3日）、当社ドメインの体験リンクで先に試し、気に入ったら決済すると原本HTML全体と永久リンクを100%お渡しします。ショールーム本体（ホーム・商品・FAQ・規約）の14言語＋国内・海外決済＋モバイル名刺・リンクハブを含みます。体験中は原本ダウンロード・コードコピーはロックされます。"
+          "title": "【まず72時間試してから決済】第2弾 · 15言語AIウェブショールーム — 130,000ウォン セルフキット",
+          "line": "原価0円・回収100%可能なCブロック（15言語AIウェブショールーム）だけを独立商品として出撃しました。72時間（3日）、当社ドメインの体験リンクで先に試し、気に入ったら決済すると原本HTML全体と永久リンクを100%お渡しします。ショールーム本体（ホーム・商品・FAQ・規約）の15言語＋国内・海外決済＋モバイル名刺・リンクハブを含みます。体験中は原本ダウンロード・コードコピーはロックされます。"
         },
         "zh": {
           "title": "【先试72小时再付款】第2号 · 14语种 AI 网页展厅 — 130,000韩元 自助套件",
           "line": "只有零成本·100%可回收的 C 模块（14语种 AI 网页展厅）作为独立商品出击。先在我们的域名体验链接试用72小时（3天），满意后付款即100%交付完整原HTML与永久链接。含展厅本体（首页·商品·FAQ·条款）14语种 + 国内外汇款 + 手机名片·链接中心。试用期间原HTML下载与代码复制保持锁定。"
         },
         "es": {
-          "title": "[Pruebe 72 horas y luego pague] Producto 02 — Showroom web AI en 14 idiomas · Kit Self ₩130.000",
-          "line": "Solo el Bloque C (showroom web AI en 14 idiomas) — coste 0 y 100% recuperable — se lanzó como producto independiente. Pruébelo 72 horas (3 días) en nuestro enlace de prueba y, si le gusta, pague para recibir el HTML original completo y un enlace permanente al 100%. Incluye showroom (inicio, productos, FAQ, términos) en 14 idiomas + pagos nacionales e internacionales + tarjeta móvil y hub de enlaces. Durante la prueba, la descarga del original y la copia del código quedan bloqueadas."
+          "title": "[Pruebe 72 horas y luego pague] Producto 02 — Showroom web AI en 15 idiomas · Kit Self ₩130.000",
+          "line": "Solo el Bloque C (showroom web AI en 15 idiomas) — coste 0 y 100% recuperable — se lanzó como producto independiente. Pruébelo 72 horas (3 días) en nuestro enlace de prueba y, si le gusta, pague para recibir el HTML original completo y un enlace permanente al 100%. Incluye showroom (inicio, productos, FAQ, términos) en 15 idiomas + pagos nacionales e internacionales + tarjeta móvil y hub de enlaces. Durante la prueba, la descarga del original y la copia del código quedan bloqueadas."
         },
         "fr": {
-          "title": "[Essai 72 h puis paiement] Produit 02 — Showroom web IA en 14 langues · Kit Self ₩130 000",
-          "line": "Seul le Bloc C (showroom web IA en 14 langues) — coût 0, 100 % récupérable — est lancé en produit indépendant. Essayez-le 72 heures (3 jours) sur notre lien d'essai et, s'il vous plaît, payez pour recevoir tout le HTML original et un lien permanent à 100 %. Comprend le showroom (accueil, produits, FAQ, conditions) en 14 langues + paiements locaux et internationaux + carte mobile et hub de liens. Pendant l'essai, le téléchargement de l'original et la copie du code sont verrouillés."
+          "title": "[Essai 72 h puis paiement] Produit 02 — Showroom web IA en 15 langues · Kit Self ₩130 000",
+          "line": "Seul le Bloc C (showroom web IA en 15 langues) — coût 0, 100 % récupérable — est lancé en produit indépendant. Essayez-le 72 heures (3 jours) sur notre lien d'essai et, s'il vous plaît, payez pour recevoir tout le HTML original et un lien permanent à 100 %. Comprend le showroom (accueil, produits, FAQ, conditions) en 15 langues + paiements locaux et internationaux + carte mobile et hub de liens. Pendant l'essai, le téléchargement de l'original et la copie du code sont verrouillés."
         },
         "hi": {
-          "title": "[पहले 72 घंटे आज़माएँ, फिर भुगतान] प्रोडक्ट 02 — 14-भाषा AI वेब शोरूम · ₩130,000 सेल्फ़ किट",
-          "line": "केवल C ब्लॉक (14-भाषा AI वेब शोरूम) — लागत 0, 100% वसूली योग्य — एक स्वतंत्र उत्पाद के रूप में लॉन्च हुआ है। 72 घंटे (3 दिन) हमारे डोमेन ट्रायल लिंक पर आज़माएँ और पसंद आने पर भुगतान करके पूरा मूल HTML व स्थायी लिंक 100% प्राप्त करें। शोरूम बॉडी (होम, उत्पाद, FAQ, शर्तें) 14 भाषाओं में + घरेलू व अंतरराष्ट्रीय भुगतान + मोबाइल कार्ड व लिंक हब शामिल। ट्रायल के दौरान मूल डाउनलोड व कोड कॉपी लॉक रहते हैं।"
+          "title": "[पहले 72 घंटे आज़माएँ, फिर भुगतान] प्रोडक्ट 02 — 15-भाषा AI वेब शोरूम · ₩130,000 सेल्फ़ किट",
+          "line": "केवल C ब्लॉक (15-भाषा AI वेब शोरूम) — लागत 0, 100% वसूली योग्य — एक स्वतंत्र उत्पाद के रूप में लॉन्च हुआ है। 72 घंटे (3 दिन) हमारे डोमेन ट्रायल लिंक पर आज़माएँ और पसंद आने पर भुगतान करके पूरा मूल HTML व स्थायी लिंक 100% प्राप्त करें। शोरूम बॉडी (होम, उत्पाद, FAQ, शर्तें) 15 भाषाओं में + घरेलू व अंतरराष्ट्रीय भुगतान + मोबाइल कार्ड व लिंक हब शामिल। ट्रायल के दौरान मूल डाउनलोड व कोड कॉपी लॉक रहते हैं।"
         },
         "de": {
-          "title": "[Erst 72 Stunden testen, dann zahlen] Produkt 02 — KI-Web-Showroom in 14 Sprachen · ₩130.000 Self-Kit",
-          "line": "Nur der C-Block (KI-Web-Showroom in 14 Sprachen) — 0 Kosten, 100 % einholbar — ist als eigenständiges Produkt gestartet. Testen Sie 72 Stunden (3 Tage) über unseren Domänen-Testlink und zahlen Sie, wenn es Ihnen gefällt, um das vollständige Original-HTML und einen dauerhaften Link zu 100 % zu erhalten. Inklusive Showroom (Start, Produkte, FAQ, AGB) in 14 Sprachen + nationale & internationale Zahlungen + mobile Karte und Link-Hub. Während des Tests bleiben Original-Download und Code-Kopieren gesperrt."
+          "title": "[Erst 72 Stunden testen, dann zahlen] Produkt 02 — KI-Web-Showroom in 15 Sprachen · ₩130.000 Self-Kit",
+          "line": "Nur der C-Block (KI-Web-Showroom in 15 Sprachen) — 0 Kosten, 100 % einholbar — ist als eigenständiges Produkt gestartet. Testen Sie 72 Stunden (3 Tage) über unseren Domänen-Testlink und zahlen Sie, wenn es Ihnen gefällt, um das vollständige Original-HTML und einen dauerhaften Link zu 100 % zu erhalten. Inklusive Showroom (Start, Produkte, FAQ, AGB) in 15 Sprachen + nationale & internationale Zahlungen + mobile Karte und Link-Hub. Während des Tests bleiben Original-Download und Code-Kopieren gesperrt."
         },
         "ar": {
-          "title": "[جرّب 72 ساعة ثم ادفع] المنتج 02 — صالة عرض ويب بالذكاء الاصطناعي بـ14 لغة · حزمة ذاتية ₩130,000",
-          "line": "كتلة C فقط (صالة عرض ويب بالذكاء الاصطناعي بـ14 لغة) — بتكلفة 0 واسترداد 100% — انطلقت كمنتج مستقل. جرّبها 72 ساعة (3 أيام) عبر رابط التجربة على نطاقنا، وإذا أعجبك ادفع لتستلم كامل HTML الأصلي ورابطًا دائمًا بنسبة 100%. تشمل صالة العرض (الرئيسية، المنتجات، الأسئلة الشائعة، الشروط) بـ14 لغة + الدفع المحلي والدولي + بطاقة الجوال ومركز الروابط. أثناء التجربة يبقى تنزيل الأصل ونسخ الكود مقفلين."
+          "title": "[جرّب 72 ساعة ثم ادفع] المنتج 02 — صالة عرض ويب بالذكاء الاصطناعي بـ15 لغة · حزمة ذاتية ₩130,000",
+          "line": "كتلة C فقط (صالة عرض ويب بالذكاء الاصطناعي بـ15 لغة) — بتكلفة 0 واسترداد 100% — انطلقت كمنتج مستقل. جرّبها 72 ساعة (3 أيام) عبر رابط التجربة على نطاقنا، وإذا أعجبك ادفع لتستلم كامل HTML الأصلي ورابطًا دائمًا بنسبة 100%. تشمل صالة العرض (الرئيسية، المنتجات، الأسئلة الشائعة، الشروط) بـ15 لغة + الدفع المحلي والدولي + بطاقة الجوال ومركز الروابط. أثناء التجربة يبقى تنزيل الأصل ونسخ الكود مقفلين."
         },
         "pt": {
-          "title": "[Experimente 72 horas e depois pague] Produto 02 — Showroom web de IA em 14 idiomas · Kit Self ₩130.000",
-          "line": "Só o Bloco C (showroom web de IA em 14 idiomas) — custo 0, 100% recuperável — estreou como produto independente. Experimente 72 horas (3 dias) no nosso link de teste e, se gostar, pague para receber todo o HTML original e um link permanente. Inclui showroom (início, produtos, FAQ, termos) em 14 idiomas + pagamentos nacionais e internacionais + cartão móvel e hub de links. Durante o teste, o download do original e a cópia do código ficam bloqueados."
+          "title": "[Experimente 72 horas e depois pague] Produto 02 — Showroom web de IA em 15 idiomas · Kit Self ₩130.000",
+          "line": "Só o Bloco C (showroom web de IA em 15 idiomas) — custo 0, 100% recuperável — estreou como produto independente. Experimente 72 horas (3 dias) no nosso link de teste e, se gostar, pague para receber todo o HTML original e um link permanente. Inclui showroom (início, produtos, FAQ, termos) em 15 idiomas + pagamentos nacionais e internacionais + cartão móvel e hub de links. Durante o teste, o download do original e a cópia do código ficam bloqueados."
         },
         "it": {
-          "title": "[Prova 72 ore e poi paga] Prodotto 02 — Showroom web IA in 14 lingue · Kit Self ₩130.000",
-          "line": "Solo il Blocco C (showroom web IA in 14 lingue) — costo 0, recupero 100% — è stato lanciato come prodotto indipendente. Provalo 72 ore (3 giorni) sul nostro link di prova e, se ti piace, paga per ricevere tutto l'HTML originale e un link permanente al 100%. Include showroom (home, prodotti, FAQ, termini) in 14 lingue + pagamenti nazionali e internazionali + biglietto mobile e hub di link. Durante la prova, download dell'originale e copia del codice restano bloccati."
+          "title": "[Prova 72 ore e poi paga] Prodotto 02 — Showroom web IA in 15 lingue · Kit Self ₩130.000",
+          "line": "Solo il Blocco C (showroom web IA in 15 lingue) — costo 0, recupero 100% — è stato lanciato come prodotto indipendente. Provalo 72 ore (3 giorni) sul nostro link di prova e, se ti piace, paga per ricevere tutto l'HTML originale e un link permanente al 100%. Include showroom (home, prodotti, FAQ, termini) in 15 lingue + pagamenti nazionali e internazionali + biglietto mobile e hub di link. Durante la prova, download dell'originale e copia del codice restano bloccati."
         },
         "th": {
-          "title": "[ลองใช้ 72 ชั่วโมงก่อนแล้วค่อยจ่าย] สินค้า 02 — โชว์รูมเว็บ AI 14 ภาษา · ชุดเซลฟ์ ₩130,000",
-          "line": "เฉพาะบล็อก C (โชว์รูมเว็บ AI 14 ภาษา) — ต้นทุน 0 กู้คืนได้ 100% — ออกเป็นสินค้าอิสระแล้ว ลองใช้ 72 ชั่วโมง (3 วัน) ผ่านลิงก์ทดลองบนโดเมนของเรา พอใจแล้วค่อยจ่ายเพื่อรับ HTML ต้นฉบับทั้งหมดและลิงก์ถาวร 100% รวมโชว์รูม (หน้าแรก สินค้า FAQ ข้อกำหนด) 14 ภาษา + ชำระเงินในและต่างประเทศ + นามบัตรมือถือและฮับลิงก์ ระหว่างทดลองการดาวน์โหลดต้นฉบับและการคัดลอกโค้ดจะถูกล็อก"
+          "title": "[ลองใช้ 72 ชั่วโมงก่อนแล้วค่อยจ่าย] สินค้า 02 — โชว์รูมเว็บ AI 15 ภาษา · ชุดเซลฟ์ ₩130,000",
+          "line": "เฉพาะบล็อก C (โชว์รูมเว็บ AI 15 ภาษา) — ต้นทุน 0 กู้คืนได้ 100% — ออกเป็นสินค้าอิสระแล้ว ลองใช้ 72 ชั่วโมง (3 วัน) ผ่านลิงก์ทดลองบนโดเมนของเรา พอใจแล้วค่อยจ่ายเพื่อรับ HTML ต้นฉบับทั้งหมดและลิงก์ถาวร 100% รวมโชว์รูม (หน้าแรก สินค้า FAQ ข้อกำหนด) 15 ภาษา + ชำระเงินในและต่างประเทศ + นามบัตรมือถือและฮับลิงก์ ระหว่างทดลองการดาวน์โหลดต้นฉบับและการคัดลอกโค้ดจะถูกล็อก"
         },
         "id": {
-          "title": "[Coba 72 jam lalu bayar] Produk 02 — Showroom web AI 14 bahasa · Kit Self ₩130.000",
-          "line": "Hanya Blok C (showroom web AI 14 bahasa) — biaya 0, 100% kembali — diluncurkan sebagai produk mandiri. Coba 72 jam (3 hari) lewat tautan uji coba domain kami dan, jika suka, bayar untuk menerima seluruh HTML asli dan tautan permanen 100%. Termasuk showroom (beranda, produk, FAQ, ketentuan) dalam 14 bahasa + pembayaran domestik & internasional + kartu mobile dan hub tautan. Selama uji coba, unduh asli dan salin kode terkunci."
+          "title": "[Coba 72 jam lalu bayar] Produk 02 — Showroom web AI 15 bahasa · Kit Self ₩130.000",
+          "line": "Hanya Blok C (showroom web AI 15 bahasa) — biaya 0, 100% kembali — diluncurkan sebagai produk mandiri. Coba 72 jam (3 hari) lewat tautan uji coba domain kami dan, jika suka, bayar untuk menerima seluruh HTML asli dan tautan permanen 100%. Termasuk showroom (beranda, produk, FAQ, ketentuan) dalam 15 bahasa + pembayaran domestik & internasional + kartu mobile dan hub tautan. Selama uji coba, unduh asli dan salin kode terkunci."
         },
         "vi": {
-          "title": "[Dùng thử 72 giờ rồi thanh toán] Sản phẩm 02 — Showroom web AI 14 ngôn ngữ · Bộ Self ₩130.000",
-          "line": "Chỉ Khối C (showroom web AI 14 ngôn ngữ) — chi phí 0, thu hồi 100% — đã ra mắt thành sản phẩm độc lập. Dùng thử 72 giờ (3 ngày) qua liên kết dùng thử trên tên miền của chúng tôi, nếu thích hãy thanh toán để nhận toàn bộ HTML gốc và liên kết vĩnh viễn 100%. Gồm showroom (trang chủ, sản phẩm, FAQ, điều khoản) bằng 14 ngôn ngữ + thanh toán trong & ngoài nước + danh thiếp di động và hub liên kết. Trong thời gian dùng thử, tải bản gốc và sao chép mã bị khóa."
+          "title": "[Dùng thử 72 giờ rồi thanh toán] Sản phẩm 02 — Showroom web AI 15 ngôn ngữ · Bộ Self ₩130.000",
+          "line": "Chỉ Khối C (showroom web AI 15 ngôn ngữ) — chi phí 0, thu hồi 100% — đã ra mắt thành sản phẩm độc lập. Dùng thử 72 giờ (3 ngày) qua liên kết dùng thử trên tên miền của chúng tôi, nếu thích hãy thanh toán để nhận toàn bộ HTML gốc và liên kết vĩnh viễn 100%. Gồm showroom (trang chủ, sản phẩm, FAQ, điều khoản) bằng 15 ngôn ngữ + thanh toán trong & ngoài nước + danh thiếp di động và hub liên kết. Trong thời gian dùng thử, tải bản gốc và sao chép mã bị khóa."
+        },
+        "nl": {
+          "title": "[Probeer 72 uur, betaal daarna] Deal 02 — AI-webshowroom in 15 talen · ₩130,000 selfkit",
+          "line": "Alleen het C-blok (AI-webshowroom in 15 talen) — nul kosten, 100% herstelbaar — is als los product gelanceerd. Probeer het 72 uur (3 dagen) op onze proeflink op ons domein en betaal, als je het geweldig vindt, om de volledige originele HTML en een permanente link te ontvangen. Showroom zelf (home, producten, FAQ, voorwaarden) in 15 talen + binnenlandse en wereldwijde betaallinks + mobiel kaartje en linkhub inbegrepen. Downloaden van originelen en code kopiëren blijven tijdens de proef vergrendeld."
         }
       }
     },
@@ -273,6 +281,10 @@
         "vi": {
           "title": "[Ưu đãi 72 giờ] Sản phẩm 03 — Logo riêng + logo chuyển động 3D 5 giây",
           "line": "Sản phẩm riêng dành cho người chỉ cần logo và logo chuyển động 3D 5 giây. Bạn nhận 1 logo riêng theo thương hiệu và 1 logo chuyển động 3D 5 giây, làm thủ công và kiểm tra trước khi giao. Sản phẩm tách biệt với quà early bird của gói khởi đầu 01."
+        },
+        "nl": {
+          "title": "[72-uurs tijdsdeal] Deal 03 — Logo op maat + 3D-bewegingslogo van 5 seconden",
+          "line": "Een apart product voor wie alleen een logo en een 3D-bewegingslogo van 5 seconden nodig heeft. Je krijgt één logo op maat afgestemd op je merk plus één geanimeerd 3D-bewegingslogo van 5 seconden, met de hand gemaakt en gecontroleerd vóór levering. Een apart product ten opzichte van het early-birdcadeau van de Deal 01 starter."
         }
       }
     }
@@ -341,6 +353,6 @@
     "business_number": "601-03-37655",
     "paypal_merchant_id": "MLJK829RNQY8N",
     "indexable": true,
-    "indexable_note": "검색 문 개방 — 2026-12-22 21:50 최종 승인 후 true (14개국어 index,follow + sitemap /deals/ 개방)"
+    "indexable_note": "검색 문 개방 — 2026-12-22 21:50 최종 승인 후 true (15개국어 index,follow + sitemap /deals/ 개방)"
   }
 }

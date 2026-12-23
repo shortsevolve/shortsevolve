@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
 Shorts Evolve · Evolve Gate (에볼브 게이트) Global Showroom Engine  v3.0
-(Luxury boutique v3.0 · glass-bezel 3D-logo starter showcase viewer · 3-step theme · 14 languages · Korean main generated too)
+(Luxury boutique v3.0 · glass-bezel 3D-logo starter showcase viewer · 3-step theme · 15 languages · Korean main generated too)
 ========================================================================
 Reads  deals/products.json  and compiles:
 
-  /deals/{en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi}/index.html   13 global language pages
+  /deals/{en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi,nl}/index.html   14 global language pages
                                            (hreflang, Product & VideoObject JSON-LD · ar = RTL)
-                                           + Korean main /deals/ = 14 languages in total
+                                           + Korean main /deals/ = 15 languages in total
   /deals/{slug}/index.html                Korean product page for each ACTIVE slot
                                            (only generated in live mode; KRW JSON-LD)
   /deals/rotation.json                    one-table rotation manifest (runtime readable)
@@ -33,7 +33,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 KST = timezone(timedelta(hours=9))
 SITE = "https://shortsevolve.com"
 MAX_SLOTS = 5
-RESERVED_SLUGS = {"en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "th", "id", "vi", "ko", "partner", "privacy", "terms", "assets"}
+RESERVED_SLUGS = {"en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "th", "id", "vi", "nl", "ko", "partner", "privacy", "terms", "assets"}
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,48}$")
 GENERATOR_MARK = "se-showroom-engine:slot-page"
 
@@ -336,7 +336,30 @@ LANGS = {
         "done_msg": "Đã nhận đặt trước! Chúng tôi sẽ gửi email thông báo cho bạn đầu tiên khi ra mắt.",
         "err_msg": "Hiện chưa gửi được. Vui lòng thử lại hoặc gửi email đến shortsevolve.ai@gmail.com.",
         "privacy_note": "Khi gửi, bạn đồng ý với <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">Chính sách Quyền riêng tư</a> của chúng tôi."
-    }
+    },
+    "nl": {
+        "name": "Nederlands",
+        "path": "/deals/nl/",
+        "title": "EVOLVE GATE · Wereldwijde one-deal-showroom",
+        "kicker": "EVOLVE GATE · GLOBAL ONE-DEAL SHOWROOM",
+        "headline": "Geselecteerde makersaanbiedingen · Direct wereldwijd",
+        "sub": "Evolve Gate is de wereldwijde poort waar een gewoon product een meesterwerk wordt. Eén hoofdproduct tegelijk met een echte demo van 17 seconden. Gratis reservering ($0) — betaling pas na de officiële lancering.",
+        "cta": "Gratis reserveren ($0)",
+        "standby_price": "Prijs bij lancering",
+        "coming_note": "Officieel partnerproduct · binnenkort",
+        "tab_coming": "BINNENKORT",
+        "video_label": "17 seconden productvideo",
+        "partner_cta": "Aanmelding partnerstorefront →",
+        "modal_title": "Gratis startreservering ($0)",
+        "modal_desc": "Geen kaart nodig. Wij geven je als eerste een seintje zodra de officiële partnedeal opent.",
+        "field_name": "Je naam",
+        "field_email": "E-mailadres",
+        "field_country": "Land van levering",
+        "submit": "Gratis reserveren ($0)",
+        "done_msg": "Reservering ontvangen! Bij de lancering mailen wij je als eerste.",
+        "err_msg": "Verzenden lukt nu niet. Probeer het opnieuw of mail shortsevolve.ai@gmail.com.",
+        "privacy_note": "Door te verzenden ga je akkoord met ons <a href=\"/deals/privacy/\" style=\"color:inherit;text-decoration:underline\">privacybeleid</a>."
+    },
 }
 
 # ── v3.0 UI 확장 문구 (13개국어 · 히어로 태그 · 3D 모션 로고 쇼케이스 캡션 · 3·4·5 묶음 혜택 · 신뢰 바 · FAQ · 제휴 배너 · 도크) ──
@@ -640,6 +663,29 @@ UI_EXTRA = {
         "foot_home": "Trang chủ", "foot_privacy": "Chính sách Quyền riêng tư", "foot_terms": "Điều khoản Dịch vụ", "foot_partner": "Đăng ký đối tác",
         "close": "Đóng",
     },
+    "nl": {
+        "partner_short": "Partners ↗",
+        "tag_partner": "Officiële partnerproducten", "tag_ship": "Gratis verzending", "tag_zero": "$0 startmelding · geen kaart",
+        "cf_cap": "3D-logo + digitale kaart", "cf_sec": "3D-bewegingslogo-showcase", "cf_pill": "3D-BEWEGINGSLOGO-SHOWCASE",
+        "show_kicker": "TODAY'S 5 PLAYERS · 1 + 4 SHOWCASE", "show_title": "De 5 spelers van vandaag", "show_note": "Officiële partnerproducten · allemaal gratis verzending",
+        "chip_ship": "Gratis verzending", "chip_launch": "Bekend bij lancering",
+        "price_sub": "$0 gratis startmelding", "badge_notify": "Startmelding", "badge_buy": "Nu kopen",
+        "bundle_k": "Voordelen bij 3 · 4 · 5 stuks", "bundle_full": "Bestel 3, 4 of 5 producten bij één partner en ontvang extra korting, een cadeau of gratis verzending.", "bundle_mini": "3·4·5-voordelen · bekend bij lancering",
+        "cta_note": "De startmelding is gratis en vraagt nooit om betaalgegevens · zodra een officieel partnerproduct bevestigd is, hoor je het als eerste per e-mail.",
+        "coming_desc": "Wordt als eerste gepubliceerd zodra de officiële partnerlisting bevestigd is", "coming_label": "17s CF-video in voorbereiding",
+        "trust_1": "30 seconden gratis startmelding", "trust_2": "We melden het zodra het live staat", "trust_3": "Betaallink · gratis verzending",
+        "faq_title": "Veelgestelde vragen",
+        "faq": [
+            ("Is de startmelding echt gratis?", "Ja, de startmelding is gratis. We vragen alleen je naam, contact en e-mail — nooit kaartgegevens. Een reservering alleen wordt nooit gefactureerd; je betaalt pas wanneer je de betaallink invult die we sturen nadat het officiële partnerproduct is bevestigd."),
+            ("Hoe werken verzending en gratis verzending?", "Elk bevestigd product wordt gratis verzonden. Bestellingen gaan binnen 2–3 werkdagen na betaling weg (weekenden en feestdagen uitgezonderd) en het trackingnummer ontvang je per bericht. Internationale verzending wordt apart vermeld wanneer een product wordt onthuld."),
+            ("Hoe vraag ik een ruiling of terugbetaling binnen 7 dagen aan?", "Je kunt binnen 7 dagen na levering om ruiling of terugbetaling vragen. Gebreken, verkeerde of beschadigde items nemen wij volledig voor onze rekening; bij een verandering van gedachten draagt de klant de retourkosten. Contact: shortsevolve.ai@gmail.com."),
+            ("Hoe annuleer ik een reservering of bestelling?", "Een startmelding is gratis en annuleren kost niets — laat het ons even per e-mail weten en wij verwijderen het direct. Bestellingen kunnen tot verzending worden geannuleerd; na levering geldt de ruil- en terugbetalingsregel van 7 dagen."),
+        ],
+        "pb_title": "Officiële partnerlisting", "pb_terms": "0% commissie · tweemaal per maand uitbetaald", "pb_btn": "Aanmelden als partner →",
+        "dock_cta": "Startmelding", "dock_coming": "Binnenkort",
+        "foot_home": "Home", "foot_privacy": "Privacybeleid", "foot_terms": "Gebruiksvoorwaarden", "foot_partner": "Partnerregistratie",
+        "close": "Sluiten",
+    },
 }
 
 
@@ -669,7 +715,7 @@ SITE_PATH_FOR_LANG = {"ko": "/deals/"}
 for _c, _i in LANGS.items():
     SITE_PATH_FOR_LANG[_c] = _i["path"]
 OG_LOCALE = {"ko": "ko_KR", "en": "en_US", "ja": "ja_JP", "zh": "zh_CN", "es": "es_ES", "fr": "fr_FR", "hi": "hi_IN",
-            "de": "de_DE", "ar": "ar_AR", "pt": "pt_BR", "it": "it_IT", "th": "th_TH", "id": "id_ID", "vi": "vi_VN"}
+            "de": "de_DE", "ar": "ar_AR", "pt": "pt_BR", "it": "it_IT", "th": "th_TH", "id": "id_ID", "vi": "vi_VN", "nl": "nl_NL"}
 RTL_LANGS = {"ar"}
 
 
@@ -798,7 +844,7 @@ def build_lang_switcher(current_code):
 
 
 def build_lang_dropdown(current_code):
-    """14개국어 — 글롭 아이콘 + 현재 언어 버튼 하나로 접히는 드롭다운(글래스 메뉴)."""
+    """15개국어 — 글롭 아이콘 + 현재 언어 버튼 하나로 접히는 드롭다운(글래스 메뉴)."""
     cur_name = "한국어" if current_code == "ko" else LANGS[current_code]["name"]
     items = []
     ko_cls = ' class="active" aria-current="true"' if current_code == "ko" else ''
@@ -949,7 +995,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .nav-partner:hover{background:var(--coral); transform:translateY(-1px)}
   .nav-partner:active{transform:none}
 
-  /* ── 언어 레일 (14개국어 · 글롭 드롭다운) ── */
+  /* ── 언어 레일 (15개국어 · 글롭 드롭다운) ── */
   .lang-rail{border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.65), rgba(244,236,224,0)); z-index:55}
   .lang-nav{position:relative; display:flex; align-items:center; justify-content:flex-end; width:min(1120px,100% - 40px); margin-inline:auto; padding:7px 0}
   .lang-toggle{display:inline-flex; align-items:center; gap:7px; min-height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:11.5px; font-weight:800; line-height:1; letter-spacing:.01em; cursor:pointer; white-space:nowrap; transition:border-color .16s ease, color .16s ease, background-color .16s ease, box-shadow .16s ease}
@@ -1295,7 +1341,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   html[data-theme="light"] .gate-badge, html[data-theme="green"] .gate-badge{color:var(--coralink)}
   html[data-theme="light"] .coming-label, html[data-theme="green"] .coming-label{color:var(--ink)}
 
-  /* ── 아랍어 RTL · 다국어 조판 보정 (14개국어) ── */
+  /* ── 아랍어 RTL · 다국어 조판 보정 (15개국어) ── */
   html[dir="rtl"] *{letter-spacing:0!important}
   html[dir="rtl"] body{direction:rtl; font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif; line-height:1.75}
   html[dir="rtl"] .lang-nav, html[dir="rtl"] .gate-tabs, html[dir="rtl"] .trust-in, html[dir="rtl"] .foot-top, html[dir="rtl"] .sec-head{flex-direction:row}
@@ -1334,6 +1380,7 @@ THEME_LABELS = {
     "th": ("เขียวอ่อน", "ไอวอรี่อุ่น", "กรมท่าเข้ม"),
     "id": ("Hijau lembut", "Gading hangat", "Biru dongker gelap"),
     "vi": ("Xanh nhạt", "Ngà ấm", "Xanh hải quân đậm"),
+    "nl": ("Zacht groen", "Warm ivoor", "Diep marineblauw"),
 }
 
 def theme_btn(code):
@@ -1384,7 +1431,7 @@ THEME_JS = """  <script>/* se-theme-switch — 3단계 테마 [그린 | 라이�
     paint(root.getAttribute('data-theme') || DEFAULT);
   })();
   </script>
-  <script>/* se-lang-menu — 14개국어 글롭 드롭다운 (버튼 1개 · 바깥 클릭/Esc 닫힘 · ↑↓ 이동) */
+  <script>/* se-lang-menu — 15개국어 글롭 드롭다운 (버튼 1개 · 바깥 클릭/Esc 닫힘 · ↑↓ 이동) */
   (function () {
     var t = document.querySelector('.lang-toggle'), m = document.querySelector('.lang-menu');
     if (!t || !m) return;
@@ -1646,7 +1693,7 @@ def _breadcrumb_json_ld(last_name, last_url):
 
 CLOSE_LABELS = {"ja": "閉じる", "zh": "关闭", "es": "Cerrar", "fr": "Fermer", "hi": "बंद करें",
                 "de": "Schließen", "ar": "إغلاق", "pt": "Fechar", "it": "Chiudi",
-                "th": "ปิด", "id": "Tutup", "vi": "Đóng"}
+                "th": "ปิด", "id": "Tutup", "vi": "Đóng", "nl": "Sluiten"}
 
 
 def render_lang_page(data, code, ui):
@@ -2136,6 +2183,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
 <link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/">
 <link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/">
 <link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/">
+<link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/">
 <link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="에볼브 게이트 · EVOLVE GATE">
@@ -3327,7 +3375,7 @@ def _cleanup_old_slot_pages(active_slugs):
 
 
 # ══════════════════════════════════════════════════════════════════════════
-# 1호 72시간 타임딜 레이어 — timedeal.enabled=true 일 때 /deals/ 14개국어 + 상품 랜딩
+# 1호 72시간 타임딜 레이어 — timedeal.enabled=true 일 때 /deals/ 15개국어 + 상품 랜딩
 # ══════════════════════════════════════════════════════════════════════════
 TD_I18N_DIR = os.path.join(BASE_DIR, "timedeal_i18n")
 _TD_I18N = {}
@@ -4250,7 +4298,7 @@ def _td_jsonld(data, code, t, canonical):
 
 
 def _td_slot2(data):
-    """2호 상품 슬롯(C 블록 14개국어 AI 웹 쇼룸 — 타임딜 1호가 아닌 첫 active 슬롯) — 없으면 None."""
+    """2호 상품 슬롯(C 블록 15개국어 AI 웹 쇼룸 — 타임딜 1호가 아닌 첫 active 슬롯) — 없으면 None."""
     td = data.get("timedeal") or {}
     main_id = td.get("id")
     for s in data.get("slots", []):
@@ -4345,7 +4393,7 @@ def _td2_jsonld(data, slot2, code, canonical):
 
 
 def _td2_modal_html(t, p2):
-    """2호 시안 확인 후 결제 신청 모달 (14개국어 공용) — 잠금 안내 패널 포함."""
+    """2호 시안 확인 후 결제 신청 모달 (15개국어 공용) — 잠금 안내 패널 포함."""
     return f'''<div class="modal" id="tdModal2" role="dialog" aria-modal="true" aria-labelledby="td2ModalTitle" aria-hidden="true">
   <div class="panel" role="document">
     <button class="panel-x" type="button" aria-label="{esc(t["close"])}" data-td2-close>✕</button>
@@ -4726,6 +4774,30 @@ MLO_I18N = {
     "cNote": "Logo bạn thấy là kiểu thật đang chuyển động. File chính thức (PNG độ phân giải cao · MP4 sạch) được giao sau khi đăng ký và xác nhận thanh toán.",
     "pick": "Đặt chỗ với kiểu này →",
     "memo": "Kiểu logo 3D mong muốn: ",
+    "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
+  },
+  "nl": {
+    "title": "3D-bewegingslogo van 5 seconden — showcase voor 4 branches",
+    "note": "Tik op een van de 4 voorbeeldlogo's per branche en op een van de 3 bewegingsstijlen om ze direct af te spelen. Kies de stijl die je mooi vindt en vermeld die bij je reservering — wij maken het precies zo.",
+    "indLbl": "Voorbeeldlogo's per branche ①–④",
+    "i1": "Beauty · Freelancer",
+    "i1s": "Studio Soom · roségoud / warm crème (3 kleuren)",
+    "i2": "Café · Zzp'er",
+    "i2s": "Moment Roastery · amber / forest green (3 kleuren)",
+    "i3": "Bedrijven · Klinieken · Profs",
+    "i3s": "Dohyun Partners · diep marineblauw / champagnegoud (3 kleuren)",
+    "i4": "Wereldwijd · Luxe",
+    "i4s": "Shorts Evolve · kristal smaragd (3 kleuren)",
+    "mLbl": "3 bewegingsstijlen",
+    "m1": "360° draaien",
+    "m2": "Vaste metalen glans",
+    "m3": "3D-entree · vonken",
+    "cLbl": "Voer je eigen bedrijfsnaam in",
+    "cPh": "bijv. Kliniek",
+    "cBtn": "3 seconden 3D-voorbeeld",
+    "cNote": "Het logo in het voorbeeld beweegt echt zo. Het officiële bestand (PNG hoge resolutie · schone MP4) wordt na aanvraag en betalingsbevestiging geleverd.",
+    "pick": "Reserveer met deze stijl →",
+    "memo": "Gewenste 3D-bewegingslogostijl: ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
   }
 }
@@ -5965,7 +6037,7 @@ SHOWROOM_LP_CSS = r"""
 
 
 def render_showroom_slot_page(data, slot):
-    """2호(SE-TD-02) 전용 한국어 상품 랜딩 — /deals/showroom-72h/ (C 블록 14개국어 AI 웹 쇼룸 · 72시간 먼저 써 보고 결제)."""
+    """2호(SE-TD-02) 전용 한국어 상품 랜딩 — /deals/showroom-72h/ (C 블록 15개국어 AI 웹 쇼룸 · 72시간 먼저 써 보고 결제)."""
     td = data.get("timedeal") or {}
     t = _td_i18n("ko")
     p2 = t.get("p2") or {}
@@ -5992,16 +6064,16 @@ def render_showroom_slot_page(data, slot):
     p_regular = _td_money(slot.get("price_regular_krw"), "ko")
 
     faq = [
-        ("2호 14개국어 AI 웹 쇼룸은 무엇인가요?",
-         "홈·상품·FAQ·약관으로 이루어진 쇼룸 본체를 한국어 포함 14개국어로 만들고, 국내 결제(스마트스토어·계좌이체)와 해외 결제(PayPal), 모바일 명함·5링크 허브, GEO 구조화(JSON-LD·llms.txt·hreflang)까지 한 번에 세팅해 드리는 셀프 키트입니다. 130,000원(부가세 별도)이며 대행가 130만 원의 1/10입니다."),
+        ("2호 15개국어 AI 웹 쇼룸은 무엇인가요?",
+         "홈·상품·FAQ·약관으로 이루어진 쇼룸 본체를 한국어 포함 15개국어로 만들고, 국내 결제(스마트스토어·계좌이체)와 해외 결제(PayPal), 모바일 명함·5링크 허브, GEO 구조화(JSON-LD·llms.txt·hreflang)까지 한 번에 세팅해 드리는 셀프 키트입니다. 130,000원(부가세 별도)이며 대행가 130만 원의 1/10입니다."),
         ("72시간 먼저 써 보고 결제는 어떻게 하나요?",
          "선결제 0원으로 체험을 신청하시면 우리 도메인의 전용 체험 링크(shortsevolve.com/trial/내주소/)를 72시간(3일) 동안 열어 드립니다. 기간 안에 먼저 써 보시고 마음에 드실 때 130,000원을 결제하시면 원본 HTML 파일 전체와 영구 링크를 100% 인계해 드립니다."),
         ("체험 기간에는 무엇이 잠기나요?",
-         "체험 중에는 원본 HTML 다운로드와 전체 코드 복사가 잠깁니다. 우리 도메인 체험 링크 안에서 쇼룸 화면·14개국어 전환·결제 동선을 모두 써 보실 수 있고, 결제가 확인되면 원본 HTML 전체·큐브 계정·처음_시작하기 안내서를 드립니다."),
+         "체험 중에는 원본 HTML 다운로드와 전체 코드 복사가 잠깁니다. 우리 도메인 체험 링크 안에서 쇼룸 화면·15개국어 전환·결제 동선을 모두 써 보실 수 있고, 결제가 확인되면 원본 HTML 전체·큐브 계정·처음_시작하기 안내서를 드립니다."),
         ("체험 만료가 가까워지면 알려 주나요?",
          "네. 체험 만료 24시간 전과 1시간 전에 신청하신 이메일로 만료 임박 알림을 보내 드립니다. 알림을 받으신 뒤 기간 안에 결제하시면 작성하신 내용 그대로 이어서 인계해 드립니다."),
         ("1호 스타터와 어떻게 다른가요?",
-         "1호는 14개국어 디지털 명함 + 링크허브(24시간 먼저 써 보고 결제 · 99,000원 대행 / 셀프 20,000원)이고, 2호는 C 블록 쇼룸 본체까지 통째로 만드는 상품(72시간 먼저 써 보고 결제 · 130,000원)입니다. 1호를 먼저 쓴 분은 20,000원 결제분을 차감한 차액 79,000원만 추가해 1호 대행으로 업그레이드하실 수 있습니다."),
+         "1호는 15개국어 디지털 명함 + 링크허브(24시간 먼저 써 보고 결제 · 99,000원 대행 / 셀프 20,000원)이고, 2호는 C 블록 쇼룸 본체까지 통째로 만드는 상품(72시간 먼저 써 보고 결제 · 130,000원)입니다. 1호를 먼저 쓴 분은 20,000원 결제분을 차감한 차액 79,000원만 추가해 1호 대행으로 업그레이드하실 수 있습니다."),
         ("타임딜 기간이 언제까지인가요?",
          "2026년 12월 26일 09:00(KST)까지입니다. 신청 순서대로 안내드리므로 기간 안에 신청하시면 동일한 혜택이 적용됩니다."),
     ]
@@ -6014,14 +6086,14 @@ def render_showroom_slot_page(data, slot):
     jsonld = prod_ld + '\n<script type="application/ld+json">\n' + faq_ld + '\n</script>'
 
     rail = build_lang_dropdown("ko")
-    tags = ["130,000원 셀프 키트 (부가세 별도)", "72시간(3일) 먼저 써 보고 결제", "원본 HTML은 결제 후 100% 인계", "14개국어 + 국내외 결제 + 명함·허브"]
+    tags = ["130,000원 셀프 키트 (부가세 별도)", "72시간(3일) 먼저 써 보고 결제", "원본 HTML은 결제 후 100% 인계", "15개국어 + 국내외 결제 + 명함·허브"]
     tags_html = "".join(f'<span class="hero-tag">{esc(x)}</span>' for x in tags)
 
     what = [
-        ("쇼룸 본체 14개국어", "홈·상품·FAQ·약관 페이지를 한국어 포함 14개국어(아랍어 RTL 포함)와 hreflang으로 세팅합니다.", "3만 + 6만"),
+        ("쇼룸 본체 15개국어", "홈·상품·FAQ·약관 페이지를 한국어 포함 15개국어(아랍어 RTL 포함)와 hreflang으로 세팅합니다.", "3만 + 6만"),
         ("국내 결제 연결", "스마트스토어·계좌이체 등 국내 결제 버튼을 쇼룸의 [지금 구매하기]에 연결합니다.", "1만"),
-        ("해외 결제 연결", "PayPal 등 해외 결제 버튼을 연결해 14개국 방문자가 바로 결제하게 합니다.", "1만"),
-        ("모바일 명함 (.vcf)", "연락처 저장·전화·카카오톡·오시는 길이 들어간 14개국어 모바일 명함을 만듭니다.", "1만"),
+        ("해외 결제 연결", "PayPal 등 해외 결제 버튼을 연결해 15개국 방문자가 바로 결제하게 합니다.", "1만"),
+        ("모바일 명함 (.vcf)", "연락처 저장·전화·카카오톡·오시는 길이 들어간 15개국어 모바일 명함을 만듭니다.", "1만"),
         ("5링크 허브", "유튜브·인스타그램·틱톡·페이스북·X(트위터) + 블로그를 한 페이지로 묶습니다.", "1만"),
         ("GEO 구조화", "JSON-LD·llms.txt·질문형 FAQ로 AI 추천과 검색이 읽기 좋은 구조를 세팅합니다.", "포함"),
     ]
@@ -6031,7 +6103,7 @@ def render_showroom_slot_page(data, slot):
 
     steps = [
         ("선결제 0원 · 체험 신청", "성함·연락처·이메일만 적으시면 72시간 체험 링크를 이메일로 보내 드립니다."),
-        ("72시간(3일) 먼저 써 보기", "우리 도메인 체험 링크에서 14개국어 전환·결제 동선을 직접 써 보세요. 원본은 결제 후 인계합니다."),
+        ("72시간(3일) 먼저 써 보기", "우리 도메인 체험 링크에서 15개국어 전환·결제 동선을 직접 써 보세요. 원본은 결제 후 인계합니다."),
         ("마음에 드시면 결제 → 원본 인계", "130,000원을 결제하시면 원본 HTML 전체와 영구 링크를 100% 인계해 드립니다."),
     ]
     steps_html = "\n        ".join(
@@ -6051,11 +6123,11 @@ def render_showroom_slot_page(data, slot):
 <meta name="theme-color" content="#F7ECD2">
 {robots}
 <meta name="generator" content="{GENERATOR_MARK}">
-<title>2호 · 14개국어 AI 웹 쇼룸 — 72시간 먼저 써 보고 결제 · 130,000원 | 쇼츠 에볼브</title>
-<meta name="description" content="C 블록 14개국어 AI 웹 쇼룸을 독립 상품으로 출격. 선결제 0원으로 72시간(3일) 먼저 써 보시고 마음에 드실 때 130,000원 결제하면 원본 HTML 전체와 영구 링크를 100% 인계합니다. 원본 다운로드·코드 복사는 결제 후에만 열립니다.">
+<title>2호 · 15개국어 AI 웹 쇼룸 — 72시간 먼저 써 보고 결제 · 130,000원 | 쇼츠 에볼브</title>
+<meta name="description" content="C 블록 15개국어 AI 웹 쇼룸을 독립 상품으로 출격. 선결제 0원으로 72시간(3일) 먼저 써 보시고 마음에 드실 때 130,000원 결제하면 원본 HTML 전체와 영구 링크를 100% 인계합니다. 원본 다운로드·코드 복사는 결제 후에만 열립니다.">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="EVOLVE GATE · 에볼브 게이트">
-<meta property="og:title" content="2호 · 14개국어 AI 웹 쇼룸 — 72시간 먼저 써 보고 결제">
+<meta property="og:title" content="2호 · 15개국어 AI 웹 쇼룸 — 72시간 먼저 써 보고 결제">
 <meta property="og:description" content="선결제 0원 · 72시간(3일) 먼저 써 보고 결제 · 130,000원 셀프 키트 · 원본 HTML은 결제 후 인계">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:image" content="{esc(p_img)}">
@@ -6088,13 +6160,13 @@ def render_showroom_slot_page(data, slot):
   <section class="hero td-hero sh-hero" aria-labelledby="heroTitle">
     <div class="wrap sh-hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">2호 상품 · C 블록 · 14개국어 AI 웹 쇼룸</p>
-        <h1 id="heroTitle">14개국어 AI 웹 쇼룸,<br><em>72시간 먼저 써 보고 결제</em></h1>
-        <p class="hero-lead"><b>선결제 0원</b>으로 72시간(3일) 동안 우리 도메인 체험 링크에서 먼저 써 보시고, 마음에 드실 때만 결제하세요. <b>원가 0원·회수 100% 가능한 C 블록</b>만 독립 상품으로 출격했습니다. 쇼룸 본체(홈·상품·FAQ·약관) 14개국어 + 국내외 결제 연결 + 모바일 명함·링크허브 + GEO 구조화까지 포함합니다.</p>
+        <p class="hero-kicker">2호 상품 · C 블록 · 15개국어 AI 웹 쇼룸</p>
+        <h1 id="heroTitle">15개국어 AI 웹 쇼룸,<br><em>72시간 먼저 써 보고 결제</em></h1>
+        <p class="hero-lead"><b>선결제 0원</b>으로 72시간(3일) 동안 우리 도메인 체험 링크에서 먼저 써 보시고, 마음에 드실 때만 결제하세요. <b>원가 0원·회수 100% 가능한 C 블록</b>만 독립 상품으로 출격했습니다. 쇼룸 본체(홈·상품·FAQ·약관) 15개국어 + 국내외 결제 연결 + 모바일 명함·링크허브 + GEO 구조화까지 포함합니다.</p>
         <div class="hero-tags">{tags_html}</div>
       </div>
       <figure class="sh-shot">
-        <img src="{esc(p_img_local)}" alt="2호 · 14개국어 AI 웹 쇼룸 — 72시간(3일) 먼저 써 보고 결제" width="1200" height="630" decoding="async">
+        <img src="{esc(p_img_local)}" alt="2호 · 15개국어 AI 웹 쇼룸 — 72시간(3일) 먼저 써 보고 결제" width="1200" height="630" decoding="async">
       </figure>
     </div>
   </section>
@@ -6284,7 +6356,7 @@ def main():
     except Exception as e:
         print("WARN: sample pages not written:", e)
 
-    print(f"Built 13 global language pages + Korean main + {len(active)} Korean slot page(s) + rotation.json + feed.xml + feed-en.xml{sample_msg} "
+    print(f"Built 14 global language pages + Korean main + {len(active)} Korean slot page(s) + rotation.json + feed.xml + feed-en.xml{sample_msg} "
           f"(mode={mode}, active={len(active)}/{len(data.get('slots', []))}, languages={len(ALL_LANG_CODES)})")
 
 

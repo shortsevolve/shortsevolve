@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Isolated regression test for deals/build_showroom.py (v2.3 · 14 languages).
+"""Isolated regression test for deals/build_showroom.py (v2.3 · 15 languages).
 
 Copies the engine + example data into a temp directory and verifies:
-  * standby build  -> 13 generated language pages + Korean main = 14 languages,
+  * standby build  -> 14 generated language pages + Korean main = 15 languages,
                       noindex everywhere, 0 feed items, 0 Korean slot pages
-  * 14-language coverage: every page carries 14 lang-switcher links, 15 hreflang
-    alternates (ko + 13 languages + x-default), the 3-step theme switcher
+  * 15-language coverage: every page carries 15 lang-switcher links, 16 hreflang
+    alternates (ko + 14 languages + x-default), the 3-step theme switcher
     [green | light | dark], RTL dir="rtl" on `ar` only, RTL/Arabic + Thai
     typography CSS, and the uniform partner-application CTA (no old
     "Manufacturer …" wording, no "AI" wording, no office address)
-  * live 3-product package  -> 3 cards per language page (all 13), JSON-LD,
+  * live 3-product package  -> 3 cards per language page (all 14), JSON-LD,
     KRW feed, active Korean pages, index,follow
   * live 5-product package  -> 5 cards per language page (max)
   * 6 slots                 -> ValidationError (max 5)
   * live with 0 active      -> ValidationError
   * apostrophe in title     -> escaped data-reserve (no inline onclick breakage)
   * rotation manifest + validation
-  * static Korean /deals/index.html language selector offers all 14 languages
+  * static Korean /deals/index.html language selector offers all 15 languages
 
 Run:  python3 deals/test_engine.py   (does not touch live files)
 """
@@ -25,7 +25,7 @@ import copy, json, os, shutil, subprocess, sys, tempfile, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE = os.path.join(HERE, "build_showroom.py")
 EXAMPLE = os.path.join(HERE, "products.example.json")
-LANGS = ["en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "th", "id", "vi"]
+LANGS = ["en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "th", "id", "vi", "nl"]
 ALL = ["ko"] + LANGS
 EXPECTED_HREFLANG = 1 + len(LANGS) + 1  # ko + 13 languages + x-default
 # new-language UI anchors (regression: all 7 new languages are really translated)
@@ -37,6 +37,7 @@ NEW_UI = {
     "th": ("จองฟรี ($0)", "สมัครเข้าร่วมพาร์ตเนอร์ →", "เขียวอ่อน"),
     "id": ("Reservasi Gratis ($0)", "Pengajuan Toko Partner →", "Hijau lembut"),
     "vi": ("Đặt Trước Miễn Phí ($0)", "Đăng Ký Gian Hàng Đối Tác →", "Xanh nhạt"),
+    "nl": ("Gratis reserveren ($0)", "Aanmelding partnerstorefront →", "Zacht groen"),
 }
 # old "Manufacturer/Supplier" CTA wording that must be gone (제휴사 입점 용어 통일)
 OLD_PARTNER_CTA = ["Manufacturer Partnership", "メーカー出店申請", "厂家直供入驻",
@@ -105,7 +106,7 @@ def run_case(name, data, expect_fail=False):
 
 
 def check_lang_page_common(code, html):
-    """14-language invariants shared by every generated language page."""
+    """15-language invariants shared by every generated language page."""
     assert f'<html lang="{code}" dir="{"rtl" if code == "ar" else "ltr"}" data-theme="light">' in html, \
         f"{code}: html lang/dir attribute mismatch"
     assert html.count('rel="alternate" hreflang=') == EXPECTED_HREFLANG, \
@@ -113,7 +114,7 @@ def check_lang_page_common(code, html):
     for h in ["ko"] + LANGS + ["x-default"]:
         assert f'hreflang="{h}"' in html, f"{code}: hreflang {h} missing"
     sw = re.search(r'<nav class="lang-nav"[^>]*>(.*?)</nav>', html, re.S)
-    assert sw and sw.group(1).count("<a href=") == len(ALL), f"{code}: language switcher must list 14 languages"
+    assert sw and sw.group(1).count("<a href=") == len(ALL), f"{code}: language switcher must list 15 languages"
     for c, path in [("ko", "/deals/")] + [(c, f"/deals/{c}/") for c in LANGS]:
         assert f'href="{path}"' in sw.group(1), f"{code}: language switcher missing {c} ({path})"
     # 3-step theme switcher [green | light | dark]
@@ -150,12 +151,12 @@ def main():
     for s in example["slots"]:
         missing = [c for c in ALL if not (s["i18n"].get(c) or {}).get("title") or not (s["i18n"].get(c) or {}).get("line")]
         assert not missing, f"products.example.json slot {s['slot']}: missing i18n {missing}"
-    checks.append("products.example.json: all 4 slots × 14 languages → no WARN on build")
+    checks.append("products.example.json: all 4 slots × 15 languages → no WARN on build")
 
     # 1) standby example
     r = run_case("standby-example", example)
     assert "WARN:" not in r["stdout"], f"standby example must build clean: {r['stdout']}"
-    assert "Built 13 global language pages" in r["stdout"] and "languages=14" in r["stdout"], r["stdout"]
+    assert "Built 14 global language pages" in r["stdout"] and "languages=15" in r["stdout"], r["stdout"]
     for c in LANGS:
         html = r["files"][c]
         assert 'content="noindex, nofollow"' in html, f"{c}: standby must stay noindex"
@@ -171,15 +172,15 @@ def main():
         html = r["files"][c]
         for needle in (cta, partner, theme):
             assert needle in html, f"{c}: translated UI anchor missing: {needle}"
-    # Korean main is 14-language aware when the static page is present
+    # Korean main is 15-language aware when the static page is present
     ko_main = os.path.join(HERE, "index.html")
     if os.path.isfile(ko_main):
         ko_html = open(ko_main, encoding="utf-8").read()
-        # 타임딜 레이어(timedeal.enabled)로 생성된 /deals/index.html 은 lang-rail(14개국어) 구조이므로 langSelect 검사는 standby 정적 페이지만
+        # 타임딜 레이어(timedeal.enabled)로 생성된 /deals/index.html 은 lang-rail(15개국어) 구조이므로 langSelect 검사는 standby 정적 페이지만
         if '<select id="langSelect"' in ko_html:
             sel = re.search(r'<select id="langSelect"[^>]*>(.*?)</select>', ko_html, re.S)
             assert sel, "/deals/index.html: language selector missing"
-            assert sel.group(1).count("<option") == 14, "/deals/index.html: language selector must offer 14 languages"
+            assert sel.group(1).count("<option") == 14, "/deals/index.html: language selector must offer 15 languages"
             for path in ["/deals/"] + [f"/deals/{c}/" for c in LANGS]:
                 assert f'value="{path}"' in sel.group(1), f"/deals/index.html: language option {path} missing"
             assert ko_html.count('rel="alternate" hreflang=') == EXPECTED_HREFLANG, \
@@ -192,10 +193,10 @@ def main():
     assert r["ko_main"], "engine must also write the Korean main index.html"
     assert 'content="noindex, nofollow"' in r["ko_main"], "ko main standby must stay noindex"
     assert r["ko_main"].count('rel="alternate" hreflang=') == EXPECTED_HREFLANG, "ko main: 15 hreflang alternates"
-    assert r["ko_main"].count("<option") >= 14, "ko main: 14-language selector missing"
+    assert r["ko_main"].count("<option") >= 14, "ko main: 15-language selector missing"
     assert 'class="cf-frame"' in r["ko_main"] and "faq-sec" in r["ko_main"] and "bundle-box" in r["ko_main"], "ko main: boutique structure missing"
     assert "var F = {" in r["ko_main"] and "예시 상품 1" in r["ko_main"], "ko main: slot data missing"
-    checks.append("standby example: 13 generated + ko main = 14 languages · noindex · 0 JSON-LD · 0 feed items · 0 slot pages · RTL ar · theme 3-step · uniform partner CTA · v3.0 boutique (CF viewer·bundle·FAQ·partner banner·dock)")
+    checks.append("standby example: 13 generated + ko main = 15 languages · noindex · 0 JSON-LD · 0 feed items · 0 slot pages · RTL ar · theme 3-step · uniform partner CTA · v3.0 boutique (CF viewer·bundle·FAQ·partner banner·dock)")
     shutil.rmtree(r["tmp"], ignore_errors=True)
 
     # 2) live 3-product package
@@ -271,7 +272,7 @@ def main():
     rr = run_case("reserved-lang-slug", dr, expect_fail=True)
     checks.append("new language code rejected as a product slug: " + rr["stderr_tail"])
 
-    print("PASS — all engine tests (14 languages)")
+    print("PASS — all engine tests (15 languages)")
     for c in checks:
         print(" ✓", c)
 

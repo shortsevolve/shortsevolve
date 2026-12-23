@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T04:39:19+09:00",
+  "generated_at": "2026-12-24T05:30:05+09:00",
   "mode": "live",
   "company_id": "shorts-evolve",
   "company_name": "쇼츠 에볼브",
@@ -22,8 +22,8 @@
       "slug": "starter-1plus1",
       "active": true,
       "title": {
-        "ko": "[72시간 타임딜] 14개국어 디지털 명함 + 링크허브 1+1 스타터",
-        "en": "[72-Hour Time Deal] 14-Language Digital Business Card + Link Hub 1+1 Starter"
+        "ko": "[72시간 타임딜] 15개국어 디지털 명함 + 링크허브 1+1 스타터",
+        "en": "[72-Hour Time Deal] 15-Language Digital Business Card + Link Hub 1+1 Starter"
       },
       "price_krw": 99000,
       "price_usd": 75
@@ -34,8 +34,8 @@
       "slug": "showroom-72h",
       "active": true,
       "title": {
-        "ko": "[72시간 먼저 써 보고 결제] 2호 · 14개국어 AI 웹 쇼룸 — 130,000원 셀프 키트",
-        "en": "[Try 72 hours, then pay] Deal 02 — 14-Language AI Web Showroom · ₩130,000 Self Kit"
+        "ko": "[72시간 먼저 써 보고 결제] 2호 · 15개국어 AI 웹 쇼룸 — 130,000원 셀프 키트",
+        "en": "[Try 72 hours, then pay] Deal 02 — 15-Language AI Web Showroom · ₩130,000 Self Kit"
       },
       "price_krw": 130000,
       "price_usd": 99

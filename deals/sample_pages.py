@@ -2,7 +2,7 @@
 """
 에볼브 게이트 /deals/ '실제 체험 샘플' — 샘플 A·B·C 3종 업종별 데모
 ========================================================================
-/deals/sample-card/  모바일 전자명함 체험 (14개국어 전환 · .vcf 저장 · QR · 연락 버튼 · 허브 이동)
+/deals/sample-card/  모바일 전자명함 체험 (15개국어 전환 · .vcf 저장 · QR · 연락 버튼 · 허브 이동)
 /deals/sample-hub/   5링크 통합 링크허브 체험 (5개 채널 · 바로 이용하기 · 17초 홍보영상 모달 · 명함 이동)
 
 - 모든 페이지 noindex, nofollow · se-track.js 포함 · 'AI' 단어 0 · 옛 사업장 주소 0 · 가짜 후기 0
@@ -18,24 +18,24 @@ try:
 except Exception:  # pragma: no cover
     segno = None
 
-LANGS7 = ["ko", "en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "th", "id", "vi"]
+LANGS7 = ["ko", "en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "th", "id", "vi", "nl"]
 LANG_LABEL = {
     "ko": "한국어", "en": "English", "ja": "日本語", "zh": "中文",
     "es": "Español", "fr": "Français", "hi": "हिन्दी",
     "de": "Deutsch", "ar": "العربية", "pt": "Português", "it": "Italiano",
-    "th": "ไทย", "id": "Bahasa Indonesia", "vi": "Tiếng Việt",
+    "th": "ไทย", "id": "Bahasa Indonesia", "vi": "Tiếng Việt", "nl": "Nederlands",
 }
 LANG_SHORT = {"ko": "KR", "en": "EN", "ja": "JP", "zh": "CN", "es": "ES", "fr": "FR", "hi": "HI",
-              "de": "DE", "ar": "AR", "pt": "PT", "it": "IT", "th": "TH", "id": "ID", "vi": "VI"}
+              "de": "DE", "ar": "AR", "pt": "PT", "it": "IT", "th": "TH", "id": "ID", "vi": "VI", "nl": "NL"}
 
 
 def bt(*vals):
-    """14개국어 튜플 → {lang: value}"""
-    assert len(vals) == 14, len(vals)
+    """15개국어 튜플 → {lang: value}"""
+    assert len(vals) == 15, len(vals)
     return dict(zip(LANGS7, vals))
 
 
-# ── 공통 UI 문구 (14개국어) ────────────────────────────────────────────────
+# ── 공통 UI 문구 (15개국어) ────────────────────────────────────────────────
 UI = {
     "demo_banner": bt(
         "가상의 체험용 데모 샘플 · 실제 고객·후기가 아닙니다",
@@ -51,7 +51,7 @@ UI = {
         'Campione demo fittizio · non è un cliente né una recensione reale',
         'ตัวอย่างเดโมจำลอง · ไม่ใช่ลูกค้าหรือรีวิวจริง',
         'Sampel demo fiktif · bukan pelanggan atau ulasan nyata',
-        'Mẫu demo hư cấu · không phải khách hàng hay đánh giá thật'),
+        'Mẫu demo hư cấu · không phải khách hàng hay đánh giá thật', "Fictief demovoorbeeld · geen echte klant of recensie"),
     "card_kicker": bt(
         "DIGITAL BUSINESS CARD · 체험용 데모 명함",
         "DIGITAL BUSINESS CARD · demo",
@@ -66,7 +66,7 @@ UI = {
         'DIGITAL BUSINESS CARD · biglietto demo',
         'นามบัตรดิจิทัล · นามบัตรเดโม',
         'KARTU NAMA DIGITAL · kartu demo',
-        'DANH THIẾP SỐ · danh thiếp demo'),
+        'DANH THIẾP SỐ · danh thiếp demo', "DIGITALE VISITEKAARTJE · demo"),
     "hub_kicker": bt(
         "5-LINK HUB · 체험용 데모 링크허브",
         "5-LINK HUB · demo",
@@ -81,7 +81,7 @@ UI = {
         'HUB DI 5 LINK · hub di link demo',
         'ฮับ 5 ลิงก์ · ฮับลิงก์เดโม',
         'HUB 5 TAUTAN · hub tautan demo',
-        'HUB 5 LIÊN KẾT · hub liên kết demo'),
+        'HUB 5 LIÊN KẾT · hub liên kết demo', "5-LINK HUB · demo"),
     "save_vcf": bt(
         "연락처 저장 (.vcf)", "Save contact (.vcf)", "連絡先を保存 (.vcf)", "保存联系人 (.vcf)",
         "Guardar contacto (.vcf)", "Enregistrer le contact (.vcf)", "संपर्क सहेजें (.vcf)",
@@ -91,7 +91,7 @@ UI = {
         'Salva contatto (.vcf)',
         'บันทึกผู้ติดต่อ (.vcf)',
         'Simpan kontak (.vcf)',
-        'Lưu danh bạ (.vcf)'),
+        'Lưu danh bạ (.vcf)', "Contact opslaan (.vcf)"),
     "qr_btn": bt(
         "QR 코드 보기", "Show QR code", "QRコードを見る", "查看二维码",
         "Ver código QR", "Voir le QR code", "QR कोड देखें",
@@ -101,7 +101,7 @@ UI = {
         'Mostra codice QR',
         'ดู QR โค้ด',
         'Lihat kode QR',
-        'Xem mã QR'),
+        'Xem mã QR', "Laat QR-code zien"),
     "qr_title": bt(
         "QR 코드", "QR code", "QRコード", "二维码", "Código QR", "QR code", "QR कोड",
         'QR-Code',
@@ -110,7 +110,7 @@ UI = {
         'Codice QR',
         'QR โค้ด',
         'Kode QR',
-        'Mã QR'),
+        'Mã QR', "QR-code"),
     "qr_desc": bt(
         "스캔하면 이 데모 전자명함이 열립니다.",
         "Scan to open this demo digital card.",
@@ -125,7 +125,7 @@ UI = {
         'Scansiona per aprire questo biglietto digitale demo.',
         'สแกนเพื่อเปิดนามบัตรดิจิทัลเดโมนี้',
         'Pindai untuk membuka kartu digital demo ini.',
-        'Quét để mở danh thiếp số demo này.'),
+        'Quét để mở danh thiếp số demo này.', "Scan om deze demo te openen digitale kaart."),
     "qr_desc_hub": bt(
         "스캔하면 이 데모 링크허브가 열립니다.",
         "Scan to open this demo link hub.",
@@ -140,7 +140,7 @@ UI = {
         'Scansiona per aprire questo hub di link demo.',
         'สแกนเพื่อเปิดฮับลิงก์เดโมนี้',
         'Pindai untuk membuka hub tautan demo ini.',
-        'Quét để mở hub liên kết demo này.'),
+        'Quét để mở hub liên kết demo này.', "Scan om deze demo te openen linkhub."),
     "close": bt(
         "닫기", "Close", "閉じる", "关闭", "Cerrar", "Fermer", "बंद करें",
         'Schließen',
@@ -149,7 +149,7 @@ UI = {
         'Chiudi',
         'ปิด',
         'Tutup',
-        'Đóng'),
+        'Đóng', "Dichtbij"),
     "theme_green": bt(
         "연한 그린", "Soft Green", "ソフトグリーン", "浅绿", "Verde suave", "Vert doux", "सॉफ्ट ग्रीन",
         'Sanftes Grün',
@@ -158,7 +158,7 @@ UI = {
         'Verde tenue',
         'เขียวอ่อน',
         'Hijau lembut',
-        'Xanh pastel'),
+        'Xanh pastel', "Zacht Groen"),
     "theme_light": bt(
         "아이보리", "Warm Ivory", "ウォームアイボリー", "暖象牙", "Marfil cálido", "Ivoire chaud", "वार्म आइवरी",
         'Warmes Elfenbein',
@@ -167,7 +167,7 @@ UI = {
         'Avorio caldo',
         'งาช้างอุ่น',
         'Gading hangat',
-        'Trắng ngà ấm'),
+        'Trắng ngà ấm', "Warm ivoor"),
     "theme_dark": bt(
         "진한 군청", "Deep Navy", "ディープネイビー", "深海军蓝", "Azul marino profundo", "Bleu marine profond", "डीप नेवी",
         'Tiefes Marineblau',
@@ -176,7 +176,7 @@ UI = {
         'Blu navy intenso',
         'น้ำเงินกรมท่าเข้ม',
         'Biru dongker tua',
-        'Xanh navy đậm'),
+        'Xanh navy đậm', "Diepe marine"),
     "act_call": bt(
         "전화 상담", "Call", "電話相談", "电话咨询", "Llamar", "Appeler", "कॉल करें",
         'Anrufen',
@@ -185,7 +185,7 @@ UI = {
         'Chiama',
         'โทร',
         'Telepon',
-        'Gọi điện'),
+        'Gọi điện', "Telefoongesprek"),
     "act_email": bt(
         "이메일", "Email", "メール", "电子邮件", "Correo", "E-mail", "ईमेल",
         'E-Mail',
@@ -194,7 +194,7 @@ UI = {
         'Email',
         'อีเมล',
         'Email',
-        'Email'),
+        'Email', "E-mail"),
     "act_kakao": bt(
         "카카오톡 상담", "KakaoTalk chat", "KakaoTalk相談", "KakaoTalk咨询",
         "Chat de KakaoTalk", "Chat KakaoTalk", "KakaoTalk चैट",
@@ -204,7 +204,7 @@ UI = {
         'Chat KakaoTalk',
         'แชท KakaoTalk',
         'Chat KakaoTalk',
-        'Chat KakaoTalk'),
+        'Chat KakaoTalk', "KakaoTalk-chat"),
     "act_insta": bt(
         "인스타 DM", "Instagram DM", "インスタDM", "Instagram 私信",
         "DM de Instagram", "DM Instagram", "Instagram DM",
@@ -214,7 +214,7 @@ UI = {
         'DM Instagram',
         'Instagram DM',
         'DM Instagram',
-        'Instagram DM'),
+        'Instagram DM', "Instagram-DM"),
     "toast_act": bt(
         "데모 샘플입니다 — 실제 상품에서는 대표님의 채널로 바로 연결됩니다.",
         "Demo sample — in the live product this opens the owner's real channel.",
@@ -229,7 +229,7 @@ UI = {
         'Campione demo — nel prodotto reale si apre direttamente il canale del titolare.',
         'ตัวอย่างเดโม — ในสินค้าจริงจะเปิดช่องทางของเจ้าของโดยตรง',
         'Sampel demo — di produk asli langsung membuka kanal pemilik.',
-        'Mẫu demo — ở sản phẩm thật sẽ mở thẳng kênh của chủ sở hữu.'),
+        'Mẫu demo — ở sản phẩm thật sẽ mở thẳng kênh của chủ sở hữu.', "Demovoorbeeld — in het liveproduct wordt hiermee het echte kanaal van de eigenaar geopend."),
     "toast_vcf": bt(
         "체험용 .vcf 명함 파일을 저장했습니다.",
         "Demo .vcf contact file downloaded.",
@@ -244,7 +244,7 @@ UI = {
         'File .vcf demo salvato.',
         'บันทึกไฟล์นามบัตร .vcf เดโมแล้ว',
         'File .vcf kartu nama demo telah disimpan.',
-        'Đã lưu tệp danh thiếp .vcf demo.'),
+        'Đã lưu tệp danh thiếp .vcf demo.', "Demo .vcf-contactbestand gedownload."),
     "toast_chan": bt(
         "데모 샘플입니다 — 실제 상품에서는 대표님의 {name} 채널로 바로 연결됩니다.",
         "Demo sample — in the live product this opens the owner's {name}.",
@@ -259,7 +259,7 @@ UI = {
         'Campione demo — nel prodotto reale si apre direttamente il {name} del titolare.',
         'ตัวอย่างเดโม — ในสินค้าจริงจะเปิด {name} ของเจ้าของโดยตรง',
         'Sampel demo — di produk asli langsung membuka {name} milik pemilik.',
-        'Mẫu demo — ở sản phẩm thật sẽ mở thẳng {name} của chủ sở hữu.'),
+        'Mẫu demo — ở sản phẩm thật sẽ mở thẳng {name} của chủ sở hữu.', "Demovoorbeeld — in het live product wordt hierdoor de {name} van de eigenaar geopend."),
     "link_hub": bt(
         "5링크 통합 링크허브 체험 →",
         "Try the 5-link hub →",
@@ -274,7 +274,7 @@ UI = {
         "Prova l'hub di 5 link →",
         'ลองฮับ 5 ลิงก์ →',
         'Coba hub 5 tautan →',
-        'Trải nghiệm hub 5 liên kết →'),
+        'Trải nghiệm hub 5 liên kết →', "Probeer de 5-linkhub →"),
     "link_hub_alt": bt(
         "링크허브에서 5개 채널 한눈에 보기 →",
         "See all 5 channels in the link hub →",
@@ -289,7 +289,7 @@ UI = {
         "Guarda tutti i 5 canali nell'hub di link →",
         'ดู 5 ช่องทางในฮับลิงก์ได้ในหน้าเดียว →',
         'Lihat 5 kanal sekaligus di hub tautan →',
-        'Xem cả 5 kênh trong hub liên kết →'),
+        'Xem cả 5 kênh trong hub liên kết →', "Bekijk alle 5 kanalen in linkhub →"),
         "link_card": bt(
         "전자명함 체험으로 이동 →",
         "Go to the digital card demo →",
@@ -304,7 +304,7 @@ UI = {
         'Vai alla demo del biglietto digitale →',
         'ไปที่ตัวอย่างนามบัตรดิจิทัล →',
         'Buka demo kartu digital →',
-        'Đến bản demo danh thiếp số →'),
+        'Đến bản demo danh thiếp số →', "Ga naar de digitale kaart demo →"),
     "quick_title": bt(
         "바로 이용하기", "Quick actions", "すぐ使う", "快捷入口",
         "Acciones rápidas", "Accès rapide", "तुरंत उपयोग करें",
@@ -314,7 +314,7 @@ UI = {
         'Azioni rapide',
         'ใช้งานด่วน',
         'Aksi cepat',
-        'Thao tác nhanh'),
+        'Thao tác nhanh', "Snelle acties"),
     "channels_title": bt(
         "5개 채널 바로가기", "5 channels", "5つのチャンネル", "5个渠道入口",
         "5 canales", "5 canaux", "5 चैनल",
@@ -324,7 +324,7 @@ UI = {
         '5 canali',
         '5 ช่องทาง',
         '5 kanal',
-        '5 kênh'),
+        '5 kênh', "5 kanalen"),
     "vcf_note": bt(
         "가상의 체험용 데모 샘플입니다.",
         "Fictional demo sample.",
@@ -339,7 +339,7 @@ UI = {
         'Campione demo fittizio.',
         'ตัวอย่างเดโมจำลอง',
         'Sampel demo fiktif.',
-        'Mẫu demo hư cấu.'),
+        'Mẫu demo hư cấu.', "Fictief demovoorbeeld."),
     "footnote": bt(
         "가상의 체험용 데모 샘플입니다. 실제 고객·후기·실적이 아니며, 모든 버튼은 데모용으로 동작합니다.",
         "Fictional demo sample. Not a real customer, review or result; every button works for demonstration only.",
@@ -354,7 +354,7 @@ UI = {
         'Campione demo fittizio. Non è un cliente, una recensione o un risultato reale; tutti i pulsanti funzionano solo per la demo.',
         'ตัวอย่างเดโมจำลอง ไม่ใช่ลูกค้า รีวิว หรือผลงานจริง ปุ่มทั้งหมดทำงานเพื่อการสาธิตเท่านั้น',
         'Sampel demo fiktif. Bukan pelanggan, ulasan, atau hasil nyata; semua tombol hanya untuk demo.',
-        'Mẫu demo hư cấu. Không phải khách hàng, đánh giá hay kết quả thật; mọi nút chỉ hoạt động để minh họa.'),
+        'Mẫu demo hư cấu. Không phải khách hàng, đánh giá hay kết quả thật; mọi nút chỉ hoạt động để minh họa.', "Fictief demovoorbeeld. Geen echte klant, recensie of resultaat; elke knop werkt alleen ter demonstratie."),
 }
 
 
@@ -373,7 +373,7 @@ PRESETS = {
         'S',
         'ส',
         'S',
-        'S'),
+        'S', "S"),
             "docCard": bt(
                 "체험용 데모 전자명함 — 김서연 원장 · 스튜디오 숨",
                 "Demo digital card — Seoyeon Kim · Studio Soom",
@@ -388,7 +388,7 @@ PRESETS = {
         'Biglietto digitale demo — Seoyeon Kim, Direttrice · Studio Soom',
         'นามบัตรดิจิทัลเดโม — คิม ซอ-ยอน ผู้อำนวยการ · สตูดิโอ ซูม',
         'Kartu digital demo — Seoyeon Kim, Direktur · Studio Soom',
-        'Danh thiếp số demo — Kim Seo-yeon, Giám đốc · Studio Soom'),
+        'Danh thiếp số demo — Kim Seo-yeon, Giám đốc · Studio Soom', "Demo digitale kaart — Seoyeon Kim · Studio Soom"),
             "docHub": bt(
                 "체험용 데모 링크허브 — 김서연 원장 · 스튜디오 숨",
                 "Demo link hub — Seoyeon Kim · Studio Soom",
@@ -403,7 +403,7 @@ PRESETS = {
         'Hub di link demo — Seoyeon Kim, Direttrice · Studio Soom',
         'ฮับลิงก์เดโม — คิม ซอ-ยอน ผู้อำนวยการ · สตูดิโอ ซูม',
         'Hub tautan demo — Seoyeon Kim, Direktur · Studio Soom',
-        'Hub liên kết demo — Kim Seo-yeon, Giám đốc · Studio Soom'),
+        'Hub liên kết demo — Kim Seo-yeon, Giám đốc · Studio Soom', "Demo linkhub — Seoyeon Kim · Studio Soom"),
         },
         "t": {
             "brand": bt("스튜디오 숨", "Studio Soom", "スタジオ・スム", "Studio Soom",
@@ -414,7 +414,7 @@ PRESETS = {
         'Studio Soom',
         'สตูดิโอ ซูม',
         'Studio Soom',
-        'Studio Soom'),
+        'Studio Soom', "Studio Soom"),
             "name": bt("김서연", "Seoyeon Kim", "キム・ソヨン", "金瑞妍",
                        "Seoyeon Kim", "Seoyeon Kim", "सोयॉन किम",
         'Seoyeon Kim',
@@ -423,7 +423,7 @@ PRESETS = {
         'Seoyeon Kim',
         'คิม ซอ-ยอน',
         'Seoyeon Kim',
-        'Kim Seo-yeon'),
+        'Kim Seo-yeon', "Seoyeon Kim"),
             "role": bt("원장", "Director", "院長", "院长", "Directora", "Directrice", "निदेशक",
         'Direktorin',
         'المديرة',
@@ -431,7 +431,7 @@ PRESETS = {
         'Direttrice',
         'ผู้อำนวยการ',
         'Direktur',
-        'Giám đốc'),
+        'Giám đốc', "Directeur"),
             "tagline": bt(
                 "몸의 균형을 되찾는 1:1 필라테스 & 재활 운동",
                 "1:1 Pilates and rehab training that restores your balance",
@@ -446,7 +446,7 @@ PRESETS = {
         "Pilates e riabilitazione 1:1 per ritrovare l'equilibrio del corpo",
         'พิลาทิสและกายภาพบำบัดตัวต่อตัวเพื่อคืนความสมดุลให้ร่างกาย',
         'Pilates dan rehabilitasi 1:1 untuk memulihkan keseimbangan tubuh',
-        'Pilates và phục hồi chức năng 1:1 giúp lấy lại cân bằng cơ thể'),
+        'Pilates và phục hồi chức năng 1:1 giúp lấy lại cân bằng cơ thể', "1:1 Pilates- en revalidatietraining die uw evenwicht herstelt"),
             "intro": bt(
                 "10년 경력의 재활·체형 전문가가 운영하는 소규모 스튜디오입니다. 1:1 개인 수업과 4인 그룹 수업을 운영하며, 수업 예약과 상담을 카카오톡으로 받습니다.",
                 "A boutique studio run by a rehabilitation and posture specialist with 10 years of experience. 1:1 private and 4-person group classes, with bookings and questions answered on KakaoTalk.",
@@ -461,7 +461,7 @@ PRESETS = {
         'Un piccolo studio gestito da una specialista di riabilitazione e postura con 10 anni di esperienza. Lezioni individuali 1:1 e gruppi da 4; prenotazioni e domande su KakaoTalk.',
         'สตูดิโอขนาดเล็กที่ดูแลโดยผู้เชี่ยวชาญด้านกายภาพบำบัดและสรีระประสบการณ์ 10 ปี เปิดสอนเดี่ยว 1:1 และกลุ่ม 4 คน รับจองและให้คำปรึกษาผ่าน KakaoTalk',
         'Studio kecil yang dikelola spesialis rehabilitasi dan postur berpengalaman 10 tahun. Kelas privat 1:1 dan kelompok 4 orang; reservasi dan konsultasi lewat KakaoTalk.',
-        'Studio nhỏ do chuyên gia phục hồi chức năng và tư thế với 10 năm kinh nghiệm điều hành. Có lớp cá nhân 1:1 và lớp nhóm 4 người; đặt lớp và tư vấn qua KakaoTalk.'),
+        'Studio nhỏ do chuyên gia phục hồi chức năng và tư thế với 10 năm kinh nghiệm điều hành. Có lớp cá nhân 1:1 và lớp nhóm 4 người; đặt lớp và tư vấn qua KakaoTalk.', "Een boetiekstudio gerund door een revalidatie- en houdingsspecialist met 10 jaar ervaring. 1:1 privé- en groepslessen voor 4 personen, waarbij boekingen en vragen worden beantwoord op KakaoTalk."),
             "link_portfolio": bt(
                 "수업 프로그램·시간표 보기 →",
                 "See classes & timetable →",
@@ -476,7 +476,7 @@ PRESETS = {
         'Vedi corsi e orari →',
         'ดูโปรแกรมและตารางเรียน →',
         'Lihat program dan jadwal kelas →',
-        'Xem chương trình và lịch lớp →'),
+        'Xem chương trình và lịch lớp →', "Zie lessen & lesrooster →"),
             "q1": bt("수업 예약", "Book a class", "レッスン予約", "预约课程",
                      "Reservar clase", "Réserver un cours", "क्लास बुक करें",
         'Kurs buchen',
@@ -485,7 +485,7 @@ PRESETS = {
         'Prenota una lezione',
         'จองคลาส',
         'Pesan kelas',
-        'Đặt lớp học'),
+        'Đặt lớp học', "Boek een les"),
             "q2": bt("카톡 상담", "KakaoTalk chat", "KakaoTalk相談", "KakaoTalk 咨询",
                      "Consulta por KakaoTalk", "Échange KakaoTalk", "KakaoTalk पर सलाह",
         'KakaoTalk-Chat',
@@ -494,7 +494,7 @@ PRESETS = {
         'Consulenza KakaoTalk',
         'ปรึกษา KakaoTalk',
         'Konsultasi KakaoTalk',
-        'Tư vấn KakaoTalk'),
+        'Tư vấn KakaoTalk', "KakaoTalk-chat"),
             "q3": bt("오시는 길", "Directions", "アクセス", "来访路线",
                      "Cómo llegar", "Itinéraire", "पहुँचने का रास्ता",
         'Anfahrt',
@@ -503,7 +503,7 @@ PRESETS = {
         'Indicazioni',
         'เส้นทาง',
         'Rute',
-        'Chỉ đường'),
+        'Chỉ đường', "Routebeschrijving"),
             "c1n": bt("공식 홈페이지", "Official website", "公式サイト", "官方网站", "Web oficial", "Site officiel", "आधिकारिक वेबसाइट",
         'Offizielle Website',
         'الموقع الرسمي',
@@ -511,7 +511,7 @@ PRESETS = {
         'Sito ufficiale',
         'เว็บไซต์ทางการ',
         'Situs resmi',
-        'Trang chính thức'),
+        'Trang chính thức', "Officiële website"),
             "c1s": bt("수업 프로그램·시간표", "Classes & timetable", "レッスン内容・時間割", "课程与时间表", "Clases y horarios", "Cours et horaires", "क्लास और समय-सारणी",
         'Kursprogramm & Stundenplan',
         'برامج الدروس والجدول',
@@ -519,7 +519,7 @@ PRESETS = {
         'Corsi e orari',
         'โปรแกรมและตารางเรียน',
         'Program dan jadwal kelas',
-        'Chương trình và lịch lớp'),
+        'Chương trình và lịch lớp', "Lessen & lesrooster"),
             "c2n": bt("유튜브", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube",
         'YouTube',
         'YouTube',
@@ -527,7 +527,7 @@ PRESETS = {
         'YouTube',
         'YouTube',
         'YouTube',
-        'YouTube'),
+        'YouTube', "YouTube"),
             "c2s": bt("동작 교정 영상", "Exercise & posture videos", "動きの矯正動画", "动作矫正视频",
                       "Videos de corrección postural", "Vidéos de correction posturale", "एक्सरसाइज़ और पोस्चर वीडियो",
         'Übungs- und Haltungskorrektur-Videos',
@@ -536,7 +536,7 @@ PRESETS = {
         'Video di correzione posturale',
         'วิดีโอแก้ไขท่าทาง',
         'Video koreksi gerakan',
-        'Video chỉnh sửa tư thế'),
+        'Video chỉnh sửa tư thế', "Oefening- en houdingsvideo's"),
             "c3n": bt("인스타그램", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram",
         'Instagram',
         'Instagram',
@@ -544,7 +544,7 @@ PRESETS = {
         'Instagram',
         'Instagram',
         'Instagram',
-        'Instagram'),
+        'Instagram', "Instagram"),
             "c3s": bt("수업 현장·일상", "Class moments & daily life", "レッスンの様子・日常", "课堂日常",
                       "Clases y día a día", "Cours et quotidien", "क्लास की झलकियाँ और रोज़मर्रा",
         'Kursalltag & Einblicke',
@@ -553,7 +553,7 @@ PRESETS = {
         'Lezioni e quotidianità',
         'บรรยากาศคลาสและชีวิตประจำวัน',
         'Suasana kelas & keseharian',
-        'Lớp học và đời thường'),
+        'Lớp học và đời thường', "Lesmomenten & dagelijks leven"),
             "c4n": bt("수업 예약", "Class booking", "レッスン予約", "课程预约", "Reserva de clase", "Réservation de cours", "क्लास बुकिंग",
         'Kursbuchung',
         'حجز درس',
@@ -561,7 +561,7 @@ PRESETS = {
         'Prenotazione lezioni',
         'จองคลาส',
         'Pemesanan kelas',
-        'Đặt lớp học'),
+        'Đặt lớp học', "Klasse boeking"),
             "c4s": bt("온라인 예약 페이지", "Online booking page", "オンライン予約ページ", "在线预约页面",
                       "Página de reserva en línea", "Page de réservation en ligne", "ऑनलाइन बुकिंग पेज",
         'Online-Buchungsseite',
@@ -570,7 +570,7 @@ PRESETS = {
         'Pagina di prenotazione online',
         'หน้าจองออนไลน์',
         'Halaman pemesanan online',
-        'Trang đặt lịch trực tuyến'),
+        'Trang đặt lịch trực tuyến', "Online boekingspagina"),
             "c5n": bt("카카오톡·전화", "KakaoTalk · Phone", "KakaoTalk・電話", "KakaoTalk·电话",
                       "KakaoTalk · Teléfono", "KakaoTalk · Téléphone", "KakaoTalk · फ़ोन",
         'KakaoTalk · Telefon',
@@ -579,7 +579,7 @@ PRESETS = {
         'KakaoTalk · Telefono',
         'KakaoTalk · โทรศัพท์',
         'KakaoTalk · Telepon',
-        'KakaoTalk · Điện thoại'),
+        'KakaoTalk · Điện thoại', "KakaoTalk · Telefoon"),
             "c5s": bt("수업 상담 연결", "Class inquiries", "レッスン相談", "课程咨询",
                       "Consultas de clases", "Questions sur les cours", "क्लास संबंधी सलाह",
         'Kursberatung',
@@ -588,7 +588,7 @@ PRESETS = {
         'Consulenza corsi',
         'ติดต่อปรึกษาคลาส',
         'Konsultasi kelas',
-        'Liên hệ tư vấn lớp học'),
+        'Liên hệ tư vấn lớp học', "Klasse vragen"),
         },
     },
     "b": {
@@ -604,7 +604,7 @@ PRESETS = {
         'M',
         'ม',
         'M',
-        'M'),
+        'M', "M"),
             "docCard": bt(
                 "체험용 데모 전자명함 — 박민준 대표 · 모먼트 로스터리",
                 "Demo digital card — Minjun Park · Moment Roastery",
@@ -619,7 +619,7 @@ PRESETS = {
         'Biglietto digitale demo — Minjun Park, Titolare · Moment Roastery',
         'นามบัตรดิจิทัลเดโม — พัค มิน-จุน เจ้าของ · โมเมนต์ โรสเทอรี',
         'Kartu digital demo — Minjun Park, Pemilik · Moment Roastery',
-        'Danh thiếp số demo — Park Min-jun, Chủ tiệm · Moment Roastery'),
+        'Danh thiếp số demo — Park Min-jun, Chủ tiệm · Moment Roastery', "Demo digitale kaart — Minjun Park · Moment Roastery"),
             "docHub": bt(
                 "체험용 데모 링크허브 — 박민준 대표 · 모먼트 로스터리",
                 "Demo link hub — Minjun Park · Moment Roastery",
@@ -634,7 +634,7 @@ PRESETS = {
         'Hub di link demo — Minjun Park, Titolare · Moment Roastery',
         'ฮับลิงก์เดโม — พัค มิน-จุน เจ้าของ · โมเมนต์ โรสเทอรี',
         'Hub tautan demo — Minjun Park, Pemilik · Moment Roastery',
-        'Hub liên kết demo — Park Min-jun, Chủ tiệm · Moment Roastery'),
+        'Hub liên kết demo — Park Min-jun, Chủ tiệm · Moment Roastery', "Demo linkhub — Minjun Park · Moment Roastery"),
         },
         "t": {
             "brand": bt("모먼트 로스터리", "Moment Roastery", "モーメントロースタリー", "Moment Roastery",
@@ -645,7 +645,7 @@ PRESETS = {
         'Moment Roastery',
         'โมเมนต์ โรสเทอรี',
         'Moment Roastery',
-        'Moment Roastery'),
+        'Moment Roastery', "Moment Roastery"),
             "name": bt("박민준", "Minjun Park", "パク・ミンジュン", "朴民俊",
                        "Minjun Park", "Minjun Park", "मिनजून पार्क",
         'Minjun Park',
@@ -654,7 +654,7 @@ PRESETS = {
         'Minjun Park',
         'พัค มิน-จุน',
         'Minjun Park',
-        'Park Min-jun'),
+        'Park Min-jun', "Minjun-park"),
             "role": bt("대표", "Owner", "代表", "主理人", "Propietario", "Gérant", "संस्थापक",
         'Inhaber',
         'المالك',
@@ -662,7 +662,7 @@ PRESETS = {
         'Titolare',
         'เจ้าของ',
         'Pemilik',
-        'Chủ tiệm'),
+        'Chủ tiệm', "Eigenaar"),
             "tagline": bt(
                 "매일 아침 직접 로스팅하는 스페셜티 커피",
                 "Specialty coffee, roasted fresh every morning",
@@ -677,7 +677,7 @@ PRESETS = {
         'Caffè specialty tostato fresco ogni mattina',
         'กาแฟพิเศษคั่วสดใหม่ทุกเช้า',
         'Kopi specialty yang disangrai segar setiap pagi',
-        'Cà phê specialty rang mới mỗi sáng'),
+        'Cà phê specialty rang mới mỗi sáng', "Speciale koffie, elke ochtend vers gebrand"),
             "intro": bt(
                 "성수동 골목의 15석 소형 로스터리입니다. 싱글 오리진 원두와 시그니처 라떼, 예약 가능한 창가 자리를 준비해 두었습니다.",
                 "A 15-seat roastery tucked in a Seongsu alley. Single-origin beans, a signature latte, and window seats you can reserve.",
@@ -692,7 +692,7 @@ PRESETS = {
         'Una piccola torrefazione da 15 posti in un vicolo di Seongsu-dong. Caffè monorigine, signature latte e posti vicino alla finestra prenotabili.',
         'โรงคั่วกาแฟเล็ก ๆ 15 ที่นั่งในซอยซองซู-ดง มีเมล็ดกาแฟซิงเกิลออริจิน ลาเต้ซิกเนเจอร์ และที่นั่งริมหน้าต่างที่จองได้',
         'Roastery kecil berkapasitas 15 kursi di gang Seongsu-dong. Menyediakan biji kopi single origin, signature latte, dan kursi dekat jendela yang bisa dipesan.',
-        'Quán rang xay nhỏ 15 chỗ trong hẻm Seongsu-dong. Có cà phê single origin, latte đặc trưng và chỗ ngồi cạnh cửa sổ có thể đặt trước.'),
+        'Quán rang xay nhỏ 15 chỗ trong hẻm Seongsu-dong. Có cà phê single origin, latte đặc trưng và chỗ ngồi cạnh cửa sổ có thể đặt trước.', "Een koffiebranderij met 15 zitplaatsen, verscholen in een Seongsu-steegje. Bonen van één oorsprong, een kenmerkende latte en zitplaatsen bij het raam die u kunt reserveren."),
             "link_portfolio": bt(
                 "매장 메뉴·스토어 보기 →",
                 "See menu & store →",
@@ -707,7 +707,7 @@ PRESETS = {
         'Vedi menu e negozio →',
         'ดูเมนูและร้านค้า →',
         'Lihat menu & toko →',
-        'Xem thực đơn & cửa hàng →'),
+        'Xem thực đơn & cửa hàng →', "Zie menu & winkel →"),
             "q1": bt("매장 위치", "Store location", "店舗の場所", "门店位置",
                      "Ubicación", "Localisation", "स्टोर का पता",
         'Standort',
@@ -716,7 +716,7 @@ PRESETS = {
         'Dove siamo',
         'ตำแหน่งร้าน',
         'Lokasi toko',
-        'Vị trí cửa hàng'),
+        'Vị trí cửa hàng', "Winkel locatie"),
             "q2": bt("좌석 예약", "Reserve a seat", "席の予約", "预约座位",
                      "Reservar mesa", "Réserver une place", "सीट बुक करें",
         'Platz reservieren',
@@ -725,7 +725,7 @@ PRESETS = {
         'Prenota un tavolo',
         'จองที่นั่ง',
         'Pesan kursi',
-        'Đặt chỗ ngồi'),
+        'Đặt chỗ ngồi', "Reserveer een stoel"),
             "q3": bt("원두 스토어", "Bean store", "豆のストア", "咖啡豆商店",
                      "Tienda de café", "Boutique de cafés", "बीन स्टोर",
         'Bohnen-Shop',
@@ -734,7 +734,7 @@ PRESETS = {
         'Negozio di caffè',
         'ร้านเมล็ดกาแฟ',
         'Toko biji kopi',
-        'Cửa hàng hạt cà phê'),
+        'Cửa hàng hạt cà phê', "Bonen winkel"),
             "c1n": bt("공식 홈페이지", "Official website", "公式サイト", "官方网站", "Web oficial", "Site officiel", "आधिकारिक वेबसाइट",
         'Offizielle Website',
         'الموقع الرسمي',
@@ -742,7 +742,7 @@ PRESETS = {
         'Sito ufficiale',
         'เว็บไซต์ทางการ',
         'Situs resmi',
-        'Trang chính thức'),
+        'Trang chính thức', "Officiële website"),
             "c1s": bt("매장 소개·메뉴·예약", "About, menu & booking", "店舗紹介・メニュー・予約", "门店介绍·菜单·预约",
                       "Local, menú y reserva", "Le lieu, la carte et la réservation", "स्टोर, मेन्यू और बुकिंग",
         'Über uns, Menü & Reservierung',
@@ -751,7 +751,7 @@ PRESETS = {
         'Chi siamo, menu e prenotazione',
         'แนะนำร้าน เมนู และการจอง',
         'Tentang, menu & reservasi',
-        'Giới thiệu, thực đơn & đặt chỗ'),
+        'Giới thiệu, thực đơn & đặt chỗ', "Over, menu & boeking"),
             "c2n": bt("유튜브", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube",
         'YouTube',
         'YouTube',
@@ -759,7 +759,7 @@ PRESETS = {
         'YouTube',
         'YouTube',
         'YouTube',
-        'YouTube'),
+        'YouTube', "YouTube"),
             "c2s": bt("로스팅 영상", "Roasting videos", "焙煎の動画", "烘焙视频",
                       "Videos de tostado", "Vidéos de torréfaction", "रोस्टिंग वीडियो",
         'Röstvideos',
@@ -768,7 +768,7 @@ PRESETS = {
         'Video di tostatura',
         'วิดีโอการคั่ว',
         'Video penyangraian',
-        'Video rang cà phê'),
+        'Video rang cà phê', "Video's braden"),
             "c3n": bt("인스타그램", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram",
         'Instagram',
         'Instagram',
@@ -776,7 +776,7 @@ PRESETS = {
         'Instagram',
         'Instagram',
         'Instagram',
-        'Instagram'),
+        'Instagram', "Instagram"),
             "c3s": bt("신메뉴·매장 소식", "New drinks & store news", "新メニュー・店舗情報", "新饮品与门店动态",
                       "Novedades y noticias", "Nouveautés et actus", "नए ड्रिंक और स्टोर की ख़बरें",
         'Neue Getränke & News',
@@ -785,7 +785,7 @@ PRESETS = {
         'Nuove bevande e news',
         'เครื่องดื่มใหม่และข่าวร้าน',
         'Menu baru & kabar toko',
-        'Đồ uống mới & tin cửa hàng'),
+        'Đồ uống mới & tin cửa hàng', "Nieuwe drankjes & winkelnieuws"),
             "c4n": bt("스마트스토어", "Smart Store", "Smart Store", "Smart Store", "Smart Store", "Smart Store", "Smart Store",
         'Smart Store',
         'Smart Store',
@@ -793,7 +793,7 @@ PRESETS = {
         'Smart Store',
         'Smart Store',
         'Smart Store',
-        'Smart Store'),
+        'Smart Store', "Slimme winkel"),
             "c4s": bt("원두·굿즈 구매", "Buy beans & goods", "豆・グッズを購入", "购买咖啡豆与周边",
                       "Comprar café y productos", "Acheter cafés et objets", "बीन्स और गुड्स खरीदें",
         'Bohnen & Zubehör kaufen',
@@ -802,7 +802,7 @@ PRESETS = {
         'Acquista caffè e gadget',
         'ซื้อเมล็ดกาแฟและสินค้า',
         'Beli biji kopi & merchandise',
-        'Mua hạt cà phê & sản phẩm lưu niệm'),
+        'Mua hạt cà phê & sản phẩm lưu niệm', "Koop bonen en goederen"),
             "c5n": bt("카카오톡·전화", "KakaoTalk · Phone", "KakaoTalk・電話", "KakaoTalk·电话",
                       "KakaoTalk · Teléfono", "KakaoTalk · Téléphone", "KakaoTalk · फ़ोन",
         'KakaoTalk · Telefon',
@@ -811,7 +811,7 @@ PRESETS = {
         'KakaoTalk · Telefono',
         'KakaoTalk · โทรศัพท์',
         'KakaoTalk · Telepon',
-        'KakaoTalk · Điện thoại'),
+        'KakaoTalk · Điện thoại', "KakaoTalk · Telefoon"),
             "c5s": bt("매장 위치·영업시간", "Location & opening hours", "店舗の場所・営業時間", "门店位置与营业时间",
                       "Ubicación y horario", "Adresse et horaires", "पता और खुलने का समय",
         'Standort & Öffnungszeiten',
@@ -820,7 +820,7 @@ PRESETS = {
         'Dove siamo e orari',
         'ตำแหน่งร้านและเวลาเปิด',
         'Lokasi & jam buka',
-        'Vị trí & giờ mở cửa'),
+        'Vị trí & giờ mở cửa', "Locatie & openingstijden"),
         },
     },
     "c": {
@@ -836,7 +836,7 @@ PRESETS = {
         'D',
         'ด',
         'D',
-        'D'),
+        'D', "D"),
             "docCard": bt(
                 "체험용 데모 전자명함 — 이도현 대표 · 도현 파트너스",
                 "Demo digital card — Dohyun Lee · Dohyun Partners",
@@ -851,7 +851,7 @@ PRESETS = {
         'Biglietto digitale demo — Dohyun Lee, Managing Partner · Dohyun Partners',
         'นามบัตรดิจิทัลเดโม — อี โด-ฮยอน หุ้นส่วนผู้จัดการ · โดฮยอน พาร์ทเนอร์ส',
         'Kartu digital demo — Dohyun Lee, Managing Partner · Dohyun Partners',
-        'Danh thiếp số demo — Lee Do-hyun, Giám đốc điều hành · Dohyun Partners'),
+        'Danh thiếp số demo — Lee Do-hyun, Giám đốc điều hành · Dohyun Partners', "Demo digitale kaart — Dohyun Lee · Dohyun Partners"),
             "docHub": bt(
                 "체험용 데모 링크허브 — 이도현 대표 · 도현 파트너스",
                 "Demo link hub — Dohyun Lee · Dohyun Partners",
@@ -866,7 +866,7 @@ PRESETS = {
         'Hub di link demo — Dohyun Lee, Managing Partner · Dohyun Partners',
         'ฮับลิงก์เดโม — อี โด-ฮยอน หุ้นส่วนผู้จัดการ · โดฮยอน พาร์ทเนอร์ส',
         'Hub tautan demo — Dohyun Lee, Managing Partner · Dohyun Partners',
-        'Hub liên kết demo — Lee Do-hyun, Giám đốc điều hành · Dohyun Partners'),
+        'Hub liên kết demo — Lee Do-hyun, Giám đốc điều hành · Dohyun Partners', "Demo linkhub — Dohyun Lee · Dohyun Partners"),
         },
         "t": {
             "brand": bt("도현 파트너스", "Dohyun Partners", "ドヒョンパートナーズ", "Dohyun Partners",
@@ -877,7 +877,7 @@ PRESETS = {
         'Dohyun Partners',
         'โดฮยอน พาร์ทเนอร์ส',
         'Dohyun Partners',
-        'Dohyun Partners'),
+        'Dohyun Partners', "Dohyun-partners"),
             "name": bt("이도현", "Dohyun Lee", "イ・ドヒョン", "李道贤",
                        "Dohyun Lee", "Dohyun Lee", "दोह्योन ली",
         'Dohyun Lee',
@@ -886,7 +886,7 @@ PRESETS = {
         'Dohyun Lee',
         'อี โด-ฮยอน',
         'Dohyun Lee',
-        'Lee Do-hyun'),
+        'Lee Do-hyun', "Dohyun Lee"),
             "role": bt("대표 파트너", "Managing Partner", "代表パートナー", "执行合伙人",
                        "Socio director", "Associé-gérant", "प्रबंध भागीदार",
         'Geschäftsführender Partner',
@@ -895,7 +895,7 @@ PRESETS = {
         'Managing Partner',
         'หุ้นส่วนผู้จัดการ',
         'Managing Partner',
-        'Giám đốc điều hành'),
+        'Giám đốc điều hành', "Beheerder partner"),
             "tagline": bt(
                 "성장 기업을 위한 브랜드 전략·B2B 제휴 컨설팅",
                 "Brand strategy and B2B partnership consulting for growing companies",
@@ -910,7 +910,7 @@ PRESETS = {
         'Strategia di marca e consulenza partnership B2B per aziende in crescita',
         'กลยุทธ์แบรนด์และที่ปรึกษาความร่วมมือ B2B สำหรับบริษัทที่กำลังเติบโต',
         'Strategi merek & konsultasi kemitraan B2B untuk perusahaan berkembang',
-        'Chiến lược thương hiệu & tư vấn hợp tác B2B cho doanh nghiệp đang phát triển'),
+        'Chiến lược thương hiệu & tư vấn hợp tác B2B cho doanh nghiệp đang phát triển', "Merkstrategie en B2B-partnerschapsadvies voor groeiende bedrijven"),
             "intro": bt(
                 "제조·유통·B2B 소프트웨어 기업의 브랜드 전략과 제휴 구조를 설계합니다. 프로젝트 견적과 제휴 문의를 메일로 받습니다.",
                 "We design brand strategy and partnership structures for manufacturing, distribution and B2B software companies. Request a quote or partnership proposal by email.",
@@ -925,7 +925,7 @@ PRESETS = {
         'Progettiamo strategia di marca e strutture di partnership per aziende di produzione, distribuzione e software B2B. Preventivi e proposte via email.',
         'ออกแบบกลยุทธ์แบรนด์และโครงสร้างความร่วมมือให้บริษัทผลิต จัดจำหน่าย และซอฟต์แวร์ B2B รับประเมินราคาและข้อเสนอผ่านอีเมล',
         'Kami merancang strategi merek dan struktur kemitraan untuk perusahaan manufaktur, distribusi, dan perangkat lunak B2B. Penawaran dan kemitraan via email.',
-        'Chúng tôi thiết kế chiến lược thương hiệu và cấu trúc hợp tác cho doanh nghiệp sản xuất, phân phối và phần mềm B2B. Nhận báo giá và đề xuất hợp tác qua email.'),
+        'Chúng tôi thiết kế chiến lược thương hiệu và cấu trúc hợp tác cho doanh nghiệp sản xuất, phân phối và phần mềm B2B. Nhận báo giá và đề xuất hợp tác qua email.', "Wij ontwerpen merkstrategieën en partnerschapsstructuren voor productie-, distributie- en B2B-softwarebedrijven. Vraag per e-mail een offerte of samenwerkingsvoorstel aan."),
             "link_portfolio": bt(
                 "포트폴리오·프로젝트 보기 →",
                 "See portfolio & projects →",
@@ -940,7 +940,7 @@ PRESETS = {
         'Vedi portfolio e progetti →',
         'ดูพอร์ตโฟลิโอและโปรเจกต์ →',
         'Lihat portofolio & proyek →',
-        'Xem hồ sơ & dự án →'),
+        'Xem hồ sơ & dự án →', "Zie portfolio & projecten →"),
             "q1": bt("견적·제휴 문의", "Quote & partnership", "見積・提携の相談", "报价与合作咨询",
                      "Presupuesto y alianzas", "Devis et partenariats", "कोटेशन और साझेदारी",
         'Angebot & Partnerschaft',
@@ -949,7 +949,7 @@ PRESETS = {
         'Preventivo e partnership',
         'ขอใบเสนอราคาและร่วมมือ',
         'Penawaran & kemitraan',
-        'Báo giá & hợp tác'),
+        'Báo giá & hợp tác', "Offerte & partnerschap"),
             "q2": bt("포트폴리오", "Portfolio", "ポートフォリオ", "作品集",
                      "Portafolio", "Portfolio", "पोर्टफ़ोलियो",
         'Portfolio',
@@ -958,7 +958,7 @@ PRESETS = {
         'Portfolio',
         'พอร์ตโฟลิโอ',
         'Portofolio',
-        'Hồ sơ năng lực'),
+        'Hồ sơ năng lực', "Portefeuille"),
             "q3": bt("공식 홈페이지", "Official website", "公式サイト", "官方网站",
                      "Web oficial", "Site officiel", "आधिकारिक वेबसाइट",
         'Offizielle Website',
@@ -967,7 +967,7 @@ PRESETS = {
         'Sito ufficiale',
         'เว็บไซต์ทางการ',
         'Situs resmi',
-        'Trang chính thức'),
+        'Trang chính thức', "Officiële website"),
             "c1n": bt("공식 홈페이지", "Official website", "公式サイト", "官方网站",
                       "Web oficial", "Site officiel", "आधिकारिक वेबसाइट",
         'Offizielle Website',
@@ -976,7 +976,7 @@ PRESETS = {
         'Sito ufficiale',
         'เว็บไซต์ทางการ',
         'Situs resmi',
-        'Trang chính thức'),
+        'Trang chính thức', "Officiële website"),
             "c1s": bt("회사 소개·서비스", "Company & services", "会社紹介・サービス", "公司介绍与服务",
                       "Empresa y servicios", "Entreprise et services", "कंपनी और सेवाएँ",
         'Unternehmen & Leistungen',
@@ -985,7 +985,7 @@ PRESETS = {
         'Azienda e servizi',
         'แนะนำบริษัทและบริการ',
         'Tentang perusahaan & layanan',
-        'Giới thiệu công ty & dịch vụ'),
+        'Giới thiệu công ty & dịch vụ', "Bedrijf & diensten"),
             "c2n": bt("유튜브", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube",
         'YouTube',
         'YouTube',
@@ -993,7 +993,7 @@ PRESETS = {
         'YouTube',
         'YouTube',
         'YouTube',
-        'YouTube'),
+        'YouTube', "YouTube"),
             "c2s": bt("인사이트 영상", "Insight videos", "インサイト動画", "洞察视频",
                       "Videos de análisis", "Vidéos d'analyse", "इनसाइट वीडियो",
         'Insight-Videos',
@@ -1002,7 +1002,7 @@ PRESETS = {
         'Video di approfondimento',
         'วิดีโออินไซต์',
         'Video insight',
-        'Video góc nhìn'),
+        'Video góc nhìn', "Inzichtvideo's"),
             "c3n": bt("인스타그램", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram",
         'Instagram',
         'Instagram',
@@ -1010,7 +1010,7 @@ PRESETS = {
         'Instagram',
         'Instagram',
         'Instagram',
-        'Instagram'),
+        'Instagram', "Instagram"),
             "c3s": bt("소식·행사", "News & events", "お知らせ・イベント", "动态与活动",
                       "Noticias y eventos", "Actus et événements", "ख़बरें और इवेंट",
         'News & Events',
@@ -1019,7 +1019,7 @@ PRESETS = {
         'News ed eventi',
         'ข่าวสารและกิจกรรม',
         'Berita & acara',
-        'Tin tức & sự kiện'),
+        'Tin tức & sự kiện', "Nieuws & evenementen"),
             "c4n": bt("포트폴리오·견적", "Portfolio & quote", "ポートフォリオ・見積", "作品集与报价",
                       "Portafolio y presupuesto", "Portfolio et devis", "पोर्टफ़ोलियो और कोटेशन",
         'Portfolio & Angebot',
@@ -1028,7 +1028,7 @@ PRESETS = {
         'Portfolio e preventivo',
         'พอร์ตโฟลิโอและใบเสนอราคา',
         'Portofolio & penawaran',
-        'Hồ sơ & báo giá'),
+        'Hồ sơ & báo giá', "Portefeuille & offerte"),
             "c4s": bt("프로젝트 사례·견적 문의", "Project cases & quote request", "プロジェクト事例・見積相談", "项目案例与报价咨询",
                       "Casos y solicitud de presupuesto", "Études de cas et demande de devis", "प्रोजेक्ट केस और कोटेशन अनुरोध",
         'Projektbeispiele & Angebotsanfrage',
@@ -1037,7 +1037,7 @@ PRESETS = {
         'Casi studio e richiesta preventivo',
         'ตัวอย่างโปรเจกต์และขอใบเสนอราคา',
         'Contoh proyek & permintaan penawaran',
-        'Dự án tiêu biểu & yêu cầu báo giá'),
+        'Dự án tiêu biểu & yêu cầu báo giá', "Projectcases & offerteaanvraag"),
             "c5n": bt("카카오톡·전화", "KakaoTalk · Phone", "KakaoTalk・電話", "KakaoTalk·电话",
                       "KakaoTalk · Teléfono", "KakaoTalk · Téléphone", "KakaoTalk · फ़ोन",
         'KakaoTalk · Telefon',
@@ -1046,7 +1046,7 @@ PRESETS = {
         'KakaoTalk · Telefono',
         'KakaoTalk · โทรศัพท์',
         'KakaoTalk · Telepon',
-        'KakaoTalk · Điện thoại'),
+        'KakaoTalk · Điện thoại', "KakaoTalk · Telefoon"),
             "c5s": bt("대표번호 연결", "Main line", "代表番号につながる", "直达代表电话",
                       "Línea principal", "Ligne principale", "मुख्य नंबर से जुड़ें",
         'Zentrale',
@@ -1055,7 +1055,7 @@ PRESETS = {
         'Linea principale',
         'ต่อสายหลัก',
         'Nomor utama',
-        'Kết nối số chính'),
+        'Kết nối số chính', "Hoofdlijn"),
         },
     },
     "d": {
@@ -1071,7 +1071,7 @@ PRESETS = {
         'L',
         'ล',
         'L',
-        'L'),
+        'L', "L"),
             "docCard": bt(
                 "체험용 데모 전자명함 — 최유나 대표 · 루미에르 샵",
                 "Demo digital card — Yuna Choi · Lumière Shop",
@@ -1086,7 +1086,7 @@ PRESETS = {
         'Biglietto digitale demo — Yuna Choi, Fondatrice · Lumière Shop',
         'นามบัตรดิจิทัลเดโม — ชเว ยู-นา ผู้ก่อตั้ง · ลูมิแยร์ ช็อป',
         'Kartu digital demo — Yuna Choi, Pendiri · Lumière Shop',
-        'Danh thiếp số demo — Choi Yu-na, Nhà sáng lập · Lumière Shop'),
+        'Danh thiếp số demo — Choi Yu-na, Nhà sáng lập · Lumière Shop', "Demo digitale kaart — Yuna Choi · Lumière-winkel"),
             "docHub": bt(
                 "체험용 데모 링크허브 — 최유나 대표 · 루미에르 샵",
                 "Demo link hub — Yuna Choi · Lumière Shop",
@@ -1101,7 +1101,7 @@ PRESETS = {
         'Hub di link demo — Yuna Choi, Fondatrice · Lumière Shop',
         'ฮับลิงก์เดโม — ชเว ยู-นา ผู้ก่อตั้ง · ลูมิแยร์ ช็อป',
         'Hub tautan demo — Yuna Choi, Pendiri · Lumière Shop',
-        'Hub liên kết demo — Choi Yu-na, Nhà sáng lập · Lumière Shop'),
+        'Hub liên kết demo — Choi Yu-na, Nhà sáng lập · Lumière Shop', "Demo linkhub — Yuna Choi · Lumière-winkel"),
         },
         "t": {
             "brand": bt("루미에르 샵", "Lumière Shop", "ルミエールショップ", "LUMIÈRE SHOP",
@@ -1112,7 +1112,7 @@ PRESETS = {
         'Lumière Shop',
         'ลูมิแยร์ ช็อป',
         'Lumière Shop',
-        'Lumière Shop'),
+        'Lumière Shop', "Lumière-winkel"),
             "name": bt("최유나", "Yuna Choi", "チェ・ユナ", "崔宥娜",
                        "Yuna Choi", "Yuna Choi", "यूना चोई",
         'Yuna Choi',
@@ -1121,7 +1121,7 @@ PRESETS = {
         'Yuna Choi',
         'ชเว ยู-นา',
         'Yuna Choi',
-        'Choi Yu-na'),
+        'Choi Yu-na', "Yuna Choi"),
             "role": bt("대표", "Founder", "代表", "主理人", "Fundadora", "Fondatrice", "संस्थापक",
         'Gründerin',
         'المؤسِّسة',
@@ -1129,7 +1129,7 @@ PRESETS = {
         'Fondatrice',
         'ผู้ก่อตั้ง',
         'Pendiri',
-        'Nhà sáng lập'),
+        'Nhà sáng lập', "Oprichter"),
             "tagline": bt(
                 "매일을 반짝이게 하는 글로벌 뷰티 셀렉트 숍",
                 "A global beauty select shop that brightens every day",
@@ -1144,7 +1144,7 @@ PRESETS = {
         'Una select shop globale di bellezza che illumina ogni giorno',
         'ร้านบิวตี้ซีเลกต์ระดับโลกที่ทำให้ทุกวันเปล่งประกาย',
         'Toko kecantikan select global yang membuat setiap hari bersinar',
-        'Cửa hàng tuyển chọn làm đẹp toàn cầu giúp mỗi ngày thêm rạng rỡ'),
+        'Cửa hàng tuyển chọn làm đẹp toàn cầu giúp mỗi ngày thêm rạng rỡ', "Een wereldwijde beauty select-winkel die elke dag opfleurt"),
             "intro": bt(
                 "신상 뷰티·라이프스타일 아이템을 큐레이션하는 온라인 셀렉트 숍입니다. 인스타그램 DM과 카카오톡으로 주문·제휴 문의를 받습니다.",
                 "An online select shop curating new beauty and lifestyle items. Orders and partnership inquiries via Instagram DM and KakaoTalk.",
@@ -1159,7 +1159,7 @@ PRESETS = {
         'Una select shop online che seleziona novità di bellezza e lifestyle. Ordini e partnership via DM Instagram e KakaoTalk.',
         'ร้านซีเลกต์ออนไลน์ที่คัดสรรสินค้าความงามและไลฟ์สไตล์มาใหม่ รับออเดอร์และสอบถามความร่วมมือทาง Instagram DM และ KakaoTalk',
         'Toko select online yang mengkurasi produk kecantikan dan gaya hidup terbaru. Pesanan dan kemitraan lewat DM Instagram dan KakaoTalk.',
-        'Cửa hàng select online tuyển chọn sản phẩm làm đẹp và phong cách sống mới. Nhận đơn và đề xuất hợp tác qua Instagram DM và KakaoTalk.'),
+        'Cửa hàng select online tuyển chọn sản phẩm làm đẹp và phong cách sống mới. Nhận đơn và đề xuất hợp tác qua Instagram DM và KakaoTalk.', "Een online selecte winkel met nieuwe beauty- en lifestyle-artikelen. Bestellingen en partnerschapsvragen via Instagram DM en KakaoTalk."),
             "link_portfolio": bt(
                 "신상품 컬렉션 보기 →",
                 "See the new collection →",
@@ -1174,7 +1174,7 @@ PRESETS = {
         'Vedi la nuova collezione →',
         'ดูคอลเลกชันสินค้าใหม่ →',
         'Lihat koleksi terbaru →',
-        'Xem bộ sưu tập mới →'),
+        'Xem bộ sưu tập mới →', "Bekijk de nieuwe collectie →"),
             "q1": bt("신상품 문의", "New arrivals", "新作のお問い合わせ", "新品咨询",
                      "Novedades", "Nouveautés", "नए प्रोडक्ट",
         'Neuheiten',
@@ -1183,7 +1183,7 @@ PRESETS = {
         'Novità',
         'สินค้าใหม่',
         'Produk baru',
-        'Sản phẩm mới'),
+        'Sản phẩm mới', "Nieuwkomers"),
             "q2": bt("인스타 DM", "Instagram DM", "Instagram DM", "Instagram 私信",
                      "DM de Instagram", "DM Instagram", "Instagram DM",
         'Instagram DM',
@@ -1192,7 +1192,7 @@ PRESETS = {
         'DM Instagram',
         'Instagram DM',
         'DM Instagram',
-        'Instagram DM'),
+        'Instagram DM', "Instagram-DM"),
             "q3": bt("오시는 길", "Visit us", "アクセス", "来访路线",
                      "Visítanos", "Nous rendre visite", "पहुँचने का रास्ता",
         'Besuch',
@@ -1201,7 +1201,7 @@ PRESETS = {
         'Vieni a trovarci',
         'เส้นทาง',
         'Kunjungi kami',
-        'Đến cửa hàng'),
+        'Đến cửa hàng', "Bezoek ons"),
             "c1n": bt("공식 홈페이지", "Official website", "公式サイト", "官方网站", "Web oficial", "Site officiel", "आधिकारिक वेबसाइट",
         'Offizielle Website',
         'الموقع الرسمي',
@@ -1209,7 +1209,7 @@ PRESETS = {
         'Sito ufficiale',
         'เว็บไซต์ทางการ',
         'Situs resmi',
-        'Trang chính thức'),
+        'Trang chính thức', "Officiële website"),
             "c1s": bt("신상품 컬렉션", "New arrivals collection", "新作コレクション", "新品系列",
                       "Colección de novedades", "Collection nouveautés", "नए प्रोडक्ट का कलेक्शन",
         'Neue Kollektion',
@@ -1218,7 +1218,7 @@ PRESETS = {
         'Collezione novità',
         'คอลเลกชันสินค้าใหม่',
         'Koleksi terbaru',
-        'Bộ sưu tập mới'),
+        'Bộ sưu tập mới', "Nieuwkomerscollectie"),
             "c2n": bt("유튜브", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube",
         'YouTube',
         'YouTube',
@@ -1226,7 +1226,7 @@ PRESETS = {
         'YouTube',
         'YouTube',
         'YouTube',
-        'YouTube'),
+        'YouTube', "YouTube"),
             "c2s": bt("언박싱·리뷰 영상", "Unboxing & review videos", "開封・レビュー動画", "开箱与测评视频",
                       "Vídeos de unboxing y reseñas", "Vidéos unboxing et avis", "अनबॉक्सिंग और रिव्यू वीडियो",
         'Unboxing- & Review-Videos',
@@ -1235,7 +1235,7 @@ PRESETS = {
         'Video unboxing e recensioni',
         'วิดีโอแกะกล่องและรีวิว',
         'Video unboxing & ulasan',
-        'Video đập hộp & đánh giá'),
+        'Video đập hộp & đánh giá', "Video's uitpakken en beoordelen"),
             "c3n": bt("인스타그램", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram",
         'Instagram',
         'Instagram',
@@ -1243,7 +1243,7 @@ PRESETS = {
         'Instagram',
         'Instagram',
         'Instagram',
-        'Instagram'),
+        'Instagram', "Instagram"),
             "c3s": bt("신제품·이벤트", "New drops & events", "新商品・イベント", "新品与活动",
                       "Novedades y eventos", "Nouveautés et événements", "नए प्रोडक्ट और इवेंट",
         'Neuheiten & Events',
@@ -1252,7 +1252,7 @@ PRESETS = {
         'Nuovi arrivi ed eventi',
         'สินค้าใหม่และอีเวนต์',
         'Produk baru & acara',
-        'Sản phẩm mới & sự kiện'),
+        'Sản phẩm mới & sự kiện', "Nieuwe drops en evenementen"),
             "c4n": bt("제휴·입점 문의", "Brand partnership", "提携・入荷のご相談", "合作·入驻咨询",
                       "Colaboración de marcas", "Partenariat de marque", "ब्रांड साझेदारी",
         'Markenpartnerschaft',
@@ -1261,7 +1261,7 @@ PRESETS = {
         'Partnership di marca',
         'ร่วมมือและนำสินค้ามาขาย',
         'Kemitraan merek',
-        'Hợp tác thương hiệu'),
+        'Hợp tác thương hiệu', "Merkpartnerschap"),
             "c4s": bt("브랜드 제휴 문의", "Brand partnership inquiries", "ブランド提携のご相談", "品牌合作咨询",
                       "Consultas de colaboración entre marcas", "Demandes de partenariat de marque", "ब्रांड साझेदारी से जुड़ी बातचीत",
         'Anfragen zur Markenpartnerschaft',
@@ -1270,7 +1270,7 @@ PRESETS = {
         'Richieste di partnership di marca',
         'สอบถามความร่วมมือด้านแบรนด์',
         'Pertanyaan kemitraan merek',
-        'Liên hệ hợp tác thương hiệu'),
+        'Liên hệ hợp tác thương hiệu', "Vragen over merkpartnerschappen"),
             "c5n": bt("카카오톡·전화", "KakaoTalk · Phone", "KakaoTalk・電話", "KakaoTalk·电话",
                       "KakaoTalk · Teléfono", "KakaoTalk · Téléphone", "KakaoTalk · फ़ोन",
         'KakaoTalk · Telefon',
@@ -1279,7 +1279,7 @@ PRESETS = {
         'KakaoTalk · Telefono',
         'KakaoTalk · โทรศัพท์',
         'KakaoTalk · Telepon',
-        'KakaoTalk · Điện thoại'),
+        'KakaoTalk · Điện thoại', "KakaoTalk · Telefoon"),
             "c5s": bt("주문 상담 연결", "Order inquiries", "ご注文のご相談", "订购咨询",
                       "Consultas de pedidos", "Questions sur les commandes", "ऑर्डर संबंधी सलाह",
         'Bestellberatung',
@@ -1288,7 +1288,7 @@ PRESETS = {
         'Assistenza ordini',
         'ติดต่อสอบถามการสั่งซื้อ',
         'Konsultasi pesanan',
-        'Liên hệ tư vấn đặt hàng'),
+        'Liên hệ tư vấn đặt hàng', "Bestel vragen"),
         },
     },
 }
@@ -1613,7 +1613,7 @@ CARD_JS = r"""
     toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2800);
   }
 
-  /* 14개국어 전환 */
+  /* 15개국어 전환 */
   var langButtons = document.querySelectorAll('[data-lang]');
   Array.prototype.forEach.call(langButtons, function (b) {
     b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
@@ -1876,7 +1876,7 @@ def _card_html(payload):
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F4ECE0">
 <title>{b['docCard']['ko']} | EVOLVE GATE</title>
-<meta name="description" content="14개국어 디지털 명함 실제 체험용 데모 샘플 — 가상의 인물입니다.">
+<meta name="description" content="15개국어 디지털 명함 실제 체험용 데모 샘플 — 가상의 인물입니다.">
 <link rel="icon" href="/deals/assets/logo.jpg">
 <style>{SAMPLE_CSS}</style>
 </head>
@@ -1892,7 +1892,7 @@ def _card_html(payload):
       <span class="mark" id="brandMark" data-p="mark" aria-hidden="true">{b['mark']}</span>
       <div class="brandtxt"><strong data-p="brand">{t['brand']}</strong><span data-p="brandSub">{b['brandSub']}</span></div>
     </header>
-    <nav class="langbar" role="group" aria-label="Language · 14 languages">
+    <nav class="langbar" role="group" aria-label="Language · 15 languages">
       {_langbar()}
     </nav>
     <div class="theme-row" role="group" aria-label="Theme">
@@ -1994,7 +1994,7 @@ def _hub_html(payload):
       <span class="mark" data-p="mark" aria-hidden="true">{b['mark']}</span>
       <div class="brandtxt"><strong data-p="brand">{t['brand']}</strong><span data-p="brandSub">{b['brandSub']}</span></div>
     </header>
-    <nav class="langbar" role="group" aria-label="Language · 14 languages">
+    <nav class="langbar" role="group" aria-label="Language · 15 languages">
       {_langbar()}
     </nav>
     <div class="theme-row" role="group" aria-label="Theme">
