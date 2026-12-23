@@ -37,20 +37,20 @@
   <style>
     :root, html[data-theme="light"] {
       color-scheme: light;
-      --ink: #0C3B2E; --ink-rgb: 12, 59, 46;
-      --ink-2: #21473A;
-      --paper: #F7FAF8; --paper-rgb: 247, 250, 248;
-      --paper-2: #EEF5F0; --paper2-rgb: 238, 245, 240;
+      --ink: #172A24; --ink-rgb: 23, 42, 36;
+      --ink-2: #2E423A;
+      --paper: #F4ECE0; --paper-rgb: 244, 236, 224;
+      --paper-2: #EFE5D5; --paper2-rgb: 239, 229, 213;
       --white: #FFFFFF;
-      --gold: #087A48;
-      --gold-lt: #077646;
-      --gold-soft: #DFF3E8;
-      --muted: #4A6258;
-      --muted-2: #5B7268;
+      --gold: #0A6F45;
+      --gold-lt: #087A48;
+      --gold-soft: #F2E9D8;
+      --muted: #5C5F50;
+      --muted-2: #6C6553;
       --danger: #7E1A1A;
       --warn: #8F2F1C;
-      --line: rgba(12,59,46,.14);
-      --line-strong: rgba(12,59,46,.26);
+      --line: rgba(110, 88, 54, .24);
+      --line-strong: rgba(110, 88, 54, .38);
       --serif: "Didot", "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
       --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --max: 1180px;
@@ -74,20 +74,20 @@
     }
     html[data-theme="dark"] {
       color-scheme: dark;
-      --ink: #F4F7F5; --ink-rgb: 244, 247, 245;
-      --ink-2: #CBE3DC;
-      --paper: #082924; --paper-rgb: 8, 41, 36;
-      --paper-2: #0F3D35; --paper2-rgb: 15, 61, 53;
-      --white: #0F3D35;
+      --ink: #F4F7FB; --ink-rgb: 244, 247, 251;
+      --ink-2: #C8D8EC;
+      --paper: #0A192F; --paper-rgb: 10, 25, 47;
+      --paper-2: #132B4F; --paper2-rgb: 19, 43, 79;
+      --white: #132B4F;
       --gold: #D6B46C;
       --gold-lt: #E6C98A;
       --gold-soft: rgba(214, 180, 108, .16);
-      --muted: #A6CEC2;
-      --muted-2: #8AB7AA;
+      --muted: #9FB4D0;
+      --muted-2: #859BB9;
       --danger: #FF9E9E;
       --warn: #FFC9A0;
-      --line: rgba(244, 247, 245, .14);
-      --line-strong: rgba(244, 247, 245, .28);
+      --line: rgba(244, 247, 251, .14);
+      --line-strong: rgba(244, 247, 251, .28);
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -695,8 +695,8 @@
     .se-theme button[aria-pressed="true"] { color: var(--white); }
     .se-theme [data-se-theme]::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(8, 30, 24, .16); }
     .se-theme [data-se-theme="green"]::before { background: linear-gradient(135deg, #BFE6D3 0 50%, #FFFFFF 50% 100%); }
-    .se-theme [data-se-theme="light"]::before { background: linear-gradient(135deg, #FFFFFF 0 50%, #0EA860 50% 100%); }
-    .se-theme [data-se-theme="dark"]::before { background: linear-gradient(135deg, #0F3D35 0 50%, #D6B46C 50% 100%); }
+    .se-theme [data-se-theme="light"]::before { background: linear-gradient(135deg, #EFE5D5 0 50%, #C9A24D 50% 100%); }
+    .se-theme [data-se-theme="dark"]::before { background: linear-gradient(135deg, #0E2240 0 50%, #D6B46C 50% 100%); }
     html[data-theme="dark"] .ribbon { background: var(--paper-2); color: var(--gold); border-bottom: 1px solid var(--line); }
     @media (max-width: 760px) { .se-theme button { padding: 4px 6px; font-size: 9px; } .se-theme button span { display: none; } .se-theme [data-se-theme]::before { margin-right: 0; } }
   </style>
@@ -1676,7 +1676,7 @@
 (function(){
   var root = document.documentElement, KEY = "se-theme";
   var meta = document.querySelector('meta[name="theme-color"]');
-  var BG = { light: "#FAF7F1", green: "#062A22", dark: "#0B0A08" };
+  var BG = { light: "#F4ECE0", green: "#E8F5EE", dark: "#0A192F" };
   function paint(t){
     if (t !== "light" && t !== "dark" && t !== "green") { t = "light"; }
     root.setAttribute("data-theme", t);

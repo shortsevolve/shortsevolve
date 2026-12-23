@@ -900,16 +900,16 @@ def build_json_ld(data, code, slots=None, currency="USD", page_url=None):
 CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 쇼룸 v3.0 (아이보리·샴페인 골드·딥 포레스트 · 에메랄드·골드 글래스 아틀리에) ── */
   :root{
     color-scheme: light;
-    --bg:#F7FAF8; --bg2:#EEF5F0; --paper:#FFFFFF; --card:#FFFFFF;
-    --ink:#0C3B2E; --ink2:#21473A; --muted:#4A6258; --muted2:#5B7268;
-    --gold:#087A48; --gold2:#077646; --gold-rgb:10,135,80; --gold2-rgb:6,160,92; --goldsoft:rgba(var(--gold-rgb),.10); --goldline:rgba(var(--gold-rgb),.30);
+    --bg:#F4ECE0; --bg2:#EFE5D5; --paper:#FFFFFF; --card:#FBF7F0;
+    --ink:#172A24; --ink2:#2E423A; --muted:#5C5F50; --muted2:#6C6553;
+    --gold:#0A6F45; --gold2:#087A48; --gold-rgb:10,111,69; --gold2-rgb:8,122,72; --goldsoft:rgba(var(--gold-rgb),.10); --goldline:rgba(171,134,72,.44);
     --coral:#C4452C; --coraldeep:#A8381F; --coralsoft:#FBEDE7; --coralink:#B03A22;
-    --line:#E1EEE7; --line2:#EDF5F0; --danger:#B3261E; --ok:#087A48;
-    --glass:rgba(255,255,255,.78); --glass-soft:rgba(255,255,255,.56); --glass-line:rgba(var(--gold-rgb),.26); --glass-hi:rgba(255,255,255,.90);
-    --glow-emerald:rgba(var(--gold-rgb),.14); --glow-gold:rgba(var(--gold-rgb),.10);
-    --grid-line:rgba(12,59,46,.04);
-    --shadow:0 16px 40px rgba(12,59,46,.08);
-    --shadow-lg:0 32px 78px rgba(12,59,46,.12);
+    --line:rgba(110,88,54,.22); --line2:rgba(110,88,54,.10); --danger:#B3261E; --ok:#0A6F45;
+    --glass:rgba(255,253,248,.80); --glass-soft:rgba(255,253,248,.56); --glass-line:rgba(171,134,72,.36); --glass-hi:rgba(255,255,255,.92);
+    --glow-emerald:rgba(20,130,85,.08); --glow-gold:rgba(171,134,72,.12);
+    --grid-line:rgba(110,88,54,.05);
+    --shadow:0 16px 40px rgba(80,58,28,.08);
+    --shadow-lg:0 32px 78px rgba(80,58,28,.12);
     --ease:cubic-bezier(.2,.7,.2,1);
     --serif:Georgia,"Noto Serif JP","Noto Serif SC","Noto Serif",serif;
     --navh:60px;
@@ -949,7 +949,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .nav-partner:active{transform:none}
 
   /* ── 언어 레일 (14개국어 · 글롭 드롭다운) ── */
-  .lang-rail{border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.65), rgba(247,250,248,0)); z-index:55}
+  .lang-rail{border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.65), rgba(244,236,224,0)); z-index:55}
   .lang-nav{position:relative; display:flex; align-items:center; justify-content:flex-end; width:min(1120px,100% - 40px); margin-inline:auto; padding:7px 0}
   .lang-toggle{display:inline-flex; align-items:center; gap:7px; min-height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:11.5px; font-weight:800; line-height:1; letter-spacing:.01em; cursor:pointer; white-space:nowrap; transition:border-color .16s ease, color .16s ease, background-color .16s ease, box-shadow .16s ease}
   .lang-toggle:hover, .lang-toggle[aria-expanded="true"]{border-color:var(--gold2)}
@@ -983,14 +983,14 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .cf-frame{position:relative; z-index:1; aspect-ratio:9/16; padding:6px; border-radius:30px; overflow:hidden;
     background:linear-gradient(155deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.58) 24%, rgba(var(--gold-rgb),.46) 62%, rgba(255,255,255,.74) 100%);
     box-shadow:0 34px 74px rgba(46,60,48,.22), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
-  .cf-frame video{position:relative; display:block; width:100%; height:100%; object-fit:cover; border-radius:24px; background:#0B1E18}
+  .cf-frame video{position:relative; display:block; width:100%; height:100%; object-fit:cover; border-radius:24px; background:#0C1D36}
   .cf-glass{position:absolute; inset:6px; border-radius:24px; pointer-events:none; background:linear-gradient(150deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.05) 20%, transparent 42%, transparent 78%, rgba(var(--gold-rgb),.12) 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
   .cf-sheen{position:absolute; top:-20%; bottom:-20%; width:42%; left:-70%; pointer-events:none; background:linear-gradient(100deg, transparent, rgba(255,255,255,.3), transparent); transform:skewX(-16deg); animation:cf-sheen 8s ease-in-out infinite}
   @keyframes cf-sheen{0%,58%{left:-70%} 88%,100%{left:140%}}
   .cf-corner{position:absolute; z-index:2; width:22px; height:22px; border:1.5px solid var(--gold2); pointer-events:none; opacity:.9}
   .cf-corner-tl{left:-7px; top:-7px; border-right:0; border-bottom:0; border-radius:9px 0 0 0}
   .cf-corner-br{right:-7px; bottom:-7px; border-left:0; border-top:0; border-radius:0 0 9px 0}
-  .cf-pill{position:absolute; z-index:3; top:16px; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; justify-content:center; gap:6px; width:max-content; max-width:calc(100% - 24px); padding:5px 10px; border-radius:999px; border:1px solid var(--glass-line); background:rgba(8,28,22,.62); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); color:#F8F3E4; font-size:9.5px; font-weight:800; letter-spacing:.14em; line-height:1.25; text-align:center; white-space:normal; box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+  .cf-pill{position:absolute; z-index:3; top:16px; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; justify-content:center; gap:6px; width:max-content; max-width:calc(100% - 24px); padding:5px 10px; border-radius:999px; border:1px solid var(--glass-line); background:rgba(10,22,40,.62); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); color:#F8F3E4; font-size:9.5px; font-weight:800; letter-spacing:.14em; line-height:1.25; text-align:center; white-space:normal; box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
   .cf-pill i{width:5px; height:5px; border-radius:50%; background:var(--gold-2); box-shadow:0 0 0 3px rgba(var(--gold2-rgb),.22)}
   .hero-cf figcaption{margin-top:10px; display:flex; align-items:center; justify-content:center; gap:6px; font-size:10.5px; font-weight:700; letter-spacing:.02em; color:var(--muted); text-align:center}
   .hero-cf figcaption b{color:var(--gold2); font-variant-numeric:tabular-nums; font-weight:800}
@@ -1011,7 +1011,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .card{background:var(--paper); border:1px solid var(--goldline); border-radius:26px; overflow:hidden; box-shadow:var(--shadow-lg)}
   .card .media{padding:22px 22px 24px; background:linear-gradient(180deg,#F8F1E3 0%,#F1E7D3 100%); border-inline-end:1px solid var(--goldline); display:flex; flex-direction:column; gap:14px; min-width:0; align-items:center; justify-content:center}
   .media-stage{position:relative; width:100%; max-width:300px; margin:0 auto; aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:#EADCC0; border:1px solid var(--goldline); box-shadow:0 16px 36px rgba(84,62,24,.16)}
-  .media-stage video, .media-stage img{width:100%; height:100%; object-fit:cover; display:block; background:#0B1E18}
+  .media-stage video, .media-stage img{width:100%; height:100%; object-fit:cover; display:block; background:#0C1D36}
   .card .body{padding:32px 36px 30px; display:flex; flex-direction:column; min-width:0}
   .card .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .slot-tag{display:inline-flex; align-items:center; gap:6px; align-self:flex-start; font-size:11px; font-weight:800; letter-spacing:.04em; color:var(--gold2); background:var(--goldsoft); border:1px solid var(--goldline); padding:6px 12px; border-radius:999px; line-height:1.35}
@@ -1210,71 +1210,71 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .theme-switch button:hover{color:var(--ink); background:var(--bg2)}
   .theme-switch button[aria-pressed="true"]{background:var(--goldsoft); color:var(--gold2); box-shadow:inset 0 0 0 1px var(--goldline)}
   .theme-switch button:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
-  .theme-switch .ts-dot{display:block; width:12px; height:12px; border-radius:50%; flex:0 0 auto; box-shadow:inset 0 0 0 1px rgba(8,30,24,.14), 0 0 0 1px rgba(255,255,255,.28)}
+  .theme-switch .ts-dot{display:block; width:12px; height:12px; border-radius:50%; flex:0 0 auto; box-shadow:inset 0 0 0 1px rgba(10,20,36,.14), 0 0 0 1px rgba(255,255,255,.28)}
   .theme-switch .ts-g{background:linear-gradient(135deg,#BFE6D3 0 50%,#FFFFFF 50% 100%)}
-  .theme-switch .ts-l{background:linear-gradient(135deg,#FFFFFF 0 50%,#0EA860 50% 100%)}
-  .theme-switch .ts-d{background:linear-gradient(135deg,#0F3D35 0 50%,#D6B46C 50% 100%)}
-  .theme-switch button[aria-pressed="true"] .ts-dot{box-shadow:inset 0 0 0 1px rgba(8,30,24,.16), 0 0 0 2px var(--goldsoft)}
+  .theme-switch .ts-l{background:linear-gradient(135deg,#EFE5D5 0 50%,#C9A24D 50% 100%)}
+  .theme-switch .ts-d{background:linear-gradient(135deg,#0E2240 0 50%,#D6B46C 50% 100%)}
+  .theme-switch button[aria-pressed="true"] .ts-dot{box-shadow:inset 0 0 0 1px rgba(10,20,36,.16), 0 0 0 2px var(--goldsoft)}
   @media (max-width:640px){
     .theme-switch{padding:0 2px; gap:1px}
     .theme-switch button{min-width:32px; min-height:44px; padding:0 4px}
     .theme-switch button span{display:none}
   }
 
-  /* ── 다크: 딥 포레스트 다크 (#082924 ~ #0B332C · 카드 #0F3D35) ── */
+  /* ── 다크: 딥 포레스트 다크 (#0A192F ~ #0E2240 · 카드 #132B4F) ── */
   html[data-theme="dark"]{
     color-scheme:dark;
-    --bg:#082924; --bg2:#0C3830; --paper:#0F3D35; --card:#0F3D35;
-    --ink:#F4F7F5; --ink2:#CBE3DC; --muted:#B3D9CD; --muted2:#A3CBBF;
+    --bg:#0A192F; --bg2:#0E2240; --paper:#132B4F; --card:#132B4F;
+    --ink:#F4F7FB; --ink2:#C8D8EC; --muted:#9FB4D0; --muted2:#859BB9;
     --gold:#D6B46C; --gold2:#E6C98A; --gold-rgb:214,180,108; --gold2-rgb:230,201,138; --goldsoft:rgba(var(--gold-rgb),.16); --goldline:rgba(var(--gold-rgb),.36);
     --coral:#BE4A32; --coraldeep:#A83C26; --coralsoft:rgba(242,107,82,.16); --coralink:#FFB3A0;
-    --line:rgba(244,247,245,.12); --line2:rgba(244,247,245,.07); --danger:#FF9E9E; --ok:#7FE3C0;
-    --glass:rgba(8,44,38,.55); --glass-soft:rgba(244,247,245,.05); --glass-line:rgba(var(--gold-rgb),.26); --glass-hi:rgba(255,255,255,.12);
-    --glow-emerald:rgba(52,211,153,.16); --glow-gold:rgba(var(--gold-rgb),.16); --grid-line:rgba(244,247,245,.05);
+    --line:rgba(244,247,251,.12); --line2:rgba(244,247,251,.07); --danger:#FF9E9E; --ok:#7FE3C0;
+    --glass:rgba(10,25,47,.55); --glass-soft:rgba(244,247,251,.05); --glass-line:rgba(var(--gold-rgb),.26); --glass-hi:rgba(255,255,255,.12);
+    --glow-emerald:rgba(86,144,240,.16); --glow-gold:rgba(var(--gold-rgb),.16); --grid-line:rgba(244,247,251,.05);
     --shadow:0 16px 40px rgba(0,0,0,.45); --shadow-lg:0 32px 78px rgba(0,0,0,.55);
   }
-  html[data-theme="dark"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(52,211,153,.10) 0%, rgba(8,41,36,0) 70%) no-repeat, var(--bg)}
-  html[data-theme="dark"] .topbar{background:rgba(8,41,36,.88)}
-  html[data-theme="dark"] .lang-rail{background:linear-gradient(180deg, rgba(11,51,44,.6), rgba(8,41,36,0))}
+  html[data-theme="dark"] body{background:radial-gradient(900px 320px at 50% -140px, rgba(86,144,240,.10) 0%, rgba(10,25,47,0) 70%) no-repeat, var(--bg)}
+  html[data-theme="dark"] .topbar{background:rgba(10,25,47,.88)}
+  html[data-theme="dark"] .lang-rail{background:linear-gradient(180deg, rgba(14,34,64,.6), rgba(10,25,47,0))}
   html[data-theme="dark"] .lang-toggle{background:var(--paper); color:var(--ink); border-color:var(--line)}
-  html[data-theme="dark"] .lang-menu{background:#11473D; border-color:var(--goldline)}
+  html[data-theme="dark"] .lang-menu{background:#183060; border-color:var(--goldline)}
   html[data-theme="dark"] .lang-menu a{color:var(--ink2)}
-  html[data-theme="dark"] .lang-menu a:hover{background:rgba(var(--gold2-rgb),.14); color:#F2FBF7}
+  html[data-theme="dark"] .lang-menu a:hover{background:rgba(var(--gold2-rgb),.14); color:#F4F7FB}
   html[data-theme="dark"] .lang-menu a.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   html[data-theme="dark"] .nav-partner{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A}
   html[data-theme="dark"] .nav-partner:hover{background:#C9472F; color:#fff}
-  html[data-theme="dark"] .hero-tag{background:rgba(242,251,247,.06)}
-  html[data-theme="dark"] .cf-frame{background:linear-gradient(155deg, rgba(242,251,247,.16) 0%, rgba(242,251,247,.05) 24%, rgba(var(--gold2-rgb),.34) 62%, rgba(242,251,247,.06) 100%); box-shadow:0 34px 74px rgba(0,0,0,.65), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
+  html[data-theme="dark"] .hero-tag{background:rgba(244,247,251,.06)}
+  html[data-theme="dark"] .cf-frame{background:linear-gradient(155deg, rgba(244,247,251,.16) 0%, rgba(244,247,251,.05) 24%, rgba(var(--gold2-rgb),.34) 62%, rgba(244,247,251,.06) 100%); box-shadow:0 34px 74px rgba(0,0,0,.65), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
   html[data-theme="dark"] .cf-corner{border-color:var(--gold)}
   html[data-theme="dark"] .card{box-shadow:0 32px 78px rgba(0,0,0,.55)}
-  html[data-theme="dark"] .card .media{background:linear-gradient(180deg,#123F37 0%,#0B332C 100%)}
-  html[data-theme="dark"] .media-stage{background:#123F37; box-shadow:0 16px 36px rgba(0,0,0,.5)}
-  html[data-theme="dark"] .coming{background:radial-gradient(120% 78% at 50% 0%, rgba(var(--gold-rgb),.18) 0%, rgba(var(--gold-rgb),0) 56%), linear-gradient(158deg,#123F37 0%,#0F3D35 46%,#0A2C26 100%)}
+  html[data-theme="dark"] .card .media{background:linear-gradient(180deg,#16325C 0%,#0E2240 100%)}
+  html[data-theme="dark"] .media-stage{background:#16325C; box-shadow:0 16px 36px rgba(0,0,0,.5)}
+  html[data-theme="dark"] .coming{background:radial-gradient(120% 78% at 50% 0%, rgba(var(--gold-rgb),.18) 0%, rgba(var(--gold-rgb),0) 56%), linear-gradient(158deg,#16325C 0%,#132B4F 46%,#0B1E39 100%)}
   html[data-theme="dark"] .coming::before{border-color:rgba(var(--gold-rgb),.42)}
   html[data-theme="dark"] .coming::after{border-color:rgba(var(--gold-rgb),.20)}
   html[data-theme="dark"] .coming-watermark{color:rgba(var(--gold-rgb),.10)}
-  html[data-theme="dark"] .coming-orn::after{background:#0F3D35}
+  html[data-theme="dark"] .coming-orn::after{background:#132B4F}
   html[data-theme="dark"] .gate-badge{border-color:rgba(255,179,160,.42)}
   html[data-theme="dark"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold)); border-color:var(--gold)}
   html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
   html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
-  html[data-theme="dark"] .bundle-box{background:linear-gradient(180deg,#123F37,#0F3D35)}
+  html[data-theme="dark"] .bundle-box{background:linear-gradient(180deg,#16325C,#132B4F)}
   html[data-theme="dark"] .bundle-box.is-mini{background:none; border:0; padding:0}
   html[data-theme="dark"] .btn{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#14110A; box-shadow:0 14px 28px rgba(0,0,0,.4)}
   html[data-theme="dark"] .btn:hover{background:#C9472F; color:#fff}
   html[data-theme="dark"] .dock .dock-cta, html[data-theme="dark"] .btn:hover, html[data-theme="dark"] .nav-partner:hover, html[data-theme="dark"] .pb-btn:hover{background:#C9472F; color:#fff}
-  html[data-theme="dark"] .trust-bar{background:linear-gradient(180deg,#0F3D35,#0B332C)}
+  html[data-theme="dark"] .trust-bar{background:linear-gradient(180deg,#132B4F,#0E2240)}
   html[data-theme="dark"] .trust-step b{background:rgba(var(--gold-rgb),.16); color:var(--gold2); border:1px solid var(--goldline)}
-  html[data-theme="dark"] .partner-banner{background:linear-gradient(90deg,#0F3D35,#082924); color:#EFE3CD}
+  html[data-theme="dark"] .partner-banner{background:linear-gradient(90deg,#132B4F,#0A192F); color:#EFE3CD}
   html[data-theme="dark"] .pb-btn{background:var(--gold2); color:#14110A}
-  html[data-theme="dark"] .modal::before{background:rgba(4,20,17,.72)}
-  html[data-theme="dark"] .panel{background:#0F3D35; box-shadow:0 40px 100px rgba(0,0,0,.6)}
-  html[data-theme="dark"] .panel-x{background:#123F37}
-  html[data-theme="dark"] .panel input{background:#061F1B; color:var(--ink); border-color:var(--line)}
-  html[data-theme="dark"] .panel select{background-color:#061F1B; color:var(--ink); border-color:var(--line)}
-  html[data-theme="dark"] .dock{background:rgba(8,41,36,.97); border-top-color:var(--goldline)}
-  html[data-theme="dark"] .dock-txt span{color:#A9D6C4}
-  html[data-theme="dark"] .dock-txt b{color:#F2FBF7}
+  html[data-theme="dark"] .modal::before{background:rgba(4,10,22,.72)}
+  html[data-theme="dark"] .panel{background:#132B4F; box-shadow:0 40px 100px rgba(0,0,0,.6)}
+  html[data-theme="dark"] .panel-x{background:#16325C}
+  html[data-theme="dark"] .panel input{background:#0D1F3A; color:var(--ink); border-color:var(--line)}
+  html[data-theme="dark"] .panel select{background-color:#0D1F3A; color:var(--ink); border-color:var(--line)}
+  html[data-theme="dark"] .dock{background:rgba(10,25,47,.97); border-top-color:var(--goldline)}
+  html[data-theme="dark"] .dock-txt span{color:#9FB4D0}
+  html[data-theme="dark"] .dock-txt b{color:#F4F7FB}
 
   /* ── 그린(1단계): 연한 그린 · 소프트 민트 (#E8F5EE ~ #DDF0E6 · 화이트 카드) ── */
   html[data-theme="green"]{
@@ -1319,20 +1319,20 @@ THEME_INIT = ('<script>/* se-theme-init — 에볼브 게이트 기본: 라이�
               'if(t!==\'light\'&&t!==\'green\'&&t!==\'dark\'){t=\'light\';}document.documentElement.setAttribute(\'data-theme\',t);})();</script>')
 
 THEME_LABELS = {
-    "ko": ("연한 그린", "화이트", "진한 그린"),
-    "en": ("Soft Green", "White", "Deep Green"),
-    "ja": ("ソフトグリーン", "ホワイト", "ディープグリーン"),
-    "zh": ("浅绿", "纯白", "深绿"),
-    "es": ("Verde suave", "Blanco", "Verde intenso"),
-    "fr": ("Vert doux", "Blanc", "Vert profond"),
-    "hi": ("सॉफ्ट ग्रीन", "व्हाइट", "डीप ग्रीन"),
-    "de": ("Sanftgrün", "Weiß", "Tiefgrün"),
-    "ar": ("أخضر ناعم", "أبيض", "أخضر داكن"),
-    "pt": ("Verde suave", "Branco", "Verde profundo"),
-    "it": ("Verde tenue", "Bianco", "Verde intenso"),
-    "th": ("เขียวอ่อน", "ขาว", "เขียวเข้ม"),
-    "id": ("Hijau lembut", "Putih", "Hijau pekat"),
-    "vi": ("Xanh nhạt", "Trắng", "Xanh đậm"),
+    "ko": ("연한 그린", "아이보리", "진한 군청"),
+    "en": ("Soft Green", "Warm Ivory", "Deep Navy"),
+    "ja": ("ソフトグリーン", "ウォームアイボリー", "ディープネイビー"),
+    "zh": ("浅绿", "暖象牙", "深海军蓝"),
+    "es": ("Verde suave", "Marfil cálido", "Azul marino profundo"),
+    "fr": ("Vert doux", "Ivoire chaud", "Bleu marine profond"),
+    "hi": ("सॉफ्ट ग्रीन", "वार्म आइवरी", "डीप नेवी"),
+    "de": ("Sanftgrün", "Warmes Elfenbein", "Tiefes Marineblau"),
+    "ar": ("أخضر ناعم", "عاجي دافئ", "كحلي داكن"),
+    "pt": ("Verde suave", "Marfim quente", "Azul-marinho profundo"),
+    "it": ("Verde tenue", "Avorio caldo", "Blu navy profondo"),
+    "th": ("เขียวอ่อน", "ไอวอรี่อุ่น", "กรมท่าเข้ม"),
+    "id": ("Hijau lembut", "Gading hangat", "Biru dongker gelap"),
+    "vi": ("Xanh nhạt", "Ngà ấm", "Xanh hải quân đậm"),
 }
 
 def theme_btn(code):
@@ -1349,7 +1349,7 @@ THEME_JS = """  <script>/* se-theme-switch — 3단계 테마 [그린 | 라이�
     var meta = document.querySelector('meta[name="theme-color"]');
     var DEFAULT = 'light';
     var LOOP = ['green', 'light', 'dark'];
-    var BG = { light: '#F7FAF8', green: '#E8F5EE', dark: '#082924' };
+    var BG = { light: '#F4ECE0', green: '#E8F5EE', dark: '#0A192F' };
     function norm(t) { return (t === 'light' || t === 'green' || t === 'dark') ? t : DEFAULT; }
     function paint(t) {
       t = norm(t);
@@ -1671,7 +1671,7 @@ def render_lang_page(data, code, ui):
 <script src="/config/se-lang-auto.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7FAF8">
+<meta name="theme-color" content="#F4ECE0">
 {robots}
 <title>{esc(ui["title"])}</title>
 <meta name="description" content="{esc(ui["sub"])}">
@@ -2007,7 +2007,7 @@ def render_ko_slot_page(data, s):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="generator" content="{GENERATOR_MARK}">
-<meta name="theme-color" content="#F7FAF8">
+<meta name="theme-color" content="#F4ECE0">
 {robots}
 <title>{esc(loc["title"])} · 에볼브 게이트 (Evolve Gate)</title>
 <meta name="description" content="{esc(loc["line"])}">
@@ -2123,7 +2123,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
 <meta name="robots" content="@@ROBOTS@@">
 <meta name="build-stamp" content="@@BUILD_STAMP@@">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F7FAF8">
+<meta name="theme-color" content="#F4ECE0">
 <title>에볼브 게이트 · 평범한 제품도 명품·왕자로 진화하는 럭셔리 글로벌 쇼룸 | 쇼츠 에볼브</title>
 <meta name="description" content="에볼브 게이트(Evolve Gate)는 이 문을 통과하면 평범한 제품도 명품·왕자로 진화하는 글로벌 공식 제휴사 쇼룸입니다. 3D 모션 로고 쇼케이스와 오늘의 5인 선수 1+4 쇼케이스. 지금은 결제 0원 오픈 알림만 받고 있습니다.">
 <link rel="canonical" href="https://shortsevolve.com/deals/">
@@ -2160,13 +2160,13 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
   /* ── 에볼브 게이트 · 럭셔리 부티크 쇼룸 (아이보리 · 화이트 / 샴페인 골드 / 딥 차콜 · 포인트 코랄) ── */
   :root{
     color-scheme: light;
-    --ivory:#F7FAF8; --ivory-2:#EEF5F0; --paper:#FFFFFF;
-    --ink:#0C3B2E; --ink-2:#21473A; --muted:#4A6258; --muted-2:#5B7268;
-    --gold:#087A48; --gold-2:#077646; --gold-rgb:10,135,80; --gold2-rgb:6,160,92; --gold-soft:rgba(var(--gold-rgb),.10); --gold-line:rgba(var(--gold-rgb),.30);
+    --ivory:#F4ECE0; --ivory-2:#EFE5D5; --paper:#FBF7F0;
+    --ink:#172A24; --ink-2:#2E423A; --muted:#5C5F50; --muted-2:#6C6553;
+    --gold:#0A6F45; --gold-2:#087A48; --gold-rgb:10,111,69; --gold2-rgb:8,122,72; --gold-soft:rgba(var(--gold-rgb),.10); --gold-line:rgba(171,134,72,.44);
     --coral:#DD5238; --coral-deep:#BF3F27; --coral-soft:#FBEDE7;
-    --line:#E1EEE7; --line-2:#EDF5F0;
-    --shadow:0 16px 40px rgba(12,59,46,.08);
-    --shadow-lg:0 32px 78px rgba(12,59,46,.12);
+    --line:rgba(110,88,54,.22); --line-2:rgba(110,88,54,.10);
+    --shadow:0 16px 40px rgba(80,58,28,.08);
+    --shadow-lg:0 32px 78px rgba(80,58,28,.12);
     --danger:#C0392B;
     --navh:64px;
   }
@@ -2457,65 +2457,65 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
   .theme-switch button:hover{color:var(--ink); background:var(--ivory-2)}
   .theme-switch button[aria-pressed="true"]{background:var(--gold-soft); color:var(--gold-2); box-shadow:inset 0 0 0 1px var(--gold-line)}
   .theme-switch button:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
-  .theme-switch .ts-dot{display:block; width:12px; height:12px; border-radius:50%; flex:0 0 auto; box-shadow:inset 0 0 0 1px rgba(8,30,24,.14), 0 0 0 1px rgba(255,255,255,.28)}
+  .theme-switch .ts-dot{display:block; width:12px; height:12px; border-radius:50%; flex:0 0 auto; box-shadow:inset 0 0 0 1px rgba(10,20,36,.14), 0 0 0 1px rgba(255,255,255,.28)}
   .theme-switch .ts-g{background:linear-gradient(135deg,#BFE6D3 0 50%,#FFFFFF 50% 100%)}
-  .theme-switch .ts-l{background:linear-gradient(135deg,#FFFFFF 0 50%,#0EA860 50% 100%)}
-  .theme-switch .ts-d{background:linear-gradient(135deg,#0F3D35 0 50%,#D6B46C 50% 100%)}
-  .theme-switch button[aria-pressed="true"] .ts-dot{box-shadow:inset 0 0 0 1px rgba(8,30,24,.16), 0 0 0 2px var(--gold-soft)}
+  .theme-switch .ts-l{background:linear-gradient(135deg,#EFE5D5 0 50%,#C9A24D 50% 100%)}
+  .theme-switch .ts-d{background:linear-gradient(135deg,#0E2240 0 50%,#D6B46C 50% 100%)}
+  .theme-switch button[aria-pressed="true"] .ts-dot{box-shadow:inset 0 0 0 1px rgba(10,20,36,.16), 0 0 0 2px var(--gold-soft)}
 
-  /* ── 다크: 딥 포레스트 다크 (#082924 ~ #0B332C · 카드 #0F3D35) ── */
+  /* ── 다크: 딥 포레스트 다크 (#0A192F ~ #0E2240 · 카드 #132B4F) ── */
   html[data-theme="dark"]{
     color-scheme:dark;
-    --ivory:#082924; --ivory-2:#0C3830; --paper:#0F3D35;
-    --ink:#F4F7F5; --ink-2:#CBE3DC; --muted:#A6CEC2; --muted-2:#8AB7AA;
+    --ivory:#0A192F; --ivory-2:#0E2240; --paper:#132B4F;
+    --ink:#F4F7FB; --ink-2:#C8D8EC; --muted:#9FB4D0; --muted-2:#859BB9;
     --gold:#D6B46C; --gold-2:#E6C98A; --gold-rgb:214,180,108; --gold2-rgb:230,201,138; --gold-soft:rgba(var(--gold-rgb),.14); --gold-line:rgba(var(--gold-rgb),.34);
     --coral:#F26B52; --coral-deep:#D9553D; --coral-soft:rgba(242,107,82,.14);
-    --line:rgba(244,247,245,.10); --line-2:rgba(244,247,245,.06);
+    --line:rgba(244,247,251,.10); --line-2:rgba(244,247,251,.06);
     --shadow:0 16px 40px rgba(0,0,0,.45);
     --shadow-lg:0 32px 78px rgba(0,0,0,.55);
     --danger:#FF9E9E;
   }
-  html[data-theme="dark"] .topbar{background:rgba(8,41,36,.88)}
+  html[data-theme="dark"] .topbar{background:rgba(10,25,47,.88)}
   html[data-theme="dark"] .nav-partner{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A}
   html[data-theme="dark"] .nav-partner:hover{background:#C9472F; color:#fff}
-  html[data-theme="dark"] .theme-switch{background:#0F3D35}
-  html[data-theme="dark"] .hero-tag{background:rgba(242,251,247,.06)}
-  html[data-theme="dark"] .hero-cf-frame, html[data-theme="dark"] .hero-cf-frame video{background:#123F37}
-  html[data-theme="dark"] .show-media{background:linear-gradient(180deg,#123F37 0%,#0B332C 100%)}
-  html[data-theme="dark"] .media-toggle{background:rgba(242,251,247,.06)}
+  html[data-theme="dark"] .theme-switch{background:#132B4F}
+  html[data-theme="dark"] .hero-tag{background:rgba(244,247,251,.06)}
+  html[data-theme="dark"] .hero-cf-frame, html[data-theme="dark"] .hero-cf-frame video{background:#16325C}
+  html[data-theme="dark"] .show-media{background:linear-gradient(180deg,#16325C 0%,#0E2240 100%)}
+  html[data-theme="dark"] .media-toggle{background:rgba(244,247,251,.06)}
   html[data-theme="dark"] .mt-btn.on{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A}
-  html[data-theme="dark"] .media-stage{background:#123F37; box-shadow:0 16px 36px rgba(0,0,0,.5)}
-  html[data-theme="dark"] .coming{background:radial-gradient(120% 78% at 50% 0%, rgba(var(--gold-rgb),.18) 0%, rgba(var(--gold-rgb),0) 56%), linear-gradient(158deg,#123F37 0%,#0F3D35 46%,#0A2C26 100%)}
+  html[data-theme="dark"] .media-stage{background:#16325C; box-shadow:0 16px 36px rgba(0,0,0,.5)}
+  html[data-theme="dark"] .coming{background:radial-gradient(120% 78% at 50% 0%, rgba(var(--gold-rgb),.18) 0%, rgba(var(--gold-rgb),0) 56%), linear-gradient(158deg,#16325C 0%,#132B4F 46%,#0B1E39 100%)}
   html[data-theme="dark"] .coming::before{border-color:rgba(var(--gold-rgb),.42)}
   html[data-theme="dark"] .coming::after{border-color:rgba(var(--gold-rgb),.20)}
   html[data-theme="dark"] .coming-watermark{color:rgba(var(--gold-rgb),.10)}
-  html[data-theme="dark"] .coming-orn::after{background:#0F3D35}
-  html[data-theme="dark"] .gc-media{background:radial-gradient(120% 80% at 50% 0%, rgba(var(--gold-rgb),.16) 0%, rgba(var(--gold-rgb),0) 58%), linear-gradient(158deg,#123F37 0%,#0F3D35 46%,#0A2C26 100%)}
+  html[data-theme="dark"] .coming-orn::after{background:#132B4F}
+  html[data-theme="dark"] .gc-media{background:radial-gradient(120% 80% at 50% 0%, rgba(var(--gold-rgb),.16) 0%, rgba(var(--gold-rgb),0) 58%), linear-gradient(158deg,#16325C 0%,#132B4F 46%,#0B1E39 100%)}
   html[data-theme="dark"] .gate-badge{border-color:rgba(242,107,82,.42); color:#FFB3A0}
   html[data-theme="dark"] .gate-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold-2),var(--gold)); border-color:var(--gold)}
   html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-top, html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-state{color:#3A2C0C}
   html[data-theme="dark"] .gate-tab[aria-selected="true"] .gt-no{color:#14110A}
-  html[data-theme="dark"] .bundle-box{background:linear-gradient(180deg,#123F37,#0F3D35)}
+  html[data-theme="dark"] .bundle-box{background:linear-gradient(180deg,#16325C,#132B4F)}
   html[data-theme="dark"] .bundle-box.is-mini{background:none; border:0; padding:0}
   html[data-theme="dark"] .main-cta, html[data-theme="dark"] .modal-submit{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#14110A; box-shadow:0 14px 28px rgba(0,0,0,.4)}
   html[data-theme="dark"] .main-cta:hover, html[data-theme="dark"] .modal-submit:hover{background:#C9472F; color:#fff}
   html[data-theme="dark"] .main-cta[data-mode="buy"]{background:#C9472F; color:#fff}
   html[data-theme="dark"] .main-cta[data-mode="buy"]:hover{background:#B23A26}
   html[data-theme="dark"] .dock .dock-cta, html[data-theme="dark"] .main-cta[data-mode="buy"], html[data-theme="dark"] .main-cta:hover, html[data-theme="dark"] .modal-submit:hover, html[data-theme="dark"] .nav-partner:hover, html[data-theme="dark"] .pb-btn:hover{background:#C9472F; color:#fff}
-  html[data-theme="dark"] .trust-bar{background:linear-gradient(180deg,#0F3D35,#0B332C)}
+  html[data-theme="dark"] .trust-bar{background:linear-gradient(180deg,#132B4F,#0E2240)}
   html[data-theme="dark"] .trust-step b{background:rgba(var(--gold-rgb),.16); color:var(--gold-2); border:1px solid var(--gold-line)}
-  html[data-theme="dark"] .partner-banner{background:linear-gradient(90deg,#0F3D35,#082924); color:#EFE3CD}
+  html[data-theme="dark"] .partner-banner{background:linear-gradient(90deg,#132B4F,#0A192F); color:#EFE3CD}
   html[data-theme="dark"] .pb-btn{background:var(--gold-2); color:#14110A}
   html[data-theme="dark"] .pb-btn:hover{background:#C9472F; color:#fff}
-  html[data-theme="dark"] .modal-bg{background:rgba(4,20,17,.72)}
-  html[data-theme="dark"] .modal-panel{background:#0F3D35; box-shadow:0 40px 100px rgba(0,0,0,.6)}
-  html[data-theme="dark"] .modal-x{background:#123F37}
-  html[data-theme="dark"] .field input, html[data-theme="dark"] .field select{background:#061F1B; border-color:var(--line)}
-  html[data-theme="dark"] .opt{background:rgba(242,251,247,.08)}
-  html[data-theme="dark"] .btn-ghost{background:#123F37}
-  html[data-theme="dark"] .dock{background:rgba(8,41,36,.97); border-top-color:var(--gold-line)}
-  html[data-theme="dark"] .dock-txt span{color:#A9D6C4}
-  html[data-theme="dark"] .dock-txt b{color:#F2FBF7}
+  html[data-theme="dark"] .modal-bg{background:rgba(4,10,22,.72)}
+  html[data-theme="dark"] .modal-panel{background:#132B4F; box-shadow:0 40px 100px rgba(0,0,0,.6)}
+  html[data-theme="dark"] .modal-x{background:#16325C}
+  html[data-theme="dark"] .field input, html[data-theme="dark"] .field select{background:#0D1F3A; border-color:var(--line)}
+  html[data-theme="dark"] .opt{background:rgba(244,247,251,.08)}
+  html[data-theme="dark"] .btn-ghost{background:#16325C}
+  html[data-theme="dark"] .dock{background:rgba(10,25,47,.97); border-top-color:var(--gold-line)}
+  html[data-theme="dark"] .dock-txt span{color:#9FB4D0}
+  html[data-theme="dark"] .dock-txt b{color:#F4F7FB}
 
   /* ── 그린(1단계): 연한 그린 · 소프트 민트 (#E8F5EE ~ #DDF0E6 · 화이트 카드) ── */
   html[data-theme="green"]{
@@ -2548,16 +2548,16 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
      · 유지: 3단계 테마(그린·라이트·다크) / [01|02|03|04|05] 탭 / 1+4 / 3·4·5 묶음 / 3D 모션 로고 쇼케이스 / noindex
      ══════════════════════════════════════════════════════════ */
   :root{
-    --gold:#087A48; --gold-2:#077646; --gold-rgb:10,135,80; --gold2-rgb:6,160,92; --muted:#4A6258; --muted-2:#5B7268;
+    --gold:#0A6F45; --gold-2:#087A48; --gold-rgb:10,111,69; --gold2-rgb:8,122,72; --muted:#5C5F50; --muted-2:#6C6553;
     --coral:#C4452C; --coral-deep:#A8381F; --coral-ink:#B03A22;
-    --glass:rgba(255,255,255,.80); --glass-soft:rgba(255,255,255,.56); --glass-line:rgba(var(--gold-rgb),.26); --glass-hi:rgba(255,255,255,.90);
-    --glow-emerald:rgba(var(--gold-rgb),.14); --glow-gold:rgba(var(--gold-rgb),.10); --grid-line:rgba(12,59,46,.04);
+    --glass:rgba(255,253,248,.80); --glass-soft:rgba(255,253,248,.56); --glass-line:rgba(171,134,72,.36); --glass-hi:rgba(255,255,255,.92);
+    --glow-emerald:rgba(20,130,85,.08); --glow-gold:rgba(171,134,72,.12); --grid-line:rgba(110,88,54,.05);
     --coral-txt-hover:#FFFFFF; --ease:cubic-bezier(.2,.7,.2,1);
   }
   html[data-theme="dark"]{
-    --gold:#D6B46C; --gold-2:#E6C98A; --gold-rgb:214,180,108; --gold2-rgb:230,201,138; --muted:#B3D9CD; --muted-2:#A3CBBF; --coral-ink:#FFB3A0;
-    --glass:rgba(8,44,38,.55); --glass-soft:rgba(244,247,245,.05); --glass-line:rgba(var(--gold-rgb),.26); --glass-hi:rgba(255,255,255,.12);
-    --glow-emerald:rgba(52,211,153,.16); --glow-gold:rgba(var(--gold-rgb),.16); --grid-line:rgba(244,247,245,.05);
+    --gold:#D6B46C; --gold-2:#E6C98A; --gold-rgb:214,180,108; --gold2-rgb:230,201,138; --muted:#9FB4D0; --muted-2:#859BB9; --coral-ink:#FFB3A0;
+    --glass:rgba(10,25,47,.55); --glass-soft:rgba(244,247,251,.05); --glass-line:rgba(var(--gold-rgb),.26); --glass-hi:rgba(255,255,255,.12);
+    --glow-emerald:rgba(86,144,240,.16); --glow-gold:rgba(var(--gold-rgb),.16); --grid-line:rgba(244,247,251,.05);
   }
   html[data-theme="green"]{
     --gold:#087A48; --gold-2:#077646; --gold-rgb:10,135,80; --gold2-rgb:6,160,92; --muted:#3E6557; --muted-2:#4F7565; --coral-ink:#B03A22;
@@ -2582,17 +2582,17 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
   .cf-frame{position:relative; z-index:1; width:100%; aspect-ratio:9/16; padding:6px; border-radius:30px; overflow:hidden;
     background:linear-gradient(155deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.58) 24%, rgba(var(--gold-rgb),.46) 62%, rgba(255,255,255,.74) 100%);
     box-shadow:0 34px 74px rgba(46,60,48,.22), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
-  .cf-frame video{position:relative; display:block; width:100%; height:100%; object-fit:cover; border-radius:24px; background:#0B1E18}
+  .cf-frame video{position:relative; display:block; width:100%; height:100%; object-fit:cover; border-radius:24px; background:#0C1D36}
   .cf-glass{position:absolute; inset:6px; border-radius:24px; pointer-events:none; background:linear-gradient(150deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.05) 20%, transparent 42%, transparent 78%, rgba(var(--gold-rgb),.12) 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
   .cf-sheen{position:absolute; top:-20%; bottom:-20%; width:42%; left:-70%; pointer-events:none; background:linear-gradient(100deg, transparent, rgba(255,255,255,.3), transparent); transform:skewX(-16deg); animation:cf-sheen 8s ease-in-out infinite}
   @keyframes cf-sheen{0%,58%{left:-70%} 88%,100%{left:140%}}
   .cf-corner{position:absolute; z-index:2; width:22px; height:22px; border:1.5px solid var(--gold); pointer-events:none; opacity:.9}
   .cf-corner-tl{left:-7px; top:-7px; border-right:0; border-bottom:0; border-radius:9px 0 0 0}
   .cf-corner-br{right:-7px; bottom:-7px; border-left:0; border-top:0; border-radius:0 0 9px 0}
-  .cf-pill{position:absolute; z-index:3; top:16px; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; justify-content:center; gap:6px; width:max-content; max-width:calc(100% - 24px); padding:5px 10px; border-radius:999px; border:1px solid var(--glass-line); background:rgba(8,28,22,.62); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); color:#F8F3E4; font-size:9.5px; font-weight:800; letter-spacing:.14em; line-height:1.25; text-align:center; white-space:normal; box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+  .cf-pill{position:absolute; z-index:3; top:16px; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; justify-content:center; gap:6px; width:max-content; max-width:calc(100% - 24px); padding:5px 10px; border-radius:999px; border:1px solid var(--glass-line); background:rgba(10,22,40,.62); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); color:#F8F3E4; font-size:9.5px; font-weight:800; letter-spacing:.14em; line-height:1.25; text-align:center; white-space:normal; box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
   .cf-pill i{width:5px; height:5px; border-radius:50%; background:var(--gold-2); box-shadow:0 0 0 3px rgba(var(--gold2-rgb),.22)}
   .hero-cf figcaption{margin-top:10px; flex-wrap:nowrap}
-  html[data-theme="dark"] .cf-frame{background:linear-gradient(155deg, rgba(244,247,245,.16) 0%, rgba(244,247,245,.05) 24%, rgba(214,180,108,.34) 62%, rgba(244,247,245,.06) 100%); box-shadow:0 34px 74px rgba(0,0,0,.65), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
+  html[data-theme="dark"] .cf-frame{background:linear-gradient(155deg, rgba(244,247,251,.16) 0%, rgba(244,247,251,.05) 24%, rgba(214,180,108,.34) 62%, rgba(244,247,251,.06) 100%); box-shadow:0 34px 74px rgba(0,0,0,.65), 0 0 0 1px var(--glass-line), 0 0 54px var(--glow-emerald)}
 
   /* ── 섹션 번호 칩 · 마이크로 인터랙션 ── */
   .sec-head .kicker{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
@@ -2609,7 +2609,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
   .faq details:hover{background:linear-gradient(90deg, transparent, rgba(var(--gold-rgb),.06) 30%, transparent)}
   .faq details[open]{background:linear-gradient(180deg, rgba(var(--gold-rgb),.06), transparent 70%)}
   .partner-banner{background:linear-gradient(90deg, var(--ink) 0%, #1E5A45 100%)}
-  html[data-theme="dark"] .partner-banner{background:linear-gradient(90deg,#0F3D35,#082924)}
+  html[data-theme="dark"] .partner-banner{background:linear-gradient(90deg,#132B4F,#0A192F)}
   html[data-theme="dark"] .faq details:hover{background:linear-gradient(90deg, transparent, rgba(var(--gold-rgb),.08) 30%, transparent)}
   html[data-theme="light"] .hero h1 em, html[data-theme="green"] .hero h1 em{color:#0A7A49}
   html[data-theme="light"] .coming-kicker, html[data-theme="green"] .coming-kicker{color:#077646}
@@ -2678,10 +2678,10 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
         @@LANG_OPTIONS@@
       </select>
     </label>
-    <div class="theme-switch" role="group" aria-label="테마 선택 (그린·라이트·다크)">
-      <button type="button" data-se-theme="green" aria-pressed="false" aria-label="그린 테마" title="그린 테마 (포레스트 에메랄드)"><i class="ts-dot ts-g" aria-hidden="true"></i><span>그린</span></button>
-      <button type="button" data-se-theme="light" aria-pressed="false" aria-label="라이트 테마" title="라이트 테마 (크림·세이지)"><i class="ts-dot ts-l" aria-hidden="true"></i><span>라이트</span></button>
-      <button type="button" data-se-theme="dark" aria-pressed="false" aria-label="다크 테마" title="다크 테마 (딥 포레스트)"><i class="ts-dot ts-d" aria-hidden="true"></i><span>다크</span></button>
+    <div class="theme-switch" role="group" aria-label="테마 선택 (연한 그린·아이보리·진한 군청)">
+      <button type="button" data-se-theme="green" aria-pressed="false" aria-label="연한 그린 테마" title="연한 그린 — 민트 그린 바탕에 화이트 카드"><i class="ts-dot ts-g" aria-hidden="true"></i><span>연한 그린</span></button>
+      <button type="button" data-se-theme="light" aria-pressed="false" aria-label="아이보리 테마" title="아이보리 — 웜 아이보리 바탕에 프레시 그린·골드 포인트"><i class="ts-dot ts-l" aria-hidden="true"></i><span>아이보리</span></button>
+      <button type="button" data-se-theme="dark" aria-pressed="false" aria-label="진한 군청 테마" title="진한 군청 — 미드나잇 네이비·샴페인 골드"><i class="ts-dot ts-d" aria-hidden="true"></i><span>진한 군청</span></button>
     </div>
     <a class="nav-partner" href="partner/">제휴사 입점 <span aria-hidden="true">↗</span></a>
   </div>
@@ -3192,7 +3192,7 @@ window.addEventListener('hashchange', function () {
   var meta = document.querySelector('meta[name="theme-color"]');
   var DEFAULT = 'light';
   var LOOP = ['green', 'light', 'dark'];
-  var BG = { light: '#F7FAF8', green: '#E8F5EE', dark: '#082924' };
+  var BG = { light: '#F4ECE0', green: '#E8F5EE', dark: '#0A192F' };
   function norm(t) { return (t === 'light' || t === 'green' || t === 'dark') ? t : DEFAULT; }
   function paint(t) {
     t = norm(t);
@@ -3389,7 +3389,7 @@ TD_CSS = r"""
   .td-media{padding:22px; background:linear-gradient(180deg,var(--goldsoft),transparent); display:flex; align-items:center; border-inline-end:1px solid var(--goldline); min-width:0}
   .td-media img{width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; border-radius:16px; border:1px solid var(--goldline); box-shadow:var(--shadow)}
   .td-media-wrap{position:relative; width:100%; min-width:0}
-  .td-media-badge{position:absolute; left:50%; bottom:10px; transform:translateX(-50%); display:inline-flex; align-items:center; justify-content:center; width:max-content; max-width:calc(100% - 18px); padding:7px 14px; border-radius:999px; background:rgba(12,38,30,.94); color:#F8EEDB; border:1.5px solid var(--gold2); font-size:13px; font-weight:800; line-height:1.3; letter-spacing:-.01em; text-align:center; white-space:normal; overflow-wrap:anywhere; box-shadow:0 8px 22px rgba(0,0,0,.32); pointer-events:none}
+  .td-media-badge{position:absolute; left:50%; bottom:10px; transform:translateX(-50%); display:inline-flex; align-items:center; justify-content:center; width:max-content; max-width:calc(100% - 18px); padding:7px 14px; border-radius:999px; background:rgba(12,24,44,.94); color:#F8EEDB; border:1.5px solid var(--gold2); font-size:13px; font-weight:800; line-height:1.3; letter-spacing:-.01em; text-align:center; white-space:normal; overflow-wrap:anywhere; box-shadow:0 8px 22px rgba(0,0,0,.32); pointer-events:none}
   .td-body{padding:30px 34px 30px; display:flex; flex-direction:column; min-width:0}
   .td-body .body-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
   .td-name{margin:14px 0 0; font-size:clamp(21px,2.8vw,31px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
@@ -3451,7 +3451,7 @@ TD_CSS = r"""
   .td-tier:first-child{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
   .td-tier-top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
   .td-tier-label{display:inline-flex; align-items:center; min-height:26px; padding:0 11px; border-radius:999px; background:var(--ink); color:#F8EEDB; font-size:11px; font-weight:800; letter-spacing:.04em}
-  /* 그린·다크 테마: --ink가 밝은 색(#F2FBF7)이라 배지 글자가 묻힘 → 골드 배경 + 다크 글자(그린 11.4:1 · 다크 9.0:1) */
+  /* 그린·다크 테마: --ink가 밝은 색(#F4F7FB)이라 배지 글자가 묻힘 → 골드 배경 + 다크 글자(그린 11.4:1 · 다크 9.0:1) */
   html[data-theme="dark"] .td-tier-label{background:var(--gold); color:#14110A}
   .td-tier-range{font-size:11.5px; font-weight:800; color:var(--gold2)}
   .td-tier-perks{margin:2px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px}
@@ -3524,7 +3524,7 @@ TD_CSS = r"""
   button.td-shot-frame{appearance:none; -webkit-appearance:none; text-align:inherit}
   .td-shot-frame img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .25s var(--ease)}
   .td-shot-frame:hover img{transform:scale(1.03)}
-  .td-shot-frame.is-motion{background:#071F19}
+  .td-shot-frame.is-motion{background:#0C1E38}
   .td-shot-play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:rgba(255,253,249,.92); color:#1D1A16; font-size:19px; line-height:1; box-shadow:0 10px 24px rgba(0,0,0,.28)}
   .td-shot-cta{position:absolute; left:8px; right:8px; bottom:8px; display:flex; align-items:center; justify-content:center; min-height:34px; padding:5px 8px; border-radius:10px; background:rgba(29,26,22,.9); color:#F8EEDB; font-size:10.5px; font-weight:800; line-height:1.25; text-align:center}
   .td-shot-cap{display:flex; align-items:flex-start; gap:7px; min-width:0}
@@ -3541,7 +3541,7 @@ TD_CSS = r"""
   .td-motion-panel{width:min(420px,100%); text-align:center}
   .td-motion-panel h2{padding-inline-end:40px}
   .td-motion-panel .panel-kicker{padding-inline-end:40px}
-  .td-motion-panel video{display:block; width:min(260px,100%); max-height:58vh; margin:14px auto 0; border-radius:16px; background:#071F19; object-fit:contain}
+  .td-motion-panel video{display:block; width:min(260px,100%); max-height:58vh; margin:14px auto 0; border-radius:16px; background:#0C1E38; object-fit:contain}
   .td-motion-more{margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
   .td-motion-more video{width:min(150px,56%); margin-top:8px}
@@ -5105,7 +5105,7 @@ def render_td_page(data, code, slot=None):
 <script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-SFYTT2GVT5');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7FAF8">
+<meta name="theme-color" content="#F4ECE0">
 {robots}
 {slot_el}<title>{esc(t["html_title"])}</title>
 <meta name="description" content="{esc(t["meta_desc"])}">
@@ -5529,7 +5529,7 @@ def render_td_page(data, code, slot=None):
 LP_CSS = r"""
   .lp-examples{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
   .lp-examples .td-shot-frame{aspect-ratio:9/16; cursor:default}
-  .lp-examples video{display:block; width:100%; height:100%; object-fit:cover; background:#071F19; border-radius:14px}
+  .lp-examples video{display:block; width:100%; height:100%; object-fit:cover; background:#0C1E38; border-radius:14px}
   .lp-what{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
   .lp-what .td-tier p{margin:8px 0 0; font-size:13px; line-height:1.65; color:var(--ink2)}
   .lp-what .td-tier-top{align-items:center}
@@ -5615,7 +5615,7 @@ def render_logo2_slot_page(data, slot2):
 <script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-SFYTT2GVT5');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7FAF8">
+<meta name="theme-color" content="#F4ECE0">
 {robots}
 <meta name="generator" content="{GENERATOR_MARK}">
 <title>{esc(lp.get("html_title", p2_title))}</title>

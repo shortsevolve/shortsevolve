@@ -93,13 +93,13 @@ UI = {
         "닫기", "Close", "閉じる", "关闭", "Cerrar", "Fermer", "बंद करें",
     ),
     "theme_green": bt(
-        "그린", "Green", "グリーン", "绿色", "Verde", "Vert", "ग्रीन",
+        "연한 그린", "Soft Green", "ソフトグリーン", "浅绿", "Verde suave", "Vert doux", "सॉफ्ट ग्रीन",
     ),
     "theme_light": bt(
-        "라이트", "Light", "ライト", "浅色", "Claro", "Clair", "लाइट",
+        "아이보리", "Warm Ivory", "ウォームアイボリー", "暖象牙", "Marfil cálido", "Ivoire chaud", "वार्म आइवरी",
     ),
     "theme_dark": bt(
-        "다크", "Dark", "ダーク", "深色", "Oscuro", "Sombre", "डार्क",
+        "진한 군청", "Deep Navy", "ディープネイビー", "深海军蓝", "Azul marino profundo", "Bleu marine profond", "डीप नेवी",
     ),
     "act_call": bt(
         "전화 상담", "Call", "電話相談", "电话咨询", "Llamar", "Appeler", "कॉल करें",
@@ -599,11 +599,11 @@ def _build_payload():
 SAMPLE_CSS = r"""
 :root, html[data-theme="light"]{
   color-scheme:light;
-  --bg:#F5F7F3; --paper:#FFFDF9; --ink:#1D1A16; --ink2:#4A4237; --muted:#5E6659;
-  --gold:#7E6117; --goldsoft:#EFEBDD; --goldline:rgba(138,106,30,.30);
-  --line:#E2E8E1; --accent:#0E7A4F; --accentsoft:#E7F3EC; --accentline:rgba(14,122,79,.28);
-  --accentcontrast:#fff; --ctabg:#1D1A16; --ctafg:#F8EEDB;
-  --shadow:0 16px 40px rgba(46,60,48,.08);
+  --bg:#F4ECE0; --paper:#FFFFFF; --ink:#172A24; --ink2:#2E423A; --muted:#5C5F50;
+  --gold:#0A6F45; --goldsoft:rgba(10,111,69,.10); --goldline:rgba(171,134,72,.44);
+  --line:rgba(110,88,54,.22); --accent:#0A6F45; --accentsoft:rgba(10,111,69,.10); --accentline:rgba(10,111,69,.34);
+  --accentcontrast:#fff; --ctabg:#172A24; --ctafg:#F8EEDB;
+  --shadow:0 16px 40px rgba(80,58,28,.10);
 }
 /* ── 샘플 A·B·C·D 업종별 3색 팔레트 (라이트 테마) ── */
 html[data-theme="light"] body[data-preset="a"]{--bg:#FBF6F3; --paper:#FFFFFF; --ink:#3A3236; --ink2:#5C4F55; --muted:#8B7A80; --gold:#B76E79; --goldsoft:#F9EBEC; --goldline:rgba(183,110,121,.30); --line:#F1E0DF; --accent:#B76E79; --accentsoft:#FBEDEE; --accentline:rgba(183,110,121,.32); --accentcontrast:#fff; --ctabg:linear-gradient(180deg,#CE8B95,#B76E79); --ctafg:#fff;}
@@ -611,23 +611,23 @@ html[data-theme="light"] body[data-preset="b"]{--bg:#F3ECDF; --paper:#FFF9EF; --
 html[data-theme="light"] body[data-preset="c"]{--bg:#F2F5F9; --paper:#FFFFFF; --ink:#0F2544; --ink2:#33465F; --muted:#6B7A8F; --gold:#C9A24D; --goldsoft:#F8F0DD; --goldline:rgba(201,162,77,.50); --line:#DCE3EC; --accent:#0F2544; --accentsoft:#EEF2F8; --accentline:rgba(15,37,68,.26); --accentcontrast:#fff; --ctabg:#0F2544; --ctafg:#F3E4BF;}
 html[data-theme="light"] body[data-preset="d"]{--bg:#FFF8F3; --paper:#FFFFFF; --ink:#2C1F2B; --ink2:#5A4553; --muted:#8B7683; --gold:#FB7185; --goldsoft:#FFEFF1; --goldline:rgba(251,113,133,.34); --line:#FFE2D9; --accent:#F97316; --accentsoft:#FFF1E6; --accentline:rgba(249,115,22,.30); --accentcontrast:#fff; --ctabg:linear-gradient(135deg,#FB7185,#F97316 58%,#10B981 130%); --ctafg:#fff;}
 html[data-theme="green"]{
-  color-scheme:dark;
-  --bg:#0B4E3D; --paper:#0E5846; --ink:#F2FBF7; --ink2:#D7F3E8; --muted:#C6E8DB;
-  --gold:#A7F3D0; --goldsoft:rgba(167,243,208,.12); --goldline:rgba(167,243,208,.34);
-  --line:rgba(234,251,243,.16); --accent:#A7F3D0; --accentsoft:rgba(110,231,183,.14); --accentline:rgba(110,231,183,.46);
-  --accentcontrast:#04211A; --ctabg:linear-gradient(180deg,#A7F3D0,#6EE7B7); --ctafg:#04211A;
-  --shadow:0 24px 60px rgba(0,0,0,.3);
+  color-scheme:light;
+  --bg:#E8F5EE; --paper:#FFFFFF; --ink:#0E2E24; --ink2:#1F4838; --muted:#3E6557;
+  --gold:#087A48; --goldsoft:rgba(10,135,80,.12); --goldline:rgba(10,135,80,.34);
+  --line:rgba(14,46,36,.14); --accent:#087A48; --accentsoft:rgba(10,135,80,.12); --accentline:rgba(10,135,80,.34);
+  --accentcontrast:#FFFFFF; --ctabg:linear-gradient(180deg,#0A8750,#087A48); --ctafg:#FFFFFF;
+  --shadow:0 24px 60px rgba(10,45,33,.14);
 }
-html[data-theme="green"] body[data-preset="a"]{--accent:#F0B7C0; --accentsoft:rgba(240,183,192,.14); --accentline:rgba(240,183,192,.46); --accentcontrast:#3A1E24; --gold:#F3C7CE; --goldsoft:rgba(240,183,192,.12); --goldline:rgba(240,183,192,.36);}
-html[data-theme="green"] body[data-preset="b"]{--accent:#F3C48F; --accentsoft:rgba(243,196,143,.14); --accentline:rgba(243,196,143,.46); --accentcontrast:#2A1808; --gold:#F3C48F; --goldsoft:rgba(243,196,143,.12); --goldline:rgba(243,196,143,.36);}
-html[data-theme="green"] body[data-preset="c"]{--accent:#D8C08A; --accentsoft:rgba(216,192,138,.14); --accentline:rgba(216,192,138,.46); --accentcontrast:#0F2544; --gold:#D8C08A; --goldsoft:rgba(216,192,138,.12); --goldline:rgba(216,192,138,.40);}
-html[data-theme="green"] body[data-preset="d"]{--accent:#FDBA74; --accentsoft:rgba(253,186,116,.14); --accentline:rgba(253,186,116,.46); --accentcontrast:#2B1E2A; --gold:#6EE7B7; --goldsoft:rgba(110,231,183,.12); --goldline:rgba(110,231,183,.40);}
+html[data-theme="green"] body[data-preset="a"]{--bg:#FBF6F3; --paper:#FFFFFF; --ink:#3A3236; --ink2:#5C4F55; --muted:#8B7A80; --gold:#B76E79; --goldsoft:#F9EBEC; --goldline:rgba(183,110,121,.30); --line:#F1E0DF; --accent:#B76E79; --accentsoft:#FBEDEE; --accentline:rgba(183,110,121,.32); --accentcontrast:#fff; --ctabg:linear-gradient(180deg,#CE8B95,#B76E79); --ctafg:#fff;}
+html[data-theme="green"] body[data-preset="b"]{--bg:#F3ECDF; --paper:#FFF9EF; --ink:#241A10; --ink2:#4B3928; --muted:#7C6650; --gold:#B45309; --goldsoft:#F8E6D0; --goldline:rgba(180,83,9,.28); --line:#EBD9BF; --accent:#B45309; --accentsoft:#F6E3CC; --accentline:rgba(180,83,9,.34); --accentcontrast:#fff; --ctabg:#0C3B2E; --ctafg:#FBF3E4;}
+html[data-theme="green"] body[data-preset="c"]{--bg:#F2F5F9; --paper:#FFFFFF; --ink:#0F2544; --ink2:#33465F; --muted:#6B7A8F; --gold:#C9A24D; --goldsoft:#F8F0DD; --goldline:rgba(201,162,77,.50); --line:#DCE3EC; --accent:#0F2544; --accentsoft:#EEF2F8; --accentline:rgba(15,37,68,.26); --accentcontrast:#fff; --ctabg:#0F2544; --ctafg:#F3E4BF;}
+html[data-theme="green"] body[data-preset="d"]{--bg:#FFF8F3; --paper:#FFFFFF; --ink:#2C1F2B; --ink2:#5A4553; --muted:#8B7683; --gold:#FB7185; --goldsoft:#FFEFF1; --goldline:rgba(251,113,133,.34); --line:#FFE2D9; --accent:#F97316; --accentsoft:#FFF1E6; --accentline:rgba(249,115,22,.30); --accentcontrast:#fff; --ctabg:linear-gradient(135deg,#FB7185,#F97316 58%,#10B981 130%); --ctafg:#fff;}
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#051C16; --paper:#0A2A21; --ink:#F1F7F3; --ink2:#C9E4D8; --muted:#A8C4B8;
-  --gold:#3FD7A0; --goldsoft:rgba(63,215,160,.12); --goldline:rgba(63,215,160,.30);
-  --line:rgba(63,215,160,.20); --accent:#3FD7A0; --accentsoft:rgba(63,215,160,.12); --accentline:rgba(63,215,160,.42);
-  --accentcontrast:#04120D; --ctabg:linear-gradient(180deg,#5FE3B4,#2FCB97); --ctafg:#04120D;
+  --bg:#0A192F; --paper:#132B4F; --ink:#F4F7FB; --ink2:#C8D8EC; --muted:#9FB4D0;
+  --gold:#D6B46C; --goldsoft:rgba(214,180,108,.12); --goldline:rgba(214,180,108,.34);
+  --line:rgba(244,247,251,.14); --accent:#D6B46C; --accentsoft:rgba(214,180,108,.12); --accentline:rgba(214,180,108,.42);
+  --accentcontrast:#0B1E39; --ctabg:linear-gradient(180deg,#E6C98A,#D6B46C); --ctafg:#0B1E39;
   --shadow:0 24px 60px rgba(0,0,0,.5);
 }
 html[data-theme="dark"] body[data-preset="a"]{--accent:#F0B7C0; --accentsoft:rgba(240,183,192,.12); --accentline:rgba(240,183,192,.42); --accentcontrast:#3A1E24; --gold:#F3C7CE; --goldsoft:rgba(240,183,192,.10); --goldline:rgba(240,183,192,.32);}
@@ -669,9 +669,9 @@ img,svg{max-width:100%}
 .themebtn:hover{background:var(--accentsoft)}
 .themebtn.is-on{background:var(--accentsoft); border-color:var(--accentline); color:var(--accent)}
 .tdot{display:inline-block; width:10px; height:10px; border-radius:50%; flex:0 0 auto}
-.tdot-g{background:#34D399}
-.tdot-l{background:#F8F5EE; box-shadow:inset 0 0 0 1px rgba(18,21,28,.28)}
-.tdot-d{background:#051C16; box-shadow:inset 0 0 0 1px rgba(242,251,247,.55)}
+.tdot-g{background:linear-gradient(135deg,#BFE6D3 0 50%,#FFFFFF 50% 100%); box-shadow:inset 0 0 0 1px rgba(8,30,24,.14)}
+.tdot-l{background:linear-gradient(135deg,#EFE5D5 0 50%,#C9A24D 50% 100%); box-shadow:inset 0 0 0 1px rgba(8,30,24,.14)}
+.tdot-d{background:linear-gradient(135deg,#0E2240 0 50%,#D6B46C 50% 100%); box-shadow:inset 0 0 0 1px rgba(8,30,24,.14)}
 .kicker{margin:16px 0 0; font-size:10.5px; font-weight:800; letter-spacing:.16em; color:var(--gold)}
 .person{display:flex; align-items:center; gap:12px; margin-top:8px; min-width:0}
 .avatar{flex:0 0 auto; display:inline-grid; place-items:center; width:58px; height:58px; border-radius:50%; background:var(--accentsoft); border:1px solid var(--accentline); color:var(--accent); font-size:21px; font-weight:900}
@@ -1118,7 +1118,7 @@ def _card_html(payload):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F5F7F3">
+<meta name="theme-color" content="#F4ECE0">
 <title>{b['docCard']['ko']} | EVOLVE GATE</title>
 <meta name="description" content="7개국어 디지털 명함 실제 체험용 데모 샘플 — 가상의 인물입니다.">
 <link rel="icon" href="/deals/assets/logo.jpg">
@@ -1220,7 +1220,7 @@ def _hub_html(payload):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F5F7F3">
+<meta name="theme-color" content="#F4ECE0">
 <title>{b['docHub']['ko']} | EVOLVE GATE</title>
 <meta name="description" content="5링크 통합 링크허브 실제 체험용 데모 샘플 — 가상의 인물입니다.">
 <link rel="icon" href="/deals/assets/logo.jpg">

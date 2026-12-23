@@ -33,7 +33,7 @@ NEW_UI = {
     "de": ("Kostenlos vormerken ($0)", "Partner-Storefront-Bewerbung →", "Sanftgrün"),
     "ar": ("حجز مجاني ($0)", "طلب انضمام الشركاء ←", "أخضر ناعم"),
     "pt": ("Reserva Grátis ($0)", "Solicitação de Loja Parceira →", "Verde suave"),
-    "it": ("Prenotazione Gratuita ($0)", "Richiesta Negozio Partner →", "Bianco"),
+    "it": ("Prenotazione Gratuita ($0)", "Richiesta Negozio Partner →", "Avorio caldo"),
     "th": ("จองฟรี ($0)", "สมัครเข้าร่วมพาร์ตเนอร์ →", "เขียวอ่อน"),
     "id": ("Reservasi Gratis ($0)", "Pengajuan Toko Partner →", "Hijau lembut"),
     "vi": ("Đặt Trước Miễn Phí ($0)", "Đăng Ký Gian Hàng Đối Tác →", "Xanh nhạt"),
