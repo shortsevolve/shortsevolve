@@ -404,7 +404,7 @@
      구간별 메뉴 완전 분리 (ko · en) — 2026-12-23 지시
      ① 스튜디오 (home · cube · general): 17초·63초 AI 영상 스튜디오 · 모듈형 패키지(80~470만) · 납품/수정 기준 + 실시간 채팅
      ② 명함·진단 (card · starter · free): 전자명함 사용법 · 5링크 링크허브 · GEO 진단 결과 활용·배지 제거 업그레이드 + 실시간 채팅
-     ③ 에볼브 게이트 (deals): 99,000원 1호 구성 3가지 · 24시간 먼저 써 보고 결제 절차 · 2호 로고 + 실시간 채팅
+     ③ 에볼브 게이트 (deals): 99,000원 1호 구성 3가지 · 24시간 먼저 써 보고 결제 절차 · 2호 AI 웹 쇼룸 + 실시간 채팅
      ④ 셀프 빌더 (builder): 7일 무료 체험 · 4색 큐브 · 1초 복사/HTML 다운로드 + 실시간 채팅
      ══════════════════════════════════════════════════════════════════ */
   var STUDIO_VIDEO_KO =
@@ -481,12 +481,12 @@
     '• Full refund any time before delivery · VAT invoice available (Business No. 601-03-37655)';
   var DEALS_3_KO =
     '• <b>업그레이드</b> — 크몽·재능넷에서 10,000원 상품(전문가 1:1 GEO 정밀 진단 보고서 + 배지 없는 1개국어 전자명함)을 구매하신 분이 1호 상품(99,000원)을 진행하시면 기존 10,000원을 전액 차감한 <b>89,000원</b>으로 업그레이드해 드립니다.<br>' +
-    '• <b>2호 로고(49,000원)</b> — 전용 로고 + 5초 3D 모션 로고만 필요한 분을 위한 별개 상품입니다(1호 얼리버드 사은품과 중복 불가).<br>' +
-    '• 3D 모션 로고는 360° 턴어라운드 회전 · 고정 메탈 광택 · 입체 등장·스파크 3가지 스타일 중에서 고르실 수 있습니다.';
+    '• <b>2호 · 15개국어 AI 웹 쇼룸(130,000원 · 해외 US$99)</b> — 홈·상품·FAQ·약관 쇼룸 본체를 15개국어로 세팅하는 셀프 키트입니다. 선결제 0원으로 72시간(3일) 먼저 써 보시고, 마음에 드실 때 결제하시면 원본 HTML 전체와 영구 링크를 인계합니다.<br>' +
+    '• 자세한 구성은 에볼브 게이트 2호 상세 페이지에서 확인하실 수 있습니다.';
   var DEALS_3_EN =
     '• <b>Upgrade</b> — buyers of the 10,000 KRW product (Kmong · JaeNeungNet: expert 1:1 GEO diagnosis report + badge-free 1-language digital card) who proceed with Deal 1 (99,000 KRW) get the full 10,000 KRW deducted and upgrade for <b>89,000 KRW</b>.<br>' +
-    '• <b>Deal 2 logo (49,000 KRW)</b> — custom logo + 5s 3D motion logo only, a separate product (cannot be combined with the Deal 1 early-bird gift).<br>' +
-    '• 3D motion logos come in 3 styles: 360° turn-around spin · fixed metal gloss · 3D pop-in with sparks.';
+    '• <b>Deal 02 · 15-Language AI Web Showroom (KRW 130,000 · US$99)</b> — a self kit setting up the showroom body (home, products, FAQ, terms) in 15 languages. Try it for 72 hours (3 days) with $0 upfront; pay when you love it and receive the full original HTML and a permanent link.<br>' +
+    '• Full details are on the Evolve Gate Deal 02 page.';
 
   var BLDR_1_KO =
     '• C(쇼룸) 6칸 — 브랜드·상품·가격 등을 채우면 오른쪽 <b>15개국어 쇼룸 미리보기</b>가 실시간으로 만들어집니다.<br>' +
@@ -570,12 +570,12 @@
   function dealsKo() {
     return {
       badge: '에볼브 게이트 상담', fab: '실시간 채팅', title: '에볼브 게이트 상담 안내',
-      greet: '안녕하세요, 에볼브 게이트 담당팀입니다.<br>99,000원 1호 24시간 먼저 써 보고 결제·업그레이드·2호 로고를 바로 안내해 드립니다.',
+      greet: '안녕하세요, 에볼브 게이트 담당팀입니다.<br>99,000원 1호 24시간 먼저 써 보고 결제·업그레이드·2호 AI 웹 쇼룸을 바로 안내해 드립니다.',
       foot: '안내 챗봇 · 담당자 실시간 1:1 채팅 연결', other: '다른 질문 선택', close: '상담 안내 닫기',
       items: [
         { q: '99,000원 1호 구성 3가지', a: DEALS_1_KO, act: [{ label: '24시간 체험 신청서 열기 →', act: 'deals' }] },
         { q: '24시간 먼저 써 보고 결제 절차', a: DEALS_2_KO, act: [{ label: '24시간 체험 신청서 열기 →', act: 'deals' }] },
-        { q: '1만 원→89,000원 업그레이드 · 2호 로고', a: DEALS_3_KO, act: [{ label: '자주 묻는 질문 보기 →', act: 'scrollFaqDeals' }] },
+        { q: '1만 원→89,000원 업그레이드 · 2호 AI 웹 쇼룸', a: DEALS_3_KO, act: [{ label: '자주 묻는 질문 보기 →', act: 'scrollFaqDeals' }] },
         { q: '담당자 실시간 1:1 채팅 연결', live: true, a: GEN_LIVE_KO }
       ]
     };
@@ -583,12 +583,12 @@
   function dealsEn() {
     return {
       badge: 'Evolve Gate help', fab: 'Quick help', title: 'Evolve Gate help',
-      greet: 'Hello — this is the Evolve Gate team.<br>Instant answers on the 99,000 KRW Deal 1, upgrades and the Deal 2 logo.',
+      greet: 'Hello — this is the Evolve Gate team.<br>Instant answers on the 99,000 KRW Deal 1, upgrades and the Deal 2 AI web showroom.',
       foot: 'Help bot · Live 1:1 chat available', other: 'Choose another question', close: 'Close help',
       items: [
         { q: 'What the 99,000 KRW Deal 1 includes (3 items)', a: DEALS_1_EN, act: [{ label: 'Open free reservation form →', act: 'deals' }] },
         { q: 'Free reservation · upfront & payment steps', a: DEALS_2_EN, act: [{ label: 'Open free reservation form →', act: 'deals' }] },
-        { q: '10,000 → 89,000 KRW upgrade · Deal 2 logo', a: DEALS_3_EN, act: [{ label: 'Read the FAQ →', act: 'scrollFaqDeals' }] },
+        { q: '10,000 → 89,000 KRW upgrade · Deal 2 AI web showroom', a: DEALS_3_EN, act: [{ label: 'Read the FAQ →', act: 'scrollFaqDeals' }] },
         { q: 'Live 1:1 chat with our team', live: true, a: GEN_LIVE_EN }
       ]
     };
@@ -659,8 +659,8 @@
     "da1": "<b>第1弾タイムセール・99,000 KRW — この3つがセットです</b>(税別 · 海外 US$75)<br>• <b>① 7言語デジタル名刺</b> — .vcf連絡先保存 · QRコード<br>• <b>② リンクハブ</b> — 5チャンネル統合リンクハブ(本編キューブ10万ウォン単品を含む)<br>• <b>③ 専用ロゴ(3色カラー構成) + 5秒3Dモーションロゴ</b> — 先着1〜30番アーリーバード無料制作<br>• 月額0円 · 生涯所持 · 先着100名 無料予約",
     "dq2": "無料予約・事前決済の流れ",
     "da2": "• <b>今は事前決済0円</b> — 無料予約のみ受付中。予約だけでは決済されません。<br>• 予約順にメールで制作・決済のご案内 → 入金確認後に100%手作業・検品で制作 → メール納品<br>• <b>1〜30番アーリーバード</b>: 専用ロゴ(3色)+5秒3Dモーションロゴ無料 / <b>31〜100番</b>: 基本1+1<br>• 期間別特典 — 1日目 修正3回・24時間以内納品 / 2日目 修正2回・48時間 / 3日目 修正1回・72時間<br>• 納品前は全額返金可能 · 事業者登録番号 601-03-37655 で税金計算書発行",
-    "dq3": "1万ウォン→89,000 KRW アップグレード・第2弾ロゴ",
-    "da3": "• <b>アップグレード</b> — クモン・ジェヌンねっとで10,000 KRW商品(専門家1:1 GEO精密診断レポート + バッジなし1言語電子名刺)をご購入の方が第1弾(99,000 KRW)を進めると、10,000 KRWを全額差し引いた<b>89,000 KRW</b>でアップグレードできます。<br>• <b>第2弾ロゴ単品(49,000 KRW)</b> — 専用ロゴ + 5秒3Dモーションロゴのみの別商品(第1弾アーリーバード特典との重複不可)。<br>• 3Dモーションロゴは360°ターンアラウンド · 固定メタル光沢 · 立体登場・スパークの3スタイルから選べます。",
+    "dq3": "1万ウォン→89,000 KRW アップグレード・第2弾 AIウェブショールーム",
+    "da3": "• <b>アップグレード</b> — クモン・ジェヌンねっとで10,000 KRW商品(専門家1:1 GEO精密診断レポート + バッジなし1言語電子名刺)をご購入の方が第1弾(99,000 KRW)を進めると、10,000 KRWを全額差し引いた<b>89,000 KRW</b>でアップグレードできます。<br>• <b>第2弾 · 15言語AIウェブショールーム — まず72時間（3日）試してから決済</b> — 税別 · 130,000ウォン セルフキット · 代行価格130万ウォンの1/10 · 72時間（3日）試してから決済. まず72時間（3日）試して、気に入ったら決済 · 原本は決済後にお渡し.",
     "dq4": "担当者とリアルタイム1:1チャット",
     "daLive": "担当者のリアルタイム1:1チャットに接続します。少々お待ちください。<br>ただいま担当者が不在の場合は、メールアドレスを一緒にご記入いただければ、確認後すぐにご返信します。",
     "pFab": "出店相談",
@@ -704,8 +704,8 @@
     "da1": "<b>第1号限时特惠 · 99,000 KRW — 这3项一起包含</b>(不含税 · 海外 US$75)<br>• <b>① 7语言数字名片</b> — .vcf 保存联系人 · 二维码<br>• <b>② 链接中心</b> — 5渠道整合链接中心(含本馆立方体10万韩元单品)<br>• <b>③ 专属标志(3色配色) + 5秒3D动态Logo</b> — 前1~30名早鸟免费制作<br>• 月费0元 · 终身拥有 · 前100名免费预约",
     "dq2": "免费预约·先付款流程",
     "da2": "• <b>现在先付款0元</b> — 仅接受免费预约，仅预约不会扣款。<br>• 按预约顺序通过邮件告知制作·付款 → 确认到账后100%手工·检验制作 → 邮件交付<br>• <b>1~30号早鸟</b>：专属标志(3色)+5秒3D动态Logo免费 / <b>31~100号</b>：基础1+1<br>• 分日权益 — 第1天 修改3次·24小时内交付 / 第2天 修改2次·48小时 / 第3天 修改1次·72小时<br>• 交付前可全额退款 · 营业执照号 601-03-37655 可开具发票",
-    "dq3": "1万韩元→89,000 KRW 升级 · 第2号标志",
-    "da3": "• <b>升级</b> — 在 Kmong·JaeNeungNet 购买 10,000 KRW 商品(专家1:1 GEO 精准诊断报告 + 无徽标1语言电子名片)的客户办理第1号(99,000 KRW)时，可全额抵扣 10,000 KRW，以 <b>89,000 KRW</b> 升级。<br>• <b>第2号标志单品(49,000 KRW)</b> — 仅需专属标志 + 5秒3D动态Logo 的独立商品(不与第1号早鸟赠品叠加)。<br>• 3D动态Logo 可选 360° 环绕旋转 · 固定金属光泽 · 立体登场·星光 3种样式。",
+    "dq3": "1万韩元→89,000 KRW 升级 · 第2号 AI 网页展厅",
+    "da3": "• <b>升级</b> — 在 Kmong·JaeNeungNet 购买 10,000 KRW 商品(专家1:1 GEO 精准诊断报告 + 无徽标1语言电子名片)的客户办理第1号(99,000 KRW)时，可全额抵扣 10,000 KRW，以 <b>89,000 KRW</b> 升级。<br>• <b>第2号 · 14语种 AI 网页展厅 — 先试用72小时（3天）再付款</b> — 不含税 · 130,000韩元 自助套件 · 代做价130万韩元的1/10 · 先试用72小时（3天）再付款. 先试用72小时（3天），满意再付款 · 原文件付款后交付.",
     "dq4": "与专员实时1:1聊天",
     "daLive": "正在为您接通专员的实时1:1聊天，请稍候。<br>若专员暂时不在，请一并留下邮箱地址，我们查看后会立即回复。",
     "pFab": "入驻咨询",
@@ -749,8 +749,8 @@
     "da1": "<b>Oferta flash n.º 1 · 99,000 KRW — estas 3 piezas van juntas</b> (IVA no incluido · US$75 internacional)<br>• <b>① Tarjeta digital en 7 idiomas</b> — guardar contacto .vcf · código QR<br>• <b>② Link hub</b> — hub de 5 canales integrado (incluye el producto individual del cubo principal de 100,000 KRW)<br>• <b>③ Logo exclusivo (3 colores) + logo 3D animado de 5 s</b> — gratis para los primeros n.º 1–30<br>• Cuota mensual $0 · tuyo para siempre · reserva gratis para los primeros 100",
     "dq2": "Reserva gratis · pago por adelantado y pasos",
     "da2": "• <b>Ahora $0 por adelantado</b> — solo tomamos reservas gratis; reservar no cobra nada.<br>• En orden de reserva: instrucciones de producción y pago por email → tras confirmar el pago, producción 100% manual y revisada → entrega por email<br>• <b>N.º 1–30 early bird</b>: logo exclusivo (3 colores) + logo 3D de 5 s gratis / <b>N.º 31–100</b>: 1+1 base<br>• Beneficios por día — día 1: 3 revisiones · entrega en 24 h / día 2: 2 revisiones · 48 h / día 3: 1 revisión · 72 h<br>• Reembolso total antes de la entrega · factura fiscal disponible (n.º de empresa 601-03-37655)",
-    "dq3": "Mejora 10,000 → 89,000 KRW · logo de la Oferta 2",
-    "da3": "• <b>Mejora</b> — quien compró el producto de 10,000 KRW (Kmong · JaeNeungNet: informe de diagnóstico GEO 1:1 + tarjeta digital en 1 idioma sin sello) y realiza la Oferta 1 (99,000 KRW) recibe el descuento íntegro de 10,000 KRW y paga <b>89,000 KRW</b>.<br>• <b>Logo Oferta 2 individual (49,000 KRW)</b> — solo logo exclusivo + logo 3D animado de 5 s, producto aparte (no se acumula con el regalo early bird de la Oferta 1).<br>• El logo 3D animado tiene 3 estilos: giro 360° · brillo metálico fijo · entrada 3D con destellos.",
+    "dq3": "Mejora 10,000 → 89,000 KRW · showroom web IA Oferta 2",
+    "da3": "• <b>Mejora</b> — quien compró el producto de 10,000 KRW (Kmong · JaeNeungNet: informe de diagnóstico GEO 1:1 + tarjeta digital en 1 idioma sin sello) y realiza la Oferta 1 (99,000 KRW) recibe el descuento íntegro de 10,000 KRW y paga <b>89,000 KRW</b>.<br>• <b>Producto 02 — Showroom web AI en 15 idiomas: pruebe 72 horas (3 días) primero y pague después</b> — IVA no incluido · Kit Self ₩130.000 · 1/10 del precio de agencia (₩1,3 M) · pruebe 72 horas (3 días) y luego pague. Pruebe primero 72 horas (3 días) y pague solo si le gusta · originales tras el pago.",
     "dq4": "Chat en vivo 1:1 con el equipo",
     "daLive": "Te conectamos al chat en vivo 1:1 con nuestro equipo. Un momento, por favor.<br>Si no hay nadie disponible ahora, deja tu correo y te responderemos en cuanto lo veamos.",
     "pFab": "Baja de socios",
@@ -794,8 +794,8 @@
     "da1": "<b>Vente flash n°1 · 99,000 KRW — ces 3 éléments sont réunis</b> (TVA non incluse · US$75 à l’international)<br>• <b>① Carte de visite numérique en 7 langues</b> — enregistrement .vcf · QR code<br>• <b>② Link hub</b> — hub de 5 canaux intégré (inclut le produit unitaire du cube principal à 100,000 KRW)<br>• <b>③ Logo sur mesure (3 couleurs) + logo 3D animé de 5 s</b> — offert aux n° 1–30 early bird<br>• 0 $/mois · à vie · réservation gratuite pour les 100 premiers",
     "dq2": "Réservation gratuite · paiement à l’avance et étapes",
     "da2": "• <b>0 $ d’avance pour l’instant</b> — nous ne prenons que des réservations gratuites ; réserver ne prélève rien.<br>• Dans l’ordre des réservations : consignes de production et de paiement par email → après confirmation du paiement, production 100 % manuelle et vérifiée → livraison par email<br>• <b>N° 1–30 early bird</b> : logo sur mesure (3 couleurs) + logo 3D animé 5 s offerts / <b>N° 31–100</b> : 1+1 de base<br>• Avantages par jour — jour 1 : 3 modifications · livraison sous 24 h / jour 2 : 2 modifications · 48 h / jour 3 : 1 modification · 72 h<br>• Remboursement intégral avant livraison · facture fiscale possible (n° d’entreprise 601-03-37655)",
-    "dq3": "Passerelle 10,000 → 89,000 KRW · logo de l’offre n°2",
-    "da3": "• <b>Passerelle</b> — les acheteurs du produit à 10,000 KRW (Kmong · JaeNeungNet : rapport de diagnostic GEO 1:1 + carte numérique en 1 langue sans badge) qui souscrivent l’offre n°1 (99,000 KRW) voient les 10,000 KRW déduits en totalité et paient <b>89,000 KRW</b>.<br>• <b>Logo de l’offre n°2 (49,000 KRW)</b> — logo sur mesure + logo 3D animé de 5 s uniquement, produit distinct (non cumulable avec le cadeau early bird de l’offre n°1).<br>• Le logo 3D animé existe en 3 styles : rotation 360° · brillance métal fixe · apparition 3D avec étincelles.",
+    "dq3": "Passerelle 10,000 → 89,000 KRW · showroom web IA offre n°2",
+    "da3": "• <b>Passerelle</b> — les acheteurs du produit à 10,000 KRW (Kmong · JaeNeungNet : rapport de diagnostic GEO 1:1 + carte numérique en 1 langue sans badge) qui souscrivent l’offre n°1 (99,000 KRW) voient les 10,000 KRW déduits en totalité et paient <b>89,000 KRW</b>.<br>• <b>Produit 02 — Showroom web IA en 15 langues : essayez d'abord 72 heures (3 jours), puis payez</b> — Hors TVA · Kit Self ₩130 000 · 1/10 du prix agence (₩1,3 M) · essayez 72 heures (3 jours) puis payez. Essayez d'abord 72 heures (3 jours) et payez seulement si cela vous plaît · originaux remis après paiement.",
     "dq4": "Chat en direct 1:1 avec l’équipe",
     "daLive": "Vous êtes mis en relation avec le chat en direct 1:1 de notre équipe. Un instant s’il vous plaît.<br>Si personne n’est disponible pour l’instant, laissez votre adresse email et nous vous répondrons dès que nous la verrons.",
     "pFab": "Devenir partenaire",
@@ -839,8 +839,8 @@
     "da1": "<b>डील 1 टाइम डील · 99,000 KRW — ये 3 चीज़ें साथ आती हैं</b> (टैक्स अलग · विदेश US$75)<br>• <b>① 7-भाषा डिजिटल कार्ड</b> — .vcf कॉन्टैक्ट सेव · QR कोड<br>• <b>② लिंक हब</b> — 5-चैनल इंटीग्रेटेड लिंक हब (मेन क्यूब का 100,000 KRW सिंगल प्रोडक्ट शामिल)<br>• <b>③ कस्टम लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो</b> — क्रम 1–30 अर्ली बर्ड मुफ़्त<br>• मासिक शुल्क $0 · जीवनभर · पहले 100 के लिए मुफ़्त आरक्षण",
     "dq2": "मुफ़्त आरक्षण · अग्रिम भुगतान और प्रक्रिया",
     "da2": "• <b>अभी $0 अग्रिम</b> — सिर्फ़ मुफ़्त आरक्षण ले रहे हैं; सिर्फ़ आरक्षण से कोई शुल्क नहीं।<br>• आरक्षण क्रम से ईमेल पर प्रोडक्शन व भुगतान जानकारी → भुगतान की पुष्टि के बाद 100% हस्तनिर्मित व जाँच → ईमेल पर डिलीवरी<br>• <b>क्रम 1–30 अर्ली बर्ड</b>: कस्टम लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो मुफ़्त / <b>31–100</b>: बेस 1+1<br>• दिन के लाभ — दिन 1: 3 संशोधन · 24 घंटे में डिलीवरी / दिन 2: 2 संशोधन · 48 घंटे / दिन 3: 1 संशोधन · 72 घंटे<br>• डिलीवरी से पहले पूरा रिफ़ंड · बिज़नेस नंबर 601-03-37655 से टैक्स इनवॉइस",
-    "dq3": "10,000 → 89,000 KRW अपग्रेड · डील 2 लोगो",
-    "da3": "• <b>अपग्रेड</b> — Kmong · JaeNeungNet से 10,000 KRW का प्रोडक्ट (विशेषज्ञ 1:1 GEO डायग्नोसिस रिपोर्ट + बिना बैज 1-भाषा डिजिटल कार्ड) खरीदने वाले डील 1 (99,000 KRW) करें तो पूरे 10,000 KRW की छूट मिलकर <b>89,000 KRW</b> में अपग्रेड होगा।<br>• <b>डील 2 लोगो सिंगल (49,000 KRW)</b> — सिर्फ़ कस्टम लोगो + 5-सेकंड 3D मोशन लोगो, अलग प्रोडक्ट (डील 1 अर्ली बर्ड गिफ़्ट के साथ नहीं जुड़ता)।<br>• 3D मोशन लोगो के 3 स्टाइल: 360° घुमाव · फ़िक्स्ड मेटल चमक · 3D उभरकर आना और चिंगारी।",
+    "dq3": "10,000 → 89,000 KRW अपग्रेड · डील 2 AI वेब शोरूम",
+    "da3": "• <b>अपग्रेड</b> — Kmong · JaeNeungNet से 10,000 KRW का प्रोडक्ट (विशेषज्ञ 1:1 GEO डायग्नोसिस रिपोर्ट + बिना बैज 1-भाषा डिजिटल कार्ड) खरीदने वाले डील 1 (99,000 KRW) करें तो पूरे 10,000 KRW की छूट मिलकर <b>89,000 KRW</b> में अपग्रेड होगा।<br>• <b>प्रोडक्ट 02 — 15-भाषा AI वेब शोरूम: पहले 72 घंटे (3 दिन) आज़माएँ, फिर भुगतान करें</b> — VAT अतिरिक्त · ₩130,000 सेल्फ़ किट · एजेंसी मूल्य ₩13 लाख का 1/10 · 72 घंटे (3 दिन) आज़माकर भुगतान करें. पहले 72 घंटे (3 दिन) आज़माएँ, पसंद आने पर भुगतान करें · मूल फ़ाइलें भुगतान के बाद.",
     "dq4": "टीम से लाइव 1:1 चैट",
     "daLive": "आपको हमारी टीम की लाइव 1:1 चैट से जोड़ा जा रहा है। कृपया एक पल रुकें।<br>अभी कोई उपलब्ध न हो तो अपना ईमेल भी लिख दें, देखते ही हम जवाब देंगे।",
     "pFab": "पार्टनर सहायता",
@@ -884,8 +884,8 @@
     "da1": "<b>Angebot-1-Timedeal · 99,000 KRW — diese 3 Teile kommen zusammen</b> (zzgl. MwSt. · international US$75)<br>• <b>① Digitale Visitenkarte in 7 Sprachen</b> — .vcf-Kontakt speichern · QR-Code<br>• <b>② Link-Hub</b> — integrierter 5-Kanal-Link-Hub (inkl. Einzelprodukt Haupt-Cube 100,000 KRW)<br>• <b>③ Eigenes Logo (3 Farben) + 5s-3D-Motion-Logo</b> — für Early Birds Nr. 1–30 kostenlos<br>• 0 $/Monat · für immer · kostenlose Reservierung für die ersten 100",
     "dq2": "Kostenlose Reservierung · Vorauszahlung & Ablauf",
     "da2": "• <b>Jetzt 0 $ im Voraus</b> — wir nehmen nur kostenlose Reservierungen an; die Reservierung allein kostet nichts.<br>• In Reservierungsreihenfolge: Produktions- und Zahlungsinfos per E-Mail → nach Zahlungsbestätigung 100 % Handarbeit und Prüfung → Lieferung per E-Mail<br>• <b>Nr. 1–30 Early Bird</b>: eigenes Logo (3 Farben) + 5s-3D-Motion-Logo gratis / <b>Nr. 31–100</b>: Basis 1+1<br>• Tagesvorteile — Tag 1: 3 Korrekturen · Lieferung in 24 h / Tag 2: 2 Korrekturen · 48 h / Tag 3: 1 Korrektur · 72 h<br>• Vollerstattung vor Lieferung · Rechnung über Registernr. 601-03-37655",
-    "dq3": "Upgrade 10.000 → 89.000 KRW · Angebot-2-Logo",
-    "da3": "• <b>Upgrade</b> — Käufer des 10.000-KRW-Produkts (Kmong · JaeNeungNet: 1:1-GEO-Diagnosebericht + badgefrei 1-sprachige Visitenkarte), die Angebot 1 (99.000 KRW) wählen, bekommen die vollen 10.000 KRW abgezogen und zahlen <b>89.000 KRW</b>.<br>• <b>Angebot 2 Logo einzeln (49.000 KRW)</b> — nur eigenes Logo + 5s-3D-Motion-Logo, separates Produkt (nicht mit dem Early-Bird-Geschenk von Angebot 1 kombinierbar).<br>• 3D-Motion-Logos gibt es in 3 Stilen: 360°-Drehung · fixierter Metallglanz · 3D-Auftritt mit Funken.",
+    "dq3": "Upgrade 10.000 → 89.000 KRW · Angebot-2 KI-Web-Showroom",
+    "da3": "• <b>Upgrade</b> — Käufer des 10.000-KRW-Produkts (Kmong · JaeNeungNet: 1:1-GEO-Diagnosebericht + badgefrei 1-sprachige Visitenkarte), die Angebot 1 (99.000 KRW) wählen, bekommen die vollen 10.000 KRW abgezogen und zahlen <b>89.000 KRW</b>.<br>• <b>Produkt 02 — KI-Web-Showroom in 15 Sprachen: erst 72 Stunden (3 Tage) testen, dann zahlen</b> — zzgl. MwSt. · ₩130.000 Self-Kit · 1/10 des Agenturpreises (₩1,3 Mio.) · erst 72 Stunden (3 Tage) testen, dann zahlen. Erst 72 Stunden (3 Tage) testen und nur zahlen, wenn es Ihnen gefällt · Originale nach Zahlung.",
     "dq4": "Live-1:1-Chat mit unserem Team",
     "daLive": "Wir verbinden Sie mit dem Live-1:1-Chat unseres Teams. Einen Moment bitte.<br>Ist gerade niemand da, hinterlassen Sie bitte auch Ihre E-Mail-Adresse – wir antworten, sobald wir nachsehen.",
     "pFab": "Partner-Hilfe",
@@ -929,8 +929,8 @@
     "da1": "<b>عرض محدود رقم 1 · 99,000 KRW — هذه الثلاثة معًا</b> (الضريبة غير مشمولة · خارجيًا US$75)<br>• <b>① بطاقة عمل رقمية بـ7 لغات</b> — حفظ جهة الاتصال .vcf · رمز QR<br>• <b>② مركز الروابط</b> — مركز 5 قنوات متكامل (يشمل منتج المكعب الرئيسي المنفرد بـ100,000 KRW)<br>• <b>③ شعار مخصص (3 ألوان) + شعار ثلاثي الأبعاد متحرك 5 ثوانٍ</b> — مجانًا للحجز المبكر 1–30<br>• $0 شهريًا · ملك دائم · حجز مجاني لأول 100",
     "dq2": "الحجز المجاني · الدفع المسبق والخطوات",
     "da2": "• <b>الآن $0 مقدمًا</b> — نستقبل الحجوزات المجانية فقط؛ الحجز وحده لا يفرض أي مبلغ.<br>• حسب ترتيب الحجز: تفاصيل التنفيذ والدفع بالبريد → بعد تأكيد الدفع، تنفيذ يدوي 100% وفحص → تسليم بالبريد<br>• <b>الحجز المبكر 1–30</b>: شعار مخصص (3 ألوان) + شعار 3D متحرك 5 ثوانٍ مجانًا / <b>31–100</b>: 1+1 أساسي<br>• مزايا الأيام — اليوم 1: 3 تعديلات · تسليم خلال 24 ساعة / اليوم 2: تعديلان · 48 ساعة / اليوم 3: تعديل واحد · 72 ساعة<br>• استرداد كامل قبل التسليم · فاتورة ضريبية برقم السجل 601-03-37655",
-    "dq3": "الترقية 10,000 → 89,000 KRW · شعار العرض 2",
-    "da3": "• <b>الترقية</b> — من اشترى منتج 10,000 KRW (Kmong · JaeNeungNet: تقرير تشخيص GEO 1:1 + بطاقة رقمية بلغة واحدة بدون شعار) ثم تقدم بعرض 1 (99,000 KRW) تُخصم له 10,000 KRW كاملة ويدفع <b>89,000 KRW</b>.<br>• <b>شعار العرض 2 المنفرد (49,000 KRW)</b> — شعار مخصص + شعار 3D متحرك 5 ثوانٍ فقط، منتج منفصل (لا يجتمع مع هدية الحجز المبكر لعرض 1).<br>• للشعار ثلاثي الأبعاد 3 أنماط: دوران 360° · لمعة معدنية ثابتة · ظهور ثلاثي الأبعاد مع شرارات.",
+    "dq3": "الترقية 10,000 → 89,000 KRW · صالة عرض ويب بالذكاء الاصطناعي للعرض 2",
+    "da3": "• <b>الترقية</b> — من اشترى منتج 10,000 KRW (Kmong · JaeNeungNet: تقرير تشخيص GEO 1:1 + بطاقة رقمية بلغة واحدة بدون شعار) ثم تقدم بعرض 1 (99,000 KRW) تُخصم له 10,000 KRW كاملة ويدفع <b>89,000 KRW</b>.<br>• <b>المنتج 02 — صالة عرض ويب بالذكاء الاصطناعي بـ15 لغة: جرّبها 72 ساعة (3 أيام) أولًا ثم ادفع</b> — دون الضريبة · حزمة ذاتية ₩130,000 · 1/10 من سعر الوكالة (₩1.3 مليون) · جرّب 72 ساعة (3 أيام) ثم ادفع. جرّب أولًا 72 ساعة (3 أيام) وادفع فقط إن أعجبك · الأصل يُسلَّم بعد الدفع.",
     "dq4": "دردشة مباشرة 1:1 مع الفريق",
     "daLive": "نوصلك الآن بالدردشة المباشرة 1:1 مع فريقنا. لحظة من فضلك.<br>إن لم يكن أحد متاحًا الآن فاترك بريدك الإلكتروني وسنرد فور اطّلاعنا.",
     "pFab": "استفسار الشركاء",
@@ -974,8 +974,8 @@
     "da1": "<b>Oferta relâmpago n.º 1 · 99.000 KRW — estes 3 itens vêm juntos</b> (impostos à parte · US$75 internacional)<br>• <b>① Cartão digital em 7 idiomas</b> — salvar contato .vcf · QR code<br>• <b>② Link hub</b> — hub de 5 canais integrado (inclui o produto avulso do cubo principal de 100.000 KRW)<br>• <b>③ Logo exclusivo (3 cores) + logo 3D animado de 5 s</b> — grátis para os n.º 1–30 early bird<br>• Mensalidade $0 · seu para sempre · reserva grátis para os primeiros 100",
     "dq2": "Reserva grátis · pagamento adiantado e etapas",
     "da2": "• <b>Agora US$0 adiantado</b> — só recebemos reservas grátis; reservar não cobra nada.<br>• Na ordem da reserva: instruções de produção e pagamento por e-mail → após confirmar o pagamento, produção 100% manual e revisada → entrega por e-mail<br>• <b>N.º 1–30 early bird</b>: logo exclusivo (3 cores) + logo 3D de 5 s grátis / <b>N.º 31–100</b>: 1+1 base<br>• Benefícios por dia — dia 1: 3 revisões · entrega em 24 h / dia 2: 2 revisões · 48 h / dia 3: 1 revisão · 72 h<br>• Reembolso total antes da entrega · nota fiscal disponível (CNPJ 601-03-37655)",
-    "dq3": "Upgrade 10.000 → 89.000 KRW · logo da Oferta 2",
-    "da3": "• <b>Upgrade</b> — quem comprou o produto de 10.000 KRW (Kmong · JaeNeungNet: relatório de diagnóstico GEO 1:1 + cartão digital em 1 idioma sem selo) e faz a Oferta 1 (99.000 KRW) recebe os 10.000 KRW integralmente descontados e paga <b>89.000 KRW</b>.<br>• <b>Logo da Oferta 2 avulso (49.000 KRW)</b> — apenas logo exclusivo + logo 3D animado de 5 s, produto separado (não acumula com o brinde early bird da Oferta 1).<br>• O logo 3D animado tem 3 estilos: giro 360° · brilho metálico fixo · entrada 3D com faíscas.",
+    "dq3": "Upgrade 10.000 → 89.000 KRW · showroom web IA Oferta 2",
+    "da3": "• <b>Upgrade</b> — quem comprou o produto de 10.000 KRW (Kmong · JaeNeungNet: relatório de diagnóstico GEO 1:1 + cartão digital em 1 idioma sem selo) e faz a Oferta 1 (99.000 KRW) recebe os 10.000 KRW integralmente descontados e paga <b>89.000 KRW</b>.<br>• <b>Produto 02 — Showroom web de IA em 15 idiomas: experimente 72 horas (3 dias) primeiro e depois pague</b> — Sem IVA · Kit Self ₩130.000 · 1/10 do preço de agência (₩1,3 mi) · experimente 72 horas (3 dias) e depois pague. Experimente primeiro 72 horas (3 dias) e pague só se gostar · originais após o pagamento.",
     "dq4": "Chat ao vivo 1:1 com a equipe",
     "daLive": "Conectando você ao chat ao vivo 1:1 com a equipe. Só um instante.<br>Se não houver ninguém disponível agora, deixe seu e-mail e responderemos assim que verificarmos.",
     "pFab": "Ajuda a parceiros",
@@ -1019,8 +1019,8 @@
     "da1": "<b>Timedeal Offerta 1 · 99.000 KRW — questi 3 elementi insieme</b> (IVA esclusa · internazionale US$75)<br>• <b>① Biglietto digitale in 7 lingue</b> — salva contatto .vcf · codice QR<br>• <b>② Link hub</b> — hub integrato di 5 canali (include il prodotto singolo del cubo principale da 100.000 KRW)<br>• <b>③ Logo dedicato (3 colori) + logo 3D animato di 5 s</b> — gratis per gli early bird n. 1–30<br>• Canone $0 · tuo per sempre · prenotazione gratuita per i primi 100",
     "dq2": "Prenotazione gratuita · pagamento anticipato e passi",
     "da2": "• <b>Ora $0 in anticipo</b> — accettiamo solo prenotazioni gratuite; prenotare non addebita nulla.<br>• In ordine di prenotazione: istruzioni di produzione e pagamento via email → dopo la conferma del pagamento, produzione 100% manuale e verificata → consegna via email<br>• <b>N. 1–30 early bird</b>: logo dedicato (3 colori) + logo 3D di 5 s gratis / <b>N. 31–100</b>: 1+1 base<br>• Vantaggi per giorno — giorno 1: 3 revisioni · consegna in 24 h / giorno 2: 2 revisioni · 48 h / giorno 3: 1 revisione · 72 h<br>• Rimborso totale prima della consegna · fattura fiscale disponibile (n. azienda 601-03-37655)",
-    "dq3": "Upgrade 10.000 → 89.000 KRW · logo Offerta 2",
-    "da3": "• <b>Upgrade</b> — chi ha acquistato il prodotto da 10.000 KRW (Kmong · JaeNeungNet: report di diagnosi GEO 1:1 + biglietto digitale in 1 lingua senza badge) e sceglie l’Offerta 1 (99.000 KRW) ottiene l’intero sconto di 10.000 KRW e paga <b>89.000 KRW</b>.<br>• <b>Logo Offerta 2 singolo (49.000 KRW)</b> — solo logo dedicato + logo 3D animato di 5 s, prodotto separato (non cumulabile con l’omaggio early bird dell’Offerta 1).<br>• Il logo 3D animato ha 3 stili: rotazione 360° · lucentezza metallica fissa · ingresso 3D con scintille.",
+    "dq3": "Upgrade 10.000 → 89.000 KRW · showroom web IA Offerta 2",
+    "da3": "• <b>Upgrade</b> — chi ha acquistato il prodotto da 10.000 KRW (Kmong · JaeNeungNet: report di diagnosi GEO 1:1 + biglietto digitale in 1 lingua senza badge) e sceglie l’Offerta 1 (99.000 KRW) ottiene l’intero sconto di 10.000 KRW e paga <b>89.000 KRW</b>.<br>• <b>Prodotto 02 — Showroom web IA in 15 lingue: provalo prima 72 ore (3 giorni), poi paghi</b> — IVA esclusa · Kit Self ₩130.000 · 1/10 del prezzo agenzia (₩1,3 M) · prova 72 ore (3 giorni) e poi paga. Prova prima 72 ore (3 giorni) e paga solo se ti piace · originali dopo il pagamento.",
     "dq4": "Chat dal vivo 1:1 con il team",
     "daLive": "Ti stiamo collegando alla chat dal vivo 1:1 con il team. Un attimo.<br>Se ora non c’è nessuno disponibile, lascia la tua email e ti risponderemo appena controlliamo.",
     "pFab": "Assistenza partner",
@@ -1064,8 +1064,8 @@
     "da1": "<b>ดีลเร่งด่วน ดีล 1 · 99,000 KRW — สามอย่างนี้มาด้วยกัน</b> (ไม่รวมภาษี · ต่างประเทศ US$75)<br>• <b>① นามบัตรดิจิทัล 7 ภาษา</b> — บันทึกผู้ติดต่อ .vcf · QR โค้ด<br>• <b>② ลิงก์ฮับ</b> — ฮับรวม 5 ช่องทาง (รวมสินค้าเดี่ยวคิวบ์หลัก 100,000 KRW)<br>• <b>③ โลโก้เฉพาะ (3 สี) + โลโก้ 3D เคลื่อนไหว 5 วินาที</b> — ฟรีสำหรับ early bird ลำดับ 1–30<br>• รายเดือน $0 · เป็นเจ้าของตลอดชีพ · จองฟรี 100 คนแรก",
     "dq2": "การจองฟรี · การจ่ายล่วงหน้าและขั้นตอน",
     "da2": "• <b>ตอนนี้จ่ายล่วงหน้า $0</b> — รับเฉพาะการจองฟรี การจองอย่างเดียวไม่มีการคิดเงิน<br>• ตามลำดับการจอง: อีเมลแจ้งการผลิตและชำระ → เมื่อยืนยันยอด ผลิตและตรวจ 100% ด้วยมือ → ส่งมอบทางอีเมล<br>• <b>early bird 1–30</b>: โลโก้เฉพาะ (3 สี) + โลโก้ 3D 5 วิ ฟรี / <b>31–100</b>: 1+1 พื้นฐาน<br>• สิทธิประโยชน์ตามวัน — วันที่ 1: แก้ 3 ครั้ง · ส่งใน 24 ชม. / วันที่ 2: แก้ 2 ครั้ง · 48 ชม. / วันที่ 3: แก้ 1 ครั้ง · 72 ชม.<br>• คืนเงินเต็มก่อนส่งมอบ · ออกใบกำกับภาษีได้ (เลขทะเบียน 601-03-37655)",
-    "dq3": "อัปเกรด 10,000 → 89,000 KRW · โลโก้ดีล 2",
-    "da3": "• <b>อัปเกรด</b> — ผู้ที่ซื้อสินค้า 10,000 KRW (Kmong · JaeNeungNet: รายงานวินิจฉัย GEO 1:1 + นามบัตรดิจิทัล 1 ภาษาไม่มีป้าย) แล้วทำดีล 1 (99,000 KRW) จะหัก 10,000 KRW เต็มจำนวน เหลือ <b>89,000 KRW</b><br>• <b>โลโก้ดีล 2 แบบเดี่ยว (49,000 KRW)</b> — โลโก้เฉพาะ + โลโก้ 3D 5 วินาทีเท่านั้น เป็นสินค้าแยก (ไม่ซ้ำกับของแถม early bird ของดีล 1)<br>• โลโก้ 3D มี 3 สไตล์: หมุน 360° · เงาโลหะนิ่ง · โผล่ 3D พร้อมประกาย",
+    "dq3": "อัปเกรด 10,000 → 89,000 KRW · โชว์รูมเว็บ AI ดีล 2",
+    "da3": "• <b>อัปเกรด</b> — ผู้ที่ซื้อสินค้า 10,000 KRW (Kmong · JaeNeungNet: รายงานวินิจฉัย GEO 1:1 + นามบัตรดิจิทัล 1 ภาษาไม่มีป้าย) แล้วทำดีล 1 (99,000 KRW) จะหัก 10,000 KRW เต็มจำนวน เหลือ <b>89,000 KRW</b><br>• <b>สินค้า 02 — โชว์รูมเว็บ AI 15 ภาษา: ลองใช้ 72 ชั่วโมง (3 วัน) ก่อน แล้วค่อยจ่าย</b> — ไม่รวม VAT · ชุดเซลฟ์ ₩130,000 · 1/10 ของราคาเอเจนซี (₩1.3 ล้าน) · ลองใช้ 72 ชั่วโมง (3 วัน) แล้วค่อยจ่าย. ลองใช้ 72 ชั่วโมง (3 วัน) ก่อน พอใจแล้วค่อยจ่าย · ต้นฉบับส่งมอบหลังชำระเงิน.",
     "dq4": "แชทสด 1:1 กับทีมงาน",
     "daLive": "กำลังเชื่อมต่อแชทสด 1:1 กับทีมงาน โปรดรอสักครู่<br>ถ้าขณะนี้ไม่มีเจ้าหน้าที่ ฝากอีเมลไว้ด้วย แล้วเราจะตอบกลับทันทีที่ตรวจสอบ",
     "pFab": "ปรึกษาพาร์ทเนอร์",
@@ -1109,8 +1109,8 @@
     "da1": "<b>Time-deal Deal 1 · 99.000 KRW — ketiganya datang bersama</b> (belum termasuk PPN · luar negeri US$75)<br>• <b>① Kartu nama digital 7 bahasa</b> — simpan kontak .vcf · kode QR<br>• <b>② Link hub</b> — hub 5 kanal terpadu (termasuk produk tunggal kubus utama 100.000 KRW)<br>• <b>③ Logo khusus (3 warna) + logo 3D bergerak 5 detik</b> — gratis untuk early bird No. 1–30<br>• Biaya bulanan $0 · milik selamanya · reservasi gratis untuk 100 pertama",
     "dq2": "Reservasi gratis · pembayaran di muka dan tahapannya",
     "da2": "• <b>Sekarang $0 di muka</b> — kami hanya menerima reservasi gratis; reservasi saja tidak menagih apa pun.<br>• Sesuai urutan reservasi: email berisi panduan produksi dan pembayaran → setelah konfirmasi pembayaran, produksi 100% manual dan diperiksa → dikirim lewat email<br>• <b>No. 1–30 early bird</b>: logo khusus (3 warna) + logo 3D 5 detik gratis / <b>No. 31–100</b>: 1+1 dasar<br>• Manfaat per hari — hari 1: 3 revisi · kirim dalam 24 jam / hari 2: 2 revisi · 48 jam / hari 3: 1 revisi · 72 jam<br>• Refund penuh sebelum dikirim · bisa terbit faktur pajak (No. usaha 601-03-37655)",
-    "dq3": "Upgrade 10.000 → 89.000 KRW · logo Deal 2",
-    "da3": "• <b>Upgrade</b> — pembeli produk 10.000 KRW (Kmong · JaeNeungNet: laporan diagnosis GEO 1:1 + kartu digital 1 bahasa tanpa lencana) yang mengambil Deal 1 (99.000 KRW) mendapat potongan penuh 10.000 KRW dan membayar <b>89.000 KRW</b>.<br>• <b>Logo Deal 2 tunggal (49.000 KRW)</b> — hanya logo khusus + logo 3D bergerak 5 detik, produk terpisah (tidak bisa digabung dengan hadiah early bird Deal 1).<br>• Logo 3D bergerak punya 3 gaya: putar 360° · kilap metalik diam · muncul 3D dengan percikan.",
+    "dq3": "Upgrade 10.000 → 89.000 KRW · showroom web AI Deal 2",
+    "da3": "• <b>Upgrade</b> — pembeli produk 10.000 KRW (Kmong · JaeNeungNet: laporan diagnosis GEO 1:1 + kartu digital 1 bahasa tanpa lencana) yang mengambil Deal 1 (99.000 KRW) mendapat potongan penuh 10.000 KRW dan membayar <b>89.000 KRW</b>.<br>• <b>Produk 02 — Showroom web AI 15 bahasa: coba dulu 72 jam (3 hari), baru bayar</b> — Belum termasuk PPN · Kit Self ₩130.000 · 1/10 harga agensi (₩1,3 juta) · coba 72 jam (3 hari) lalu bayar. Coba dulu 72 jam (3 hari) dan bayar hanya jika suka · asli setelah pembayaran.",
     "dq4": "Chat langsung 1:1 dengan tim",
     "daLive": "Menghubungkan Anda ke chat langsung 1:1 dengan tim kami. Mohon tunggu sebentar.<br>Jika saat ini tidak ada yang tersedia, tinggalkan email Anda dan kami balas begitu kami cek.",
     "pFab": "Bantuan partner",
@@ -1154,8 +1154,8 @@
     "da1": "<b>Deal chớp nhoáng số 1 · 99.000 KRW — ba mục này đi cùng nhau</b> (chưa gồm VAT · quốc tế US$75)<br>• <b>① Danh thiếp số 7 ngôn ngữ</b> — lưu danh bạ .vcf · mã QR<br>• <b>② Link hub</b> — hub 5 kênh tích hợp (gồm sản phẩm lẻ khối chính 100.000 KRW)<br>• <b>③ Logo riêng (3 màu) + logo 3D chuyển động 5 giây</b> — miễn phí cho early bird số 1–30<br>• Phí tháng $0 · sở hữu trọn đời · đặt chỗ miễn phí cho 100 người đầu",
     "dq2": "Đặt chỗ miễn phí · trả trước và các bước",
     "da2": "• <b>Hiện $0 trả trước</b> — chúng tôi chỉ nhận đặt chỗ miễn phí; đặt chỗ không thu phí.<br>• Theo thứ tự đặt chỗ: email hướng dẫn sản xuất và thanh toán → sau khi xác nhận thanh toán, sản xuất và kiểm tra 100% thủ công → giao qua email<br>• <b>Số 1–30 early bird</b>: logo riêng (3 màu) + logo 3D 5 giây miễn phí / <b>Số 31–100</b>: 1+1 cơ bản<br>• Quyền lợi theo ngày — ngày 1: sửa 3 lần · giao trong 24 giờ / ngày 2: sửa 2 lần · 48 giờ / ngày 3: sửa 1 lần · 72 giờ<br>• Hoàn tiền toàn bộ trước khi giao · xuất hóa đơn thuế (MST 601-03-37655)",
-    "dq3": "Nâng cấp 10.000 → 89.000 KRW · logo Deal 2",
-    "da3": "• <b>Nâng cấp</b> — khách đã mua sản phẩm 10.000 KRW (Kmong · JaeNeungNet: báo cáo chẩn đoán GEO 1:1 + danh thiếp số 1 ngôn ngữ không nhãn) khi làm Deal 1 (99.000 KRW) được trừ toàn bộ 10.000 KRW, còn <b>89.000 KRW</b>.<br>• <b>Logo Deal 2 lẻ (49.000 KRW)</b> — chỉ logo riêng + logo 3D chuyển động 5 giây, sản phẩm riêng (không cộng dồn với quà early bird của Deal 1).<br>• Logo 3D chuyển động có 3 kiểu: xoay 360° · bóng kim loại cố định · nổi 3D với tia lửa.",
+    "dq3": "Nâng cấp 10.000 → 89.000 KRW · showroom web AI Deal 2",
+    "da3": "• <b>Nâng cấp</b> — khách đã mua sản phẩm 10.000 KRW (Kmong · JaeNeungNet: báo cáo chẩn đoán GEO 1:1 + danh thiếp số 1 ngôn ngữ không nhãn) khi làm Deal 1 (99.000 KRW) được trừ toàn bộ 10.000 KRW, còn <b>89.000 KRW</b>.<br>• <b>Sản phẩm 02 — Showroom web AI 15 ngôn ngữ: dùng thử 72 giờ (3 ngày) trước, rồi mới thanh toán</b> — Chưa gồm VAT · Bộ Self ₩130.000 · 1/10 giá đại lý (₩1,3 triệu) · dùng thử 72 giờ (3 ngày) rồi thanh toán. Dùng thử 72 giờ (3 ngày) trước, thích thì thanh toán · bản gốc giao sau thanh toán.",
     "dq4": "Chat trực tiếp 1:1 với đội ngũ",
     "daLive": "Đang kết nối bạn tới chat trực tiếp 1:1 của đội ngũ. Vui lòng chờ một chút.<br>Nếu hiện chưa có người, hãy để lại email, chúng tôi sẽ trả lời ngay khi kiểm tra.",
     "pFab": "Hỗ trợ đối tác",
@@ -1199,8 +1199,8 @@
     "da1": "<b>Tijdsdeal 1 · 99.000 KRW — deze 3 onderdelen komen samen</b> (excl. btw · internationaal US$75)<br>• <b>① Digitaal visitekaartje in 15 talen</b> — .vcf-contact opslaan · QR-code<br>• <b>② Linkhub</b> — geïntegreerde 5-kanaals linkhub (inclusief hoofd-Cube-linkhub van ₩100.000)<br>• <b>③ Logo op maat (3 kleuren) + 3D-bewegingslogo van 5 seconden</b> — gratis voor early bird Nr. 1–30<br>• $0 per maand · levenslang eigendom · eerst 24 uur proberen, dan betalen voor de eerste 100",
     "dq2": "Gratis reserveren · Vooruitbetaling & vervaldatum",
     "da2": "• <b>Nu $0 vooraf</b> — wij nemen alleen gratis reserveringen aan; een reservering alleen kost niets.<br>• Op volgorde van reservering: productie- en betaalinformatie per e-mail → na betalingsbevestiging 100% handgemaakt en gecontroleerd → levering per e-mail<br>• <b>Nr. 1–30 early bird</b>: logo op maat (3 kleuren) + 3D-logo van 5 seconden gratis / <b>Nr. 31–100</b>: basis 1+1<br>• Voordelen per dag — dag 1: 3 revisies · levering binnen 24 uur / dag 2: 2 revisies · 48 uur / dag 3: 1 revisie · 72 uur",
-    "dq3": "Upgrade 10.000 → 89.000 KRW · Deal 2-logo",
-    "da3": "• <b>Upgrade</b> — wie het product van 10.000 KRW (Kmong · JaeNeungNet: 1:1 GEO-diagnoserapport + badgevrij 1-talig visitekaartje) kocht en Deal 1 (99.000 KRW) doet, krijgt de volle 10.000 KRW korting en betaalt <b>89.000 KRW</b>.<br>• <b>Los logo Deal 2 (49.000 KRW)</b> — alleen een logo op maat + 3D-bewegingslogo van 5 seconden, apart product (niet stapelbaar met het early-birdcadeau van Deal 1).<br>• Het 3D-bewegingslogo heeft 3 stijlen: 360° draaien · vaste metalen glans · 3D-entree met vonken.",
+    "dq3": "Upgrade 10.000 → 89.000 KRW · Deal 2 AI-webshowroom",
+    "da3": "• <b>Upgrade</b> — wie het product van 10.000 KRW (Kmong · JaeNeungNet: 1:1 GEO-diagnoserapport + badgevrij 1-talig visitekaartje) kocht en Deal 1 (99.000 KRW) doet, krijgt de volle 10.000 KRW korting en betaalt <b>89.000 KRW</b>.<br>• <b>Deal 02 — AI-webshowroom in 15 talen: probeer het eerst 72 uur (3 dagen), betaal daarna</b> — Excl. btw · ₩130,000 selfkit · 1/10 van de ₩1,3 mln bureauprijs · probeer eerst 72 uur (3 dagen), betaal daarna. Probeer het eerst 72 uur (3 dagen) en betaal alleen als je het geweldig vindt · originelen worden na betaling overgedragen.",
     "dq4": "Live 1:1-chat met ons team",
     "daLive": "We verbinden u met de live 1:1-chat van ons team. Een moment alstublieft.<br>Als er op dit moment niemand aanwezig is, laat dan ook uw e-mailadres achter - wij antwoorden zodra we het controleren.",
     "pFab": "Partnerhulp",
@@ -1231,7 +1231,7 @@
         { q: s.q4, live: true, a: s.aLive }
       ]
     };
-    /* deals(둘째) — 99,000원 1호 구성 3가지 · 24시간 먼저 써 보고 결제 절차 · 2호 로고 + 실시간 채팅만 */
+    /* deals(둘째) — 99,000원 1호 구성 3가지 · 24시간 먼저 써 보고 결제 절차 · 2호 AI 웹 쇼룸 + 실시간 채팅만 */
     var deals = {
       badge: s.dBadge || s.title, fab: s.fab, title: s.title, greet: s.dGreet, foot: s.foot, other: s.other, close: s.close,
       items: [
