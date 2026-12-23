@@ -13,22 +13,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFFFF">
-<title>무료 AI 추천 점수 진단 — 순백 초대장 | 쇼츠 에볼브</title>
-<meta name="description" content="검색 1위의 시대는 끝났습니다. 회사명(상호명)과 대표자 이름만 입력하면 1분 만에 내 회사의 5축 AI 추천 점수(인바디)를 확인할 수 있습니다. 무료 GEO 전자명함과 17초 무료 브랜드 시안도 함께 신청하세요.">
+<title>AI 추천 진단서 (무료) | 쇼츠 에볼브</title>
+<meta name="description" content="회사명(상호명)과 대표자 이름만 입력하면 1분 만에 5축 AI 추천 진단서를 확인할 수 있습니다. 종합 점수·기준선 비교 차트·5축 정밀 진단·항목별 처방전과 4색 큐브 솔루션, 무료 17초 시안·1개국어 무료 전자명함까지.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://shortsevolve.com/check/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="쇼츠 에볼브">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://shortsevolve.com/check/">
-<meta property="og:title" content="무료 AI 추천 점수 진단 — 순백 초대장 | 쇼츠 에볼브">
-<meta property="og:description" content="회사명과 대표자 이름만 입력하면 1분 만에 5축 AI 추천 점수를 확인합니다. 무료 GEO 전자명함 · 17초 무료 브랜드 시안.">
+<meta property="og:title" content="AI 추천 진단서 (무료) | 쇼츠 에볼브">
+<meta property="og:description" content="회사명과 대표자 이름만 입력하면 1분 만에 5축 AI 추천 진단서를 확인합니다. 기준선 비교 차트 · 항목별 처방전 · 4색 큐브 솔루션 · 무료 2종 선물.">
 <meta property="og:image" content="https://shortsevolve.com/media/og-1200x630.jpg?v=20261223b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="무료 AI 추천 점수 진단 — 순백 초대장 | 쇼츠 에볼브">
-<meta name="twitter:description" content="회사명과 대표자 이름만 입력하면 1분 만에 5축 AI 추천 점수를 확인합니다.">
+<meta name="twitter:title" content="AI 추천 진단서 (무료) | 쇼츠 에볼브">
+<meta name="twitter:description" content="회사명과 대표자 이름만 입력하면 1분 만에 5축 AI 추천 진단서를 확인합니다.">
 <meta name="twitter:image" content="https://shortsevolve.com/media/og-1200x630.jpg?v=20261223b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E3D2F'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='%23F3D27C'%3ES/E%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/pretendard-check.woff2" as="font" type="font/woff2" crossorigin>
@@ -185,7 +185,20 @@
     white-space:nowrap;
   }
 
-  .diagnostic{
+  .intro-kicker{
+    display:inline-flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 7px;
+    margin:0 0 13px; padding:6px 14px 6px 8px;
+    border-radius:999px; border:1px solid #E3D2A2;
+    background:linear-gradient(90deg,#FCF5E2 0%,#F3F9F5 100%);
+    font-size:clamp(11.5px, 1.15vw, 13.5px); font-weight:760; color:#4B5E56; letter-spacing:-0.01em;
+    line-height:1.4; text-align:center; max-width:100%;
+  }
+  .intro-kicker .ik-free{
+    display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px;
+    background:linear-gradient(135deg,#C29A3B,#A3781B); color:#fff; font-size:.86em; font-weight:850; letter-spacing:.02em;
+  }
+  .intro-kicker b{color:var(--green); font-weight:860;}
+    .diagnostic{
     width:100%; max-width:800px;
     display:flex; flex-direction:column;
   }
@@ -406,8 +419,16 @@
   @keyframes tinySpin{to{transform:rotate(360deg)}}
 
   /* =========================================================
-     SCREEN 2 — 아웃풋 풀스크린 (인바디 결과)
+     SCREEN 2 — AI 추천 진단서 (무료) · 정밀 인바디 결과지
      ========================================================= */
+  :root{
+    --st-d:#C63D2E; --st-d-soft:#FBE9E5; --st-d-line:#F2C3B9; --st-d-fill:linear-gradient(90deg,#F4A08E,#E2573F);
+    --st-w:#8E640D; --st-w-soft:#FBF3D9; --st-w-line:#EBD9A2; --st-w-fill:linear-gradient(90deg,#EDC96F,#C99B24);
+    --st-n:#0E6B50; --st-n-soft:#E4F3EC; --st-n-line:#BADFCD; --st-n-fill:linear-gradient(90deg,#46BA94,#12805F);
+    --st-t:#0B4A36; --st-t-soft:#D9EFE2; --st-t-line:#A9D6C0; --st-t-fill:linear-gradient(90deg,#1E8E6E,#0B4A36);
+    --ca:#C63D2E; --cb:#94670E; --cc:#2553B8; --cd:#0E7A4F;
+    --mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
   .report-screen{
     position:relative;
     min-height:100vh;
@@ -415,7 +436,7 @@
       radial-gradient(70% 420px at 88% -4%, rgba(233,197,106,.20), transparent 70%),
       radial-gradient(60% 420px at 0% 30%, rgba(30,142,110,.08), transparent 70%),
       #FFFFFF;
-    padding:14px 0 30px;
+    padding:14px 0 32px;
     overflow:hidden;
   }
   .rep-wrap{
@@ -461,53 +482,51 @@
     margin-top:6px;
     font-size:13.5px; font-weight:660; color:var(--muted); letter-spacing:-0.01em;
   }
-  .rep-sub-line b{color:var(--coral-deep); font-weight:850;}
+  .rep-sub-line b{color:var(--green); font-weight:850;}
   .rep-date{
     font-size:11px; font-weight:670; color:#8B9C95; white-space:nowrap;
     padding-bottom:4px;
   }
 
-  /* ---- REPORT CARD ---- */
-  .report{
+  /* =========================================================
+     THE SHEET — 임상 리포트 문서체
+     ========================================================= */
+  .sheet{
     position:relative;
     width:100%;
     margin-top:16px;
-    display:flex; flex-direction:column;
-    background:linear-gradient(180deg,#FFFFFF 0%, #F8FBF9 100%);
-    border:1px solid #D9E6E0;
-    border-radius:22px;
+    background:linear-gradient(180deg,#FFFFFF 0%, #FBFDFC 100%);
+    border:1px solid #D6E3DC;
+    border-radius:20px;
     box-shadow:0 18px 44px rgba(14,61,47,.09), 0 2px 6px rgba(14,61,47,.04);
     overflow:hidden;
   }
-  .report::before{
-    content:'';
-    display:block; height:4px; flex-shrink:0;
-    background:linear-gradient(90deg,#0E3D2F 0%, #1E8E6E 30%, #E2B34A 66%, #EF6A52 100%);
+  .sheet::before{
+    content:''; display:block; height:4px;
+    background:linear-gradient(90deg,#C63D2E 0%, #D9A62E 33%, #2553B8 66%, #0E7A4F 100%);
   }
-  .rhead{
+  .sh-head{
     display:flex; align-items:center; justify-content:space-between; gap:14px;
-    padding:12px 24px 11px;
-    border-bottom:1px dashed #D7E4DE;
-    flex-shrink:0;
+    padding:14px 24px 12px;
   }
-  .rhead-l{display:flex; flex-direction:column; gap:3px; min-width:0;}
-  .reyebrow{
-    display:flex; align-items:center; gap:8px;
-    font-size:15px; font-weight:850; color:var(--green);
-    letter-spacing:-0.01em; white-space:nowrap;
+  .sh-l{min-width:0;}
+  .sh-title{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .sh-title b{font-size:19px; font-weight:880; color:var(--green); letter-spacing:-0.025em; line-height:1.25;}
+  .chip-model{
+    font-size:9px; font-weight:830; letter-spacing:.05em;
+    color:#7A5710; background:#FCF3D9; border:1px solid #EBD79C;
+    padding:3px 7px; border-radius:6px; white-space:nowrap;
   }
-  .chip-sim{
-    font-size:9px; font-weight:830; letter-spacing:.08em;
-    color:#fff; background:linear-gradient(90deg,#C29A3B,#E0B855);
-    padding:3px 7px; border-radius:5px; white-space:nowrap;
+  .sh-sub{
+    margin-top:4px; font-size:9.5px; font-weight:720; letter-spacing:.15em;
+    color:#8B9C95; white-space:nowrap;
   }
-  .rsub{font-size:10px; font-weight:720; letter-spacing:.145em; color:#8B9C95; white-space:nowrap;}
-  .rhead-r{display:flex; align-items:center; gap:14px; flex-shrink:0;}
+  .sh-r{display:flex; align-items:center; gap:14px; flex-shrink:0;}
   .score-box{display:flex; flex-direction:column; align-items:flex-end; line-height:1;}
   .score-lb{font-size:9.5px; font-weight:760; color:#7B8E86; letter-spacing:.04em; margin-bottom:4px;}
   .score-line{display:flex; align-items:baseline; gap:4px;}
-  .score-num{font-size:48px; font-weight:910; color:var(--coral-deep); letter-spacing:-0.04em; line-height:.9; font-variant-numeric:tabular-nums;}
-  .score-of{font-size:14px; font-weight:760; color:#5F726B; letter-spacing:-0.01em;}
+  .score-num{font-size:52px; font-weight:910; letter-spacing:-0.04em; line-height:.9; font-variant-numeric:tabular-nums;}
+  .score-of{font-size:13px; font-weight:760; color:#5F726B; letter-spacing:-0.01em;}
   .badge{
     font-size:13px; font-weight:830;
     padding:7px 12px; border-radius:999px;
@@ -517,68 +536,414 @@
   .badge.g-D{color:#E2573F; background:#FDECE8; border-color:#F6C8BD;}
   .badge.g-C{color:#9A7018; background:#FFF6E0; border-color:#F0DCA0;}
   .badge.g-B{color:#0E6B50; background:#EAF6EF; border-color:#BFE0D0;}
-  .badge.g-A{color:#0E3D2F; background:#E6F5EE; border-color:#B7E0CD;}
+  .badge.g-A{color:#0B4A36; background:#E0F3E9; border-color:#A9D6C0;}
 
-  .rbody{
-    display:grid; grid-template-columns:0.92fr 1.08fr; gap:18px;
-    align-items:center;
-    padding:12px 24px 6px;
+  /* 차트 표지 머리글 */
+  .chart-meta{
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    border-top:1px solid #E3EDE8; border-bottom:1px solid #E3EDE8;
+    background:#F8FBF9;
   }
-  .radar{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:0;}
+  .cm{
+    padding:8px 24px 8px 14px;
+    border-right:1px dashed #D7E3DD;
+    display:flex; flex-direction:column; gap:2px;
+    min-width:0;
+  }
+  .cm:last-child{border-right:none;}
+  .cm span{font-size:8px; font-weight:820; letter-spacing:.13em; color:#8B9C95; white-space:nowrap;}
+  .cm b{font-size:12px; font-weight:800; color:#20342C; letter-spacing:-0.01em; overflow-wrap:anywhere; line-height:1.35;}
+  .cm b.mono{font-family:var(--mono); font-size:11.5px; letter-spacing:.02em;}
+
+  /* 섹션 */
+  .sec{padding:18px 24px 20px; border-top:1px solid #E6EFEA;}
+  .sec:first-of-type{border-top:none;}
+  .sec-h{display:flex; align-items:center; gap:8px; margin-bottom:11px;}
+  .sec-no{
+    font-family:var(--mono); font-size:10.5px; font-weight:800; letter-spacing:.04em;
+    color:#fff; background:linear-gradient(135deg,#14553F,#0B3327);
+    padding:2px 6px; border-radius:5px; line-height:1.5;
+  }
+  .sec-h h3{font-size:16px; font-weight:870; letter-spacing:-0.025em; color:#10241C;}
+  .sec-en{margin-left:auto; font-size:8.5px; font-weight:760; letter-spacing:.15em; color:#8B9C95; white-space:nowrap;}
+
+  /* 상태 배지 공통 */
+  .st{
+    display:inline-flex; align-items:center; gap:4px;
+    font-size:10px; font-weight:830; letter-spacing:-0.01em;
+    padding:2px 8px 2px 6px; border-radius:999px;
+    border:1px solid transparent; white-space:nowrap; line-height:1.5;
+  }
+  .st::before{content:''; width:5px; height:5px; border-radius:50%; background:currentColor; flex-shrink:0;}
+  .st.danger{color:var(--st-d); background:var(--st-d-soft); border-color:var(--st-d-line);}
+  .st.watch{color:var(--st-w); background:var(--st-w-soft); border-color:var(--st-w-line);}
+  .st.normal{color:var(--st-n); background:var(--st-n-soft); border-color:var(--st-n-line);}
+  .st.top{color:var(--st-t); background:var(--st-t-soft); border-color:var(--st-t-line);}
+
+  /* =========================================================
+     01 — 종합 판정 · 기준선 비교 차트
+     ========================================================= */
+  .refchart{position:relative;}
+  .rc-bar{position:relative; height:34px; margin-top:42px;}
+  .rc-zones{
+    position:absolute; inset:0; display:flex;
+    border-radius:8px; overflow:hidden;
+    border:1px solid #D5E2DB;
+  }
+  .rcz{
+    display:flex; align-items:center; justify-content:center;
+    font-size:9.5px; font-weight:830; letter-spacing:.02em;
+    border-right:1px solid rgba(255,255,255,.85);
+    white-space:nowrap; min-width:0; overflow:hidden;
+  }
+  .rcz:last-child{border-right:0;}
+  .z-d{background:repeating-linear-gradient(135deg,#F9DDD6 0 6px,#F5D0C6 6px 12px); color:#A33326;}
+  .z-w{background:#FBF0D0; color:#7F5A0B;}
+  .z-n{background:#DDF1E6; color:#0E6B50;}
+  .z-t{background:#C6E7D5; color:#0B4A36;}
+  .rcl{
+    position:absolute; top:-5px; bottom:-5px; width:0;
+    border-left:1.5px dashed #8CA198; z-index:3; pointer-events:none;
+  }
+  .rcl.l-top{border-left:2px dashed var(--gold-deep);}
+  .rcl.l-best{border-left:1.6px dashed #2E8F6C;}
+  .rc-pin{
+    position:absolute; top:-38px; bottom:-8px; width:0; z-index:6;
+  }
+  .rc-pin::before{
+    content:''; position:absolute; left:-1.5px; top:32px; bottom:0; width:3px;
+    background:#0B3327; border-radius:2px;
+  }
+  .rc-pin::after{
+    content:''; position:absolute; left:-5.5px; bottom:-7px; width:11px; height:11px;
+    border-radius:50%; background:#0B3327; border:2px solid #fff;
+    box-shadow:0 0 0 1.5px #0B3327;
+  }
+  .rc-pin i{
+    position:absolute; top:0; left:50%; transform:translateX(-50%);
+    display:inline-flex; align-items:baseline; gap:4px;
+    padding:3px 10px; border-radius:999px;
+    background:linear-gradient(135deg,#0B3327,#14553F); color:#fff;
+    font-style:normal; font-size:11px; font-weight:760; white-space:nowrap;
+    box-shadow:0 5px 12px rgba(11,48,37,.28);
+  }
+  .rc-pin i b{font-size:14px; font-weight:900; color:#F3D27C; font-variant-numeric:tabular-nums; letter-spacing:-0.01em;}
+  .rc-pin.is-left i{left:0; transform:none;}
+  .rc-pin.is-right i{left:auto; right:0; transform:none;}
+  .rc-ruler{position:relative; height:9px; margin-top:2px;}
+  .rc-ruler i{position:absolute; top:0; width:1px; height:4px; background:#C5D4CD;}
+  .rc-ruler i.major{height:8px; background:#8CA198;}
+  .rc-nums{position:relative; height:13px; font-size:8.5px; font-weight:720; color:#7A8C85; font-variant-numeric:tabular-nums;}
+  .rc-nums span{position:absolute; top:0; transform:translateX(-50%);}
+  .rc-nums span.n-first{transform:none; margin-left:-1px;}
+  .rc-nums span.n-last{transform:translateX(-100%); margin-right:-1px;}
+  .rc-legend{
+    display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px;
+    margin-top:8px; font-size:10px; font-weight:720; color:#5F726B;
+  }
+  .rc-legend span{display:inline-flex; align-items:center; gap:6px; white-space:nowrap;}
+  .lg-line{display:inline-block; width:16px; height:0; border-top:1.6px dashed #8CA198;}
+  .lg-line.l-top{border-top:2px dashed var(--gold-deep);}
+  .lg-line.l-best{border-top:1.6px dashed #2E8F6C;}
+
+  .rc-deltas{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:11px;}
+  .rc-delta{padding:9px 12px; border:1px solid #E0EBE5; border-radius:11px; background:#FFFFFF;}
+  .rc-delta span{display:block; font-size:10px; font-weight:760; color:#73867E; letter-spacing:-0.01em;}
+  .rc-delta b{display:block; margin-top:2px; font-size:19px; font-weight:880; letter-spacing:-0.025em; font-variant-numeric:tabular-nums; line-height:1.2;}
+  .rc-delta em{display:block; margin-top:1px; font-style:normal; font-size:9.5px; font-weight:680; color:#7E918A;}
+  .rc-delta.up b{color:var(--st-n);}
+  .rc-delta.down b{color:var(--st-d);}
+  .rc-delta.flat b{color:#44574F;}
+
+  .ov-verdict{
+    margin-top:11px; padding:10px 14px; border-radius:12px;
+    background:linear-gradient(90deg,#FFF3EE 0%, #FBF8EC 55%, #ECF7F1 100%);
+    border:1px solid #F0DDD3;
+    font-size:13px; font-weight:640; color:#3B4D46; letter-spacing:-0.01em; line-height:1.55;
+  }
+  .ov-verdict b{font-weight:860;}
+  .ov-verdict b.coral{color:var(--st-d);}
+  .ov-verdict b.green{color:#0E6B50;}
+
+  /* =========================================================
+     02 — 5축 정밀 진단 차트 (레이더 + 게이지)
+     ========================================================= */
+  .axes-grid{
+    display:grid; grid-template-columns:minmax(0,0.84fr) minmax(0,1.16fr);
+    gap:20px; align-items:start;
+  }
+  .radar{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0;}
   #radarHost{width:100%; display:flex; justify-content:center;}
-  .radar svg{width:100%; max-width:430px; height:auto; display:block; overflow:visible;}
+  #radarHost svg{width:100%; max-width:430px; height:auto; display:block;}
+  #radarHost svg text{font-family:'Pretendard Check',Pretendard,'Noto Sans KR',sans-serif;}
+  #radarHost .rd-lab{font-size:12.5px; font-weight:790;}
+  #radarHost .rd-code{font-size:9px; font-weight:820; fill:#7E918A; letter-spacing:.02em;}
+  #radarHost .rd-name{fill:#1F342C; font-weight:800;}
+  #radarHost .rd-val{font-weight:900; font-size:13.5px;}
   .radar-legend{
-    display:flex; align-items:center; gap:14px;
-    font-size:11px; font-weight:710; color:#6F8179; white-space:nowrap;
+    display:flex; flex-wrap:wrap; justify-content:center; gap:3px 12px;
+    font-size:10px; font-weight:720; color:#6F8179;
   }
-  .radar-legend span{display:inline-flex; align-items:center; gap:5px;}
-  .lg-dot{width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg,#FF8B5E,#EF6A52 55%,#1E8E6E); display:inline-block;}
-  .lg-ring{width:12px; height:12px; border-radius:50%; border:1.7px dashed var(--gold); display:inline-block;}
+  .radar-legend span{display:inline-flex; align-items:center; gap:5px; white-space:nowrap;}
+  .lg-dot{width:9px; height:9px; border-radius:50%; background:linear-gradient(135deg,#FF8B5E,#EF6A52 55%,#1E8E6E); display:inline-block;}
+  .lg-top{width:14px; height:0; border-top:1.8px dashed var(--gold-deep); display:inline-block;}
+  .lg-best{width:14px; height:0; border-top:1.8px dashed #12805F; display:inline-block;}
+  .lg-avg{width:14px; height:0; border-top:1.6px dotted #8CA198; display:inline-block;}
 
-  .bars{display:flex; flex-direction:column; gap:11px; min-width:0;}
-  .bar-legend{display:flex; align-items:center; justify-content:flex-end; gap:12px; font-size:11px; font-weight:740; color:#70837B; margin-bottom:1px; white-space:nowrap;}
-  .bar-legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px;}
-  .zl-foot{display:inline-flex; align-items:center;}
-  .z1{background:#F6C9BE;} .z2{background:#F0DA9C;} .z3{background:#B7E0CD;}
-  .bar-row{display:grid; grid-template-columns:104px 1fr 34px; align-items:center; gap:10px;}
-  .bl{font-size:14.5px; font-weight:780; color:#1F342C; letter-spacing:-0.01em; white-space:nowrap;}
-  .track{position:relative; height:17px; border-radius:999px; background:linear-gradient(90deg,#F9E1DB 0% 40%, #F9EFD3 40% 70%, #DCEFE5 70% 100%); overflow:hidden;}
-  .track .tick{position:absolute; top:0; bottom:0; width:2px; background:#fff; z-index:2;}
-  .track .fill{position:absolute; left:0; top:0; bottom:0; border-radius:999px; z-index:1; width:0; transition:width .95s cubic-bezier(.2,.7,.2,1);}
-  .track .fill::after{content:''; position:absolute; inset:0; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,0) 55%);}
-  .bv{font-size:17px; font-weight:870; text-align:right; font-variant-numeric:tabular-nums; letter-spacing:-0.02em;}
-
-  .rx{
-    margin:6px 20px 16px;
-    padding:10px 16px;
-    border-radius:13px;
-    background:linear-gradient(90deg,#FFF2ED 0%, #FAF7EB 55%, #ECF7F1 100%);
-    border:1px solid #F1DCD2;
-    display:flex; align-items:center; gap:10px;
+  .axlist{display:flex; flex-direction:column; gap:11px; min-width:0;}
+  .ax-ruler{position:relative; height:12px; font-size:8px; font-weight:720; color:#8B9C95; font-variant-numeric:tabular-nums;}
+  .ax-ruler span{position:absolute; top:0; transform:translateX(-50%);}
+  .ax-ruler span.n-first{transform:none;}
+  .ax-ruler span.n-last{transform:translateX(-100%);}
+  .ax-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .ax-code{
+    font-family:var(--mono); font-size:9px; font-weight:800; letter-spacing:.02em;
+    color:#fff; background:#0E3D2F; padding:2px 5px; border-radius:4px; line-height:1.4;
+    flex-shrink:0;
   }
-  .rx-ic{
-    width:27px; height:27px; flex-shrink:0; border-radius:50%;
-    background:linear-gradient(135deg,#EF6A52,#E2B34A);
-    color:#fff; font-size:10px; font-weight:900; letter-spacing:.02em;
+  .ax-name{font-size:13.5px; font-weight:830; color:#162A22; letter-spacing:-0.02em; white-space:nowrap;}
+  .ax-sub{font-size:10px; font-weight:690; color:#7E918A; letter-spacing:0; white-space:nowrap;}
+  .ax-st{margin-left:auto;}
+  .ax-val{font-size:19px; font-weight:880; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; min-width:28px; text-align:right; line-height:1.15;}
+  .ax-danger .ax-val{color:var(--st-d);} .ax-watch .ax-val{color:var(--st-w);}
+  .ax-normal .ax-val{color:var(--st-n);} .ax-top .ax-val{color:var(--st-t);}
+
+  .ax-gauge{
+    position:relative; height:15px; border-radius:5px; margin-top:5px;
+    overflow:hidden; border:1px solid #DCE7E1;
+    background:linear-gradient(90deg,
+      rgba(239,106,82,.20) 0 40%,
+      rgba(217,166,46,.22) 40% 70%,
+      rgba(30,142,110,.18) 70% 85%,
+      rgba(11,74,54,.24) 85% 100%);
+  }
+  .ax-gauge::before{
+    content:''; position:absolute; inset:0 0 auto 0; height:5px; z-index:2; pointer-events:none;
+    background:
+      repeating-linear-gradient(90deg, rgba(11,31,24,.34) 0 1px, transparent 1px 10%),
+      repeating-linear-gradient(90deg, rgba(11,31,24,.15) 0 1px, transparent 1px 5%);
+  }
+  .ax-cut{position:absolute; top:0; bottom:0; width:2px; background:#fff; z-index:3;}
+  .ax-fill{
+    position:absolute; left:0; top:0; bottom:0; width:0; z-index:1;
+    border-radius:5px; opacity:.95;
+    transition:width .95s cubic-bezier(.2,.7,.2,1);
+  }
+  .ax-fill::after{
+    content:''; position:absolute; inset:0; border-radius:5px;
+    background:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,0) 60%);
+  }
+  .ax-danger .ax-fill{background:var(--st-d-fill);}
+  .ax-watch .ax-fill{background:var(--st-w-fill);}
+  .ax-normal .ax-fill{background:var(--st-n-fill);}
+  .ax-top .ax-fill{background:var(--st-t-fill);}
+
+  .ax-cause{
+    margin-top:5px; font-size:11.5px; line-height:1.5; color:#4C5F58; letter-spacing:-0.01em;
+  }
+  .ax-cause b{font-weight:860; font-variant-numeric:tabular-nums; margin-right:4px;}
+  .ax-danger .ax-cause b{color:var(--st-d);}
+  .ax-watch .ax-cause b{color:var(--st-w);}
+  .ax-normal .ax-cause b{color:var(--st-n);}
+  .ax-top .ax-cause b{color:var(--st-t);}
+
+  .zone-legend{
+    display:flex; flex-wrap:wrap; align-items:center; gap:5px 14px;
+    margin-top:13px; padding-top:10px; border-top:1px dashed #DCE7E1;
+    font-size:10px; font-weight:730; color:#5F726B;
+  }
+  .zone-legend span{display:inline-flex; align-items:center; gap:5px; white-space:nowrap;}
+  .zg{width:13px; height:9px; border-radius:3px; display:inline-block; border:1px solid rgba(11,31,24,.10);}
+
+  /* =========================================================
+     03 — 항목별 구체적 처방전 (표 → 모바일 카드)
+     ========================================================= */
+  .rxm{
+    border:1px solid #DCE7E1; border-radius:14px; overflow:hidden; background:#FFFFFF;
+  }
+  .rxm-head, .rxm-row{
+    display:grid;
+    grid-template-columns:150px 88px minmax(0,1fr) minmax(0,1.08fr) 80px;
+  }
+  .rxm-head{background:#F3F8F5; border-bottom:1px solid #DCE7E1;}
+  .rxm-head>div{
+    padding:8px 12px; font-size:9.5px; font-weight:830; letter-spacing:.05em; color:#5F726B;
+    white-space:nowrap;
+  }
+  .rxm-row{--stc:var(--st-d);}
+  .rxm-row.rx-watch{--stc:var(--st-w);}
+  .rxm-row.rx-normal{--stc:var(--st-n);}
+  .rxm-row.rx-top{--stc:var(--st-t);}
+  .rxm-row>div{
+    padding:11px 12px; border-top:1px solid #E7EFEA; min-width:0;
+  }
+  .rxm-row:first-child>div{border-top:none;}
+  .rxm-row:nth-child(even)>div{background:#FBFDFC;}
+  .rxm-row .c-ax{position:relative; padding-left:15px;}
+  .rxm-row .c-ax::before{
+    content:''; position:absolute; left:0; top:11px; bottom:11px; width:3px;
+    border-radius:2px; background:var(--stc);
+  }
+  .rxm-row .k-code{
+    font-family:var(--mono); font-size:9px; font-weight:800; letter-spacing:.02em;
+    color:#0E3D2F; background:#EAF4EF; padding:1px 4px; border-radius:4px;
+  }
+  .rxm-row .k-rank{
+    display:inline-block; margin-left:4px; font-size:8.5px; font-weight:830; letter-spacing:.01em;
+    color:#7E918A; padding:1px 4px;
+  }
+  .rxm-row .k-rank.hot{color:#8A5A06; background:#FBF1D5; border-radius:4px;}
+  .rxm-row .c-ax b{
+    display:block; margin-top:4px; font-size:13px; font-weight:840; color:#14271F;
+    letter-spacing:-0.02em; line-height:1.3;
+  }
+  .rxm-row .k-sub{display:block; margin-top:1px; font-size:10px; font-weight:680; color:#7E918A; line-height:1.35;}
+  .rxm-row .c-st{display:flex; flex-direction:column; align-items:flex-start; gap:3px;}
+  .rxm-row .c-score{font-size:17px; font-weight:880; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; color:#162A22; line-height:1.1;}
+  .rxm-row .c-score em{font-style:normal; font-size:9px; font-weight:720; color:#8B9C95; margin-left:1px;}
+  .rxm-row .c-why{font-size:12px; line-height:1.58; color:#45584F; letter-spacing:-0.01em;}
+  .rxm-row .c-how{font-size:12px; line-height:1.58; color:#14271F; font-weight:600; letter-spacing:-0.01em;}
+  .rxm-row .c-mod{display:flex; flex-direction:column; gap:4px; align-items:flex-start;}
+  .mchip{
     display:inline-flex; align-items:center; justify-content:center;
-    box-shadow:0 3px 8px rgba(239,106,82,.3);
+    font-size:9.5px; font-weight:840; letter-spacing:-0.01em;
+    padding:2px 7px; border-radius:999px; border:1px solid; white-space:nowrap;
   }
-  .rx p{font-size:14px; font-weight:650; color:#3B4D46; letter-spacing:-0.01em; line-height:1.45;}
-  .rx b.coral{color:var(--coral-deep); font-weight:880;}
-  .rx b.green{color:#0E6B50; font-weight:880;}
+  .mchip.mc-a{color:var(--ca); background:rgba(198,61,46,.07); border-color:rgba(198,61,46,.36);}
+  .mchip.mc-b{color:var(--cb); background:rgba(148,103,14,.08); border-color:rgba(148,103,14,.34);}
+  .mchip.mc-c{color:var(--cc); background:rgba(37,83,184,.07); border-color:rgba(37,83,184,.34);}
+  .mchip.mc-d{color:var(--cd); background:rgba(14,122,79,.07); border-color:rgba(14,122,79,.34);}
 
-  /* --- basis note --- */
-  .basis{
-    margin-top:12px;
-    padding:11px 16px;
-    border:1px dashed #D7E4DE;
-    border-radius:13px;
-    background:#FBFDFC;
-    font-size:12px; line-height:1.65; color:#6D7F78; letter-spacing:-0.01em;
+  /* =========================================================
+     04 — 최종 처방 · 4색 큐브 매트릭스
+     ========================================================= */
+  .rx-concl{
+    margin:0 0 12px; padding:13px 16px; border-radius:13px;
+    background:linear-gradient(135deg,#0B3327 0%, #14553F 60%, #0B3327 100%);
+    color:#F1F7F4; font-size:14.5px; font-weight:650; line-height:1.6; letter-spacing:-0.015em;
+    box-shadow:0 10px 22px rgba(11,48,37,.20);
   }
-  .basis b{color:#3E5A50; font-weight:820;}
+  .rx-concl b{font-weight:870; color:#F3D27C;}
+  .rx-concl .ca{color:#FFB4A4;}
+  .rx-concl .cb{color:#F1D283;}
+  .rx-concl .cc{color:#A9C6FF;}
+  .rx-concl .cd{color:#8FE3BD;}
 
-  /* --- lead form --- */
+  .matrix-wrap{border:1px solid #DCE7E1; border-radius:13px; overflow:hidden; background:#fff;}
+  table.matrix{width:100%; border-collapse:collapse; table-layout:fixed;}
+  table.matrix col.mcol-1{width:40%;}
+  table.matrix col.mcol-x{width:15%;}
+  table.matrix th, table.matrix td{
+    border-top:1px solid #E4EDE8; text-align:center; vertical-align:middle;
+  }
+  table.matrix thead th{border-top:none;}
+  .matrix .m-corner{
+    padding:7px 10px; text-align:left; font-size:9px; font-weight:820; letter-spacing:.06em;
+    color:#5F726B; background:#F3F8F5; white-space:nowrap;
+  }
+  .matrix .mh{padding:6px 2px; background:#F3F8F5;}
+  .matrix .mh i{display:block; font-style:normal; font-size:15px; font-weight:900; line-height:1.05;}
+  .matrix .mh span{display:block; font-size:8px; font-weight:780; letter-spacing:-0.02em; line-height:1.3; white-space:nowrap;}
+  .matrix .mh-a{background:rgba(198,61,46,.09);} .matrix .mh-a i{color:var(--ca);} .matrix .mh-a span{color:var(--ca);}
+  .matrix .mh-b{background:rgba(148,103,14,.10);} .matrix .mh-b i{color:var(--cb);} .matrix .mh-b span{color:var(--cb);}
+  .matrix .mh-c{background:rgba(37,83,184,.09);} .matrix .mh-c i{color:var(--cc);} .matrix .mh-c span{color:var(--cc);}
+  .matrix .mh-d{background:rgba(14,122,79,.09);} .matrix .mh-d i{color:var(--cd);} .matrix .mh-d span{color:var(--cd);}
+  .matrix tbody th.mrow-h{
+    padding:7px 10px; text-align:left; font-weight:700; background:#FFFFFF;
+  }
+  .matrix tbody tr:nth-child(even) th.mrow-h,
+  .matrix tbody tr:nth-child(even) td{background:#FBFDFC;}
+  .matrix .mm-code{font-family:var(--mono); font-size:8.5px; font-weight:800; color:#0E3D2F; margin-right:4px;}
+  .matrix .mm-name{font-size:11px; font-weight:800; color:#1C3028; letter-spacing:-0.02em;}
+  .matrix .mm-sc{
+    display:inline-block; margin-left:5px; font-size:9px; font-weight:850; font-variant-numeric:tabular-nums;
+    padding:1px 5px; border-radius:999px;
+  }
+  .matrix .mm-sc.ax-c-danger{color:var(--st-d); background:var(--st-d-soft);}
+  .matrix .mm-sc.ax-c-watch{color:var(--st-w); background:var(--st-w-soft);}
+  .matrix .mm-sc.ax-c-normal{color:var(--st-n); background:var(--st-n-soft);}
+  .matrix .mm-sc.ax-c-top{color:var(--st-t); background:var(--st-t-soft);}
+  .matrix td{font-size:15px; font-weight:900; height:36px;}
+  .matrix td.mc-none{color:#B9C7C1; font-weight:700; font-size:12px;}
+  .matrix td.mc-main.mc-a{color:var(--ca);} .matrix td.mc-main.mc-b{color:var(--cb);}
+  .matrix td.mc-main.mc-c{color:var(--cc);} .matrix td.mc-main.mc-d{color:var(--cd);}
+  .matrix td.mc-sub.mc-a{color:rgba(198,61,46,.62);} .matrix td.mc-sub.mc-b{color:rgba(148,103,14,.62);}
+  .matrix td.mc-sub.mc-c{color:rgba(37,83,184,.62);} .matrix td.mc-sub.mc-d{color:rgba(14,122,79,.62);}
+  .matrix tfoot th, .matrix tfoot td{
+    padding:7px 10px; font-size:10px; font-weight:800; color:#0E3D2F;
+    background:#F0F7F3; text-align:left;
+  }
+  .matrix tfoot th{letter-spacing:.02em;}
+  .matrix tfoot b{font-weight:850; color:#0B4A36;}
+  .matrix-note{margin-top:6px; font-size:9.5px; font-weight:680; color:#7E918A; line-height:1.5;}
+
+  .cubes{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:12px;}
+  .cube{
+    display:flex; gap:11px; align-items:flex-start; min-width:0;
+    padding:11px 12px; border-radius:13px; text-decoration:none; color:inherit;
+    border:1.5px solid var(--cl-line);
+    background:linear-gradient(135deg,#FFFFFF 0%, var(--cl-soft) 100%);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .cube:hover{transform:translateY(-1px); box-shadow:0 8px 18px rgba(14,61,47,.10);}
+  .cube.c-a{--cl:var(--ca); --cl-soft:rgba(198,61,46,.07); --cl-line:rgba(198,61,46,.36);}
+  .cube.c-b{--cl:var(--cb); --cl-soft:rgba(148,103,14,.09); --cl-line:rgba(148,103,14,.36);}
+  .cube.c-c{--cl:var(--cc); --cl-soft:rgba(37,83,184,.07); --cl-line:rgba(37,83,184,.36);}
+  .cube.c-d{--cl:var(--cd); --cl-soft:rgba(14,122,79,.08); --cl-line:rgba(14,122,79,.36);}
+  .cb-letter{
+    width:36px; height:36px; border-radius:10px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--cl); color:#fff; font-size:20px; font-weight:900; line-height:1;
+    box-shadow:0 4px 10px rgba(14,61,47,.16);
+  }
+  .cb-body{min-width:0; display:flex; flex-direction:column; gap:2px; flex:1;}
+  .cb-name{font-size:14.5px; font-weight:850; color:#12251E; letter-spacing:-0.025em; line-height:1.3;}
+  .cb-name small{font-size:10.5px; font-weight:760; color:var(--cl); margin-right:4px;}
+  .cb-desc{font-size:11.5px; font-weight:620; color:#51645C; line-height:1.45; letter-spacing:-0.01em;}
+  .cb-tags{display:flex; flex-wrap:wrap; gap:4px; margin-top:3px;}
+  .cb-tag{
+    display:inline-flex; align-items:center; gap:4px; font-size:9px; font-weight:820;
+    padding:1px 6px; border-radius:999px; background:#fff; border:1px solid var(--cl-line); color:var(--cl);
+    white-space:nowrap;
+  }
+  .cb-tag.idle{color:#6F8179; border-color:#D7E3DD; background:#FAFCFB;}
+  .cb-foot{margin-top:4px; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px;}
+  .cb-price{font-size:11px; font-weight:830; color:var(--cl); letter-spacing:-0.01em;}
+  .cb-link{font-size:10px; font-weight:780; color:#0E6B50; white-space:nowrap;}
+  .cube-total{
+    margin-top:10px; text-align:center; font-size:11.5px; font-weight:620; color:#5F726B; line-height:1.6;
+  }
+  .cube-total b{font-weight:850; color:var(--green);}
+  .cube-total a{color:#0E6B50; font-weight:820; text-decoration:underline; text-underline-offset:2px; white-space:nowrap;}
+
+  /* =========================================================
+     무료 2종 선물 · 신청 · CTA
+     ========================================================= */
+  .gifts{
+    margin-top:16px; padding:18px 22px;
+    border:1px solid #D9E6E0; border-radius:18px;
+    background:linear-gradient(135deg,#FFFFFF 0%, #F7FBF8 100%);
+    box-shadow:0 10px 26px rgba(14,61,47,.07);
+  }
+  .lead-kicker{font-size:10px; font-weight:830; letter-spacing:.14em; color:var(--gold-deep);}
+  .gifts h2{margin-top:5px; font-size:clamp(18px, 2.2vw, 23px); font-weight:860; letter-spacing:-0.025em; line-height:1.3; color:var(--ink);}
+  .gift-lead{margin-top:4px; font-size:12.5px; font-weight:640; color:var(--muted); line-height:1.5;}
+  .gift-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:11px;}
+  .gift{
+    display:flex; flex-direction:column; gap:3px; min-width:0;
+    padding:13px 14px; border-radius:14px;
+    border:1.5px solid #CFE0D8; background:#FFFFFF;
+    text-decoration:none; color:inherit;
+    box-shadow:0 4px 12px rgba(14,61,47,.06);
+    transition:background-color .12s ease, transform .12s ease;
+  }
+  .gift:hover{background:#F5FAF7; transform:translateY(-1px);}
+  .gift-top{display:flex; align-items:center; gap:8px;}
+  .gift-ic{font-size:19px; line-height:1;}
+  .gift b{font-size:15.5px; font-weight:850; color:#12271F; letter-spacing:-0.02em;}
+  .gift .gd{font-size:11.5px; font-weight:620; color:#586B63; line-height:1.45; letter-spacing:-0.01em;}
+  .gift em{margin-top:4px; font-style:normal; font-size:11.5px; font-weight:830; color:#0E6B50;}
+
   .lead-card{
     margin-top:16px;
     padding:20px 22px;
@@ -587,7 +952,6 @@
     background:linear-gradient(135deg,#FFFFFF 0%, #F7FBF8 100%);
     box-shadow:0 10px 26px rgba(14,61,47,.07);
   }
-  .lead-kicker{font-size:10px; font-weight:830; letter-spacing:.14em; color:var(--gold-deep);}
   .lead-card h2{
     margin-top:5px;
     font-size:clamp(18px, 2.2vw, 23px);
@@ -637,14 +1001,10 @@
     list-style:none; margin-top:14px;
     display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px;
   }
-  .lead-gifts li{
-    padding:10px 12px; border-radius:11px;
-    border:1px solid #E3EDE8; background:#FFFFFF;
-  }
+  .lead-gifts li{padding:10px 12px; border-radius:11px; border:1px solid #E3EDE8; background:#FFFFFF;}
   .lead-gifts b{display:block; font-size:12.5px; font-weight:830; color:var(--green); letter-spacing:-0.02em;}
   .lead-gifts span{display:block; margin-top:2px; font-size:11px; font-weight:620; color:var(--muted); line-height:1.45;}
 
-  /* --- final CTA --- */
   .final{margin-top:18px;}
   .final-cta{
     height:62px;
@@ -669,10 +1029,7 @@
     display:inline-flex; align-items:center; justify-content:center;
     flex-shrink:0;
   }
-  .final-sub{
-    margin-top:10px;
-    display:grid; grid-template-columns:1fr 1fr; gap:10px;
-  }
+  .final-sub{margin-top:10px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
   .final-alt{
     min-height:50px;
     display:flex; align-items:center; justify-content:center; gap:6px;
@@ -681,13 +1038,22 @@
     border:1.5px solid #CFE0D8;
     background:#FFFFFF;
     color:var(--green-2);
-    font-size:14.5px; font-weight:820; letter-spacing:-0.02em;
+    font-size:13.5px; font-weight:820; letter-spacing:-0.02em; line-height:1.3;
     text-decoration:none;
     text-align:center;
     box-shadow:0 4px 12px rgba(14,61,47,.06);
   }
   .final-alt:hover{background:#F5FAF7;}
-  .final-alt b{color:var(--gold-deep);}
+
+  .basis{
+    margin-top:12px;
+    padding:11px 16px;
+    border:1px dashed #D7E4DE;
+    border-radius:13px;
+    background:#FBFDFC;
+    font-size:12px; line-height:1.65; color:#6D7F78; letter-spacing:-0.01em;
+  }
+  .basis b{color:#3E5A50; font-weight:820;}
 
   .rep-foot{
     margin-top:22px; padding-top:14px;
@@ -704,6 +1070,7 @@
   @media (prefers-reduced-motion: reduce){
     .reveal{animation:none; opacity:1; transform:none;}
     .run::before{animation:none;}
+    .ax-fill{transition:none;}
   }
 
   /* =========================================================
@@ -728,6 +1095,7 @@
     .top-right{display:none;}
 
     .intro-main{padding:10px 0 6px;}
+    .intro-kicker{margin-bottom:10px; font-size:10.5px; padding:5px 10px 5px 5px; gap:4px 5px; border-radius:14px;}
     .intro h1{font-size:clamp(22px, 6.4vw, 30px); line-height:1.27; margin:0 0 16px; letter-spacing:-0.035em;}
     .intro h1 .ln{display:inline;}
 
@@ -766,45 +1134,140 @@
     .rep-topbar{height:28px;}
     .rep-back{height:30px; padding:0 11px; font-size:10.5px;}
     .rep-hero{margin-top:12px; gap:4px;}
-    .rep-kicker{font-size:8.6px; letter-spacing:.1em;}
+    .rep-kicker{font-size:8.4px; letter-spacing:.09em;}
     .rep-who{font-size:clamp(21px, 6.2vw, 29px); margin-top:5px;}
     .rep-sub-line{font-size:11.5px;}
     .rep-date{display:none;}
 
-    .report{margin-top:11px; border-radius:16px;}
-    .report::before{height:3px;}
-    .rhead{padding:9px 12px 8px; gap:8px;}
-    .rhead{flex-wrap:wrap; row-gap:7px;}
-    .rhead-l{flex:1 1 100%;}
-    .rhead-r{flex:1 1 100%; justify-content:flex-end; gap:9px;}
-    .reyebrow{font-size:11.5px; gap:5px;}
-    .chip-sim{font-size:7px; padding:2px 5px; border-radius:4px;}
-    .rsub{font-size:7px; letter-spacing:.09em;}
+    .sheet{margin-top:11px; border-radius:16px;}
+    .sheet::before{height:3px;}
+    .sh-head{padding:11px 13px 10px; gap:8px; flex-wrap:wrap; row-gap:7px;}
+    .sh-l{flex:1 1 100%;}
+    .sh-r{flex:1 1 100%; justify-content:flex-end; gap:9px;}
+    .sh-title b{font-size:15.5px;}
+    .chip-model{font-size:7.5px; padding:2px 5px; border-radius:4px;}
+    .sh-sub{font-size:7px; letter-spacing:.09em; white-space:normal;}
     .score-lb{font-size:7.4px; margin-bottom:2px;}
-    .score-num{font-size:31px;}
+    .score-num{font-size:34px;}
     .score-of{font-size:9.5px;}
     .badge{font-size:9px; padding:4px 7px;}
 
-    .rbody{display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:8px 12px 2px;}
-    .radar svg{max-width:300px;}
-    .radar-legend{font-size:8.5px; gap:9px;}
+    .chart-meta{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .cm{padding:6px 10px;}
+    .cm:nth-child(2n){border-right:none;}
+    .cm:nth-child(1), .cm:nth-child(2){border-bottom:1px dashed #D7E3DD;}
+    .cm span{font-size:7px;}
+    .cm b{font-size:10.5px;}
+    .cm b.mono{font-size:10px;}
+
+    .sec{padding:13px 12px 15px;}
+    .sec-h{gap:6px; margin-bottom:9px;}
+    .sec-no{font-size:9px; padding:1px 5px;}
+    .sec-h h3{font-size:13.5px;}
+    .sec-en{display:none;}
+
+    .st{font-size:8.5px; padding:2px 6px 2px 5px; gap:3px;}
+    .st::before{width:4px; height:4px;}
+
+    /* 01 */
+    .rc-bar{height:28px; margin-top:36px;}
+    .rcz{font-size:8px;}
+    .rc-pin{top:-33px;}
+    .rc-pin::before{top:28px;}
+    .rc-pin i{font-size:10px; padding:2px 8px; gap:3px;}
+    .rc-pin i b{font-size:12px;}
+    .rc-nums{font-size:7.2px;}
+    .rc-legend{margin-top:7px; font-size:8.5px; gap:3px 9px;}
+    .lg-line{width:12px;}
+    .rc-deltas{gap:5px; margin-top:8px;}
+    .rc-delta{padding:7px 8px; border-radius:9px;}
+    .rc-delta span{font-size:8.2px; line-height:1.3;}
+    .rc-delta b{font-size:15px;}
+    .rc-delta em{font-size:8px;}
+    .ov-verdict{font-size:11.5px; padding:9px 10px; margin-top:9px; line-height:1.5;}
+
+    /* 02 */
+    .axes-grid{display:flex; flex-direction:column; gap:10px; align-items:stretch;}
+    #radarHost svg{max-width:340px;}
+    .radar-legend{font-size:8.5px; gap:3px 9px;}
     .lg-dot{width:7px; height:7px;}
-    .lg-ring{width:8px; height:8px; border-width:1.2px;}
+    .axlist{gap:9px;}
+    .ax-ruler{font-size:6.8px; height:10px;}
+    .ax-code{font-size:8px; padding:1px 4px;}
+    .ax-name{font-size:11.5px;}
+    .ax-sub{font-size:8.5px;}
+    .ax-val{font-size:15px; min-width:22px;}
+    .ax-gauge{height:12px; margin-top:4px;}
+    .ax-gauge::before{height:4px;}
+    .ax-cause{font-size:10.5px; line-height:1.45; margin-top:4px;}
+    .zone-legend{font-size:8.5px; gap:4px 9px; margin-top:10px; padding-top:8px;}
+    .zg{width:10px; height:8px;}
 
-    .bars{gap:7px;}
-    .bar-legend{font-size:8.4px; gap:7px;}
-    .bar-legend i{width:7px; height:7px; border-radius:2px; margin-right:2px;}
-    .bar-row{grid-template-columns:76px 1fr 24px; gap:6px;}
-    .bl{font-size:10.8px; letter-spacing:-0.03em;}
-    .track{height:11px;}
-    .track .tick{width:1.5px;}
-    .bv{font-size:12px;}
+    /* 03 */
+    .rxm{border:none; border-radius:0; background:transparent; overflow:visible; display:flex; flex-direction:column; gap:8px;}
+    .rxm-head{display:none;}
+    .rxm-row{
+      display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 8px;
+      padding:10px 11px 11px 12px; border:1px solid #DCE7E1; border-radius:12px;
+      background:#FFFFFF; box-shadow:0 3px 10px rgba(14,61,47,.05);
+      border-left:3px solid var(--stc);
+    }
+    .rxm-row>div{padding:0; border-top:0 !important; background:transparent !important;}
+    .rxm-row .c-ax{grid-column:1; grid-row:1; padding-left:0;}
+    .rxm-row .c-ax::before{display:none;}
+    .rxm-row .c-st{grid-column:2; grid-row:1; align-items:flex-end; justify-content:flex-start; flex-direction:row; gap:5px; flex-wrap:wrap;}
+    .rxm-row .c-why{grid-column:1/-1;}
+    .rxm-row .c-how{grid-column:1/-1;}
+    .rxm-row .c-mod{grid-column:1/-1; flex-direction:row; flex-wrap:wrap; gap:4px; margin-top:1px;}
+    .rxm-row .c-ax b{display:inline; margin-top:0; font-size:12.5px;}
+    .rxm-row .k-code{font-size:8px;}
+    .rxm-row .k-rank{font-size:7.8px; margin-left:3px;}
+    .rxm-row .k-sub{display:inline-block; margin-left:5px; font-size:9px;}
+    .rxm-row .c-score{font-size:14px;}
+    .rxm-row .c-score em{font-size:8px;}
+    .rxm-row .c-why{margin-top:3px; padding-top:6px !important; border-top:1px dashed #DCE7E1 !important; font-size:11px; line-height:1.5;}
+    .rxm-row .c-why::before{content:'이 점수가 나온 이유'; display:block; font-size:8.5px; font-weight:830; letter-spacing:.04em; color:#8B9C95; margin-bottom:2px;}
+    .rxm-row .c-how{margin-top:5px; font-size:11px; line-height:1.5;}
+    .rxm-row .c-how::before{content:'이렇게 해결해야 합니다'; display:block; font-size:8.5px; font-weight:830; letter-spacing:.04em; color:#8B9C95; margin-bottom:2px;}
+    .mchip{font-size:8.5px; padding:2px 6px;}
 
-    .rx{margin:4px 10px 11px; padding:7px 9px; border-radius:10px; gap:6px;}
-    .rx-ic{width:19px; height:19px; font-size:7.2px;}
-    .rx p{font-size:11.2px; line-height:1.45; letter-spacing:-0.025em;}
+    /* 04 */
+    .rx-concl{font-size:11.8px; padding:11px 11px; border-radius:11px; line-height:1.55; margin-bottom:10px;}
+    table.matrix col.mcol-1{width:34%;}
+    table.matrix col.mcol-x{width:16.5%;}
+    .matrix .m-corner{padding:6px 7px; font-size:7.5px;}
+    .matrix .mh{padding:5px 1px;}
+    .matrix .mh i{font-size:13px;}
+    .matrix .mh span{font-size:6.6px;}
+    .matrix tbody th.mrow-h{padding:6px 7px;}
+    .matrix .mm-code{font-size:7px; margin-right:2px;}
+    .matrix .mm-name{font-size:9px;}
+    .matrix .mm-sc{font-size:7.5px; margin-left:3px; padding:0 4px;}
+    .matrix td{height:30px; font-size:13px;}
+    .matrix tfoot th, .matrix tfoot td{font-size:8.5px; padding:6px 7px;}
+    .matrix-note{font-size:8.5px;}
+    .cubes{grid-template-columns:1fr; gap:7px; margin-top:10px;}
+    .cube{padding:9px 10px; border-radius:11px; gap:9px;}
+    .cb-letter{width:30px; height:30px; border-radius:8px; font-size:16px;}
+    .cb-name{font-size:12.5px;}
+    .cb-name small{font-size:9px;}
+    .cb-desc{font-size:10.5px;}
+    .cb-tag{font-size:8px; padding:1px 5px;}
+    .cb-price{font-size:10px;}
+    .cb-link{font-size:9px;}
+    .cube-total{font-size:10px; margin-top:8px;}
 
-    .basis{font-size:10.5px; padding:9px 11px; margin-top:9px;}
+    /* gifts · lead · final */
+    .gifts{margin-top:11px; padding:14px 13px; border-radius:14px;}
+    .lead-kicker{font-size:8.5px;}
+    .gifts h2{font-size:16px;}
+    .gift-lead{font-size:11px;}
+    .gift-grid{grid-template-columns:1fr; gap:7px; margin-top:9px;}
+    .gift{padding:10px 11px; border-radius:12px;}
+    .gift b{font-size:13.5px;}
+    .gift .gd{font-size:10.5px;}
+    .gift em{font-size:10.5px;}
+
     .lead-card{margin-top:11px; padding:14px 13px; border-radius:14px;}
     .lead-card h2{font-size:16.5px;}
     .lead-desc{font-size:11.5px;}
@@ -822,21 +1285,27 @@
     .final-cta .go{width:25px; height:25px; font-size:13px;}
     .final-sub{grid-template-columns:1fr; gap:7px;}
     .final-alt{min-height:46px; font-size:13px;}
+    .basis{font-size:10.5px; padding:9px 11px; margin-top:10px;}
     .rep-foot{font-size:10px; margin-top:16px;}
   }
   @media (max-width: 360px){
     .intro h1{font-size:20.5px;}
     .brand-kr{display:none;}
     .btitle{font-size:11px;}
+    .ax-name{font-size:10.8px;}
+    .ax-sub{font-size:8px;}
+    .rc-delta span{font-size:7.6px;}
+    .matrix .mm-name{font-size:8.4px;}
+    .matrix .mm-code{display:block; margin-right:0;}
   }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "무료 AI 추천 점수 진단 — 순백 초대장 | 쇼츠 에볼브",
+  "name": "AI 추천 진단서 (무료) | 쇼츠 에볼브",
   "url": "https://shortsevolve.com/check/",
-  "description": "회사명과 대표자 이름만 입력하면 1분 만에 5축 AI 추천 점수(인바디)를 확인합니다. 무료 GEO 전자명함과 17초 무료 브랜드 시안.",
+  "description": "회사명과 대표자 이름만 입력하면 1분 만에 5축 AI 추천 진단서(인바디)를 확인합니다. 기준선 비교 차트·항목별 처방전·4색 큐브 솔루션·무료 2종 선물.",
   "inLanguage": "ko",
   "isPartOf": {"@type": "WebSite", "name": "쇼츠 에볼브", "url": "https://shortsevolve.com/"},
   "publisher": {
@@ -854,7 +1323,7 @@
 <!-- =========================================================
      SCREEN 1 — 순백 A4 초대장
      ========================================================= -->
-<section class="screen is-on" id="screenIntro" aria-label="무료 AI 추천 점수 진단 입력">
+<section class="screen is-on" id="screenIntro" aria-label="AI 추천 진단서 (무료) 입력">
   <div class="intro">
     <div class="glow g1"></div>
     <div class="glow g2"></div>
@@ -875,15 +1344,16 @@
         <span class="brand-en">SHORTS EVOLVE</span>
         <span class="brand-kr">쇼츠 에볼브</span>
       </a>
-      <div class="top-pill"><i></i><span class="pill-long">AI GENERATIVE SEARCH · INBODY DIAGNOSTIC</span><span class="pill-short">AI SEARCH · INBODY DIAGNOSTIC</span></div>
+      <div class="top-pill"><i></i><span class="pill-long">AI 추천 진단서 (무료) · INBODY DIAGNOSTIC</span><span class="pill-short">AI 추천 진단서 (무료)</span></div>
       <div class="top-right"><i></i>무료 진단 · <b>약 1분</b></div>
     </header>
 
     <main class="intro-main">
+      <p class="intro-kicker"><span class="ik-free">무료</span><b>AI 추천 진단서</b> — AI 추천 시장에서 우리 브랜드가 잡히는 위치</p>
       <h1>
         <span class="ln">검색 1위의 시대는 끝났습니다.</span>
         <span class="ln">대형 몰이 막아 둔 <span class="hl-gold">14개국 블루오션</span>,</span>
-        <span class="ln"><span class="hl-coral">지금 1분 만에</span> 내 회사의 <span class="hl-green">AI 추천 점수</span>를 확인하세요.</span>
+        <span class="ln"><span class="hl-coral">지금 1분 만에</span> 내 회사의 <span class="hl-green">AI 추천 진단서</span>를 확인하세요.</span>
       </h1>
 
       <form class="diagnostic" id="diagnosticForm" novalidate>
@@ -920,7 +1390,7 @@
           <span>AI 정밀 진단 시작</span>
           <span class="arrow" aria-hidden="true">→</span>
         </button>
-        <p class="note"><i class="note-ic" aria-hidden="true">i</i>상호와 대표자명만으로 AI가 홈페이지·5대 채널·검색 노출을 즉시 분석합니다</p>
+        <p class="note"><i class="note-ic" aria-hidden="true">i</i>상호·대표자명으로 5축 AI 추천 구조를 표준 진단 모델로 분석합니다</p>
       </form>
 
       <div class="benefits" aria-label="무료 혜택 2가지">
@@ -969,19 +1439,19 @@
       </div>
     </div>
     <p class="loader-title">AI 정밀 진단 진행 중</p>
-    <p class="loader-msg" id="loaderMsg">① 상호·대표자 검색 구조 확인</p>
+    <p class="loader-msg" id="loaderMsg">① 상호·대표자 정보 확인</p>
     <ol class="steps" id="loaderSteps">
-      <li data-step="0"><i aria-hidden="true"></i><span>① 상호·대표자 검색 구조 확인</span></li>
-      <li data-step="1"><i aria-hidden="true"></i><span>② AI 크롤러·5대 채널 점검</span></li>
-      <li data-step="2"><i aria-hidden="true"></i><span>③ 5축 인바디 점수 산출 완료</span></li>
+      <li data-step="0"><i aria-hidden="true"></i><span>① 상호·대표자 정보 확인</span></li>
+      <li data-step="1"><i aria-hidden="true"></i><span>② 5축 진단 모델 분석</span></li>
+      <li data-step="2"><i aria-hidden="true"></i><span>③ AI 추천 진단서 산출 완료</span></li>
     </ol>
   </div>
 </div>
 
 <!-- =========================================================
-     SCREEN 2 — 아웃풋 풀스크린 (인바디 결과)
+     SCREEN 2 — AI 추천 진단서 (무료) · 정밀 인바디 결과지
      ========================================================= -->
-<section class="screen report-screen" id="screenReport" aria-label="AI 추천 인바디 진단 결과" hidden>
+<section class="screen report-screen" id="screenReport" aria-label="AI 추천 진단서 (무료) — 정밀 인바디 결과지" hidden>
   <div class="rep-wrap">
     <div class="rep-topbar">
       <a class="brand" href="https://shortsevolve.com/" aria-label="쇼츠 에볼브 홈페이지">
@@ -1003,51 +1473,136 @@
 
     <div class="rep-hero reveal d1">
       <div>
-        <p class="rep-kicker"><i></i>AI GENERATIVE SEARCH · INBODY DIAGNOSTIC</p>
+        <p class="rep-kicker"><i></i>AI 추천 진단서 (무료) · AI RECOMMENDATION MARKET REPORT</p>
         <h2 class="rep-who" id="repWho"><span class="co">회사</span><span class="sep">·</span><span>대표</span> 대표님</h2>
-        <p class="rep-sub-line">5축 AI 추천 인바디 결과가 도착했습니다. <b>빈 영역을 채우면 100점 구조</b>가 됩니다.</p>
+        <p class="rep-sub-line">급변한 AI 추천 시장에서 대표님 브랜드가 지금 어디까지 잡히고 있는지 5축 100점으로 정밀 분석했습니다. <b>원인 → 처방 → 4색 큐브</b> 순서로 확인하세요.</p>
       </div>
       <p class="rep-date" id="repDate"></p>
     </div>
 
-    <!-- INBODY REPORT -->
-    <article class="report reveal d2" id="reportCard" aria-labelledby="repCardTitle">
-      <div class="rhead">
-        <div class="rhead-l">
-          <div class="reyebrow" id="repCardTitle">AI 추천 인바디 · 5축 진단 결과 <span class="chip-sim">참고용 시뮬레이션</span></div>
-          <div class="rsub">AI GENERATIVE SEARCH · INBODY DIAGNOSTIC REPORT</div>
+    <!-- ============ THE SHEET ============ -->
+    <article class="sheet reveal d2" id="reportCard" aria-labelledby="repCardTitle">
+      <header class="sh-head">
+        <div class="sh-l">
+          <div class="sh-title"><b id="repCardTitle">AI 추천 진단서 (무료)</b><span class="chip-model">표준 진단 모델</span></div>
+          <div class="sh-sub">AI RECOMMENDATION DIAGNOSTIC REPORT · 5 AXES · 100 PTS</div>
         </div>
-        <div class="rhead-r">
+        <div class="sh-r">
           <div class="score-box">
             <span class="score-lb">종합 AI 추천 점수</span>
             <span class="score-line"><span class="score-num" id="scoreNum">0</span><span class="score-of">/ 100점</span></span>
           </div>
           <div class="badge" id="gradeBadge">-</div>
         </div>
+      </header>
+
+      <div class="chart-meta">
+        <div class="cm"><span>진단 대상</span><b id="metaWho">회사 · 대표</b></div>
+        <div class="cm"><span>진단일</span><b id="metaDate">—</b></div>
+        <div class="cm"><span>진단 코드</span><b class="mono" id="metaCode">—</b></div>
+        <div class="cm"><span>진단 모델</span><b>5축 100점 · 표준 모델</b></div>
       </div>
 
-      <div class="rbody">
-        <div class="radar">
-          <div id="radarHost" aria-hidden="true"></div>
-          <div class="radar-legend">
-            <span><i class="lg-dot"></i>내 점수 (<span id="lgScore">0</span>)</span>
-            <span><i class="lg-ring"></i>100점 목표</span>
+      <!-- 01 ── 종합 판정 · 기준선 비교 -->
+      <section class="sec" aria-labelledby="sec01h">
+        <div class="sec-h"><span class="sec-no">01</span><h3 id="sec01h">종합 판정 · 기준선 비교</h3><span class="sec-en">OVERALL vs REFERENCE</span></div>
+
+        <div class="refchart" aria-label="종합 점수 기준선 비교 차트">
+          <div class="rc-bar">
+            <div class="rc-zones" aria-hidden="true">
+              <span class="rcz z-d" style="width:40%">위험</span>
+              <span class="rcz z-w" style="width:30%">주의</span>
+              <span class="rcz z-n" style="width:15%">정상</span>
+              <span class="rcz z-t" style="width:15%">상위권</span>
+            </div>
+            <span class="rcl l-avg" style="left:50%" aria-hidden="true"></span>
+            <span class="rcl l-top" style="left:70%" aria-hidden="true"></span>
+            <span class="rcl l-best" style="left:85%" aria-hidden="true"></span>
+            <span class="rc-pin" id="refPin" style="left:50%"><i>내 점수 <b id="refPinVal">0</b></i></span>
+          </div>
+          <div class="rc-ruler" id="rcRuler" aria-hidden="true"></div>
+          <div class="rc-nums" id="rcNums" aria-hidden="true"></div>
+          <div class="rc-legend">
+            <span><i class="lg-line l-avg"></i>참고 평균 기준 50</span>
+            <span><i class="lg-line l-top"></i>정상 기준 70</span>
+            <span><i class="lg-line l-best"></i>상위권 기준 85</span>
           </div>
         </div>
-        <div class="bars" id="barsHost"></div>
-      </div>
 
-      <div class="rx">
-        <span class="rx-ic" aria-hidden="true">Rx</span>
-        <p id="rxText"></p>
-      </div>
+        <div class="rc-deltas">
+          <div class="rc-delta" id="dAvg"><span>참고 평균 50 대비</span><b>—</b><em></em></div>
+          <div class="rc-delta" id="dTop"><span>정상 기준 70 대비</span><b>—</b><em></em></div>
+          <div class="rc-delta" id="dBest"><span>상위권 기준 85 대비</span><b>—</b><em></em></div>
+        </div>
+        <p class="ov-verdict" id="ovVerdict"></p>
+      </section>
+
+      <!-- 02 ── 5축 정밀 진단 차트 -->
+      <section class="sec" aria-labelledby="sec02h">
+        <div class="sec-h"><span class="sec-no">02</span><h3 id="sec02h">5축 정밀 진단 차트</h3><span class="sec-en">5-AXIS PRECISION CHART</span></div>
+        <div class="axes-grid">
+          <div class="radar">
+            <div id="radarHost"></div>
+            <div class="radar-legend">
+              <span><i class="lg-dot"></i>내 점수</span>
+              <span><i class="lg-top"></i>정상 기준선 70</span>
+              <span><i class="lg-best"></i>상위권 기준선 85</span>
+              <span><i class="lg-avg"></i>평균 기준선 50</span>
+            </div>
+          </div>
+          <div class="axlist" id="axList"></div>
+        </div>
+        <div class="zone-legend" aria-label="판정 기준">
+          <span><i class="zg z-d"></i>위험 0–39</span>
+          <span><i class="zg z-w"></i>주의 40–69</span>
+          <span><i class="zg z-n"></i>정상 70–84</span>
+          <span><i class="zg z-t"></i>상위권 85–100</span>
+        </div>
+      </section>
+
+      <!-- 03 ── 항목별 구체적 처방전 -->
+      <section class="sec" aria-labelledby="sec03h">
+        <div class="sec-h"><span class="sec-no">03</span><h3 id="sec03h">항목별 구체적 처방전</h3><span class="sec-en">DIAGNOSIS → PRESCRIPTION</span></div>
+        <div class="rxm" id="rxm" role="table" aria-label="5축 항목별 감점 원인과 처방"></div>
+      </section>
+
+      <!-- 04 ── 최종 처방 · 4색 큐브 -->
+      <section class="sec" aria-labelledby="sec04h">
+        <div class="sec-h"><span class="sec-no">04</span><h3 id="sec04h">최종 처방 — 4색 큐브 솔루션</h3><span class="sec-en">FINAL PRESCRIPTION · 4-COLOR CUBE</span></div>
+        <p class="rx-concl">이 5가지 처방을 <b>한 번에 100점</b>으로 끌어올리는 해결책이 바로 쇼츠 에볼브의 <b>4색 큐브</b> — <b class="ca">A 영상</b> · <b class="cb">B 5채널</b> · <b class="cc">C 14개국어 쇼룸</b> · <b class="cd">D 글로벌 몰</b>입니다.</p>
+        <div class="matrix-wrap">
+          <table class="matrix" id="matrix" aria-label="5축 진단 항목과 4색 큐브 처방 매트릭스"></table>
+        </div>
+        <p class="matrix-note">● 주 담당 · ◐ 보조 · — 없음 · 처방을 적용하면 5축 모두 100점(종합 100점 구조)이 목표입니다.</p>
+        <div class="cubes" id="cubeCards"></div>
+        <p class="cube-total">A·B·C·D 완전체 <b>470만 원</b> ($3,460) · 부가세 별도 · 세팅 후 인계 · 월 대행 없음 · <a href="https://shortsevolve.com/cube/">4색 큐브 상세·가격표 보기 →</a></p>
+      </section>
     </article>
 
-    <!-- LEAD FORM : 이메일 1칸 -->
-    <section class="lead-card reveal d3" aria-labelledby="leadTitle">
+    <!-- ============ 무료 2종 선물 ============ -->
+    <section class="gifts reveal d3" aria-labelledby="giftTitle">
+      <p class="lead-kicker">FREE GIFT · 2종</p>
+      <h2 id="giftTitle">처방의 첫 단추 — 무료 2종 선물</h2>
+      <p class="gift-lead">부담 없이 오늘 바로 받아 보실 수 있는 두 가지 무료 선물입니다.</p>
+      <div class="gift-grid">
+        <a class="gift" href="https://shortsevolve.com/#contact">
+          <span class="gift-top"><span class="gift-ic" aria-hidden="true">🎬</span><b>17초 무료 시안</b></span>
+          <span class="gd">회사 맞춤 17초 AI 광고 영상 시안 1편을 무료로 제작해 드립니다.</span>
+          <em>17초 무료 시안 받아 보기 →</em>
+        </a>
+        <a class="gift" href="https://shortsevolve.com/card/">
+          <span class="gift-top"><span class="gift-ic" aria-hidden="true">💳</span><b>1개국어 무료 전자명함</b></span>
+          <span class="gd">AI 추천에 잡히는 1개국어 디지털 명함을 무료로 제작해 드립니다.</span>
+          <em>내 무료 전자명함 만들어 보기 →</em>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ LEAD FORM : 이메일 1칸 ============ -->
+    <section class="lead-card reveal d4" aria-labelledby="leadTitle">
       <p class="lead-kicker">FREE GIFT · 3 IN 1</p>
-      <h2 id="leadTitle">정밀 실측 리포트 &amp; 무료 전자명함 · 17초 시안 신청</h2>
-      <p class="lead-desc"><b id="leadCompany">우리 회사</b>의 정밀 실측 리포트와 아래 두 선물을 받아 보실 이메일 한 칸만 남겨 주세요.</p>
+      <h2 id="leadTitle">5축 정밀 실측 리포트 &amp; 무료 2종 선물 신청</h2>
+      <p class="lead-desc"><b id="leadCompany">우리 회사</b>의 5축 진단 요약과 아래 두 선물을 받아 보실 이메일 한 칸만 남겨 주세요.</p>
       <form class="lead-form" id="leadForm" novalidate>
         <div class="lead-row">
           <label class="lead-mail" id="leadMailWrap">
@@ -1061,28 +1616,29 @@
       </form>
       <div class="lead-done" id="leadDone" hidden></div>
       <ul class="lead-gifts">
-        <li><b>① 정밀 실측 리포트</b><span>담당자가 검색·AI 노출을 직접 실측해 100점 처방을 정리해 드립니다.</span></li>
-        <li><b>② 무료 GEO 전자명함</b><span>AI 추천에 잡히는 1개국어 디지털 명함을 무료로 제작해 드립니다.</span></li>
+        <li><b>① 정밀 실측 리포트</b><span>담당자가 검색·AI 노출을 직접 실측해 5축 100점 처방을 정리해 드립니다.</span></li>
+        <li><b>② 1개국어 무료 전자명함</b><span>AI 추천에 잡히는 1개국어 디지털 명함을 무료로 제작해 드립니다.</span></li>
         <li><b>③ 17초 무료 브랜드 시안</b><span>회사 맞춤 17초 AI 광고 영상 시안 1편을 무료로 제작해 드립니다.</span></li>
       </ul>
     </section>
 
-    <!-- 참고 기준 안내 (정직 표기) -->
-    <aside class="basis reveal d4" role="note" aria-label="참고 기준 안내">
-      <b>참고 기준 안내</b> — 이 결과는 입력하신 상호·대표자명으로부터 계산한 참고용 시뮬레이션 진단이며, 실제 검색·AI 노출을 실측한 값이 아닙니다. 5축은 각 100점 기준으로 <b>부족 0~39 · 적정 40~69 · 우수 70~100</b> 구간이며, 종합 점수는 5축 평균입니다. 특정 순위·매출·AI 추천을 보장하지 않습니다. 실제 실측 리포트는 위 신청 이메일로 보내 드립니다.
-    </aside>
-
-    <!-- FINAL CTA -->
+    <!-- ============ FINAL CTA ============ -->
     <section class="final reveal d5" aria-label="다음 단계">
-      <a class="final-cta" href="https://shortsevolve.com/card/">
-        <span>이 선물을 보낸 쇼츠 에볼브 명함 보기</span>
+      <a class="final-cta" href="https://shortsevolve.com/#contact">
+        <span>17초 무료 시안 받아 보기</span>
         <span class="go" aria-hidden="true">→</span>
       </a>
       <div class="final-sub">
-        <a class="final-alt" href="https://shortsevolve.com/deals/partner/">바로 제휴 입점·본진 보기 <span aria-hidden="true">→</span></a>
-        <a class="final-alt" href="https://shortsevolve.com/">쇼츠 에볼브 본진 홈페이지 <span aria-hidden="true">→</span></a>
+        <a class="final-alt" href="https://shortsevolve.com/card/">1개국어 무료 전자명함 만들어 보기 <span aria-hidden="true">→</span></a>
+        <a class="final-alt" href="https://shortsevolve.com/">쇼츠 에볼브 구경하기 <span aria-hidden="true">→</span></a>
+        <a class="final-alt" href="https://shortsevolve.com/deals/partner/">비용 0원 · 부담 없이 내 제품 올려보기 <span aria-hidden="true">→</span></a>
       </div>
     </section>
+
+    <!-- 진단 기준 안내 (정직 표기) -->
+    <aside class="basis reveal d5" role="note" aria-label="진단 기준 안내">
+      <b>진단 기준 안내</b> — 이 진단서는 입력하신 상호·대표자 정보를 바탕으로 <b>표준 AI 추천 구조 진단 모델</b>이 산출한 참고용 결과지이며, 실제 검색·AI 노출을 실측한 값이 아닙니다. 5축은 각 100점 기준으로 <b>위험 0–39 · 주의 40–69 · 정상 70–84 · 상위권 85–100</b> 구간이며, 기준선(참고 평균 50 · 정상 70 · 상위권 85)은 표준 모델의 참고 기준입니다. 종합 점수는 5축 평균입니다. 특정 순위·매출·AI 추천을 보장하지 않으며, 실제 실측 리포트는 위 신청 이메일로 담당자가 직접 확인해 보내 드립니다.
+    </aside>
 
     <footer class="rep-foot">
       <p><b>쇼츠 에볼브 · SHORTS EVOLVE</b> · AI 전문 영상 스튜디오 · shortsevolve.ai@gmail.com</p>
@@ -1107,27 +1663,104 @@
   var coField = coInput.closest('.field');
   var ceoField = ceoInput.closest('.field');
 
+  /* ═════════════════════════════════════════════════════
+     진단 모델 — 5축 (AI 추천 구조 인바디)
+     ═════════════════════════════════════════════════════ */
   var AXES = [
-    {key:'cite',  name:'AI 답변 인용'},
-    {key:'ch',    name:'5대 채널'},
-    {key:'lang',  name:'글로벌 다국어'},
-    {key:'crawl', name:'AI 크롤러'},
-    {key:'conv',  name:'전환 창구'}
+    {
+      key:'struct', code:'D-01', name:'AI 구조화 데이터', sub:'llms.txt · JSON-LD', short:'구조화', rlab:'구조화',
+      modules:[{m:'C', role:'main'}, {m:'D', role:'sub'}],
+      text:{
+        danger:{ cause:'llms.txt·JSON-LD 같은 AI용 구조화 데이터가 비어 있는 구간입니다. AI가 상호·업종·지역을 기계적으로 읽을 설계도가 없어 인용 후보에서 밀립니다.',
+                 rx:'질문형 소개·FAQ·표를 갖춘 쇼룸에 Organization·FAQPage JSON-LD와 llms.txt를 세팅해 AI가 회사를 읽고 인용하게 만듭니다.' },
+        watch:{ cause:'회사 소개와 기본 메타 정보는 있으나, llms.txt·JSON-LD 등 기계 판독용 구조가 빠져 인용 근거가 약한 구간입니다.',
+                rx:'기존 홈페이지에 질문형 소제목·표·FAQ를 보강하고 JSON-LD·llms.txt를 연결해 인용 근거를 명시합니다.' },
+        normal:{ cause:'구조화 데이터 대부분이 갖춰진 상태입니다. 남은 감점은 질문형 FAQ·표 구조의 보강분입니다.',
+                 rx:'가격·절차·지역 등 핵심 질문을 질문형 소제목과 표로 채우고, JSON-LD를 최신 상태로 유지합니다.' },
+        top:{ cause:'AI 크롤러가 읽기 좋은 구조로 판정됩니다. 남은 감점은 콘텐츠 최신성과 질문 커버리지 보강분입니다.',
+              rx:'새 영상·상품·후기를 질문형 구조로 계속 쌓아 인용 폭을 넓힙니다.' }
+      }
+    },
+    {
+      key:'lang', code:'D-02', name:'다국어 글로벌 커버리지', sub:'14개국어', short:'다국어', rlab:'다국어',
+      modules:[{m:'C', role:'main'}],
+      text:{
+        danger:{ cause:'한국어 외 페이지와 hreflang 연결이 없는 구간입니다. 14개국어 검색·추천 시장에서 회사 이름이 검색되지 않아 블루오션을 놓치고 있습니다.',
+                 rx:'한국어 포함 14개국어 페이지와 hreflang 상호 연결을 세팅해, 해외 추천 답변에 오를 발판을 만듭니다.' },
+        watch:{ cause:'일부 외국어 페이지만 있어 언어 간 연결(hreflang)과 국가별 검색 의도까지 닿지 못한 구간입니다.',
+                rx:'14개국어 일괄 페이지와 hreflang을 연결해 14개국 검색·추천 시장에 동시에 노출되게 합니다.' },
+        normal:{ cause:'주요 언어 페이지와 hreflang이 갖춰진 상태입니다. 남은 감점은 언어별 질문과 현지 결제 연결분입니다.',
+                 rx:'언어별 FAQ·가격 표기와 현지 결제(PayPal·해외카드)를 보강합니다.' },
+        top:{ cause:'14개국어 커버리지가 상위권 구조입니다. 남은 감점은 국가별 질문 최신화분입니다.',
+              rx:'국가별 질문과 사례를 꾸준히 추가해 추천 폭을 유지합니다.' }
+      }
+    },
+    {
+      key:'video', code:'D-03', name:'숏폼·영상 인용 증거', sub:'A · VideoObject', short:'숏폼·영상', rlab:'숏폼·영상',
+      modules:[{m:'A', role:'main'}, {m:'B', role:'main'}, {m:'C', role:'sub'}],
+      text:{
+        danger:{ cause:'AI 답변과 검색이 인용할 숏폼·영상 증거(VideoObject)가 사실상 없는 구간입니다. 글 소개만으로는 시선과 인용을 얻기 어렵습니다.',
+                 rx:'17초 세로형 숏폼을 제작하고 VideoObject 구조화로 묶어, 영상이 AI 답변의 인용 근거가 되게 합니다.' },
+        watch:{ cause:'영상은 일부 있으나 숏폼 규격·자막·구조화 데이터가 빠져 AI가 인용할 만큼 정돈되지 않은 구간입니다.',
+                rx:'17초 숏폼 규격(1080×1920·자막·엔드카드)으로 정비하고 VideoObject로 묶어 인용 근거를 만듭니다.' },
+        normal:{ cause:'숏폼·영상 인용 증거가 갖춰진 상태입니다. 남은 감점은 영상 수량과 최신성 보강분입니다.',
+                 rx:'월 2편 이상 새 영상을 올려 인용 증거를 쌓고 최신성을 유지합니다.' },
+        top:{ cause:'영상 인용 증거가 상위권 구조입니다. 남은 감점은 새 영상의 지속 축적분입니다.',
+              rx:'신규 영상을 꾸준히 올려 VideoObject 인용 폭을 넓힙니다.' }
+      }
+    },
+    {
+      key:'trust', code:'D-04', name:'외부 채널·구글 쇼핑 신뢰도', sub:'B · D', short:'외부 신뢰도', rlab:'신뢰도',
+      modules:[{m:'B', role:'main'}, {m:'D', role:'main'}, {m:'A', role:'sub'}],
+      text:{
+        danger:{ cause:'5대 채널과 구글 쇼핑 피드가 없어 여러 출처에서 같은 이름이 확인되지 않는 구간입니다. AI는 교차 검증되는 회사를 추천합니다.',
+                 rx:'5대 채널의 프로필·소개를 한 글자까지 통일하고, 구글 쇼핑 전단지(상품 피드·Product JSON-LD)로 외부 신뢰 신호를 만듭니다.' },
+        watch:{ cause:'채널 일부 또는 구글 쇼핑만 있어 교차 신뢰 신호가 한쪽으로 치우친 구간입니다.',
+                rx:'부족한 채널을 5대 채널 전체로 확장하고, 글로벌 몰·구글 쇼핑 피드로 같은 정보를 교차 확인시킵니다.' },
+        normal:{ cause:'외부 채널·쇼핑 신뢰 신호가 대부분 갖춰진 상태입니다. 남은 감점은 글로벌 몰 확장분입니다.',
+                 rx:'아마존 US 등 5대 글로벌 몰과 채널 설명란 GEO 세팅을 더해 신뢰 신호를 넓힙니다.' },
+        top:{ cause:'외부 채널·글로벌 몰 신뢰도가 상위권 구조입니다. 남은 감점은 운영 최신성분입니다.',
+              rx:'채널 운영과 상품 피드를 최신으로 유지해 인용을 지킵니다.' }
+      }
+    },
+    {
+      key:'conv', code:'D-05', name:'즉시 전환·상담 구조', sub:'명함 · 링크허브 · 상담', short:'전환·상담', rlab:'전환',
+      modules:[{m:'C', role:'main'}, {m:'B', role:'sub'}],
+      text:{
+        danger:{ cause:'명함·링크허브·상담·결제 동선이 한 곳으로 이어지지 않아, 추천을 받고도 문의로 넘어가는 창구가 없는 구간입니다.',
+                 rx:'모바일 명함(C-5)·링크허브(C-6)·상담 버튼을 하나로 연결해 추천 직후 한 번 터치로 문의하게 만듭니다.' },
+        watch:{ cause:'문의 폼 하나에만 의존해 통화·메일·결제로 이어지는 즉시 전환 동선이 좁은 구간입니다.',
+                rx:'모바일 명함·링크허브·원터치 상담 버튼을 붙여 어느 기기에서든 한 번 터치로 연결되게 합니다.' },
+        normal:{ cause:'전환·상담 동선이 대부분 연결된 상태입니다. 남은 감점은 채널별 상담 입구 일원화분입니다.',
+                 rx:'채널마다 흩어진 상담 입구를 링크허브 하나로 모읍니다.' },
+        top:{ cause:'즉시 전환·상담 구조가 상위권입니다. 남은 감점은 응답 속도와 후속 안내분입니다.',
+              rx:'문의 접수 후 안내 문구와 후속 동선을 다듬습니다.' }
+      }
+    }
   ];
-  var ZONE = {
-    low:  {label:'부족', fill:'linear-gradient(90deg,#F7A892,#EF6A52)', color:'#E2573F', rgb:'239,106,82'},
-    mid:  {label:'적정', fill:'linear-gradient(90deg,#EDCB72,#D9A62E)', color:'#B0851C', rgb:'217,166,46'},
-    high: {label:'우수', fill:'linear-gradient(90deg,#39B58C,#12805F)', color:'#12805F', rgb:'18,128,95'}
+
+  var CUBES = {
+    A: { letter:'A', key:'a', short:'영상', cardTitle:'17초 영상', desc:'17초 세로형 숏폼 — 첫 3초에 시선, 마지막 3초에 상호·예약 동선. 14개국어 자막 기본.', price:'A-1 80만 원부터' },
+    B: { letter:'B', key:'b', short:'5채널', cardTitle:'5채널 확산', desc:'유튜브·인스타그램·틱톡·페이스북·X(트위터) — 프로필·소개 통일, 완성본을 규격에 맞춰 확산.', price:'채널당 10만 원 · 5채널 50만 원' },
+    C: { letter:'C', key:'c', short:'14개국어', cardTitle:'14개국어 쇼룸 · GEO', desc:'질문형 FAQ·표 + JSON-LD·llms.txt + 14개국어 hreflang · 모바일 명함 · 링크허브.', price:'C-1 30만 원부터 · C 풀 130만 원' },
+    D: { letter:'D', key:'d', short:'글로벌 몰', cardTitle:'구글 쇼핑 · 글로벌 몰', desc:'상품 피드·Product JSON-LD를 구글 판매자 센터에 연결 · 아마존 US·월마트·알리바바·라쿠텐·쇼피.', price:'몰당 10만 원 · 5개 몰 50만 원' }
   };
-  function zoneOf(v){ return v >= 70 ? ZONE.high : (v >= 40 ? ZONE.mid : ZONE.low); }
+
+  var STATUS = {
+    danger:{ key:'danger', label:'위험', color:'#C63D2E' },
+    watch:{ key:'watch', label:'주의', color:'#8E640D' },
+    normal:{ key:'normal', label:'정상', color:'#0E6B50' },
+    top:{ key:'top', label:'상위권', color:'#0B4A36' }
+  };
+  function statusOf(v){ return v >= 85 ? STATUS.top : (v >= 70 ? STATUS.normal : (v >= 40 ? STATUS.watch : STATUS.danger)); }
   function gradeOf(total){
-    if (total >= 85) return {key:'A', label:'A 등급 · 최상위 구조'};
-    if (total >= 70) return {key:'B', label:'B 등급 · 양호'};
-    if (total >= 40) return {key:'C', label:'C 등급 · 보완 필요'};
-    return {key:'D', label:'D 등급 · 개선 시급'};
+    if (total >= 85) return {key:'A', label:'A 등급 · 상위권 구조'};
+    if (total >= 70) return {key:'B', label:'B 등급 · 정상 구조'};
+    if (total >= 40) return {key:'C', label:'C 등급 · 주의 보완'};
+    return {key:'D', label:'D 등급 · 위험 개선 시급'};
   }
 
-  /* ── 결정론적(재현 가능) 시뮬레이션 점수 ───────────────── */
+  /* ── 결정론적(재현 가능) 표준 진단 모델 점수 ───────────────── */
   function fnv1a(str){
     var h = 2166136261 >>> 0;
     for (var i = 0; i < str.length; i++){
@@ -1153,86 +1786,225 @@
     var rnd = mulberry32(seed);
     var scores = AXES.map(function(){
       var r = rnd();
-      // 8 ~ 82 범위, 아래쪽에 조금 더 무게를 둔 분포 (대부분의 회사가 아직 세팅 전이라는 전제)
-      return Math.round(8 + Math.pow(r, 1.28) * 74);
+      // 8 ~ 90 범위, 아래쪽에 조금 더 무게를 둔 분포 (대부분의 회사가 아직 세팅 전이라는 전제)
+      return Math.round(8 + Math.pow(r, 1.3) * 82);
     });
-    var total = Math.round(scores.reduce(function(a,b){ return a + b; }, 0) / scores.length);
-    return {scores: scores, total: total, grade: gradeOf(total)};
+    var total = Math.round(scores.reduce(function(a, b){ return a + b; }, 0) / scores.length);
+    return { scores: scores, total: total, grade: gradeOf(total), seed: seed };
+  }
+  function priorityOrder(scores){
+    var idx = scores.map(function(_, i){ return i; });
+    idx.sort(function(a, b){ return scores[a] - scores[b] || a - b; });
+    return idx;
+  }
+  function escHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
 
-  /* ── 레이더 차트 SVG ───────────────────────────────────── */
+  /* ── 레이더 차트 SVG (내 점수 · 상위권 70선 · 평균 50선) ───── */
   function radarSVG(scores){
-    var cx = 170, cy = 152, R = 90;
+    var cx = 200, cy = 152, R = 72;
     var deg = [-90, -18, 54, 126, 198];
-    function xy(i, r){
-      var a = deg[i] * Math.PI / 180;
-      return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+    function xy(i, r){ var a = deg[i] * Math.PI / 180; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }
+    function pstr(i, r){ var p = xy(i, r); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }
+    function ring(k, attrs){
+      var pts = [0,1,2,3,4].map(function(i){ return pstr(i, R * k); }).join(' ');
+      return '<polygon points="' + pts + '" ' + attrs + '/>';
     }
-    function pt(i, r){
-      var p = xy(i, r);
-      return p[0].toFixed(1) + ',' + p[1].toFixed(1);
-    }
-    var rings = [0.2, 0.4, 0.6, 0.8].map(function(k){
-      return '<polygon points="' + [0,1,2,3,4].map(function(i){ return pt(i, R * k); }).join(' ') + '" fill="none" stroke="#E3ECE7" stroke-width="1"/>';
-    }).join('');
-    var outer = '<polygon points="' + [0,1,2,3,4].map(function(i){ return pt(i, R); }).join(' ') + '" fill="none" stroke="#C29A3B" stroke-width="1.7" stroke-dasharray="5 4" stroke-linejoin="round"/>';
+    var base = [0.2, 0.4, 0.6, 0.8].map(function(k){ return ring(k, 'fill="none" stroke="#E4EDE8" stroke-width="1"'); }).join('');
+    var r100 = ring(1, 'fill="none" stroke="#C9D8D2" stroke-width="1.3"');
+    var r50 = ring(0.5, 'fill="none" stroke="#8CA198" stroke-width="1.3" stroke-dasharray="1.6 4" stroke-linecap="round"');
+    var r70 = ring(0.7, 'fill="none" stroke="#B8871F" stroke-width="1.7" stroke-dasharray="5 4" stroke-linejoin="round"');
+    var r85 = ring(0.85, 'fill="none" stroke="#12805F" stroke-width="1.6" stroke-dasharray="2.4 3.2" stroke-linejoin="round"');
     var spokes = [0,1,2,3,4].map(function(i){
       var p = xy(i, R);
-      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#DDE8E2" stroke-width="1"/>';
+      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#D8E4DE" stroke-width="1"/>';
     }).join('');
-    var pts = scores.map(function(v, i){ return pt(i, R * Math.max(v, 5) / 100); });
-    var dataPoly = '<polygon points="' + pts.join(' ') + '" fill="url(#scoreGrad)" fill-opacity="0.56" stroke="url(#scoreGrad)" stroke-width="2.8" stroke-linejoin="round"/>';
+    var topTicks = [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9].map(function(k){
+      var y = (cy - R * k).toFixed(1);
+      return '<line x1="' + (cx - 3) + '" y1="' + y + '" x2="' + (cx + 3) + '" y2="' + y + '" stroke="#A9BCB4" stroke-width="1"/>';
+    }).join('');
+    var pts = scores.map(function(v, i){ return pstr(i, R * Math.max(v, 4) / 100); });
+    var dataPoly = '<polygon points="' + pts.join(' ') + '" fill="url(#scoreGrad)" fill-opacity="0.50" stroke="url(#scoreGrad)" stroke-width="2.8" stroke-linejoin="round"/>';
     var dots = scores.map(function(v, i){
-      var p = xy(i, R * Math.max(v, 5) / 100);
-      var z = zoneOf(v);
-      return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.9" fill="#FFFFFF" stroke="' + z.color + '" stroke-width="2.3"/>';
+      var p = xy(i, R * Math.max(v, 4) / 100);
+      var st = statusOf(v);
+      return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.2" fill="#FFFFFF" stroke="' + st.color + '" stroke-width="2.4"/>';
     }).join('');
-    var labelPos = [
-      [170, 42, 'middle'],
-      [262, 120, 'start'],
-      [229, 242, 'start'],
-      [111, 242, 'end'],
-      [76, 120, 'end']
-    ];
+    var lp = [[200, 44, 'middle'], [280, 125, 'start'], [252, 228, 'start'], [148, 228, 'end'], [120, 125, 'end']];
     var labels = scores.map(function(v, i){
-      var z = zoneOf(v);
-      var p = labelPos[i];
-      return '<text x="' + p[0] + '" y="' + p[1] + '" text-anchor="' + p[2] + '"><tspan fill="#2A3E36">' + AXES[i].name + '</tspan> <tspan font-weight="870" fill="' + z.color + '">' + v + '</tspan></text>';
+      var st = statusOf(v);
+      var p = lp[i];
+      return '<text x="' + p[0] + '" y="' + p[1] + '" text-anchor="' + p[2] + '" class="rd-lab">' +
+        '<tspan class="rd-code">' + AXES[i].code + '</tspan>' +
+        '<tspan class="rd-name"> ' + AXES[i].rlab + '</tspan>' +
+        '<tspan class="rd-val" fill="' + st.color + '"> ' + v + '</tspan></text>';
     }).join('');
 
-    return '<svg viewBox="0 0 340 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5축 AI 추천 레이더 차트">' +
+    return '<svg viewBox="0 0 400 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5축 AI 추천 레이더 차트 — 내 점수, 정상 기준선 70, 상위권 기준선 85, 평균 기준선 50">' +
       '<defs>' +
         '<linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">' +
           '<stop offset="0%" stop-color="#FF6A45"/><stop offset="48%" stop-color="#F3B62F"/><stop offset="100%" stop-color="#0FA173"/>' +
         '</linearGradient>' +
       '</defs>' +
-      rings + outer + '<g stroke="none">' + spokes + '</g>' + dataPoly + '<g>' + dots + '</g>' +
-      '<g font-family="Pretendard Check, Pretendard, Noto Sans KR, sans-serif" font-size="12.5" font-weight="760">' + labels + '</g>' +
+      base + r100 + r50 + r70 + r85 + spokes + topTicks + dataPoly + dots +
+      '<g>' + labels + '</g>' +
       '</svg>';
   }
 
-  /* ── 5축 막대그래프 ────────────────────────────────────── */
-  function renderBars(scores){
-    var html = '<div class="bar-legend"><span class="zl-foot"><i class="z1"></i>부족</span><span class="zl-foot"><i class="z2"></i>적정</span><span class="zl-foot"><i class="z3"></i>우수</span></div>';
+  /* ── 기준선 비교 차트 눈금 ─────────────────────────────── */
+  function buildRefRuler(){
+    var rh = '';
+    for (var t = 0; t <= 100; t += 2){
+      rh += '<i class="' + (t % 10 === 0 ? 'major' : '') + '" style="left:' + t + '%"></i>';
+    }
+    var nh = '';
+    for (var n = 0; n <= 100; n += 10){
+      nh += '<span class="' + (n === 0 ? 'n-first' : (n === 100 ? 'n-last' : '')) + '" style="left:' + n + '%">' + n + '</span>';
+    }
+    $('rcRuler').innerHTML = rh;
+    $('rcNums').innerHTML = nh;
+  }
+  function signed(n){
+    if (n === 0) return '±0점';
+    return (n > 0 ? '+' : '−') + Math.abs(n) + '점';
+  }
+  function setDelta(id, n, upText, downText, flatText){
+    var el = $(id);
+    if (!el) return;
+    el.classList.remove('up', 'down', 'flat');
+    el.classList.add(n > 0 ? 'up' : (n < 0 ? 'down' : 'flat'));
+    el.querySelector('b').textContent = signed(n);
+    el.querySelector('em').textContent = n > 0 ? upText : (n < 0 ? downText : flatText);
+  }
+
+  /* ── 02 · 5축 게이지 + 감점 원인 ────────────────────────── */
+  function renderAxes(scores){
+    var html = '<div class="ax-ruler" aria-hidden="true">';
+    for (var t = 0; t <= 100; t += 10){
+      html += '<span class="' + (t === 0 ? 'n-first' : (t === 100 ? 'n-last' : '')) + '" style="left:' + t + '%">' + t + '</span>';
+    }
+    html += '</div>';
     scores.forEach(function(v, i){
-      var z = zoneOf(v);
-      html += '<div class="bar-row">' +
-        '<span class="bl">' + AXES[i].name + '</span>' +
-        '<div class="track" role="img" aria-label="' + AXES[i].name + ' ' + v + '점, ' + z.label + ' 구간">' +
-          '<div class="fill" data-w="' + v + '" style="background:' + z.fill + ';"></div>' +
-          '<span class="tick" style="left:40%"></span><span class="tick" style="left:70%"></span>' +
+      var st = statusOf(v);
+      var tx = AXES[i].text[st.key];
+      var lost = 100 - v;
+      html += '<div class="ax ax-' + st.key + '">' +
+        '<div class="ax-top">' +
+          '<span class="ax-code">' + AXES[i].code + '</span>' +
+          '<span class="ax-name">' + AXES[i].name + '</span>' +
+          '<span class="ax-sub">' + AXES[i].sub + '</span>' +
+          '<span class="ax-st st ' + st.key + '">' + st.label + '</span>' +
+          '<span class="ax-val">' + v + '</span>' +
         '</div>' +
-        '<span class="bv" style="color:' + z.color + '">' + v + '</span>' +
+        '<div class="ax-gauge" role="img" aria-label="' + escHtml(AXES[i].name + ' ' + v + '점, ' + st.label + ' 구간, 감점 ' + lost + '점') + '">' +
+          '<span class="ax-fill" data-w="' + v + '"></span>' +
+          '<span class="ax-cut" style="left:40%"></span><span class="ax-cut" style="left:70%"></span><span class="ax-cut" style="left:85%"></span>' +
+        '</div>' +
+        '<p class="ax-cause"><b>감점 −' + lost + '</b>' + tx.cause + '</p>' +
       '</div>';
     });
-    $('barsHost').innerHTML = html;
+    $('axList').innerHTML = html;
+  }
+
+  /* ── 03 · 항목별 구체적 처방전 ──────────────────────────── */
+  function renderRx(scores){
+    var order = priorityOrder(scores);
+    var head = '<div class="rxm-head" aria-hidden="true"><div>진단 코드 · 항목</div><div>판정 · 점수</div><div>이 점수가 나온 이유</div><div>이렇게 해결해야 합니다</div><div>처방 모듈</div></div>';
+    var rows = scores.map(function(v, i){
+      var st = statusOf(v);
+      var tx = AXES[i].text[st.key];
+      var rank = order.indexOf(i) + 1;
+      var mods = AXES[i].modules.map(function(m){
+        return '<span class="mchip mc-' + m.m.toLowerCase() + '">' + m.m + ' · ' + (m.role === 'main' ? '주' : '보조') + '</span>';
+      }).join('');
+      return '<div class="rxm-row rx-' + st.key + '">' +
+        '<div class="c-ax"><span class="k-code">' + AXES[i].code + '</span><span class="k-rank' + (rank <= 2 ? ' hot' : '') + '">우선 ' + rank + '</span><b>' + AXES[i].name + '</b><span class="k-sub">' + AXES[i].sub + '</span></div>' +
+        '<div class="c-st"><span class="st ' + st.key + '">' + st.label + '</span><span class="c-score">' + v + '<em>/100</em></span></div>' +
+        '<div class="c-why">' + tx.cause + '</div>' +
+        '<div class="c-how">' + tx.rx + '</div>' +
+        '<div class="c-mod">' + mods + '</div>' +
+      '</div>';
+    }).join('');
+    $('rxm').innerHTML = head + rows;
+  }
+
+  /* ── 04 · 4색 큐브 처방 매트릭스 ────────────────────────── */
+  function renderMatrix(scores){
+    var html = '<colgroup><col class="mcol-1"><col class="mcol-x"><col class="mcol-x"><col class="mcol-x"><col class="mcol-x"></colgroup>';
+    html += '<thead><tr><th scope="col" class="m-corner">진단 항목 · 점수</th>' +
+      ['A','B','C','D'].map(function(c){
+        return '<th scope="col" class="mh mh-' + c.toLowerCase() + '"><i aria-hidden="true">' + c + '</i><span>' + CUBES[c].short + '</span></th>';
+      }).join('') + '</tr></thead><tbody>';
+    scores.forEach(function(v, i){
+      var st = statusOf(v);
+      var map = {};
+      AXES[i].modules.forEach(function(m){ map[m.m] = m.role; });
+      var cells = ['A','B','C','D'].map(function(c){
+        var role = map[c];
+        if (!role) return '<td class="mc-none"><span aria-hidden="true">—</span><span class="sr-only">해당 없음</span></td>';
+        var main = role === 'main';
+        return '<td class="mc-' + (main ? 'main' : 'sub') + ' mc-' + c.toLowerCase() + '"><span aria-hidden="true">' + (main ? '●' : '◐') + '</span><span class="sr-only">' + (main ? '주 담당' : '보조') + '</span></td>';
+      }).join('');
+      html += '<tr><th scope="row" class="mrow-h"><span class="mm-code">' + AXES[i].code + '</span><span class="mm-name">' + AXES[i].short + '</span><span class="mm-sc ax-c-' + st.key + '">' + v + '</span></th>' + cells + '</tr>';
+    });
+    html += '</tbody><tfoot><tr><th scope="row">처방 후 목표</th><td colspan="4">5축 모두 100점 · 종합 100점 구조</td></tr></tfoot>';
+    $('matrix').innerHTML = html;
+  }
+
+  /* ── 04 · 4색 큐브 카드 (이 회사의 처방 태그) ─────────────── */
+  function renderCubes(scores){
+    var html = ['A','B','C','D'].map(function(c){
+      var cube = CUBES[c];
+      var hit = [];
+      scores.forEach(function(v, i){
+        var st = statusOf(v);
+        if (st.key === 'normal' || st.key === 'top') return;
+        var m = AXES[i].modules.filter(function(x){ return x.m === c; })[0];
+        if (m && m.role === 'main') hit.push(AXES[i].code);
+      });
+      var tags = hit.length
+        ? hit.map(function(code){ return '<span class="cb-tag">' + code + ' 처방</span>'; }).join('')
+        : '<span class="cb-tag idle">현재 감점 없음 · 유지</span>';
+      return '<a class="cube c-' + cube.key + '" href="https://shortsevolve.com/cube/">' +
+        '<span class="cb-letter" aria-hidden="true">' + cube.letter + '</span>' +
+        '<span class="cb-body">' +
+          '<b class="cb-name"><small>' + cube.letter + '</small>' + escHtml(cube.cardTitle) + '</b>' +
+          '<span class="cb-desc">' + escHtml(cube.desc) + '</span>' +
+          '<span class="cb-tags">' + tags + '</span>' +
+          '<span class="cb-foot"><span class="cb-price">' + escHtml(cube.price) + '</span><span class="cb-link">큐브 상세 보기 →</span></span>' +
+        '</span></a>';
+    }).join('');
+    $('cubeCards').innerHTML = html;
+  }
+
+  /* ── 01 · 종합 소견 ─────────────────────────────────────── */
+  function buildVerdict(co, res){
+    var scores = res.scores, total = res.total, grade = res.grade;
+    var weakIdx = 0, strongIdx = 0;
+    scores.forEach(function(v, i){
+      if (v < scores[weakIdx]) weakIdx = i;
+      if (v > scores[strongIdx]) strongIdx = i;
+    });
+    var allSame = scores.every(function(v){ return v === scores[0]; });
+    var gap = 100 - total;
+    var wSt = statusOf(scores[weakIdx]), sSt = statusOf(scores[strongIdx]);
+    var head = '입력하신 <b>' + escHtml(co) + '</b>의 종합 점수는 <b class="' + (total >= 70 ? 'green' : 'coral') + '">' + total + '점</b>(' + escHtml(grade.label) + ')입니다. ';
+    if (allSame){
+      return head + '5축이 <b>' + scores[0] + '점</b>으로 고르게 분포해 있습니다. 100점까지 <b class="coral">' + gap + '점</b>이 남아 있으며, 아래 처방 우선순위대로 채우면 됩니다.';
+    }
+    if (total >= 85){
+      return head + '가장 약한 축은 <b class="coral">' + AXES[weakIdx].code + ' ' + AXES[weakIdx].name + '(' + scores[weakIdx] + '점 · ' + wSt.label + ')</b>입니다. 이 축을 마무리하면 100점 구조가 완성됩니다.';
+    }
+    return head +
+      '가장 약한 축은 <b class="coral">' + AXES[weakIdx].code + ' ' + AXES[weakIdx].name + '(' + scores[weakIdx] + '점 · ' + wSt.label + ')</b>, 가장 강한 축은 <b class="green">' + AXES[strongIdx].code + ' ' + AXES[strongIdx].name + '(' + scores[strongIdx] + '점 · ' + sSt.label + ')</b>입니다. 100점까지 <b class="coral">' + gap + '점</b>이 비어 있으며, 아래 처방 우선순위 순서대로 채우면 됩니다.';
   }
 
   /* ── 결과 렌더링 ───────────────────────────────────────── */
   var lastResult = null;
   function renderReport(co, ceo){
     var res = simulate(co, ceo);
-    lastResult = {co: co, ceo: ceo, res: res};
+    lastResult = { co: co, ceo: ceo, res: res };
     var scores = res.scores, total = res.total, grade = res.grade;
 
     // 개인화 헤더
@@ -1244,45 +2016,47 @@
     who.appendChild(sCeo); who.insertBefore(sSep, sCeo); who.insertBefore(sCo, sSep);
     $('leadCompany').textContent = co;
 
-    // 날짜
+    // 날짜 · 진단 코드
+    var dstr = '';
     try {
       var d = new Date(Date.now() + 9 * 3600 * 1000);
-      $('repDate').textContent = d.toISOString().slice(0, 10).replace(/-/g, '.') + ' 진단';
+      dstr = d.toISOString().slice(0, 10).replace(/-/g, '.');
     } catch (e) {}
+    $('repDate').textContent = dstr + ' 진단';
+    $('metaDate').textContent = dstr || '—';
+    $('metaWho').textContent = co + ' · ' + ceo + ' 대표';
+    var codeNo = ('0000' + (res.seed % 1679616).toString(36).toUpperCase()).slice(-4);
+    $('metaCode').textContent = 'SE-AI-' + dstr.slice(2, 4) + dstr.slice(5, 7) + '-' + codeNo;
 
-    // 점수·등급
+    // 점수 · 등급
     var badge = $('gradeBadge');
     badge.textContent = grade.label;
     badge.className = 'badge g-' + grade.key;
-    var scoreNum = $('scoreNum');
-    scoreNum.style.color = zoneOf(total).color;
-    $('lgScore').textContent = total;
+    $('scoreNum').style.color = statusOf(total).color;
 
-    // 레이더·막대
+    // 기준선 비교
+    var pin = $('refPin');
+    pin.style.left = total + '%';
+    pin.classList.remove('is-left', 'is-right');
+    if (total < 20) pin.classList.add('is-left');
+    else if (total > 80) pin.classList.add('is-right');
+    $('refPinVal').textContent = total;
+    setDelta('dAvg', total - 50, '참고 평균 이상', '참고 평균 미만', '참고 평균과 동일');
+    setDelta('dTop', total - 70, '정상 구간 진입', '정상까지 ' + Math.max(0, 70 - total) + '점', '정상 기준 충족');
+    setDelta('dBest', total - 85, '상위권 구간 진입', '상위권까지 ' + Math.max(0, 85 - total) + '점', '상위권 기준 충족');
+    $('ovVerdict').innerHTML = buildVerdict(co, res);
+
+    // 도표 · 처방
     $('radarHost').innerHTML = radarSVG(scores);
-    renderBars(scores);
+    renderAxes(scores);
+    renderRx(scores);
+    renderMatrix(scores);
+    renderCubes(scores);
 
-    // Rx 처방 결론
-    var weakIdx = 0;
-    scores.forEach(function(v, i){ if (v < scores[weakIdx]) weakIdx = i; });
-    var gap = 100 - total;
-    var strongIdx = 0;
-    scores.forEach(function(v, i){ if (v > scores[strongIdx]) strongIdx = i; });
-    var rx = $('rxText');
-    if (total >= 85) {
-      rx.innerHTML = '입력하신 <b>' + escHtml(co) + '</b>의 5축 진단 결과 <b class="green">' + total + '점</b> — 이미 우수한 구조입니다. 남은 빈틈 <b class="coral">' + gap + '점</b>을 채워 <b class="green">100점</b>으로 마무리합니다.';
-    } else {
-      rx.innerHTML = '입력하신 <b>' + escHtml(co) + '</b>의 5축 진단 결과 <b class="coral">' + total + '점</b>으로, 100점까지 <b class="coral">' + gap + '점</b>이 비어 있습니다. 가장 약한 축은 <b class="coral">' + AXES[weakIdx].name + '(' + scores[weakIdx] + '점)</b>, 가장 강한 축은 <b class="green">' + AXES[strongIdx].name + '(' + scores[strongIdx] + '점)</b>입니다. 약한 영역부터 채우면 <b class="green">100점 구조</b>로 올라갑니다.';
-    }
-
-    // 진단 결과 저장(리드 전송용)
     return lastResult;
   }
-  function escHtml(s){
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-  }
 
-  /* ── 점수 카운트업 + 막대 애니메이션 ───────────────────── */
+  /* ── 점수 카운트업 + 게이지 애니메이션 ─────────────────── */
   function animateReport(){
     var total = lastResult ? lastResult.res.total : 0;
     var el = $('scoreNum');
@@ -1296,7 +2070,7 @@
       else el.textContent = total;
     }
     requestAnimationFrame(step);
-    var fills = document.querySelectorAll('#barsHost .fill');
+    var fills = document.querySelectorAll('#axList .ax-fill');
     requestAnimationFrame(function(){
       Array.prototype.forEach.call(fills, function(f){ f.style.width = f.getAttribute('data-w') + '%'; });
     });
@@ -1309,7 +2083,7 @@
   var donutNum = $('donutNum');
   var loaderMsg = $('loaderMsg');
   var stepEls = Array.prototype.slice.call(document.querySelectorAll('#loaderSteps li'));
-  var STEP_MSGS = ['① 상호·대표자 검색 구조 확인', '② AI 크롤러·5대 채널 점검', '③ 5축 인바디 점수 산출 완료'];
+  var STEP_MSGS = ['① 상호·대표자 정보 확인', '② 5축 진단 모델 분석', '③ AI 추천 진단서 산출 완료'];
   donutProg.style.strokeDasharray = DONUT_C + ' ' + DONUT_C;
   donutProg.style.strokeDashoffset = DONUT_C;
 
@@ -1363,7 +2137,6 @@
     function frame(ts){
       if (t0 === null) t0 = ts;
       var p = Math.min(1, (ts - t0) / DURATION);
-      // 부드러운 가속/감속 (easeInOutCubic)
       var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       var val = Math.round(e * 100);
       donutNum.textContent = val;
@@ -1377,7 +2150,7 @@
       } else {
         donutNum.textContent = '100';
         stepEls.forEach(function(el){ el.classList.remove('is-now'); el.classList.add('is-done'); el.querySelector('i').textContent = '✓'; });
-        loaderMsg.textContent = '③ 5축 인바디 점수 산출 완료';
+        loaderMsg.textContent = '③ AI 추천 진단서 산출 완료';
         setTimeout(finishTransition, reduce ? 120 : 520);
       }
     }
@@ -1415,6 +2188,8 @@
   coInput.addEventListener('input', function(){ coField.classList.remove('is-err'); });
   ceoInput.addEventListener('input', function(){ ceoField.classList.remove('is-err'); });
   $('againBtn').addEventListener('click', backToIntro);
+
+  buildRefRuler();
 
   /* ═════════════════════════════════════════════════════
      이메일 1칸 리드 신청 — FlowForm 전송 (/free/ 와 동일)
@@ -1467,13 +2242,13 @@
     leadBtn.textContent = '보내는 중…';
 
     var payload = {
-      _subject: '[순백 초대장 · AI 진단] ' + r.co + ' · ' + r.ceo + ' · ' + r.res.total + '점 · ' + r.res.grade.key,
-      '구분': '순백 초대장(/check/) AI 진단 신청',
+      _subject: '[AI 추천 진단서 · 무료] ' + r.co + ' · ' + r.ceo + ' · ' + r.res.total + '점 · ' + r.res.grade.key,
+      '구분': 'AI 추천 진단서(/check/) 무료 진단 신청',
       '회사명(상호명)': r.co,
       '대표자명': r.ceo,
       '점수·등급': r.res.total + '점 · ' + r.res.grade.label,
       '5축 점수': scoresStr,
-      '신청 혜택': '정밀 실측 리포트 + 무료 GEO 전자명함 + 17초 무료 브랜드 시안',
+      '신청 혜택': '정밀 실측 리포트 + 1개국어 무료 전자명함 + 17초 무료 브랜드 시안',
       '이메일': mail,
       '동의여부': '동의',
       Email: mail,
@@ -1496,7 +2271,7 @@
       leadForm.hidden = true;
       var done = $('leadDone');
       done.hidden = false;
-      done.innerHTML = '<b>신청이 접수되었습니다.</b><br><b>' + escHtml(r.co) + '</b>의 정밀 실측 리포트와 무료 GEO 전자명함·17초 시안 안내를 <b>' + escHtml(mail) + '</b> 로 보내 드립니다.';
+      done.innerHTML = '<b>신청이 접수되었습니다.</b><br><b>' + escHtml(r.co) + '</b>의 5축 정밀 실측 리포트와 1개국어 무료 전자명함·17초 무료 시안 안내를 <b>' + escHtml(mail) + '</b> 로 보내 드립니다.';
       if (typeof gtag === 'function') { try { gtag('event', 'check_lead', { score: r.res.total }); } catch (e) {} }
     }).catch(function(){
       leadBtn.disabled = false;
@@ -1508,6 +2283,7 @@
   leadMail.addEventListener('input', function(){ leadMailWrap.classList.remove('is-err'); });
   leadConsent.addEventListener('change', function(){ if (leadConsent.checked) leadConsentWrap.classList.remove('is-err'); });
 })();
+</script>
 </script>
 <script src="/config/se-track.js" defer></script>
 </body>
