@@ -155,7 +155,7 @@
           q: '가격·패키지 안내',
           a:
             '<b>지금 이 페이지 — 에볼브 게이트 1호 · 24시간 먼저 써 보고 결제</b><br>' +
-            '• 7개국어 디지털 명함 + 5링크 통합 링크허브 1+1 스타터 — 타임딜 <b>99,000원</b>(부가세 별도 · 해외 US$75)<br>' +
+            '• 15개국어 디지털 명함 + 5링크 통합 링크허브 1+1 스타터 — 타임딜 <b>99,000원</b>(부가세 별도 · 해외 US$75)<br>' +
             '• <b>선결제 0원 · 24시간 먼저 실제 링크로 써 보고 결제</b> · 선착순 100명 (1~30번 얼리버드: 전용 로고 + 5초 3D 모션 로고 무료)<br>' +
             '• 신청 순서대로 이메일로 24시간 체험 링크·제작·결제 안내 — 결제 전에는 0원입니다.<br><br>' +
             '<b>정식 대행 패키지 (모듈형)</b><br>' +
@@ -294,7 +294,7 @@
           q: 'Pricing & packages',
           a:
             '<b>On this page — Evolve Gate free reservation #01</b><br>' +
-            '• 7-language digital business card + 5-link hub 1+1 starter — time-deal <b>99,000 KRW</b> (VAT excluded · US$75)<br>' +
+            '• 15-language digital business card + 5-link hub 1+1 starter — time-deal <b>99,000 KRW</b> (VAT excluded · US$75)<br>' +
             '• <b>$0 upfront</b> · free reservation for the first 100 (1–30 early bird: custom logo + 5s 3D motion logo free)<br>' +
             '• Production &amp; payment details are emailed in reservation order — no charge until then.<br><br>' +
             '<b>Agency packages (modular)</b><br>' +
@@ -307,7 +307,7 @@
             '• The agency\'s <b>free 17-second custom sample</b> is made when you leave your name, phone, email and the concept you want.<br>' +
             '• Free samples include the Shorts Evolve endmark; portfolio/highlight use consent is required.<br>' +
             '• Free samples do not include free revisions, and nothing is charged for the sample itself.<br>' +
-            '• The free reservation on this page ($0 upfront) is for the 7-language digital business card + link hub starter.',
+            '• The free reservation on this page ($0 upfront) is for the 15-language digital business card + link hub starter.',
           act: [{ label: 'Open free reservation form →', act: 'deals' }]
         },
         {
@@ -421,14 +421,14 @@
     '• You can receive one free custom 17-second sample first (includes the Shorts Evolve endmark).';
 
   var CARD_1_KO =
-    '<b>7개국어 디지털 명함 — 한 장으로 7개 언어</b><br>' +
-    '• 한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어 7개 언어로 바로 전환됩니다.<br>' +
+    '<b>15개국어 디지털 명함 — 한 장으로 15개 언어</b><br>' +
+    '• 한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어·독일어·아랍어·포르투갈어·이탈리아어·태국어·인도네시아어·베트남어·네덜란드어 15개 언어로 바로 전환됩니다.<br>' +
     '• 이름·직함·소개·연락처를 한 페이지에 담고, <b>.vcf 연락처 저장</b> 버튼으로 상대 휴대폰 주소록에 바로 저장됩니다.<br>' +
     '• <b>QR 코드</b>를 스캔하면 명함이 즉시 열립니다.<br>' +
     '• 월 이용료 0원 · 평생 소장 · 수정 요청은 담당자가 직접 처리합니다.';
   var CARD_1_EN =
-    '<b>7-language digital card — one page, seven languages</b><br>' +
-    '• Switch instantly between Korean · English · Japanese · Chinese · Spanish · French · Hindi.<br>' +
+    '<b>15-language digital card — one page, fifteen languages</b><br>' +
+    '• Switch instantly between Korean · English · Japanese · Chinese · Spanish · French · Hindi · German · Arabic · Portuguese · Italian · Thai · Indonesian · Vietnamese · Dutch.<br>' +
     '• Name, title, intro and contacts on one page — the <b>.vcf save</b> button adds you straight to the phone address book.<br>' +
     '• Scan the <b>QR code</b> and the card opens instantly.<br>' +
     '• $0 monthly fee · yours for life · edits handled directly by our team.';
@@ -447,23 +447,23 @@
     '• 1분이면 우리 브랜드가 생성형 검색(GEO)에 잡히는지 무료 점수 진단을 받아 볼 수 있습니다.<br>' +
     '• <b>0원(에볼브 링크)</b> — 1개국어 셀프 체험판 · 하단 <b>Powered by Evolve Link · Shorts Evolve 배지</b> 포함<br>' +
     '• <b>10,000원(크몽·재능넷)</b> — 전문가 1:1 GEO 정밀 진단 보고서 + <b>배지 없는 1개국어 전자명함</b><br>' +
-    '• <b>99,000원(에볼브 게이트)</b> — 7개국어 디지털 명함 + 링크허브 + 3색 전용 로고 + 5초 3D 모션 로고 세트 · 10,000원 구매자는 차감 후 89,000원';
+    '• <b>99,000원(에볼브 게이트)</b> — 15개국어 디지털 명함 + 링크허브 + 3색 전용 로고 + 5초 3D 모션 로고 세트 · 10,000원 구매자는 차감 후 89,000원';
   var CARD_3_EN =
     '<b>GEO diagnosis results · badge-removal upgrade</b><br>' +
     '• In about a minute, get a free score check on whether your brand is found in generative search (GEO).<br>' +
     '• <b>$0 (Evolve Link)</b> — 1-language self-serve card · includes the bottom <b>Powered by Evolve Link · Shorts Evolve badge</b><br>' +
     '• <b>10,000 KRW (Kmong · JaeNeungNet)</b> — expert 1:1 GEO diagnosis report + <b>badge-free 1-language digital card</b><br>' +
-    '• <b>99,000 KRW (Evolve Gate)</b> — 7-language digital card + link hub + 3-colour logo + 5s 3D motion logo set · 10,000 KRW buyers pay 89,000 KRW after deduction';
+    '• <b>99,000 KRW (Evolve Gate)</b> — 15-language digital card + link hub + 3-colour logo + 5s 3D motion logo set · 10,000 KRW buyers pay 89,000 KRW after deduction';
 
   var DEALS_1_KO =
     '<b>99,000원 1호 타임딜 — 이 3가지가 함께 들어갑니다</b> (부가세 별도 · 해외 US$75)<br>' +
-    '• <b>① 7개국어 디지털 명함</b> — .vcf 연락처 저장 · QR 코드<br>' +
+    '• <b>① 15개국어 디지털 명함</b> — .vcf 연락처 저장 · QR 코드<br>' +
     '• <b>② 링크허브</b> — 5채널 통합 링크허브(본진 큐브 10만 원 상품 포함)<br>' +
     '• <b>③ 전용 로고(3색 컬러 구성) + 5초 3D 모션 로고</b> — 선착순 1~30번 얼리버드 무료 제작<br>' +
     '• 월 이용료 0원 · 평생 소장 · 선착순 100명 · 24시간 먼저 써 보고 결제';
   var DEALS_1_EN =
     '<b>Deal 1 time-deal · 99,000 KRW — these 3 come together</b> (VAT excluded · US$75 abroad)<br>' +
-    '• <b>① 7-language digital business card</b> — .vcf contact save · QR code<br>' +
+    '• <b>① 15-language digital business card</b> — .vcf contact save · QR code<br>' +
     '• <b>② Link hub</b> — 5-channel integrated link hub (includes the 100,000 KRW main-cube link hub)<br>' +
     '• <b>③ Custom logo (3-colour) + 5-second 3D motion logo</b> — free for early birds No. 1–30<br>' +
     '• $0 monthly fee · yours for life · first 100 · try 24 hours, then pay';
@@ -547,7 +547,7 @@
       greet: '안녕하세요, 에볼브 링크·명함 담당팀입니다.<br>전자명함·링크허브·GEO 진단에 대해 바로 안내해 드립니다.',
       foot: '안내 챗봇 · 담당자 실시간 1:1 채팅 연결', other: '다른 질문 선택', close: '안내 닫기',
       items: [
-        { q: '전자명함 사용법 (.vcf 저장·QR·7개국어)', a: CARD_1_KO, act: [{ label: '전자명함 체험하기 →', href: '/card/' }] },
+        { q: '전자명함 사용법 (.vcf 저장·QR·15개국어)', a: CARD_1_KO, act: [{ label: '전자명함 체험하기 →', href: '/card/' }] },
         { q: '5링크 통합 링크허브', a: CARD_2_KO, act: [{ label: '99,000원 스타터 보기 →', href: '/starter/' }] },
         { q: 'GEO 진단 결과 활용 · 배지 제거 업그레이드', a: CARD_3_KO, act: [{ label: '무료 GEO 진단 받기 →', href: '/free/' }] },
         { q: '담당자 실시간 1:1 채팅 연결', live: true, a: GEN_LIVE_KO }
@@ -560,7 +560,7 @@
       greet: 'Hello — this is the Evolve Link and digital card team.<br>Instant answers on the digital card, link hub and GEO diagnosis.',
       foot: 'Help bot · Live 1:1 chat available', other: 'Choose another question', close: 'Close help',
       items: [
-        { q: 'Using the digital card (.vcf · QR · 7 languages)', a: CARD_1_EN, act: [{ label: 'Try the digital card →', href: '/card/' }] },
+        { q: 'Using the digital card (.vcf · QR · 15 languages)', a: CARD_1_EN, act: [{ label: 'Try the digital card →', href: '/card/' }] },
         { q: '5-link integrated link hub', a: CARD_2_EN, act: [{ label: 'See the 99,000 KRW starter →', href: '/starter/' }] },
         { q: 'GEO diagnosis results · badge-removal upgrade', a: CARD_3_EN, act: [{ label: 'Get the free GEO check →', href: '/free/' }] },
         { q: 'Live 1:1 chat with our team', live: true, a: GEN_LIVE_EN }
