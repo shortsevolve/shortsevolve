@@ -4745,6 +4745,7 @@ MLO_CSS = r"""
   .mlo-mo{display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink2); font:inherit; font-size:12px; font-weight:800; cursor:pointer}
   .mlo-mo:hover{border-color:var(--goldline)}
   .mlo-mo.is-on{border-color:var(--gold2); background:var(--gold); color:#fff}
+  html[data-theme="dark"] .mlo-c-btn, html[data-theme="dark"] .mlo-mo.is-on{color:#0B1E39}
   .mlo-mo .mlo-no{font-size:11px; font-weight:900}
   .mlo-pick{align-self:flex-start; margin-top:4px}
   .mlo-pick.btn{min-height:44px; padding:0 18px; font-size:12.5px}
