@@ -12,7 +12,7 @@
 <script>/* se-theme-init — 3단계(그린·라이트·다크) se-theme 공유 */ (function(){var t="dark";try{t=localStorage.getItem("se-theme")||"dark";}catch(e){}if(t!=="light"&&t!=="green"&&t!=="dark"){t="dark";}document.documentElement.setAttribute("data-theme",t);})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#051C16">
+  <meta name="theme-color" content="#082924">
   <meta name="description" content="월 이용료 0원, 평생 소장. C-5 모바일 명함(.vcf 연락처 저장·전화·카카오톡·오시는 길)과 C-6 링크 허브를 묶은 5링크 통합 링크허브(유튜브·인스타그램·틱톡·페이스북·블로그/홈페이지)를 C-5+C-6 묶음 런칭 특가 99,000원(부가세 별도 · 단품 각 10만 원)에 맞춤 제작합니다. 영업일 2~3일 완성, 평생 무료 호스팅 세팅, QR 코드 이미지 제공.">
   <link rel="canonical" href="https://shortsevolve.com/starter/">
   <link rel="alternate" hreflang="ko" href="https://shortsevolve.com/starter/">
@@ -95,76 +95,82 @@
     /* ============================================================
        STARTER 99K — 디지털 명함 + 5링크 통합 링크허브 (단품)
        본진(/) · 명함(/card/)과 같은 3단계 테마 토큰 [그린 | 라이트 | 다크]
-       딥 에메랄드 #051C16 · 아이보리 #F5F7F3 · 포레스트 #0B4E3D · 샴페인 골드 #D4AF37
+       진한 그린 #082924 · 화이트 그린 #F7FAF8 · 연한 그린 #E8F5EE · 프레시 그린 #087A48 · 샴페인 골드 #D6B46C
        ============================================================ */
     :root {
       color-scheme: dark;
-      --bg: #051C16;
-      --bg-2: #07261E;
-      --bg-3: #092D24;
-      --surface: rgba(234,251,243,.05);
-      --surface-2: rgba(234,251,243,.09);
-      --text: #F2FBF7;
-      --text-2: #CBE7DC;
-      --muted: #A9D6C4;
-      --faint: #8CBBAA;
-      --gold: #D4AF37;
-      --gold-2: #E5C76B;
-      --gold-soft: rgba(212,175,55,.12);
-      --line: rgba(242,251,247,.10);
-      --line-2: rgba(242,251,247,.20);
-      --line-gold: rgba(212,175,55,.34);
-      --btn-ink: #0B0B0F;
-      --head-bg: rgba(5,28,22,.84);
+      --bg: #082924;
+      --bg-2: #0B332C;
+      --bg-3: #0E3A31;
+      --surface: rgba(244,247,245,.055);
+      --surface-2: rgba(244,247,245,.10);
+      --text: #F4F7F5;
+      --text-2: #CBE3DC;
+      --muted: #A6CEC2;
+      --faint: #8AB7AA;
+      --gold: #D6B46C;
+      --gold-2: #E6C98A;
+      --gold-rgb: 214,180,108;
+      --gold-2-rgb: 230,201,138;
+      --gold-soft: rgba(var(--gold-rgb),.14);
+      --line: rgba(244,247,245,.10);
+      --line-2: rgba(244,247,245,.20);
+      --line-gold: rgba(var(--gold-rgb),.36);
+      --btn-ink: #101F1A;
+      --head-bg: rgba(8,41,36,.86);
       --shadow: 0 30px 80px rgba(0,0,0,.50);
-      --glow: radial-gradient(900px 420px at 78% -8%, rgba(212,175,55,.14), transparent 62%), radial-gradient(800px 480px at 8% 22%, rgba(23,120,92,.22), transparent 64%);
+      --glow: radial-gradient(900px 420px at 78% -8%, rgba(214,180,108,.14), transparent 62%), radial-gradient(800px 480px at 8% 22%, rgba(23,120,92,.22), transparent 64%);
       --max: 1180px;
       --radius: 20px;
       --head-h: 72px;
     }
     html[data-theme="light"] {
       color-scheme: light;
-      --bg: #F5F7F3;
-      --bg-2: #F8F5EE;
-      --bg-3: #FCFAF4;
-      --surface: rgba(255,253,247,.78);
-      --surface-2: rgba(18,21,28,.05);
-      --text: #12151C;
-      --text-2: #333B4A;
-      --muted: #555F6E;
-      --faint: #6B7583;
-      --gold: #8A6A16;
-      --gold-2: #7E6213;
-      --gold-soft: rgba(154,122,31,.10);
-      --line: rgba(18,21,28,.10);
-      --line-2: rgba(18,21,28,.20);
-      --line-gold: rgba(154,122,31,.36);
+      --bg: #F7FAF8;
+      --bg-2: #EEF5F0;
+      --bg-3: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-2: #EEF5F0;
+      --text: #0C3B2E;
+      --text-2: #21473A;
+      --muted: #4A6258;
+      --faint: #5B7268;
+      --gold: #087A48;
+      --gold-2: #077646;
+      --gold-rgb: 10,135,80;
+      --gold-2-rgb: 6,160,92;
+      --gold-soft: rgba(var(--gold-rgb),.10);
+      --line: rgba(12,59,46,.12);
+      --line-2: rgba(12,59,46,.22);
+      --line-gold: rgba(var(--gold-rgb),.34);
       --btn-ink: #FFFFFF;
-      --head-bg: rgba(245,247,243,.88);
-      --shadow: 0 24px 60px rgba(18,21,28,.14);
-      --glow: radial-gradient(900px 420px at 78% -8%, rgba(154,122,31,.12), transparent 62%), radial-gradient(800px 480px at 8% 22%, rgba(14,122,79,.10), transparent 64%);
+      --head-bg: rgba(255,255,255,.90);
+      --shadow: 0 24px 60px rgba(12,59,46,.10);
+      --glow: radial-gradient(900px 420px at 78% -8%, rgba(10,135,80,.10), transparent 62%), radial-gradient(800px 480px at 8% 22%, rgba(6,199,85,.10), transparent 64%);
     }
     html[data-theme="green"] {
-      color-scheme: dark;
-      --bg: #0B4E3D;
-      --bg-2: #0D3F32;
-      --bg-3: #0F5644;
-      --surface: rgba(234,251,243,.06);
-      --surface-2: rgba(234,251,243,.11);
-      --text: #F2FBF7;
-      --text-2: #D7F3E8;
-      --muted: #B5DCCE;
-      --faint: #A3CFBF;
-      --gold: #E5C76B;
-      --gold-2: #F0D98A;
-      --gold-soft: rgba(229,199,107,.14);
-      --line: rgba(234,251,243,.12);
-      --line-2: rgba(234,251,243,.24);
-      --line-gold: rgba(229,199,107,.40);
-      --btn-ink: #0B0B0F;
-      --head-bg: rgba(11,78,61,.88);
-      --shadow: 0 30px 80px rgba(0,0,0,.42);
-      --glow: radial-gradient(900px 420px at 78% -8%, rgba(229,199,107,.12), transparent 62%), radial-gradient(800px 480px at 8% 22%, rgba(255,255,255,.06), transparent 64%);
+      color-scheme: light;
+      --bg: #E8F5EE;
+      --bg-2: #DDF0E6;
+      --bg-3: #F4FBF8;
+      --surface: #FFFFFF;
+      --surface-2: #D9EDE2;
+      --text: #0E2E24;
+      --text-2: #1F4838;
+      --muted: #3E6557;
+      --faint: #4F7565;
+      --gold: #087A48;
+      --gold-2: #077646;
+      --gold-rgb: 10,135,80;
+      --gold-2-rgb: 6,160,92;
+      --gold-soft: rgba(var(--gold-rgb),.12);
+      --line: rgba(14,46,36,.12);
+      --line-2: rgba(14,46,36,.22);
+      --line-gold: rgba(var(--gold-rgb),.34);
+      --btn-ink: #FFFFFF;
+      --head-bg: rgba(244,251,248,.88);
+      --shadow: 0 24px 60px rgba(10,45,33,.14);
+      --glow: radial-gradient(900px 420px at 78% -8%, rgba(10,135,80,.10), transparent 62%), radial-gradient(800px 480px at 8% 22%, rgba(6,199,85,.08), transparent 64%);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: calc(var(--head-h) + 16px); }
@@ -195,7 +201,7 @@
     .site-head { position: sticky; top: 0; z-index: 100; height: var(--head-h); background: var(--head-bg); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
     .head-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: inline-flex; align-items: center; gap: 12px; min-width: max-content; }
-    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-gold); background: linear-gradient(160deg, rgba(212,175,55,.24), rgba(212,175,55,.06)); color: var(--gold-2); font-family: Georgia, "Times New Roman", serif; font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-gold); background: linear-gradient(160deg, rgba(var(--gold-rgb),.24), rgba(var(--gold-rgb),.06)); color: var(--gold-2); font-family: Georgia, "Times New Roman", serif; font-size: 14px; font-weight: 700; letter-spacing: .04em; }
     .brand-name { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-name strong { font-size: 15.5px; font-weight: 850; letter-spacing: -.02em; }
     .brand-name span { font-size: 11px; font-weight: 750; letter-spacing: .18em; color: var(--muted); }
@@ -205,16 +211,17 @@
     .site-nav a:hover { color: var(--gold-2); }
     .site-nav a:hover::after { transform: scaleX(1); }
     .head-actions { display: flex; align-items: center; gap: 10px; }
-    .theme-switch { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; padding: 3px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); }
-    .theme-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 26px; padding: 0 9px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 11px; font-weight: 800; letter-spacing: .01em; line-height: 1; cursor: pointer; white-space: nowrap; transition: background-color .18s ease, color .18s ease; }
-    .theme-switch button:hover { color: var(--text); }
+    .theme-switch { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; padding: 3px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); box-shadow: inset 0 1px 2px rgba(0,0,0,.06), 0 1px 0 rgba(255,255,255,.20); }
+    .theme-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 28px; padding: 0 10px 0 7px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 11px; font-weight: 800; letter-spacing: .01em; line-height: 1; cursor: pointer; white-space: nowrap; transition: background-color .18s ease, color .18s ease, box-shadow .18s ease; }
+    .theme-switch button:hover { color: var(--text); background: var(--surface-2); }
     .theme-switch button[aria-pressed="true"] { background: var(--gold-soft); color: var(--gold-2); box-shadow: inset 0 0 0 1px var(--line-gold); }
-    .theme-switch .ts-dot { display: none; width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
-    .theme-switch .ts-g { background: #34D399; }
-    .theme-switch .ts-l { background: #F8F5EE; box-shadow: inset 0 0 0 1px rgba(18,21,28,.28); }
-    .theme-switch .ts-d { background: #051C16; box-shadow: inset 0 0 0 1px rgba(242,251,247,.55); }
-    .head-cta { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--btn-ink); font-size: 13px; font-weight: 850; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 8px 22px rgba(212,175,55,.22); transition: transform .2s ease, box-shadow .2s ease; }
-    .head-cta:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(212,175,55,.30); }
+    .theme-switch .ts-dot { display: block; width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto; box-shadow: inset 0 0 0 1px rgba(8,30,24,.14), 0 0 0 1px rgba(255,255,255,.28); }
+    .theme-switch .ts-g { background: linear-gradient(135deg, #BFE6D3 0 50%, #FFFFFF 50% 100%); }
+    .theme-switch .ts-l { background: linear-gradient(135deg, #FFFFFF 0 50%, #0EA860 50% 100%); }
+    .theme-switch .ts-d { background: linear-gradient(135deg, #0F3D35 0 50%, #D6B46C 50% 100%); }
+    .theme-switch button[aria-pressed="true"] .ts-dot { box-shadow: inset 0 0 0 1px rgba(8,30,24,.16), 0 0 0 2px var(--gold-soft); }
+    .head-cta { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--btn-ink); font-size: 13px; font-weight: 850; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 8px 22px rgba(var(--gold-rgb),.22); transition: transform .2s ease, box-shadow .2s ease; }
+    .head-cta:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(var(--gold-rgb),.30); }
 
     /* ---------- 공통 섹션 ---------- */
     section { position: relative; }
@@ -246,8 +253,8 @@
     .hero-lead { margin: 16px 0 0; max-width: 560px; font-size: 15px; line-height: 1.8; color: var(--text-2); }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: 999px; border: 0; font: inherit; font-size: 14.5px; font-weight: 850; letter-spacing: -.01em; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, color .2s ease; }
-    .btn-gold { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--btn-ink); box-shadow: 0 14px 34px rgba(212,175,55,.26); }
-    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 18px 40px rgba(212,175,55,.34); }
+    .btn-gold { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--btn-ink); box-shadow: 0 14px 34px rgba(var(--gold-rgb),.26); }
+    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 18px 40px rgba(var(--gold-rgb),.34); }
     .btn-ghost { border: 1px solid var(--line-2); background: var(--surface); color: var(--text); }
     .btn-ghost:hover { border-color: var(--line-gold); color: var(--gold-2); }
     .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
@@ -256,7 +263,7 @@
 
     /* 히어로 비주얼 — 명함 예시 */
     .hero-visual { position: relative; min-height: 430px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 8px 0; }
-    .hv-glow { position: absolute; inset: 8% 4%; border-radius: 40px; background: radial-gradient(closest-side, rgba(212,175,55,.22), transparent 72%); filter: blur(8px); pointer-events: none; }
+    .hv-glow { position: absolute; inset: 8% 4%; border-radius: 40px; background: radial-gradient(closest-side, rgba(var(--gold-rgb),.22), transparent 72%); filter: blur(8px); pointer-events: none; }
     .hv-card { position: relative; width: min(330px, 100%); padding: 26px 24px 22px; border-radius: 26px; border: 1px solid var(--line-gold); background: linear-gradient(165deg, var(--bg-3), var(--bg-2) 58%, var(--bg)); box-shadow: var(--shadow); }
     .hv-top { display: flex; align-items: center; gap: 10px; }
     .hv-mono { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line-gold); background: var(--gold-soft); color: var(--gold-2); font-family: Georgia, serif; font-weight: 700; font-size: 15px; }
@@ -373,10 +380,10 @@
     .links-lbl { margin: 2px 0 0; font-size: 12px; font-weight: 850; color: var(--text-2); letter-spacing: .02em; }
     .logo-note { margin: 0; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--line-gold); background: var(--bg-2); font-size: 12px; line-height: 1.6; color: var(--text-2); }
     .apply-form .f-row .field { min-width: 0; }
-    html[data-theme="green"] .field input, html[data-theme="green"] .field select, html[data-theme="green"] .field textarea { background: #062E25; }
+    html[data-theme="green"] .field input, html[data-theme="green"] .field select, html[data-theme="green"] .field textarea { background: #FFFFFF; }
     html[data-theme="light"] .field input, html[data-theme="light"] .field select, html[data-theme="light"] .field textarea { background: #FFFFFF; }
     .form-error { margin: 0; font-size: 12.5px; font-weight: 750; color: #E0625A; }
-    .submit-btn { width: 100%; min-height: 54px; border-radius: 14px; border: 0; background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--btn-ink); font: inherit; font-size: 15px; font-weight: 850; letter-spacing: -.01em; cursor: pointer; box-shadow: 0 14px 30px rgba(212,175,55,.22); transition: transform .15s ease; }
+    .submit-btn { width: 100%; min-height: 54px; border-radius: 14px; border: 0; background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--btn-ink); font: inherit; font-size: 15px; font-weight: 850; letter-spacing: -.01em; cursor: pointer; box-shadow: 0 14px 30px rgba(var(--gold-rgb),.22); transition: transform .15s ease; }
     .submit-btn:hover { transform: translateY(-1px); }
     .submit-btn:disabled { opacity: .62; cursor: default; transform: none; }
     .form-privacy { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--faint); }
@@ -451,7 +458,6 @@
       .theme-switch { padding: 2px; gap: 1px; }
       .theme-switch button { min-width: 44px; min-height: 44px; padding: 0 6px; }
       .theme-switch button span { display: none; }
-      .theme-switch .ts-dot { display: block; }
       .head-cta { height: 44px; padding: 0 13px; font-size: 12.5px; }
       .head-inner { gap: 8px; }
       .brand { gap: 8px; }
@@ -487,10 +493,10 @@
         <a href="#faq">자주 묻는 질문</a>
       </nav>
       <div class="head-actions">
-        <div class="theme-switch" role="group" aria-label="테마 선택 (그린·라이트·다크)">
-          <button type="button" data-se-theme="green" aria-pressed="false" aria-label="그린 테마" title="그린 테마 (포레스트 에메랄드)"><i class="ts-dot ts-g" aria-hidden="true"></i><span>그린</span></button>
-          <button type="button" data-se-theme="light" aria-pressed="false" aria-label="라이트 테마" title="라이트 테마 (아이보리)"><i class="ts-dot ts-l" aria-hidden="true"></i><span>라이트</span></button>
-          <button type="button" data-se-theme="dark" aria-pressed="false" aria-label="다크 테마" title="다크 테마 (딥 에메랄드)"><i class="ts-dot ts-d" aria-hidden="true"></i><span>다크</span></button>
+        <div class="theme-switch" role="group" aria-label="테마 선택 (연한 그린·화이트·진한 그린)">
+          <button type="button" data-se-theme="green" aria-pressed="false" aria-label="연한 그린 테마" title="연한 그린 — 민트 그린 바탕에 화이트 카드"><i class="ts-dot ts-g" aria-hidden="true"></i><span>연한 그린</span></button>
+          <button type="button" data-se-theme="light" aria-pressed="false" aria-label="화이트 테마" title="화이트 — 미스트 화이트 바탕에 프레시 그린 포인트"><i class="ts-dot ts-l" aria-hidden="true"></i><span>화이트</span></button>
+          <button type="button" data-se-theme="dark" aria-pressed="false" aria-label="진한 그린 테마" title="진한 그린 — 딥 에메랄드·샴페인 골드"><i class="ts-dot ts-d" aria-hidden="true"></i><span>진한 그린</span></button>
         </div>
         <a class="head-cta" href="#apply">99,000원 신청</a>
       </div>
@@ -966,7 +972,7 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     var DEFAULT = 'dark';
     var LOOP = ['green', 'light', 'dark'];
-    var BG = { dark: '#051C16', green: '#0B4E3D', light: '#F5F7F3' };
+    var BG = { dark: '#082924', green: '#E8F5EE', light: '#F7FAF8' };
     function norm(t){ return (t === 'light' || t === 'green' || t === 'dark') ? t : DEFAULT; }
     function paint(t){
       t = norm(t);

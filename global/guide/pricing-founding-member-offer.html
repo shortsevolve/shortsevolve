@@ -35,46 +35,47 @@
   <meta name="twitter:image" content="https://shortsevolve.com/media/og-1200x630-en.jpg">
   <style>
     :root, html[data-theme="green"] {
-      color-scheme: dark;
-      --bg: #062A22; --bg-rgb: 6, 42, 34;
-      --card: #0B3B2E; --card-rgb: 11, 59, 46; --card2: #0E4433; --card2-rgb: 14, 68, 51;
-      --text: #F2FBF6; --muted: #A9C9BD; --line: rgba(52,211,153,.30);
-      --strong: #FFFFFF; --soft: #E6F7F1; --body: #CDEFE4; --muted-2: #8FB8A9; --faint: #7EA394;
-      --gold: #34D399; --gold-lt: #8FEFCC; --gold-2: #2BC48D; --gold-rgb: 52, 211, 153; --on-gold: #04211A;
-      --gold-soft: #8FEFCC; --ivory: #E8F8F2;
-      --blue: #0B8A5F; --blue-2: #12A876; --blue-lt: #6EE7B7; --blue-rgb: 11, 138, 95; --blue-lt-rgb: 110, 231, 183;
-      --link: #7FE3C0; --link-rgb: 127, 227, 192;
-      --ink-rgb: 242, 251, 246; --cool-rgb: 52, 211, 153;
-      --danger: #FF9E9E; --danger-rgb: 227, 106, 106; --danger-bg: rgba(227, 106, 106, .16); --warn: #FFC9A0;
+      color-scheme: light;
+      --bg: #E8F5EE; --bg-rgb: 232, 245, 238;
+      --card: #FFFFFF; --card-rgb: 255, 255, 255; --card2: #DCEFE5; --card2-rgb: 220, 239, 229;
+      --text: #0E2E24; --muted: #3E6557; --line: rgba(14, 46, 36, .14);
+      --strong: #06231B; --soft: #163B2E; --body: #1F4838; --muted-2: #4F7565; --faint: #5C7F70;
+      --gold: #087A48; --gold-lt: #077646; --gold-2: #077646; --gold-soft: #077646; --gold-rgb: 10, 135, 80; --on-gold: #FFFFFF;
+      --blue: #0A7A4A; --blue-2: #0B8F55; --blue-lt: #077646; --blue-rgb: 10, 122, 74; --blue-lt-rgb: 7, 118, 70;
+      --link: #077646; --link-rgb: 7, 118, 70;
+      --ink-rgb: 14, 46, 36; --cool-rgb: 10, 135, 80;
+      --danger: #9F0D0D; --danger-rgb: 174, 33, 26; --danger-bg: rgba(174, 33, 26, .10); --warn: #9A4A0B;
+      --ivory: #F4FBF8;
       --max: 1160px;
       --read: 820px;
       --radius: 22px;
     }
     html[data-theme="light"] {
       color-scheme: light;
-      --bg: #F2F5F3; --bg-rgb: 242, 245, 243;
-      --card: #FFFFFF; --card-rgb: 255, 255, 255; --card2: #E8EFEB; --card2-rgb: 232, 239, 235;
-      --text: #0B1F18; --muted: #4E6357; --line: rgba(11, 122, 85, .26);
-      --strong: #05100B; --soft: #1B3A2B; --body: #2A4436; --muted-2: #586D60; --faint: #6C8174;
-      --gold: #0B7A55; --gold-lt: #0A6247; --gold-2: #0A8058; --gold-rgb: 11, 122, 85; --on-gold: #FFFFFF;
-      --gold-soft: #6FAE95; --ivory: #F4F8F5;
-      --blue: #0A8058; --blue-2: #0B8A5F; --blue-lt: #0A6247; --blue-rgb: 10, 128, 88; --blue-lt-rgb: 10, 98, 71;
-      --link: #0A6247; --link-rgb: 10, 98, 71;
-      --ink-rgb: 11, 31, 24; --cool-rgb: 21, 40, 31;
-      --danger: #9F0D0D; --danger-rgb: 174, 33, 26; --danger-bg: rgba(174, 33, 26, .12); --warn: #9A4A0B;
+      --bg: #F7FAF8; --bg-rgb: 247, 250, 248;
+      --card: #FFFFFF; --card-rgb: 255, 255, 255; --card2: #EEF5F0; --card2-rgb: 238, 245, 240;
+      --text: #0C3B2E; --muted: #4A6258; --line: rgba(12, 59, 46, .14);
+      --strong: #05100B; --soft: #16372B; --body: #21473A; --muted-2: #5B7268; --faint: #6B8074;
+      --gold: #087A48; --gold-lt: #077646; --gold-2: #077646; --gold-rgb: 10, 135, 80; --on-gold: #FFFFFF;
+      --gold-soft: #077646;
+      --blue: #0A7A4A; --blue-2: #0B8F55; --blue-lt: #077646; --blue-rgb: 10, 122, 74; --blue-lt-rgb: 7, 118, 70;
+      --link: #077646; --link-rgb: 7, 118, 70;
+      --ink-rgb: 12, 59, 46; --cool-rgb: 10, 135, 80;
+      --danger: #9F0D0D; --danger-rgb: 174, 33, 26; --danger-bg: rgba(174, 33, 26, .10); --warn: #9A4A0B;
+      --ivory: #FFFFFF;
     }
     html[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #050F0C; --bg-rgb: 5, 15, 12;
-      --card: #0A1D17; --card-rgb: 10, 29, 23; --card2: #0D261E; --card2-rgb: 13, 38, 30;
-      --text: #F1F7F3; --muted: #A8C4B8; --line: rgba(63, 215, 160, .28);
-      --strong: #FFFFFF; --soft: #DEEDE6; --body: #C3DAD0; --muted-2: #93AFA3; --faint: #7E978C;
-      --gold: #3FD7A0; --gold-lt: #9EF2D3; --gold-2: #2CD296; --gold-rgb: 63, 215, 160; --on-gold: #060C0B;
-      --gold-soft: #8CE7C7; --ivory: #E3EEE9;
-      --blue: #0B8F62; --blue-2: #12AD79; --blue-lt: #7CEBBE; --blue-rgb: 11, 143, 98; --blue-lt-rgb: 124, 235, 190;
+      --bg: #082924; --bg-rgb: 8, 41, 36;
+      --card: #0F3D35; --card-rgb: 15, 61, 53; --card2: #164D43; --card2-rgb: 22, 77, 67;
+      --text: #F4F7F5; --muted: #A6CEC2; --line: rgba(214, 180, 108, .26);
+      --strong: #FFFFFF; --soft: #DFF1EA; --body: #CBE3DC; --muted-2: #93B7AB; --faint: #7FA295;
+      --gold: #D6B46C; --gold-lt: #E6C98A; --gold-2: #D6B46C; --gold-soft: #E6C98A; --gold-rgb: 214, 180, 108; --on-gold: #101F1A;
+      --blue: #34D399; --blue-2: #12AD79; --blue-lt: #7CEBBE; --blue-rgb: 52, 211, 153; --blue-lt-rgb: 124, 235, 190;
       --link: #8CE7C7; --link-rgb: 140, 231, 199;
-      --ink-rgb: 241, 247, 243; --cool-rgb: 63, 215, 160;
+      --ink-rgb: 244, 247, 245; --cool-rgb: 214, 180, 108;
       --danger: #E77777; --danger-rgb: 231, 119, 119; --danger-bg: rgba(231, 119, 119, .14); --warn: #FFD4B2;
+      --ivory: #0F3D35;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 92px; }
@@ -609,12 +610,17 @@
   </style>
   <style id="se-theme-20261215">
     .se-theme { display: inline-flex; align-items: center; gap: 1px; padding: 3px; border: 1px solid rgba(var(--ink-rgb), .20); border-radius: 999px; background: rgba(var(--ink-rgb), .06); }
-    .se-theme button { display: inline-flex; align-items: center; padding: 5px 8px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 10px; font-weight: 850; letter-spacing: .02em; line-height: 1; cursor: pointer; white-space: nowrap; transition: background-color .18s ease, color .18s ease; }
+    .se-theme button { display: inline-flex; align-items: center; gap: 0; padding: 5px 8px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 10px; font-weight: 850; letter-spacing: .02em; line-height: 1; cursor: pointer; white-space: nowrap; transition: background-color .18s ease, color .18s ease; }
     .se-theme button:hover { color: var(--text); }
     .se-theme button[aria-pressed="true"] { background: rgba(var(--gold-rgb), .26); color: var(--text); }
     .se-theme button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .se-theme [data-se-theme]::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(8, 30, 24, .16); }
+    .se-theme [data-se-theme="green"]::before { background: linear-gradient(135deg, #BFE6D3 0 50%, #FFFFFF 50% 100%); }
+    .se-theme [data-se-theme="light"]::before { background: linear-gradient(135deg, #FFFFFF 0 50%, #0EA860 50% 100%); }
+    .se-theme [data-se-theme="dark"]::before { background: linear-gradient(135deg, #0F3D35 0 50%, #D6B46C 50% 100%); }
+    .se-theme { box-shadow: inset 0 1px 2px rgba(0,0,0,.06), 0 1px 0 rgba(255,255,255,.20); }
     .se-theming, .se-theming body, .se-theming .topbar, .se-theming .card, .se-theming .guide-card, .se-theming .co-panel, .se-theming table, .se-theming th, .se-theming td, .se-theming .keybox, .se-theming .toc, .se-theming .cta-band { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
-    @media (max-width: 640px) { .se-theme { padding: 2px; } .se-theme button { padding: 4px 6px; font-size: 9.5px; } }
+    @media (max-width: 640px) { .se-theme { padding: 2px; } .se-theme button { padding: 4px 6px; font-size: 9.5px; } .se-theme button span { display: none; } .se-theme [data-se-theme]::before { margin-right: 0; } }
   </style>
 </head>
 <body>
@@ -629,10 +635,10 @@
         <a href="./">Guide</a>
         <a class="nav-lang" href="../../guide/" hreflang="ko" lang="ko">한국어</a>
         <a class="nav-cta" href="../#sample">Free <span class="cta-17">17s </span>sample</a>
-              <div class="se-theme" role="group" aria-label="Colour theme">
+              <div class="se-theme" role="group" aria-label="Colour theme (Soft Green · White · Deep Green)">
           <button type="button" data-se-theme="green" aria-pressed="true" title="Emerald green theme"><span>Green</span></button>
-          <button type="button" data-se-theme="light" aria-pressed="false" title="Light theme"><span>Light</span></button>
-          <button type="button" data-se-theme="dark" aria-pressed="false" title="Dark theme"><span>Dark</span></button>
+          <button type="button" data-se-theme="light" aria-pressed="false" title="White — mist white with fresh green accent"><span>White</span></button>
+          <button type="button" data-se-theme="dark" aria-pressed="false" title="Deep Green — deep emerald & champagne gold"><span>Deep Green</span></button>
         </div>
       </nav>
     </div>
