@@ -4875,7 +4875,7 @@ def render_td_page(data, code, slot=None):
       <article class="td-card td-card-p2" id="dealCard2">
         <div class="td-media">
           <div class="td-media-wrap">
-            <img src="{esc(p2_img)}" alt="{esc(p2_title)}" width="1200" height="630" loading="lazy" decoding="async">
+            <img src="{esc(p2_img)}?v=20261224a" alt="{esc(p2_title)}" width="1200" height="630" loading="lazy" decoding="async">
             <span class="td-media-badge">{esc(p2.get("badge", ""))}</span>
           </div>
         </div>
@@ -5070,7 +5070,7 @@ def render_td_page(data, code, slot=None):
 <meta property="og:title" content="{esc(t["html_title"])}">
 <meta property="og:description" content="{esc(t["meta_desc"])}">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{SITE}/deals/assets/starter-time-deal.jpg?v=20261223b">
+<meta property="og:image" content="{SITE}/deals/assets/starter-time-deal.jpg?v=20261224a">
 <meta property="og:locale" content="{OG_LOCALE.get(code, 'en_US')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/markdown" href="https://shortsevolve.com/llms.txt">
@@ -5131,7 +5131,7 @@ def render_td_page(data, code, slot=None):
       <article class="td-card" id="dealCard">
         <div class="td-media">
           <div class="td-media-wrap">
-            <img src="/deals/assets/starter-time-deal.jpg" alt="{esc(t["title"])}" width="1200" height="630" decoding="async">
+            <img src="/deals/assets/starter-time-deal.jpg?v=20261224a" alt="{esc(t["title"])}" width="1200" height="630" decoding="async">
             <span class="td-media-badge">{esc(t["price_main"])} · {esc(t["deal_label"])}</span>
           </div>
         </div>
@@ -5588,7 +5588,7 @@ def render_showroom_slot_page(data, slot):
 <meta property="og:title" content="2호 · 15개국어 AI 웹 쇼룸 — 72시간 먼저 써 보고 결제">
 <meta property="og:description" content="선결제 0원 · 72시간(3일) 먼저 써 보고 결제 · 130,000원 셀프 키트 · 원본 HTML은 결제 후 인계">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{esc(p_img)}">
+<meta property="og:image" content="{esc(p_img)}?v=20261224a">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/markdown" href="https://shortsevolve.com/llms.txt">
@@ -5624,7 +5624,7 @@ def render_showroom_slot_page(data, slot):
         <div class="hero-tags">{tags_html}</div>
       </div>
       <figure class="sh-shot">
-        <img src="{esc(p_img_local)}" alt="2호 · 15개국어 AI 웹 쇼룸 — 72시간(3일) 먼저 써 보고 결제" width="1200" height="630" decoding="async">
+        <img src="{esc(p_img_local)}?v=20261224a" alt="2호 · 15개국어 AI 웹 쇼룸 — 72시간(3일) 먼저 써 보고 결제" width="1200" height="630" decoding="async">
       </figure>
     </div>
   </section>
@@ -5639,7 +5639,7 @@ def render_showroom_slot_page(data, slot):
       <article class="td-card td-card-p2" id="dealCard2">
         <div class="td-media">
           <div class="td-media-wrap">
-            <img src="{esc(p_img_local)}" alt="{esc(p_title)}" width="1200" height="630" decoding="async">
+            <img src="{esc(p_img_local)}?v=20261224a" alt="{esc(p_title)}" width="1200" height="630" decoding="async">
             <span class="td-media-badge">{esc(p2.get("badge", ""))}</span>
           </div>
         </div>
