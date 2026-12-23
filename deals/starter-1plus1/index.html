@@ -493,6 +493,14 @@
   .td-save{flex:0 0 auto; display:inline-flex; align-items:center; min-height:30px; padding:0 12px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:11px; font-weight:800; white-space:nowrap}
   .td-price-note{margin:6px 0 0; font-size:11.5px; font-weight:600; color:var(--muted)}
   .td-price-alt{margin:4px 0 0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .btn-paypal{background:#FFC439; color:#111827; border:1px solid rgba(0,0,0,.08); box-shadow:0 10px 22px -14px rgba(0,0,0,.35)}
+  .btn-paypal:hover{background:#F2B62B}
+  html[data-theme="dark"] .btn-paypal,html[data-theme="green"] .btn-paypal{background:#FFC439; color:#111827}
+  .td-pp-row{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+  .td-pp-row .btn{margin-top:0}
+  .td-pp-note{margin:0; font-size:11.5px; font-weight:600; line-height:1.55; color:var(--muted)}
+  .td-pp-box{display:flex; flex-direction:column; gap:8px; margin:0 0 12px; padding:12px 14px; border:1px solid rgba(255,196,57,.6); border-radius:14px; background:rgba(255,196,57,.14)}
+  .td-pp-box .btn{margin-top:0}
   .td-p2-note{margin:10px 0 0; padding:10px 12px; border:1px dashed var(--goldline); border-radius:10px; background:var(--goldsoft); font-size:11.5px; line-height:1.65; color:var(--ink2)}
   .td-card-p2 .td-media-badge{font-size:12px}
   .td-body .cta-wrap{margin-top:18px; padding-top:0}
@@ -1089,6 +1097,7 @@
           <div class="cta-wrap">
             <button class="btn" type="button" id="tdMainCta" data-td-open>24시간 먼저 써 보기 <span aria-hidden="true">&#8594;</span></button>
             <p class="cta-note">선결제 0원 · 24시간 먼저 실제 링크로 써 본 뒤 마음에 들 때만 결제</p>
+            <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">PayPal · US$75 바로 결제 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">바로 결제를 원하시면 PayPal USD로 즉시 결제하실 수 있습니다(새 창). 결제가 확인되면 안내를 바로 이어서 드립니다.</p></div>
           </div>
         </div>
       </article>
@@ -1209,6 +1218,7 @@
           <div class="td-pay-price"><span>24시간 체험 후 결제</span><b>선결제 0원</b><s>200,000원</s></div>
           <p class="td-price-note">타임딜가 99,000원(부가세 별도) · 24시간 먼저 써 보신 뒤 마음에 드시면 결제</p>
           <button class="btn" type="button" data-td-open>24시간 먼저 써 보기 <span aria-hidden="true">&#8594;</span></button>
+          <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">PayPal · US$75 바로 결제 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">바로 결제를 원하시면 PayPal USD로 즉시 결제하실 수 있습니다(새 창). 결제가 확인되면 안내를 바로 이어서 드립니다.</p></div>
         </div>
         <div class="td-panel td-flow">
           <p class="td-kicker">HOW IT WORKS · 24시간 먼저 써 보고 결제 3단계</p>
@@ -1250,12 +1260,14 @@
               <p class="td-price-old"><span>정가</span> <s>1,300,000원</s></p>
               <p class="td-price-now">130,000원</p>
               <p class="td-price-note">부가세 별도 · 130,000원 셀프 키트 · 대행가 130만 원의 1/10 · 72시간(3일) 먼저 써 보고 결제</p>
+              <p class="td-price-alt">해외 결제 US$99</p>
             </div>
             <span class="td-save">72시간 먼저 써 보고 결제</span>
           </div>
           <div class="cta-wrap">
             <a class="btn" href="/deals/showroom-72h/">2호 · 15개국어 AI 웹 쇼룸 자세히 보기 <span aria-hidden="true">&#8594;</span></a>
             <p class="cta-note">72시간(3일) 먼저 써 보시고 마음에 드실 때 결제 · 원본은 결제 후 인계</p>
+            <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20AI%20Web%20Showroom%20%28C%20Block%29&amp;amount=99.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fshowroom-72h%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="2">PayPal · US$99 바로 결제 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">바로 결제를 원하시면 PayPal USD로 즉시 결제하실 수 있습니다(새 창). 결제가 확인되면 안내를 바로 이어서 드립니다.</p></div>
           </div>
         </div>
       </article>
@@ -1370,6 +1382,7 @@
       <h2 id="tdModalTitle">24시간 체험 신청서</h2>
       <p class="modal-desc">성함·연락처·이메일만 적으시면 24시간 체험 신청이 접수됩니다. 지금은 결제하지 않으며, 신청 순서대로 실제 명함·링크허브 체험 링크를 이메일로 보내드립니다. 24시간 먼저 써 보시고 마음에 드시면 그때 결제하세요. 아래 [제작 정보]를 함께 적어 주시면 추가 질문 없이 바로 세팅해 드립니다.</p>
       <p class="td-hold-note" id="tdHoldNote" hidden>지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 24시간 체험을 신청할 수 있습니다. 혜택과 조건은 오픈 시점에 동일하게 적용됩니다. <b>오픈 대기 중 — 최종 검수 완료 후 신청 개시</b></p>
+      <div class="td-pp-box"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">PayPal · US$75 바로 결제 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">바로 결제를 원하시면 PayPal USD로 즉시 결제하실 수 있습니다(새 창). 결제가 확인되면 안내를 바로 이어서 드립니다.</p></div>
       <form id="tdForm" novalidate>
         <p class="td-grp-lbl">필수 정보<span>3</span></p>
         <div class="td-grid">

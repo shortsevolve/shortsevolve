@@ -610,14 +610,17 @@
 
   /* ── pay links ── */
   function paypalUrl() {
-    var amount = type === 'card' ? '75.00' : '';
-    if (!amount) return '#';
-    var item = 'Shorts Evolve Trial · 1+1 Card + Link Hub (' + brandName + ')';
+    var isCard = type === 'card';
+    var amount = isCard ? '75.00' : '99.00';
+    var item = isCard
+      ? ('Shorts Evolve Trial · 1+1 Card + Link Hub (' + brandName + ')')
+      : 'Shorts Evolve · 15-Language AI Web Showroom (C Block)';
+    var ret = isCard ? 'https://shortsevolve.com/deals/' : 'https://shortsevolve.com/deals/showroom-72h/';
     return 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick'
       + '&business=' + encodeURIComponent('shortsevolve.ai@gmail.com')
       + '&item_name=' + encodeURIComponent(item)
       + '&amount=' + amount + '&currency_code=USD&no_shipping=1&charset=UTF-8'
-      + '&return=' + encodeURIComponent('https://shortsevolve.com/deals/')
+      + '&return=' + encodeURIComponent(ret)
       + '&cancel_return=' + encodeURIComponent('https://shortsevolve.com/trial/');
   }
   function productName(t) { return type === 'card' ? t.productCard : t.productShowroom; }
@@ -723,14 +726,14 @@
     $('lockProduct').textContent = productName(T);
     $('lockPrice').textContent = productPrice(T);
     $('lockPaypal').textContent = paypalLabel(T);
-    $('lockPaypal').setAttribute('href', type === 'card' ? paypalUrl() : '#pay');
+    $('lockPaypal').setAttribute('href', paypalUrl());
     $('lockBank').textContent = T.payBank;
     $('lockDeals').textContent = T.payDeals + ' →';
     $('lockShowroom').textContent = T.payShowroom + ' →';
     $('lockPaidNote').textContent = T.paidNote;
     $('lockLater').textContent = T.later;
     $('lockMiniBtn').textContent = T.payNow + ' →';
-    $('secPaypal').setAttribute('href', type === 'card' ? paypalUrl() : '#pay');
+    $('secPaypal').setAttribute('href', paypalUrl());
 
     /* pay modal */
     $('payTitle').textContent = T.payModalTitle;
@@ -740,9 +743,9 @@
     $('tabBank').textContent = T.payBank;
     $('paypalNote').textContent = type === 'card' ? T.paypalNoteCard : T.paypalNoteShowroom;
     $('paypalLink').textContent = paypalLabel(T);
-    $('paypalLink').setAttribute('href', type === 'card' ? paypalUrl() : '#');
-    $('paypalLink').hidden = type !== 'card';
-    $('paypalForm').hidden = type !== 'showroom';
+    $('paypalLink').setAttribute('href', paypalUrl());
+    $('paypalLink').hidden = false;
+    $('paypalForm').hidden = true;
     $('paypalEmail').placeholder = T.paypalEmailPh;
     $('paypalSendBtn').textContent = T.paypalSend;
     $('bankAccountLbl').textContent = T.bankAccount;
@@ -830,10 +833,9 @@
   ['lockPaypal', 'secPaypal'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
-    el.addEventListener('click', function (ev) {
-      if (type === 'card') { try { gtag('event', 'trial_pay_paypal_click', { brand: brandName, type: type }); } catch (e) {} return; }
-      ev.preventDefault();
-      openPay('paypal');
+    el.addEventListener('click', function () {
+      /* 카드·쇼룸 모두 PayPal 직통 결제창(새 창)으로 바로 이동 */
+      try { gtag('event', 'trial_pay_paypal_click', { brand: brandName, type: type }); } catch (e) {}
     });
   });
 
@@ -897,7 +899,7 @@
     var subj = '[체험 링크 · 입금 확인 요청] ' + brandName + ' · ' + (type === 'card' ? '1호 1+1' : '2호 쇼룸');
     var body = '체험 링크: https://shortsevolve.com/trial/' + slug + '/\n'
       + '상품: ' + (type === 'card' ? '1호 · 15개국어 디지털 명함 + 5링크 허브 1+1 스타터' : '2호 · 15개국어 AI 웹 쇼룸 (C 블록) 셀프 키트') + '\n'
-      + '입금 금액: ' + (type === 'card' ? '99,000원 (부가세 별도 · 해외 US$75)' : '130,000원 (부가세 별도)') + '\n'
+      + '입금 금액: ' + (type === 'card' ? '99,000원 (부가세 별도 · 해외 US$75)' : '130,000원 (부가세 별도 · 해외 US$99)') + '\n'
       + '입금자명: \n세금계산서 발행 정보(선택): ';
     $('bankMail').setAttribute('href', 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body));
   })();

@@ -3463,6 +3463,14 @@ TD_CSS = r"""
   .td-save{flex:0 0 auto; display:inline-flex; align-items:center; min-height:30px; padding:0 12px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:11px; font-weight:800; white-space:nowrap}
   .td-price-note{margin:6px 0 0; font-size:11.5px; font-weight:600; color:var(--muted)}
   .td-price-alt{margin:4px 0 0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .btn-paypal{background:#FFC439; color:#111827; border:1px solid rgba(0,0,0,.08); box-shadow:0 10px 22px -14px rgba(0,0,0,.35)}
+  .btn-paypal:hover{background:#F2B62B}
+  html[data-theme="dark"] .btn-paypal,html[data-theme="green"] .btn-paypal{background:#FFC439; color:#111827}
+  .td-pp-row{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+  .td-pp-row .btn{margin-top:0}
+  .td-pp-note{margin:0; font-size:11.5px; font-weight:600; line-height:1.55; color:var(--muted)}
+  .td-pp-box{display:flex; flex-direction:column; gap:8px; margin:0 0 12px; padding:12px 14px; border:1px solid rgba(255,196,57,.6); border-radius:14px; background:rgba(255,196,57,.14)}
+  .td-pp-box .btn{margin-top:0}
   .td-p2-note{margin:10px 0 0; padding:10px 12px; border:1px dashed var(--goldline); border-radius:10px; background:var(--goldsoft); font-size:11.5px; line-height:1.65; color:var(--ink2)}
   .td-card-p2 .td-media-badge{font-size:12px}
   .td-body .cta-wrap{margin-top:18px; padding-top:0}
@@ -4252,6 +4260,28 @@ def _td_money(v, code):
     return f"${float(v):g}"
 
 
+PAYPAL_BUSINESS_EMAIL = "shortsevolve.ai@gmail.com"
+PAYPAL_ITEM_1 = "Shorts Evolve · 15-Language Digital Card + 5-Link Hub 1+1 Starter"
+PAYPAL_ITEM_2 = "Shorts Evolve · 15-Language AI Web Showroom (C Block)"
+
+
+def paypal_direct_url(amount_usd, item_name, return_url, cancel_url):
+    """PayPal _xclick 직통 결제 URL (USD · 수취인 shortsevolve.ai@gmail.com)."""
+    from urllib.parse import urlencode, quote
+    params = [
+        ("cmd", "_xclick"),
+        ("business", PAYPAL_BUSINESS_EMAIL),
+        ("item_name", item_name),
+        ("amount", f"{float(amount_usd):.2f}"),
+        ("currency_code", "USD"),
+        ("no_shipping", "1"),
+        ("charset", "UTF-8"),
+        ("return", return_url),
+        ("cancel_return", cancel_url),
+    ]
+    return "https://www.paypal.com/cgi-bin/webscr?" + urlencode(params, quote_via=quote)
+
+
 def _td2_jsonld(data, slot2, code, canonical):
     td = data.get("timedeal") or {}
     hold = bool(td.get("hold"))
@@ -4856,6 +4886,16 @@ def render_td_page(data, code, slot=None):
     tags = "".join(f'<span class="hero-tag">{esc(x)}</span>' for x in t["tags"])
     units = t["units"]
 
+    page_url = f"{SITE}{page_path}"
+    pp1_url = paypal_direct_url(td.get("deal_usd", 75), PAYPAL_ITEM_1, f"{SITE}/deals/", page_url)
+    pp2_url = paypal_direct_url(slot2.get("price_usd", 99), PAYPAL_ITEM_2, f"{SITE}/deals/showroom-72h/", page_url) if slot2 else ""
+    pp1_row = (f'<div class="td-pp-row"><a class="btn btn-paypal" href="{esc(pp1_url)}" target="_blank" rel="noopener noreferrer" data-td-paypal="1">{esc(t["paypal_cta_1"])} <span aria-hidden="true">{arrow}</span></a>'
+               f'<p class="td-pp-note">{esc(t.get("paypal_note", ""))}</p></div>')
+    pp2_row = (f'<div class="td-pp-row"><a class="btn btn-paypal" href="{esc(pp2_url)}" target="_blank" rel="noopener noreferrer" data-td-paypal="2">{esc(t["paypal_cta_2"])} <span aria-hidden="true">{arrow}</span></a>'
+               f'<p class="td-pp-note">{esc(t.get("paypal_note", ""))}</p></div>') if slot2 else ""
+    pp1_modal = (f'<div class="td-pp-box"><a class="btn btn-paypal" href="{esc(pp1_url)}" target="_blank" rel="noopener noreferrer" data-td-paypal="1">{esc(t["paypal_cta_1"])} <span aria-hidden="true">{arrow}</span></a>'
+                 f'<p class="td-pp-note">{esc(t.get("paypal_note", ""))}</p></div>')
+
     p2_block = ""
     p2_title = ""
     if slot2:
@@ -4891,12 +4931,14 @@ def render_td_page(data, code, slot=None):
               <p class="td-price-old"><span>{esc(t["regular_label"])}</span> <s>{esc(p2_regular)}</s></p>
               <p class="td-price-now">{esc(p2_price)}</p>
               <p class="td-price-note">{esc(p2.get("price_note", ""))}</p>
+              <p class="td-price-alt">{esc(t.get("p2_alt", ""))}</p>
             </div>
             <span class="td-save">{esc(p2.get("save_label") or t["deal_label"])}</span>
           </div>
           <div class="cta-wrap">
             <a class="btn" href="/deals/showroom-72h/">{esc(p2.get("cta", ""))} <span aria-hidden="true">{arrow}</span></a>
             <p class="cta-note">{esc(p2.get("cta_note", ""))}</p>
+            {pp2_row}
           </div>
         </div>
       </article>
@@ -5154,6 +5196,7 @@ def render_td_page(data, code, slot=None):
           <div class="cta-wrap">
             <button class="btn" type="button" id="tdMainCta" data-td-open>{esc(t["cta"])} <span aria-hidden="true">{arrow}</span></button>
             <p class="cta-note">{esc(t["cta_note"])}</p>
+            {pp1_row}
           </div>
         </div>
       </article>
@@ -5271,6 +5314,7 @@ def render_td_page(data, code, slot=None):
           <div class="td-pay-price"><span>{esc(t["deal_label"])}</span><b>{esc(t["price_main"])}</b><s>{esc(t["price_regular"])}</s></div>
           <p class="td-price-note">{esc(t["price_note"])}</p>
           <button class="btn" type="button" data-td-open>{esc(t["apply_btn"])} <span aria-hidden="true">{arrow}</span></button>
+          {pp1_row}
         </div>
         <div class="td-panel td-flow">
           <p class="td-kicker">{esc(t["flow_kicker"])}</p>
@@ -5387,6 +5431,7 @@ def render_td_page(data, code, slot=None):
       <h2 id="tdModalTitle">{esc(t["modal_title"])}</h2>
       <p class="modal-desc">{esc(t["modal_desc"])}</p>
       <p class="td-hold-note" id="tdHoldNote" hidden>{esc(t["hold_note"])} <b>{esc(t["hold_btn"])}</b></p>
+      {pp1_modal}
       <form id="tdForm" novalidate>
         <p class="td-grp-lbl">{esc(t["grp_req"])}<span>3</span></p>
         <div class="td-grid">
@@ -5520,6 +5565,7 @@ def render_showroom_slot_page(data, slot):
     p_img_local = p_img.replace(SITE, "") if p_img.startswith(SITE) else p_img
     p_price = _td_money(slot.get("price_krw"), "ko")
     p_regular = _td_money(slot.get("price_regular_krw"), "ko")
+    pp2_url = paypal_direct_url(slot.get("price_usd", 99), PAYPAL_ITEM_2, f"{SITE}/deals/showroom-72h/", f"{SITE}/deals/showroom-72h/")
 
     faq = [
         ("2호 15개국어 AI 웹 쇼룸은 무엇인가요?",
@@ -5544,7 +5590,7 @@ def render_showroom_slot_page(data, slot):
     jsonld = prod_ld + '\n<script type="application/ld+json">\n' + faq_ld + '\n</script>'
 
     rail = build_lang_dropdown("ko")
-    tags = ["130,000원 셀프 키트 (부가세 별도)", "72시간(3일) 먼저 써 보고 결제", "원본 HTML은 결제 후 100% 인계", "15개국어 + 국내외 결제 + 명함·허브"]
+    tags = ["130,000원 셀프 키트 (부가세 별도)", "해외 결제 US$99", "72시간(3일) 먼저 써 보고 결제", "원본 HTML은 결제 후 100% 인계", "15개국어 + 국내외 결제 + 명함·허브"]
     tags_html = "".join(f'<span class="hero-tag">{esc(x)}</span>' for x in tags)
 
     what = [
@@ -5653,12 +5699,17 @@ def render_showroom_slot_page(data, slot):
               <p class="td-price-old"><span>정가</span> <s>{esc(p_regular)}</s></p>
               <p class="td-price-now">{esc(p_price)}</p>
               <p class="td-price-note">{esc(p2.get("price_note", ""))}</p>
+              <p class="td-price-alt">해외 결제 US$99</p>
             </div>
             <span class="td-save">{esc(p2.get("save_label", ""))}</span>
           </div>
           <div class="cta-wrap">
             <a class="btn" href="/deals/#apply" id="shApplyCta">72시간 먼저 써 보기 신청하기 <span aria-hidden="true">&#8594;</span></a>
             <p class="cta-note">{esc(p2.get("cta_note", ""))}</p>
+            <div class="td-pp-row">
+              <a class="btn btn-paypal" href="{esc(pp2_url)}" target="_blank" rel="noopener noreferrer" data-td-paypal="2">PayPal · US$99 바로 결제 <span aria-hidden="true">&#8594;</span></a>
+              <p class="td-pp-note">바로 결제를 원하시면 PayPal USD로 즉시 결제하실 수 있습니다(새 창). 결제가 확인되면 원본 HTML 인계를 바로 진행합니다.</p>
+            </div>
           </div>
           {hold_hint}
         </div>

@@ -216,5 +216,9 @@
   "upgrade_kicker": "Upgrade dari Kit Self/Masuk",
   "upgrade_text": "Jika Anda memulai dengan Kit Self/Masuk (₩20.000, belum termasuk PPN · kartu digital 15 bahasa + hub 5 tautan 1+1), Anda bisa upgrade ke Deal 01 seharga ₩99.000 (logo + animasi 3D + penyiapan manual). Cukup bayar selisih ₩79.000 setelah memotong ₩20.000 dari kit.",
   "preset_label_d": "Sampel D · Trendi & global",
-  "preset_name_d": "Pendiri Yuna Choi · Lumière Shop"
+  "preset_name_d": "Pendiri Yuna Choi · Lumière Shop",
+  "paypal_cta_1": "Bayar sekarang via PayPal · US$75",
+  "paypal_cta_2": "Bayar sekarang via PayPal · US$99",
+  "paypal_note": "Ingin langsung bayar? Bayar seketika dengan PayPal USD di jendela baru. Setelah pembayaran terkonfirmasi, kami lanjutkan segera.",
+  "p2_alt": "Korea: ₩130.000 (di luar PPN)"
 }

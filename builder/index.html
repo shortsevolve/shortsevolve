@@ -5106,6 +5106,33 @@ CLOSE_SCRIPT + '\n' +
       if (!m) return '0원';
       return m.toLocaleString('ko-KR') + '만 원';
     }
+    /* ---------- PayPal USD 직통 결제 (해외 고객 · USD 청구) ---------- */
+    var PAYPAL_BUSINESS = (window.SE_PAYMENT && window.SE_PAYMENT.paypalBusinessEmail) || 'shortsevolve.ai@gmail.com';
+    function paypalDirectUrl(usd, itemName, ret, cancel) {
+      var amt = Number(usd).toFixed(2);
+      return 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick'
+        + '&business=' + encodeURIComponent(PAYPAL_BUSINESS)
+        + '&item_name=' + encodeURIComponent(itemName || 'Shorts Evolve')
+        + '&amount=' + amt + '&currency_code=USD&no_shipping=1&charset=UTF-8'
+        + '&return=' + encodeURIComponent(ret || 'https://shortsevolve.com/builder/')
+        + '&cancel_return=' + encodeURIComponent(cancel || 'https://shortsevolve.com/builder/');
+    }
+    /* 4색 큐브 USD 매핑: 2만 원 셀프 키트 $19 · 13만 원 C 쇼룸 $99 · 47만 원 풀 패키지 $346 · 그 외 ₩1,350 = $1 */
+    function cubeUsd(t) {
+      var krw = (Number(t && t.dig) || 0) * 10000;
+      if (krw <= 0) return 0;
+      if (krw === 20000) return 19;
+      if (krw === 130000) return 99;
+      if (krw === 470000) return 346;
+      return Math.round(krw / 1350);
+    }
+    function orderPaypalUrl(t, s) {
+      var usd = cubeUsd(t);
+      if (!usd) return '';
+      var parts = cubeParts(s || {}).join(' · ');
+      var item = 'Shorts Evolve · Next Evolve 4-Color Cube Order' + (parts ? ' (' + parts + ')' : '');
+      return paypalDirectUrl(usd, item, 'https://shortsevolve.com/builder/');
+    }
     function readCube() {
       var a = parseInt($('qtyA').textContent, 10);
       if (!isFinite(a) || a < 0) a = 0;
@@ -5641,14 +5668,26 @@ CLOSE_SCRIPT + '\n' +
       }
       openOrder('C', lead || '72시간(3일) 먼저 써 보기 전용 임시 링크(shortsevolve.com/trial/lumi-home/)를 신청합니다. 지금은 결제하지 않으며, 미확정 시 72시간(3일) 후 자동 만료 · 입금 확정 시 원본 HTML 파일 100% 인계해 드립니다.', { trial: true });
     }
-    function orderLinesHTML(s, t) {
+    function orderUsdHTML(s, t) {
+      var usd = cubeUsd(t);
+      if (!usd) return '';
+      var url = orderPaypalUrl(t, s);
+      var isP = omPayMethod() === 'paypal';
+      return '<div class="om-sum-usd" style="margin-top:6px;padding:9px 10px;border-radius:10px;border:1px solid #BFDBFE;background:#EFF6FF;display:grid;gap:6px">' +
+        '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px"><span>🌍 PayPal USD (해외 · 전 세계 결제)</span><strong style="font-size:16px;font-weight:900;color:#1D4ED8">US$' + usd + '</strong></div>' +
+        '<p style="margin:0;font-size:10.5px;color:#475569;line-height:1.5">USD 결제 시 적용 금액 · 환율 약 ₩1,350 = $1 기준</p>' +
+        '<a class="pay-btn intl om-usd-btn" id="omPaypalDirect" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" style="min-height:44px;font-size:13px"' + (isP ? '' : ' hidden') + '>PayPal · US$' + usd + ' 바로 결제 (새 창) →</a>' +
+        '</div>';
+    }
+    function orderLinesHTML(s, t, withPay) {
       var lines = cubeLines(s);
       return '<div class="om-sum-lines">' + lines.map(function (l) {
           return '<div class="om-sum-line"><span><b>' + esc(l.label) + '</b></span><span class="p">정식 ' + won(l.off) + ' → <b>' + won(l.dig) + '</b></span></div>';
         }).join('') + '</div>' +
         '<div class="om-sum-total"><s>대행가 ' + won(t.off) + '</s><span aria-hidden="true">→</span><strong>대행가의 1/10 · ' + won(t.dig) + '</strong><span class="dc-badge">셀프 키트</span></div>' +
         (cubeIsComplete(t) ? '<p class="om-sum-cube">🧊 4색 완전체 큐브 구성 — A 6편·B 5채널·C·D 5몰</p><p class="om-sum-gift">🎁 선착순 30명 한정 선물 — 전용 로고 제작 + 살아 움직이는 5초 3D 모션 로고</p>'
-          : (cubeAllBlocks(t) ? '<p class="om-sum-cube">4블록 선택 — A·B·C·D 담김 (완전체는 A 6편·B 5채널·C·D 5몰)</p>' : ''));
+          : (cubeAllBlocks(t) ? '<p class="om-sum-cube">4블록 선택 — A·B·C·D 담김 (완전체는 A 6편·B 5채널·C·D 5몰)</p>' : '')) +
+        (withPay === false ? '' : orderUsdHTML(s, t));
     }
     function openOrder(preBlock, lead, opts) {
       var isTrialReq = !!(opts && opts.trial);
@@ -5671,7 +5710,7 @@ CLOSE_SCRIPT + '\n' +
       }
       omMode = isTrialReq ? 'trial' : 'order';
       var isTrial = omMode === 'trial';
-      var summaryHTML = orderLinesHTML(s, t);
+      var summaryHTML = orderLinesHTML(s, t, !isTrial);
       if (isTrial) {
         summaryHTML = '<div class="om-sum-line"><span><b>🚀 72시간 먼저 써 보기 신청 — 체험 기간 0원</b></span><span class="p">미확정 시 72시간(3일) 후 자동 만료</span></div>' +
           '<p class="om-sum-cube">입금 확정 시 원본 HTML 파일 100% 인계 · 원본 HTML 다운로드·전체 코드 복사는 확정·입금 후 제공</p>' + summaryHTML;
@@ -5712,7 +5751,11 @@ CLOSE_SCRIPT + '\n' +
         ? '<div class="om-sum-line"><span><b>🪪 24시간 먼저 써 보기 — 명함 + 5링크 허브 셀프 키트 (20,000원 · $19)</b></span><span class="p">선결제 0원</span></div>' +
           '<p class="om-sum-cube">24시간 동안 우리 도메인 체험 링크(shortsevolve.com/trial/<주소>/)로 먼저 써 보신 뒤, 마음에 드시면 결제(20,000원 · $19) → 원본 HTML(명함·5링크 허브) 100% 인계 · 원본 코드 복사·다운로드는 결제 후 제공</p>'
         : '<div class="om-sum-line"><span><b>🪪 명함 + 5링크 허브 셀프 키트 결제 신청 — 1+1 (15개국어)</b></span><span class="p">20,000원 ($19)</span></div>' +
-          '<p class="om-sum-cube">결제 확인 후 원본 HTML(명함·5링크 허브, .vcf 포함) 전체 + 처음_시작하기 안내서 100% 인계 · 부가세 별도</p>';
+          '<p class="om-sum-cube">결제 확인 후 원본 HTML(명함·5링크 허브, .vcf 포함) 전체 + 처음_시작하기 안내서 100% 인계 · 부가세 별도</p>' +
+          '<div class="om-sum-usd" style="margin-top:6px;padding:9px 10px;border-radius:10px;border:1px solid #BFDBFE;background:#EFF6FF;display:grid;gap:6px">' +
+          '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px"><span>🌍 PayPal USD (해외 · 전 세계 결제)</span><strong style="font-size:16px;font-weight:900;color:#1D4ED8">US$19</strong></div>' +
+          '<a class="pay-btn intl om-usd-btn" id="omPaypalDirect" href="' + esc(paypalDirectUrl(19, 'Shorts Evolve · 15-Language Digital Card + 5-Link Hub 1+1 (Self Kit)', 'https://shortsevolve.com/builder/')) + '" target="_blank" rel="noopener noreferrer" style="min-height:44px;font-size:13px"' + (omPayMethod() === 'paypal' ? '' : ' hidden') + '>PayPal · US$19 바로 결제 (새 창) →</a>' +
+          '</div>';
       $('omKicker').textContent = isKitTrial ? '24시간 먼저 써 보기 · 선결제 0원' : '명함·5링크 허브 셀프 키트 · 결제 신청';
       $('omTitle').textContent = isKitTrial ? '24시간 먼저 써 보기 신청' : '명함 + 5링크 허브 셀프 키트 결제 신청 (20,000원 · $19)';
       var omXk = $('omCloseX'); if (omXk) omXk.setAttribute('aria-label', isKitTrial ? '체험 신청 닫기' : '결제 신청 닫기');
@@ -5768,8 +5811,8 @@ CLOSE_SCRIPT + '\n' +
         } else {
           if (pay === 'paypal') {
             var midK = cfgK.paypalMerchantId || 'MLJK829RNQY8N';
-            var linkK = (cfgK.card && cfgK.card.paymentLink) || '';
-            hk += '<div class="om-box"><strong>🌍 PayPal USD 결제 안내</strong><br>' + esc(name) + ' 님, <b>' + esc(email) + '</b>로 <b>PayPal USD 결제 링크(US$19)</b>를 보내드립니다. 결제가 확인되면 원본 HTML 파일(명함·5링크 허브) 전체와 처음_시작하기 안내서를 100% 인계해 드립니다.<br><span style="color:var(--muted)">PayPal Business · Merchant ID <code>' + esc(midK) + '</code></span>' + (linkK ? '<br><a href="' + esc(linkK) + '" target="_blank" rel="noopener noreferrer" style="color:var(--blue-ink);font-weight:800">PayPal 결제 페이지 열기 →</a>' : '') + '</div>';
+            var linkK = paypalDirectUrl(19, 'Shorts Evolve · 15-Language Digital Card + 5-Link Hub 1+1 (Self Kit)', 'https://shortsevolve.com/builder/');
+            hk += '<div class="om-box"><strong>🌍 PayPal USD 결제 — US$19</strong><br>' + esc(name) + ' 님, 결제는 아래 버튼으로 새 창에서 <b>US$19</b> 바로 진행됩니다. 결제가 확인되면 원본 HTML 파일(명함·5링크 허브) 전체와 처음_시작하기 안내서를 100% 인계해 드립니다.<div style="margin-top:8px"><a class="pay-btn intl" href="' + esc(linkK) + '" target="_blank" rel="noopener noreferrer" style="min-height:44px;font-size:13px">PayPal · US$19 바로 결제 (새 창) →</a></div><span style="color:var(--muted)">PayPal Business · Merchant ID <code>' + esc(midK) + '</code></span></div>';
           } else {
             var aK = cfgK.account || {};
             hk += '<div class="om-box"><strong>🇰🇷 국내 계좌이체 · 세금계산서 안내</strong><br>입금이 확인되면 원본 HTML 파일(명함·5링크 허브) 전체 인계 안내를 <b>' + esc(email) + '</b>로 보내드립니다.' +
@@ -5801,9 +5844,11 @@ CLOSE_SCRIPT + '\n' +
       } else {
         if (pay === 'paypal') {
           var mid = cfg.paypalMerchantId || 'MLJK829RNQY8N';
-          var link = (cfg.card && cfg.card.paymentLink) || '';
-          html += '<div class="om-box"><strong>🌍 PayPal USD 결제 안내</strong><br>' + esc(name) + ' 님, <b>' + esc(email) + '</b>로 주문 구성에 맞춘 <b>PayPal USD 결제 링크</b>를 보내드립니다. 결제가 확인되면 완성 파일 전달 안내를 이어서 보내드립니다.<br><span style="color:var(--muted)">PayPal Business · Merchant ID <code>' + esc(mid) + '</code></span>' +
-            (link ? '<br><a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" style="color:var(--blue-ink);font-weight:800">PayPal 결제 페이지 열기 →</a>' : '') + '</div>';
+          var usdO = cubeUsd(t);
+          var link = orderPaypalUrl(t, s);
+          html += '<div class="om-box"><strong>🌍 PayPal USD 결제 — US$' + usdO + '</strong><br>' + esc(name) + ' 님, 주문 구성에 맞춘 <b>US$' + usdO + '</b> 결제는 아래 버튼으로 새 창에서 바로 진행됩니다. 결제가 확인되면 완성 파일 전달 안내를 이어서 보내드립니다.' +
+            (link ? '<div style="margin-top:8px"><a class="pay-btn intl" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" style="min-height:44px;font-size:13px">PayPal · US$' + usdO + ' 바로 결제 (새 창) →</a></div>' : '') +
+            '<span style="color:var(--muted)">PayPal Business · Merchant ID <code>' + esc(mid) + '</code></span></div>';
         } else {
           var a = cfg.account || {};
           html += '<div class="om-box"><strong>🇰🇷 국내 계좌이체 · 세금계산서 안내</strong><br>입금이 확인되면 원본 HTML 인계 안내를 <b>' + esc(email) + '</b>로 보내드립니다.' +
@@ -5811,7 +5856,8 @@ CLOSE_SCRIPT + '\n' +
             (biz ? '<br>세금계산서는 입력하신 사업자 정보(' + esc(biz) + ')로 발행됩니다.' : '<br>세금계산서가 필요하시면 회신 시 사업자번호를 알려 주세요.') + '</div>';
         }
         html += '<div class="om-box"><strong>주문 요약</strong><br>' + lines.map(function (l) { return esc(l.label) + ' — ' + won(l.dig); }).join('<br>') +
-          '<br>대행가 ' + won(t.off) + ' → <b>대행가의 1/10 셀프 키트 · ' + won(t.dig) + '</b></div>';
+          '<br>대행가 ' + won(t.off) + ' → <b>대행가의 1/10 셀프 키트 · ' + won(t.dig) + '</b>' +
+          (pay === 'paypal' ? '<br><b>PayPal USD · US$' + cubeUsd(t) + '</b>' : '') + '</div>';
         if (cubeIsComplete(t)) {
           html += '<div class="om-box"><strong>🎁 선착순 30명 한정 선물</strong><br>완전체 큐브 신청 순서 선착순 30명께 <b>전용 로고 제작 + 살아 움직이는 5초 3D 모션 로고</b>를 증정합니다.</div>';
         }
@@ -6046,6 +6092,14 @@ CLOSE_SCRIPT + '\n' +
           if (ev.shiftKey && (document.activeElement === first || !card.contains(document.activeElement))) { ev.preventDefault(); last.focus(); }
           else if (!ev.shiftKey && (document.activeElement === last || !card.contains(document.activeElement))) { ev.preventDefault(); first.focus(); }
         }
+      });
+
+      // 결제 방법(라디오)을 바꾸면 요약의 PayPal 직통 결제 버튼을 바로 보이거나 숨긴다
+      [].forEach.call(document.querySelectorAll('input[name="omPay"]'), function (r) {
+        r.addEventListener('change', function () {
+          var b = $('omPaypalDirect');
+          if (b) b.hidden = (omPayMethod() !== 'paypal');
+        });
       });
 
       // payment-config.js 실제 값 반영

@@ -492,6 +492,14 @@
   .td-save{flex:0 0 auto; display:inline-flex; align-items:center; min-height:30px; padding:0 12px; border-radius:999px; background:var(--coralsoft); border:1px solid rgba(196,69,44,.32); color:var(--coralink); font-size:11px; font-weight:800; white-space:nowrap}
   .td-price-note{margin:6px 0 0; font-size:11.5px; font-weight:600; color:var(--muted)}
   .td-price-alt{margin:4px 0 0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .btn-paypal{background:#FFC439; color:#111827; border:1px solid rgba(0,0,0,.08); box-shadow:0 10px 22px -14px rgba(0,0,0,.35)}
+  .btn-paypal:hover{background:#F2B62B}
+  html[data-theme="dark"] .btn-paypal,html[data-theme="green"] .btn-paypal{background:#FFC439; color:#111827}
+  .td-pp-row{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+  .td-pp-row .btn{margin-top:0}
+  .td-pp-note{margin:0; font-size:11.5px; font-weight:600; line-height:1.55; color:var(--muted)}
+  .td-pp-box{display:flex; flex-direction:column; gap:8px; margin:0 0 12px; padding:12px 14px; border:1px solid rgba(255,196,57,.6); border-radius:14px; background:rgba(255,196,57,.14)}
+  .td-pp-box .btn{margin-top:0}
   .td-p2-note{margin:10px 0 0; padding:10px 12px; border:1px dashed var(--goldline); border-radius:10px; background:var(--goldsoft); font-size:11.5px; line-height:1.65; color:var(--ink2)}
   .td-card-p2 .td-media-badge{font-size:12px}
   .td-body .cta-wrap{margin-top:18px; padding-top:0}
@@ -1088,6 +1096,7 @@
           <div class="cta-wrap">
             <button class="btn" type="button" id="tdMainCta" data-td-open>24 घंटे पहले आज़माएँ <span aria-hidden="true">&#8594;</span></button>
             <p class="cta-note">$0 अग्रिम · असली लिंक 24 घंटे पहले इस्तेमाल करें, पसंद आने पर ही भुगतान करें</p>
+            <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fhi%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">PayPal · US$75 से अभी भुगतान करें <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">तुरंत भुगतान करना चाहते हैं? नई विंडो में PayPal USD से सीधे भुगतान करें। भुगतान की पुष्टि होते ही हम तुरंत आगे बढ़ते हैं।</p></div>
           </div>
         </div>
       </article>
@@ -1208,6 +1217,7 @@
           <div class="td-pay-price"><span>24 घंटे ट्रायल के बाद भुगतान</span><b>$0 अग्रिम</b><s>$150</s></div>
           <p class="td-price-note">टाइम डील मूल्य $75 (कोरिया ₩99,000, VAT अलग) · पहले 24 घंटे आज़माएँ, पसंद आए तभी भुगतान करें</p>
           <button class="btn" type="button" data-td-open>24 घंटे पहले आज़माएँ <span aria-hidden="true">&#8594;</span></button>
+          <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fhi%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">PayPal · US$75 से अभी भुगतान करें <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">तुरंत भुगतान करना चाहते हैं? नई विंडो में PayPal USD से सीधे भुगतान करें। भुगतान की पुष्टि होते ही हम तुरंत आगे बढ़ते हैं।</p></div>
         </div>
         <div class="td-panel td-flow">
           <p class="td-kicker">HOW IT WORKS · 24 घंटे पहले आज़माएँ, फिर भुगतान 3 चरण</p>
@@ -1249,12 +1259,14 @@
               <p class="td-price-old"><span>नियमित मूल्य</span> <s>$999</s></p>
               <p class="td-price-now">$99</p>
               <p class="td-price-note">VAT अतिरिक्त · ₩130,000 सेल्फ़ किट · एजेंसी मूल्य ₩13 लाख का 1/10 · 72 घंटे (3 दिन) आज़माकर भुगतान करें</p>
+              <p class="td-price-alt">कोरिया: ₩130,000 (VAT अतिरिक्त)</p>
             </div>
             <span class="td-save">72 घंटे आज़माकर भुगतान</span>
           </div>
           <div class="cta-wrap">
             <a class="btn" href="/deals/showroom-72h/">प्रोडक्ट 02 · 15-भाषा AI वेब शोरूम देखें <span aria-hidden="true">&#8594;</span></a>
             <p class="cta-note">पहले 72 घंटे (3 दिन) आज़माएँ, पसंद आने पर भुगतान करें · मूल फ़ाइलें भुगतान के बाद</p>
+            <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20AI%20Web%20Showroom%20%28C%20Block%29&amp;amount=99.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fshowroom-72h%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fhi%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="2">PayPal · US$99 से अभी भुगतान करें <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">तुरंत भुगतान करना चाहते हैं? नई विंडो में PayPal USD से सीधे भुगतान करें। भुगतान की पुष्टि होते ही हम तुरंत आगे बढ़ते हैं।</p></div>
           </div>
         </div>
       </article>
@@ -1369,6 +1381,7 @@
       <h2 id="tdModalTitle">24 घंटे ट्रायल आवेदन पत्र</h2>
       <p class="modal-desc">नाम, फ़ोन और ईमेल बस — 24 घंटे ट्रायल के लिए आवेदन पूरा। अभी कोई भुगतान नहीं; आवेदन क्रम से हम आपको असली डिजिटल कार्ड + लिंक हब ट्रायल लिंक ईमेल पर भेजते हैं। पहले 24 घंटे आज़माएँ, पसंद आने पर भुगतान करें। नीचे [निर्माण जानकारी] भी भर दें तो बिना अतिरिक्त सवाल सेटअप कर देते हैं।</p>
       <p class="td-hold-note" id="tdHoldNote" hidden>अभी अंतिम समीक्षा चल रही है। शुरू होते ही इसी फ़ॉर्म से 24 घंटे ट्रायल के लिए आवेदन कर सकते हैं। लाभ और शर्तें शुरुआत के समय समान रहेंगी। <b>प्रतीक्षा में — अंतिम समीक्षा पूरी होते ही आवेदन शुरू</b></p>
+      <div class="td-pp-box"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fhi%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">PayPal · US$75 से अभी भुगतान करें <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">तुरंत भुगतान करना चाहते हैं? नई विंडो में PayPal USD से सीधे भुगतान करें। भुगतान की पुष्टि होते ही हम तुरंत आगे बढ़ते हैं।</p></div>
       <form id="tdForm" novalidate>
         <p class="td-grp-lbl">आवश्यक जानकारी<span>3</span></p>
         <div class="td-grid">

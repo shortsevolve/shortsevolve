@@ -216,5 +216,9 @@
   "upgrade_kicker": "Upgrade do Kit Self/Entrada",
   "upgrade_text": "Se você começou com o Kit Self/Entrada (₩20.000, sem IVA · cartão digital 15 idiomas + hub de 5 links 1+1), pode fazer upgrade para a Oferta 01 por ₩99.000 (logo + animação 3D + configuração à mão). Basta pagar a diferença de ₩79.000 após descontar os ₩20.000 do kit.",
   "preset_label_d": "Amostra D · Trendy e global",
-  "preset_name_d": "Fundadora Yuna Choi · Lumière Shop"
+  "preset_name_d": "Fundadora Yuna Choi · Lumière Shop",
+  "paypal_cta_1": "Pagar agora com PayPal · US$75",
+  "paypal_cta_2": "Pagar agora com PayPal · US$99",
+  "paypal_note": "Prefere pagar agora? Pague na hora com PayPal USD em uma nova janela. Assim que o pagamento for confirmado, seguimos imediatamente.",
+  "p2_alt": "Coreia: ₩130.000 (sem IVA)"
 }

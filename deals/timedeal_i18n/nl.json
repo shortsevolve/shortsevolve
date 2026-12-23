@@ -216,5 +216,9 @@
   "upgrade_kicker": "Upgrade vanaf de Self/Entry Kit",
   "upgrade_text": "Ben je begonnen met de Self/Entry Kit (₩20,000, excl. btw · digitaal kaartje + linkhub 1+1 in 15 talen), dan kun je upgraden naar Deal 01 voor ₩99,000 (logo + 3D-motion + installatie). Alleen het verschil van ₩79,000 wordt na aftrek van de ₩20,000 kitbetaling in rekening gebracht.",
   "preset_label_d": "Voorbeeld D · Trendy & internationaal",
-  "preset_name_d": "Oprichter Yuna Choi · Lumière Shop"
+  "preset_name_d": "Oprichter Yuna Choi · Lumière Shop",
+  "paypal_cta_1": "Betaal nu met PayPal · US$75",
+  "paypal_cta_2": "Betaal nu met PayPal · US$99",
+  "paypal_note": "Liever direct betalen? Betaal meteen met PayPal USD in een nieuw venster. Zodra de betaling is bevestigd, gaan we direct verder.",
+  "p2_alt": "Korea: ₩130.000 (excl. btw)"
 }
