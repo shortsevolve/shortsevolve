@@ -393,7 +393,7 @@
   .capture .pnote a{color:var(--text-2);border-bottom:1px solid var(--line-2)}
   .cap-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:9px}
   .cap-row input[type=email],.cap-row input[type=text],.cap-row input[type=tel]{flex:1;min-width:150px}
-  .consent{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .consent{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:4px 2px;font-size:11.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
   .consent input{accent-color:var(--gold);width:15px;height:15px}
   .msg{font-size:12px;margin:8px 0 0;color:var(--gold-2);min-height:1.2em}
   .msg.err{color:var(--red)}
@@ -623,7 +623,7 @@
           <form id="geo-form" novalidate>
             <div class="field">
               <label for="g-brand">회사 · 브랜드명</label>
-              <input id="g-brand" type="text" maxlength="40" placeholder="예: 온꿈 스페이스" autocomplete="organization">
+              <input id="g-brand" type="text" maxlength="40" placeholder="예: 에이원 스튜디오" autocomplete="organization">
             </div>
             <div class="field">
               <label for="g-ind">업종 <span class="lab-sub">17개 전문 업종</span></label>
@@ -1214,10 +1214,10 @@
      ① 생성형 AI 추천(GEO·AEO) 진단
      ════════════════════════════════════════ */
   var GEO_GRADES = [
-    {min: 85, g: '우수', v: 'AI 검색이 이미 인용하기 좋은 구조입니다. 빈 축을 채우면 100점 구조로 완성됩니다.'},
-    {min: 65, g: '보통', v: '기본은 있습니다. 빈 축 2~3개만 채우면 90점대에 들어옵니다.'},
-    {min: 45, g: '부족', v: '인용할 근거가 부족합니다. 지금 놓치고 있는 점수가 큽니다.'},
-    {min: 0,  g: '위험', v: '검색과 추천에서 브랜드가 보이지 않는 상태입니다. 첫 페이지부터 시작하세요.'}
+    {min: 85, g: '우수'},
+    {min: 65, g: '보통'},
+    {min: 45, g: '부족'},
+    {min: 0,  g: '위험'}
   ];
   function geoGrade(s){
     for (var i = 0; i < GEO_GRADES.length; i++) { if (s >= GEO_GRADES[i].min) return GEO_GRADES[i]; }
@@ -1231,7 +1231,7 @@
     '병원·의원': '진료과목·가격·절차 FAQ와 지역명 키워드를 질문형으로 정리하면 추천 인용이 늘어납니다.',
     '치과·한의원': '진료 항목별 가격·보험·치료 과정을 질문형 FAQ로 정리하면 지역 검색 인용이 늘어납니다.',
     '뷰티·화장품(K-뷰티)': '성분·사용법·피부 타입 FAQ와 14개국어 쇼룸이 해외 AI 추천의 핵심입니다.',
-    '건강기능식품·바이오': '성분·함량·섭취법과 FDA·시험성적서 링크를 글로 정리해 신뢰 근거를 쌓으세요.',
+    '건강기능식품·바이오': '성분·함량·섭취법과 FDA 등록(시설)·시험성적서 링크를 글로 정리해 신뢰 근거를 쌓으세요.',
     '식품·F&B·카페': '메뉴·가격·원산지·영업시간·주차를 구조화 데이터로 정리하면 지역 추천에 잡힙니다.',
     '제조·공장·OEM': '설비·생산능력·인증·납기 기준을 표로 정리하면 B2B 검색 인용이 늘어납니다.',
     '패션·잡화·주얼리': '소재·사이즈·관리법·배송·반품 FAQ와 룩북 콘텐츠가 구매 전환을 만듭니다.',
@@ -1362,6 +1362,8 @@
     var lost = 100 - d.total;
     var gaps = geoGaps(d);
     var rows = geoAxes(d);
+    var sorted = rows.slice().sort(function(a, b){ return (a.val / a.max) - (b.val / b.max); });
+    var weakA = sorted[0];
 
     $('#geo-empty').hidden = true;
     $('#geo-result').hidden = false;
@@ -1374,8 +1376,13 @@
     } else {
       $('#geo-headline').textContent = '5축 모두 만점 — 100점입니다.';
     }
-    $('#geo-verdict').textContent = grade.v;
-    if (d.total >= 100) $('#geo-verdict').textContent = '5축 모두 만점입니다. 이 구성을 그대로 유지·확장해 나가면 됩니다.';
+    var vt;
+    if (d.total >= 100) vt = '5축 모두 만점입니다. 이 구성을 그대로 유지·확장해 나가면 됩니다.';
+    else if (d.total >= 85) vt = 'AI 검색이 이미 인용하기 좋은 구조입니다. 가장 약한 축 「' + weakA.name + ' ' + weakA.val + '/' + weakA.max + '」만 채우면 5축 100점 구조가 완성됩니다.';
+    else if (d.total >= 65) vt = '기본은 갖춰져 있습니다. 가장 약한 축 「' + weakA.name + ' ' + weakA.val + '/' + weakA.max + '」부터 채우면 90점대 구조에 들어옵니다.';
+    else if (d.total >= 45) vt = '5축 중 가장 약한 축은 「' + weakA.name + ' ' + weakA.val + '/' + weakA.max + '」입니다. 이 축부터 보강하면 점수가 빠르게 올라갑니다.';
+    else vt = '5축 중 가장 약한 축은 「' + weakA.name + ' ' + weakA.val + '/' + weakA.max + '」입니다. 검색과 추천에서 브랜드가 보이지 않는 상태 — 기초 세팅부터 시작하세요.';
+    $('#geo-verdict').textContent = vt;
 
     var diff = d.total - GEO_AVG;
     var pos = d.total >= 85 ? '최상위권' : (d.total >= 65 ? '평균 이상' : (d.total >= 45 ? '참고 범위' : '긴급 보강'));
@@ -1391,17 +1398,16 @@
     }
 
     var aeoL = {25: '완비 (질문형 글 + JSON-LD·llms.txt)', 12: '일부 (회사 소개 글만)', 0: '없음'}[d.aeo] || '-';
-    var langL = {0: '국문만', 7: '2~3개 국어', 14: '7개 국어', 20: '14개 국어'}[d.lang] || '-';
+    var langL = {0: '국문만', 7: '2~3개', 14: '7개', 20: '14개'}[d.lang] || '-';
     var crawlL = {20: '완비 (봇 허용 + 리뷰·수치)', 10: '일부 (봇 허용만)', 0: '모르겠음 / 차단'}[d.crawl] || '-';
     var convL = {15: '완비 (쇼룸 + 명함·문의)', 7: '일부 (문의 폼만)', 0: '없음'}[d.conv] || '-';
-    var chL = d.chs ? d.chNames.join('·') + ' (' + d.chs + '곳)' : '없음';
+    var chL = d.chs ? d.chNames.join(', ') + ' (' + d.chs + '곳)' : '없음';
     $('#geo-in-line').innerHTML = '<b>업종</b> ' + esc(d.ind || '미선택') + ' · <b>인용 근거</b> ' + esc(aeoL) +
       ' · <b>다국어</b> ' + esc(langL) + ' · <b>채널</b> ' + esc(chL) + ' · <b>AI 크롤러·비교</b> ' + esc(crawlL) + ' · <b>전환 창구</b> ' + esc(convL);
 
     $('#geo-radar').innerHTML = geoRadar(rows);
     renderGeoBars(rows);
 
-    var sorted = rows.slice().sort(function(a, b){ return (a.val / a.max) - (b.val / b.max); });
     var allMax = rows.every(function(r){ return r.val === r.max; });
     var allZero = rows.every(function(r){ return r.val === 0; });
     var tieRow = $('#geo-tie');
@@ -1420,7 +1426,6 @@
     }
 
     var top = gaps[0];
-    var weakA = sorted[0];
     if (allZero) {
       $('#geo-why').innerHTML = '아직 5축 모두 <b>0점</b>입니다. 아래 처방 Top 3부터 순서대로 채우면 됩니다.';
     } else {
@@ -1467,7 +1472,7 @@
     }, 0);
   });
   $('#geo-sample').addEventListener('click', function(){
-    $('#g-brand').value = '온꿈 스페이스';
+    $('#g-brand').value = '에이원 스튜디오';
     $('#g-ind').value = '커머스·쇼핑몰·브랜드';
     $('input[name="g-aeo"][value="12"]').checked = true;
     $('input[name="g-lang"][value="7"]').checked = true;
