@@ -1,8 +1,8 @@
 # 에볼브 게이트(2트랙) 글로벌 쇼룸 엔진 v3.0 — 상품 탑승 매뉴얼
 
 `deals/products.json` 하나로 **한 회사(브랜드)의 상품 3~5개(최대 5개) 패키지**와
-**원테이블 로테이션**을 14개 국어 쇼룸으로 즉시 변환하는 엔진입니다.
-(한국어 메인 `/deals/` + 13개 국어 자동 생성 페이지 = `en, ja, zh, es, fr, hi, de, ar, pt, it, th, id, vi` · 아랍어 `ar`는 RTL)
+**원테이블 로테이션**을 15개국어 쇼룸으로 즉시 변환하는 엔진입니다.
+(한국어 메인 `/deals/` + 외국어 14개 자동 생성 페이지 = `en, ja, zh, es, fr, hi, de, ar, pt, it, th, id, vi, nl` · 아랍어 `ar`는 RTL)
 
 ## 구성 파일
 
@@ -15,8 +15,8 @@
 | `deals/test_engine.py` | 엔진 격리 테스트(임시 폴더에서 3개·5개 패키지, 초과 슬롯 오류 등 검증 — 라이브 파일 무변경). |
 | `deals/rotation.json` | 엔진이 만드는 로테이션 목록(런타임에서 읽을 수 있음). |
 | `deals/feed.xml` · `feed-en.xml` | 구글 판매자 센터용 KRW / USD 상품 피드. |
-| `deals/index.html` | 한국어 메인 쇼룸 페이지 — 엔진이 `products.json` 에서 13개 국어 페이지와 함께 자동 생성(v3.0). |
-| `deals/{en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi}/index.html` | 13개 국어 쇼룸 페이지(한국어 메인 `/deals/` 와 합쳐 14개 국어). `ar`만 `dir="rtl"`. |
+| `deals/index.html` | 한국어 메인 쇼룸 페이지 — 엔진이 `products.json` 에서 14개 외국어 페이지와 함께 자동 생성(v3.0). |
+| `deals/{en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi,nl}/index.html` | 외국어 14개 쇼룸 페이지(한국어 메인 `/deals/` 와 합쳐 15개국어). `ar`만 `dir="rtl"`. |
 | `deals/{slug}/index.html` | **live 모드에서 active 상품만** 생성되는 한국어 상품 랜딩(피드의 `link` 도착지). |
 
 ## 상품 탑승 절차 (월요일 1호 패키지 확정 시)
