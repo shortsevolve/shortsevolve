@@ -900,13 +900,13 @@ def build_json_ld(data, code, slots=None, currency="USD", page_url=None):
 CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 쇼룸 v3.0 (아이보리·샴페인 골드·딥 포레스트 · 에메랄드·골드 글래스 아틀리에) ── */
   :root{
     color-scheme: light;
-    --bg:#F4ECE0; --bg2:#EFE5D5; --paper:#FFFFFF; --card:#FBF7F0;
-    --ink:#172A24; --ink2:#2E423A; --muted:#5C5F50; --muted2:#6C6553;
-    --gold:#0A6F45; --gold2:#087A48; --gold-rgb:10,111,69; --gold2-rgb:8,122,72; --goldsoft:rgba(var(--gold-rgb),.10); --goldline:rgba(171,134,72,.44);
+    --bg:#F7ECD2; --bg2:#EFDFB9; --paper:#FFFDF7; --card:#FFF9EB;
+    --ink:#0D3528; --ink2:#234A3A; --muted:#5E6048; --muted2:#776848;
+    --gold:#6E5114; --gold2:#7C5C18; --gold-rgb:110,81,20; --gold2-rgb:124,92,24; --goldsoft:rgba(var(--gold2-rgb),.14); --goldline:rgba(156,118,36,.55);
     --coral:#C4452C; --coraldeep:#A8381F; --coralsoft:#FBEDE7; --coralink:#B03A22;
-    --line:rgba(110,88,54,.22); --line2:rgba(110,88,54,.10); --danger:#B3261E; --ok:#0A6F45;
-    --glass:rgba(255,253,248,.80); --glass-soft:rgba(255,253,248,.56); --glass-line:rgba(171,134,72,.36); --glass-hi:rgba(255,255,255,.92);
-    --glow-emerald:rgba(20,130,85,.08); --glow-gold:rgba(171,134,72,.12);
+    --line:rgba(110,82,40,.24); --line2:rgba(110,82,40,.10); --danger:#B3261E; --ok:#0D6B4A;
+    --glass:rgba(255,251,240,.82); --glass-soft:rgba(255,251,240,.58); --glass-line:rgba(156,118,36,.40); --glass-hi:rgba(255,255,255,.92);
+    --glow-emerald:rgba(13,107,74,.08); --glow-gold:rgba(156,118,36,.14);
     --grid-line:rgba(110,88,54,.05);
     --shadow:0 16px 40px rgba(80,58,28,.08);
     --shadow-lg:0 32px 78px rgba(80,58,28,.12);
@@ -917,6 +917,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html,body{max-width:100%;overflow-x:clip}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -1001,7 +1002,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .sec-head .kicker, .sec-kicker{width:100%; margin:0 0 4px; display:flex; align-items:center; gap:8px; font-size:10px; font-weight:800; letter-spacing:.2em; color:var(--gold2); line-height:1.5}
   .sec-idx{display:inline-grid; place-items:center; min-width:26px; height:21px; padding:0 6px; border-radius:7px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:10.5px; font-weight:800; letter-spacing:.04em; line-height:1}
   .sec-head h2{margin:0; font-size:clamp(20px,2.6vw,28px); line-height:1.28; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
-  .sec-note{font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .sec-note{font-size:11.5px; font-weight:600; color:var(--muted2); min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word}
 
   /* ── 1 + 4 럭셔리 부티크 쇼케이스 (원테이블 카드) ── */
   .showcase{padding-top:24px}
@@ -1667,11 +1668,10 @@ def render_lang_page(data, code, ui):
     return f'''<!doctype html>
 <html lang="{code}" dir="{direction}" data-theme="light">
 <head>
-{THEME_INIT}
 <script src="/config/se-lang-auto.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4ECE0">
+<meta name="theme-color" content="#F7ECD2">
 {robots}
 <title>{esc(ui["title"])}</title>
 <meta name="description" content="{esc(ui["sub"])}">
@@ -1699,7 +1699,6 @@ def render_lang_page(data, code, ui):
       <span class="brand-txt"><strong>EVOLVE GATE</strong><span>GLOBAL BOUTIQUE</span></span>
     </a>
     <span class="nav-spacer"></span>
-    {theme_btn(code)}
     <a class="nav-partner" href="/deals/partner/">{esc(ext["partner_short"])}</a>
   </div>
 </header>
@@ -1869,7 +1868,6 @@ def render_lang_page(data, code, ui):
   }})();
 </script>
 {_modal_html(u, close_label)}
-{THEME_JS}
 </body>
 </html>
 '''
@@ -2002,12 +2000,11 @@ def render_ko_slot_page(data, s):
     return f'''<!doctype html>
 <html lang="ko" data-theme="light">
 <head>
-{THEME_INIT}
 <script src="/config/se-lang-auto.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="generator" content="{GENERATOR_MARK}">
-<meta name="theme-color" content="#F4ECE0">
+<meta name="theme-color" content="#F7ECD2">
 {robots}
 <title>{esc(loc["title"])} · 에볼브 게이트 (Evolve Gate)</title>
 <meta name="description" content="{esc(loc["line"])}">
@@ -2033,7 +2030,6 @@ def render_ko_slot_page(data, s):
       <span class="brand-txt"><strong>EVOLVE GATE</strong><span>GLOBAL BOUTIQUE</span></span>
     </a>
     <span class="nav-spacer"></span>
-    {theme_btn("ko")}
     <a class="nav-partner" href="/deals/partner/">{esc(UI_EXTRA["ko"]["partner_short"])}</a>
   </div>
 </header>
@@ -2095,7 +2091,6 @@ def render_ko_slot_page(data, s):
 </footer>
 <script>window.__SE_RESERVE_SUBJ__ = '오픈 알림 예약'; window.__SE_RESERVE_FROM__ = 'Evolve Gate /deals/{esc(s["slug"])}/';</script>
 {_modal_html(ui, "닫기")}
-{THEME_JS}
 </body>
 </html>
 '''
@@ -2123,7 +2118,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
 <meta name="robots" content="@@ROBOTS@@">
 <meta name="build-stamp" content="@@BUILD_STAMP@@">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F4ECE0">
+<meta name="theme-color" content="#F7ECD2">
 <title>에볼브 게이트 · 평범한 제품도 명품·왕자로 진화하는 럭셔리 글로벌 쇼룸 | 쇼츠 에볼브</title>
 <meta name="description" content="에볼브 게이트(Evolve Gate)는 이 문을 통과하면 평범한 제품도 명품·왕자로 진화하는 글로벌 공식 제휴사 쇼룸입니다. 3D 모션 로고 쇼케이스와 오늘의 5인 선수 1+4 쇼케이스. 지금은 결제 0원 오픈 알림만 받고 있습니다.">
 <link rel="canonical" href="https://shortsevolve.com/deals/">
@@ -2232,7 +2227,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
   .sec-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; margin-bottom:18px}
   .sec-head .kicker{width:100%; margin:0 0 4px; font-size:10px; font-weight:800; letter-spacing:.2em; color:var(--gold)}
   .sec-head h2{margin:0; font-size:clamp(20px,2.6vw,27px); line-height:1.3; letter-spacing:-.03em; font-weight:800; color:var(--ink)}
-  .sec-note{font-size:11.5px; font-weight:600; color:var(--muted-2)}
+  .sec-note{font-size:11.5px; font-weight:600; color:var(--muted-2); min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word}
 
   /* ── 1+4 쇼케이스 ── */
   .showcase{padding-top:24px}
@@ -5099,14 +5094,13 @@ def render_td_page(data, code, slot=None):
     return f'''<!doctype html>
 <html lang="{code}" dir="{direction}" data-theme="light">
 <head>
-{THEME_INIT}
 <script src="/config/se-lang-auto.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-SFYTT2GVT5');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4ECE0">
+<meta name="theme-color" content="#F7ECD2">
 {robots}
 {slot_el}<title>{esc(t["html_title"])}</title>
 <meta name="description" content="{esc(t["meta_desc"])}">
@@ -5115,7 +5109,7 @@ def render_td_page(data, code, slot=None):
 <meta property="og:title" content="{esc(t["html_title"])}">
 <meta property="og:description" content="{esc(t["meta_desc"])}">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{SITE}/deals/assets/starter-time-deal.jpg">
+<meta property="og:image" content="{SITE}/deals/assets/starter-time-deal.jpg?v=20261223b">
 <meta property="og:locale" content="{OG_LOCALE.get(code, 'en_US')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/markdown" href="https://shortsevolve.com/llms.txt">
@@ -5133,7 +5127,6 @@ def render_td_page(data, code, slot=None):
       <span class="brand-txt"><strong>EVOLVE GATE</strong><span>GLOBAL BOUTIQUE</span></span>
     </a>
     <span class="nav-spacer"></span>
-    {theme_btn(code)}
     <a class="nav-partner" href="/deals/partner/">{esc(ext["partner_short"])}</a>
   </div>
 </header>
@@ -5302,7 +5295,6 @@ def render_td_page(data, code, slot=None):
       <div class="td-tiers">
         {tiers_block}
       </div>
-      <p class="td-inc-up td-tier-up"><span class="td-inc-up-k">{esc(t["upgrade_kicker"])}</span><span class="td-inc-up-txt">{esc(t["upgrade_text"])}</span></p>
     </div>
   </section>
 
@@ -5334,16 +5326,6 @@ def render_td_page(data, code, slot=None):
   </section>
 
   {p2_block}
-  <section class="trust-bar" aria-label="{esc(t["pay_title"])}">
-    <div class="wrap trust-in">
-      <span class="trust-step"><b aria-hidden="true">1</b>{esc(t["step1"])}</span>
-      <span class="trust-arrow" aria-hidden="true">{arrow}</span>
-      <span class="trust-step"><b aria-hidden="true">2</b>{esc(t["step2"])}</span>
-      <span class="trust-arrow" aria-hidden="true">{arrow}</span>
-      <span class="trust-step"><b aria-hidden="true">3</b>{esc(t["step3"])}</span>
-    </div>
-  </section>
-
   <section class="faq-sec" id="faq" aria-labelledby="faqTitle">
     <div class="wrap">
       <div class="faq-wrap">
@@ -5518,7 +5500,6 @@ def render_td_page(data, code, slot=None):
 <script>window.__SE_TD__ = {js_data_txt};</script>
 {TD_JS}
 {MLO_JS}
-{THEME_JS}
 <script src="/config/se-track.js" defer></script>
 <script src="/config/se-chat.js" defer></script>
 </body>
@@ -5609,14 +5590,13 @@ def render_logo2_slot_page(data, slot2):
     return f'''<!doctype html>
 <html lang="ko" dir="ltr" data-theme="light">
 <head>
-{THEME_INIT}
 <script src="/config/se-lang-auto.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-SFYTT2GVT5');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4ECE0">
+<meta name="theme-color" content="#F7ECD2">
 {robots}
 <meta name="generator" content="{GENERATOR_MARK}">
 <title>{esc(lp.get("html_title", p2_title))}</title>
@@ -5644,7 +5624,6 @@ def render_logo2_slot_page(data, slot2):
       <span class="brand-txt"><strong>EVOLVE GATE</strong><span>GLOBAL BOUTIQUE</span></span>
     </a>
     <span class="nav-spacer"></span>
-    {theme_btn("ko")}
     <a class="nav-partner" href="/deals/partner/">{esc(ext["partner_short"])}</a>
   </div>
 </header>
@@ -5833,7 +5812,6 @@ def render_logo2_slot_page(data, slot2):
 {modal2_html}
 <script>window.__SE_TD__ = {js_data_txt};</script>
 {TD_JS}
-{THEME_JS}
 <script src="/config/se-track.js" defer></script>
 <script src="/config/se-chat.js" defer></script>
 </body>

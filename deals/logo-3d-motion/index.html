@@ -1,14 +1,13 @@
 <!doctype html>
 <html lang="ko" dir="ltr" data-theme="light">
 <head>
-<script>/* se-theme-init — 에볼브 게이트 기본: 라이트 · 3단계(그린→라이트→다크) se-theme */ (function(){var t='light';try{t=localStorage.getItem('se-theme')||'light';}catch(e){}if(t!=='light'&&t!=='green'&&t!=='dark'){t='light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <script src="/config/se-lang-auto.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SFYTT2GVT5');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4ECE0">
+<meta name="theme-color" content="#F7ECD2">
 <meta name="robots" content="index, follow">
 <meta name="generator" content="se-showroom-engine:slot-page">
 <title>에볼브 게이트 · 2호 전용 로고 + 5초 3D 모션 로고 단품 — 49,000원 | 쇼츠 에볼브</title>
@@ -42,13 +41,13 @@
 <style>  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 쇼룸 v3.0 (아이보리·샴페인 골드·딥 포레스트 · 에메랄드·골드 글래스 아틀리에) ── */
   :root{
     color-scheme: light;
-    --bg:#F4ECE0; --bg2:#EFE5D5; --paper:#FFFFFF; --card:#FBF7F0;
-    --ink:#172A24; --ink2:#2E423A; --muted:#5C5F50; --muted2:#6C6553;
-    --gold:#0A6F45; --gold2:#087A48; --gold-rgb:10,111,69; --gold2-rgb:8,122,72; --goldsoft:rgba(var(--gold-rgb),.10); --goldline:rgba(171,134,72,.44);
+    --bg:#F7ECD2; --bg2:#EFDFB9; --paper:#FFFDF7; --card:#FFF9EB;
+    --ink:#0D3528; --ink2:#234A3A; --muted:#5E6048; --muted2:#776848;
+    --gold:#6E5114; --gold2:#7C5C18; --gold-rgb:110,81,20; --gold2-rgb:124,92,24; --goldsoft:rgba(var(--gold2-rgb),.14); --goldline:rgba(156,118,36,.55);
     --coral:#C4452C; --coraldeep:#A8381F; --coralsoft:#FBEDE7; --coralink:#B03A22;
-    --line:rgba(110,88,54,.22); --line2:rgba(110,88,54,.10); --danger:#B3261E; --ok:#0A6F45;
-    --glass:rgba(255,253,248,.80); --glass-soft:rgba(255,253,248,.56); --glass-line:rgba(171,134,72,.36); --glass-hi:rgba(255,255,255,.92);
-    --glow-emerald:rgba(20,130,85,.08); --glow-gold:rgba(171,134,72,.12);
+    --line:rgba(110,82,40,.24); --line2:rgba(110,82,40,.10); --danger:#B3261E; --ok:#0D6B4A;
+    --glass:rgba(255,251,240,.82); --glass-soft:rgba(255,251,240,.58); --glass-line:rgba(156,118,36,.40); --glass-hi:rgba(255,255,255,.92);
+    --glow-emerald:rgba(13,107,74,.08); --glow-gold:rgba(156,118,36,.14);
     --grid-line:rgba(110,88,54,.05);
     --shadow:0 16px 40px rgba(80,58,28,.08);
     --shadow-lg:0 32px 78px rgba(80,58,28,.12);
@@ -59,6 +58,7 @@
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html,body{max-width:100%;overflow-x:clip}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -143,7 +143,7 @@
   .sec-head .kicker, .sec-kicker{width:100%; margin:0 0 4px; display:flex; align-items:center; gap:8px; font-size:10px; font-weight:800; letter-spacing:.2em; color:var(--gold2); line-height:1.5}
   .sec-idx{display:inline-grid; place-items:center; min-width:26px; height:21px; padding:0 6px; border-radius:7px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-family:var(--serif); font-size:10.5px; font-weight:800; letter-spacing:.04em; line-height:1}
   .sec-head h2{margin:0; font-size:clamp(20px,2.6vw,28px); line-height:1.28; letter-spacing:-.03em; font-weight:800; color:var(--ink); text-wrap:balance}
-  .sec-note{font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .sec-note{font-size:11.5px; font-weight:600; color:var(--muted2); min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word}
 
   /* ── 1 + 4 럭셔리 부티크 쇼케이스 (원테이블 카드) ── */
   .showcase{padding-top:24px}
@@ -867,7 +867,6 @@
       <span class="brand-txt"><strong>EVOLVE GATE</strong><span>GLOBAL BOUTIQUE</span></span>
     </a>
     <span class="nav-spacer"></span>
-    <div class="theme-switch" role="group" aria-label="Theme"><button type="button" data-se-theme="green" aria-pressed="false" aria-label="연한 그린" title="연한 그린"><i class="ts-dot ts-g" aria-hidden="true"></i><span>연한 그린</span></button><button type="button" data-se-theme="light" aria-pressed="false" aria-label="아이보리" title="아이보리"><i class="ts-dot ts-l" aria-hidden="true"></i><span>아이보리</span></button><button type="button" data-se-theme="dark" aria-pressed="false" aria-label="진한 군청" title="진한 군청"><i class="ts-dot ts-d" aria-hidden="true"></i><span>진한 군청</span></button></div>
     <a class="nav-partner" href="/deals/partner/">제휴사 입점 ↗</a>
   </div>
 </header>
@@ -919,7 +918,7 @@
           </div>
           <h3 class="td-name">[72시간 타임딜] 2호 · 전용 로고 + 5초 3D 모션 로고 단품</h3>
           <p class="td-line">로고와 5초 3D 모션 로고만 필요한 분을 위한 별개 단품입니다. 브랜드에 맞춘 전용 로고 1종과 5초 동안 살아 움직이는 3D 모션 로고 1종을 제작해 드립니다. 1호 스타터의 얼리버드 사은품과는 별개의 상품입니다.</p>
-          <p class="td-p2-note">※ 1호 스타터(99,000원)의 얼리버드 1~30번 사은품(전용 로고 + 5초 3D 모션 로고)과는 별개의 단품이며 중복 적용되지 않습니다. 로고와 5초 3D 모션 로고만 필요한 분을 위한 상품입니다.</p>
+          <p class="td-p2-note">※ 1호 스타터 얼리버드 사은품(전용 로고+5초 3D 모션 로고)과는 별개의 단품이며 중복 적용되지 않습니다.</p>
           <div class="td-price-row">
             <div>
               <p class="td-price-old"><span>정가</span> <s>100,000원</s></p>
@@ -1004,7 +1003,7 @@
           <p class="td-pay-desc">성함·연락처·이메일만 적으시면 2호 로고 단품 무료 예약이 접수됩니다. 예약 순서대로 이메일로 제작·결제 안내를 드립니다.</p>
           <div class="td-pay-price"><span>무료 예약</span><b>49,000원</b><s>100,000원</s></div>
           <p class="td-price-note">부가세 별도 · 72시간 타임딜 · 예약 후 이메일로 제작·결제 안내</p>
-          <p class="td-p2-note">※ 1호 스타터(99,000원)의 얼리버드 1~30번 사은품(전용 로고 + 5초 3D 모션 로고)과는 별개의 단품이며 중복 적용되지 않습니다. 로고와 5초 3D 모션 로고만 필요한 분을 위한 상품입니다.</p>
+          <p class="td-p2-note">※ 1호 스타터 얼리버드 사은품(전용 로고+5초 3D 모션 로고)과는 별개의 단품이며 중복 적용되지 않습니다.</p>
           <button class="btn" type="button" data-td2-open>2호 로고 단품 무료 예약하기 <span aria-hidden="true">&#8594;</span></button>
         </div>
         <div class="td-panel td-flow">
@@ -1104,7 +1103,7 @@
 </div>
 
 
-<script>window.__SE_TD__ = {"code": "ko", "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "hold": false, "days": [], "i18n": {"timer_running": "무료 예약 마감까지 남은 시간", "timer_before": "무료 예약 오픈까지 남은 시간", "timer_ended": "이번 무료 예약이 마감되었습니다", "timer_hold": "무료 예약 오픈 대기 · 최종 검수 후 개시", "timer_hold_window": "오픈 일정 · 최종 검수 후 공지", "now_prefix": "지금 예약하면", "ended_note": "이번 무료 예약은 마감되었습니다. 다음 예약을 기다려 주세요.", "day_label": "{n}일차", "day_now": "진행 중", "rev_cap": "수정 3회", "rev_n": "수정 {n}회", "delivery": "{n}시간 내 납품", "submit": "무료 예약 신청하기", "sending": "보내는 중…", "err_form": "성함·연락처·이메일을 확인해 주세요.", "err_agree": "개인정보 수집·이용 동의에 체크해 주세요.", "err_send": "지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.", "f_name": "성함", "f_phone": "연락처 (휴대폰 번호)", "f_email": "이메일", "f_memo": "남기실 말", "lock_before_title": "12월 23일 09:00 오픈 예정", "lock_before_desc": "무료 예약은 12월 23일 09:00(KST)에 열립니다. 오픈되면 이 신청서로 바로 예약할 수 있습니다.", "lock_ended_title": "이번 무료 예약이 마감되었습니다", "lock_ended_desc": "이번 72시간 타임딜 예약이 마감되었습니다. 다음 예약을 기다려 주세요.", "lock_hold_title": "무료 예약 오픈 대기 · 최종 검수 후 개시", "lock_hold_desc": "지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 무료 예약할 수 있습니다. 혜택과 조건은 오픈 시점에 동일하게 적용됩니다.", "review_count": "등록된 후기 {n}건", "review_type_review": "후기", "review_type_q": "질문", "review_anon": "익명", "review_helpful": "도움돼요", "review_helpful_on": "도움돼요 ✓", "review_err_content": "내용을 적어 주세요.", "review_err_agree": "개인정보 수집·이용 동의에 체크해 주세요.", "review_err_send": "지금 등록이 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 이메일로 보내 주세요.", "review_sending": "보내는 중…", "review_submit": "후기 · 질문 등록하기", "review_done": "접수되었습니다. 확인 후 게시해 드리겠습니다.", "units": ["일", "시간", "분", "초"], "rev_1": "수정 1회", "rev_2": ""}, "samples": {}, "reviews": [], "p2": {"kicker": "2호 상품 · 로고 단품 49,000원", "heading": "2호 · 전용 로고 + 5초 3D 모션 로고 단품", "note": "1호 스타터와는 별개로, 로고만 필요한 분을 위한 단품입니다.", "badge": "49,000원 · 로고 단품", "starter_note": "※ 1호 스타터(99,000원)의 얼리버드 1~30번 사은품(전용 로고 + 5초 3D 모션 로고)과는 별개의 단품이며 중복 적용되지 않습니다. 로고와 5초 3D 모션 로고만 필요한 분을 위한 상품입니다.", "price_note": "부가세 별도 · 72시간 타임딜 · 예약 후 이메일로 제작·결제 안내", "cta": "2호 로고 단품 무료 예약하기", "cta_note": "결제 0원 · 예약 순서대로 이메일로 제작·결제 안내", "modal_kicker": "2호 로고 단품 · 무료 예약", "modal_title": "2호 · 전용 로고 + 5초 3D 모션 로고 단품 무료 예약", "modal_desc": "성함·연락처·이메일만 적으시면 2호 로고 단품 무료 예약이 접수됩니다. 예약 순서대로 이메일로 제작·결제 안내를 드립니다.", "f_brand": "브랜드 / 업체명", "f_memo": "로고 참고 메모 (선택)", "memo_ph": "예: 희망 색상 / 로고 느낌 / 참고 이미지 유무", "submit": "2호 로고 단품 무료 예약하기", "done_title": "2호 로고 단품 무료 예약이 접수되었습니다", "done_desc": "예약 순서대로 이메일로 제작·결제 안내를 드리겠습니다."}, "p2title": "[72시간 타임딜] 2호 · 전용 로고 + 5초 3D 모션 로고 단품", "title": "[72시간 타임딜] 2호 · 전용 로고 + 5초 3D 모션 로고 단품", "mailSubject": "[2호 로고 단품 무료 예약]"};</script>
+<script>window.__SE_TD__ = {"code": "ko", "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "hold": false, "days": [], "i18n": {"timer_running": "무료 예약 마감까지 남은 시간", "timer_before": "무료 예약 오픈까지 남은 시간", "timer_ended": "이번 무료 예약이 마감되었습니다", "timer_hold": "무료 예약 오픈 대기 · 최종 검수 후 개시", "timer_hold_window": "오픈 일정 · 최종 검수 후 공지", "now_prefix": "지금 예약하면", "ended_note": "이번 무료 예약은 마감되었습니다. 다음 예약을 기다려 주세요.", "day_label": "{n}일차", "day_now": "진행 중", "rev_cap": "수정 3회", "rev_n": "수정 {n}회", "delivery": "{n}시간 내 납품", "submit": "무료 예약 신청하기", "sending": "보내는 중…", "err_form": "성함·연락처·이메일을 확인해 주세요.", "err_agree": "개인정보 수집·이용 동의에 체크해 주세요.", "err_send": "지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.", "f_name": "성함", "f_phone": "연락처 (휴대폰 번호)", "f_email": "이메일", "f_memo": "남기실 말", "lock_before_title": "12월 23일 09:00 오픈 예정", "lock_before_desc": "무료 예약은 12월 23일 09:00(KST)에 열립니다. 오픈되면 이 신청서로 바로 예약할 수 있습니다.", "lock_ended_title": "이번 무료 예약이 마감되었습니다", "lock_ended_desc": "이번 72시간 타임딜 예약이 마감되었습니다. 다음 예약을 기다려 주세요.", "lock_hold_title": "무료 예약 오픈 대기 · 최종 검수 후 개시", "lock_hold_desc": "지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 무료 예약할 수 있습니다. 혜택과 조건은 오픈 시점에 동일하게 적용됩니다.", "review_count": "등록된 후기 {n}건", "review_type_review": "후기", "review_type_q": "질문", "review_anon": "익명", "review_helpful": "도움돼요", "review_helpful_on": "도움돼요 ✓", "review_err_content": "내용을 적어 주세요.", "review_err_agree": "개인정보 수집·이용 동의에 체크해 주세요.", "review_err_send": "지금 등록이 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 이메일로 보내 주세요.", "review_sending": "보내는 중…", "review_submit": "후기 · 질문 등록하기", "review_done": "접수되었습니다. 확인 후 게시해 드리겠습니다.", "units": ["일", "시간", "분", "초"], "rev_1": "수정 1회", "rev_2": ""}, "samples": {}, "reviews": [], "p2": {"kicker": "2호 상품 · 로고 단품 49,000원", "heading": "2호 · 전용 로고 + 5초 3D 모션 로고 단품", "note": "로고만 필요한 분을 위한 별개 단품입니다.", "badge": "49,000원 · 로고 단품", "starter_note": "※ 1호 스타터 얼리버드 사은품(전용 로고+5초 3D 모션 로고)과는 별개의 단품이며 중복 적용되지 않습니다.", "price_note": "부가세 별도 · 72시간 타임딜 · 예약 후 이메일로 제작·결제 안내", "cta": "2호 로고 단품 무료 예약하기", "cta_note": "결제 0원 · 예약 순서대로 이메일로 제작·결제 안내", "modal_kicker": "2호 로고 단품 · 무료 예약", "modal_title": "2호 · 전용 로고 + 5초 3D 모션 로고 단품 무료 예약", "modal_desc": "성함·연락처·이메일만 적으시면 2호 로고 단품 무료 예약이 접수됩니다. 예약 순서대로 이메일로 제작·결제 안내를 드립니다.", "f_brand": "브랜드 / 업체명", "f_memo": "로고 참고 메모 (선택)", "memo_ph": "예: 희망 색상 / 로고 느낌 / 참고 이미지 유무", "submit": "2호 로고 단품 무료 예약하기", "done_title": "2호 로고 단품 무료 예약이 접수되었습니다", "done_desc": "예약 순서대로 이메일로 제작·결제 안내를 드리겠습니다."}, "p2title": "[72시간 타임딜] 2호 · 전용 로고 + 5초 3D 모션 로고 단품", "title": "[72시간 타임딜] 2호 · 전용 로고 + 5초 3D 모션 로고 단품", "mailSubject": "[2호 로고 단품 무료 예약]"};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 무료 예약 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 무료 예약 신청 · 후기/질문 ── */
@@ -1625,78 +1624,6 @@
   if (dockCta) dockCta.addEventListener('click', openModal);
 })();
 </script>
-
-  <script>/* se-theme-switch — 3단계 테마 [그린 | 라이트 | 다크] · 루프 green → light → dark → green (기본: 라이트) */
-  (function () {
-    var root = document.documentElement, KEY = 'se-theme';
-    var meta = document.querySelector('meta[name="theme-color"]');
-    var DEFAULT = 'light';
-    var LOOP = ['green', 'light', 'dark'];
-    var BG = { light: '#F4ECE0', green: '#E8F5EE', dark: '#0A192F' };
-    function norm(t) { return (t === 'light' || t === 'green' || t === 'dark') ? t : DEFAULT; }
-    function paint(t) {
-      t = norm(t);
-      root.setAttribute('data-theme', t);
-      if (meta) meta.setAttribute('content', BG[t]);
-      var list = document.querySelectorAll('[data-se-theme]');
-      for (var i = 0; i < list.length; i++) {
-        list[i].setAttribute('aria-pressed', list[i].getAttribute('data-se-theme') === t ? 'true' : 'false');
-      }
-      return t;
-    }
-    var list = document.querySelectorAll('[data-se-theme]');
-    for (var i = 0; i < list.length; i++) {
-      list[i].addEventListener('click', function () {
-        var t = paint(this.getAttribute('data-se-theme'));
-        try { localStorage.setItem(KEY, t); } catch (e) {}
-        if (window.gtag) { try { gtag('event', 'theme_switch', { theme: t, page: 'deals' }); } catch (e) {} }
-      });
-    }
-    var grp = document.querySelector('.theme-switch');
-    if (grp) grp.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var cur = norm(root.getAttribute('data-theme'));
-      var idx = LOOP.indexOf(cur) + (e.key === 'ArrowRight' ? 1 : LOOP.length - 1);
-      var t = paint(LOOP[idx % LOOP.length]);
-      try { localStorage.setItem(KEY, t); } catch (err) {}
-      var b = document.querySelector('[data-se-theme="' + t + '"]');
-      if (b) b.focus();
-      e.preventDefault();
-    });
-    paint(root.getAttribute('data-theme') || DEFAULT);
-  })();
-  </script>
-  <script>/* se-lang-menu — 14개국어 글롭 드롭다운 (버튼 1개 · 바깥 클릭/Esc 닫힘 · ↑↓ 이동) */
-  (function () {
-    var t = document.querySelector('.lang-toggle'), m = document.querySelector('.lang-menu');
-    if (!t || !m) return;
-    function setOpen(open) {
-      t.setAttribute('aria-expanded', open ? 'true' : 'false');
-      m.hidden = !open;
-    }
-    t.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var willOpen = t.getAttribute('aria-expanded') !== 'true';
-      setOpen(willOpen);
-      if (willOpen) { var cur = m.querySelector('a.active') || m.querySelector('a'); if (cur) cur.focus({ preventScroll: true }); }
-    });
-    document.addEventListener('click', function (e) {
-      if (!m.hidden && !m.contains(e.target) && !t.contains(e.target)) setOpen(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !m.hidden) { setOpen(false); t.focus(); }
-    });
-    m.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-      var links = Array.prototype.slice.call(m.querySelectorAll('a'));
-      var i = links.indexOf(document.activeElement);
-      if (i < 0) return;
-      e.preventDefault();
-      var n = e.key === 'ArrowDown' ? (i + 1) % links.length : (i - 1 + links.length) % links.length;
-      links[n].focus();
-    });
-  })();
-  </script>
 
 <script src="/config/se-track.js" defer></script>
 <script src="/config/se-chat.js" defer></script>
