@@ -30,13 +30,13 @@ ALL = ["ko"] + LANGS
 EXPECTED_HREFLANG = 1 + len(LANGS) + 1  # ko + 13 languages + x-default
 # new-language UI anchors (regression: all 7 new languages are really translated)
 NEW_UI = {
-    "de": ("Kostenlos vormerken ($0)", "Partner-Storefront-Bewerbung →", "Grün"),
-    "ar": ("حجز مجاني ($0)", "طلب انضمام الشركاء ←", "أخضر"),
-    "pt": ("Reserva Grátis ($0)", "Solicitação de Loja Parceira →", "Verde"),
-    "it": ("Prenotazione Gratuita ($0)", "Richiesta Negozio Partner →", "Chiaro"),
-    "th": ("จองฟรี ($0)", "สมัครเข้าร่วมพาร์ตเนอร์ →", "เขียว"),
-    "id": ("Reservasi Gratis ($0)", "Pengajuan Toko Partner →", "Hijau"),
-    "vi": ("Đặt Trước Miễn Phí ($0)", "Đăng Ký Gian Hàng Đối Tác →", "Xanh lá"),
+    "de": ("Kostenlos vormerken ($0)", "Partner-Storefront-Bewerbung →", "Sanftgrün"),
+    "ar": ("حجز مجاني ($0)", "طلب انضمام الشركاء ←", "أخضر ناعم"),
+    "pt": ("Reserva Grátis ($0)", "Solicitação de Loja Parceira →", "Verde suave"),
+    "it": ("Prenotazione Gratuita ($0)", "Richiesta Negozio Partner →", "Bianco"),
+    "th": ("จองฟรี ($0)", "สมัครเข้าร่วมพาร์ตเนอร์ →", "เขียวอ่อน"),
+    "id": ("Reservasi Gratis ($0)", "Pengajuan Toko Partner →", "Hijau lembut"),
+    "vi": ("Đặt Trước Miễn Phí ($0)", "Đăng Ký Gian Hàng Đối Tác →", "Xanh nhạt"),
 }
 # old "Manufacturer/Supplier" CTA wording that must be gone (제휴사 입점 용어 통일)
 OLD_PARTNER_CTA = ["Manufacturer Partnership", "メーカー出店申請", "厂家直供入驻",
