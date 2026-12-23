@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
@@ -9,10 +9,9 @@
   gtag('js', new Date());
   gtag('config', 'G-SFYTT2GVT5');
 </script>
-<script>/* se-theme-init — 3단계(그린·라이트·다크) se-theme 공유 */ (function(){var t="dark";try{t=localStorage.getItem("se-theme")||"dark";}catch(e){}if(t!=="light"&&t!=="green"&&t!=="dark"){t="dark";}document.documentElement.setAttribute("data-theme",t);})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0A192F">
+<meta name="theme-color" content="#E8F5EE">
   <meta name="description" content="월 이용료 0원, 평생 소장. C-5 모바일 명함(.vcf 연락처 저장·전화·카카오톡·오시는 길)과 C-6 링크 허브를 묶은 5링크 통합 링크허브(유튜브·인스타그램·틱톡·페이스북·블로그/홈페이지)를 C-5+C-6 묶음 런칭 특가 99,000원(부가세 별도 · 단품 각 10만 원)에 맞춤 제작합니다. 영업일 2~3일 완성, 평생 무료 호스팅 세팅, QR 코드 이미지 제공. 선착순 30명 얼리버드에게는 3색 전용 로고 + 5초 3D 모션 로고를 추가 증정합니다.">
   <link rel="canonical" href="https://shortsevolve.com/starter/">
   <link rel="alternate" hreflang="ko" href="https://shortsevolve.com/starter/">
@@ -103,57 +102,6 @@
        진한 군청 #0A192F · 웜 아이보리 #F4ECE0 · 연한 그린 #E8F5EE · 프레시 그린 #087A48 · 샴페인 골드 #D6B46C
        ============================================================ */
     :root {
-      color-scheme: dark;
-      --bg: #0A192F;
-      --bg-2: #0E2240;
-      --bg-3: #12294C;
-      --surface: rgba(244,247,251,.055);
-      --surface-2: rgba(244,247,251,.10);
-      --text: #F4F7FB;
-      --text-2: #C8D8EC;
-      --muted: #9FB4D0;
-      --faint: #859BB9;
-      --gold: #D6B46C;
-      --gold-2: #E6C98A;
-      --gold-rgb: 214,180,108;
-      --gold-2-rgb: 230,201,138;
-      --gold-soft: rgba(var(--gold-rgb),.14);
-      --line: rgba(244,247,251,.12);
-      --line-2: rgba(244,247,251,.22);
-      --line-gold: rgba(var(--gold-rgb),.36);
-      --btn-ink: #0B1E39;
-      --head-bg: rgba(10,25,47,.88);
-      --shadow: 0 30px 80px rgba(0,0,0,.55);
-      --glow: radial-gradient(900px 420px at 78% -8%, rgba(214,180,108,.14), transparent 62%), radial-gradient(800px 480px at 8% 22%, rgba(52,110,210,.20), transparent 64%);
-      --max: 1180px;
-      --radius: 20px;
-      --head-h: 72px;
-    }
-    html[data-theme="light"] {
-      color-scheme: light;
-      --bg: #F4ECE0;
-      --bg-2: #EFE5D5;
-      --bg-3: #FBF7F0;
-      --surface: #FFFFFF;
-      --surface-2: #EFE5D5;
-      --text: #172A24;
-      --text-2: #2E423A;
-      --muted: #5C5F50;
-      --faint: #6C6553;
-      --gold: #0A6F45;
-      --gold-2: #087A48;
-      --gold-rgb: 10,111,69;
-      --gold-2-rgb: 8,122,72;
-      --gold-soft: rgba(var(--gold-rgb),.10);
-      --line: rgba(110,88,54,.24);
-      --line-2: rgba(110,88,54,.38);
-      --line-gold: rgba(171,134,72,.44);
-      --btn-ink: #FFFFFF;
-      --head-bg: rgba(251,247,240,.92);
-      --shadow: 0 24px 60px rgba(80,58,28,.10);
-      --glow: radial-gradient(900px 420px at 78% -8%, rgba(171,134,72,.12), transparent 62%), radial-gradient(800px 480px at 8% 22%, rgba(16,120,80,.08), transparent 64%);
-    }
-    html[data-theme="green"] {
       color-scheme: light;
       --bg: #E8F5EE;
       --bg-2: #DDF0E6;
@@ -176,6 +124,9 @@
       --head-bg: rgba(244,251,248,.88);
       --shadow: 0 24px 60px rgba(10,45,33,.14);
       --glow: radial-gradient(900px 420px at 78% -8%, rgba(10,135,80,.10), transparent 62%), radial-gradient(800px 480px at 8% 22%, rgba(6,199,85,.08), transparent 64%);
+      --max: 1180px;
+      --radius: 20px;
+      --head-h: 72px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: calc(var(--head-h) + 16px); }
@@ -216,15 +167,6 @@
     .site-nav a:hover { color: var(--gold-2); }
     .site-nav a:hover::after { transform: scaleX(1); }
     .head-actions { display: flex; align-items: center; gap: 10px; }
-    .theme-switch { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; padding: 3px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); box-shadow: inset 0 1px 2px rgba(0,0,0,.06), 0 1px 0 rgba(255,255,255,.20); }
-    .theme-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 28px; padding: 0 10px 0 7px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 11px; font-weight: 800; letter-spacing: .01em; line-height: 1; cursor: pointer; white-space: nowrap; transition: background-color .18s ease, color .18s ease, box-shadow .18s ease; }
-    .theme-switch button:hover { color: var(--text); background: var(--surface-2); }
-    .theme-switch button[aria-pressed="true"] { background: var(--gold-soft); color: var(--gold-2); box-shadow: inset 0 0 0 1px var(--line-gold); }
-    .theme-switch .ts-dot { display: block; width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto; box-shadow: inset 0 0 0 1px rgba(8,30,24,.14), 0 0 0 1px rgba(255,255,255,.28); }
-    .theme-switch .ts-g { background: linear-gradient(135deg, #BFE6D3 0 50%, #FFFFFF 50% 100%); }
-    .theme-switch .ts-l { background: linear-gradient(135deg, #EFE5D5 0 50%, #C9A24D 50% 100%); }
-    .theme-switch .ts-d { background: linear-gradient(135deg, #0E2240 0 50%, #D6B46C 50% 100%); }
-    .theme-switch button[aria-pressed="true"] .ts-dot { box-shadow: inset 0 0 0 1px rgba(8,30,24,.16), 0 0 0 2px var(--gold-soft); }
     .head-cta { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--btn-ink); font-size: 13px; font-weight: 850; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 8px 22px rgba(var(--gold-rgb),.22); transition: transform .2s ease, box-shadow .2s ease; }
     .head-cta:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(var(--gold-rgb),.30); }
 
@@ -369,7 +311,7 @@
     .field-label { font-size: 12.5px; font-weight: 800; color: var(--text); }
     .field-req { font-size: 11px; font-weight: 850; color: var(--gold-2); letter-spacing: .06em; }
     .field-opt { font-size: 11px; font-weight: 750; color: var(--muted); letter-spacing: .06em; }
-    .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text); font: inherit; font-size: 16px; line-height: 1.5; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: #FFFFFF; color: var(--text); font: inherit; font-size: 16px; line-height: 1.5; }
     .field textarea { min-height: 108px; resize: vertical; }
     .field input::placeholder, .field textarea::placeholder { color: var(--faint); }
     .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: #E0625A; box-shadow: 0 0 0 2px rgba(224,98,90,.18); }
@@ -385,14 +327,6 @@
     .links-lbl { margin: 2px 0 0; font-size: 12px; font-weight: 850; color: var(--text-2); letter-spacing: .02em; }
     .logo-note { margin: 0; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--line-gold); background: var(--bg-2); font-size: 12px; line-height: 1.6; color: var(--text-2); }
     .apply-form .f-row .field { min-width: 0; }
-    html[data-theme="green"] .field input, html[data-theme="green"] .field select, html[data-theme="green"] .field textarea { background: #FFFFFF; }
-    html[data-theme="light"] .field input, html[data-theme="light"] .field select, html[data-theme="light"] .field textarea { background: #FFFDF9; }
-    html[data-theme="light"] .field input::placeholder, html[data-theme="light"] .field textarea::placeholder { color: #6C6553; }
-    html[data-theme="light"] .field input, html[data-theme="light"] .field select, html[data-theme="light"] .field textarea { background: #FFFDF9; }
-    html[data-theme="light"] .field input::placeholder, html[data-theme="light"] .field textarea::placeholder { color: #6C6553; }
-    html[data-theme="light"] .field input, html[data-theme="light"] .field select, html[data-theme="light"] .field textarea { background: #FFFDF9; }
-    html[data-theme="light"] .field input::placeholder, html[data-theme="light"] .field textarea::placeholder { color: #6C6553; }
-    html[data-theme="light"] .field input, html[data-theme="light"] .field select, html[data-theme="light"] .field textarea { background: #FFFFFF; }
     .form-error { margin: 0; font-size: 12.5px; font-weight: 750; color: #E0625A; }
     .submit-btn { width: 100%; min-height: 54px; border-radius: 14px; border: 0; background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--btn-ink); font: inherit; font-size: 15px; font-weight: 850; letter-spacing: -.01em; cursor: pointer; box-shadow: 0 14px 30px rgba(var(--gold-rgb),.22); transition: transform .15s ease; }
     .submit-btn:hover { transform: translateY(-1px); }
@@ -451,7 +385,6 @@
       .m-sec-nav::-webkit-scrollbar { display: none; }
       .m-sec-nav a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); font-size: 12.5px; font-weight: 800; color: var(--text-2); white-space: nowrap; }
       .m-sec-nav a:active { color: var(--gold-2); border-color: var(--line-gold); }
-      .theme-switch button { min-width: 44px; min-height: 44px; padding: 0 8px; }
       .head-cta { height: 44px; }
       .hero { padding-top: 44px; }
       .hero-grid { grid-template-columns: 1fr; gap: 34px; }
@@ -466,9 +399,6 @@
       .wrap { width: calc(100% - 36px); }
       .sec { padding-top: 60px; }
       .sec:last-of-type { padding-bottom: 60px; }
-      .theme-switch { padding: 2px; gap: 1px; }
-      .theme-switch button { min-width: 44px; min-height: 44px; padding: 0 6px; }
-      .theme-switch button span { display: none; }
       .head-cta { height: 44px; padding: 0 13px; font-size: 12.5px; }
       .head-inner { gap: 8px; }
       .brand { gap: 8px; }
@@ -504,11 +434,6 @@
         <a href="#faq">자주 묻는 질문</a>
       </nav>
       <div class="head-actions">
-        <div class="theme-switch" role="group" aria-label="테마 선택 (연한 그린·화이트·진한 그린)">
-          <button type="button" data-se-theme="green" aria-pressed="false" aria-label="연한 그린 테마" title="연한 그린 — 민트 그린 바탕에 화이트 카드"><i class="ts-dot ts-g" aria-hidden="true"></i><span>연한 그린</span></button>
-          <button type="button" data-se-theme="light" aria-pressed="false" aria-label="아이보리 테마" title="아이보리 — 웜 아이보리 바탕에 프레시 그린·골드 포인트"><i class="ts-dot ts-l" aria-hidden="true"></i><span>아이보리</span></button>
-          <button type="button" data-se-theme="dark" aria-pressed="false" aria-label="진한 군청 테마" title="진한 군청 — 미드나잇 네이비·샴페인 골드"><i class="ts-dot ts-d" aria-hidden="true"></i><span>진한 군청</span></button>
-        </div>
         <a class="head-cta" href="#apply">99,000원 신청</a>
       </div>
     </div>
@@ -579,20 +504,32 @@
       </div>
     </section>
 
-    <!-- ── 쇼츠 에볼브 사이트 연결 (B2B · 2트랙) ── -->
+    <!-- ── 쇼츠 에볼브 사이트 연결 (B2B · 3트랙) ── -->
     <section class="sec fam-sec" id="family" aria-labelledby="familyTitle">
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker">SHORTS EVOLVE · 2 TRACKS</p>
+          <p class="kicker">SHORTS EVOLVE · 3 TRACKS</p>
           <h2 class="sec-title" id="familyTitle">쇼츠 에볼브의 다른 페이지도 둘러보세요</h2>
           <p class="sec-desc">스타터는 쇼츠 에볼브의 첫 단품입니다. 브랜드가 커지시면 아래 페이지에서 이어서 확인하실 수 있습니다.</p>
         </header>
         <div class="fam-grid">
+          <a class="prev-card" href="../">
+            <span class="prev-tag">① TRACK 1</span>
+            <h3>쇼츠 에볼브 공식 홈</h3>
+            <p>17초 쇼츠 영상 제작 · 대표 작업 · 가격 · 상담</p>
+            <span class="prev-url">shortsevolve.com <span aria-hidden="true">→</span></span>
+          </a>
           <a class="prev-card" href="../deals/">
             <span class="prev-tag">② TRACK 2</span>
             <h3>에볼브 게이트</h3>
-            <p>14개국어 글로벌 쇼룸 포털 · 무료 오픈 알림 예약</p>
+            <p>14개국어 글로벌 쇼룸 · 1호 무료 예약</p>
             <span class="prev-url">/deals/ <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="prev-card" href="../builder/">
+            <span class="prev-tag">③ TRACK 3</span>
+            <h3>넥스트 에볼브</h3>
+            <p>셀프 웹 빌더 · 47만 원 · 7일 무료 체험</p>
+            <span class="prev-url">/builder/ <span aria-hidden="true">→</span></span>
           </a>
           <a class="prev-card" href="../hub/">
             <span class="prev-tag">LINK HUB</span>
@@ -605,12 +542,6 @@
             <h3>디지털 명함</h3>
             <p>.vcf 연락처 저장 · 전화 · 카카오톡 · QR 코드</p>
             <span class="prev-url">/card/ <span aria-hidden="true">→</span></span>
-          </a>
-          <a class="prev-card" href="../">
-            <span class="prev-tag">① TRACK 1</span>
-            <h3>쇼츠 에볼브 공식 홈</h3>
-            <p>17초 쇼츠 영상 제작 · 대표 작업 · 가격 · 상담</p>
-            <span class="prev-url">shortsevolve.com <span aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>
@@ -982,48 +913,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- 3단계 테마 스위처 [그린 | 라이트 | 다크] — 본진·명함 페이지와 같은 se-theme 공유 -->
-  <script>/* se-theme-switch — 3단계 테마 [그린 | 라이트 | 다크] · 루프 green → light → dark → green (기본: 다크) */
-  (function(){
-    var root = document.documentElement, KEY = 'se-theme';
-    var meta = document.querySelector('meta[name="theme-color"]');
-    var DEFAULT = 'dark';
-    var LOOP = ['green', 'light', 'dark'];
-    var BG = { dark: '#0A192F', green: '#E8F5EE', light: '#F4ECE0' };
-    function norm(t){ return (t === 'light' || t === 'green' || t === 'dark') ? t : DEFAULT; }
-    function paint(t){
-      t = norm(t);
-      root.setAttribute('data-theme', t);
-      if (meta) meta.setAttribute('content', BG[t]);
-      var list = document.querySelectorAll('[data-se-theme]');
-      for (var i = 0; i < list.length; i++) {
-        list[i].setAttribute('aria-pressed', list[i].getAttribute('data-se-theme') === t ? 'true' : 'false');
-      }
-      return t;
-    }
-    var list = document.querySelectorAll('[data-se-theme]');
-    for (var i = 0; i < list.length; i++) {
-      list[i].addEventListener('click', function(){
-        var t = paint(this.getAttribute('data-se-theme'));
-        try { localStorage.setItem(KEY, t); } catch (e) {}
-        if (window.gtag) { try { gtag('event', 'theme_switch', { theme: t, page: location.pathname }); } catch (e) {} }
-      });
-    }
-    var grp = document.querySelector('.theme-switch');
-    if (grp) grp.addEventListener('keydown', function(e){
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var cur = norm(root.getAttribute('data-theme'));
-      var idx = LOOP.indexOf(cur) + (e.key === 'ArrowRight' ? 1 : LOOP.length - 1);
-      var t = paint(LOOP[idx % LOOP.length]);
-      try { localStorage.setItem(KEY, t); } catch (err) {}
-      var b = document.querySelector('[data-se-theme="' + t + '"]');
-      if (b) b.focus();
-      e.preventDefault();
-    });
-    paint(root.getAttribute('data-theme') || DEFAULT);
-  })();
-  </script>
 
   <!-- 토스트 + 원터치 계좌번호 복사 -->
   <script>
