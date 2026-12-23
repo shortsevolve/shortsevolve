@@ -18,8 +18,7 @@
     if (q) return q;
     var dl = norm(el && el.getAttribute ? el.getAttribute('data-lang') : '');
     if (dl) return dl;
-    var hl = norm(document.documentElement.getAttribute('lang'));
-    if (hl) return hl;
+    try { if (/(googlebot|bingbot|gptbot|oai-searchbot|claudebot|perplexitybot|ccbot|yandexbot|baiduspider|duckduckbot|applebot|facebookexternalhit|twitterbot|slackbot|discordbot|telegrambot|whatsapp|crawler|spider|crawling)/i.test(navigator.userAgent || '')) return 'ko'; } catch (e) {}
     try {
       var s = norm(localStorage.getItem('se_lang_manual')) || norm(localStorage.getItem('se-check-lang'));
       if (s) return s;
@@ -30,6 +29,8 @@
       var n2 = norm(navigator.language);
       if (n2) return n2;
     } catch (e) {}
+    var hl = norm(document.documentElement.getAttribute('lang'));
+    if (hl) return hl;
     return 'ko';
   }
   window.SETrialI18n = {
