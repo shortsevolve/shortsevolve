@@ -1668,6 +1668,7 @@ def render_lang_page(data, code, ui):
 <html lang="{code}" dir="{direction}" data-theme="light">
 <head>
 {THEME_INIT}
+<script src="/config/se-lang-auto.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7FAF8">
@@ -2002,6 +2003,7 @@ def render_ko_slot_page(data, s):
 <html lang="ko" data-theme="light">
 <head>
 {THEME_INIT}
+<script src="/config/se-lang-auto.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="generator" content="{GENERATOR_MARK}">
@@ -2104,6 +2106,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
 <html lang="ko" data-theme="light">
 <head>
 <script>/* se-theme-init — 에볼브 게이트 기본: 라이트 · 3단계(그린→라이트→다크) se-theme */ (function(){var t='light';try{t=localStorage.getItem('se-theme')||'light';}catch(e){}if(t!=='light'&&t!=='green'&&t!=='dark'){t='light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+<script src="/config/se-lang-auto.js"></script>
 <script>/* 한 번 B2B 입점 링크(#oneclick)로 들어온 담당자를 전용 페이지로 안내 */
 (function(){var h=(location.hash||"").toLowerCase();if(h==="#oneclick"||h==="#listform"||h==="#b2b"||h==="#partner"||h==="#partner-fee"){try{location.replace("partner/"+h);}catch(e){}}})();
 </script>
@@ -4512,6 +4515,7 @@ def render_td_page(data, code, slot=None):
 <html lang="{code}" dir="{direction}" data-theme="light">
 <head>
 {THEME_INIT}
+<script src="/config/se-lang-auto.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-SFYTT2GVT5');</script>
@@ -5019,6 +5023,7 @@ def render_logo2_slot_page(data, slot2):
 <html lang="ko" dir="ltr" data-theme="light">
 <head>
 {THEME_INIT}
+<script src="/config/se-lang-auto.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-SFYTT2GVT5');</script>
