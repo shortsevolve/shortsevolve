@@ -18,6 +18,14 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://shortsevolve.com/builder/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/builder/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/builder/"/>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://shortsevolve.com/check/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/check/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/global/"/>
