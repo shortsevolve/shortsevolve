@@ -16,7 +16,7 @@
     "logo": "https://shortsevolve.com/deals/assets/logo.jpg",
     "country": "KR",
     "max_products": 5,
-    "description": "쇼츠 에볼브 자체 디지털 상품 2종 — 1호 7개국어 디지털 명함 + 링크허브 1+1 스타터(99,000원) · 2호 전용 로고 + 5초 3D 모션 로고 단품(49,000원) · 72시간 타임딜"
+    "description": "쇼츠 에볼브 자체 디지털 상품 2종 — 1호 14개국어 디지털 명함 + 링크허브 1+1 스타터(99,000원) · 2호 전용 로고 + 5초 3D 모션 로고 단품(49,000원) · 72시간 타임딜"
   },
   "rotation": {
     "mode": "one_table",
@@ -58,60 +58,60 @@
       },
       "i18n": {
         "ko": {
-          "title": "[72시간 타임딜] 7개국어 디지털 명함 + 링크허브 1+1 스타터",
-          "line": "7개국어 모바일 명함(.vcf 연락처 저장·전화·카카오톡·오시는 길)과 5링크 통합 링크허브를 1+1로 묶은 스타터 키트. 선착순 30명 얼리버드에게 3색 전용 로고 + 5초 3D 모션 로고를 추가 증정합니다. 월 이용료 0원·평생 소장, 3단계 테마와 QR 코드까지 포함됩니다."
+          "title": "[72시간 타임딜] 14개국어 디지털 명함 + 링크허브 1+1 스타터",
+          "line": "14개국어 모바일 명함(.vcf 연락처 저장·전화·카카오톡·오시는 길)과 5링크 통합 링크허브를 1+1로 묶은 스타터 키트. 선착순 30명 얼리버드에게 3색 전용 로고 + 5초 3D 모션 로고를 추가 증정합니다. 월 이용료 0원·평생 소장, 3단계 테마와 QR 코드까지 포함됩니다."
         },
         "en": {
-          "title": "[72-Hour Time Deal] 7-Language Digital Business Card + Link Hub 1+1 Starter",
-          "line": "A starter kit pairing a 7-language mobile business card (.vcf save, call, KakaoTalk, directions) with a 5-link hub in a 1+1 bundle. The first 30 early-bird customers also get a custom 3-color logo + a 5-second 3D motion logo free. $0 monthly fee, lifetime ownership, 3 theme tones and a QR code included."
+          "title": "[72-Hour Time Deal] 14-Language Digital Business Card + Link Hub 1+1 Starter",
+          "line": "A starter kit pairing a 14-language mobile business card (.vcf save, call, KakaoTalk, directions) with a 5-link hub in a 1+1 bundle. The first 30 early-bird customers also get a custom 3-color logo + a 5-second 3D motion logo free. $0 monthly fee, lifetime ownership, 3 theme tones and a QR code included."
         },
         "ja": {
-          "title": "【72時間タイムセール】7言語デジタル名刺 + リンクハブ 1+1 スターター",
-          "line": "7言語のモバイル名刺（.vcf連絡先保存・電話・KakaoTalk・道案内）と5リンク統合リンクハブを1+1で束ねたスターターキット。月額0円・生涯保有、3段階テーマとQRコード付き。"
+          "title": "【72時間タイムセール】14言語デジタル名刺 + リンクハブ 1+1 スターター",
+          "line": "14言語のモバイル名刺（.vcf連絡先保存・電話・KakaoTalk・道案内）と5リンク統合リンクハブを1+1で束ねたスターターキット。月額0円・生涯保有、3段階テーマとQRコード付き。"
         },
         "zh": {
-          "title": "【72小时限时特卖】7语种电子名片 + 链接中心 1+1 入门套装",
-          "line": "7语种手机名片（.vcf 一键保存联系人·电话·KakaoTalk·路线导航）与5链接聚合中心 1+1 组合的入门套装。月费0元·终身拥有，含3档主题与二维码。"
+          "title": "【72小时限时特卖】14语种电子名片 + 链接中心 1+1 入门套装",
+          "line": "14语种手机名片（.vcf 一键保存联系人·电话·KakaoTalk·路线导航）与5链接聚合中心 1+1 组合的入门套装。月费0元·终身拥有，含3档主题与二维码。"
         },
         "es": {
-          "title": "[Oferta 72 horas] Tarjeta digital 7 idiomas + Hub de enlaces 1+1 Starter",
-          "line": "Kit starter que combina una tarjeta de visita móvil en 7 idiomas (guardar .vcf, llamar, KakaoTalk, cómo llegar) con un hub de 5 enlaces en pack 1+1. Cuota mensual $0, para siempre, 3 temas y código QR incluidos."
+          "title": "[Oferta 72 horas] Tarjeta digital 14 idiomas + Hub de enlaces 1+1 Starter",
+          "line": "Kit starter que combina una tarjeta de visita móvil en 14 idiomas (guardar .vcf, llamar, KakaoTalk, cómo llegar) con un hub de 5 enlaces en pack 1+1. Cuota mensual $0, para siempre, 3 temas y código QR incluidos."
         },
         "fr": {
-          "title": "[Offre 72 heures] Carte de visite numérique 7 langues + Hub de liens 1+1 Starter",
-          "line": "Kit starter associant une carte de visite mobile en 7 langues (enregistrer le .vcf, appeler, KakaoTalk, itinéraire) et un hub de 5 liens en pack 1+1. 0 $ de mensualité, à vie, 3 thèmes et QR code inclus."
+          "title": "[Offre 72 heures] Carte de visite numérique 14 langues + Hub de liens 1+1 Starter",
+          "line": "Kit starter associant une carte de visite mobile en 14 langues (enregistrer le .vcf, appeler, KakaoTalk, itinéraire) et un hub de 5 liens en pack 1+1. 0 $ de mensualité, à vie, 3 thèmes et QR code inclus."
         },
         "hi": {
-          "title": "[72-घंटे टाइम डील] 7-भाषा डिजिटल विज़िटिंग कार्ड + लिंक हब 1+1 स्टार्टर",
-          "line": "7 भाषाओं में मोबाइल विज़िटिंग कार्ड (.vcf सेव, कॉल, KakaoTalk, रास्ता) और 5-लिंक हब का 1+1 स्टार्टर किट। मासिक शुल्क $0, आजीवन, 3 थीम टोन और QR कोड शामिल।"
+          "title": "[72-घंटे टाइम डील] 14-भाषा डिजिटल विज़िटिंग कार्ड + लिंक हब 1+1 स्टार्टर",
+          "line": "14 भाषाओं में मोबाइल विज़िटिंग कार्ड (.vcf सेव, कॉल, KakaoTalk, रास्ता) और 5-लिंक हब का 1+1 स्टार्टर किट। मासिक शुल्क $0, आजीवन, 3 थीम टोन और QR कोड शामिल।"
         },
         "de": {
-          "title": "[72-Stunden-Deal] Digitale Visitenkarte 7 Sprachen + Link-Hub 1+1 Starter",
-          "line": "Starter-Kit aus mobiler Visitenkarte in 7 Sprachen (.vcf speichern, Anruf, KakaoTalk, Anfahrt) und 5-Link-Hub als 1+1. 0 $ Monatsgebühr, lebenslang, 3 Farbthemen und QR-Code inklusive."
+          "title": "[72-Stunden-Deal] Digitale Visitenkarte 14 Sprachen + Link-Hub 1+1 Starter",
+          "line": "Starter-Kit aus mobiler Visitenkarte in 14 Sprachen (.vcf speichern, Anruf, KakaoTalk, Anfahrt) und 5-Link-Hub als 1+1. 0 $ Monatsgebühr, lebenslang, 3 Farbthemen und QR-Code inklusive."
         },
         "ar": {
-          "title": "[عرض 72 ساعة] بطاقة عمل رقمية بـ7 لغات + مركز روابط 1+1 للبداية",
-          "line": "حزمة بداية تجمع بطاقة عمل هاتفية بـ7 لغات (حفظ جهة الاتصال .vcf، اتصال، KakaoTalk، الاتجاهات) مع مركز روابط من 5 روابط بتركيبة 1+1. رسوم شهرية 0 دولار، ملكية دائمة، 3 ثيمات ورمز QR مشمول."
+          "title": "[عرض 72 ساعة] بطاقة عمل رقمية بـ14 لغة + مركز روابط 1+1 للبداية",
+          "line": "حزمة بداية تجمع بطاقة عمل هاتفية بـ14 لغة (حفظ جهة الاتصال .vcf، اتصال، KakaoTalk، الاتجاهات) مع مركز روابط من 5 روابط بتركيبة 1+1. رسوم شهرية 0 دولار، ملكية دائمة، 3 ثيمات ورمز QR مشمول."
         },
         "pt": {
-          "title": "[Oferta 72 horas] Cartão digital 7 idiomas + Hub de links 1+1 Starter",
-          "line": "Kit starter que une cartão de visita móvel em 7 idiomas (salvar .vcf, ligar, KakaoTalk, direções) e hub de 5 links em 1+1. Mensalidade $0, para sempre, 3 temas e QR code incluídos."
+          "title": "[Oferta 72 horas] Cartão digital 14 idiomas + Hub de links 1+1 Starter",
+          "line": "Kit starter que une cartão de visita móvel em 14 idiomas (salvar .vcf, ligar, KakaoTalk, direções) e hub de 5 links em 1+1. Mensalidade $0, para sempre, 3 temas e QR code incluídos."
         },
         "it": {
-          "title": "[Offerta 72 ore] Biglietto digitale 7 lingue + Hub di link 1+1 Starter",
-          "line": "Kit starter che unisce biglietto da visita mobile in 7 lingue (salva .vcf, chiama, KakaoTalk, indicazioni) e hub da 5 link in 1+1. Canone $0, per sempre, 3 temi e QR code inclusi."
+          "title": "[Offerta 72 ore] Biglietto digitale 14 lingue + Hub di link 1+1 Starter",
+          "line": "Kit starter che unisce biglietto da visita mobile in 14 lingue (salva .vcf, chiama, KakaoTalk, indicazioni) e hub da 5 link in 1+1. Canone $0, per sempre, 3 temi e QR code inclusi."
         },
         "th": {
-          "title": "[ดีล 72 ชั่วโมง] นามบัตรดิจิทัล 7 ภาษา + ฮับลิงก์ 1+1 สตาร์ทเตอร์",
-          "line": "ชุดสตาร์ทเตอร์ที่รวมนามบัตรมือถือ 7 ภาษา (บันทึก .vcf·โทร·KakaoTalk·เส้นทาง) กับฮับ 5 ลิงก์แบบ 1+1 ค่าบริการรายเดือน $0 เป็นเจ้าของตลอดชีพ พร้อม 3 ธีมและ QR โค้ด"
+          "title": "[ดีล 72 ชั่วโมง] นามบัตรดิจิทัล 14 ภาษา + ฮับลิงก์ 1+1 สตาร์ทเตอร์",
+          "line": "ชุดสตาร์ทเตอร์ที่รวมนามบัตรมือถือ 14 ภาษา (บันทึก .vcf·โทร·KakaoTalk·เส้นทาง) กับฮับ 5 ลิงก์แบบ 1+1 ค่าบริการรายเดือน $0 เป็นเจ้าของตลอดชีพ พร้อม 3 ธีมและ QR โค้ด"
         },
         "id": {
-          "title": "[Promo 72 Jam] Kartu Nama Digital 7 Bahasa + Hub Tautan 1+1 Starter",
-          "line": "Kit starter yang menggabungkan kartu nama ponsel 7 bahasa (simpan .vcf, telepon, KakaoTalk, rute) dan hub 5 tautan dalam paket 1+1. Biaya bulanan $0, milik selamanya, 3 tema dan kode QR termasuk."
+          "title": "[Promo 72 Jam] Kartu Nama Digital 14 Bahasa + Hub Tautan 1+1 Starter",
+          "line": "Kit starter yang menggabungkan kartu nama ponsel 14 bahasa (simpan .vcf, telepon, KakaoTalk, rute) dan hub 5 tautan dalam paket 1+1. Biaya bulanan $0, milik selamanya, 3 tema dan kode QR termasuk."
         },
         "vi": {
-          "title": "[Ưu đãi 72 giờ] Danh thiếp số 7 ngôn ngữ + Hub liên kết 1+1 Starter",
-          "line": "Bộ starter kết hợp danh thiếp di động 7 ngôn ngữ (lưu .vcf, gọi, KakaoTalk, chỉ đường) và hub 5 liên kết theo combo 1+1. Phí hàng tháng $0, sở hữu trọn đời, có 3 giao diện và mã QR."
+          "title": "[Ưu đãi 72 giờ] Danh thiếp số 14 ngôn ngữ + Hub liên kết 1+1 Starter",
+          "line": "Bộ starter kết hợp danh thiếp di động 14 ngôn ngữ (lưu .vcf, gọi, KakaoTalk, chỉ đường) và hub 5 liên kết theo combo 1+1. Phí hàng tháng $0, sở hữu trọn đời, có 3 giao diện và mã QR."
         }
       }
     },
