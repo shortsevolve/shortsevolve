@@ -3696,7 +3696,7 @@ TD_CSS = r"""
 
 TD_JS = r"""
 <script>
-/* ── 1호 72시간 타임딜: 무료 예약 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 무료 예약 신청 · 후기/질문 ── */
+/* ── 1호 72시간 타임딜: 24시간 먼저 써 보고 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 24시간 체험 신청 · 후기/질문 ── */
 (function () {
   'use strict';
   var TD = window.__SE_TD__ || {};
@@ -3965,7 +3965,7 @@ TD_JS = r"""
     });
   }
 
-  /* ── 2호 로고 단품 무료 예약 모달 ── */
+  /* ── 2호 시안 확인 후 결제 신청 모달 ── */
   var modal2 = document.getElementById('tdModal2');
   if (modal2) {
     var P2 = TD.p2 || {};
@@ -4038,16 +4038,16 @@ TD_JS = r"""
         return;
       }
       var payload2 = {
-        _subject: '[2호 로고 단품 무료 예약] ' + p2Title + ' — ' + name,
+        _subject: '[2호 시안 확인 신청] ' + p2Title + ' — ' + name,
         _gotcha: '',
-        '신청 구분': '에볼브 게이트 2호 로고 단품 무료 예약',
+        '신청 구분': '에볼브 게이트 2호 시안 확인 신청',
         '상품': 'SE-TD-02 ' + p2Title,
         '성함': name,
         '휴대폰 번호': phone,
         '이메일': email,
         '브랜드/업체명': brand || '-',
         '로고 참고 메모': memo || '-',
-        '신청 위치': 'deals 2호 로고 단품 (' + TD.code + ')',
+        '신청 위치': 'deals 2호 시안 확인 (' + TD.code + ')',
         '개인정보 동의': '동의',
         email: email, name: name, phone: phone
       };
@@ -4068,7 +4068,7 @@ TD_JS = r"""
         if (fallbackMail2) {
           var body2 = 'SE-TD-02 ' + p2Title + '\n' + I.f_name + ': ' + name + '\n' + I.f_phone + ': ' + phone + '\n' + I.f_email + ': ' + email +
             '\n' + (P2.f_brand || '') + ': ' + (brand || '-') + '\n' + (P2.f_memo || '') + ': ' + (memo || '-');
-          fallbackMail2.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent('[2호 로고 단품 무료 예약] ' + p2Title) + '&body=' + encodeURIComponent(body2);
+          fallbackMail2.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent('[2호 시안 확인 신청] ' + p2Title) + '&body=' + encodeURIComponent(body2);
         }
       }
     });
@@ -4157,7 +4157,7 @@ TD_JS = r"""
     var payload = {
       _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
       _gotcha: '',
-      '신청 구분': '에볼브 게이트 1호 무료 예약',
+      '신청 구분': '에볼브 게이트 1호 24시간 체험 신청',
       '상품': TD.title,
       '성함': name,
       '휴대폰 번호': phone,
@@ -4173,7 +4173,7 @@ TD_JS = r"""
       '블로그/홈페이지': web || '-',
       '희망 테마': theme || '-',
       '남기실 말': memo || '-',
-      '신청 위치': 'deals 무료 예약 (' + TD.code + ')',
+      '신청 위치': 'deals 24시간 체험 신청 (' + TD.code + ')',
       '개인정보 동의': '동의',
       email: email, name: name, phone: phone
     };
@@ -4289,7 +4289,7 @@ def _td2_jsonld(data, slot2, code, canonical):
 
 
 def _td2_modal_html(t, p2):
-    """2호 로고 단품 무료 예약 모달 (14개국어 공용) — 잠금 안내 패널 포함."""
+    """2호 시안 확인 후 결제 신청 모달 (14개국어 공용) — 잠금 안내 패널 포함."""
     return f'''<div class="modal" id="tdModal2" role="dialog" aria-modal="true" aria-labelledby="td2ModalTitle" aria-hidden="true">
   <div class="panel" role="document">
     <button class="panel-x" type="button" aria-label="{esc(t["close"])}" data-td2-close>✕</button>
@@ -4355,7 +4355,7 @@ MLO_I18N = {
     "cLbl": "내 상호 입력해 보기",
     "cPh": "예: 강남스마일치과",
     "cBtn": "3초 3D 미리보기",
-    "cNote": "미리보기 속 로고가 실제로 움직이는 스타일입니다. 정식 파일(고해상도 PNG·MP4 클린본)은 무료 예약 후 입금 확인 뒤 전달됩니다.",
+    "cNote": "미리보기 속 로고가 실제로 움직이는 스타일입니다. 정식 파일(고해상도 PNG·MP4 클린본)은 신청 후 입금 확인 뒤 전달됩니다.",
     "pick": "이 스타일로 예약하기 →",
     "memo": "3D 모션 로고 희망 스타일: ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4379,7 +4379,7 @@ MLO_I18N = {
     "cLbl": "Type your brand name",
     "cPh": "e.g. Smile Dental",
     "cBtn": "3s 3D preview",
-    "cNote": "The logo you see here is the actual style in motion. The official file (high-res PNG · clean MP4) is delivered after free reservation and payment confirmation.",
+    "cNote": "The logo you see here is the actual style in motion. The official file (high-res PNG · clean MP4) is delivered after application and payment confirmation.",
     "pick": "Reserve with this style →",
     "memo": "Preferred 3D motion logo style: ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4403,7 +4403,7 @@ MLO_I18N = {
     "cLbl": "自社名を入力して体験",
     "cPh": "例：江南歯科",
     "cBtn": "3秒3Dプレビュー",
-    "cNote": "プレビューに映るロゴが実際に動くスタイルです。正式ファイル（高解像度PNG・クリーンMP4）は無料予約後、入金確認後に納品します。",
+    "cNote": "プレビューに映るロゴが実際に動くスタイルです。正式ファイル（高解像度PNG・クリーンMP4）はお申し込み後、入金確認後に納品します。",
     "pick": "このスタイルで予約する →",
     "memo": "希望3Dモーションロゴスタイル：",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4427,7 +4427,7 @@ MLO_I18N = {
     "cLbl": "输入您的品牌名试试",
     "cPh": "例：微笑牙科",
     "cBtn": "3秒3D预览",
-    "cNote": "预览中的 Logo 就是实际运行的动效样式。正式文件（高清PNG·干净MP4）在免费预约并确认到账后交付。",
+    "cNote": "预览中的 Logo 就是实际运行的动效样式。正式文件（高清PNG·干净MP4）在申请并确认到账后交付。",
     "pick": "用此样式预约 →",
     "memo": "希望3D动态Logo样式：",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4451,7 +4451,7 @@ MLO_I18N = {
     "cLbl": "Escribe tu nombre de marca",
     "cPh": "Ej.: Clínica",
     "cBtn": "Vista previa 3D (3 s)",
-    "cNote": "El logo que ves es el estilo real en movimiento. El archivo oficial (PNG en alta resolución · MP4 limpio) se entrega tras la reserva gratuita y la confirmación del pago.",
+    "cNote": "El logo que ves es el estilo real en movimiento. El archivo oficial (PNG en alta resolución · MP4 limpio) se entrega tras la solicitud y la confirmación del pago.",
     "pick": "Reservar con este estilo →",
     "memo": "Estilo de logo 3D preferido: ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4475,7 +4475,7 @@ MLO_I18N = {
     "cLbl": "Saisissez votre nom de marque",
     "cPh": "Ex. : Clinique",
     "cBtn": "Aperçu 3D 3 s",
-    "cNote": "Le logo affiché est le style réel en mouvement. Le fichier officiel (PNG haute résolution · MP4 propre) est livré après la réservation gratuite et la confirmation du paiement.",
+    "cNote": "Le logo affiché est le style réel en mouvement. Le fichier officiel (PNG haute résolution · MP4 propre) est livré après la demande et la confirmation du paiement.",
     "pick": "Réserver avec ce style →",
     "memo": "Style de logo 3D souhaité : ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4499,7 +4499,7 @@ MLO_I18N = {
     "cLbl": "अपना ब्रांड नाम लिखें",
     "cPh": "उदा. क्लिनिक",
     "cBtn": "3 सेकंड 3D प्रीव्यू",
-    "cNote": "यहाँ दिख रहा लोगो असली चलता स्टाइल है। आधिकारिक फ़ाइल (हाई-रेज़ PNG · क्लीन MP4) मुफ़्त आरक्षण और भुगतान की पुष्टि के बाद दी जाती है।",
+    "cNote": "यहाँ दिख रहा लोगो असली चलता स्टाइल है। आधिकारिक फ़ाइल (हाई-रेज़ PNG · क्लीन MP4) आवेदन और भुगतान की पुष्टि के बाद दी जाती है।",
     "pick": "इसी स्टाइल से आरक्षण करें →",
     "memo": "पसंदीदा 3D मोशन लोगो स्टाइल: ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4523,7 +4523,7 @@ MLO_I18N = {
     "cLbl": "Eigenen Markennamen eingeben",
     "cPh": "z. B. Zahnklinik",
     "cBtn": "3s-3D-Vorschau",
-    "cNote": "Das gezeigte Logo ist der echte Stil in Bewegung. Die offizielle Datei (hochauflösendes PNG · sauberes MP4) wird nach kostenloser Reservierung und Zahlungsbestätigung geliefert.",
+    "cNote": "Das gezeigte Logo ist der echte Stil in Bewegung. Die offizielle Datei (hochauflösendes PNG · sauberes MP4) wird nach Anmeldung und Zahlungsbestätigung geliefert.",
     "pick": "Mit diesem Stil reservieren →",
     "memo": "Gewünschter 3D-Bewegungslogo-Stil: ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4547,7 +4547,7 @@ MLO_I18N = {
     "cLbl": "اكتب اسم علامتك",
     "cPh": "مثال: عيادتي",
     "cBtn": "معاينة ثلاثية الأبعاد 3 ثوانٍ",
-    "cNote": "الشعار الظاهر هو النمط الحقيقي أثناء الحركة. يُسلَّم الملف الرسمي (PNG عالي الدقة · MP4 نظيف) بعد الحجز المجاني وتأكيد الدفع.",
+    "cNote": "الشعار الظاهر هو النمط الحقيقي أثناء الحركة. يُسلَّم الملف الرسمي (PNG عالي الدقة · MP4 نظيف) بعد الطلب وتأكيد الدفع.",
     "pick": "احجز بهذا النمط →",
     "memo": "نمط الشعار ثلاثي الأبعاد المطلوب: ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4571,7 +4571,7 @@ MLO_I18N = {
     "cLbl": "Digite o nome da sua marca",
     "cPh": "Ex.: Clínica",
     "cBtn": "Prévia 3D de 3 s",
-    "cNote": "O logo exibido é o estilo real em movimento. O arquivo oficial (PNG em alta resolução · MP4 limpo) é entregue após a reserva gratuita e a confirmação do pagamento.",
+    "cNote": "O logo exibido é o estilo real em movimento. O arquivo oficial (PNG em alta resolução · MP4 limpo) é entregue após o pedido e a confirmação do pagamento.",
     "pick": "Reservar com este estilo →",
     "memo": "Estilo de logo 3D desejado: ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4595,7 +4595,7 @@ MLO_I18N = {
     "cLbl": "Scrivi il nome del tuo marchio",
     "cPh": "Es.: Clinica",
     "cBtn": "Anteprima 3D di 3 s",
-    "cNote": "Il logo mostrato è lo stile reale in movimento. Il file ufficiale (PNG ad alta risoluzione · MP4 pulito) viene consegnato dopo la prenotazione gratuita e la conferma del pagamento.",
+    "cNote": "Il logo mostrato è lo stile reale in movimento. Il file ufficiale (PNG ad alta risoluzione · MP4 pulito) viene consegnato dopo la richiesta e la conferma del pagamento.",
     "pick": "Prenota con questo stile →",
     "memo": "Stile logo 3D desiderato: ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4619,7 +4619,7 @@ MLO_I18N = {
     "cLbl": "พิมพ์ชื่อแบรนด์ของคุณ",
     "cPh": "เช่น ร้านคุณ",
     "cBtn": "พรีวิว 3D 3 วินาที",
-    "cNote": "โลโก้ที่เห็นคือสไตล์จริงที่กำลังเคลื่อนไหว ไฟล์ทางการ (PNG ความละเอียดสูง · MP4 คลีน) ส่งมอบหลังจองฟรีและยืนยันการชำระแล้ว",
+    "cNote": "โลโก้ที่เห็นคือสไตล์จริงที่กำลังเคลื่อนไหว ไฟล์ทางการ (PNG ความละเอียดสูง · MP4 คลีน) ส่งมอบหลังสมัครและยืนยันการชำระแล้ว",
     "pick": "จองสไตล์นี้ →",
     "memo": "สไตล์โลโก้ 3D ที่ต้องการ: ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4643,7 +4643,7 @@ MLO_I18N = {
     "cLbl": "Ketik nama merek Anda",
     "cPh": "mis. Klinik",
     "cBtn": "Pratinjau 3D 3 detik",
-    "cNote": "Logo yang tampil adalah gaya asli yang sedang bergerak. File resmi (PNG resolusi tinggi · MP4 bersih) dikirim setelah reservasi gratis dan konfirmasi pembayaran.",
+    "cNote": "Logo yang tampil adalah gaya asli yang sedang bergerak. File resmi (PNG resolusi tinggi · MP4 bersih) dikirim setelah pendaftaran dan konfirmasi pembayaran.",
     "pick": "Reservasi dengan gaya ini →",
     "memo": "Gaya logo 3D yang diinginkan: ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4667,7 +4667,7 @@ MLO_I18N = {
     "cLbl": "Nhập tên thương hiệu của bạn",
     "cPh": "VD: Nha khoa",
     "cBtn": "Xem trước 3D 3 giây",
-    "cNote": "Logo bạn thấy là kiểu thật đang chuyển động. File chính thức (PNG độ phân giải cao · MP4 sạch) được giao sau khi đặt chỗ miễn phí và xác nhận thanh toán.",
+    "cNote": "Logo bạn thấy là kiểu thật đang chuyển động. File chính thức (PNG độ phân giải cao · MP4 sạch) được giao sau khi đăng ký và xác nhận thanh toán.",
     "pick": "Đặt chỗ với kiểu này →",
     "memo": "Kiểu logo 3D mong muốn: ",
     "wm": "SAMPLE PREVIEW · SHORTS EVOLVE"
@@ -4929,7 +4929,7 @@ def render_td_page(data, code, slot=None):
               <p class="td-price-now">{esc(p2_price)}</p>
               <p class="td-price-note">{esc(p2.get("price_note", ""))}</p>
             </div>
-            <span class="td-save">{esc(t["deal_label"])}</span>
+            <span class="td-save">{esc(p2.get("save_label") or t["deal_label"])}</span>
           </div>
           <div class="cta-wrap">
             <button class="btn" type="button" id="td2MainCta" data-td2-open>{esc(p2.get("cta", ""))} <span aria-hidden="true">{arrow}</span></button>
@@ -5017,7 +5017,7 @@ def render_td_page(data, code, slot=None):
     js_data = {
         "code": code, "start": td.get("starts_at"), "end": td.get("ends_at"), "hold": hold, "days": js_days, "i18n": js_i18n,
         "samples": samples_js, "reviews": reviews,
-        "title": t["title"], "mailSubject": "[FREE RESERVATION]" if code != "ko" else "[무료 예약 신청]",
+        "title": t["title"], "mailSubject": "[24-HOUR TRIAL]" if code != "ko" else "[24시간 체험 신청]",
         "p2": p2, "p2title": p2_title,
         "mlo": {"memo": mlo["memo"]},
     }
@@ -5578,11 +5578,16 @@ def render_logo2_slot_page(data, slot2):
     js_i18n["units"] = units
     js_i18n["rev_1"] = t.get("rev_1", "")
     js_i18n["rev_2"] = t.get("rev_2", "")
+    js_i18n["timer_running"] = p2.get("timer_running") or t.get("timer_running", "")
+    js_i18n["timer_before"] = p2.get("timer_running") or t.get("timer_before", "")
+    js_i18n["timer_ended"] = p2.get("timer_ended") or t.get("timer_ended", "")
+    js_i18n["timer_hold"] = p2.get("timer_hold") or t.get("timer_hold", "")
+    js_i18n["ended_note"] = p2.get("ended_note") or t.get("ended_note", "")
     js_data = {
         "code": "ko", "start": td.get("starts_at"), "end": td.get("ends_at"), "hold": hold, "days": [],
         "i18n": js_i18n, "samples": {}, "reviews": [],
         "p2": p2, "p2title": p2_title,
-        "title": p2_title, "mailSubject": "[2호 로고 단품 무료 예약]",
+        "title": p2_title, "mailSubject": "[2호 시안 확인 신청]",
     }
     js_data_txt = json.dumps(js_data, ensure_ascii=False).replace("</", "<\\/")
     modal2_html = _td2_modal_html(t, p2)
@@ -5682,7 +5687,7 @@ def render_logo2_slot_page(data, slot2):
               <p class="td-price-now">{esc(p2_price)}</p>
               <p class="td-price-note">{esc(p2.get("price_note", ""))}</p>
             </div>
-            <span class="td-save">{esc(t["deal_label"])}</span>
+            <span class="td-save">{esc(p2.get("save_label") or t["deal_label"])}</span>
           </div>
           <div class="cta-wrap">
             <button class="btn" type="button" id="td2MainCta" data-td2-open>{esc(p2.get("cta", ""))} <span aria-hidden="true">&#8594;</span></button>
@@ -5737,12 +5742,12 @@ def render_logo2_slot_page(data, slot2):
     <div class="wrap">
       <div class="td-panel td-timer" id="tdTimer">
         <p class="td-kicker">{esc(t["timer_kicker"])}</p>
-        <h2 id="tdTimerTitle">{esc(t["timer_hold"] if hold else t["timer_running"])}</h2>
+        <h2 id="tdTimerTitle">{esc((p2.get("timer_hold") if hold else p2.get("timer_running")) or (t["timer_hold"] if hold else t["timer_running"]))}</h2>
         <p class="td-timer-window" id="tdTimerWindow" dir="ltr">{esc(t["timer_hold_window"] if hold else t["timer_window"])}</p>
         <div class="td-timer-grid" role="timer" aria-live="off">{unit_labels}</div>
         <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
         <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>{esc(t["now_prefix"])}</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
-        <p class="td-ended" id="tdEndedNote" hidden>{esc(t["ended_note"])}</p>
+        <p class="td-ended" id="tdEndedNote" hidden>{esc(p2.get("ended_note") or t["ended_note"])}</p>
       </div>
     </div>
   </section>
@@ -5756,7 +5761,7 @@ def render_logo2_slot_page(data, slot2):
       <div class="td-pay">
         <div class="td-panel td-pay-info">
           <p class="td-pay-desc">{esc(p2.get("modal_desc", ""))}</p>
-          <div class="td-pay-price"><span>{esc(t["deal_label"])}</span><b>{esc(p2_price)}</b><s>{esc(p2_regular)}</s></div>
+          <div class="td-pay-price"><span>{esc(p2.get("save_label") or t["deal_label"])}</span><b>{esc(p2_price)}</b><s>{esc(p2_regular)}</s></div>
           <p class="td-price-note">{esc(p2.get("price_note", ""))}</p>
           <p class="td-p2-note">{esc(p2.get("starter_note", ""))}</p>
           <button class="btn" type="button" data-td2-open>{esc(p2.get("cta", ""))} <span aria-hidden="true">&#8594;</span></button>
@@ -5766,7 +5771,7 @@ def render_logo2_slot_page(data, slot2):
           <ol class="td-flow-list">
             {steps_html}
           </ol>
-          <p class="td-note">{esc(t["flow_note"])}</p>
+          <p class="td-note">{esc(p2.get("flow_note") or t["flow_note"])}</p>
           <p class="td-note">{esc(t["biz_label"])} <b class="td-num" dir="ltr">601-03-37655</b></p>
         </div>
       </div>

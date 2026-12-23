@@ -9,7 +9,7 @@
 - AI 검색·숏폼 백과사전(가이드): https://shortsevolve.com/guide/
 - 영문 글로벌 페이지: https://shortsevolve.com/global/
 
-## 모듈 단품 (A · B · C · D — 세팅 후 인계 · 월 대행 없음 · 부가세 별도)
+## 모듈 상품 (A · B · C · D — 세팅 후 인계 · 월 대행 없음 · 부가세 별도)
 
 | 라인 | 구성 | 금액 |
 |---|---|---|

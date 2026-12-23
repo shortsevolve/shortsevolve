@@ -146,7 +146,7 @@
     deals: {
       fab: '실시간 채팅',
       title: '상담 안내',
-      greet: '안녕하세요, 쇼츠 에볼브 제작총괄팀입니다.<br>무료 예약·가격·제작 기준을 바로 안내해 드립니다.',
+      greet: '안녕하세요, 쇼츠 에볼브 제작총괄팀입니다.<br>24시간 먼저 써 보고 결제·가격·제작 기준을 바로 안내해 드립니다.',
       foot: '안내 챗봇 · 담당자 실시간 1:1 채팅 연결',
       other: '다른 질문 선택',
       close: '상담 안내 닫기',
@@ -154,13 +154,13 @@
         {
           q: '가격·패키지 안내',
           a:
-            '<b>지금 이 페이지 — 에볼브 게이트 1호 무료 예약</b><br>' +
+            '<b>지금 이 페이지 — 에볼브 게이트 1호 · 24시간 먼저 써 보고 결제</b><br>' +
             '• 7개국어 디지털 명함 + 5링크 통합 링크허브 1+1 스타터 — 타임딜 <b>99,000원</b>(부가세 별도 · 해외 US$75)<br>' +
-            '• <b>선결제 0원</b> · 선착순 100명 무료 예약 (1~30번 얼리버드: 전용 로고 + 5초 3D 모션 로고 무료)<br>' +
-            '• 예약 순서대로 이메일로 제작·결제 안내 — 결제 전에는 0원입니다.<br><br>' +
+            '• <b>선결제 0원 · 24시간 먼저 실제 링크로 써 보고 결제</b> · 선착순 100명 (1~30번 얼리버드: 전용 로고 + 5초 3D 모션 로고 무료)<br>' +
+            '• 신청 순서대로 이메일로 24시간 체험 링크·제작·결제 안내 — 결제 전에는 0원입니다.<br><br>' +
             '<b>정식 대행 패키지 (모듈형)</b><br>' +
             '• A-1 80만 원부터 · B 채널당 10만 원 · C-1 30만 원부터 · C 풀 130만 원 · D 몰당 10만 원 · 완전체 470만 원',
-          act: [{ label: '무료 예약 신청서 열기 →', act: 'deals' }, { label: '전체 가격표 보기 →', href: '/cube/' }]
+          act: [{ label: '24시간 체험 신청서 열기 →', act: 'deals' }, { label: '전체 가격표 보기 →', href: '/cube/' }]
         },
         {
           q: '무료 17초 시안 신청',
@@ -168,8 +168,8 @@
             '• 쇼츠 에볼브 대행 라인의 <b>무료 17초 맞춤 샘플 1편</b>은 담당자 성함·연락처·이메일과 원하시는 콘셉트를 남겨 주시면 제작해 드립니다.<br>' +
             '• 샘플에는 Shorts Evolve 엔드마크가 포함되며, 포트폴리오 게시·홍보 활용에 동의해 주시면 됩니다.<br>' +
             '• 무료 샘플에는 무료 수정이 포함되지 않으며, 샘플 제작만으로 비용이 청구되지 않습니다.<br>' +
-            '• 이 페이지의 무료 예약(선결제 0원)은 7개국어 디지털 명함 + 링크허브 스타터 대상입니다.',
-          act: [{ label: '무료 예약 신청서 열기 →', act: 'deals' }, { label: '쇼츠 에볼브 상담 신청 →', href: '/' }]
+            '• 이 페이지의 24시간 체험 신청(선결제 0원)은 14개국어 디지털 명함 + 링크허브 스타터 대상입니다.',
+          act: [{ label: '24시간 체험 신청서 열기 →', act: 'deals' }, { label: '쇼츠 에볼브 상담 신청 →', href: '/' }]
         },
         {
           q: '수정·납품 기준',
@@ -404,7 +404,7 @@
      구간별 메뉴 완전 분리 (ko · en) — 2026-12-23 지시
      ① 스튜디오 (home · cube · general): 17초·63초 AI 영상 스튜디오 · 모듈형 패키지(80~470만) · 납품/수정 기준 + 실시간 채팅
      ② 명함·진단 (card · starter · free): 전자명함 사용법 · 5링크 링크허브 · GEO 진단 결과 활용·배지 제거 업그레이드 + 실시간 채팅
-     ③ 에볼브 게이트 (deals): 99,000원 1호 구성 3가지 · 무료 예약·선불 절차 · 1만 원→89,000원 업그레이드/2호 로고 + 실시간 채팅
+     ③ 에볼브 게이트 (deals): 99,000원 1호 구성 3가지 · 24시간 먼저 써 보고 결제 절차 · 2호 로고 + 실시간 채팅
      ④ 셀프 빌더 (builder): 7일 무료 체험 · 4색 큐브 · 1초 복사/HTML 다운로드 + 실시간 채팅
      ══════════════════════════════════════════════════════════════════ */
   var STUDIO_VIDEO_KO =
@@ -458,18 +458,18 @@
   var DEALS_1_KO =
     '<b>99,000원 1호 타임딜 — 이 3가지가 함께 들어갑니다</b> (부가세 별도 · 해외 US$75)<br>' +
     '• <b>① 7개국어 디지털 명함</b> — .vcf 연락처 저장 · QR 코드<br>' +
-    '• <b>② 링크허브</b> — 5채널 통합 링크허브(본진 큐브 10만 원 단품 포함)<br>' +
+    '• <b>② 링크허브</b> — 5채널 통합 링크허브(본진 큐브 10만 원 상품 포함)<br>' +
     '• <b>③ 전용 로고(3색 컬러 구성) + 5초 3D 모션 로고</b> — 선착순 1~30번 얼리버드 무료 제작<br>' +
-    '• 월 이용료 0원 · 평생 소장 · 선착순 100명 무료 예약';
+    '• 월 이용료 0원 · 평생 소장 · 선착순 100명 · 24시간 먼저 써 보고 결제';
   var DEALS_1_EN =
     '<b>Deal 1 time-deal · 99,000 KRW — these 3 come together</b> (VAT excluded · US$75 abroad)<br>' +
     '• <b>① 7-language digital business card</b> — .vcf contact save · QR code<br>' +
-    '• <b>② Link hub</b> — 5-channel integrated link hub (includes the 100,000 KRW main-cube single product)<br>' +
+    '• <b>② Link hub</b> — 5-channel integrated link hub (includes the 100,000 KRW main-cube link hub)<br>' +
     '• <b>③ Custom logo (3-colour) + 5-second 3D motion logo</b> — free for early birds No. 1–30<br>' +
-    '• $0 monthly fee · yours for life · free reservation for the first 100';
+    '• $0 monthly fee · yours for life · first 100 · try 24 hours, then pay';
   var DEALS_2_KO =
-    '• <b>지금은 선결제 0원</b> — 무료 예약만 받습니다. 예약만으로는 결제가 이루어지지 않습니다.<br>' +
-    '• 예약 순서대로 이메일로 제작·결제 안내 → 입금 확인 후 100% 수작업·검수 제작 → 이메일 납품<br>' +
+    '• <b>지금은 선결제 0원</b> — 24시간 먼저 써 보기 신청만 받습니다. 24시간 체험만으로는 결제가 이루어지지 않습니다.<br>' +
+    '• 신청 순서대로 이메일로 실제 링크(24시간 체험) 안내 → 마음에 드실 때 결제 → 입금 확인 후 100% 수작업·검수 제작 → 이메일 납품<br>' +
     '• <b>1~30번 얼리버드</b>: 전용 로고(3색 컬러 구성) + 5초 3D 모션 로고 무료 / <b>31~100번</b>: 기본 1+1<br>' +
     '• 기간별 혜택 — 1일차 수정 3회·24시간 내 납품 / 2일차 수정 2회·48시간 / 3일차 수정 1회·72시간<br>' +
     '• 결과물 전달 전 전액 환불 가능 · 사업자등록번호 601-03-37655로 세금계산서 발행';
@@ -481,11 +481,11 @@
     '• Full refund any time before delivery · VAT invoice available (Business No. 601-03-37655)';
   var DEALS_3_KO =
     '• <b>업그레이드</b> — 크몽·재능넷에서 10,000원 상품(전문가 1:1 GEO 정밀 진단 보고서 + 배지 없는 1개국어 전자명함)을 구매하신 분이 1호 상품(99,000원)을 진행하시면 기존 10,000원을 전액 차감한 <b>89,000원</b>으로 업그레이드해 드립니다.<br>' +
-    '• <b>2호 로고 단품(49,000원)</b> — 전용 로고 + 5초 3D 모션 로고만 필요한 분을 위한 별개 상품입니다(1호 얼리버드 사은품과 중복 불가).<br>' +
+    '• <b>2호 로고(49,000원)</b> — 전용 로고 + 5초 3D 모션 로고만 필요한 분을 위한 별개 상품입니다(1호 얼리버드 사은품과 중복 불가).<br>' +
     '• 3D 모션 로고는 360° 턴어라운드 회전 · 고정 메탈 광택 · 입체 등장·스파크 3가지 스타일 중에서 고르실 수 있습니다.';
   var DEALS_3_EN =
     '• <b>Upgrade</b> — buyers of the 10,000 KRW product (Kmong · JaeNeungNet: expert 1:1 GEO diagnosis report + badge-free 1-language digital card) who proceed with Deal 1 (99,000 KRW) get the full 10,000 KRW deducted and upgrade for <b>89,000 KRW</b>.<br>' +
-    '• <b>Deal 2 logo single product (49,000 KRW)</b> — custom logo + 5s 3D motion logo only, a separate product (cannot be combined with the Deal 1 early-bird gift).<br>' +
+    '• <b>Deal 2 logo (49,000 KRW)</b> — custom logo + 5s 3D motion logo only, a separate product (cannot be combined with the Deal 1 early-bird gift).<br>' +
     '• 3D motion logos come in 3 styles: 360° turn-around spin · fixed metal gloss · 3D pop-in with sparks.';
 
   var BLDR_1_KO =
@@ -570,11 +570,11 @@
   function dealsKo() {
     return {
       badge: '에볼브 게이트 상담', fab: '실시간 채팅', title: '에볼브 게이트 상담 안내',
-      greet: '안녕하세요, 에볼브 게이트 담당팀입니다.<br>99,000원 1호 무료 예약·업그레이드·2호 로고를 바로 안내해 드립니다.',
+      greet: '안녕하세요, 에볼브 게이트 담당팀입니다.<br>99,000원 1호 24시간 먼저 써 보고 결제·업그레이드·2호 로고를 바로 안내해 드립니다.',
       foot: '안내 챗봇 · 담당자 실시간 1:1 채팅 연결', other: '다른 질문 선택', close: '상담 안내 닫기',
       items: [
-        { q: '99,000원 1호 구성 3가지', a: DEALS_1_KO, act: [{ label: '무료 예약 신청서 열기 →', act: 'deals' }] },
-        { q: '무료 예약 · 선불 절차', a: DEALS_2_KO, act: [{ label: '무료 예약 신청서 열기 →', act: 'deals' }] },
+        { q: '99,000원 1호 구성 3가지', a: DEALS_1_KO, act: [{ label: '24시간 체험 신청서 열기 →', act: 'deals' }] },
+        { q: '24시간 먼저 써 보고 결제 절차', a: DEALS_2_KO, act: [{ label: '24시간 체험 신청서 열기 →', act: 'deals' }] },
         { q: '1만 원→89,000원 업그레이드 · 2호 로고', a: DEALS_3_KO, act: [{ label: '자주 묻는 질문 보기 →', act: 'scrollFaqDeals' }] },
         { q: '담당자 실시간 1:1 채팅 연결', live: true, a: GEN_LIVE_KO }
       ]
@@ -1186,7 +1186,7 @@
         { q: s.q4, live: true, a: s.aLive }
       ]
     };
-    /* deals(둘째) — 99,000원 1호 구성 3가지 · 무료 예약·선불 절차 · 1만 원→89,000원 업그레이드/2호 로고 + 실시간 채팅만 */
+    /* deals(둘째) — 99,000원 1호 구성 3가지 · 24시간 먼저 써 보고 결제 절차 · 2호 로고 + 실시간 채팅만 */
     var deals = {
       badge: s.dBadge || s.title, fab: s.fab, title: s.title, greet: s.dGreet, foot: s.foot, other: s.other, close: s.close,
       items: [
