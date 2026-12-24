@@ -824,6 +824,44 @@
     "seller": {
       "@type": "Organization",
       "name": "쇼츠 에볼브"
+    },
+    "validFrom": "2026-12-23T09:00:00+09:00",
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": "0",
+        "currency": "KRW"
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "KR"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 1,
+          "maxValue": 3,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 0,
+          "maxValue": 0,
+          "unitCode": "DAY"
+        }
+      },
+      "description": "디지털 상품 — 이메일·안내 링크로 납품하며 배송비는 0원입니다. 결제 확인 후 영업일 기준 1~3일 이내 납품합니다."
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "KR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn",
+      "description": "제작 착수 전에는 전액 환불됩니다. 납품 후 7일 이내에 오탈자·잘못된 링크·약정 내용과의 불일치를 알려 주시면 무상으로 수정하거나 환불합니다."
     }
   }
 }

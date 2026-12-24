@@ -33,7 +33,45 @@
           "@type": "Organization",
           "name": "요트 공유 동호회"
         },
-        "url": "https://www.youtube.com/@yachtsharingclub"
+        "url": "https://www.youtube.com/@yachtsharingclub",
+        "validFrom": "2026-12-22T09:00:00+09:00",
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0",
+            "currency": "KRW"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "KR"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 3,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "DAY"
+            }
+          },
+          "description": "멤버십 가입 안내는 결제 후 공식 채널로 안내되며 별도 배송비는 없습니다."
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "KR",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 7,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn",
+          "description": "이용 개시 전에는 관련 법령에 따라 청약철회·전액 환불이 가능합니다. 제공 후에는 공식 안내와 약관에 따릅니다."
+        }
       }
     },
     {

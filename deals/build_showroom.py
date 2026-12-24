@@ -895,6 +895,53 @@ def _schema_availability(s):
     return "https://schema.org/OutOfStock"
 
 
+def _merchant_policy_fields(currency="KRW", code="ko"):
+    """판매자 목록(Merchant listing) 필수 필드 — 디지털 납품·약관 제7·8조(제작 전 전액 환불, 납품 후 7일 하자 수정/환불) 기준."""
+    if code == "ko":
+        ship = {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": currency},
+            "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "KR"},
+            "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"},
+                "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"},
+            },
+            "description": "디지털 상품 — 이메일·안내 링크로 납품하며 배송비는 0원입니다. 결제 확인 후 영업일 기준 1~3일 이내 납품합니다.",
+        }
+        ret = {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "KR",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn",
+            "description": "제작 착수 전에는 전액 환불됩니다. 납품 후 7일 이내에 오탈자·잘못된 링크·약정 내용과의 불일치를 알려 주시면 무상으로 수정하거나 환불합니다.",
+        }
+    else:
+        ship = {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": currency},
+            "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "KR"},
+            "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"},
+                "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"},
+            },
+            "description": "Digital product delivered by email or link with no shipping fee. Delivered within 1–3 business days after payment confirmation.",
+        }
+        ret = {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "KR",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn",
+            "description": "Full refund before production starts. Within 7 days of delivery, report any typo, wrong link or mismatch with the agreed scope for a free correction or refund.",
+        }
+    return {"shippingDetails": ship, "hasMerchantReturnPolicy": ret}
+
+
 def build_json_ld(data, code, slots=None, currency="USD", page_url=None):
     """Product / VideoObject JSON-LD for active slots only (never for standby)."""
     blocks = []
@@ -916,8 +963,10 @@ def build_json_ld(data, code, slots=None, currency="USD", page_url=None):
                 "url": url,
                 "priceCurrency": currency,
                 "price": str(price),
+                "validFrom": (data.get("timedeal") or {}).get("starts_at", "2026-12-23T09:00:00+09:00"),
                 "availability": _schema_availability(s),
-                "itemCondition": "https://schema.org/NewCondition"
+                "itemCondition": "https://schema.org/NewCondition",
+                **_merchant_policy_fields(currency, code)
             }
         }
         b = _brand_name(data, s)
@@ -4180,9 +4229,11 @@ def _td_jsonld(data, code, t, canonical):
         "offers": {
             "@type": "Offer", "url": canonical, "priceCurrency": cur, "price": str(price),
             "priceValidUntil": td.get("ends_at", ""),
+            "validFrom": td.get("starts_at", "2026-12-23T09:00:00+09:00"),
             "availability": "https://schema.org/OutOfStock" if hold else "https://schema.org/InStock",
             "itemCondition": "https://schema.org/NewCondition",
             "seller": {"@type": "Organization", "name": "쇼츠 에볼브" if code == "ko" else "SHORTS EVOLVE"},
+            **_merchant_policy_fields(cur, code),
         },
     }
     faq = {
@@ -4297,9 +4348,11 @@ def _td2_jsonld(data, slot2, code, canonical):
         "offers": {
             "@type": "Offer", "url": canonical, "priceCurrency": cur, "price": str(price),
             "priceValidUntil": td.get("ends_at", ""),
+            "validFrom": td.get("starts_at", "2026-12-23T09:00:00+09:00"),
             "availability": "https://schema.org/OutOfStock" if hold else "https://schema.org/InStock",
             "itemCondition": "https://schema.org/NewCondition",
             "seller": {"@type": "Organization", "name": "쇼츠 에볼브" if code == "ko" else "SHORTS EVOLVE"},
+            **_merchant_policy_fields(cur, code),
         },
     }
     return '<script type="application/ld+json">\n' + json.dumps(prod, ensure_ascii=False, indent=2).replace("</", "<\\/") + '\n</script>'
