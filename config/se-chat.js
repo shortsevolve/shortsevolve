@@ -28,6 +28,26 @@
     nl: { html: '<b>Live 1:1-chat kon niet worden geladen.</b><br>• E-mail: <a href="mailto:shortsevolve.ai@gmail.com">shortsevolve.ai@gmail.com</a><br>• Of druk op <b>snel aanvraagformulier</b>.', mail: 'E-mail ons', form: 'Snel aanvraagformulier openen' }
   };
 
+  /* 하단 고정 실시간 채팅 버튼 · 각 답변에 붙는 1:1 채팅 버튼 — 15개국어 */
+  var LIVE_CTA = {
+    ko: '담당자 실시간 1:1 채팅 연결',
+    en: 'Live 1:1 chat with our team',
+    ja: '担当者とリアルタイム1:1チャット',
+    zh: '与专员实时1:1聊天',
+    es: 'Chat en vivo 1:1 con el equipo',
+    fr: 'Chat en direct 1:1 avec l’équipe',
+    hi: 'टीम से लाइव 1:1 चैट करें',
+    de: 'Live-1:1-Chat mit dem Team',
+    ar: 'دردشة مباشرة 1:1 مع الفريق',
+    pt: 'Chat ao vivo 1:1 com a equipe',
+    it: 'Chat dal vivo 1:1 con il team',
+    th: 'แชทสด 1:1 กับทีมงาน',
+    id: 'Chat langsung 1:1 dengan tim',
+    vi: 'Chat trực tiếp 1:1 với đội ngũ',
+    nl: 'Live 1:1-chat met het team'
+  };
+  function liveCta() { return LIVE_CTA[LANG] || LIVE_CTA.en; }
+
   /* ── 맥락 · 톤 · 언어 판별 ─────────────────────────────── */
   var PATH = (location.pathname || '/').toLowerCase();
   var CTX = 'general';
@@ -1320,7 +1340,16 @@
     '.sechat-act:focus-visible{outline:2px solid #E5C76B;outline-offset:2px}' +
     '.sechat-act.primary{background:#E5C76B;border-color:#E5C76B;color:#14251E}' +
     '.sechat-act.primary:hover{background:#F0D98A}' +
-    '.sechat-foot{flex:0 0 auto;padding:8px 14px 10px;font-size:10.5px;color:#8FBFAD;border-top:1px solid rgba(242,251,247,.08);background:#061F19;letter-spacing:.01em}' +
+    '.sechat-act--live{border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.14);color:#D1FAE5}' +
+    '.sechat-act--live:hover{background:rgba(52,211,153,.24);border-color:#34D399}' +
+    '.sechat-foot{flex:0 0 auto;padding:8px 10px 10px;border-top:1px solid rgba(242,251,247,.08);background:#061F19}' +
+    '.sechat-foot-live{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid rgba(52,211,153,.7);background:linear-gradient(135deg,#0B5C45 0%,#0E7A55 60%,#12A06A 100%);color:#F2FBF7;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.01em;line-height:1.3;cursor:pointer;box-shadow:0 8px 20px rgba(3,18,13,.4);transition:background .15s ease,transform .15s ease}' +
+    '.sechat-foot-live:hover{background:linear-gradient(135deg,#0E6B52 0%,#12916A 60%,#16B878 100%);border-color:#34D399;transform:translateY(-1px)}' +
+    '.sechat-foot-live:active{transform:translateY(0)}' +
+    '.sechat-foot-live:focus-visible{outline:2px solid #E5C76B;outline-offset:2px}' +
+    '.sechat-foot-ic{flex:0 0 auto;font-size:15px;line-height:1;display:inline-block}' +
+    '.sechat-foot-tx{min-width:0}' +
+    '.sechat-foot-ar{flex:0 0 auto;color:#A7F3D0;font-weight:800}' +
     '@media (max-width:600px){' +
     '.sechat-panel{left:8px;right:8px;width:auto;max-height:min(86vh,760px);max-height:min(86dvh,760px);border-radius:16px}' +
     '.sechat-head{padding:10px 12px}' +
@@ -1330,7 +1359,8 @@
     '.sechat-opt{padding:8px 10px;font-size:12px}' +
     '.sechat-other{margin-top:4px;padding-top:6px}' +
     '.sechat-act{padding:7px 10px;font-size:11.5px}' +
-    '.sechat-foot{padding:6px 12px 8px;font-size:9.5px}' +
+    '.sechat-foot{padding:6px 8px 8px}' +
+    '.sechat-foot-live{min-height:42px;padding:9px 10px;font-size:12.5px}' +
     '}' +
     '@media (max-width:480px){' +
     '.sechat-panel{left:8px;right:8px;width:auto;max-height:min(86vh,760px);max-height:min(86dvh,760px)}' +
@@ -1414,7 +1444,12 @@
     bodyEl.id = 'sechatBody';
 
     var foot = el('div', 'sechat-foot');
-
+    var footLive = el('button', 'sechat-foot-live');
+    footLive.type = 'button';
+    footLive.id = 'sechatFootLive';
+    footLive.innerHTML = '<span class="sechat-foot-ic" aria-hidden="true">💬</span><span class="sechat-foot-tx"></span><span class="sechat-foot-ar" aria-hidden="true">→</span>';
+    footLive.addEventListener('click', function () { openLiveChat(); });
+    foot.appendChild(footLive);
     panel.appendChild(head);
     panel.appendChild(bodyEl);
     panel.appendChild(foot);
@@ -1438,7 +1473,11 @@
     fab.querySelector('.sechat-fab-tx').textContent = c.fab;
     fab.setAttribute('aria-label', c.title);
     panel.querySelector('.sechat-brand-sub').textContent = c.title;
-    panel.querySelector('.sechat-foot').textContent = c.foot;
+    var footLiveEl = panel.querySelector('.sechat-foot-live');
+    if (footLiveEl) {
+      footLiveEl.querySelector('.sechat-foot-tx').textContent = liveCta();
+      footLiveEl.setAttribute('aria-label', c.foot);
+    }
     panel.querySelector('.sechat-close').setAttribute('aria-label', c.close);
   }
 
@@ -1494,18 +1533,23 @@
     if (!it) return;
     addMsg(escapeHtml(it.q), 'me');
     var botMsg = addMsg(it.a, 'bot');
-    if (it.act && it.act.length) {
+    var actList = (it.act && it.act.length) ? it.act.slice() : [];
+    var hasTawk = false;
+    for (var ai = 0; ai < actList.length; ai++) { if (actList[ai].act === 'tawk') { hasTawk = true; break; } }
+    /* tawk 버튼이 없는 답변에도 담당자 실시간 1:1 채팅 이동 버튼을 붙인다 (전 언어 공통) */
+    if (!it.live && !hasTawk) actList.push({ label: liveCta(), act: 'tawk', liveStyle: true });
+    if (actList.length) {
       var acts = el('div', 'sechat-acts');
-      it.act.forEach(function (a) {
+      actList.forEach(function (a) {
         if (a.href) {
           var l = el('a', 'sechat-act' + (a.primary ? ' primary' : ''));
           l.href = a.href;
           l.textContent = a.label;
           acts.appendChild(l);
         } else {
-          var b = el('button', 'sechat-act' + (a.primary ? ' primary' : ''));
+          var b = el('button', 'sechat-act' + (a.primary ? ' primary' : '') + (a.liveStyle ? ' sechat-act--live' : ''));
           b.type = 'button';
-          b.textContent = a.label;
+          b.textContent = a.liveStyle ? ('💬 ' + a.label + ' →') : a.label;
           b.addEventListener('click', function () { runAct(a.act); });
           acts.appendChild(b);
         }
