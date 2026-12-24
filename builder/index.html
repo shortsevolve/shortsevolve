@@ -1345,7 +1345,7 @@
         <section class="ug-panel" role="tabpanel" id="ug3" aria-labelledby="ugTab3" tabindex="0" hidden>
           <p class="ug-lead">72시간 먼저 써 보기 신청부터 원본 HTML 인계까지는 아래 3줄이 전부입니다.</p>
           <ol class="ug-steps ug-flow">
-            <li><span class="ug-num">1</span><div><strong>72시간 먼저 써 보기 신청</strong><p>STEP 1에 브랜드·상품·판매가를 넣고, <b>STEP 2</b>의 [🚀 72시간 먼저 써 보기 신청]을 누르면 입력하신 체험 링크 주소(영문 소문자·숫자·하이픈, 예: lumi-home)로 전용 임시 링크(shortsevolve.com/trial/my-showroom/)를 만들어 이메일로 보내드립니다. 사진은 이미지 주소 URL 또는 가벼운 용량을 권장합니다.</p></div></li>
+            <li><span class="ug-num">1</span><div><strong>72시간 먼저 써 보기 신청</strong><p>STEP 1에 브랜드·상품·판매가를 넣고, <b>STEP 2</b>의 [🚀 72시간 먼저 써 보기 신청]을 누르면 입력하신 체험 링크 주소(영문 소문자·숫자·하이픈, 예: my-showroom)로 전용 임시 링크(shortsevolve.com/trial/my-showroom/)를 만들어 이메일로 보내드립니다. 사진은 이미지 주소 URL 또는 가벼운 용량을 권장합니다.</p></div></li>
             <li><span class="ug-num">2</span><div><strong>72시간(3일) 동안 임시 링크로 공유·운영</strong><p>실제 홈페이지처럼 지인·SNS에 공유해 보세요. 체험 기간에는 쇼룸 미리보기·프롬프트 1절·GEO 구조 확인이 열리고, 원본 HTML 다운로드·전체 코드 복사는 확정·입금 후 제공됩니다. 미확정 시 72시간(3일) 후 임시 링크가 자동 만료됩니다.</p></div></li>
             <li><span class="ug-num">3</span><div><strong>입금 확정 → 원본 HTML 파일 100% 인계</strong><p>만족하셨다면 주문서를 보내 주세요. 이메일로 PayPal USD 결제 링크 또는 국내 계좌이체 입금 안내를 회신해 드리고, 입금이 확인되면 원본 HTML 파일 전체(15개국어 쇼룸 + GEO JSON-LD)를 100% 넘겨드립니다.</p></div></li>
           </ol>
@@ -1611,8 +1611,8 @@
       <form id="omForm" novalidate>
         <div class="om-grid">
           <div class="om-field om-full" id="omSlugField" hidden>
-            <label for="omSlug">체험 링크 주소 (영문 소문자·숫자·하이픈) <span>예: lumi-home</span><b>필수</b></label>
-            <input id="omSlug" name="slug" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="영문 주소 (예: lumi-home)" aria-describedby="omSlugWarn" aria-invalid="false">
+            <label for="omSlug">체험 링크 주소 (영문 소문자·숫자·하이픈) <span>예: my-showroom</span><b>필수</b></label>
+            <input id="omSlug" name="slug" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="영문 주소 (예: my-showroom)" aria-describedby="omSlugWarn" aria-invalid="false">
             <p class="om-slug-prev">전용 임시 링크: <strong>shortsevolve.com/trial/<span id="omSlugPreview">lumi-home</span>/</strong></p>
             <p class="om-slug-hint" id="omSlugHint">한글 브랜드(예: 요트 공유 동호회)는 영문 주소로 자동 변환되지 않아요 — <b>영문 소문자·숫자·하이픈</b>으로 직접 입력해 주세요 (예: yachtsharing). 입력하신 주소가 체험 링크가 됩니다.</p>
             <p class="om-slug-warn" id="omSlugWarn" role="alert" hidden></p>
@@ -5668,10 +5668,10 @@ CLOSE_SCRIPT + '\n' +
       el.textContent = valid ? raw : 'lumi-home';
       if (w) {
         var msg = '';
-        if (raw && /[^a-z0-9-]/.test(raw)) msg = '한글·대문자·공백·기호는 쓸 수 없어요. 영문 소문자·숫자·하이픈만 입력해 주세요. (예: lumi-home)';
-        else if (raw && !/^[a-z0-9]/.test(raw)) msg = '영문 소문자 또는 숫자로 시작해 주세요. (예: lumi-home)';
-        else if (raw && (raw.length < 2 || raw.length > 24)) msg = '2~24자로 입력해 주세요. (예: lumi-home)';
-        else if (raw && /-$/.test(raw)) msg = '하이픈(-)으로 끝낼 수 없어요. (예: lumi-home)';
+        if (raw && /[^a-z0-9-]/.test(raw)) msg = '한글·대문자·공백·기호는 쓸 수 없어요. 영문 소문자·숫자·하이픈만 입력해 주세요. (예: my-showroom)';
+        else if (raw && !/^[a-z0-9]/.test(raw)) msg = '영문 소문자 또는 숫자로 시작해 주세요. (예: my-showroom)';
+        else if (raw && (raw.length < 2 || raw.length > 24)) msg = '2~24자로 입력해 주세요. (예: my-showroom)';
+        else if (raw && /-$/.test(raw)) msg = '하이픈(-)으로 끝낼 수 없어요. (예: my-showroom)';
         w.textContent = msg;
         w.hidden = !msg;
         inp.setAttribute('aria-invalid', msg ? 'true' : 'false');
@@ -5955,8 +5955,8 @@ CLOSE_SCRIPT + '\n' +
             if (!/^[a-z0-9][a-z0-9-]{1,23}$/.test(kitSlug)) {
               syncSlugPreview();
               var sw2 = $('omSlugWarn');
-              if (sw2 && sw2.hidden) { sw2.textContent = '체험 링크 주소는 영문 소문자·숫자·하이픈으로 2~24자 입력해 주세요. (예: lumi-home)'; sw2.hidden = false; }
-              return warn('omSlug', '체험 링크 주소는 영문 소문자·숫자·하이픈으로 2~24자 입력해 주세요. (예: lumi-home)');
+              if (sw2 && sw2.hidden) { sw2.textContent = '체험 링크 주소는 영문 소문자·숫자·하이픈으로 2~24자 입력해 주세요. (예: my-showroom)'; sw2.hidden = false; }
+              return warn('omSlug', '체험 링크 주소는 영문 소문자·숫자·하이픈으로 2~24자 입력해 주세요. (예: my-showroom)');
             }
           }
           var kitPay = isKitTrialS ? 'none' : omPayMethod();
@@ -6009,8 +6009,8 @@ CLOSE_SCRIPT + '\n' +
           if (!/^[a-z0-9][a-z0-9-]{1,23}$/.test(slug)) {
             syncSlugPreview();
             var sw = $('omSlugWarn');
-            if (sw && sw.hidden) { sw.textContent = '체험 링크 주소는 영문 소문자·숫자·하이픈으로 2~24자 입력해 주세요. (예: lumi-home)'; sw.hidden = false; }
-            return warn('omSlug', '체험 링크 주소는 영문 소문자·숫자·하이픈으로 2~24자 입력해 주세요. (예: lumi-home)');
+            if (sw && sw.hidden) { sw.textContent = '체험 링크 주소는 영문 소문자·숫자·하이픈으로 2~24자 입력해 주세요. (예: my-showroom)'; sw.hidden = false; }
+            return warn('omSlug', '체험 링크 주소는 영문 소문자·숫자·하이픈으로 2~24자 입력해 주세요. (예: my-showroom)');
           }
         }
         var s = readCube();
