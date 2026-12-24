@@ -12,8 +12,22 @@
   <url>
     <loc>https://shortsevolve.com/free/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/free/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/free/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/free/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/free/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/free/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/free/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/free/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/free/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/free/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/free/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/free/?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/free/?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/free/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/free/?lang=nl"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/free/"/>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
