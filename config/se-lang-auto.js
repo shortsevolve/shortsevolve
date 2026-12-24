@@ -34,19 +34,40 @@
     var ua = (navigator.userAgent || '');
     if (/(googlebot|bingbot|bingpreview|yandexbot|yandex|baiduspider|duckduckbot|slurp|applebot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-web|claude-user|anthropic-ai|perplexitybot|perplexity-user|ccbot|amazonbot|facebookexternalhit|twitterbot|linkedinbot|slackbot|discordbot|telegrambot|whatsapp|embedly|pinterestbot|redditbot|semrushbot|ahrefsbot|mj12bot|dotbot|petalbot|seznambot|bytespider|crawler|spider|crawling|bot[-_\/;\) ])/i.test(ua)) return;
 
-    /* ② 사용자가 직접 언어를 고른 기록이 있으면 자동 전환하지 않는다 */
-    try {
-      if (localStorage.getItem(KEY) || sessionStorage.getItem(KEY)) return;
-    } catch (e2) {}
-
     /* 이 스크립트를 심은 경로 중 '한국어 기본 페이지' 에서만 동작한다 */
     var p = (location.pathname || '/').toLowerCase().replace(/\/index\.html?$/, '/');
     if (p.charAt(p.length - 1) !== '/') p += '/';
     var map = ROUTES[p];
     if (!map) return;
 
-    /* ?lang=xx 로 언어를 명시한 링크(제휴사 페이지 등)는 건드리지 않는다 */
-    if (/(?:^|[?&])lang=/.test(location.search || '')) return;
+    /* ?lang=xx 쿼리로 들어오면 그 언어 경로로 리다이렉트한다 — 예: /deals/?lang=en → /deals/en/ (ko 면 그대로) */
+    var lm = /(?:^|[?&])lang=([a-zA-Z]{2,5}(?:[-_][a-zA-Z0-9]+)?)/.exec(location.search || '');
+    if (lm) {
+      var lc = String(lm[1]).toLowerCase().replace(/_/g, '-').split('-')[0];
+      if (lc === 'ko') return;
+      if (SUPPORTED.indexOf(lc) > -1) {
+        var lt = map[lc] || (lc === 'en' ? map.en : '');
+        if (lt) {
+          var hereL = location.pathname.replace(/\/index\.html?$/, '/');
+          if (lt !== hereL) {
+            var qs = '';
+            try {
+              var usp = new URLSearchParams(location.search || '');
+              usp.delete('lang');
+              var qstr = usp.toString();
+              qs = qstr ? ('?' + qstr) : '';
+            } catch (eq) { qs = ''; }
+            location.replace(lt + qs + (location.hash || ''));
+          }
+        }
+      }
+      return;
+    }
+
+    /* ② 사용자가 직접 언어를 고른 기록이 있으면 자동 전환하지 않는다 */
+    try {
+      if (localStorage.getItem(KEY) || sessionStorage.getItem(KEY)) return;
+    } catch (e2) {}
 
     /* 브라우저 언어 목록에서 첫 지원 언어를 고른다 — 미지원 외국어는 en 으로 */
     var list = [];

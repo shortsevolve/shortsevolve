@@ -182,7 +182,8 @@
 
   /* ── lock overlay ── */
   .lock{position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:10px; padding:14px; overflow-y:auto; background:rgba(24,20,14,.46); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px)}
-  .lock[data-mode="mini"]{justify-content:flex-end}
+  .lock[data-mode="mini"]{ position:fixed; inset:auto 0 0 0; z-index:210; justify-content:flex-end; overflow:visible; background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; pointer-events:none; padding:12px calc(12px + env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px)); }
+  .lock[data-mode="mini"] .lock-mini{ pointer-events:auto; box-shadow:0 14px 34px -14px rgba(20,15,5,.5); }
   .lock-card{width:100%; max-width:460px; margin-block:auto; padding:clamp(15px,2.6vw,22px); border-radius:20px; background:var(--paper); border:1px solid var(--goldline); box-shadow:0 30px 70px -22px rgba(20,15,5,.6); text-align:center}
   .lock-kicker{margin:0; display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:900; letter-spacing:.08em; color:var(--coral)}
   .lock-title{margin:7px 0 0; font-size:clamp(16px,2.4vw,20px); font-weight:900; letter-spacing:-.02em; line-height:1.38; color:var(--ink); text-wrap:balance; overflow-wrap:anywhere}
@@ -332,7 +333,7 @@
     <p class="hero-kicker" id="heroKicker">TRIAL SHOWROOM · 체험 링크</p>
     <h1 id="heroTitle">체험 링크</h1>
     <p class="hero-lead" id="heroLead"></p>
-    <p class="hero-link"><span id="trialLinkLabel">내 체험 링크</span> <code dir="ltr" id="heroLink">shortsevolve.com/trial/lumi-home/</code></p>
+    <p class="hero-link"><span id="trialLinkLabel">내 체험 링크</span> <code dir="ltr" id="heroLink">shortsevolve.com/trial/my-showroom/</code></p>
   </section>
 
   <section class="pv-sec" aria-label="체험 미리보기">
@@ -495,7 +496,7 @@
   var type = String(q.get('type') || 'showroom').toLowerCase() === 'card' ? 'card' : 'showroom';
   var slugParam = String(q.get('slug') || '').trim().slice(0, 24);
   var slugAscii = /^[a-zA-Z0-9][a-zA-Z0-9-]{1,23}$/.test(nameParam) ? nameParam.toLowerCase() : '';
-  var slug = slugParam || slugAscii || (type === 'card' ? 'my-card' : 'lumi-home');
+  var slug = slugParam || slugAscii || (type === 'card' ? 'my-card' : 'my-showroom');
   var displayLink = (slugParam || slugAscii) ? ('shortsevolve.com/trial/' + slug + '/') : ('shortsevolve.com/trial/?name=' + nameParam);
   var durMs = (type === 'card' ? 24 : 72) * 3600 * 1000;
   var now0 = Date.now();
