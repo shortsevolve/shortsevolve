@@ -118,9 +118,10 @@
     .topline{height:4px;width:46px;margin:0 auto;background:linear-gradient(90deg,#CFAE72,#B68D40);border-radius:0 0 8px 8px}
     header{padding:22px 0 14px}
     .identity{display:flex;align-items:center;gap:12px}
+    .identity > div:not(.logo){flex:1;min-width:0}
     .logo{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;border:1px solid rgba(194,154,59,.55);background:#0F3F2F;color:#E9C56A;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.02em;box-shadow:0 1px 2px rgba(28,36,52,.14)}
     .tag{margin:0 0 1px;color:var(--gold);font-size:9.5px;font-weight:800;letter-spacing:.18em}
-    h1{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.02em;font-weight:850}
+    h1{margin:0;font-size:clamp(17px,5vw,19px);line-height:1.2;letter-spacing:-.02em;font-weight:850;word-break:keep-all;text-wrap:balance}
 
     /* ── 1장 얼굴 ── */
     .face{margin:0 0 14px;padding:18px 18px 16px;border:1px solid var(--gold-line);border-radius:var(--radius);background:linear-gradient(170deg,#FFFFFF 0%,#FFFBF1 100%);box-shadow:var(--shadow)}
