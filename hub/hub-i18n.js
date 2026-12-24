@@ -75,9 +75,13 @@
       lab.className = 'hub-lang';
       var sel = document.createElement('select');
       sel.id = 'seHubLang'; sel.setAttribute('aria-label', 'Language');
+      var KO_LABEL = {"en": "Korean", "ja": "韓国語", "zh": "韩语", "es": "Coreano", "fr": "Coréen", "hi": "कोरियाई", "de": "Koreanisch", "ar": "الكورية", "pt": "Coreano", "it": "Coreano", "th": "เกาหลี", "id": "Korea", "vi": "Tiếng Hàn", "nl": "Koreaans"};
       for (var i = 0; i < LANGS.length; i++) {
         var o = document.createElement('option');
-        o.value = LANGS[i][0]; o.textContent = LANGS[i][2] + ' · ' + LANGS[i][1];
+        o.value = LANGS[i][0];
+        var nm = LANGS[i][1];
+        if (LANGS[i][0] === 'ko' && lang !== 'ko' && KO_LABEL[lang]) nm = KO_LABEL[lang];
+        o.textContent = LANGS[i][2] + ' · ' + nm;
         if (LANGS[i][0] === lang) o.selected = true;
         sel.appendChild(o);
       }

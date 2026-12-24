@@ -746,5 +746,21 @@ html[dir="rtl"] .brand-kr,html[dir="rtl"] .vc-kicker,html[dir="rtl"] .vc-name,ht
 </script>
 <script src="/config/se-track.js" defer></script>
 <script src="/config/se-chat.js" defer></script>
+
+<script>
+/* 한국어 옵션 라벨 — 한국어 화면이 아니면 방문자 언어로 표기 (2026-12-24) */
+(function () {
+  'use strict';
+  try {
+    var lang = (document.documentElement.getAttribute('lang') || 'ko').toLowerCase().split('-')[0];
+    if (lang === 'ko') return;
+    var LBL = {"en": "Korean", "ja": "韓国語", "zh": "韩语", "es": "Coreano", "fr": "Coréen", "hi": "कोरियाई", "de": "Koreanisch", "ar": "الكورية", "pt": "Coreano", "it": "Coreano", "th": "เกาหลี", "id": "Korea", "vi": "Tiếng Hàn", "nl": "Koreaans"};
+    if (!LBL[lang]) return;
+    document.querySelectorAll('option[value="ko"]').forEach(function (o) {
+      if ((o.textContent || '').indexOf('한국어') > -1) o.textContent = LBL[lang];
+    });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
