@@ -198,9 +198,11 @@
     .hero-sub b { color: var(--text); font-weight: 700; }
     .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px; }
     .hero-index { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
-    .hero-index span { display: flex; align-items: baseline; justify-content: center; gap: 10px; padding: 24px 8px; color: var(--muted); font-size: 12.5px; letter-spacing: .05em; }
-    .hero-index span + span { border-left: 1px solid var(--line); }
+    .hero-index span, .hero-index > a { display: flex; align-items: baseline; justify-content: center; gap: 10px; padding: 24px 8px; color: var(--muted); font-size: 12.5px; letter-spacing: .05em; }
+    .hero-index span + span, .hero-index > span + a { border-left: 1px solid var(--line); }
     .hero-index i { font-family: Georgia, "Times New Roman", serif; font-style: normal; font-size: 22px; line-height: 1; color: var(--gold); }
+    .hero-index > a { color: var(--gold-2); font-weight: 700; text-decoration: none; }
+    .hero-index > a::after { content: "→"; flex: 0 0 auto; font-weight: 700; opacity: .85; }
 
     /* ---------- 공통 섹션 ---------- */
     .section { position: relative; padding: clamp(88px, 10vw, 132px) 0; }
@@ -485,9 +487,9 @@
       .hero-cta { margin-top: 28px; display: grid; grid-template-columns: 1fr; width: 100%; }
       .hero-cta .btn { width: 100%; }
       .hero-index { grid-template-columns: repeat(2, 1fr); }
-      .hero-index span { padding: 14px 8px; font-size: 11.5px; justify-content: flex-start; }
-      .hero-index span:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
-      .hero-index span:nth-child(4) { border-top: 1px solid var(--line); }
+      .hero-index span, .hero-index > a { padding: 14px 8px; font-size: 11.5px; justify-content: flex-start; }
+      .hero-index > span:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .hero-index > span:nth-child(4), .hero-index > a:nth-child(4) { border-top: 1px solid var(--line); }
       .faq-list { grid-template-columns: 1fr; }
       .works-grid { grid-template-columns: 1fr; gap: 26px; }
       .blocks-grid { grid-template-columns: 1fr; }
@@ -916,10 +918,15 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
     .hero-trust { position: relative; z-index: 2; padding-bottom: clamp(18px, 3vh, 30px); }
     .hero-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 26px 60px rgba(0,0,0,.3), inset 0 1px 0 var(--glass-hi); counter-reset: hidx; }
     html[data-theme="light"] .hero-index, html[data-theme="green"] .hero-index { box-shadow: 0 20px 48px rgba(18,21,28,.12), inset 0 1px 0 var(--glass-hi); }
-    .hero-index span { position: relative; display: flex; align-items: baseline; justify-content: flex-start; gap: 10px; padding: 21px 22px 19px; border: 0; color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: .05em; counter-increment: hidx; transition: background-color .25s ease; }
-    .hero-index span + span { border-left: 1px solid var(--line); }
-    .hero-index span:hover { background: var(--glass-soft); }
+    .hero-index span, .hero-index > a { position: relative; display: flex; align-items: baseline; justify-content: flex-start; gap: 10px; padding: 21px 22px 19px; border: 0; color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: .05em; counter-increment: hidx; transition: background-color .25s ease; }
+    .hero-index span + span, .hero-index > span + a { border-left: 1px solid var(--line); }
+    .hero-index span:hover, .hero-index > a:hover { background: var(--glass-soft); }
     .hero-index span::before { content: none; }
+    .hero-index > a { color: var(--gold-2); font-weight: 700; text-decoration: none; }
+    .hero-index > a:hover { background: var(--gold-soft); }
+    .hero-index > a:focus-visible { outline: 2px solid var(--gold-2); outline-offset: -3px; }
+    .hero-index > a::after { content: "→"; flex: 0 0 auto; font-weight: 700; opacity: .9; transition: transform .2s ease; }
+    .hero-index > a:hover::after { transform: translateX(2px); }
     .hero-index i { flex: 0 0 auto; font-family: var(--serif); font-style: normal; font-size: clamp(20px, 1.9vw, 25px); line-height: 1; letter-spacing: -.01em; background: var(--head-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
     .hero-trust-line { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-align: center; }
     .hero-trust-line b { color: var(--gold-2); font-family: var(--serif); font-weight: 700; font-size: 10.5px; letter-spacing: .22em; margin-right: 4px; }
@@ -1088,10 +1095,10 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
       .hero-beam-b { width: 70vw; height: 70vw; }
       .hero-trust { padding-bottom: 18px; }
       .hero-index { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 16px; }
-      .hero-index span { flex-wrap: wrap; row-gap: 2px; padding: 12px 12px 11px; font-size: 11.5px; gap: 7px; letter-spacing: .02em; }
+      .hero-index span, .hero-index > a { flex-wrap: wrap; row-gap: 2px; padding: 12px 12px 11px; font-size: 11.5px; gap: 7px; letter-spacing: .02em; }
       .hero-index span::before { top: 4px; right: 8px; font-size: 8.5px; }
-      .hero-index span:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
-      .hero-index span:nth-child(4) { border-top: 1px solid var(--line); }
+      .hero-index > span:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .hero-index > span:nth-child(4), .hero-index > a:nth-child(4) { border-top: 1px solid var(--line); }
       .hero-index i { font-size: 17px; }
       .hero-trust-line { font-size: 10.5px; margin-top: 10px; gap: 2px 6px; }
       .hero-trust-line b { font-size: 9.5px; letter-spacing: .16em; }
@@ -1534,9 +1541,9 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
           <span role="listitem"><i>17초</i>쇼츠·숏폼 광고</span>
           <span role="listitem"><i>가로</i>롱폼·기업 영상</span>
           <span role="listitem"><i>15개국어</i>자막 기본 포함</span>
-          <span role="listitem"><i>무료</i>AI 추천 진단서</span>
+          <a role="listitem" href="/check/" aria-label="AI 추천 진단서 (무료) — 1분 무료 진단 보기"><i>무료</i>AI 추천 진단서</a>
         </div>
-        <p class="hero-trust-line"><b>B2B TRUST</b> 5일 내 제작·세팅 <span aria-hidden="true">·</span> 월 대행 0원 <span aria-hidden="true">·</span> 100% 소유권 인계 <span aria-hidden="true">·</span> 법인 세금계산서 발행 <span aria-hidden="true">·</span> <a href="/free/" style="color:var(--gold-2);border-bottom:1px solid var(--line-gold)">AI 추천 점수 무료 진단 →</a></p>
+        <p class="hero-trust-line"><b>B2B TRUST</b> 5일 내 제작·세팅 <span aria-hidden="true">·</span> 월 대행 0원 <span aria-hidden="true">·</span> 100% 소유권 인계 <span aria-hidden="true">·</span> 법인 세금계산서 발행 <span aria-hidden="true">·</span> <a href="/check/" style="color:var(--gold-2);border-bottom:1px solid var(--line-gold)">AI 추천 점수 무료 진단 →</a></p>
       </div>
     </section>
 
@@ -2163,6 +2170,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
             </div>
           </div>
           <div class="contact-actions">
+            <a class="btn btn-ghost" href="/check/">AI 추천 진단서 (무료) <span aria-hidden="true">→</span></a>
             <a class="btn btn-ghost" href="mailto:shortsevolve.ai@gmail.com">✉ 이메일 문의</a>
           </div>
         </div>
@@ -2245,7 +2253,8 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
           <a href="https://www.facebook.com/profile.php?id=61597298396840" target="_blank" rel="noopener noreferrer">Facebook</a>
           <a href="https://x.com/shortsevolvekr" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
           <a href="./guide/">매거진</a>
-          <a href="./free/">AI 진단</a>
+          <a href="./check/">AI 추천 진단서</a>
+          <a href="./free/">0원 체험 3종</a>
           <a href="./deals/">에볼브 게이트</a>
           <a href="./card/">명함</a>
           <a href="./hub/">링크 허브</a>
