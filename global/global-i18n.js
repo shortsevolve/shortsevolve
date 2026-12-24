@@ -75,6 +75,11 @@
       var KO_LINK = { en: 'Korean site', ja: '韓国語サイト', zh: '韩语网站', es: 'Sitio en coreano', fr: 'Site coréen', hi: 'कोरियाई साइट', de: 'Koreanische Website', ar: 'الموقع الكوري', pt: 'Site em coreano', it: 'Sito in coreano', th: 'เว็บไซต์ภาษาเกาหลี', id: 'Situs Korea', vi: 'Trang tiếng Hàn', nl: 'Koreaanse site' };
       var koL = document.querySelector('.foot-links a[hreflang="ko"]');
       if (koL) koL.textContent = KO_LINK[lang] || 'Korean site';
+      var sw = document.querySelector('.lang-switch[hreflang="ko"]');
+      if (sw) {
+        var ARIA = { en: 'View the Korean page', ja: '韓国語ページを見る', zh: '查看韩语页面', es: 'Ver la página en coreano', fr: 'Voir la page en coréen', hi: 'कोरियाई पेज देखें', de: 'Koreanische Seite ansehen', ar: 'عرض الصفحة الكورية', pt: 'Ver a página em coreano', it: 'Vedi la pagina in coreano', th: 'ดูหน้าภาษาเกาหลี', id: 'Lihat halaman Korea', vi: 'Xem trang tiếng Hàn', nl: 'Koreaanse pagina bekijken' };
+        sw.setAttribute('aria-label', ARIA[lang] || ARIA.en);
+      }
       if (document.body) {
         var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false), tn;
         while ((tn = tw.nextNode())) {

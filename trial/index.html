@@ -472,7 +472,10 @@
   var lang = TI.detect();
   var T = TI.get(lang);
   var BRANDS = { ko: '루미홈', en: 'Lumi Home', ja: 'ルミホーム', zh: 'Lumi Home', es: 'Lumi Home', fr: 'Lumi Home', hi: 'Lumi Home', de: 'Lumi Home', ar: 'لومي هوم', pt: 'Lumi Home', it: 'Lumi Home', th: 'Lumi Home', id: 'Lumi Home', vi: 'Lumi Home', nl: 'Lumi Home' };
-  var LANGNAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', es: 'Español', fr: 'Français', hi: 'हिन्दी', de: 'Deutsch', ar: 'العربية', pt: 'Português', it: 'Italiano', th: 'ไทย', id: 'Indonesia', vi: 'Tiếng Việt', nl: 'Nederlands' };
+  var LANGNAME_EN = { en: 'English', ja: 'Japanese', zh: 'Chinese', es: 'Spanish', fr: 'French', hi: 'Hindi', de: 'German', ar: 'Arabic', pt: 'Portuguese', it: 'Italian', th: 'Thai', id: 'Indonesian', vi: 'Vietnamese', nl: 'Dutch' };
+  var LANGNAME = (lang === 'ko')
+    ? { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', es: 'Español', fr: 'Français', hi: 'हिन्दी', de: 'Deutsch', ar: 'العربية', pt: 'Português', it: 'Italiano', th: 'ไทย', id: 'Indonesia', vi: 'Tiếng Việt', nl: 'Nederlands' }
+    : (function () { var m = { ko: 'Korean · 한국어' }; for (var k in LANGNAME_EN) { if (Object.prototype.hasOwnProperty.call(LANGNAME_EN, k)) m[k] = LANGNAME_EN[k]; } return m; })();
   var HTML_LANG = { zh: 'zh-CN', pt: 'pt-BR' };
 
   /* ── params ── */
@@ -763,6 +766,8 @@
     $('modalShowroom').textContent = T.payShowroom + ' →';
     $('navHome').textContent = T.navHome + ' · Shorts Evolve →';
     $('footNote').textContent = T.lockedNote;
+    var swAria = { ko: '한국어 페이지 보기', en: 'View the Korean page', ja: '韓国語ページを見る', zh: '查看韩语页面', es: 'Ver la página en coreano', fr: 'Voir la page en coréen', hi: 'कोरियाई पेज देखें', de: 'Koreanische Seite ansehen', ar: 'عرض الصفحة الكورية', pt: 'Ver a página em coreano', it: 'Vedi la pagina in coreano', th: 'ดูหน้าภาษาเกาหลี', id: 'Lihat halaman Korea', vi: 'Xem trang tiếng Hàn', nl: 'Koreaanse pagina bekijken' };
+    var swEl = document.querySelector('.lang-switch[hreflang="ko"]'); if (swEl) swEl.setAttribute('aria-label', swAria[lang] || swAria.en);
     [['footBiz', T.footBiz], ['footPrivacy', T.footPrivacy], ['footTerms', T.footTerms], ['footGate', T.footGate], ['footNext', T.footNext], ['footCheck', T.footCheck]].forEach(function (kv) {
       var el = $(kv[0]); if (!el || !kv[1]) return;
       if (kv[0] === 'footBiz' && lang === 'ko') return;
