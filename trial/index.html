@@ -397,13 +397,13 @@
 
 <footer>
   <div class="wrap foot-in">
-    <span><b>쇼츠 에볼브 · SHORTS EVOLVE</b> · 대표 장시헌 · 사업자등록번호 601-03-37655 · shortsevolve.ai@gmail.com</span>
+    <span id="footBiz"><b>쇼츠 에볼브 · SHORTS EVOLVE</b> · 대표 장시헌 · 사업자등록번호 601-03-37655 · shortsevolve.ai@gmail.com</span>
     <div class="foot-links">
-      <a href="https://shortsevolve.com/privacy/">개인정보처리방침</a>
-      <a href="https://shortsevolve.com/terms/">이용약관</a>
-      <a href="https://shortsevolve.com/deals/">에볼브 게이트</a>
-      <a href="https://shortsevolve.com/builder/">넥스트 에볼브</a>
-      <a href="https://shortsevolve.com/check/">AI 추천 진단서 (무료)</a>
+      <a id="footPrivacy" href="https://shortsevolve.com/privacy/">개인정보처리방침</a>
+      <a id="footTerms" href="https://shortsevolve.com/terms/">이용약관</a>
+      <a id="footGate" href="https://shortsevolve.com/deals/">에볼브 게이트</a>
+      <a id="footNext" href="https://shortsevolve.com/builder/">넥스트 에볼브</a>
+      <a id="footCheck" href="https://shortsevolve.com/check/">AI 추천 진단서 (무료)</a>
     </div>
     <span id="footNote">이 페이지는 체험 링크입니다 · 체험 중에는 미리보기만 열리고, 원본 HTML·고화질 로고·전체 코드는 결제(입금 확정) 후 1초 만에 열립니다.</span>
   </div>
@@ -763,6 +763,11 @@
     $('modalShowroom').textContent = T.payShowroom + ' →';
     $('navHome').textContent = T.navHome + ' · Shorts Evolve →';
     $('footNote').textContent = T.lockedNote;
+    [['footBiz', T.footBiz], ['footPrivacy', T.footPrivacy], ['footTerms', T.footTerms], ['footGate', T.footGate], ['footNext', T.footNext], ['footCheck', T.footCheck]].forEach(function (kv) {
+      var el = $(kv[0]); if (!el || !kv[1]) return;
+      if (kv[0] === 'footBiz' && lang === 'ko') return;
+      el.textContent = kv[1];
+    });
     updateClock();
     renderPreview();
     if (!$('goldenToast').hidden) fillGolden();

@@ -47,7 +47,8 @@
     return fromNav() || 'en';
   }
   function apply(lang) {
-    if (!lang || lang === 'en' || lang === 'ko' || !DICT[lang]) return;
+    if (!lang || lang === 'ko') return;
+    if (lang === 'en' || !DICT[lang]) { cleanupFooter(lang); return; }
     var d = DICT[lang];
     if (d['@title'] && d['@title'][0]) { try { document.title = d['@title'][0]; } catch (e) {} }
     if (d['@metaDesc'] && d['@metaDesc'][0]) {
@@ -66,6 +67,23 @@
     }
     document.documentElement.setAttribute('lang', HTML_LANG[lang] || lang);
     document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    cleanupFooter(lang);
+  }
+  /* 푸터 잔여 한국어 정리 — 한국어 사이트 링크 이름 · 브랜드 괄호 병기 제거 (영문 기본 페이지 포함) */
+  function cleanupFooter(lang) {
+    try {
+      var KO_LINK = { en: 'Korean site', ja: '韓国語サイト', zh: '韩语网站', es: 'Sitio en coreano', fr: 'Site coréen', hi: 'कोरियाई साइट', de: 'Koreanische Website', ar: 'الموقع الكوري', pt: 'Site em coreano', it: 'Sito in coreano', th: 'เว็บไซต์ภาษาเกาหลี', id: 'Situs Korea', vi: 'Trang tiếng Hàn', nl: 'Koreaanse site' };
+      var koL = document.querySelector('.foot-links a[hreflang="ko"]');
+      if (koL) koL.textContent = KO_LINK[lang] || 'Korean site';
+      if (document.body) {
+        var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false), tn;
+        while ((tn = tw.nextNode())) {
+          if (tn.nodeValue && tn.nodeValue.indexOf('쇼츠 에볼브') > -1) {
+            tn.nodeValue = tn.nodeValue.replace(/\s*\(쇼츠 에볼브\)/g, '').replace(/쇼츠 에볼브/g, 'Shorts Evolve');
+          }
+        }
+      }
+    } catch (e) {}
   }
   function injectSelector(lang) {
     try {
