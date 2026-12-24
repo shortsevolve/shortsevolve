@@ -475,7 +475,7 @@
   var LANGNAME_EN = { en: 'English', ja: 'Japanese', zh: 'Chinese', es: 'Spanish', fr: 'French', hi: 'Hindi', de: 'German', ar: 'Arabic', pt: 'Portuguese', it: 'Italian', th: 'Thai', id: 'Indonesian', vi: 'Vietnamese', nl: 'Dutch' };
   var LANGNAME = (lang === 'ko')
     ? { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', es: 'Español', fr: 'Français', hi: 'हिन्दी', de: 'Deutsch', ar: 'العربية', pt: 'Português', it: 'Italiano', th: 'ไทย', id: 'Indonesia', vi: 'Tiếng Việt', nl: 'Nederlands' }
-    : (function () { var m = { ko: 'Korean · 한국어' }; for (var k in LANGNAME_EN) { if (Object.prototype.hasOwnProperty.call(LANGNAME_EN, k)) m[k] = LANGNAME_EN[k]; } return m; })();
+    : (function () { var m = { ko: { en: 'Korean', ja: '韓国語', zh: '韩语', es: 'Coreano', fr: 'Coréen', hi: 'कोरियाई', de: 'Koreanisch', ar: 'الكورية', pt: 'Coreano', it: 'Coreano', th: 'เกาหลี', id: 'Korea', vi: 'Tiếng Hàn', nl: 'Koreaans' }[lang] || 'Korean' }; for (var k in LANGNAME_EN) { if (Object.prototype.hasOwnProperty.call(LANGNAME_EN, k)) m[k] = LANGNAME_EN[k]; } return m; })();
   var HTML_LANG = { zh: 'zh-CN', pt: 'pt-BR' };
 
   /* ── params ── */
