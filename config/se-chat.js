@@ -11,6 +11,15 @@
   if (window.__SE_CHAT_INIT__) return;
   window.__SE_CHAT_INIT__ = true;
 
+  /* 쇼츠 에볼브 본진 기본 AI 상담 엔드포인트 — Cloudflare Workers(se-chatbot-ai · 2026-12-25 배포).
+     페이지에서 window.SE_AI_ENDPOINT 를 미리 지정하면 그 값이 우선한다(미설정일 때만 기본값 적용). */
+  if (typeof window.SE_AI_ENDPOINT !== 'string' || !window.SE_AI_ENDPOINT.trim()) {
+    window.SE_AI_ENDPOINT = 'https://se-chatbot-ai.shortsevolve-ai.workers.dev/';
+  }
+  if (typeof window.SE_AI_SITE_ID !== 'string' || !window.SE_AI_SITE_ID.trim()) {
+    window.SE_AI_SITE_ID = 'shortsevolve';
+  }
+
   var TAWK_SRC = 'https://embed.tawk.to/6b2a077b7b432743c37d7948/1kae2qfbf';
   /* Tawk.to 로드 실패(403·차단·타임아웃) 시 사용자 언어로 띄우는 폴백 안내 */
   var LIVE_FALLBACK = {
