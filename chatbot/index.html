@@ -168,7 +168,7 @@
   .demo-lang svg{width:13px;height:13px;flex:0 0 auto;opacity:.7}
   .demo-lang select{-webkit-appearance:none;appearance:none;border:0;background:transparent;font-size:12px;font-weight:700;color:inherit;cursor:pointer;max-width:120px;text-overflow:ellipsis}
   .demo-lang select option{color:#0F172A;background:#fff}
-  .dp{background:#07261E;border:1px solid rgba(212,175,55,.4);border-radius:16px;overflow:hidden;color:#F2FBF7;min-width:0}
+  .dp{background:#07261E;border:1px solid rgba(212,175,55,.4);border-radius:16px;overflow:hidden;color:#F2FBF7;min-width:0;color-scheme:dark}
   .dp-head{display:flex;align-items:center;gap:9px;padding:10px 12px;background:linear-gradient(135deg,#0B4E3D,#093A2D);border-bottom:1px solid rgba(229,199,107,.24)}
   .dp-ava{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#E5C76B,#B8933A);color:#14251E;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
   .dp-brand{display:flex;flex-direction:column;min-width:0;line-height:1.25}
@@ -190,8 +190,11 @@
   .dp-input{display:flex;align-items:center;gap:6px;padding:8px;border-top:1px solid rgba(242,251,247,.1);background:#061F19}
   .dp-mic{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(229,199,107,.55);background:rgba(229,199,107,.14);color:#F6E7B8;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
   .dp-mic.on{background:#E5C76B;color:#14251E}
-  .dp-type{flex:1 1 auto;min-width:0;height:36px;border-radius:10px;border:1px solid rgba(242,251,247,.18);background:rgba(242,251,247,.06);color:#F2FBF7;padding:0 10px;font-size:12px;font-family:inherit}
-  .dp-type::placeholder{color:#8FBFAD}
+  /* 입력창 다크 고정 — 일반 input[type=text] 규칙(흰 배경)보다 우선하도록 .dp .dp-type 로 지정. Android 인앱 브라우저·삼성 인터넷 자동 다크 반전 방지 */
+  .dp .dp-type{flex:1 1 auto;min-width:0;width:auto;height:36px;min-height:0;border-radius:10px;appearance:none;-webkit-appearance:none;background-color:#0B3328;background-image:none;color:#F2FBF7;-webkit-text-fill-color:#F2FBF7;caret-color:#F2FBF7;border:1px solid rgba(242,251,247,.25);padding:0 10px;font-size:12px;font-family:inherit;line-height:normal;box-shadow:none;color-scheme:dark}
+  .dp .dp-type:focus{border-color:#E5C76B;outline:none}
+  .dp .dp-type::placeholder{color:#8FBFAD;-webkit-text-fill-color:#8FBFAD;opacity:1}
+  .dp .dp-type:-webkit-autofill{-webkit-text-fill-color:#F2FBF7;-webkit-box-shadow:0 0 0 1000px #0B3328 inset;caret-color:#F2FBF7}
   .dp-send{flex:0 0 auto;min-height:36px;padding:0 11px;border-radius:10px;border:1px solid rgba(52,211,153,.6);background:#0E6B52;color:#F2FBF7;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
   .dp-foot{padding:6px 10px;background:#061F19;border-top:1px solid rgba(242,251,247,.06);font-size:10.5px;color:#8FBFAD;text-align:center}
   .dp-conv{display:flex;align-items:stretch;gap:6px;padding:8px 8px 0;background:#061F19}
@@ -564,7 +567,7 @@
             <p class="dp-conv-note" id="dpConvNote" hidden aria-live="polite"></p>
             <div class="dp-foot"><span id="dpFoot">안내 챗봇 · 상담원 1:1 연결</span></div>
           </div>
-          <p class="demo-note" id="dpNote">실제 상품과 같은 버튼형 챗봇입니다. 위에서 언어를 바꿔 보세요.</p>
+          <p class="demo-note" id="dpNote">AI 자유 질문과 빠른 버튼, 카카오톡·1:1 상담까지 한 번에 체험해 보세요.</p>
           <p class="demo-voice-note" id="dpVoiceNote" hidden>이 브라우저는 음성 인식을 지원하지 않아 타자 입력으로 바꿨습니다.</p>
           <!-- A 구조 하이브리드 AI 체험 (window.SE_AI_ENDPOINT 또는 ?ai_endpoint= 가 있을 때만 JS 가 표시) -->
           <details class="ai-trial" id="aiTrial" hidden>
@@ -916,7 +919,7 @@
   </div>
 </footer>
 
-<script src="/chatbot/chatbot-i18n.js"></script>
+<script src="/chatbot/chatbot-i18n.js?v=20261225e"></script>
 <script>
 (function () {
   'use strict';
@@ -929,10 +932,33 @@
   var OG_LOCALE = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP', zh: 'zh_CN', es: 'es_ES', fr: 'fr_FR', hi: 'hi_IN', de: 'de_DE', ar: 'ar_AR', pt: 'pt_BR', it: 'it_IT', th: 'th_TH', id: 'id_ID', vi: 'vi_VN', nl: 'nl_NL' };
   var cur = 'ko';
 
+  /* 옛 i18n 파일이 캐시되어 새 키가 없어도 글자가 빈칸으로 증발하지 않도록 하는 한국어 기본 폴백 */
+  var I18N_KO_FALLBACK = {
+    'ask.greet': '안녕하세요! 😊 쇼츠 에볼브 <b>AI 상담사</b>입니다.<br>궁금한 점을 편하게 물어보세요. 15개국어로 바로 도와드릴게요.',
+    'ask.quick': '빠른 질문 보기',
+    'conv.live': '1:1 실시간 채팅',
+    'conv.kakao': '카카오톡',
+    'conv.wa': 'WhatsApp',
+    'conv.tel': '전화 연결',
+    'conv.group': '사람과 바로 연결',
+    'demo.note': 'AI 자유 질문과 빠른 버튼, 카카오톡·1:1 상담까지 한 번에 체험해 보세요.',
+    'd2.ph': '궁금한 점을 편하게 물어보세요',
+    'demo.send': '보내기',
+    'demo.mic': '🎙️ 말로 묻기',
+    'demo.reset': '처음부터',
+    'demo.badge': '15개국어',
+    'd2.online': '온라인 · 보통 몇 초 안에 답변',
+    'demo.foot': '안내 챗봇 · 상담원 1:1 연결',
+    'demo.speak': '답변 소리로 듣기',
+    'demo.typePh': '여기에 입력해도 됩니다 (예: 배송)'
+  };
+  function fallbackVal(k) { return I18N_KO_FALLBACK[k] || ''; }
   function T(k) {
-    var d = STR[cur] || STR.ko;
+    var d = STR[cur] || STR.ko || {};
     var v = d[k];
-    return (v === undefined || v === null) ? (STR.ko[k] || '') : v;
+    if (v === undefined || v === null || v === '') v = (STR.ko || {})[k];
+    if (v === undefined || v === null || v === '') v = fallbackVal(k);
+    return v || '';
   }
   function $(id) { return document.getElementById(id); }
   function setMeta(id, val) { var el = $(id); if (el && val) el.setAttribute('content', val); }
@@ -965,10 +991,14 @@
   }
 
   function TD(k) {
-    var d = STR[demoLang] || STR.ko;
+    var d = STR[demoLang] || STR.ko || {};
     var v = d[k];
-    return (v === undefined || v === null) ? (STR.ko[k] || '') : v;
+    if (v === undefined || v === null || v === '') v = (STR.ko || {})[k];
+    if (v === undefined || v === null || v === '') v = fallbackVal(k);
+    return v || '';
   }
+  /* TD(key) 가 빈 문자열이면 요소의 기존 글자를 덮어쓰지 않는다 */
+  function setTx(el, key) { if (!el) return; var v = TD(key); if (v) el.textContent = v; }
 
   function speak(text) {
     if (!synth || !text) return;
@@ -1106,7 +1136,7 @@
     tg.id = 'dpQuickToggle';
     tg.setAttribute('aria-expanded', 'false');
     tg.innerHTML = '<span aria-hidden="true">💡</span> <span class="dp-quick-tx"></span><span class="dp-quick-n" aria-hidden="true"></span><span class="dp-quick-ar" aria-hidden="true">▾</span>';
-    tg.querySelector('.dp-quick-tx').textContent = TD('ask.quick');
+    tg.querySelector('.dp-quick-tx').textContent = TD('ask.quick') || '빠른 질문 보기';
     tg.querySelector('.dp-quick-n').textContent = String(TREE_CATS.length);
     var list = document.createElement('div');
     list.className = 'dp-opts dp-opts--cats dp-quick';
@@ -1552,16 +1582,19 @@
   /* 하단 전환 버튼 예시 바 — 데모 언어에 맞춰 라벨·카톡(ko)/WhatsApp(해외) 전환 */
   function paintDemoConv() {
     var n = $('dpConvNote'); if (n) { n.hidden = true; n.textContent = ''; }
-    var live = $('dpConvLive'); if (live) live.querySelector('.dp-conv-tx').textContent = TD('conv.live');
-    var kakao = $('dpConvKakao'); if (kakao) { kakao.hidden = demoLang !== 'ko'; kakao.querySelector('.dp-conv-tx').textContent = TD('conv.kakao'); }
-    var wa = $('dpConvWa'); if (wa) { wa.hidden = demoLang === 'ko'; wa.querySelector('.dp-conv-tx').textContent = TD('conv.wa'); }
-    var tel = $('dpConvTel'); if (tel) tel.querySelector('.dp-conv-tx').textContent = TD('conv.tel');
-    var conv = $('dpConv'); if (conv) conv.setAttribute('aria-label', TD('conv.group'));
+    /* TD(key) 가 빈 문자열이면 기존 글자를 지우지 않는다(옛 사전 캐시 방어) */
+    var live = $('dpConvLive'); if (live) setTx(live.querySelector('.dp-conv-tx'), 'conv.live');
+    var kakao = $('dpConvKakao'); if (kakao) { kakao.hidden = demoLang !== 'ko'; setTx(kakao.querySelector('.dp-conv-tx'), 'conv.kakao'); }
+    var wa = $('dpConvWa'); if (wa) { wa.hidden = demoLang === 'ko'; setTx(wa.querySelector('.dp-conv-tx'), 'conv.wa'); }
+    var tel = $('dpConvTel'); if (tel) setTx(tel.querySelector('.dp-conv-tx'), 'conv.tel');
+    var conv = $('dpConv'); if (conv) { var cg = TD('conv.group'); if (cg) conv.setAttribute('aria-label', cg); }
   }
   function demoConvHint(key) {
     var n = $('dpConvNote');
     if (!n) return;
-    n.textContent = TD(key);
+    var v = TD(key);
+    if (!v) return;
+    n.textContent = v;
     n.hidden = false;
   }
   function renderDemo() {
@@ -1569,23 +1602,20 @@
     if (!body) return;
     var sel = $('demoLang');
     if (sel) sel.value = demoLang;
-    var badge = $('dpBadge'); if (badge) badge.textContent = TD('demo.badge') || TD('demo.title');
+    var badge = $('dpBadge'); if (badge) { var bv = TD('demo.badge') || TD('demo.title'); if (bv) badge.textContent = bv; }
     var st = $('dpStatus');
-    if (st) {
-      var stTx = st.querySelector('span');
-      if (stTx) stTx.textContent = TD('d2.online');
-    }
-    var foot = $('dpFoot'); if (foot) foot.textContent = TD('demo.foot');
+    if (st) setTx(st.querySelector('span'), 'd2.online');
+    setTx($('dpFoot'), 'demo.foot');
     paintDemoConv();
-    var note = $('dpNote'); if (note) note.textContent = TD('demo.note');
+    setTx($('dpNote'), 'demo.note');
     paintAiTrial();
     var mic = $('dpMic');
     var micTx = $('dpMicTx');
-    if (micTx) micTx.textContent = TD('demo.mic');
-    if (mic) mic.setAttribute('aria-label', TD('demo.mic'));
-    var send = $('dpSend'); if (send) send.textContent = TD('demo.send');
-    var inp = $('dpType'); if (inp) inp.setAttribute('placeholder', TD('d2.ph'));
-    var reset = $('dpReset'); if (reset) reset.setAttribute('aria-label', TD('demo.reset'));
+    setTx(micTx, 'demo.mic');
+    if (mic) { var ma = TD('demo.mic'); if (ma) mic.setAttribute('aria-label', ma); }
+    setTx($('dpSend'), 'demo.send');
+    var inp = $('dpType'); if (inp) { var ph = TD('d2.ph'); if (ph) inp.setAttribute('placeholder', ph); }
+    var reset = $('dpReset'); if (reset) { var ra = TD('demo.reset'); if (ra) reset.setAttribute('aria-label', ra); }
     var vn = $('dpVoiceNote');
     if (vn) vn.hidden = true;
     if (!SR && mic) mic.hidden = true;
@@ -1798,7 +1828,7 @@
     html.setAttribute('dir', cur === 'ar' ? 'rtl' : 'ltr');
     html.setAttribute('data-cur', currency());
 
-    document.title = T('meta.title');
+    var mt = T('meta.title'); if (mt) document.title = mt;
     setMeta('metaDesc', T('meta.desc'));
     setMeta('ogTitle', T('meta.ogTitle'));
     setMeta('ogDesc', T('meta.ogDesc'));
@@ -1806,15 +1836,16 @@
     setMeta('twDesc', T('meta.ogDesc'));
     setMeta('ogLocale', OG_LOCALE[cur] || 'ko_KR');
 
-    var i, els;
+    /* 빈 문자열이 돌아오면 기존 글자를 덮어쓰지 않는다(옛 사전 캐시 방어) */
+    var i, els, tv;
     els = document.querySelectorAll('[data-i18n]');
-    for (i = 0; i < els.length; i++) els[i].textContent = T(els[i].getAttribute('data-i18n'));
+    for (i = 0; i < els.length; i++) { tv = T(els[i].getAttribute('data-i18n')); if (tv) els[i].textContent = tv; }
     els = document.querySelectorAll('[data-i18n-html]');
-    for (i = 0; i < els.length; i++) els[i].innerHTML = T(els[i].getAttribute('data-i18n-html'));
+    for (i = 0; i < els.length; i++) { tv = T(els[i].getAttribute('data-i18n-html')); if (tv) els[i].innerHTML = tv; }
     els = document.querySelectorAll('[data-i18n-ph]');
-    for (i = 0; i < els.length; i++) els[i].setAttribute('placeholder', T(els[i].getAttribute('data-i18n-ph')));
+    for (i = 0; i < els.length; i++) { tv = T(els[i].getAttribute('data-i18n-ph')); if (tv) els[i].setAttribute('placeholder', tv); }
     els = document.querySelectorAll('[data-i18n-aria]');
-    for (i = 0; i < els.length; i++) els[i].setAttribute('aria-label', T(els[i].getAttribute('data-i18n-aria')));
+    for (i = 0; i < els.length; i++) { tv = T(els[i].getAttribute('data-i18n-aria')); if (tv) els[i].setAttribute('aria-label', tv); }
 
     var prices = PRICES[currency()];
     els = document.querySelectorAll('[data-price]');
