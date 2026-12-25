@@ -29,6 +29,19 @@ LANG_SHORT = {"ko": "KR", "en": "EN", "ja": "JP", "zh": "CN", "es": "ES", "fr": 
               "de": "DE", "ar": "AR", "pt": "PT", "it": "IT", "th": "TH", "id": "ID", "vi": "VI", "nl": "NL"}
 
 
+
+def _perf_head_1226():
+    return """<link rel="preconnect" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev" crossorigin>
+<link rel="dns-prefetch" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.google-analytics.com">
+<link rel="dns-prefetch" href="https://flowform.to">
+<link rel="dns-prefetch" href="https://pf.kakao.com">
+<style id="se-perf-1226">
+/* 2026-12-26 초경량 로딩 엔진 — 화면에 가까워질 때 아래 섹션을 렌더(DOM·SEO 100% 유지, 디자인 변화 0) */
+main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 640px}
+</style>"""
+
 def bt(*vals):
     """15개국어 튜플 → {lang: value}"""
     assert len(vals) == 15, len(vals)
@@ -1879,6 +1892,7 @@ def _card_html(payload):
 <meta name="description" content="15개국어 디지털 명함 실제 체험용 데모 샘플 — 가상의 인물입니다.">
 <link rel="icon" href="/deals/assets/logo.jpg">
 <style>{SAMPLE_CSS}</style>
+{_perf_head_1226()}
 </head>
 <body data-page="card" data-preset="a">
 <div class="demo-bar" role="note"><span class="demo-dot" aria-hidden="true">DEMO</span><span data-i18n="demo_banner">{UI['demo_banner']['ko']}</span></div>
@@ -1939,7 +1953,7 @@ def _card_html(payload):
 
 <script>window.__SAMPLE_DATA__ = {_json_for_script(payload)};</script>
 {CARD_JS}
-<script src="/config/se-track.js" defer></script>
+<script src="/config/se-track.js?v=20261226a" defer></script>
 </body>
 </html>
 """
@@ -1981,6 +1995,7 @@ def _hub_html(payload):
 <meta name="description" content="5링크 통합 링크허브 실제 체험용 데모 샘플 — 가상의 인물입니다.">
 <link rel="icon" href="/deals/assets/logo.jpg">
 <style>{SAMPLE_CSS}</style>
+{_perf_head_1226()}
 </head>
 <body data-page="hub" data-preset="a">
 <div class="demo-bar" role="note"><span class="demo-dot" aria-hidden="true">DEMO</span><span data-i18n="demo_banner">{UI['demo_banner']['ko']}</span></div>
@@ -2032,7 +2047,7 @@ def _hub_html(payload):
 
 <script>window.__SAMPLE_DATA__ = {_json_for_script(payload)};</script>
 {HUB_JS}
-<script src="/config/se-track.js" defer></script>
+<script src="/config/se-track.js?v=20261226a" defer></script>
 </body>
 </html>
 """

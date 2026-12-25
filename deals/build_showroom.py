@@ -37,6 +37,19 @@ RESERVED_SLUGS = {"en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "t
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,48}$")
 GENERATOR_MARK = "se-showroom-engine:slot-page"
 
+# ── 2026-12-26 초경량 로딩 표준 (쇼룸 C-2 표준판 · notes/showroom-speed-geo-standard-2026-12-26.md) ──
+PERF_HEAD_1226 = """<link rel="preconnect" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev" crossorigin>
+<link rel="dns-prefetch" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.google-analytics.com">
+<link rel="dns-prefetch" href="https://flowform.to">
+<link rel="dns-prefetch" href="https://pf.kakao.com">
+<style id="se-perf-1226">
+/* 2026-12-26 초경량 로딩 엔진 — 화면에 가까워질 때 아래 섹션을 렌더(DOM·SEO 100% 유지, 디자인 변화 0) */
+main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 640px}
+</style>"""
+
+
 LANGS = {
     "en": {
         "name": "English",
@@ -1615,8 +1628,9 @@ MODAL_TPL = """
       });
     })();
   </script>
-  <script src="/config/se-track.js" defer></script>
-  <script src="/config/se-chat.js" defer></script>
+  <script src="/config/se-fast.js?v=20261226a" defer></script>
+<script src="/config/se-track.js?v=20261226a" defer></script>
+  <script src="/config/se-chat.js?v=20261226a" defer></script>
 """
 
 
@@ -1647,7 +1661,7 @@ def _card_html(data, s, code, ui, tabbed=False):
         price_txt = ui.get("standby_price", "Revealed at Launch")
     vid = s.get("video", {})
     if active and vid.get("enabled") and vid.get("url"):
-        media_block = f'''<video controls playsinline preload="metadata" poster="{esc(vid.get("poster") or s["image"])}" aria-label="{esc(loc["title"])}">
+        media_block = f'''<video data-se-lazy-video controls playsinline preload="none" data-poster="{esc(vid.get("poster") or s["image"])}" aria-label="{esc(loc["title"])}">
             <source src="{esc(vid["url"])}" type="video/mp4">
           </video>'''
     elif active and s.get("image"):
@@ -1771,7 +1785,7 @@ def render_lang_page(data, code, ui):
     return f'''<!doctype html>
 <html lang="{code}" dir="{direction}" data-theme="light">
 <head>
-<script src="/config/se-lang-auto.js"></script>
+<script src="/config/se-lang-auto.js?v=20261226a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7ECD2">
@@ -1793,6 +1807,7 @@ def render_lang_page(data, code, ui):
 <style>{CARD_CSS}</style>
 {jsonld}
 {faq_ld}
+{PERF_HEAD_1226}
 </head>
 <body id="top">
 <header class="topbar">
@@ -1826,7 +1841,7 @@ def render_lang_page(data, code, ui):
       <figure class="hero-cf">
         <span class="cf-halo" aria-hidden="true"></span>
         <div class="cf-frame">
-          <video id="brandCf" controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg" width="720" height="1280" aria-label="{esc(ext['cf_cap'])} — Shorts Evolve · {esc(ext['cf_sec'])}">
+          <video id="brandCf" controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg?v=20261226a" width="720" height="1280" aria-label="{esc(ext['cf_cap'])} — Shorts Evolve · {esc(ext['cf_sec'])}">
             <source src="/deals/assets/starter-showcase-15s.mp4" type="video/mp4">
           </video>
           <span class="cf-glass" aria-hidden="true"></span>
@@ -2103,7 +2118,7 @@ def render_ko_slot_page(data, s):
     return f'''<!doctype html>
 <html lang="ko" data-theme="light">
 <head>
-<script src="/config/se-lang-auto.js"></script>
+<script src="/config/se-lang-auto.js?v=20261226a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="generator" content="{GENERATOR_MARK}">
@@ -2124,6 +2139,7 @@ def render_ko_slot_page(data, s):
 <link rel="icon" href="https://shortsevolve.com/deals/assets/logo.jpg">
 <style>{CARD_CSS}</style>
 {jsonld}
+{PERF_HEAD_1226}
 </head>
 <body id="top">
 <header class="topbar">
@@ -2155,7 +2171,7 @@ def render_ko_slot_page(data, s):
       <figure class="hero-cf">
         <span class="cf-halo" aria-hidden="true"></span>
         <div class="cf-frame">
-          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg" width="720" height="1280" aria-label="쇼츠 에볼브 스타터 쇼케이스 — 살아 움직이는 3D 로고 + 명함">
+          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg?v=20261226a" width="720" height="1280" aria-label="쇼츠 에볼브 스타터 쇼케이스 — 살아 움직이는 3D 로고 + 명함">
             <source src="/deals/assets/starter-showcase-15s.mp4" type="video/mp4">
           </video>
           <span class="cf-glass" aria-hidden="true"></span>
@@ -2204,7 +2220,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
 <html lang="ko" data-theme="light">
 <head>
 <script>/* se-theme-init — 에볼브 게이트 기본: 라이트 · 3단계(그린→라이트→다크) se-theme */ (function(){var t='light';try{t=localStorage.getItem('se-theme')||'light';}catch(e){}if(t!=='light'&&t!=='green'&&t!=='dark'){t='light';}document.documentElement.setAttribute('data-theme',t);})();</script>
-<script src="/config/se-lang-auto.js"></script>
+<script src="/config/se-lang-auto.js?v=20261226a"></script>
 <script>/* 한 번 B2B 입점 링크(#oneclick)로 들어온 담당자를 전용 페이지로 안내 */
 (function(){var h=(location.hash||"").toLowerCase();if(h==="#oneclick"||h==="#listform"||h==="#b2b"||h==="#partner"||h==="#partner-fee"){try{location.replace("partner/"+h);}catch(e){}}})();
 </script>
@@ -2761,6 +2777,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
   ]
 }
 </script>
+{PERF_HEAD_1226}
 </head>
 <body id="top">
 
@@ -2803,7 +2820,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
       <figure class="hero-cf" id="heroCf">
         <span class="cf-halo" aria-hidden="true"></span>
         <div class="cf-frame">
-          <video id="brandCf" controls playsinline preload="metadata" poster="assets/starter-showcase-poster.jpg" width="720" height="1280" aria-label="쇼츠 에볼브 스타터 쇼케이스 — 살아 움직이는 3D 로고 + 명함">
+          <video id="brandCf" controls playsinline preload="metadata" poster="assets/starter-showcase-poster.jpg?v=20261226a" width="720" height="1280" aria-label="쇼츠 에볼브 스타터 쇼케이스 — 살아 움직이는 3D 로고 + 명함">
             <source src="assets/starter-showcase-15s.mp4" type="video/mp4">
           </video>
           <span class="cf-glass" aria-hidden="true"></span>
@@ -3325,9 +3342,10 @@ window.addEventListener('hashchange', function () {
   paint(root.getAttribute('data-theme') || DEFAULT);
 })();
 </script>
-<script src="/config/se-track.js" defer></script>
-<script src="/config/se-chat.js" defer></script>
-<script src="/config/se-viral-loop.js" defer></script>
+<script src="/config/se-fast.js?v=20261226a" defer></script>
+<script src="/config/se-track.js?v=20261226a" defer></script>
+<script src="/config/se-chat.js?v=20261226a" defer></script>
+<script src="/config/se-viral-loop.js?v=20261226a" defer></script>
 </body>
 </html>
 '''
@@ -4986,7 +5004,7 @@ def render_td_page(data, code, slot=None):
       <article class="td-card td-card-p2" id="dealCard2">
         <div class="td-media">
           <div class="td-media-wrap">
-            <img src="{esc(p2_img)}?v=20261224a" alt="{esc(p2_title)}" width="1200" height="630" loading="lazy" decoding="async">
+            <img src="{esc(p2_img)}?v=20261226a" alt="{esc(p2_title)}" width="1200" height="630" loading="lazy" decoding="async">
             <span class="td-media-badge">{esc(p2.get("badge", ""))}</span>
           </div>
         </div>
@@ -5168,7 +5186,7 @@ def render_td_page(data, code, slot=None):
     return f'''<!doctype html>
 <html lang="{code}" dir="{direction}" data-theme="light">
 <head>
-<script src="/config/se-lang-auto.js"></script>
+<script src="/config/se-lang-auto.js?v=20261226a"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-SFYTT2GVT5');</script>
@@ -5183,7 +5201,7 @@ def render_td_page(data, code, slot=None):
 <meta property="og:title" content="{esc(t["html_title"])}">
 <meta property="og:description" content="{esc(t["meta_desc"])}">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{SITE}/deals/assets/starter-time-deal.jpg?v=20261224a">
+<meta property="og:image" content="{SITE}/deals/assets/starter-time-deal.jpg?v=20261226a">
 <meta property="og:locale" content="{OG_LOCALE.get(code, 'en_US')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/markdown" href="https://shortsevolve.com/llms.txt">
@@ -5192,6 +5210,7 @@ def render_td_page(data, code, slot=None):
 <link rel="icon" href="/deals/assets/logo.jpg">
 <style>{CARD_CSS}{TD_CSS}{MLO_CSS}</style>
 {jsonld}
+{PERF_HEAD_1226}
 </head>
 <body id="top">
 <header class="topbar">
@@ -5221,7 +5240,7 @@ def render_td_page(data, code, slot=None):
       <figure class="hero-cf">
         <span class="cf-halo" aria-hidden="true"></span>
         <div class="cf-frame">
-          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg" width="720" height="1280" aria-label="{esc(ext['cf_cap'])} — Shorts Evolve · {esc(ext['cf_sec'])}">
+          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg?v=20261226a" width="720" height="1280" aria-label="{esc(ext['cf_cap'])} — Shorts Evolve · {esc(ext['cf_sec'])}">
             <source src="/deals/assets/starter-showcase-15s.mp4" type="video/mp4">
           </video>
           <span class="cf-glass" aria-hidden="true"></span>
@@ -5244,7 +5263,7 @@ def render_td_page(data, code, slot=None):
       <article class="td-card" id="dealCard">
         <div class="td-media">
           <div class="td-media-wrap">
-            <img src="/deals/assets/starter-time-deal.jpg?v=20261224a" alt="{esc(t["title"])}" width="1200" height="630" decoding="async">
+            <img src="/deals/assets/starter-time-deal.jpg?v=20261226a" alt="{esc(t["title"])}" width="1200" height="630" decoding="async">
             <span class="td-media-badge">{esc(t["price_main"])} · {esc(t["deal_label"])}</span>
           </div>
         </div>
@@ -5303,7 +5322,7 @@ def render_td_page(data, code, slot=None):
       <div class="td-gallery" role="group" aria-label="{esc(t["gallery_alt"])}">
         <figure class="td-shot">
           <a class="td-shot-frame" id="tdShotCardLink" href="/deals/sample-card/?preset=a" target="_blank" rel="noopener">
-            <img id="tdShotCardImg" src="/deals/assets/td-sample-card-a.jpg" alt="{esc(t["gallery_card_t"])} — {esc(t["gallery_card_s"])}" width="780" height="1387" loading="lazy" decoding="async">
+            <img id="tdShotCardImg" src="/deals/assets/td-sample-card-a.jpg?v=20261226a" alt="{esc(t["gallery_card_t"])} — {esc(t["gallery_card_s"])}" width="780" height="1387" loading="lazy" decoding="async">
             <span class="td-shot-cta" aria-hidden="true">{esc(t["gallery_btn_card"])}</span>
           </a>
           <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">①</span><span class="td-shot-txt"><b>{esc(t["gallery_card_t"])}</b><span>{esc(t["gallery_card_s"])}</span></span></figcaption>
@@ -5311,7 +5330,7 @@ def render_td_page(data, code, slot=None):
         </figure>
         <figure class="td-shot">
           <a class="td-shot-frame" id="tdShotHubLink" href="/deals/sample-hub/?preset=a" target="_blank" rel="noopener">
-            <img id="tdShotHubImg" src="/deals/assets/td-sample-hub-a.jpg" alt="{esc(t["gallery_hub_t"])} — {esc(t["gallery_hub_s"])}" width="780" height="1387" loading="lazy" decoding="async">
+            <img id="tdShotHubImg" src="/deals/assets/td-sample-hub-a.jpg?v=20261226a" alt="{esc(t["gallery_hub_t"])} — {esc(t["gallery_hub_s"])}" width="780" height="1387" loading="lazy" decoding="async">
             <span class="td-shot-cta" aria-hidden="true">{esc(t["gallery_btn_hub"])}</span>
           </a>
           <figcaption class="td-shot-cap"><span class="td-shot-no" aria-hidden="true">②</span><span class="td-shot-txt"><b>{esc(t["gallery_hub_t"])}</b><span>{esc(t["gallery_hub_s"])}</span></span></figcaption>
@@ -5320,7 +5339,7 @@ def render_td_page(data, code, slot=None):
         </figure>
         <figure class="td-shot">
           <button type="button" class="td-shot-frame is-motion" data-td-motion-open aria-label="{esc(t["gallery_btn_motion"])}">
-            <img src="/deals/assets/yacht-3d-motion-poster.jpg" alt="{esc(t["gallery_motion_t"])} — {esc(t["gallery_motion_s"])}" width="720" height="1280" loading="lazy" decoding="async">
+            <img src="/deals/assets/yacht-3d-motion-poster.jpg?v=20261226a" alt="{esc(t["gallery_motion_t"])} — {esc(t["gallery_motion_s"])}" width="720" height="1280" loading="lazy" decoding="async">
             <span class="td-shot-play" aria-hidden="true">▶</span>
             <span class="td-shot-cta" aria-hidden="true">{esc(t["gallery_btn_motion"])}</span>
           </button>
@@ -5574,13 +5593,13 @@ def render_td_page(data, code, slot=None):
     <button class="panel-x" type="button" aria-label="{esc(t["close"])}" data-td-motion-close>✕</button>
     <p class="panel-kicker">REAL PRODUCTION EXAMPLE · 5-SECOND 3D MOTION LOGO</p>
     <h2 id="tdMotionTitle">{esc(t["motion_title"])}</h2>
-    <video id="tdMotionVideo" controls playsinline loop preload="none" poster="/deals/assets/yacht-3d-motion-poster.jpg" width="720" height="1280">
+    <video data-se-lazy-video id="tdMotionVideo" controls playsinline loop preload="none" data-poster="/deals/assets/yacht-3d-motion-poster.jpg?v=20261226a" width="720" height="1280">
       <source src="/deals/assets/yacht-3d-motion-logo-5s.mp4" type="video/mp4">
     </video>
     <p class="modal-desc">{esc(t["motion_desc"])}</p>
     <div class="td-motion-more">
       <p class="td-motion-more-lbl">{esc(t["motion_more_lbl"])}</p>
-      <video id="tdMotionSample" controls playsinline loop preload="none" poster="/deals/assets/td-sample-motion.webp" width="360" height="640">
+      <video data-se-lazy-video id="tdMotionSample" controls playsinline loop preload="none" data-poster="/deals/assets/td-sample-motion.webp?v=20261226a" width="360" height="640">
         <source src="/deals/assets/se-3d-motion-logo-5s.mp4" type="video/mp4">
       </video>
     </div>
@@ -5590,9 +5609,10 @@ def render_td_page(data, code, slot=None):
 <script>window.__SE_TD__ = {js_data_txt};</script>
 {TD_JS}
 {MLO_JS}
-<script src="/config/se-track.js" defer></script>
-<script src="/config/se-chat.js" defer></script>
-<script src="/config/se-viral-loop.js" defer></script>
+<script src="/config/se-fast.js?v=20261226a" defer></script>
+<script src="/config/se-track.js?v=20261226a" defer></script>
+<script src="/config/se-chat.js?v=20261226a" defer></script>
+<script src="/config/se-viral-loop.js?v=20261226a" defer></script>
 </body>
 </html>
 '''
@@ -5701,7 +5721,7 @@ def render_showroom_slot_page(data, slot):
     return f'''<!doctype html>
 <html lang="ko" dir="ltr" data-theme="light">
 <head>
-<script src="/config/se-lang-auto.js"></script>
+<script src="/config/se-lang-auto.js?v=20261226a"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-SFYTT2GVT5');</script>
 <meta charset="utf-8">
@@ -5716,7 +5736,7 @@ def render_showroom_slot_page(data, slot):
 <meta property="og:title" content="2호 · 15개국어 AI 웹 쇼룸 — 72시간 먼저 써 보고 결제">
 <meta property="og:description" content="선결제 0원 · 72시간(3일) 먼저 써 보고 결제 · 140,000원 셀프 키트 · 원본 HTML은 결제 후 인계">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{esc(p_img)}?v=20261224a">
+<meta property="og:image" content="{esc(p_img)}?v=20261226a">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/markdown" href="https://shortsevolve.com/llms.txt">
@@ -5725,6 +5745,7 @@ def render_showroom_slot_page(data, slot):
 <link rel="icon" href="/deals/assets/logo.jpg">
 <style>{CARD_CSS}{TD_CSS}{SHOWROOM_LP_CSS}</style>
 {jsonld}
+{PERF_HEAD_1226}
 </head>
 <body id="top">
 <header class="topbar">
@@ -5752,7 +5773,7 @@ def render_showroom_slot_page(data, slot):
         <div class="hero-tags">{tags_html}</div>
       </div>
       <figure class="sh-shot">
-        <img src="{esc(p_img_local)}?v=20261224a" alt="2호 · 15개국어 AI 웹 쇼룸 — 72시간(3일) 먼저 써 보고 결제" width="1200" height="630" decoding="async">
+        <img src="{esc(p_img_local)}?v=20261226a" alt="2호 · 15개국어 AI 웹 쇼룸 — 72시간(3일) 먼저 써 보고 결제" width="1200" height="630" decoding="async">
       </figure>
     </div>
   </section>
@@ -5767,7 +5788,7 @@ def render_showroom_slot_page(data, slot):
       <article class="td-card td-card-p2" id="dealCard2">
         <div class="td-media">
           <div class="td-media-wrap">
-            <img src="{esc(p_img_local)}?v=20261224a" alt="{esc(p_title)}" width="1200" height="630" decoding="async">
+            <img src="{esc(p_img_local)}?v=20261226a" alt="{esc(p_title)}" width="1200" height="630" decoding="async">
             <span class="td-media-badge">{esc(p2.get("badge", ""))}</span>
           </div>
         </div>
@@ -5870,9 +5891,10 @@ def render_showroom_slot_page(data, slot):
   </div>
 </footer>
 
-<script src="/config/se-track.js" defer></script>
-<script src="/config/se-chat.js" defer></script>
-<script src="/config/se-viral-loop.js" defer></script>
+<script src="/config/se-fast.js?v=20261226a" defer></script>
+<script src="/config/se-track.js?v=20261226a" defer></script>
+<script src="/config/se-chat.js?v=20261226a" defer></script>
+<script src="/config/se-viral-loop.js?v=20261226a" defer></script>
 </body>
 </html>
 '''
