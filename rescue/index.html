@@ -198,6 +198,7 @@
   .pkg-list li::before{content:"";position:absolute;inset-inline-start:2px;top:5px;width:11px;height:6px;border-inline-start:2px solid var(--blue-2);border-bottom:2px solid var(--blue-2);transform:rotate(-45deg)}
   html[dir="rtl"] .pkg-list li::before{transform:rotate(45deg)}
   .pkg-cta{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+  .pkg-usd-note{margin:0;color:var(--muted);font-size:11.5px;line-height:1.45;text-align:center;word-break:keep-all}
   .pkg-cta .btn{width:100%}
   .pkg-note{margin:16px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
 
@@ -465,7 +466,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <div class="sec-head">
         <p class="kicker" data-i18n="pk.kicker">3단 패키지</p>
         <h2 data-i18n="pk.h2">필요한 만큼만, 한 단계씩</h2>
-        <p class="sub" data-i18n="pk.sub">모든 가격은 부가세 포함입니다. 해외 고객은 PayPal로 US 달러로 바로 결제합니다.</p>
+        <p class="sub" data-i18n="pk.sub">모든 가격은 부가세(VAT 10%) 별도입니다. 해외 고객은 PayPal로 US 달러로 바로 결제합니다.</p>
       </div>
 
       <div class="pk-grid">
@@ -473,7 +474,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
         <article class="pkg" data-pkg="1">
           <span class="pkg-tag" data-i18n="pk1.tag">당일 · 1~3시간</span>
           <h3 data-i18n="pk1.name">긴급 수리</h3>
-          <p class="price"><span class="amt" data-price="1">₩49,000</span><span class="vat" data-i18n="pk.vat">부가세 포함</span></p>
+          <p class="price"><span class="amt" data-price="1">₩49,000</span><span class="vat" data-i18n="pk.vat">부가세 별도</span></p>
           <p class="pkg-desc" data-i18n="pk1.desc">막힌 오류 1건 또는 배포 막힘 1건을 진단·수정합니다. 빌드·배포 로그를 확인하고, 원인과 수정 내역 리포트(1장)에 바꾼 파일과 이유를 정리해 드립니다.</p>
           <ul class="pkg-list">
             <li data-i18n="pk1.f1">흰 화면 · 버튼 무반응 · 로그인 루프</li>
@@ -481,6 +482,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
             <li data-i18n="pk1.f3">원인·수정 리포트 1장 · 수정 1회</li>
           </ul>
           <div class="pkg-cta">
+            <p class="pkg-usd-note usd-only" data-i18n="pk.usdNote">해외 결제 기준 · 고정 US 달러 가격 · 부가세 별도 · PayPal</p>
             <a class="btn btn-primary usd-only" data-paypal="1" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%20AI%20Vibe-Code%20Rescue%20%E2%80%94%20Quick%20Fix%20%28US%2459%29&amp;amount=59.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Frescue%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Frescue%2F" target="_blank" rel="noopener noreferrer">PayPal로 $59 바로 결제 →</a>
             <a class="btn btn-primary ko-only" href="#diagnose" data-pick="1" data-i18n="pk.inq">이 패키지로 문의하기 →</a>
           </div>
@@ -489,7 +491,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
         <article class="pkg mid" data-pkg="2">
           <span class="pkg-tag" data-i18n="pk2.tag">3일</span>
           <h3 data-i18n="pk2.name">출시 완성</h3>
-          <p class="price"><span class="amt" data-price="2">₩149,000</span><span class="vat" data-i18n="pk.vat">부가세 포함</span></p>
+          <p class="price"><span class="amt" data-price="2">₩149,000</span><span class="vat" data-i18n="pk.vat">부가세 별도</span></p>
           <p class="pkg-desc" data-i18n="pk2.desc">긴급 수리의 모든 범위에 더해 오류 최대 3건 수정, 무료 호스팅 배포(Vercel·Netlify·Cloudflare), 도메인·HTTPS 연결, 환경변수 정리, 모바일(390px) 점검, 보안 기본 점검(키 노출·RLS·인증), 배포 문서, SEO 기본 메타까지 마칩니다.</p>
           <ul class="pkg-list">
             <li data-i18n="pk2.f1">오류 최대 3건 수정</li>
@@ -498,6 +500,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
             <li data-i18n="pk2.f4">배포 문서 · 수정 2회</li>
           </ul>
           <div class="pkg-cta">
+            <p class="pkg-usd-note usd-only" data-i18n="pk.usdNote">해외 결제 기준 · 고정 US 달러 가격 · 부가세 별도 · PayPal</p>
             <a class="btn btn-primary usd-only" data-paypal="2" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%20AI%20Vibe-Code%20Rescue%20%E2%80%94%20Launch%20Ready%20%28US%24149%29&amp;amount=149.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Frescue%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Frescue%2F" target="_blank" rel="noopener noreferrer">PayPal로 $149 바로 결제 →</a>
             <a class="btn btn-primary ko-only" href="#diagnose" data-pick="2" data-i18n="pk.inq">이 패키지로 문의하기 →</a>
           </div>
@@ -506,7 +509,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
         <article class="pkg" data-pkg="3">
           <span class="pkg-tag" data-i18n="pk3.tag">7일</span>
           <h3 data-i18n="pk3.name">새 판 재구축</h3>
-          <p class="price"><span class="amt" data-price="3">₩490,000</span><span class="vat" data-i18n="pk.vat">부가세 포함</span></p>
+          <p class="price"><span class="amt" data-price="3">₩490,000</span><span class="vat" data-i18n="pk.vat">부가세 별도</span></p>
           <p class="pkg-desc" data-i18n="pk3.desc">출시 완성의 모든 범위에 더해 멈춘 앱의 화면·기능을 분석하고 같은 디자인·기능 그대로 새 판에 깔끔하게 다시 만듭니다. 최대 3화면, 로그인·DB 저장·목록 포함, 데이터 구조 정리, 배포와 테스트까지 완료합니다.</p>
           <ul class="pkg-list">
             <li data-i18n="pk3.f1">같은 화면·기능 그대로 깔끔하게 재구축</li>
@@ -515,6 +518,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
             <li data-i18n="pk3.f4">배포·테스트 완료 · 수정 3회</li>
           </ul>
           <div class="pkg-cta">
+            <p class="pkg-usd-note usd-only" data-i18n="pk.usdNote">해외 결제 기준 · 고정 US 달러 가격 · 부가세 별도 · PayPal</p>
             <a class="btn btn-primary usd-only" data-paypal="3" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%20AI%20Vibe-Code%20Rescue%20%E2%80%94%20Clean%20Rebuild%20%28US%24499%29&amp;amount=499.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Frescue%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Frescue%2F" target="_blank" rel="noopener noreferrer">PayPal로 $499 바로 결제 →</a>
             <a class="btn btn-primary ko-only" href="#diagnose" data-pick="3" data-i18n="pk.inq">이 패키지로 문의하기 →</a>
           </div>
@@ -531,13 +535,13 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
         <div class="rb-copy">
           <p class="kicker" data-i18n="rb.kicker">고칠까요, 새로 짤까요?</p>
           <h2 data-i18n="rb.h2">꼬인 코드를 풀기보다, 같은 것을 새 판에 더 빠르게</h2>
-          <p class="sub" style="margin:14px 0 14px" data-i18n="rb.lead">지금 코드를 한 줄씩 풀면 3~5일 걸리고 또 깨질 수 있습니다. 화면·기능·문구를 그대로 옮겨 새 판에 깔끔하게 다시 짜면 더 빠르고 오류 없이 받으실 수 있습니다.</p>
+          <p class="sub" style="margin:14px 0 14px" data-i18n="rb.lead">꼬인 코드를 한 줄씩 뜯어고치며 며칠 헤매는 것보다, 같은 화면·기능·문구를 그대로 옮겨 새 판에 깔끔하게 다시 짜는 편이 훨씬 깔끔합니다.</p>
           <p data-i18n="rb.p">멈춘 앱의 화면·기능을 분석해 동일한 디자인과 기능 그대로 새 판에 다시 만듭니다. 최대 3화면에 로그인·DB 저장·목록을 포함하고, 배포와 테스트까지 마칩니다. 고칠수록 깨지는 앱에 권합니다.</p>
           <p class="rb-note" data-i18n="rb.note">새 판 재구축은 출시 완성의 모든 범위를 포함합니다.</p>
         </div>
         <div class="cmp" aria-hidden="false">
           <div class="cmp-row"><span class="bf" data-i18n="rb.c1t">같은 오류가 반복</span><span class="ar" aria-hidden="true">→</span><span class="af" data-i18n="rb.c1a">원인부터 다시 정리</span></div>
-          <div class="cmp-row"><span class="bf" data-i18n="rb.c2t">3~5일 걸리는 수리</span><span class="ar" aria-hidden="true">→</span><span class="af" data-i18n="rb.c2a">7일 안에 새 판 완성</span></div>
+          <div class="cmp-row"><span class="bf" data-i18n="rb.c2t">며칠씩 걸리는 임시 수리</span><span class="ar" aria-hidden="true">→</span><span class="af" data-i18n="rb.c2a">7일 안에 새 판 완성</span></div>
           <div class="cmp-row"><span class="bf" data-i18n="rb.c3t">고칠수록 다른 곳이 깨짐</span><span class="ar" aria-hidden="true">→</span><span class="af" data-i18n="rb.c3a">같은 화면·기능 그대로 안정적으로</span></div>
         </div>
       </div>
@@ -718,7 +722,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   </div>
 </footer>
 
-<script src="/rescue/rescue-i18n.js"></script>
+<script src="/rescue/rescue-i18n.js?v=20261226b"></script>
 <script>
 (function () {
   'use strict';

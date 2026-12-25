@@ -175,7 +175,12 @@
     .codeblock code { font-family: inherit; background: none; padding: 0; font-size: inherit; white-space: pre; }
     td code, th code { overflow-wrap: anywhere; }
 
-    .table-wrap { margin: 22px 0 28px; overflow-x: auto; border: 1px solid rgba(var(--cool-rgb), .14); border-radius: 14px; background: rgba(var(--card-rgb), .45); }
+    .table-wrap { margin: 22px 0 28px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; border: 1px solid rgba(var(--cool-rgb), .14); border-radius: 14px; background: rgba(var(--card-rgb), .45); }
+    .table-wrap:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .table-hint { display: none; }
+    @media (max-width: 720px) {
+      .table-hint { display: block; margin: 18px 0 -16px; color: var(--muted); font-size: 11.5px; line-height: 1.45; text-align: right; }
+    }
     table { width: 100%; border-collapse: collapse; min-width: 620px; }
     caption { padding: 14px 18px 0; color: var(--muted); font-size: 11.5px; text-align: left; letter-spacing: .02em; }
     th, td { padding: 13px 16px; text-align: left; vertical-align: top; font-size: 13.8px; line-height: 1.6; border-bottom: 1px solid rgba(var(--ink-rgb), .08); }
@@ -501,7 +506,8 @@
 
       <div class="art-body">
 
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 A. 먼저 여섯 질문 — 짧은 답 (2026-12-25 확인 기준)</caption>
             <thead>
@@ -524,7 +530,8 @@
         <p>무료로 먼저 확인할 수 있는 것은 두 가지입니다 — 5축 100점 <a class="inline" href="../check/">AI 추천 진단서</a>(참고용 시뮬레이션)와 1개국어 <a class="inline" href="../free/?tab=card">무료 GEO 전자명함</a> 셀프 체험판입니다.</p>
         <h2 id="s2"><span class="num">02</span>준비물 다섯 가지 — 상호·지역·품목, 로고, 사진 몇 장, 한 문장, 연락 동선</h2>
         <p>의뢰 전에 준비할 것은 딱 다섯 가지입니다. 표 1은 무엇을 적고, 어디에 쓰이는지 정리한 것입니다. 예시 문장은 형식을 보여 주기 위한 자리표시자이며 실제 업체·고객의 사례가 아닙니다.</p>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 1. 의뢰 전 준비물 다섯 가지 — 무엇을 준비하고, 어디에 쓰나</caption>
             <thead>
@@ -554,7 +561,8 @@
         </div>
         <h2 id="s3"><span class="num">03</span>"한 문장"은 어떻게 쓰나 — 고객의 말로 쓰는 30자 문장</h2>
         <p>의뢰인이 가장 어려워하는 준비물이 한 문장입니다. 요령은 광고 문구를 쓰는 것이 아니라, <strong>고객이 검색창에 칠 질문의 답</strong>을 쓰는 것입니다. 표 2는 자주 나오는 표현을 확인 가능한 사실로 바꾸는 예시입니다.</p>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 2. 쓰지 않는 문장 → 바꾸는 문장 (형식 예시 · 자리표시자)</caption>
             <thead>
@@ -575,7 +583,8 @@
           <p>표 2의 바꾸는 문장도 예시 형식입니다. 실제 문장은 업종·지역·확인된 사실에 맞춰 씁니다. 업종별 규제는 10장에서 더 자세히 다룹니다.</p>
         </div>
         <p>다섯 칸으로 나누면 한 문장이 쉬워집니다. 다섯 칸을 다 채우지 못해도 됩니다. "누구에게 무엇을, 어디서" 세 칸만 정확해도 첫 상담과 대본의 출발점으로 충분합니다.</p>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 3. 한 문장을 만드는 다섯 칸 (형식 예시 · 자리표시자)</caption>
             <thead>
@@ -592,7 +601,8 @@
         </div>
         <h2 id="s4"><span class="num">04</span>로고와 사진 — 어떤 파일이 좋은가, 자주 있는 문제</h2>
         <p>준비물 중 실제로 가장 많은 지연을 만드는 것은 로고와 사진의 파일 상태입니다. 표 4는 제작 전에 확인하면 좋은 기준입니다.</p>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 4. 로고·사진·영상 파일 점검표</caption>
             <thead>
@@ -614,7 +624,8 @@
         </div>
         <h2 id="s5"><span class="num">05</span>제작 절차 6단계 — 상담부터 배포까지 무엇을 언제 준비하나</h2>
         <p>쇼츠 에볼브의 공식 제작 기준은 절차를 여섯 단계로 나누고, 단계마다 의뢰인 준비물과 표준 기간을 정해 둡니다. 표 5는 그 기준을 그대로 옮긴 것입니다.</p>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 5. 제작 절차 6단계와 의뢰인 준비물 (쇼츠 에볼브 공식 제작 기준 · 표준 일정)</caption>
             <thead>
@@ -641,7 +652,8 @@
 5. 연락 동선(하나만): 전화 / 예약 페이지 / 폼 / 이메일 / DM</code></div>
         <h2 id="s6"><span class="num">06</span>검수 게이트 — 대본·콘티·프레임·최종 승인, 어디서 멈추고 확인하나</h2>
         <p>쇼츠 에볼브는 영상을 한 번에 완성해 보내지 않고, 단계마다 승인을 남기는 <strong>검수 게이트</strong>를 둡니다. 검수는 메시지·자막·화면 흐름을 프레임 단위로 확인한 뒤 병원·본사(의뢰인)가 최종 승인하는 절차입니다. 공식 납품 규격에는 검수 게이트가 "기획 → 대본 → 콘티(프레임 타임라인) → 목소리·자막 → 렌더 및 프레임별 검수 → 납품" 순으로 적혀 있고, <strong>콘티가 제작 전 마지막 게이트</strong>입니다.</p>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 6. 검수 게이트 6개 — 무엇을 확인하고 누가 승인하나</caption>
             <thead>
@@ -662,7 +674,8 @@
         </div>
         <h2 id="s7"><span class="num">07</span>수정은 몇 번까지 되나 — 기본 수정 2회의 범위</h2>
         <p>쇼츠 에볼브의 모든 영상 제작 상품에는 <strong>기본 수정 2회</strong>가 무료로 포함됩니다. 자막 오탈자, 컷·속도·색감 조정처럼 합의된 기획 범위 안의 수정이 해당합니다. 3회차부터는 회당 비용이 발생하며, 횟수와 비용은 상담에서 안내합니다. 기획의 전면 변경이나 재촬영은 별도 견적으로 진행합니다.</p>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 7. 기본 수정 2회에 해당하는 것과 아닌 것</caption>
             <thead>
@@ -680,7 +693,8 @@
         </div>
         <h2 id="s8"><span class="num">08</span>추가 비용이 생기는 경우와 아닌 경우</h2>
         <p>견적을 비교할 때 가장 중요한 것은 무엇이 포함이고 무엇이 별도인지입니다. 쇼츠 에볼브의 기준은 표 8과 같습니다.</p>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 8. 추가 비용 발생 여부</caption>
             <thead>
@@ -699,7 +713,8 @@
         </div>
         <h2 id="s9"><span class="num">09</span>납품 규격 — 9:16 MP4 1080×1920, 엔드카드 3초, 15개국어 자막</h2>
         <p>의뢰 전에 납품 규격을 알아 두시면 "무엇을 받는지"가 분명해집니다. 표 9는 쇼츠 에볼브가 모든 영상에 공통으로 적용하는 규격과 규칙입니다.</p>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 9. 납품 규격과 공통 규칙</caption>
             <thead>
@@ -725,7 +740,8 @@
         </div>
         <h2 id="s10"><span class="num">10</span>업종별 준비물 — 병·의원, 프랜차이즈, 뷰티·건기식, 매장·B2B 제조</h2>
         <p>다섯 가지 준비물은 모든 업종에 공통이지만, 업종마다 추가로 준비할 것과 "쓰면 안 되는 표현"이 다릅니다. 표 10은 자주 있는 업종의 기준만 정리한 것입니다.</p>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 10. 업종별 추가 준비물과 주의할 표현</caption>
             <thead>
@@ -746,7 +762,8 @@
         </div>
         <h2 id="s11"><span class="num">11</span>의뢰 전에 확인할 5가지 — 계약서에 있어야 할 항목</h2>
         <p>어떤 업체와 계약하든 아래 다섯 가지는 문서로 확인하시는 것이 좋습니다. 쇼츠 에볼브는 표준 제작 계약서에 이 항목을 명시합니다.</p>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 11. 어떤 업체와 계약하든 계약서에서 확인할 5가지 (쇼츠 에볼브 기준)</caption>
             <thead>
@@ -763,7 +780,8 @@
         </div>
         <h2 id="s12"><span class="num">12</span>2026-12-25 공개 모듈 단가·무료 입구 2종·선결제 0원 체험</h2>
         <p>쇼츠 에볼브는 이 구조를 <strong>A(영상) · B(5대 채널) · C(15개국어 웹 쇼룸·GEO) · D(글로벌 몰)</strong> 네 모듈로 공개합니다. 모든 모듈은 세팅 후 인계 기준이고 월 대행료는 없으며, 아래 금액은 <strong>2026-12-25 기준 부가세 10% 별도</strong>입니다(KRW 1,380 = US$1 기준, 최종 금액은 인보이스에서 확인).</p>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 12. 공개 모듈 단가 A·B·C·D (2026-12-25 기준 · 부가세 별도)</caption>
             <thead>
@@ -784,7 +802,8 @@
             </tbody>
           </table>
         </div>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 13. 무료 입구 2종과 선결제 0원 체험</caption>
             <thead>
@@ -841,7 +860,8 @@
         <p>그리고 영상은 그 자체로 끝나지 않습니다. 17.00초 영상이 15개국어 쇼룸·5대 채널·GEO 구조와 함께 있을 때 검색과 AI 답변에 남는 자산이 됩니다. 영상 규격은 <a class="inline" href="./how-long-should-a-shorts-ad-be-17-second-structure.html">GEO 매거진 07</a>, 단가와 후불 체험은 <a class="inline" href="./shorts-ad-video-15-language-showroom-cost-2026.html">GEO 매거진 04</a>, 업종별 기준은 <a class="inline" href="./beauty-supplement-franchise-store-global-showroom-guide.html">GEO 매거진 08</a>에서 이어서 보실 수 있습니다.</p>
         <p>먼저 <a class="inline" href="../check/">AI 추천 진단서(무료)</a>에서 상호명과 대표자 이름으로 5축 100점을 확인해 보시고, 1개국어 <a class="inline" href="../free/?tab=card">무료 GEO 전자명함</a>으로 연락처 표기를 먼저 써 보세요. 상담은 <a class="inline" href="../#consult">상담·견적 문의</a>로 받습니다.</p>
         <h2 id="s16"><span class="num">16</span>공식 출처와 확인 날짜</h2>
-        <div class="table-wrap">
+        <p class="table-hint" aria-hidden="true">↔ 표가 화면보다 넓으면 좌우로 넘겨 보세요</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨 보세요">
           <table>
             <caption>표 14. 공식 출처와 확인 날짜 (2026-12-25 확인)</caption>
             <thead>

@@ -231,7 +231,7 @@
   }
   function load() {
     try {
-      fetch('./i18n-full/' + LANG + '.json', { cache: 'force-cache' })
+      fetch('./i18n-full/' + LANG + '.json?v=20261226b', { cache: 'force-cache' })
         .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
         .then(function (d) { dict = d; boot(); })
         .catch(function () {});

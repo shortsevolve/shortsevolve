@@ -665,7 +665,7 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
         <a class="hero-cta nx-hero-cta" href="#cubePicker">4색 큐브 골라보기 ↓</a>
         <ul class="nx-hstats" aria-label="넥스트 에볼브 핵심 요약">
           <li class="nx-hstat"><span class="hs-n">01</span><strong>72시간(3일) 먼저 써 보고 결제</strong><em>C 쇼룸 먼저 써보기</em></li>
-          <li class="nx-hstat"><span class="hs-n">02</span><strong>15개국어</strong><em><span class="lang-nowrap">KR</span>·<span class="lang-nowrap">EN</span>·<span class="lang-nowrap">JA</span>·<span class="lang-nowrap">ZH</span>·<span class="lang-nowrap">ES</span>·<span class="lang-nowrap">FR</span>·<span class="lang-nowrap">HI</span>·<span class="lang-nowrap">DE</span>·<span class="lang-nowrap">AR</span>·<span class="lang-nowrap">PT</span>·<span class="lang-nowrap">IT</span>·<span class="lang-nowrap">TH</span>·<span class="lang-nowrap">ID</span>·<span class="lang-nowrap">VI</span></em></li>
+          <li class="nx-hstat"><span class="hs-n">02</span><strong>15개국어</strong><em><span class="lang-nowrap">KR</span>·<span class="lang-nowrap">EN</span>·<span class="lang-nowrap">JA</span>·<span class="lang-nowrap">ZH</span>·<span class="lang-nowrap">ES</span>·<span class="lang-nowrap">FR</span>·<span class="lang-nowrap">HI</span>·<span class="lang-nowrap">DE</span>·<span class="lang-nowrap">AR</span>·<span class="lang-nowrap">PT</span>·<span class="lang-nowrap">IT</span>·<span class="lang-nowrap">TH</span>·<span class="lang-nowrap">ID</span>·<span class="lang-nowrap">VI</span>·<span class="lang-nowrap">NL</span></em></li>
           <li class="nx-hstat"><span class="hs-n">03</span><strong>4색 큐브</strong><em>A·B·C·D 셀프 키트</em></li>
           <li class="nx-hstat"><span class="hs-n">04</span><strong>1/10 가격</strong><em>대행가 480만 → 완전체 48만 원</em></li>
         </ul>
@@ -1096,8 +1096,8 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
         </div>
 
         <div class="en-names" id="enNamesBox">
-          <p class="en-names-title">🌍 글로벌 노출용 영문 이름 <span class="opt">선택 — 한국어를 뺀 13개 언어에 자동 적용</span></p>
-          <p class="hint" id="enNamesHint">영문 상호·영문 상품명을 입력하면 EN·JA·ZH·ES·FR·HI·DE·AR·PT·IT·TH·ID·VI·NL 13개 언어 미리보기에서 상호·상품명이 이 영문명으로 자동 바뀝니다. 비우면 입력하신 원문 그대로 표시됩니다.</p>
+          <p class="en-names-title">🌍 글로벌 노출용 영문 이름 <span class="opt">선택 — 한국어를 뺀 14개 언어에 자동 적용</span></p>
+          <p class="hint" id="enNamesHint">영문 상호·영문 상품명을 입력하면 EN·JA·ZH·ES·FR·HI·DE·AR·PT·IT·TH·ID·VI·NL 14개 언어 미리보기에서 상호·상품명이 이 영문명으로 자동 바뀝니다. 비우면 입력하신 원문 그대로 표시됩니다.</p>
           <div class="en-names-grid">
             <div class="en-names-field"><label for="fBrandEn">영문 상호명</label><input id="fBrandEn" type="text" maxlength="60" autocomplete="off" placeholder="예: Yacht Club"></div>
             <div class="en-names-field"><label for="fProductEn">영문 상품명</label><input id="fProductEn" type="text" maxlength="80" autocomplete="off" placeholder="예: Gold Pass"></div>
@@ -3835,7 +3835,7 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
           sp = preset.sampleI18n[lang].product || product;
           spr = preset.sampleI18n[lang].price || price;
         } else if (!sampleMode && lang !== 'ko') {
-          // 글로벌 노출용 영문 상호·영문 상품명(선택) — 입력돼 있으면 한국어 외 13개 언어에서 자동 치환
+          // 글로벌 노출용 영문 상호·영문 상품명(선택) — 입력돼 있으면 한국어 외 14개 언어에서 자동 치환
           if (brandEn) sb = brandEn;
           if (productEn) sp = productEn;
         }
@@ -4756,7 +4756,7 @@ CLOSE_SCRIPT + '\n' +
         ? '✓ 예시 프리셋 — EN·JA 등 언어 탭을 누르면 그 언어의 샘플 상호·상품명·가격·설명으로 자연스럽게 바뀝니다.'
         : ((d.brandEnRaw || d.productEnRaw)
           ? '✓ 글로벌 언어(EN·JA·ZH·ES·FR·HI·DE·AR·PT·IT·TH·ID·VI·NL)에서는 입력하신 영문 상호·상품명으로 자동 치환됩니다 — 한국어(KR)는 원문 그대로 표시됩니다.'
-          : 'ⓘ 지금은 입력하신 상호·상품명이 모든 언어에 원문 그대로 표시됩니다 — STEP 1의 [글로벌 노출용 영문 이름]을 넣으면 한국어를 뺀 13개 언어에서 영문명으로 자동 바뀝니다.');
+          : 'ⓘ 지금은 입력하신 상호·상품명이 모든 언어에 원문 그대로 표시됩니다 — STEP 1의 [글로벌 노출용 영문 이름]을 넣으면 한국어를 뺀 14개 언어에서 영문명으로 자동 바뀝니다.');
     }
 
     function renderAll(opts) {
@@ -7538,7 +7538,7 @@ var QRGen = (function () {
 <script>window.SE_KAKAO_URL='https://pf.kakao.com/_xahqxmX/chat';</script>
 <script src="/config/se-chat.js?v=20261226a" defer></script>
 <script src="/config/se-viral-loop.js?v=20261226a" defer></script>
-<script src="./builder-i18n.js?v=20261226a" defer></script>
-<script src="./builder-i18n-full.js?v=20261226a" defer></script>
+<script src="./builder-i18n.js?v=20261226b" defer></script>
+<script src="./builder-i18n-full.js?v=20261226b" defer></script>
 </body>
 </html>
