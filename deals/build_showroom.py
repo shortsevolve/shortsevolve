@@ -3806,6 +3806,16 @@ TD_CSS = r"""
     .td-review-form-wrap textarea{font-size:16px}
     .td-flow-list b{font-size:14px}
   }
+  /* ── 15개국어 스마트 상담 챗봇 연결 배너 (2026-12-25) ── */
+  .cb-banner{display:flex; align-items:center; gap:12px; padding:14px 16px; border:1px solid var(--goldline); border-radius:16px; background:linear-gradient(120deg,var(--goldsoft),var(--paper)); color:var(--ink); text-decoration:none; box-shadow:var(--shadow)}
+  .cb-banner:hover{border-color:var(--gold2)}
+  .cb-ic{flex:none; width:38px; height:38px; border-radius:11px; display:inline-flex; align-items:center; justify-content:center; background:var(--paper); border:1px solid var(--goldline); font-size:18px; line-height:1}
+  .cb-txt{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px}
+  .cb-txt b{font-size:14.5px; font-weight:800; line-height:1.35; letter-spacing:-.01em; overflow-wrap:anywhere}
+  .cb-txt span{font-size:12.5px; font-weight:700; color:var(--gold2); line-height:1.4; overflow-wrap:anywhere}
+  .cb-go{flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; white-space:nowrap}
+  html[data-theme="dark"] .cb-go{color:#14110A}
+  @media (max-width:640px){.cb-banner{flex-wrap:wrap; align-items:flex-start; gap:8px 10px; padding:13px}.cb-go{width:100%; min-height:44px}}
 """
 
 TD_JS = r"""
@@ -4925,6 +4935,7 @@ def render_td_page(data, code, slot=None):
     arrow = "&#8592;" if direction == "rtl" else "&#8594;"
     page_path = "/deals/" if code == "ko" else LANGS[code]["path"]
     brand_href = page_path
+    cb_href = "/chatbot/" if code == "ko" else "/chatbot/?lang=" + code
     slot_el = ""
     if slot is not None:
         canonical = f"{SITE}/deals/{slot['slug']}/"
@@ -5391,6 +5402,17 @@ def render_td_page(data, code, slot=None):
   </section>
 
   {p2_block}
+  <!-- 15개국어 스마트 상담 챗봇 연결 배너 -->
+  <section class="td-sec cb-sec" aria-label="15-Language Smart Consultation Chatbot">
+    <div class="wrap">
+      <a class="cb-banner" href="{cb_href}" data-chatbot>
+        <span class="cb-ic" aria-hidden="true">💬</span>
+        <span class="cb-txt"><b>{esc(t["cb_title"])}</b><span>{esc(t["cb_meta"])}</span></span>
+        <span class="cb-go">{esc(t["cb_cta"])}</span>
+      </a>
+    </div>
+  </section>
+
   <section class="faq-sec" id="faq" aria-labelledby="faqTitle">
     <div class="wrap">
       <div class="faq-wrap">

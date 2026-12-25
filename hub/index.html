@@ -237,6 +237,16 @@
     @media(max-width:360px){.doors{gap:8px}.door{min-height:120px;padding:11px 11px 10px}.door .dt{font-size:14px}.door .dd{font-size:10.3px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+    /* ── 15개국어 스마트 상담 챗봇 연결 배너 (2026-12-25) ── */
+    a.hub-chat{display:flex;align-items:center;gap:11px;margin:0 0 12px;padding:12px 13px;border:1px solid var(--gold-line);border-radius:16px;background:linear-gradient(120deg,#FFFFFF 0%,#FFFBF1 100%);color:var(--text);box-shadow:var(--shadow-sm)}
+    a.hub-chat:hover{border-color:var(--gold-2)}
+    a.hub-chat .hc-ic{flex:none;width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--gold-soft);border:1px solid var(--gold-line);font-size:16px;line-height:1}
+    a.hub-chat .hc-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+    a.hub-chat .hc-txt b{font-size:13px;font-weight:850;letter-spacing:-.02em;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+    a.hub-chat .hc-txt span{font-size:11px;font-weight:700;color:var(--gold);line-height:1.4}
+    a.hub-chat .hc-go{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 11px;border-radius:10px;background:var(--accent);color:var(--accent-text);font-size:11.5px;font-weight:820;white-space:nowrap}
+    @media (max-width:380px){a.hub-chat{flex-wrap:wrap}a.hub-chat .hc-go{width:100%;min-height:44px}}
+
   </style>
 </head>
 <body>
@@ -331,6 +341,11 @@
         <span class="go" aria-hidden="true">→</span>
       </a>
     </nav>
+
+    <!-- 15개국어 스마트 상담 챗봇 연결 배너 -->
+    <a class="hub-chat" href="https://shortsevolve.com/chatbot/" data-chatbot-link>
+      <span class="hc-ic" aria-hidden="true">💬</span><span class="hc-txt"><b>15개국어 스마트 상담 챗봇 — 고객이 묻기 전에 먼저 답합니다</b><span>월 9,800원 · 24시간 먼저 써 보기</span></span><span class="hc-go">챗봇 보기 →</span>
+    </a>
 
     <a href="https://shortsevolve.com/deals/wish/" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 4px;padding:13px 16px;border:1.5px dashed #E9C56A;border-radius:14px;background:#FBF4E4;color:#5C430D;font-weight:800;font-size:13.5px;text-decoration:none">
       <span>🧺 다음 입점 상품 수요조사 — 사고 싶은 상품·브랜드를 알려 주세요</span><span aria-hidden="true">→</span>

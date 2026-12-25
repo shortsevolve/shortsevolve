@@ -220,5 +220,8 @@
   "paypal_cta_1": "Pagar ahora con PayPal · US$75",
   "paypal_cta_2": "Pagar ahora con PayPal · US$103",
   "paypal_note": "¿Prefieres pagar ahora? Paga al instante con PayPal USD en una ventana nueva. Al confirmarse el pago, continuamos de inmediato.",
-  "p2_alt": "Corea: ₩140.000 (IVA no incluido)"
+  "p2_alt": "Corea: ₩140.000 (IVA no incluido)",
+  "cb_title": "Combina la tarjeta y el hub de enlaces en 15 idiomas con el chatbot de consultas inteligente",
+  "cb_meta": "$7/mes · Prueba 24 h primero",
+  "cb_cta": "Ver el chatbot →"
 }
