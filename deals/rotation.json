@@ -33,11 +33,11 @@
       "slug": "showroom-72h",
       "active": true,
       "title": {
-        "ko": "[72시간 먼저 써 보고 결제] 2호 · 15개국어 AI 웹 쇼룸 — 130,000원 셀프 키트",
-        "en": "[Try 72 hours, then pay] Deal 02 — 15-Language AI Web Showroom · ₩130,000 Self Kit"
+        "ko": "[72시간 먼저 써 보고 결제] 2호 · 15개국어 AI 웹 쇼룸 — 140,000원 셀프 키트",
+        "en": "[Try 72 hours, then pay] Deal 02 — 15-Language AI Web Showroom · ₩140,000 Self Kit"
       },
-      "price_krw": 130000,
-      "price_usd": 99
+      "price_krw": 140000,
+      "price_usd": 103
     }
   ]
 }

@@ -74,9 +74,9 @@
     '<b>모듈형 패키지 — 필요한 단계만 골라 담습니다</b><br>' +
     '• <b>A · 영상</b> — A-1 80만 원(본편 2편 + 17초 1편) / A-2 160만 원 / A-3 240만 원<br>' +
     '• <b>B · 5채널 확산</b> — 채널당 10만 원 (5개 모두 50만 원)<br>' +
-    '• <b>C · 15개국어 쇼룸·GEO</b> — C-1 30만 원부터 · C 풀 옵션 130만 원<br>' +
+    '• <b>C · 15개국어 쇼룸·GEO</b> — C-1 30만 원부터 · C 풀 옵션 140만 원<br>' +
     '• <b>D · 글로벌 쇼핑몰</b> — 몰당 10만 원 (5대 몰 50만 원)<br>' +
-    '• <b>A·B·C·D 완전체 470만 원($3,460)</b> · 부가세 별도 · 세팅 후 인계(월 대행 없음)<br>' +
+    '• <b>A·B·C·D 완전체 480만 원($3,520)</b> · 부가세 별도 · 세팅 후 인계(월 대행 없음)<br>' +
     '• C 풀 옵션에는 63초 기업 마스터 쇼릴 + 전용 로고 + 5초 3D 모션 로고를 선물로 드립니다.';
   var GEN_SAMPLE_KO =
     '• 담당자 성함·연락처·이메일과 원하시는 콘셉트를 남겨 주시면 <b>맞춤 견적과 제작 일정</b>을 안내해 드립니다.<br>' +
@@ -94,9 +94,9 @@
     '<b>Modular packages — pick only the stages you need</b><br>' +
     '• <b>A · Video</b> — A-1 800,000 KRW (2 main cuts + one 17s cut) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>' +
     '• <b>B · 5-channel rollout</b> — 100,000 KRW per channel (all 5: 500,000 KRW)<br>' +
-    '• <b>C · 15-language GEO showroom</b> — from 300,000 KRW · full C option 1,300,000 KRW<br>' +
+    '• <b>C · 15-language GEO showroom</b> — from 300,000 KRW · full C option 1,400,000 KRW<br>' +
     '• <b>D · Global marketplaces</b> — 100,000 KRW per marketplace (5 marketplaces: 500,000 KRW)<br>' +
-    '• <b>A+B+C+D complete package 4,700,000 KRW ($3,460)</b> · VAT excluded · setup &amp; handover (no monthly retainer)<br>' +
+    '• <b>A+B+C+D complete package 4,800,000 KRW ($3,520)</b> · VAT excluded · setup &amp; handover (no monthly retainer)<br>' +
     '• Full C includes a 63-second master showreel + custom logo + 5s 3D motion logo as a gift.';
   var GEN_SAMPLE_EN =
     '• Leave your name, phone, email and the concept you want — we reply with a <b>custom quote and production schedule</b>.<br>' +
@@ -162,9 +162,9 @@
         '<b>병원·클리닉 17~25초 AI 전문 스튜디오 — 모듈형 패키지</b><br>' +
         '• <b>A · 영상</b> — A-1 80만 원(본편 2편 + 17초 1편) / A-2 160만 원 / A-3 240만 원<br>' +
         '• <b>B · 5대 SNS 채널</b> — 채널당 10만 원 (5개 모두 50만 원)<br>' +
-        '• <b>C · 15개국어 쇼룸·GEO</b> — C-1 30만 원부터 · C 풀 옵션 130만 원<br>' +
+        '• <b>C · 15개국어 쇼룸·GEO</b> — C-1 30만 원부터 · C 풀 옵션 140만 원<br>' +
         '• <b>D · 글로벌 쇼핑몰</b> — 몰당 10만 원 (5대 몰 50만 원)<br>' +
-        '• <b>A·B·C·D 완전체 470만 원($3,460)</b> · 부가세 별도 · 세팅 후 인계(월 대행 없음)';
+        '• <b>A·B·C·D 완전체 480만 원($3,520)</b> · 부가세 별도 · 세팅 후 인계(월 대행 없음)';
       c.items[1].a =
         '• 담당자 성함·휴대폰·이메일 3가지만 남겨 주시면 확인 후 <b>귀원 맞춤 제작 상담과 견적</b>을 안내해 드립니다.<br>' +
         '• 원장님 얼굴·병원 이름·진료과목을 반영하며, 촬영·배우·스튜디오 없이 제작합니다.<br>' +
@@ -195,7 +195,7 @@
             '• <b>선결제 0원 · 24시간 먼저 실제 링크로 써 보고 결제</b> · 선착순 100명 (1~30번 얼리버드: 전용 로고 + 5초 3D 모션 로고 무료)<br>' +
             '• 신청 순서대로 이메일로 24시간 체험 링크·제작·결제 안내 — 결제 전에는 0원입니다.<br><br>' +
             '<b>정식 대행 패키지 (모듈형)</b><br>' +
-            '• A-1 80만 원부터 · B 채널당 10만 원 · C-1 30만 원부터 · C 풀 130만 원 · D 몰당 10만 원 · 완전체 470만 원',
+            '• A-1 80만 원부터 · B 채널당 10만 원 · C-1 30만 원부터 · C 풀 140만 원 · D 몰당 10만 원 · 완전체 480만 원',
           act: [{ label: '24시간 체험 신청서 열기 →', act: 'deals' }, { label: '전체 가격표 보기 →', href: '/cube/' }]
         },
         {
@@ -285,7 +285,7 @@
           a:
             '• 6칸을 채우면 오른쪽 <b>15개국어 쇼룸 미리보기</b>가 실시간으로 만들어집니다. 비어 있으면 STEP 1의 6칸(브랜드·상품·가격 등)을 먼저 채워 주세요.<br>' +
             '• <b>7일 무료 체험</b>은 [7일 무료 체험 링크 신청]으로 전용 임시 링크를 이메일로 받습니다.<br>' +
-            '• <b>원본 HTML 다운로드·전체 코드 복사</b>는 C 블록(13만 원) 확정·입금 후 100% 열립니다. 체험 기간에는 미리보기·1절·GEO 구조만 열립니다.<br>' +
+            '• <b>원본 HTML 다운로드·전체 코드 복사</b>는 C 블록(14만 원) 확정·입금 후 100% 열립니다. 체험 기간에는 미리보기·1절·GEO 구조만 열립니다.<br>' +
             '• 이미지가 안 보이면 사진 파일이 아니라 <b>이미지 주소(URL)</b>를 넣어 주세요.',
           act: [{ label: 'C 큐브 열기 →', act: 'builderC' }]
         },
@@ -333,7 +333,7 @@
             '• <b>$0 upfront · try 24 hours first, then pay</b> · first 100 (1–30 early bird: custom logo + 5s 3D motion logo free)<br>' +
             '• In application order: we email a real 24-hour trial link, production and payment details — no charge until you decide.<br><br>' +
             '<b>Agency packages (modular)</b><br>' +
-            '• A-1 from 800,000 KRW · B 100,000 KRW/channel · C-1 from 300,000 KRW · full C 1,300,000 KRW · D 100,000 KRW/marketplace · complete 4,700,000 KRW',
+            '• A-1 from 800,000 KRW · B 100,000 KRW/channel · C-1 from 300,000 KRW · full C 1,400,000 KRW · D 100,000 KRW/marketplace · complete 4,800,000 KRW',
           act: [{ label: 'Open 24-hour trial form →', act: 'deals' }, { label: 'See full price list →', href: '/cube/' }]
         },
         {
@@ -421,7 +421,7 @@
           a:
             '• Fill the 6 fields and the <b>15-language showroom preview</b> builds instantly on the right. If blank, fill the 6 Step 1 fields first (brand, product, price, etc.).<br>' +
             '• <b>7-day free trial</b> — press [7-day free trial link request] to get a private trial link by email.<br>' +
-            '• <b>HTML download / full code copy</b> unlocks 100% after confirming and paying the C block (130,000 KRW). During the trial, only the preview, section 1 and GEO structure are open.<br>' +
+            '• <b>HTML download / full code copy</b> unlocks 100% after confirming and paying the C block (140,000 KRW). During the trial, only the preview, section 1 and GEO structure are open.<br>' +
             '• If an image doesn\'t show, paste the <b>image URL</b> (not the file).',
           act: [{ label: 'Open C cube →', act: 'builderC' }]
         },
@@ -436,7 +436,7 @@
 
   /* ══════════════════════════════════════════════════════════════════
      구간별 메뉴 완전 분리 (ko · en) — 2026-12-23 지시
-     ① 스튜디오 (home · cube · general): 17초·63초 AI 영상 스튜디오 · 모듈형 패키지(80~470만) · 납품/수정 기준 + 실시간 채팅
+     ① 스튜디오 (home · cube · general): 17초·63초 AI 영상 스튜디오 · 모듈형 패키지(80~480만) · 납품/수정 기준 + 실시간 채팅
      ② 명함·진단 (card · starter · free): 전자명함 사용법 · 5링크 링크허브 · GEO 진단 결과 활용·배지 제거 업그레이드 + 실시간 채팅
      ③ 에볼브 게이트 (deals): 99,000원 1호 구성 3가지 · 24시간 먼저 써 보고 결제 절차 · 2호 AI 웹 쇼룸 + 실시간 채팅
      ④ 셀프 빌더 (builder): 7일 무료 체험 · 4색 큐브 · 1초 복사/HTML 다운로드 + 실시간 채팅
@@ -515,11 +515,11 @@
     '• Full refund any time before delivery · VAT invoice available (Business No. 601-03-37655)';
   var DEALS_3_KO =
     '• <b>업그레이드</b> — 셀프·입문 키트(20,000원, 부가세 별도 · 15개국어 디지털 명함 + 5링크 허브 1+1)로 먼저 시작하신 분이 1호 스타터(99,000원)로 올라가시면 20,000원 결제분을 차감한 차액 <b>79,000원</b>만 추가 결제하시면 됩니다.<br>' +
-    '• <b>2호 · 15개국어 AI 웹 쇼룸(130,000원 · 해외 US$99)</b> — 홈·상품·FAQ·약관 쇼룸 본체를 15개국어로 세팅하는 셀프 키트입니다. 선결제 0원으로 72시간(3일) 먼저 써 보시고, 마음에 드실 때 결제하시면 원본 HTML 전체와 영구 링크를 인계합니다.<br>' +
+    '• <b>2호 · 15개국어 AI 웹 쇼룸(140,000원 · 해외 US$103)</b> — 홈·상품·FAQ·약관 쇼룸 본체를 15개국어로 세팅하는 셀프 키트입니다. 선결제 0원으로 72시간(3일) 먼저 써 보시고, 마음에 드실 때 결제하시면 원본 HTML 전체와 영구 링크를 인계합니다.<br>' +
     '• 자세한 구성은 에볼브 게이트 2호 상세 페이지에서 확인하실 수 있습니다.';
   var DEALS_3_EN =
     '• <b>Upgrade</b> — buyers of the Self/Entry Kit (KRW 20,000, VAT separate · 15-language digital card + 5-link hub 1+1) who move up to Deal 01 (KRW 99,000) pay only the <b>KRW 79,000</b> difference after deducting the KRW 20,000 already paid.<br>' +
-    '• <b>Deal 02 · 15-Language AI Web Showroom (KRW 130,000 · US$99)</b> — a self kit setting up the showroom body (home, products, FAQ, terms) in 15 languages. Try it for 72 hours (3 days) with $0 upfront; pay when you love it and receive the full original HTML and a permanent link.<br>' +
+    '• <b>Deal 02 · 15-Language AI Web Showroom (KRW 140,000 · US$103)</b> — a self kit setting up the showroom body (home, products, FAQ, terms) in 15 languages. Try it for 72 hours (3 days) with $0 upfront; pay when you love it and receive the full original HTML and a permanent link.<br>' +
     '• Full details are on the Evolve Gate Deal 02 page.';
 
   var BLDR_1_KO =
@@ -533,16 +533,16 @@
   var BLDR_2_KO =
     '• <b>A · 영상(레드)</b> — 0~5초 훅 프롬프트는 무료. 6~17초 본편 프롬프트·검수표는 A 블록(편당 4만 원) 후 열립니다.<br>' +
     '• <b>B · 5채널(오렌지)</b> — 채널을 체크하면 1번 유튜브 맛보기가 무료. 나머지 4채널 링크·복사 자판기는 채널당 1만 원.<br>' +
-    '• <b>C · 쇼룸(블루)</b> — 6칸을 채우면 15개국어 쇼룸 미리보기 생성. 원본 HTML·전체 코드는 C 블록(13만 원) 확정·입금 후 100%.<br>' +
+    '• <b>C · 쇼룸(블루)</b> — 6칸을 채우면 15개국어 쇼룸 미리보기 생성. 원본 HTML·전체 코드는 C 블록(14만 원) 확정·입금 후 100%.<br>' +
     '• <b>D · 5대 몰(그린)</b> — 1번 아마존 US 맛보기는 무료. 나머지 4대 몰 링크·서류 체크리스트는 몰당 1만 원(5대 몰 5만 원).';
   var BLDR_2_EN =
     '• <b>A · Video (red)</b> — the 0–5s hook prompt is free; the 6–17s main prompt and checklist unlock after the A block (40,000 KRW per video).<br>' +
     '• <b>B · 5 channels (orange)</b> — tick channels; the YouTube preview is free, the other 4 unlock at 10,000 KRW per channel.<br>' +
-    '• <b>C · Showroom (blue)</b> — fill the 6 fields and the 15-language showroom preview builds instantly; full code after the C block (130,000 KRW).<br>' +
+    '• <b>C · Showroom (blue)</b> — fill the 6 fields and the 15-language showroom preview builds instantly; full code after the C block (140,000 KRW).<br>' +
     '• <b>D · 5 marketplaces (green)</b> — the Amazon US preview is free, the remaining 4 at 10,000 KRW each (50,000 KRW for all 5).';
   var BLDR_3_KO =
     '• [복사하기] 버튼을 누르면 프롬프트·코드를 <b>1초 만에 복사</b>해 편집 앱·영상 툴 입력 칸에 그대로 붙여넣습니다.<br>' +
-    '• C 블록(13만 원)을 확정·입금하시면 <b>원본 HTML 다운로드 · 전체 코드 복사</b>가 100% 열립니다.<br>' +
+    '• C 블록(14만 원)을 확정·입금하시면 <b>원본 HTML 다운로드 · 전체 코드 복사</b>가 100% 열립니다.<br>' +
     '• 이미지가 안 보이면 사진 파일이 아니라 <b>이미지 주소(URL)</b>를 넣어 주세요.';
   var BLDR_3_EN =
     '• Press [Copy] to copy a prompt or code in one second — paste it straight into your editor or video tool.<br>' +
@@ -556,7 +556,7 @@
       foot: '안내 챗봇 · 담당자 실시간 1:1 채팅 연결', other: '다른 질문 선택', close: '상담 안내 닫기',
       items: [
         { q: '17초·63초 AI 영상 스튜디오 안내', a: STUDIO_VIDEO_KO, act: [{ label: '상담·견적 신청서 열기 →', act: 'consult' }, { label: '홈페이지 보기 →', href: '/' }] },
-        { q: '모듈형 패키지 (80~470만 원)', a: GEN_PRICE_KO, act: [{ label: '전체 가격표 보기 →', href: '/cube/' }, { label: '상담·견적 신청서 열기 →', act: 'consult' }] },
+        { q: '모듈형 패키지 (80~480만 원)', a: GEN_PRICE_KO, act: [{ label: '전체 가격표 보기 →', href: '/cube/' }, { label: '상담·견적 신청서 열기 →', act: 'consult' }] },
         { q: '납품·수정 기준', a: GEN_REV_KO, act: [{ label: '제작 표준·가격 안내 보기 →', href: '/guide/production-standard-price.html' }] },
         { q: '담당자 실시간 1:1 채팅 연결', live: true, a: GEN_LIVE_KO }
       ]
@@ -569,7 +569,7 @@
       foot: 'Help bot · Live 1:1 chat available', other: 'Choose another question', close: 'Close help',
       items: [
         { q: '17s · 63s AI video studio', a: STUDIO_VIDEO_EN, act: [{ label: 'Open consultation & quote form →', act: 'consult' }] },
-        { q: 'Modular packages (800k–4.7M KRW)', a: GEN_PRICE_EN, act: [{ label: 'See full price list →', href: '/cube/' }, { label: 'Open consultation & quote form →', act: 'consult' }] },
+        { q: 'Modular packages (800k–4.8M KRW)', a: GEN_PRICE_EN, act: [{ label: 'See full price list →', href: '/cube/' }, { label: 'Open consultation & quote form →', act: 'consult' }] },
         { q: 'Delivery & revision policy', a: GEN_REV_EN, act: [{ label: 'Production standard & pricing guide →', href: '/guide/production-standard-price.html' }] },
         { q: 'Live 1:1 chat with our team', live: true, a: GEN_LIVE_EN }
       ]
@@ -609,7 +609,7 @@
       items: [
         { q: '99,000원 1호 구성 3가지', a: DEALS_1_KO, act: [{ label: '24시간 체험 신청서 열기 →', act: 'deals' }] },
         { q: '24시간 먼저 써 보고 결제 절차', a: DEALS_2_KO, act: [{ label: '24시간 체험 신청서 열기 →', act: 'deals' }] },
-        { q: '2만 원→79,000원 업그레이드 · 2호 AI 웹 쇼룸(130,000원)', a: DEALS_3_KO, act: [{ label: '자주 묻는 질문 보기 →', act: 'scrollFaqDeals' }] },
+        { q: '2만 원→79,000원 업그레이드 · 2호 AI 웹 쇼룸(140,000원)', a: DEALS_3_KO, act: [{ label: '자주 묻는 질문 보기 →', act: 'scrollFaqDeals' }] },
         { q: '담당자 실시간 1:1 채팅 연결', live: true, a: GEN_LIVE_KO }
       ]
     };
@@ -622,7 +622,7 @@
       items: [
         { q: 'What the 99,000 KRW Deal 1 includes (3 items)', a: DEALS_1_EN, act: [{ label: 'Open 24-hour trial form →', act: 'deals' }] },
         { q: 'Try 24 hours first · $0 upfront & payment steps', a: DEALS_2_EN, act: [{ label: 'Open 24-hour trial form →', act: 'deals' }] },
-        { q: '20,000 → 79,000 KRW upgrade · Deal 2 AI web showroom (KRW 130,000)', a: DEALS_3_EN, act: [{ label: 'Read the FAQ →', act: 'scrollFaqDeals' }] },
+        { q: '20,000 → 79,000 KRW upgrade · Deal 2 AI web showroom (KRW 140,000)', a: DEALS_3_EN, act: [{ label: 'Read the FAQ →', act: 'scrollFaqDeals' }] },
         { q: 'Live 1:1 chat with our team', live: true, a: GEN_LIVE_EN }
       ]
     };
@@ -681,7 +681,7 @@
     "lGuide": "制作基準・料金ガイドを見る →",
     "lFaq": "よくある質問を見る →",
     "q1": "料金・パッケージ案内",
-    "a1": "<b>モジュール型パッケージ — 必要な段階だけお選びいただけます</b><br>• <b>A · 動画</b> — A-1 800,000 KRW(本編2本 + 17秒1本) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · 5チャンネル展開</b> — 1チャンネル 100,000 KRW(5つすべて 500,000 KRW)<br>• <b>C · 15言語ショールーム・GEO</b> — C-1 300,000 KRWから · C フルオプション 1,300,000 KRW<br>• <b>D · グローバルモール</b> — 1モール 100,000 KRW(5モール 500,000 KRW)<br>• <b>A・B・C・D フルパッケージ 4,700,000 KRW($3,460)</b> · 消費税別 · セットアップ後引き渡し(月額なし)<br>• C フルオプションには63秒の企業マスターショーリール + 専用ロゴ + 5秒3Dモーションロゴをプレゼント。",
+    "a1": "<b>モジュール型パッケージ — 必要な段階だけお選びいただけます</b><br>• <b>A · 動画</b> — A-1 800,000 KRW(本編2本 + 17秒1本) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · 5チャンネル展開</b> — 1チャンネル 100,000 KRW(5つすべて 500,000 KRW)<br>• <b>C · 15言語ショールーム・GEO</b> — C-1 300,000 KRWから · C フルオプション 1,400,000 KRW<br>• <b>D · グローバルモール</b> — 1モール 100,000 KRW(5モール 500,000 KRW)<br>• <b>A・B・C・D フルパッケージ 4,800,000 KRW($3,520)</b> · 消費税別 · セットアップ後引き渡し(月額なし)<br>• C フルオプションには63秒の企業マスターショーリール + 専用ロゴ + 5秒3Dモーションロゴをプレゼント。",
     "q2": "制作相談・お見積り",
     "a2": "• ご担当者名・電話番号・メールアドレスとご希望のコンセプトをお知らせいただければ、<b>お見積りと制作スケジュール</b>をご案内します。<br>• Shorts Evolve は A・B・C・D のモジュール型パッケージです — 必要な段階だけをお選びいただけます(動画 A-1 800,000 KRWから)。<br>• 料金・制作基準は「制作基準・料金ガイド」でご確認いただけます。<br>• ロゴ・写真2〜3枚で撮影なしで制作し、15言語字幕が基本付属します。",
     "q3": "修正・納品基準",
@@ -693,8 +693,8 @@
     "da1": "<b>第1弾タイムセール・99,000 KRW — この3つがセットです</b>(税別 · 海外 US$75)<br>• <b>① 15言語デジタル名刺</b> — .vcf連絡先保存 · QRコード<br>• <b>② リンクハブ</b> — 5チャンネル統合リンクハブ(本編キューブ10万ウォン単品を含む)<br>• <b>③ 専用ロゴ(3色カラー構成) + 5秒3Dモーションロゴ</b> — 先着1〜30番アーリーバード無料制作<br>• 月額0円 · 生涯所持 · 先着100名 · 24時間先に試してから決済",
     "dq2": "24時間先に試してから決済 · 事前決済と流れ",
     "da2": "• <b>今は事前決済0円</b> — 24時間先に試す申し込みのみ受付中。試すだけで決済されません。<br>• 申込順にメールで実際のリンク(24時間体験)・制作・決済のご案内 → 気に入ったら決済 → 入金確認後に100%手作業・検品で制作 → メール納品<br>• <b>1〜30番アーリーバード</b>: 専用ロゴ(3色)+5秒3Dモーションロゴ無料 / <b>31〜100番</b>: 基本1+1<br>• 期間別特典 — 1日目 修正3回・24時間以内納品 / 2日目 修正2回・48時間 / 3日目 修正1回・72時間<br>• 納品前は全額返金可能 · 事業者登録番号 601-03-37655 で税金計算書発行",
-    "dq3": "2万ウォン→79,000 KRW アップグレード · 第2弾 AIウェブショールーム(130,000 KRW)",
-    "da3": "• <b>アップグレード</b> — セルフ・入門キット(20,000 KRW、税別 · 15言語デジタル名刺 + 5リンクハブ 1+1)から始められた方が第1弾(99,000 KRW)へ進むと、お支払い済み20,000 KRWを差し引いた差額<b>79,000 KRW</b>のみでご利用いただけます。<br>• <b>第2弾 · 15言語AIウェブショールーム(130,000 KRW · 海外 US$99)</b> — ホーム・商品・FAQ・規約のショールーム本体を15言語で設定するセルフキットです。事前決済0円で72時間(3日)先に試してから決済。",
+    "dq3": "2万ウォン→79,000 KRW アップグレード · 第2弾 AIウェブショールーム(140,000 KRW)",
+    "da3": "• <b>アップグレード</b> — セルフ・入門キット(20,000 KRW、税別 · 15言語デジタル名刺 + 5リンクハブ 1+1)から始められた方が第1弾(99,000 KRW)へ進むと、お支払い済み20,000 KRWを差し引いた差額<b>79,000 KRW</b>のみでご利用いただけます。<br>• <b>第2弾 · 15言語AIウェブショールーム(140,000 KRW · 海外 US$103)</b> — ホーム・商品・FAQ・規約のショールーム本体を15言語で設定するセルフキットです。事前決済0円で72時間(3日)先に試してから決済。",
     "dq4": "担当者とリアルタイム1:1チャット",
     "daLive": "担当者のリアルタイム1:1チャットに接続します。少々お待ちください。<br>ただいま担当者が不在の場合は、メールアドレスを一緒にご記入いただければ、確認後すぐにご返信します。",
     "pFab": "出店相談",
@@ -726,7 +726,7 @@
     "lGuide": "查看制作标准·价格指南 →",
     "lFaq": "查看常见问题 →",
     "q1": "价格·套餐介绍",
-    "a1": "<b>模块化套餐 — 只选您需要的阶段</b><br>• <b>A · 视频</b> — A-1 800,000 KRW(正片2条 + 17秒1条) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · 5渠道分发</b> — 每渠道 100,000 KRW(5个全部 500,000 KRW)<br>• <b>C · 15语言展厅·GEO</b> — C-1 300,000 KRW起 · C 完整选项 1,300,000 KRW<br>• <b>D · 全球商城</b> — 每商城 100,000 KRW(5大商城 500,000 KRW)<br>• <b>A·B·C·D 完整套餐 4,700,000 KRW($3,460)</b> · 不含税 · 设置后交接(无月费)<br>• C 完整选项赠送63秒企业主片 + 专属标志 + 5秒3D动态标志。",
+    "a1": "<b>模块化套餐 — 只选您需要的阶段</b><br>• <b>A · 视频</b> — A-1 800,000 KRW(正片2条 + 17秒1条) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · 5渠道分发</b> — 每渠道 100,000 KRW(5个全部 500,000 KRW)<br>• <b>C · 15语言展厅·GEO</b> — C-1 300,000 KRW起 · C 完整选项 1,400,000 KRW<br>• <b>D · 全球商城</b> — 每商城 100,000 KRW(5大商城 500,000 KRW)<br>• <b>A·B·C·D 完整套餐 4,800,000 KRW($3,520)</b> · 不含税 · 设置后交接(无月费)<br>• C 完整选项赠送63秒企业主片 + 专属标志 + 5秒3D动态标志。",
     "q2": "定制制作咨询·报价",
     "a2": "• 留下负责人姓名·电话·邮箱和想要的概念，我们将为您提供<b>定制报价和制作日程</b>。<br>• Shorts Evolve 采用 A·B·C·D 模块化套餐 — 只选您需要的阶段即可(视频 A-1 起 800,000 KRW)。<br>• 价格与制作标准可在「制作标准·价格指南」中查看。<br>• 提供标志·照片2~3张即可，无需拍摄，默认含15语言字幕。",
     "q3": "修改·交付标准",
@@ -738,8 +738,8 @@
     "da1": "<b>第1号限时特惠 · 99,000 KRW — 这3项一起包含</b>(不含税 · 海外 US$75)<br>• <b>① 15语言数字名片</b> — .vcf 保存联系人 · 二维码<br>• <b>② 链接中心</b> — 5渠道整合链接中心(含本馆立方体10万韩元单品)<br>• <b>③ 专属标志(3色配色) + 5秒3D动态Logo</b> — 前1~30名早鸟免费制作<br>• 月费0元 · 终身拥有 · 前100名 · 先试用24小时再付款",
     "dq2": "先试用24小时再付款·先付与流程",
     "da2": "• <b>现在先付0元</b> — 仅接受先试用24小时的申请，仅试用不会扣款。<br>• 按申请顺序通过邮件告知真实链接(24小时体验)·制作·付款 → 满意再付款 → 确认到账后100%手工·检验制作 → 邮件交付<br>• <b>1~30号早鸟</b>：专属标志(3色)+5秒3D动态Logo免费 / <b>31~100号</b>：基础1+1<br>• 分日权益 — 第1天 修改3次·24小时内交付 / 第2天 修改2次·48小时 / 第3天 修改1次·72小时<br>• 交付前可全额退款 · 营业执照号 601-03-37655 可开具发票",
-    "dq3": "2万韩元→79,000 KRW 升级 · 第2号 AI 网页展厅(130,000 KRW)",
-    "da3": "• <b>升级</b> — 先购买自助·入门套件(20,000 KRW，不含税 · 15语言数字名片 + 5链接中心 1+1)的客户办理第1号(99,000 KRW)时，可抵扣已付的20,000 KRW，只需补差额<b>79,000 KRW</b>。<br>• <b>第2号 · 15语种 AI 网页展厅(130,000 KRW · 海外 US$99)</b> — 将首页·商品·FAQ·条款的展厅本体以15语种配置的自助套件。先付0元，先试用72小时（3天）再付款。",
+    "dq3": "2万韩元→79,000 KRW 升级 · 第2号 AI 网页展厅(140,000 KRW)",
+    "da3": "• <b>升级</b> — 先购买自助·入门套件(20,000 KRW，不含税 · 15语言数字名片 + 5链接中心 1+1)的客户办理第1号(99,000 KRW)时，可抵扣已付的20,000 KRW，只需补差额<b>79,000 KRW</b>。<br>• <b>第2号 · 15语种 AI 网页展厅(140,000 KRW · 海外 US$103)</b> — 将首页·商品·FAQ·条款的展厅本体以15语种配置的自助套件。先付0元，先试用72小时（3天）再付款。",
     "dq4": "与专员实时1:1聊天",
     "daLive": "正在为您接通专员的实时1:1聊天，请稍候。<br>若专员暂时不在，请一并留下邮箱地址，我们查看后会立即回复。",
     "pFab": "入驻咨询",
@@ -771,7 +771,7 @@
     "lGuide": "Ver guía de estándares y precios →",
     "lFaq": "Ver preguntas frecuentes →",
     "q1": "Precios y paquetes",
-    "a1": "<b>Paquetes modulares — elige solo las etapas que necesitas</b><br>• <b>A · Vídeo</b> — A-1 800,000 KRW (2 cortes principales + 1 corte de 17s) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · Difusión en 5 canales</b> — 100,000 KRW por canal (los 5: 500,000 KRW)<br>• <b>C · Escaparate GEO en 15 idiomas</b> — desde 300,000 KRW · opción C completa 1,300,000 KRW<br>• <b>D · Marketplaces globales</b> — 100,000 KRW por marketplace (5: 500,000 KRW)<br>• <b>Paquete completo A+B+C+D 4,700,000 KRW ($3,460)</b> · IVA no incluido · configuración y entrega (sin cuota mensual)<br>• La opción C completa incluye de regalo un showreel maestro de 63 segundos + logo a medida + logo 3D en movimiento de 5s.",
+    "a1": "<b>Paquetes modulares — elige solo las etapas que necesitas</b><br>• <b>A · Vídeo</b> — A-1 800,000 KRW (2 cortes principales + 1 corte de 17s) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · Difusión en 5 canales</b> — 100,000 KRW por canal (los 5: 500,000 KRW)<br>• <b>C · Escaparate GEO en 15 idiomas</b> — desde 300,000 KRW · opción C completa 1,400,000 KRW<br>• <b>D · Marketplaces globales</b> — 100,000 KRW por marketplace (5: 500,000 KRW)<br>• <b>Paquete completo A+B+C+D 4,800,000 KRW ($3,520)</b> · IVA no incluido · configuración y entrega (sin cuota mensual)<br>• La opción C completa incluye de regalo un showreel maestro de 63 segundos + logo a medida + logo 3D en movimiento de 5s.",
     "q2": "Consulta y presupuesto a medida",
     "a2": "• Déjanos tu nombre, teléfono, email y el concepto que quieres y te enviamos un <b>presupuesto a medida y el calendario de producción</b>.<br>• Shorts Evolve vende paquetes modulares A·B·C·D — elige solo las etapas que necesitas (vídeo A-1 desde 800,000 KRW).<br>• Consulta precios y estándares en la guía de estándar de producción y precios.<br>• Se produce con un logo y 2–3 fotos, sin rodaje, con subtítulos en 15 idiomas incluidos.",
     "q3": "Política de revisiones y entrega",
@@ -783,8 +783,8 @@
     "da1": "<b>Oferta flash n.º 1 · 99,000 KRW — estas 3 piezas van juntas</b> (IVA no incluido · US$75 internacional)<br>• <b>① Tarjeta digital en 15 idiomas</b> — guardar contacto .vcf · código QR<br>• <b>② Link hub</b> — hub de 5 canales integrado (incluye el producto individual del cubo principal de 100,000 KRW)<br>• <b>③ Logo exclusivo (3 colores) + logo 3D animado de 5 s</b> — gratis para los primeros n.º 1–30<br>• Cuota mensual $0 · tuyo para siempre · primeros 100 · prueba 24 h primero y luego paga",
     "dq2": "Prueba 24 h primero · $0 por adelantado y pasos",
     "da2": "• <b>Ahora $0 por adelantado</b> — solo aceptamos solicitudes para probar 24 h primero; probar no cobra nada.<br>• En orden de solicitud: por email enviamos el enlace real de prueba (24 h), instrucciones de producción y pago → si te gusta, pagas → tras confirmar el pago, producción 100% manual y revisada → entrega por email<br>• <b>N.º 1–30 early bird</b>: logo exclusivo (3 colores) + logo 3D de 5 s gratis / <b>N.º 31–100</b>: 1+1 base<br>• Beneficios por día — día 1: 3 revisiones · entrega en 24 h / día 2: 2 revisiones · 48 h / día 3: 1 revisión · 72 h<br>• Reembolso total antes de la entrega · factura fiscal disponible (n.º de empresa 601-03-37655)",
-    "dq3": "Mejora 20,000 → 79,000 KRW · showroom web IA Oferta 2 (130,000 KRW)",
-    "da3": "• <b>Mejora</b> — quien empieza con el Kit Self/Entrada (20,000 KRW, IVA no incluido · tarjeta digital en 15 idiomas + link hub 1+1) y pasa a la Oferta 1 (99,000 KRW) abona solo la diferencia de <b>79,000 KRW</b> tras descontar los 20,000 KRW pagados.<br>• <b>Producto 02 — Showroom web AI en 15 idiomas (130,000 KRW · US$99)</b> — kit self para configurar el cuerpo del showroom (inicio, productos, FAQ, termos) en 15 idiomas. $0 por adelantado: prueba 72 horas (3 días) antes de pagar.",
+    "dq3": "Mejora 20,000 → 79,000 KRW · showroom web IA Oferta 2 (140,000 KRW)",
+    "da3": "• <b>Mejora</b> — quien empieza con el Kit Self/Entrada (20,000 KRW, IVA no incluido · tarjeta digital en 15 idiomas + link hub 1+1) y pasa a la Oferta 1 (99,000 KRW) abona solo la diferencia de <b>79,000 KRW</b> tras descontar los 20,000 KRW pagados.<br>• <b>Producto 02 — Showroom web AI en 15 idiomas (140,000 KRW · US$103)</b> — kit self para configurar el cuerpo del showroom (inicio, productos, FAQ, termos) en 15 idiomas. $0 por adelantado: prueba 72 horas (3 días) antes de pagar.",
     "dq4": "Chat en vivo 1:1 con el equipo",
     "daLive": "Te conectamos al chat en vivo 1:1 con nuestro equipo. Un momento, por favor.<br>Si no hay nadie disponible ahora, deja tu correo y te responderemos en cuanto lo veamos.",
     "pFab": "Baja de socios",
@@ -816,7 +816,7 @@
     "lGuide": "Voir le guide des standards et tarifs →",
     "lFaq": "Voir la FAQ →",
     "q1": "Tarifs et packs",
-    "a1": "<b>Packs modulaires — choisissez uniquement les étapes dont vous avez besoin</b><br>• <b>A · Vidéo</b> — A-1 800,000 KRW (2 plans principaux + 1 plan de 17s) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · Diffusion sur 5 canaux</b> — 100,000 KRW par canal (les 5 : 500,000 KRW)<br>• <b>C · Showroom GEO en 15 langues</b> — à partir de 300,000 KRW · option C complète 1,300,000 KRW<br>• <b>D · Marketplaces mondiaux</b> — 100,000 KRW par marketplace (5 : 500,000 KRW)<br>• <b>Pack complet A+B+C+D 4,700,000 KRW ($3,460)</b> · TVA non incluse · mise en place et remise (sans abonnement mensuel)<br>• L’option C complète inclut en cadeau un showreel maître de 63 secondes + un logo sur mesure + un logo 3D animé de 5s.",
+    "a1": "<b>Packs modulaires — choisissez uniquement les étapes dont vous avez besoin</b><br>• <b>A · Vidéo</b> — A-1 800,000 KRW (2 plans principaux + 1 plan de 17s) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · Diffusion sur 5 canaux</b> — 100,000 KRW par canal (les 5 : 500,000 KRW)<br>• <b>C · Showroom GEO en 15 langues</b> — à partir de 300,000 KRW · option C complète 1,400,000 KRW<br>• <b>D · Marketplaces mondiaux</b> — 100,000 KRW par marketplace (5 : 500,000 KRW)<br>• <b>Pack complet A+B+C+D 4,800,000 KRW ($3,520)</b> · TVA non incluse · mise en place et remise (sans abonnement mensuel)<br>• L’option C complète inclut en cadeau un showreel maître de 63 secondes + un logo sur mesure + un logo 3D animé de 5s.",
     "q2": "Devis et consultation sur mesure",
     "a2": "• Laissez votre nom, téléphone, email et le concept souhaité : nous vous envoyons un <b>devis sur mesure et le calendrier de production</b>.<br>• Shorts Evolve propose des formules modulaires A·B·C·D — choisissez seulement les étapes dont vous avez besoin (vidéo A-1 à partir de 800,000 KRW).<br>• Consultez les tarifs et standards dans le guide des standards de production et tarifs.<br>• Réalisé à partir d’un logo et de 2–3 photos, sans tournage, sous-titres en 15 langues inclus.",
     "q3": "Politique de modifications et livraison",
@@ -828,8 +828,8 @@
     "da1": "<b>Vente flash n°1 · 99,000 KRW — ces 3 éléments sont réunis</b> (TVA non incluse · US$75 à l’international)<br>• <b>① Carte de visite numérique en 15 langues</b> — enregistrement .vcf · QR code<br>• <b>② Link hub</b> — hub de 5 canaux intégré (inclut le produit unitaire du cube principal à 100,000 KRW)<br>• <b>③ Logo sur mesure (3 couleurs) + logo 3D animé de 5 s</b> — offert aux n° 1–30 early bird<br>• 0 $/mois · à vie · 100 premiers · essai 24 h d’abord, puis paiement",
     "dq2": "Essai de 24 h d’abord · 0 $ d’avance et étapes",
     "da2": "• <b>0 $ d’avance pour l’instant</b> — nous ne prenons que des demandes d’essai de 24 h ; essayer ne prélève rien.<br>• Dans l’ordre des demandes : lien d’essai réel (24 h), consignes de production et de paiement par email → si cela vous plaît, vous payez → après confirmation du paiement, production 100 % manuelle et vérifiée → livraison par email<br>• <b>N° 1–30 early bird</b> : logo sur mesure (3 couleurs) + logo 3D animé 5 s offerts / <b>N° 31–100</b> : 1+1 de base<br>• Avantages par jour — jour 1 : 3 modifications · livraison sous 24 h / jour 2 : 2 modifications · 48 h / jour 3 : 1 modification · 72 h<br>• Remboursement intégral avant livraison · facture fiscale possible (n° d’entreprise 601-03-37655)",
-    "dq3": "Passerelle 20,000 → 79,000 KRW · showroom web IA offre n°2 (130,000 KRW)",
-    "da3": "• <b>Passerelle</b> — ceux qui commencent par le Kit Self/Entrée (20,000 KRW, hors TVA · carte numérique 15 langues + link hub 1+1) et passent à l’offre n°1 (99,000 KRW) ne paient que la différence de <b>79,000 KRW</b> après déduction des 20,000 KRW.<br>• <b>Produit 02 — Showroom web IA en 15 langues (130,000 KRW · US$99)</b> — kit self pour configurer le corps du showroom (accueil, produits, FAQ, conditions) en 15 langues. 0 $ d’avance : essayez d’abord 72 heures (3 jours), puis payez.",
+    "dq3": "Passerelle 20,000 → 79,000 KRW · showroom web IA offre n°2 (140,000 KRW)",
+    "da3": "• <b>Passerelle</b> — ceux qui commencent par le Kit Self/Entrée (20,000 KRW, hors TVA · carte numérique 15 langues + link hub 1+1) et passent à l’offre n°1 (99,000 KRW) ne paient que la différence de <b>79,000 KRW</b> après déduction des 20,000 KRW.<br>• <b>Produit 02 — Showroom web IA en 15 langues (140,000 KRW · US$103)</b> — kit self pour configurer le corps du showroom (accueil, produits, FAQ, conditions) en 15 langues. 0 $ d’avance : essayez d’abord 72 heures (3 jours), puis payez.",
     "dq4": "Chat en direct 1:1 avec l’équipe",
     "daLive": "Vous êtes mis en relation avec le chat en direct 1:1 de notre équipe. Un instant s’il vous plaît.<br>Si personne n’est disponible pour l’instant, laissez votre adresse email et nous vous répondrons dès que nous la verrons.",
     "pFab": "Devenir partenaire",
@@ -861,7 +861,7 @@
     "lGuide": "प्रोडक्शन मानक और मूल्य गाइड देखें →",
     "lFaq": "सामान्य प्रश्न देखें →",
     "q1": "कीमतें और पैकेज",
-    "a1": "<b>मॉड्यूलर पैकेज — सिर्फ़ ज़रूरी चरण चुनें</b><br>• <b>A · वीडियो</b> — A-1 800,000 KRW (2 मुख्य कट + 17 सेकंड का 1 कट) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · 5-चैनल वितरण</b> — प्रति चैनल 100,000 KRW (सभी 5: 500,000 KRW)<br>• <b>C · 15-भाषा GEO शोरूम</b> — 300,000 KRW से · पूरा C विकल्प 1,300,000 KRW<br>• <b>D · वैश्विक मार्केटप्लेस</b> — प्रति मार्केटप्लेस 100,000 KRW (5 मार्केटप्लेस: 500,000 KRW)<br>• <b>A+B+C+D पूरा पैकेज 4,700,000 KRW ($3,460)</b> · GST/टैक्स अलग · सेटअप के बाद हैंडओवर (मासिक शुल्क नहीं)<br>• पूरे C में 63-सेकंड मास्टर शोरील + कस्टम लोगो + 5-सेकंड 3D मोशन लोगो मुफ़्त मिलते हैं।",
+    "a1": "<b>मॉड्यूलर पैकेज — सिर्फ़ ज़रूरी चरण चुनें</b><br>• <b>A · वीडियो</b> — A-1 800,000 KRW (2 मुख्य कट + 17 सेकंड का 1 कट) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · 5-चैनल वितरण</b> — प्रति चैनल 100,000 KRW (सभी 5: 500,000 KRW)<br>• <b>C · 15-भाषा GEO शोरूम</b> — 300,000 KRW से · पूरा C विकल्प 1,400,000 KRW<br>• <b>D · वैश्विक मार्केटप्लेस</b> — प्रति मार्केटप्लेस 100,000 KRW (5 मार्केटप्लेस: 500,000 KRW)<br>• <b>A+B+C+D पूरा पैकेज 4,800,000 KRW ($3,520)</b> · GST/टैक्स अलग · सेटअप के बाद हैंडओवर (मासिक शुल्क नहीं)<br>• पूरे C में 63-सेकंड मास्टर शोरील + कस्टम लोगो + 5-सेकंड 3D मोशन लोगो मुफ़्त मिलते हैं।",
     "q2": "कस्टम प्रोडक्शन सलाह·कोटेशन",
     "a2": "• अपना नाम, फ़ोन, ईमेल और मनचाहा कॉन्सेप्ट छोड़ें — हम <b>कस्टम कोटेशन और प्रोडक्शन शेड्यूल</b> भेजते हैं।<br>• Shorts Evolve A·B·C·D मॉड्यूलर पैकेज बेचता है — सिर्फ़ ज़रूरी चरण चुनें (वीडियो A-1 800,000 KRW से)।<br>• कीमत और प्रोडक्शन मानक प्रोडक्शन स्टैंडर्ड·प्राइस गाइड में देखें।<br>• लोगो और 2–3 फ़ोटो से बिना शूटिंग बनता है; 15-भाषा सबटाइटल डिफ़ॉल्ट रूप से शामिल।",
     "q3": "संशोधन और डिलीवरी नियम",
@@ -873,8 +873,8 @@
     "da1": "<b>डील 1 टाइम डील · 99,000 KRW — ये 3 चीज़ें साथ आती हैं</b> (टैक्स अलग · विदेश US$75)<br>• <b>① 15-भाषा डिजिटल कार्ड</b> — .vcf कॉन्टैक्ट सेव · QR कोड<br>• <b>② लिंक हब</b> — 5-चैनल इंटीग्रेटेड लिंक हब (मेन क्यूब का 100,000 KRW सिंगल प्रोडक्ट शामिल)<br>• <b>③ कस्टम लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो</b> — क्रम 1–30 अर्ली बर्ड मुफ़्त<br>• मासिक शुल्क $0 · जीवनभर · पहले 100 · पहले 24 घंटे आज़माएँ, फिर भुगतान",
     "dq2": "पहले 24 घंटे आज़माएँ · अग्रिम भुगतान और प्रक्रिया",
     "da2": "• <b>अभी $0 अग्रिम</b> — सिर्फ़ 24 घंटे पहले आज़माने के आवेदन ले रहे हैं; आज़माने से कोई शुल्क नहीं।<br>• आवेदन क्रम से ईमेल पर असली लिंक (24 घंटे ट्रायल), प्रोडक्शन व भुगतान जानकारी → पसंद आने पर भुगतान → भुगतान की पुष्टि के बाद 100% हस्तनिर्मित व जाँच → ईमेल पर डिलीवरी<br>• <b>क्रम 1–30 अर्ली बर्ड</b>: कस्टम लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो मुफ़्त / <b>31–100</b>: बेस 1+1<br>• दिन के लाभ — दिन 1: 3 संशोधन · 24 घंटे में डिलीवरी / दिन 2: 2 संशोधन · 48 घंटे / दिन 3: 1 संशोधन · 72 घंटे<br>• डिलीवरी से पहले पूरा रिफ़ंड · बिज़नेस नंबर 601-03-37655 से टैक्स इनवॉइस",
-    "dq3": "20,000 → 79,000 KRW अपग्रेड · डील 2 AI वेब शोरूम (130,000 KRW)",
-    "da3": "• <b>अपग्रेड</b> — सेल्फ़·एंट्री किट (20,000 KRW, टैक्स अलग · 15-भाषा डिजिटल कार्ड + 5-लिंक हब 1+1) से शुरू करने वाले डील 1 (99,000 KRW) पर जाएँ तो पहले चुकाए 20,000 KRW काटकर सिर्फ़ <b>79,000 KRW</b> अंतर दें।<br>• <b>प्रोडक्ट 02 — 15-भाषा AI वेब शोरूम (130,000 KRW · US$99)</b> — होम·उत्पाद·FAQ·नियम का शोरूम बॉडी 15 भाषाओं में सेट करने वाला सेल्फ़ किट। $0 अग्रिम, पहले 72 घंटे (3 दिन) आज़माएँ फिर भुगतान करें।",
+    "dq3": "20,000 → 79,000 KRW अपग्रेड · डील 2 AI वेब शोरूम (140,000 KRW)",
+    "da3": "• <b>अपग्रेड</b> — सेल्फ़·एंट्री किट (20,000 KRW, टैक्स अलग · 15-भाषा डिजिटल कार्ड + 5-लिंक हब 1+1) से शुरू करने वाले डील 1 (99,000 KRW) पर जाएँ तो पहले चुकाए 20,000 KRW काटकर सिर्फ़ <b>79,000 KRW</b> अंतर दें।<br>• <b>प्रोडक्ट 02 — 15-भाषा AI वेब शोरूम (140,000 KRW · US$103)</b> — होम·उत्पाद·FAQ·नियम का शोरूम बॉडी 15 भाषाओं में सेट करने वाला सेल्फ़ किट। $0 अग्रिम, पहले 72 घंटे (3 दिन) आज़माएँ फिर भुगतान करें।",
     "dq4": "टीम से लाइव 1:1 चैट",
     "daLive": "आपको हमारी टीम की लाइव 1:1 चैट से जोड़ा जा रहा है। कृपया एक पल रुकें।<br>अभी कोई उपलब्ध न हो तो अपना ईमेल भी लिख दें, देखते ही हम जवाब देंगे।",
     "pFab": "पार्टनर सहायता",
@@ -906,7 +906,7 @@
     "lGuide": "Leitfaden zu Standards & Preisen ansehen →",
     "lFaq": "FAQ ansehen →",
     "q1": "Preise & Pakete",
-    "a1": "<b>Modulare Pakete — wählen Sie nur die gewünschten Stufen</b><br>• <b>A · Video</b> — A-1 800.000 KRW (2 Hauptschnitte + ein 17s-Schnitt) / A-2 1.600.000 KRW / A-3 2.400.000 KRW<br>• <b>B · 5-Kanal-Rollout</b> — 100.000 KRW pro Kanal (alle 5: 500.000 KRW)<br>• <b>C · 15-Sprachen-GEO-Showroom</b> — ab 300.000 KRW · volle C-Option 1.300.000 KRW<br>• <b>D · Globale Marktplätze</b> — 100.000 KRW pro Marktplatz (5 Marktplätze: 500.000 KRW)<br>• <b>A+B+C+D Komplettpaket 4.700.000 KRW ($3.460)</b> · zzgl. MwSt. · Einrichtung & Übergabe (keine Monatsgebühr)<br>• Volle C-Option enthält ein 63-Sekunden-Master-Showreel + eigenes Logo + 5s-3D-Motion-Logo als Geschenk.",
+    "a1": "<b>Modulare Pakete — wählen Sie nur die gewünschten Stufen</b><br>• <b>A · Video</b> — A-1 800.000 KRW (2 Hauptschnitte + ein 17s-Schnitt) / A-2 1.600.000 KRW / A-3 2.400.000 KRW<br>• <b>B · 5-Kanal-Rollout</b> — 100.000 KRW pro Kanal (alle 5: 500.000 KRW)<br>• <b>C · 15-Sprachen-GEO-Showroom</b> — ab 300.000 KRW · volle C-Option 1.400.000 KRW<br>• <b>D · Globale Marktplätze</b> — 100.000 KRW pro Marktplatz (5 Marktplätze: 500.000 KRW)<br>• <b>A+B+C+D Komplettpaket 4.800.000 KRW ($3.520)</b> · zzgl. MwSt. · Einrichtung & Übergabe (keine Monatsgebühr)<br>• Volle C-Option enthält ein 63-Sekunden-Master-Showreel + eigenes Logo + 5s-3D-Motion-Logo als Geschenk.",
     "q2": "Individuelle Beratung & Angebot",
     "a2": "• Nennen Sie Name, Telefon, E-Mail und Ihr Wunschkonzept — wir senden Ihnen ein <b>individuelles Angebot und den Produktionsplan</b>.<br>• Shorts Evolve verkauft modulare Pakete A·B·C·D — wählen Sie nur die Schritte, die Sie brauchen (Video A-1 ab 800,000 KRW).<br>• Preise und Standards finden Sie im Produktionsstandard- und Preis-Leitfaden.<br>• Aus Logo und 2–3 Fotos, ohne Dreh, 15-Sprachen-Untertitel inklusive.",
     "q3": "Korrektur- & Lieferbedingungen",
@@ -918,8 +918,8 @@
     "da1": "<b>Angebot-1-Timedeal · 99,000 KRW — diese 3 Teile kommen zusammen</b> (zzgl. MwSt. · international US$75)<br>• <b>① Digitale Visitenkarte in 15 Sprachen</b> — .vcf-Kontakt speichern · QR-Code<br>• <b>② Link-Hub</b> — integrierter 5-Kanal-Link-Hub (inkl. Einzelprodukt Haupt-Cube 100,000 KRW)<br>• <b>③ Eigenes Logo (3 Farben) + 5s-3D-Motion-Logo</b> — für Early Birds Nr. 1–30 kostenlos<br>• 0 $/Monat · für immer · erste 100 · erst 24 Stunden testen, dann zahlen",
     "dq2": "Erst 24 Stunden testen · Vorauszahlung & Ablauf",
     "da2": "• <b>Jetzt 0 $ im Voraus</b> — wir nehmen nur Anträge für den 24-Stunden-Test an; das Testen allein kostet nichts.<br>• In Antragsreihenfolge: echter Testlink (24 Stunden), Produktions- und Zahlungsinfos per E-Mail → wenn es Ihnen gefällt, zahlen Sie → nach Zahlungsbestätigung 100 % Handarbeit und Prüfung → Lieferung per E-Mail<br>• <b>Nr. 1–30 Early Bird</b>: eigenes Logo (3 Farben) + 5s-3D-Motion-Logo gratis / <b>Nr. 31–100</b>: Basis 1+1<br>• Tagesvorteile — Tag 1: 3 Korrekturen · Lieferung in 24 h / Tag 2: 2 Korrekturen · 48 h / Tag 3: 1 Korrektur · 72 h<br>• Vollerstattung vor Lieferung · Rechnung über Registernr. 601-03-37655",
-    "dq3": "Upgrade 20.000 → 79.000 KRW · Angebot-2 KI-Web-Showroom (130.000 KRW)",
-    "da3": "• <b>Upgrade</b> — wer mit dem Self-/Einstiegs-Kit (20.000 KRW, zzgl. MwSt. · 15-sprachige Visitenkarte + 5-Link-Hub 1+1) startet und auf Angebot 1 (99.000 KRW) wechselt, zahlt nach Abzug der 20.000 KRW nur die Differenz von <b>79.000 KRW</b>.<br>• <b>Produkt 02 — KI-Web-Showroom in 15 Sprachen (130.000 KRW · US$99)</b> — Self-Kit, das den Showroom (Start, Produkte, FAQ, AGB) in 15 Sprachen einrichtet. 0 $ im Voraus: erst 72 Stunden (3 Tage) testen, dann zahlen.",
+    "dq3": "Upgrade 20.000 → 79.000 KRW · Angebot-2 KI-Web-Showroom (140.000 KRW)",
+    "da3": "• <b>Upgrade</b> — wer mit dem Self-/Einstiegs-Kit (20.000 KRW, zzgl. MwSt. · 15-sprachige Visitenkarte + 5-Link-Hub 1+1) startet und auf Angebot 1 (99.000 KRW) wechselt, zahlt nach Abzug der 20.000 KRW nur die Differenz von <b>79.000 KRW</b>.<br>• <b>Produkt 02 — KI-Web-Showroom in 15 Sprachen (140.000 KRW · US$103)</b> — Self-Kit, das den Showroom (Start, Produkte, FAQ, AGB) in 15 Sprachen einrichtet. 0 $ im Voraus: erst 72 Stunden (3 Tage) testen, dann zahlen.",
     "dq4": "Live-1:1-Chat mit unserem Team",
     "daLive": "Wir verbinden Sie mit dem Live-1:1-Chat unseres Teams. Einen Moment bitte.<br>Ist gerade niemand da, hinterlassen Sie bitte auch Ihre E-Mail-Adresse – wir antworten, sobald wir nachsehen.",
     "pFab": "Partner-Hilfe",
@@ -951,7 +951,7 @@
     "lGuide": "عرض دليل المعايير والأسعار →",
     "lFaq": "عرض الأسئلة الشائعة →",
     "q1": "الأسعار والباقات",
-    "a1": "<b>باقات مرنة — اختر المراحل التي تحتاجها فقط</b><br>• <b>A · الفيديو</b> — A-1 800,000 KRW (مقطعان رئيسيان + مقطع 17 ثانية) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · النشر على 5 قنوات</b> — 100,000 KRW لكل قناة (الخمس 500,000 KRW)<br>• <b>C · معرض GEO بـ15 لغة</b> — من 300,000 KRW · خيار C الكامل 1,300,000 KRW<br>• <b>D · المتاجر العالمية</b> — 100,000 KRW لكل متجر (5 متاجر 500,000 KRW)<br>• <b>الباقة الكاملة A+B+C+D 4,700,000 KRW ($3,460)</b> · الضريبة غير مشمولة · التجهيز ثم التسليم (بدون رسوم شهرية)<br>• يشمل خيار C الكامل هدية: شوريل رئيسي 63 ثانية + شعار مخصص + شعار ثلاثي الأبعاد متحرك 5 ثوانٍ.",
+    "a1": "<b>باقات مرنة — اختر المراحل التي تحتاجها فقط</b><br>• <b>A · الفيديو</b> — A-1 800,000 KRW (مقطعان رئيسيان + مقطع 17 ثانية) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · النشر على 5 قنوات</b> — 100,000 KRW لكل قناة (الخمس 500,000 KRW)<br>• <b>C · معرض GEO بـ15 لغة</b> — من 300,000 KRW · خيار C الكامل 1,400,000 KRW<br>• <b>D · المتاجر العالمية</b> — 100,000 KRW لكل متجر (5 متاجر 500,000 KRW)<br>• <b>الباقة الكاملة A+B+C+D 4,800,000 KRW ($3,520)</b> · الضريبة غير مشمولة · التجهيز ثم التسليم (بدون رسوم شهرية)<br>• يشمل خيار C الكامل هدية: شوريل رئيسي 63 ثانية + شعار مخصص + شعار ثلاثي الأبعاد متحرك 5 ثوانٍ.",
     "q2": "استشارة وعرض سعر مخصص",
     "a2": "• اترك الاسم والهاتف والبريد والفكرة المطلوبة — نرسل لك <b>عرض سعر مخصص وجدول الإنتاج</b>.<br>• تقدم Shorts Evolve باقات معيارية A·B·C·D — اختر المراحل التي تحتاجها فقط (فيديو A-1 من 800,000 KRW).<br>• اطلع على الأسعار والمعايير في دليل معايير الإنتاج والأسعار.<br>• تُصنع من الشعار و2–3 صور دون تصوير، مع ترجمة بـ15 لغة أساسًا.",
     "q3": "سياسة التعديل والتسليم",
@@ -963,8 +963,8 @@
     "da1": "<b>عرض محدود رقم 1 · 99,000 KRW — هذه الثلاثة معًا</b> (الضريبة غير مشمولة · خارجيًا US$75)<br>• <b>① بطاقة عمل رقمية بـ15 لغة</b> — حفظ جهة الاتصال .vcf · رمز QR<br>• <b>② مركز الروابط</b> — مركز 5 قنوات متكامل (يشمل منتج المكعب الرئيسي المنفرد بـ100,000 KRW)<br>• <b>③ شعار مخصص (3 ألوان) + شعار ثلاثي الأبعاد متحرك 5 ثوانٍ</b> — مجانًا للحجز المبكر 1–30<br>• $0 شهريًا · ملك دائم · أول 100 · جرّب 24 ساعة أولًا ثم ادفع",
     "dq2": "جرّب 24 ساعة أولًا · الدفع المسبق والخطوات",
     "da2": "• <b>الآن $0 مقدمًا</b> — نستقبل طلبات تجربة 24 ساعة فقط؛ التجربة وحدها لا تفرض أي مبلغ.<br>• حسب ترتيب الطلب: نرسل بالبريد الرابط الحقيقي للتجربة (24 ساعة) وتفاصيل التنفيذ والدفع → إن أعجبك تدفع → بعد تأكيد الدفع، تنفيذ يدوي 100% وفحص → تسليم بالبريد<br>• <b>الحجز المبكر 1–30</b>: شعار مخصص (3 ألوان) + شعار 3D متحرك 5 ثوانٍ مجانًا / <b>31–100</b>: 1+1 أساسي<br>• مزايا الأيام — اليوم 1: 3 تعديلات · تسليم خلال 24 ساعة / اليوم 2: تعديلان · 48 ساعة / اليوم 3: تعديل واحد · 72 ساعة<br>• استرداد كامل قبل التسليم · فاتورة ضريبية برقم السجل 601-03-37655",
-    "dq3": "ترقية 20,000 → 79,000 KRW · صالة عرض ويب بالذكاء الاصطناعي للعرض 2 (130,000 KRW)",
-    "da3": "• <b>الترقية</b> — من يبدأ بالحزمة الذاتية/التمهيدية (20,000 KRW، دون الضريبة · بطاقة رقمية بـ15 لغة + مركز روابط 1+1) ثم ينتقل إلى العرض 1 (99,000 KRW) يدفع فقط فرق <b>79,000 KRW</b> بعد خصم الـ20,000 KRW المدفوعة.<br>• <b>المنتج 02 — صالة عرض ويب بالذكاء الاصطناعي بـ15 لغة (130,000 KRW · US$99)</b> — حزمة ذاتية لتهيئة جسم صالة العرض (الرئيسية·المنتجات·الأسئلة·الشروط) بـ15 لغة. $0 مقدمًا: جرّبها 72 ساعة (3 أيام) أولًا ثم ادفع.",
+    "dq3": "ترقية 20,000 → 79,000 KRW · صالة عرض ويب بالذكاء الاصطناعي للعرض 2 (140,000 KRW)",
+    "da3": "• <b>الترقية</b> — من يبدأ بالحزمة الذاتية/التمهيدية (20,000 KRW، دون الضريبة · بطاقة رقمية بـ15 لغة + مركز روابط 1+1) ثم ينتقل إلى العرض 1 (99,000 KRW) يدفع فقط فرق <b>79,000 KRW</b> بعد خصم الـ20,000 KRW المدفوعة.<br>• <b>المنتج 02 — صالة عرض ويب بالذكاء الاصطناعي بـ15 لغة (140,000 KRW · US$103)</b> — حزمة ذاتية لتهيئة جسم صالة العرض (الرئيسية·المنتجات·الأسئلة·الشروط) بـ15 لغة. $0 مقدمًا: جرّبها 72 ساعة (3 أيام) أولًا ثم ادفع.",
     "dq4": "دردشة مباشرة 1:1 مع الفريق",
     "daLive": "نوصلك الآن بالدردشة المباشرة 1:1 مع فريقنا. لحظة من فضلك.<br>إن لم يكن أحد متاحًا الآن فاترك بريدك الإلكتروني وسنرد فور اطّلاعنا.",
     "pFab": "استفسار الشركاء",
@@ -996,7 +996,7 @@
     "lGuide": "Ver guia de padrões e preços →",
     "lFaq": "Ver perguntas frequentes →",
     "q1": "Preços e pacotes",
-    "a1": "<b>Pacotes modulares — escolha só as etapas que precisa</b><br>• <b>A · Vídeo</b> — A-1 800.000 KRW (2 cortes principais + 1 corte de 17s) / A-2 1.600.000 KRW / A-3 2.400.000 KRW<br>• <b>B · Distribuição em 5 canais</b> — 100.000 KRW por canal (os 5: 500.000 KRW)<br>• <b>C · Showroom GEO em 15 idiomas</b> — a partir de 300.000 KRW · opção C completa 1.300.000 KRW<br>• <b>D · Marketplaces globais</b> — 100.000 KRW por marketplace (5: 500.000 KRW)<br>• <b>Pacote completo A+B+C+D 4.700.000 KRW (US$3.460)</b> · impostos à parte · configuração e entrega (sem mensalidade)<br>• A opção C completa inclui de brinde um showreel master de 63 segundos + logo exclusivo + logo 3D animado de 5s.",
+    "a1": "<b>Pacotes modulares — escolha só as etapas que precisa</b><br>• <b>A · Vídeo</b> — A-1 800.000 KRW (2 cortes principais + 1 corte de 17s) / A-2 1.600.000 KRW / A-3 2.400.000 KRW<br>• <b>B · Distribuição em 5 canais</b> — 100.000 KRW por canal (os 5: 500.000 KRW)<br>• <b>C · Showroom GEO em 15 idiomas</b> — a partir de 300.000 KRW · opção C completa 1.400.000 KRW<br>• <b>D · Marketplaces globais</b> — 100.000 KRW por marketplace (5: 500.000 KRW)<br>• <b>Pacote completo A+B+C+D 4.800.000 KRW (US$3.520)</b> · impostos à parte · configuração e entrega (sem mensalidade)<br>• A opção C completa inclui de brinde um showreel master de 63 segundos + logo exclusivo + logo 3D animado de 5s.",
     "q2": "Consulta e orçamento sob medida",
     "a2": "• Deixe seu nome, telefone, e-mail e o conceito desejado — enviamos um <b>orçamento sob medida e o cronograma de produção</b>.<br>• A Shorts Evolve vende pacotes modulares A·B·C·D — escolha só as etapas que precisa (vídeo A-1 a partir de 800.000 KRW).<br>• Veja preços e padrões no guia de padrão de produção e preços.<br>• Produzido com logo e 2–3 fotos, sem gravação, com legendas em 15 idiomas incluídas.",
     "q3": "Política de revisões e entrega",
@@ -1008,8 +1008,8 @@
     "da1": "<b>Oferta relâmpago n.º 1 · 99.000 KRW — estes 3 itens vêm juntos</b> (impostos à parte · US$75 internacional)<br>• <b>① Cartão digital em 15 idiomas</b> — salvar contato .vcf · QR code<br>• <b>② Link hub</b> — hub de 5 canais integrado (inclui o produto avulso do cubo principal de 100.000 KRW)<br>• <b>③ Logo exclusivo (3 cores) + logo 3D animado de 5 s</b> — grátis para os n.º 1–30 early bird<br>• Mensalidade $0 · seu para sempre · primeiros 100 · experimente 24 h primeiro e depois pague",
     "dq2": "Experimente 24 h primeiro · pagamento adiantado e etapas",
     "da2": "• <b>Agora US$ 0 adiantado</b> — só recebemos pedidos de teste de 24 h primeiro; testar não cobra nada.<br>• Na ordem dos pedidos: enviamos por e-mail o link real de teste (24 h) e as instruções de produção e pagamento → se gostar, paga → após confirmar o pagamento, produção 100% manual e revisada → entrega por e-mail<br>• <b>N.º 1–30 early bird</b>: logo exclusivo (3 cores) + logo 3D de 5 s grátis / <b>N.º 31–100</b>: 1+1 base<br>• Benefícios por dia — dia 1: 3 revisões · entrega em 24 h / dia 2: 2 revisões · 48 h / dia 3: 1 revisão · 72 h<br>• Reembolso total antes da entrega · nota fiscal disponível (CNPJ 601-03-37655)",
-    "dq3": "Upgrade 20.000 → 79.000 KRW · showroom web IA Oferta 2 (130.000 KRW)",
-    "da3": "• <b>Upgrade</b> — quem começa com o Kit Self/Entrada (20.000 KRW, impostos à parte · cartão digital em 15 idiomas + link hub 1+1) e passa para a Oferta 1 (99.000 KRW) paga só a diferença de <b>79.000 KRW</b> após descontar os 20.000 KRW já pagos.<br>• <b>Produto 02 — Showroom web de IA em 15 idiomas (130.000 KRW · US$99)</b> — kit self que configura o corpo do showroom (início, produtos, FAQ, termos) em 15 idiomas. US$ 0 adiantado: experimente 72 horas (3 dias) primeiro e depois pague.",
+    "dq3": "Upgrade 20.000 → 79.000 KRW · showroom web IA Oferta 2 (140.000 KRW)",
+    "da3": "• <b>Upgrade</b> — quem começa com o Kit Self/Entrada (20.000 KRW, impostos à parte · cartão digital em 15 idiomas + link hub 1+1) e passa para a Oferta 1 (99.000 KRW) paga só a diferença de <b>79.000 KRW</b> após descontar os 20.000 KRW já pagos.<br>• <b>Produto 02 — Showroom web de IA em 15 idiomas (140.000 KRW · US$103)</b> — kit self que configura o corpo do showroom (início, produtos, FAQ, termos) em 15 idiomas. US$ 0 adiantado: experimente 72 horas (3 dias) primeiro e depois pague.",
     "dq4": "Chat ao vivo 1:1 com a equipe",
     "daLive": "Conectando você ao chat ao vivo 1:1 com a equipe. Só um instante.<br>Se não houver ninguém disponível agora, deixe seu e-mail e responderemos assim que verificarmos.",
     "pFab": "Ajuda a parceiros",
@@ -1041,7 +1041,7 @@
     "lGuide": "Vedi la guida a standard e prezzi →",
     "lFaq": "Vedi le FAQ →",
     "q1": "Prezzi e pacchetti",
-    "a1": "<b>Pacchetti modulari — scegli solo le fasi che ti servono</b><br>• <b>A · Video</b> — A-1 800.000 KRW (2 tagli principali + 1 taglio da 17s) / A-2 1.600.000 KRW / A-3 2.400.000 KRW<br>• <b>B · Diffusione su 5 canali</b> — 100.000 KRW per canale (tutti e 5: 500.000 KRW)<br>• <b>C · Showroom GEO in 15 lingue</b> — da 300.000 KRW · opzione C completa 1.300.000 KRW<br>• <b>D · Marketplace globali</b> — 100.000 KRW per marketplace (5: 500.000 KRW)<br>• <b>Pacchetto completo A+B+C+D 4.700.000 KRW ($3.460)</b> · IVA esclusa · setup e consegna (nessun canone mensile)<br>• L’opzione C completa include in omaggio uno showreel master di 63 secondi + logo dedicato + logo 3D animato da 5s.",
+    "a1": "<b>Pacchetti modulari — scegli solo le fasi che ti servono</b><br>• <b>A · Video</b> — A-1 800.000 KRW (2 tagli principali + 1 taglio da 17s) / A-2 1.600.000 KRW / A-3 2.400.000 KRW<br>• <b>B · Diffusione su 5 canali</b> — 100.000 KRW per canale (tutti e 5: 500.000 KRW)<br>• <b>C · Showroom GEO in 15 lingue</b> — da 300.000 KRW · opzione C completa 1.400.000 KRW<br>• <b>D · Marketplace globali</b> — 100.000 KRW per marketplace (5: 500.000 KRW)<br>• <b>Pacchetto completo A+B+C+D 4.800.000 KRW ($3.520)</b> · IVA esclusa · setup e consegna (nessun canone mensile)<br>• L’opzione C completa include in omaggio uno showreel master di 63 secondi + logo dedicato + logo 3D animato da 5s.",
     "q2": "Consulenza e preventivo su misura",
     "a2": "• Lascia nome, telefono, email e il concept che desideri: ti inviamo un <b>preventivo su misura e il calendario di produzione</b>.<br>• Shorts Evolve vende pacchetti modulari A·B·C·D — scegli solo le fasi che ti servono (video A-1 da 800.000 KRW).<br>• Prezzi e standard sono nella guida standard di produzione e prezzi.<br>• Realizzato da logo e 2–3 foto, senza riprese, con sottotitoli in 15 lingue inclusi.",
     "q3": "Politica di revisioni e consegna",
@@ -1053,8 +1053,8 @@
     "da1": "<b>Timedeal Offerta 1 · 99.000 KRW — questi 3 elementi insieme</b> (IVA esclusa · internazionale US$75)<br>• <b>① Biglietto digitale in 15 lingue</b> — salva contatto .vcf · codice QR<br>• <b>② Link hub</b> — hub integrato di 5 canali (include il prodotto singolo del cubo principale da 100.000 KRW)<br>• <b>③ Logo dedicato (3 colori) + logo 3D animato di 5 s</b> — gratis per gli early bird n. 1–30<br>• Canone $0 · tuo per sempre · primi 100 · prova prima 24 ore, poi paga",
     "dq2": "Prova prima 24 ore · pagamento anticipato e passi",
     "da2": "• <b>Ora $0 in anticipo</b> — accettiamo solo richieste per provare 24 ore prima; provare non addebita nulla.<br>• In ordine di richiesta: inviamo via email il link reale di prova (24 ore), istruzioni di produzione e pagamento → se ti piace, paghi → dopo la conferma del pagamento, produzione 100% manuale e verificata → consegna via email<br>• <b>N. 1–30 early bird</b>: logo dedicato (3 colori) + logo 3D di 5 s gratis / <b>N. 31–100</b>: 1+1 base<br>• Vantaggi per giorno — giorno 1: 3 revisioni · consegna in 24 h / giorno 2: 2 revisioni · 48 h / giorno 3: 1 revisione · 72 h<br>• Rimborso totale prima della consegna · fattura fiscale disponibile (n. azienda 601-03-37655)",
-    "dq3": "Upgrade 20.000 → 79.000 KRW · showroom web IA Offerta 2 (130.000 KRW)",
-    "da3": "• <b>Upgrade</b> — chi parte dal Kit Self/Ingresso (20.000 KRW, IVA esclusa · biglietto digitale in 15 lingue + link hub 1+1) e passa all’Offerta 1 (99.000 KRW) paga solo la differenza di <b>79.000 KRW</b> dopo lo sconto dei 20.000 KRW già versati.<br>• <b>Prodotto 02 — Showroom web IA in 15 lingue (130.000 KRW · US$99)</b> — kit self che imposta il corpo dello showroom (home, prodotti, FAQ, termini) in 15 lingue. $0 in anticipo: prova prima 72 ore (3 giorni), poi paghi.",
+    "dq3": "Upgrade 20.000 → 79.000 KRW · showroom web IA Offerta 2 (140.000 KRW)",
+    "da3": "• <b>Upgrade</b> — chi parte dal Kit Self/Ingresso (20.000 KRW, IVA esclusa · biglietto digitale in 15 lingue + link hub 1+1) e passa all’Offerta 1 (99.000 KRW) paga solo la differenza di <b>79.000 KRW</b> dopo lo sconto dei 20.000 KRW già versati.<br>• <b>Prodotto 02 — Showroom web IA in 15 lingue (140.000 KRW · US$103)</b> — kit self che imposta il corpo dello showroom (home, prodotti, FAQ, termini) in 15 lingue. $0 in anticipo: prova prima 72 ore (3 giorni), poi paghi.",
     "dq4": "Chat dal vivo 1:1 con il team",
     "daLive": "Ti stiamo collegando alla chat dal vivo 1:1 con il team. Un attimo.<br>Se ora non c’è nessuno disponibile, lascia la tua email e ti risponderemo appena controlliamo.",
     "pFab": "Assistenza partner",
@@ -1086,7 +1086,7 @@
     "lGuide": "ดูมาตรฐานการผลิตและราคา →",
     "lFaq": "ดูคำถามที่พบบ่อย →",
     "q1": "ราคาและแพ็กเกจ",
-    "a1": "<b>แพ็กเกจแบบโมดูล — เลือกเฉพาะขั้นตอนที่ต้องการ</b><br>• <b>A · วิดีโอ</b> — A-1 800,000 KRW (คลิปหลัก 2 + คลิป 17 วิ) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · เผยแพร่ 5 ช่องทาง</b> — ช่องละ 100,000 KRW (ครบ 5 ช่อง 500,000 KRW)<br>• <b>C · โชว์รูม GEO 15 ภาษา</b> — เริ่ม 300,000 KRW · ตัวเลือก C ครบชุด 1,300,000 KRW<br>• <b>D · มาร์เก็ตเพลสทั่วโลก</b> — แห่งละ 100,000 KRW (5 แห่ง 500,000 KRW)<br>• <b>แพ็กเกจครบ A+B+C+D 4,700,000 KRW ($3,460)</b> · ไม่รวมภาษี · ติดตั้งและส่งมอบ (ไม่มีค่าธรรมเนียมรายเดือน)<br>• ตัวเลือก C ครบชุดแถมโชว์รีลหลัก 63 วินาที + โลโก้เฉพาะ + โลโก้ 3D เคลื่อนไหว 5 วินาที",
+    "a1": "<b>แพ็กเกจแบบโมดูล — เลือกเฉพาะขั้นตอนที่ต้องการ</b><br>• <b>A · วิดีโอ</b> — A-1 800,000 KRW (คลิปหลัก 2 + คลิป 17 วิ) / A-2 1,600,000 KRW / A-3 2,400,000 KRW<br>• <b>B · เผยแพร่ 5 ช่องทาง</b> — ช่องละ 100,000 KRW (ครบ 5 ช่อง 500,000 KRW)<br>• <b>C · โชว์รูม GEO 15 ภาษา</b> — เริ่ม 300,000 KRW · ตัวเลือก C ครบชุด 1,400,000 KRW<br>• <b>D · มาร์เก็ตเพลสทั่วโลก</b> — แห่งละ 100,000 KRW (5 แห่ง 500,000 KRW)<br>• <b>แพ็กเกจครบ A+B+C+D 4,800,000 KRW ($3,520)</b> · ไม่รวมภาษี · ติดตั้งและส่งมอบ (ไม่มีค่าธรรมเนียมรายเดือน)<br>• ตัวเลือก C ครบชุดแถมโชว์รีลหลัก 63 วินาที + โลโก้เฉพาะ + โลโก้ 3D เคลื่อนไหว 5 วินาที",
     "q2": "ปรึกษา·ใบเสนอราคาเฉพาะแบรนด์",
     "a2": "• ฝากชื่อ เบอร์โทร อีเมล และคอนเซปต์ที่ต้องการ แล้วเราจะส่ง<b>ใบเสนอราคาและกำหนดการผลิตเฉพาะแบรนด์</b>ให้<br>• Shorts Evolve ขายแพ็กเกจโมดูล A·B·C·D — เลือกเฉพาะขั้นที่ต้องการ (วิดีโอ A-1 เริ่ม 800,000 KRW)<br>• ดูราคาและมาตรฐานได้ที่คู่มือมาตรฐานการผลิต·ราคา<br>• ใช้โลโก้และรูป 2–3 รูป ทำโดยไม่ต้องถ่าย และมีคำบรรยาย 15 ภาษาให้เป็นค่าเริ่มต้น",
     "q3": "เกณฑ์การแก้ไขและส่งมอบ",
@@ -1098,8 +1098,8 @@
     "da1": "<b>ดีลเร่งด่วน ดีล 1 · 99,000 KRW — สามอย่างนี้มาด้วยกัน</b> (ไม่รวมภาษี · ต่างประเทศ US$75)<br>• <b>① นามบัตรดิจิทัล 15 ภาษา</b> — บันทึกผู้ติดต่อ .vcf · QR โค้ด<br>• <b>② ลิงก์ฮับ</b> — ฮับรวม 5 ช่องทาง (รวมสินค้าเดี่ยวคิวบ์หลัก 100,000 KRW)<br>• <b>③ โลโก้เฉพาะ (3 สี) + โลโก้ 3D เคลื่อนไหว 5 วินาที</b> — ฟรีสำหรับ early bird ลำดับ 1–30<br>• รายเดือน $0 · เป็นเจ้าของตลอดชีพ · 100 คนแรก · ลองใช้ 24 ชั่วโมงก่อนแล้วค่อยจ่าย",
     "dq2": "ลองใช้ 24 ชั่วโมงก่อน · การจ่ายล่วงหน้าและขั้นตอน",
     "da2": "• <b>ตอนนี้จ่ายล่วงหน้า $0</b> — รับเฉพาะคำขอทดลองใช้ 24 ชั่วโมง การทดลองอย่างเดียวไม่มีการคิดเงิน<br>• ตามลำดับคำขอ: อีเมลส่งลิงก์ทดลองจริง (24 ชม.) และขั้นตอนผลิต·ชำระ → พอใจแล้วค่อยจ่าย → เมื่อยืนยันยอด ผลิตและตรวจ 100% ด้วยมือ → ส่งมอบทางอีเมล<br>• <b>early bird 1–30</b>: โลโก้เฉพาะ (3 สี) + โลโก้ 3D 5 วิ ฟรี / <b>31–100</b>: 1+1 พื้นฐาน<br>• สิทธิประโยชน์ตามวัน — วันที่ 1: แก้ 3 ครั้ง · ส่งใน 24 ชม. / วันที่ 2: แก้ 2 ครั้ง · 48 ชม. / วันที่ 3: แก้ 1 ครั้ง · 72 ชม.<br>• คืนเงินเต็มก่อนส่งมอบ · ออกใบกำกับภาษีได้ (เลขทะเบียน 601-03-37655)",
-    "dq3": "อัปเกรด 20,000 → 79,000 KRW · โชว์รูมเว็บ AI ดีล 2 (130,000 KRW)",
-    "da3": "• <b>อัปเกรด</b> — ผู้ที่เริ่มด้วยชุดเซลฟ์/เริ่มต้น (20,000 KRW ไม่รวม VAT · นามบัตรดิจิทัล 15 ภาษา + ลิงก์ฮับ 1+1) แล้วอัปไปดีล 1 (99,000 KRW) จ่ายเพิ่มเฉพาะส่วนต่าง <b>79,000 KRW</b> หลังหัก 20,000 KRW ที่จ่ายแล้ว<br>• <b>สินค้า 02 — โชว์รูมเว็บ AI 15 ภาษา (130,000 KRW · US$99)</b> — ชุดเซลฟ์ตั้งค่าตัวโชว์รูม (หน้าแรก·สินค้า·FAQ·ข้อกำหนด) เป็น 15 ภาษา จ่ายล่วงหน้า $0 ลองใช้ 72 ชั่วโมง (3 วัน) ก่อนแล้วค่อยจ่าย",
+    "dq3": "อัปเกรด 20,000 → 79,000 KRW · โชว์รูมเว็บ AI ดีล 2 (140,000 KRW)",
+    "da3": "• <b>อัปเกรด</b> — ผู้ที่เริ่มด้วยชุดเซลฟ์/เริ่มต้น (20,000 KRW ไม่รวม VAT · นามบัตรดิจิทัล 15 ภาษา + ลิงก์ฮับ 1+1) แล้วอัปไปดีล 1 (99,000 KRW) จ่ายเพิ่มเฉพาะส่วนต่าง <b>79,000 KRW</b> หลังหัก 20,000 KRW ที่จ่ายแล้ว<br>• <b>สินค้า 02 — โชว์รูมเว็บ AI 15 ภาษา (140,000 KRW · US$103)</b> — ชุดเซลฟ์ตั้งค่าตัวโชว์รูม (หน้าแรก·สินค้า·FAQ·ข้อกำหนด) เป็น 15 ภาษา จ่ายล่วงหน้า $0 ลองใช้ 72 ชั่วโมง (3 วัน) ก่อนแล้วค่อยจ่าย",
     "dq4": "แชทสด 1:1 กับทีมงาน",
     "daLive": "กำลังเชื่อมต่อแชทสด 1:1 กับทีมงาน โปรดรอสักครู่<br>ถ้าขณะนี้ไม่มีเจ้าหน้าที่ ฝากอีเมลไว้ด้วย แล้วเราจะตอบกลับทันทีที่ตรวจสอบ",
     "pFab": "ปรึกษาพาร์ทเนอร์",
@@ -1131,7 +1131,7 @@
     "lGuide": "Lihat panduan standar & harga →",
     "lFaq": "Lihat FAQ →",
     "q1": "Harga & paket",
-    "a1": "<b>Paket modular — pilih tahap yang Anda butuhkan saja</b><br>• <b>A · Video</b> — A-1 800.000 KRW (2 potongan utama + 1 potongan 17 detik) / A-2 1.600.000 KRW / A-3 2.400.000 KRW<br>• <b>B · Distribusi 5 kanal</b> — 100.000 KRW per kanal (kelimanya 500.000 KRW)<br>• <b>C · Showroom GEO 15 bahasa</b> — mulai 300.000 KRW · opsi C lengkap 1.300.000 KRW<br>• <b>D · Marketplace global</b> — 100.000 KRW per marketplace (5 marketplace 500.000 KRW)<br>• <b>Paket lengkap A+B+C+D 4.700.000 KRW ($3.460)</b> · belum termasuk PPN · setup dan serah terima (tanpa biaya bulanan)<br>• Opsi C lengkap menyertakan showreel master 63 detik + logo khusus + logo 3D bergerak 5 detik gratis.",
+    "a1": "<b>Paket modular — pilih tahap yang Anda butuhkan saja</b><br>• <b>A · Video</b> — A-1 800.000 KRW (2 potongan utama + 1 potongan 17 detik) / A-2 1.600.000 KRW / A-3 2.400.000 KRW<br>• <b>B · Distribusi 5 kanal</b> — 100.000 KRW per kanal (kelimanya 500.000 KRW)<br>• <b>C · Showroom GEO 15 bahasa</b> — mulai 300.000 KRW · opsi C lengkap 1.400.000 KRW<br>• <b>D · Marketplace global</b> — 100.000 KRW per marketplace (5 marketplace 500.000 KRW)<br>• <b>Paket lengkap A+B+C+D 4.800.000 KRW ($3.520)</b> · belum termasuk PPN · setup dan serah terima (tanpa biaya bulanan)<br>• Opsi C lengkap menyertakan showreel master 63 detik + logo khusus + logo 3D bergerak 5 detik gratis.",
     "q2": "Konsultasi & penawaran khusus",
     "a2": "• Tinggalkan nama, telepon, email dan konsep yang diinginkan — kami kirimkan <b>penawaran khusus dan jadwal produksi</b>.<br>• Shorts Evolve menjual paket modular A·B·C·D — pilih hanya tahap yang Anda butuhkan (video A-1 mulai 800.000 KRW).<br>• Lihat harga dan standar di panduan standar produksi & harga.<br>• Dibuat dari logo dan 2–3 foto, tanpa syuting, dengan subjudul 15 bahasa.",
     "q3": "Kebijakan revisi & pengiriman",
@@ -1143,8 +1143,8 @@
     "da1": "<b>Time-deal Deal 1 · 99.000 KRW — ketiganya datang bersama</b> (belum termasuk PPN · luar negeri US$75)<br>• <b>① Kartu nama digital 15 bahasa</b> — simpan kontak .vcf · kode QR<br>• <b>② Link hub</b> — hub 5 kanal terpadu (termasuk produk tunggal kubus utama 100.000 KRW)<br>• <b>③ Logo khusus (3 warna) + logo 3D bergerak 5 detik</b> — gratis untuk early bird No. 1–30<br>• Biaya bulanan $0 · milik selamanya · 100 pertama · coba 24 jam dulu, baru bayar",
     "dq2": "Coba 24 jam dulu · pembayaran di muka dan tahapannya",
     "da2": "• <b>Sekarang $0 di muka</b> — kami hanya menerima permintaan uji coba 24 jam dulu; mencoba saja tidak menagih apa pun.<br>• Sesuai urutan permintaan: email berisi tautan uji asli (24 jam), panduan produksi dan pembayaran → kalau suka, bayar → setelah konfirmasi pembayaran, produksi 100% manual dan diperiksa → dikirim lewat email<br>• <b>No. 1–30 early bird</b>: logo khusus (3 warna) + logo 3D 5 detik gratis / <b>No. 31–100</b>: 1+1 dasar<br>• Manfaat per hari — hari 1: 3 revisi · kirim dalam 24 jam / hari 2: 2 revisi · 48 jam / hari 3: 1 revisi · 72 jam<br>• Refund penuh sebelum dikirim · bisa terbit faktur pajak (No. usaha 601-03-37655)",
-    "dq3": "Upgrade 20.000 → 79.000 KRW · showroom web AI Deal 2 (130.000 KRW)",
-    "da3": "• <b>Upgrade</b> — yang mulai dari Kit Self/Entry (20.000 KRW, belum termasuk PPN · kartu digital 15 bahasa + link hub 1+1) lalu naik ke Deal 1 (99.000 KRW) cukup membayar selisih <b>79.000 KRW</b> setelah dipotong 20.000 KRW yang sudah dibayar.<br>• <b>Produk 02 — Showroom web AI 15 bahasa (130.000 KRW · US$99)</b> — kit self untuk menyetel badan showroom (beranda, produk, FAQ, ketentuan) dalam 15 bahasa. $0 di muka: coba dulu 72 jam (3 hari), baru bayar.",
+    "dq3": "Upgrade 20.000 → 79.000 KRW · showroom web AI Deal 2 (140.000 KRW)",
+    "da3": "• <b>Upgrade</b> — yang mulai dari Kit Self/Entry (20.000 KRW, belum termasuk PPN · kartu digital 15 bahasa + link hub 1+1) lalu naik ke Deal 1 (99.000 KRW) cukup membayar selisih <b>79.000 KRW</b> setelah dipotong 20.000 KRW yang sudah dibayar.<br>• <b>Produk 02 — Showroom web AI 15 bahasa (140.000 KRW · US$103)</b> — kit self untuk menyetel badan showroom (beranda, produk, FAQ, ketentuan) dalam 15 bahasa. $0 di muka: coba dulu 72 jam (3 hari), baru bayar.",
     "dq4": "Chat langsung 1:1 dengan tim",
     "daLive": "Menghubungkan Anda ke chat langsung 1:1 dengan tim kami. Mohon tunggu sebentar.<br>Jika saat ini tidak ada yang tersedia, tinggalkan email Anda dan kami balas begitu kami cek.",
     "pFab": "Bantuan partner",
@@ -1176,7 +1176,7 @@
     "lGuide": "Xem tiêu chuẩn sản xuất và giá →",
     "lFaq": "Xem câu hỏi thường gặp →",
     "q1": "Giá và gói",
-    "a1": "<b>Gói mô-đun — chọn đúng bước bạn cần</b><br>• <b>A · Video</b> — A-1 800.000 KRW (2 cảnh chính + 1 cảnh 17 giây) / A-2 1.600.000 KRW / A-3 2.400.000 KRW<br>• <b>B · Phát 5 kênh</b> — 100.000 KRW mỗi kênh (cả 5: 500.000 KRW)<br>• <b>C · Showroom GEO 15 ngôn ngữ</b> — từ 300.000 KRW · tùy chọn C đầy đủ 1.300.000 KRW<br>• <b>D · Sàn toàn cầu</b> — 100.000 KRW mỗi sàn (5 sàn: 500.000 KRW)<br>• <b>Gói đầy đủ A+B+C+D 4.700.000 KRW ($3.460)</b> · chưa gồm VAT · cài đặt và bàn giao (không phí hằng tháng)<br>• Tùy chọn C đầy đủ tặng showreel tổng 63 giây + logo riêng + logo 3D chuyển động 5 giây.",
+    "a1": "<b>Gói mô-đun — chọn đúng bước bạn cần</b><br>• <b>A · Video</b> — A-1 800.000 KRW (2 cảnh chính + 1 cảnh 17 giây) / A-2 1.600.000 KRW / A-3 2.400.000 KRW<br>• <b>B · Phát 5 kênh</b> — 100.000 KRW mỗi kênh (cả 5: 500.000 KRW)<br>• <b>C · Showroom GEO 15 ngôn ngữ</b> — từ 300.000 KRW · tùy chọn C đầy đủ 1.400.000 KRW<br>• <b>D · Sàn toàn cầu</b> — 100.000 KRW mỗi sàn (5 sàn: 500.000 KRW)<br>• <b>Gói đầy đủ A+B+C+D 4.800.000 KRW ($3.520)</b> · chưa gồm VAT · cài đặt và bàn giao (không phí hằng tháng)<br>• Tùy chọn C đầy đủ tặng showreel tổng 63 giây + logo riêng + logo 3D chuyển động 5 giây.",
     "q2": "Tư vấn & báo giá riêng",
     "a2": "• Để lại tên, điện thoại, email và ý tưởng mong muốn — chúng tôi gửi <b>báo giá riêng và lịch sản xuất</b>.<br>• Shorts Evolve bán gói mô-đun A·B·C·D — chọn đúng giai đoạn bạn cần (video A-1 từ 800.000 KRW).<br>• Xem giá và tiêu chuẩn trong hướng dẫn tiêu chuẩn sản xuất & giá.<br>• Làm từ logo và 2–3 ảnh, không cần quay, kèm phụ đề 15 ngôn ngữ.",
     "q3": "Chính sách chỉnh sửa và bàn giao",
@@ -1188,8 +1188,8 @@
     "da1": "<b>Deal chớp nhoáng số 1 · 99.000 KRW — ba mục này đi cùng nhau</b> (chưa gồm VAT · quốc tế US$75)<br>• <b>① Danh thiếp số 15 ngôn ngữ</b> — lưu danh bạ .vcf · mã QR<br>• <b>② Link hub</b> — hub 5 kênh tích hợp (gồm sản phẩm lẻ khối chính 100.000 KRW)<br>• <b>③ Logo riêng (3 màu) + logo 3D chuyển động 5 giây</b> — miễn phí cho early bird số 1–30<br>• Phí tháng $0 · sở hữu trọn đời · 100 người đầu · dùng thử 24 giờ trước, rồi thanh toán",
     "dq2": "Dùng thử 24 giờ trước · trả trước và các bước",
     "da2": "• <b>Hiện $0 trả trước</b> — chúng tôi chỉ nhận đơn dùng thử 24 giờ; dùng thử không thu phí.<br>• Theo thứ tự đơn: email gửi liên kết dùng thử thật (24 giờ) và hướng dẫn sản xuất, thanh toán → thích thì thanh toán → sau khi xác nhận thanh toán, sản xuất và kiểm tra 100% thủ công → giao qua email<br>• <b>Số 1–30 early bird</b>: logo riêng (3 màu) + logo 3D 5 giây miễn phí / <b>Số 31–100</b>: 1+1 cơ bản<br>• Quyền lợi theo ngày — ngày 1: sửa 3 lần · giao trong 24 giờ / ngày 2: sửa 2 lần · 48 giờ / ngày 3: sửa 1 lần · 72 giờ<br>• Hoàn tiền toàn bộ trước khi giao · xuất hóa đơn thuế (MST 601-03-37655)",
-    "dq3": "Nâng cấp 20.000 → 79.000 KRW · showroom web AI Deal 2 (130.000 KRW)",
-    "da3": "• <b>Nâng cấp</b> — khách bắt đầu bằng Bộ Self/Nhập môn (20.000 KRW, chưa gồm VAT · danh thiếp số 15 ngôn ngữ + link hub 1+1) rồi lên Deal 1 (99.000 KRW) chỉ trả thêm phần chênh <b>79.000 KRW</b> sau khi trừ 20.000 KRW đã trả.<br>• <b>Sản phẩm 02 — Showroom web AI 15 ngôn ngữ (130.000 KRW · US$99)</b> — bộ self thiết lập phần thân showroom (trang chủ, sản phẩm, FAQ, điều khoản) bằng 15 ngôn ngữ. $0 trả trước: dùng thử 72 giờ (3 ngày) trước rồi thanh toán.",
+    "dq3": "Nâng cấp 20.000 → 79.000 KRW · showroom web AI Deal 2 (140.000 KRW)",
+    "da3": "• <b>Nâng cấp</b> — khách bắt đầu bằng Bộ Self/Nhập môn (20.000 KRW, chưa gồm VAT · danh thiếp số 15 ngôn ngữ + link hub 1+1) rồi lên Deal 1 (99.000 KRW) chỉ trả thêm phần chênh <b>79.000 KRW</b> sau khi trừ 20.000 KRW đã trả.<br>• <b>Sản phẩm 02 — Showroom web AI 15 ngôn ngữ (140.000 KRW · US$103)</b> — bộ self thiết lập phần thân showroom (trang chủ, sản phẩm, FAQ, điều khoản) bằng 15 ngôn ngữ. $0 trả trước: dùng thử 72 giờ (3 ngày) trước rồi thanh toán.",
     "dq4": "Chat trực tiếp 1:1 với đội ngũ",
     "daLive": "Đang kết nối bạn tới chat trực tiếp 1:1 của đội ngũ. Vui lòng chờ một chút.<br>Nếu hiện chưa có người, hãy để lại email, chúng tôi sẽ trả lời ngay khi kiểm tra.",
     "pFab": "Hỗ trợ đối tác",
@@ -1221,7 +1221,7 @@
     "lGuide": "Bekijk standaarden en prijsgids →",
     "lFaq": "Bekijk veelgestelde vragen →",
     "q1": "Prijzen & Pakketten",
-    "a1": "<b>Modulaire pakketten — kies alleen de gewenste niveaus</b><br>• <b>A · Video</b> — A-1 800.000 KRW (2 hoofdversies + een 17s-versie) / A-2 1.600.000 KRW / A-3 2.400.000 KRW<br>• <b>B · Uitrol van 5 kanalen</b> — 100.000 KRW per kanaal (alle 5: 500.000 KRW)<br>• <b>C · 15-talige GEO-showroom</b> — vanaf 300.000 KRW · volledige C-optie 1.300.000 KRW<br>• <b>D · Mondiale marktplaatsen</b> — 100.000 KRW per marktplaats (5 marktplaatsen: 500.000 KRW)<br>• <b>A+B+C+D compleet pakket 4.700.000 KRW ($3.460)</b> · plus BTW · Installatie en overdracht (geen maandelijkse kosten)<br>• Volledige C-optie omvat 63 seconden master showreel + eigen logo + 5s 3D-bewegingslogo als cadeau.",
+    "a1": "<b>Modulaire pakketten — kies alleen de gewenste niveaus</b><br>• <b>A · Video</b> — A-1 800.000 KRW (2 hoofdversies + een 17s-versie) / A-2 1.600.000 KRW / A-3 2.400.000 KRW<br>• <b>B · Uitrol van 5 kanalen</b> — 100.000 KRW per kanaal (alle 5: 500.000 KRW)<br>• <b>C · 15-talige GEO-showroom</b> — vanaf 300.000 KRW · volledige C-optie 1.400.000 KRW<br>• <b>D · Mondiale marktplaatsen</b> — 100.000 KRW per marktplaats (5 marktplaatsen: 500.000 KRW)<br>• <b>A+B+C+D compleet pakket 4.800.000 KRW ($3.520)</b> · plus BTW · Installatie en overdracht (geen maandelijkse kosten)<br>• Volledige C-optie omvat 63 seconden master showreel + eigen logo + 5s 3D-bewegingslogo als cadeau.",
     "q2": "Advies & offerte op maat",
     "a2": "• Laat je naam, telefoonnummer, e-mail en gewenste concept achter — wij sturen je een <b>offerte op maat en het productieplan</b>.<br>• Shorts Evolve verkoopt modulaire pakketten A·B·C·D — kies alleen de stappen die je nodig hebt (video A-1 vanaf 800.000 KRW).<br>• Zie prijzen en normen in de gids productienorm & prijzen.<br>• Met je logo en 2–3 foto's, zonder opnames, ondertitels in 15 talen standaard inbegrepen.",
     "q3": "Correctie & leveringsvoorwaarden",
@@ -1233,8 +1233,8 @@
     "da1": "<b>Tijdsdeal 1 · 99.000 KRW — deze 3 onderdelen komen samen</b> (excl. btw · internationaal US$75)<br>• <b>① Digitaal visitekaartje in 15 talen</b> — .vcf-contact opslaan · QR-code<br>• <b>② Linkhub</b> — geïntegreerde 5-kanaals linkhub (inclusief hoofd-Cube-linkhub van ₩100.000)<br>• <b>③ Logo op maat (3 kleuren) + 3D-bewegingslogo van 5 seconden</b> — gratis voor early bird Nr. 1–30<br>• $0 per maand · levenslang eigendom · eerste 100 · eerst 24 uur proberen, dan betalen",
     "dq2": "Eerst 24 uur proberen · vooruitbetaling & stappen",
     "da2": "• <b>Nu $0 vooraf</b> — wij nemen alleen aanvragen voor de 24-uurstest aan; proberen kost niets.<br>• Op aanvraagvolgorde: per e-mail een echte testlink (24 uur) en productie- en betaalinformatie → als je het bevalt, betaal je → na betalingsbevestiging 100% handgemaakt en gecontroleerd → levering per e-mail<br>• <b>Nr. 1–30 early bird</b>: logo op maat (3 kleuren) + 3D-logo van 5 seconden gratis / <b>Nr. 31–100</b>: basis 1+1<br>• Voordelen per dag — dag 1: 3 revisies · levering binnen 24 uur / dag 2: 2 revisies · 48 uur / dag 3: 1 revisie · 72 uur<br>• Volledige terugbetaling vóór levering · factuur mogelijk (KvK-nr. 601-03-37655)",
-    "dq3": "Upgrade 20.000 → 79.000 KRW · Deal 2 AI-webshowroom (130.000 KRW)",
-    "da3": "• <b>Upgrade</b> — wie start met de Self/Instap-kit (20.000 KRW, excl. btw · 15-talig digitaal visitekaartje + 5-linkhub 1+1) en doorgaat naar Deal 1 (99.000 KRW), betaalt na aftrek van de betaalde 20.000 KRW alleen het verschil van <b>79.000 KRW</b>.<br>• <b>Product 02 — AI-webshowroom in 15 talen (130.000 KRW · US$99)</b> — selfkit die de showroom (home, producten, FAQ, voorwaarden) in 15 talen instelt. $0 vooraf: probeer eerst 72 uur (3 dagen), betaal daarna.",
+    "dq3": "Upgrade 20.000 → 79.000 KRW · Deal 2 AI-webshowroom (140.000 KRW)",
+    "da3": "• <b>Upgrade</b> — wie start met de Self/Instap-kit (20.000 KRW, excl. btw · 15-talig digitaal visitekaartje + 5-linkhub 1+1) en doorgaat naar Deal 1 (99.000 KRW), betaalt na aftrek van de betaalde 20.000 KRW alleen het verschil van <b>79.000 KRW</b>.<br>• <b>Product 02 — AI-webshowroom in 15 talen (140.000 KRW · US$103)</b> — selfkit die de showroom (home, producten, FAQ, voorwaarden) in 15 talen instelt. $0 vooraf: probeer eerst 72 uur (3 dagen), betaal daarna.",
     "dq4": "Live 1:1-chat met ons team",
     "daLive": "We verbinden u met de live 1:1-chat van ons team. Een moment alstublieft.<br>Als er op dit moment niemand aanwezig is, laat dan ook uw e-mailadres achter - wij antwoorden zodra we het controleren.",
     "pFab": "Partnerhulp",

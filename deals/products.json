@@ -16,7 +16,7 @@
     "logo": "https://shortsevolve.com/deals/assets/logo.jpg",
     "country": "KR",
     "max_products": 5,
-    "description": "쇼츠 에볼브 자체 디지털 상품 2종 — 1호 15개국어 디지털 명함 + 링크허브 1+1 스타터(99,000원 · 24시간 먼저 써 보고 결제) · 2호 C 블록 15개국어 AI 웹 쇼룸(130,000원 · 72시간 먼저 써 보고 결제) · 72시간 타임딜"
+    "description": "쇼츠 에볼브 자체 디지털 상품 2종 — 1호 15개국어 디지털 명함 + 링크허브 1+1 스타터(99,000원 · 24시간 먼저 써 보고 결제) · 2호 C 블록 15개국어 AI 웹 쇼룸(140,000원 · 72시간 먼저 써 보고 결제) · 72시간 타임딜"
   },
   "rotation": {
     "mode": "one_table",
@@ -129,10 +129,10 @@
       "gtin": "",
       "availability": "in stock",
       "availability_date": "",
-      "price_krw": 130000,
-      "price_usd": 99,
-      "price_regular_krw": 1300000,
-      "price_regular_usd": 999,
+      "price_krw": 140000,
+      "price_usd": 103,
+      "price_regular_krw": 1400000,
+      "price_regular_usd": 1030,
       "image": "https://shortsevolve.com/deals/assets/showroom-72h-deal.jpg",
       "video": {
         "enabled": false,
@@ -142,63 +142,63 @@
       },
       "i18n": {
         "ko": {
-          "title": "[72시간 먼저 써 보고 결제] 2호 · 15개국어 AI 웹 쇼룸 — 130,000원 셀프 키트",
+          "title": "[72시간 먼저 써 보고 결제] 2호 · 15개국어 AI 웹 쇼룸 — 140,000원 셀프 키트",
           "line": "원가 0원·회수 100% 가능한 C 블록(15개국어 AI 웹 쇼룸)만 독립 상품으로 출격했습니다. 72시간(3일) 동안 우리 도메인 체험 링크로 먼저 써 보시고, 마음에 드실 때 결제하시면 원본 HTML 전체와 영구 링크를 100% 인계합니다. 쇼룸 본체(홈·상품·FAQ·약관) 15개국어 + 국내외 결제 연결 + 모바일 명함·링크허브 포함. 체험 중에는 원본 다운로드·코드 복사가 잠깁니다."
         },
         "en": {
-          "title": "[Try 72 hours, then pay] Deal 02 — 15-Language AI Web Showroom · ₩130,000 Self Kit",
+          "title": "[Try 72 hours, then pay] Deal 02 — 15-Language AI Web Showroom · ₩140,000 Self Kit",
           "line": "Only the C Block (15-language AI web showroom) — zero cost, 100% recoverable — has launched as a standalone product. Try it for 72 hours (3 days) on our domain trial link, and when you love it, pay to receive the full original HTML and a permanent link. Showroom body (home, products, FAQ, terms) in 15 languages + domestic & global payment links + mobile card and link hub included. Original download and code copy stay locked during the trial."
         },
         "ja": {
-          "title": "【まず72時間試してから決済】第2弾 · 15言語AIウェブショールーム — 130,000ウォン セルフキット",
+          "title": "【まず72時間試してから決済】第2弾 · 15言語AIウェブショールーム — 140,000ウォン セルフキット",
           "line": "原価0円・回収100%可能なCブロック（15言語AIウェブショールーム）だけを独立商品として出撃しました。72時間（3日）、当社ドメインの体験リンクで先に試し、気に入ったら決済すると原本HTML全体と永久リンクを100%お渡しします。ショールーム本体（ホーム・商品・FAQ・規約）の15言語＋国内・海外決済＋モバイル名刺・リンクハブを含みます。体験中は原本ダウンロード・コードコピーはロックされます。"
         },
         "zh": {
-          "title": "【先试72小时再付款】第2号 · 15语种 AI 网页展厅 — 130,000韩元 自助套件",
+          "title": "【先试72小时再付款】第2号 · 15语种 AI 网页展厅 — 140,000韩元 自助套件",
           "line": "只有零成本·100%可回收的 C 模块（15语种 AI 网页展厅）作为独立商品出击。先在我们的域名体验链接试用72小时（3天），满意后付款即100%交付完整原HTML与永久链接。含展厅本体（首页·商品·FAQ·条款）15语种 + 国内外汇款 + 手机名片·链接中心。试用期间原HTML下载与代码复制保持锁定。"
         },
         "es": {
-          "title": "[Pruebe 72 horas y luego pague] Producto 02 — Showroom web AI en 15 idiomas · Kit Self ₩130.000",
+          "title": "[Pruebe 72 horas y luego pague] Producto 02 — Showroom web AI en 15 idiomas · Kit Self ₩140.000",
           "line": "Solo el Bloque C (showroom web AI en 15 idiomas) — coste 0 y 100% recuperable — se lanzó como producto independiente. Pruébelo 72 horas (3 días) en nuestro enlace de prueba y, si le gusta, pague para recibir el HTML original completo y un enlace permanente al 100%. Incluye showroom (inicio, productos, FAQ, términos) en 15 idiomas + pagos nacionales e internacionales + tarjeta móvil y hub de enlaces. Durante la prueba, la descarga del original y la copia del código quedan bloqueadas."
         },
         "fr": {
-          "title": "[Essai 72 h puis paiement] Produit 02 — Showroom web IA en 15 langues · Kit Self ₩130 000",
+          "title": "[Essai 72 h puis paiement] Produit 02 — Showroom web IA en 15 langues · Kit Self ₩140 000",
           "line": "Seul le Bloc C (showroom web IA en 15 langues) — coût 0, 100 % récupérable — est lancé en produit indépendant. Essayez-le 72 heures (3 jours) sur notre lien d'essai et, s'il vous plaît, payez pour recevoir tout le HTML original et un lien permanent à 100 %. Comprend le showroom (accueil, produits, FAQ, conditions) en 15 langues + paiements locaux et internationaux + carte mobile et hub de liens. Pendant l'essai, le téléchargement de l'original et la copie du code sont verrouillés."
         },
         "hi": {
-          "title": "[पहले 72 घंटे आज़माएँ, फिर भुगतान] प्रोडक्ट 02 — 15-भाषा AI वेब शोरूम · ₩130,000 सेल्फ़ किट",
+          "title": "[पहले 72 घंटे आज़माएँ, फिर भुगतान] प्रोडक्ट 02 — 15-भाषा AI वेब शोरूम · ₩140,000 सेल्फ़ किट",
           "line": "केवल C ब्लॉक (15-भाषा AI वेब शोरूम) — लागत 0, 100% वसूली योग्य — एक स्वतंत्र उत्पाद के रूप में लॉन्च हुआ है। 72 घंटे (3 दिन) हमारे डोमेन ट्रायल लिंक पर आज़माएँ और पसंद आने पर भुगतान करके पूरा मूल HTML व स्थायी लिंक 100% प्राप्त करें। शोरूम बॉडी (होम, उत्पाद, FAQ, शर्तें) 15 भाषाओं में + घरेलू व अंतरराष्ट्रीय भुगतान + मोबाइल कार्ड व लिंक हब शामिल। ट्रायल के दौरान मूल डाउनलोड व कोड कॉपी लॉक रहते हैं।"
         },
         "de": {
-          "title": "[Erst 72 Stunden testen, dann zahlen] Produkt 02 — KI-Web-Showroom in 15 Sprachen · ₩130.000 Self-Kit",
+          "title": "[Erst 72 Stunden testen, dann zahlen] Produkt 02 — KI-Web-Showroom in 15 Sprachen · ₩140.000 Self-Kit",
           "line": "Nur der C-Block (KI-Web-Showroom in 15 Sprachen) — 0 Kosten, 100 % einholbar — ist als eigenständiges Produkt gestartet. Testen Sie 72 Stunden (3 Tage) über unseren Domänen-Testlink und zahlen Sie, wenn es Ihnen gefällt, um das vollständige Original-HTML und einen dauerhaften Link zu 100 % zu erhalten. Inklusive Showroom (Start, Produkte, FAQ, AGB) in 15 Sprachen + nationale & internationale Zahlungen + mobile Karte und Link-Hub. Während des Tests bleiben Original-Download und Code-Kopieren gesperrt."
         },
         "ar": {
-          "title": "[جرّب 72 ساعة ثم ادفع] المنتج 02 — صالة عرض ويب بالذكاء الاصطناعي بـ15 لغة · حزمة ذاتية ₩130,000",
+          "title": "[جرّب 72 ساعة ثم ادفع] المنتج 02 — صالة عرض ويب بالذكاء الاصطناعي بـ15 لغة · حزمة ذاتية ₩140,000",
           "line": "كتلة C فقط (صالة عرض ويب بالذكاء الاصطناعي بـ15 لغة) — بتكلفة 0 واسترداد 100% — انطلقت كمنتج مستقل. جرّبها 72 ساعة (3 أيام) عبر رابط التجربة على نطاقنا، وإذا أعجبك ادفع لتستلم كامل HTML الأصلي ورابطًا دائمًا بنسبة 100%. تشمل صالة العرض (الرئيسية، المنتجات، الأسئلة الشائعة، الشروط) بـ15 لغة + الدفع المحلي والدولي + بطاقة الجوال ومركز الروابط. أثناء التجربة يبقى تنزيل الأصل ونسخ الكود مقفلين."
         },
         "pt": {
-          "title": "[Experimente 72 horas e depois pague] Produto 02 — Showroom web de IA em 15 idiomas · Kit Self ₩130.000",
+          "title": "[Experimente 72 horas e depois pague] Produto 02 — Showroom web de IA em 15 idiomas · Kit Self ₩140.000",
           "line": "Só o Bloco C (showroom web de IA em 15 idiomas) — custo 0, 100% recuperável — estreou como produto independente. Experimente 72 horas (3 dias) no nosso link de teste e, se gostar, pague para receber todo o HTML original e um link permanente. Inclui showroom (início, produtos, FAQ, termos) em 15 idiomas + pagamentos nacionais e internacionais + cartão móvel e hub de links. Durante o teste, o download do original e a cópia do código ficam bloqueados."
         },
         "it": {
-          "title": "[Prova 72 ore e poi paga] Prodotto 02 — Showroom web IA in 15 lingue · Kit Self ₩130.000",
+          "title": "[Prova 72 ore e poi paga] Prodotto 02 — Showroom web IA in 15 lingue · Kit Self ₩140.000",
           "line": "Solo il Blocco C (showroom web IA in 15 lingue) — costo 0, recupero 100% — è stato lanciato come prodotto indipendente. Provalo 72 ore (3 giorni) sul nostro link di prova e, se ti piace, paga per ricevere tutto l'HTML originale e un link permanente al 100%. Include showroom (home, prodotti, FAQ, termini) in 15 lingue + pagamenti nazionali e internazionali + biglietto mobile e hub di link. Durante la prova, download dell'originale e copia del codice restano bloccati."
         },
         "th": {
-          "title": "[ลองใช้ 72 ชั่วโมงก่อนแล้วค่อยจ่าย] สินค้า 02 — โชว์รูมเว็บ AI 15 ภาษา · ชุดเซลฟ์ ₩130,000",
+          "title": "[ลองใช้ 72 ชั่วโมงก่อนแล้วค่อยจ่าย] สินค้า 02 — โชว์รูมเว็บ AI 15 ภาษา · ชุดเซลฟ์ ₩140,000",
           "line": "เฉพาะบล็อก C (โชว์รูมเว็บ AI 15 ภาษา) — ต้นทุน 0 กู้คืนได้ 100% — ออกเป็นสินค้าอิสระแล้ว ลองใช้ 72 ชั่วโมง (3 วัน) ผ่านลิงก์ทดลองบนโดเมนของเรา พอใจแล้วค่อยจ่ายเพื่อรับ HTML ต้นฉบับทั้งหมดและลิงก์ถาวร 100% รวมโชว์รูม (หน้าแรก สินค้า FAQ ข้อกำหนด) 15 ภาษา + ชำระเงินในและต่างประเทศ + นามบัตรมือถือและฮับลิงก์ ระหว่างทดลองการดาวน์โหลดต้นฉบับและการคัดลอกโค้ดจะถูกล็อก"
         },
         "id": {
-          "title": "[Coba 72 jam lalu bayar] Produk 02 — Showroom web AI 15 bahasa · Kit Self ₩130.000",
+          "title": "[Coba 72 jam lalu bayar] Produk 02 — Showroom web AI 15 bahasa · Kit Self ₩140.000",
           "line": "Hanya Blok C (showroom web AI 15 bahasa) — biaya 0, 100% kembali — diluncurkan sebagai produk mandiri. Coba 72 jam (3 hari) lewat tautan uji coba domain kami dan, jika suka, bayar untuk menerima seluruh HTML asli dan tautan permanen 100%. Termasuk showroom (beranda, produk, FAQ, ketentuan) dalam 15 bahasa + pembayaran domestik & internasional + kartu mobile dan hub tautan. Selama uji coba, unduh asli dan salin kode terkunci."
         },
         "vi": {
-          "title": "[Dùng thử 72 giờ rồi thanh toán] Sản phẩm 02 — Showroom web AI 15 ngôn ngữ · Bộ Self ₩130.000",
+          "title": "[Dùng thử 72 giờ rồi thanh toán] Sản phẩm 02 — Showroom web AI 15 ngôn ngữ · Bộ Self ₩140.000",
           "line": "Chỉ Khối C (showroom web AI 15 ngôn ngữ) — chi phí 0, thu hồi 100% — đã ra mắt thành sản phẩm độc lập. Dùng thử 72 giờ (3 ngày) qua liên kết dùng thử trên tên miền của chúng tôi, nếu thích hãy thanh toán để nhận toàn bộ HTML gốc và liên kết vĩnh viễn 100%. Gồm showroom (trang chủ, sản phẩm, FAQ, điều khoản) bằng 15 ngôn ngữ + thanh toán trong & ngoài nước + danh thiếp di động và hub liên kết. Trong thời gian dùng thử, tải bản gốc và sao chép mã bị khóa."
         },
         "nl": {
-          "title": "[Probeer 72 uur, betaal daarna] Deal 02 — AI-webshowroom in 15 talen · ₩130,000 selfkit",
+          "title": "[Probeer 72 uur, betaal daarna] Deal 02 — AI-webshowroom in 15 talen · ₩140,000 selfkit",
           "line": "Alleen het C-blok (AI-webshowroom in 15 talen) — nul kosten, 100% herstelbaar — is als los product gelanceerd. Probeer het 72 uur (3 dagen) op onze proeflink op ons domein en betaal, als je het geweldig vindt, om de volledige originele HTML en een permanente link te ontvangen. Showroom zelf (home, producten, FAQ, voorwaarden) in 15 talen + binnenlandse en wereldwijde betaallinks + mobiel kaartje en linkhub inbegrepen. Downloaden van originelen en code kopiëren blijven tijdens de proef vergrendeld."
         }
       }

@@ -42,7 +42,7 @@ window.SE_PAYMENT = {
     // PayPal USD direct checkout for the $19 Digital Card + 5-Link Hub Self Kit
     // (/builder/ kit, 20,000원). Scope is marked so package orders on /global/
     // (US$580+) never reuse this $19 link. Builder order totals build their own
-    // PayPal URL dynamically (US$19 / $99 / $346 / ₩1,350 = $1).
+    // PayPal URL dynamically (US$19 / $103 / $352 / ₩1,350 = $1).
     paymentLink: 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=shortsevolve.ai%40gmail.com&item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20%28Self%20Kit%29&amount=19.00&currency_code=USD&no_shipping=1&charset=UTF-8&return=https%3A%2F%2Fshortsevolve.com%2Fbuilder%2F&cancel_return=https%3A%2F%2Fshortsevolve.com%2Fbuilder%2F',
     paymentLinkScope: 'kit19',
     packageLinks: {}               // per-package PayPal links for /global/ when issued
