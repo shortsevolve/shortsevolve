@@ -1295,6 +1295,9 @@
     }
   })();
 
+  /* ── 다단계 시나리오 트리 15개국어 데이터 (2026-12-25 · /chatbot/과 동일 문안) ── */
+  var SE_TREE = {"ko":{"ui":{"online":"온라인 · 보통 몇 초 안에 답변","back":"⬅️ 이전","home":"🏠 처음으로","reco":"질문을 바로 찾지 못했어요. 혹시 아래 중 하나를 찾으셨나요?","typing":"답변을 준비하고 있어요","step":"{n}/{total} 단계","hint":"아래에서 원하시는 항목을 골라 주세요.","ph":"궁금한 점을 입력해 보세요 (예: 가격, 체험)","send":"보내기","crumbHome":"처음","after":"처음으로 돌아왔습니다. 아래에서 다시 골라 주세요."},"c1":{"t":"🏷️ 상품·가격 안내","s":"9,800원 챗봇 · 2만 원 명함·허브 · 9.9만 맞춤 설치","i":"가격과 구성이 궁금하신 상품을 아래에서 골라 주세요.","k":"상품 가격 요금 패키지 플랜 견적 챗봇 명함 허브 설치"},"p1":{"t":"월 구독 9,800원 챗봇","b":"<b>월 구독 · ₩9,800/월</b> (부가세 별도)<br>• 선결제 0원 · 24시간 먼저 써 보고 결제<br>• 15개국어 3-in-1 — 자동 응대 챗봇 · 실시간 채팅 · 이메일 자동 접수<br>• 브랜드 맞춤 FAQ 15개 · 코드 1줄 설치 · 🎙️ 음성 질문 · 🔊 답변 읽어 주기<br>• 무료 옵션: 카카오톡(한국) · WhatsApp(해외) 버튼 연결","c":"🎁 24시간 먼저 써 보기 신청 →","k":"9800 9,800 구독 월정액 챗봇 월 구독"},"p2":{"t":"2만 원 전자명함·링크허브","b":"<b>셀프·입문 키트 · ₩20,000</b> (부가세 별도)<br>• 15개국어 디지털 명함 + 5링크 통합 링크허브 1+1<br>• .vcf 연락처 저장 · QR 코드 · 직접 세팅하는 입문 상품<br>• 99,000원 1호 스타터로 업그레이드하면 20,000원을 차감합니다","c":"2만 원 명함·허브 보러 가기 →","k":"2만 20000 20,000 명함 링크허브 허브 링크"},"p3":{"t":"9.9만 원 맞춤 설치 (1회 설치형)","b":"<b>1회 설치형 · ₩99,000</b> (부가세 별도)<br>• 저희가 사이트를 직접 분석해 업종별 FAQ 30개와 15개국어 상담 동선을 세팅<br>• 설치 대행(코드 붙이기까지) · 1회 결제 · 납품 후 운영 인계<br>• 월 구독 대신 원하실 때 선택","c":"1회 설치형으로 신청 →","k":"9.9 99000 99,000 설치형 맞춤 대행 세팅"},"c2":{"t":"🌍 15개국어·해외 수출","s":"자동 언어 전환 · 카톡·WhatsApp 연동 · 🎙️음성·🔊읽기","i":"해외 방문자 응대 기능을 아래에서 골라 주세요.","k":"15개국어 해외 수출 글로벌 언어 번역 전환"},"g1":{"t":"자동 언어 전환 (15개국어)","b":"방문자의 브라우저 언어를 자동으로 감지해 15개 언어로 바로 안내합니다 — 한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어·독일어·아랍어·포르투갈어·이탈리아어·태국어·인도네시아어·베트남어·네덜란드어.<br>• 방문자가 직접 언어를 고를 수도 있습니다.<br>• 아랍어(RTL) 화면도 지원합니다.","c":"🌐 데모에서 언어 바꿔 보기 →","k":"15개국어 언어 전환 번역 자동 language"},"g2":{"t":"카톡·WhatsApp 연동","b":"카카오톡(한국) · WhatsApp(해외) 버튼 연결은 희망하시면 <b>무료 옵션</b>으로 붙여 드립니다.<br>• 챗봇에서 시작한 대화가 카톡·WhatsApp에서 그대로 이어집니다.<br>• 채널·계정은 고객님 명의로 개설되어 있어야 합니다.<br>• 실시간 채팅(Tawk.to)과 이메일 자동 접수는 기본 포함입니다.","c":"무료 옵션으로 신청·문의 →","k":"카톡 카카오톡 왓츠앱 whatsapp 연동 실시간 채팅"},"g3":{"t":"🎙️ 음성 질문 · 🔊 읽어 주기","b":"타이핑 없이 말로 묻고, 답변을 소리로 들을 수 있습니다.<br>• 브라우저에 내장된 음성 인식(Web Speech API)과 읽어 주기 기능을 씁니다.<br>• 음성 인식을 지원하지 않는 인앱 브라우저에서는 타자 입력으로 자동 전환됩니다.","c":"🎙️ 데모에서 말로 물어 보기 →","k":"음성 말하기 읽기 소리 마이크 voice"},"c3":{"t":"🎁 선결제 0원 · 24시간 체험","s":"신청 절차 · 코드 1줄 설치 · 결제·환불","i":"선결제 0원으로 24시간 먼저 써 보는 방법을 아래에서 골라 주세요.","k":"선결제 0원 24시간 체험 무료 트라이얼 trial"},"t1":{"t":"신청 절차 (4단계)","b":"<b>선결제 0원 · 24시간 먼저 써 보기</b><br>① 30초 신청서 — 업종과 사이트 주소만 남겨 주세요<br>② 담당자가 이메일·채팅으로 24시간 체험 링크와 설치 방법 안내<br>③ 코드 1줄을 붙여 24시간 동안 직접 사용<br>④ 마음에 드시면 월 9,800원 구독 또는 1회 설치형 99,000원으로 결제","c":"🎁 24시간 먼저 써 보기 신청 →","k":"신청 절차 방법 체험 24시간 0원"},"t2":{"t":"코드 1줄 설치","b":"<b>설치 코드는 한 줄입니다.</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• HTML 코드 한 줄을 넣을 수 있는 사이트(쇼핑몰·병원·학원·브랜드 홈페이지)면 어디든 붙습니다.<br>• 쓰시는 빌더나 플랫폼을 알려 주시면 설치 방법을 함께 안내해 드립니다.","c":"설치 방법 보기 →","k":"코드 설치 스크립트 한줄 script"},"t3":{"t":"결제·환불 안내","b":"• 국내 — 계좌이체(케이뱅크) 또는 스마트스토어(신청 후 링크 안내) · 세금계산서 발행(사업자등록번호 601-03-37655)<br>• 해외 — PayPal(USD) · 월 구독 US$7 · 1회 설치형 US$75<br>• 결제 후 코드·설치를 받기 전에는 전액 환불이 가능합니다. 납품 후에는 저희 측 제작 오류와 잘못된 링크를 무상으로 수정해 드립니다.<br>• 모든 가격은 부가세 별도입니다.","c":"가격표 보기 →","k":"결제 환불 계좌 페이팔 paypal 세금계산서"},"c4":{"t":"💬 1:1 담당자·이메일 연결","s":"바로 문의 남기기 · 자주 묻는 질문","i":"담당자에게 연결하는 방법을 아래에서 골라 주세요.","k":"상담 담당자 문의 연락 이메일 1:1"},"h1":{"t":"바로 문의 남기기","b":"신청서를 남겨 주시면 담당자가 이메일·채팅으로 답변드립니다.<br>• 회신 시간: 평일 09:00–22:00 (KST) · 주말·야간 접수도 순서대로 회신드립니다.<br>• 급하시면 shortsevolve.ai@gmail.com 으로 메일을 보내 주세요.","c":"📝 30초 문의서 작성 →","k":"문의 상담 신청서 이메일 연락"},"h2":{"t":"자주 묻는 질문","b":"• <b>정말 15개국어로 답하나요?</b> — 네, 브라우저 언어를 자동으로 감지해 15개 언어로 바뀝니다.<br>• <b>AI가 알아서 답을 만드는 챗봇인가요?</b> — 아닙니다. 브랜드에 맞춘 FAQ를 버튼형으로 안내하고, 목록에 없는 질문은 실시간 채팅·이메일·카카오톡으로 상담원에게 연결합니다.<br>• <b>환불은 어떻게 되나요?</b> — 코드·설치 전에는 전액 환불이 가능합니다.<br>• 그 밖의 질문 10가지는 아래 FAQ에서 확인하실 수 있습니다.","c":"자주 묻는 질문 보기 →","k":"faq 자주 질문 환불"}},"en":{"ui":{"online":"Online · replies in seconds","back":"⬅️ Back","home":"🏠 Start over","reco":"I couldn't find that right away. Did you mean one of these?","typing":"Preparing the answer","step":"Step {n} of {total}","hint":"Pick what you need below.","ph":"Type your question (e.g. pricing, trial)","send":"Send","crumbHome":"Home","after":"You're back at the start. Pick again below."},"c1":{"t":"🏷️ Products & pricing","s":"US$7 chatbot · US$19 card·hub · US$75 custom setup","i":"Pick the product you'd like to know about.","k":"product price pricing package plan cost chatbot card hub setup"},"p1":{"t":"Monthly subscription — US$7 chatbot","b":"<b>Monthly subscription · US$7/mo</b> (VAT excluded)<br>• $0 upfront · try it free for 24 hours, then pay<br>• 15-language 3-in-1 — auto-answer chatbot · live chat · email auto-intake<br>• 15 brand FAQs · one-line install code · 🎙️ voice questions · 🔊 read-aloud answers<br>• Free option: KakaoTalk (Korea) · WhatsApp (global) button link","c":"🎁 Start my 24-hour trial →","k":"7 9800 monthly subscription chatbot price"},"p2":{"t":"US$19 digital card & link hub","b":"<b>Self-serve starter kit · US$19</b> (VAT excluded)<br>• 15-language digital business card + 5-link hub, 1+1<br>• .vcf contact save · QR code · a do-it-yourself starter kit<br>• Upgrade to the US$75 Starter #1 and US$19 is deducted","c":"See the US$19 card & hub →","k":"card hub link digital card 20000 19"},"p3":{"t":"US$75 custom setup (one-time)","b":"<b>One-time custom setup · US$75</b> (VAT excluded)<br>• We analyse your site and set up 30 industry FAQs with 15-language flows<br>• We handle the install (we paste the code) · one-time payment · handover after delivery<br>• Choose this instead of the monthly subscription","c":"Apply for one-time setup →","k":"75 setup one-time install 99000"},"c2":{"t":"🌍 15 languages & global sales","s":"Auto language switch · KakaoTalk·WhatsApp link · 🎙️voice·🔊read-aloud","i":"Pick the feature you'd like to know about.","k":"15 languages global export language translate"},"g1":{"t":"Auto language switch (15 languages)","b":"We detect the visitor's browser language and answer instantly in 15 languages — Korean, English, Japanese, Chinese, Spanish, French, Hindi, German, Arabic, Portuguese, Italian, Thai, Indonesian, Vietnamese and Dutch.<br>• Visitors can also pick the language themselves.<br>• Arabic (RTL) layout is supported.","c":"🌐 Try switching languages in the demo →","k":"15 languages language switch translate auto"},"g2":{"t":"KakaoTalk · WhatsApp link","b":"<b>Free option</b> on request: a KakaoTalk (Korea) or WhatsApp (global) button link.<br>• A conversation started in the chatbot continues in KakaoTalk or WhatsApp.<br>• The channel and account must be opened in your name.<br>• Live chat (Tawk.to) and email auto-intake are included by default.","c":"Apply for the free option →","k":"kakaotalk whatsapp live chat link"},"g3":{"t":"🎙️ Voice questions · 🔊 read-aloud","b":"Ask by voice without typing, and hear the answer read aloud.<br>• Uses the browser's built-in speech recognition (Web Speech API) and read-aloud.<br>• In in-app browsers without speech recognition, it switches to typing automatically.","c":"🎙️ Ask by voice in the demo →","k":"voice speech read aloud mic tts"},"c3":{"t":"🎁 $0 upfront · 24-hour trial","s":"How to apply · one-line install code · payment & refunds","i":"Pick how you'd like to try it free for 24 hours.","k":"free trial 24 hours upfront zero"},"t1":{"t":"How to apply (4 steps)","b":"<b>$0 upfront · try it first for 24 hours</b><br>① 30-second form — just your industry and site address<br>② We email or chat you the 24-hour trial link and install guide<br>③ Paste one line of code and use it for 24 hours<br>④ If you like it, pay US$7/month or US$75 one-time setup","c":"🎁 Start my 24-hour trial →","k":"apply steps how trial 24"},"t2":{"t":"One-line install code","b":"<b>The install code is one line.</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• Works on any site where you can paste one line of HTML (shops, clinics, academies, brand sites).<br>• Tell us your builder or platform and we'll walk you through the install.","c":"See the install guide →","k":"code install script one line snippet"},"t3":{"t":"Payment & refunds","b":"• Korea — bank transfer (K bank) or SmartStore (link sent after you apply) · tax invoice (business no. 601-03-37655)<br>• Global — PayPal (USD) · US$7/month · US$75 one-time<br>• Full refund before the code and install are delivered. After delivery, our production errors and broken links are fixed free of charge.<br>• All prices exclude VAT.","c":"See the price list →","k":"payment refund paypal bank tax invoice"},"c4":{"t":"💬 1:1 team · email","s":"Leave a message · frequently asked questions","i":"Pick how you'd like to reach our team.","k":"contact team message email 1:1 support"},"h1":{"t":"Leave a message now","b":"Leave the form and our team replies by email or chat.<br>• Reply hours: Mon–Fri 09:00–22:00 (KST) · weekend and night requests are answered in order.<br>• In a hurry, email shortsevolve.ai@gmail.com.","c":"📝 Write a 30-second message →","k":"contact message form email support"},"h2":{"t":"Frequently asked questions","b":"• <b>Does it really answer in 15 languages?</b> — Yes, it detects the browser language and switches automatically.<br>• <b>Does AI write the answers?</b> — No. It guides visitors through your brand FAQs as buttons, and questions outside the list go to live chat, email or KakaoTalk.<br>• <b>What about refunds?</b> — Full refund before the code and install are delivered.<br>• Ten more questions are in the FAQ below.","c":"Open the FAQ →","k":"faq questions refund"}},"ja":{"ui":{"online":"オンライン · 数秒以内に返信","back":"⬅️ 戻る","home":"🏠 最初から","reco":"すぐには見つかりませんでした。もしかしてこちらのどれかでしょうか？","typing":"回答を準備しています","step":"{n}/{total} ステップ","hint":"下からお選びください。","ph":"ご質問を入力してください（例：価格、体験）","send":"送信","crumbHome":"最初","after":"最初に戻りました。下からもう一度お選びください。"},"c1":{"t":"🏷️ 商品・価格のご案内","s":"9,800ウォンのチャットボット · 2万ウォンの名刺·ハブ · 9.9万ウォンのカスタム設置","i":"価格や内容が知りたい商品を下からお選びください。","k":"価格 料金 商品 プラン チャットボット 名刺 ハブ 設置"},"p1":{"t":"月額9,800ウォンのチャットボット","b":"<b>月額プラン · ₩9,800/月</b>（税別）<br>• 前払い0円 · 24時間無料で使ってから決済<br>• 15言語対応3-in-1 — 自動応答チャットボット · リアルタイムチャット · メール自動受付<br>• ブランド専用FAQ 15件 · コード1行設置 · 🎙️音声質問 · 🔊回答読み上げ<br>• 無料オプション：KakaoTalk（韓国）· WhatsApp（海外）ボタン連携","c":"🎁 24時間の無料体験を申し込む →","k":"9800 月額 サブスク チャットボット 価格"},"p2":{"t":"2万ウォンのデジタル名刺·リンクハブ","b":"<b>セルフ入門キット · ₩20,000</b>（税別）<br>• 15言語デジタル名刺 + 5リンク統合ハブ 1+1<br>• .vcf 連絡先保存 · QRコード · 自分で設定する入門商品<br>• 99,000ウォンの1号スターターへアップグレードすると20,000ウォンを差し引きます","c":"2万ウォンの名刺·ハブを見る →","k":"2万 20000 名刺 ハブ リンク"},"p3":{"t":"9.9万ウォンのカスタム設置（1回設置型）","b":"<b>1回設置型 · ₩99,000</b>（税別）<br>• 当社がサイトを直接分析し、業種別FAQ 30件と15言語の応答フローを設定<br>• 設置代行（コード貼り付けまで）· 1回決済 · 納品後引き継ぎ<br>• 月額プランの代わりにご希望のときに","c":"1回設置型で申し込む →","k":"9.9 99000 設置型 カスタム 代行"},"c2":{"t":"🌍 15言語・海外展開","s":"言語の自動切替 · KakaoTalk·WhatsApp連携 · 🎙️音声·🔊読み上げ","i":"海外からの訪問者対応の機能を下からお選びください。","k":"15言語 海外 輸出 グローバル 翻訳 言語"},"g1":{"t":"言語の自動切替（15言語）","b":"訪問者のブラウザ言語を自動で判定し、15言語ですぐにご案内します — 韓国語·英語·日本語·中国語·スペイン語·フランス語·ヒンディー語·ドイツ語·アラビア語·ポルトガル語·イタリア語·タイ語·インドネシア語·ベトナム語·オランダ語。<br>• 訪問者が自分で言語を選ぶこともできます。<br>• アラビア語（RTL）表示にも対応します。","c":"🌐 デモで言語を切り替えてみる →","k":"15言語 言語 切替 翻訳 自動"},"g2":{"t":"KakaoTalk·WhatsApp連携","b":"KakaoTalk（韓国）· WhatsApp（海外）のボタン連携は、ご希望により<b>無料オプション</b>で追加します。<br>• チャットボットで始まった会話がKakaoTalk·WhatsAppでそのまま続きます。<br>• チャンネル·アカウントはお客様名義で開設されている必要があります。<br>• リアルタイムチャット（Tawk.to）とメール自動受付は基本で含まれます。","c":"無料オプションで申し込む →","k":"カカオトーク カカオ whatsapp 連携 チャット"},"g3":{"t":"🎙️ 音声質問 · 🔊 読み上げ","b":"タイピングなしで声で質問し、回答を音声で聞けます。<br>• ブラウザ内蔵の音声認識（Web Speech API）と読み上げ機能を使います。<br>• 音声認識に対応しないアプリ内ブラウザでは、自動的にキーボード入力に切り替わります。","c":"🎙️ デモで声で質問してみる →","k":"音声 読み上げ マイク ボイス"},"c3":{"t":"🎁 前払い0円 · 24時間体験","s":"申込手順 · コード1行設置 · 決済·返金","i":"前払い0円で24時間先に試す方法を下からお選びください。","k":"0円 24時間 無料 体験 トライアル"},"t1":{"t":"申込手順（4ステップ）","b":"<b>前払い0円 · 24時間無料体験</b><br>① 30秒の申込フォーム — 業種とサイトURLだけ<br>② 担当者がメール·チャットで24時間体験リンクと設置方法をご案内<br>③ コード1行を貼り付けて24時間そのまま使用<br>④ 気に入ったら月額9,800ウォンまたは1回設置型99,000ウォンで決済","c":"🎁 24時間の無料体験を申し込む →","k":"申込 手順 方法 体験 24時間"},"t2":{"t":"コード1行の設置","b":"<b>設置コードは1行です。</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• HTMLコードを1行入れられるサイト（ショップ·病院·スクール·ブランドサイト）ならどこでも設置できます。<br>• お使いのビルダーやプラットフォームを教えていただければ、設置方法をあわせてご案内します。","c":"設置方法を見る →","k":"コード 設置 スクリプト script"},"t3":{"t":"決済·返金のご案内","b":"• 韓国 — 銀行振込（Kバンク）またはSmartStore（申込後にリンク案内）· 請求書発行（事業者番号 601-03-37655）<br>• 海外 — PayPal（USD）· 月額 US$7 · 1回設置型 US$75<br>• 決済後、コード·設置を受け取る前は全額返金が可能です。納品後は当社の制作ミスや誤ったリンクを無料で修正します。<br>• 価格はすべて税別です。","c":"価格表を見る →","k":"決済 返金 振込 ペイパル 請求書"},"c4":{"t":"💬 1:1担当者·メール連絡","s":"お問い合わせ記入 · よくある質問","i":"担当者への連絡方法を下からお選びください。","k":"問い合わせ 担当者 連絡 メール サポート"},"h1":{"t":"今すぐ問い合わせる","b":"申込フォームを残していただければ、担当者がメール·チャットで返信します。<br>• 返信時間：平日 09:00–22:00（KST）· 週末·夜間の受付も順番に返信します。<br>• お急ぎの場合は shortsevolve.ai@gmail.com までメールしてください。","c":"📝 30秒の問い合わせフォームへ →","k":"問い合わせ メール 連絡 フォーム"},"h2":{"t":"よくある質問","b":"• <b>本当に15言語で答えますか？</b> — はい、ブラウザ言語を自動で検出し15言語に切り替わります。<br>• <b>AIが自分で答えを作るチャットボットですか？</b> — いいえ。ブランド専用のFAQをボタン形式でご案内し、一覧にない質問はリアルタイムチャット·メール·KakaoTalkで担当者につなぎます。<br>• <b>返金はどうなりますか？</b> — コード·設置の前は全額返金が可能です。<br>• その他の質問10件は下のFAQで確認できます。","c":"よくある質問を見る →","k":"faq 質問 返金"}},"zh":{"ui":{"online":"在线 · 几秒内回复","back":"⬅️ 返回","home":"🏠 回到首页","reco":"没找到相关答案。您要找的是下面哪一项？","typing":"正在准备回答","step":"第 {n}/{total} 步","hint":"请在下方选择。","ph":"请输入您的问题（例：价格、体验）","send":"发送","crumbHome":"首页","after":"已回到首页。请在下方重新选择。"},"c1":{"t":"🏷️ 产品·价格介绍","s":"9,800韩元聊天机器人 · 2万韩元名片·链接页 · 9.9万韩元定制安装","i":"请选择您想了解价格和配置的产品。","k":"价格 费用 产品 套餐 聊天机器人 名片 链接"},"p1":{"t":"月费9,800韩元聊天机器人","b":"<b>月度订阅 · ₩9,800/月</b>（不含税）<br>• 0元预付款 · 先免费试用24小时，满意再付款<br>• 15种语言三合一 — 自动应答聊天机器人 · 实时聊天 · 邮件自动接收<br>• 品牌专属FAQ 15条 · 一行代码安装 · 🎙️语音提问 · 🔊朗读回答<br>• 免费选项：KakaoTalk（韩国）· WhatsApp（海外）按钮连接","c":"🎁 申请24小时免费试用 →","k":"9800 月费 订阅 聊天机器人 价格"},"p2":{"t":"2万韩元电子名片·链接页","b":"<b>自助入门套装 · ₩20,000</b>（不含税）<br>• 15种语言电子名片 + 5链接整合页 1+1<br>• .vcf 保存联系人 · 二维码 · 自己动手设置的入门产品<br>• 升级到99,000韩元的1号起步版可抵扣20,000韩元","c":"查看2万韩元名片·链接页 →","k":"2万 20000 名片 链接 链接页"},"p3":{"t":"9.9万韩元定制安装（一次性）","b":"<b>一次性安装 · ₩99,000</b>（不含税）<br>• 我们直接分析您的网站，设置30条行业FAQ和15种语言应答流程<br>• 代为安装（粘贴代码）· 一次性付款 · 交付后交接运营<br>• 不想按月订阅时可选择","c":"申请一次性安装 →","k":"9.9 99000 安装 定制 代做"},"c2":{"t":"🌍 15种语言·海外出口","s":"自动切换语言 · KakaoTalk·WhatsApp连接 · 🎙️语音·🔊朗读","i":"请选择您想了解的海外访客接待功能。","k":"15种语言 海外 出口 全球 翻译 语言"},"g1":{"t":"自动切换语言（15种语言）","b":"自动识别访客的浏览器语言，用15种语言即时解答 — 韩语·英语·日语·中文·西班牙语·法语·印地语·德语·阿拉伯语·葡萄牙语·意大利语·泰语·印度尼西亚语·越南语·荷兰语。<br>• 访客也可以自己选择语言。<br>• 支持阿拉伯语（RTL）显示。","c":"🌐 在演示中切换语言看看 →","k":"15种语言 语言 切换 翻译 自动"},"g2":{"t":"KakaoTalk·WhatsApp连接","b":"KakaoTalk（韩国）· WhatsApp（海外）按钮连接可按需作为<b>免费选项</b>添加。<br>• 在聊天机器人中开始的对话可在KakaoTalk·WhatsApp中继续。<br>• 渠道·账号需以客户名义开通。<br>• 实时聊天（Tawk.to）和邮件自动接收默认包含。","c":"申请免费选项 →","k":"kakao whatsapp 连接 实时聊天"},"g3":{"t":"🎙️ 语音提问 · 🔊 朗读","b":"不用打字，用语音提问，还能听回答朗读。<br>• 使用浏览器内置的语音识别（Web Speech API）和朗读功能。<br>• 在不支持语音识别的应用内浏览器中会自动切换为打字输入。","c":"🎙️ 在演示中用语音提问 →","k":"语音 朗读 麦克风 声音"},"c3":{"t":"🎁 0元预付款 · 24小时体验","s":"申请流程 · 一行代码安装 · 付款·退款","i":"请选择0元预付款、先试用24小时的方法。","k":"0元 24小时 免费 体验 试用"},"t1":{"t":"申请流程（4步）","b":"<b>0元预付款 · 先试用24小时</b><br>① 30秒申请表 — 只需填写行业和网站地址<br>② 负责人通过邮件·聊天发送24小时体验链接和安装方法<br>③ 粘贴一行代码，直接使用24小时<br>④ 满意后用月费9,800韩元或一次性安装99,000韩元付款","c":"🎁 申请24小时免费试用 →","k":"申请 流程 方法 体验 24小时"},"t2":{"t":"一行代码安装","b":"<b>安装代码只有一行。</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• 只要能粘贴一行HTML代码的网站（商城·医院·学院·品牌官网）都可以安装。<br>• 告诉我们您使用的建站工具或平台，我们会一起指导安装方法。","c":"查看安装方法 →","k":"代码 安装 脚本 script"},"t3":{"t":"付款·退款说明","b":"• 韩国 — 银行转账（K银行）或SmartStore（申请后发送链接）· 开具发票（营业执照号 601-03-37655）<br>• 海外 — PayPal（USD）· 月费 US$7 · 一次性安装 US$75<br>• 付款后，在收到代码·安装之前可全额退款。交付后，我方的制作错误和错误链接免费修正。<br>• 所有价格均不含税。","c":"查看价格表 →","k":"付款 退款 转账 paypal 发票"},"c4":{"t":"💬 1:1负责人·邮件联系","s":"直接留言 · 常见问题","i":"请选择联系负责人的方式。","k":"咨询 负责人 联系 邮件 客服"},"h1":{"t":"直接留言","b":"留下申请表后，负责人会通过邮件·聊天回复。<br>• 回复时间：工作日 09:00–22:00（KST）· 周末·夜间留言也会按顺序回复。<br>• 着急请发邮件至 shortsevolve.ai@gmail.com。","c":"📝 填写30秒留言表 →","k":"咨询 邮件 联系 表单"},"h2":{"t":"常见问题","b":"• <b>真的能用15种语言回答吗？</b> — 是的，自动识别浏览器语言并切换为15种语言。<br>• <b>是AI自己生成答案的聊天机器人吗？</b> — 不是。用按钮形式介绍品牌专属FAQ，列表外的问题会通过实时聊天·邮件·KakaoTalk转给负责人。<br>• <b>退款怎么办理？</b> — 在收到代码·安装之前可全额退款。<br>• 其他10个问题可在下方FAQ查看。","c":"查看常见问题 →","k":"faq 问题 退款"}},"es":{"ui":{"online":"En línea · responde en segundos","back":"⬅️ Atrás","home":"🏠 Volver al inicio","reco":"No lo encontré al instante. ¿Buscabas alguna de estas opciones?","typing":"Preparando la respuesta","step":"Paso {n} de {total}","hint":"Elige lo que necesitas abajo.","ph":"Escribe tu pregunta (ej.: precio, prueba)","send":"Enviar","crumbHome":"Inicio","after":"Has vuelto al inicio. Elige de nuevo abajo."},"c1":{"t":"🏷️ Productos y precios","s":"Chatbot por 9.800 KRW · tarjeta·hub por 20.000 KRW · instalación a medida 99.000 KRW","i":"Elige el producto sobre el que quieres saber el precio y el contenido.","k":"precio precios producto paquete plan chatbot tarjeta hub instalación"},"p1":{"t":"Chatbot por suscripción mensual (US$7)","b":"<b>Suscripción mensual · US$7/mes</b> (sin IVA)<br>• 0 $ por adelantado · pruébalo 24 horas y luego pagas<br>• 3 en 1 en 15 idiomas — chatbot de respuesta automática · chat en vivo · recepción automática de correos<br>• 15 preguntas frecuentes de tu marca · instalación con una línea de código · 🎙️ preguntas por voz · 🔊 lectura de respuestas<br>• Opción gratuita: botón de KakaoTalk (Corea) · WhatsApp (internacional)","c":"🎁 Empezar mi prueba de 24 horas →","k":"7 9800 mensual suscripción chatbot precio"},"p2":{"t":"Tarjeta digital y link hub (US$19)","b":"<b>Kit inicial autogestionado · US$19</b> (sin IVA)<br>• Tarjeta digital en 15 idiomas + link hub de 5 enlaces 1+1<br>• Guardar contacto .vcf · código QR · producto inicial para configurar tú mismo<br>• Si subes al Starter n.º 1 de US$75 se descuentan US$19","c":"Ver la tarjeta y link hub →","k":"tarjeta hub enlaces 19 20000"},"p3":{"t":"Instalación a medida (US$75, pago único)","b":"<b>Instalación única · US$75</b> (sin IVA)<br>• Analizamos tu sitio y configuramos 30 preguntas por sector con flujos en 15 idiomas<br>• Nos encargamos de la instalación (pegamos el código) · pago único · entrega con traspaso<br>• Elígela si prefieres no pagar mes a mes","c":"Solicitar instalación única →","k":"75 99000 instalación a medida única"},"c2":{"t":"🌍 15 idiomas y exportación","s":"Cambio automático de idioma · KakaoTalk·WhatsApp · 🎙️voz·🔊lectura","i":"Elige la función para visitantes internacionales que quieres conocer.","k":"15 idiomas global exportación idioma traducción"},"g1":{"t":"Cambio automático de idioma (15 idiomas)","b":"Detectamos el idioma del navegador del visitante y respondemos al instante en 15 idiomas: coreano, inglés, japonés, chino, español, francés, hindi, alemán, árabe, portugués, italiano, tailandés, indonesio, vietnamita y neerlandés.<br>• El visitante también puede elegir el idioma.<br>• Se admite la vista en árabe (RTL).","c":"🌐 Probar el cambio de idioma en la demo →","k":"15 idiomas idioma cambio traducción automático"},"g2":{"t":"Conexión con KakaoTalk · WhatsApp","b":"La conexión del botón de KakaoTalk (Corea) y WhatsApp (internacional) es una <b>opción gratuita</b> si la solicitas.<br>• La conversación que empieza en el chatbot continúa en KakaoTalk o WhatsApp.<br>• El canal y la cuenta deben abrirse a nombre del cliente.<br>• El chat en vivo (Tawk.to) y la recepción automática de correos están incluidos.","c":"Solicitar la opción gratuita →","k":"kakaotalk whatsapp chat en vivo conexión"},"g3":{"t":"🎙️ Preguntas por voz · 🔊 lectura","b":"Pregunta hablando sin escribir y escucha la respuesta en voz alta.<br>• Usa el reconocimiento de voz del navegador (Web Speech API) y la lectura en voz alta.<br>• En navegadores integrados sin reconocimiento de voz cambia automáticamente a escritura.","c":"🎙️ Preguntar por voz en la demo →","k":"voz hablar micrófono lectura audio"},"c3":{"t":"🎁 0 $ por adelantado · prueba de 24 horas","s":"Cómo solicitarla · instalación en una línea · pago y reembolso","i":"Elige cómo quieres probarlo primero durante 24 horas.","k":"gratis prueba 24 horas 0"},"t1":{"t":"Cómo solicitarla (4 pasos)","b":"<b>0 $ por adelantado · pruébalo primero 24 horas</b><br>① Formulario de 30 segundos: solo tu sector y la dirección del sitio<br>② Te enviamos por correo o chat el enlace de prueba de 24 horas y la guía de instalación<br>③ Pega una línea de código y úsalo durante 24 horas<br>④ Si te gusta, paga US$7 al mes o US$75 de instalación única","c":"🎁 Empezar mi prueba de 24 horas →","k":"solicitar pasos cómo prueba 24"},"t2":{"t":"Instalación con una línea de código","b":"<b>El código de instalación es una línea.</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• Funciona en cualquier sitio donde puedas pegar una línea de HTML (tiendas, clínicas, academias, webs de marca).<br>• Dinos qué constructor o plataforma usas y te guiamos con la instalación.","c":"Ver la guía de instalación →","k":"código instalación script línea"},"t3":{"t":"Pago y reembolsos","b":"• Corea — transferencia bancaria (K bank) o SmartStore (enlace tras solicitar) · factura (n.º de registro 601-03-37655)<br>• Internacional — PayPal (USD) · US$7 al mes · US$75 pago único<br>• Reembolso total antes de recibir el código y la instalación. Después de la entrega, corregimos gratis los errores nuestros y los enlaces incorrectos.<br>• Todos los precios sin IVA.","c":"Ver la lista de precios →","k":"pago reembolso paypal banco factura"},"c4":{"t":"💬 Contacto 1:1 · correo","s":"Dejar un mensaje · preguntas frecuentes","i":"Elige cómo quieres contactar con nuestro equipo.","k":"contacto equipo mensaje correo soporte"},"h1":{"t":"Dejar un mensaje ahora","b":"Déjanos el formulario y nuestro equipo responde por correo o chat.<br>• Horario de respuesta: lun–vie 09:00–22:00 (KST) · los mensajes de fin de semana y noche se responden por orden.<br>• Si tienes prisa, escribe a shortsevolve.ai@gmail.com.","c":"📝 Escribir un mensaje de 30 segundos →","k":"contacto mensaje formulario correo"},"h2":{"t":"Preguntas frecuentes","b":"• <b>¿De verdad responde en 15 idiomas?</b> — Sí, detecta el idioma del navegador y cambia automáticamente.<br>• <b>¿Es un chatbot en el que la IA escribe las respuestas?</b> — No. Guía las preguntas frecuentes de tu marca como botones y lo que no está en la lista pasa a chat en vivo, correo o KakaoTalk.<br>• <b>¿Cómo funcionan los reembolsos?</b> — Reembolso total antes de recibir el código y la instalación.<br>• Otras 10 preguntas están en las preguntas frecuentes de abajo.","c":"Abrir las preguntas frecuentes →","k":"faq preguntas reembolso"}},"fr":{"ui":{"online":"En ligne · réponse en quelques secondes","back":"⬅️ Retour","home":"🏠 Revenir au début","reco":"Je n'ai pas trouvé tout de suite. Cherchiez-vous l'une de ces options ?","typing":"Je prépare la réponse","step":"Étape {n} sur {total}","hint":"Choisissez ci-dessous.","ph":"Écrivez votre question (ex. : prix, essai)","send":"Envoyer","crumbHome":"Début","after":"Vous êtes revenu au début. Choisissez à nouveau ci-dessous."},"c1":{"t":"🏷️ Produits et prix","s":"Chatbot 9 800 KRW · carte·hub 20 000 KRW · installation sur mesure 99 000 KRW","i":"Choisissez le produit dont vous voulez connaître le prix et le contenu.","k":"prix tarif produit offre forfait chatbot carte hub installation"},"p1":{"t":"Chatbot par abonnement mensuel (US$7)","b":"<b>Abonnement mensuel · US$7/mois</b> (hors TVA)<br>• 0 $ d'avance · essayez 24 h, puis payez<br>• 3 en 1 en 15 langues — chatbot à réponse automatique · chat en direct · réception automatique des e-mails<br>• 15 FAQ de votre marque · installation en une ligne de code · 🎙️ questions vocales · 🔊 lecture des réponses<br>• Option gratuite : bouton KakaoTalk (Corée) · WhatsApp (international)","c":"🎁 Commencer mon essai de 24 h →","k":"7 9800 mensuel abonnement chatbot prix"},"p2":{"t":"Carte digitale et link hub (US$19)","b":"<b>Kit d'entrée en autonomie · US$19</b> (hors TVA)<br>• Carte digitale en 15 langues + link hub de 5 liens 1+1<br>• Enregistrement du contact .vcf · code QR · produit d'entrée à configurer soi-même<br>• Si vous passez au Starter n° 1 à US$75, US$19 sont déduits","c":"Voir la carte et le link hub →","k":"carte hub liens 19 20000"},"p3":{"t":"Installation sur mesure (US$75, une fois)","b":"<b>Installation unique · US$75</b> (hors TVA)<br>• Nous analysons votre site et configurons 30 FAQ par secteur avec des parcours en 15 langues<br>• Nous nous chargeons de l'installation (collage du code) · paiement unique · remise avec passation<br>• À choisir si vous préférez éviter l'abonnement mensuel","c":"Demander l'installation unique →","k":"75 99000 installation sur mesure unique"},"c2":{"t":"🌍 15 langues et export","s":"Changement automatique de langue · KakaoTalk·WhatsApp · 🎙️voix·🔊lecture","i":"Choisissez la fonction pour les visiteurs internationaux.","k":"15 langues export international langue traduction"},"g1":{"t":"Changement automatique de langue (15 langues)","b":"Nous détectons la langue du navigateur du visiteur et répondons aussitôt en 15 langues : coréen, anglais, japonais, chinois, espagnol, français, hindi, allemand, arabe, portugais, italien, thaï, indonésien, vietnamien et néerlandais.<br>• Le visiteur peut aussi choisir la langue lui-même.<br>• L'affichage en arabe (RTL) est pris en charge.","c":"🌐 Essayer le changement de langue dans la démo →","k":"15 langues langue changement traduction automatique"},"g2":{"t":"Lien KakaoTalk · WhatsApp","b":"Le bouton KakaoTalk (Corée) et WhatsApp (international) est une <b>option gratuite</b> sur demande.<br>• La conversation commencée dans le chatbot continue dans KakaoTalk ou WhatsApp.<br>• Le canal et le compte doivent être ouverts au nom du client.<br>• Le chat en direct (Tawk.to) et la réception automatique des e-mails sont inclus.","c":"Demander l'option gratuite →","k":"kakaotalk whatsapp chat en direct lien"},"g3":{"t":"🎙️ Questions vocales · 🔊 lecture","b":"Posez votre question à la voix sans taper, et écoutez la réponse lue à haute voix.<br>• Utilise la reconnaissance vocale intégrée du navigateur (Web Speech API) et la lecture.<br>• Dans les navigateurs intégrés sans reconnaissance vocale, le clavier est proposé automatiquement.","c":"🎙️ Poser une question à la voix dans la démo →","k":"voix micro lecture audio"},"c3":{"t":"🎁 0 $ d'avance · essai de 24 heures","s":"Comment demander · installation en une ligne · paiement et remboursement","i":"Choisissez comment l'essayer d'abord pendant 24 heures.","k":"gratuit essai 24 heures 0"},"t1":{"t":"Comment demander (4 étapes)","b":"<b>0 $ d'avance · essayez d'abord 24 heures</b><br>① Formulaire de 30 secondes — juste votre secteur et l'adresse du site<br>② Nous vous envoyons par e-mail ou chat le lien d'essai de 24 h et le guide d'installation<br>③ Collez une ligne de code et utilisez-le pendant 24 heures<br>④ Si cela vous plaît, payez US$7/mois ou US$75 en installation unique","c":"🎁 Commencer mon essai de 24 h →","k":"demander étapes comment essai 24"},"t2":{"t":"Installation en une ligne de code","b":"<b>Le code d'installation tient en une ligne.</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• Fonctionne sur tout site où vous pouvez coller une ligne de HTML (boutiques, cliniques, écoles, sites de marque).<br>• Dites-nous quel constructeur ou plateforme vous utilisez et nous vous guidons.","c":"Voir le guide d'installation →","k":"code installation script ligne"},"t3":{"t":"Paiement et remboursements","b":"• Corée — virement (K bank) ou SmartStore (lien envoyé après demande) · facture (n° 601-03-37655)<br>• International — PayPal (USD) · US$7/mois · US$75 en une fois<br>• Remboursement intégral avant la livraison du code et de l'installation. Après livraison, nos erreurs de production et liens erronés sont corrigés gratuitement.<br>• Tous les prix hors TVA.","c":"Voir la grille tarifaire →","k":"paiement remboursement paypal banque facture"},"c4":{"t":"💬 Contact 1:1 · e-mail","s":"Laisser un message · questions fréquentes","i":"Choisissez comment joindre notre équipe.","k":"contact équipe message e-mail support"},"h1":{"t":"Laisser un message maintenant","b":"Laissez le formulaire et notre équipe répond par e-mail ou chat.<br>• Horaires : lun–ven 09:00–22:00 (KST) · les demandes du week-end et de la nuit sont traitées dans l'ordre.<br>• En urgence, écrivez à shortsevolve.ai@gmail.com.","c":"📝 Écrire un message de 30 secondes →","k":"contact message formulaire e-mail"},"h2":{"t":"Questions fréquentes","b":"• <b>Répond-il vraiment en 15 langues ?</b> — Oui, il détecte la langue du navigateur et bascule automatiquement.<br>• <b>Est-ce un chatbot où l'IA rédige les réponses ?</b> — Non. Il guide avec les FAQ de votre marque sous forme de boutons, et ce qui n'y figure pas va au chat en direct, à l'e-mail ou à KakaoTalk.<br>• <b>Comment se passent les remboursements ?</b> — Remboursement intégral avant la livraison du code et de l'installation.<br>• Dix autres questions figurent dans la FAQ ci-dessous.","c":"Ouvrir la FAQ →","k":"faq questions remboursement"}},"hi":{"ui":{"online":"ऑनलाइन · कुछ सेकंड में जवाब","back":"⬅️ पीछे","home":"🏠 शुरुआत पर","reco":"मुझे तुरंत नहीं मिला। क्या आप इनमें से कोई एक ढूंढ रहे थे?","typing":"जवाब तैयार हो रहा है","step":"चरण {n}/{total}","hint":"नीचे से अपनी ज़रूरत चुनें।","ph":"अपना सवाल लिखें (जैसे: कीमत, ट्रायल)","send":"भेजें","crumbHome":"शुरुआत","after":"आप शुरुआत पर वापस आ गए हैं। नीचे फिर से चुनें।"},"c1":{"t":"🏷️ उत्पाद · कीमत","s":"9,800 KRW चैटबॉट · 20,000 KRW कार्ड·हब · 99,000 KRW कस्टम सेटअप","i":"जिस उत्पाद की कीमत और जानकारी चाहिए, उसे नीचे चुनें।","k":"कीमत दाम उत्पाद पैकेज चैटबॉट कार्ड हब सेटअप"},"p1":{"t":"मासिक सदस्यता चैटबॉट (US$7)","b":"<b>मासिक सदस्यता · US$7/माह</b> (VAT अतिरिक्त)<br>• $0 अग्रिम · पहले 24 घंटे मुफ़्त आज़माएँ, फिर भुगतान करें<br>• 15 भाषाओं में 3-इन-1 — ऑटो जवाब चैटबॉट · लाइव चैट · ईमेल ऑटो रिसेप्शन<br>• आपके ब्रांड के 15 FAQ · एक लाइन का इंस्टॉल कोड · 🎙️ आवाज़ से सवाल · 🔊 जवाब सुनें<br>• मुफ़्त विकल्प: KakaoTalk (कोरिया) · WhatsApp (दुनिया) बटन लिंक","c":"🎁 मेरा 24 घंटे का ट्रायल शुरू करें →","k":"7 9800 मासिक सदस्यता चैटबॉट कीमत"},"p2":{"t":"US$19 डिजिटल कार्ड और लिंक हब","b":"<b>सेल्फ स्टार्टर किट · US$19</b> (VAT अतिरिक्त)<br>• 15 भाषाओं का डिजिटल कार्ड + 5-लिंक हब 1+1<br>• .vcf संपर्क सेव · QR कोड · खुद सेट करने वाला शुरुआती उत्पाद<br>• US$75 वाले स्टार्टर नं. 1 में अपग्रेड करने पर US$19 घटा दिए जाते हैं","c":"US$19 कार्ड और हब देखें →","k":"कार्ड हब लिंक 19 20000"},"p3":{"t":"US$75 कस्टम सेटअप (एक बार)","b":"<b>एक बार का कस्टम सेटअप · US$75</b> (VAT अतिरिक्त)<br>• हम आपकी साइट खुद देखकर 30 इंडस्ट्री FAQ और 15 भाषाओं का बातचीत प्रवाह सेट करते हैं<br>• इंस्टॉल हमारी ज़िम्मेदारी (कोड चिपकाने तक) · एक बार भुगतान · डिलीवरी के बाद हैंडओवर<br>• मासिक के बजाय चाहें तो यह विकल्प चुनें","c":"एक बार के सेटअप के लिए आवेदन करें →","k":"75 99000 सेटअप कस्टम इंस्टॉल"},"c2":{"t":"🌍 15 भाषाएँ · विदेशी बिक्री","s":"भाषा ऑटो बदलाव · KakaoTalk·WhatsApp लिंक · 🎙️आवाज़·🔊पढ़कर सुनाना","i":"विदेशी मेहमानों के लिए सुविधा नीचे से चुनें।","k":"15 भाषाएँ विदेश निर्यात भाषा अनुवाद"},"g1":{"t":"भाषा ऑटो बदलाव (15 भाषाएँ)","b":"हम विज़िटर के ब्राउज़र की भाषा पहचानकर 15 भाषाओं में तुरंत जवाब देते हैं — कोरियन, अंग्रेज़ी, जापानी, चीनी, स्पेनिश, फ़्रेंच, हिंदी, जर्मन, अरबी, पुर्तगाली, इतालवी, थाई, इंडोनेशियाई, वियतनामी और डच।<br>• विज़िटर खुद भी भाषा चुन सकता है।<br>• अरबी (RTL) दिखावट भी समर्थित है।","c":"🌐 डेमो में भाषा बदलकर देखें →","k":"15 भाषाएँ भाषा बदलाव अनुवाद"},"g2":{"t":"KakaoTalk · WhatsApp लिंक","b":"KakaoTalk (कोरिया) और WhatsApp (दुनिया) बटन लिंक चाहें तो <b>मुफ़्त विकल्प</b> के रूप में लगा देते हैं।<br>• चैटबॉट में शुरू हुई बातचीत KakaoTalk या WhatsApp में वैसे ही आगे बढ़ती है।<br>• चैनल और अकाउंट आपके नाम पर खुले होने चाहिए।<br>• लाइव चैट (Tawk.to) और ईमेल ऑटो रिसेप्शन पहले से शामिल हैं।","c":"मुफ़्त विकल्प के लिए आवेदन करें →","k":"kakaotalk whatsapp लाइव चैट लिंक"},"g3":{"t":"🎙️ आवाज़ से सवाल · 🔊 पढ़कर सुनाना","b":"बिना टाइप किए बोलकर पूछें और जवाब आवाज़ में सुनें।<br>• ब्राउज़र में बना स्पीच रिकग्निशन (Web Speech API) और पढ़कर सुनाने की सुविधा इस्तेमाल होती है।<br>• स्पीच रिकग्निशन न होने वाले इन-ऐप ब्राउज़र में अपने-आप टाइपिंग पर आ जाता है।","c":"🎙️ डेमो में बोलकर पूछें →","k":"आवाज़ माइक बोलना पढ़ना"},"c3":{"t":"🎁 $0 अग्रिम · 24 घंटे ट्रायल","s":"आवेदन प्रक्रिया · एक लाइन इंस्टॉल · भुगतान·रिफंड","i":"बिना अग्रिम भुगतान 24 घंटे पहले आज़माने का तरीका चुनें।","k":"मुफ्त ट्रायल 24 घंटे 0"},"t1":{"t":"आवेदन प्रक्रिया (4 चरण)","b":"<b>$0 अग्रिम · पहले 24 घंटे आज़माएँ</b><br>① 30 सेकंड का फ़ॉर्म — सिर्फ़ काम का क्षेत्र और साइट का पता<br>② हम ईमेल या चैट से 24 घंटे का ट्रायल लिंक और इंस्टॉल तरीका भेजते हैं<br>③ एक लाइन का कोड चिपकाकर 24 घंटे इस्तेमाल करें<br>④ पसंद आए तो US$7/माह या US$75 एक बार के सेटअप का भुगतान करें","c":"🎁 मेरा 24 घंटे का ट्रायल शुरू करें →","k":"आवेदन चरण तरीका ट्रायल 24"},"t2":{"t":"एक लाइन का इंस्टॉल कोड","b":"<b>इंस्टॉल कोड सिर्फ़ एक लाइन है।</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• जहाँ HTML की एक लाइन डाल सकते हैं (शॉप, क्लिनिक, अकादमी, ब्रांड साइट), वहाँ काम करता है।<br>• आप कौन-सा बिल्डर या प्लेटफ़ॉर्म इस्तेमाल करते हैं बताएँ, हम इंस्टॉल में साथ चलेंगे।","c":"इंस्टॉल तरीका देखें →","k":"कोड इंस्टॉल स्क्रिप्ट लाइन"},"t3":{"t":"भुगतान · रिफंड","b":"• कोरिया — बैंक ट्रांसफ़र (K bank) या SmartStore (आवेदन के बाद लिंक) · टैक्स इनवॉइस (बिज़नेस नं. 601-03-37655)<br>• विदेश — PayPal (USD) · US$7/माह · US$75 एक बार<br>• कोड और इंस्टॉल मिलने से पहले पूरा रिफंड संभव है। डिलीवरी के बाद हमारी बनावट की गलती और गलत लिंक मुफ़्त ठीक होते हैं।<br>• सभी कीमतें VAT अतिरिक्त।","c":"कीमत सूची देखें →","k":"भुगतान रिफंड paypal बैंक इनवॉइस"},"c4":{"t":"💬 1:1 टीम · ईमेल संपर्क","s":"सीधे संदेश छोड़ें · अक्सर पूछे सवाल","i":"टीम से संपर्क का तरीका नीचे से चुनें।","k":"संपर्क टीम संदेश ईमेल सपोर्ट"},"h1":{"t":"अभी संदेश छोड़ें","b":"फ़ॉर्म छोड़ जाएँ, टीम ईमेल या चैट से जवाब देगी।<br>• जवाब का समय: सोम–शुक्र 09:00–22:00 (KST) · वीकेंड और रात के संदेश भी क्रम से जवाब पाते हैं।<br>• जल्दी हो तो shortsevolve.ai@gmail.com पर ईमेल करें।","c":"📝 30 सेकंड का संदेश लिखें →","k":"संपर्क संदेश फ़ॉर्म ईमेल"},"h2":{"t":"अक्सर पूछे जाने वाले सवाल","b":"• <b>क्या सच में 15 भाषाओं में जवाब देता है?</b> — हाँ, ब्राउज़र की भाषा पहचानकर अपने-आप बदल जाता है।<br>• <b>क्या AI खुद जवाब बनाता है?</b> — नहीं। आपके ब्रांड के FAQ बटन के रूप में दिखाता है और सूची से बाहर के सवाल लाइव चैट, ईमेल या KakaoTalk से टीम को भेजता है।<br>• <b>रिफंड कैसे होता है?</b> — कोड और इंस्टॉल मिलने से पहले पूरा रिफंड होता है।<br>• बाकी 10 सवाल नीचे FAQ में हैं।","c":"अक्सर पूछे सवाल देखें →","k":"faq सवाल रिफंड"}},"de":{"ui":{"online":"Online · Antwort in Sekunden","back":"⬅️ Zurück","home":"🏠 Von vorn","reco":"Das habe ich nicht sofort gefunden. Meinten Sie eines davon?","typing":"Antwort wird vorbereitet","step":"Schritt {n} von {total}","hint":"Bitte unten auswählen.","ph":"Frage eingeben (z. B. Preis, Test)","send":"Senden","crumbHome":"Start","after":"Sie sind wieder am Anfang. Bitte unten neu wählen."},"c1":{"t":"🏷️ Produkte & Preise","s":"9.800 KRW Chatbot · 20.000 KRW Karte·Hub · 99.000 KRW individuelle Einrichtung","i":"Bitte wählen Sie das Produkt, dessen Preis und Umfang Sie wissen möchten.","k":"preis kosten produkt paket chatbot karte hub einrichtung"},"p1":{"t":"Monatsabo-Chatbot (US$7)","b":"<b>Monatsabo · US$7/Monat</b> (zzgl. MwSt.)<br>• 0 $ im Voraus · erst 24 Stunden testen, dann zahlen<br>• 15-sprachiges 3-in-1 — Chatbot mit automatischer Antwort · Live-Chat · automatischer E-Mail-Eingang<br>• 15 FAQ für Ihre Marke · Installation mit einer Codezeile · 🎙️ Sprachfragen · 🔊 Antworten vorlesen<br>• Kostenlose Option: KakaoTalk-Button (Korea) · WhatsApp (weltweit)","c":"🎁 24-Stunden-Test starten →","k":"7 9800 monat abo chatbot preis"},"p2":{"t":"US$19 Digitalkarte & Link-Hub","b":"<b>Selbstbedienungs-Starterkit · US$19</b> (zzgl. MwSt.)<br>• 15-sprachige digitale Visitenkarte + 5-Link-Hub 1+1<br>• .vcf-Kontakt speichern · QR-Code · Einstiegsprodukt zum Selbst-Einrichten<br>• Beim Upgrade auf Starter Nr. 1 zu US$75 werden US$19 angerechnet","c":"Karte & Hub für US$19 ansehen →","k":"karte hub links 19 20000"},"p3":{"t":"US$75 individuelle Einrichtung (einmalig)","b":"<b>Einmalige Einrichtung · US$75</b> (zzgl. MwSt.)<br>• Wir analysieren Ihre Website und richten 30 Branchen-FAQ mit 15-sprachigen Abläufen ein<br>• Wir übernehmen die Installation (Code einfügen) · einmalige Zahlung · Übergabe nach Lieferung<br>• Wählen Sie dies, wenn Sie statt des Monatsabos lieber einmalig zahlen","c":"Einmalige Einrichtung anfragen →","k":"75 99000 einrichtung individuell installation"},"c2":{"t":"🌍 15 Sprachen & Export","s":"Automatischer Sprachwechsel · KakaoTalk·WhatsApp · 🎙️Stimme·🔊Vorlesen","i":"Bitte wählen Sie die Funktion für internationale Besucher.","k":"15 sprachen export international sprache übersetzung"},"g1":{"t":"Automatischer Sprachwechsel (15 Sprachen)","b":"Wir erkennen die Browsersprache des Besuchers und antworten sofort in 15 Sprachen — Koreanisch, Englisch, Japanisch, Chinesisch, Spanisch, Französisch, Hindi, Deutsch, Arabisch, Portugiesisch, Italienisch, Thailändisch, Indonesisch, Vietnamesisch und Niederländisch.<br>• Besucher können die Sprache auch selbst wählen.<br>• Arabische Darstellung (RTL) wird unterstützt.","c":"🌐 Sprachwechsel in der Demo ausprobieren →","k":"15 sprachen sprache wechsel übersetzung"},"g2":{"t":"KakaoTalk · WhatsApp anbinden","b":"Die Button-Anbindung von KakaoTalk (Korea) und WhatsApp (weltweit) ist auf Wunsch eine <b>kostenlose Option</b>.<br>• Ein im Chatbot begonnenes Gespräch läuft in KakaoTalk oder WhatsApp weiter.<br>• Kanal und Konto müssen auf den Namen des Kunden eröffnet sein.<br>• Live-Chat (Tawk.to) und automatischer E-Mail-Eingang sind inklusive.","c":"Kostenlose Option anfragen →","k":"kakaotalk whatsapp live chat anbindung"},"g3":{"t":"🎙️ Sprachfragen · 🔊 Vorlesen","b":"Fragen Sie per Stimme ohne Tippen und lassen Sie die Antwort vorlesen.<br>• Nutzt die im Browser eingebaute Spracherkennung (Web Speech API) und Vorlesefunktion.<br>• In In-App-Browsern ohne Spracherkennung schaltet es automatisch auf Tippen um.","c":"🎙️ In der Demo per Stimme fragen →","k":"stimme sprache mikrofon vorlesen"},"c3":{"t":"🎁 0 $ im Voraus · 24-Stunden-Test","s":"Ablauf · Installation mit einer Codezeile · Zahlung & Erstattung","i":"Bitte wählen Sie, wie Sie es zuerst 24 Stunden testen möchten.","k":"kostenlos test 24 stunden 0"},"t1":{"t":"Ablauf (4 Schritte)","b":"<b>0 $ im Voraus · erst 24 Stunden testen</b><br>① 30-Sekunden-Formular — nur Branche und Website-Adresse<br>② Wir senden per E-Mail oder Chat den 24-Stunden-Testlink und die Installationsanleitung<br>③ Eine Codezeile einfügen und 24 Stunden nutzen<br>④ Wenn es gefällt: US$7/Monat oder US$75 einmalige Einrichtung zahlen","c":"🎁 24-Stunden-Test starten →","k":"anfrage ablauf wie test 24"},"t2":{"t":"Installation mit einer Codezeile","b":"<b>Der Installationscode ist eine Zeile.</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• Funktioniert auf jeder Website, wo Sie eine Zeile HTML einfügen können (Shops, Kliniken, Akademien, Markenwebsites).<br>• Nennen Sie uns Ihren Builder oder Ihre Plattform — wir begleiten die Installation.","c":"Installationsanleitung ansehen →","k":"code installation skript zeile"},"t3":{"t":"Zahlung & Erstattung","b":"• Korea — Banküberweisung (K bank) oder SmartStore (Link nach Anfrage) · Rechnung (Nr. 601-03-37655)<br>• International — PayPal (USD) · US$7/Monat · US$75 einmalig<br>• Vor Lieferung von Code und Installation volle Erstattung. Nach Lieferung korrigieren wir eigene Fehler und falsche Links kostenlos.<br>• Alle Preise zzgl. MwSt.","c":"Preisliste ansehen →","k":"zahlung erstattung paypal bank rechnung"},"c4":{"t":"💬 1:1-Team · E-Mail","s":"Direkt Nachricht hinterlassen · Häufige Fragen","i":"Bitte wählen Sie, wie Sie unser Team erreichen möchten.","k":"kontakt team nachricht e-mail support"},"h1":{"t":"Jetzt Nachricht hinterlassen","b":"Hinterlassen Sie das Formular — unser Team antwortet per E-Mail oder Chat.<br>• Antwortzeiten: Mo–Fr 09:00–22:00 (KST) · Wochenend- und Nacht-Anfragen werden der Reihe nach beantwortet.<br>• Eilig? Schreiben Sie an shortsevolve.ai@gmail.com.","c":"📝 30-Sekunden-Nachricht schreiben →","k":"kontakt nachricht formular e-mail"},"h2":{"t":"Häufige Fragen","b":"• <b>Antwortet es wirklich in 15 Sprachen?</b> — Ja, es erkennt die Browsersprache und wechselt automatisch.<br>• <b>Schreibt eine KI die Antworten?</b> — Nein. Es zeigt Ihre Marken-FAQ als Buttons; was nicht in der Liste steht, geht an Live-Chat, E-Mail oder KakaoTalk.<br>• <b>Wie läuft die Erstattung?</b> — Vollständig vor Lieferung von Code und Installation.<br>• Zehn weitere Fragen finden Sie in der FAQ unten.","c":"FAQ öffnen →","k":"faq fragen erstattung"}},"ar":{"ui":{"online":"متصل الآن · يرد خلال ثوانٍ","back":"⬅️ السابق","home":"🏠 البدء من جديد","reco":"لم أجد ذلك فورًا. هل تقصد أحد هذه الخيارات؟","typing":"جارٍ تجهيز الإجابة","step":"الخطوة {n} من {total}","hint":"اختر ما تريد أدناه.","ph":"اكتب سؤالك (مثال: السعر، التجربة)","send":"إرسال","crumbHome":"البداية","after":"عدت إلى البداية. اختر مرة أخرى من الأسفل."},"c1":{"t":"🏷️ المنتجات والأسعار","s":"روبوت محادثة بـ 9,800 وون · بطاقة·مركز روابط بـ 20,000 وون · إعداد مخصص بـ 99,000 وون","i":"اختر المنتج الذي تريد معرفة سعره ومحتواه.","k":"السعر الأسعار منتج باقة روبوت محادثة بطاقة مركز روابط إعداد"},"p1":{"t":"روبوت محادثة باشتراك شهري (US$7)","b":"<b>اشتراك شهري · US$7/شهر</b> (بدون ضريبة القيمة المضافة)<br>• 0 دولار مقدمًا · جرّبه 24 ساعة ثم ادفع<br>• 3 في 1 بـ 15 لغة — روبوت رد آلي · دردشة مباشرة · استقبال بريد تلقائي<br>• 15 سؤالًا شائعًا لعلامتك · تركيب بسطر كود واحد · 🎙️ أسئلة صوتية · 🔊 قراءة الإجابات بصوت مسموع<br>• خيار مجاني: زر KakaoTalk (كوريا) · WhatsApp (العالم)","c":"🎁 ابدأ تجربتي المجانية 24 ساعة →","k":"7 9800 شهري اشتراك روبوت محادثة سعر"},"p2":{"t":"بطاقة رقمية ومركز روابط (US$19)","b":"<b>حزمة بداية ذاتية · US$19</b> (بدون ضريبة)<br>• بطاقة رقمية بـ 15 لغة + مركز روابط من 5 روابط 1+1<br>• حفظ جهة الاتصال .vcf · رمز QR · منتج بداية تضبطه بنفسك<br>• عند الترقية إلى باقة البداية رقم 1 بـ US$75 يُخصم US$19","c":"شاهد البطاقة ومركز الروابط →","k":"بطاقة روابط مركز 19 20000"},"p3":{"t":"إعداد مخصص بـ US$75 (مرة واحدة)","b":"<b>إعداد مرة واحدة · US$75</b> (بدون ضريبة)<br>• نحلل موقعك ونضبط 30 سؤالًا شائعًا حسب القطاع مع مسارات بـ 15 لغة<br>• نتولى التركيب (لصق الكود) · دفع مرة واحدة · تسليم مع نقل التشغيل<br>• اختره إذا فضّلت الدفع مرة واحدة بدلًا من الاشتراك الشهري","c":"اطلب الإعداد لمرة واحدة →","k":"75 99000 إعداد تركيب مخصص"},"c2":{"t":"🌍 15 لغة والتصدير","s":"تبديل اللغة التلقائي · ربط KakaoTalk·WhatsApp · 🎙️صوت·🔊قراءة","i":"اختر الميزة الخاصة بالزوار الدوليين.","k":"15 لغة عالمي تصدير لغة ترجمة"},"g1":{"t":"تبديل اللغة التلقائي (15 لغة)","b":"نتعرّف على لغة متصفح الزائر ونرد فورًا بـ 15 لغة — الكورية والإنجليزية واليابانية والصينية والإسبانية والفرنسية والهندية والألمانية والعربية والبرتغالية والإيطالية والتايلاندية والإندونيسية والفيتنامية والهولندية.<br>• يمكن للزائر اختيار اللغة بنفسه.<br>• ندعم عرض العربية (RTL).","c":"🌐 جرّب تبديل اللغة في العرض التجريبي →","k":"15 لغة تبديل ترجمة تلقائي"},"g2":{"t":"ربط KakaoTalk · WhatsApp","b":"ربط زر KakaoTalk (كوريا) وWhatsApp (العالم) <b>خيار مجاني</b> عند الطلب.<br>• المحادثة التي تبدأ في الروبوت تكمل في KakaoTalk أو WhatsApp.<br>• يجب أن تُفتح القناة والحساب باسم العميل.<br>• الدردشة المباشرة (Tawk.to) واستقبال البريد التلقائي مشمولان أساسًا.","c":"اطلب الخيار المجاني →","k":"كاكاو واتساب دردشة مباشرة ربط"},"g3":{"t":"🎙️ أسئلة صوتية · 🔊 قراءة","b":"اسأل بصوتك دون كتابة، واستمع إلى الإجابة بصوت مسموع.<br>• يستخدم التعرّف على الصوت المدمج في المتصفح (Web Speech API) وقراءة النص.<br>• في المتصفحات المدمجة داخل التطبيقات التي لا تدعم الصوت يتحول تلقائيًا إلى الكتابة.","c":"🎙️ اسأل بصوتك في العرض التجريبي →","k":"صوت ميكروفون قراءة نطق"},"c3":{"t":"🎁 0 مقدمًا · تجربة 24 ساعة","s":"خطوات الطلب · تركيب بسطر كود · الدفع والاسترداد","i":"اختر كيف تريد تجربته أولًا 24 ساعة.","k":"مجاني تجربة 24 ساعة صفر"},"t1":{"t":"خطوات الطلب (4 خطوات)","b":"<b>0 مقدمًا · جرّبه أولًا 24 ساعة</b><br>① نموذج 30 ثانية — المجال وعنوان الموقع فقط<br>② نرسل لك رابط التجربة 24 ساعة وطريقة التركيب عبر البريد أو الدردشة<br>③ الصق سطر كود واحدًا واستخدمه 24 ساعة<br>④ إن أعجبك، ادفع US$7 شهريًا أو US$75 إعدادًا لمرة واحدة","c":"🎁 ابدأ تجربتي المجانية 24 ساعة →","k":"طلب خطوات طريقة تجربة 24"},"t2":{"t":"التركيب بسطر كود واحد","b":"<b>كود التركيب سطر واحد.</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• يعمل على أي موقع يمكنك لصق سطر HTML فيه (متاجر، عيادات، أكاديميات، مواقع علامات تجارية).<br>• أخبرنا بالمنصة التي تستخدمها ونرافقك في طريقة التركيب.","c":"شاهد طريقة التركيب →","k":"كود تركيب سكربت سطر"},"t3":{"t":"الدفع والاسترداد","b":"• كوريا — تحويل بنكي (K bank) أو SmartStore (رابط بعد الطلب) · فاتورة ضريبية (رقم السجل 601-03-37655)<br>• العالم — PayPal (USD) · US$7 شهريًا · US$75 مرة واحدة<br>• استرداد كامل قبل استلام الكود والتركيب. بعد التسليم نصلح أخطاءنا وروابطنا الخاطئة مجانًا.<br>• جميع الأسعار بدون ضريبة القيمة المضافة.","c":"شاهد قائمة الأسعار →","k":"دفع استرداد باي بال بنك فاتورة"},"c4":{"t":"💬 تواصل 1:1 · البريد","s":"اترك رسالة · الأسئلة الشائعة","i":"اختر كيف تريد التواصل مع فريقنا.","k":"تواصل فريق رسالة بريد دعم"},"h1":{"t":"اترك رسالة الآن","b":"اترك النموذج ويرد فريقنا عبر البريد أو الدردشة.<br>• أوقات الرد: الإثنين–الجمعة 09:00–22:00 (KST) · طلبات نهاية الأسبوع والليل تُجاب بالترتيب.<br>• إن كان الأمر عاجلًا راسلنا على shortsevolve.ai@gmail.com.","c":"📝 اكتب رسالة 30 ثانية →","k":"تواصل رسالة نموذج بريد"},"h2":{"t":"الأسئلة الشائعة","b":"• <b>هل يرد فعلًا بـ 15 لغة؟</b> — نعم، يتعرّف على لغة المتصفح ويبدّل تلقائيًا.<br>• <b>هل الذكاء الاصطناعي هو من يكتب الإجابات؟</b> — لا. يعرض أسئلتك الشائعة كأزرار، وما ليس في القائمة ينتقل إلى الدردشة المباشرة أو البريد أو KakaoTalk.<br>• <b>كيف يكون الاسترداد؟</b> — استرداد كامل قبل الكود والتركيب.<br>• تجد عشرة أسئلة أخرى في قسم الأسئلة الشائعة بالأسفل.","c":"افتح الأسئلة الشائعة →","k":"أسئلة شائعة استرداد"}},"pt":{"ui":{"online":"Online · responde em segundos","back":"⬅️ Voltar","home":"🏠 Do início","reco":"Não encontrei isso na hora. Você procurava uma destas opções?","typing":"Preparando a resposta","step":"Passo {n} de {total}","hint":"Escolha abaixo.","ph":"Digite sua pergunta (ex.: preço, teste)","send":"Enviar","crumbHome":"Início","after":"Você voltou ao início. Escolha de novo abaixo."},"c1":{"t":"🏷️ Produtos e preços","s":"Chatbot de 9.800 KRW · cartão·hub de 20.000 KRW · instalação sob medida 99.000 KRW","i":"Escolha o produto cujo preço e conteúdo você quer conhecer.","k":"preço preços produto pacote plano chatbot cartão hub instalação"},"p1":{"t":"Chatbot por assinatura mensal (US$7)","b":"<b>Assinatura mensal · US$7/mês</b> (sem impostos)<br>• US$ 0 adiantado · teste 24 horas e depois pague<br>• 3 em 1 em 15 idiomas — chatbot de resposta automática · chat ao vivo · recebimento automático de e-mails<br>• 15 perguntas frequentes da sua marca · instalação com uma linha de código · 🎙️ perguntas por voz · 🔊 leitura das respostas<br>• Opção gratuita: botão KakaoTalk (Coreia) · WhatsApp (internacional)","c":"🎁 Começar meu teste de 24 horas →","k":"7 9800 mensal assinatura chatbot preço"},"p2":{"t":"Cartão digital e link hub (US$19)","b":"<b>Kit inicial autogerenciado · US$19</b> (sem impostos)<br>• Cartão digital em 15 idiomas + link hub de 5 links 1+1<br>• Salvar contato .vcf · código QR · produto inicial para configurar sozinho<br>• Ao subir para o Starter nº 1 de US$75 são descontados US$19","c":"Ver o cartão e o link hub →","k":"cartão hub links 19 20000"},"p3":{"t":"Instalação sob medida (US$75, uma vez)","b":"<b>Instalação única · US$75</b> (sem impostos)<br>• Analisamos seu site e configuramos 30 perguntas por setor com fluxos em 15 idiomas<br>• Cuidamos da instalação (colagem do código) · pagamento único · entrega com repasse<br>• Escolha se preferir não pagar todo mês","c":"Pedir instalação única →","k":"75 99000 instalação sob medida única"},"c2":{"t":"🌍 15 idiomas e exportação","s":"Troca automática de idioma · KakaoTalk·WhatsApp · 🎙️voz·🔊leitura","i":"Escolha o recurso para visitantes internacionais.","k":"15 idiomas global exportação idioma tradução"},"g1":{"t":"Troca automática de idioma (15 idiomas)","b":"Detectamos o idioma do navegador do visitante e respondemos na hora em 15 idiomas — coreano, inglês, japonês, chinês, espanhol, francês, híndi, alemão, árabe, português, italiano, tailandês, indonésio, vietnamita e neerlandês.<br>• O visitante também pode escolher o idioma.<br>• O layout em árabe (RTL) é suportado.","c":"🌐 Testar a troca de idioma na demonstração →","k":"15 idiomas idioma troca tradução automática"},"g2":{"t":"Conexão KakaoTalk · WhatsApp","b":"A conexão do botão KakaoTalk (Coreia) e WhatsApp (internacional) é uma <b>opção gratuita</b> se solicitada.<br>• A conversa iniciada no chatbot continua no KakaoTalk ou WhatsApp.<br>• O canal e a conta devem ser abertos no nome do cliente.<br>• O chat ao vivo (Tawk.to) e o recebimento automático de e-mails estão incluídos.","c":"Solicitar a opção gratuita →","k":"kakaotalk whatsapp chat ao vivo conexão"},"g3":{"t":"🎙️ Perguntas por voz · 🔊 leitura","b":"Pergunte falando sem digitar e ouça a resposta em voz alta.<br>• Usa o reconhecimento de voz embutido no navegador (Web Speech API) e a leitura em voz alta.<br>• Em navegadores integrados sem reconhecimento de voz, muda sozinho para digitação.","c":"🎙️ Perguntar por voz na demonstração →","k":"voz microfone leitura áudio"},"c3":{"t":"🎁 US$ 0 adiantado · teste de 24 horas","s":"Como pedir · instalação em uma linha · pagamento e reembolso","i":"Escolha como quer testar primeiro por 24 horas.","k":"grátis teste 24 horas zero"},"t1":{"t":"Como pedir (4 passos)","b":"<b>US$ 0 adiantado · teste primeiro por 24 horas</b><br>① Formulário de 30 segundos — só o setor e o endereço do site<br>② Enviamos por e-mail ou chat o link de teste de 24 h e o guia de instalação<br>③ Cole uma linha de código e use por 24 horas<br>④ Se gostar, pague US$7/mês ou US$75 de instalação única","c":"🎁 Começar meu teste de 24 horas →","k":"pedir passos como teste 24"},"t2":{"t":"Instalação com uma linha de código","b":"<b>O código de instalação é uma linha.</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• Funciona em qualquer site onde você possa colar uma linha de HTML (lojas, clínicas, escolas, sites de marca).<br>• Diga qual construtor ou plataforma você usa e orientamos a instalação.","c":"Ver o guia de instalação →","k":"código instalação script linha"},"t3":{"t":"Pagamento e reembolso","b":"• Coreia — transferência bancária (K bank) ou SmartStore (link após o pedido) · nota fiscal (nº 601-03-37655)<br>• Internacional — PayPal (USD) · US$7/mês · US$75 uma vez<br>• Reembolso total antes de receber o código e a instalação. Após a entrega, erros nossos e links errados são corrigidos gratuitamente.<br>• Todos os preços sem impostos.","c":"Ver a tabela de preços →","k":"pagamento reembolso paypal banco nota fiscal"},"c4":{"t":"💬 Contato 1:1 · e-mail","s":"Deixar mensagem · perguntas frequentes","i":"Escolha como falar com nossa equipe.","k":"contato equipe mensagem e-mail suporte"},"h1":{"t":"Deixar uma mensagem agora","b":"Deixe o formulário e nossa equipe responde por e-mail ou chat.<br>• Horário de resposta: seg–sex 09:00–22:00 (KST) · pedidos de fim de semana e madrugada são respondidos em ordem.<br>• Se for urgente, escreva para shortsevolve.ai@gmail.com.","c":"📝 Escrever mensagem de 30 segundos →","k":"contato mensagem formulário e-mail"},"h2":{"t":"Perguntas frequentes","b":"• <b>Responde mesmo em 15 idiomas?</b> — Sim, detecta o idioma do navegador e troca automaticamente.<br>• <b>É um chatbot em que a IA escreve as respostas?</b> — Não. Mostra as perguntas da sua marca em botões e o que não está na lista vai para chat ao vivo, e-mail ou KakaoTalk.<br>• <b>Como é o reembolso?</b> — Total antes de receber o código e a instalação.<br>• Mais dez perguntas estão nas perguntas frequentes abaixo.","c":"Abrir as perguntas frequentes →","k":"faq perguntas reembolso"}},"it":{"ui":{"online":"Online · risponde in pochi secondi","back":"⬅️ Indietro","home":"🏠 Da capo","reco":"Non l'ho trovato subito. Cercavi una di queste voci?","typing":"Sto preparando la risposta","step":"Passo {n} di {total}","hint":"Scegli qui sotto.","ph":"Scrivi la tua domanda (es. prezzo, prova)","send":"Invia","crumbHome":"Inizio","after":"Sei tornato all'inizio. Scegli di nuovo qui sotto."},"c1":{"t":"🏷️ Prodotti e prezzi","s":"Chatbot 9.800 KRW · biglietto·hub 20.000 KRW · installazione su misura 99.000 KRW","i":"Scegli il prodotto di cui vuoi sapere prezzo e contenuto.","k":"prezzo prezzi prodotto pacchetto piano chatbot biglietto hub installazione"},"p1":{"t":"Chatbot con abbonamento mensile (US$7)","b":"<b>Abbonamento mensile · US$7/mese</b> (IVA esclusa)<br>• 0 $ in anticipo · provalo 24 ore, poi paghi<br>• 3 in 1 in 15 lingue — chatbot a risposta automatica · chat dal vivo · ricezione automatica delle email<br>• 15 FAQ del tuo marchio · installazione con una riga di codice · 🎙️ domande vocali · 🔊 lettura delle risposte<br>• Opzione gratuita: pulsante KakaoTalk (Corea) · WhatsApp (internazionale)","c":"🎁 Inizia la mia prova di 24 ore →","k":"7 9800 mensile abbonamento chatbot prezzo"},"p2":{"t":"Biglietto da visita digitale e link hub (US$19)","b":"<b>Kit iniziale fai-da-te · US$19</b> (IVA esclusa)<br>• Biglietto digitale in 15 lingue + link hub da 5 link 1+1<br>• Salvataggio contatto .vcf · codice QR · prodotto iniziale da configurare da soli<br>• Passando allo Starter n. 1 da US$75 vengono scalati US$19","c":"Vedi il biglietto e il link hub →","k":"biglietto hub link 19 20000"},"p3":{"t":"Installazione su misura (US$75, una volta)","b":"<b>Installazione una tantum · US$75</b> (IVA esclusa)<br>• Analizziamo il tuo sito e impostiamo 30 FAQ per settore con percorsi in 15 lingue<br>• Ci occupiamo dell'installazione (incolliamo il codice) · pagamento unico · consegna con passaggio<br>• Sceglila se preferisci evitare l'abbonamento mensile","c":"Richiedi l'installazione una tantum →","k":"75 99000 installazione su misura una volta"},"c2":{"t":"🌍 15 lingue ed export","s":"Cambio lingua automatico · KakaoTalk·WhatsApp · 🎙️voce·🔊lettura","i":"Scegli la funzione per i visitatori internazionali.","k":"15 lingue globale export lingua traduzione"},"g1":{"t":"Cambio lingua automatico (15 lingue)","b":"Rileviamo la lingua del browser del visitatore e rispondiamo subito in 15 lingue — coreano, inglese, giapponese, cinese, spagnolo, francese, hindi, tedesco, arabo, portoghese, italiano, tailandese, indonesiano, vietnamita e olandese.<br>• Il visitatore può anche scegliere la lingua.<br>• Supportata la visualizzazione in arabo (RTL).","c":"🌐 Prova il cambio lingua nella demo →","k":"15 lingue lingua cambio traduzione automatico"},"g2":{"t":"Collegamento KakaoTalk · WhatsApp","b":"Il collegamento del pulsante KakaoTalk (Corea) e WhatsApp (internazionale) è un'<b>opzione gratuita</b> su richiesta.<br>• La conversazione iniziata nel chatbot continua su KakaoTalk o WhatsApp.<br>• Canale e account devono essere aperti a nome del cliente.<br>• Chat dal vivo (Tawk.to) e ricezione automatica delle email sono incluse.","c":"Richiedi l'opzione gratuita →","k":"kakaotalk whatsapp chat dal vivo collegamento"},"g3":{"t":"🎙️ Domande vocali · 🔊 lettura","b":"Fai la domanda a voce senza digitare e ascolta la risposta ad alta voce.<br>• Usa il riconoscimento vocale integrato nel browser (Web Speech API) e la lettura ad alta voce.<br>• Nei browser integrati senza riconoscimento vocale passa da solo alla digitazione.","c":"🎙️ Fai una domanda a voce nella demo →","k":"voce microfono lettura audio"},"c3":{"t":"🎁 0 $ in anticipo · prova di 24 ore","s":"Come richiedere · installazione in una riga · pagamento e rimborso","i":"Scegli come provarlo prima per 24 ore.","k":"gratis prova 24 ore zero"},"t1":{"t":"Come richiedere (4 passi)","b":"<b>0 $ in anticipo · provalo prima 24 ore</b><br>① Modulo da 30 secondi — solo settore e indirizzo del sito<br>② Ti inviamo via email o chat il link di prova di 24 ore e la guida all'installazione<br>③ Incolla una riga di codice e usalo per 24 ore<br>④ Se ti piace, paga US$7/mese o US$75 di installazione una tantum","c":"🎁 Inizia la mia prova di 24 ore →","k":"richiedere passi come prova 24"},"t2":{"t":"Installazione con una riga di codice","b":"<b>Il codice di installazione è una riga.</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• Funziona su qualsiasi sito dove puoi incollare una riga di HTML (e-commerce, cliniche, scuole, siti di marca).<br>• Dicci quale builder o piattaforma usi e ti guidiamo nell'installazione.","c":"Vedi la guida all'installazione →","k":"codice installazione script riga"},"t3":{"t":"Pagamento e rimborsi","b":"• Corea — bonifico (K bank) o SmartStore (link dopo la richiesta) · fattura (n. 601-03-37655)<br>• Internazionale — PayPal (USD) · US$7/mese · US$75 una tantum<br>• Rimborso totale prima di ricevere codice e installazione. Dopo la consegna correggiamo gratis errori nostri e link sbagliati.<br>• Tutti i prezzi IVA esclusa.","c":"Vedi il listino →","k":"pagamento rimborso paypal banca fattura"},"c4":{"t":"💬 Contatto 1:1 · email","s":"Lascia un messaggio · domande frequenti","i":"Scegli come contattare il nostro team.","k":"contatto team messaggio email supporto"},"h1":{"t":"Lascia un messaggio adesso","b":"Lascia il modulo e il nostro team risponde via email o chat.<br>• Orari di risposta: lun–ven 09:00–22:00 (KST) · le richieste nel fine settimana e di notte ricevono risposta in ordine.<br>• Se hai fretta, scrivi a shortsevolve.ai@gmail.com.","c":"📝 Scrivi un messaggio di 30 secondi →","k":"contatto messaggio modulo email"},"h2":{"t":"Domande frequenti","b":"• <b>Risponde davvero in 15 lingue?</b> — Sì, rileva la lingua del browser e cambia automaticamente.<br>• <b>È un chatbot in cui l'IA scrive le risposte?</b> — No. Mostra le FAQ del tuo marchio come pulsanti e ciò che non è in elenco va a chat dal vivo, email o KakaoTalk.<br>• <b>Come funzionano i rimborsi?</b> — Totali prima di codice e installazione.<br>• Altre dieci domande sono nelle FAQ qui sotto.","c":"Apri le domande frequenti →","k":"faq domande rimborso"}},"th":{"ui":{"online":"ออนไลน์ · ตอบภายในไม่กี่วินาที","back":"⬅️ ย้อนกลับ","home":"🏠 เริ่มใหม่","reco":"ไม่พบสิ่งที่ถามทันที คุณกำลังมองหาหนึ่งในตัวเลือกนี้หรือไม่?","typing":"กำลังเตรียมคำตอบ","step":"ขั้นที่ {n}/{total}","hint":"เลือกจากด้านล่าง","ph":"พิมพ์คำถาม (เช่น ราคา ทดลองใช้)","send":"ส่ง","crumbHome":"หน้าแรก","after":"กลับมาที่หน้าแรกแล้ว เลือกใหม่อีกครั้งด้านล่าง"},"c1":{"t":"🏷️ สินค้า · ราคา","s":"แชตบอต 9,800 วอน · นามบัตร·ฮับ 20,000 วอน · ตั้งค่าพิเศษ 99,000 วอน","i":"เลือกสินค้าที่ต้องการทราบราคาและรายละเอียดด้านล่าง","k":"ราคา สินค้า แพ็กเกจ แชตบอต นามบัตร ฮับ ติดตั้ง"},"p1":{"t":"แชตบอตรายเดือน (US$7)","b":"<b>รายเดือน · US$7/เดือน</b> (ยังไม่รวม VAT)<br>• จ่ายล่วงหน้า 0 วอน · ทดลองใช้ 24 ชั่วโมงก่อนแล้วค่อยจ่าย<br>• 3-in-1 รองรับ 15 ภาษา — แชตบอตตอบอัตโนมัติ · แชตสด · รับอีเมลอัตโนมัติ<br>• FAQ เฉพาะแบรนด์ 15 ข้อ · ติดตั้งด้วยโค้ด 1 บรรทัด · 🎙️ถามด้วยเสียง · 🔊อ่านคำตอบออกเสียง<br>• ตัวเลือกฟรี: ลิงก์ปุ่ม KakaoTalk (เกาหลี) · WhatsApp (ทั่วโลก)","c":"🎁 เริ่มทดลองใช้ฟรี 24 ชั่วโมง →","k":"7 9800 รายเดือน แชตบอต ราคา"},"p2":{"t":"นามบัตรดิจิทัล + ลิงก์ฮับ (US$19)","b":"<b>ชุดเริ่มต้นตั้งเอง · US$19</b> (ยังไม่รวม VAT)<br>• นามบัตรดิจิทัล 15 ภาษา + ลิงก์ฮับรวม 5 ลิงก์ 1+1<br>• บันทึกผู้ติดต่อ .vcf · คิวอาร์โค้ด · สินค้าเริ่มต้นที่ตั้งค่าเองได้<br>• อัปเกรดเป็นสตาร์ทเตอร์หมายเลข 1 (US$75) จะหัก US$19 ออกให้","c":"ดูนามบัตรและลิงก์ฮับ →","k":"นามบัตร ฮับ ลิงก์ 19 20000"},"p3":{"t":"ตั้งค่าพิเศษ US$75 (จ่ายครั้งเดียว)","b":"<b>ติดตั้งครั้งเดียว · US$75</b> (ยังไม่รวม VAT)<br>• เราวิเคราะห์เว็บไซต์ของคุณและตั้ง FAQ ตามอุตสาหกรรม 30 ข้อ พร้อมเส้นทางการสนทนา 15 ภาษา<br>• ดูแลการติดตั้งให้ (วางโค้ดให้) · จ่ายครั้งเดียว · ส่งมอบพร้อมสอนการใช้งาน<br>• เลือกได้หากไม่อยากจ่ายรายเดือน","c":"สมัครติดตั้งครั้งเดียว →","k":"75 99000 ติดตั้ง พิเศษ ครั้งเดียว"},"c2":{"t":"🌍 15 ภาษา · ส่งออกต่างประเทศ","s":"เปลี่ยนภาษาอัตโนมัติ · ลิงก์ KakaoTalk·WhatsApp · 🎙️เสียง·🔊อ่านออกเสียง","i":"เลือกฟีเจอร์สำหรับผู้เข้าชมต่างประเทศด้านล่าง","k":"15 ภาษา ต่างประเทศ ส่งออก ภาษา แปล"},"g1":{"t":"เปลี่ยนภาษาอัตโนมัติ (15 ภาษา)","b":"เราตรวจสอบภาษาของเบราว์เซอร์ผู้เข้าชมและตอบทันทีใน 15 ภาษา — เกาหลี อังกฤษ ญี่ปุ่น จีน สเปน ฝรั่งเศส ฮินดี เยอรมัน อาหรับ โปรตุเกส อิตาลี ไทย อินโดนีเซีย เวียดนาม และดัตช์<br>• ผู้เข้าชมเลือกภาษาเองได้<br>• รองรับหน้าจอภาษาอาหรับ (RTL)","c":"🌐 ลองเปลี่ยนภาษาในเดโม →","k":"15 ภาษา เปลี่ยนภาษา แปล"},"g2":{"t":"ลิงก์ KakaoTalk · WhatsApp","b":"ลิงก์ปุ่ม KakaoTalk (เกาหลี) และ WhatsApp (ทั่วโลก) เป็น<b>ตัวเลือกฟรี</b>เมื่อต้องการ<br>• การสนทนาที่เริ่มในแชตบอตจะต่อเนื่องใน KakaoTalk หรือ WhatsApp<br>• ช่องทางและบัญชีต้องเปิดในชื่อลูกค้า<br>• แชตสด (Tawk.to) และรับอีเมลอัตโนมัติรวมอยู่แล้ว","c":"สมัครตัวเลือกฟรี →","k":"kakao whatsapp แชตสด ลิงก์"},"g3":{"t":"🎙️ ถามด้วยเสียง · 🔊 อ่านออกเสียง","b":"ถามด้วยเสียงโดยไม่ต้องพิมพ์ และฟังคำตอบแบบอ่านออกเสียง<br>• ใช้การรู้จำเสียงในเบราว์เซอร์ (Web Speech API) และฟังก์ชันอ่านออกเสียง<br>• เบราว์เซอร์ในแอปที่ไม่รองรับเสียงจะสลับเป็นพิมพ์อัตโนมัติ","c":"🎙️ ลองถามด้วยเสียงในเดโม →","k":"เสียง ไมโครโฟน อ่าน พูด"},"c3":{"t":"🎁 จ่ายล่วงหน้า 0 วอน · ทดลอง 24 ชั่วโมง","s":"ขั้นตอนสมัคร · ติดตั้งโค้ด 1 บรรทัด · ชำระเงิน·คืนเงิน","i":"เลือกวิธีทดลองใช้ฟรีก่อน 24 ชั่วโมงด้านล่าง","k":"ฟรี ทดลอง 24 ชั่วโมง 0"},"t1":{"t":"ขั้นตอนสมัคร (4 ขั้น)","b":"<b>จ่ายล่วงหน้า 0 วอน · ทดลองก่อน 24 ชั่วโมง</b><br>① แบบฟอร์ม 30 วินาที — แค่อุตสาหกรรมและที่อยู่เว็บไซต์<br>② เราส่งลิงก์ทดลอง 24 ชั่วโมงและวิธีติดตั้งทางอีเมลหรือแชต<br>③ วางโค้ด 1 บรรทัดแล้วใช้งานได้ 24 ชั่วโมง<br>④ ถ้าชอบ ชำระ US$7/เดือน หรือ US$75 ติดตั้งครั้งเดียว","c":"🎁 เริ่มทดลองใช้ฟรี 24 ชั่วโมง →","k":"สมัคร ขั้นตอน วิธี ทดลอง 24"},"t2":{"t":"ติดตั้งด้วยโค้ด 1 บรรทัด","b":"<b>โค้ดติดตั้งมีแค่บรรทัดเดียว</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• ใช้ได้กับทุกเว็บไซต์ที่วางโค้ด HTML 1 บรรทัดได้ (ร้านค้า คลินิก โรงเรียน เว็บแบรนด์)<br>• บอกผู้ให้บริการสร้างเว็บหรือแพลตฟอร์มที่ใช้ แล้วเราจะแนะนำวิธีติดตั้งให้","c":"ดูวิธีติดตั้ง →","k":"โค้ด ติดตั้ง สคริปต์ บรรทัด"},"t3":{"t":"การชำระเงิน · คืนเงิน","b":"• เกาหลี — โอนผ่านธนาคาร (K bank) หรือ SmartStore (ส่งลิงก์หลังสมัคร) · ออกใบกำกับภาษี (เลขทะเบียน 601-03-37655)<br>• ต่างประเทศ — PayPal (USD) · US$7/เดือน · US$75 ครั้งเดียว<br>• คืนเงินเต็มจำนวนก่อนได้รับโค้ดและติดตั้ง หลังส่งมอบ เราแก้ไขข้อผิดพลาดของเราและลิงก์ผิดให้ฟรี<br>• ราคาทั้งหมดยังไม่รวม VAT","c":"ดูตารางราคา →","k":"ชำระเงิน คืนเงิน paypal ธนาคาร"},"c4":{"t":"💬 ติดต่อ 1:1 · อีเมล","s":"ฝากข้อความ · คำถามที่พบบ่อย","i":"เลือกวิธีติดต่อทีมงานด้านล่าง","k":"ติดต่อ ทีม ข้อความ อีเมล ซัพพอร์ต"},"h1":{"t":"ฝากข้อความตอนนี้","b":"ฝากแบบฟอร์มไว้ ทีมงานจะตอบกลับทางอีเมลหรือแชต<br>• เวลาตอบกลับ: จ–ศ 09:00–22:00 (KST) · ข้อความช่วงสุดสัปดาห์และกลางคืนจะตอบตามลำดับ<br>• ถ้าเร่งด่วน ส่งอีเมลมาที่ shortsevolve.ai@gmail.com","c":"📝 เขียนข้อความ 30 วินาที →","k":"ติดต่อ ข้อความ แบบฟอร์ม อีเมล"},"h2":{"t":"คำถามที่พบบ่อย","b":"• <b>ตอบได้ 15 ภาษาจริงหรือ?</b> — ใช่ ตรวจภาษาของเบราว์เซอร์และเปลี่ยนอัตโนมัติ<br>• <b>เป็นแชตบอตที่ AI คิดคำตอบเองหรือ?</b> — ไม่ใช่ แสดง FAQ ของแบรนด์เป็นปุ่ม และคำถามนอกลิสต์จะส่งต่อให้ทีมทางแชตสด อีเมล หรือ KakaoTalk<br>• <b>คืนเงินอย่างไร?</b> — คืนเต็มจำนวนก่อนได้รับโค้ดและติดตั้ง<br>• ดูคำถามอีก 10 ข้อได้ใน FAQ ด้านล่าง","c":"ดูคำถามที่พบบ่อย →","k":"faq คำถาม คืนเงิน"}},"id":{"ui":{"online":"Online · membalas dalam hitungan detik","back":"⬅️ Kembali","home":"🏠 Mulai dari awal","reco":"Saya belum menemukannya. Mungkin Anda mencari salah satu ini?","typing":"Sedang menyiapkan jawaban","step":"Langkah {n} dari {total}","hint":"Pilih di bawah.","ph":"Ketik pertanyaan (mis. harga, uji coba)","send":"Kirim","crumbHome":"Awal","after":"Anda kembali ke awal. Silakan pilih lagi di bawah."},"c1":{"t":"🏷️ Produk & harga","s":"Chatbot 9.800 KRW · kartu·hub 20.000 KRW · pemasangan khusus 99.000 KRW","i":"Pilih produk yang ingin Anda ketahui harga dan isinya.","k":"harga produk paket chatbot kartu hub pemasangan"},"p1":{"t":"Chatbot langganan bulanan (US$7)","b":"<b>Langganan bulanan · US$7/bulan</b> (tanpa PPN)<br>• $0 di muka · coba dulu 24 jam, lalu bayar<br>• 3-in-1 dalam 15 bahasa — chatbot jawab otomatis · live chat · penerimaan email otomatis<br>• 15 FAQ merek Anda · pemasangan satu baris kode · 🎙️ tanya dengan suara · 🔊 baca jawaban<br>• Opsi gratis: tombol KakaoTalk (Korea) · WhatsApp (global)","c":"🎁 Mulai uji coba 24 jam →","k":"7 9800 bulanan langganan chatbot harga"},"p2":{"t":"Kartu digital & link hub (US$19)","b":"<b>Kit pemula mandiri · US$19</b> (tanpa PPN)<br>• Kartu digital 15 bahasa + link hub 5 tautan 1+1<br>• Simpan kontak .vcf · kode QR · produk pemula yang diatur sendiri<br>• Naik ke Starter No. 1 seharga US$75, US$19 dipotong","c":"Lihat kartu & link hub →","k":"kartu hub tautan 19 20000"},"p3":{"t":"Pemasangan khusus US$75 (sekali)","b":"<b>Pemasangan sekali · US$75</b> (tanpa PPN)<br>• Kami menganalisis situs Anda dan menyetel 30 FAQ per industri dengan alur 15 bahasa<br>• Kami yang memasang (sampai menempelkan kode) · bayar sekali · serah terima setelah pengiriman<br>• Pilih ini bila tidak ingin bayar tiap bulan","c":"Ajukan pemasangan sekali →","k":"75 99000 pemasangan khusus sekali"},"c2":{"t":"🌍 15 bahasa & ekspor","s":"Ganti bahasa otomatis · tautan KakaoTalk·WhatsApp · 🎙️suara·🔊baca","i":"Pilih fitur untuk pengunjung internasional di bawah.","k":"15 bahasa global ekspor bahasa terjemahan"},"g1":{"t":"Ganti bahasa otomatis (15 bahasa)","b":"Kami mendeteksi bahasa browser pengunjung dan menjawab seketika dalam 15 bahasa — Korea, Inggris, Jepang, Mandarin, Spanyol, Prancis, Hindi, Jerman, Arab, Portugis, Italia, Thai, Indonesia, Vietnam, dan Belanda.<br>• Pengunjung juga bisa memilih bahasanya sendiri.<br>• Tampilan bahasa Arab (RTL) didukung.","c":"🌐 Coba ganti bahasa di demo →","k":"15 bahasa ganti bahasa terjemahan otomatis"},"g2":{"t":"Tautan KakaoTalk · WhatsApp","b":"Tautan tombol KakaoTalk (Korea) dan WhatsApp (global) adalah <b>opsi gratis</b> bila diminta.<br>• Percakapan yang dimulai di chatbot berlanjut di KakaoTalk atau WhatsApp.<br>• Kanal dan akun harus dibuka atas nama pelanggan.<br>• Live chat (Tawk.to) dan penerimaan email otomatis sudah termasuk.","c":"Ajukan opsi gratis →","k":"kakaotalk whatsapp live chat tautan"},"g3":{"t":"🎙️ Tanya dengan suara · 🔊 baca","b":"Tanya dengan suara tanpa mengetik, dan dengarkan jawaban dibacakan.<br>• Memakai pengenalan suara bawaan browser (Web Speech API) dan fitur baca.<br>• Di browser dalam aplikasi tanpa pengenalan suara, otomatis beralih ke ketik.","c":"🎙️ Tanya dengan suara di demo →","k":"suara mikrofon baca audio"},"c3":{"t":"🎁 $0 di muka · uji coba 24 jam","s":"Cara mengajukan · pemasangan satu baris · pembayaran·refund","i":"Pilih cara mencobanya dulu selama 24 jam.","k":"gratis uji coba 24 jam nol"},"t1":{"t":"Cara mengajukan (4 langkah)","b":"<b>$0 di muka · coba dulu 24 jam</b><br>① Formulir 30 detik — cukup industri dan alamat situs<br>② Kami kirim tautan uji coba 24 jam dan panduan pemasangan lewat email atau chat<br>③ Tempel satu baris kode dan pakai selama 24 jam<br>④ Kalau cocok, bayar US$7/bulan atau US$75 pemasangan sekali","c":"🎁 Mulai uji coba 24 jam →","k":"ajukan langkah cara uji coba 24"},"t2":{"t":"Pemasangan satu baris kode","b":"<b>Kode pemasangan hanya satu baris.</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• Berfungsi di situs mana pun yang bisa menempel satu baris HTML (toko, klinik, kursus, situs merek).<br>• Sebutkan builder atau platform Anda dan kami pandu pemasangannya.","c":"Lihat panduan pemasangan →","k":"kode pemasangan skrip baris"},"t3":{"t":"Pembayaran & refund","b":"• Korea — transfer bank (K bank) atau SmartStore (tautan setelah mengajukan) · faktur pajak (no. 601-03-37655)<br>• Global — PayPal (USD) · US$7/bulan · US$75 sekali<br>• Refund penuh sebelum kode dan pemasangan diterima. Setelah pengiriman, kesalahan produksi kami dan tautan salah diperbaiki gratis.<br>• Semua harga tanpa PPN.","c":"Lihat daftar harga →","k":"pembayaran refund paypal bank faktur"},"c4":{"t":"💬 Kontak 1:1 · email","s":"Tinggalkan pesan · pertanyaan umum","i":"Pilih cara menghubungi tim kami.","k":"kontak tim pesan email dukungan"},"h1":{"t":"Tinggalkan pesan sekarang","b":"Tinggalkan formulir dan tim kami membalas lewat email atau chat.<br>• Jam balasan: Sen–Jum 09:00–22:00 (KST) · pesan akhir pekan dan malam dijawab berurutan.<br>• Kalau mendesak, email ke shortsevolve.ai@gmail.com.","c":"📝 Tulis pesan 30 detik →","k":"kontak pesan formulir email"},"h2":{"t":"Pertanyaan umum","b":"• <b>Benarkah menjawab dalam 15 bahasa?</b> — Ya, bahasa browser dideteksi dan diganti otomatis.<br>• <b>Apakah AI yang menulis jawabannya?</b> — Tidak. FAQ merek ditampilkan sebagai tombol, dan yang di luar daftar diteruskan ke live chat, email, atau KakaoTalk.<br>• <b>Bagaimana refund?</b> — Penuh sebelum kode dan pemasangan diterima.<br>• Sepuluh pertanyaan lain ada di FAQ di bawah.","c":"Buka pertanyaan umum →","k":"faq pertanyaan refund"}},"vi":{"ui":{"online":"Đang online · trả lời trong vài giây","back":"⬅️ Quay lại","home":"🏠 Về đầu","reco":"Tôi chưa tìm thấy ngay. Bạn đang tìm một trong các mục này phải không?","typing":"Đang chuẩn bị câu trả lời","step":"Bước {n}/{total}","hint":"Chọn bên dưới.","ph":"Nhập câu hỏi (ví dụ: giá, dùng thử)","send":"Gửi","crumbHome":"Đầu","after":"Bạn đã về đầu. Hãy chọn lại bên dưới."},"c1":{"t":"🏷️ Sản phẩm & giá","s":"Chatbot 9.800 KRW · danh thiếp·hub 20.000 KRW · cài đặt riêng 99.000 KRW","i":"Chọn sản phẩm bạn muốn biết giá và nội dung.","k":"giá sản phẩm gói chatbot danh thiếp hub cài đặt"},"p1":{"t":"Chatbot gói tháng (US$7)","b":"<b>Gói tháng · US$7/tháng</b> (chưa VAT)<br>• $0 trả trước · dùng thử 24 giờ rồi mới trả<br>• 3-trong-1 15 ngôn ngữ — chatbot trả lời tự động · chat trực tuyến · nhận email tự động<br>• 15 FAQ riêng của thương hiệu · cài bằng 1 dòng mã · 🎙️ hỏi bằng giọng nói · 🔊 đọc câu trả lời<br>• Tùy chọn miễn phí: nút KakaoTalk (Hàn Quốc) · WhatsApp (quốc tế)","c":"🎁 Bắt đầu dùng thử 24 giờ →","k":"7 9800 tháng gói chatbot giá"},"p2":{"t":"Danh thiếp số & link hub (US$19)","b":"<b>Bộ khởi đầu tự làm · US$19</b> (chưa VAT)<br>• Danh thiếp số 15 ngôn ngữ + link hub 5 liên kết 1+1<br>• Lưu danh bạ .vcf · mã QR · sản phẩm khởi đầu tự cài đặt<br>• Nâng lên Starter số 1 giá US$75 thì được trừ US$19","c":"Xem danh thiếp & link hub →","k":"danh thiếp hub liên kết 19 20000"},"p3":{"t":"Cài đặt riêng US$75 (một lần)","b":"<b>Cài đặt một lần · US$75</b> (chưa VAT)<br>• Chúng tôi phân tích website và thiết lập 30 FAQ theo ngành với luồng 15 ngôn ngữ<br>• Chúng tôi cài đặt (dán mã) · trả một lần · bàn giao sau khi hoàn thành<br>• Chọn nếu bạn không muốn trả hàng tháng","c":"Đăng ký cài đặt một lần →","k":"75 99000 cài đặt riêng một lần"},"c2":{"t":"🌍 15 ngôn ngữ & xuất khẩu","s":"Tự đổi ngôn ngữ · liên kết KakaoTalk·WhatsApp · 🎙️giọng nói·🔊đọc","i":"Chọn tính năng cho khách quốc tế bên dưới.","k":"15 ngôn ngữ toàn cầu xuất khẩu ngôn ngữ dịch"},"g1":{"t":"Tự động đổi ngôn ngữ (15 ngôn ngữ)","b":"Chúng tôi nhận diện ngôn ngữ trình duyệt của khách và trả lời ngay bằng 15 ngôn ngữ — Hàn, Anh, Nhật, Trung, Tây Ban Nha, Pháp, Hindi, Đức, Ả Rập, Bồ Đào Nha, Ý, Thái, Indonesia, Việt và Hà Lan.<br>• Khách cũng có thể tự chọn ngôn ngữ.<br>• Hỗ trợ hiển thị tiếng Ả Rập (RTL).","c":"🌐 Thử đổi ngôn ngữ trong bản demo →","k":"15 ngôn ngữ đổi ngôn ngữ dịch tự động"},"g2":{"t":"Liên kết KakaoTalk · WhatsApp","b":"Liên kết nút KakaoTalk (Hàn Quốc) và WhatsApp (quốc tế) là <b>tùy chọn miễn phí</b> khi có yêu cầu.<br>• Cuộc trò chuyện bắt đầu ở chatbot tiếp tục ngay trên KakaoTalk hoặc WhatsApp.<br>• Kênh và tài khoản phải mở dưới tên khách hàng.<br>• Chat trực tuyến (Tawk.to) và nhận email tự động đã có sẵn.","c":"Đăng ký tùy chọn miễn phí →","k":"kakaotalk whatsapp chat trực tuyến liên kết"},"g3":{"t":"🎙️ Hỏi bằng giọng nói · 🔊 đọc","b":"Hỏi bằng giọng nói không cần gõ và nghe câu trả lời được đọc lên.<br>• Dùng nhận dạng giọng nói tích hợp trong trình duyệt (Web Speech API) và đọc văn bản.<br>• Trình duyệt trong ứng dụng không hỗ trợ giọng nói sẽ tự chuyển sang gõ.","c":"🎙️ Hỏi bằng giọng nói trong demo →","k":"giọng nói micro đọc âm thanh"},"c3":{"t":"🎁 $0 trả trước · dùng thử 24 giờ","s":"Quy trình đăng ký · cài 1 dòng mã · thanh toán·hoàn tiền","i":"Chọn cách dùng thử trước 24 giờ.","k":"miễn phí dùng thử 24 giờ 0"},"t1":{"t":"Quy trình đăng ký (4 bước)","b":"<b>$0 trả trước · dùng thử trước 24 giờ</b><br>① Biểu mẫu 30 giây — chỉ cần ngành và địa chỉ website<br>② Chúng tôi gửi link dùng thử 24 giờ và cách cài qua email hoặc chat<br>③ Dán 1 dòng mã và dùng trong 24 giờ<br>④ Nếu thích, trả US$7/tháng hoặc US$75 cài đặt một lần","c":"🎁 Bắt đầu dùng thử 24 giờ →","k":"đăng ký bước cách dùng thử 24"},"t2":{"t":"Cài đặt bằng 1 dòng mã","b":"<b>Mã cài đặt chỉ 1 dòng.</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• Chạy trên mọi website có thể dán 1 dòng HTML (cửa hàng, phòng khám, trung tâm, site thương hiệu).<br>• Cho biết bạn dùng nền tảng nào, chúng tôi hướng dẫn cài đặt.","c":"Xem cách cài đặt →","k":"mã cài đặt script dòng"},"t3":{"t":"Thanh toán & hoàn tiền","b":"• Hàn Quốc — chuyển khoản (K bank) hoặc SmartStore (gửi link sau khi đăng ký) · hóa đơn thuế (số ĐKKD 601-03-37655)<br>• Quốc tế — PayPal (USD) · US$7/tháng · US$75 một lần<br>• Hoàn tiền toàn bộ trước khi nhận mã và cài đặt. Sau khi giao, lỗi của chúng tôi và link sai được sửa miễn phí.<br>• Tất cả giá chưa gồm VAT.","c":"Xem bảng giá →","k":"thanh toán hoàn tiền paypal ngân hàng"},"c4":{"t":"💬 Liên hệ 1:1 · email","s":"Để lại lời nhắn · câu hỏi thường gặp","i":"Chọn cách liên hệ với đội ngũ bên dưới.","k":"liên hệ đội ngũ tin nhắn email hỗ trợ"},"h1":{"t":"Để lại lời nhắn ngay","b":"Để lại biểu mẫu, đội ngũ trả lời qua email hoặc chat.<br>• Giờ trả lời: T2–T6 09:00–22:00 (KST) · tin cuối tuần, ban đêm được trả theo thứ tự.<br>• Nếu gấp, gửi email tới shortsevolve.ai@gmail.com.","c":"📝 Viết lời nhắn 30 giây →","k":"liên hệ tin nhắn biểu mẫu email"},"h2":{"t":"Câu hỏi thường gặp","b":"• <b>Có thật trả lời bằng 15 ngôn ngữ?</b> — Có, nhận diện ngôn ngữ trình duyệt và tự đổi.<br>• <b>Có phải AI tự viết câu trả lời?</b> — Không. FAQ thương hiệu hiển thị thành nút, câu ngoài danh sách chuyển cho người qua chat trực tuyến, email hoặc KakaoTalk.<br>• <b>Hoàn tiền thế nào?</b> — Hoàn toàn bộ trước khi nhận mã và cài đặt.<br>• Mười câu hỏi khác có trong FAQ bên dưới.","c":"Xem câu hỏi thường gặp →","k":"faq câu hỏi hoàn tiền"}},"nl":{"ui":{"online":"Online · antwoordt binnen enkele seconden","back":"⬅️ Terug","home":"🏠 Opnieuw beginnen","reco":"Ik vond het niet direct. Bedoelde u een van deze opties?","typing":"Antwoord wordt voorbereid","step":"Stap {n} van {total}","hint":"Kies hieronder.","ph":"Typ uw vraag (bijv. prijs, proefperiode)","send":"Versturen","crumbHome":"Start","after":"U bent terug bij het begin. Kies hieronder opnieuw."},"c1":{"t":"🏷️ Producten & prijzen","s":"Chatbot van 9.800 KRW · kaartje·hub 20.000 KRW · maatwerk installatie 99.000 KRW","i":"Kies het product waarvan u de prijs en inhoud wilt weten.","k":"prijs kosten product pakket chatbot kaartje hub installatie"},"p1":{"t":"Chatbot met maandabonnement (US$7)","b":"<b>Maandabonnement · US$7/maand</b> (excl. btw)<br>• $ 0 vooraf · probeer eerst 24 uur, betaal daarna<br>• 3-in-1 in 15 talen — chatbot met automatisch antwoord · livechat · automatische e-mailontvangst<br>• 15 FAQ voor uw merk · installatie met één regel code · 🎙️ vragen met uw stem · 🔊 antwoorden voorlezen<br>• Gratis optie: KakaoTalk-knop (Korea) · WhatsApp (wereldwijd)","c":"🎁 Mijn proefperiode van 24 uur starten →","k":"7 9800 maand abonnement chatbot prijs"},"p2":{"t":"Digitaal kaartje & linkhub (US$19)","b":"<b>Zelfstandige startset · US$19</b> (excl. btw)<br>• Digitaal kaartje in 15 talen + linkhub met 5 links 1+1<br>• Contact opslaan als .vcf · QR-code · instapproduct dat u zelf instelt<br>• Bij upgrade naar Starter nr. 1 van US$75 wordt US$19 in mindering gebracht","c":"Bekijk het kaartje & de linkhub →","k":"kaartje hub links 19 20000"},"p3":{"t":"Maatwerk installatie US$75 (eenmalig)","b":"<b>Eenmalige installatie · US$75</b> (excl. btw)<br>• Wij analyseren uw site en zetten 30 FAQ per branche op met stromen in 15 talen<br>• Wij doen de installatie (code plakken) · eenmalige betaling · overdracht na oplevering<br>• Kies dit als u liever niet maandelijks betaalt","c":"Eenmalige installatie aanvragen →","k":"75 99000 maatwerk installatie eenmalig"},"c2":{"t":"🌍 15 talen & export","s":"Automatische taalwissel · KakaoTalk·WhatsApp · 🎙️stem·🔊voorlezen","i":"Kies de functie voor internationale bezoekers.","k":"15 talen wereldwijd export taal vertaling"},"g1":{"t":"Automatische taalwissel (15 talen)","b":"We herkennen de browsertaal van de bezoeker en antwoorden direct in 15 talen — Koreaans, Engels, Japans, Chinees, Spaans, Frans, Hindi, Duits, Arabisch, Portugees, Italiaans, Thai, Indonesisch, Vietnamees en Nederlands.<br>• De bezoeker kan ook zelf de taal kiezen.<br>• Arabische weergave (RTL) wordt ondersteund.","c":"🌐 Probeer de taalwissel in de demo →","k":"15 talen taal wissel vertaling automatisch"},"g2":{"t":"KakaoTalk · WhatsApp koppelen","b":"De knopkoppeling van KakaoTalk (Korea) en WhatsApp (wereldwijd) is op verzoek een <b>gratis optie</b>.<br>• Een gesprek dat in de chatbot begint, loopt door in KakaoTalk of WhatsApp.<br>• Kanaal en account moeten op naam van de klant zijn geopend.<br>• Livechat (Tawk.to) en automatische e-mailontvangst zijn inbegrepen.","c":"Gratis optie aanvragen →","k":"kakaotalk whatsapp livechat koppelen"},"g3":{"t":"🎙️ Vragen met stem · 🔊 voorlezen","b":"Stel uw vraag met uw stem zonder te typen en hoor het antwoord voorlezen.<br>• Gebruikt spraakherkenning in de browser (Web Speech API) en voorleesfunctie.<br>• In in-app browsers zonder spraakherkenning schakelt het automatisch over op typen.","c":"🎙️ Stel een vraag met stem in de demo →","k":"stem microfoon voorlezen audio"},"c3":{"t":"🎁 $ 0 vooraf · proefperiode 24 uur","s":"Aanvraagstappen · installatie met één regel · betaling·terugbetaling","i":"Kies hoe u het eerst 24 uur wilt proberen.","k":"gratis proef 24 uur nul"},"t1":{"t":"Aanvraagstappen (4 stappen)","b":"<b>$ 0 vooraf · probeer eerst 24 uur</b><br>① Formulier van 30 seconden — alleen branche en siteadres<br>② We sturen per e-mail of chat de proeflink van 24 uur en de installatiegids<br>③ Plak één regel code en gebruik het 24 uur<br>④ Bevalt het? Betaal US$7/maand of US$75 eenmalige installatie","c":"🎁 Mijn proefperiode van 24 uur starten →","k":"aanvragen stappen hoe proef 24"},"t2":{"t":"Installatie met één regel code","b":"<b>De installatiecode is één regel.</b><br><code>&lt;script src=\"https://cdn.example.com/se-chatbot/YOUR-ID.js\" defer&gt;&lt;/script&gt;</code><br>• Werkt op elke site waar u één regel HTML kunt plakken (shops, klinieken, academies, merksites).<br>• Vertel welke builder of welk platform u gebruikt en we begeleiden de installatie.","c":"Bekijk de installatiegids →","k":"code installatie script regel"},"t3":{"t":"Betaling & terugbetaling","b":"• Korea — bankoverschrijving (K bank) of SmartStore (link na aanvraag) · factuur (nr. 601-03-37655)<br>• Internationaal — PayPal (USD) · US$7/maand · US$75 eenmalig<br>• Volledige terugbetaling vóór levering van code en installatie. Na levering herstellen we onze eigen fouten en verkeerde links gratis.<br>• Alle prijzen excl. btw.","c":"Bekijk de prijslijst →","k":"betaling terugbetaling paypal bank factuur"},"c4":{"t":"💬 1:1-contact · e-mail","s":"Laat een bericht achter · veelgestelde vragen","i":"Kies hoe u ons team bereikt.","k":"contact team bericht e-mail support"},"h1":{"t":"Laat nu een bericht achter","b":"Laat het formulier achter en ons team antwoordt per e-mail of chat.<br>• Reactietijd: ma–vr 09:00–22:00 (KST) · berichten in het weekend en 's nachts worden op volgorde beantwoord.<br>• Haast? Mail naar shortsevolve.ai@gmail.com.","c":"📝 Schrijf een bericht van 30 seconden →","k":"contact bericht formulier e-mail"},"h2":{"t":"Veelgestelde vragen","b":"• <b>Antwoordt het echt in 15 talen?</b> — Ja, het herkent de browsertaal en schakelt automatisch.<br>• <b>Schrijft AI de antwoorden?</b> — Nee. Het toont de FAQ van uw merk als knoppen; wat niet in de lijst staat, gaat naar livechat, e-mail of KakaoTalk.<br>• <b>Hoe werkt terugbetaling?</b> — Volledig vóór code en installatie.<br>• Tien extra vragen staan in de FAQ hieronder.","c":"Open de veelgestelde vragen →","k":"faq vragen terugbetaling"}}};
+
   function getContent() {
     var pack = PACKS[LANG] || EN;
     return pack[CTX] || pack.general;
@@ -1382,10 +1385,46 @@
     '.sechat-opt.sechat-opt--live:hover{background:linear-gradient(135deg,#0E6B52 0%,#12916A 65%,#16B878 100%); border-color:#34D399}' +
     '.sechat-msg.me{background:linear-gradient(135deg,#E5C76B,#C9A24D); color:#14251E; font-weight:800}' +
     '.sechat-root[data-lang="ar"] .sechat-panel,.sechat-root[data-lang="ar"] .sechat-msg,.sechat-root[data-lang="ar"] .sechat-opt{text-align:right}' +
+    '.sechat-crumb{flex:0 0 auto;display:flex;align-items:center;gap:3px;padding:5px 12px;background:#061F19;border-bottom:1px solid rgba(242,251,247,.08);font-size:10.5px;color:#9CC7B6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:26px}' +
+    '.sechat-crumb[hidden]{display:none}' +
+    '.sechat-crumb .sc-sep{opacity:.5;margin:0 2px;flex:0 0 auto}' +
+    '.sechat-crumb .sc-cur{color:#F6F1E3;font-weight:800;overflow:hidden;text-overflow:ellipsis}' +
+    '.sechat-crumb .sc-step{margin-inline-start:auto;flex:0 0 auto;font-variant-numeric:tabular-nums;padding:0 6px;border-radius:999px;border:1px solid rgba(229,199,107,.45);color:#F6E7B8;font-weight:800;font-size:9.5px}' +
+    '.sechat-opts--cats{gap:6px}' +
+    '.sechat-cat{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 10px;border-radius:12px;border:1px solid rgba(229,199,107,.30);background:rgba(234,251,243,.05);color:#F2FBF7;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.3;cursor:pointer;min-height:44px;transition:background .15s ease,border-color .15s ease}' +
+    '.sechat-cat:hover{background:rgba(229,199,107,.14);border-color:rgba(229,199,107,.55)}' +
+    '.sechat-cat:focus-visible{outline:2px solid #E5C76B;outline-offset:2px}' +
+    '.sechat-cat-i{flex:0 0 auto;font-size:16px;line-height:1}' +
+    '.sechat-cat-t{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}' +
+    '.sechat-cat-t b{font-size:12.5px;font-weight:800}' +
+    '.sechat-cat-t small{font-size:10.5px;font-weight:600;color:#9CC7B6;line-height:1.35;word-break:keep-all}' +
+    '.sechat-cat-a{flex:0 0 auto;color:#E5C76B;font-weight:800}' +
+    '.sechat-opts--sub{gap:6px}' +
+    '.sechat-sub{justify-content:space-between;gap:8px;padding:9px 11px;min-height:42px;border-radius:11px}' +
+    '.sechat-nav{display:flex;flex-wrap:wrap;gap:6px}' +
+    '.sechat-navbtn{display:inline-flex;align-items:center;min-height:36px;padding:6px 11px;border-radius:999px;border:1px solid rgba(242,251,247,.22);background:rgba(242,251,247,.05);color:#D6EFE6;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}' +
+    '.sechat-navbtn:hover{background:rgba(242,251,247,.12)}' +
+    '.sechat-navbtn:focus-visible{outline:2px solid #E5C76B;outline-offset:2px}' +
+    '.sechat-typing{padding:10px 12px}' +
+    '.sechat-dots{display:inline-flex;align-items:center;gap:4px}' +
+    '.sechat-dots i{width:6px;height:6px;border-radius:50%;background:#9CC7B6;display:block;animation:sechatBlink 1s infinite ease-in-out}' +
+    '.sechat-dots i:nth-child(2){animation-delay:.15s}' +
+    '.sechat-dots i:nth-child(3){animation-delay:.3s}' +
+    '@keyframes sechatBlink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}' +
+    '.sechat-leaf-t{font-weight:800;color:#F6E7B8}' +
+    '.sechat-msg code{display:block;margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(6,31,25,.6);border:1px solid rgba(229,199,107,.25);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:#F6E7B8;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;unicode-bidi:embed}' +
+    '.sechat-compose{display:flex;align-items:center;gap:6px;margin-bottom:7px}' +
+    '.sechat-inp{flex:1 1 auto;min-width:0;height:38px;border-radius:10px;border:1px solid rgba(242,251,247,.2);background:rgba(242,251,247,.06);color:#F2FBF7;padding:0 10px;font-size:12.5px;font-family:inherit}' +
+    '.sechat-inp::placeholder{color:#8FBFAD}' +
+    '.sechat-inp:focus-visible{outline:2px solid #E5C76B;outline-offset:1px}' +
+    '.sechat-sendbtn{flex:0 0 auto;min-height:38px;padding:0 11px;border-radius:10px;border:1px solid rgba(52,211,153,.6);background:#0E6B52;color:#F2FBF7;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}' +
+    '.sechat-root[data-lang="ar"] .sechat-cat,.sechat-root[data-lang="ar"] .sechat-sub{flex-direction:row}' +
+    '@media (max-width:600px){.sechat-crumb{font-size:10px;padding:4px 10px}.sechat-cat{padding:8px 9px;min-height:42px}.sechat-compose{gap:5px}.sechat-inp{height:36px;font-size:12px}.sechat-sendbtn{min-height:36px;padding:0 9px}}' +
     '@media (prefers-reduced-motion:reduce){.sechat-panel{animation:none}.sechat-fab{transition:none}}';
 
   /* ── 상태 ─────────────────────────────────────────────── */
-  var root, fab, panel, bodyEl, lastLang = LANG;
+  var root, fab, panel, bodyEl, crumbEl, lastLang = LANG;
+  var treePath = [], treeSeq = 0, treeObj = null;
 
   function el(tag, cls, html) {
     var n = document.createElement(tag);
@@ -1449,8 +1488,27 @@
     footLive.id = 'sechatFootLive';
     footLive.innerHTML = '<span class="sechat-foot-ic" aria-hidden="true">💬</span><span class="sechat-foot-tx"></span><span class="sechat-foot-ar" aria-hidden="true">→</span>';
     footLive.addEventListener('click', function () { openLiveChat(); });
+    var compose = el('div', 'sechat-compose');
+    var inpC = el('input', 'sechat-inp');
+    inpC.id = 'sechatInput';
+    inpC.type = 'text';
+    inpC.maxLength = 140;
+    inpC.setAttribute('autocomplete', 'off');
+    inpC.setAttribute('enterkeyhint', 'send');
+    var sendC = el('button', 'sechat-sendbtn');
+    sendC.type = 'button';
+    sendC.id = 'sechatSend';
+    sendC.addEventListener('click', function () { sendTyped(); });
+    inpC.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.keyCode === 13) { ev.preventDefault(); sendTyped(); } });
+    compose.appendChild(inpC);
+    compose.appendChild(sendC);
+    foot.appendChild(compose);
     foot.appendChild(footLive);
     panel.appendChild(head);
+    crumbEl = el('div', 'sechat-crumb');
+    crumbEl.id = 'sechatCrumb';
+    crumbEl.hidden = true;
+    panel.appendChild(crumbEl);
     panel.appendChild(bodyEl);
     panel.appendChild(foot);
 
@@ -1478,6 +1536,10 @@
       footLiveEl.querySelector('.sechat-foot-tx').textContent = liveCta();
       footLiveEl.setAttribute('aria-label', c.foot);
     }
+    var inpC = panel.querySelector('#sechatInput');
+    if (inpC) { var ph = getTree().ui.ph; inpC.setAttribute('placeholder', ph); inpC.setAttribute('aria-label', ph); }
+    var sendC = panel.querySelector('#sechatSend');
+    if (sendC) sendC.textContent = getTree().ui.send;
     panel.querySelector('.sechat-close').setAttribute('aria-label', c.close);
   }
 
@@ -1501,67 +1563,353 @@
     return m;
   }
 
-  function addOptions(withTopLabel) {
-    var c = getContent();
-    /* 이전 선택지 블록은 지우고 항상 '지금 고를 수 있는' 최신 선택지 한 벌만 남긴다 (모바일 대화 영역 확보) */
+  /* ══════════ 다단계 시나리오 트리 엔진 (1 대분류 → 2 세부 → 3 요약 카드·CTA) ══════════ */
+  function shortOf(t) { var i = String(t).indexOf(' '); return i > 0 ? String(t).slice(i + 1) : String(t); }
+  function emojiOf(t) { var i = String(t).indexOf(' '); return i > 0 ? String(t).slice(0, i) : ''; }
+
+  function chatbotHref(hash, pkg) {
+    var q = [];
+    if (LANG !== 'ko') q.push('lang=' + LANG);
+    if (pkg) q.push('pkg=' + pkg);
+    return '/chatbot/' + (q.length ? ('?' + q.join('&')) : '') + (hash || '');
+  }
+
+  function ctaFor(id) {
+    var dealsCtx = (CTX === 'deals');
+    if (id === 'p1') return dealsCtx ? { act: 'deals' } : { href: chatbotHref('#order', '1') };
+    if (id === 'p2') return { href: (LANG === 'ko') ? '/deals/' : ('/deals/' + LANG + '/') };
+    if (id === 'p3') return dealsCtx ? { act: 'deals' } : { href: chatbotHref('#order', '2') };
+    if (id === 'g1') return { href: chatbotHref('#demo') };
+    if (id === 'g2') return dealsCtx ? { act: 'deals' } : { href: chatbotHref('#order') };
+    if (id === 'g3') return { href: chatbotHref('#demo') };
+    if (id === 't1') return dealsCtx ? { act: 'deals' } : { href: chatbotHref('#order', '1') };
+    if (id === 't2') return { href: chatbotHref('#how') };
+    if (id === 't3') return { href: chatbotHref('#pricing') };
+    if (id === 'h1') return dealsCtx ? { act: 'deals' } : { act: 'consult' };
+    if (id === 'h2') return { act: 'scrollFaqLocal' };
+    return null;
+  }
+
+  function buildTree() {
+    var src = SE_TREE[LANG] || SE_TREE.en;
+    var nodes = {};
+    var id;
+    for (id in src) {
+      if (id === 'ui') continue;
+      var nd = src[id];
+      nodes[id] = { id: id, t: nd.t, s: nd.s || '', i: nd.i || '', b: nd.b || '', k: nd.k || '', c: nd.c || '', kids: [] };
+    }
+    nodes.c1.kids = ['p1', 'p2', 'p3'];
+    nodes.c2.kids = ['g1', 'g2', 'g3'];
+    nodes.c3.kids = ['t1', 't2', 't3'];
+    nodes.c4.kids = ['h1', 'h2'];
+    nodes.p1.cta = ctaFor('p1'); nodes.p2.cta = ctaFor('p2'); nodes.p3.cta = ctaFor('p3');
+    nodes.g1.cta = ctaFor('g1'); nodes.g2.cta = ctaFor('g2'); nodes.g3.cta = ctaFor('g3');
+    nodes.t1.cta = ctaFor('t1'); nodes.t2.cta = ctaFor('t2'); nodes.t3.cta = ctaFor('t3');
+    nodes.h1.cta = ctaFor('h1'); nodes.h2.cta = ctaFor('h2');
+    ['p1', 'p2', 'p3', 'g1', 'g2', 'g3', 't1', 't2', 't3', 'h1', 'h2'].forEach(function (lid) {
+      if (nodes[lid] && nodes[lid].cta && !nodes[lid].cta.label) nodes[lid].cta.label = nodes[lid].c;
+    });
+
+    var pack = PACKS[LANG] || PACKS.en;
+    var ctxPack = pack[CTX] || pack.general;
+    var ctxItems = (ctxPack && ctxPack.items) ? ctxPack.items : [];
+    function fromItem(nid, it) {
+      var a0 = (it.act && it.act.length) ? it.act[0] : null;
+      return { id: nid, t: it.q, s: '', i: '', b: it.a, k: '', c: a0 ? a0.label : '', kids: [], cta: a0 ? { label: a0.label, act: a0.act, href: a0.href } : null };
+    }
+    var isCtx1 = (CTX === 'deals' || CTX === 'partner' || (CTX === 'builder' && (LANG === 'ko' || LANG === 'en')) || (CTX === 'hospital' && LANG === 'ko'));
+    if (isCtx1 && ctxItems.length >= 3) {
+      var ks = [];
+      for (var xi = 0; xi < 3; xi++) {
+        var xid = 'x' + (xi + 1);
+        nodes[xid] = fromItem(xid, ctxItems[xi]);
+        ks.push(xid);
+      }
+      nodes.c1.kids = ks;
+    } else {
+      /* 스튜디오 영상 패키지 안내 — 기존 general 팩의 첫 항목을 4번째 세부로 유지 */
+      var gi = (pack.general && pack.general.items) ? pack.general.items[0] : null;
+      if (gi) {
+        nodes.p4 = fromItem('p4', gi);
+        nodes.p4.t = '🎬 ' + nodes.p4.t;
+        if (nodes.c1.kids.indexOf('p4') === -1) nodes.c1.kids.push('p4');
+      }
+    }
+    return { ui: src.ui, nodes: nodes };
+  }
+
+  function getTree() {
+    if (!treeObj) treeObj = buildTree();
+    return treeObj;
+  }
+
+  function removeBlocks() {
     try {
-      var oldOpts = bodyEl.querySelectorAll('.sechat-opts, .sechat-other');
-      for (var oi = 0; oi < oldOpts.length; oi++) {
-        if (oldOpts[oi].parentNode) oldOpts[oi].parentNode.removeChild(oldOpts[oi]);
+      var old = bodyEl.querySelectorAll('.sechat-blk');
+      for (var i = 0; i < old.length; i++) {
+        if (old[i].parentNode) old[i].parentNode.removeChild(old[i]);
       }
     } catch (e) {}
-    if (withTopLabel) {
-      var o = el('div', 'sechat-other', c.other);
-      bodyEl.appendChild(o);
-    }
-    var wrap = el('div', 'sechat-opts');
-    c.items.forEach(function (it, i) {
-      var b = el('button', 'sechat-opt' + (it.live ? ' sechat-opt--live' : ''));
+  }
+
+  function addTyping() {
+    var row = el('div', 'sechat-msg bot sechat-typing');
+    row.setAttribute('role', 'status');
+    row.setAttribute('aria-label', getTree().ui.typing);
+    row.innerHTML = '<span class="sechat-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+    bodyEl.appendChild(row);
+    scrollBody();
+    return row;
+  }
+
+  function crumbs() {
+    if (!crumbEl) return;
+    var ui = getTree().ui;
+    var sep = '<span class="sc-sep" aria-hidden="true">›</span>';
+    var h = '<span class="sc-home">' + escapeHtml(ui.crumbHome) + '</span>';
+    if (treePath.length >= 1) h += sep + '<span>' + escapeHtml(shortOf(getTree().nodes[treePath[0]].t)) + '</span>';
+    if (treePath.length >= 2) h += sep + '<span class="sc-cur">' + escapeHtml(getTree().nodes[treePath[1]].t) + '</span>';
+    var n = Math.min(treePath.length + 1, 3);
+    h += '<span class="sc-step">' + escapeHtml(String(ui.step).replace('{n}', String(n)).replace('{total}', '3')) + '</span>';
+    crumbEl.innerHTML = h;
+    crumbEl.hidden = false;
+  }
+
+  function renderRootOptions() {
+    removeBlocks();
+    var t = getTree();
+    var wrap = el('div', 'sechat-blk sechat-opts sechat-opts--cats');
+    ['c1', 'c2', 'c3', 'c4'].forEach(function (id) {
+      var n = t.nodes[id];
+      if (!n) return;
+      var b = el('button', 'sechat-cat');
       b.type = 'button';
-      b.setAttribute('role', 'button');
-      b.innerHTML = '<span class="sechat-opt-n">' + (i + 1) + '</span><span class="sechat-opt-t"></span><span class="sechat-opt-a" aria-hidden="true">→</span>';
-      b.querySelector('.sechat-opt-t').textContent = it.q;
-      b.addEventListener('click', function () { pick(i); });
+      b.setAttribute('data-cat', id);
+      b.innerHTML = '<span class="sechat-cat-i" aria-hidden="true"></span><span class="sechat-cat-t"><b></b><small></small></span><span class="sechat-cat-a" aria-hidden="true">→</span>';
+      b.querySelector('.sechat-cat-i').textContent = emojiOf(n.t);
+      b.querySelector('b').textContent = shortOf(n.t);
+      b.querySelector('small').textContent = n.s;
+      b.addEventListener('click', function () { goNode([id], { userLabel: shortOf(n.t) }); });
       wrap.appendChild(b);
     });
     bodyEl.appendChild(wrap);
+    scrollBody();
   }
 
-  function pick(i) {
-    var c = getContent();
-    var it = c.items[i];
-    if (!it) return;
-    addMsg(escapeHtml(it.q), 'me');
-    var botMsg = addMsg(it.a, 'bot');
-    var actList = (it.act && it.act.length) ? it.act.slice() : [];
-    var hasTawk = false;
-    for (var ai = 0; ai < actList.length; ai++) { if (actList[ai].act === 'tawk') { hasTawk = true; break; } }
-    /* tawk 버튼이 없는 답변에도 담당자 실시간 1:1 채팅 이동 버튼을 붙인다 (전 언어 공통) */
-    if (!it.live && !hasTawk) actList.push({ label: liveCta(), act: 'tawk', liveStyle: true });
-    if (actList.length) {
-      var acts = el('div', 'sechat-acts');
-      actList.forEach(function (a) {
-        if (a.href) {
-          var l = el('a', 'sechat-act' + (a.primary ? ' primary' : ''));
-          l.href = a.href;
-          l.textContent = a.label;
-          acts.appendChild(l);
-        } else {
-          var b = el('button', 'sechat-act' + (a.primary ? ' primary' : '') + (a.liveStyle ? ' sechat-act--live' : ''));
+  function addNavRow() {
+    if (!treePath.length) return;
+    var ui = getTree().ui;
+    var nav = el('div', 'sechat-blk sechat-nav');
+    var back = el('button', 'sechat-navbtn sechat-nav-back');
+    back.type = 'button';
+    back.textContent = ui.back;
+    back.addEventListener('click', goBack);
+    var home = el('button', 'sechat-navbtn sechat-nav-home');
+    home.type = 'button';
+    home.textContent = ui.home;
+    home.addEventListener('click', goHome);
+    nav.appendChild(back);
+    nav.appendChild(home);
+    bodyEl.appendChild(nav);
+    scrollBody();
+  }
+
+  function leafParent(id) {
+    if (id === 'p1' || id === 'p2' || id === 'p3' || id === 'p4' || id.charAt(0) === 'x') return 'c1';
+    if (id.charAt(0) === 'g') return 'c2';
+    if (id.charAt(0) === 't') return 'c3';
+    if (id.charAt(0) === 'h') return 'c4';
+    return 'c1';
+  }
+
+  function goNode(p, opts) {
+    opts = opts || {};
+    var t = getTree();
+    var n = t.nodes[p[p.length - 1]];
+    if (!n) return;
+    treePath = p.slice();
+    removeBlocks();
+    treeSeq++;
+    var seq = treeSeq;
+    if (opts.userLabel != null) addMsg(escapeHtml(opts.userLabel), 'me');
+    crumbs();
+    var typing = addTyping();
+    window.setTimeout(function () {
+      if (seq !== treeSeq) return;
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      if (n.kids && n.kids.length) {
+        var msgC = addMsg(escapeHtml(n.i), 'bot');
+        var wrap = el('div', 'sechat-blk sechat-opts sechat-opts--sub');
+        n.kids.forEach(function (kid) {
+          var kn = t.nodes[kid];
+          if (!kn) return;
+          var b = el('button', 'sechat-opt sechat-sub');
           b.type = 'button';
-          b.textContent = a.liveStyle ? ('💬 ' + a.label + ' →') : a.label;
-          b.addEventListener('click', function () { runAct(a.act); });
-          acts.appendChild(b);
+          b.setAttribute('data-kid', kid);
+          b.innerHTML = '<span class="sechat-opt-t"></span><span class="sechat-opt-a" aria-hidden="true">→</span>';
+          b.querySelector('.sechat-opt-t').textContent = kn.t;
+          b.addEventListener('click', function () { goNode(p.concat([kid]), { userLabel: kn.t }); });
+          wrap.appendChild(b);
+        });
+        bodyEl.appendChild(wrap);
+        addNavRow();
+        scrollToMsg(msgC);
+      } else {
+        var msgL = addMsg('<span class="sechat-leaf-t">' + escapeHtml(n.t) + '</span><br>' + n.b, 'bot');
+        if (n.cta) {
+          var acts = el('div', 'sechat-blk sechat-acts');
+          if (n.cta.href) {
+            var a = el('a', 'sechat-act primary');
+            a.href = n.cta.href;
+            a.textContent = n.cta.label;
+            acts.appendChild(a);
+          } else {
+            var b2 = el('button', 'sechat-act primary');
+            b2.type = 'button';
+            b2.textContent = n.cta.label;
+            b2.addEventListener('click', function () { runAct(n.cta.act); });
+            acts.appendChild(b2);
+          }
+          var live = el('button', 'sechat-act sechat-act--live');
+          live.type = 'button';
+          live.textContent = '💬 ' + liveCta();
+          live.addEventListener('click', function () { openLiveChat(); });
+          acts.appendChild(live);
+          bodyEl.appendChild(acts);
         }
+        addNavRow();
+        scrollToMsg(msgL);
+      }
+      if (root) root.setAttribute('data-active', '1');
+    }, 250);
+  }
+
+  function goBack() {
+    if (!treePath.length) return;
+    if (treePath.length <= 1) { goHome(); return; }
+    goNode(treePath.slice(0, -1), {});
+  }
+
+  function goHome() {
+    treePath = [];
+    treeSeq++;
+    removeBlocks();
+    crumbs();
+    var seq = treeSeq;
+    var typing = addTyping();
+    window.setTimeout(function () {
+      if (seq !== treeSeq) return;
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      addMsg(escapeHtml(getTree().ui.after), 'bot');
+      renderRootOptions();
+    }, 250);
+  }
+
+  function normStr(sx) {
+    return String(sx == null ? '' : sx).toLowerCase()
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/[\ud800-\udfff]/g, ' ')
+      .replace(/[^0-9a-z\u00c0-\u024f\u0370-\u1fff\u3040-\uffff]+/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  function heapScore(text, hay) {
+    var src = normStr(text);
+    if (!src || !hay) return 0;
+    var toks = src.split(' ');
+    var sc = 0, i, j;
+    for (i = 0; i < toks.length; i++) {
+      var tk = toks[i];
+      var minL = /^[a-z]+$/.test(tk) ? 4 : 2;
+      if (tk.length >= minL && hay.indexOf(tk) > -1) sc += (tk.length >= 4 ? 5 : 3);
+    }
+    var grams = {};
+    for (i = 0; i < toks.length; i++) {
+      var t2 = toks[i];
+      if (t2.length < 2) continue;
+      if (/^[a-z]+$/.test(t2) && t2.length < 4) continue;
+      for (j = 0; j < t2.length - 1; j++) grams[t2.substr(j, 2)] = 1;
+    }
+    for (var g in grams) {
+      if (Object.prototype.hasOwnProperty.call(grams, g) && hay.indexOf(g) > -1) sc += 1;
+    }
+    return sc;
+  }
+
+  function rankInput(text) {
+    var t = getTree();
+    var ranked = [];
+    for (var id in t.nodes) {
+      if (!Object.prototype.hasOwnProperty.call(t.nodes, id)) continue;
+      var n = t.nodes[id];
+      if (!n.kids.length && !n.b) continue;
+      var hay = normStr([n.t, n.s, n.i, n.b, n.k].join(' '));
+      ranked.push({ id: id, score: heapScore(text, hay) });
+    }
+    ranked.sort(function (a, b) { return b.score - a.score; });
+    return ranked;
+  }
+
+  function showReco(ranked) {
+    removeBlocks();
+    treeSeq++;
+    var seq = treeSeq;
+    var typing = addTyping();
+    window.setTimeout(function () {
+      if (seq !== treeSeq) return;
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      var t = getTree();
+      var msg = addMsg(escapeHtml(t.ui.reco), 'bot');
+      var picks = [];
+      for (var i = 0; i < ranked.length && picks.length < 3; i++) {
+        var r = ranked[i];
+        if (r.score > 0 && r.id.charAt(0) !== 'c' && t.nodes[r.id] && picks.indexOf(r.id) === -1) picks.push(r.id);
+      }
+      var defs = ['p1', 't1', 'h1'];
+      for (var j = 0; j < defs.length && picks.length < 3; j++) {
+        if (picks.indexOf(defs[j]) === -1 && t.nodes[defs[j]]) picks.push(defs[j]);
+      }
+      var wrap = el('div', 'sechat-blk sechat-opts sechat-opts--sub');
+      picks.forEach(function (id) {
+        var kn = t.nodes[id];
+        if (!kn) return;
+        var b = el('button', 'sechat-opt sechat-sub');
+        b.type = 'button';
+        b.setAttribute('data-reco', id);
+        b.innerHTML = '<span class="sechat-opt-t"></span><span class="sechat-opt-a" aria-hidden="true">→</span>';
+        b.querySelector('.sechat-opt-t').textContent = kn.t;
+        b.addEventListener('click', function () { goNode([leafParent(id), id], { userLabel: kn.t }); });
+        wrap.appendChild(b);
       });
-      bodyEl.appendChild(acts);
+      bodyEl.appendChild(wrap);
+      addNavRow();
+      if (root) root.setAttribute('data-active', '1');
+      scrollToMsg(msg);
+    }, 250);
+  }
+
+  function handleSearch(text) {
+    var q = String(text == null ? '' : text).trim();
+    if (!q) return;
+    addMsg(escapeHtml(q), 'me');
+    var ranked = rankInput(q);
+    var top = ranked[0];
+    if (top && top.score >= 3) {
+      if (top.id.charAt(0) === 'c' && top.id.length === 2) goNode([top.id], {});
+      else goNode([leafParent(top.id), top.id], {});
+    } else {
+      showReco(ranked);
     }
-    addOptions(true);
-    if (root) root.setAttribute('data-active', '1');
-    scrollToMsg(botMsg);
-    if (it.live) {
-      window.setTimeout(function () { openLiveChat(); }, 420);
-    }
+  }
+
+  function sendTyped() {
+    var inp = panel ? panel.querySelector('#sechatInput') : null;
+    if (!inp) return;
+    var v = inp.value || '';
+    if (!v.trim()) return;
+    inp.value = '';
+    handleSearch(v);
   }
 
   function escapeHtml(s) {
@@ -1583,7 +1931,15 @@
       if (!clickOrScroll('[data-consult-open]')) {
         var c = document.getElementById('consult');
         if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.location.href = chatbotHref('#order');
       }
+      return;
+    }
+    if (act === 'scrollFaqLocal') {
+      closePanel();
+      var fq = document.getElementById('faq');
+      if (fq) fq.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.location.href = chatbotHref('#faq');
       return;
     }
     if (act === 'deals') {
@@ -1635,13 +1991,17 @@
     if (root) setBottom(baseBottom);
     fab.setAttribute('aria-expanded', 'true');
     fab.style.display = 'none';
+    treeObj = null;
     bodyEl.innerHTML = '';
+    treePath = [];
+    treeSeq++;
     var c = getContent();
     addMsg(c.greet, 'bot');
-    addOptions(false);
+    renderRootOptions();
+    crumbs();
     paintChrome();
     scrollBody();
-    try { var first = bodyEl.querySelector('.sechat-opt'); if (first) first.focus({ preventScroll: true }); } catch (e) {}
+    try { var first = bodyEl.querySelector('.sechat-cat'); if (first) first.focus({ preventScroll: true }); } catch (e) {}
   }
   function closePanel() {
     if (!panel || panel.hidden) return;
@@ -1883,6 +2243,7 @@
           if (nl === lastLang) return;
           lastLang = nl;
           LANG = nl;
+          treeObj = null;
           paintChrome();
           if (panel && !panel.hidden) openPanel();
         });

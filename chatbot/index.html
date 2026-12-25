@@ -164,7 +164,7 @@
   .dp-brand strong{font-size:12.5px;font-weight:900;letter-spacing:.03em;color:#F6F1E3}
   .dp-brand span{font-size:10.5px;color:#B5DCCE}
   .dp-reset{margin-inline-start:auto;flex:0 0 auto;width:30px;height:30px;border-radius:999px;border:1px solid rgba(242,251,247,.2);background:rgba(242,251,247,.06);color:#EAFBF3;font-size:14px;cursor:pointer;padding:0}
-  .dp-body{height:292px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:7px;background:#07261E;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .dp-body{height:340px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:7px;background:#07261E;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .dp-msg{max-width:94%;display:flex;align-items:flex-end;gap:6px;font-size:12.5px;line-height:1.58;word-break:keep-all;overflow-wrap:anywhere}
   .dp-msg .tx{padding:8px 11px;border-radius:13px;min-width:0}
   .dp-msg.bot{align-self:flex-start}
@@ -185,6 +185,45 @@
   .dp-foot{padding:6px 10px;background:#061F19;border-top:1px solid rgba(242,251,247,.06);font-size:10.5px;color:#8FBFAD;text-align:center}
   .demo-note{margin:9px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.5}
   .demo-voice-note{margin:6px 2px 0;padding:8px 10px;border-radius:10px;background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--amber);font-size:11.5px;font-weight:700;line-height:1.5}
+
+  .dp-badgeline{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .dp-online{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#A7F3D0;white-space:nowrap}
+  .dp-online i{width:6px;height:6px;border-radius:50%;background:#34D399;display:inline-block;box-shadow:0 0 0 2px rgba(52,211,153,.22)}
+  .dp-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 12px;background:#061F19;border-bottom:1px solid rgba(242,251,247,.08);font-size:10.5px;color:#9CC7B6;min-height:28px}
+  .dp-crumbs{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dp-crumbs .c-sep{margin:0 4px;opacity:.5}
+  .dp-crumbs .c-cur{color:#F6F1E3;font-weight:800}
+  .dp-step{flex:0 0 auto;font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:999px;border:1px solid rgba(229,199,107,.45);color:#F6E7B8;font-weight:800;font-size:10px;white-space:nowrap}
+  .dp-opts--cats{flex-direction:column;gap:6px;width:100%}
+  .dp-cat{display:flex;align-items:center;gap:8px;width:100%;text-align:start;padding:8px 10px;border-radius:12px;border:1px solid rgba(229,199,107,.35);background:rgba(234,251,243,.05);color:#F2FBF7;font-family:inherit;cursor:pointer;min-height:44px}
+  .dp-cat:hover{background:rgba(229,199,107,.15);border-color:rgba(229,199,107,.6)}
+  .dp-cat .ci{flex:0 0 auto;font-size:16px;line-height:1}
+  .dp-cat .ct{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+  .dp-cat .ct b{font-size:12.5px;font-weight:800;line-height:1.3}
+  .dp-cat .ct small{font-size:10.5px;color:#9CC7B6;line-height:1.35;font-weight:600}
+  .dp-cat .ca{flex:0 0 auto;color:#E5C76B;font-weight:800}
+  .dp-opts--sub{flex-direction:column;gap:6px;width:100%}
+  .dp-opt--sub{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border-radius:11px;padding:9px 11px;font-size:12px;min-height:42px;text-align:start}
+  .dp-opt--sub .oa{flex:0 0 auto;color:#E5C76B;font-weight:800}
+  .dp-acts{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:96%}
+  .dp-act{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border-radius:11px;border:1px solid #E5C76B;background:linear-gradient(135deg,#E5C76B,#C9A24D);color:#14251E;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;text-align:start;line-height:1.3}
+  .dp-act:hover{background:linear-gradient(135deg,#F0D98A,#D6B25E)}
+  .dp-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .dp-nav-btn{display:inline-flex;align-items:center;min-height:36px;padding:6px 11px;border-radius:999px;border:1px solid rgba(242,251,247,.22);background:rgba(242,251,247,.05);color:#D6EFE6;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .dp-nav-btn:hover{background:rgba(242,251,247,.12)}
+  .dp-dots{display:inline-flex;align-items:center;gap:4px;padding:10px 12px}
+  .dp-dots i{width:6px;height:6px;border-radius:50%;background:#9CC7B6;display:block;animation:dpBlink 1s infinite ease-in-out}
+  .dp-dots i:nth-child(2){animation-delay:.15s}
+  .dp-dots i:nth-child(3){animation-delay:.3s}
+  @keyframes dpBlink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+  .dp-ct{font-weight:800;color:#F6E7B8}
+  .dp-msg .tx code{display:block;margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(6,31,25,.6);border:1px solid rgba(229,199,107,.25);font-family:var(--mono);font-size:10.5px;color:#F6E7B8;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;unicode-bidi:embed}
+  .dp-cat:focus-visible,.dp-opt--sub:focus-visible,.dp-act:focus-visible,.dp-nav-btn:focus-visible{outline:2px solid #E5C76B;outline-offset:2px}
+  html[dir="rtl"] .dp-cat,html[dir="rtl"] .dp-opt--sub,html[dir="rtl"] .dp-msg .tx{text-align:right}
+  html[dir="rtl"] .dp-opt--sub,html[dir="rtl"] .dp-cat{flex-direction:row}
+  @media (max-width:420px){
+    .dp-offline{display:none}
+  }
 
   /* sections */
   section{padding:66px 0 0;scroll-margin-top:80px}
@@ -340,7 +379,7 @@
     .row2{grid-template-columns:minmax(0,1fr)}
     .fm-card{padding:22px 16px}
     .pkg{padding:22px 18px}
-    .dp-body{height:250px}
+    .dp-body{height:320px}
     .demo{padding:12px}
   }
   @media (max-width:420px){
@@ -444,9 +483,10 @@
           <div class="dp" role="group" aria-label="Chatbot live demo">
             <div class="dp-head">
               <span class="dp-ava" aria-hidden="true">SE</span>
-              <div class="dp-brand"><strong>SHORTS EVOLVE</strong><span id="dpBadge">상담 안내</span></div>
+              <div class="dp-brand"><strong>SHORTS EVOLVE</strong><span class="dp-badgeline"><span id="dpBadge" class="dp-badge">15개국어</span><span class="dp-online" id="dpStatus"><i aria-hidden="true"></i><span>온라인 · 보통 몇 초 안에 답변</span></span></span></div>
               <button class="dp-reset" id="dpReset" type="button" aria-label="처음부터" data-i18n-aria="demo.reset">↺</button>
             </div>
+            <div class="dp-bar"><span class="dp-crumbs" id="dpCrumb" aria-live="polite"></span><span class="dp-step" id="dpStep"></span></div>
             <div class="dp-body" id="dpBody" aria-live="polite"></div>
             <div class="dp-input">
               <button class="dp-mic" id="dpMic" type="button" aria-pressed="false">🎙️<span id="dpMicTx">말로 묻기</span></button>
@@ -768,12 +808,21 @@
   function setMeta(id, val) { var el = $(id); if (el && val) el.setAttribute('content', val); }
   function currency() { return cur === 'ko' ? 'ko' : 'usd'; }
 
-  /* ══════════ DEMO ══════════ */
+  /* ══════════ DEMO — 3단계 시나리오 트리 (1 대분류 → 2 세부 → 3 요약 카드·CTA) ══════════ */
   var LP = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', es: 'es-ES', fr: 'fr-FR', hi: 'hi-IN', de: 'de-DE', ar: 'ar-SA', pt: 'pt-BR', it: 'it-IT', th: 'th-TH', id: 'id-ID', vi: 'vi-VN', nl: 'nl-NL' };
   var demoLang = 'ko';
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
   var recognition = null, listening = false, listenEl = null;
+
+  var TREE_CATS = ['c1', 'c2', 'c3', 'c4'];
+  var TREE_KIDS = { c1: ['p1', 'p2', 'p3'], c2: ['g1', 'g2', 'g3'], c3: ['t1', 't2', 't3'], c4: ['h1', 'h2'] };
+  var LEAF_CAT = { p1: 'c1', p2: 'c1', p3: 'c1', g1: 'c2', g2: 'c2', g3: 'c2', t1: 'c3', t2: 'c3', t3: 'c3', h1: 'c4', h2: 'c4' };
+  var LEAF_ACT = { p1: 'order1', p2: 'dealsPage', p3: 'order2', g1: 'demoLang', g2: 'order0', g3: 'mic', t1: 'order1', t2: 'how', t3: 'pricing', h1: 'order0', h2: 'faq' };
+  var RECO_DEFAULT = ['p1', 't1', 'h1'];
+  var ALL_IDS = TREE_CATS.concat(['p1', 'p2', 'p3', 'g1', 'g2', 'g3', 't1', 't2', 't3', 'h1', 'h2']);
+  var path = [];
+  var demoSeq = 0;
 
   function TD(k) {
     var d = STR[demoLang] || STR.ko;
@@ -794,14 +843,35 @@
 
   function dpBody() { return $('dpBody'); }
 
-  function addMsg(who, text, withSpeak) {
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function catShort(id) {
+    var t = TD('d2.' + id + '.t');
+    var sp = t.indexOf(' ');
+    return sp > 0 ? t.slice(sp + 1) : t;
+  }
+  function catEmoji(id) {
+    var t = TD('d2.' + id + '.t');
+    var sp = t.indexOf(' ');
+    return sp > 0 ? t.slice(0, sp) : '';
+  }
+
+  function scrollEnd() {
+    var body = dpBody();
+    if (body) body.scrollTop = body.scrollHeight;
+  }
+
+  function addMsg(who, html, withSpeak) {
     var body = dpBody();
     if (!body) return null;
     var row = document.createElement('div');
     row.className = 'dp-msg ' + (who === 'me' ? 'me' : 'bot');
     var tx = document.createElement('span');
     tx.className = 'tx';
-    tx.textContent = text;
+    if (who === 'me') tx.textContent = html;
+    else tx.innerHTML = html;
     row.appendChild(tx);
     if (who !== 'me' && withSpeak !== false && synth) {
       var b = document.createElement('button');
@@ -810,55 +880,324 @@
       b.textContent = '🔊';
       b.setAttribute('aria-label', TD('demo.speak'));
       b.title = TD('demo.speak');
-      b.addEventListener('click', function () { speak(text); });
+      var plain = String(html).replace(/<[^>]+>/g, ' ');
+      b.addEventListener('click', function () { speak(plain); });
       row.appendChild(b);
     }
     body.appendChild(row);
-    body.scrollTop = body.scrollHeight;
+    scrollEnd();
     return row;
   }
 
-  function addChips() {
+  function addTyping() {
+    var body = dpBody();
+    if (!body) return null;
+    var row = document.createElement('div');
+    row.className = 'dp-msg bot dp-typing';
+    row.setAttribute('role', 'status');
+    row.setAttribute('aria-label', TD('d2.typing'));
+    row.innerHTML = '<span class="tx dp-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+    body.appendChild(row);
+    scrollEnd();
+    return row;
+  }
+
+  function clearOpts() {
     var body = dpBody();
     if (!body) return;
+    var old = body.querySelectorAll('.dp-opts, .dp-nav, .dp-acts');
+    for (var i = 0; i < old.length; i++) {
+      if (old[i].parentNode) old[i].parentNode.removeChild(old[i]);
+    }
+  }
+
+  function renderCrumb() {
+    var crumb = $('dpCrumb');
+    var step = $('dpStep');
+    if (!crumb) return;
+    var sep = '<span class="c-sep" aria-hidden="true">›</span>';
+    var html = '<span class="c-home">' + esc(TD('d2.crumbHome')) + '</span>';
+    if (path.length >= 1) html += sep + '<span>' + esc(catShort(path[0])) + '</span>';
+    if (path.length >= 2) html += sep + '<span class="c-cur">' + esc(TD('d2.' + path[1] + '.t')) + '</span>';
+    crumb.innerHTML = html;
+    if (step) {
+      var n = path.length + 1;
+      if (n > 3) n = 3;
+      var st = TD('d2.step');
+      step.textContent = st.replace('{n}', String(n)).replace('{total}', '3');
+    }
+  }
+
+  function addNav() {
+    if (!path.length) return;
+    var body = dpBody();
+    var nav = document.createElement('div');
+    nav.className = 'dp-nav';
+    var back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'dp-nav-btn dp-nav-back';
+    back.textContent = TD('d2.back');
+    back.addEventListener('click', goBack);
+    var home = document.createElement('button');
+    home.type = 'button';
+    home.className = 'dp-nav-btn dp-nav-home';
+    home.textContent = TD('d2.home');
+    home.addEventListener('click', goHome);
+    nav.appendChild(back);
+    nav.appendChild(home);
+    body.appendChild(nav);
+    scrollEnd();
+  }
+
+  function addCatOpts() {
+    var body = dpBody();
+    if (!body) return;
+    clearOpts();
     var wrap = document.createElement('div');
-    wrap.className = 'dp-opts';
-    for (var i = 1; i <= 4; i++) {
-      (function (idx) {
+    wrap.className = 'dp-opts dp-opts--cats';
+    TREE_CATS.forEach(function (id) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dp-cat';
+      b.setAttribute('data-cat', id);
+      b.innerHTML = '<span class="ci" aria-hidden="true">' + esc(catEmoji(id)) + '</span>' +
+        '<span class="ct"><b>' + esc(catShort(id)) + '</b><small>' + esc(TD('d2.' + id + '.s')) + '</small></span>' +
+        '<span class="ca" aria-hidden="true">→</span>';
+      b.addEventListener('click', function () { openCat(id, true); });
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+    scrollEnd();
+  }
+
+  function addKidOpts(catId) {
+    var body = dpBody();
+    if (!body) return;
+    var kids = TREE_KIDS[catId] || [];
+    var wrap = document.createElement('div');
+    wrap.className = 'dp-opts dp-opts--sub';
+    kids.forEach(function (id) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dp-opt dp-opt--sub';
+      b.setAttribute('data-kid', id);
+      b.innerHTML = '<span class="ot">' + esc(TD('d2.' + id + '.t')) + '</span><span class="oa" aria-hidden="true">→</span>';
+      b.addEventListener('click', function () { openLeaf(catId, id, true); });
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+    addNav();
+  }
+
+  function addLeafAct(leafId) {
+    var body = dpBody();
+    if (!body) return;
+    var acts = document.createElement('div');
+    acts.className = 'dp-acts';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dp-act';
+    b.setAttribute('data-act', LEAF_ACT[leafId] || '');
+    b.textContent = TD('d2.' + leafId + '.c');
+    b.addEventListener('click', function () { runDemoAct(LEAF_ACT[leafId]); });
+    acts.appendChild(b);
+    body.appendChild(acts);
+  }
+
+  function openRoot(afterText) {
+    path = [];
+    clearOpts();
+    demoSeq++;
+    var seq = demoSeq;
+    renderCrumb();
+    if (!afterText) { addCatOpts(); return; }
+    var typing = addTyping();
+    setTimeout(function () {
+      if (seq !== demoSeq) return;
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      addMsg('bot', afterText);
+      addCatOpts();
+    }, 250);
+  }
+
+  function openCat(catId, viaUser) {
+    path = [catId];
+    clearOpts();
+    demoSeq++;
+    var seq = demoSeq;
+    if (viaUser) addMsg('me', catShort(catId), false);
+    renderCrumb();
+    var typing = addTyping();
+    setTimeout(function () {
+      if (seq !== demoSeq) return;
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      addMsg('bot', TD('d2.' + catId + '.i'));
+      addKidOpts(catId);
+      var first = dpBody().querySelector('.dp-opt--sub');
+      if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+    }, 250);
+  }
+
+  function openLeaf(catId, leafId, viaUser) {
+    path = [catId, leafId];
+    clearOpts();
+    demoSeq++;
+    var seq = demoSeq;
+    if (viaUser) addMsg('me', TD('d2.' + leafId + '.t'), false);
+    renderCrumb();
+    var typing = addTyping();
+    setTimeout(function () {
+      if (seq !== demoSeq) return;
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      var html = '<span class="dp-ct">' + esc(TD('d2.' + leafId + '.t')) + '</span><br>' + TD('d2.' + leafId + '.b');
+      var msgL = addMsg('bot', html);
+      addLeafAct(leafId);
+      addNav();
+      try {
+        var body = dpBody();
+        var top = msgL.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 6;
+        if (top < 0) top = 0;
+        if (body.scrollTo) body.scrollTo({ top: top, behavior: 'smooth' }); else body.scrollTop = top;
+      } catch (eSc) { scrollEnd(); }
+      speak(String(TD('d2.' + leafId + '.t')) + ' ' + String(TD('d2.' + leafId + '.b')).replace(/<[^>]+>/g, ' '));
+    }, 250);
+  }
+
+  function goBack() {
+    if (!path.length) return;
+    if (path.length === 2) openCat(path[0], false);
+    else openRoot(TD('d2.after'));
+  }
+
+  function goHome() {
+    openRoot(TD('d2.after'));
+  }
+
+  function runDemoAct(act) {
+    if (!act) return;
+    if (act === 'dealsPage') {
+      window.location.href = (demoLang === 'ko') ? '/deals/' : ('/deals/' + demoLang + '/');
+      return;
+    }
+    if (act === 'order0' || act === 'order1' || act === 'order2') {
+      var sel = document.getElementById('fPkg');
+      if (sel) sel.value = act.slice(-1);
+      var sec = document.getElementById('order');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.setTimeout(function () {
+        var e = document.getElementById('fEmail');
+        if (e) { try { e.focus({ preventScroll: true }); } catch (err) {} }
+      }, 520);
+      return;
+    }
+    if (act === 'demoLang') {
+      var d = document.getElementById('demo');
+      if (d && d.scrollIntoView) d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var ls = document.getElementById('demoLang');
+      if (ls) { try { ls.focus({ preventScroll: true }); } catch (e2) {} }
+      return;
+    }
+    if (act === 'mic') {
+      var dm = document.getElementById('demo');
+      if (dm && dm.scrollIntoView) dm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.setTimeout(function () { if (!listening) toggleMic(); }, 380);
+      return;
+    }
+    var el = document.getElementById(act);
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function normStr(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/[\ud800-\udfff]/g, ' ')
+      .replace(/[^0-9a-z\u00c0-\u024f\u0370-\u1fff\u3040-\uffff]+/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  function hayOf(id) {
+    var parts = [TD('d2.' + id + '.t'), TD('d2.' + id + '.s'), TD('d2.' + id + '.i'), TD('d2.' + id + '.b'), TD('d2.' + id + '.k')];
+    return normStr(parts.join(' '));
+  }
+
+  function scoreInput(text, hay) {
+    var src = normStr(text);
+    if (!src || !hay) return 0;
+    var toks = src.split(' ');
+    var sc = 0, i, j;
+    for (i = 0; i < toks.length; i++) {
+      var tk = toks[i];
+      var minL = /^[a-z]+$/.test(tk) ? 4 : 2;
+      if (tk.length >= minL && hay.indexOf(tk) > -1) sc += (tk.length >= 4 ? 5 : 3);
+    }
+    var grams = {};
+    for (i = 0; i < toks.length; i++) {
+      var t2 = toks[i];
+      if (t2.length < 2) continue;
+      if (/^[a-z]+$/.test(t2) && t2.length < 4) continue;
+      for (j = 0; j < t2.length - 1; j++) grams[t2.substr(j, 2)] = 1;
+    }
+    for (var g in grams) {
+      if (Object.prototype.hasOwnProperty.call(grams, g) && hay.indexOf(g) > -1) sc += 1;
+    }
+    return sc;
+  }
+
+  function bestMatch(text) {
+    var ranked = [];
+    for (var i = 0; i < ALL_IDS.length; i++) {
+      var id = ALL_IDS[i];
+      ranked.push({ id: id, score: scoreInput(text, hayOf(id)) });
+    }
+    ranked.sort(function (a, b) { return b.score - a.score; });
+    return ranked;
+  }
+
+  function showReco(ranked) {
+    clearOpts();
+    demoSeq++;
+    var seq = demoSeq;
+    var typing = addTyping();
+    setTimeout(function () {
+      if (seq !== demoSeq) return;
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      addMsg('bot', TD('d2.reco'));
+      var body = dpBody();
+      var picks = [];
+      for (var i = 0; i < ranked.length && picks.length < 3; i++) {
+        var r = ranked[i];
+        if (r.score > 0 && r.id.charAt(0) !== 'c' && picks.indexOf(r.id) === -1) picks.push(r.id);
+      }
+      for (var j = 0; j < RECO_DEFAULT.length && picks.length < 3; j++) {
+        if (picks.indexOf(RECO_DEFAULT[j]) === -1) picks.push(RECO_DEFAULT[j]);
+      }
+      var wrap = document.createElement('div');
+      wrap.className = 'dp-opts dp-opts--sub';
+      picks.forEach(function (id) {
         var b = document.createElement('button');
         b.type = 'button';
-        b.className = 'dp-opt';
-        b.textContent = TD('demo.q' + idx);
-        b.addEventListener('click', function () { ask(idx); });
+        b.className = 'dp-opt dp-opt--sub';
+        b.setAttribute('data-reco', id);
+        b.innerHTML = '<span class="ot">' + esc(TD('d2.' + id + '.t')) + '</span><span class="oa" aria-hidden="true">→</span>';
+        b.addEventListener('click', function () { openLeaf(LEAF_CAT[id], id, true); });
         wrap.appendChild(b);
-      })(i);
-    }
-    body.appendChild(wrap);
-    body.scrollTop = body.scrollHeight;
-  }
-
-  function ask(i) {
-    addMsg('me', TD('demo.q' + i), false);
-    var ans = TD('demo.a' + i);
-    addMsg('bot', ans);
-    speak(ans);
-  }
-
-  function findIdx(text) {
-    var low = String(text || '').toLowerCase();
-    if (!low) return 0;
-    var best = 0, bestLen = 0;
-    for (var i = 1; i <= 4; i++) {
-      var q = TD('demo.q' + i).toLowerCase();
-      var parts = q.split(/[·•・\/,،、|()\-\u2013\u2014]+/);
-      parts.push(q);
-      for (var p = 0; p < parts.length; p++) {
-        var tok = (parts[p] || '').trim();
-        if (tok.length < 1) continue;
-        if (low.indexOf(tok) > -1 && tok.length > bestLen) { best = i; bestLen = tok.length; }
+      });
+      body.appendChild(wrap);
+      if (path.length) {
+        addNav();
+      } else {
+        var nav = document.createElement('div');
+        nav.className = 'dp-nav';
+        var home = document.createElement('button');
+        home.type = 'button';
+        home.className = 'dp-nav-btn dp-nav-home';
+        home.textContent = TD('d2.home');
+        home.addEventListener('click', goHome);
+        nav.appendChild(home);
+        body.appendChild(nav);
       }
-    }
-    return best;
+      scrollEnd();
+    }, 250);
   }
 
   function handleUtterance(text) {
@@ -866,13 +1205,13 @@
     if (!t) return;
     if (listenEl && listenEl.parentNode) { listenEl.parentNode.removeChild(listenEl); listenEl = null; }
     addMsg('me', t, false);
-    var idx = findIdx(t);
-    if (idx) {
-      var ans = TD('demo.a' + idx);
-      addMsg('bot', ans);
-      speak(ans);
+    var ranked = bestMatch(t);
+    var top = ranked[0];
+    if (top && top.score >= 3) {
+      if (top.id.charAt(0) === 'c') openCat(top.id, false);
+      else openLeaf(LEAF_CAT[top.id], top.id, false);
     } else {
-      addMsg('bot', TD('demo.noMatch'), false);
+      showReco(ranked);
     }
   }
 
@@ -930,7 +1269,12 @@
     if (!body) return;
     var sel = $('demoLang');
     if (sel) sel.value = demoLang;
-    var badge = $('dpBadge'); if (badge) badge.textContent = TD('demo.title');
+    var badge = $('dpBadge'); if (badge) badge.textContent = TD('demo.badge') || TD('demo.title');
+    var st = $('dpStatus');
+    if (st) {
+      var stTx = st.querySelector('span');
+      if (stTx) stTx.textContent = TD('d2.online');
+    }
     var foot = $('dpFoot'); if (foot) foot.textContent = TD('demo.foot');
     var note = $('dpNote'); if (note) note.textContent = TD('demo.note');
     var mic = $('dpMic');
@@ -938,16 +1282,19 @@
     if (micTx) micTx.textContent = TD('demo.mic');
     if (mic) mic.setAttribute('aria-label', TD('demo.mic'));
     var send = $('dpSend'); if (send) send.textContent = TD('demo.send');
-    var inp = $('dpType'); if (inp) inp.setAttribute('placeholder', TD('demo.typePh'));
+    var inp = $('dpType'); if (inp) inp.setAttribute('placeholder', TD('d2.ph'));
     var reset = $('dpReset'); if (reset) reset.setAttribute('aria-label', TD('demo.reset'));
     var vn = $('dpVoiceNote');
     if (vn) vn.hidden = true;
     if (!SR && mic) mic.hidden = true;
     if (!SR && vn) { vn.hidden = false; vn.textContent = TD('demo.noVoice'); }
     if (listening) { try { recognition.stop(); } catch (e) {} listening = false; setMicState(false); listenEl = null; }
+    path = [];
+    demoSeq++;
     body.innerHTML = '';
+    renderCrumb();
     addMsg('bot', TD('demo.greet'));
-    addChips();
+    addCatOpts();
   }
 
   (function bindDemo() {
@@ -1061,6 +1408,15 @@
   });
 
   applyLang(I18N.detect(), false);
+
+  /* ?pkg=1|2 → preselect package in the trial form */
+  try {
+    var qp = new URLSearchParams(location.search).get('pkg');
+    if (qp === '1' || qp === '2') {
+      var psel = document.getElementById('fPkg');
+      if (psel) psel.value = qp;
+    }
+  } catch (ePkg) {}
 
   /* package pick buttons → preselect package in the form */
   document.querySelectorAll('[data-pick]').forEach(function (a) {
