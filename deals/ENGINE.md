@@ -52,6 +52,22 @@
 - `active: true` 슬롯이 있어도 `mode` 가 `standby` 면 피드·상품 랜딩은 나가지 않는다(실수 게시 방지).
 - 실제 상품으로 오인될 가짜 상품(타사 브랜드·상품명·사진)을 넣지 않는다. 자리 표시 문구만 둔다.
 
+## 원클릭 구매 연결 (`buy_url`)
+
+향후 입점(제휴) 브랜드 상품이 들어오면 문의·예약만 남기지 않고 **브랜드 공식 결제 링크로 바로 보내는 원클릭 구매 버튼**을 상품 카드에 바로 얹을 수 있습니다.
+
+| 어디에 | 어떻게 |
+|---|---|
+| `products.json` → `slots[]` | `"buy_url": "https://smartstore.naver.com/..."` (https만 허용 · 스마트스토어·자사몰·브랜드 체크아웃·PayPal 결제 링크 모두 가능) |
+| 15개국어 상품 카드 (`deals/{en…nl}/`) + 한국어 상품 랜딩 (`deals/{slug}/`) | `buy_url`이 있으면 카드 CTA가 `<a class="btn btn-buy" href="buy_url" target="_blank">` + 그 언어의 "바로 구매" 문구(`UI_EXTRA[code].badge_buy`)로 바뀝니다. |
+| 한국어 메인 `/deals/` (1+4 게이트 뷰어) | `F[slot].buyUrl`에 실려 `바로 구매하기` 클릭 → `window.location.href = buyUrl` (기존 동작). |
+| 우선순위 | ① `buy_url` 있으면 바로 구매 링크 → ② 없고 `payment.global_mode == "paypal"` + `paypal_merchant_id`면 해외 언어 페이지에 PayPal 결제 버튼 → ③ 둘 다 없으면 0원 예약(오픈 알림) 모달. |
+| 검증 | `validate()` — `buy_url`이 비어 있지 않은데 `https://`가 아니면 ValidationError로 빌드 중단. |
+
+- 스마트스토어: 상품 URL을 그대로 넣습니다. (예: `https://smartstore.naver.com/브랜드/products/1234567890`)
+- PayPal: 상품별 결제 링크(PayPal Payment Link / `paypal.me` 금액 링크 / `_xclick` URL)를 그대로 넣으면 됩니다. 전역 `global_mode="paypal"` 자동 버튼(금액=상품 `price_usd`)과는 독립적으로 상품 단위 지정이 가능합니다.
+- `buy_url`이 없는 상품은 지금 기존 동작(예약 모달 · PayPal 자동 버튼)을 그대로 유지합니다.
+
 ## 결제 설정
 
 - `deals/products.json` 의 `payment.domestic_mode` / `global_mode` (`reservation_0won` = 예약만, `paypal` = PayPal USD 버튼).

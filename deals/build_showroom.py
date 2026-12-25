@@ -780,6 +780,9 @@ def validate(data):
                 raise ValidationError(f"slot {n} (active): `price_usd` must be > 0 (the six language pages quote in USD; set `global_shipping` to also publish the USD feed item)")
             if not str(s.get("image", "")).strip():
                 raise ValidationError(f"slot {n} (active): `image` is required")
+            bu = str(s.get("buy_url") or "").strip()
+            if bu and not bu.startswith("https://"):
+                raise ValidationError(f"slot {n} (active): `buy_url` must be an https:// checkout link (SmartStore, brand store, PayPal payment link)")
             vid = s.get("video") or {}
             if vid.get("enabled") and not str(vid.get("url", "")).strip():
                 raise ValidationError(f"slot {n} (active): video.enabled is true but `video.url` is empty")
@@ -1658,7 +1661,11 @@ def _card_html(data, s, code, ui, tabbed=False):
                        f'<p class="coming-label">{esc(ext["coming_label"])}</p>'
                        f'<p class="coming-desc">{esc(ext["coming_desc"])}</p></div>')
 
-    if active and code != "ko" and global_mode == "paypal" and paypal_id and s.get("price_usd"):
+    buy_url = str(s.get("buy_url") or "").strip()
+    if active and buy_url:
+        # 브랜드 공식 결제 링크(스마트스토어·자사몰·브랜드 체크아웃) — 상품 카드에서 원클릭 바로 구매
+        action_btn = f'<a class="btn btn-buy" href="{esc(buy_url)}" target="_blank" rel="noopener noreferrer">{esc(ext["badge_buy"])} <span aria-hidden="true">→</span></a>'
+    elif active and code != "ko" and global_mode == "paypal" and paypal_id and s.get("price_usd"):
         action_btn = f'''<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
             <input type="hidden" name="cmd" value="_xclick">
             <input type="hidden" name="business" value="{esc(paypal_id)}">

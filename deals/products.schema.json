@@ -75,6 +75,7 @@
           "price_krw": { "type": "number", "minimum": 0 },
           "price_usd": { "type": "number", "minimum": 0 },
           "image": { "type": "string" },
+          "buy_url": { "type": "string", "pattern": "^$|^https://", "description": "브랜드 공식 결제 링크(스마트스토어·자사몰·브랜드 체크아웃·PayPal 결제 링크). 비어 있지 않으면 상품 카드 CTA가 이 링크로 바로 연결된다(원클릭 구매). 비우면 global_mode=paypal일 때 PayPal 결제 버튼, 그 외에는 0원 예약 버튼." },
           "video": {
             "type": "object",
             "properties": {
@@ -86,7 +87,7 @@
           },
           "i18n": {
             "type": "object",
-            "required": ["ko", "en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "th", "id", "vi"],
+            "required": ["ko", "en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "th", "id", "vi", "nl"],
             "additionalProperties": false,
             "properties": {
               "ko": { "$ref": "#/$defs/loc" },
@@ -102,7 +103,8 @@
               "it": { "$ref": "#/$defs/loc" },
               "th": { "$ref": "#/$defs/loc" },
               "id": { "$ref": "#/$defs/loc" },
-              "vi": { "$ref": "#/$defs/loc" }
+              "vi": { "$ref": "#/$defs/loc" },
+              "nl": { "$ref": "#/$defs/loc" }
             }
           }
         }

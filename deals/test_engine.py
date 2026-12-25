@@ -29,15 +29,16 @@ LANGS = ["en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "th", "id",
 ALL = ["ko"] + LANGS
 EXPECTED_HREFLANG = 1 + len(LANGS) + 1  # ko + 13 languages + x-default
 # new-language UI anchors (regression: all 7 new languages are really translated)
+# v3.0 boutique 기준 — (예약 CTA, 제휴사 입점 버튼) 두 개가 그 언어로 실제 번역돼 있는지 확인
 NEW_UI = {
-    "de": ("Kostenlos vormerken ($0)", "Partner-Storefront-Bewerbung →", "Sanftgrün"),
-    "ar": ("حجز مجاني ($0)", "طلب انضمام الشركاء ←", "أخضر ناعم"),
-    "pt": ("Reserva Grátis ($0)", "Solicitação de Loja Parceira →", "Verde suave"),
-    "it": ("Prenotazione Gratuita ($0)", "Richiesta Negozio Partner →", "Avorio caldo"),
-    "th": ("จองฟรี ($0)", "สมัครเข้าร่วมพาร์ตเนอร์ →", "เขียวอ่อน"),
-    "id": ("Reservasi Gratis ($0)", "Pengajuan Toko Partner →", "Hijau lembut"),
-    "vi": ("Đặt Trước Miễn Phí ($0)", "Đăng Ký Gian Hàng Đối Tác →", "Xanh nhạt"),
-    "nl": ("Gratis reserveren ($0)", "Aanmelding partnerstorefront →", "Zacht groen"),
+    "de": ("Kostenlos vormerken ($0)", "Partner ↗"),
+    "ar": ("حجز مجاني ($0)", "الشركاء ←"),
+    "pt": ("Reserva Grátis ($0)", "Parceiros ↗"),
+    "it": ("Prenotazione Gratuita ($0)", "Partner ↗"),
+    "th": ("จองฟรี ($0)", "พาร์ตเนอร์ ↗"),
+    "id": ("Reservasi Gratis ($0)", "Partner ↗"),
+    "vi": ("Đặt Trước Miễn Phí ($0)", "Đối tác ↗"),
+    "nl": ("Gratis reserveren ($0)", "Partners ↗"),
 }
 # old "Manufacturer/Supplier" CTA wording that must be gone (제휴사 입점 용어 통일)
 OLD_PARTNER_CTA = ["Manufacturer Partnership", "メーカー出店申請", "厂家直供入驻",
@@ -117,10 +118,8 @@ def check_lang_page_common(code, html):
     assert sw and sw.group(1).count("<a href=") == len(ALL), f"{code}: language switcher must list 15 languages"
     for c, path in [("ko", "/deals/")] + [(c, f"/deals/{c}/") for c in LANGS]:
         assert f'href="{path}"' in sw.group(1), f"{code}: language switcher missing {c} ({path})"
-    # 3-step theme switcher [green | light | dark]
-    for t in ("green", "light", "dark"):
-        assert html.count(f'data-se-theme="{t}"') == 1, f"{code}: theme button {t} missing"
-    assert "LOOP = ['green', 'light', 'dark']" in html, f"{code}: theme loop missing"
+    # v3.0 boutique는 테마 스위처 버튼을 페이지에서 뺐다(html data-theme="light" 고정 — 위에서 확인). 잔여 테마 CSS만 남아 있음.
+    assert 'data-se-theme="green"' not in html, f"{code}: old theme switcher buttons should not be rendered"
     # RTL / Thai typography CSS is always shipped in the shared stylesheet
     assert 'html[dir="rtl"] *{letter-spacing:0!important}' in html, f"{code}: RTL letter-spacing fix missing"
     assert 'html[lang="th"] body{' in html, f"{code}: Thai line-break CSS missing"
@@ -168,9 +167,9 @@ def main():
         assert html.count("gate-card-") >= 4, f"{c}: 5-gate structure missing"
         check_lang_page_common(c, html)
     # new-language UI anchors (native copy, not fallback English)
-    for c, (cta, partner, theme) in NEW_UI.items():
+    for c, (cta, partner) in NEW_UI.items():
         html = r["files"][c]
-        for needle in (cta, partner, theme):
+        for needle in (cta, partner):
             assert needle in html, f"{c}: translated UI anchor missing: {needle}"
     # Korean main is 15-language aware when the static page is present
     ko_main = os.path.join(HERE, "index.html")
@@ -271,6 +270,31 @@ def main():
     dr = base_live(example, 3, slugs=["de", "test-product-2", "test-product-3"])
     rr = run_case("reserved-lang-slug", dr, expect_fail=True)
     checks.append("new language code rejected as a product slug: " + rr["stderr_tail"])
+
+    # 8) per-product buy_url — brand checkout link becomes the one-click buy button
+    db = base_live(example, 3)
+    db["slots"][0]["buy_url"] = "https://smartstore.naver.com/example-brand/products/1234567890"
+    rb = run_case("buy-url", db)
+    for c in LANGS:
+        h = rb["files"][c]
+        assert 'class="btn btn-buy" href="https://smartstore.naver.com/example-brand/products/1234567890"' in h, f"{c}: buy_url button missing"
+        assert h.count('class="btn btn-buy"') == 1, f"{c}: buy_url button count must be 1"
+        assert h.count('data-reserve=') == 2, f"{c}: other 2 slots must keep the reserve button"
+        assert "btn-buy" in h and f'href="https://smartstore.naver.com/example-brand/products/1234567890" target="_blank" rel="noopener noreferrer"' in h
+    # Korean slot landing uses the same _card_html → buy button too
+    assert 'class="btn btn-buy" href="https://smartstore.naver.com/example-brand/products/1234567890"' in rb["slot_pages"]["test-product-1"]
+    # Korean main gate viewer receives buyUrl in F[1]
+    assert 'buyUrl: "https://smartstore.naver.com/example-brand/products/1234567890"' in rb["ko_main"]
+    checks.append("buy_url: brand checkout link → one-click buy button on 14 language pages + Korean landing (others keep 0원 예약)")
+    shutil.rmtree(rb["tmp"], ignore_errors=True)
+
+    # 9) buy_url must be https (validation stops the build)
+    dbu = base_live(example, 3)
+    dbu["slots"][0]["buy_url"] = "http://insecure.example/pay"
+    rbu = run_case("bad-buy-url", dbu, expect_fail=True)
+    checks.append("non-https buy_url rejected: " + rbu["stderr_tail"])
+    if rbu.get("tmp"):
+        shutil.rmtree(rbu["tmp"], ignore_errors=True)
 
     print("PASS — all engine tests (15 languages)")
     for c in checks:

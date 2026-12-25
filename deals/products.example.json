@@ -51,6 +51,7 @@
       "price_krw": 0,
       "price_usd": 0,
       "image": "https://shortsevolve.com/deals/assets/logo.jpg",
+      "buy_url": "",
       "video": {
         "enabled": false,
         "url": "",
@@ -133,6 +134,7 @@
       "price_krw": 0,
       "price_usd": 0,
       "image": "https://shortsevolve.com/deals/assets/logo.jpg",
+      "buy_url": "",
       "video": {
         "enabled": false,
         "url": "",
@@ -215,6 +217,7 @@
       "price_krw": 0,
       "price_usd": 0,
       "image": "https://shortsevolve.com/deals/assets/logo.jpg",
+      "buy_url": "",
       "video": {
         "enabled": false,
         "url": "",
@@ -297,6 +300,7 @@
       "price_krw": 0,
       "price_usd": 0,
       "image": "https://shortsevolve.com/deals/assets/logo.jpg",
+      "buy_url": "",
       "video": {
         "enabled": false,
         "url": "",
