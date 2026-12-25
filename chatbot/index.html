@@ -883,15 +883,14 @@
     else { mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false'); }
   }
 
-  function voiceUnsupported() {
+  function voiceUnsupported(hideMic) {
     var n = $('dpVoiceNote');
     if (n) { n.hidden = false; n.textContent = TD('demo.noVoice'); }
-    var mic = $('dpMic');
-    if (mic) mic.hidden = true;
+    if (hideMic) { var mic = $('dpMic'); if (mic) mic.hidden = true; }
   }
 
   function toggleMic() {
-    if (!SR) { voiceUnsupported(); var inp0 = $('dpType'); if (inp0) inp0.focus(); return; }
+    if (!SR) { voiceUnsupported(true); var inp0 = $('dpType'); if (inp0) inp0.focus(); return; }
     if (listening) { try { recognition.stop(); } catch (e) {} return; }
     try {
       recognition = new SR();
@@ -906,12 +905,13 @@
       recognition.onresult = function (ev) {
         var t = '';
         try { t = ev.results[0][0].transcript || ''; } catch (e2) {}
+        var vn2 = $('dpVoiceNote'); if (vn2) vn2.hidden = true;
         handleUtterance(t);
       };
       recognition.onerror = function () {
         listening = false; setMicState(false);
         if (listenEl && listenEl.parentNode) { listenEl.parentNode.removeChild(listenEl); listenEl = null; }
-        voiceUnsupported();
+        voiceUnsupported(false);
         var inp = $('dpType'); if (inp) inp.focus();
       };
       recognition.onend = function () {
@@ -921,7 +921,7 @@
       recognition.start();
     } catch (e3) {
       listening = false; setMicState(false);
-      voiceUnsupported();
+      voiceUnsupported(true);
     }
   }
 
