@@ -424,6 +424,8 @@
   /* ── 명함 생성기 ── */
   .card-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
   .phone-col{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .qact{width:100%;margin:14px 0 0;min-width:0}
+  #geo-result .qact{margin:14px 0 4px}
   .phone{width:min(340px,100%);border-radius:34px;border:1px solid var(--line-gold);background:linear-gradient(180deg,#0A2A22,#061D17);padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
   .phone-top{display:flex;align-items:center;justify-content:space-between;padding:2px 8px 10px;font-size:9.5px;letter-spacing:.2em;color:var(--muted)}
   .phone-top b{font-family:Georgia,"Times New Roman",serif;color:var(--gold-2);letter-spacing:.02em;font-size:11px}
@@ -776,6 +778,11 @@
               </div>
             </div>
 
+            <!-- 결과 첫 화면 1탭 동선 · 이 결과 공유 · 무료 명함(탭 이동) · 한 줄 후기 → 3장 티켓 -->
+            <div class="qact">
+              <div data-se-viral-quick data-track="corporate" data-share-kind="geo" data-card-href="#card"></div>
+            </div>
+
             <div class="res-block">
               <h4 class="res-k"><span class="n">01</span><span data-i18n="ui.inputK">INPUT · 입력하신 조건</span></h4>
               <p class="in-line" id="geo-in-line"></p>
@@ -928,6 +935,11 @@
 
           <div class="btn-row" style="justify-content:center">
             <button class="btn gold sm" type="button" id="card-html" data-i18n="ui.cardHtmlBtn">명함 HTML 내려받기</button>
+          </div>
+
+          <!-- 완성 화면 1탭 동선 · 공유 · 한 줄 후기 → 3장 티켓 (명함은 이미 만든 상태) -->
+          <div class="qact">
+            <div data-se-viral-quick data-track="corporate" data-share-kind="card" data-no-card></div>
           </div>
 
           <div class="upgrade">
@@ -1542,6 +1554,10 @@
     $('#geo-vs-now').style.width = d.total + '%';
     $('#geo-vs-now-n').textContent = T('geo.vsNowTpl', {n: d.total});
     $('#geo-punch').innerHTML = gaps.length ? T('geo.punchHtml') : T('geo.punchFullHtml');
+
+    // 결과 첫 화면 1탭 동선 — 공유 문구에 점수 반영
+    var gq = document.querySelector('[data-se-viral-quick][data-share-kind="geo"]');
+    if (gq) gq.setAttribute('data-score', String(d.total));
   }
 
   function runGeo(){
@@ -1983,6 +1999,26 @@
   Array.prototype.forEach.call(langSels, function(sel){
     sel.addEventListener('change', function(){ manualPick(this.value); });
   });
+
+  /* ── /check/ 진단 결과에서 1클릭으로 이어받기 — 회사명·대표자명 프리필 (2026-12-25) ── */
+  (function(){
+    var q = {};
+    try {
+      var usp = new URLSearchParams(location.search);
+      ['co', 'ceo', 'score', 'g', 'from'].forEach(function(k){ var v = usp.get(k); if (v) q[k] = String(v).slice(0, 60); });
+    } catch (e) {}
+    if (!q.co && !q.ceo) return;
+    function fill(id, v){
+      var el = document.getElementById(id); if (!el || !v) return;
+      el.value = v;
+      try { el.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+    }
+    fill('g-brand', q.co);
+    fill('c-comp', q.co);
+    fill('c-name', q.ceo);
+    if (q.from === 'check' && typeof gtag === 'function') { try { gtag('event', 'check_prefill', { page: 'free', score: q.score || '' }); } catch (e) {} }
+  })();
+
   applyLang(detect(), false);
 })();
 </script>
@@ -2001,6 +2037,7 @@
   } catch (e) {}
 })();
 </script>
+<script src="/config/se-viral-loop.js" defer></script>
 <script src="/config/se-track.js" defer></script>
 <script src="/config/se-chat.js" defer></script>
 </body>

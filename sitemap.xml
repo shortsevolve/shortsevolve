@@ -782,6 +782,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://shortsevolve.com/deals/wish/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/wish/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/wish/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/wish/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://shortsevolve.com/badge/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/badge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/badge/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/badge/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://shortsevolve.com/privacy/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>

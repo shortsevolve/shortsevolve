@@ -1328,6 +1328,31 @@
     }
   });
 
+  /* ── /check/ 진단 결과에서 1클릭으로 이어받기 — 회사명·메모 프리필 (2026-12-25) ── */
+  (function(){
+    var q = {};
+    try {
+      var usp = new URLSearchParams(location.search);
+      ['co', 'ceo', 'score', 'g', 'from'].forEach(function(k){ var v = usp.get(k); if (v) q[k] = String(v).slice(0, 60); });
+    } catch (e) {}
+    if (!q.co) return;
+    function set(form, name, v){
+      if (!form || !v) return;
+      var el = form.elements.namedItem(name); if (!el) return;
+      if (el.value) return;
+      el.value = v;
+      try { el.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+    }
+    var lc = document.querySelector('#listForm input[name="lcompany"]');
+    if (lc && !lc.value) { lc.value = q.co; try { lc.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} }
+    var ap = document.getElementById('applyForm');
+    if (ap) {
+      var memo = '무료 진단서(/check/) 결과 ' + q.co + (q.score ? ' · ' + q.score + '점' : '') + (q.g ? ' · ' + String(q.g).toUpperCase() + '등급' : '');
+      set(ap, 'memo', memo);
+    }
+    if (q.from === 'check' && typeof gtag === 'function') { try { gtag('event', 'check_prefill', { page: 'deals_partner', score: q.score || '' }); } catch (e) {} }
+  })();
+
   /* 옛 외부 메일의 /deals/#oneclick 처리 및 잠금 상태 확인은 위 잠금 스크립트에서 합니다. */
 })();
 </script>
