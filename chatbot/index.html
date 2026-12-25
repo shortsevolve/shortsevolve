@@ -321,6 +321,13 @@
   .fm-ok{padding:22px 20px;border-radius:16px;background:var(--ok-soft);border:1px solid var(--ok-line);color:#064E3B}
   .fm-ok strong{display:block;font-size:17px;font-weight:900;margin-bottom:6px}
   .fm-ok p{margin:0;font-size:13.5px;line-height:1.65}
+  .fm-sum{margin-top:14px;padding-top:14px;border-top:1px dashed var(--ok-line)}
+  .fm-sum strong{font-size:13px;font-weight:900;margin-bottom:6px}
+  .fm-sumtx{margin:0 0 10px;padding:11px 12px;border-radius:11px;background:#fff;border:1px solid var(--ok-line);font-family:inherit;font-size:12.5px;line-height:1.55;color:var(--ink);white-space:pre-wrap;word-break:break-word;max-height:190px;overflow:auto}
+  .fm-sumrow{display:flex;flex-wrap:wrap;gap:8px}
+  .fm-sumbtn{flex:1 1 auto;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--blue-2);background:#fff;color:var(--blue-dark);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .fm-sumbtn:hover{background:var(--blue-soft,#EFF6FF)}
+  .fm-sumnote{margin:8px 0 0;font-size:12px;font-weight:700;color:#064E3B}
   .side{display:flex;flex-direction:column;gap:14px;min-width:0}
   .side-card{padding:22px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);min-width:0}
   .side-card h3{margin:0 0 8px;font-size:15px;font-weight:900}
@@ -731,12 +738,20 @@
               </select>
             </div>
             <div class="field">
+              <label for="fWhen"><span data-i18n="fm.when">희망 시작 시기 · 수량 (선택)</span></label>
+              <input id="fWhen" name="when" type="text" maxlength="120" data-i18n-ph="fm.whenp" placeholder="예: 이번 주 / 사이트 1개">
+            </div>
+            <div class="field">
               <label for="fMsg"><span data-i18n="fm.msg">업종과 궁금한 점</span></label>
               <textarea id="fMsg" name="msg" maxlength="1200" data-i18n-ph="fm.msgp" placeholder="예: 무선 가습기 쇼핑몰입니다. 15개국어 챗봇을 24시간 먼저 써 보고 싶어요."></textarea>
             </div>
             <label class="consent" for="fConsent">
               <input id="fConsent" name="consent" type="checkbox" required>
               <span data-i18n-html="fm.consent">개인정보 수집·이용에 동의합니다 (문의 응대 목적). <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a></span>
+            </label>
+            <label class="consent" for="fCopy">
+              <input id="fCopy" name="copy" type="checkbox" checked>
+              <span data-i18n="fm.copy">내 상담 요약도 받아 보기 (화면에서 바로 복사·저장)</span>
             </label>
             <div class="fm-actions">
               <button class="btn btn-primary" id="fSubmit" type="submit"><span data-i18n="fm.submit">24시간 먼저 써 보기 신청</span></button>
@@ -748,6 +763,15 @@
           <div class="fm-ok" id="fOk" hidden>
             <strong data-i18n="fm.okT">신청되었습니다.</strong>
             <p data-i18n="fm.okD">담당자가 이메일·채팅으로 24시간 체험 링크와 설치 방법을 안내해 드립니다. 선결제는 없습니다. 급하시면 shortsevolve.ai@gmail.com 으로 메일을 보내 주세요. 감사합니다.</p>
+            <div class="fm-sum" id="fSum" hidden>
+              <strong id="fSumTitle"></strong>
+              <pre class="fm-sumtx" id="fSumTx"></pre>
+              <div class="fm-sumrow">
+                <button type="button" class="fm-sumbtn" id="fSumCopy"></button>
+                <button type="button" class="fm-sumbtn" id="fSumSave"></button>
+              </div>
+              <p class="fm-sumnote" id="fSumNote" hidden></p>
+            </div>
           </div>
         </div>
 
@@ -863,6 +887,16 @@
   var ALL_IDS = TREE_CATS.concat(['p1', 'p2', 'p3', 'g1', 'g2', 'g3', 't1', 't2', 't3', 'h1', 'h2']);
   var path = [];
   var demoSeq = 0;
+  var demoLog = [];   // 상담 접수 요약용 데모 대화 기록 {role:'user'|'assistant', text}
+  var aiStepDemo = 0; // 영업 질문 3단계 진행
+  var LEAD_LANGNAME = { ko: 'Korean', en: 'English', ja: 'Japanese', zh: 'Chinese', es: 'Spanish', fr: 'French', hi: 'Hindi', de: 'German', ar: 'Arabic', pt: 'Portuguese', it: 'Italian', th: 'Thai', id: 'Indonesian', vi: 'Vietnamese', nl: 'Dutch' };
+
+  function logDemo(role, text) {
+    var t = String(text == null ? '' : text).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+    if (!t) return;
+    demoLog.push({ role: role, text: t.slice(0, 500) });
+    if (demoLog.length > 12) demoLog.shift();
+  }
 
   function TD(k) {
     var d = STR[demoLang] || STR.ko;
@@ -912,6 +946,7 @@
     tx.className = 'tx';
     if (who === 'me') tx.textContent = html;
     else tx.innerHTML = html;
+    logDemo(who === 'me' ? 'user' : 'assistant', who === 'me' ? tx.textContent : tx.innerHTML);
     row.appendChild(tx);
     if (who !== 'me' && withSpeak !== false && synth) {
       var b = document.createElement('button');
@@ -1295,7 +1330,7 @@
     var typing = addTyping();
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 12000) : null;
-    var opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, lang: demoLang, manual: cfg.manual, siteId: cfg.siteId }) };
+    var opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, lang: demoLang, manual: cfg.manual, siteId: cfg.siteId, step: Math.min(aiStepDemo, 2) }) };
     if (ctrl) opts.signal = ctrl.signal;
     fetch(cfg.endpoint, opts)
       .then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { status: r.status, data: d }; }); })
@@ -1306,6 +1341,7 @@
         var d = res.data;
         if (res.status === 200 && d && d.ok && typeof d.answer === 'string' && d.answer.replace(/\s+/g, '')) {
           addMsg('bot', esc(d.answer.trim()).replace(/\r\n?/g, '\n').replace(/\n/g, '<br>'));
+          if (aiStepDemo < 2) aiStepDemo++;
           appendRecoOpts(recoPickIds(ranked));
           appendRecoNav();
           scrollEnd();
@@ -1429,6 +1465,8 @@
     if (listening) { try { recognition.stop(); } catch (e) {} listening = false; setMicState(false); listenEl = null; }
     path = [];
     demoSeq++;
+    demoLog = [];
+    aiStepDemo = 0;
     body.innerHTML = '';
     renderCrumb();
     addMsg('bot', TD('demo.greet'));
@@ -1503,6 +1541,122 @@
       ta.addEventListener('input', function () { try { window.SE_AI_MANUAL = ta.value; } catch (e) {} });
     }
     paintAiTrial();
+  }
+
+  /* ══════════ 상담 접수 — 사장님(고객사)용 요약 + AI 추천 첫 답장 · 고객용 확인 요약 ══════════
+     · 이메일을 직접 입력하고 개인정보 동의를 체크해 제출하면
+       ① 사장님용 요약 [고객 언어] 이름 · 연락처/이메일 · 핵심 문의·상담 요약 + AI 추천 첫 답장 2~3줄
+       ② 고객용 확인 요약(고객 언어) — 화면에 바로(복사·저장). worker /lead + 메일 설정 시 확인 메일도 발송
+     · worker /lead 는 ?ai_endpoint= 또는 window.SE_AI_ENDPOINT 가 있을 때만 호출(없으면 템플릿 요약). */
+  function demoLeadFill(tpl, map) { return String(tpl || '').replace(/\{(\w+)\}/g, function (m, k) { return (map && map[k] != null) ? String(map[k]) : m; }); }
+  function demoLeadStamp() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function demoLeadLocal(d) {
+    var siteName = (demoLang === 'ko') ? '쇼츠 에볼브' : 'SHORTS EVOLVE';
+    var langName = LEAD_LANGNAME[demoLang] || demoLang;
+    var users = [];
+    for (var i = 0; i < demoLog.length; i++) { if (demoLog[i].role === 'user') users.push(demoLog[i].text); }
+    var lastBot = '';
+    for (var k = demoLog.length - 1; k >= 0; k--) { if (demoLog[k].role === 'assistant') { lastBot = demoLog[k].text; break; } }
+    var topic = (d.topic || (users.length ? users[users.length - 1] : '') || TD('ld.rNone')).slice(0, 160);
+    var visitorName = d.name || (demoLang === 'ko' ? '고객' : 'there');
+    var stamp = demoLeadStamp();
+    var parts = [];
+    if (d.topic) parts.push('원하는 품목·목적: ' + d.topic);
+    if (d.when) parts.push('희망 일정·수량: ' + d.when);
+    if (d.pkg) parts.push('관심 패키지: ' + d.pkg);
+    if (d.site) parts.push('사이트 주소: ' + d.site);
+    if (users.length) parts.push('고객 질문: ' + users.slice(-3).join(' / '));
+    if (lastBot) parts.push('최근 안내: ' + lastBot.slice(0, 160));
+    if (!parts.length) parts.push(TD('ld.rNone'));
+    var summary = parts.join('\n').slice(0, 600);
+    var suggestedReply = demoLeadFill(TD('ld.rReply'), { name: visitorName, topic: topic });
+    var customerSummary = '[' + siteName + '] ' + TD('ld.rSubject') + '\n• ' + TD('ld.rName') + ': ' + (d.name || '-') + '\n• ' + TD('ld.rTopic') + ': ' + topic + '\n• ' + TD('ld.rTime') + ': ' + stamp + '\n\n' + demoLeadFill(TD('ld.rAck'), { email: d.email });
+    var ownerSubject = '[상담 접수][고객 언어: ' + langName + '] ' + (d.name || d.email) + (d.topic ? ' · ' + String(d.topic).slice(0, 60) : '');
+    var ownerText = [
+      '[고객 언어] ' + langName + ' (' + demoLang + ')',
+      '이름: ' + (d.name || '-'),
+      '연락처/이메일: ' + d.email,
+      '원하는 품목·목적: ' + (d.topic || '(미기재)'),
+      '희망 일정·수량: ' + (d.when || '(미기재)'),
+      '접수 일시: ' + stamp,
+      '',
+      '핵심 문의·상담 요약:',
+      summary,
+      '',
+      'AI 추천 첫 답장 (' + langName + ' · 2~3줄):',
+      suggestedReply,
+      '',
+      '고객용 확인 요약 (' + langName + '):',
+      customerSummary
+    ].join('\n');
+    return { ai: false, summary: summary, suggestedReply: suggestedReply, customerSummary: customerSummary, ownerSummary: { subject: ownerSubject, text: ownerText }, delivery: { owner: 'none', customer: 'none' } };
+  }
+  function demoLeadWorkerUrl() {
+    var ep = aiTrialEndpoint();
+    return ep ? (ep.replace(/\/+$/, '') + '/lead') : '';
+  }
+  function demoLeadWorker(payload) {
+    var u = demoLeadWorkerUrl();
+    if (!u) return Promise.resolve(null);
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 6000) : null;
+    var opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(u, opts)
+      .then(function (r) { return r.json().catch(function () { return null; }); })
+      .then(function (o) { if (timer) clearTimeout(timer); return (o && o.ok && o.ownerSummary) ? o : null; })
+      .catch(function () { if (timer) clearTimeout(timer); return null; });
+  }
+  function demoFallbackCopy(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    } catch (e2) {}
+  }
+  function demoShowLeadSummary(built, email, wantCopy) {
+    var box = $('fSum');
+    if (!box) return;
+    if (!wantCopy) { box.hidden = true; return; }
+    box.hidden = false;
+    var tt = $('fSumTitle'); if (tt) tt.textContent = TD('ld.sumTitle');
+    var tx = $('fSumTx'); if (tx) tx.textContent = built.customerSummary || '';
+    var note = $('fSumNote');
+    if (note) {
+      if (built.delivery && built.delivery.customer === 'email') { note.hidden = false; note.textContent = demoLeadFill(TD('ld.emailSent'), { email: email }); }
+      else note.hidden = true;
+    }
+    var cp = $('fSumCopy'), sv = $('fSumSave');
+    if (cp) {
+      cp.textContent = '📋 ' + TD('ld.copy');
+      cp.onclick = function () {
+        var txt = built.customerSummary || '';
+        var done = function () { cp.textContent = '✓ ' + TD('ld.copied'); setTimeout(function () { cp.textContent = '📋 ' + TD('ld.copy'); }, 2200); };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { demoFallbackCopy(txt); done(); });
+          else { demoFallbackCopy(txt); done(); }
+        } catch (e) { demoFallbackCopy(txt); done(); }
+      };
+    }
+    if (sv) {
+      sv.textContent = '💾 ' + TD('ld.save');
+      sv.onclick = function () {
+        try {
+          var blob = new Blob([built.customerSummary || ''], { type: 'text/plain;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'se-chatbot-summary-' + new Date().toISOString().slice(0, 10) + '.txt';
+          document.body.appendChild(a); a.click();
+          setTimeout(function () { try { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); } catch (e2) {} }, 500);
+        } catch (e) {}
+      };
+    }
   }
 
   /* ══════════ PAGE LANGUAGE ══════════ */
@@ -1632,13 +1786,13 @@
       var email = (document.getElementById('fEmail').value || '').trim();
       var site = (document.getElementById('fSite').value || '').trim();
       var msg = (document.getElementById('fMsg').value || '').trim();
+      var whenEl = document.getElementById('fWhen');
+      var when = whenEl ? (whenEl.value || '').trim() : '';
       var pkgSel = document.getElementById('fPkg');
       var pkgTxt = pkgSel.options[pkgSel.selectedIndex] ? pkgSel.options[pkgSel.selectedIndex].textContent : '';
       var consent = document.getElementById('fConsent').checked;
-
-      var subject = '15개국어 스마트 상담 챗봇 — 24시간 먼저 써 보기 신청' + (name ? ' — ' + name : '');
-      var body = '사이트 주소: ' + (site || '-') + '\n업종·궁금한 점: ' + (msg || '-') + '\n패키지: ' + (pkgTxt || '-') + '\n이름: ' + (name || '-') + '\n이메일: ' + (email || '-') + '\n언어: ' + cur;
-      if (mailEl) mailEl.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var copyEl = document.getElementById('fCopy');
+      var wantCopy = copyEl ? copyEl.checked : true;
 
       if (reqEl) reqEl.hidden = true;
       if (errEl) errEl.hidden = true;
@@ -1648,30 +1802,68 @@
         else { try { document.getElementById('fEmail').focus(); } catch (e) {} }
         return;
       }
-      var payload = {
-        '문의 유형': '15개국어 스마트 상담 챗봇 (/chatbot/) — 선결제 0원 · 24시간 먼저 써 보기 신청',
-        '사이트 주소': site || '-',
-        '업종·궁금한 점': msg || '-',
-        '관심 패키지': pkgTxt || '-',
-        '성함': name || '-',
-        '이메일': email,
-        '언어': cur,
-        '개인정보 동의': '동의',
-        email: email, name: name || email
-      };
+
+      var leadD = { name: name, email: email, site: site, pkg: pkgTxt, topic: (msg || pkgTxt || ''), when: when };
+      var built = demoLeadLocal(leadD);
+      var subject = '[상담 접수][' + (LEAD_LANGNAME[demoLang] || demoLang) + '] ' + (name || email) + ' — 15개국어 스마트 상담 챗봇';
+      var body = '사이트 주소: ' + (site || '-') + '\n업종·궁금한 점: ' + (msg || '-') + '\n희망 시작: ' + (when || '-') + '\n패키지: ' + (pkgTxt || '-') + '\n이름: ' + (name || '-') + '\n이메일: ' + (email || '-') + '\n언어: ' + cur;
+      if (mailEl) mailEl.href = 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
       var old = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = T('fm.sending'); }
       try {
-        var res = await fetch('https://flowform.to/shortsevolve.ai@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
+        /* worker /lead 확장 훅(?ai_endpoint= 또는 window.SE_AI_ENDPOINT 가 있을 때) — AI 요약·추천 답장 */
+        var wd = await demoLeadWorker({
+          siteId: (aiCfg() ? aiCfg().siteId : ('se-' + String(location.hostname || 'site').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''))),
+          lang: demoLang, name: name, email: email, topic: leadD.topic, when: when, note: msg,
+          consent: true, wantCopy: wantCopy, transcript: demoLog.slice()
         });
-        var out = await res.json().catch(function () { return {}; });
-        if (!res.ok || String(out.success) === 'false') throw new Error('send failed');
+        if (wd) {
+          built = {
+            ai: !!wd.ai,
+            summary: wd.summary || built.summary,
+            suggestedReply: wd.suggestedReply || built.suggestedReply,
+            customerSummary: wd.customerSummary || built.customerSummary,
+            ownerSummary: wd.ownerSummary,
+            delivery: wd.delivery || { owner: 'none', customer: 'none' }
+          };
+        }
+        var payload = {
+          '_subject': built.ownerSummary.subject,
+          '_gotcha': '',
+          '문의 유형': '15개국어 스마트 상담 챗봇 (/chatbot/) — 선결제 0원 · 24시간 먼저 써 보기 신청',
+          '고객 언어': (LEAD_LANGNAME[demoLang] || demoLang) + ' (' + demoLang + ')',
+          '이름': name || '-',
+          '연락처/이메일': email,
+          '원하는 품목·목적': leadD.topic || '-',
+          '희망 일정·수량': when || '-',
+          '핵심 문의·상담 요약': built.summary || '-',
+          'AI 추천 첫 답장 (2~3줄)': built.suggestedReply || '-',
+          '고객용 확인 요약': built.customerSummary || '-',
+          '사이트 주소': site || '-',
+          '관심 패키지': pkgTxt || '-',
+          '업종·궁금한 점': msg || '-',
+          '성함': name || '-',
+          '이메일': email,
+          '언어': cur,
+          '개인정보 동의': '동의',
+          name: name || email, email: email, message: built.ownerSummary.text, language: cur
+        };
+        /* worker 가 사장님 메일까지 보낸 경우(delivery.owner==='email')에는 flowform 중복 전송을 생략한다 */
+        var skipForm = !!(built.delivery && built.delivery.owner === 'email');
+        if (!skipForm) {
+          var res = await fetch('https://flowform.to/shortsevolve.ai@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          var out = await res.json().catch(function () { return {}; });
+          if (!res.ok || String(out.success) === 'false') throw new Error('send failed');
+        }
         if (typeof gtag === 'function') { try { gtag('event', 'generate_lead', { form_id: 'chatbot_trial', lang: cur, pkg: pkgTxt }); } catch (e3) {} }
         form.hidden = true;
         if (okEl) okEl.hidden = false;
+        demoShowLeadSummary(built, email, wantCopy);
       } catch (e4) {
         if (btn) { btn.disabled = false; btn.textContent = old; }
         if (errEl) errEl.hidden = false;
