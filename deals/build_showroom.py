@@ -1841,8 +1841,8 @@ def render_lang_page(data, code, ui):
       <figure class="hero-cf">
         <span class="cf-halo" aria-hidden="true"></span>
         <div class="cf-frame">
-          <video id="brandCf" controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg?v=20261226a" width="720" height="1280" aria-label="{esc(ext['cf_cap'])} — Shorts Evolve · {esc(ext['cf_sec'])}">
-            <source src="/deals/assets/starter-showcase-15s.mp4" type="video/mp4">
+          <video id="brandCf" controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg?v=20261226b" width="720" height="1280" aria-label="{esc(ext['cf_cap'])} — Shorts Evolve · {esc(ext['cf_sec'])}">
+            <source src="/deals/assets/starter-showcase-15s.mp4?v=20261226b" type="video/mp4">
           </video>
           <span class="cf-glass" aria-hidden="true"></span>
           <span class="cf-sheen" aria-hidden="true"></span>
@@ -2171,8 +2171,8 @@ def render_ko_slot_page(data, s):
       <figure class="hero-cf">
         <span class="cf-halo" aria-hidden="true"></span>
         <div class="cf-frame">
-          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg?v=20261226a" width="720" height="1280" aria-label="쇼츠 에볼브 스타터 쇼케이스 — 살아 움직이는 3D 로고 + 명함">
-            <source src="/deals/assets/starter-showcase-15s.mp4" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg?v=20261226b" width="720" height="1280" aria-label="쇼츠 에볼브 스타터 쇼케이스 — 살아 움직이는 3D 로고 + 명함">
+            <source src="/deals/assets/starter-showcase-15s.mp4?v=20261226b" type="video/mp4">
           </video>
           <span class="cf-glass" aria-hidden="true"></span>
           <span class="cf-sheen" aria-hidden="true"></span>
@@ -2820,8 +2820,8 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
       <figure class="hero-cf" id="heroCf">
         <span class="cf-halo" aria-hidden="true"></span>
         <div class="cf-frame">
-          <video id="brandCf" controls playsinline preload="metadata" poster="assets/starter-showcase-poster.jpg?v=20261226a" width="720" height="1280" aria-label="쇼츠 에볼브 스타터 쇼케이스 — 살아 움직이는 3D 로고 + 명함">
-            <source src="assets/starter-showcase-15s.mp4" type="video/mp4">
+          <video id="brandCf" controls playsinline preload="metadata" poster="assets/starter-showcase-poster.jpg?v=20261226b" width="720" height="1280" aria-label="쇼츠 에볼브 스타터 쇼케이스 — 살아 움직이는 3D 로고 + 명함">
+            <source src="assets/starter-showcase-15s.mp4?v=20261226b" type="video/mp4">
           </video>
           <span class="cf-glass" aria-hidden="true"></span>
           <span class="cf-sheen" aria-hidden="true"></span>
@@ -5240,8 +5240,8 @@ def render_td_page(data, code, slot=None):
       <figure class="hero-cf">
         <span class="cf-halo" aria-hidden="true"></span>
         <div class="cf-frame">
-          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg?v=20261226a" width="720" height="1280" aria-label="{esc(ext['cf_cap'])} — Shorts Evolve · {esc(ext['cf_sec'])}">
-            <source src="/deals/assets/starter-showcase-15s.mp4" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="/deals/assets/starter-showcase-poster.jpg?v=20261226b" width="720" height="1280" aria-label="{esc(ext['cf_cap'])} — Shorts Evolve · {esc(ext['cf_sec'])}">
+            <source src="/deals/assets/starter-showcase-15s.mp4?v=20261226b" type="video/mp4">
           </video>
           <span class="cf-glass" aria-hidden="true"></span>
           <span class="cf-sheen" aria-hidden="true"></span>
