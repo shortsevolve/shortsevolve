@@ -6,8 +6,16 @@
     <atom:link href="https://shortsevolve.com/magazine/feed.xml" rel="self" type="application/rss+xml"/>
     <description>쇼츠 에볼브 GEO 매거진 — AI 검색·생성형 AI 추천(GEO·AEO)에 읽히고 인용되는 구조를 다룬 공개 칼럼. 한국어와 English 교차 발행.</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 25 Dec 2026 15:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 19:00:00 +0900</lastBuildDate>
     <generator>Shorts Evolve GEO Magazine</generator>
+    <item>
+      <title>미국 법인은 LLC와 C-Corp 중 무엇을 골라야 할까? — 한국 창업자의 미국 법인 형태 선택 2026 | 쇼츠 에볼브 GEO 매거진</title>
+      <link>https://shortsevolve.com/magazine/us-llc-vs-c-corp-korean-founder-choice-2026.html</link>
+      <guid isPermaLink="true">https://shortsevolve.com/magazine/us-llc-vs-c-corp-korean-founder-choice-2026.html</guid>
+      <pubDate>Fri, 25 Dec 2026 19:00:00 +0900</pubDate>
+      <dc:language>ko</dc:language>
+      <description>미국 법인 형태(LLC·S-Corp·C-Corp)를 IRS·와이오밍·델라웨어 공식 문서(2026-12-25 확인)로 비교했습니다 — 과세 구조(Form 1120·1120-S·1065·Schedule K-1), S-Corp 자격 요건(비거주 외국인 주주 불가), Form 2553 기한(3월 15일), 21% 법인세와 이중과세, 합리적 보상·자영업세, QSBS, 주별 설립비·연차 비용, 한국 창업자의 선택 기준표. 법률·세무 자문이 아닙니다.</description>
+    </item>
     <item>
       <title>How Do Accounting, Tax and Law Firms Get Recommended by AI Assistants in 2026? — 15-Language Showroom Guide for Professional Services | Shorts Evolve GEO Magazine</title>
       <link>https://shortsevolve.com/magazine/accounting-tax-law-firms-ai-recommendation-showroom-2026.html</link>
