@@ -14,21 +14,21 @@
   var THEMES = ['light', 'deep', 'cream', 'pink'];
   /* [연한 그린, 딥 그린, 크림 골드, 연한 핑크, 그룹 이름] — /live/ 15개국어 라벨과 같은 톤 */
   var LABELS = {
-    ko: ['연한 그린', '딥 그린', '크림 골드', '연한 핑크', '페이지 색상 테마'],
-    en: ['Light green', 'Deep green', 'Cream gold', 'Soft pink', 'Page color theme'],
-    ja: ['ライトグリーン', 'ディープグリーン', 'クリームゴールド', 'ソフトピンク', 'ページの配色テーマ'],
-    zh: ['浅绿色', '深绿色', '奶油金色', '柔和粉色', '页面配色主题'],
-    es: ['Verde claro', 'Verde profundo', 'Crema dorado', 'Rosa suave', 'Tema de color de la página'],
-    fr: ['Vert clair', 'Vert profond', 'Crème doré', 'Rose poudré', 'Thème de couleur de la page'],
-    hi: ['हल्का हरा', 'गहरा हरा', 'क्रीम गोल्ड', 'सॉफ्ट पिंक', 'पृष्ठ रंग थीम'],
-    de: ['Hellgrün', 'Dunkelgrün', 'Cremegold', 'Zartrosa', 'Seiten-Farbthema'],
-    ar: ['أخضر فاتح', 'أخضر داكن', 'كريمي ذهبي', 'وردي ناعم', 'سمة ألوان الصفحة'],
-    pt: ['Verde claro', 'Verde escuro', 'Creme dourado', 'Rosa suave', 'Tema de cor da página'],
-    it: ['Verde chiaro', 'Verde scuro', 'Crema oro', 'Rosa pastello', 'Tema colori della pagina'],
-    th: ['เขียวอ่อน', 'เขียวเข้ม', 'ครีมโกลด์', 'ชมพูอ่อน', 'ธีมสีหน้าเว็บ'],
-    id: ['Hijau muda', 'Hijau tua', 'Krem emas', 'Merah muda lembut', 'Tema warna halaman'],
-    vi: ['Xanh nhạt', 'Xanh đậm', 'Kem vàng', 'Hồng nhạt', 'Chủ đề màu trang'],
-    nl: ['Lichtgroen', 'Diepgroen', 'Crèmegoud', 'Zachtroze', 'Paginakleurenthema']
+    ko: ['연한 그린', '딥 그린', '크림 골드', '연한 핑크', '페이지 색상 테마', '테마'],
+    en: ['Light green', 'Deep green', 'Cream gold', 'Soft pink', 'Page color theme', 'Theme'],
+    ja: ['ライトグリーン', 'ディープグリーン', 'クリームゴールド', 'ソフトピンク', 'ページの配色テーマ', 'テーマ'],
+    zh: ['浅绿色', '深绿色', '奶油金色', '柔和粉色', '页面配色主题', '主题'],
+    es: ['Verde claro', 'Verde profundo', 'Crema dorado', 'Rosa suave', 'Tema de color de la página', 'Tema'],
+    fr: ['Vert clair', 'Vert profond', 'Crème doré', 'Rose poudré', 'Thème de couleur de la page', 'Thème'],
+    hi: ['हल्का हरा', 'गहरा हरा', 'क्रीम गोल्ड', 'सॉफ्ट पिंक', 'पृष्ठ रंग थीम', 'थीम'],
+    de: ['Hellgrün', 'Dunkelgrün', 'Cremegold', 'Zartrosa', 'Seiten-Farbthema', 'Thema'],
+    ar: ['أخضر فاتح', 'أخضر داكن', 'كريمي ذهبي', 'وردي ناعم', 'سمة ألوان الصفحة', 'السمة'],
+    pt: ['Verde claro', 'Verde escuro', 'Creme dourado', 'Rosa suave', 'Tema de cor da página', 'Tema'],
+    it: ['Verde chiaro', 'Verde scuro', 'Crema oro', 'Rosa pastello', 'Tema colori della pagina', 'Tema'],
+    th: ['เขียวอ่อน', 'เขียวเข้ม', 'ครีมโกลด์', 'ชมพูอ่อน', 'ธีมสีหน้าเว็บ', 'ธีม'],
+    id: ['Hijau muda', 'Hijau tua', 'Krem emas', 'Merah muda lembut', 'Tema warna halaman', 'Tema'],
+    vi: ['Xanh nhạt', 'Xanh đậm', 'Kem vàng', 'Hồng nhạt', 'Chủ đề màu trang', 'Chủ đề'],
+    nl: ['Lichtgroen', 'Diepgroen', 'Crèmegoud', 'Zachtroze', 'Paginakleurenthema', 'Thema']
   };
   var root = document.documentElement;
   var page = root.getAttribute('data-se-page') || '';
@@ -62,13 +62,17 @@
     try { document.dispatchEvent(new CustomEvent('se-theme-change', { detail: { page: page, theme: th } })); } catch (e) {}
   }
 
-  var bar = null, box = null;
+  var bar = null, box = null, tg = null;
   function paint() {
     if (!bar) return;
     var L = labels();
     bar.setAttribute('aria-label', L[4]);
-    var lab = bar.querySelector('.se-ths');
-    if (lab) lab.textContent = L[4];
+    if (tg) {
+      tg.setAttribute('aria-label', L[4]);
+      tg.setAttribute('title', L[4]);
+      var lab = tg.querySelector('.se-ths');
+      if (lab) lab.textContent = L[5] || '테마';
+    }
     if (!box) return;
     while (box.firstChild) box.removeChild(box.firstChild);
     /* 4색 버튼을 모두 표시하고, 지금 적용된 색 버튼에 active(진한 테두리·굵은 글씨) 강조 */
@@ -100,6 +104,12 @@
     }
   }
 
+  function setOpen(on) {
+    if (!bar || !box || !tg) return;
+    box.hidden = !on;
+    bar.setAttribute('data-open', on ? '1' : '0');
+    tg.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
   function build() {
     if (bar || !document.body) return;
     bar = document.createElement('div');
@@ -107,23 +117,42 @@
     bar.setAttribute('translate', 'no');
     bar.setAttribute('role', 'group');
     bar.setAttribute('data-se-thbar', '');
-    var lab = document.createElement('span');
-    lab.className = 'se-thlab';
-    lab.setAttribute('aria-hidden', 'true');
-    var ic = document.createElement('span');
-    ic.className = 'se-thic';
-    ic.textContent = '🎨';
-    var txs = document.createElement('span');
-    txs.className = 'se-ths';
-    lab.appendChild(ic);
-    lab.appendChild(txs);
-    bar.appendChild(lab);
+    bar.setAttribute('data-open', '0');
     box = document.createElement('span');
     box.className = 'se-thbtns';
+    box.id = 'seThBtns';
+    box.hidden = true;
     bar.appendChild(box);
+    /* 2026-12-27 P0-01 — 4색 칩은 기본 접힘. ⚙ 테마 버튼을 누르면 펼쳐진다. */
+    tg = document.createElement('button');
+    tg.type = 'button';
+    tg.className = 'se-thtoggle notranslate';
+    tg.setAttribute('translate', 'no');
+    tg.setAttribute('data-se-thtoggle', '');
+    tg.setAttribute('aria-expanded', 'false');
+    tg.setAttribute('aria-controls', 'seThBtns');
+    var ic = document.createElement('span');
+    ic.className = 'se-thic';
+    ic.setAttribute('aria-hidden', 'true');
+    ic.textContent = '⚙';
+    var txs = document.createElement('span');
+    txs.className = 'se-ths';
+    tg.appendChild(ic);
+    tg.appendChild(txs);
+    tg.addEventListener('click', function () { setOpen(box.hidden); });
+    bar.appendChild(tg);
     var first = document.body.firstElementChild;
     if (first) document.body.insertBefore(bar, first); else document.body.appendChild(bar);
     paint();
+    document.addEventListener('click', function (ev) {
+      if (!bar || box.hidden) return;
+      var el = ev.target;
+      while (el) { if (el === bar) return; el = el.parentNode; }
+      setOpen(false);
+    });
+    document.addEventListener('keydown', function (ev) {
+      if ((ev.key === 'Escape' || ev.key === 'Esc') && box && !box.hidden) { setOpen(false); try { tg.focus(); } catch (e) {} }
+    });
     try {
       if (window.MutationObserver) {
         new MutationObserver(function () { paint(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
