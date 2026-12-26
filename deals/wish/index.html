@@ -313,6 +313,10 @@
       var q = new URLSearchParams(location.search).get('lang');
       if (q && q.toLowerCase() === 'en') return 'en';
       if (q && q.toLowerCase() === 'ko') return 'ko';
+      try {
+        var m = String(localStorage.getItem('se_lang_manual') || sessionStorage.getItem('se_lang_manual') || '').toLowerCase();
+        if (m) return m.indexOf('ko') === 0 ? 'ko' : 'en';
+      } catch (e2) {}
       var n = (navigator.language || 'ko').toLowerCase();
       return n.indexOf('ko') === 0 ? 'ko' : 'en';
     } catch (e) { return 'ko'; }

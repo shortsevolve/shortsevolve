@@ -2192,16 +2192,16 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
             <div class="cf-row">
               <label class="field" id="sf-name">
                 <span class="field-top"><span class="field-label">담당자 성함</span><span class="field-req">필수</span></span>
-                <input name="name" type="text" maxlength="40" autocomplete="name" placeholder="예: 김민수">
+                <input name="name" type="text" maxlength="40" autocomplete="name" placeholder="예: 김민수" required aria-required="true">
               </label>
               <label class="field" id="sf-phone">
                 <span class="field-top"><span class="field-label">휴대폰 번호</span><span class="field-req">필수</span></span>
-                <input name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000">
+                <input name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000" required aria-required="true">
               </label>
             </div>
             <label class="field" id="sf-email">
               <span class="field-top"><span class="field-label">이메일 주소</span><span class="field-req">필수</span></span>
-              <input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" placeholder="예: hong@example.com">
+              <input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" placeholder="예: hong@example.com" required aria-required="true">
             </label>
             <div class="cf-row">
               <label class="field" id="sf-brand">
@@ -2234,7 +2234,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
               <a class="fb-btn fb-mail" id="sampleMailLink" href="mailto:shortsevolve.ai@gmail.com">✉ 적은 내용으로 메일 보내기</a>
               <a class="fb-btn" href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">💬 인스타그램 DM</a>
             </div>
-            <label class="consult-consent" for="sampleConsent"><input type="checkbox" id="sampleConsent" name="consent" required><span><b>(필수)</b> 상담·견적 응대를 위한 개인정보 수집·이용에 동의합니다.</span></label>
+            <label class="consult-consent" for="sampleConsent"><input type="checkbox" id="sampleConsent" name="consent" required aria-required="true"><span><b>(필수)</b> 상담·견적 응대를 위한 개인정보 수집·이용에 동의합니다.</span></label>
             <p class="consult-privacy">남겨 주신 정보는 상담과 견적 안내에만 사용합니다. <a href="./privacy/" style="text-decoration:underline;text-underline-offset:2px">개인정보처리방침</a> · <a href="./terms/" style="text-decoration:underline;text-underline-offset:2px">이용약관</a></p>
           </form>
           <div class="consult-done" id="sampleDone" hidden>
@@ -2291,15 +2291,15 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
       <form id="consultForm" novalidate>
         <label class="field" id="cf-name">
           <span class="field-top"><span class="field-label">담당자 성함</span><span class="field-req">필수</span></span>
-          <input name="name" type="text" maxlength="40" autocomplete="name" placeholder="예: 김민수">
+          <input name="name" type="text" maxlength="40" autocomplete="name" placeholder="예: 김민수" required aria-required="true">
         </label>
         <label class="field" id="cf-phone">
           <span class="field-top"><span class="field-label">휴대폰 번호</span><span class="field-req">필수</span></span>
-          <input name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000">
+          <input name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000" required aria-required="true">
         </label>
         <label class="field" id="cf-email">
           <span class="field-top"><span class="field-label">이메일 주소</span><span class="field-req">필수</span></span>
-          <input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" placeholder="예: hong@example.com">
+          <input name="email" type="email" maxlength="100" inputmode="email" autocomplete="email" placeholder="예: hong@example.com" required aria-required="true">
         </label>
         <label class="field" id="cf-brand">
           <span class="field-top"><span class="field-label">회사명 / 업체명</span><span class="field-opt">선택</span></span>
@@ -2330,7 +2330,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
           <a class="fb-btn fb-mail" id="consultMailLink" href="mailto:shortsevolve.ai@gmail.com">✉ 적은 내용으로 메일 보내기</a>
           <a class="fb-btn" href="https://ig.me/m/shortsevolve" target="_blank" rel="noopener noreferrer">💬 인스타그램 DM</a>
         </div>
-        <label class="consult-consent" for="consultConsent"><input type="checkbox" id="consultConsent" name="consent" required><span><b>(필수)</b> 상담·견적 응대를 위한 개인정보 수집·이용에 동의합니다.</span></label>
+        <label class="consult-consent" for="consultConsent"><input type="checkbox" id="consultConsent" name="consent" required aria-required="true"><span><b>(필수)</b> 상담·견적 응대를 위한 개인정보 수집·이용에 동의합니다.</span></label>
         <p class="consult-privacy">남겨 주신 정보는 상담과 견적 안내에만 사용합니다. <a href="./privacy/" style="text-decoration:underline;text-underline-offset:2px">개인정보처리방침</a> · <a href="./terms/" style="text-decoration:underline;text-underline-offset:2px">이용약관</a></p>
       </form>
       <div class="consult-done" id="consultDone" hidden>
@@ -2396,12 +2396,13 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
           form.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
           if (submit) { submit.disabled = false; submit.textContent = submitLabel; }
         };
-        form.addEventListener('input', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); if (errorBox && !errorBox.hidden && !warnAt && /을 입력|를 입력|정확히 입력|체크해 주세요/.test(errorBox.textContent)) errorBox.hidden = true; });
-        form.addEventListener('change', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); if (errorBox && !errorBox.hidden && !warnAt && /을 입력|를 입력|정확히 입력|체크해 주세요/.test(errorBox.textContent)) errorBox.hidden = true; });
-        if (consent) consent.addEventListener('change', () => { if (consentWrap) consentWrap.classList.remove('has-error'); if (consent.checked && !errorBox.hidden && /동의 항목에 체크|consent box/.test(errorBox.textContent)) errorBox.hidden = true; });
+        form.addEventListener('input', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); if (event.target.removeAttribute) event.target.removeAttribute('aria-invalid'); if (errorBox && !errorBox.hidden && !warnAt && /을 입력|를 입력|정확히 입력|체크해 주세요/.test(errorBox.textContent)) errorBox.hidden = true; });
+        form.addEventListener('change', event => { const box = event.target.closest('.field'); if (box) box.classList.remove('has-error'); if (event.target.removeAttribute) event.target.removeAttribute('aria-invalid'); if (errorBox && !errorBox.hidden && !warnAt && /을 입력|를 입력|정확히 입력|체크해 주세요/.test(errorBox.textContent)) errorBox.hidden = true; });
+        if (consent) consent.addEventListener('change', () => { if (consentWrap) consentWrap.classList.remove('has-error'); try { consent.removeAttribute('aria-invalid'); } catch (e) {} if (consent.checked && !errorBox.hidden && /동의 항목에 체크|consent box/.test(errorBox.textContent)) errorBox.hidden = true; });
         const warn = (field, message) => {
           const box = field && field.closest ? field.closest('.field') : null;
           if (box) box.classList.add('has-error');
+          if (field && field.setAttribute) field.setAttribute('aria-invalid', 'true');
           errorBox.textContent = message; errorBox.hidden = false; warnAt = Date.now();
           try { field.focus({ preventScroll: false }); } catch (e) {}
           setTimeout(() => { warnAt = 0; }, 0);
@@ -2421,6 +2422,7 @@ html[data-theme="green"] .abcd-card[data-code="d"] { --ac: #0E7A4F; --ac-soft: r
           if (!EMAIL_RE.test(email)) return warn(fields.email, '이메일 주소를 정확히 입력해 주세요. 견적과 안내를 이 주소로 보내드립니다.');
           if (consent && !consent.checked) {
             if (consentWrap) consentWrap.classList.add('has-error');
+            try { consent.setAttribute('aria-invalid', 'true'); } catch (e) {}
             errorBox.textContent = '동의 항목에 체크해 주세요.';
             errorBox.hidden = false;
             try { consent.focus({ preventScroll: false }); } catch (e) {}

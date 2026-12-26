@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T13:39:49+09:00",
+  "generated_at": "2026-12-26T14:43:14+09:00",
   "mode": "live",
   "company_id": "shorts-evolve",
   "company_name": "쇼츠 에볼브",
@@ -21,8 +21,8 @@
       "slug": "starter-1plus1",
       "active": true,
       "title": {
-        "ko": "[72시간 타임딜] 15개국어 명함 + 링크허브 + 전용 로고·5초 3D 모션 스타터 (정가 30만 원 → 선착순 30명 67% 할인)",
-        "en": "[72-Hour Time Deal] 15-Language Card + Link Hub + Custom Logo & 5s 3D Motion Starter (regular KRW 300,000 → 67% off for the first 30)"
+        "ko": "[7일 먼저 써 보고 결제] 15개국어 명함 + 링크허브 + 전용 로고·5초 3D 모션 스타터 (정가 30만 원 → 선착순 30명 67% 할인)",
+        "en": "[Try 7 days, then pay] 15-Language Card + Link Hub + Custom Logo & 5s 3D Motion Starter (regular KRW 300,000 → 67% off for the first 30)"
       },
       "price_krw": 99000,
       "price_usd": 75

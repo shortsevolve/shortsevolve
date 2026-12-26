@@ -16,7 +16,7 @@
     "logo": "https://shortsevolve.com/deals/assets/logo.jpg",
     "country": "KR",
     "max_products": 5,
-    "description": "쇼츠 에볼브 자체 디지털 상품 2종 — 1호 15개국어 디지털 명함 + 링크허브 + 전용 로고·5초 3D 모션 스타터(정가 300,000원 → 선착순 30명 한정 67% 할인 99,000원 · 7일 먼저 써 보고 결제) · 2호 C 블록 15개국어 AI 웹 쇼룸 7종(150,000원 = 대행가 150만 원의 1/10 · 72시간 먼저 써 보고 결제) · 72시간 타임딜"
+    "description": "쇼츠 에볼브 자체 디지털 상품 2종 — 1호 15개국어 디지털 명함 + 링크허브 + 전용 로고·5초 3D 모션 스타터(정가 300,000원 → 선착순 30명 한정 67% 할인 99,000원 · 7일 먼저 써 보고 결제) · 2호 C 블록 15개국어 AI 웹 쇼룸 7종(150,000원 = 대행가 150만 원의 1/10 · 7일 먼저 써 보고 결제) · 7일 먼저 써 보고 결제"
   },
   "rotation": {
     "mode": "one_table",
@@ -58,19 +58,19 @@
       },
       "i18n": {
         "ko": {
-          "title": "[72시간 타임딜] 15개국어 명함 + 링크허브 + 전용 로고·5초 3D 모션 스타터 (정가 30만 원 → 선착순 30명 67% 할인)",
+          "title": "[7일 먼저 써 보고 결제] 15개국어 명함 + 링크허브 + 전용 로고·5초 3D 모션 스타터 (정가 30만 원 → 선착순 30명 67% 할인)",
           "line": "15개국어 모바일 명함(C-5) + 5링크 통합 링크허브(C-6) + 3색 전용 로고·5초 3D 모션 로고(C-7)를 묶은 수작업 스타터 패키지. 정가 300,000원(명함 10만 + 허브 10만 + 로고·3D 모션 10만)을 오픈 기념 선착순 30명 한정 67% 할인한 99,000원입니다(해외 US$75). 월 이용료 0원·평생 소장, 3단계 테마와 QR 코드까지 포함됩니다."
         },
         "en": {
-          "title": "[72-Hour Time Deal] 15-Language Card + Link Hub + Custom Logo & 5s 3D Motion Starter (regular KRW 300,000 → 67% off for the first 30)",
+          "title": "[Try 7 days, then pay] 15-Language Card + Link Hub + Custom Logo & 5s 3D Motion Starter (regular KRW 300,000 → 67% off for the first 30)",
           "line": "A handcrafted starter package pairing a 15-language mobile business card (C-5), a 5-link integrated link hub (C-6) and a custom 3-colour logo + 5-second 3D motion logo (C-7). Regular price KRW 300,000 (card 100,000 + hub 100,000 + logo & 3D motion 100,000), now 67% off at KRW 99,000 (US$75) for the first 30 customers only as an opening promotion. $0 monthly fee, lifetime ownership, 3 theme tones and a QR code included."
         },
         "ja": {
-          "title": "【72時間タイムセール】15言語名刺 + リンクハブ + 専用ロゴ・5秒3Dモーション スターター（定価30万ウォン → 先着30名67%OFF）",
+          "title": "【まず7日試してから決済】15言語名刺 + リンクハブ + 専用ロゴ・5秒3Dモーション スターター（定価30万ウォン → 先着30名67%OFF）",
           "line": "15言語モバイル名刺（C-5）＋5リンク統合リンクハブ（C-6）＋3色専用ロゴ・5秒3Dモーションロゴ（C-7）を束ねた手作りスタートパッケージ。通常価格300,000ウォン（名刺10万＋ハブ10万＋ロゴ・3Dモーション10万）を、オープン記念・先着30名限定67%OFFの99,000ウォン（海外US$75）でご提供します。月額0円・生涯保有、3段階テーマとQRコード付き。"
         },
         "zh": {
-          "title": "【72小时限时特卖】15语种名片 + 链接中心 + 专属Logo·5秒3D动感 入门套装（原价30万韩元 → 前30名67%折扣）",
+          "title": "【先试7天再付款】15语种名片 + 链接中心 + 专属Logo·5秒3D动感 入门套装（原价30万韩元 → 前30名67%折扣）",
           "line": "把15语种手机名片（C-5）+ 5链接聚合中心（C-6）+ 3色专属Logo·5秒3D动感Logo（C-7）打包的手工制作入门套餐。原价300,000韩元（名片10万 + 链接中心10万 + Logo·3D动感10万），开业纪念仅限前30名享67%折扣，99,000韩元（海外US$75）。月费0元·终身拥有，含3档主题与二维码。"
         },
         "es": {
@@ -82,15 +82,15 @@
           "line": "Pack starter artisanal réunissant une carte de visite mobile en 15 langues (C-5), un hub de 5 liens (C-6) et un logo personnalisé 3 couleurs + logo animé 3D de 5 secondes (C-7). Prix habituel 300 000 KRW (carte 100 000 + hub 100 000 + logo et animation 3D 100 000), désormais 67 % de réduction à 99 000 KRW (US$75) pour les 30 premiers clients uniquement, en offre de lancement. 0 $ de mensualité, à vie, 3 thèmes et QR code inclus."
         },
         "hi": {
-          "title": "[72-घंटे टाइम डील] 15-भाषा कार्ड + लिंक हब + कस्टम लोगो और 5-सेकंड 3D मोशन स्टार्टर (नियमित KRW 300,000 → पहले 30 के लिए 67% छूट)",
+          "title": "[पहले 7 दिन आज़माएँ, फिर भुगतान] 15-भाषा कार्ड + लिंक हब + कस्टम लोगो और 5-सेकंड 3D मोशन स्टार्टर (नियमित KRW 300,000 → पहले 30 के लिए 67% छूट)",
           "line": "15 भाषाओं में मोबाइल विज़िटिंग कार्ड (C-5) + 5-लिंक हब (C-6) + 3-रंग कस्टम लोगो और 5-सेकंड 3D मोशन लोगो (C-7) का हस्तनिर्मित स्टार्टर पैकेज। नियमित मूल्य KRW 300,000 (कार्ड 100,000 + हब 100,000 + लोगो और 3D मोशन 100,000), ओपनिंग ऑफ़र में केवल पहले 30 ग्राहकों के लिए 67% छूट पर KRW 99,000 (US$75)। मासिक शुल्क $0, आजीवन, 3 थीम टोन और QR कोड शामिल।"
         },
         "de": {
-          "title": "[72-Stunden-Deal] 15-Sprachen-Karte + Link-Hub + eigenes Logo und 5s-3D-Bewegungslogo Starter (regulär 300.000 KRW → 67% Rabatt für die ersten 30)",
+          "title": "[Erst 7 Tage testen, dann zahlen] 15-Sprachen-Karte + Link-Hub + eigenes Logo und 5s-3D-Bewegungslogo Starter (regulär 300.000 KRW → 67% Rabatt für die ersten 30)",
           "line": "Handgefertigtes Starter-Paket aus mobiler Visitenkarte in 15 Sprachen (C-5), 5-Link-Hub (C-6) und eigenem 3-Farben-Logo + 5-Sekunden-3D-Bewegungslogo (C-7). Regulärer Preis 300.000 KRW (Karte 100.000 + Hub 100.000 + Logo und 3D-Bewegung 100.000), jetzt zur Eröffnung 67 % Rabatt auf 99.000 KRW (US$75) nur für die ersten 30 Kunden. 0 $ Monatsgebühr, lebenslang, 3 Farbthemen und QR-Code inklusive."
         },
         "ar": {
-          "title": "[عرض 72 ساعة] بطاقة 15 لغة + مركز روابط + شعار مخصص وشعار متحرك 3D 5 ثوانٍ — ستارتر (السعر العادي 300,000 وون → خصم 67% لأول 30)",
+          "title": "[جرّب 7 أيام ثم ادفع] بطاقة 15 لغة + مركز روابط + شعار مخصص وشعار متحرك 3D 5 ثوانٍ — ستارتر (السعر العادي 300,000 وون → خصم 67% لأول 30)",
           "line": "حزمة بداية مصنوعة يدويًا تجمع بطاقة عمل هاتفية بـ15 لغة (C-5) + مركز روابط من 5 روابط (C-6) + شعار مخصص بثلاثة ألوان وشعار متحرك ثلاثي الأبعاد لمدة 5 ثوانٍ (C-7). السعر العادي 300,000 وون (البطاقة 100,000 + المركز 100,000 + الشعار والحركة ثلاثية الأبعاد 100,000)، والآن بخصم 67% إلى 99,000 وون (US$75) لأول 30 عميلًا فقط بمناسبة الافتتاح. رسوم شهرية 0 دولار، ملكية دائمة، 3 ثيمات ورمز QR مشمول."
         },
         "pt": {
@@ -102,19 +102,19 @@
           "line": "Kit starter artigianale che unisce biglietto da visita mobile in 15 lingue (C-5), hub da 5 link (C-6) e logo dedicato a 3 colori + logo animato 3D di 5 secondi (C-7). Prezzo normale KRW 300.000 (biglietto 100.000 + hub 100.000 + logo e animazione 3D 100.000), ora sconto del 67% a KRW 99.000 (US$75) solo per i primi 30 clienti, in promozione di apertura. Canone $0, per sempre, 3 temi e QR code inclusi."
         },
         "th": {
-          "title": "[ดีล 72 ชั่วโมง] นามบัตร 15 ภาษา + ฮับลิงก์ + โลโก้เฉพาะและโลโก้เคลื่อนไหว 3D 5 วินาที สตาร์ทเตอร์ (ราคาปกติ 300,000 วอน → ลด 67% สำหรับ 30 คนแรก)",
+          "title": "[ลองใช้ 7 วันก่อนแล้วค่อยจ่าย] นามบัตร 15 ภาษา + ฮับลิงก์ + โลโก้เฉพาะและโลโก้เคลื่อนไหว 3D 5 วินาที สตาร์ทเตอร์ (ราคาปกติ 300,000 วอน → ลด 67% สำหรับ 30 คนแรก)",
           "line": "แพ็กเกจสตาร์ทเตอร์ทำมือที่รวมนามบัตรมือถือ 15 ภาษา (C-5) + ฮับ 5 ลิงก์ (C-6) + โลโก้เฉพาะ 3 สีและโลโก้เคลื่อนไหว 3D 5 วินาที (C-7) ราคาปกติ 300,000 วอน (นามบัตร 100,000 + ฮับ 100,000 + โลโก้และโมชัน 3D 100,000) ลด 67% เหลือ 99,000 วอน (US$75) สำหรับ 30 ลูกค้าแรกเท่านั้นในโปรเปิดตัว ค่าบริการรายเดือน $0 เป็นเจ้าของตลอดชีพ พร้อม 3 ธีมและ QR โค้ด"
         },
         "id": {
-          "title": "[Promo 72 Jam] Kartu 15 Bahasa + Hub Tautan + Logo Khusus & Logo Gerak 3D 5 dtk Starter (harga normal KRW 300.000 → diskon 67% untuk 30 pertama)",
+          "title": "[Coba 7 hari lalu bayar] Kartu 15 Bahasa + Hub Tautan + Logo Khusus & Logo Gerak 3D 5 dtk Starter (harga normal KRW 300.000 → diskon 67% untuk 30 pertama)",
           "line": "Paket starter buatan tangan yang menggabungkan kartu nama ponsel 15 bahasa (C-5), hub 5 tautan (C-6), serta logo khusus 3 warna + logo gerak 3D 5 detik (C-7). Harga normal KRW 300.000 (kartu 100.000 + hub 100.000 + logo & gerak 3D 100.000), kini diskon 67% menjadi KRW 99.000 (US$75) hanya untuk 30 pelanggan pertama sebagai promo pembukaan. Biaya bulanan $0, milik selamanya, 3 tema dan kode QR termasuk."
         },
         "vi": {
-          "title": "[Ưu đãi 72 giờ] Danh thiếp 15 ngôn ngữ + Hub liên kết + Logo riêng & logo chuyển động 3D 5 giây Starter (giá gốc 300.000 KRW → giảm 67% cho 30 người đầu tiên)",
+          "title": "[Dùng thử 7 ngày rồi thanh toán] Danh thiếp 15 ngôn ngữ + Hub liên kết + Logo riêng & logo chuyển động 3D 5 giây Starter (giá gốc 300.000 KRW → giảm 67% cho 30 người đầu tiên)",
           "line": "Bộ starter thủ công kết hợp danh thiếp di động 15 ngôn ngữ (C-5) + hub 5 liên kết (C-6) + logo riêng 3 màu và logo chuyển động 3D 5 giây (C-7). Giá gốc 300.000 KRW (danh thiếp 100.000 + hub 100.000 + logo & chuyển động 3D 100.000), nay giảm 67% còn 99.000 KRW (US$75) chỉ dành cho 30 khách hàng đầu tiên trong chương trình khai trương. Phí hàng tháng $0, sở hữu trọn đời, có 3 giao diện và mã QR."
         },
         "nl": {
-          "title": "[72-uurs tijdsdeal] Kaart 15 talen + Linkhub + Eigen logo & 5s 3D-bewegingslogo Starter (normale prijs KRW 300.000 → 67% korting voor de eerste 30)",
+          "title": "[Probeer 7 dagen, betaal daarna] Kaart 15 talen + Linkhub + Eigen logo & 5s 3D-bewegingslogo Starter (normale prijs KRW 300.000 → 67% korting voor de eerste 30)",
           "line": "Handgemaakt starterspakket met mobiel visitekaartje in 15 talen (C-5), linkhub van 5 links (C-6) en een eigen logo in 3 kleuren + 5 seconden 3D-bewegingslogo (C-7). Normale prijs KRW 300.000 (kaart 100.000 + hub 100.000 + logo en 3D-beweging 100.000), nu 67% korting naar KRW 99.000 (US$75) alleen voor de eerste 30 klanten als openingsactie. $0 per maand, levenslang eigendom, 3 themakleuren en een QR-code inbegrepen."
         }
       }
