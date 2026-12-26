@@ -145,6 +145,28 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://shortsevolve.com/ceo/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/ceo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/ceo/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/ceo/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/ceo/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/ceo/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/ceo/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/ceo/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/ceo/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/ceo/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/ceo/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/ceo/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/ceo/?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/ceo/?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/ceo/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/ceo/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/ceo/"/>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://shortsevolve.com/guide/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/guide/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/global/guide/"/>
