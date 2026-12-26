@@ -330,7 +330,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <span class="strip-ico" id="stripIco" aria-hidden="true">⏳</span>
       <div class="strip-txt">
         <b id="stripLabel">체험 남은 시간</b>
-        <span id="stripType">15개국어 AI 웹 쇼룸 · 72시간 체험</span>
+        <span id="stripType">15개국어 AI 웹 쇼룸 · 7일 체험</span>
       </div>
       <span class="strip-clock" id="stripClock" aria-live="polite">D-2 · 00:00:00</span>
       <button class="strip-btn" id="stripPay" type="button">지금 결제하고 평생 소장하기 →</button>
@@ -508,7 +508,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   var slugAscii = /^[a-zA-Z0-9][a-zA-Z0-9-]{1,23}$/.test(nameParam) ? nameParam.toLowerCase() : '';
   var slug = slugParam || slugAscii || (type === 'card' ? 'my-card' : 'my-showroom');
   var displayLink = (slugParam || slugAscii) ? ('shortsevolve.com/trial/' + slug + '/') : ('shortsevolve.com/trial/?name=' + nameParam);
-  var durMs = (type === 'card' ? 24 : 72) * 3600 * 1000;
+  var durMs = 7 * 24 * 3600 * 1000; /* 전 상품 7일 무료 체험 통일 (명함·쇼룸 공통) */
   var now0 = Date.now();
   var expAt = parseExp(q.get('exp'));
   var forced = q.get('expired') === '1';
@@ -519,7 +519,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   var isExpired = forced || now0 >= expAt;
   var expExplicit = !!parseExp(q.get('exp'));
   var goldenForced = q.get('golden') === '1';
-  var GOLDEN_MS = (type === 'card' ? 6 : 24) * 3600 * 1000; /* 24h 명함 = 만료 6시간 전 · 72h 쇼룸 = 만료 24시간 전 */
+  var GOLDEN_MS = (type === 'card' ? 6 : 24) * 3600 * 1000; /* 7일 체험: 명함 = 만료 6시간 전 · 쇼룸 = 만료 24시간 전 */
   var GOLDEN_KEY = 'se_trial_golden_seen_v1';
 
   /* ── language picker ── */
@@ -826,7 +826,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       card.hidden = true;
       mini.hidden = true;
       lastExpired = false;
-      /* 골든타임 알람 — 만료 전 0<남은시간<=6h(명함)/24h(쇼룸) 구간에서 1회 자동 표시 (?golden=1 테스트 강제) */
+      /* 골든타임 알람 — 만료 전 0<남은시간<=6h(명함)/7 days(쇼룸) 구간에서 1회 자동 표시 (?golden=1 테스트 강제) */
       if (s.golden) {
         if (!goldenShown && (goldenForced || !goldenSeen())) { goldenShown = true; showGolden(); }
         if (!$('goldenToast').hidden) $('goldenTime').textContent = goldenTimeText(s.left);

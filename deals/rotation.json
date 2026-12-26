@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T09:07:34+09:00",
+  "generated_at": "2026-12-26T11:18:54+09:00",
   "mode": "live",
   "company_id": "shorts-evolve",
   "company_name": "쇼츠 에볼브",
@@ -33,8 +33,8 @@
       "slug": "showroom-72h",
       "active": true,
       "title": {
-        "ko": "[72시간 먼저 써 보고 결제] 2호 · 15개국어 AI 웹 쇼룸 — 150,000원 셀프 키트",
-        "en": "[Try 72 hours, then pay] Deal 02 — 15-Language AI Web Showroom · ₩150,000 Self Kit"
+        "ko": "[7일 먼저 써 보고 결제] 2호 · 15개국어 AI 웹 쇼룸 — 150,000원 셀프 키트",
+        "en": "[Try 7 days, then pay] Deal 02 — 15-Language AI Web Showroom · ₩150,000 Self Kit"
       },
       "price_krw": 150000,
       "price_usd": 110

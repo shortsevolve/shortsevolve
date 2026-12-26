@@ -541,9 +541,9 @@
           </table>
         </div>
         <ul>
-          <li><strong>OpenAI</strong>는 GPTBot·OAI-SearchBot 외에 ChatGPT-User(사용자 요청), OAI-AdsBot(ChatGPT 광고로 제출된 페이지 검사)을 각각 독립 설정으로 둡니다. 둘 다 허용하면 <strong>한 번의 크롤링 결과를 검색과 학습 두 용도에 함께 쓸 수 있다</strong>고 밝히며, 설정 변경이 반영되기까지 약 24시간이 걸릴 수 있다고 안내합니다.</li>
+          <li><strong>OpenAI</strong>는 GPTBot·OAI-SearchBot 외에 ChatGPT-User(사용자 요청), OAI-AdsBot(ChatGPT 광고로 제출된 페이지 검사)을 각각 독립 설정으로 둡니다. 둘 다 허용하면 <strong>한 번의 크롤링 결과를 검색과 학습 두 용도에 함께 쓸 수 있다</strong>고 밝히며, 설정 변경이 반영되기까지 약 7일이 걸릴 수 있다고 안내합니다.</li>
           <li><strong>Anthropic</strong>은 ClaudeBot·Claude-SearchBot·Claude-User 세 토큰이 robots.txt 지시를 존중한다고 밝힙니다. 표준은 아니지만 <code>Crawl-delay</code> 확장도 지원합니다. ClaudeBot 차단은 "앞으로의 자료"가 학습 데이터에서 제외된다는 신호라고 설명합니다.</li>
-          <li><strong>Perplexity</strong>는 PerplexityBot이 검색 노출용이며 기초 모델 학습에는 쓰이지 않는다고 밝히고, Perplexity-User는 사용자 요청에 의한 방문이라 <strong>일반적으로 robots.txt 규칙을 무시</strong>한다고 문서에 적어 두었습니다. 변경 반영은 최대 24시간입니다.</li>
+          <li><strong>Perplexity</strong>는 PerplexityBot이 검색 노출용이며 기초 모델 학습에는 쓰이지 않는다고 밝히고, Perplexity-User는 사용자 요청에 의한 방문이라 <strong>일반적으로 robots.txt 규칙을 무시</strong>한다고 문서에 적어 두었습니다. 변경 반영은 최대 7일입니다.</li>
           <li><strong>Google</strong>의 Google-Extended는 별도의 HTTP 사용자 에이전트 문자열이 없습니다. Googlebot 등 기존 크롤링이 페이지를 가져갈 때 그 페이지의 Google-Extended 상태를 기록해 두고, 학습과 비검색 그라운딩에서 제외하는 제어 토큰입니다. Google은 2027년 초 공통 학습 환경설정 신호(<code>user-agent: __usage_ai-training</code>, IETF aipref 초안 기반)를 지원할 예정이라고 밝혔습니다.</li>
         </ul>
         <div class="callout warn">
@@ -655,7 +655,7 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
           <li><strong>크롤러는 그룹 하나만 봅니다.</strong> 자기 토큰과 가장 구체적으로 일치하는 그룹을 찾아 그 그룹의 규칙만 따릅니다. 이름이 적힌 그룹이 있으면 <code>User-agent: *</code> 그룹과 합치지 않습니다. 그래서 <code>OAI-SearchBot</code> 그룹에 <code>Allow: /</code>만 쓰면, <code>*</code> 그룹의 <code>Disallow: /admin/</code>이 그 크롤러에는 적용되지 않습니다. 이름 있는 그룹마다 공통 차단 경로를 다시 적어야 합니다.</li>
           <li><strong>긴 경로가 이깁니다.</strong> <code>Allow</code>와 <code>Disallow</code>가 겹치면 더 길고 구체적인 경로가 우선하고, 길이가 같으면 <code>Allow</code>가 이깁니다. 예를 들어 <code>Allow: /magazine/</code>과 <code>Disallow: /magazine/draft/</code>가 함께 있으면 <code>/magazine/draft/</code>는 차단됩니다.</li>
           <li><strong>토큰은 대소문자를 가리지 않습니다.</strong> 경로 매칭은 대소문자를 구분합니다. 파일은 도메인 루트의 <code>/robots.txt</code>에 두며, 하위 도메인은 각자 따로 둡니다.</li>
-          <li><strong>반영까지 하루가 걸릴 수 있습니다.</strong> OpenAI와 Perplexity는 변경이 반영되기까지 약 24시간이 걸릴 수 있다고 각자 문서에 밝힙니다. 크롤러는 robots.txt를 캐시합니다.</li>
+          <li><strong>반영까지 하루가 걸릴 수 있습니다.</strong> OpenAI와 Perplexity는 변경이 반영되기까지 약 7일이 걸릴 수 있다고 각자 문서에 밝힙니다. 크롤러는 robots.txt를 캐시합니다.</li>
           <li><strong>소급 없음, 강제 없음.</strong> robots.txt는 자발적 표준입니다. 규칙을 바꾸기 전에 이미 수집된 내용에 소급된다고 밝힌 사업자는 확인되지 않았고, 로그인 장벽이 아닙니다. 민감한 페이지는 인증으로 막습니다.</li>
         </ol>
         <div class="callout">

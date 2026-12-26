@@ -296,6 +296,49 @@ def main():
     if rbu.get("tmp"):
         shutil.rmtree(rbu["tmp"], ignore_errors=True)
 
+
+    # 10) 7-day after-pay trial unification (2026-12-26) — live generated deals pages + i18n
+    SEVEN = {"ko": "7일", "en": "7 days", "ja": "7日", "zh": "7天", "es": "7 días", "fr": "7 jours",
+             "de": "7 Tage", "ar": "7 أيام", "pt": "7 dias", "it": "7 giorni", "th": "7 วัน",
+             "id": "7 hari", "vi": "7 ngày", "hi": "7 दिन", "nl": "7 dagen"}
+    OLDTRIAL = [
+        r"24시간\s*먼저", r"72시간\s*먼저", r"24시간\s*체험", r"72시간\s*체험",
+        r"24\s*-?\s*hour\s+(?:free\s+)?trial", r"72\s*-?\s*hour\s+(?:free\s+)?trial",
+        r"try\s+it\s+for\s+(?:24|72)", r"try\s+(?:24|72)\s+hours", r"(?:24|72)\s+hours?\s+first",
+        r"24時間先に", r"72時間先に", r"24時間体験", r"72時間体験",
+        r"24小时试用", r"72小时试用", r"先试24小时", r"先试72小时",
+        r"pruebe\s+(?:24|72)\s+(?:horas|h)", r"prueba\s+de\s+(?:24|72)\s+(?:horas|h)",
+        r"essai\s+(?:de\s+)?(?:24|72)\s+(?:h|heures)", r"essayez\s+(?:24|72)\s+h",
+        r"(?:24|72)\s*-?\s*Stunden[\s-]*(?:Test|testen|test)", r"erst\s+(?:24|72)\s+Stunden",
+        r"teste\s+(?:de\s+)?(?:24|72)\s+h", r"prova\s+(?:di\s+)?(?:24|72)\s+(?:h|ore)",
+        r"probeer\s+(?:24|72)\s+(?:uur|u)", r"uji\s+coba\s+(?:24|72)", r"dùng\s+thử\s+(?:24|72)",
+        r"ทดลอง[^<\"]{0,12}(?:24|72)", r"(?:24|72)\s*ชั่วโมง\s*ก่อน", r"(?:24|72)\s*घंटे\s*ट्रायल",
+        r"تجرب[^<\"]{0,12}(?:24|72)", r"24\s*시간\s*\(\s*3\s*일", r"\(3일\)",
+    ]
+    live_files = [os.path.join(HERE, "index.html"), os.path.join(HERE, "showroom-72h", "index.html"),
+                  os.path.join(HERE, "starter-1plus1", "index.html")]
+    for c in LANGS:
+        live_files.append(os.path.join(HERE, c, "index.html"))
+    for c in ALL:
+        live_files.append(os.path.join(HERE, "timedeal_i18n", c + ".json"))
+    live_files.append(os.path.join(HERE, "build_showroom.py"))
+    bad = []
+    for f in live_files:
+        txt = open(f, encoding="utf-8").read()
+        for pat in OLDTRIAL:
+            if re.search(pat, txt, re.I):
+                bad.append((os.path.relpath(f, HERE), pat))
+    assert not bad, f"old trial-period wording still present: {bad[:10]}"
+    for c in ALL:
+        pg = os.path.join(HERE, c, "index.html") if c != "ko" else os.path.join(HERE, "index.html")
+        if c == "ko":
+            for f in (pg, os.path.join(HERE, "showroom-72h", "index.html"), os.path.join(HERE, "starter-1plus1", "index.html")):
+                assert SEVEN["ko"] in open(f, encoding="utf-8").read(), f"ko: 7일 missing in {f}"
+        else:
+            assert SEVEN[c] in open(pg, encoding="utf-8").read(), f"{c}: 7-day wording missing"
+            assert SEVEN[c] in open(os.path.join(HERE, "timedeal_i18n", c + ".json"), encoding="utf-8").read(), f"{c}: timedeal_i18n 7-day missing"
+    checks.append("7-day after-pay trial unification: 0 old 24h/72h trial wording · 15-language 7-day wording present in live pages + i18n")
+
     print("PASS — all engine tests (15 languages)")
     for c in checks:
         print(" ✓", c)
