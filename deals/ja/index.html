@@ -628,7 +628,7 @@
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
   .td-motion-more video{width:min(150px,56%); margin-top:8px}
   .td-gallery-cta{margin-top:16px}
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만) ── */
   .td-reviews{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
   .td-review-list{min-height:180px}
   .td-review-count{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.03em}
@@ -789,6 +789,47 @@
   .cb-go{flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; white-space:nowrap}
   html[data-theme="dark"] .cb-go{color:#14110A}
   @media (max-width:640px){.cb-banner{flex-wrap:wrap; align-items:flex-start; gap:8px 10px; padding:13px}.cb-go{width:100%; min-height:44px}}
+  /* ── 전체 상품 계단 FULL LINEUP (2026-12-26) — 무료 0원 → 1만 → 2만 → 9,800원 → 1호 → 2호 → 3호 (+ 별도 /rescue/ · /deals/seller/) ── */
+  .lineup-sec .ln-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+  .ln-card{position:relative; display:flex; flex-direction:column; gap:5px; padding:16px 15px 14px; border:1px solid var(--goldline); border-radius:18px; background:var(--paper); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); min-width:0; text-align:start; font:inherit; cursor:pointer; transition:transform .18s ease, border-color .18s ease}
+  .ln-card:hover{transform:translateY(-2px); border-color:var(--gold2)}
+  .ln-card:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .ln-badge{align-self:flex-start; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-size:10px; font-weight:800; letter-spacing:.08em; line-height:1.2; white-space:nowrap; unicode-bidi:isolate}
+  .ln-t{margin:2px 0 0; font-size:15.5px; font-weight:800; line-height:1.38; letter-spacing:-.015em; color:var(--ink); overflow-wrap:anywhere; text-wrap:balance}
+  .ln-desc{margin:0; font-size:12px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .ln-price{margin:auto 0 0; padding-top:10px; font-size:clamp(22px,2.5vw,29px); font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.12; font-variant-numeric:tabular-nums; unicode-bidi:isolate}
+  .ln-price small{font-size:.5em; font-weight:800; letter-spacing:0; color:var(--muted); margin-inline-start:2px}
+  .ln-sub{margin:0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--muted2); overflow-wrap:anywhere}
+  .ln-go{margin-top:10px; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 10px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; line-height:1.3; text-align:center; white-space:normal; overflow-wrap:anywhere}
+  html[data-theme="dark"] .ln-go{color:#14110A}
+  .ln-free{border-style:dashed; background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-hot{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-sep{height:1px; margin:26px 0 18px; background:linear-gradient(90deg,transparent,var(--goldline),transparent)}
+  .ln-subhead{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0 0 10px}
+  .ln-subhead h3{margin:0; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .ln-subhead p{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .ln-subhead-2{margin-top:18px}
+  .lineup-sec .ln-grid-extra{grid-template-columns:minmax(0,1fr)}
+  .ln-card-wide{flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:14px; row-gap:6px}
+  .ln-card-wide .ln-badge{order:0; flex:0 0 auto}
+  .ln-card-wide .ln-t{order:0; flex:1 1 220px; margin:0}
+  .ln-card-wide .ln-price{order:1; margin:0; padding:0; flex:0 0 auto}
+  .ln-card-wide .ln-go{order:2; margin:0; padding:0 14px; flex:0 1 auto}
+  .ln-card-wide .ln-desc{order:4; flex:1 1 100%}
+  .ln-card-wide .ln-sub{order:5; flex:1 1 100%}
+  .ln-rescue{border-style:dashed}
+  @media (max-width:960px){ .lineup-sec .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:560px){
+    .lineup-sec .ln-grid{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ln-card{padding:14px 14px 13px}
+    .ln-card-wide{flex-direction:column; align-items:flex-start}
+    .ln-card-wide .ln-t{flex:0 0 auto}
+    .ln-card-wide .ln-go{width:100%; min-height:44px}
+    .ln-t{font-size:15px}
+    .ln-desc{font-size:12.5px}
+    .ln-sub{font-size:12px}
+    .ln-badge{font-size:10.5px}
+  }
 
   /* ── 5초 3D 모션 로고 쇼케이스 — 업종별 4종 × 모션 3종 × 내 상호 3초 맛보기 ── */
   .mlo-sec{padding-top:6px}
@@ -882,7 +923,7 @@
     "url": "https://shortsevolve.com/deals/ja/",
     "priceCurrency": "USD",
     "price": "75",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -940,15 +981,7 @@
       "name": "「7日間先に使ってから決済」はどう進みますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "事前決済0円でお申し込みいただくと、実際の名刺・リンクハブ体験リンクを先にご用意します。7日ご自身で使ってみて、気に入った時点でのみ決済してください。1〜30番アーリーバード：専用ロゴ（3色）+5秒3Dモーションロゴ無料。決済後、100%手作業・検品でメール納品します。タイムセール価格は韓国国内 ₩99,000（税別）・海外 US$75で、7日体験だけでは決済は発生しません。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "期間別の特典はどう違いますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "お申し込み時点を基準に、1日目（開始後0〜24時間）は修正3回・24時間以内納品、2日目（24〜48時間）は修正2回・48時間以内納品、3日目（48〜72時間）は修正1回・72時間以内納品です。"
+        "text": "事前決済0円でお申し込みいただくと、実際の名刺・リンクハブ体験リンクを先にご用意します。7日ご自身で使ってみて、気に入った時点でのみ決済してください。1〜30番アーリーバード：専用ロゴ（3色）+5秒3Dモーションロゴ無料。決済後、100%手作業・検品でメール納品します。価格は韓国国内 ₩99,000（税別）・海外 US$75で、7日体験だけでは決済は発生しません。"
       }
     },
     {
@@ -1005,7 +1038,7 @@
     "url": "https://shortsevolve.com/deals/ja/#deal2",
     "priceCurrency": "USD",
     "price": "110",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -1053,6 +1086,76 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "無料0円から49万ウォンまで — 全商品を一覧",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "母語のデジタル名刺（ずっと0円）",
+      "url": "https://shortsevolve.com/free/?tab=card&lang=ja"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI推薦診断書（1分・無料）",
+      "url": "https://shortsevolve.com/check/?lang=ja"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "15言語デジタル名刺（単品）",
+      "url": "https://shortsevolve.com/deals/ja/#lineup"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "15言語名刺＋5リンクハブ 1+1",
+      "url": "https://shortsevolve.com/builder/?lang=ja&mode=cardhub#cardhub"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "15言語AI相談チャットボット（月額）",
+      "url": "https://shortsevolve.com/chatbot/?lang=ja"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "1号スターターフルパッケージ",
+      "url": "https://shortsevolve.com/deals/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "2号 15言語AIウェブショールーム",
+      "url": "https://shortsevolve.com/deals/ja/#deal2"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "3号 A〜D 完全体",
+      "url": "https://shortsevolve.com/builder/?lang=ja#cubePicker"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "バイブコーディング緊急修理・整備",
+      "url": "https://shortsevolve.com/rescue/?lang=ja"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "セラー・アンバサダー招待状",
+      "url": "https://shortsevolve.com/deals/seller/?lang=ja"
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev">
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -1084,7 +1187,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="hero td-hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">EVOLVE GATE · 第1弾 72時間タイムセール · 事前決済0円 · 7日間先に体験</p>
+        <p class="hero-kicker">EVOLVE GATE · 第1弾 · 事前決済0円 · 7日間先に体験</p>
         <h1 id="heroTitle">15言語デジタル名刺 + リンクハブ、<br><em>事前決済0円</em> · 7日間先に使ってから決済</h1>
         <p class="hero-lead"><b>事前決済0円</b> · <b>7日、実際のリンクで先に使ってから、気に入ったら決済</b>。<b>1〜30番</b>アーリーバードには専用ロゴ（3色）+5秒3Dモーションロゴを無料制作。決済後に100%手作業・検品で完成させ、メールで納品します。</p>
         <div class="hero-tags"><span class="hero-tag">事前決済0円</span><span class="hero-tag">7日間先に使ってから決済</span><span class="hero-tag">1〜30番アーリー ロゴ+3D</span></div>
@@ -1105,6 +1208,40 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       </figure>
     </div>
   </section>
+  <section class="td-sec lineup-sec" id="lineup" aria-label="全商品の階段 — 無料0円から49万ウォンまで">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">00</span>FULL LINEUP &middot; 7-DAY TRY, THEN PAY</p>
+        <h2 id="lineupTitle">無料0円から49万ウォンまで — 全商品を一覧</h2>
+        <span class="sec-note">全商品、7日間先に体験してから決済 · 事前決済0円 · 税別</span>
+      </div>
+      <div class="ln-grid">
+      <a class="ln-card ln-free" href="/free/?tab=card&amp;lang=ja"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">母語のデジタル名刺（ずっと0円）</h3><p class="ln-desc">自分の国の言葉1言語 — 名前・会社・紹介文だけで完成</p><p class="ln-price" dir="ltr">0円</p><span class="ln-go">無料で受け取る →</span></a>
+      <a class="ln-card ln-free" href="/check/?lang=ja"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">AI推薦診断書（1分・無料）</h3><p class="ln-desc">7問 · 100点スコア表と3ステップのロードマップ</p><p class="ln-price" dir="ltr">0円</p><span class="ln-go">無料で受け取る →</span></a>
+      <button type="button" class="ln-card" data-td-open data-td-product="15言語デジタル名刺（単品）"><span class="ln-badge" dir="ltr">STEP 1</span><h3 class="ln-t">15言語デジタル名刺（単品）</h3><p class="ln-desc">15言語モバイル名刺（C-5）のみ — .vcf 連絡先保存 · QRコード</p><p class="ln-price" dir="ltr">$9</p><p class="ln-sub">₩10,000</p><span class="ln-go">7日間先に試す →</span></button>
+      <a class="ln-card" href="/builder/?lang=ja&amp;mode=cardhub#cardhub"><span class="ln-badge" dir="ltr">STEP 2</span><h3 class="ln-t">15言語名刺＋5リンクハブ 1+1</h3><p class="ln-desc">セルフ入門キット — 名刺と5チャンネルリンクハブを自分で設定</p><p class="ln-price" dir="ltr">$19</p><p class="ln-sub">₩20,000</p><span class="ln-go">7日間先に試す →</span></a>
+      <a class="ln-card ln-hot" href="/chatbot/?lang=ja"><span class="ln-badge" dir="ltr">STEP 3 · MONTHLY</span><h3 class="ln-t">15言語AI相談チャットボット（月額）</h3><p class="ln-desc">24時間・15言語で自動応答 · 月1,000回 · 設置費0円 · コード1行</p><p class="ln-price" dir="ltr">$7<small>/mo</small></p><p class="ln-sub">6か月 $40 · 1年 $59</p><span class="ln-go">チャットボットを見る →</span></a>
+      <a class="ln-card ln-hot ln-no1" href="#showcase"><span class="ln-badge" dir="ltr">No.1 · STARTER</span><h3 class="ln-t">1号スターターフルパッケージ</h3><p class="ln-desc">名刺＋リンクハブ＋専用ロゴ(3色)＋5秒3Dモーションロゴを100%手作業で制作</p><p class="ln-price" dir="ltr">$75</p><p class="ln-sub">通常 $225 · ₩99,000</p><span class="ln-go">詳細を見る →</span></a>
+      <a class="ln-card" href="#deal2"><span class="ln-badge" dir="ltr">No.2 · C BLOCK</span><h3 class="ln-t">2号 15言語AIウェブショールーム</h3><p class="ln-desc">Cブロック7種セルフキット — 代理150万ウォンの1/10</p><p class="ln-price" dir="ltr">$110</p><p class="ln-sub">₩150,000</p><span class="ln-go">詳細を見る →</span></a>
+      <a class="ln-card" href="/builder/?lang=ja#cubePicker"><span class="ln-badge" dir="ltr">No.3 · COMPLETE</span><h3 class="ln-t">3号 A〜D 完全体</h3><p class="ln-desc">AIウェブ・動画・マーケティング4色キューブ完全体 — 代理490万ウォンの1/10</p><p class="ln-price" dir="ltr">$359</p><p class="ln-sub">₩490,000</p><span class="ln-go">詳細を見る →</span></a>
+      </div>
+      <div class="ln-sep" aria-hidden="true"></div>
+      <div class="ln-subhead">
+        <h3>別枠の独立サービス</h3>
+        <p>3号完全体とは別の独立商品です。</p>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-rescue" href="/rescue/?lang=ja"><span class="ln-badge" dir="ltr">RESCUE · INDEPENDENT</span><h3 class="ln-t">バイブコーディング緊急修理・整備</h3><p class="ln-desc">詰まったエラー・デプロイ・アプリ修理の3段階 — 49,000 · 149,000 · 490,000ウォン</p><p class="ln-price" dir="ltr">$59~</p><p class="ln-sub">₩49,000~</p><span class="ln-go">修理を依頼 →</span></a>
+      </div>
+      <div class="ln-subhead ln-subhead-2">
+        <h3>パートナー招待</h3>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-seller" href="/deals/seller/?lang=ja"><span class="ln-badge" dir="ltr">PARTNER</span><h3 class="ln-t">セラー・アンバサダー招待状</h3><p class="ln-desc">登録費0円・在庫0円 — 販売手数料20〜35%、チャットボット購読は毎月ずっと</p><p class="ln-price" dir="ltr">手数料 20〜35%</p><p class="ln-sub">登録費0円 · 毎月ずっと</p><span class="ln-go">招待状を見る →</span></a>
+      </div>
+    </div>
+  </section>
+
 
   <section class="td-sec mlo-sec" id="logoShowcase" aria-labelledby="mloTitle">
     <div class="wrap">
@@ -1184,7 +1321,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
             <div>
               <p class="td-price-old"><span>通常価格</span> <s>$225</s></p>
               <p class="td-price-now">事前決済0円</p>
-              <p class="td-price-note">タイムセール価格 $75（韓国国内 ₩99,000・税別）· 7日間先に使ってから、気に入ったら決済</p>
+              <p class="td-price-note">$75（韓国国内 ₩99,000・税別）· 7日間先に使ってから、気に入ったら決済</p>
             </div>
             <span class="td-save">7日体験後決済</span>
           </div>
@@ -1258,59 +1395,17 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     </div>
   </section>
 
-  <section class="td-sec" id="timer" aria-labelledby="tdTimerTitle">
-    <div class="wrap">
-      <div class="td-panel td-timer" id="tdTimer">
-        <p class="td-kicker">72-HOUR COUNTDOWN</p>
-        <h2 id="tdTimerTitle">7日体験の申込締切まで残り時間</h2>
-        <p class="td-timer-window" id="tdTimerWindow" dir="ltr">開始から72時間（KST）</p>
-        <div class="td-timer-grid" role="timer" aria-live="off"><div class="td-unit"><b class="td-num" id="tdD">00</b><span>日</span></div><div class="td-unit"><b class="td-num" id="tdH">00</b><span>時間</span></div><div class="td-unit"><b class="td-num" id="tdM">00</b><span>分</span></div><div class="td-unit"><b class="td-num" id="tdS">00</b><span>秒</span></div></div>
-        <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
-        <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>今お申し込みなら</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
-        <p class="td-ended" id="tdEndedNote" hidden>今回の7日体験の申込は終了しました。次のお申し込みをお待ちください。</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="benefits" aria-labelledby="tdDayTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">02</span>DAY 1 · DAY 2 · DAY 3</p>
-        <h2 id="tdDayTitle">期間別特典 — お申し込み時点基準</h2>
-        <span class="sec-note">お申し込みの時点によって修正回数と納期が変わります。</span>
-      </div>
-      <div class="td-days">
-        <article class="td-day" data-td-day="1" data-start="2026-12-23T09:00:00+09:00" data-end="2026-12-24T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">1日目</span><span class="td-now-chip" hidden>開催中</span></div><p class="td-day-rule">修正3回 · 24時間以内に納品</p><p class="td-day-date" dir="ltr">12.23 09:00 – 12.24 09:00</p></article>
-        <article class="td-day" data-td-day="2" data-start="2026-12-24T09:00:00+09:00" data-end="2026-12-25T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">2日目</span><span class="td-now-chip" hidden>開催中</span></div><p class="td-day-rule">修正2回 · 48時間以内に納品</p><p class="td-day-date" dir="ltr">12.24 09:00 – 12.25 09:00</p></article>
-        <article class="td-day" data-td-day="3" data-start="2026-12-25T09:00:00+09:00" data-end="2026-12-26T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">3日目</span><span class="td-now-chip" hidden>開催中</span></div><p class="td-day-rule">修正1回 · 72時間以内に納品</p><p class="td-day-date" dir="ltr">12.25 09:00 – 12.26 09:00</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="tiers" aria-labelledby="tdTierTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">03</span>FIRST COME · 30</p>
-        <h2 id="tdTierTitle">先着30名 · 7日間先に使ってから決済 · 区分別特典</h2>
-        <span class="sec-note">お申し込み順 · 30名に達し次第締切</span>
-      </div>
-      <div class="td-tiers">
-        <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">第1段階</span><span class="td-tier-range">1〜30番 · 30名</span></div><ul class="td-tier-perks"><li>基本1+1（15言語デジタル名刺 + リンクハブ）</li><li>専用ロゴ制作 + 5秒3Dモーションロゴ無料制作</li></ul></article>
-      </div>
-    </div>
-  </section>
-
   <section class="td-sec" id="apply" aria-labelledby="tdPayTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">04</span>7日間先に使ってから決済 · 事前決済0円</p>
+        <p class="kicker"><span class="sec-idx">02</span>7日間先に使ってから決済 · 事前決済0円</p>
         <h2 id="tdPayTitle">ご案内 — 事前決済0円、7日間先に使ってから決済</h2>
       </div>
       <div class="td-pay">
         <div class="td-panel td-pay-info">
           <p class="td-pay-desc">事前決済0円でお申し込みいただくと、実際のリンク（名刺・リンクハブ体験リンク）を7日ご利用いただけるようご用意します。7日使ってみて、気に入ったらその時点で決済してください。先着30名（1〜30番：3色ロゴ+5秒3Dモーションロゴ無料）。決済確認後、100%手作業・検品で完成させメールで納品します（セルフツールではありません）。</p>
           <div class="td-pay-price"><span>7日体験後決済</span><b>事前決済0円</b><s>$225</s></div>
-          <p class="td-price-note">タイムセール価格 $75（韓国国内 ₩99,000・税別）· 7日間先に使ってから、気に入ったら決済</p>
+          <p class="td-price-note">$75（韓国国内 ₩99,000・税別）· 7日間先に使ってから、気に入ったら決済</p>
           <button class="btn" type="button" data-td-open>7日間先に使ってみる <span aria-hidden="true">&#8594;</span></button>
           <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fja%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">PayPal · US$75で今すぐ支払う <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">今すぐ支払いたい方は、PayPal USDでそのまま決済できます（新しいウィンドウ）。決済確認後、すぐにご案内を続けます。</p></div>
         </div>
@@ -1331,7 +1426,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <section class="td-sec" id="deal2" aria-labelledby="tdDeal2Title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">05</span>第2弾 · Cブロック · 15言語AIウェブショールーム</p>
+        <p class="kicker"><span class="sec-idx">03</span>第2弾 · Cブロック · 15言語AIウェブショールーム</p>
         <h2 id="tdDeal2Title">第2弾 · 15言語AIウェブショールーム — まず7日試してから決済</h2>
         <span class="sec-note">原価0円・回収100%可能なCブロックだけを独立商品として出撃 — ショールーム本体（ホーム・商品・FAQ・規約）の15言語＋国内・海外決済＋モバイル名刺・リンクハブを含みます</span>
       </div>
@@ -1384,12 +1479,11 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <div class="wrap">
       <div class="faq-wrap">
         <div class="sec-head">
-          <p class="kicker"><span class="sec-idx">06</span>FAQ</p>
+          <p class="kicker"><span class="sec-idx">04</span>FAQ</p>
           <h2 id="faqTitle">よくある質問</h2>
         </div>
         <div class="faq">
-          <details><summary>「7日間先に使ってから決済」はどう進みますか？</summary><div class="a">事前決済0円でお申し込みいただくと、実際の名刺・リンクハブ体験リンクを先にご用意します。7日ご自身で使ってみて、気に入った時点でのみ決済してください。1〜30番アーリーバード：専用ロゴ（3色）+5秒3Dモーションロゴ無料。決済後、100%手作業・検品でメール納品します。タイムセール価格は韓国国内 ₩99,000（税別）・海外 US$75で、7日体験だけでは決済は発生しません。</div></details>
-          <details><summary>期間別の特典はどう違いますか？</summary><div class="a">お申し込み時点を基準に、1日目（開始後0〜24時間）は修正3回・24時間以内納品、2日目（24〜48時間）は修正2回・48時間以内納品、3日目（48〜72時間）は修正1回・72時間以内納品です。</div></details>
+          <details><summary>「7日間先に使ってから決済」はどう進みますか？</summary><div class="a">事前決済0円でお申し込みいただくと、実際の名刺・リンクハブ体験リンクを先にご用意します。7日ご自身で使ってみて、気に入った時点でのみ決済してください。1〜30番アーリーバード：専用ロゴ（3色）+5秒3Dモーションロゴ無料。決済後、100%手作業・検品でメール納品します。価格は韓国国内 ₩99,000（税別）・海外 US$75で、7日体験だけでは決済は発生しません。</div></details>
           <details><summary>先着30名の特典はどう受け取れますか？</summary><div class="a">お申し込み順に1〜30番まで区分が分かれます。1〜30番アーリーバードには基本1+1に専用ロゴ制作と5秒3Dモーションロゴが無料で追加されます。30名に達し次第、早期に締め切る場合があります。</div></details>
           <details><summary>お支払い・税金計算書・返金はどうなりますか？</summary><div class="a">7日間先に使ってみて、気に入ったらメールのご案内から ₩99,000（税別・海外 US$75）を決済いただくと制作を開始します。事業者登録番号 601-03-37655 で税金計算書（法人・個人）の発行が可能です。成果物の納品前は全額返金可能で、納品後は誤ったリンクの修正と当社制作の誤字は修正3回から差し引かず無償で修正いたします。</div></details>
           <details><summary>1号商品99,000ウォンには何が含まれていますか？</summary><div class="a">① 15言語デジタル名刺（韓国語・英語・日本語・中国語・スペイン語・フランス語・ヒンディー語・ドイツ語・アラビア語・ポルトガル語・イタリア語・タイ語・インドネシア語・ベトナム語・オランダ語。vcf連絡先保存・QRコード）② リンクハブ（本家キューブの10万ウォンリンクハブを含む — YouTube・Instagram・TikTok・Facebook・ブログ/ホームページ）③ 専用ロゴ（3色カラー構成）＋5秒3Dモーションロゴ（先着1〜30番アーリーバード）の3つが含まれます。</div></details>
@@ -1402,7 +1496,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="td-sec" id="reviews" aria-labelledby="tdReviewsTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">07</span>REVIEWS · 実際のご利用者レビュー</p>
+        <p class="kicker"><span class="sec-idx">05</span>REVIEWS · 実際のご利用者レビュー</p>
         <h2 id="tdReviewsTitle">お客様の声 · ご質問</h2>
         <span class="sec-note">偽のレビューは一件も掲載しません。制作・納品を完了したお客様のレビューのみ確認後に掲載し、「役に立った」の数は実際に押された数だけを表示します。</span>
       </div>
@@ -1489,6 +1583,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <p class="td-hold-note" id="tdHoldNote" hidden>現在最終確認中です。開始後はこのフォームからすぐ7日体験をお申し込みいただけます。特典と条件は開始時点で同じです。 <b>開始待ち — 最終確認後に申込開始</b></p>
       <div class="td-pp-box"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fja%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">PayPal · US$75で今すぐ支払う <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">今すぐ支払いたい方は、PayPal USDでそのまま決済できます（新しいウィンドウ）。決済確認後、すぐにご案内を続けます。</p></div>
       <form id="tdForm" novalidate>
+        <input type="hidden" id="tdProduct" name="product" value="">
         <p class="td-grp-lbl">必須情報<span>3</span></p>
         <div class="td-grid">
           <label class="td-field" id="tdFName"><span>お名前</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
@@ -1561,7 +1656,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "ja", "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "7日体験の申込締切まで残り時間", "timer_before": "7日体験の申込開始まで残り時間", "timer_ended": "今回の7日体験の申込は締め切りました", "timer_hold": "7日体験 申込開始待ち · 最終確認後に開始", "timer_hold_window": "開始日程 · 最終確認後にご案内", "units": ["日", "時間", "分", "秒"], "now_prefix": "今お申し込みなら", "ended_note": "今回の7日体験の申込は終了しました。次のお申し込みをお待ちください。", "day_label": "{n}日目", "day_now": "開催中", "rev_cap": "修正3回", "rev_n": "修正{n}回", "delivery": "{n}時間以内に納品", "submit": "7日体験を申し込む", "sending": "送信中…", "err_form": "お名前・ご連絡先・メールアドレスをご確認ください。", "err_agree": "個人情報の収集・利用への同意にチェックを入れてください。", "err_send": "現在、送信が一時的に遅れています。もう一度お試しいただくか、下記の方法をご利用ください。", "f_name": "お名前", "f_phone": "ご連絡先（携帯番号）", "f_email": "メールアドレス", "f_memo": "ご記入欄", "f_role": "役職 / 一言紹介", "f_brand": "ブランド / 店舗名", "f_address": "店舗住所（アクセス）", "f_kakao": "KakaoTalk / 相談リンク", "links_legend": "5つのリンク（あるものだけ）", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "ブログ / ホームページ", "f_theme": "希望テーマ", "theme_default": "おすすめで", "hold_btn": "開始待ち — 最終確認後に申込開始", "hold_note": "現在最終確認中です。開始後はこのフォームからすぐ7日体験をお申し込みいただけます。特典と条件は開始時点で同じです。", "review_count": "掲載レビュー {n}件", "review_type_review": "レビュー", "review_type_q": "質問", "review_anon": "匿名", "review_helpful": "役に立った", "review_helpful_on": "役に立った ✓", "review_err_content": "内容をご記入ください。", "review_err_agree": "個人情報の収集・利用への同意にチェックしてください。", "review_err_send": "現在登録が一時的に混み合っています。もう一度押すか、メールでお送りください。", "review_sending": "送信中…", "review_submit": "レビュー · ご質問を登録する", "review_done": "受け付けました。確認後に掲載いたします。", "lock_before_title": "12月23日 09:00 オープン", "lock_before_desc": "7日体験の申込みは12月23日 09:00（KST）に開始します。オープン後はこのフォームからすぐに申し込めます。", "lock_ended_title": "今回の7日体験の申込は締め切りました", "lock_ended_desc": "今回の72時間タイムセールの申込は終了しました。次のお申し込みをお待ちください。", "lock_hold_title": "7日体験 申込開始待ち · 最終確認後に受付開始", "lock_hold_desc": "現在最終確認中です。開始後はこのフォームからすぐ7日体験をお申し込みいただけます。特典と条件は開始時点で同じです。", "rev_1": "修正1回", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "【7日間先に使ってから決済】15言語デジタル名刺 + リンクハブ 1+1 スターター — 先着30名", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "希望3Dモーションロゴスタイル："}};</script>
+<script>window.__SE_TD__ = {"code": "ja", "start": "2026-12-23T09:00:00+09:00", "end": "2027-12-31T23:59:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "7日体験の申込締切まで残り時間", "timer_before": "7日体験の申込開始まで残り時間", "timer_ended": "今回の7日体験の申込は締め切りました", "timer_hold": "7日体験 申込開始待ち · 最終確認後に開始", "timer_hold_window": "開始日程 · 最終確認後にご案内", "units": ["日", "時間", "分", "秒"], "now_prefix": "今お申し込みなら", "ended_note": "今回の7日体験の申込は終了しました。次のお申し込みをお待ちください。", "day_label": "{n}日目", "day_now": "開催中", "rev_cap": "修正3回", "rev_n": "修正{n}回", "delivery": "{n}時間以内に納品", "submit": "7日体験を申し込む", "sending": "送信中…", "err_form": "お名前・ご連絡先・メールアドレスをご確認ください。", "err_agree": "個人情報の収集・利用への同意にチェックを入れてください。", "err_send": "現在、送信が一時的に遅れています。もう一度お試しいただくか、下記の方法をご利用ください。", "f_name": "お名前", "f_phone": "ご連絡先（携帯番号）", "f_email": "メールアドレス", "f_memo": "ご記入欄", "f_role": "役職 / 一言紹介", "f_brand": "ブランド / 店舗名", "f_address": "店舗住所（アクセス）", "f_kakao": "KakaoTalk / 相談リンク", "links_legend": "5つのリンク（あるものだけ）", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "ブログ / ホームページ", "f_theme": "希望テーマ", "theme_default": "おすすめで", "hold_btn": "開始待ち — 最終確認後に申込開始", "hold_note": "現在最終確認中です。開始後はこのフォームからすぐ7日体験をお申し込みいただけます。特典と条件は開始時点で同じです。", "review_count": "掲載レビュー {n}件", "review_type_review": "レビュー", "review_type_q": "質問", "review_anon": "匿名", "review_helpful": "役に立った", "review_helpful_on": "役に立った ✓", "review_err_content": "内容をご記入ください。", "review_err_agree": "個人情報の収集・利用への同意にチェックしてください。", "review_err_send": "現在登録が一時的に混み合っています。もう一度押すか、メールでお送りください。", "review_sending": "送信中…", "review_submit": "レビュー · ご質問を登録する", "review_done": "受け付けました。確認後に掲載いたします。", "lock_before_title": "12月23日 09:00 オープン", "lock_before_desc": "7日体験の申込みは12月23日 09:00（KST）に開始します。オープン後はこのフォームからすぐに申し込めます。", "lock_ended_title": "今回の7日体験の申込は締め切りました", "lock_ended_desc": "今回の72時間タイムセールの申込は終了しました。次のお申し込みをお待ちください。", "lock_hold_title": "7日体験 申込開始待ち · 最終確認後に受付開始", "lock_hold_desc": "現在最終確認中です。開始後はこのフォームからすぐ7日体験をお申し込みいただけます。特典と条件は開始時点で同じです。", "rev_1": "修正1回", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "【7日間先に使ってから決済】15言語デジタル名刺 + リンクハブ 1+1 スターター — 先着30名", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "希望3Dモーションロゴスタイル："}};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 7일 먼저 써 보고 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 7일 체험 신청 · 후기/질문 ── */
@@ -1734,7 +1829,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     });
   }
 
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건 · 데이터는 reviews.json) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만 · 데이터는 reviews.json) ── */
   var RV = Array.isArray(TD.reviews) ? TD.reviews : [];
   var rvList = document.getElementById('tdReviewItems');
   var rvEmpty = document.getElementById('tdReviewEmpty');
@@ -1879,6 +1974,9 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     b.addEventListener('click', function () {
       if (window.gtag) { try { gtag('event', 'td_apply_click', { code: TD.code }); } catch (e) {} }
       openModal();
+      /* 라인업 카드에서 누른 상품(예: 15개국어 디지털 명함 낱개)을 신청서에 실어 보낸다 */
+      var _pn = document.getElementById('tdProduct');
+      if (_pn) _pn.value = b.getAttribute('data-td-product') || '';
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-td-close]'), function (b) {
@@ -1895,6 +1993,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     if (TD.hold || _ph !== 'live') { tdShowNotice('td', _ph); if (submit) submit.disabled = true; return; }
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
+    var product = g('product');
     var role = g('role'), brand = g('brand'), address = g('address'), kakao = g('kakao');
     var yt = g('youtube'), ig = g('instagram'), tk = g('tiktok'), fb = g('facebook'), web = g('website');
     var themeEl = form.elements.namedItem('theme');
@@ -1916,8 +2015,8 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     var payload = {
       _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
       _gotcha: '',
-      '신청 구분': '에볼브 게이트 1호 7일 체험 신청',
-      '상품': TD.title,
+      '신청 구분': '에볼브 게이트 7일 체험 신청',
+      '상품': (product ? product + ' — ' : '') + TD.title,
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,

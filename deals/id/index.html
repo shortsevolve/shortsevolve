@@ -628,7 +628,7 @@
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
   .td-motion-more video{width:min(150px,56%); margin-top:8px}
   .td-gallery-cta{margin-top:16px}
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만) ── */
   .td-reviews{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
   .td-review-list{min-height:180px}
   .td-review-count{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.03em}
@@ -789,6 +789,47 @@
   .cb-go{flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; white-space:nowrap}
   html[data-theme="dark"] .cb-go{color:#14110A}
   @media (max-width:640px){.cb-banner{flex-wrap:wrap; align-items:flex-start; gap:8px 10px; padding:13px}.cb-go{width:100%; min-height:44px}}
+  /* ── 전체 상품 계단 FULL LINEUP (2026-12-26) — 무료 0원 → 1만 → 2만 → 9,800원 → 1호 → 2호 → 3호 (+ 별도 /rescue/ · /deals/seller/) ── */
+  .lineup-sec .ln-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+  .ln-card{position:relative; display:flex; flex-direction:column; gap:5px; padding:16px 15px 14px; border:1px solid var(--goldline); border-radius:18px; background:var(--paper); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); min-width:0; text-align:start; font:inherit; cursor:pointer; transition:transform .18s ease, border-color .18s ease}
+  .ln-card:hover{transform:translateY(-2px); border-color:var(--gold2)}
+  .ln-card:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .ln-badge{align-self:flex-start; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-size:10px; font-weight:800; letter-spacing:.08em; line-height:1.2; white-space:nowrap; unicode-bidi:isolate}
+  .ln-t{margin:2px 0 0; font-size:15.5px; font-weight:800; line-height:1.38; letter-spacing:-.015em; color:var(--ink); overflow-wrap:anywhere; text-wrap:balance}
+  .ln-desc{margin:0; font-size:12px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .ln-price{margin:auto 0 0; padding-top:10px; font-size:clamp(22px,2.5vw,29px); font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.12; font-variant-numeric:tabular-nums; unicode-bidi:isolate}
+  .ln-price small{font-size:.5em; font-weight:800; letter-spacing:0; color:var(--muted); margin-inline-start:2px}
+  .ln-sub{margin:0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--muted2); overflow-wrap:anywhere}
+  .ln-go{margin-top:10px; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 10px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; line-height:1.3; text-align:center; white-space:normal; overflow-wrap:anywhere}
+  html[data-theme="dark"] .ln-go{color:#14110A}
+  .ln-free{border-style:dashed; background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-hot{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-sep{height:1px; margin:26px 0 18px; background:linear-gradient(90deg,transparent,var(--goldline),transparent)}
+  .ln-subhead{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0 0 10px}
+  .ln-subhead h3{margin:0; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .ln-subhead p{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .ln-subhead-2{margin-top:18px}
+  .lineup-sec .ln-grid-extra{grid-template-columns:minmax(0,1fr)}
+  .ln-card-wide{flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:14px; row-gap:6px}
+  .ln-card-wide .ln-badge{order:0; flex:0 0 auto}
+  .ln-card-wide .ln-t{order:0; flex:1 1 220px; margin:0}
+  .ln-card-wide .ln-price{order:1; margin:0; padding:0; flex:0 0 auto}
+  .ln-card-wide .ln-go{order:2; margin:0; padding:0 14px; flex:0 1 auto}
+  .ln-card-wide .ln-desc{order:4; flex:1 1 100%}
+  .ln-card-wide .ln-sub{order:5; flex:1 1 100%}
+  .ln-rescue{border-style:dashed}
+  @media (max-width:960px){ .lineup-sec .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:560px){
+    .lineup-sec .ln-grid{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ln-card{padding:14px 14px 13px}
+    .ln-card-wide{flex-direction:column; align-items:flex-start}
+    .ln-card-wide .ln-t{flex:0 0 auto}
+    .ln-card-wide .ln-go{width:100%; min-height:44px}
+    .ln-t{font-size:15px}
+    .ln-desc{font-size:12.5px}
+    .ln-sub{font-size:12px}
+    .ln-badge{font-size:10.5px}
+  }
 
   /* ── 5초 3D 모션 로고 쇼케이스 — 업종별 4종 × 모션 3종 × 내 상호 3초 맛보기 ── */
   .mlo-sec{padding-top:6px}
@@ -882,7 +923,7 @@
     "url": "https://shortsevolve.com/deals/id/",
     "priceCurrency": "USD",
     "price": "75",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -945,14 +986,6 @@
     },
     {
       "@type": "Question",
-      "name": "Apa beda keuntungan tiap periode?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Berdasarkan waktu pendaftaran: hari 1 (0–24 jam setelah dibuka) 3 revisi · kirim dalam 24 jam; hari 2 (24–48 jam) 2 revisi · kirim dalam 48 jam; hari 3 (48–72 jam) 1 revisi · kirim dalam 72 jam."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Bagaimana keuntungan 30 pertama bekerja?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -1005,7 +1038,7 @@
     "url": "https://shortsevolve.com/deals/id/#deal2",
     "priceCurrency": "USD",
     "price": "110",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -1053,6 +1086,76 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Dari gratis (0) hingga ₩490.000 — semua produk sekilas",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kartu nama digital dalam bahasa Anda (gratis selamanya)",
+      "url": "https://shortsevolve.com/free/?tab=card&lang=id"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Laporan rekomendasi AI (gratis, 1 mnt)",
+      "url": "https://shortsevolve.com/check/?lang=id"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Kartu digital 15 bahasa (satuan)",
+      "url": "https://shortsevolve.com/deals/id/#lineup"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Kartu 15 bahasa + hub 5 tautan 1+1",
+      "url": "https://shortsevolve.com/builder/?lang=id&mode=cardhub#cardhub"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Langganan chatbot konsultasi AI 15 bahasa",
+      "url": "https://shortsevolve.com/chatbot/?lang=id"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Paket lengkap Starter No.1",
+      "url": "https://shortsevolve.com/deals/id/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "No.2 — Showroom web AI 15 bahasa",
+      "url": "https://shortsevolve.com/deals/id/#deal2"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "No.3 — Kubus lengkap A–D",
+      "url": "https://shortsevolve.com/builder/?lang=id#cubePicker"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Perbaikan darurat vibe coding",
+      "url": "https://shortsevolve.com/rescue/?lang=id"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Undangan seller · ambassador",
+      "url": "https://shortsevolve.com/deals/seller/?lang=id"
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev">
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -1084,7 +1187,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="hero td-hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">EVOLVE GATE · PENAWARAN 01 · 72 JAM · $0 DI MUKA · COBA DULU 7 HARI</p>
+        <p class="hero-kicker">EVOLVE GATE · PENAWARAN 01 · $0 DI MUKA · COBA DULU 7 HARI</p>
         <h1 id="heroTitle">Kartu nama digital 15 bahasa + hub tautan,<br><em>$0 di muka</em> · coba dulu 7 hari, baru bayar</h1>
         <p class="hero-lead"><b>$0 di muka</b> · <b>Coba dulu 7 hari di tautan asli, bayar hanya jika suka</b>. <b>No. 1–30</b> early bird mendapat logo khusus (3 warna) + logo 3D bergerak 5 detik gratis. Setelah pembayaran, kami kerjakan 100% manual dengan tinjauan dan kirim lewat email.</p>
         <div class="hero-tags"><span class="hero-tag">$0 di muka</span><span class="hero-tag">Coba dulu 7 hari, baru bayar</span><span class="hero-tag">No. 1–30 early bird logo + 3D</span></div>
@@ -1105,6 +1208,40 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       </figure>
     </div>
   </section>
+  <section class="td-sec lineup-sec" id="lineup" aria-label="Tangga produk lengkap — dari gratis (0) hingga ₩490.000">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">00</span>FULL LINEUP &middot; 7-DAY TRY, THEN PAY</p>
+        <h2 id="lineupTitle">Dari gratis (0) hingga ₩490.000 — semua produk sekilas</h2>
+        <span class="sec-note">Semua: coba 7 hari dulu, baru bayar · $0 di muka · di luar PPN</span>
+      </div>
+      <div class="ln-grid">
+      <a class="ln-card ln-free" href="/free/?tab=card&amp;lang=id"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">Kartu nama digital dalam bahasa Anda (gratis selamanya)</h3><p class="ln-desc">1 bahasa, bahasa Anda — cukup nama, perusahaan, dan perkenalan</p><p class="ln-price" dir="ltr">Gratis</p><span class="ln-go">Ambil gratis →</span></a>
+      <a class="ln-card ln-free" href="/check/?lang=id"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">Laporan rekomendasi AI (gratis, 1 mnt)</h3><p class="ln-desc">7 pertanyaan · lembar skor 100 dan peta jalan 3 langkah</p><p class="ln-price" dir="ltr">Gratis</p><span class="ln-go">Ambil gratis →</span></a>
+      <button type="button" class="ln-card" data-td-open data-td-product="Kartu digital 15 bahasa (satuan)"><span class="ln-badge" dir="ltr">STEP 1</span><h3 class="ln-t">Kartu digital 15 bahasa (satuan)</h3><p class="ln-desc">Hanya kartu seluler 15 bahasa (C-5) — simpan .vcf · kode QR</p><p class="ln-price" dir="ltr">$9</p><p class="ln-sub">₩10,000</p><span class="ln-go">Coba 7 hari →</span></button>
+      <a class="ln-card" href="/builder/?lang=id&amp;mode=cardhub#cardhub"><span class="ln-badge" dir="ltr">STEP 2</span><h3 class="ln-t">Kartu 15 bahasa + hub 5 tautan 1+1</h3><p class="ln-desc">Kit pemula mandiri — pasang sendiri kartu dan hub 5 kanal</p><p class="ln-price" dir="ltr">$19</p><p class="ln-sub">₩20,000</p><span class="ln-go">Coba 7 hari →</span></a>
+      <a class="ln-card ln-hot" href="/chatbot/?lang=id"><span class="ln-badge" dir="ltr">STEP 3 · MONTHLY</span><h3 class="ln-t">Langganan chatbot konsultasi AI 15 bahasa</h3><p class="ln-desc">Balasan otomatis 24 jam 15 bahasa · 1.000 chat/bln · pasang $0 · satu baris kode</p><p class="ln-price" dir="ltr">$7<small>/mo</small></p><p class="ln-sub">6 bln $40 · 1 thn $59</p><span class="ln-go">Lihat chatbot →</span></a>
+      <a class="ln-card ln-hot ln-no1" href="#showcase"><span class="ln-badge" dir="ltr">No.1 · STARTER</span><h3 class="ln-t">Paket lengkap Starter No.1</h3><p class="ln-desc">Kartu + hub tautan + logo khusus (3 warna) + logo 3D bergerak 5 detik, 100% buatan tangan</p><p class="ln-price" dir="ltr">$75</p><p class="ln-sub">Harga normal $225 · ₩99.000</p><span class="ln-go">Lihat detail →</span></a>
+      <a class="ln-card" href="#deal2"><span class="ln-badge" dir="ltr">No.2 · C BLOCK</span><h3 class="ln-t">No.2 — Showroom web AI 15 bahasa</h3><p class="ln-desc">Kit mandiri C 7 modul — 1/10 harga agensi ₩1,5 jt</p><p class="ln-price" dir="ltr">$110</p><p class="ln-sub">₩150,000</p><span class="ln-go">Lihat detail →</span></a>
+      <a class="ln-card" href="/builder/?lang=id#cubePicker"><span class="ln-badge" dir="ltr">No.3 · COMPLETE</span><h3 class="ln-t">No.3 — Kubus lengkap A–D</h3><p class="ln-desc">Kubus 4 warna lengkap: web, video, dan pemasaran dengan AI — 1/10 dari ₩4,9 jt</p><p class="ln-price" dir="ltr">$359</p><p class="ln-sub">₩490,000</p><span class="ln-go">Lihat detail →</span></a>
+      </div>
+      <div class="ln-sep" aria-hidden="true"></div>
+      <div class="ln-subhead">
+        <h3>Layanan mandiri terpisah</h3>
+        <p>Produk mandiri, terpisah dari kubus lengkap No.3.</p>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-rescue" href="/rescue/?lang=id"><span class="ln-badge" dir="ltr">RESCUE · INDEPENDENT</span><h3 class="ln-t">Perbaikan darurat vibe coding</h3><p class="ln-desc">Error · deploy · aplikasi, 3 tingkat — ₩49.000 · ₩149.000 · ₩490.000</p><p class="ln-price" dir="ltr">$59~</p><p class="ln-sub">₩49,000~</p><span class="ln-go">Minta perbaikan →</span></a>
+      </div>
+      <div class="ln-subhead ln-subhead-2">
+        <h3>Undangan mitra</h3>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-seller" href="/deals/seller/?lang=id"><span class="ln-badge" dir="ltr">PARTNER</span><h3 class="ln-t">Undangan seller · ambassador</h3><p class="ln-desc">Tanpa biaya · tanpa stok — komisi 20–35%, langganan chatbot dibayar tiap bulan seumur hidup</p><p class="ln-price" dir="ltr">Komisi 20–35%</p><p class="ln-sub">Tanpa biaya · bulanan seumur hidup</p><span class="ln-go">Lihat undangan →</span></a>
+      </div>
+    </div>
+  </section>
+
 
   <section class="td-sec mlo-sec" id="logoShowcase" aria-labelledby="mloTitle">
     <div class="wrap">
@@ -1184,7 +1321,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
             <div>
               <p class="td-price-old"><span>Harga normal</span> <s>$225</s></p>
               <p class="td-price-now">$0 di muka</p>
-              <p class="td-price-note">Harga promo $75 (Korea ₩99,000, di luar PPN) · coba dulu 7 hari, bayar jika suka</p>
+              <p class="td-price-note">Harga $75 (Korea ₩99,000, di luar PPN) · coba dulu 7 hari, bayar jika suka</p>
             </div>
             <span class="td-save">Coba 7 hari lalu bayar</span>
           </div>
@@ -1258,59 +1395,17 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     </div>
   </section>
 
-  <section class="td-sec" id="timer" aria-labelledby="tdTimerTitle">
-    <div class="wrap">
-      <div class="td-panel td-timer" id="tdTimer">
-        <p class="td-kicker">72-HOUR COUNTDOWN</p>
-        <h2 id="tdTimerTitle">Sisa waktu pendaftaran uji coba 7 hari ditutup</h2>
-        <p class="td-timer-window" id="tdTimerWindow" dir="ltr">72 jam sejak dibuka (KST)</p>
-        <div class="td-timer-grid" role="timer" aria-live="off"><div class="td-unit"><b class="td-num" id="tdD">00</b><span>hari</span></div><div class="td-unit"><b class="td-num" id="tdH">00</b><span>jam</span></div><div class="td-unit"><b class="td-num" id="tdM">00</b><span>mnt</span></div><div class="td-unit"><b class="td-num" id="tdS">00</b><span>dtk</span></div></div>
-        <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
-        <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>Jika mendaftar sekarang</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
-        <p class="td-ended" id="tdEndedNote" hidden>Pendaftaran uji coba 7 hari ini sudah berakhir. Tunggu pendaftaran berikutnya.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="benefits" aria-labelledby="tdDayTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">02</span>DAY 1 · DAY 2 · DAY 3</p>
-        <h2 id="tdDayTitle">Keuntungan per periode — berdasarkan waktu pendaftaran</h2>
-        <span class="sec-note">Jumlah revisi dan waktu kirim berbeda sesuai waktu Anda mendaftar.</span>
-      </div>
-      <div class="td-days">
-        <article class="td-day" data-td-day="1" data-start="2026-12-23T09:00:00+09:00" data-end="2026-12-24T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">Hari 1</span><span class="td-now-chip" hidden>Berlangsung</span></div><p class="td-day-rule">3 kali revisi · Kirim dalam 24 jam</p><p class="td-day-date" dir="ltr">12.23 09:00 – 12.24 09:00</p></article>
-        <article class="td-day" data-td-day="2" data-start="2026-12-24T09:00:00+09:00" data-end="2026-12-25T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">Hari 2</span><span class="td-now-chip" hidden>Berlangsung</span></div><p class="td-day-rule">2 kali revisi · Kirim dalam 48 jam</p><p class="td-day-date" dir="ltr">12.24 09:00 – 12.25 09:00</p></article>
-        <article class="td-day" data-td-day="3" data-start="2026-12-25T09:00:00+09:00" data-end="2026-12-26T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">Hari 3</span><span class="td-now-chip" hidden>Berlangsung</span></div><p class="td-day-rule">1 kali revisi · Kirim dalam 72 jam</p><p class="td-day-date" dir="ltr">12.25 09:00 – 12.26 09:00</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="tiers" aria-labelledby="tdTierTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">03</span>FIRST COME · 30</p>
-        <h2 id="tdTierTitle">30 pertama · coba dulu 7 hari, baru bayar · keuntungan per tingkat</h2>
-        <span class="sec-note">Berdasarkan urutan pendaftaran · ditutup saat 30 terisi</span>
-      </div>
-      <div class="td-tiers">
-        <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">Tingkat 1</span><span class="td-tier-range">No. 1–30 · 30 orang</span></div><ul class="td-tier-perks"><li>Dasar 1+1 (kartu digital 15 bahasa + hub tautan)</li><li>Desain logo khusus + logo 3D bergerak 5 detik gratis</li></ul></article>
-      </div>
-    </div>
-  </section>
-
   <section class="td-sec" id="apply" aria-labelledby="tdPayTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">04</span>COBA DULU 7 HARI, BARU BAYAR · $0 DI MUKA</p>
+        <p class="kicker"><span class="sec-idx">02</span>COBA DULU 7 HARI, BARU BAYAR · $0 DI MUKA</p>
         <h2 id="tdPayTitle">Cara kerja — $0 di muka, coba dulu 7 hari, baru bayar</h2>
       </div>
       <div class="td-pay">
         <div class="td-panel td-pay-info">
           <p class="td-pay-desc">Mendaftar dengan $0 di muka, kami buka tautan asli (tautan uji kartu nama + hub tautan) untuk Anda pakai selama 7 hari. Coba dulu 7 hari, bayar hanya jika suka. 30 pertama (No. 1–30: logo 3 warna + logo 3D bergerak 5 detik gratis). Setelah pembayaran terkonfirmasi, kami kerjakan 100% manual dengan tinjauan dan kirim lewat email (bukan alat swalayan).</p>
           <div class="td-pay-price"><span>Coba 7 hari lalu bayar</span><b>$0 di muka</b><s>$225</s></div>
-          <p class="td-price-note">Harga promo $75 (Korea ₩99,000, di luar PPN) · coba dulu 7 hari, bayar jika suka</p>
+          <p class="td-price-note">Harga $75 (Korea ₩99,000, di luar PPN) · coba dulu 7 hari, bayar jika suka</p>
           <button class="btn" type="button" data-td-open>Coba dulu 7 hari <span aria-hidden="true">&#8594;</span></button>
           <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fid%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">Bayar sekarang via PayPal · US$75 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">Ingin langsung bayar? Bayar seketika dengan PayPal USD di jendela baru. Setelah pembayaran terkonfirmasi, kami lanjutkan segera.</p></div>
         </div>
@@ -1331,7 +1426,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <section class="td-sec" id="deal2" aria-labelledby="tdDeal2Title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">05</span>Produk 02 · Blok C · Showroom web AI 15 bahasa</p>
+        <p class="kicker"><span class="sec-idx">03</span>Produk 02 · Blok C · Showroom web AI 15 bahasa</p>
         <h2 id="tdDeal2Title">Produk 02 — Showroom web AI 15 bahasa: coba dulu 7 hari, baru bayar</h2>
         <span class="sec-note">Hanya Blok C — biaya 0, 100% kembali — meluncur sebagai produk mandiri: badan showroom (beranda, produk, FAQ, ketentuan) dalam 15 bahasa + pembayaran domestik &amp; internasional + kartu mobile dan hub tautan</span>
       </div>
@@ -1384,12 +1479,11 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <div class="wrap">
       <div class="faq-wrap">
         <div class="sec-head">
-          <p class="kicker"><span class="sec-idx">06</span>FAQ</p>
+          <p class="kicker"><span class="sec-idx">04</span>FAQ</p>
           <h2 id="faqTitle">Pertanyaan yang sering diajukan</h2>
         </div>
         <div class="faq">
           <details><summary>Bagaimana cara kerja &#x27;coba dulu 7 hari, baru bayar&#x27;?</summary><div class="a">Mendaftar dengan $0 di muka, kami buka dulu tautan uji asli kartu nama digital + hub tautan Anda untuk dipakai 7 hari. Pakai 7 hari, lalu bayar hanya jika suka. No. 1–30 early bird: logo khusus (3 warna) + logo 3D bergerak 5 detik gratis. Setelah pembayaran, kami kerjakan 100% manual dengan tinjauan dan kirim lewat email. Harga promo ₩99,000 di Korea (US$75 internasional, di luar PPN), dan uji coba 7 hari saja tidak menimbulkan tagihan.</div></details>
-          <details><summary>Apa beda keuntungan tiap periode?</summary><div class="a">Berdasarkan waktu pendaftaran: hari 1 (0–24 jam setelah dibuka) 3 revisi · kirim dalam 24 jam; hari 2 (24–48 jam) 2 revisi · kirim dalam 48 jam; hari 3 (48–72 jam) 1 revisi · kirim dalam 72 jam.</div></details>
           <details><summary>Bagaimana keuntungan 30 pertama bekerja?</summary><div class="a">Pendaftaran dibagi per urutan No. 1–30. No. 1–30 early bird menambah gratis desain logo khusus dan logo 3D bergerak 5 detik pada 1+1 dasar. Bisa ditutup lebih cepat saat 30 terisi.</div></details>
           <details><summary>Bagaimana pembayaran, faktur pajak, dan refund?</summary><div class="a">Setelah mencoba 7 hari, bila suka bayar ₩99,000 (di luar PPN · US$75 internasional) sesuai petunjuk email, lalu produksi dimulai. Faktur pajak (perusahaan atau perorangan) dapat diterbitkan dengan nomor 601-03-37655. Refund penuh sebelum pengiriman; setelah pengiriman, tautan salah dan salah ketik dari produksi kami diperbaiki gratis tanpa menghitung 3 revisi.</div></details>
           <details><summary>Apa saja isi Produk 01 seharga ₩99,000?</summary><div class="a">Ketiganya termasuk: ① kartu nama digital 15 bahasa (Korea, Inggris, Jepang, Mandarin, Spanyol, Prancis, Hindi, Jerman, Arab, Portugis, Italia, Thai, Indonesia, Vietnam; simpan.vcf, QR) ② Hub tautan (termasuk hub 5 kanal ₩30,000 dari Cube utama — YouTube, Instagram, TikTok, Facebook, blog/situs) ③ logo khusus (3 warna) + logo 3D bergerak 5 detik (No. 1–30 early bird).</div></details>
@@ -1402,7 +1496,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="td-sec" id="reviews" aria-labelledby="tdReviewsTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">07</span>REVIEWS · Ulasan pelanggan nyata</p>
+        <p class="kicker"><span class="sec-idx">05</span>REVIEWS · Ulasan pelanggan nyata</p>
         <h2 id="tdReviewsTitle">Ulasan · pertanyaan pelanggan</h2>
         <span class="sec-note">Kami tidak memasang satu pun ulasan palsu. Hanya ulasan pelanggan yang produksi dan pengirimannya selesai yang kami pasang setelah diverifikasi, dan jumlah «Membantu» hanya menampilkan klik nyata.</span>
       </div>
@@ -1489,6 +1583,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <p class="td-hold-note" id="tdHoldNote" hidden>Sedang dalam tinjauan akhir. Begitu dibuka, Anda bisa mendaftar uji coba 7 hari lewat formulir ini. Keuntungan dan syarat sama saat dibuka. <b>Menunggu dibuka — pendaftaran dibuka setelah tinjauan akhir</b></p>
       <div class="td-pp-box"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fid%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">Bayar sekarang via PayPal · US$75 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">Ingin langsung bayar? Bayar seketika dengan PayPal USD di jendela baru. Setelah pembayaran terkonfirmasi, kami lanjutkan segera.</p></div>
       <form id="tdForm" novalidate>
+        <input type="hidden" id="tdProduct" name="product" value="">
         <p class="td-grp-lbl">Data wajib<span>3</span></p>
         <div class="td-grid">
           <label class="td-field" id="tdFName"><span>Nama</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
@@ -1561,7 +1656,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "id", "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "Sisa waktu pendaftaran uji coba 7 hari ditutup", "timer_before": "Sisa waktu pendaftaran uji coba 7 hari dibuka", "timer_ended": "Pendaftaran uji coba 7 hari ini sudah ditutup", "timer_hold": "Uji coba 7 hari menunggu dibuka · mulai setelah tinjauan akhir", "timer_hold_window": "Jadwal pembukaan · diumumkan setelah verifikasi akhir", "units": ["hari", "jam", "mnt", "dtk"], "now_prefix": "Jika mendaftar sekarang", "ended_note": "Pendaftaran uji coba 7 hari ini sudah berakhir. Tunggu pendaftaran berikutnya.", "day_label": "Hari {n}", "day_now": "Berlangsung", "rev_cap": "3 kali revisi", "rev_n": "{n} kali revisi", "delivery": "Kirim dalam {n} jam", "submit": "Daftar uji coba 7 hari", "sending": "Mengirim…", "err_form": "Periksa nama, kontak, dan email.", "err_agree": "Centang kotak persetujuan untuk melanjutkan.", "err_send": "Pengiriman sedang tertunda. Coba lagi atau gunakan salah satu opsi di bawah.", "f_name": "Nama", "f_phone": "Kontak (nomor HP)", "f_email": "Email", "f_memo": "Catatan", "f_role": "Jabatan / perkenalan satu baris", "f_brand": "Merek / nama usaha", "f_address": "Alamat usaha (petunjuk arah)", "f_kakao": "KakaoTalk / tautan kontak", "links_legend": "5 tautan (yang ada saja)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "Blog / situs web", "f_theme": "Tema pilihan", "theme_default": "Rekomendasikan", "hold_btn": "Menunggu dibuka — pendaftaran dibuka setelah tinjauan akhir", "hold_note": "Sedang dalam tinjauan akhir. Begitu dibuka, Anda bisa mendaftar uji coba 7 hari lewat formulir ini. Keuntungan dan syarat sama saat dibuka.", "review_count": "{n} ulasan dipasang", "review_type_review": "Ulasan", "review_type_q": "Pertanyaan", "review_anon": "Anonim", "review_helpful": "Membantu", "review_helpful_on": "Membantu ✓", "review_err_content": "Tulis isinya.", "review_err_agree": "Centang persetujuan pengumpulan dan penggunaan data pribadi.", "review_err_send": "Pengiriman sedikit tertunda. Coba tekan sekali lagi atau kirim lewat email.", "review_sending": "Mengirim…", "review_submit": "Pasang ulasan · pertanyaan", "review_done": "Diterima. Akan kami pasang setelah diverifikasi.", "lock_before_title": "Dibuka 23 Desember, 09:00 KST", "lock_before_desc": "Pendaftaran uji coba 7 hari dibuka 23 Desember pukul 09:00 (KST). Begitu dibuka, Anda bisa mendaftar di formulir ini.", "lock_ended_title": "Pendaftaran uji coba 7 hari ini sudah ditutup", "lock_ended_desc": "Pendaftaran promo 72 jam ini sudah berakhir. Tunggu pendaftaran berikutnya.", "lock_hold_title": "Uji coba 7 hari menunggu dibuka · mulai setelah tinjauan akhir", "lock_hold_desc": "Sedang dalam tinjauan akhir. Begitu dibuka, Anda bisa mendaftar uji coba 7 hari lewat formulir ini. Keuntungan dan syarat sama saat dibuka.", "rev_1": "1 kali revisi", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[Coba dulu 7 hari, baru bayar] Kartu Nama Digital 15 Bahasa + Hub Tautan 1+1 Starter — 30 Pertama", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "Gaya logo 3D yang diinginkan: "}};</script>
+<script>window.__SE_TD__ = {"code": "id", "start": "2026-12-23T09:00:00+09:00", "end": "2027-12-31T23:59:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "Sisa waktu pendaftaran uji coba 7 hari ditutup", "timer_before": "Sisa waktu pendaftaran uji coba 7 hari dibuka", "timer_ended": "Pendaftaran uji coba 7 hari ini sudah ditutup", "timer_hold": "Uji coba 7 hari menunggu dibuka · mulai setelah tinjauan akhir", "timer_hold_window": "Jadwal pembukaan · diumumkan setelah verifikasi akhir", "units": ["hari", "jam", "mnt", "dtk"], "now_prefix": "Jika mendaftar sekarang", "ended_note": "Pendaftaran uji coba 7 hari ini sudah berakhir. Tunggu pendaftaran berikutnya.", "day_label": "Hari {n}", "day_now": "Berlangsung", "rev_cap": "3 kali revisi", "rev_n": "{n} kali revisi", "delivery": "Kirim dalam {n} jam", "submit": "Daftar uji coba 7 hari", "sending": "Mengirim…", "err_form": "Periksa nama, kontak, dan email.", "err_agree": "Centang kotak persetujuan untuk melanjutkan.", "err_send": "Pengiriman sedang tertunda. Coba lagi atau gunakan salah satu opsi di bawah.", "f_name": "Nama", "f_phone": "Kontak (nomor HP)", "f_email": "Email", "f_memo": "Catatan", "f_role": "Jabatan / perkenalan satu baris", "f_brand": "Merek / nama usaha", "f_address": "Alamat usaha (petunjuk arah)", "f_kakao": "KakaoTalk / tautan kontak", "links_legend": "5 tautan (yang ada saja)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "Blog / situs web", "f_theme": "Tema pilihan", "theme_default": "Rekomendasikan", "hold_btn": "Menunggu dibuka — pendaftaran dibuka setelah tinjauan akhir", "hold_note": "Sedang dalam tinjauan akhir. Begitu dibuka, Anda bisa mendaftar uji coba 7 hari lewat formulir ini. Keuntungan dan syarat sama saat dibuka.", "review_count": "{n} ulasan dipasang", "review_type_review": "Ulasan", "review_type_q": "Pertanyaan", "review_anon": "Anonim", "review_helpful": "Membantu", "review_helpful_on": "Membantu ✓", "review_err_content": "Tulis isinya.", "review_err_agree": "Centang persetujuan pengumpulan dan penggunaan data pribadi.", "review_err_send": "Pengiriman sedikit tertunda. Coba tekan sekali lagi atau kirim lewat email.", "review_sending": "Mengirim…", "review_submit": "Pasang ulasan · pertanyaan", "review_done": "Diterima. Akan kami pasang setelah diverifikasi.", "lock_before_title": "Dibuka 23 Desember, 09:00 KST", "lock_before_desc": "Pendaftaran uji coba 7 hari dibuka 23 Desember pukul 09:00 (KST). Begitu dibuka, Anda bisa mendaftar di formulir ini.", "lock_ended_title": "Pendaftaran uji coba 7 hari ini sudah ditutup", "lock_ended_desc": "Pendaftaran promo 72 jam ini sudah berakhir. Tunggu pendaftaran berikutnya.", "lock_hold_title": "Uji coba 7 hari menunggu dibuka · mulai setelah tinjauan akhir", "lock_hold_desc": "Sedang dalam tinjauan akhir. Begitu dibuka, Anda bisa mendaftar uji coba 7 hari lewat formulir ini. Keuntungan dan syarat sama saat dibuka.", "rev_1": "1 kali revisi", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[Coba dulu 7 hari, baru bayar] Kartu Nama Digital 15 Bahasa + Hub Tautan 1+1 Starter — 30 Pertama", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "Gaya logo 3D yang diinginkan: "}};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 7일 먼저 써 보고 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 7일 체험 신청 · 후기/질문 ── */
@@ -1734,7 +1829,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     });
   }
 
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건 · 데이터는 reviews.json) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만 · 데이터는 reviews.json) ── */
   var RV = Array.isArray(TD.reviews) ? TD.reviews : [];
   var rvList = document.getElementById('tdReviewItems');
   var rvEmpty = document.getElementById('tdReviewEmpty');
@@ -1879,6 +1974,9 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     b.addEventListener('click', function () {
       if (window.gtag) { try { gtag('event', 'td_apply_click', { code: TD.code }); } catch (e) {} }
       openModal();
+      /* 라인업 카드에서 누른 상품(예: 15개국어 디지털 명함 낱개)을 신청서에 실어 보낸다 */
+      var _pn = document.getElementById('tdProduct');
+      if (_pn) _pn.value = b.getAttribute('data-td-product') || '';
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-td-close]'), function (b) {
@@ -1895,6 +1993,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     if (TD.hold || _ph !== 'live') { tdShowNotice('td', _ph); if (submit) submit.disabled = true; return; }
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
+    var product = g('product');
     var role = g('role'), brand = g('brand'), address = g('address'), kakao = g('kakao');
     var yt = g('youtube'), ig = g('instagram'), tk = g('tiktok'), fb = g('facebook'), web = g('website');
     var themeEl = form.elements.namedItem('theme');
@@ -1916,8 +2015,8 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     var payload = {
       _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
       _gotcha: '',
-      '신청 구분': '에볼브 게이트 1호 7일 체험 신청',
-      '상품': TD.title,
+      '신청 구분': '에볼브 게이트 7일 체험 신청',
+      '상품': (product ? product + ' — ' : '') + TD.title,
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,

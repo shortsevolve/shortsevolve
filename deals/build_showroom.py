@@ -3479,7 +3479,7 @@ _TD_REVIEWS = None
 
 
 def _td_reviews():
-    """실제 고객 후기·질문만 (reviews.json). 가짜 후기·허위 수치 금지 — 비어 있으면 빈 배열."""
+    """실제 고객 후기·질문만 (reviews.json). 허위 후기·수치 금지 — 비어 있으면 빈 배열."""
     global _TD_REVIEWS
     if _TD_REVIEWS is None:
         try:
@@ -3673,7 +3673,7 @@ TD_CSS = r"""
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
   .td-motion-more video{width:min(150px,56%); margin-top:8px}
   .td-gallery-cta{margin-top:16px}
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만) ── */
   .td-reviews{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
   .td-review-list{min-height:180px}
   .td-review-count{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.03em}
@@ -3834,6 +3834,47 @@ TD_CSS = r"""
   .cb-go{flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; white-space:nowrap}
   html[data-theme="dark"] .cb-go{color:#14110A}
   @media (max-width:640px){.cb-banner{flex-wrap:wrap; align-items:flex-start; gap:8px 10px; padding:13px}.cb-go{width:100%; min-height:44px}}
+  /* ── 전체 상품 계단 FULL LINEUP (2026-12-26) — 무료 0원 → 1만 → 2만 → 9,800원 → 1호 → 2호 → 3호 (+ 별도 /rescue/ · /deals/seller/) ── */
+  .lineup-sec .ln-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+  .ln-card{position:relative; display:flex; flex-direction:column; gap:5px; padding:16px 15px 14px; border:1px solid var(--goldline); border-radius:18px; background:var(--paper); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); min-width:0; text-align:start; font:inherit; cursor:pointer; transition:transform .18s ease, border-color .18s ease}
+  .ln-card:hover{transform:translateY(-2px); border-color:var(--gold2)}
+  .ln-card:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .ln-badge{align-self:flex-start; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-size:10px; font-weight:800; letter-spacing:.08em; line-height:1.2; white-space:nowrap; unicode-bidi:isolate}
+  .ln-t{margin:2px 0 0; font-size:15.5px; font-weight:800; line-height:1.38; letter-spacing:-.015em; color:var(--ink); overflow-wrap:anywhere; text-wrap:balance}
+  .ln-desc{margin:0; font-size:12px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .ln-price{margin:auto 0 0; padding-top:10px; font-size:clamp(22px,2.5vw,29px); font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.12; font-variant-numeric:tabular-nums; unicode-bidi:isolate}
+  .ln-price small{font-size:.5em; font-weight:800; letter-spacing:0; color:var(--muted); margin-inline-start:2px}
+  .ln-sub{margin:0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--muted2); overflow-wrap:anywhere}
+  .ln-go{margin-top:10px; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 10px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; line-height:1.3; text-align:center; white-space:normal; overflow-wrap:anywhere}
+  html[data-theme="dark"] .ln-go{color:#14110A}
+  .ln-free{border-style:dashed; background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-hot{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-sep{height:1px; margin:26px 0 18px; background:linear-gradient(90deg,transparent,var(--goldline),transparent)}
+  .ln-subhead{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0 0 10px}
+  .ln-subhead h3{margin:0; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .ln-subhead p{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .ln-subhead-2{margin-top:18px}
+  .lineup-sec .ln-grid-extra{grid-template-columns:minmax(0,1fr)}
+  .ln-card-wide{flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:14px; row-gap:6px}
+  .ln-card-wide .ln-badge{order:0; flex:0 0 auto}
+  .ln-card-wide .ln-t{order:0; flex:1 1 220px; margin:0}
+  .ln-card-wide .ln-price{order:1; margin:0; padding:0; flex:0 0 auto}
+  .ln-card-wide .ln-go{order:2; margin:0; padding:0 14px; flex:0 1 auto}
+  .ln-card-wide .ln-desc{order:4; flex:1 1 100%}
+  .ln-card-wide .ln-sub{order:5; flex:1 1 100%}
+  .ln-rescue{border-style:dashed}
+  @media (max-width:960px){ .lineup-sec .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:560px){
+    .lineup-sec .ln-grid{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ln-card{padding:14px 14px 13px}
+    .ln-card-wide{flex-direction:column; align-items:flex-start}
+    .ln-card-wide .ln-t{flex:0 0 auto}
+    .ln-card-wide .ln-go{width:100%; min-height:44px}
+    .ln-t{font-size:15px}
+    .ln-desc{font-size:12.5px}
+    .ln-sub{font-size:12px}
+    .ln-badge{font-size:10.5px}
+  }
 """
 
 TD_JS = r"""
@@ -4008,7 +4049,7 @@ TD_JS = r"""
     });
   }
 
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건 · 데이터는 reviews.json) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만 · 데이터는 reviews.json) ── */
   var RV = Array.isArray(TD.reviews) ? TD.reviews : [];
   var rvList = document.getElementById('tdReviewItems');
   var rvEmpty = document.getElementById('tdReviewEmpty');
@@ -4153,6 +4194,9 @@ TD_JS = r"""
     b.addEventListener('click', function () {
       if (window.gtag) { try { gtag('event', 'td_apply_click', { code: TD.code }); } catch (e) {} }
       openModal();
+      /* 라인업 카드에서 누른 상품(예: 15개국어 디지털 명함 낱개)을 신청서에 실어 보낸다 */
+      var _pn = document.getElementById('tdProduct');
+      if (_pn) _pn.value = b.getAttribute('data-td-product') || '';
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-td-close]'), function (b) {
@@ -4169,6 +4213,7 @@ TD_JS = r"""
     if (TD.hold || _ph !== 'live') { tdShowNotice('td', _ph); if (submit) submit.disabled = true; return; }
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
+    var product = g('product');
     var role = g('role'), brand = g('brand'), address = g('address'), kakao = g('kakao');
     var yt = g('youtube'), ig = g('instagram'), tk = g('tiktok'), fb = g('facebook'), web = g('website');
     var themeEl = form.elements.namedItem('theme');
@@ -4190,8 +4235,8 @@ TD_JS = r"""
     var payload = {
       _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
       _gotcha: '',
-      '신청 구분': '에볼브 게이트 1호 7일 체험 신청',
-      '상품': TD.title,
+      '신청 구분': '에볼브 게이트 7일 체험 신청',
+      '상품': (product ? product + ' — ' : '') + TD.title,
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,
@@ -4293,7 +4338,7 @@ def _td_slot2(data):
 
 
 def _viral_ld_json(reviews):
-    """실제 제출된 후기만 담는 Review/AggregateRating JSON-LD (가짜 후기·허위 별점 0건)."""
+    """실제 제출된 후기만 담는 Review/AggregateRating JSON-LD (허위 별점 0건)."""
     items = []
     rated = []
     for i, r in enumerate(reviews or []):
@@ -4937,6 +4982,190 @@ MLO_JS = r"""
 """
 
 
+# ══════════════════════════════════════════════════════════════════════════
+# 전체 상품 계단 (FULL LINEUP · 2026-12-26) — 무료 0원 → 1만 → 2만 → 9,800원
+#   → 1호 9.9만 → 2호 15만 → 3호 49만 + 별도 독립 /rescue/ + /deals/seller/
+# ══════════════════════════════════════════════════════════════════════════
+LINEUP_I18N_PATH = os.path.join(BASE_DIR, "lineup_i18n.json")
+_LINEUP_I18N = None
+
+
+def _lineup_lang(code):
+    global _LINEUP_I18N
+    if _LINEUP_I18N is None:
+        with open(LINEUP_I18N_PATH, "r", encoding="utf-8") as f:
+            _LINEUP_I18N = json.load(f)
+    return _LINEUP_I18N.get(code) or _LINEUP_I18N["en"]
+
+
+def _ln_url(path, code, query_extra="", anchor=""):
+    """다국어 페이지 링크 — 한국어는 ?lang 없이, 그 외는 ?lang={code}."""
+    if code == "ko":
+        q = ("?" + query_extra) if query_extra else ""
+        return path + q + anchor
+    q = ("?" + query_extra + "&lang=" + code) if query_extra else ("?lang=" + code)
+    return path + q + anchor
+
+
+def _ln_card(href, badge, title, desc, price, sub, cta, cls="", product=""):
+    """라인업 카드 1장 — href 가 None 이면 7일 체험 신청 모달(data-td-open) 버튼."""
+    if href is None:
+        prod_attr = f' data-td-product="{esc(product)}"' if product else ""
+        tag_open = '<button type="button" class="ln-card' + (" " + cls if cls else "") + '" data-td-open' + prod_attr + '>'
+        tag_close = '</button>'
+    else:
+        tag_open = '<a class="ln-card' + (" " + cls if cls else "") + '" href="' + esc(href) + '">'
+        tag_close = '</a>'
+    sub_html = f'<p class="ln-sub">{esc(sub)}</p>' if sub else ''
+    return (
+        f'{tag_open}'
+        f'<span class="ln-badge" dir="ltr">{esc(badge)}</span>'
+        f'<h3 class="ln-t">{esc(title)}</h3>'
+        f'<p class="ln-desc">{esc(desc)}</p>'
+        f'<p class="ln-price" dir="ltr">{price}</p>'
+        f'{sub_html}'
+        f'<span class="ln-go">{esc(cta)}</span>'
+        f'{tag_close}'
+    )
+
+
+def render_lineup_html(code):
+    L = _lineup_lang(code)
+    ko = code == "ko"
+
+    def px(main, small=None):
+        if small:
+            return f'{esc(main)}<small>{esc(small)}</small>'
+        return esc(main)
+
+    cards = []
+    # STEP 0 · 무료 0원 2종
+    cards.append(_ln_card(
+        _ln_url("/free/", code, "tab=card"), "STEP 0 · FREE",
+        L["t_freecard"], L["d_freecard"], esc(L["ln_free"]), "", L["ln_cta_free"], cls="ln-free"))
+    cards.append(_ln_card(
+        _ln_url("/check/", code), "STEP 0 · FREE",
+        L["t_freecheck"], L["d_freecheck"], esc(L["ln_free"]), "", L["ln_cta_free"], cls="ln-free"))
+    # STEP 1 · 1만 원 15개국어 디지털 명함 낱개 → 7일 체험 신청 모달(상품 지정)
+    if ko:
+        p1_price, p1_sub = px("₩10,000"), "US$9"
+        prod1 = "15개국어 디지털 명함 낱개 (10,000원)"
+    else:
+        p1_price, p1_sub = px("$9"), "₩10,000"
+        prod1 = L["t_card10"]
+    cards.append(_ln_card(
+        None, "STEP 1", L["t_card10"], L["d_card10"], p1_price, p1_sub, L["ln_cta_try"], product=prod1))
+    # STEP 2 · 2만 원 1+1 셀프·입문 키트 → /builder/ cardhub 모드
+    if ko:
+        p2_price, p2_sub = px("₩20,000"), "US$19"
+        kit_href = "/builder/?mode=cardhub#cardhub"
+        cube_href = "/builder/#cubePicker"
+    else:
+        p2_price, p2_sub = px("$19"), "₩20,000"
+        kit_href = f"/builder/?lang={code}&mode=cardhub#cardhub"
+        cube_href = f"/builder/?lang={code}#cubePicker"
+    cards.append(_ln_card(
+        kit_href, "STEP 2", L["t_kit20"], L["d_kit20"], p2_price, p2_sub, L["ln_cta_try"]))
+    # STEP 3 · 월 9,800원 15개국어 AI 상담 챗봇
+    if ko:
+        p3_price = px("₩9,800", "/월")
+    else:
+        p3_price = px("$7", "/mo")
+    cards.append(_ln_card(
+        _ln_url("/chatbot/", code), "STEP 3 · MONTHLY", L["t_chat"], L["d_chat"],
+        p3_price, L["ln_chat_sub"], L["ln_cta_chat"], cls="ln-hot"))
+    # No.1 · 1호 스타터 풀패키지 (이 페이지 #showcase)
+    if ko:
+        p4_price, p4_sub = px("₩99,000"), L["ln_no1_sub"]
+        b_no1, b_no2, b_no3 = "1호 · STARTER", "2호 · C 블록", "3호 · 완전체"
+        p5_price, p5_sub = px("₩150,000"), "US$110"
+        p6_price, p6_sub = px("₩490,000"), "US$359"
+        p7_price, p7_sub = px("₩49,000~"), L["ln_rescue_sub"]
+    else:
+        p4_price, p4_sub = px("$75"), L["ln_no1_sub"]
+        b_no1, b_no2, b_no3 = "No.1 · STARTER", "No.2 · C BLOCK", "No.3 · COMPLETE"
+        p5_price, p5_sub = px("$110"), "₩150,000"
+        p6_price, p6_sub = px("$359"), "₩490,000"
+        p7_price, p7_sub = px("$59~"), "₩49,000~"
+    cards.append(_ln_card(
+        "#showcase", b_no1, L["t_no1"], L["d_no1"], p4_price, p4_sub, L["ln_cta_see"], cls="ln-hot ln-no1"))
+    # No.2 · 2호 C 블록 15개국어 AI 웹 쇼룸 (이 페이지 #deal2)
+    cards.append(_ln_card(
+        "#deal2", b_no2, L["t_no2"], L["d_no2"], p5_price, p5_sub, L["ln_cta_see"]))
+    # No.3 · 3호 A~D 완전체 → /builder/#cubePicker
+    cards.append(_ln_card(
+        cube_href, b_no3, L["t_no3"], L["d_no3"], p6_price, p6_sub, L["ln_cta_see"]))
+
+    grid = "\n      ".join(cards)
+
+    # 별도 독립 서비스 — /rescue/ (3호 완전체와 무관한 독립 상품)
+    rescue_card = _ln_card(
+        _ln_url("/rescue/", code), "RESCUE · INDEPENDENT",
+        L["t_rescue"], L["d_rescue"], p7_price, p7_sub, L["ln_cta_rescue"], cls="ln-card-wide ln-rescue")
+    # 파트너 초대 — /deals/seller/
+    seller_card = _ln_card(
+        _ln_url("/deals/seller/", code), "PARTNER",
+        L["t_seller"], L["d_seller"], esc(L["ln_seller_price"]), L["ln_seller_sub"],
+        L["ln_cta_seller"], cls="ln-card-wide ln-seller")
+
+    return (
+        '  <section class="td-sec lineup-sec" id="lineup" aria-label="' + esc(L["ln_aria"]) + '">\n'
+        '    <div class="wrap">\n'
+        '      <div class="sec-head">\n'
+        '        <p class="kicker"><span class="sec-idx">00</span>FULL LINEUP &middot; 7-DAY TRY, THEN PAY</p>\n'
+        '        <h2 id="lineupTitle">' + esc(L["ln_title"]) + '</h2>\n'
+        '        <span class="sec-note">' + esc(L["ln_note"]) + '</span>\n'
+        '      </div>\n'
+        '      <div class="ln-grid">\n      ' + grid + '\n      </div>\n'
+        '      <div class="ln-sep" aria-hidden="true"></div>\n'
+        '      <div class="ln-subhead">\n'
+        '        <h3>' + esc(L["ln_rescue_head"]) + '</h3>\n'
+        '        <p>' + esc(L["ln_rescue_note"]) + '</p>\n'
+        '      </div>\n'
+        '      <div class="ln-grid ln-grid-extra">\n      ' + rescue_card + '\n      </div>\n'
+        '      <div class="ln-subhead ln-subhead-2">\n'
+        '        <h3>' + esc(L["ln_seller_head"]) + '</h3>\n'
+        '      </div>\n'
+        '      <div class="ln-grid ln-grid-extra">\n      ' + seller_card + '\n      </div>\n'
+        '    </div>\n'
+        '  </section>\n'
+    )
+
+
+def _lineup_jsonld(code):
+    """전체 상품 계단 ItemList JSON-LD (이름·링크 목록)."""
+    L = _lineup_lang(code)
+
+    def u(path, q="", a=""):
+        return SITE + _ln_url(path, code, q, a)
+
+    if code == "ko":
+        builder_kit = SITE + "/builder/?mode=cardhub#cardhub"
+        builder_cube = SITE + "/builder/#cubePicker"
+    else:
+        builder_kit = SITE + f"/builder/?lang={code}&mode=cardhub#cardhub"
+        builder_cube = SITE + f"/builder/?lang={code}#cubePicker"
+    items = [
+        (L["t_freecard"], u("/free/", "tab=card")),
+        (L["t_freecheck"], u("/check/")),
+        (L["t_card10"], (SITE + "/deals/#lineup") if code == "ko" else (SITE + f"/deals/{code}/#lineup")),
+        (L["t_kit20"], builder_kit),
+        (L["t_chat"], u("/chatbot/")),
+        (L["t_no1"], (SITE + "/deals/starter-1plus1/") if code == "ko" else (SITE + f"/deals/{code}/")),
+        (L["t_no2"], (SITE + "/deals/showroom-72h/") if code == "ko" else (SITE + f"/deals/{code}/#deal2")),
+        (L["t_no3"], builder_cube),
+        (L["t_rescue"], u("/rescue/")),
+        (L["t_seller"], u("/deals/seller/")),
+    ]
+    ld = {"@context": "https://schema.org", "@type": "ItemList",
+          "name": L["ln_title"], "numberOfItems": len(items),
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": url}
+                              for i, (n, url) in enumerate(items)]}
+    return ('<script type="application/ld+json">\n'
+            + json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
+            + '\n</script>')
+
+
 def render_td_page(data, code, slot=None):
     td = data.get("timedeal") or {}
     t = _td_i18n(code)
@@ -4969,6 +5198,8 @@ def render_td_page(data, code, slot=None):
     jsonld = _td_jsonld(data, code, t, canonical)
     if slot2:
         jsonld = jsonld + "\n" + _td2_jsonld(data, slot2, code, canonical + "#deal2")
+    jsonld = jsonld + "\n" + _lineup_jsonld(code)
+    lineup_html = render_lineup_html(code)
 
     rail = build_lang_dropdown(code)
 
@@ -4997,7 +5228,7 @@ def render_td_page(data, code, slot=None):
         p2_block = f'''  <section class="td-sec" id="deal2" aria-labelledby="tdDeal2Title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">05</span>{esc(p2.get("kicker", ""))}</p>
+        <p class="kicker"><span class="sec-idx">03</span>{esc(p2.get("kicker", ""))}</p>
         <h2 id="tdDeal2Title">{esc(p2.get("heading", ""))}</h2>
         <span class="sec-note">{esc(p2.get("note", ""))}</span>
       </div>
@@ -5253,6 +5484,7 @@ def render_td_page(data, code, slot=None):
       </figure>
     </div>
   </section>
+{lineup_html}
 {mlo_html}
   <section class="showcase" id="showcase" aria-labelledby="showTitle">
     <div class="wrap">
@@ -5352,50 +5584,10 @@ def render_td_page(data, code, slot=None):
     </div>
   </section>
 
-  <section class="td-sec" id="timer" aria-labelledby="tdTimerTitle">
-    <div class="wrap">
-      <div class="td-panel td-timer" id="tdTimer">
-        <p class="td-kicker">{esc(t["timer_kicker"])}</p>
-        <h2 id="tdTimerTitle">{esc(t["timer_hold"] if hold else t["timer_running"])}</h2>
-        <p class="td-timer-window" id="tdTimerWindow" dir="ltr">{esc(t["timer_hold_window"] if hold else t["timer_window"])}</p>
-        <div class="td-timer-grid" role="timer" aria-live="off">{unit_labels}</div>
-        <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
-        <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>{esc(t["now_prefix"])}</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
-        <p class="td-ended" id="tdEndedNote" hidden>{esc(t["ended_note"])}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="benefits" aria-labelledby="tdDayTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">02</span>{esc(t["day_kicker"])}</p>
-        <h2 id="tdDayTitle">{esc(t["day_title"])}</h2>
-        <span class="sec-note">{esc(t["day_note"])}</span>
-      </div>
-      <div class="td-days">
-        {days_block}
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="tiers" aria-labelledby="tdTierTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">03</span>{esc(t["tier_kicker"])}</p>
-        <h2 id="tdTierTitle">{esc(t["tier_title"])}</h2>
-        <span class="sec-note">{esc(t["tier_note"])}</span>
-      </div>
-      <div class="td-tiers">
-        {tiers_block}
-      </div>
-    </div>
-  </section>
-
   <section class="td-sec" id="apply" aria-labelledby="tdPayTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">04</span>{esc(t["pay_kicker"])}</p>
+        <p class="kicker"><span class="sec-idx">02</span>{esc(t["pay_kicker"])}</p>
         <h2 id="tdPayTitle">{esc(t["pay_title"])}</h2>
       </div>
       <div class="td-pay">
@@ -5436,7 +5628,7 @@ def render_td_page(data, code, slot=None):
     <div class="wrap">
       <div class="faq-wrap">
         <div class="sec-head">
-          <p class="kicker"><span class="sec-idx">06</span>FAQ</p>
+          <p class="kicker"><span class="sec-idx">04</span>FAQ</p>
           <h2 id="faqTitle">{esc(t["faq_title"])}</h2>
         </div>
         <div class="faq">
@@ -5449,7 +5641,7 @@ def render_td_page(data, code, slot=None):
   <section class="td-sec" id="reviews" aria-labelledby="tdReviewsTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">07</span>{esc(t["review_kicker"])}</p>
+        <p class="kicker"><span class="sec-idx">05</span>{esc(t["review_kicker"])}</p>
         <h2 id="tdReviewsTitle">{esc(t["review_title"])}</h2>
         <span class="sec-note">{esc(t["review_note"])}</span>
       </div>
@@ -5534,6 +5726,7 @@ def render_td_page(data, code, slot=None):
       <p class="td-hold-note" id="tdHoldNote" hidden>{esc(t["hold_note"])} <b>{esc(t["hold_btn"])}</b></p>
       {pp1_modal}
       <form id="tdForm" novalidate>
+        <input type="hidden" id="tdProduct" name="product" value="">
         <p class="td-grp-lbl">{esc(t["grp_req"])}<span>3</span></p>
         <div class="td-grid">
           <label class="td-field" id="tdFName"><span>{esc(t["f_name"])}</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>

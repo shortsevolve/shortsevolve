@@ -628,7 +628,7 @@
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
   .td-motion-more video{width:min(150px,56%); margin-top:8px}
   .td-gallery-cta{margin-top:16px}
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만) ── */
   .td-reviews{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
   .td-review-list{min-height:180px}
   .td-review-count{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.03em}
@@ -789,6 +789,47 @@
   .cb-go{flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; white-space:nowrap}
   html[data-theme="dark"] .cb-go{color:#14110A}
   @media (max-width:640px){.cb-banner{flex-wrap:wrap; align-items:flex-start; gap:8px 10px; padding:13px}.cb-go{width:100%; min-height:44px}}
+  /* ── 전체 상품 계단 FULL LINEUP (2026-12-26) — 무료 0원 → 1만 → 2만 → 9,800원 → 1호 → 2호 → 3호 (+ 별도 /rescue/ · /deals/seller/) ── */
+  .lineup-sec .ln-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+  .ln-card{position:relative; display:flex; flex-direction:column; gap:5px; padding:16px 15px 14px; border:1px solid var(--goldline); border-radius:18px; background:var(--paper); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); min-width:0; text-align:start; font:inherit; cursor:pointer; transition:transform .18s ease, border-color .18s ease}
+  .ln-card:hover{transform:translateY(-2px); border-color:var(--gold2)}
+  .ln-card:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .ln-badge{align-self:flex-start; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-size:10px; font-weight:800; letter-spacing:.08em; line-height:1.2; white-space:nowrap; unicode-bidi:isolate}
+  .ln-t{margin:2px 0 0; font-size:15.5px; font-weight:800; line-height:1.38; letter-spacing:-.015em; color:var(--ink); overflow-wrap:anywhere; text-wrap:balance}
+  .ln-desc{margin:0; font-size:12px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .ln-price{margin:auto 0 0; padding-top:10px; font-size:clamp(22px,2.5vw,29px); font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.12; font-variant-numeric:tabular-nums; unicode-bidi:isolate}
+  .ln-price small{font-size:.5em; font-weight:800; letter-spacing:0; color:var(--muted); margin-inline-start:2px}
+  .ln-sub{margin:0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--muted2); overflow-wrap:anywhere}
+  .ln-go{margin-top:10px; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 10px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; line-height:1.3; text-align:center; white-space:normal; overflow-wrap:anywhere}
+  html[data-theme="dark"] .ln-go{color:#14110A}
+  .ln-free{border-style:dashed; background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-hot{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-sep{height:1px; margin:26px 0 18px; background:linear-gradient(90deg,transparent,var(--goldline),transparent)}
+  .ln-subhead{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0 0 10px}
+  .ln-subhead h3{margin:0; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .ln-subhead p{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .ln-subhead-2{margin-top:18px}
+  .lineup-sec .ln-grid-extra{grid-template-columns:minmax(0,1fr)}
+  .ln-card-wide{flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:14px; row-gap:6px}
+  .ln-card-wide .ln-badge{order:0; flex:0 0 auto}
+  .ln-card-wide .ln-t{order:0; flex:1 1 220px; margin:0}
+  .ln-card-wide .ln-price{order:1; margin:0; padding:0; flex:0 0 auto}
+  .ln-card-wide .ln-go{order:2; margin:0; padding:0 14px; flex:0 1 auto}
+  .ln-card-wide .ln-desc{order:4; flex:1 1 100%}
+  .ln-card-wide .ln-sub{order:5; flex:1 1 100%}
+  .ln-rescue{border-style:dashed}
+  @media (max-width:960px){ .lineup-sec .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:560px){
+    .lineup-sec .ln-grid{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ln-card{padding:14px 14px 13px}
+    .ln-card-wide{flex-direction:column; align-items:flex-start}
+    .ln-card-wide .ln-t{flex:0 0 auto}
+    .ln-card-wide .ln-go{width:100%; min-height:44px}
+    .ln-t{font-size:15px}
+    .ln-desc{font-size:12.5px}
+    .ln-sub{font-size:12px}
+    .ln-badge{font-size:10.5px}
+  }
 
   /* ── 5초 3D 모션 로고 쇼케이스 — 업종별 4종 × 모션 3종 × 내 상호 3초 맛보기 ── */
   .mlo-sec{padding-top:6px}
@@ -882,7 +923,7 @@
     "url": "https://shortsevolve.com/deals/vi/",
     "priceCurrency": "USD",
     "price": "75",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -940,15 +981,7 @@
       "name": "'Dùng thử 7 ngày trước rồi thanh toán' diễn ra thế nào?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Đăng ký với $0 trả trước, chúng tôi mở trước liên kết dùng thử thật của danh thiếp số + hub liên kết. Dùng 7 ngày rồi chỉ thanh toán khi hài lòng. Số 1–30 early bird: logo riêng (3 màu) + logo 3D chuyển động 5 giây miễn phí. Sau thanh toán, chúng tôi làm 100% thủ công kèm kiểm duyệt và giao qua email. Giá ưu đãi là ₩99,000 tại Hàn Quốc (US$75 quốc tế, chưa gồm VAT), và chỉ dùng thử 7 ngày thì không phát sinh thanh toán."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quyền lợi theo giai đoạn khác nhau thế nào?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Tính theo thời điểm đăng ký: ngày 1 (0–24 giờ sau khi mở) chỉnh sửa 3 lần · giao trong 24 giờ; ngày 2 (24–48 giờ) chỉnh sửa 2 lần · giao trong 48 giờ; ngày 3 (48–72 giờ) chỉnh sửa 1 lần · giao trong 72 giờ."
+        "text": "Đăng ký với $0 trả trước, chúng tôi mở trước liên kết dùng thử thật của danh thiếp số + hub liên kết. Dùng 7 ngày rồi chỉ thanh toán khi hài lòng. Số 1–30 early bird: logo riêng (3 màu) + logo 3D chuyển động 5 giây miễn phí. Sau thanh toán, chúng tôi làm 100% thủ công kèm kiểm duyệt và giao qua email. Giá là ₩99,000 tại Hàn Quốc (US$75 quốc tế, chưa gồm VAT), và chỉ dùng thử 7 ngày thì không phát sinh thanh toán."
       }
     },
     {
@@ -1005,7 +1038,7 @@
     "url": "https://shortsevolve.com/deals/vi/#deal2",
     "priceCurrency": "USD",
     "price": "110",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -1053,6 +1086,76 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Từ miễn phí 0 đến ₩490.000 — mọi sản phẩm trong một màn hình",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Danh thiếp số bằng tiếng mẹ đẻ (miễn phí vĩnh viễn)",
+      "url": "https://shortsevolve.com/free/?tab=card&lang=vi"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Báo cáo gợi ý AI (miễn phí, 1 phút)",
+      "url": "https://shortsevolve.com/check/?lang=vi"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Danh thiếp số 15 ngôn ngữ (lẻ)",
+      "url": "https://shortsevolve.com/deals/vi/#lineup"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Danh thiếp 15 ngôn ngữ + hub 5 liên kết 1+1",
+      "url": "https://shortsevolve.com/builder/?lang=vi&mode=cardhub#cardhub"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Gói thuê bao chatbot tư vấn AI 15 ngôn ngữ",
+      "url": "https://shortsevolve.com/chatbot/?lang=vi"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Gói đầy đủ Starter số 1",
+      "url": "https://shortsevolve.com/deals/vi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Số 2 — Showroom web AI 15 ngôn ngữ",
+      "url": "https://shortsevolve.com/deals/vi/#deal2"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Số 3 — Khối lập phương hoàn chỉnh A–D",
+      "url": "https://shortsevolve.com/builder/?lang=vi#cubePicker"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Sửa chữa khẩn cấp vibe coding",
+      "url": "https://shortsevolve.com/rescue/?lang=vi"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Thư mời seller · đại sứ",
+      "url": "https://shortsevolve.com/deals/seller/?lang=vi"
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev">
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -1084,7 +1187,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="hero td-hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">EVOLVE GATE · ƯU ĐÃI 01 · 72 GIỜ · $0 TRẢ TRƯỚC · DÙNG THỬ 7 NGÀY TRƯỚC</p>
+        <p class="hero-kicker">EVOLVE GATE · ƯU ĐÃI 01 · $0 TRẢ TRƯỚC · DÙNG THỬ 7 NGÀY TRƯỚC</p>
         <h1 id="heroTitle">Danh thiếp số 15 ngôn ngữ + hub liên kết,<br><em>$0 trả trước</em> · dùng thử 7 ngày trước rồi thanh toán</h1>
         <p class="hero-lead"><b>$0 trả trước</b> · <b>Dùng thử trên liên kết thật 7 ngày trước, hài lòng mới thanh toán</b>. <b>Số 1–30</b> early bird được làm logo riêng (3 màu) + logo 3D chuyển động 5 giây miễn phí. Sau thanh toán, chúng tôi làm 100% thủ công kèm kiểm duyệt và giao qua email.</p>
         <div class="hero-tags"><span class="hero-tag">$0 trả trước</span><span class="hero-tag">Dùng thử 7 ngày trước rồi thanh toán</span><span class="hero-tag">1–30 early bird logo + 3D</span></div>
@@ -1105,6 +1208,40 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       </figure>
     </div>
   </section>
+  <section class="td-sec lineup-sec" id="lineup" aria-label="Thang sản phẩm đầy đủ — từ miễn phí 0 đến ₩490.000">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">00</span>FULL LINEUP &middot; 7-DAY TRY, THEN PAY</p>
+        <h2 id="lineupTitle">Từ miễn phí 0 đến ₩490.000 — mọi sản phẩm trong một màn hình</h2>
+        <span class="sec-note">Tất cả: dùng thử 7 ngày trước, trả sau · $0 trả trước · chưa gồm VAT</span>
+      </div>
+      <div class="ln-grid">
+      <a class="ln-card ln-free" href="/free/?tab=card&amp;lang=vi"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">Danh thiếp số bằng tiếng mẹ đẻ (miễn phí vĩnh viễn)</h3><p class="ln-desc">1 ngôn ngữ của bạn — chỉ cần tên, công ty và giới thiệu</p><p class="ln-price" dir="ltr">Miễn phí</p><span class="ln-go">Nhận miễn phí →</span></a>
+      <a class="ln-card ln-free" href="/check/?lang=vi"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">Báo cáo gợi ý AI (miễn phí, 1 phút)</h3><p class="ln-desc">7 câu hỏi · bảng điểm 100 và lộ trình 3 bước</p><p class="ln-price" dir="ltr">Miễn phí</p><span class="ln-go">Nhận miễn phí →</span></a>
+      <button type="button" class="ln-card" data-td-open data-td-product="Danh thiếp số 15 ngôn ngữ (lẻ)"><span class="ln-badge" dir="ltr">STEP 1</span><h3 class="ln-t">Danh thiếp số 15 ngôn ngữ (lẻ)</h3><p class="ln-desc">Chỉ danh thiếp di động 15 ngôn ngữ (C-5) — lưu .vcf · mã QR</p><p class="ln-price" dir="ltr">$9</p><p class="ln-sub">₩10,000</p><span class="ln-go">Dùng thử 7 ngày →</span></button>
+      <a class="ln-card" href="/builder/?lang=vi&amp;mode=cardhub#cardhub"><span class="ln-badge" dir="ltr">STEP 2</span><h3 class="ln-t">Danh thiếp 15 ngôn ngữ + hub 5 liên kết 1+1</h3><p class="ln-desc">Bộ nhập môn tự làm — tự cài danh thiếp và hub 5 kênh</p><p class="ln-price" dir="ltr">$19</p><p class="ln-sub">₩20,000</p><span class="ln-go">Dùng thử 7 ngày →</span></a>
+      <a class="ln-card ln-hot" href="/chatbot/?lang=vi"><span class="ln-badge" dir="ltr">STEP 3 · MONTHLY</span><h3 class="ln-t">Gói thuê bao chatbot tư vấn AI 15 ngôn ngữ</h3><p class="ln-desc">Trả lời tự động 24h 15 ngôn ngữ · 1.000 chat/tháng · cài đặt $0 · một dòng mã</p><p class="ln-price" dir="ltr">$7<small>/mo</small></p><p class="ln-sub">6 tháng $40 · 1 năm $59</p><span class="ln-go">Xem chatbot →</span></a>
+      <a class="ln-card ln-hot ln-no1" href="#showcase"><span class="ln-badge" dir="ltr">No.1 · STARTER</span><h3 class="ln-t">Gói đầy đủ Starter số 1</h3><p class="ln-desc">Danh thiếp + hub liên kết + logo riêng (3 màu) + logo 3D chuyển động 5 giây, 100% thủ công</p><p class="ln-price" dir="ltr">$75</p><p class="ln-sub">Giá niêm yết $225 · ₩99.000</p><span class="ln-go">Xem chi tiết →</span></a>
+      <a class="ln-card" href="#deal2"><span class="ln-badge" dir="ltr">No.2 · C BLOCK</span><h3 class="ln-t">Số 2 — Showroom web AI 15 ngôn ngữ</h3><p class="ln-desc">Bộ tự làm C 7 mô-đun — 1/10 giá agency ₩1,5 triệu</p><p class="ln-price" dir="ltr">$110</p><p class="ln-sub">₩150,000</p><span class="ln-go">Xem chi tiết →</span></a>
+      <a class="ln-card" href="/builder/?lang=vi#cubePicker"><span class="ln-badge" dir="ltr">No.3 · COMPLETE</span><h3 class="ln-t">Số 3 — Khối lập phương hoàn chỉnh A–D</h3><p class="ln-desc">Khối 4 màu hoàn chỉnh: web, video và marketing bằng AI — 1/10 của ₩4,9 triệu</p><p class="ln-price" dir="ltr">$359</p><p class="ln-sub">₩490,000</p><span class="ln-go">Xem chi tiết →</span></a>
+      </div>
+      <div class="ln-sep" aria-hidden="true"></div>
+      <div class="ln-subhead">
+        <h3>Dịch vụ độc lập riêng</h3>
+        <p>Sản phẩm độc lập, tách khỏi khối hoàn chỉnh số 3.</p>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-rescue" href="/rescue/?lang=vi"><span class="ln-badge" dir="ltr">RESCUE · INDEPENDENT</span><h3 class="ln-t">Sửa chữa khẩn cấp vibe coding</h3><p class="ln-desc">Lỗi · deploy · ứng dụng, 3 mức — ₩49.000 · ₩149.000 · ₩490.000</p><p class="ln-price" dir="ltr">$59~</p><p class="ln-sub">₩49,000~</p><span class="ln-go">Yêu cầu sửa →</span></a>
+      </div>
+      <div class="ln-subhead ln-subhead-2">
+        <h3>Thư mời đối tác</h3>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-seller" href="/deals/seller/?lang=vi"><span class="ln-badge" dir="ltr">PARTNER</span><h3 class="ln-t">Thư mời seller · đại sứ</h3><p class="ln-desc">Không phí · không tồn kho — hoa hồng 20–35%, thuê bao chatbot trả hàng tháng trọn đời</p><p class="ln-price" dir="ltr">Hoa hồng 20–35%</p><p class="ln-sub">Không phí · hàng tháng trọn đời</p><span class="ln-go">Xem thư mời →</span></a>
+      </div>
+    </div>
+  </section>
+
 
   <section class="td-sec mlo-sec" id="logoShowcase" aria-labelledby="mloTitle">
     <div class="wrap">
@@ -1184,7 +1321,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
             <div>
               <p class="td-price-old"><span>Giá gốc</span> <s>$225</s></p>
               <p class="td-price-now">$0 trả trước</p>
-              <p class="td-price-note">Giá ưu đãi $75 (Hàn Quốc ₩99,000, chưa gồm VAT) · dùng thử 7 ngày trước, hài lòng mới thanh toán</p>
+              <p class="td-price-note">Giá $75 (Hàn Quốc ₩99,000, chưa gồm VAT) · dùng thử 7 ngày trước, hài lòng mới thanh toán</p>
             </div>
             <span class="td-save">Thử 7 ngày rồi thanh toán</span>
           </div>
@@ -1258,59 +1395,17 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     </div>
   </section>
 
-  <section class="td-sec" id="timer" aria-labelledby="tdTimerTitle">
-    <div class="wrap">
-      <div class="td-panel td-timer" id="tdTimer">
-        <p class="td-kicker">72-HOUR COUNTDOWN</p>
-        <h2 id="tdTimerTitle">Thời gian còn lại đến khi đóng đơn dùng thử 7 ngày</h2>
-        <p class="td-timer-window" id="tdTimerWindow" dir="ltr">72 giờ kể từ khi mở (KST)</p>
-        <div class="td-timer-grid" role="timer" aria-live="off"><div class="td-unit"><b class="td-num" id="tdD">00</b><span>ngày</span></div><div class="td-unit"><b class="td-num" id="tdH">00</b><span>giờ</span></div><div class="td-unit"><b class="td-num" id="tdM">00</b><span>phút</span></div><div class="td-unit"><b class="td-num" id="tdS">00</b><span>giây</span></div></div>
-        <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
-        <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>Nếu đăng ký bây giờ</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
-        <p class="td-ended" id="tdEndedNote" hidden>Đơn dùng thử 7 ngày này đã kết thúc. Vui lòng chờ đợt tiếp theo.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="benefits" aria-labelledby="tdDayTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">02</span>DAY 1 · DAY 2 · DAY 3</p>
-        <h2 id="tdDayTitle">Quyền lợi theo giai đoạn — tính theo thời điểm đăng ký</h2>
-        <span class="sec-note">Số lần chỉnh sửa và thời gian giao hàng khác nhau theo thời điểm bạn đăng ký.</span>
-      </div>
-      <div class="td-days">
-        <article class="td-day" data-td-day="1" data-start="2026-12-23T09:00:00+09:00" data-end="2026-12-24T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">Ngày 1</span><span class="td-now-chip" hidden>Đang diễn ra</span></div><p class="td-day-rule">Sửa 3 lần · Giao trong 24 giờ</p><p class="td-day-date" dir="ltr">12.23 09:00 – 12.24 09:00</p></article>
-        <article class="td-day" data-td-day="2" data-start="2026-12-24T09:00:00+09:00" data-end="2026-12-25T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">Ngày 2</span><span class="td-now-chip" hidden>Đang diễn ra</span></div><p class="td-day-rule">Sửa 2 lần · Giao trong 48 giờ</p><p class="td-day-date" dir="ltr">12.24 09:00 – 12.25 09:00</p></article>
-        <article class="td-day" data-td-day="3" data-start="2026-12-25T09:00:00+09:00" data-end="2026-12-26T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">Ngày 3</span><span class="td-now-chip" hidden>Đang diễn ra</span></div><p class="td-day-rule">Sửa 1 lần · Giao trong 72 giờ</p><p class="td-day-date" dir="ltr">12.25 09:00 – 12.26 09:00</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="tiers" aria-labelledby="tdTierTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">03</span>FIRST COME · 30</p>
-        <h2 id="tdTierTitle">30 người đầu · dùng thử 7 ngày trước rồi thanh toán · quyền lợi theo nhóm</h2>
-        <span class="sec-note">Theo thứ tự đăng ký · đóng khi đủ 30</span>
-      </div>
-      <div class="td-tiers">
-        <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">Bậc 1</span><span class="td-tier-range">STT 1–30 · 30 người</span></div><ul class="td-tier-perks"><li>Gói cơ bản 1+1 (danh thiếp số 15 ngôn ngữ + hub liên kết)</li><li>Thiết kế logo riêng + logo 3D chuyển động 5 giây miễn phí</li></ul></article>
-      </div>
-    </div>
-  </section>
-
   <section class="td-sec" id="apply" aria-labelledby="tdPayTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">04</span>DÙNG THỬ 7 NGÀY TRƯỚC RỒI THANH TOÁN · $0 TRẢ TRƯỚC</p>
+        <p class="kicker"><span class="sec-idx">02</span>DÙNG THỬ 7 NGÀY TRƯỚC RỒI THANH TOÁN · $0 TRẢ TRƯỚC</p>
         <h2 id="tdPayTitle">Cách hoạt động — $0 trả trước, dùng thử 7 ngày trước rồi thanh toán</h2>
       </div>
       <div class="td-pay">
         <div class="td-panel td-pay-info">
           <p class="td-pay-desc">Đăng ký với $0 trả trước, chúng tôi mở trước liên kết thật (liên kết dùng thử danh thiếp + hub liên kết) để bạn dùng 7 ngày. Dùng thử 7 ngày rồi hài lòng mới thanh toán. 30 người đầu (Số 1–30: logo 3 màu + logo 3D chuyển động 5 giây miễn phí). Sau khi xác nhận thanh toán, chúng tôi làm 100% thủ công kèm kiểm duyệt và giao qua email (không phải công cụ tự làm).</p>
           <div class="td-pay-price"><span>Thử 7 ngày rồi thanh toán</span><b>$0 trả trước</b><s>$225</s></div>
-          <p class="td-price-note">Giá ưu đãi $75 (Hàn Quốc ₩99,000, chưa gồm VAT) · dùng thử 7 ngày trước, hài lòng mới thanh toán</p>
+          <p class="td-price-note">Giá $75 (Hàn Quốc ₩99,000, chưa gồm VAT) · dùng thử 7 ngày trước, hài lòng mới thanh toán</p>
           <button class="btn" type="button" data-td-open>Dùng thử 7 ngày trước <span aria-hidden="true">&#8594;</span></button>
           <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fvi%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">Thanh toán ngay qua PayPal · US$75 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">Muốn thanh toán ngay? Hãy thanh toán tức thì bằng PayPal USD trong cửa sổ mới. Khi xác nhận thanh toán, chúng tôi tiếp tục ngay.</p></div>
         </div>
@@ -1331,7 +1426,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <section class="td-sec" id="deal2" aria-labelledby="tdDeal2Title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">05</span>Sản phẩm 02 · Khối C · Showroom web AI 15 ngôn ngữ</p>
+        <p class="kicker"><span class="sec-idx">03</span>Sản phẩm 02 · Khối C · Showroom web AI 15 ngôn ngữ</p>
         <h2 id="tdDeal2Title">Sản phẩm 02 — Showroom web AI 15 ngôn ngữ: dùng thử 7 ngày trước, rồi mới thanh toán</h2>
         <span class="sec-note">Chỉ Khối C — chi phí 0, thu hồi 100% — ra mắt thành sản phẩm độc lập: thân showroom (trang chủ, sản phẩm, FAQ, điều khoản) bằng 15 ngôn ngữ + thanh toán trong &amp; ngoài nước + danh thiếp di động và hub liên kết</span>
       </div>
@@ -1384,12 +1479,11 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <div class="wrap">
       <div class="faq-wrap">
         <div class="sec-head">
-          <p class="kicker"><span class="sec-idx">06</span>FAQ</p>
+          <p class="kicker"><span class="sec-idx">04</span>FAQ</p>
           <h2 id="faqTitle">Câu hỏi thường gặp</h2>
         </div>
         <div class="faq">
-          <details><summary>&#x27;Dùng thử 7 ngày trước rồi thanh toán&#x27; diễn ra thế nào?</summary><div class="a">Đăng ký với $0 trả trước, chúng tôi mở trước liên kết dùng thử thật của danh thiếp số + hub liên kết. Dùng 7 ngày rồi chỉ thanh toán khi hài lòng. Số 1–30 early bird: logo riêng (3 màu) + logo 3D chuyển động 5 giây miễn phí. Sau thanh toán, chúng tôi làm 100% thủ công kèm kiểm duyệt và giao qua email. Giá ưu đãi là ₩99,000 tại Hàn Quốc (US$75 quốc tế, chưa gồm VAT), và chỉ dùng thử 7 ngày thì không phát sinh thanh toán.</div></details>
-          <details><summary>Quyền lợi theo giai đoạn khác nhau thế nào?</summary><div class="a">Tính theo thời điểm đăng ký: ngày 1 (0–24 giờ sau khi mở) chỉnh sửa 3 lần · giao trong 24 giờ; ngày 2 (24–48 giờ) chỉnh sửa 2 lần · giao trong 48 giờ; ngày 3 (48–72 giờ) chỉnh sửa 1 lần · giao trong 72 giờ.</div></details>
+          <details><summary>&#x27;Dùng thử 7 ngày trước rồi thanh toán&#x27; diễn ra thế nào?</summary><div class="a">Đăng ký với $0 trả trước, chúng tôi mở trước liên kết dùng thử thật của danh thiếp số + hub liên kết. Dùng 7 ngày rồi chỉ thanh toán khi hài lòng. Số 1–30 early bird: logo riêng (3 màu) + logo 3D chuyển động 5 giây miễn phí. Sau thanh toán, chúng tôi làm 100% thủ công kèm kiểm duyệt và giao qua email. Giá là ₩99,000 tại Hàn Quốc (US$75 quốc tế, chưa gồm VAT), và chỉ dùng thử 7 ngày thì không phát sinh thanh toán.</div></details>
           <details><summary>Quyền lợi 30 người đầu nhận thế nào?</summary><div class="a">Đơn đăng ký chia nhóm theo thứ tự Số 1–30. Số 1–30 early bird được thêm miễn phí thiết kế logo riêng và logo 3D chuyển động 5 giây vào 1+1 cơ bản. Có thể đóng sớm khi đủ 30.</div></details>
           <details><summary>Thanh toán, hóa đơn thuế và hoàn tiền thế nào?</summary><div class="a">Sau khi dùng thử 7 ngày, nếu hài lòng hãy thanh toán ₩99,000 (chưa gồm VAT · US$75 quốc tế) theo hướng dẫn trong email để bắt đầu sản xuất. Có thể xuất hóa đơn thuế (doanh nghiệp/cá nhân) với mã số 601-03-37655. Hoàn tiền toàn bộ trước khi giao hàng; sau khi giao hàng, liên kết sai và lỗi chính tả do chúng tôi sản xuất được sửa miễn phí, không tính vào 3 lần chỉnh sửa.</div></details>
           <details><summary>Sản phẩm 01 giá 99,000 won gồm chính xác những gì?</summary><div class="a">Bao gồm cả ba: ① danh thiếp số 15 ngôn ngữ (Hàn, Anh, Nhật, Trung, Tây Ban Nha, Pháp, Hindi, Đức, Ả Rập, Bồ Đào Nha, Ý, Thái, Indonesia, Việt; lưu.vcf, QR) ② Hub liên kết (bao gồm hub 5 kênh ₩30,000 của Cube chính — YouTube, Instagram, TikTok, Facebook, blog/trang web) ③ logo riêng (3 màu) + logo 3D chuyển động 5 giây (Số 1–30 early bird).</div></details>
@@ -1402,7 +1496,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="td-sec" id="reviews" aria-labelledby="tdReviewsTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">07</span>REVIEWS · Đánh giá thật của khách hàng</p>
+        <p class="kicker"><span class="sec-idx">05</span>REVIEWS · Đánh giá thật của khách hàng</p>
         <h2 id="tdReviewsTitle">Đánh giá · câu hỏi của khách hàng</h2>
         <span class="sec-note">Chúng tôi không đăng một đánh giá giả nào. Chỉ đăng sau khi xác minh đánh giá của khách đã hoàn tất sản xuất và giao hàng; số «Hữu ích» chỉ hiển thị lượt nhấn thật.</span>
       </div>
@@ -1489,6 +1583,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <p class="td-hold-note" id="tdHoldNote" hidden>Đang kiểm duyệt cuối. Ngay khi mở, bạn có thể đăng ký dùng thử 7 ngày từ phiếu này. Quyền lợi và điều kiện giữ nguyên như khi mở. <b>Đang chờ — mở đăng ký sau khi kiểm duyệt cuối</b></p>
       <div class="td-pp-box"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fvi%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">Thanh toán ngay qua PayPal · US$75 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">Muốn thanh toán ngay? Hãy thanh toán tức thì bằng PayPal USD trong cửa sổ mới. Khi xác nhận thanh toán, chúng tôi tiếp tục ngay.</p></div>
       <form id="tdForm" novalidate>
+        <input type="hidden" id="tdProduct" name="product" value="">
         <p class="td-grp-lbl">Thông tin bắt buộc<span>3</span></p>
         <div class="td-grid">
           <label class="td-field" id="tdFName"><span>Họ tên</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
@@ -1561,7 +1656,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "vi", "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "Thời gian còn lại đến khi đóng đơn dùng thử 7 ngày", "timer_before": "Thời gian còn lại đến khi mở đơn dùng thử 7 ngày", "timer_ended": "Đơn dùng thử 7 ngày này đã đóng", "timer_hold": "Chờ mở đơn dùng thử 7 ngày · bắt đầu sau kiểm duyệt cuối", "timer_hold_window": "Lịch mở · thông báo sau khi duyệt cuối", "units": ["ngày", "giờ", "phút", "giây"], "now_prefix": "Nếu đăng ký bây giờ", "ended_note": "Đơn dùng thử 7 ngày này đã kết thúc. Vui lòng chờ đợt tiếp theo.", "day_label": "Ngày {n}", "day_now": "Đang diễn ra", "rev_cap": "Sửa 3 lần", "rev_n": "Sửa {n} lần", "delivery": "Giao trong {n} giờ", "submit": "Đăng ký dùng thử 7 ngày", "sending": "Đang gửi…", "err_form": "Vui lòng kiểm tra họ tên, liên hệ và email.", "err_agree": "Vui lòng tích ô đồng ý để tiếp tục.", "err_send": "Việc gửi đang bị chậm. Vui lòng thử lại hoặc dùng một cách bên dưới.", "f_name": "Họ tên", "f_phone": "Liên hệ (số di động)", "f_email": "Email", "f_memo": "Ghi chú", "f_role": "Chức danh / giới thiệu một dòng", "f_brand": "Thương hiệu / tên doanh nghiệp", "f_address": "Địa chỉ (đường đi)", "f_kakao": "KakaoTalk / liên kết liên hệ", "links_legend": "5 liên kết (chỉ mục bạn có)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "Blog / trang web", "f_theme": "Chủ đề mong muốn", "theme_default": "Hãy gợi ý", "hold_btn": "Đang chờ — mở đăng ký sau khi kiểm duyệt cuối", "hold_note": "Đang kiểm duyệt cuối. Ngay khi mở, bạn có thể đăng ký dùng thử 7 ngày từ phiếu này. Quyền lợi và điều kiện giữ nguyên như khi mở.", "review_count": "Đã đăng {n} đánh giá", "review_type_review": "Đánh giá", "review_type_q": "Câu hỏi", "review_anon": "Ẩn danh", "review_helpful": "Hữu ích", "review_helpful_on": "Hữu ích ✓", "review_err_content": "Vui lòng viết nội dung.", "review_err_agree": "Vui lòng tích đồng ý thu thập và sử dụng dữ liệu cá nhân.", "review_err_send": "Hiện việc gửi hơi chậm. Hãy nhấn lại một lần hoặc gửi qua email.", "review_sending": "Đang gửi…", "review_submit": "Đăng đánh giá · câu hỏi", "review_done": "Đã nhận. Chúng tôi sẽ đăng sau khi xác minh.", "lock_before_title": "Mở ngày 23 tháng 12, 09:00 KST", "lock_before_desc": "Đơn dùng thử 7 ngày mở lúc 09:00 ngày 23 tháng 12 (KST). Ngay khi mở, bạn có thể đăng ký tại phiếu này.", "lock_ended_title": "Đơn dùng thử 7 ngày này đã đóng", "lock_ended_desc": "Đơn ưu đãi 72 giờ này đã kết thúc. Vui lòng chờ đợt tiếp theo.", "lock_hold_title": "Chờ mở đơn dùng thử 7 ngày · bắt đầu sau kiểm duyệt cuối", "lock_hold_desc": "Đang kiểm duyệt cuối. Ngay khi mở, bạn có thể đăng ký dùng thử 7 ngày từ phiếu này. Quyền lợi và điều kiện giữ nguyên như khi mở.", "rev_1": "Sửa 1 lần", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[Dùng thử 7 ngày trước rồi thanh toán] Danh thiếp số 15 ngôn ngữ + Hub liên kết 1+1 Starter — 30 người đầu tiên", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "Kiểu logo 3D mong muốn: "}};</script>
+<script>window.__SE_TD__ = {"code": "vi", "start": "2026-12-23T09:00:00+09:00", "end": "2027-12-31T23:59:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "Thời gian còn lại đến khi đóng đơn dùng thử 7 ngày", "timer_before": "Thời gian còn lại đến khi mở đơn dùng thử 7 ngày", "timer_ended": "Đơn dùng thử 7 ngày này đã đóng", "timer_hold": "Chờ mở đơn dùng thử 7 ngày · bắt đầu sau kiểm duyệt cuối", "timer_hold_window": "Lịch mở · thông báo sau khi duyệt cuối", "units": ["ngày", "giờ", "phút", "giây"], "now_prefix": "Nếu đăng ký bây giờ", "ended_note": "Đơn dùng thử 7 ngày này đã kết thúc. Vui lòng chờ đợt tiếp theo.", "day_label": "Ngày {n}", "day_now": "Đang diễn ra", "rev_cap": "Sửa 3 lần", "rev_n": "Sửa {n} lần", "delivery": "Giao trong {n} giờ", "submit": "Đăng ký dùng thử 7 ngày", "sending": "Đang gửi…", "err_form": "Vui lòng kiểm tra họ tên, liên hệ và email.", "err_agree": "Vui lòng tích ô đồng ý để tiếp tục.", "err_send": "Việc gửi đang bị chậm. Vui lòng thử lại hoặc dùng một cách bên dưới.", "f_name": "Họ tên", "f_phone": "Liên hệ (số di động)", "f_email": "Email", "f_memo": "Ghi chú", "f_role": "Chức danh / giới thiệu một dòng", "f_brand": "Thương hiệu / tên doanh nghiệp", "f_address": "Địa chỉ (đường đi)", "f_kakao": "KakaoTalk / liên kết liên hệ", "links_legend": "5 liên kết (chỉ mục bạn có)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "Blog / trang web", "f_theme": "Chủ đề mong muốn", "theme_default": "Hãy gợi ý", "hold_btn": "Đang chờ — mở đăng ký sau khi kiểm duyệt cuối", "hold_note": "Đang kiểm duyệt cuối. Ngay khi mở, bạn có thể đăng ký dùng thử 7 ngày từ phiếu này. Quyền lợi và điều kiện giữ nguyên như khi mở.", "review_count": "Đã đăng {n} đánh giá", "review_type_review": "Đánh giá", "review_type_q": "Câu hỏi", "review_anon": "Ẩn danh", "review_helpful": "Hữu ích", "review_helpful_on": "Hữu ích ✓", "review_err_content": "Vui lòng viết nội dung.", "review_err_agree": "Vui lòng tích đồng ý thu thập và sử dụng dữ liệu cá nhân.", "review_err_send": "Hiện việc gửi hơi chậm. Hãy nhấn lại một lần hoặc gửi qua email.", "review_sending": "Đang gửi…", "review_submit": "Đăng đánh giá · câu hỏi", "review_done": "Đã nhận. Chúng tôi sẽ đăng sau khi xác minh.", "lock_before_title": "Mở ngày 23 tháng 12, 09:00 KST", "lock_before_desc": "Đơn dùng thử 7 ngày mở lúc 09:00 ngày 23 tháng 12 (KST). Ngay khi mở, bạn có thể đăng ký tại phiếu này.", "lock_ended_title": "Đơn dùng thử 7 ngày này đã đóng", "lock_ended_desc": "Đơn ưu đãi 72 giờ này đã kết thúc. Vui lòng chờ đợt tiếp theo.", "lock_hold_title": "Chờ mở đơn dùng thử 7 ngày · bắt đầu sau kiểm duyệt cuối", "lock_hold_desc": "Đang kiểm duyệt cuối. Ngay khi mở, bạn có thể đăng ký dùng thử 7 ngày từ phiếu này. Quyền lợi và điều kiện giữ nguyên như khi mở.", "rev_1": "Sửa 1 lần", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[Dùng thử 7 ngày trước rồi thanh toán] Danh thiếp số 15 ngôn ngữ + Hub liên kết 1+1 Starter — 30 người đầu tiên", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "Kiểu logo 3D mong muốn: "}};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 7일 먼저 써 보고 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 7일 체험 신청 · 후기/질문 ── */
@@ -1734,7 +1829,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     });
   }
 
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건 · 데이터는 reviews.json) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만 · 데이터는 reviews.json) ── */
   var RV = Array.isArray(TD.reviews) ? TD.reviews : [];
   var rvList = document.getElementById('tdReviewItems');
   var rvEmpty = document.getElementById('tdReviewEmpty');
@@ -1879,6 +1974,9 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     b.addEventListener('click', function () {
       if (window.gtag) { try { gtag('event', 'td_apply_click', { code: TD.code }); } catch (e) {} }
       openModal();
+      /* 라인업 카드에서 누른 상품(예: 15개국어 디지털 명함 낱개)을 신청서에 실어 보낸다 */
+      var _pn = document.getElementById('tdProduct');
+      if (_pn) _pn.value = b.getAttribute('data-td-product') || '';
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-td-close]'), function (b) {
@@ -1895,6 +1993,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     if (TD.hold || _ph !== 'live') { tdShowNotice('td', _ph); if (submit) submit.disabled = true; return; }
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
+    var product = g('product');
     var role = g('role'), brand = g('brand'), address = g('address'), kakao = g('kakao');
     var yt = g('youtube'), ig = g('instagram'), tk = g('tiktok'), fb = g('facebook'), web = g('website');
     var themeEl = form.elements.namedItem('theme');
@@ -1916,8 +2015,8 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     var payload = {
       _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
       _gotcha: '',
-      '신청 구분': '에볼브 게이트 1호 7일 체험 신청',
-      '상품': TD.title,
+      '신청 구분': '에볼브 게이트 7일 체험 신청',
+      '상품': (product ? product + ' — ' : '') + TD.title,
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,

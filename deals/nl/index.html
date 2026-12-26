@@ -628,7 +628,7 @@
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
   .td-motion-more video{width:min(150px,56%); margin-top:8px}
   .td-gallery-cta{margin-top:16px}
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만) ── */
   .td-reviews{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
   .td-review-list{min-height:180px}
   .td-review-count{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.03em}
@@ -789,6 +789,47 @@
   .cb-go{flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; white-space:nowrap}
   html[data-theme="dark"] .cb-go{color:#14110A}
   @media (max-width:640px){.cb-banner{flex-wrap:wrap; align-items:flex-start; gap:8px 10px; padding:13px}.cb-go{width:100%; min-height:44px}}
+  /* ── 전체 상품 계단 FULL LINEUP (2026-12-26) — 무료 0원 → 1만 → 2만 → 9,800원 → 1호 → 2호 → 3호 (+ 별도 /rescue/ · /deals/seller/) ── */
+  .lineup-sec .ln-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+  .ln-card{position:relative; display:flex; flex-direction:column; gap:5px; padding:16px 15px 14px; border:1px solid var(--goldline); border-radius:18px; background:var(--paper); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); min-width:0; text-align:start; font:inherit; cursor:pointer; transition:transform .18s ease, border-color .18s ease}
+  .ln-card:hover{transform:translateY(-2px); border-color:var(--gold2)}
+  .ln-card:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .ln-badge{align-self:flex-start; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-size:10px; font-weight:800; letter-spacing:.08em; line-height:1.2; white-space:nowrap; unicode-bidi:isolate}
+  .ln-t{margin:2px 0 0; font-size:15.5px; font-weight:800; line-height:1.38; letter-spacing:-.015em; color:var(--ink); overflow-wrap:anywhere; text-wrap:balance}
+  .ln-desc{margin:0; font-size:12px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .ln-price{margin:auto 0 0; padding-top:10px; font-size:clamp(22px,2.5vw,29px); font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.12; font-variant-numeric:tabular-nums; unicode-bidi:isolate}
+  .ln-price small{font-size:.5em; font-weight:800; letter-spacing:0; color:var(--muted); margin-inline-start:2px}
+  .ln-sub{margin:0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--muted2); overflow-wrap:anywhere}
+  .ln-go{margin-top:10px; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 10px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; line-height:1.3; text-align:center; white-space:normal; overflow-wrap:anywhere}
+  html[data-theme="dark"] .ln-go{color:#14110A}
+  .ln-free{border-style:dashed; background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-hot{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-sep{height:1px; margin:26px 0 18px; background:linear-gradient(90deg,transparent,var(--goldline),transparent)}
+  .ln-subhead{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0 0 10px}
+  .ln-subhead h3{margin:0; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .ln-subhead p{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .ln-subhead-2{margin-top:18px}
+  .lineup-sec .ln-grid-extra{grid-template-columns:minmax(0,1fr)}
+  .ln-card-wide{flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:14px; row-gap:6px}
+  .ln-card-wide .ln-badge{order:0; flex:0 0 auto}
+  .ln-card-wide .ln-t{order:0; flex:1 1 220px; margin:0}
+  .ln-card-wide .ln-price{order:1; margin:0; padding:0; flex:0 0 auto}
+  .ln-card-wide .ln-go{order:2; margin:0; padding:0 14px; flex:0 1 auto}
+  .ln-card-wide .ln-desc{order:4; flex:1 1 100%}
+  .ln-card-wide .ln-sub{order:5; flex:1 1 100%}
+  .ln-rescue{border-style:dashed}
+  @media (max-width:960px){ .lineup-sec .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:560px){
+    .lineup-sec .ln-grid{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ln-card{padding:14px 14px 13px}
+    .ln-card-wide{flex-direction:column; align-items:flex-start}
+    .ln-card-wide .ln-t{flex:0 0 auto}
+    .ln-card-wide .ln-go{width:100%; min-height:44px}
+    .ln-t{font-size:15px}
+    .ln-desc{font-size:12.5px}
+    .ln-sub{font-size:12px}
+    .ln-badge{font-size:10.5px}
+  }
 
   /* ── 5초 3D 모션 로고 쇼케이스 — 업종별 4종 × 모션 3종 × 내 상호 3초 맛보기 ── */
   .mlo-sec{padding-top:6px}
@@ -882,7 +923,7 @@
     "url": "https://shortsevolve.com/deals/nl/",
     "priceCurrency": "USD",
     "price": "75",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -940,15 +981,7 @@
       "name": "Hoe werkt ‘probeer 7 dagen, betaal daarna’?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Vraag aan met $0 vooraf en wij openen eerst een echte link voor je digitale kaartje + linkhub. Gebruik die 7 dagen en betaal alleen als je het geweldig vindt. Nr. 1–30 early bird krijgt gratis een logo op maat (3 kleurversies) en een geanimeerd 3D-logo van 5 seconden. Na betaling maken wij alles 100% met de hand en met onze eigen controle en leveren wij het per e-mail. De tijdsdealprijs is 99.000 won voor Korea (internationaal US$75, excl. btw); de 7-daagse proef zelf is gratis."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Hoe verschillen de voordelen per periode?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Op basis van je aanvraagtijd: Dag 1 (0–24 u na opening) 3 revisies · levering binnen 24 u; Dag 2 (24–48 u) 2 revisies · levering binnen 48 u; Dag 3 (48–72 u) 1 revisie · levering binnen 72 u."
+        "text": "Vraag aan met $0 vooraf en wij openen eerst een echte link voor je digitale kaartje + linkhub. Gebruik die 7 dagen en betaal alleen als je het geweldig vindt. Nr. 1–30 early bird krijgt gratis een logo op maat (3 kleurversies) en een geanimeerd 3D-logo van 5 seconden. Na betaling maken wij alles 100% met de hand en met onze eigen controle en leveren wij het per e-mail. De prijs is 99.000 won voor Korea (internationaal US$75, excl. btw); de 7-daagse proef zelf is gratis."
       }
     },
     {
@@ -1005,7 +1038,7 @@
     "url": "https://shortsevolve.com/deals/nl/#deal2",
     "priceCurrency": "USD",
     "price": "110",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -1053,6 +1086,76 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Van gratis (0) tot ₩490.000 — alle producten in één oogopslag",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Digitaal visitekaartje in jouw taal (altijd gratis)",
+      "url": "https://shortsevolve.com/free/?tab=card&lang=nl"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI-aanbevelingsrapport (gratis, 1 min)",
+      "url": "https://shortsevolve.com/check/?lang=nl"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Digitaal kaartje in 15 talen (los)",
+      "url": "https://shortsevolve.com/deals/nl/#lineup"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "15-talig kaartje + 5-linkhub 1+1",
+      "url": "https://shortsevolve.com/builder/?lang=nl&mode=cardhub#cardhub"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Abonnement op 15-talige AI-advieschatbot",
+      "url": "https://shortsevolve.com/chatbot/?lang=nl"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Nr.1 Starter compleet pakket",
+      "url": "https://shortsevolve.com/deals/nl/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Nr.2 — 15-talige AI-webshowroom",
+      "url": "https://shortsevolve.com/deals/nl/#deal2"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Nr.3 — A–D complete kubus",
+      "url": "https://shortsevolve.com/builder/?lang=nl#cubePicker"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Spoedreparatie vibe coding",
+      "url": "https://shortsevolve.com/rescue/?lang=nl"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Verkopers- · ambassadeursuitnodiging",
+      "url": "https://shortsevolve.com/deals/seller/?lang=nl"
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev">
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -1084,7 +1187,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="hero td-hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">EVOLVE GATE · DEAL 01 · 72-UURS TIJDSDEAL · $0 VOORAF · PROBEER EERST 7 DAGEN</p>
+        <p class="hero-kicker">EVOLVE GATE · DEAL 01 · $0 VOORAF · PROBEER EERST 7 DAGEN</p>
         <h1 id="heroTitle">Digitaal visitekaartje + linkhub in 15 talen,<br><em>$0 vooraf</em> · probeer 7 dagen, betaal daarna</h1>
         <p class="hero-lead"><b>$0 vooraf</b> · <b>Probeer het eerst 7 dagen op een echte link — betaal alleen als je het geweldig vindt</b>. <b>Nr. 1–30 early bird</b> krijgt gratis een logo op maat (3 kleurversies) en een geanimeerd 3D-bewegingslogo van 5 seconden, en. Na betaling maken wij alles 100% met de hand en met onze eigen controle en leveren wij het per e-mail.</p>
         <div class="hero-tags"><span class="hero-tag">$0 vooraf</span><span class="hero-tag">Probeer 7 dagen, betaal daarna</span><span class="hero-tag">Nr. 1–30 early bird: logo + 3D</span></div>
@@ -1105,6 +1208,40 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       </figure>
     </div>
   </section>
+  <section class="td-sec lineup-sec" id="lineup" aria-label="De volledige productladder — van gratis (0) tot ₩490.000">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">00</span>FULL LINEUP &middot; 7-DAY TRY, THEN PAY</p>
+        <h2 id="lineupTitle">Van gratis (0) tot ₩490.000 — alle producten in één oogopslag</h2>
+        <span class="sec-note">Alle: eerst 7 dagen proberen, dan betalen · $0 vooraf · excl. btw</span>
+      </div>
+      <div class="ln-grid">
+      <a class="ln-card ln-free" href="/free/?tab=card&amp;lang=nl"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">Digitaal visitekaartje in jouw taal (altijd gratis)</h3><p class="ln-desc">1 taal, de jouwe — naam, bedrijf en introductie volstaan</p><p class="ln-price" dir="ltr">Gratis</p><span class="ln-go">Gratis ontvangen →</span></a>
+      <a class="ln-card ln-free" href="/check/?lang=nl"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">AI-aanbevelingsrapport (gratis, 1 min)</h3><p class="ln-desc">7 vragen · scoreblad van 100 punten en routekaart in 3 stappen</p><p class="ln-price" dir="ltr">Gratis</p><span class="ln-go">Gratis ontvangen →</span></a>
+      <button type="button" class="ln-card" data-td-open data-td-product="Digitaal kaartje in 15 talen (los)"><span class="ln-badge" dir="ltr">STEP 1</span><h3 class="ln-t">Digitaal kaartje in 15 talen (los)</h3><p class="ln-desc">Alleen 15-talig mobiel kaartje (C-5) — .vcf opslaan · QR-code</p><p class="ln-price" dir="ltr">$9</p><p class="ln-sub">₩10,000</p><span class="ln-go">7 dagen proberen →</span></button>
+      <a class="ln-card" href="/builder/?lang=nl&amp;mode=cardhub#cardhub"><span class="ln-badge" dir="ltr">STEP 2</span><h3 class="ln-t">15-talig kaartje + 5-linkhub 1+1</h3><p class="ln-desc">Zelfservice startset — stel het kaartje en de 5-kanaals linkhub zelf in</p><p class="ln-price" dir="ltr">$19</p><p class="ln-sub">₩20,000</p><span class="ln-go">7 dagen proberen →</span></a>
+      <a class="ln-card ln-hot" href="/chatbot/?lang=nl"><span class="ln-badge" dir="ltr">STEP 3 · MONTHLY</span><h3 class="ln-t">Abonnement op 15-talige AI-advieschatbot</h3><p class="ln-desc">24 uurs automatische antwoorden in 15 talen · 1.000 chats/mnd · installatie $0 · één regel code</p><p class="ln-price" dir="ltr">$7<small>/mo</small></p><p class="ln-sub">6 mnd $40 · 1 jr $59</p><span class="ln-go">Chatbot bekijken →</span></a>
+      <a class="ln-card ln-hot ln-no1" href="#showcase"><span class="ln-badge" dir="ltr">No.1 · STARTER</span><h3 class="ln-t">Nr.1 Starter compleet pakket</h3><p class="ln-desc">Kaartje + linkhub + eigen logo (3 kleuren) + 3D-bewegingslogo van 5 seconden, 100% handwerk</p><p class="ln-price" dir="ltr">$75</p><p class="ln-sub">Normale prijs $225 · ₩99.000</p><span class="ln-go">Details bekijken →</span></a>
+      <a class="ln-card" href="#deal2"><span class="ln-badge" dir="ltr">No.2 · C BLOCK</span><h3 class="ln-t">Nr.2 — 15-talige AI-webshowroom</h3><p class="ln-desc">C-blok zelfservicekit van 7 modules — 1/10 van de bureauprijs van ₩1,5 mln</p><p class="ln-price" dir="ltr">$110</p><p class="ln-sub">₩150,000</p><span class="ln-go">Details bekijken →</span></a>
+      <a class="ln-card" href="/builder/?lang=nl#cubePicker"><span class="ln-badge" dir="ltr">No.3 · COMPLETE</span><h3 class="ln-t">Nr.3 — A–D complete kubus</h3><p class="ln-desc">Vierkleurige complete kubus: AI-web, video en marketing — 1/10 van ₩4,9 mln</p><p class="ln-price" dir="ltr">$359</p><p class="ln-sub">₩490,000</p><span class="ln-go">Details bekijken →</span></a>
+      </div>
+      <div class="ln-sep" aria-hidden="true"></div>
+      <div class="ln-subhead">
+        <h3>Losse, zelfstandige dienst</h3>
+        <p>Een zelfstandig product, los van de complete kubus Nr.3.</p>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-rescue" href="/rescue/?lang=nl"><span class="ln-badge" dir="ltr">RESCUE · INDEPENDENT</span><h3 class="ln-t">Spoedreparatie vibe coding</h3><p class="ln-desc">Vastgelopen fout · deploy · app-reparatie, 3 niveaus — ₩49.000 · ₩149.000 · ₩490.000</p><p class="ln-price" dir="ltr">$59~</p><p class="ln-sub">₩49,000~</p><span class="ln-go">Reparatie aanvragen →</span></a>
+      </div>
+      <div class="ln-subhead ln-subhead-2">
+        <h3>Partneruitnodiging</h3>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-seller" href="/deals/seller/?lang=nl"><span class="ln-badge" dir="ltr">PARTNER</span><h3 class="ln-t">Verkopers- · ambassadeursuitnodiging</h3><p class="ln-desc">Geen inschrijfgeld · geen voorraad — 20–35% commissie, chatbotabonnement elke maand levenslang</p><p class="ln-price" dir="ltr">Commissie 20–35%</p><p class="ln-sub">Geen kosten · maandelijks levenslang</p><span class="ln-go">Uitnodiging bekijken →</span></a>
+      </div>
+    </div>
+  </section>
+
 
   <section class="td-sec mlo-sec" id="logoShowcase" aria-labelledby="mloTitle">
     <div class="wrap">
@@ -1184,7 +1321,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
             <div>
               <p class="td-price-old"><span>Normale prijs</span> <s>$225</s></p>
               <p class="td-price-now">$0 vooraf</p>
-              <p class="td-price-note">Tijdsdealprijs $75 (Korea ₩99,000, excl. btw) · probeer het eerst 7 dagen en betaal daarna als je het geweldig vindt</p>
+              <p class="td-price-note">Prijs $75 (Korea ₩99,000, excl. btw) · probeer het eerst 7 dagen en betaal daarna als je het geweldig vindt</p>
             </div>
             <span class="td-save">7 dagen proberen, dan betalen</span>
           </div>
@@ -1258,59 +1395,17 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     </div>
   </section>
 
-  <section class="td-sec" id="timer" aria-labelledby="tdTimerTitle">
-    <div class="wrap">
-      <div class="td-panel td-timer" id="tdTimer">
-        <p class="td-kicker">7-DAAGSE AFTELLING</p>
-        <h2 id="tdTimerTitle">Resterende tijd om de 7-daagse proef aan te vragen</h2>
-        <p class="td-timer-window" id="tdTimerWindow" dir="ltr">72 uur vanaf opening (KST)</p>
-        <div class="td-timer-grid" role="timer" aria-live="off"><div class="td-unit"><b class="td-num" id="tdD">00</b><span>dagen</span></div><div class="td-unit"><b class="td-num" id="tdH">00</b><span>uur</span></div><div class="td-unit"><b class="td-num" id="tdM">00</b><span>min</span></div><div class="td-unit"><b class="td-num" id="tdS">00</b><span>sec</span></div></div>
-        <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
-        <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>Nu aanvragen →</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
-        <p class="td-ended" id="tdEndedNote" hidden>Deze 7-daagse proefaanvraag is gesloten. Wacht op de volgende ronde.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="benefits" aria-labelledby="tdDayTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">02</span>DAG 1 · DAG 2 · DAG 3</p>
-        <h2 id="tdDayTitle">Voordelen per periode — op basis van je aanvraagtijd</h2>
-        <span class="sec-note">Revisies en levertijd hangen af van het moment waarop je aanvraagt.</span>
-      </div>
-      <div class="td-days">
-        <article class="td-day" data-td-day="1" data-start="2026-12-23T09:00:00+09:00" data-end="2026-12-24T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">Dag 1</span><span class="td-now-chip" hidden>Nu actief</span></div><p class="td-day-rule">3 revisies · Levering binnen 24 u</p><p class="td-day-date" dir="ltr">12.23 09:00 – 12.24 09:00</p></article>
-        <article class="td-day" data-td-day="2" data-start="2026-12-24T09:00:00+09:00" data-end="2026-12-25T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">Dag 2</span><span class="td-now-chip" hidden>Nu actief</span></div><p class="td-day-rule">2 revisies · Levering binnen 48 u</p><p class="td-day-date" dir="ltr">12.24 09:00 – 12.25 09:00</p></article>
-        <article class="td-day" data-td-day="3" data-start="2026-12-25T09:00:00+09:00" data-end="2026-12-26T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">Dag 3</span><span class="td-now-chip" hidden>Nu actief</span></div><p class="td-day-rule">1 revisie · Levering binnen 72 u</p><p class="td-day-date" dir="ltr">12.25 09:00 – 12.26 09:00</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="tiers" aria-labelledby="tdTierTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">03</span>OP = OP · 30</p>
-        <h2 id="tdTierTitle">Eerste 30 · probeer 7 dagen, betaal daarna · voordelen per tier</h2>
-        <span class="sec-note">Op volgorde van aanvraag · sluit zodra 30 plekken bezet zijn</span>
-      </div>
-      <div class="td-tiers">
-        <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">Tier 1</span><span class="td-tier-range">Nr. 1–30 · 30 personen</span></div><ul class="td-tier-perks"><li>Basis 1+1 (digitaal kaartje + linkhub in 15 talen)</li><li>Logo-ontwerp op maat + gratis geanimeerd 3D-bewegingslogo van 5 seconden</li></ul></article>
-      </div>
-    </div>
-  </section>
-
   <section class="td-sec" id="apply" aria-labelledby="tdPayTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">04</span>PROBEER 7 DAGEN, BETAAL DAARNA · $0 VOORAF</p>
+        <p class="kicker"><span class="sec-idx">02</span>PROBEER 7 DAGEN, BETAAL DAARNA · $0 VOORAF</p>
         <h2 id="tdPayTitle">Zo werkt het — $0 vooraf, probeer eerst 7 dagen, betaal daarna</h2>
       </div>
       <div class="td-pay">
         <div class="td-panel td-pay-info">
           <p class="td-pay-desc">Vraag met $0 vooraf aan en wij openen een echte link (een proeflink voor je digitale kaartje + linkhub) die je 7 dagen kunt gebruiken. Probeer het 7 dagen en betaal alleen als je het geweldig vindt. Eerste 30 (Nr. 1–30 early bird: logo op maat + gratis geanimeerd 3D-logo van 5 seconden). Zodra de betaling is bevestigd, maken wij alles 100% met de hand en met onze eigen controle en leveren wij het per e-mail (geen selfservicetool).</p>
           <div class="td-pay-price"><span>7 dagen proberen, dan betalen</span><b>$0 vooraf</b><s>$225</s></div>
-          <p class="td-price-note">Tijdsdealprijs $75 (Korea ₩99,000, excl. btw) · probeer het eerst 7 dagen en betaal daarna als je het geweldig vindt</p>
+          <p class="td-price-note">Prijs $75 (Korea ₩99,000, excl. btw) · probeer het eerst 7 dagen en betaal daarna als je het geweldig vindt</p>
           <button class="btn" type="button" data-td-open>Probeer eerst 7 dagen <span aria-hidden="true">&#8594;</span></button>
           <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fnl%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">Betaal nu met PayPal · US$75 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">Liever direct betalen? Betaal meteen met PayPal USD in een nieuw venster. Zodra de betaling is bevestigd, gaan we direct verder.</p></div>
         </div>
@@ -1331,7 +1426,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <section class="td-sec" id="deal2" aria-labelledby="tdDeal2Title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">05</span>Deal 02 · C-blok · AI-webshowroom in 15 talen</p>
+        <p class="kicker"><span class="sec-idx">03</span>Deal 02 · C-blok · AI-webshowroom in 15 talen</p>
         <h2 id="tdDeal2Title">Deal 02 — AI-webshowroom in 15 talen: probeer het eerst 7 dagen, betaal daarna</h2>
         <span class="sec-note">Alleen het C-blok — nul kosten, 100% herstelbaar — is als los product gelanceerd: de showroom zelf (home, producten, FAQ, voorwaarden) in 15 talen + binnenlandse en wereldwijde betaallinks + mobiel kaartje &amp; linkhub inbegrepen</span>
       </div>
@@ -1384,12 +1479,11 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <div class="wrap">
       <div class="faq-wrap">
         <div class="sec-head">
-          <p class="kicker"><span class="sec-idx">06</span>FAQ</p>
+          <p class="kicker"><span class="sec-idx">04</span>FAQ</p>
           <h2 id="faqTitle">Veelgestelde vragen</h2>
         </div>
         <div class="faq">
-          <details><summary>Hoe werkt ‘probeer 7 dagen, betaal daarna’?</summary><div class="a">Vraag aan met $0 vooraf en wij openen eerst een echte link voor je digitale kaartje + linkhub. Gebruik die 7 dagen en betaal alleen als je het geweldig vindt. Nr. 1–30 early bird krijgt gratis een logo op maat (3 kleurversies) en een geanimeerd 3D-logo van 5 seconden. Na betaling maken wij alles 100% met de hand en met onze eigen controle en leveren wij het per e-mail. De tijdsdealprijs is 99.000 won voor Korea (internationaal US$75, excl. btw); de 7-daagse proef zelf is gratis.</div></details>
-          <details><summary>Hoe verschillen de voordelen per periode?</summary><div class="a">Op basis van je aanvraagtijd: Dag 1 (0–24 u na opening) 3 revisies · levering binnen 24 u; Dag 2 (24–48 u) 2 revisies · levering binnen 48 u; Dag 3 (48–72 u) 1 revisie · levering binnen 72 u.</div></details>
+          <details><summary>Hoe werkt ‘probeer 7 dagen, betaal daarna’?</summary><div class="a">Vraag aan met $0 vooraf en wij openen eerst een echte link voor je digitale kaartje + linkhub. Gebruik die 7 dagen en betaal alleen als je het geweldig vindt. Nr. 1–30 early bird krijgt gratis een logo op maat (3 kleurversies) en een geanimeerd 3D-logo van 5 seconden. Na betaling maken wij alles 100% met de hand en met onze eigen controle en leveren wij het per e-mail. De prijs is 99.000 won voor Korea (internationaal US$75, excl. btw); de 7-daagse proef zelf is gratis.</div></details>
           <details><summary>Hoe werken de voordelen voor de eerste 30?</summary><div class="a">Aanvragen worden op volgorde verdeeld in tiers van Nr. 1–30. Nr. 1–30 early bird krijgt een logo-ontwerp op maat en een geanimeerd 3D-bewegingslogo van 5 seconden gratis bij de basis 1+1. Het kan eerder sluiten zodra 30 plekken bezet zijn.</div></details>
           <details><summary>Hoe werken betaling, belastingfactuur en terugbetaling?</summary><div class="a">Nadat je het 7 dagen hebt geprobeerd, betaal je 99.000 won (excl. btw · internationaal US$75) volgens de betaalgids in de e-mail zodra je het geweldig vindt, en begint de productie. Belastingfacturen (zakelijk of particulier) kunnen worden uitgeschreven onder bedrijfsnummer 601-03-37655. Volledige terugbetaling is mogelijk vóór levering; na levering herstellen wij verkeerde links en tikfouten die bij onze productie zijn ontstaan gratis, zonder dat dit van de 3 revisies afgaat.</div></details>
           <details><summary>Wat zit er precies in Deal 01 voor ₩99,000?</summary><div class="a">Alle drie zijn inbegrepen: ① digitaal visitekaartje in 15 talen (Koreaans, Engels, Japans, Chinees, Spaans, Frans, Hindi, Duits, Arabisch, Portugees, Italiaans, Thais, Indonesisch, Vietnamees, Nederlands;.vcf contact opslaan, QR-code) ② Linkhub (inclusief de 5-kanaals linkhub van ₩30,000 bij onze hoofd-Cube — YouTube, Instagram, TikTok, Facebook, blog/homepage) ③ Logo op maat (3 kleurversies) + 3D-bewegingslogo van 5 seconden (early bird Nr. 1–30).</div></details>
@@ -1402,7 +1496,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="td-sec" id="reviews" aria-labelledby="tdReviewsTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">07</span>REVIEWS · Echte klantreviews</p>
+        <p class="kicker"><span class="sec-idx">05</span>REVIEWS · Echte klantreviews</p>
         <h2 id="tdReviewsTitle">Klantreviews · vragen</h2>
         <span class="sec-note">Wij plaatsen nooit een nep-review. Alleen reviews van klanten bij wie productie en levering zijn afgerond, worden na controle gepubliceerd; het aantal nuttige stemmen toont alleen echte klikken.</span>
       </div>
@@ -1489,6 +1583,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <p class="td-hold-note" id="tdHoldNote" hidden>De definitieve controle is gaande. Zodra het opent, kun je hier direct de 7-daagse proef aanvragen. De voordelen en voorwaarden blijven bij opening gelijk. <b>Opent binnenkort — aanvragen open na de definitieve controle</b></p>
       <div class="td-pp-box"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fnl%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">Betaal nu met PayPal · US$75 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">Liever direct betalen? Betaal meteen met PayPal USD in een nieuw venster. Zodra de betaling is bevestigd, gaan we direct verder.</p></div>
       <form id="tdForm" novalidate>
+        <input type="hidden" id="tdProduct" name="product" value="">
         <p class="td-grp-lbl">Verplicht<span>3</span></p>
         <div class="td-grid">
           <label class="td-field" id="tdFName"><span>Naam</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
@@ -1561,7 +1656,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "nl", "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "Resterende tijd om de 7-daagse proef aan te vragen", "timer_before": "Resterende tijd tot de 7-daagse proefaanvragen openen", "timer_ended": "Deze 7-daagse proefaanvraag is gesloten", "timer_hold": "7-daagse proef in de wacht · opent na de definitieve controle", "timer_hold_window": "Openingsschema · bekendgemaakt na de definitieve controle", "units": ["dagen", "uur", "min", "sec"], "now_prefix": "Nu aanvragen →", "ended_note": "Deze 7-daagse proefaanvraag is gesloten. Wacht op de volgende ronde.", "day_label": "Dag {n}", "day_now": "Nu actief", "rev_cap": "3 revisies", "rev_n": "{n} revisies", "delivery": "Levering binnen {n} u", "submit": "Vraag de 7-daagse proef aan", "sending": "Verzenden…", "err_form": "Controleer je naam, contact en e-mail.", "err_agree": "Vink het toestemmingsvakje aan om verder te gaan.", "err_send": "Verzenden is tijdelijk vertraagd. Probeer het opnieuw of gebruik een van de opties hieronder.", "f_name": "Naam", "f_phone": "Telefoon / Messenger", "f_email": "E-mail", "f_memo": "Opmerking", "f_role": "Titel / intro in één regel", "f_brand": "Merk / bedrijfsnaam", "f_address": "Bedrijfsadres (routebeschrijving)", "f_kakao": "KakaoTalk / chatlink", "links_legend": "Vijf links (alleen wat je hebt)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "Blog / website", "f_theme": "Voorkeursthema", "theme_default": "Kies een aanbeveling", "hold_btn": "Opent binnenkort — aanvragen open na de definitieve controle", "hold_note": "De definitieve controle is gaande. Zodra het opent, kun je hier direct de 7-daagse proef aanvragen. De voordelen en voorwaarden blijven bij opening gelijk.", "review_count": "{n} reviews geplaatst", "review_type_review": "Review", "review_type_q": "Vraag", "review_anon": "Anoniem", "review_helpful": "Nuttig", "review_helpful_on": "Nuttig ✓", "review_err_content": "Schrijf een bericht.", "review_err_agree": "Vink het toestemmingsvakje aan.", "review_err_send": "Plaatsen is kort vertraagd. Probeer het nog eens of stuur het per e-mail.", "review_sending": "Verzenden…", "review_submit": "Review · vraag plaatsen", "review_done": "Ontvangen. Wij publiceren het na controle.", "lock_before_title": "Opent 23 december, 09:00 KST", "lock_before_desc": "Aanvragen voor de 7-daagse proef openen op 23 december om 09:00 uur (KST). Zodra het open is, kun je hier direct aanvragen.", "lock_ended_title": "Deze 7-daagse proefaanvraag is gesloten", "lock_ended_desc": "Deze 72-uurs tijdsdealaanvraag is gesloten. Wacht op de volgende ronde.", "lock_hold_title": "7-daagse proef in de wacht · opent na de definitieve controle", "lock_hold_desc": "De definitieve controle is gaande. Zodra het opent, kun je hier direct de 7-daagse proef aanvragen. De voordelen en voorwaarden blijven bij opening gelijk.", "rev_1": "1 revisie", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[Probeer 7 dagen, betaal daarna] Digitaal visitekaartje + linkhub 1+1 in 15 talen — eerste 30", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "Gewenste 3D-bewegingslogostijl: "}};</script>
+<script>window.__SE_TD__ = {"code": "nl", "start": "2026-12-23T09:00:00+09:00", "end": "2027-12-31T23:59:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "Resterende tijd om de 7-daagse proef aan te vragen", "timer_before": "Resterende tijd tot de 7-daagse proefaanvragen openen", "timer_ended": "Deze 7-daagse proefaanvraag is gesloten", "timer_hold": "7-daagse proef in de wacht · opent na de definitieve controle", "timer_hold_window": "Openingsschema · bekendgemaakt na de definitieve controle", "units": ["dagen", "uur", "min", "sec"], "now_prefix": "Nu aanvragen →", "ended_note": "Deze 7-daagse proefaanvraag is gesloten. Wacht op de volgende ronde.", "day_label": "Dag {n}", "day_now": "Nu actief", "rev_cap": "3 revisies", "rev_n": "{n} revisies", "delivery": "Levering binnen {n} u", "submit": "Vraag de 7-daagse proef aan", "sending": "Verzenden…", "err_form": "Controleer je naam, contact en e-mail.", "err_agree": "Vink het toestemmingsvakje aan om verder te gaan.", "err_send": "Verzenden is tijdelijk vertraagd. Probeer het opnieuw of gebruik een van de opties hieronder.", "f_name": "Naam", "f_phone": "Telefoon / Messenger", "f_email": "E-mail", "f_memo": "Opmerking", "f_role": "Titel / intro in één regel", "f_brand": "Merk / bedrijfsnaam", "f_address": "Bedrijfsadres (routebeschrijving)", "f_kakao": "KakaoTalk / chatlink", "links_legend": "Vijf links (alleen wat je hebt)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "Blog / website", "f_theme": "Voorkeursthema", "theme_default": "Kies een aanbeveling", "hold_btn": "Opent binnenkort — aanvragen open na de definitieve controle", "hold_note": "De definitieve controle is gaande. Zodra het opent, kun je hier direct de 7-daagse proef aanvragen. De voordelen en voorwaarden blijven bij opening gelijk.", "review_count": "{n} reviews geplaatst", "review_type_review": "Review", "review_type_q": "Vraag", "review_anon": "Anoniem", "review_helpful": "Nuttig", "review_helpful_on": "Nuttig ✓", "review_err_content": "Schrijf een bericht.", "review_err_agree": "Vink het toestemmingsvakje aan.", "review_err_send": "Plaatsen is kort vertraagd. Probeer het nog eens of stuur het per e-mail.", "review_sending": "Verzenden…", "review_submit": "Review · vraag plaatsen", "review_done": "Ontvangen. Wij publiceren het na controle.", "lock_before_title": "Opent 23 december, 09:00 KST", "lock_before_desc": "Aanvragen voor de 7-daagse proef openen op 23 december om 09:00 uur (KST). Zodra het open is, kun je hier direct aanvragen.", "lock_ended_title": "Deze 7-daagse proefaanvraag is gesloten", "lock_ended_desc": "Deze 72-uurs tijdsdealaanvraag is gesloten. Wacht op de volgende ronde.", "lock_hold_title": "7-daagse proef in de wacht · opent na de definitieve controle", "lock_hold_desc": "De definitieve controle is gaande. Zodra het opent, kun je hier direct de 7-daagse proef aanvragen. De voordelen en voorwaarden blijven bij opening gelijk.", "rev_1": "1 revisie", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[Probeer 7 dagen, betaal daarna] Digitaal visitekaartje + linkhub 1+1 in 15 talen — eerste 30", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "Gewenste 3D-bewegingslogostijl: "}};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 7일 먼저 써 보고 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 7일 체험 신청 · 후기/질문 ── */
@@ -1734,7 +1829,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     });
   }
 
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건 · 데이터는 reviews.json) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만 · 데이터는 reviews.json) ── */
   var RV = Array.isArray(TD.reviews) ? TD.reviews : [];
   var rvList = document.getElementById('tdReviewItems');
   var rvEmpty = document.getElementById('tdReviewEmpty');
@@ -1879,6 +1974,9 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     b.addEventListener('click', function () {
       if (window.gtag) { try { gtag('event', 'td_apply_click', { code: TD.code }); } catch (e) {} }
       openModal();
+      /* 라인업 카드에서 누른 상품(예: 15개국어 디지털 명함 낱개)을 신청서에 실어 보낸다 */
+      var _pn = document.getElementById('tdProduct');
+      if (_pn) _pn.value = b.getAttribute('data-td-product') || '';
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-td-close]'), function (b) {
@@ -1895,6 +1993,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     if (TD.hold || _ph !== 'live') { tdShowNotice('td', _ph); if (submit) submit.disabled = true; return; }
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
+    var product = g('product');
     var role = g('role'), brand = g('brand'), address = g('address'), kakao = g('kakao');
     var yt = g('youtube'), ig = g('instagram'), tk = g('tiktok'), fb = g('facebook'), web = g('website');
     var themeEl = form.elements.namedItem('theme');
@@ -1916,8 +2015,8 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     var payload = {
       _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
       _gotcha: '',
-      '신청 구분': '에볼브 게이트 1호 7일 체험 신청',
-      '상품': TD.title,
+      '신청 구분': '에볼브 게이트 7일 체험 신청',
+      '상품': (product ? product + ' — ' : '') + TD.title,
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,

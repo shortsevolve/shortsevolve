@@ -629,7 +629,7 @@
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
   .td-motion-more video{width:min(150px,56%); margin-top:8px}
   .td-gallery-cta{margin-top:16px}
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만) ── */
   .td-reviews{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
   .td-review-list{min-height:180px}
   .td-review-count{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.03em}
@@ -790,6 +790,47 @@
   .cb-go{flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; white-space:nowrap}
   html[data-theme="dark"] .cb-go{color:#14110A}
   @media (max-width:640px){.cb-banner{flex-wrap:wrap; align-items:flex-start; gap:8px 10px; padding:13px}.cb-go{width:100%; min-height:44px}}
+  /* ── 전체 상품 계단 FULL LINEUP (2026-12-26) — 무료 0원 → 1만 → 2만 → 9,800원 → 1호 → 2호 → 3호 (+ 별도 /rescue/ · /deals/seller/) ── */
+  .lineup-sec .ln-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+  .ln-card{position:relative; display:flex; flex-direction:column; gap:5px; padding:16px 15px 14px; border:1px solid var(--goldline); border-radius:18px; background:var(--paper); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); min-width:0; text-align:start; font:inherit; cursor:pointer; transition:transform .18s ease, border-color .18s ease}
+  .ln-card:hover{transform:translateY(-2px); border-color:var(--gold2)}
+  .ln-card:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .ln-badge{align-self:flex-start; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-size:10px; font-weight:800; letter-spacing:.08em; line-height:1.2; white-space:nowrap; unicode-bidi:isolate}
+  .ln-t{margin:2px 0 0; font-size:15.5px; font-weight:800; line-height:1.38; letter-spacing:-.015em; color:var(--ink); overflow-wrap:anywhere; text-wrap:balance}
+  .ln-desc{margin:0; font-size:12px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .ln-price{margin:auto 0 0; padding-top:10px; font-size:clamp(22px,2.5vw,29px); font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.12; font-variant-numeric:tabular-nums; unicode-bidi:isolate}
+  .ln-price small{font-size:.5em; font-weight:800; letter-spacing:0; color:var(--muted); margin-inline-start:2px}
+  .ln-sub{margin:0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--muted2); overflow-wrap:anywhere}
+  .ln-go{margin-top:10px; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 10px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; line-height:1.3; text-align:center; white-space:normal; overflow-wrap:anywhere}
+  html[data-theme="dark"] .ln-go{color:#14110A}
+  .ln-free{border-style:dashed; background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-hot{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-sep{height:1px; margin:26px 0 18px; background:linear-gradient(90deg,transparent,var(--goldline),transparent)}
+  .ln-subhead{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0 0 10px}
+  .ln-subhead h3{margin:0; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .ln-subhead p{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .ln-subhead-2{margin-top:18px}
+  .lineup-sec .ln-grid-extra{grid-template-columns:minmax(0,1fr)}
+  .ln-card-wide{flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:14px; row-gap:6px}
+  .ln-card-wide .ln-badge{order:0; flex:0 0 auto}
+  .ln-card-wide .ln-t{order:0; flex:1 1 220px; margin:0}
+  .ln-card-wide .ln-price{order:1; margin:0; padding:0; flex:0 0 auto}
+  .ln-card-wide .ln-go{order:2; margin:0; padding:0 14px; flex:0 1 auto}
+  .ln-card-wide .ln-desc{order:4; flex:1 1 100%}
+  .ln-card-wide .ln-sub{order:5; flex:1 1 100%}
+  .ln-rescue{border-style:dashed}
+  @media (max-width:960px){ .lineup-sec .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:560px){
+    .lineup-sec .ln-grid{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ln-card{padding:14px 14px 13px}
+    .ln-card-wide{flex-direction:column; align-items:flex-start}
+    .ln-card-wide .ln-t{flex:0 0 auto}
+    .ln-card-wide .ln-go{width:100%; min-height:44px}
+    .ln-t{font-size:15px}
+    .ln-desc{font-size:12.5px}
+    .ln-sub{font-size:12px}
+    .ln-badge{font-size:10.5px}
+  }
 
   /* ── 5초 3D 모션 로고 쇼케이스 — 업종별 4종 × 모션 3종 × 내 상호 3초 맛보기 ── */
   .mlo-sec{padding-top:6px}
@@ -883,7 +924,7 @@
     "url": "https://shortsevolve.com/deals/starter-1plus1/",
     "priceCurrency": "KRW",
     "price": "99000",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -941,15 +982,7 @@
       "name": "7일 먼저 써 보고 결제는 어떻게 진행되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "선결제 0원으로 신청하시면 실제 명함·링크허브 체험 링크를 먼저 열어 드립니다. 7일 동안 직접 써 보시고 마음에 드실 때만 결제하시면 됩니다. 1~30번 얼리버드: 전용 로고(3색)+5초 3D 모션 로고 무료. 결제 후 100% 수작업·검수로 이메일 납품합니다. 타임딜가는 99,000원(부가세 별도, 해외 US$75)이며, 7일 체험만으로는 결제되지 않습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "기간별 혜택은 어떻게 다른가요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "신청하신 시점을 기준으로 1일차(오픈 후 0~24시간)는 수정 3회·24시간 내 납품, 2일차(24~48시간)는 수정 2회·48시간 내 납품, 3일차(48~72시간)는 수정 1회·72시간 내 납품입니다."
+        "text": "선결제 0원으로 신청하시면 실제 명함·링크허브 체험 링크를 먼저 열어 드립니다. 7일 동안 직접 써 보시고 마음에 드실 때만 결제하시면 됩니다. 1~30번 얼리버드: 전용 로고(3색)+5초 3D 모션 로고 무료. 결제 후 100% 수작업·검수로 이메일 납품합니다. 가격은 99,000원(부가세 별도, 해외 US$75)이며, 7일 체험만으로는 결제되지 않습니다."
       }
     },
     {
@@ -1006,7 +1039,7 @@
     "url": "https://shortsevolve.com/deals/starter-1plus1/#deal2",
     "priceCurrency": "KRW",
     "price": "150000",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -1054,6 +1087,76 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "무료 0원부터 49만 원까지 — 전체 상품 한눈에",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "모국어 디지털 명함 (평생 0원)",
+      "url": "https://shortsevolve.com/free/?tab=card"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI 추천 진단서 (1분 무료)",
+      "url": "https://shortsevolve.com/check/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "15개국어 디지털 명함 낱개",
+      "url": "https://shortsevolve.com/deals/#lineup"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "15개국어 명함 + 5링크 허브 1+1",
+      "url": "https://shortsevolve.com/builder/?mode=cardhub#cardhub"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "15개국어 AI 상담 챗봇 구독",
+      "url": "https://shortsevolve.com/chatbot/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "1호 스타터 풀패키지",
+      "url": "https://shortsevolve.com/deals/starter-1plus1/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "2호 15개국어 AI 웹 쇼룸",
+      "url": "https://shortsevolve.com/deals/showroom-72h/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "3호 A~D 완전체",
+      "url": "https://shortsevolve.com/builder/#cubePicker"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "바이브코딩 긴급 수리·정비",
+      "url": "https://shortsevolve.com/rescue/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "셀러·앰배서더 초대장",
+      "url": "https://shortsevolve.com/deals/seller/"
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev">
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -1085,7 +1188,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="hero td-hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">EVOLVE GATE · 1호 72시간 타임딜 · 선결제 0원 · 7일 먼저 써 보고 결제</p>
+        <p class="hero-kicker">EVOLVE GATE · 1호 · 선결제 0원 · 7일 먼저 써 보고 결제</p>
         <h1 id="heroTitle">15개국어 디지털 명함 + 링크허브,<br><em>선결제 0원</em> · 7일 먼저 써 보고 결제</h1>
         <p class="hero-lead"><b>선결제 0원</b> · <b>7일 먼저 실제 링크로 써 보신 뒤, 마음에 드시면 그때 결제</b>. 정가 300,000원(명함 10만 + 허브 10만 + 전용 로고·5초 3D 모션 10만) 패키지를 <b>선착순 30명 한정 67% 할인</b>한 99,000원. 100% 수작업·검수 후 이메일 납품.</p>
         <div class="hero-tags"><span class="hero-tag">선결제 0원</span><span class="hero-tag">7일 먼저 써 보고 결제</span><span class="hero-tag">1~30번 얼리버드 3색 로고+3D</span></div>
@@ -1106,6 +1209,40 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       </figure>
     </div>
   </section>
+  <section class="td-sec lineup-sec" id="lineup" aria-label="전체 상품 계단 — 무료 0원부터 49만 원까지">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">00</span>FULL LINEUP &middot; 7-DAY TRY, THEN PAY</p>
+        <h2 id="lineupTitle">무료 0원부터 49만 원까지 — 전체 상품 한눈에</h2>
+        <span class="sec-note">전부 7일 먼저 써 보고 결제 · 선결제 0원 · 부가세 별도</span>
+      </div>
+      <div class="ln-grid">
+      <a class="ln-card ln-free" href="/free/?tab=card"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">모국어 디지털 명함 (평생 0원)</h3><p class="ln-desc">내 나라 말 1개국어 — 이름·회사·소개만 넣으면 바로 완성</p><p class="ln-price" dir="ltr">0원</p><span class="ln-go">무료로 받기 →</span></a>
+      <a class="ln-card ln-free" href="/check/"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">AI 추천 진단서 (1분 무료)</h3><p class="ln-desc">7문항 · 100점 점수표와 3단계 로드맵</p><p class="ln-price" dir="ltr">0원</p><span class="ln-go">무료로 받기 →</span></a>
+      <button type="button" class="ln-card" data-td-open data-td-product="15개국어 디지털 명함 낱개 (10,000원)"><span class="ln-badge" dir="ltr">STEP 1</span><h3 class="ln-t">15개국어 디지털 명함 낱개</h3><p class="ln-desc">15개국어 모바일 명함(C-5) 단독 — .vcf 연락처 저장 · QR 코드</p><p class="ln-price" dir="ltr">₩10,000</p><p class="ln-sub">US$9</p><span class="ln-go">7일 먼저 써 보기 →</span></button>
+      <a class="ln-card" href="/builder/?mode=cardhub#cardhub"><span class="ln-badge" dir="ltr">STEP 2</span><h3 class="ln-t">15개국어 명함 + 5링크 허브 1+1</h3><p class="ln-desc">셀프·입문 키트 — 명함 + 5채널 링크허브 2종을 직접 세팅</p><p class="ln-price" dir="ltr">₩20,000</p><p class="ln-sub">US$19</p><span class="ln-go">7일 먼저 써 보기 →</span></a>
+      <a class="ln-card ln-hot" href="/chatbot/"><span class="ln-badge" dir="ltr">STEP 3 · MONTHLY</span><h3 class="ln-t">15개국어 AI 상담 챗봇 구독</h3><p class="ln-desc">24시간 15개국어 자동 응대 · 월 1,000회 · 설치비 0원 · 코드 1줄</p><p class="ln-price" dir="ltr">₩9,800<small>/월</small></p><p class="ln-sub">6개월 54,000 · 1년 79,000원</p><span class="ln-go">챗봇 보기 →</span></a>
+      <a class="ln-card ln-hot ln-no1" href="#showcase"><span class="ln-badge" dir="ltr">1호 · STARTER</span><h3 class="ln-t">1호 스타터 풀패키지</h3><p class="ln-desc">명함 + 링크허브 + 전용 로고(3색) + 5초 3D 모션 로고를 100% 수작업 제작</p><p class="ln-price" dir="ltr">₩99,000</p><p class="ln-sub">정가 300,000원 · US$75</p><span class="ln-go">자세히 보기 →</span></a>
+      <a class="ln-card" href="#deal2"><span class="ln-badge" dir="ltr">2호 · C 블록</span><h3 class="ln-t">2호 15개국어 AI 웹 쇼룸</h3><p class="ln-desc">C 블록 7종 셀프 키트 — 대행 150만 원의 1/10</p><p class="ln-price" dir="ltr">₩150,000</p><p class="ln-sub">US$110</p><span class="ln-go">자세히 보기 →</span></a>
+      <a class="ln-card" href="/builder/#cubePicker"><span class="ln-badge" dir="ltr">3호 · 완전체</span><h3 class="ln-t">3호 A~D 완전체</h3><p class="ln-desc">AI 웹·영상·마케팅 4색 큐브 완전체 — 대행 490만 원의 1/10</p><p class="ln-price" dir="ltr">₩490,000</p><p class="ln-sub">US$359</p><span class="ln-go">자세히 보기 →</span></a>
+      </div>
+      <div class="ln-sep" aria-hidden="true"></div>
+      <div class="ln-subhead">
+        <h3>단기 긴급 지원 · AI 앱 수리 별도 코너</h3>
+        <p>본 라인업과 별개의 단기·이벤트성 서비스입니다. 3호 완전체와 무관합니다.</p>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-rescue" href="/rescue/"><span class="ln-badge" dir="ltr">RESCUE · INDEPENDENT</span><h3 class="ln-t">바이브코딩 긴급 수리·정비</h3><p class="ln-desc">막힌 오류·배포·앱 수리 3단 — 49,000 · 149,000 · 490,000원</p><p class="ln-price" dir="ltr">₩49,000~</p><p class="ln-sub">US$59 · US$149 · US$499</p><span class="ln-go">수리 맡기기 →</span></a>
+      </div>
+      <div class="ln-subhead ln-subhead-2">
+        <h3>파트너 초대</h3>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-seller" href="/deals/seller/"><span class="ln-badge" dir="ltr">PARTNER</span><h3 class="ln-t">셀러·앰배서더 초대장</h3><p class="ln-desc">가입비 0원 · 재고 0원 — 판매 수수료 20~35%, 챗봇 구독은 매월 평생 반복</p><p class="ln-price" dir="ltr">수수료 20~35%</p><p class="ln-sub">가입비 0원 · 매월 평생 반복</p><span class="ln-go">초대장 보기 →</span></a>
+      </div>
+    </div>
+  </section>
+
 
   <section class="td-sec mlo-sec" id="logoShowcase" aria-labelledby="mloTitle">
     <div class="wrap">
@@ -1185,7 +1322,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
             <div>
               <p class="td-price-old"><span>정가</span> <s>300,000원</s></p>
               <p class="td-price-now">선결제 0원</p>
-              <p class="td-price-note">타임딜가 99,000원(부가세 별도) · 7일 먼저 써 보신 뒤 마음에 드시면 결제</p>
+              <p class="td-price-note">99,000원(부가세 별도) · 7일 먼저 써 보신 뒤 마음에 드시면 결제</p>
             </div>
             <span class="td-save">7일 체험 후 결제</span>
           </div>
@@ -1259,59 +1396,17 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     </div>
   </section>
 
-  <section class="td-sec" id="timer" aria-labelledby="tdTimerTitle">
-    <div class="wrap">
-      <div class="td-panel td-timer" id="tdTimer">
-        <p class="td-kicker">72-HOUR COUNTDOWN</p>
-        <h2 id="tdTimerTitle">7일 먼저 써 보기 신청 마감까지 남은 시간</h2>
-        <p class="td-timer-window" id="tdTimerWindow" dir="ltr">오픈 시점부터 72시간 (KST)</p>
-        <div class="td-timer-grid" role="timer" aria-live="off"><div class="td-unit"><b class="td-num" id="tdD">00</b><span>일</span></div><div class="td-unit"><b class="td-num" id="tdH">00</b><span>시간</span></div><div class="td-unit"><b class="td-num" id="tdM">00</b><span>분</span></div><div class="td-unit"><b class="td-num" id="tdS">00</b><span>초</span></div></div>
-        <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
-        <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>지금 신청하면</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
-        <p class="td-ended" id="tdEndedNote" hidden>이번 7일 먼저 써 보기 신청이 마감되었습니다. 다음 신청을 기다려 주세요.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="benefits" aria-labelledby="tdDayTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">02</span>DAY 1 · DAY 2 · DAY 3</p>
-        <h2 id="tdDayTitle">기간별 혜택 — 신청 시점 기준</h2>
-        <span class="sec-note">신청하신 시점에 따라 수정 횟수와 납기 기준이 달라집니다.</span>
-      </div>
-      <div class="td-days">
-        <article class="td-day" data-td-day="1" data-start="2026-12-23T09:00:00+09:00" data-end="2026-12-24T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">1일차</span><span class="td-now-chip" hidden>진행 중</span></div><p class="td-day-rule">수정 3회 · 24시간 내 납품</p><p class="td-day-date" dir="ltr">12.23 09:00 – 12.24 09:00</p></article>
-        <article class="td-day" data-td-day="2" data-start="2026-12-24T09:00:00+09:00" data-end="2026-12-25T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">2일차</span><span class="td-now-chip" hidden>진행 중</span></div><p class="td-day-rule">수정 2회 · 48시간 내 납품</p><p class="td-day-date" dir="ltr">12.24 09:00 – 12.25 09:00</p></article>
-        <article class="td-day" data-td-day="3" data-start="2026-12-25T09:00:00+09:00" data-end="2026-12-26T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">3일차</span><span class="td-now-chip" hidden>진행 중</span></div><p class="td-day-rule">수정 1회 · 72시간 내 납품</p><p class="td-day-date" dir="ltr">12.25 09:00 – 12.26 09:00</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="tiers" aria-labelledby="tdTierTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">03</span>FIRST COME · 30</p>
-        <h2 id="tdTierTitle">선착순 30명 · 7일 먼저 써 보고 결제 · 구간별 혜택</h2>
-        <span class="sec-note">신청 순서 기준 · 30명이 차면 마감됩니다</span>
-      </div>
-      <div class="td-tiers">
-        <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">1구간</span><span class="td-tier-range">1~30번 · 30명</span></div><ul class="td-tier-perks"><li>기본 1+1 (15개국어 디지털 명함 + 링크허브)</li><li>전용 로고(3색 컬러 구성) 제작 + 5초 3D 움직이는 로고 무료 제작</li></ul></article>
-      </div>
-    </div>
-  </section>
-
   <section class="td-sec" id="apply" aria-labelledby="tdPayTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">04</span>7일 먼저 써 보고 결제 · 선결제 0원</p>
+        <p class="kicker"><span class="sec-idx">02</span>7일 먼저 써 보고 결제 · 선결제 0원</p>
         <h2 id="tdPayTitle">이용 안내 — 선결제 0원, 7일 먼저 써 보신 뒤 결제</h2>
       </div>
       <div class="td-pay">
         <div class="td-panel td-pay-info">
           <p class="td-pay-desc">선결제 0원으로 먼저 신청하시면 실제 링크(명함·링크허브 체험 링크)로 7일 동안 직접 써 보시게 해 드립니다. 7일 써 보시고 마음에 드시면 그때 결제하세요. 선착순 30명(1~30번: 3색 로고+5초 3D 모션 로고 무료). 결제가 확인되면 100% 수작업·검수로 완성해 이메일 납품합니다(셀프 툴 아님).</p>
           <div class="td-pay-price"><span>7일 체험 후 결제</span><b>선결제 0원</b><s>300,000원</s></div>
-          <p class="td-price-note">타임딜가 99,000원(부가세 별도) · 7일 먼저 써 보신 뒤 마음에 드시면 결제</p>
+          <p class="td-price-note">99,000원(부가세 별도) · 7일 먼저 써 보신 뒤 마음에 드시면 결제</p>
           <button class="btn" type="button" data-td-open>7일 먼저 써 보기 <span aria-hidden="true">&#8594;</span></button>
           <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">PayPal · US$75 바로 결제 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">바로 결제를 원하시면 PayPal USD로 즉시 결제하실 수 있습니다(새 창). 결제가 확인되면 안내를 바로 이어서 드립니다.</p></div>
         </div>
@@ -1332,7 +1427,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <section class="td-sec" id="deal2" aria-labelledby="tdDeal2Title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">05</span>2호 상품 · C 블록 · 15개국어 AI 웹 쇼룸</p>
+        <p class="kicker"><span class="sec-idx">03</span>2호 상품 · C 블록 · 15개국어 AI 웹 쇼룸</p>
         <h2 id="tdDeal2Title">2호 · 15개국어 AI 웹 쇼룸 — 7일 먼저 써 보고 결제</h2>
         <span class="sec-note">원가 0원·회수 100% 가능한 C 블록만 독립 상품으로 출격 — 쇼룸 본체(홈·상품·FAQ·약관) 15개국어 + 국내외 결제 + 모바일 명함·링크허브 포함</span>
       </div>
@@ -1385,12 +1480,11 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <div class="wrap">
       <div class="faq-wrap">
         <div class="sec-head">
-          <p class="kicker"><span class="sec-idx">06</span>FAQ</p>
+          <p class="kicker"><span class="sec-idx">04</span>FAQ</p>
           <h2 id="faqTitle">자주 묻는 질문</h2>
         </div>
         <div class="faq">
-          <details><summary>7일 먼저 써 보고 결제는 어떻게 진행되나요?</summary><div class="a">선결제 0원으로 신청하시면 실제 명함·링크허브 체험 링크를 먼저 열어 드립니다. 7일 동안 직접 써 보시고 마음에 드실 때만 결제하시면 됩니다. 1~30번 얼리버드: 전용 로고(3색)+5초 3D 모션 로고 무료. 결제 후 100% 수작업·검수로 이메일 납품합니다. 타임딜가는 99,000원(부가세 별도, 해외 US$75)이며, 7일 체험만으로는 결제되지 않습니다.</div></details>
-          <details><summary>기간별 혜택은 어떻게 다른가요?</summary><div class="a">신청하신 시점을 기준으로 1일차(오픈 후 0~24시간)는 수정 3회·24시간 내 납품, 2일차(24~48시간)는 수정 2회·48시간 내 납품, 3일차(48~72시간)는 수정 1회·72시간 내 납품입니다.</div></details>
+          <details><summary>7일 먼저 써 보고 결제는 어떻게 진행되나요?</summary><div class="a">선결제 0원으로 신청하시면 실제 명함·링크허브 체험 링크를 먼저 열어 드립니다. 7일 동안 직접 써 보시고 마음에 드실 때만 결제하시면 됩니다. 1~30번 얼리버드: 전용 로고(3색)+5초 3D 모션 로고 무료. 결제 후 100% 수작업·검수로 이메일 납품합니다. 가격은 99,000원(부가세 별도, 해외 US$75)이며, 7일 체험만으로는 결제되지 않습니다.</div></details>
           <details><summary>선착순 30명 혜택은 어떻게 받나요?</summary><div class="a">신청 순서대로 1~30번까지 구간이 나뉩니다. 1~30번 얼리버드에는 기본 1+1에 전용 로고(3색 컬러 구성) 제작과 5초 3D 움직이는 모션 로고가 무료로 포함됩니다. 30명이 차면 조기 마감될 수 있습니다.</div></details>
           <details><summary>결제·세금계산서·환불은 어떻게 되나요?</summary><div class="a">7일 먼저 써 보신 뒤 마음에 드실 때 이메일 안내에서 99,000원(부가세 별도 · 해외 US$75)을 결제하시면 제작을 시작합니다. 세금계산서(법인·개인) 발행 가능합니다. 결과물 검수 후 납품하며, 제작 전 취소는 전액 환불됩니다.</div></details>
           <details><summary>1호 상품 99,000원에는 정확히 무엇이 들어 있나요?</summary><div class="a">① 15개국어 디지털 명함(한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어·독일어·아랍어·포르투갈어·이탈리아어·태국어·인도네시아어·베트남어·네덜란드어,.vcf·QR) ② 5링크 통합 링크허브(본진 큐브 10만 원 상품 포함) ③ 전용 로고(3색)+5초 3D 모션 로고(1~30번 얼리버드). 99,000원(부가세 별도).</div></details>
@@ -1403,9 +1497,9 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="td-sec" id="reviews" aria-labelledby="tdReviewsTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">07</span>REVIEWS · 실제 고객 후기</p>
+        <p class="kicker"><span class="sec-idx">05</span>REVIEWS · 실제 고객 후기</p>
         <h2 id="tdReviewsTitle">고객 후기 · 질문</h2>
-        <span class="sec-note">가짜 후기는 0건. 실제 제작·납품을 마친 고객님의 후기만 확인 후 게시합니다.</span>
+        <span class="sec-note">실제 후기만 게시합니다. 제작·납품을 마친 고객님의 후기만 확인 후 게시합니다.</span>
       </div>
       <div class="td-reviews">
         <div class="td-panel td-review-list" id="tdReviewList" aria-live="polite">
@@ -1490,6 +1584,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <p class="td-hold-note" id="tdHoldNote" hidden>지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 7일 체험을 신청할 수 있습니다. 혜택과 조건은 오픈 시점에 동일하게 적용됩니다. <b>오픈 대기 중 — 최종 검수 완료 후 신청 개시</b></p>
       <div class="td-pp-box"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">PayPal · US$75 바로 결제 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">바로 결제를 원하시면 PayPal USD로 즉시 결제하실 수 있습니다(새 창). 결제가 확인되면 안내를 바로 이어서 드립니다.</p></div>
       <form id="tdForm" novalidate>
+        <input type="hidden" id="tdProduct" name="product" value="">
         <p class="td-grp-lbl">필수 정보<span>3</span></p>
         <div class="td-grid">
           <label class="td-field" id="tdFName"><span>성함</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
@@ -1526,7 +1621,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
             <p class="td-note">로고 이미지 파일이 있으면 신청 후 메일·문자로 보내 주세요.</p>
           </div>
         </details>
-        <label class="td-check"><input type="checkbox" id="tdAgree" name="agree" value="1"><span>개인정보 수집·이용에 동의합니다. (성함·연락처·이메일 / 타임딜 접수 및 제작 안내 목적 / 제3자 미제공) <b>(필수)</b></span></label>
+        <label class="td-check"><input type="checkbox" id="tdAgree" name="agree" value="1"><span>개인정보 수집·이용에 동의합니다. (성함·연락처·이메일 / 7일 체험 접수 및 제작 안내 목적 / 제3자 미제공) <b>(필수)</b></span></label>
         <p class="panel-err" id="tdErr" role="alert" hidden></p>
         <button class="btn" type="submit" id="tdSubmit">7일 체험 신청하기</button>
         <div class="td-fallback" id="tdFallback" hidden>
@@ -1562,7 +1657,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "ko", "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "7일 먼저 써 보기 신청 마감까지 남은 시간", "timer_before": "7일 먼저 써 보기 신청 오픈까지 남은 시간", "timer_ended": "이번 7일 먼저 써 보기 신청이 마감되었습니다", "timer_hold": "7일 체험 신청 오픈 대기 · 최종 검수 후 개시", "timer_hold_window": "오픈 일정 · 최종 검수 후 공지", "units": ["일", "시간", "분", "초"], "now_prefix": "지금 신청하면", "ended_note": "이번 7일 먼저 써 보기 신청이 마감되었습니다. 다음 신청을 기다려 주세요.", "day_label": "{n}일차", "day_now": "진행 중", "rev_cap": "수정 3회", "rev_n": "수정 {n}회", "delivery": "{n}시간 내 납품", "submit": "7일 체험 신청하기", "sending": "보내는 중…", "err_form": "성함·연락처·이메일을 확인해 주세요.", "err_agree": "개인정보 수집·이용 동의에 체크해 주세요.", "err_send": "지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.", "f_name": "성함", "f_phone": "연락처 (휴대폰 번호)", "f_email": "이메일", "f_memo": "남기실 말", "f_role": "직함 / 한 줄 소개", "f_brand": "브랜드 / 업체명", "f_address": "사업장 주소 (오시는 길)", "f_kakao": "카카오톡 / 상담 링크", "links_legend": "5대 링크 (있는 것만)", "f_youtube": "유튜브", "f_instagram": "인스타그램", "f_tiktok": "틱톡", "f_facebook": "페이스북", "f_website": "블로그 / 홈페이지", "f_theme": "희망 테마", "theme_default": "추천해 주세요", "hold_btn": "오픈 대기 중 — 최종 검수 완료 후 신청 개시", "hold_note": "지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 7일 체험을 신청할 수 있습니다. 혜택과 조건은 오픈 시점에 동일하게 적용됩니다.", "review_count": "등록된 후기 {n}건", "review_type_review": "후기", "review_type_q": "질문", "review_anon": "익명", "review_helpful": "도움돼요", "review_helpful_on": "도움돼요 ✓", "review_err_content": "내용을 적어 주세요.", "review_err_agree": "개인정보 수집·이용 동의에 체크해 주세요.", "review_err_send": "지금 등록이 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 이메일로 보내 주세요.", "review_sending": "보내는 중…", "review_submit": "후기 · 질문 등록하기", "review_done": "접수되었습니다. 확인 후 게시해 드리겠습니다.", "lock_before_title": "12월 23일 09:00 오픈", "lock_before_desc": "7일 체험 신청은 12월 23일 09:00(KST)에 열립니다. 오픈되면 이 신청서로 바로 신청할 수 있습니다.", "lock_ended_title": "이번 7일 체험 신청이 마감되었습니다", "lock_ended_desc": "이번 72시간 타임딜 신청이 마감되었습니다. 다음 신청을 기다려 주세요.", "lock_hold_title": "7일 체험 신청 오픈 대기 · 최종 검수 후 개시", "lock_hold_desc": "지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 7일 체험을 신청할 수 있습니다. 혜택과 조건은 오픈 시점에 동일하게 적용됩니다.", "rev_1": "수정 1회", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[7일 먼저 써 보고 결제] 15개국어 디지털 명함 + 링크허브 1+1 스타터 — 선착순 30명", "mailSubject": "[7일 체험 신청]", "mlo": {"memo": "3D 모션 로고 희망 스타일: "}};</script>
+<script>window.__SE_TD__ = {"code": "ko", "start": "2026-12-23T09:00:00+09:00", "end": "2027-12-31T23:59:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "7일 먼저 써 보기 신청 마감까지 남은 시간", "timer_before": "7일 먼저 써 보기 신청 오픈까지 남은 시간", "timer_ended": "이번 7일 먼저 써 보기 신청이 마감되었습니다", "timer_hold": "7일 체험 신청 오픈 대기 · 최종 검수 후 개시", "timer_hold_window": "오픈 일정 · 최종 검수 후 공지", "units": ["일", "시간", "분", "초"], "now_prefix": "지금 신청하면", "ended_note": "이번 7일 먼저 써 보기 신청이 마감되었습니다. 다음 신청을 기다려 주세요.", "day_label": "{n}일차", "day_now": "진행 중", "rev_cap": "수정 3회", "rev_n": "수정 {n}회", "delivery": "{n}시간 내 납품", "submit": "7일 체험 신청하기", "sending": "보내는 중…", "err_form": "성함·연락처·이메일을 확인해 주세요.", "err_agree": "개인정보 수집·이용 동의에 체크해 주세요.", "err_send": "지금 접수가 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 아래 방법을 이용해 주세요.", "f_name": "성함", "f_phone": "연락처 (휴대폰 번호)", "f_email": "이메일", "f_memo": "남기실 말", "f_role": "직함 / 한 줄 소개", "f_brand": "브랜드 / 업체명", "f_address": "사업장 주소 (오시는 길)", "f_kakao": "카카오톡 / 상담 링크", "links_legend": "5대 링크 (있는 것만)", "f_youtube": "유튜브", "f_instagram": "인스타그램", "f_tiktok": "틱톡", "f_facebook": "페이스북", "f_website": "블로그 / 홈페이지", "f_theme": "희망 테마", "theme_default": "추천해 주세요", "hold_btn": "오픈 대기 중 — 최종 검수 완료 후 신청 개시", "hold_note": "지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 7일 체험을 신청할 수 있습니다. 혜택과 조건은 오픈 시점에 동일하게 적용됩니다.", "review_count": "등록된 후기 {n}건", "review_type_review": "후기", "review_type_q": "질문", "review_anon": "익명", "review_helpful": "도움돼요", "review_helpful_on": "도움돼요 ✓", "review_err_content": "내용을 적어 주세요.", "review_err_agree": "개인정보 수집·이용 동의에 체크해 주세요.", "review_err_send": "지금 등록이 잠시 지연되고 있습니다. 한 번 더 눌러 주시거나 이메일로 보내 주세요.", "review_sending": "보내는 중…", "review_submit": "후기 · 질문 등록하기", "review_done": "접수되었습니다. 확인 후 게시해 드리겠습니다.", "lock_before_title": "12월 23일 09:00 오픈", "lock_before_desc": "7일 체험 신청은 12월 23일 09:00(KST)에 열립니다. 오픈되면 이 신청서로 바로 신청할 수 있습니다.", "lock_ended_title": "이번 7일 체험 신청이 마감되었습니다", "lock_ended_desc": "이번 72시간 타임딜 신청이 마감되었습니다. 다음 신청을 기다려 주세요.", "lock_hold_title": "7일 체험 신청 오픈 대기 · 최종 검수 후 개시", "lock_hold_desc": "지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 7일 체험을 신청할 수 있습니다. 혜택과 조건은 오픈 시점에 동일하게 적용됩니다.", "rev_1": "수정 1회", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[7일 먼저 써 보고 결제] 15개국어 디지털 명함 + 링크허브 1+1 스타터 — 선착순 30명", "mailSubject": "[7일 체험 신청]", "mlo": {"memo": "3D 모션 로고 희망 스타일: "}};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 7일 먼저 써 보고 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 7일 체험 신청 · 후기/질문 ── */
@@ -1735,7 +1830,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     });
   }
 
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건 · 데이터는 reviews.json) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만 · 데이터는 reviews.json) ── */
   var RV = Array.isArray(TD.reviews) ? TD.reviews : [];
   var rvList = document.getElementById('tdReviewItems');
   var rvEmpty = document.getElementById('tdReviewEmpty');
@@ -1880,6 +1975,9 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     b.addEventListener('click', function () {
       if (window.gtag) { try { gtag('event', 'td_apply_click', { code: TD.code }); } catch (e) {} }
       openModal();
+      /* 라인업 카드에서 누른 상품(예: 15개국어 디지털 명함 낱개)을 신청서에 실어 보낸다 */
+      var _pn = document.getElementById('tdProduct');
+      if (_pn) _pn.value = b.getAttribute('data-td-product') || '';
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-td-close]'), function (b) {
@@ -1896,6 +1994,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     if (TD.hold || _ph !== 'live') { tdShowNotice('td', _ph); if (submit) submit.disabled = true; return; }
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
+    var product = g('product');
     var role = g('role'), brand = g('brand'), address = g('address'), kakao = g('kakao');
     var yt = g('youtube'), ig = g('instagram'), tk = g('tiktok'), fb = g('facebook'), web = g('website');
     var themeEl = form.elements.namedItem('theme');
@@ -1917,8 +2016,8 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     var payload = {
       _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
       _gotcha: '',
-      '신청 구분': '에볼브 게이트 1호 7일 체험 신청',
-      '상품': TD.title,
+      '신청 구분': '에볼브 게이트 7일 체험 신청',
+      '상품': (product ? product + ' — ' : '') + TD.title,
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,

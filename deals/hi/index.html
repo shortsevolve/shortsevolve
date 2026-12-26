@@ -628,7 +628,7 @@
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
   .td-motion-more video{width:min(150px,56%); margin-top:8px}
   .td-gallery-cta{margin-top:16px}
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만) ── */
   .td-reviews{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
   .td-review-list{min-height:180px}
   .td-review-count{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.03em}
@@ -789,6 +789,47 @@
   .cb-go{flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; white-space:nowrap}
   html[data-theme="dark"] .cb-go{color:#14110A}
   @media (max-width:640px){.cb-banner{flex-wrap:wrap; align-items:flex-start; gap:8px 10px; padding:13px}.cb-go{width:100%; min-height:44px}}
+  /* ── 전체 상품 계단 FULL LINEUP (2026-12-26) — 무료 0원 → 1만 → 2만 → 9,800원 → 1호 → 2호 → 3호 (+ 별도 /rescue/ · /deals/seller/) ── */
+  .lineup-sec .ln-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+  .ln-card{position:relative; display:flex; flex-direction:column; gap:5px; padding:16px 15px 14px; border:1px solid var(--goldline); border-radius:18px; background:var(--paper); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); min-width:0; text-align:start; font:inherit; cursor:pointer; transition:transform .18s ease, border-color .18s ease}
+  .ln-card:hover{transform:translateY(-2px); border-color:var(--gold2)}
+  .ln-card:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .ln-badge{align-self:flex-start; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-size:10px; font-weight:800; letter-spacing:.08em; line-height:1.2; white-space:nowrap; unicode-bidi:isolate}
+  .ln-t{margin:2px 0 0; font-size:15.5px; font-weight:800; line-height:1.38; letter-spacing:-.015em; color:var(--ink); overflow-wrap:anywhere; text-wrap:balance}
+  .ln-desc{margin:0; font-size:12px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .ln-price{margin:auto 0 0; padding-top:10px; font-size:clamp(22px,2.5vw,29px); font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.12; font-variant-numeric:tabular-nums; unicode-bidi:isolate}
+  .ln-price small{font-size:.5em; font-weight:800; letter-spacing:0; color:var(--muted); margin-inline-start:2px}
+  .ln-sub{margin:0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--muted2); overflow-wrap:anywhere}
+  .ln-go{margin-top:10px; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 10px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; line-height:1.3; text-align:center; white-space:normal; overflow-wrap:anywhere}
+  html[data-theme="dark"] .ln-go{color:#14110A}
+  .ln-free{border-style:dashed; background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-hot{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-sep{height:1px; margin:26px 0 18px; background:linear-gradient(90deg,transparent,var(--goldline),transparent)}
+  .ln-subhead{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0 0 10px}
+  .ln-subhead h3{margin:0; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .ln-subhead p{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .ln-subhead-2{margin-top:18px}
+  .lineup-sec .ln-grid-extra{grid-template-columns:minmax(0,1fr)}
+  .ln-card-wide{flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:14px; row-gap:6px}
+  .ln-card-wide .ln-badge{order:0; flex:0 0 auto}
+  .ln-card-wide .ln-t{order:0; flex:1 1 220px; margin:0}
+  .ln-card-wide .ln-price{order:1; margin:0; padding:0; flex:0 0 auto}
+  .ln-card-wide .ln-go{order:2; margin:0; padding:0 14px; flex:0 1 auto}
+  .ln-card-wide .ln-desc{order:4; flex:1 1 100%}
+  .ln-card-wide .ln-sub{order:5; flex:1 1 100%}
+  .ln-rescue{border-style:dashed}
+  @media (max-width:960px){ .lineup-sec .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:560px){
+    .lineup-sec .ln-grid{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ln-card{padding:14px 14px 13px}
+    .ln-card-wide{flex-direction:column; align-items:flex-start}
+    .ln-card-wide .ln-t{flex:0 0 auto}
+    .ln-card-wide .ln-go{width:100%; min-height:44px}
+    .ln-t{font-size:15px}
+    .ln-desc{font-size:12.5px}
+    .ln-sub{font-size:12px}
+    .ln-badge{font-size:10.5px}
+  }
 
   /* ── 5초 3D 모션 로고 쇼케이스 — 업종별 4종 × 모션 3종 × 내 상호 3초 맛보기 ── */
   .mlo-sec{padding-top:6px}
@@ -882,7 +923,7 @@
     "url": "https://shortsevolve.com/deals/hi/",
     "priceCurrency": "USD",
     "price": "75",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -945,14 +986,6 @@
     },
     {
       "@type": "Question",
-      "name": "अवधि अनुसार लाभ कैसे अलग हैं?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "आपके आवेदन समय के आधार पर: दिन 1 (शुरुआत के 0–24 घंटे) 3 संशोधन · 24 घंटे में डिलीवरी; दिन 2 (24–48 घंटे) 2 संशोधन · 48 घंटे में डिलीवरी; दिन 3 (48–72 घंटे) 1 संशोधन · 72 घंटे में डिलीवरी।"
-      }
-    },
-    {
-      "@type": "Question",
       "name": "पहले 30 का लाभ कैसे मिलता है?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -1005,7 +1038,7 @@
     "url": "https://shortsevolve.com/deals/hi/#deal2",
     "priceCurrency": "USD",
     "price": "110",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -1053,6 +1086,76 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "मुफ़्त 0 से ₩490,000 तक — सभी उत्पाद एक नज़र में",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "अपनी भाषा में डिजिटल विज़िटिंग कार्ड (हमेशा मुफ़्त)",
+      "url": "https://shortsevolve.com/free/?tab=card&lang=hi"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI सुझाव रिपोर्ट (1 मिनट · मुफ़्त)",
+      "url": "https://shortsevolve.com/check/?lang=hi"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "15-भाषा डिजिटल कार्ड (एकल)",
+      "url": "https://shortsevolve.com/deals/hi/#lineup"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "15-भाषा कार्ड + 5-लिंक हब 1+1",
+      "url": "https://shortsevolve.com/builder/?lang=hi&mode=cardhub#cardhub"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "15-भाषा AI परामर्श चैटबॉट सदस्यता",
+      "url": "https://shortsevolve.com/chatbot/?lang=hi"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "नं.1 स्टार्टर फुल पैकेज",
+      "url": "https://shortsevolve.com/deals/hi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "नं.2 — 15-भाषा AI वेब शोरूम",
+      "url": "https://shortsevolve.com/deals/hi/#deal2"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "नं.3 — A–D कम्प्लीट क्यूब",
+      "url": "https://shortsevolve.com/builder/?lang=hi#cubePicker"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "वाइब कोडिंग आपातकालीन मरम्मत",
+      "url": "https://shortsevolve.com/rescue/?lang=hi"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "सेलर · एंबेसडर निमंत्रण",
+      "url": "https://shortsevolve.com/deals/seller/?lang=hi"
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev">
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -1084,7 +1187,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="hero td-hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">EVOLVE GATE · डील 01 · 72-घंटे टाइम डील · $0 अग्रिम · 7 दिन पहले आज़माएँ</p>
+        <p class="hero-kicker">EVOLVE GATE · डील 01 · $0 अग्रिम · 7 दिन पहले आज़माएँ</p>
         <h1 id="heroTitle">15-भाषा डिजिटल विज़िटिंग कार्ड + लिंक हब,<br><em>$0 अग्रिम</em> · 7 दिन पहले आज़माएँ, फिर भुगतान</h1>
         <p class="hero-lead"><b>$0 अग्रिम</b> · <b>असली लिंक पर पहले 7 दिन आज़माएँ, पसंद आने पर ही भुगतान करें</b>। <b>नं. 1–30</b> अर्ली बर्ड को कस्टम लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो मुफ़्त</p>
         <div class="hero-tags"><span class="hero-tag">$0 अग्रिम</span><span class="hero-tag">7 दिन पहले आज़माएँ, फिर भुगतान</span><span class="hero-tag">1–30 अर्ली बर्ड लोगो + 3D</span></div>
@@ -1105,6 +1208,40 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       </figure>
     </div>
   </section>
+  <section class="td-sec lineup-sec" id="lineup" aria-label="पूरी उत्पाद सीढ़ी — मुफ़्त 0 से ₩490,000 तक">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">00</span>FULL LINEUP &middot; 7-DAY TRY, THEN PAY</p>
+        <h2 id="lineupTitle">मुफ़्त 0 से ₩490,000 तक — सभी उत्पाद एक नज़र में</h2>
+        <span class="sec-note">सभी: पहले 7 दिन आज़माएँ, फिर भुगतान · $0 अग्रिम · VAT अलग</span>
+      </div>
+      <div class="ln-grid">
+      <a class="ln-card ln-free" href="/free/?tab=card&amp;lang=hi"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">अपनी भाषा में डिजिटल विज़िटिंग कार्ड (हमेशा मुफ़्त)</h3><p class="ln-desc">1 भाषा, आपकी अपनी — नाम, कंपनी और परिचय भरते ही तैयार</p><p class="ln-price" dir="ltr">मुफ़्त</p><span class="ln-go">मुफ़्त पाएँ →</span></a>
+      <a class="ln-card ln-free" href="/check/?lang=hi"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">AI सुझाव रिपोर्ट (1 मिनट · मुफ़्त)</h3><p class="ln-desc">7 सवाल · 100 अंकों की शीट और 3-चरण रोडमैप</p><p class="ln-price" dir="ltr">मुफ़्त</p><span class="ln-go">मुफ़्त पाएँ →</span></a>
+      <button type="button" class="ln-card" data-td-open data-td-product="15-भाषा डिजिटल कार्ड (एकल)"><span class="ln-badge" dir="ltr">STEP 1</span><h3 class="ln-t">15-भाषा डिजिटल कार्ड (एकल)</h3><p class="ln-desc">केवल 15-भाषा मोबाइल कार्ड (C-5) — .vcf संपर्क सेव · QR कोड</p><p class="ln-price" dir="ltr">$9</p><p class="ln-sub">₩10,000</p><span class="ln-go">7 दिन आज़माएँ →</span></button>
+      <a class="ln-card" href="/builder/?lang=hi&amp;mode=cardhub#cardhub"><span class="ln-badge" dir="ltr">STEP 2</span><h3 class="ln-t">15-भाषा कार्ड + 5-लिंक हब 1+1</h3><p class="ln-desc">सेल्फ एंट्री किट — कार्ड और 5-चैनल लिंक हब स्वयं सेट करें</p><p class="ln-price" dir="ltr">$19</p><p class="ln-sub">₩20,000</p><span class="ln-go">7 दिन आज़माएँ →</span></a>
+      <a class="ln-card ln-hot" href="/chatbot/?lang=hi"><span class="ln-badge" dir="ltr">STEP 3 · MONTHLY</span><h3 class="ln-t">15-भाषा AI परामर्श चैटबॉट सदस्यता</h3><p class="ln-desc">24 घंटे 15 भाषाओं में स्वतः उत्तर · 1,000 चैट/माह · सेटअप $0 · कोड की 1 पंक्ति</p><p class="ln-price" dir="ltr">$7<small>/mo</small></p><p class="ln-sub">6 माह $40 · 1 वर्ष $59</p><span class="ln-go">चैटबॉट देखें →</span></a>
+      <a class="ln-card ln-hot ln-no1" href="#showcase"><span class="ln-badge" dir="ltr">No.1 · STARTER</span><h3 class="ln-t">नं.1 स्टार्टर फुल पैकेज</h3><p class="ln-desc">कार्ड + लिंक हब + खास लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो, 100% हस्तनिर्मित</p><p class="ln-price" dir="ltr">$75</p><p class="ln-sub">सूची मूल्य $225 · ₩99,000</p><span class="ln-go">विवरण देखें →</span></a>
+      <a class="ln-card" href="#deal2"><span class="ln-badge" dir="ltr">No.2 · C BLOCK</span><h3 class="ln-t">नं.2 — 15-भाषा AI वेब शोरूम</h3><p class="ln-desc">C ब्लॉक 7-मॉड्यूल सेल्फ किट — एजेंसी ₩1.5M का 1/10</p><p class="ln-price" dir="ltr">$110</p><p class="ln-sub">₩150,000</p><span class="ln-go">विवरण देखें →</span></a>
+      <a class="ln-card" href="/builder/?lang=hi#cubePicker"><span class="ln-badge" dir="ltr">No.3 · COMPLETE</span><h3 class="ln-t">नं.3 — A–D कम्प्लीट क्यूब</h3><p class="ln-desc">AI वेब · वीडियो · मार्केटिंग 4-रंग कम्प्लीट क्यूब — एजेंसी ₩4.9M का 1/10</p><p class="ln-price" dir="ltr">$359</p><p class="ln-sub">₩490,000</p><span class="ln-go">विवरण देखें →</span></a>
+      </div>
+      <div class="ln-sep" aria-hidden="true"></div>
+      <div class="ln-subhead">
+        <h3>अलग स्वतंत्र सेवा</h3>
+        <p>नं.3 कम्प्लीट क्यूब से अलग, स्वतंत्र उत्पाद।</p>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-rescue" href="/rescue/?lang=hi"><span class="ln-badge" dir="ltr">RESCUE · INDEPENDENT</span><h3 class="ln-t">वाइब कोडिंग आपातकालीन मरम्मत</h3><p class="ln-desc">अटका एरर · डिप्लॉय · ऐप मरम्मत, 3 स्तर — ₩49,000 · ₩149,000 · ₩490,000</p><p class="ln-price" dir="ltr">$59~</p><p class="ln-sub">₩49,000~</p><span class="ln-go">रिपेयर करवाएँ →</span></a>
+      </div>
+      <div class="ln-subhead ln-subhead-2">
+        <h3>पार्टनर निमंत्रण</h3>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-seller" href="/deals/seller/?lang=hi"><span class="ln-badge" dir="ltr">PARTNER</span><h3 class="ln-t">सेलर · एंबेसडर निमंत्रण</h3><p class="ln-desc">शुल्क $0 · स्टॉक $0 — 20–35% कमीशन, चैटबॉट सदस्यता हर माह उम्रभर</p><p class="ln-price" dir="ltr">कमीशन 20–35%</p><p class="ln-sub">शुल्क $0 · हर माह उम्रभर</p><span class="ln-go">निमंत्रण देखें →</span></a>
+      </div>
+    </div>
+  </section>
+
 
   <section class="td-sec mlo-sec" id="logoShowcase" aria-labelledby="mloTitle">
     <div class="wrap">
@@ -1184,7 +1321,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
             <div>
               <p class="td-price-old"><span>नियमित मूल्य</span> <s>$225</s></p>
               <p class="td-price-now">$0 अग्रिम</p>
-              <p class="td-price-note">टाइम डील मूल्य $75 (कोरिया ₩99,000, VAT अलग) · पहले 7 दिन आज़माएँ, पसंद आए तभी भुगतान करें</p>
+              <p class="td-price-note">मूल्य $75 (कोरिया ₩99,000, VAT अलग) · पहले 7 दिन आज़माएँ, पसंद आए तभी भुगतान करें</p>
             </div>
             <span class="td-save">7 दिन ट्रायल के बाद भुगतान</span>
           </div>
@@ -1258,59 +1395,17 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     </div>
   </section>
 
-  <section class="td-sec" id="timer" aria-labelledby="tdTimerTitle">
-    <div class="wrap">
-      <div class="td-panel td-timer" id="tdTimer">
-        <p class="td-kicker">72-HOUR COUNTDOWN</p>
-        <h2 id="tdTimerTitle">7 दिन ट्रायल आवेदन बंद होने में बाकी समय</h2>
-        <p class="td-timer-window" id="tdTimerWindow" dir="ltr">ओपनिंग से 72 घंटे (KST)</p>
-        <div class="td-timer-grid" role="timer" aria-live="off"><div class="td-unit"><b class="td-num" id="tdD">00</b><span>दिन</span></div><div class="td-unit"><b class="td-num" id="tdH">00</b><span>घं</span></div><div class="td-unit"><b class="td-num" id="tdM">00</b><span>मि</span></div><div class="td-unit"><b class="td-num" id="tdS">00</b><span>से</span></div></div>
-        <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
-        <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>अभी आवेदन करें तो</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
-        <p class="td-ended" id="tdEndedNote" hidden>यह 7 दिन ट्रायल आवेदन समाप्त हो गया है। अगले आवेदन की प्रतीक्षा करें।</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="benefits" aria-labelledby="tdDayTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">02</span>DAY 1 · DAY 2 · DAY 3</p>
-        <h2 id="tdDayTitle">अवधि अनुसार लाभ — आवेदन समय के आधार पर</h2>
-        <span class="sec-note">आपके आवेदन समय के अनुसार संशोधन संख्या और डिलीवरी समय बदलता है।</span>
-      </div>
-      <div class="td-days">
-        <article class="td-day" data-td-day="1" data-start="2026-12-23T09:00:00+09:00" data-end="2026-12-24T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">दिन 1</span><span class="td-now-chip" hidden>अभी जारी</span></div><p class="td-day-rule">3 बदलाव · 24 घंटे में डिलीवरी</p><p class="td-day-date" dir="ltr">12.23 09:00 – 12.24 09:00</p></article>
-        <article class="td-day" data-td-day="2" data-start="2026-12-24T09:00:00+09:00" data-end="2026-12-25T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">दिन 2</span><span class="td-now-chip" hidden>अभी जारी</span></div><p class="td-day-rule">2 बदलाव · 48 घंटे में डिलीवरी</p><p class="td-day-date" dir="ltr">12.24 09:00 – 12.25 09:00</p></article>
-        <article class="td-day" data-td-day="3" data-start="2026-12-25T09:00:00+09:00" data-end="2026-12-26T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">दिन 3</span><span class="td-now-chip" hidden>अभी जारी</span></div><p class="td-day-rule">1 बदलाव · 72 घंटे में डिलीवरी</p><p class="td-day-date" dir="ltr">12.25 09:00 – 12.26 09:00</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="tiers" aria-labelledby="tdTierTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">03</span>FIRST COME · 30</p>
-        <h2 id="tdTierTitle">पहले 30 · 7 दिन पहले आज़माएँ, फिर भुगतान · स्तर अनुसार लाभ</h2>
-        <span class="sec-note">आवेदन क्रम के अनुसार · 30 पूरे होते ही बंद</span>
-      </div>
-      <div class="td-tiers">
-        <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">टियर 1</span><span class="td-tier-range">नं. 1–30 · 30 लोग</span></div><ul class="td-tier-perks"><li>बेस 1+1 (15-भाषा डिजिटल कार्ड + लिंक हब)</li><li>कस्टम लोगो डिज़ाइन + 5 सेकंड का एनिमेटेड 3D मोशन लोगो मुफ़्त</li></ul></article>
-      </div>
-    </div>
-  </section>
-
   <section class="td-sec" id="apply" aria-labelledby="tdPayTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">04</span>7 दिन पहले आज़माएँ, फिर भुगतान · $0 अग्रिम</p>
+        <p class="kicker"><span class="sec-idx">02</span>7 दिन पहले आज़माएँ, फिर भुगतान · $0 अग्रिम</p>
         <h2 id="tdPayTitle">कैसे काम करता है — $0 अग्रिम, पहले 7 दिन आज़माएँ, फिर भुगतान</h2>
       </div>
       <div class="td-pay">
         <div class="td-panel td-pay-info">
           <p class="td-pay-desc">$0 अग्रिम के साथ आवेदन करने पर हम पहले असली लिंक (आपका डिजिटल कार्ड + लिंक हब ट्रायल लिंक) खोलकर देते हैं जिसे आप 7 दिन इस्तेमाल करते हैं। 7 दिन आज़माकर पसंद आने पर ही भुगतान करें। पहले 30 (नं. 1–30: 3 रंग लोगो + 5-सेकंड 3D मोशन लोगो मुफ़्त)</p>
           <div class="td-pay-price"><span>7 दिन ट्रायल के बाद भुगतान</span><b>$0 अग्रिम</b><s>$225</s></div>
-          <p class="td-price-note">टाइम डील मूल्य $75 (कोरिया ₩99,000, VAT अलग) · पहले 7 दिन आज़माएँ, पसंद आए तभी भुगतान करें</p>
+          <p class="td-price-note">मूल्य $75 (कोरिया ₩99,000, VAT अलग) · पहले 7 दिन आज़माएँ, पसंद आए तभी भुगतान करें</p>
           <button class="btn" type="button" data-td-open>7 दिन पहले आज़माएँ <span aria-hidden="true">&#8594;</span></button>
           <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fhi%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">PayPal · US$75 से अभी भुगतान करें <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">तुरंत भुगतान करना चाहते हैं? नई विंडो में PayPal USD से सीधे भुगतान करें। भुगतान की पुष्टि होते ही हम तुरंत आगे बढ़ते हैं।</p></div>
         </div>
@@ -1331,7 +1426,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <section class="td-sec" id="deal2" aria-labelledby="tdDeal2Title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">05</span>प्रोडक्ट 02 · C ब्लॉक · 15-भाषा AI वेब शोरूम</p>
+        <p class="kicker"><span class="sec-idx">03</span>प्रोडक्ट 02 · C ब्लॉक · 15-भाषा AI वेब शोरूम</p>
         <h2 id="tdDeal2Title">प्रोडक्ट 02 — 15-भाषा AI वेब शोरूम: पहले 7 दिन आज़माएँ, फिर भुगतान करें</h2>
         <span class="sec-note">केवल C ब्लॉक — लागत 0, 100% वसूली योग्य — एक स्वतंत्र उत्पाद के रूप में लॉन्च: शोरूम बॉडी (होम, उत्पाद, FAQ, शर्तें) 15 भाषाओं में + घरेलू व अंतरराष्ट्रीय भुगतान + मोबाइल कार्ड व लिंक हब शामिल</span>
       </div>
@@ -1384,12 +1479,11 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <div class="wrap">
       <div class="faq-wrap">
         <div class="sec-head">
-          <p class="kicker"><span class="sec-idx">06</span>FAQ</p>
+          <p class="kicker"><span class="sec-idx">04</span>FAQ</p>
           <h2 id="faqTitle">अक्सर पूछे जाने वाले सवाल</h2>
         </div>
         <div class="faq">
           <details><summary>‘7 दिन पहले आज़माएँ, फिर भुगतान’ कैसे चलता है?</summary><div class="a">$0 अग्रिम के साथ आवेदन करने पर हम पहले आपका असली डिजिटल कार्ड + लिंक हब ट्रायल लिंक खोलकर देते हैं। 7 दिन इस्तेमाल करें और पसंद आने पर ही भुगतान करें। नं. 1–30 अर्ली बर्ड: कस्टम लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो मुफ़्त</div></details>
-          <details><summary>अवधि अनुसार लाभ कैसे अलग हैं?</summary><div class="a">आपके आवेदन समय के आधार पर: दिन 1 (शुरुआत के 0–24 घंटे) 3 संशोधन · 24 घंटे में डिलीवरी; दिन 2 (24–48 घंटे) 2 संशोधन · 48 घंटे में डिलीवरी; दिन 3 (48–72 घंटे) 1 संशोधन · 72 घंटे में डिलीवरी।</div></details>
           <details><summary>पहले 30 का लाभ कैसे मिलता है?</summary><div class="a">आवेदन क्रम से नं. 1–30 तक स्तर बँटे हैं। नं. 1–30 अर्ली बर्ड में बेस 1+1 के साथ कस्टम लोगो (3 रंग) और 5-सेकंड 3D मोशन लोगो मुफ़्त जुड़ता है</div></details>
           <details><summary>भुगतान, टैक्स इनवॉइस और रिफंड कैसे होता है?</summary><div class="a">7 दिन आज़माकर पसंद आने पर ईमेल निर्देशानुसार ₩99,000 (VAT अलग · अंतरराष्ट्रीय US$75) का भुगतान करते ही निर्माण शुरू होता है। व्यवसाय पंजीकरण संख्या 601-03-37655 से टैक्स इनवॉइस (कंपनी/व्यक्ति) जारी किया जा सकता है। डिलीवरी से पहले पूरा रिफंड संभव है; डिलीवरी के बाद गलत लिंक और हमारे निर्माण की वर्तनी गलतियाँ 3 संशोधनों में गिने बिना मुफ़्त ठीक की जाती हैं।</div></details>
           <details><summary>1 नंबर उत्पाद 99,000 वॉन में क्या-क्या शामिल है?</summary><div class="a">तीनों शामिल हैं: ① 15-भाषा डिजिटल विज़िटिंग कार्ड (कोरियाई, अंग्रेज़ी, जापानी, चीनी, स्पैनिश, फ़्रेंच, हिंदी, जर्मन, अरबी, पुर्तगाली, इतालवी, थाई, इंडोनेशियाई, वियतनामी, डच;.vcf सेव, QR कोड) ② लिंक हब (हमारे मुख्य Cube का ₩30,000 का 5-चैनल लिंक हब शामिल — YouTube, Instagram, TikTok, Facebook, ब्लॉग/वेबसाइट) ③ कस्टम लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो (नं. 1–30 अर्ली बर्ड)।</div></details>
@@ -1402,7 +1496,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="td-sec" id="reviews" aria-labelledby="tdReviewsTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">07</span>REVIEWS · वास्तविक ग्राहक समीक्षाएँ</p>
+        <p class="kicker"><span class="sec-idx">05</span>REVIEWS · वास्तविक ग्राहक समीक्षाएँ</p>
         <h2 id="tdReviewsTitle">ग्राहक समीक्षाएँ · प्रश्न</h2>
         <span class="sec-note">हम एक भी नकली समीक्षा नहीं डालते। केवल निर्माण व डिलीवरी पूरी कर चुके ग्राहकों की समीक्षाएँ जाँच के बाद प्रकाशित होती हैं, और &#x27;उपयोगी&#x27; संख्या केवल वास्तविक क्लिक दिखाती है।</span>
       </div>
@@ -1489,6 +1583,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <p class="td-hold-note" id="tdHoldNote" hidden>अभी अंतिम समीक्षा चल रही है। शुरू होते ही इसी फ़ॉर्म से 7 दिन ट्रायल के लिए आवेदन कर सकते हैं। लाभ और शर्तें शुरुआत के समय समान रहेंगी। <b>प्रतीक्षा में — अंतिम समीक्षा पूरी होते ही आवेदन शुरू</b></p>
       <div class="td-pp-box"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fhi%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">PayPal · US$75 से अभी भुगतान करें <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">तुरंत भुगतान करना चाहते हैं? नई विंडो में PayPal USD से सीधे भुगतान करें। भुगतान की पुष्टि होते ही हम तुरंत आगे बढ़ते हैं।</p></div>
       <form id="tdForm" novalidate>
+        <input type="hidden" id="tdProduct" name="product" value="">
         <p class="td-grp-lbl">आवश्यक जानकारी<span>3</span></p>
         <div class="td-grid">
           <label class="td-field" id="tdFName"><span>नाम</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
@@ -1561,7 +1656,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "hi", "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "7 दिन ट्रायल आवेदन बंद होने में बाकी समय", "timer_before": "7 दिन ट्रायल आवेदन शुरू होने में बाकी समय", "timer_ended": "यह 7 दिन ट्रायल आवेदन बंद हो गया है", "timer_hold": "7 दिन ट्रायल आवेदन की प्रतीक्षा · अंतिम समीक्षा के बाद शुरू", "timer_hold_window": "शुरुआत का शेड्यूल · अंतिम समीक्षा के बाद घोषित", "units": ["दिन", "घं", "मि", "से"], "now_prefix": "अभी आवेदन करें तो", "ended_note": "यह 7 दिन ट्रायल आवेदन समाप्त हो गया है। अगले आवेदन की प्रतीक्षा करें।", "day_label": "दिन {n}", "day_now": "अभी जारी", "rev_cap": "3 बदलाव", "rev_n": "{n} बदलाव", "delivery": "{n} घंटे में डिलीवरी", "submit": "7 दिन ट्रायल के लिए आवेदन करें", "sending": "भेजा जा रहा है…", "err_form": "कृपया नाम, संपर्क और ईमेल जाँचें।", "err_agree": "जारी रखने के लिए सहमति बॉक्स पर टिक करें।", "err_send": "अभी भेजने में देरी है। फिर से दबाएँ या नीचे दिए विकल्प इस्तेमाल करें।", "f_name": "नाम", "f_phone": "संपर्क (मोबाइल नंबर)", "f_email": "ईमेल", "f_memo": "टिप्पणी", "f_role": "पद / एक पंक्ति परिचय", "f_brand": "ब्रांड / व्यवसाय का नाम", "f_address": "व्यवसाय का पता (पहुँचने का रास्ता)", "f_kakao": "KakaoTalk / सलाह लिंक", "links_legend": "5 लिंक (जो हों वही)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "ब्लॉग / वेबसाइट", "f_theme": "पसंदीदा थीम", "theme_default": "सुझाव दें", "hold_btn": "प्रतीक्षा में — अंतिम समीक्षा पूरी होते ही आवेदन शुरू", "hold_note": "अभी अंतिम समीक्षा चल रही है। शुरू होते ही इसी फ़ॉर्म से 7 दिन ट्रायल के लिए आवेदन कर सकते हैं। लाभ और शर्तें शुरुआत के समय समान रहेंगी।", "review_count": "प्रकाशित समीक्षाएँ {n}", "review_type_review": "समीक्षा", "review_type_q": "प्रश्न", "review_anon": "गुमनाम", "review_helpful": "उपयोगी", "review_helpful_on": "उपयोगी ✓", "review_err_content": "सामग्री लिखें।", "review_err_agree": "सहमति बॉक्स पर टिक करें।", "review_err_send": "अभी पोस्टिंग में देरी है। एक बार और दबाएँ या ईमेल से भेजें।", "review_sending": "भेज रहे हैं…", "review_submit": "समीक्षा · प्रश्न पोस्ट करें", "review_done": "प्राप्त हुआ। जाँच के बाद प्रकाशित करेंगे।", "lock_before_title": "23 दिसंबर 09:00 KST पर खुलेगा", "lock_before_desc": "7 दिन ट्रायल आवेदन 23 दिसंबर 09:00 (KST) पर खुलेंगे। खुलते ही इसी फ़ॉर्म से आवेदन कर सकते हैं।", "lock_ended_title": "यह 7 दिन ट्रायल आवेदन बंद हो गया है", "lock_ended_desc": "यह 72 घंटे टाइम डील आवेदन समाप्त हो गया है। अगले आवेदन की प्रतीक्षा करें।", "lock_hold_title": "7 दिन ट्रायल आवेदन की प्रतीक्षा · अंतिम समीक्षा के बाद शुरू", "lock_hold_desc": "अभी अंतिम समीक्षा चल रही है। शुरू होते ही इसी फ़ॉर्म से 7 दिन ट्रायल के लिए आवेदन कर सकते हैं। लाभ और शर्तें शुरुआत के समय समान रहेंगी।", "rev_1": "1 बदलाव", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[7 दिन पहले आज़माएँ, फिर भुगतान] 15-भाषा डिजिटल विज़िटिंग कार्ड + लिंक हब 1+1 स्टार्टर — पहले 30", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "पसंदीदा 3D मोशन लोगो स्टाइल: "}};</script>
+<script>window.__SE_TD__ = {"code": "hi", "start": "2026-12-23T09:00:00+09:00", "end": "2027-12-31T23:59:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "7 दिन ट्रायल आवेदन बंद होने में बाकी समय", "timer_before": "7 दिन ट्रायल आवेदन शुरू होने में बाकी समय", "timer_ended": "यह 7 दिन ट्रायल आवेदन बंद हो गया है", "timer_hold": "7 दिन ट्रायल आवेदन की प्रतीक्षा · अंतिम समीक्षा के बाद शुरू", "timer_hold_window": "शुरुआत का शेड्यूल · अंतिम समीक्षा के बाद घोषित", "units": ["दिन", "घं", "मि", "से"], "now_prefix": "अभी आवेदन करें तो", "ended_note": "यह 7 दिन ट्रायल आवेदन समाप्त हो गया है। अगले आवेदन की प्रतीक्षा करें।", "day_label": "दिन {n}", "day_now": "अभी जारी", "rev_cap": "3 बदलाव", "rev_n": "{n} बदलाव", "delivery": "{n} घंटे में डिलीवरी", "submit": "7 दिन ट्रायल के लिए आवेदन करें", "sending": "भेजा जा रहा है…", "err_form": "कृपया नाम, संपर्क और ईमेल जाँचें।", "err_agree": "जारी रखने के लिए सहमति बॉक्स पर टिक करें।", "err_send": "अभी भेजने में देरी है। फिर से दबाएँ या नीचे दिए विकल्प इस्तेमाल करें।", "f_name": "नाम", "f_phone": "संपर्क (मोबाइल नंबर)", "f_email": "ईमेल", "f_memo": "टिप्पणी", "f_role": "पद / एक पंक्ति परिचय", "f_brand": "ब्रांड / व्यवसाय का नाम", "f_address": "व्यवसाय का पता (पहुँचने का रास्ता)", "f_kakao": "KakaoTalk / सलाह लिंक", "links_legend": "5 लिंक (जो हों वही)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "ब्लॉग / वेबसाइट", "f_theme": "पसंदीदा थीम", "theme_default": "सुझाव दें", "hold_btn": "प्रतीक्षा में — अंतिम समीक्षा पूरी होते ही आवेदन शुरू", "hold_note": "अभी अंतिम समीक्षा चल रही है। शुरू होते ही इसी फ़ॉर्म से 7 दिन ट्रायल के लिए आवेदन कर सकते हैं। लाभ और शर्तें शुरुआत के समय समान रहेंगी।", "review_count": "प्रकाशित समीक्षाएँ {n}", "review_type_review": "समीक्षा", "review_type_q": "प्रश्न", "review_anon": "गुमनाम", "review_helpful": "उपयोगी", "review_helpful_on": "उपयोगी ✓", "review_err_content": "सामग्री लिखें।", "review_err_agree": "सहमति बॉक्स पर टिक करें।", "review_err_send": "अभी पोस्टिंग में देरी है। एक बार और दबाएँ या ईमेल से भेजें।", "review_sending": "भेज रहे हैं…", "review_submit": "समीक्षा · प्रश्न पोस्ट करें", "review_done": "प्राप्त हुआ। जाँच के बाद प्रकाशित करेंगे।", "lock_before_title": "23 दिसंबर 09:00 KST पर खुलेगा", "lock_before_desc": "7 दिन ट्रायल आवेदन 23 दिसंबर 09:00 (KST) पर खुलेंगे। खुलते ही इसी फ़ॉर्म से आवेदन कर सकते हैं।", "lock_ended_title": "यह 7 दिन ट्रायल आवेदन बंद हो गया है", "lock_ended_desc": "यह 72 घंटे टाइम डील आवेदन समाप्त हो गया है। अगले आवेदन की प्रतीक्षा करें।", "lock_hold_title": "7 दिन ट्रायल आवेदन की प्रतीक्षा · अंतिम समीक्षा के बाद शुरू", "lock_hold_desc": "अभी अंतिम समीक्षा चल रही है। शुरू होते ही इसी फ़ॉर्म से 7 दिन ट्रायल के लिए आवेदन कर सकते हैं। लाभ और शर्तें शुरुआत के समय समान रहेंगी।", "rev_1": "1 बदलाव", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[7 दिन पहले आज़माएँ, फिर भुगतान] 15-भाषा डिजिटल विज़िटिंग कार्ड + लिंक हब 1+1 स्टार्टर — पहले 30", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "पसंदीदा 3D मोशन लोगो स्टाइल: "}};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 7일 먼저 써 보고 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 7일 체험 신청 · 후기/질문 ── */
@@ -1734,7 +1829,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     });
   }
 
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건 · 데이터는 reviews.json) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만 · 데이터는 reviews.json) ── */
   var RV = Array.isArray(TD.reviews) ? TD.reviews : [];
   var rvList = document.getElementById('tdReviewItems');
   var rvEmpty = document.getElementById('tdReviewEmpty');
@@ -1879,6 +1974,9 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     b.addEventListener('click', function () {
       if (window.gtag) { try { gtag('event', 'td_apply_click', { code: TD.code }); } catch (e) {} }
       openModal();
+      /* 라인업 카드에서 누른 상품(예: 15개국어 디지털 명함 낱개)을 신청서에 실어 보낸다 */
+      var _pn = document.getElementById('tdProduct');
+      if (_pn) _pn.value = b.getAttribute('data-td-product') || '';
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-td-close]'), function (b) {
@@ -1895,6 +1993,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     if (TD.hold || _ph !== 'live') { tdShowNotice('td', _ph); if (submit) submit.disabled = true; return; }
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
+    var product = g('product');
     var role = g('role'), brand = g('brand'), address = g('address'), kakao = g('kakao');
     var yt = g('youtube'), ig = g('instagram'), tk = g('tiktok'), fb = g('facebook'), web = g('website');
     var themeEl = form.elements.namedItem('theme');
@@ -1916,8 +2015,8 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     var payload = {
       _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
       _gotcha: '',
-      '신청 구분': '에볼브 게이트 1호 7일 체험 신청',
-      '상품': TD.title,
+      '신청 구분': '에볼브 게이트 7일 체험 신청',
+      '상품': (product ? product + ' — ' : '') + TD.title,
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,

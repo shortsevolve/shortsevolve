@@ -628,7 +628,7 @@
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
   .td-motion-more video{width:min(150px,56%); margin-top:8px}
   .td-gallery-cta{margin-top:16px}
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만) ── */
   .td-reviews{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
   .td-review-list{min-height:180px}
   .td-review-count{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.03em}
@@ -789,6 +789,47 @@
   .cb-go{flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; white-space:nowrap}
   html[data-theme="dark"] .cb-go{color:#14110A}
   @media (max-width:640px){.cb-banner{flex-wrap:wrap; align-items:flex-start; gap:8px 10px; padding:13px}.cb-go{width:100%; min-height:44px}}
+  /* ── 전체 상품 계단 FULL LINEUP (2026-12-26) — 무료 0원 → 1만 → 2만 → 9,800원 → 1호 → 2호 → 3호 (+ 별도 /rescue/ · /deals/seller/) ── */
+  .lineup-sec .ln-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+  .ln-card{position:relative; display:flex; flex-direction:column; gap:5px; padding:16px 15px 14px; border:1px solid var(--goldline); border-radius:18px; background:var(--paper); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); min-width:0; text-align:start; font:inherit; cursor:pointer; transition:transform .18s ease, border-color .18s ease}
+  .ln-card:hover{transform:translateY(-2px); border-color:var(--gold2)}
+  .ln-card:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .ln-badge{align-self:flex-start; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-size:10px; font-weight:800; letter-spacing:.08em; line-height:1.2; white-space:nowrap; unicode-bidi:isolate}
+  .ln-t{margin:2px 0 0; font-size:15.5px; font-weight:800; line-height:1.38; letter-spacing:-.015em; color:var(--ink); overflow-wrap:anywhere; text-wrap:balance}
+  .ln-desc{margin:0; font-size:12px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .ln-price{margin:auto 0 0; padding-top:10px; font-size:clamp(22px,2.5vw,29px); font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.12; font-variant-numeric:tabular-nums; unicode-bidi:isolate}
+  .ln-price small{font-size:.5em; font-weight:800; letter-spacing:0; color:var(--muted); margin-inline-start:2px}
+  .ln-sub{margin:0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--muted2); overflow-wrap:anywhere}
+  .ln-go{margin-top:10px; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 10px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; line-height:1.3; text-align:center; white-space:normal; overflow-wrap:anywhere}
+  html[data-theme="dark"] .ln-go{color:#14110A}
+  .ln-free{border-style:dashed; background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-hot{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-sep{height:1px; margin:26px 0 18px; background:linear-gradient(90deg,transparent,var(--goldline),transparent)}
+  .ln-subhead{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0 0 10px}
+  .ln-subhead h3{margin:0; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .ln-subhead p{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .ln-subhead-2{margin-top:18px}
+  .lineup-sec .ln-grid-extra{grid-template-columns:minmax(0,1fr)}
+  .ln-card-wide{flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:14px; row-gap:6px}
+  .ln-card-wide .ln-badge{order:0; flex:0 0 auto}
+  .ln-card-wide .ln-t{order:0; flex:1 1 220px; margin:0}
+  .ln-card-wide .ln-price{order:1; margin:0; padding:0; flex:0 0 auto}
+  .ln-card-wide .ln-go{order:2; margin:0; padding:0 14px; flex:0 1 auto}
+  .ln-card-wide .ln-desc{order:4; flex:1 1 100%}
+  .ln-card-wide .ln-sub{order:5; flex:1 1 100%}
+  .ln-rescue{border-style:dashed}
+  @media (max-width:960px){ .lineup-sec .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:560px){
+    .lineup-sec .ln-grid{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ln-card{padding:14px 14px 13px}
+    .ln-card-wide{flex-direction:column; align-items:flex-start}
+    .ln-card-wide .ln-t{flex:0 0 auto}
+    .ln-card-wide .ln-go{width:100%; min-height:44px}
+    .ln-t{font-size:15px}
+    .ln-desc{font-size:12.5px}
+    .ln-sub{font-size:12px}
+    .ln-badge{font-size:10.5px}
+  }
 
   /* ── 5초 3D 모션 로고 쇼케이스 — 업종별 4종 × 모션 3종 × 내 상호 3초 맛보기 ── */
   .mlo-sec{padding-top:6px}
@@ -882,7 +923,7 @@
     "url": "https://shortsevolve.com/deals/ar/",
     "priceCurrency": "USD",
     "price": "75",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -945,14 +986,6 @@
     },
     {
       "@type": "Question",
-      "name": "ما الفرق بين مزايا الفترات؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "بحسب وقت الطلب: اليوم 1 (0–24 ساعة بعد الفتح) 3 تعديلات · تسليم خلال 24 ساعة؛ اليوم 2 (24–48 ساعة) تعديلان · تسليم خلال 48 ساعة؛ اليوم 3 (48–72 ساعة) تعديل واحد · تسليم خلال 72 ساعة."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "كيف أحصل على مزايا أول 30؟",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -1005,7 +1038,7 @@
     "url": "https://shortsevolve.com/deals/ar/#deal2",
     "priceCurrency": "USD",
     "price": "110",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -1053,6 +1086,76 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "من المجاني 0 إلى ₩490,000 — كل المنتجات في نظرة واحدة",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "بطاقة عمل رقمية بلغتك (مجانية للأبد)",
+      "url": "https://shortsevolve.com/free/?tab=card&lang=ar"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "تقرير توصية AI (مجاني، دقيقة واحدة)",
+      "url": "https://shortsevolve.com/check/?lang=ar"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "بطاقة رقمية بـ15 لغة (مفردة)",
+      "url": "https://shortsevolve.com/deals/ar/#lineup"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "بطاقة 15 لغة + مركز 5 روابط 1+1",
+      "url": "https://shortsevolve.com/builder/?lang=ar&mode=cardhub#cardhub"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "اشتراك شات بوت استشارات AI بـ15 لغة",
+      "url": "https://shortsevolve.com/chatbot/?lang=ar"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "الحزمة الكاملة Starter رقم 1",
+      "url": "https://shortsevolve.com/deals/ar/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "رقم 2 — معرض ويب AI بـ15 لغة",
+      "url": "https://shortsevolve.com/deals/ar/#deal2"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "رقم 3 — المكعب الكامل A–D",
+      "url": "https://shortsevolve.com/builder/?lang=ar#cubePicker"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "إصلاح طارئ للوِب كودينغ",
+      "url": "https://shortsevolve.com/rescue/?lang=ar"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "دعوة بائع · سفير",
+      "url": "https://shortsevolve.com/deals/seller/?lang=ar"
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev">
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -1084,7 +1187,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="hero td-hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">EVOLVE GATE · العرض 01 · عرض 72 ساعة · 0 $ مقدمًا · جرّبه 7 أيام أولًا</p>
+        <p class="hero-kicker">EVOLVE GATE · العرض 01 · 0 $ مقدمًا · جرّبه 7 أيام أولًا</p>
         <h1 id="heroTitle">بطاقة عمل رقمية بـ15 لغة + مركز روابط،<br><em>0 $ مقدمًا</em> · جرّبه 7 أيام أولًا ثم ادفع</h1>
         <p class="hero-lead"><b>0 $ مقدمًا</b> · <b>جرّبه أولًا 7 أيام على رابط حقيقي، ثم ادفع فقط إذا أعجبك</b>. الأرقام <b>1–30</b> (Early Bird) تحصل على شعار خاص (3 ألوان) + شعار 3D متحرك 5 ثوانٍ مجانًا، والأرقام. بعد الدفع ننجز كل شيء يدويًا 100% مع مراجعة ونسلّمه عبر البريد الإلكتروني.</p>
         <div class="hero-tags"><span class="hero-tag">0 $ مقدمًا</span><span class="hero-tag">جرّبه 7 أيام أولًا ثم ادفع</span><span class="hero-tag">1–30 Early Bird شعار + 3D</span></div>
@@ -1105,6 +1208,40 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       </figure>
     </div>
   </section>
+  <section class="td-sec lineup-sec" id="lineup" aria-label="سلم المنتجات الكامل — من المجاني 0 إلى ₩490,000">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">00</span>FULL LINEUP &middot; 7-DAY TRY, THEN PAY</p>
+        <h2 id="lineupTitle">من المجاني 0 إلى ₩490,000 — كل المنتجات في نظرة واحدة</h2>
+        <span class="sec-note">الكل: جرّب 7 أيام أولًا ثم ادفع · 0 $ مقدمًا · دون ضريبة</span>
+      </div>
+      <div class="ln-grid">
+      <a class="ln-card ln-free" href="/free/?tab=card&amp;lang=ar"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">بطاقة عمل رقمية بلغتك (مجانية للأبد)</h3><p class="ln-desc">لغة واحدة، لغتك — الاسم والشركة والتعريف تكفي</p><p class="ln-price" dir="ltr">مجاني</p><span class="ln-go">احصل عليه مجانًا ←</span></a>
+      <a class="ln-card ln-free" href="/check/?lang=ar"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">تقرير توصية AI (مجاني، دقيقة واحدة)</h3><p class="ln-desc">7 أسئلة · ورقة نتيجة من 100 وخارطة طريق من 3 خطوات</p><p class="ln-price" dir="ltr">مجاني</p><span class="ln-go">احصل عليه مجانًا ←</span></a>
+      <button type="button" class="ln-card" data-td-open data-td-product="بطاقة رقمية بـ15 لغة (مفردة)"><span class="ln-badge" dir="ltr">STEP 1</span><h3 class="ln-t">بطاقة رقمية بـ15 لغة (مفردة)</h3><p class="ln-desc">بطاقة جوال بـ15 لغة (C-5) فقط — حفظ .vcf · رمز QR</p><p class="ln-price" dir="ltr">$9</p><p class="ln-sub">₩10,000</p><span class="ln-go">جرّب 7 أيام ←</span></button>
+      <a class="ln-card" href="/builder/?lang=ar&amp;mode=cardhub#cardhub"><span class="ln-badge" dir="ltr">STEP 2</span><h3 class="ln-t">بطاقة 15 لغة + مركز 5 روابط 1+1</h3><p class="ln-desc">حزمة بداية ذاتية — أعدّ البطاقة ومركز الروابط الخمسة بنفسك</p><p class="ln-price" dir="ltr">$19</p><p class="ln-sub">₩20,000</p><span class="ln-go">جرّب 7 أيام ←</span></a>
+      <a class="ln-card ln-hot" href="/chatbot/?lang=ar"><span class="ln-badge" dir="ltr">STEP 3 · MONTHLY</span><h3 class="ln-t">اشتراك شات بوت استشارات AI بـ15 لغة</h3><p class="ln-desc">رد تلقائي 24 ساعة بـ15 لغة · 1,000 محادثة شهريًا · تركيب 0 $ · سطر كود واحد</p><p class="ln-price" dir="ltr">$7<small>/mo</small></p><p class="ln-sub">6 أشهر 40 $ · سنة 59 $</p><span class="ln-go">اعرض الشات بوت ←</span></a>
+      <a class="ln-card ln-hot ln-no1" href="#showcase"><span class="ln-badge" dir="ltr">No.1 · STARTER</span><h3 class="ln-t">الحزمة الكاملة Starter رقم 1</h3><p class="ln-desc">بطاقة + مركز روابط + شعار خاص (3 ألوان) + شعار 3D متحرك 5 ثوانٍ، 100% يدوي</p><p class="ln-price" dir="ltr">$75</p><p class="ln-sub">السعر الأصلي 225 $ · ₩99,000</p><span class="ln-go">عرض التفاصيل ←</span></a>
+      <a class="ln-card" href="#deal2"><span class="ln-badge" dir="ltr">No.2 · C BLOCK</span><h3 class="ln-t">رقم 2 — معرض ويب AI بـ15 لغة</h3><p class="ln-desc">حزمة C من 7 وحدات ذاتية — 1/10 من سعر الوكالة ₩1.5 مليون</p><p class="ln-price" dir="ltr">$110</p><p class="ln-sub">₩150,000</p><span class="ln-go">عرض التفاصيل ←</span></a>
+      <a class="ln-card" href="/builder/?lang=ar#cubePicker"><span class="ln-badge" dir="ltr">No.3 · COMPLETE</span><h3 class="ln-t">رقم 3 — المكعب الكامل A–D</h3><p class="ln-desc">مكعب كامل بأربعة ألوان: ويب وفيديو وتسويق بالذكاء الاصطناعي — 1/10 من ₩4.9 مليون</p><p class="ln-price" dir="ltr">$359</p><p class="ln-sub">₩490,000</p><span class="ln-go">عرض التفاصيل ←</span></a>
+      </div>
+      <div class="ln-sep" aria-hidden="true"></div>
+      <div class="ln-subhead">
+        <h3>خدمة مستقلة منفصلة</h3>
+        <p>منتج مستقل، منفصل عن المكعب الكامل رقم 3.</p>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-rescue" href="/rescue/?lang=ar"><span class="ln-badge" dir="ltr">RESCUE · INDEPENDENT</span><h3 class="ln-t">إصلاح طارئ للوِب كودينغ</h3><p class="ln-desc">خطأ عالق · نشر · إصلاح تطبيق، 3 مستويات — ₩49,000 · ₩149,000 · ₩490,000</p><p class="ln-price" dir="ltr">$59~</p><p class="ln-sub">₩49,000~</p><span class="ln-go">اطلب الإصلاح ←</span></a>
+      </div>
+      <div class="ln-subhead ln-subhead-2">
+        <h3>دعوة شريك</h3>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-seller" href="/deals/seller/?lang=ar"><span class="ln-badge" dir="ltr">PARTNER</span><h3 class="ln-t">دعوة بائع · سفير</h3><p class="ln-desc">رسوم 0 · مخزون 0 — عمولة 20–35%، واشتراك الشات بوت شهري مدى الحياة</p><p class="ln-price" dir="ltr">عمولة 20–35%</p><p class="ln-sub">بدون رسوم · شهري مدى الحياة</p><span class="ln-go">اعرض الدعوة ←</span></a>
+      </div>
+    </div>
+  </section>
+
 
   <section class="td-sec mlo-sec" id="logoShowcase" aria-labelledby="mloTitle">
     <div class="wrap">
@@ -1258,52 +1395,10 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     </div>
   </section>
 
-  <section class="td-sec" id="timer" aria-labelledby="tdTimerTitle">
-    <div class="wrap">
-      <div class="td-panel td-timer" id="tdTimer">
-        <p class="td-kicker">العدّ التنازلي · 7 أيام</p>
-        <h2 id="tdTimerTitle">الوقت المتبقي لإغلاق طلب تجربة 7 أيام</h2>
-        <p class="td-timer-window" id="tdTimerWindow" dir="ltr">72 ساعة من الافتتاح (KST)</p>
-        <div class="td-timer-grid" role="timer" aria-live="off"><div class="td-unit"><b class="td-num" id="tdD">00</b><span>يوم</span></div><div class="td-unit"><b class="td-num" id="tdH">00</b><span>ساعة</span></div><div class="td-unit"><b class="td-num" id="tdM">00</b><span>دقيقة</span></div><div class="td-unit"><b class="td-num" id="tdS">00</b><span>ثانية</span></div></div>
-        <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
-        <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>إذا طلبت الآن</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
-        <p class="td-ended" id="tdEndedNote" hidden>انتهى طلب تجربة 7 أيام هذا. انتظر الطلب التالي.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="benefits" aria-labelledby="tdDayTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">02</span>DAY 1 · DAY 2 · DAY 3</p>
-        <h2 id="tdDayTitle">مزايا حسب الفترة — بحسب وقت الطلب</h2>
-        <span class="sec-note">يتغير عدد التعديلات ومدة التسليم حسب وقت طلبك.</span>
-      </div>
-      <div class="td-days">
-        <article class="td-day" data-td-day="1" data-start="2026-12-23T09:00:00+09:00" data-end="2026-12-24T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">اليوم 1</span><span class="td-now-chip" hidden>جارٍ الآن</span></div><p class="td-day-rule">3 تعديلات · التسليم خلال 24 ساعة</p><p class="td-day-date" dir="ltr">12.23 09:00 – 12.24 09:00</p></article>
-        <article class="td-day" data-td-day="2" data-start="2026-12-24T09:00:00+09:00" data-end="2026-12-25T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">اليوم 2</span><span class="td-now-chip" hidden>جارٍ الآن</span></div><p class="td-day-rule">تعديلان · التسليم خلال 48 ساعة</p><p class="td-day-date" dir="ltr">12.24 09:00 – 12.25 09:00</p></article>
-        <article class="td-day" data-td-day="3" data-start="2026-12-25T09:00:00+09:00" data-end="2026-12-26T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">اليوم 3</span><span class="td-now-chip" hidden>جارٍ الآن</span></div><p class="td-day-rule">تعديل واحد · التسليم خلال 72 ساعة</p><p class="td-day-date" dir="ltr">12.25 09:00 – 12.26 09:00</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="tiers" aria-labelledby="tdTierTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">03</span>FIRST COME · 30</p>
-        <h2 id="tdTierTitle">أول 30 · جرّبه 7 أيام أولًا ثم ادفع · مزايا الفئات</h2>
-        <span class="sec-note">حسب ترتيب الطلب · يُغلق عند اكتمال 30</span>
-      </div>
-      <div class="td-tiers">
-        <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">الفئة 1</span><span class="td-tier-range">رقم 1–30 · 30 أشخاص</span></div><ul class="td-tier-perks"><li>الأساس 1+1 (بطاقة رقمية بـ15 لغة + مركز روابط)</li><li>تصميم شعار خاص + شعار 3D متحرك مدته 5 ثوانٍ مجانًا</li></ul></article>
-      </div>
-    </div>
-  </section>
-
   <section class="td-sec" id="apply" aria-labelledby="tdPayTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">04</span>جرّبه 7 أيام أولًا ثم ادفع · 0 $ مقدمًا</p>
+        <p class="kicker"><span class="sec-idx">02</span>جرّبه 7 أيام أولًا ثم ادفع · 0 $ مقدمًا</p>
         <h2 id="tdPayTitle">كيف يعمل — 0 $ مقدمًا، جرّبه 7 أيام أولًا ثم ادفع</h2>
       </div>
       <div class="td-pay">
@@ -1331,7 +1426,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <section class="td-sec" id="deal2" aria-labelledby="tdDeal2Title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">05</span>المنتج 02 · كتلة C · صالة عرض ويب بالذكاء الاصطناعي بـ15 لغة</p>
+        <p class="kicker"><span class="sec-idx">03</span>المنتج 02 · كتلة C · صالة عرض ويب بالذكاء الاصطناعي بـ15 لغة</p>
         <h2 id="tdDeal2Title">المنتج 02 — صالة عرض ويب بالذكاء الاصطناعي بـ15 لغة: جرّبها 7 أيام أولًا ثم ادفع</h2>
         <span class="sec-note">كتلة C فقط — بتكلفة 0 واسترداد 100% — تصدر كمنتج مستقل: جسم صالة العرض (الرئيسية، المنتجات، الأسئلة الشائعة، الشروط) بـ15 لغة + الدفع المحلي والدولي + بطاقة الجوال ومركز الروابط</span>
       </div>
@@ -1384,12 +1479,11 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <div class="wrap">
       <div class="faq-wrap">
         <div class="sec-head">
-          <p class="kicker"><span class="sec-idx">06</span>FAQ</p>
+          <p class="kicker"><span class="sec-idx">04</span>FAQ</p>
           <h2 id="faqTitle">الأسئلة الشائعة</h2>
         </div>
         <div class="faq">
           <details><summary>كيف تسير «جرّبه 7 أيام أولًا ثم ادفع»؟</summary><div class="a">عند الطلب بـ0 $ مقدمًا نفتح لك أولًا رابط تجربة حقيقيًا لبطاقتك الرقمية + مركز الروابط. استخدمه 7 أيام ثم ادفع فقط إذا أعجبك. 1–30 Early Bird: شعار خاص (3 ألوان) + شعار 3D متحرك 5 ثوانٍ مجانًا. بعد الدفع ننجز كل شيء يدويًا 100% مع مراجعة ونسلّمه عبر البريد الإلكتروني. سعر العرض ₩99,000 في كوريا (US$75 دوليًا، دون ضريبة)، ومجرد تجربة 7 أيام لا يترتب عليها دفع.</div></details>
-          <details><summary>ما الفرق بين مزايا الفترات؟</summary><div class="a">بحسب وقت الطلب: اليوم 1 (0–24 ساعة بعد الفتح) 3 تعديلات · تسليم خلال 24 ساعة؛ اليوم 2 (24–48 ساعة) تعديلان · تسليم خلال 48 ساعة؛ اليوم 3 (48–72 ساعة) تعديل واحد · تسليم خلال 72 ساعة.</div></details>
           <details><summary>كيف أحصل على مزايا أول 30؟</summary><div class="a">تُقسم الطلبات حسب الترتيب إلى 1–30. الأرقام 1–30 Early Bird تُضاف لها مجانًا كتابة شعار خاص (3 ألوان) وشعار 3D متحرك 5 ثوانٍ إلى 1+1 الأساسي، و. قد يُغلق مبكرًا عند اكتمال 30.</div></details>
           <details><summary>كيف يتم الدفع والفاتورة الضريبية والاسترداد؟</summary><div class="a">بعد تجربته 7 أيام، إذا أعجبك ادفع ₩99,000 (دون ضريبة · US$75 دوليًا) وفق إرشاد البريد الإلكتروني ليبدأ التنفيذ. يمكن إصدار فاتورة ضريبية (شركة أو فرد) برقم 601-03-37655. الاسترداد الكامل متاح قبل التسليم؛ وبعد التسليم تُصحح الروابط الخاطئة والأخطاء المطبعية من إنتاجنا مجانًا دون احتسابها من التعديلات الثلاثة.</div></details>
           <details><summary>ماذا يشمل المنتج 01 بـ99,000 وون بالتحديد؟</summary><div class="a">تشمل الثلاثة: ① بطاقة عمل رقمية بـ15 لغة (الكورية، الإنجليزية، اليابانية، الصينية، الإسبانية، الفرنسية، الهندية، الألمانية، العربية، البرتغالية، الإيطالية، التايلاندية، الإندونيسية، الفيتنامية والهولندية؛ حفظ.vcf، رمز QR) ② مركز روابط (يشمل مركز الروابط ذا 5 قنوات بـ₩30,000 في مكعبنا الرئيسي — YouTube، Instagram، TikTok، Facebook، مدونة/موقع) ③ شعار خاص (3 ألوان) + شعار 3D متحرك 5 ثوانٍ (1–30 Early Bird).</div></details>
@@ -1402,7 +1496,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="td-sec" id="reviews" aria-labelledby="tdReviewsTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">07</span>REVIEWS · تقييمات عملاء حقيقية</p>
+        <p class="kicker"><span class="sec-idx">05</span>REVIEWS · تقييمات عملاء حقيقية</p>
         <h2 id="tdReviewsTitle">تقييمات العملاء · الأسئلة</h2>
         <span class="sec-note">لا ننشر أي تقييم وهمي إطلاقًا. ننشر فقط تقييمات العملاء الذين اكتمل تنفيذهم وتسليمهم بعد التحقق، وعدد «مفيد» يعرض النقرات الحقيقية فقط.</span>
       </div>
@@ -1489,6 +1583,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <p class="td-hold-note" id="tdHoldNote" hidden>المراجعة النهائية جارية. فور الفتح يمكنك طلب تجربة 7 أيام من هذا النموذج مباشرة. المزايا والشروط نفسها عند الفتح. <b>بانتظار الفتح — يُفتح الطلب بعد المراجعة النهائية</b></p>
       <div class="td-pp-box"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Far%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">ادفع الآن عبر PayPal · US$75 <span aria-hidden="true">&#8592;</span></a><p class="td-pp-note">تفضّل الدفع فورًا؟ ادفع مباشرةً عبر PayPal USD في نافذة جديدة. وبعد تأكيد الدفع نكمل فورًا.</p></div>
       <form id="tdForm" novalidate>
+        <input type="hidden" id="tdProduct" name="product" value="">
         <p class="td-grp-lbl">البيانات المطلوبة<span>3</span></p>
         <div class="td-grid">
           <label class="td-field" id="tdFName"><span>الاسم</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
@@ -1561,7 +1656,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "ar", "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "الوقت المتبقي لإغلاق طلب تجربة 7 أيام", "timer_before": "الوقت المتبقي حتى فتح طلب تجربة 7 أيام", "timer_ended": "أُغلق طلب تجربة 7 أيام هذا", "timer_hold": "تجربة 7 أيام بانتظار الفتح · تبدأ بعد المراجعة النهائية", "timer_hold_window": "موعد الافتتاح · يُعلن بعد المراجعة النهائية", "units": ["يوم", "ساعة", "دقيقة", "ثانية"], "now_prefix": "إذا طلبت الآن", "ended_note": "انتهى طلب تجربة 7 أيام هذا. انتظر الطلب التالي.", "day_label": "اليوم {n}", "day_now": "جارٍ الآن", "rev_cap": "3 تعديلات", "rev_n": "{n} تعديلات", "delivery": "التسليم خلال {n} ساعة", "submit": "اطلب تجربة 7 أيام", "sending": "جارٍ الإرسال…", "err_form": "يرجى التحقق من الاسم ووسيلة التواصل والبريد الإلكتروني.", "err_agree": "يرجى تحديد خانة الموافقة للمتابعة.", "err_send": "الإرسال متأخر مؤقتًا. أعد المحاولة أو استخدم إحدى الطرق أدناه.", "f_name": "الاسم", "f_phone": "وسيلة التواصل (رقم الجوال)", "f_email": "البريد الإلكتروني", "f_memo": "ملاحظة", "f_role": "المسمى / تعريف في سطر", "f_brand": "العلامة / اسم النشاط", "f_address": "عنوان النشاط (طريقة الوصول)", "f_kakao": "KakaoTalk / رابط التواصل", "links_legend": "الروابط الخمسة (ما يتوفر لديك)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "المدونة / الموقع", "f_theme": "الثيم المفضل", "theme_default": "اقترح لي", "hold_btn": "بانتظار الفتح — يُفتح الطلب بعد المراجعة النهائية", "hold_note": "المراجعة النهائية جارية. فور الفتح يمكنك طلب تجربة 7 أيام من هذا النموذج مباشرة. المزايا والشروط نفسها عند الفتح.", "review_count": "التقييمات المنشورة {n}", "review_type_review": "تقييم", "review_type_q": "سؤال", "review_anon": "مجهول", "review_helpful": "مفيد", "review_helpful_on": "مفيد ✓", "review_err_content": "اكتب المحتوى.", "review_err_agree": "يرجى تحديد مربع الموافقة.", "review_err_send": "هناك تأخير بسيط الآن. اضغط مرة أخرى أو أرسله بالبريد الإلكتروني.", "review_sending": "جارٍ الإرسال…", "review_submit": "نشر التقييم · السؤال", "review_done": "تم الاستلام. سننشره بعد التحقق.", "lock_before_title": "يُفتح في 23 ديسمبر الساعة 09:00 بتوقيت كوريا", "lock_before_desc": "يُفتح طلب تجربة 7 أيام في 23 ديسمبر الساعة 09:00 (KST). فور الفتح يمكنك الطلب هنا مباشرة.", "lock_ended_title": "أُغلق طلب تجربة 7 أيام هذا", "lock_ended_desc": "انتهى طلب عرض الـ72 ساعة هذا. انتظر الطلب التالي.", "lock_hold_title": "تجربة 7 أيام بانتظار الفتح · تبدأ بعد المراجعة النهائية", "lock_hold_desc": "المراجعة النهائية جارية. فور الفتح يمكنك طلب تجربة 7 أيام من هذا النموذج مباشرة. المزايا والشروط نفسها عند الفتح.", "rev_1": "تعديل واحد", "rev_2": "تعديلان"}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[جرّبه 7 أيام أولًا ثم ادفع] بطاقة عمل رقمية بـ15 لغة + مركز روابط 1+1 للبداية — أول 30", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "نمط الشعار ثلاثي الأبعاد المطلوب: "}};</script>
+<script>window.__SE_TD__ = {"code": "ar", "start": "2026-12-23T09:00:00+09:00", "end": "2027-12-31T23:59:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "الوقت المتبقي لإغلاق طلب تجربة 7 أيام", "timer_before": "الوقت المتبقي حتى فتح طلب تجربة 7 أيام", "timer_ended": "أُغلق طلب تجربة 7 أيام هذا", "timer_hold": "تجربة 7 أيام بانتظار الفتح · تبدأ بعد المراجعة النهائية", "timer_hold_window": "موعد الافتتاح · يُعلن بعد المراجعة النهائية", "units": ["يوم", "ساعة", "دقيقة", "ثانية"], "now_prefix": "إذا طلبت الآن", "ended_note": "انتهى طلب تجربة 7 أيام هذا. انتظر الطلب التالي.", "day_label": "اليوم {n}", "day_now": "جارٍ الآن", "rev_cap": "3 تعديلات", "rev_n": "{n} تعديلات", "delivery": "التسليم خلال {n} ساعة", "submit": "اطلب تجربة 7 أيام", "sending": "جارٍ الإرسال…", "err_form": "يرجى التحقق من الاسم ووسيلة التواصل والبريد الإلكتروني.", "err_agree": "يرجى تحديد خانة الموافقة للمتابعة.", "err_send": "الإرسال متأخر مؤقتًا. أعد المحاولة أو استخدم إحدى الطرق أدناه.", "f_name": "الاسم", "f_phone": "وسيلة التواصل (رقم الجوال)", "f_email": "البريد الإلكتروني", "f_memo": "ملاحظة", "f_role": "المسمى / تعريف في سطر", "f_brand": "العلامة / اسم النشاط", "f_address": "عنوان النشاط (طريقة الوصول)", "f_kakao": "KakaoTalk / رابط التواصل", "links_legend": "الروابط الخمسة (ما يتوفر لديك)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "المدونة / الموقع", "f_theme": "الثيم المفضل", "theme_default": "اقترح لي", "hold_btn": "بانتظار الفتح — يُفتح الطلب بعد المراجعة النهائية", "hold_note": "المراجعة النهائية جارية. فور الفتح يمكنك طلب تجربة 7 أيام من هذا النموذج مباشرة. المزايا والشروط نفسها عند الفتح.", "review_count": "التقييمات المنشورة {n}", "review_type_review": "تقييم", "review_type_q": "سؤال", "review_anon": "مجهول", "review_helpful": "مفيد", "review_helpful_on": "مفيد ✓", "review_err_content": "اكتب المحتوى.", "review_err_agree": "يرجى تحديد مربع الموافقة.", "review_err_send": "هناك تأخير بسيط الآن. اضغط مرة أخرى أو أرسله بالبريد الإلكتروني.", "review_sending": "جارٍ الإرسال…", "review_submit": "نشر التقييم · السؤال", "review_done": "تم الاستلام. سننشره بعد التحقق.", "lock_before_title": "يُفتح في 23 ديسمبر الساعة 09:00 بتوقيت كوريا", "lock_before_desc": "يُفتح طلب تجربة 7 أيام في 23 ديسمبر الساعة 09:00 (KST). فور الفتح يمكنك الطلب هنا مباشرة.", "lock_ended_title": "أُغلق طلب تجربة 7 أيام هذا", "lock_ended_desc": "انتهى طلب عرض الـ72 ساعة هذا. انتظر الطلب التالي.", "lock_hold_title": "تجربة 7 أيام بانتظار الفتح · تبدأ بعد المراجعة النهائية", "lock_hold_desc": "المراجعة النهائية جارية. فور الفتح يمكنك طلب تجربة 7 أيام من هذا النموذج مباشرة. المزايا والشروط نفسها عند الفتح.", "rev_1": "تعديل واحد", "rev_2": "تعديلان"}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[جرّبه 7 أيام أولًا ثم ادفع] بطاقة عمل رقمية بـ15 لغة + مركز روابط 1+1 للبداية — أول 30", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "نمط الشعار ثلاثي الأبعاد المطلوب: "}};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 7일 먼저 써 보고 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 7일 체험 신청 · 후기/질문 ── */
@@ -1734,7 +1829,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     });
   }
 
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건 · 데이터는 reviews.json) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만 · 데이터는 reviews.json) ── */
   var RV = Array.isArray(TD.reviews) ? TD.reviews : [];
   var rvList = document.getElementById('tdReviewItems');
   var rvEmpty = document.getElementById('tdReviewEmpty');
@@ -1879,6 +1974,9 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     b.addEventListener('click', function () {
       if (window.gtag) { try { gtag('event', 'td_apply_click', { code: TD.code }); } catch (e) {} }
       openModal();
+      /* 라인업 카드에서 누른 상품(예: 15개국어 디지털 명함 낱개)을 신청서에 실어 보낸다 */
+      var _pn = document.getElementById('tdProduct');
+      if (_pn) _pn.value = b.getAttribute('data-td-product') || '';
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-td-close]'), function (b) {
@@ -1895,6 +1993,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     if (TD.hold || _ph !== 'live') { tdShowNotice('td', _ph); if (submit) submit.disabled = true; return; }
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
+    var product = g('product');
     var role = g('role'), brand = g('brand'), address = g('address'), kakao = g('kakao');
     var yt = g('youtube'), ig = g('instagram'), tk = g('tiktok'), fb = g('facebook'), web = g('website');
     var themeEl = form.elements.namedItem('theme');
@@ -1916,8 +2015,8 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     var payload = {
       _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
       _gotcha: '',
-      '신청 구분': '에볼브 게이트 1호 7일 체험 신청',
-      '상품': TD.title,
+      '신청 구분': '에볼브 게이트 7일 체험 신청',
+      '상품': (product ? product + ' — ' : '') + TD.title,
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,

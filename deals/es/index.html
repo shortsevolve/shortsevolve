@@ -628,7 +628,7 @@
   .td-motion-more-lbl{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.02em}
   .td-motion-more video{width:min(150px,56%); margin-top:8px}
   .td-gallery-cta{margin-top:16px}
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만) ── */
   .td-reviews{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
   .td-review-list{min-height:180px}
   .td-review-count{margin:0; font-size:11.5px; font-weight:800; color:var(--gold2); letter-spacing:.03em}
@@ -789,6 +789,47 @@
   .cb-go{flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; white-space:nowrap}
   html[data-theme="dark"] .cb-go{color:#14110A}
   @media (max-width:640px){.cb-banner{flex-wrap:wrap; align-items:flex-start; gap:8px 10px; padding:13px}.cb-go{width:100%; min-height:44px}}
+  /* ── 전체 상품 계단 FULL LINEUP (2026-12-26) — 무료 0원 → 1만 → 2만 → 9,800원 → 1호 → 2호 → 3호 (+ 별도 /rescue/ · /deals/seller/) ── */
+  .lineup-sec .ln-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+  .ln-card{position:relative; display:flex; flex-direction:column; gap:5px; padding:16px 15px 14px; border:1px solid var(--goldline); border-radius:18px; background:var(--paper); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); min-width:0; text-align:start; font:inherit; cursor:pointer; transition:transform .18s ease, border-color .18s ease}
+  .ln-card:hover{transform:translateY(-2px); border-color:var(--gold2)}
+  .ln-card:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .ln-badge{align-self:flex-start; display:inline-flex; align-items:center; min-height:22px; padding:0 9px; border-radius:999px; border:1px solid var(--goldline); background:var(--goldsoft); color:var(--gold2); font-size:10px; font-weight:800; letter-spacing:.08em; line-height:1.2; white-space:nowrap; unicode-bidi:isolate}
+  .ln-t{margin:2px 0 0; font-size:15.5px; font-weight:800; line-height:1.38; letter-spacing:-.015em; color:var(--ink); overflow-wrap:anywhere; text-wrap:balance}
+  .ln-desc{margin:0; font-size:12px; font-weight:600; line-height:1.55; color:var(--muted); overflow-wrap:anywhere}
+  .ln-price{margin:auto 0 0; padding-top:10px; font-size:clamp(22px,2.5vw,29px); font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.12; font-variant-numeric:tabular-nums; unicode-bidi:isolate}
+  .ln-price small{font-size:.5em; font-weight:800; letter-spacing:0; color:var(--muted); margin-inline-start:2px}
+  .ln-sub{margin:0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--muted2); overflow-wrap:anywhere}
+  .ln-go{margin-top:10px; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 10px; border-radius:11px; background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#FFF9EB; font-size:12.5px; font-weight:800; line-height:1.3; text-align:center; white-space:normal; overflow-wrap:anywhere}
+  html[data-theme="dark"] .ln-go{color:#14110A}
+  .ln-free{border-style:dashed; background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-hot{border-color:var(--gold2); background:linear-gradient(180deg,var(--goldsoft),var(--paper))}
+  .ln-sep{height:1px; margin:26px 0 18px; background:linear-gradient(90deg,transparent,var(--goldline),transparent)}
+  .ln-subhead{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0 0 10px}
+  .ln-subhead h3{margin:0; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .ln-subhead p{margin:0; font-size:11.5px; font-weight:600; color:var(--muted2)}
+  .ln-subhead-2{margin-top:18px}
+  .lineup-sec .ln-grid-extra{grid-template-columns:minmax(0,1fr)}
+  .ln-card-wide{flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:14px; row-gap:6px}
+  .ln-card-wide .ln-badge{order:0; flex:0 0 auto}
+  .ln-card-wide .ln-t{order:0; flex:1 1 220px; margin:0}
+  .ln-card-wide .ln-price{order:1; margin:0; padding:0; flex:0 0 auto}
+  .ln-card-wide .ln-go{order:2; margin:0; padding:0 14px; flex:0 1 auto}
+  .ln-card-wide .ln-desc{order:4; flex:1 1 100%}
+  .ln-card-wide .ln-sub{order:5; flex:1 1 100%}
+  .ln-rescue{border-style:dashed}
+  @media (max-width:960px){ .lineup-sec .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:560px){
+    .lineup-sec .ln-grid{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ln-card{padding:14px 14px 13px}
+    .ln-card-wide{flex-direction:column; align-items:flex-start}
+    .ln-card-wide .ln-t{flex:0 0 auto}
+    .ln-card-wide .ln-go{width:100%; min-height:44px}
+    .ln-t{font-size:15px}
+    .ln-desc{font-size:12.5px}
+    .ln-sub{font-size:12px}
+    .ln-badge{font-size:10.5px}
+  }
 
   /* ── 5초 3D 모션 로고 쇼케이스 — 업종별 4종 × 모션 3종 × 내 상호 3초 맛보기 ── */
   .mlo-sec{padding-top:6px}
@@ -882,7 +923,7 @@
     "url": "https://shortsevolve.com/deals/es/",
     "priceCurrency": "USD",
     "price": "75",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -940,15 +981,7 @@
       "name": "¿Cómo funciona «pruébalo 7 días y luego paga»?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Al solicitar con $0 por adelantado, primero te abrimos un enlace real de prueba de tu tarjeta digital + hub de enlaces. Úsalo 7 días y paga solo si te gusta. N.º 1–30 early bird: logo exclusivo (3 colores) + logo 3D animado de 5 s gratis. Tras el pago lo completamos 100% a mano y con revisión y lo entregamos por email. El precio de la oferta es ₩99,000 en Corea (US$75 internacional, IVA excluido) y la prueba de 7 días sola no genera ningún cargo."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿En qué se diferencian los beneficios por periodo?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Según el momento en que solicites: día 1 (0–24 h tras abrir) 3 revisiones · entrega en 24 h; día 2 (24–48 h) 2 revisiones · entrega en 48 h; día 3 (48–72 h) 1 revisión · entrega en 72 h."
+        "text": "Al solicitar con $0 por adelantado, primero te abrimos un enlace real de prueba de tu tarjeta digital + hub de enlaces. Úsalo 7 días y paga solo si te gusta. N.º 1–30 early bird: logo exclusivo (3 colores) + logo 3D animado de 5 s gratis. Tras el pago lo completamos 100% a mano y con revisión y lo entregamos por email. El precio es ₩99,000 en Corea (US$75 internacional, IVA excluido) y la prueba de 7 días sola no genera ningún cargo."
       }
     },
     {
@@ -1005,7 +1038,7 @@
     "url": "https://shortsevolve.com/deals/es/#deal2",
     "priceCurrency": "USD",
     "price": "110",
-    "priceValidUntil": "2026-12-26T09:00:00+09:00",
+    "priceValidUntil": "2027-12-31T23:59:00+09:00",
     "validFrom": "2026-12-23T09:00:00+09:00",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -1053,6 +1086,76 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "De gratis (0) a ₩490.000 — todos los productos de un vistazo",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Tarjeta de visita digital en tu idioma (gratis para siempre)",
+      "url": "https://shortsevolve.com/free/?tab=card&lang=es"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Informe de recomendación AI (gratis, 1 min)",
+      "url": "https://shortsevolve.com/check/?lang=es"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tarjeta digital en 15 idiomas (unidad)",
+      "url": "https://shortsevolve.com/deals/es/#lineup"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Tarjeta 15 idiomas + hub de 5 enlaces 1+1",
+      "url": "https://shortsevolve.com/builder/?lang=es&mode=cardhub#cardhub"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Chatbot de consulta AI en 15 idiomas (suscripción)",
+      "url": "https://shortsevolve.com/chatbot/?lang=es"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Paquete completo Starter N.º 1",
+      "url": "https://shortsevolve.com/deals/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "N.º 2 — Escaparate web AI en 15 idiomas",
+      "url": "https://shortsevolve.com/deals/es/#deal2"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "N.º 3 — Cubo completo A–D",
+      "url": "https://shortsevolve.com/builder/?lang=es#cubePicker"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Reparación urgente de vibe coding",
+      "url": "https://shortsevolve.com/rescue/?lang=es"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Invitación vendedor · embajador",
+      "url": "https://shortsevolve.com/deals/seller/?lang=es"
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev">
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -1084,7 +1187,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="hero td-hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">EVOLVE GATE · OFERTA 01 · 72 HORAS · $0 POR ADELANTADO · PRUÉBALO 7 DÍAS</p>
+        <p class="hero-kicker">EVOLVE GATE · OFERTA 01 · $0 POR ADELANTADO · PRUÉBALO 7 DÍAS</p>
         <h1 id="heroTitle">Tarjeta digital en 15 idiomas + hub de enlaces,<br><em>$0 por adelantado</em> · pruébalo 7 días y luego paga</h1>
         <p class="hero-lead"><b>$0 por adelantado</b> · <b>Pruébalo primero 7 días en un enlace real y paga solo si te gusta</b>. Los <b>N.º 1–30</b> early bird reciben un logo exclusivo (3 colores) y un logo 3D animado de 5 segundos gratis. Tras el pago lo completamos 100% a mano y con revisión y lo entregamos por email.</p>
         <div class="hero-tags"><span class="hero-tag">$0 por adelantado</span><span class="hero-tag">Pruébalo 7 días y luego paga</span><span class="hero-tag">N.º 1–30 early bird logo + 3D</span></div>
@@ -1105,6 +1208,40 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       </figure>
     </div>
   </section>
+  <section class="td-sec lineup-sec" id="lineup" aria-label="Escalera completa de productos — de gratis (0) a ₩490.000">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-idx">00</span>FULL LINEUP &middot; 7-DAY TRY, THEN PAY</p>
+        <h2 id="lineupTitle">De gratis (0) a ₩490.000 — todos los productos de un vistazo</h2>
+        <span class="sec-note">Todos: pruébalo 7 días primero y luego paga · $0 por adelantado · IVA excluido</span>
+      </div>
+      <div class="ln-grid">
+      <a class="ln-card ln-free" href="/free/?tab=card&amp;lang=es"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">Tarjeta de visita digital en tu idioma (gratis para siempre)</h3><p class="ln-desc">1 idioma, el tuyo — solo nombre, empresa y presentación</p><p class="ln-price" dir="ltr">Gratis</p><span class="ln-go">Recíbelo gratis →</span></a>
+      <a class="ln-card ln-free" href="/check/?lang=es"><span class="ln-badge" dir="ltr">STEP 0 · FREE</span><h3 class="ln-t">Informe de recomendación AI (gratis, 1 min)</h3><p class="ln-desc">7 preguntas · hoja de puntuación de 100 puntos y hoja de ruta en 3 pasos</p><p class="ln-price" dir="ltr">Gratis</p><span class="ln-go">Recíbelo gratis →</span></a>
+      <button type="button" class="ln-card" data-td-open data-td-product="Tarjeta digital en 15 idiomas (unidad)"><span class="ln-badge" dir="ltr">STEP 1</span><h3 class="ln-t">Tarjeta digital en 15 idiomas (unidad)</h3><p class="ln-desc">Solo tarjeta móvil en 15 idiomas (C-5) — guardar .vcf · código QR</p><p class="ln-price" dir="ltr">$9</p><p class="ln-sub">₩10,000</p><span class="ln-go">Probar 7 días →</span></button>
+      <a class="ln-card" href="/builder/?lang=es&amp;mode=cardhub#cardhub"><span class="ln-badge" dir="ltr">STEP 2</span><h3 class="ln-t">Tarjeta 15 idiomas + hub de 5 enlaces 1+1</h3><p class="ln-desc">Kit inicial autoservicio — configura tú mismo la tarjeta y el hub de 5 canales</p><p class="ln-price" dir="ltr">$19</p><p class="ln-sub">₩20,000</p><span class="ln-go">Probar 7 días →</span></a>
+      <a class="ln-card ln-hot" href="/chatbot/?lang=es"><span class="ln-badge" dir="ltr">STEP 3 · MONTHLY</span><h3 class="ln-t">Chatbot de consulta AI en 15 idiomas (suscripción)</h3><p class="ln-desc">Respuesta automática 24 h en 15 idiomas · 1.000 chats/mes · instalación $0 · una línea de código</p><p class="ln-price" dir="ltr">$7<small>/mo</small></p><p class="ln-sub">6 meses $40 · 1 año $59</p><span class="ln-go">Ver el chatbot →</span></a>
+      <a class="ln-card ln-hot ln-no1" href="#showcase"><span class="ln-badge" dir="ltr">No.1 · STARTER</span><h3 class="ln-t">Paquete completo Starter N.º 1</h3><p class="ln-desc">Tarjeta + hub de enlaces + logo propio (3 colores) + logo 3D animado de 5 s, 100% a mano</p><p class="ln-price" dir="ltr">$75</p><p class="ln-sub">Precio normal $225 · ₩99.000</p><span class="ln-go">Ver detalles →</span></a>
+      <a class="ln-card" href="#deal2"><span class="ln-badge" dir="ltr">No.2 · C BLOCK</span><h3 class="ln-t">N.º 2 — Escaparate web AI en 15 idiomas</h3><p class="ln-desc">Kit autoservicio C (7 módulos) — 1/10 del precio de agencia de ₩1,5 M</p><p class="ln-price" dir="ltr">$110</p><p class="ln-sub">₩150,000</p><span class="ln-go">Ver detalles →</span></a>
+      <a class="ln-card" href="/builder/?lang=es#cubePicker"><span class="ln-badge" dir="ltr">No.3 · COMPLETE</span><h3 class="ln-t">N.º 3 — Cubo completo A–D</h3><p class="ln-desc">Cubo completo de 4 colores: web, vídeo y marketing con AI — 1/10 de ₩4,9 M</p><p class="ln-price" dir="ltr">$359</p><p class="ln-sub">₩490,000</p><span class="ln-go">Ver detalles →</span></a>
+      </div>
+      <div class="ln-sep" aria-hidden="true"></div>
+      <div class="ln-subhead">
+        <h3>Servicio independiente</h3>
+        <p>Un producto independiente, no forma parte del cubo completo N.º 3.</p>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-rescue" href="/rescue/?lang=es"><span class="ln-badge" dir="ltr">RESCUE · INDEPENDENT</span><h3 class="ln-t">Reparación urgente de vibe coding</h3><p class="ln-desc">Error · despliegue · app, 3 niveles — ₩49.000 · ₩149.000 · ₩490.000</p><p class="ln-price" dir="ltr">$59~</p><p class="ln-sub">₩49,000~</p><span class="ln-go">Solicitar reparación →</span></a>
+      </div>
+      <div class="ln-subhead ln-subhead-2">
+        <h3>Invitación de socio</h3>
+      </div>
+      <div class="ln-grid ln-grid-extra">
+      <a class="ln-card ln-card-wide ln-seller" href="/deals/seller/?lang=es"><span class="ln-badge" dir="ltr">PARTNER</span><h3 class="ln-t">Invitación vendedor · embajador</h3><p class="ln-desc">Sin cuota · sin stock — comisión 20–35%, la suscripción del chatbot se paga cada mes</p><p class="ln-price" dir="ltr">Comisión 20–35%</p><p class="ln-sub">Sin cuota · pago mensual de por vida</p><span class="ln-go">Ver la invitación →</span></a>
+      </div>
+    </div>
+  </section>
+
 
   <section class="td-sec mlo-sec" id="logoShowcase" aria-labelledby="mloTitle">
     <div class="wrap">
@@ -1184,7 +1321,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
             <div>
               <p class="td-price-old"><span>Precio normal</span> <s>$225</s></p>
               <p class="td-price-now">$0 por adelantado</p>
-              <p class="td-price-note">Precio oferta $75 (Corea ₩99,000, IVA excluido) · pruébalo 7 días primero y paga si te gusta</p>
+              <p class="td-price-note">Precio $75 (Corea ₩99,000, IVA excluido) · pruébalo 7 días primero y paga si te gusta</p>
             </div>
             <span class="td-save">7 días de prueba, luego paga</span>
           </div>
@@ -1258,59 +1395,17 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     </div>
   </section>
 
-  <section class="td-sec" id="timer" aria-labelledby="tdTimerTitle">
-    <div class="wrap">
-      <div class="td-panel td-timer" id="tdTimer">
-        <p class="td-kicker">72-HOUR COUNTDOWN</p>
-        <h2 id="tdTimerTitle">Tiempo restante para solicitar la prueba de 7 días</h2>
-        <p class="td-timer-window" id="tdTimerWindow" dir="ltr">72 horas desde la apertura (KST)</p>
-        <div class="td-timer-grid" role="timer" aria-live="off"><div class="td-unit"><b class="td-num" id="tdD">00</b><span>días</span></div><div class="td-unit"><b class="td-num" id="tdH">00</b><span>h</span></div><div class="td-unit"><b class="td-num" id="tdM">00</b><span>min</span></div><div class="td-unit"><b class="td-num" id="tdS">00</b><span>s</span></div></div>
-        <div class="td-progress" aria-hidden="true"><i id="tdProg"></i></div>
-        <p class="td-now" id="tdNowLine" hidden><i aria-hidden="true"></i><span>Si solicitas ahora</span> <b id="tdNowDay"></b> · <span id="tdNowRule"></span></p>
-        <p class="td-ended" id="tdEndedNote" hidden>Esta solicitud de prueba de 7 días ha cerrado. Espera la próxima.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="benefits" aria-labelledby="tdDayTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">02</span>DAY 1 · DAY 2 · DAY 3</p>
-        <h2 id="tdDayTitle">Beneficios por periodo — según el momento de solicitud</h2>
-        <span class="sec-note">Las revisiones y el plazo de entrega dependen del momento en que solicites.</span>
-      </div>
-      <div class="td-days">
-        <article class="td-day" data-td-day="1" data-start="2026-12-23T09:00:00+09:00" data-end="2026-12-24T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">Día 1</span><span class="td-now-chip" hidden>En curso</span></div><p class="td-day-rule">3 cambios · Entrega en 24 h</p><p class="td-day-date" dir="ltr">12.23 09:00 – 12.24 09:00</p></article>
-        <article class="td-day" data-td-day="2" data-start="2026-12-24T09:00:00+09:00" data-end="2026-12-25T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">Día 2</span><span class="td-now-chip" hidden>En curso</span></div><p class="td-day-rule">2 cambios · Entrega en 48 h</p><p class="td-day-date" dir="ltr">12.24 09:00 – 12.25 09:00</p></article>
-        <article class="td-day" data-td-day="3" data-start="2026-12-25T09:00:00+09:00" data-end="2026-12-26T09:00:00+09:00"><div class="td-day-top"><span class="td-day-no">Día 3</span><span class="td-now-chip" hidden>En curso</span></div><p class="td-day-rule">1 cambio · Entrega en 72 h</p><p class="td-day-date" dir="ltr">12.25 09:00 – 12.26 09:00</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="td-sec" id="tiers" aria-labelledby="tdTierTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">03</span>FIRST COME · 30</p>
-        <h2 id="tdTierTitle">Primeros 30 · pruébalo 7 días y luego paga · beneficios por tramo</h2>
-        <span class="sec-note">Por orden de solicitud · cierra al completar 30</span>
-      </div>
-      <div class="td-tiers">
-        <article class="td-tier" data-td-tier="1"><div class="td-tier-top"><span class="td-tier-label">Tramo 1</span><span class="td-tier-range">N.º 1–30 · 30 personas</span></div><ul class="td-tier-perks"><li>Base 1+1 (tarjeta digital 15 idiomas + hub de enlaces)</li><li>Diseño de logo exclusivo + logo 3D animado de 5 segundos gratis</li></ul></article>
-      </div>
-    </div>
-  </section>
-
   <section class="td-sec" id="apply" aria-labelledby="tdPayTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">04</span>PRUÉBALO 7 DÍAS Y LUEGO PAGA · $0 POR ADELANTADO</p>
+        <p class="kicker"><span class="sec-idx">02</span>PRUÉBALO 7 DÍAS Y LUEGO PAGA · $0 POR ADELANTADO</p>
         <h2 id="tdPayTitle">Cómo funciona — $0 por adelantado, pruébalo 7 días primero y luego paga</h2>
       </div>
       <div class="td-pay">
         <div class="td-panel td-pay-info">
           <p class="td-pay-desc">Solicita con $0 por adelantado y primero abrimos un enlace real (tu tarjeta digital + hub de enlaces de prueba) para que lo uses 7 días. Pruébalo 7 días y paga solo si te gusta. Primeros 30 (N.º 1–30: logo exclusivo + logo 3D animado de 5 s gratis). Al confirmarse el pago lo completamos 100% a mano y con revisión y lo entregamos por email (no es una herramienta de autoservicio).</p>
           <div class="td-pay-price"><span>7 días de prueba, luego paga</span><b>$0 por adelantado</b><s>$225</s></div>
-          <p class="td-price-note">Precio oferta $75 (Corea ₩99,000, IVA excluido) · pruébalo 7 días primero y paga si te gusta</p>
+          <p class="td-price-note">Precio $75 (Corea ₩99,000, IVA excluido) · pruébalo 7 días primero y paga si te gusta</p>
           <button class="btn" type="button" data-td-open>Pruébalo 7 días primero <span aria-hidden="true">&#8594;</span></button>
           <div class="td-pp-row"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fes%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">Pagar ahora con PayPal · US$75 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">¿Prefieres pagar ahora? Paga al instante con PayPal USD en una ventana nueva. Al confirmarse el pago, continuamos de inmediato.</p></div>
         </div>
@@ -1331,7 +1426,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <section class="td-sec" id="deal2" aria-labelledby="tdDeal2Title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">05</span>Producto 02 · Bloque C · Showroom web AI en 15 idiomas</p>
+        <p class="kicker"><span class="sec-idx">03</span>Producto 02 · Bloque C · Showroom web AI en 15 idiomas</p>
         <h2 id="tdDeal2Title">Producto 02 — Showroom web AI en 15 idiomas: pruebe 7 días primero y pague después</h2>
         <span class="sec-note">Solo el Bloque C — coste 0 y 100% recuperable — sale como producto independiente: el cuerpo del showroom (inicio, productos, FAQ, términos) en 15 idiomas + pagos nacionales e internacionales + tarjeta móvil y hub de enlaces incluidos</span>
       </div>
@@ -1384,12 +1479,11 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     <div class="wrap">
       <div class="faq-wrap">
         <div class="sec-head">
-          <p class="kicker"><span class="sec-idx">06</span>FAQ</p>
+          <p class="kicker"><span class="sec-idx">04</span>FAQ</p>
           <h2 id="faqTitle">Preguntas frecuentes</h2>
         </div>
         <div class="faq">
-          <details><summary>¿Cómo funciona «pruébalo 7 días y luego paga»?</summary><div class="a">Al solicitar con $0 por adelantado, primero te abrimos un enlace real de prueba de tu tarjeta digital + hub de enlaces. Úsalo 7 días y paga solo si te gusta. N.º 1–30 early bird: logo exclusivo (3 colores) + logo 3D animado de 5 s gratis. Tras el pago lo completamos 100% a mano y con revisión y lo entregamos por email. El precio de la oferta es ₩99,000 en Corea (US$75 internacional, IVA excluido) y la prueba de 7 días sola no genera ningún cargo.</div></details>
-          <details><summary>¿En qué se diferencian los beneficios por periodo?</summary><div class="a">Según el momento en que solicites: día 1 (0–24 h tras abrir) 3 revisiones · entrega en 24 h; día 2 (24–48 h) 2 revisiones · entrega en 48 h; día 3 (48–72 h) 1 revisión · entrega en 72 h.</div></details>
+          <details><summary>¿Cómo funciona «pruébalo 7 días y luego paga»?</summary><div class="a">Al solicitar con $0 por adelantado, primero te abrimos un enlace real de prueba de tu tarjeta digital + hub de enlaces. Úsalo 7 días y paga solo si te gusta. N.º 1–30 early bird: logo exclusivo (3 colores) + logo 3D animado de 5 s gratis. Tras el pago lo completamos 100% a mano y con revisión y lo entregamos por email. El precio es ₩99,000 en Corea (US$75 internacional, IVA excluido) y la prueba de 7 días sola no genera ningún cargo.</div></details>
           <details><summary>¿Cómo funcionan los beneficios de los primeros 30?</summary><div class="a">Las solicitudes se dividen en tramos por orden, N.º 1–30. El N.º 1–30 early bird añade gratis un logo exclusivo y un logo 3D animado de 5 s al 1+1 base. Puede cerrar antes al completarse 30.</div></details>
           <details><summary>¿Cómo funcionan el pago, la factura y los reembolsos?</summary><div class="a">Tras probarlo 7 días, cuando te guste paga ₩99,000 (IVA excluido · US$75 internacional) desde la guía por email y empieza la producción. Se puede emitir factura (empresa o particular) con el número de registro 601-03-37655. Hay reembolso total antes de la entrega; tras la entrega, los enlaces erróneos y las erratas de nuestra producción se corrigen gratis sin contar contra las 3 revisiones.</div></details>
           <details><summary>¿Qué incluye exactamente la oferta 01 por ₩99,000?</summary><div class="a">Incluye las tres cosas: ① tarjeta digital en 15 idiomas (coreano, inglés, japonés, chino, español, francés, hindi, alemán, árabe, portugués, italiano, tailandés, indonesio, vietnamita, olandese; guardar.vcf, código QR) ② Hub de enlaces (incluye el hub de 5 canales por ₩30,000 en nuestro Cube principal — YouTube, Instagram, TikTok, Facebook, blog/web) ③ logotipo exclusivo (3 colores) + logo 3D animado de 5 segundos (N.º 1–30 early bird).</div></details>
@@ -1402,7 +1496,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   <section class="td-sec" id="reviews" aria-labelledby="tdReviewsTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">07</span>REVIEWS · Reseñas reales de clientes</p>
+        <p class="kicker"><span class="sec-idx">05</span>REVIEWS · Reseñas reales de clientes</p>
         <h2 id="tdReviewsTitle">Reseñas · preguntas de clientes</h2>
         <span class="sec-note">No publicamos ni una sola reseña falsa. Solo se publican, tras verificación, las reseñas de clientes que han terminado la producción y la entrega; el número de «Útil» muestra solo clics reales.</span>
       </div>
@@ -1489,6 +1583,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <p class="td-hold-note" id="tdHoldNote" hidden>La revisión final está en curso. En cuanto abra, podrás solicitar la prueba de 7 días desde este formulario. Los beneficios y condiciones son los mismos al abrir. <b>En espera — la solicitud abre tras la revisión final</b></p>
       <div class="td-pp-box"><a class="btn btn-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=shortsevolve.ai%40gmail.com&amp;item_name=Shorts%20Evolve%20%C2%B7%2015-Language%20Digital%20Card%20%2B%205-Link%20Hub%201%2B1%20Starter&amp;amount=75.00&amp;currency_code=USD&amp;no_shipping=1&amp;charset=UTF-8&amp;return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2F&amp;cancel_return=https%3A%2F%2Fshortsevolve.com%2Fdeals%2Fes%2F" target="_blank" rel="noopener noreferrer" data-td-paypal="1">Pagar ahora con PayPal · US$75 <span aria-hidden="true">&#8594;</span></a><p class="td-pp-note">¿Prefieres pagar ahora? Paga al instante con PayPal USD en una ventana nueva. Al confirmarse el pago, continuamos de inmediato.</p></div>
       <form id="tdForm" novalidate>
+        <input type="hidden" id="tdProduct" name="product" value="">
         <p class="td-grp-lbl">Datos obligatorios<span>3</span></p>
         <div class="td-grid">
           <label class="td-field" id="tdFName"><span>Nombre</span><input name="name" type="text" maxlength="40" autocomplete="name"></label>
@@ -1561,7 +1656,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   </div>
 </div>
 
-<script>window.__SE_TD__ = {"code": "es", "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "Tiempo restante para solicitar la prueba de 7 días", "timer_before": "Tiempo restante para que abra la solicitud de prueba de 7 días", "timer_ended": "Esta solicitud de prueba de 7 días ha cerrado", "timer_hold": "Prueba de 7 días en espera · abre tras la revisión final", "timer_hold_window": "Calendario de apertura · se anunciará tras la revisión final", "units": ["días", "h", "min", "s"], "now_prefix": "Si solicitas ahora", "ended_note": "Esta solicitud de prueba de 7 días ha cerrado. Espera la próxima.", "day_label": "Día {n}", "day_now": "En curso", "rev_cap": "3 cambios", "rev_n": "{n} cambios", "delivery": "Entrega en {n} h", "submit": "Solicitar la prueba de 7 días", "sending": "Enviando…", "err_form": "Revisa tu nombre, contacto y email.", "err_agree": "Marca la casilla de consentimiento para continuar.", "err_send": "El envío está tardando. Prueba otra vez o usa una de las opciones de abajo.", "f_name": "Nombre", "f_phone": "Teléfono / Mensajería", "f_email": "Email", "f_memo": "Nota", "f_role": "Cargo / presentación breve", "f_brand": "Marca / nombre del negocio", "f_address": "Dirección (cómo llegar)", "f_kakao": "KakaoTalk / enlace de contacto", "links_legend": "5 enlaces (solo los que tengas)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "Blog / sitio web", "f_theme": "Tema preferido", "theme_default": "Recomiéndame uno", "hold_btn": "En espera — la solicitud abre tras la revisión final", "hold_note": "La revisión final está en curso. En cuanto abra, podrás solicitar la prueba de 7 días desde este formulario. Los beneficios y condiciones son los mismos al abrir.", "review_count": "{n} reseñas publicadas", "review_type_review": "Reseña", "review_type_q": "Pregunta", "review_anon": "Anónimo", "review_helpful": "Útil", "review_helpful_on": "Útil ✓", "review_err_content": "Escribe tu mensaje.", "review_err_agree": "Marca la casilla de consentimiento.", "review_err_send": "El envío está demorado. Inténtalo una vez más o envíalo por email.", "review_sending": "Enviando…", "review_submit": "Publicar reseña · pregunta", "review_done": "Recibido. Lo publicaremos tras verificación.", "lock_before_title": "Abre el 23 de diciembre, 09:00 KST", "lock_before_desc": "La solicitud de prueba de 7 días abre el 23 de diciembre a las 09:00 (KST). En cuanto abra, puedes solicitarla aquí mismo.", "lock_ended_title": "Esta solicitud de prueba de 7 días ha cerrado", "lock_ended_desc": "Esta solicitud de la oferta de 72 horas ha cerrado. Espera la próxima.", "lock_hold_title": "Prueba de 7 días en espera · abre tras la revisión final", "lock_hold_desc": "La revisión final está en curso. En cuanto abra, podrás solicitar la prueba de 7 días desde este formulario. Los beneficios y condiciones son los mismos al abrir.", "rev_1": "1 cambio", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[Pruébalo 7 días y luego paga] Tarjeta digital 15 idiomas + Hub de enlaces 1+1 Starter — Primeros 30", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "Estilo de logo 3D preferido: "}};</script>
+<script>window.__SE_TD__ = {"code": "es", "start": "2026-12-23T09:00:00+09:00", "end": "2027-12-31T23:59:00+09:00", "hold": false, "days": [{"n": 1, "start": "2026-12-23T09:00:00+09:00", "end": "2026-12-24T09:00:00+09:00", "revisions": 3, "hours": 24}, {"n": 2, "start": "2026-12-24T09:00:00+09:00", "end": "2026-12-25T09:00:00+09:00", "revisions": 2, "hours": 48}, {"n": 3, "start": "2026-12-25T09:00:00+09:00", "end": "2026-12-26T09:00:00+09:00", "revisions": 1, "hours": 72}], "i18n": {"timer_running": "Tiempo restante para solicitar la prueba de 7 días", "timer_before": "Tiempo restante para que abra la solicitud de prueba de 7 días", "timer_ended": "Esta solicitud de prueba de 7 días ha cerrado", "timer_hold": "Prueba de 7 días en espera · abre tras la revisión final", "timer_hold_window": "Calendario de apertura · se anunciará tras la revisión final", "units": ["días", "h", "min", "s"], "now_prefix": "Si solicitas ahora", "ended_note": "Esta solicitud de prueba de 7 días ha cerrado. Espera la próxima.", "day_label": "Día {n}", "day_now": "En curso", "rev_cap": "3 cambios", "rev_n": "{n} cambios", "delivery": "Entrega en {n} h", "submit": "Solicitar la prueba de 7 días", "sending": "Enviando…", "err_form": "Revisa tu nombre, contacto y email.", "err_agree": "Marca la casilla de consentimiento para continuar.", "err_send": "El envío está tardando. Prueba otra vez o usa una de las opciones de abajo.", "f_name": "Nombre", "f_phone": "Teléfono / Mensajería", "f_email": "Email", "f_memo": "Nota", "f_role": "Cargo / presentación breve", "f_brand": "Marca / nombre del negocio", "f_address": "Dirección (cómo llegar)", "f_kakao": "KakaoTalk / enlace de contacto", "links_legend": "5 enlaces (solo los que tengas)", "f_youtube": "YouTube", "f_instagram": "Instagram", "f_tiktok": "TikTok", "f_facebook": "Facebook", "f_website": "Blog / sitio web", "f_theme": "Tema preferido", "theme_default": "Recomiéndame uno", "hold_btn": "En espera — la solicitud abre tras la revisión final", "hold_note": "La revisión final está en curso. En cuanto abra, podrás solicitar la prueba de 7 días desde este formulario. Los beneficios y condiciones son los mismos al abrir.", "review_count": "{n} reseñas publicadas", "review_type_review": "Reseña", "review_type_q": "Pregunta", "review_anon": "Anónimo", "review_helpful": "Útil", "review_helpful_on": "Útil ✓", "review_err_content": "Escribe tu mensaje.", "review_err_agree": "Marca la casilla de consentimiento.", "review_err_send": "El envío está demorado. Inténtalo una vez más o envíalo por email.", "review_sending": "Enviando…", "review_submit": "Publicar reseña · pregunta", "review_done": "Recibido. Lo publicaremos tras verificación.", "lock_before_title": "Abre el 23 de diciembre, 09:00 KST", "lock_before_desc": "La solicitud de prueba de 7 días abre el 23 de diciembre a las 09:00 (KST). En cuanto abra, puedes solicitarla aquí mismo.", "lock_ended_title": "Esta solicitud de prueba de 7 días ha cerrado", "lock_ended_desc": "Esta solicitud de la oferta de 72 horas ha cerrado. Espera la próxima.", "lock_hold_title": "Prueba de 7 días en espera · abre tras la revisión final", "lock_hold_desc": "La revisión final está en curso. En cuanto abra, podrás solicitar la prueba de 7 días desde este formulario. Los beneficios y condiciones son los mismos al abrir.", "rev_1": "1 cambio", "rev_2": ""}, "samples": {"a": {"card": "/deals/sample-card/?preset=a", "hub": "/deals/sample-hub/?preset=a", "cardImg": "/deals/assets/td-sample-card-a.jpg", "hubImg": "/deals/assets/td-sample-hub-a.jpg"}, "b": {"card": "/deals/sample-card/?preset=b", "hub": "/deals/sample-hub/?preset=b", "cardImg": "/deals/assets/td-sample-card-b.jpg", "hubImg": "/deals/assets/td-sample-hub-b.jpg"}, "c": {"card": "/deals/sample-card/?preset=c", "hub": "/deals/sample-hub/?preset=c", "cardImg": "/deals/assets/td-sample-card-c.jpg", "hubImg": "/deals/assets/td-sample-hub-c.jpg"}, "d": {"card": "/deals/sample-card/?preset=d", "hub": "/deals/sample-hub/?preset=d", "cardImg": "/deals/assets/td-sample-card-d.jpg", "hubImg": "/deals/assets/td-sample-hub-d.jpg"}}, "reviews": [], "title": "[Pruébalo 7 días y luego paga] Tarjeta digital 15 idiomas + Hub de enlaces 1+1 Starter — Primeros 30", "mailSubject": "[7-DAY TRIAL]", "mlo": {"memo": "Estilo de logo 3D preferido: "}};</script>
 
 <script>
 /* ── 1호 72시간 타임딜: 7일 먼저 써 보고 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 7일 체험 신청 · 후기/질문 ── */
@@ -1734,7 +1829,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     });
   }
 
-  /* ── 실제 고객 후기 · 질문 + 도움돼요 (가짜 후기 0건 · 데이터는 reviews.json) ── */
+  /* ── 실제 고객 후기 · 질문 + 도움돼요 (실제 후기만 · 데이터는 reviews.json) ── */
   var RV = Array.isArray(TD.reviews) ? TD.reviews : [];
   var rvList = document.getElementById('tdReviewItems');
   var rvEmpty = document.getElementById('tdReviewEmpty');
@@ -1879,6 +1974,9 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     b.addEventListener('click', function () {
       if (window.gtag) { try { gtag('event', 'td_apply_click', { code: TD.code }); } catch (e) {} }
       openModal();
+      /* 라인업 카드에서 누른 상품(예: 15개국어 디지털 명함 낱개)을 신청서에 실어 보낸다 */
+      var _pn = document.getElementById('tdProduct');
+      if (_pn) _pn.value = b.getAttribute('data-td-product') || '';
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-td-close]'), function (b) {
@@ -1895,6 +1993,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     if (TD.hold || _ph !== 'live') { tdShowNotice('td', _ph); if (submit) submit.disabled = true; return; }
     var g = function (k) { var el = form.elements.namedItem(k); return el && el.value ? el.value.trim() : ''; };
     var name = g('name'), phone = g('phone'), email = g('email'), memo = g('memo');
+    var product = g('product');
     var role = g('role'), brand = g('brand'), address = g('address'), kakao = g('kakao');
     var yt = g('youtube'), ig = g('instagram'), tk = g('tiktok'), fb = g('facebook'), web = g('website');
     var themeEl = form.elements.namedItem('theme');
@@ -1916,8 +2015,8 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     var payload = {
       _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
       _gotcha: '',
-      '신청 구분': '에볼브 게이트 1호 7일 체험 신청',
-      '상품': TD.title,
+      '신청 구분': '에볼브 게이트 7일 체험 신청',
+      '상품': (product ? product + ' — ' : '') + TD.title,
       '성함': name,
       '휴대폰 번호': phone,
       '이메일': email,
