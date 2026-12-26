@@ -1,8 +1,8 @@
 /* =========================================================
-   쇼츠 에볼브 4색 페이지 테마 — 공통 스타일 (2026-12-26 · #118632/#118639/#118644)
+   쇼츠 에볼브 4색 페이지 테마 — 공통 스타일 (2026-12-26 · #118632/#118639/#118644 · #118862)
    연한 그린(light) · 딥 그린(deep) · 크림 골드(cream) · 연한 핑크(pink)
    - 각 페이지의 기본 색은 페이지 원래 CSS 그대로 (html[data-se-theme="기본"]에는 페이지 규칙 없음)
-   - 여기에는 ① 공통 색 토큰(--se-*) ② 상단 3색 버튼 바 ③ 페이지별 "기본이 아닌 3색" 덮어쓰기만 둠
+   - 여기에는 ① 공통 색 토큰(--se-*) ② 상단 4색 버튼 바(현재 색 active 강조) ③ 페이지별 "기본이 아닌 3색" 덮어쓰기만 둠
    ========================================================= */
 
 /* ── ① 4색 토큰 ── */
@@ -43,7 +43,7 @@ html[data-se-theme="pink"]{
   --se-danger:#B03A55; --se-warn:#8A5A00;
 }
 
-/* ── ② 상단 3색 버튼 바 ── */
+/* ── ② 상단 4색 버튼 바 (4색 모두 표시 · 현재 색만 active 강조) ── */
 .se-thbar{
   box-sizing:border-box; display:flex; align-items:center; justify-content:flex-end; gap:8px;
   width:100%; max-width:100%; margin:0; padding:5px 10px; min-height:36px;
@@ -74,11 +74,21 @@ html[data-se-theme="pink"]{
 .se-thbtn:hover{border-color:var(--se-brand2,#A8792A); color:var(--se-brand,#8C6218)}
 .se-thbtn:active{transform:scale(.98)}
 .se-thbtn:focus-visible{outline:2px solid var(--se-brand2,#A8792A); outline-offset:2px}
+/* 지금 선택된 색 — 진한 테두리 + 굵은 글씨(active), #118862 캡처 31547 과 동일한 강조 */
+.se-thbtn.active,.se-thbtn[aria-pressed="true"]{border-color:var(--se-brand,#0B3B2E); color:var(--se-brand,#0B3B2E); font-weight:900; background:var(--se-panel2,#EAF8F1); box-shadow:inset 0 0 0 1px var(--se-brand,#0B3B2E)}
+.se-thbtn.active:hover,.se-thbtn[aria-pressed="true"]:hover{border-color:var(--se-brand,#0B3B2E); color:var(--se-brand,#0B3B2E)}
 @media (max-width:560px){
-  .se-thbar{gap:6px; padding:4px 8px; min-height:34px}
+  .se-thbar{gap:5px; padding:4px 8px; min-height:34px}
   .se-thlab{display:none}
-  .se-thbtn{padding:2px 7px 2px 3px; font-size:10px}
+  .se-thbtns{gap:4px}
+  .se-thbtn{padding:2px 6px 2px 3px; font-size:10px; gap:3px}
   .se-thbtn i{width:12px; height:12px}
+}
+@media (max-width:400px){
+  .se-thbar{padding:4px 6px}
+  .se-thbtns{gap:3px}
+  .se-thbtn{padding:2px 5px 2px 3px; font-size:9.5px; gap:3px}
+  .se-thbtn i{width:11px; height:11px}
 }
 @media (prefers-reduced-motion:reduce){.se-thbtn{transition:none}}
 
@@ -566,3 +576,142 @@ html[data-se-page="free"][data-se-theme="pink"]{
 html[data-se-page="free"][data-se-theme="deep"] .lang-select option{color:#EAFBF3;background:#0B3328}
 html[data-se-page="free"][data-se-theme="cream"] .lang-select option{color:#2B2113;background:#FFFDF7}
 html[data-se-page="free"][data-se-theme="pink"] .lang-select option{color:#3B1F2B;background:#FFFBFB}
+
+/* ── /chatbot/ — 기본 light(민트·딥그린). 나머지: cream · deep · pink (#118862) ── */
+html[data-se-page="chatbot"][data-se-theme="cream"]{
+  --bg:#FBF5E8; --bg-2:#F6ECD7; --surface:#FFFDF7;
+  --ink:#2B2113; --ink-2:#4A3A24; --body:#4A3820; --muted:#7A6440; --faint:#9C8A6A;
+  --line:rgba(140,98,24,.20); --line-2:rgba(140,98,24,.36);
+  --blue:#8C6218; --blue-2:#A8792A; --blue-dark:#7A5210; --blue-soft:#F8EED8; --blue-soft-2:#F2E1BC; --blue-line:#E0CB96;
+  --ok:#0F766E; --ok-soft:#EEF7EF; --ok-line:#BFD9C4;
+  --amber:#B45309; --amber-soft:#FDF3DF; --amber-line:#EFD2A0;
+  --red:#B03A22; --red-soft:#FBEDEA; --red-line:#E8B6AC;
+  --shadow-sm:0 1px 2px rgba(140,98,24,.08);
+  --shadow-md:0 1px 2px rgba(140,98,24,.06),0 18px 40px -22px rgba(120,90,40,.30);
+}
+html[data-se-page="chatbot"][data-se-theme="cream"] body{background:radial-gradient(1100px 400px at 50% -190px,#F6E7C6 0%,rgba(251,245,232,0) 72%) no-repeat,var(--bg)}
+html[data-se-page="chatbot"][data-se-theme="cream"] .head{background:rgba(251,245,232,.88)}
+html[data-se-page="chatbot"][data-se-theme="cream"] .lang-select option,
+html[data-se-page="chatbot"][data-se-theme="cream"] .demo-lang select option{color:#2B2113;background:#FFFDF7}
+html[data-se-page="chatbot"][data-se-theme="cream"] .demo-lang{background:#FFFDF7}
+html[data-se-page="chatbot"][data-se-theme="cream"] .deals-link{background:#FFFDF7}
+html[data-se-page="chatbot"][data-se-theme="cream"] h1 .hl{background:linear-gradient(transparent 64%,rgba(200,150,62,.38) 64%)}
+html[data-se-page="chatbot"][data-se-theme="cream"] .pkg.mid{background:linear-gradient(180deg,#FFFDF7 0%,#FBF3E2 100%)}
+html[data-se-page="chatbot"][data-se-theme="cream"] .pkg.save{background:linear-gradient(180deg,#FFFDF7 0%,#FBEFD3 100%)}
+html[data-se-page="chatbot"][data-se-theme="cream"] .sc-card.inc{background:linear-gradient(180deg,#FFFDF7 0%,#F5F6E8 100%)}
+html[data-se-page="chatbot"][data-se-theme="cream"] .sc-card.exc{background:linear-gradient(180deg,#FFFDF7 0%,#FCF3E2 100%)}
+html[data-se-page="chatbot"][data-se-theme="cream"] input[type=text],
+html[data-se-page="chatbot"][data-se-theme="cream"] input[type=email],
+html[data-se-page="chatbot"][data-se-theme="cream"] input[type=tel],
+html[data-se-page="chatbot"][data-se-theme="cream"] select,
+html[data-se-page="chatbot"][data-se-theme="cream"] textarea{background:#FFFDF7}
+html[data-se-page="chatbot"][data-se-theme="cream"] input::placeholder,
+html[data-se-page="chatbot"][data-se-theme="cream"] textarea::placeholder{color:#9C8A6A}
+html[data-se-page="chatbot"][data-se-theme="cream"] .fm-sumtx,
+html[data-se-page="chatbot"][data-se-theme="cream"] .fm-sumbtn{background:#FFFDF7}
+html[data-se-page="chatbot"][data-se-theme="cream"] .foot{background:#FFFDF7}
+html[data-se-page="chatbot"][data-se-theme="cream"] .ai-trial textarea{background:#FFFDF7}
+html[data-se-page="chatbot"][data-se-theme="cream"] .addon-tag{background:#F3EEDF;border-color:#E0CB96;color:#4A3A24}
+html[data-se-page="chatbot"][data-se-theme="cream"] .pk-feat{background:linear-gradient(135deg,#F8F1E2,#FFFDF7)}
+html[data-se-page="chatbot"][data-se-theme="cream"] .fm-include{background:#F8F1E2}
+html[data-se-page="chatbot"][data-se-theme="cream"] .dp-th{background:#FFFDF7}
+
+html[data-se-page="chatbot"][data-se-theme="deep"]{
+  color-scheme:dark;
+  --bg:#06231C; --bg-2:#041A14; --surface:#07261E;
+  --ink:#EAFBF3; --ink-2:#D6EFE6; --body:#BFE0D2; --muted:#9CC7B6; --faint:#7FAE9C;
+  --line:rgba(242,251,247,.15); --line-2:rgba(242,251,247,.28);
+  --blue:#E5C76B; --blue-2:#34D399; --blue-dark:#E5C76B; --blue-soft:#0B3328; --blue-soft-2:#0F4437; --blue-line:rgba(229,199,107,.32);
+  --ok:#34D399; --ok-soft:rgba(52,211,153,.12); --ok-line:rgba(52,211,153,.34);
+  --amber:#F2C26B; --amber-soft:rgba(242,194,107,.12); --amber-line:rgba(242,194,107,.34);
+  --red:#FF9A8A; --red-soft:rgba(255,154,138,.12); --red-line:rgba(255,154,138,.34);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow-md:0 1px 2px rgba(0,0,0,.35),0 18px 40px -22px rgba(0,0,0,.60);
+}
+html[data-se-page="chatbot"][data-se-theme="deep"] body{background:radial-gradient(1100px 400px at 50% -190px,#0B3B2E 0%,rgba(6,35,28,0) 72%) no-repeat,var(--bg)}
+html[data-se-page="chatbot"][data-se-theme="deep"] .head{background:rgba(6,35,28,.88)}
+html[data-se-page="chatbot"][data-se-theme="deep"] .lang-select option,
+html[data-se-page="chatbot"][data-se-theme="deep"] .demo-lang select option{color:#EAFBF3;background:#0B3328}
+html[data-se-page="chatbot"][data-se-theme="deep"] .demo-lang{background:#0B3328}
+html[data-se-page="chatbot"][data-se-theme="deep"] .deals-link{background:#0B3328}
+html[data-se-page="chatbot"][data-se-theme="deep"] h1 .hl{background:linear-gradient(transparent 64%,rgba(229,199,107,.26) 64%)}
+html[data-se-page="chatbot"][data-se-theme="deep"] .skip{color:#06231C}
+html[data-se-page="chatbot"][data-se-theme="deep"] .mark,
+html[data-se-page="chatbot"][data-se-theme="deep"] .tri .tn,
+html[data-se-page="chatbot"][data-se-theme="deep"] .step b.sn{background:linear-gradient(145deg,#14906E 0%,#082B22 100%);color:#E5C76B}
+html[data-se-page="chatbot"][data-se-theme="deep"] .btn-primary{background:linear-gradient(180deg,#14906E 0%,#0E6B52 100%);color:#F2FBF7}
+html[data-se-page="chatbot"][data-se-theme="deep"] .pkg.mid{background:linear-gradient(180deg,#0B3328 0%,#07261E 100%);box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+html[data-se-page="chatbot"][data-se-theme="deep"] .pkg.save{border-color:#E5C76B;background:linear-gradient(180deg,#0B3328 0%,#122E22 100%);box-shadow:0 24px 50px -32px rgba(0,0,0,.6)}
+html[data-se-page="chatbot"][data-se-theme="deep"] .pkg.save .pkg-tag{background:rgba(229,199,107,.16);border-color:rgba(229,199,107,.5);color:#F2D489}
+html[data-se-page="chatbot"][data-se-theme="deep"] .sc-card.inc{background:linear-gradient(180deg,#07261E 0%,#0A2E24 100%)}
+html[data-se-page="chatbot"][data-se-theme="deep"] .sc-card.exc{background:linear-gradient(180deg,#07261E 0%,#0D2A20 100%)}
+html[data-se-page="chatbot"][data-se-theme="deep"] .sc-card.exc li::before{background:#F2C26B}
+html[data-se-page="chatbot"][data-se-theme="deep"] input[type=text],
+html[data-se-page="chatbot"][data-se-theme="deep"] input[type=email],
+html[data-se-page="chatbot"][data-se-theme="deep"] input[type=tel],
+html[data-se-page="chatbot"][data-se-theme="deep"] select,
+html[data-se-page="chatbot"][data-se-theme="deep"] textarea{background:#0B3328;color:#EAFBF3}
+html[data-se-page="chatbot"][data-se-theme="deep"] input::placeholder,
+html[data-se-page="chatbot"][data-se-theme="deep"] textarea::placeholder{color:#7FAE9C}
+html[data-se-page="chatbot"][data-se-theme="deep"] .fm-sumtx,
+html[data-se-page="chatbot"][data-se-theme="deep"] .fm-sumbtn{background:#0B3328}
+html[data-se-page="chatbot"][data-se-theme="deep"] .fm-ok{color:#D6EFE6}
+html[data-se-page="chatbot"][data-se-theme="deep"] .fm-sumnote{color:#9CC7B6}
+html[data-se-page="chatbot"][data-se-theme="deep"] .foot{background:#041A14}
+html[data-se-page="chatbot"][data-se-theme="deep"] .ai-trial textarea{background:#0B3328}
+html[data-se-page="chatbot"][data-se-theme="deep"] .bizbar{border-color:rgba(229,199,107,.35);background:linear-gradient(135deg,#0B3328,#0E2A22)}
+html[data-se-page="chatbot"][data-se-theme="deep"] .bizbar-k{color:#F2D489}
+html[data-se-page="chatbot"][data-se-theme="deep"] .bizbar-in{background:#07261E;border-color:rgba(229,199,107,.45);color:#EAFBF3}
+html[data-se-page="chatbot"][data-se-theme="deep"] .bizbar-in::placeholder{color:#9CC7B6}
+html[data-se-page="chatbot"][data-se-theme="deep"] .bizbar-hint{color:#9CC7B6}
+html[data-se-page="chatbot"][data-se-theme="deep"] .addon-tag{background:#0B3328;border-color:rgba(52,211,153,.34);color:#D6EFE6}
+html[data-se-page="chatbot"][data-se-theme="deep"] .pk-feat{background:linear-gradient(135deg,#0B3328,#07261E)}
+html[data-se-page="chatbot"][data-se-theme="deep"] .fm-include{background:#0B3328}
+html[data-se-page="chatbot"][data-se-theme="deep"] .codebox{background:#041A14;border-color:#0B3328;color:#BFE0D2}
+html[data-se-page="chatbot"][data-se-theme="deep"] .dp-th{background:#0B3328;border-color:var(--line-2);color:var(--muted)}
+
+html[data-se-page="chatbot"][data-se-theme="pink"]{
+  --bg:#FDF3F5; --bg-2:#FAE8EC; --surface:#FFFBFB;
+  --ink:#3B1F2B; --ink-2:#5A3040; --body:#5E3A48; --muted:#7E5966; --faint:#A98B96;
+  --line:rgba(168,69,106,.20); --line-2:rgba(168,69,106,.36);
+  --blue:#8A3357; --blue-2:#B5547A; --blue-dark:#7E2C4E; --blue-soft:#FBE9EF; --blue-soft-2:#F6D3DE; --blue-line:#EFC3D2;
+  --ok:#0F766E; --ok-soft:#F0F8F3; --ok-line:#BFDCC9;
+  --amber:#A8551A; --amber-soft:#FDF1E6; --amber-line:#EFD0B4;
+  --red:#B03A55; --red-soft:#FBECEF; --red-line:#E8B4C0;
+  --shadow-sm:0 1px 2px rgba(168,69,106,.07);
+  --shadow-md:0 1px 2px rgba(168,69,106,.05),0 18px 40px -22px rgba(120,40,70,.25);
+}
+html[data-se-page="chatbot"][data-se-theme="pink"] body{background:radial-gradient(1100px 400px at 50% -190px,#FBE0E6 0%,rgba(253,243,245,0) 72%) no-repeat,var(--bg)}
+html[data-se-page="chatbot"][data-se-theme="pink"] .head{background:rgba(253,243,245,.88)}
+html[data-se-page="chatbot"][data-se-theme="pink"] .lang-select option,
+html[data-se-page="chatbot"][data-se-theme="pink"] .demo-lang select option{color:#3B1F2B;background:#FFFBFB}
+html[data-se-page="chatbot"][data-se-theme="pink"] .demo-lang{background:#FFFBFB}
+html[data-se-page="chatbot"][data-se-theme="pink"] .deals-link{background:#FFFBFB}
+html[data-se-page="chatbot"][data-se-theme="pink"] h1 .hl{background:linear-gradient(transparent 64%,rgba(210,106,142,.30) 64%)}
+html[data-se-page="chatbot"][data-se-theme="pink"] .pkg.mid{background:linear-gradient(180deg,#FFFBFB 0%,#FCE9EF 100%)}
+html[data-se-page="chatbot"][data-se-theme="pink"] .pkg.save{border-color:#D26A8E;background:linear-gradient(180deg,#FFFBFB 0%,#FCEBF0 100%)}
+html[data-se-page="chatbot"][data-se-theme="pink"] .pkg.save .pkg-tag{background:#FBE0E6;border-color:#F2C3D2;color:#8A3357}
+html[data-se-page="chatbot"][data-se-theme="pink"] .sc-card.inc{background:linear-gradient(180deg,#FFFBFB 0%,#F7F7EF 100%)}
+html[data-se-page="chatbot"][data-se-theme="pink"] .sc-card.exc{background:linear-gradient(180deg,#FFFBFB 0%,#FBF0F2 100%)}
+html[data-se-page="chatbot"][data-se-theme="pink"] input[type=text],
+html[data-se-page="chatbot"][data-se-theme="pink"] input[type=email],
+html[data-se-page="chatbot"][data-se-theme="pink"] input[type=tel],
+html[data-se-page="chatbot"][data-se-theme="pink"] select,
+html[data-se-page="chatbot"][data-se-theme="pink"] textarea{background:#FFFBFB}
+html[data-se-page="chatbot"][data-se-theme="pink"] input::placeholder,
+html[data-se-page="chatbot"][data-se-theme="pink"] textarea::placeholder{color:#A98B96}
+html[data-se-page="chatbot"][data-se-theme="pink"] .fm-sumtx,
+html[data-se-page="chatbot"][data-se-theme="pink"] .fm-sumbtn{background:#FFFBFB}
+html[data-se-page="chatbot"][data-se-theme="pink"] .foot{background:#FFFBFB}
+html[data-se-page="chatbot"][data-se-theme="pink"] .ai-trial textarea{background:#FFFBFB}
+html[data-se-page="chatbot"][data-se-theme="pink"] .addon-tag{background:#FBE9EF;border-color:#EFC3D2;color:#5A3040}
+html[data-se-page="chatbot"][data-se-theme="pink"] .pk-feat{background:linear-gradient(135deg,#FCE9EF,#FFFBFB)}
+html[data-se-page="chatbot"][data-se-theme="pink"] .fm-include{background:#FBE9EF}
+html[data-se-page="chatbot"][data-se-theme="pink"] .dp-th{background:#FFFBFB}
+/* /chatbot/ — 언어 선택 <select> 는 알약(.lang-pick·.demo-lang) 안에서 투명 유지 */
+html[data-se-page="chatbot"][data-se-theme="cream"] .lang-select,
+html[data-se-page="chatbot"][data-se-theme="cream"] .demo-lang select,
+html[data-se-page="chatbot"][data-se-theme="deep"] .lang-select,
+html[data-se-page="chatbot"][data-se-theme="deep"] .demo-lang select,
+html[data-se-page="chatbot"][data-se-theme="pink"] .lang-select,
+html[data-se-page="chatbot"][data-se-theme="pink"] .demo-lang select{background:transparent}

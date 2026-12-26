@@ -492,8 +492,8 @@ html:not([lang="ko"]) .pkg-kicker{letter-spacing:.02em}
 <link rel="dns-prefetch" href="https://www.google-analytics.com">
 <link rel="dns-prefetch" href="https://flowform.to">
 <link rel="dns-prefetch" href="https://pf.kakao.com">
-<link rel="stylesheet" href="/config/se-theme.css?v=20261226a">
-<script src="/config/se-theme.js?v=20261226a"></script>
+<link rel="stylesheet" href="/config/se-theme.css?v=20261226b">
+<script src="/config/se-theme.js?v=20261226b"></script>
 </head>
 <body>
 <main class="card">
@@ -648,8 +648,8 @@ html:not([lang="ko"]) .pkg-kicker{letter-spacing:.02em}
     </a>
   </section>
 
-  <!-- 15개국어 AI 상담·예약 챗봇 연결 배너 -->
-  <a class="cb-banner" href="https://shortsevolve.com/chatbot/" data-link="chatbot">
+  <!-- 15개국어 AI 상담·예약 챗봇 연결 배너 — 누르면 바로 챗봇 창이 열린다 (설명 페이지 이동 없음 · #118876) -->
+  <a class="cb-banner" href="https://shortsevolve.com/chatbot/" data-link="chatbot" aria-haspopup="dialog">
     <span class="cb-ic" aria-hidden="true">💬</span>
     <span class="cb-txt"><b data-i18n="ui.cbTitle">15개국어 AI 상담·예약 챗봇에게 바로 묻기</b><span data-i18n="ui.cbMeta">상담·견적·예약을 15개국어로 · 바로 답변</span></span>
     <span class="cb-go" data-i18n="ui.cbCta">챗봇 열기 →</span>
@@ -873,7 +873,23 @@ html:not([lang="ko"]) .pkg-kicker{letter-spacing:.02em}
 <script src="/config/se-fast.js?v=20261226a" defer></script>
 <script src="/config/se-track.js?v=20261226a" defer></script>
 <script>window.SE_KAKAO_URL='https://pf.kakao.com/_xahqxmX/chat';</script>
-<script src="/config/se-chat.js?v=20261226b" defer></script>
+<script src="/config/se-chat.js?v=20261226c" defer></script>
+<script>
+/* 「챗봇 열기 →」 배너 — /chatbot/ 설명 페이지로 이동하지 않고 그 자리에서 바로 대화창을 연다 (#118876) */
+(function () {
+  'use strict';
+  var banners = document.querySelectorAll('.cb-banner');
+  for (var i = 0; i < banners.length; i++) {
+    banners[i].addEventListener('click', function (ev) {
+      if (window.SE_CHAT && typeof window.SE_CHAT.open === 'function') {
+        ev.preventDefault();
+        window.SE_CHAT.open();
+        try { if (typeof gtag === 'function') gtag('event', 'ceo_chat_open_banner', {}); } catch (e) {}
+      }
+    });
+  }
+})();
+</script>
 
 <script>
 /* 한국어 옵션 라벨 — 한국어 화면이 아니면 방문자 언어로 표기 (2026-12-24) */
@@ -900,5 +916,6 @@ html:not([lang="ko"]) .pkg-kicker{letter-spacing:.02em}
   } catch (e) {}
 })();
 </script>
+<script src="/config/se-kakao.js?v=20261226a" defer></script>
 </body>
 </html>

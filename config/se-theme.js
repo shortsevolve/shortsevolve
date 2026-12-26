@@ -1,11 +1,12 @@
 /* =========================================================
-   쇼츠 에볼브 4색 페이지 테마 — 공통 모듈 (2026-12-26 · #118632/#118639/#118644)
-   - 각 방의 기본 색은 그대로 두고, 상단에 "현재 색을 제외한 나머지 3색" 버튼만 표시
+   쇼츠 에볼브 4색 페이지 테마 — 공통 모듈 (2026-12-26 · #118632/#118639/#118644 · #118862)
+   - 각 방의 기본 색은 그대로 두고, 상단에 4색 버튼을 모두 표시
+   - 지금 선택된 색 버튼에만 active(진한 테두리·굵은 글씨) 강조
    - 연한 그린(light) · 딥 그린(deep) · 크림 골드(cream) · 연한 핑크(pink)
    - 사용법:
        <html lang="ko" data-se-page="magazine" data-se-default="light">
-       <head> ... <link rel="stylesheet" href="/config/se-theme.css?v=20261226a">
-                  <script src="/config/se-theme.js?v=20261226a"></script>
+       <head> ... <link rel="stylesheet" href="/config/se-theme.css?v=20261226b">
+                  <script src="/config/se-theme.js?v=20261226b"></script>
    - 색 규칙은 /config/se-theme.css (html[data-se-page="…"][data-se-theme="…"]) 에 있음
    ========================================================= */
 (function () {
@@ -58,6 +59,7 @@
     try { root.style.colorScheme = th === 'deep' ? 'dark' : 'light'; } catch (e) {}
     if (save) { try { localStorage.setItem(STORE, th); } catch (e) {} }
     paint();
+    try { document.dispatchEvent(new CustomEvent('se-theme-change', { detail: { page: page, theme: th } })); } catch (e) {}
   }
 
   var bar = null, box = null;
@@ -69,15 +71,16 @@
     if (lab) lab.textContent = L[4];
     if (!box) return;
     while (box.firstChild) box.removeChild(box.firstChild);
-    /* 지금 적용된 색(처음엔 방 기본색)은 빼고 나머지 3색 버튼만 */
+    /* 4색 버튼을 모두 표시하고, 지금 적용된 색 버튼에 active(진한 테두리·굵은 글씨) 강조 */
     for (var i = 0; i < THEMES.length; i++) {
       var th = THEMES[i];
-      if (th === current) continue;
+      var on = th === current;
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'se-thbtn notranslate';
+      b.className = 'se-thbtn notranslate' + (on ? ' active' : '');
       b.setAttribute('translate', 'no');
       b.setAttribute('data-se-theme-btn', th);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
       var nm = L[i] || th;
       b.setAttribute('aria-label', nm);
       b.setAttribute('title', nm);
@@ -89,6 +92,7 @@
       b.appendChild(sp);
       b.addEventListener('click', function () {
         var t = this.getAttribute('data-se-theme-btn');
+        if (t === current) return;
         apply(t, true);
         try { if (typeof gtag === 'function') gtag('event', 'se_theme', { page: page, theme: t }); } catch (e) {}
       });

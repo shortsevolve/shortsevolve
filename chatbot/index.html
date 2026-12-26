@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" dir="ltr" data-theme="light" data-cur="ko">
+<html lang="ko" dir="ltr" data-theme="light" data-cur="ko" data-se-page="chatbot" data-se-default="light">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
@@ -573,6 +573,9 @@
 /* 2026-12-26 초경량 로딩 엔진 — 화면에 가까워질 때 아래 섹션을 렌더(DOM·SEO 100% 유지, 디자인 변화 0) */
 main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 640px}
 </style>
+<!-- 4색 페이지 테마 스위치 — /chatbot/ 도 다른 방과 같은 상단 4색 버튼(현재 색 active 강조) 적용 (#118862) -->
+<link rel="stylesheet" href="/config/se-theme.css?v=20261226b">
+<script src="/config/se-theme.js?v=20261226b"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="hd.skip">본문으로 건너뛰기</a>
@@ -2166,5 +2169,6 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
 </script>
 <script src="/config/se-track.js?v=20261226a" defer></script>
 <script src="/config/se-email-i18n.js?v=20261226a" defer></script>
+<script src="/config/se-kakao.js?v=20261226a" defer></script>
 </body>
 </html>

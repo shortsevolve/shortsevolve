@@ -3020,11 +3020,22 @@
     queueDodge();
   }
 
+  /* ── 외부 버튼에서 바로 열기 위한 공개 API (#118876)
+     예) /ceo/ · /card/ 「챗봇 열기 →」 → window.SE_CHAT.open()
+     아직 start() 전이면 pendingOpen 에 기억했다가 start() 직후 연다. */
+  var pendingOpen = false;
+  window.SE_CHAT = {
+    open: function () { if (!panel) { pendingOpen = true; return; } openPanel(); },
+    close: function () { if (panel) closePanel(); },
+    isOpen: function () { return !!(panel && !panel.hidden); }
+  };
+
   /* ── 시작 ─────────────────────────────────────────────── */
   function start() {
     build();
     paintChrome();
     watchBars();
+    if (pendingOpen) { pendingOpen = false; openPanel(); }
 
     // 파트너 페이지(15개국어 전환) 등: 페이지 언어가 바뀌면 즉시 다시 그린다
     try {
