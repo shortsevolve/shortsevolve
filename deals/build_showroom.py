@@ -5432,7 +5432,7 @@ def render_td_page(data, code, slot=None):
 <meta property="og:title" content="{esc(t["html_title"])}">
 <meta property="og:description" content="{esc(t["meta_desc"])}">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{SITE}/deals/assets/starter-time-deal.jpg?v=20261226b">
+<meta property="og:image" content="{SITE}/deals/assets/starter-time-deal.jpg?v=20261226c">
 <meta property="og:locale" content="{OG_LOCALE.get(code, 'en_US')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/markdown" href="https://shortsevolve.com/llms.txt">
@@ -5495,7 +5495,7 @@ def render_td_page(data, code, slot=None):
       <article class="td-card" id="dealCard">
         <div class="td-media">
           <div class="td-media-wrap">
-            <img src="/deals/assets/starter-time-deal.jpg?v=20261226b" alt="{esc(t["title"])}" width="1200" height="630" decoding="async">
+            <img src="/deals/assets/starter-time-deal.jpg?v=20261226c" alt="{esc(t["title"])}" width="1200" height="630" decoding="async">
             <span class="td-media-badge">{esc(t["price_main"])} · {esc(t["deal_label"])}</span>
           </div>
         </div>

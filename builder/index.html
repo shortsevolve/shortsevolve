@@ -130,15 +130,15 @@
           "name": "명함 + 5링크 허브 셀프 키트(20,000원 · $19)는 어떻게 쓰고 결제하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "무료 미리보기로 무료 미리보기를 신청하시면 우리 도메인 미리보기 링크(shortsevolve.com/trial/내주소/)를 열어 드립니다. 무료로 미리 보시고 마음에 드시면 그때 결제(20,000원 · $19, 부가세 별도)하시면 원본 HTML(명함·5링크 허브, .vcf 포함) 전체를 전달(계약 범위 내 상업적 사용권)해 드립니다. 원본 코드 복사·다운로드는 결제 후에만 열립니다. C 블록 15만 원에 포함된 15개국어 쇼룸 본체의 무료 미리보기 후 바로 결제와는 별개입니다."
+            "text": "무료 미리보기를 신청하시면 우리 도메인 미리보기 링크(shortsevolve.com/trial/내주소/)를 열어 드립니다. 무료로 미리 보시고 마음에 드시면 그때 결제(20,000원 · $19, 부가세 별도)하시면 원본 HTML(명함·5링크 허브, .vcf 포함) 전체를 전달(계약 범위 내 상업적 사용권)해 드립니다. 원본 코드 복사·다운로드는 결제 후에만 열립니다. C 블록 15만 원에 포함된 15개국어 쇼룸 본체의 무료 미리보기 후 바로 결제와는 별개입니다."
           }
         },
         {
           "@type": "Question",
-          "name": "무료 미리보기 링크와 원본 파일 인계는 어떻게 되나요?",
+          "name": "무료 미리보기 링크와 완성 HTML 파일 전달은 어떻게 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "무료 미리보기는 신청하신 미리보기 링크 주소로 발급되는 전용 임시 링크(shortsevolve.com/trial/my-showroom/)로 실제 홈페이지처럼 지인·SNS에 공유하며 운영해 보는 방식입니다. 미리보기 기간에는 쇼룸 미리보기·17초 프롬프트 1절·GEO 구조 확인이 열리고, 원본 HTML 파일 다운로드와 전체 코드 복사는 확정·입금 완료 후 제공됩니다. 미확정 시 7일 후 임시 링크만 자동 만료되며, 입금 확정 시 원본 HTML 파일 전체를 계약 범위 내 상업적 사용권으로 인계해 드립니다."
+            "text": "무료 미리보기는 신청하신 미리보기 링크 주소로 발급되는 전용 임시 링크(shortsevolve.com/trial/my-showroom/)로 실제 홈페이지처럼 지인·SNS에 공유하며 운영해 보는 방식입니다. 미리보기 기간에는 쇼룸 미리보기·17초 프롬프트 1절·GEO 구조 확인이 열리고, 원본 HTML 파일 다운로드와 전체 코드 복사는 확정·입금 완료 후 제공됩니다. 미확정 시 7일 후 임시 링크만 자동 만료되며, 입금 확정 시 완성 HTML 파일과 영구 링크를 전달(계약 범위 내 상업적 사용권)해 드립니다."
           }
         },
         {
@@ -146,7 +146,7 @@
           "name": "컴퓨터가 익숙하지 않아도 혼자 쓸 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 화면 위쪽의 4색 큐브 버튼(A·B·C·D) 중 하나를 누르면 그 제품 전용 화면에서 입력·체험·담기를 차례대로 따라 할 수 있습니다. C 블록은 무료 미리보기 전용 임시 링크(shortsevolve.com/trial/my-showroom/)로 먼저 운영해 보시고, 입금 확정 시 원본 HTML 파일 전체와 큰 글씨 안내서 처음_시작하기.html 1장이 함께 제공됩니다. C 탭 안의 [3분 업로드 매뉴얼]에서 내 홈페이지에 올리는 순서도 확인할 수 있습니다."
+            "text": "네. 화면 위쪽의 4색 큐브 버튼(A·B·C·D) 중 하나를 누르면 그 제품 전용 화면에서 입력·체험·담기를 차례대로 따라 할 수 있습니다. C 블록은 무료 미리보기 전용 임시 링크(shortsevolve.com/trial/my-showroom/)로 먼저 운영해 보시고, 입금 확정 시 완성 HTML 파일과 영구 링크, 큰 글씨 안내서 처음_시작하기.html 1장이 함께 제공됩니다. C 탭 안의 [3분 업로드 매뉴얼]에서 내 홈페이지에 올리는 순서도 확인할 수 있습니다."
           }
         },
         {
@@ -658,10 +658,14 @@
     .nx-bar-actions .pay-btn{ min-width:0; flex:1 1 auto; white-space:normal; line-height:1.25; }
     .nx-cube strong{ word-break:break-word; overflow-wrap:anywhere; }
     .nx-cube em{ overflow-wrap:anywhere; }
+    .nx-cube .nxc-desc, .nx-cube .nxc-desc *{ word-break:break-word; overflow-wrap:anywhere; }
+    .nx-cube{ height:auto; }
     select{ max-width:100%; text-overflow:ellipsis; }
     @media (max-width:640px){
-      .bi-lang{ max-width:96px; }
+      .bi-lang{ max-width:116px; }
+      .bi-lang select{ max-width:100px; }
       .nx-cube strong{ font-size:clamp(11px,3.1vw,13px); }
+      .nx-cube .nxc-desc{ font-size:10px; line-height:1.45; }
     }
     @media (max-width:520px){
       .topbar .nav{ flex-wrap:wrap; row-gap:4px; }
@@ -737,7 +741,7 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
           <li class="nx-point">
             <span class="nxp-n" aria-hidden="true">③</span>
             <div>
-              <strong class="nxp-t">먼저 7일 써 보고 결정</strong>
+              <strong class="nxp-t">무료 미리보기 후 바로 결제</strong>
               <p class="nxp-d">결제 없이 <b>무료로 먼저 돌려 보고</b> 마음에 들 때만 확정하세요.</p>
             </div>
           </li>
@@ -1396,7 +1400,7 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
     <div class="sec-head">
       <p class="kicker">C 블록 · 무료 미리보기 링크 &amp; 3-MINUTE UPLOAD MANUAL</p>
       <h2 id="hUpload">7일은 전용 임시 링크로, 입금 확정 후 원본 HTML로 내 홈페이지에</h2>
-      <p>미리보기 기간에는 저희가 발급하는 전용 임시 링크(<b>shortsevolve.com/trial/my-showroom/</b>)로 실제 홈페이지처럼 지인·SNS에 공유하며 운영해 보세요. 만족 후 입금 확정 시 원본 HTML 파일 전체를 100% 넘겨드립니다. 사진은 <b>이미지 주소 URL 또는 가벼운 용량</b>을 권장합니다.</p>
+      <p>미리보기 기간에는 저희가 발급하는 전용 임시 링크(<b>shortsevolve.com/trial/my-showroom/</b>)로 실제 홈페이지처럼 지인·SNS에 공유하며 운영해 보세요. 만족 후 입금 확정 시 완성 HTML 파일과 영구 링크를 전달(계약 범위 내 상업적 사용권)해 드립니다. 사진은 <b>이미지 주소 URL 또는 가벼운 용량</b>을 권장합니다.</p>
       <ul class="ug-prep" aria-label="업로드 준비물과 순서 요약">
         <li><b>준비물</b><span>체험 중 — 브랜드·상품 정보 + 이미지 주소 URL · 입금 확정 후 — 원본 쇼룸 HTML 파일 1개 · 도메인 또는 호스팅 계정</span></li>
         <li><b>걸리는 시간</b><span>임시 링크 신청 1분 · 원본 HTML 붙여 넣기 3분</span></li>
@@ -1439,7 +1443,7 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
           <ol class="ug-steps ug-flow">
             <li><span class="ug-num">1</span><div><strong>무료 미리보기 신청</strong><p>STEP 1에 브랜드·상품·판매가를 넣고, <b>STEP 2</b>의 [🚀 무료 미리보기 신청]을 누르면 입력하신 미리보기 링크 주소(영문 소문자·숫자·하이픈, 예: my-showroom)로 전용 임시 링크(shortsevolve.com/trial/my-showroom/)를 만들어 이메일로 보내드립니다. 사진은 이미지 주소 URL 또는 가벼운 용량을 권장합니다.</p></div></li>
             <li><span class="ug-num">2</span><div><strong>7일 동안 임시 링크로 공유·운영</strong><p>실제 홈페이지처럼 지인·SNS에 공유해 보세요. 미리보기 기간에는 쇼룸 미리보기·프롬프트 1절·GEO 구조 확인이 열리고, 원본 HTML 다운로드·전체 코드 복사는 확정·입금 후 제공됩니다. 미확정 시 7일 후 임시 링크가 자동 만료됩니다.</p></div></li>
-            <li><span class="ug-num">3</span><div><strong>입금 확정 → 완성 HTML 파일 전달(계약 범위 내 상업적 사용권)</strong><p>만족하셨다면 주문서를 보내 주세요. 이메일로 PayPal USD 결제 링크 또는 국내 계좌이체 입금 안내를 회신해 드리고, 입금이 확인되면 원본 HTML 파일 전체(15개국어 쇼룸 + GEO JSON-LD)를 100% 넘겨드립니다.</p></div></li>
+            <li><span class="ug-num">3</span><div><strong>입금 확정 → 완성 HTML 파일 전달(계약 범위 내 상업적 사용권)</strong><p>만족하셨다면 주문서를 보내 주세요. 이메일로 PayPal USD 결제 링크 또는 국내 계좌이체 입금 안내를 회신해 드리고, 입금이 확인되면 완성 HTML 파일과 영구 링크(15개국어 쇼룸 + GEO JSON-LD)를 전달(계약 범위 내 상업적 사용권)해 드립니다.</p></div></li>
           </ol>
           <p class="ug-tip">📄 입금 확정 후에는 큰 글씨 안내서 <b>처음_시작하기.html</b> 1장도 함께 드립니다. <a class="ug-doc-link" href="처음_시작하기.html" target="_blank" rel="noopener noreferrer">📖 지금 바로 열어 보기 →</a></p>
         </section>
@@ -1639,9 +1643,9 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
       <details class="faq-item"><summary>4색 큐브 A·B·C·D 가격은 얼마인가요?</summary><p>A 영상 설계 키트는 편당 4만 원(0–5초 훅 무료 30% 체험), B 5채널 최적화는 채널당 1만 원, C 15개국어 쇼룸 빌더는 15만 원(무료 미리보기 후 바로 결제), D 5대 글로벌 몰(아마존 US·월마트·알리바바닷컴·라쿠텐·쇼피) 입점·피드는 몰당 1만 원 · 5대 몰 전체 5만 원입니다. C 블록 15만 원은 대행가 150만 원의 1/10 셀프 키트로, 홈피 3만 + C-2(쇼룸 본체 전체 15개국어 번역) 7만 + 국내결제 1만 + 해외결제 1만 + 모바일 명함 1만 + 링크허브 1만 + C-7 전용 로고·5초 3D 모션 로고 1만 = 15만 원이며 C-7 전용 로고 제작 + 5초 3D 모션 로고(정식 대행 10만 원)와 모바일 명함+링크허브 1+1 셀프 키트(20,000원 · 15개국어)가 포함됩니다. C-2 7만 원은 명함·허브가 아니라 쇼룸 본체 전체(홈·상품·FAQ·약관)의 15개국어 번역이고, 셀프 키트 20,000원은 명함·링크허브 2종의 15개국어라 범위가 다릅니다. 각각 따로, 또는 원하는 조합으로 살 수 있고, 넷을 모두 담으면 A+B+C+D 완전체 큐브 49만 원(A 6편 24만 + B 5채널 5만 + C 15만 + D 5몰 5만) — 대행가(490만 원: A 6편 240만 + B 5채널 50만 + C 풀 150만 + D 5몰 50만)의 1/10 셀프 키트이며, C-7 전용 로고 제작 + 살아 움직이는 5초 3D 모션 로고(10만 원)가 포함됩니다. 부가세는 별도입니다.</p></details>
       <details class="faq-item"><summary>C 블록 15만 원에는 무엇이 포함되나요? C-2 15개국어 7만 원은 무엇인가요?</summary><p>C 블록(15만 원)은 대행가 150만 원의 1/10 셀프 키트입니다. 홈피 3만 + <strong>C-2(쇼룸 본체 전체 15개국어 번역) 7만</strong> + 국내결제 1만 + 해외결제 1만 + 모바일 명함 1만 + 링크허브 1만 + <strong>C-7 전용 로고·5초 3D 모션 로고 1만</strong> = 15만 원으로, <strong>모바일 명함+링크허브 1+1 셀프 키트(20,000원 · 15개국어)</strong>가 포함됩니다. C-2 7만 원은 명함·허브가 아니라 쇼룸 본체 전체(홈·상품·FAQ·약관)의 15개국어 번역이고, 셀프 키트 20,000원은 명함·링크허브 2종의 15개국어라 범위가 다릅니다. 무료 미리보기 후 바로 결제 뒤 입금 확정 시 완성 HTML 파일 전체를 전달(계약 범위 내 상업적 사용권)합니다.</p></details>
       <details class="faq-item"><summary>A+B+C+D 완전체 큐브에 C-7 전용 로고·5초 3D 모션 로고가 포함되나요?</summary><p>네. A+B+C+D 완전체 큐브(49만 원)에는 <strong>C-7 전용 로고 제작 + 살아 움직이는 5초 3D 모션 로고</strong>가 포함됩니다. 완전체 큐브는 A 6편·B 5채널·C 15개국어 쇼룸 빌더(7종)·D 5대 몰 전체 구성이며, 대행가(490만 원)의 1/10 셀프 키트입니다.</p></details>
-      <details class="faq-item"><summary>명함 + 5링크 허브 셀프 키트(20,000원 · $19)는 어떻게 쓰고 결제하나요?</summary><p>무료 미리보기로 <strong>무료 미리보기</strong>를 신청하시면, 우리 도메인 미리보기 링크(<strong>shortsevolve.com/trial/내주소/</strong>)를 열어 드립니다. 무료로 미리 보시고 마음에 드시면 그때 <strong>결제(20,000원 · $19, 부가세 별도)</strong>하시면 원본 HTML(명함·5링크 허브, .vcf 포함) 전체를 전달(계약 범위 내 상업적 사용권)해 드립니다. 원본 코드 복사·다운로드는 결제 후에만 열립니다. (C 블록 15만 원에 포함된 15개국어 쇼룸 본체의 무료 미리보기 후 바로 결제와는 별개입니다.)</p></details>
-      <details class="faq-item"><summary>무료 미리보기 링크와 원본 파일 인계는 어떻게 되나요?</summary><p>무료 미리보기는 신청하신 미리보기 링크 주소로 발급되는 <strong>전용 임시 링크(shortsevolve.com/trial/my-showroom/)</strong>로 실제 홈페이지처럼 지인·SNS에 공유하며 운영해 보는 방식입니다. 미리보기 기간에는 쇼룸 미리보기·17초 프롬프트 1절·GEO 구조 확인이 열리고, <strong>원본 HTML 파일 다운로드·전체 코드 복사는 확정·입금 완료 후 제공</strong>됩니다. 사진은 이미지 주소 URL 또는 가벼운 용량을 권장합니다. 7일 안에 확정하지 않으시면 임시 링크만 자동 만료되고, 입금 확정 시 원본 HTML 파일 전체를 계약 범위 내 상업적 사용권으로 넘겨드립니다.</p></details>
-      <details class="faq-item"><summary>설치와 운영은 어떻게 하나요?</summary><p>무료 미리보기는 전용 임시 링크로 운영해 보시고(사진은 이미지 주소 URL 또는 가벼운 용량 권장), 만족 후 입금 확정 시 원본 HTML 파일 전체를 100% 넘겨드립니다. 입금 확정 후 받은 15개국어 단일 HTML 쇼룸과 JSON-LD를 호스팅에 올리면 바로 공개됩니다. C 탭 안의 [3분 업로드 매뉴얼]에서 카페24·아임웹·일반 호스팅에 올리는 순서를 확인할 수 있습니다. 설치된 쇼룸과 연결된 결제·예약 링크는 방문객이 24시간 언제든 주문·안내를 받을 수 있게 돌아가지만, 상품 등록·홍보·고객 응대는 구매자가 직접 운영합니다. 원본 HTML과 함께 큰 글씨 안내서 <strong>처음_시작하기.html</strong>(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 들어 있습니다.</p></details>
+      <details class="faq-item"><summary>명함 + 5링크 허브 셀프 키트(20,000원 · $19)는 어떻게 쓰고 결제하나요?</summary><p><strong>무료 미리보기</strong>를 신청하시면, 우리 도메인 미리보기 링크(<strong>shortsevolve.com/trial/내주소/</strong>)를 열어 드립니다. 무료로 미리 보시고 마음에 드시면 그때 <strong>결제(20,000원 · $19, 부가세 별도)</strong>하시면 원본 HTML(명함·5링크 허브, .vcf 포함) 전체를 전달(계약 범위 내 상업적 사용권)해 드립니다. 원본 코드 복사·다운로드는 결제 후에만 열립니다. (C 블록 15만 원에 포함된 15개국어 쇼룸 본체의 무료 미리보기 후 바로 결제와는 별개입니다.)</p></details>
+      <details class="faq-item"><summary>무료 미리보기 링크와 완성 HTML 파일 전달은 어떻게 되나요?</summary><p>무료 미리보기는 신청하신 미리보기 링크 주소로 발급되는 <strong>전용 임시 링크(shortsevolve.com/trial/my-showroom/)</strong>로 실제 홈페이지처럼 지인·SNS에 공유하며 운영해 보는 방식입니다. 미리보기 기간에는 쇼룸 미리보기·17초 프롬프트 1절·GEO 구조 확인이 열리고, <strong>원본 HTML 파일 다운로드·전체 코드 복사는 확정·입금 완료 후 제공</strong>됩니다. 사진은 이미지 주소 URL 또는 가벼운 용량을 권장합니다. 7일 안에 확정하지 않으시면 임시 링크만 자동 만료되고, 입금 확정 시 완성 HTML 파일과 영구 링크를 전달(계약 범위 내 상업적 사용권)해 드립니다.</p></details>
+      <details class="faq-item"><summary>설치와 운영은 어떻게 하나요?</summary><p>무료 미리보기는 전용 임시 링크로 운영해 보시고(사진은 이미지 주소 URL 또는 가벼운 용량 권장), 만족 후 입금 확정 시 완성 HTML 파일과 영구 링크를 전달(계약 범위 내 상업적 사용권)해 드립니다. 입금 확정 후 받은 15개국어 단일 HTML 쇼룸과 JSON-LD를 호스팅에 올리면 바로 공개됩니다. C 탭 안의 [3분 업로드 매뉴얼]에서 카페24·아임웹·일반 호스팅에 올리는 순서를 확인할 수 있습니다. 설치된 쇼룸과 연결된 결제·예약 링크는 방문객이 24시간 언제든 주문·안내를 받을 수 있게 돌아가지만, 상품 등록·홍보·고객 응대는 구매자가 직접 운영합니다. 원본 HTML과 함께 큰 글씨 안내서 <strong>처음_시작하기.html</strong>(① 복사할 곳 ② 붙여 넣을 곳 ③ 자주 막히는 3가지)이 들어 있습니다.</p></details>
       <details class="faq-item"><summary>결제와 환불은 어떻게 되나요?</summary><p>해외는 PayPal USD, 국내는 계좌이체·세금계산서(부가세 별도)로 결제합니다. 주문서를 보내면 이메일로 결제 링크 또는 입금 안내를 회신해 드립니다. 디지털 콘텐츠로 다운로드·열람·이용 개시 전에는 청약철회와 전액 환불이 가능하고, 개시 후에는 청약철회 및 환불이 제한됩니다. 상품에 하자가 있거나 약정한 내용과 다르면 환불 또는 재제공해 드립니다.</p></details>
       <details class="faq-item"><summary>쇼츠 에볼브, 에볼브 게이트와는 어떤 관계인가요?</summary><p>넥스트 에볼브(Next Evolve)는 쇼츠 에볼브의 3번째 트랙(셀프서브 4색 큐브 디지털 쇼룸·마케팅 키트)입니다. 쇼츠 에볼브의 진입 체급은 0원 무료 진단·무료 GEO 전자명함(에볼브 링크) → 1만 원 정밀 GEO 진단(크몽·재능넷) → 99,000원 스타터(에볼브 게이트) 순이고, 넥스트 에볼브는 그 위에서 대행가 490만 원 풀 세팅을 1/10인 49만 원에 직접 만드는 셀프 완전체 트랙입니다. 트랙 1 정식 대행(AI 전문 영상 스튜디오 · 쇼츠 에볼브) 및 트랙 2 쇼룸 포털(에볼브 게이트)과 별도로 운영되며, 메인·B2B 페이지에는 직접 연결하지 않습니다.</p></details>
       <details class="faq-item"><summary>AI 상담 챗봇은 무료로 포함되나요? 선택 옵션인가요?</summary><p>기본 포함이 아닌 선택 옵션입니다. 원하시면 15개국어 AI 상담 챗봇 구독(1개월 9,800원 · 6개월 54,000원 · 1년 79,000원 · 부가세 별도)을 함께 추가하실 수 있습니다. 자세한 내용과 무료 미리보기 신청은 /chatbot/에서 안내합니다.</p></details>
@@ -4708,7 +4712,7 @@ CLOSE_SCRIPT + '\n' +
       els.prompt3.textContent = state.aUnlocked ? state.prompts[2] : promptTeaser(state.prompts[2]);
     }
 
-    /* GEO는 안내·구조 확인만 공개 — 전체 JSON-LD 원문은 확정·입금 후 원본 HTML과 함께 인계 */
+    /* GEO는 안내·구조 확인만 공개 — 전체 JSON-LD 원문은 확정·입금 후 완성 HTML 파일과 함께 전달 */
     function geoTeaser(d) {
       var faqN = (d.i18n.ko.faq || []).length;
       var offer = d.priceParsed
@@ -5937,7 +5941,7 @@ CLOSE_SCRIPT + '\n' +
             hk += '<div class="om-box"><strong>🌍 PayPal USD 결제 — US$19</strong><br>' + esc(name) + ' 님, 결제는 아래 버튼으로 새 창에서 <b>US$19</b> 바로 진행됩니다. 결제가 확인되면 원본 HTML 파일(명함·5링크 허브) 전체와 처음_시작하기 안내서를 전달(계약 범위 내 상업적 사용권)해 드립니다.<div style="margin-top:8px"><a class="pay-btn intl" href="' + esc(linkK) + '" target="_blank" rel="noopener noreferrer" style="min-height:44px;font-size:13px">PayPal · US$19 바로 결제 (새 창) →</a></div><span style="color:var(--muted)">PayPal Business · Merchant ID <code>' + esc(midK) + '</code></span></div>';
           } else {
             var aK = cfgK.account || {};
-            hk += '<div class="om-box"><strong>🇰🇷 국내 계좌이체 · 세금계산서 안내</strong><br>입금이 확인되면 원본 HTML 파일(명함·5링크 허브) 전체 인계 안내를 <b>' + esc(email) + '</b>로 보내드립니다.' +
+            hk += '<div class="om-box"><strong>🇰🇷 국내 계좌이체 · 세금계산서 안내</strong><br>입금이 확인되면 완성 HTML 파일(명함·5링크 허브)과 영구 링크 전달 안내를 <b>' + esc(email) + '</b>로 보내드립니다.' +
               (aK.accountNumber ? '<div class="om-bank">입금처 <code>' + esc(aK.bankName || '') + ' ' + esc(aK.accountNumber) + '</code> · 예금주 ' + esc(aK.holder || '') + '<br>입금자명은 성함과 같게 적어 주세요 · 금액 <b>20,000원</b> (부가세 별도)</div>' : '') +
               (biz ? '<br>세금계산서는 입력하신 사업자 정보(' + esc(biz) + ')로 발행됩니다.' : '<br>세금계산서가 필요하시면 회신 시 사업자번호를 알려 주세요.') + '</div>';
           }
