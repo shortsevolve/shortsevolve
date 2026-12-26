@@ -828,6 +828,28 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://shortsevolve.com/deals/seller/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/seller/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/seller/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/seller/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/seller/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/seller/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/seller/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/seller/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/seller/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/seller/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/seller/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/seller/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/seller/?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/seller/?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/seller/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/seller/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/seller/"/>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://shortsevolve.com/deals/wish/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/wish/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/wish/?lang=en"/>
