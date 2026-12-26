@@ -254,7 +254,13 @@
     a.hub-chat .hc-go{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 11px;border-radius:10px;background:var(--accent);color:var(--accent-text);font-size:11.5px;font-weight:820;white-space:nowrap}
     @media (max-width:380px){a.hub-chat{flex-wrap:wrap}a.hub-chat .hc-go{width:100%;min-height:44px}}
 
-  </style>
+      /* 2026-12-26 루나 ㉚차 M7 — 도어 카드 텍스트 가로 잘림·아랍어 줄높이 수정 */
+    .door{overflow-wrap:anywhere;min-width:0}
+    .door .dt{word-break:break-word}
+    .door .body,.door-body,.door .dk,.door .dd{min-width:0}
+    html[lang="ar"] .door .dt,html[lang="ar"] .door .dd{line-height:1.45}
+    html[dir="rtl"] .door::before{display:none} /* RTL에서 장식 광택이 가로 스크롤 폭을 키우지 않도록 */
+</style>
 <link rel="preconnect" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://se-chatbot-ai.shortsevolve-ai.workers.dev">
 <link rel="preconnect" href="https://www.googletagmanager.com">

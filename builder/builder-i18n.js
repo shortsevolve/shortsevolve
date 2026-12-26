@@ -118,9 +118,10 @@
   style.textContent =
     '.bi-lang{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:4px 8px;border:1px solid rgba(20,36,30,.18);border-radius:999px;background:#fff;flex:none;min-width:0}' +
     '.bi-lang-ic{font-size:12px;line-height:1;flex:none}' +
-    '.bi-lang select{border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:800;color:#14322a;max-width:98px;padding:0;margin:0;outline:none;cursor:pointer}' +
+    '.bi-lang select{border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:800;color:#14322a;max-width:98px;padding:0;margin:0;outline:none;cursor:pointer;text-overflow:ellipsis}' +
+    'select{max-width:100%;text-overflow:ellipsis}' +
     '.bi-lang select option{color:#14322a;background:#fff}' +
-    '@media(max-width:640px){.bi-lang{margin-left:4px;padding:3px 5px;max-width:92px}.bi-lang select{font-size:10.5px;max-width:62px}}' +
+    '@media(max-width:640px){.bi-lang{margin-left:4px;padding:3px 5px;max-width:96px}.bi-lang select{font-size:10.5px;max-width:62px}}' +
     'html[dir="rtl"] .bi-lang{margin-left:0;margin-right:10px}' +
     'html:not([lang="ko"]) .nx-hero-title,html:not([lang="ko"]) .nx-hero-title .h1-line,html:not([lang="ko"]) .nx-hero-title .h1-keep{white-space:normal !important;word-break:normal !important;overflow-wrap:anywhere;max-width:100%;min-width:0}' +
     'html:not([lang="ko"]) .nx-points,html:not([lang="ko"]) .nx-points *{max-width:100%;word-break:normal;overflow-wrap:anywhere}' +
