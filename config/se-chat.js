@@ -60,6 +60,27 @@
   };
   function liveCta() { return LIVE_CTA[LANG] || LIVE_CTA.en; }
 
+  /* 🗣️ 15개국어 실시간 통번역 1:1 채팅(/live/) 바로가기 — 15개국어 (#118351·#118380·#118430) */
+  var TRANS_L10N = {
+    ko: { t: '사장님과 1:1 통번역 채팅', s: '15개국어 실시간 자동 통번역 · 원문+번역 함께' },
+    en: { t: '1:1 translated chat with the owner', s: 'Live auto-translation in 15 languages · original + translation' },
+    ja: { t: 'オーナーと1:1 自动翻訳チャット', s: '15言語リアルタイム自動翻訳・原文＋訳文' },
+    zh: { t: '与老板 1:1 自动翻译聊天', s: '15种语言实时自动翻译 · 原文＋译文' },
+    es: { t: 'Chat 1:1 traducido con el propietario', s: 'Traducción automática en vivo en 15 idiomas · original + traducción' },
+    fr: { t: 'Chat 1:1 traduit avec le responsable', s: 'Traduction auto en direct en 15 langues · original + traduction' },
+    hi: { t: 'मालिक से 1:1 अनुवादित चैट', s: '15 भाषाओं में रीयल-टाइम ऑटो अनुवाद · मूल + अनुवाद' },
+    de: { t: 'Übersetzungs-Chat 1:1 mit dem Inhaber', s: 'Live-Auto-Übersetzung in 15 Sprachen · Original + Übersetzung' },
+    ar: { t: 'دردشة مترجَمة 1:1 مع صاحب المتجر', s: 'ترجمة تلقائية فورية بـ15 لغة · الأصل + الترجمة' },
+    pt: { t: 'Chat 1:1 traduzido com o responsável', s: 'Tradução automática ao vivo em 15 idiomas · original + tradução' },
+    it: { t: 'Chat 1:1 tradotto con il titolare', s: 'Traduzione automatica live in 15 lingue · originale + traduzione' },
+    th: { t: 'แชทแปลภาษา 1:1 กับเจ้าของร้าน', s: 'แปลอัตโนมัติ 15 ภาษาแบบเรียลไทม์ · ต้นฉบับ + คำแปล' },
+    id: { t: 'Chat terjemahan 1:1 dengan pemilik', s: 'Terjemahan otomatis langsung 15 bahasa · asli + terjemahan' },
+    vi: { t: 'Chat dịch 1:1 với chủ cửa hàng', s: 'Dịch tự động 15 ngôn ngữ theo thời gian thực · gốc + bản dịch' },
+    nl: { t: 'Vertaalde 1:1-chat met de eigenaar', s: 'Live automatische vertaling in 15 talen · origineel + vertaling' }
+  };
+  function transT() { return TRANS_L10N[LANG] || TRANS_L10N.en; }
+  function transLiveHref() { return '/live/?lang=' + encodeURIComponent(LANG); }
+
   /* 하단 전환 버튼 바 — 1:1 실시간 채팅 · 카카오톡(ko) / WhatsApp(해외) · 전화(tel:) — 15개국어 */
   var CONV_L10N = {
     ko: { group: '사람과 바로 연결', live: '1:1 실시간 채팅', kakao: '카카오톡', wa: 'WhatsApp', tel: '전화 연결' },
@@ -1534,6 +1555,15 @@
     '.sechat-read{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:4px 10px;border-radius:999px;border:1px solid rgba(229,199,107,.45);background:rgba(229,199,107,.1);color:#F6E7B8;font-family:inherit;font-size:11px;font-weight:800;line-height:1.2;cursor:pointer}' +
     '.sechat-read:hover{background:rgba(229,199,107,.2)}' +
     '.sechat-read:focus-visible{outline:2px solid #E5C76B;outline-offset:2px}' +
+    '.sechat-transcta{display:flex;align-items:center;gap:9px;margin-top:2px;padding:10px 12px;border-radius:14px;border:1px solid rgba(229,199,107,.6);background:linear-gradient(135deg,rgba(229,199,107,.2),rgba(52,211,153,.14));color:#F6E7B8;text-decoration:none}' +
+    '.sechat-transcta:hover{filter:brightness(1.08)}' +
+    '.sechat-transcta:focus-visible{outline:2px solid #E5C76B;outline-offset:2px}' +
+    '.sechat-transcta-ic{flex:0 0 auto;font-size:16px;line-height:1}' +
+    '.sechat-transcta-tx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}' +
+    '.sechat-transcta-tx strong{font-size:12.5px;font-weight:900;color:#F6E7B8;line-height:1.3}' +
+    '.sechat-transcta-tx span{font-size:11px;color:#B5DCCE;line-height:1.35}' +
+    '.sechat-transcta-ar{flex:0 0 auto;color:#E5C76B;font-weight:800}' +
+    '.sechat-plusmenu .sechat-plus-trans{display:flex;align-items:center;gap:6px;width:100%;min-height:38px;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:700;background:rgba(229,199,107,.16);border:1px solid rgba(229,199,107,.45);color:#F6E7B8;text-decoration:none;box-sizing:border-box}' +
     '.sechat-leadcta{display:flex;flex-direction:column;gap:6px;margin-top:2px}' +
     '.sechat-leadbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:42px;padding:9px 12px;border-radius:12px;border:1px solid #E5C76B;background:linear-gradient(135deg,#E5C76B,#C9A24D);color:#14251E;font-family:inherit;font-size:12.5px;font-weight:900;line-height:1.3;cursor:pointer}' +
     '.sechat-leadbtn:hover{filter:brightness(1.06)}' +
@@ -1726,6 +1756,12 @@
     quickBtn.id = 'sechatPlusQuick';
     quickBtn.addEventListener('click', function () { closePlusMenu(); showQuickCats(); });
     plusMenu.appendChild(quickBtn);
+    var transLink = el('a', 'sechat-plus-i sechat-plus-trans');
+    transLink.id = 'sechatPlusTrans';
+    transLink.href = transLiveHref();
+    transLink.innerHTML = '<span aria-hidden="true">🌐</span> <span class="sechat-plus-trans-t"></span>';
+    transLink.querySelector('.sechat-plus-trans-t').textContent = transT().t;
+    plusMenu.appendChild(transLink);
     plusMenu.appendChild(convBar);
     plusBtn.addEventListener('click', function (ev) { if (ev) ev.stopPropagation(); togglePlusMenu(); });
     document.addEventListener('click', function (ev) {
@@ -1782,6 +1818,10 @@
       footLiveEl.querySelector('.sechat-foot-tx').textContent = (cn > 1) ? ct.live : liveCta();
       footLiveEl.setAttribute('aria-label', c.foot);
     }
+    var tcta = panel.querySelector('#sechatTransCta');
+    if (tcta) { var trT = transT(); var ts1 = tcta.querySelector('strong'); var ts2 = tcta.querySelector('.sechat-transcta-tx span'); if (ts1) ts1.textContent = trT.t; if (ts2) ts2.textContent = trT.s; tcta.href = transLiveHref(); }
+    var ptl = panel.querySelector('#sechatPlusTrans .sechat-plus-trans-t');
+    if (ptl) ptl.textContent = transT().t;
     function convLink(id, href, label) {
       var node = panel.querySelector('#' + id);
       if (!node) return;
@@ -1996,6 +2036,15 @@
     hello.className += ' sechat-msg--hello';
     if (root) { root.setAttribute('data-root', '1'); root.removeAttribute('data-active'); }
     crumbs();
+    // 🌐 사장님과 1:1 통번역 채팅 — 첫 화면 바로가기
+    var tr = transT();
+    var cta = el('a', 'sechat-blk sechat-transcta');
+    cta.id = 'sechatTransCta';
+    cta.href = transLiveHref();
+    cta.innerHTML = '<span class="sechat-transcta-ic" aria-hidden="true">🌐</span><span class="sechat-transcta-tx"><strong></strong><span></span></span><span class="sechat-transcta-ar" aria-hidden="true">→</span>';
+    cta.querySelector('strong').textContent = tr.t;
+    cta.querySelector('.sechat-transcta-tx span').textContent = tr.s;
+    bodyEl.appendChild(cta);
     scrollToMsg(hello);
   }
 
@@ -2430,6 +2479,18 @@
       'message': built.ownerSummary.text,
       'language': LANG
     };
+    /* #118430 — 사장님 메일 쌍방 통번역: [한국어 번역] + [고객 원문] 함께 */
+    if (built.bilingual && built.bilingual.ready) {
+      var bi = built.bilingual, kto = bi.translated_ko || {}, ori = bi.original || {};
+      body['🇰🇷 한국어 번역 · 원하는 품목·목적'] = kto.topic || '-';
+      body['🇰🇷 한국어 번역 · 희망 일정·수량'] = kto.when || '-';
+      if (kto.note) body['🇰🇷 한국어 번역 · 남긴 메모'] = kto.note;
+      body['🌐 고객 원문 (' + leadLangName() + ')'] = [
+        ori.topic ? '품목·목적: ' + ori.topic : '',
+        ori.when ? '일정·수량: ' + ori.when : '',
+        ori.note ? '메모: ' + ori.note : ''
+      ].filter(Boolean).join('\n') || '-';
+    }
     return fetch(cfg.form, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (o) { return { ok: !!(r.ok && String(o.success) !== 'false'), data: o }; }); });
   }
@@ -2511,6 +2572,7 @@
         built = {
           ai: !!wd.ai, summary: wd.summary || loc.summary, suggestedReply: wd.suggestedReply || loc.suggestedReply,
           customerSummary: wd.customerSummary || loc.customerSummary, ownerSummary: wd.ownerSummary,
+          bilingual: wd.bilingual || null,
           delivery: wd.delivery || { owner: 'none', customer: 'none' }
         };
         var trW = leadTranscript();
@@ -2808,7 +2870,10 @@
     if (fn) { try { fn(); } catch (e) {} }
   }
   function openLiveChat() {
+    /* #118520 — ＋ 메뉴 「1:1 실시간 채팅」 → 15개국어 실시간 통번역 1:1 채팅(/live/)으로 바로 연결.
+       손님은 자기 언어로 말하고, 사장님에게는 한국어 번역으로 보이며, 첫 메시지 때 사장님 전용 입장 링크가 메일로 간다. */
     closePanel();
+    try { window.location.href = transLiveHref(); return; } catch (e) {}
     ensureTawk(function () {
       try { if (window.Tawk_API.showWidget) window.Tawk_API.showWidget(); } catch (e) {}
       try { window.Tawk_API.maximize(); } catch (e) {}

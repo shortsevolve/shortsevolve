@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0B3B2E">
+<meta name="robots" content="noindex, nofollow">
+<meta name="google" content="notranslate">
+<meta name="description" content="사장님이 한국어로 쓴 답장을 고객 언어로 번역해 [번역 + 한국어 원문] 이메일 본문으로 만들어 주는 통번역 답장기.">
+<title>통번역 이메일 답장기 — 쇼츠 에볼브</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B3B2E'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23FFFFFF'%3ESE%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--bg:#E9F2EE;--panel:#fff;--ink:#0D211B;--muted:#5B7269;--faint:#8AA198;--line:rgba(13,33,27,.12);--brand:#0B3B2E;--brand2:#0F5A45;--mint:#34D399;--gold:#E5C76B;--me1:#0B6B4F;--me2:#0E8A63;
+    --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:radial-gradient(1100px 600px at 15% -10%,#DDF0E7 0%,#E9F2EE 60%,#E3EEE9 100%);-webkit-text-size-adjust:100%}
+  button,input,select,textarea{font-family:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px}
+  .hd{display:flex;align-items:center;gap:10px;color:var(--brand);font-weight:900;font-size:13px;letter-spacing:.01em}
+  .hd .se{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-size:12px}
+  h1{margin:12px 0 6px;font-size:25px;letter-spacing:-.02em;line-height:1.25}
+  .lead{margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--muted)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 14px 34px -24px rgba(11,59,46,.4)}
+  .card + .card{margin-top:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row > .f{flex:1 1 210px}
+  .f{margin-bottom:12px}
+  .f:last-child{margin-bottom:0}
+  label{display:block;font-size:12.5px;font-weight:800;color:var(--brand);margin-bottom:5px}
+  .hint{font-weight:600;color:var(--faint);font-size:11.5px}
+  input[type=email],input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.5;background:#fff;color:var(--ink);outline:none}
+  textarea{resize:vertical;min-height:96px}
+  input:focus,select:focus,textarea:focus{border-color:var(--me2);box-shadow:0 0 0 3px rgba(14,138,99,.15)}
+  .big{width:100%;min-height:52px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--me1),#12A476);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+  .big:disabled{opacity:.6;cursor:default}
+  .big.ghost{background:#fff;color:#0B5B43;border:1px solid var(--me2)}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btns a,.btns button{flex:1 1 190px;min-height:46px;border-radius:13px;border:1px solid var(--me2);background:linear-gradient(135deg,var(--me1),#12A476);color:#fff;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;padding:0 12px}
+  .btns .sec{background:#fff;color:#0B5B43}
+  .out{margin-top:14px}
+  .out h2{margin:0 0 8px;font-size:15px}
+  pre.body{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.65;margin:0;padding:14px;border-radius:14px;background:#F3F8F6;border:1px solid var(--line);max-height:520px;overflow:auto}
+  .err{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#FDECEC;border:1px solid #F3B4B4;color:#8C1D18;font-size:13px;font-weight:700}
+  .ok{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#EAF8F1;border:1px solid #9FD6C0;color:#0B5B43;font-size:13px;font-weight:700}
+  .foot{margin-top:18px;font-size:12px;color:var(--faint);line-height:1.6}
+  .foot a{color:var(--brand)}
+  .langtag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(11,59,46,.08);color:#27524A;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd"><span class="se" aria-hidden="true">SE</span><span class="notranslate" translate="no">Shorts Evolve · 통번역 이메일 답장기</span></div>
+  <h1>한국어로 쓰면, 고객 언어로 번역된 답장 메일이 됩니다</h1>
+  <p class="lead">사장님 답장(한국어)을 고객 언어로 번역해 <b>[고객 언어 번역 + 한국어 원문]</b> 본문을 만들고, 메일 앱으로 바로 보낼 수 있어요.</p>
+
+  <div class="card">
+    <div class="row">
+      <div class="f">
+        <label for="toEmail">고객 이메일 <span class="hint">(메일 앱으로 바로 보내기 · 선택)</span></label>
+        <input id="toEmail" type="email" inputmode="email" placeholder="customer@example.com" autocomplete="off">
+      </div>
+      <div class="f">
+        <label for="toLang">고객 언어</label>
+        <select id="toLang">
+          <option value="en" selected>English</option>
+          <option value="ja">日本語</option>
+          <option value="zh">中文</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="hi">हिन्दी</option>
+          <option value="de">Deutsch</option>
+          <option value="ar">العربية</option>
+          <option value="pt">Português</option>
+          <option value="it">Italiano</option>
+          <option value="th">ไทย</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="nl">Nederlands</option>
+          <option value="ko">한국어</option>
+        </select>
+      </div>
+    </div>
+    <div class="f">
+      <label for="orig">고객이 보낸 원문 <span class="hint">(붙여넣으면 한국어 번역도 함께 보여 드려요 · 선택)</span></label>
+      <textarea id="orig" placeholder="고객이 보낸 메일을 그대로 붙여넣으세요"></textarea>
+    </div>
+    <div class="f">
+      <label for="reply">사장님 답장 (한국어) <span class="hint">*</span></label>
+      <textarea id="reply" placeholder="예: 안녕하세요, 문의해 주셔서 감사합니다. 30초 홍보 영상은 80만 원부터 시작하고, 작업 기간은 5일입니다."></textarea>
+    </div>
+    <div class="f">
+      <label for="subj">메일 제목 (한국어 · 선택)</label>
+      <input id="subj" type="text" maxlength="120" placeholder="비워 두면 'Reply from Shorts Evolve' 로 들어갑니다">
+    </div>
+    <button class="big" id="go" type="button">번역해서 답장 만들기</button>
+    <p class="err" id="err" hidden></p>
+  </div>
+
+  <div class="card out" id="outCard" hidden>
+    <h2>완성된 메일 본문</h2>
+    <pre class="body" id="bodyOut"></pre>
+    <div class="btns">
+      <a id="mailBtn" href="#">✉️ 메일 앱으로 보내기</a>
+      <button class="sec" id="copyBody" type="button">📋 본문 복사</button>
+      <button class="sec" id="copySubj" type="button">제목 복사</button>
+    </div>
+    <p class="ok" id="okMsg" hidden></p>
+  </div>
+
+  <p class="foot">
+    · 답장 본문은 <b>[고객 언어 번역]</b> 아래 <b>[한국어 원문]</b> 순서로 들어가고, 고객 원문을 붙여넣었다면 맨 아래에 <b>[고객 원문 · 한국어 번역]</b> 도 함께 붙습니다.<br>
+    · 실시간 통번역 채팅으로 손님과 바로 대화하려면 → <a href="/live/">15개국어 실시간 통번역 1:1 채팅</a>
+  </p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://se-chatbot-ai.shortsevolve-ai.workers.dev';
+  var NAMES = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', es: 'Español', fr: 'Français', hi: 'हिन्दी', de: 'Deutsch', ar: 'العربية', pt: 'Português', it: 'Italiano', th: 'ไทย', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', nl: 'Nederlands' };
+  var $ = function (id) { return document.getElementById(id); };
+  var last = null;
+
+  function tr(text, from, to) {
+    return fetch(API + '/email-translate', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text, from: from, to: to })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok) throw new Error((d && d.error) || 'translate_failed');
+      return d.translated_text || '';
+    });
+  }
+  function showErr(msg) { var e = $('err'); e.textContent = msg; e.hidden = false; }
+  function clearErr() { $('err').hidden = true; }
+
+  function build() {
+    clearErr(); $('okMsg').hidden = true;
+    var reply = ($('reply').value || '').trim();
+    var orig = ($('orig').value || '').trim();
+    var subjKo = ($('subj').value || '').trim();
+    var lang = $('toLang').value || 'en';
+    if (!reply) { showErr('사장님 답장(한국어)을 먼저 적어 주세요.'); $('reply').focus(); return; }
+    if (lang === 'ko') {
+      finish({ lang: lang, replyKo: reply, replyTr: reply, orig: orig, origKo: '', subjKo: subjKo, subjTr: subjKo, subject: subjKo || 'Reply from Shorts Evolve' });
+      return;
+    }
+    var btn = $('go'); btn.disabled = true; btn.textContent = '번역 중…';
+    var jobs = [tr(reply, 'ko', lang)];
+    jobs.push(orig ? tr(orig, lang, 'ko') : Promise.resolve(''));
+    jobs.push(subjKo ? tr(subjKo, 'ko', lang) : Promise.resolve(''));
+    Promise.all(jobs).then(function (res) {
+      btn.disabled = false; btn.textContent = '번역해서 답장 만들기';
+      finish({ lang: lang, replyKo: reply, replyTr: res[0], orig: orig, origKo: res[1], subjKo: subjKo, subjTr: res[2], subject: (subjKo ? (res[2] || subjKo) : 'Reply from Shorts Evolve') });
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = '번역해서 답장 만들기';
+      showErr('번역 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  function finish(d) {
+    var L = NAMES[d.lang] || d.lang;
+    var parts = [];
+    parts.push('[' + L + ' translation]');
+    parts.push(d.replyTr);
+    parts.push('');
+    parts.push('— — —');
+    parts.push('[한국어 원문]');
+    parts.push(d.replyKo);
+    if (d.orig) {
+      parts.push('');
+      parts.push('— — —');
+      parts.push('[고객 원문 (' + L + ') · 한국어 번역]');
+      parts.push(d.origKo || '(번역 없음)');
+      parts.push('');
+      parts.push('[고객 원문 · 원문 그대로]');
+      parts.push(d.orig);
+    }
+    var body = parts.join('\n');
+    $('bodyOut').textContent = body;
+    $('outCard').hidden = false;
+    last = { body: body, subject: d.subject };
+    var email = ($('toEmail').value || '').trim();
+    $('mailBtn').href = 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(body);
+    $('mailBtn').textContent = email ? ('✉️ ' + email + ' 로 메일 앱 열기') : '✉️ 메일 앱으로 보내기 (받는 사람 입력)';
+    try { $('outCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+
+  function copy(txt, okMsg) {
+    var done = function () { var m = $('okMsg'); m.textContent = okMsg; m.hidden = false; setTimeout(function () { m.hidden = true; }, 2200); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, fallback); }
+      else fallback();
+    } catch (e) { fallback(); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e2) {}
+        document.body.removeChild(ta); done();
+      } catch (e3) {}
+    }
+  }
+  $('go').addEventListener('click', build);
+  $('copyBody').addEventListener('click', function () { if (last) copy(last.body, '✓ 본문을 복사했어요. 메일에 붙여넣으세요.'); });
+  $('copySubj').addEventListener('click', function () { if (last) copy(last.subject, '✓ 제목을 복사했어요: ' + last.subject); });
+})();
+</script>
+</body>
+</html>
