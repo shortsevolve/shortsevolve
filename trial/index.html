@@ -625,7 +625,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   /* ── pay links ── */
   function paypalUrl() {
     var isCard = type === 'card';
-    var amount = isCard ? '75.00' : '103.00';
+    var amount = isCard ? '75.00' : '110.00';
     var item = isCard
       ? ('Shorts Evolve Trial · 1+1 Card + Link Hub (' + brandName + ')')
       : 'Shorts Evolve · 15-Language AI Web Showroom (C Block)';
@@ -920,7 +920,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     var subj = '[체험 링크 · 입금 확인 요청] ' + brandName + ' · ' + (type === 'card' ? '1호 1+1' : '2호 쇼룸');
     var body = '체험 링크: https://shortsevolve.com/trial/' + slug + '/\n'
       + '상품: ' + (type === 'card' ? '1호 · 15개국어 디지털 명함 + 5링크 허브 1+1 스타터' : '2호 · 15개국어 AI 웹 쇼룸 (C 블록) 셀프 키트') + '\n'
-      + '입금 금액: ' + (type === 'card' ? '99,000원 (부가세 별도 · 해외 US$75)' : '140,000원 (부가세 별도 · 해외 US$103)') + '\n'
+      + '입금 금액: ' + (type === 'card' ? '99,000원 (부가세 별도 · 해외 US$75)' : '150,000원 (부가세 별도 · 해외 US$110)') + '\n'
       + '입금자명: \n세금계산서 발행 정보(선택): ';
     $('bankMail').setAttribute('href', 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body));
   })();
@@ -938,12 +938,12 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     btn.disabled = true; btn.textContent = T.paypalSending;
     msg.hidden = true;
     var payload = {
-      _subject: '[체험 링크 · PayPal USD 결제 요청] ' + brandName + ' · 2호 쇼룸 140,000원',
+      _subject: '[체험 링크 · PayPal USD 결제 요청] ' + brandName + ' · 2호 쇼룸 150,000원',
       _gotcha: '',
       '접수 유형': '체험 링크 만료 · PayPal USD 결제 요청 (2호 쇼룸)',
       '브랜드': brandName,
       '체험 링크': 'https://shortsevolve.com/trial/' + slug + '/',
-      '상품': '2호 · 15개국어 AI 웹 쇼룸 (C 블록) 셀프 키트 — 140,000원 (부가세 별도)',
+      '상품': '2호 · 15개국어 AI 웹 쇼룸 (C 블록) 셀프 키트 — 150,000원 (부가세 별도)',
       '이메일': email,
       email: email,
       '접수 경로': location.href

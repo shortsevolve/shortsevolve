@@ -4977,7 +4977,7 @@ def render_td_page(data, code, slot=None):
 
     page_url = f"{SITE}{page_path}"
     pp1_url = paypal_direct_url(td.get("deal_usd", 75), PAYPAL_ITEM_1, f"{SITE}/deals/", page_url)
-    pp2_url = paypal_direct_url(slot2.get("price_usd", 103), PAYPAL_ITEM_2, f"{SITE}/deals/showroom-72h/", page_url) if slot2 else ""
+    pp2_url = paypal_direct_url(slot2.get("price_usd", 110), PAYPAL_ITEM_2, f"{SITE}/deals/showroom-72h/", page_url) if slot2 else ""
     pp1_row = (f'<div class="td-pp-row"><a class="btn btn-paypal" href="{esc(pp1_url)}" target="_blank" rel="noopener noreferrer" data-td-paypal="1">{esc(t["paypal_cta_1"])} <span aria-hidden="true">{arrow}</span></a>'
                f'<p class="td-pp-note">{esc(t.get("paypal_note", ""))}</p></div>')
     pp2_row = (f'<div class="td-pp-row"><a class="btn btn-paypal" href="{esc(pp2_url)}" target="_blank" rel="noopener noreferrer" data-td-paypal="2">{esc(t["paypal_cta_2"])} <span aria-hidden="true">{arrow}</span></a>'
@@ -5667,19 +5667,19 @@ def render_showroom_slot_page(data, slot):
     p_img_local = p_img.replace(SITE, "") if p_img.startswith(SITE) else p_img
     p_price = _td_money(slot.get("price_krw"), "ko")
     p_regular = _td_money(slot.get("price_regular_krw"), "ko")
-    pp2_url = paypal_direct_url(slot.get("price_usd", 103), PAYPAL_ITEM_2, f"{SITE}/deals/showroom-72h/", f"{SITE}/deals/showroom-72h/")
+    pp2_url = paypal_direct_url(slot.get("price_usd", 110), PAYPAL_ITEM_2, f"{SITE}/deals/showroom-72h/", f"{SITE}/deals/showroom-72h/")
 
     faq = [
         ("2호 15개국어 AI 웹 쇼룸은 무엇인가요?",
-         "홈·상품·FAQ·약관으로 이루어진 쇼룸 본체를 한국어 포함 15개국어로 만들고, 국내 결제(스마트스토어·계좌이체)와 해외 결제(PayPal), 모바일 명함·5링크 허브, GEO 구조화(JSON-LD·llms.txt·hreflang)까지 한 번에 세팅해 드리는 셀프 키트입니다. 140,000원(부가세 별도)이며 대행가 140만 원의 1/10입니다."),
+         "홈·상품·FAQ·약관으로 이루어진 쇼룸 본체를 한국어 포함 15개국어로 만들고, 국내 결제(스마트스토어·계좌이체)와 해외 결제(PayPal), 모바일 명함·5링크 허브, C-7 전용 로고 제작·5초 3D 모션 로고, GEO 구조화(JSON-LD·llms.txt·hreflang)까지 한 번에 세팅해 드리는 셀프 키트입니다. 150,000원(부가세 별도)이며 대행가 150만 원의 1/10입니다."),
         ("72시간 먼저 써 보고 결제는 어떻게 하나요?",
-         "선결제 0원으로 체험을 신청하시면 우리 도메인의 전용 체험 링크(shortsevolve.com/trial/내주소/)를 72시간(3일) 동안 열어 드립니다. 기간 안에 먼저 써 보시고 마음에 드실 때 140,000원을 결제하시면 원본 HTML 파일 전체와 영구 링크를 100% 인계해 드립니다."),
+         "선결제 0원으로 체험을 신청하시면 우리 도메인의 전용 체험 링크(shortsevolve.com/trial/내주소/)를 72시간(3일) 동안 열어 드립니다. 기간 안에 먼저 써 보시고 마음에 드실 때 150,000원을 결제하시면 원본 HTML 파일 전체와 영구 링크를 100% 인계해 드립니다."),
         ("체험 기간에는 무엇이 잠기나요?",
          "체험 중에는 원본 HTML 다운로드와 전체 코드 복사가 잠깁니다. 우리 도메인 체험 링크 안에서 쇼룸 화면·15개국어 전환·결제 동선을 모두 써 보실 수 있고, 결제가 확인되면 원본 HTML 전체·큐브 계정·처음_시작하기 안내서를 드립니다."),
         ("체험 만료가 가까워지면 알려 주나요?",
          "네. 체험 만료 24시간 전과 1시간 전에 신청하신 이메일로 만료 임박 알림을 보내 드립니다. 알림을 받으신 뒤 기간 안에 결제하시면 작성하신 내용 그대로 이어서 인계해 드립니다."),
         ("1호 스타터와 어떻게 다른가요?",
-         "1호는 15개국어 디지털 명함 + 링크허브(24시간 먼저 써 보고 결제 · 99,000원 대행 / 셀프 20,000원)이고, 2호는 C 블록 쇼룸 본체까지 통째로 만드는 상품(72시간 먼저 써 보고 결제 · 140,000원)입니다. 1호를 먼저 쓴 분은 20,000원 결제분을 차감한 차액 79,000원만 추가해 1호 대행으로 업그레이드하실 수 있습니다."),
+         "1호는 15개국어 디지털 명함 + 링크허브 + 전용 로고·5초 3D 모션 로고(24시간 먼저 써 보고 결제 · 정가 300,000원 → 선착순 30명 한정 67% 할인 99,000원 / 셀프 20,000원)이고, 2호는 C 블록 쇼룸 본체까지 통째로 만드는 상품(72시간 먼저 써 보고 결제 · 150,000원)입니다. 1호를 먼저 쓴 분은 20,000원 결제분을 차감한 차액 79,000원만 추가해 1호 대행으로 업그레이드하실 수 있습니다."),
         ("타임딜 기간이 언제까지인가요?",
          "2026년 12월 26일 09:00(KST)까지입니다. 신청 순서대로 안내드리므로 기간 안에 신청하시면 동일한 혜택이 적용됩니다."),
     ]
@@ -5692,7 +5692,7 @@ def render_showroom_slot_page(data, slot):
     jsonld = prod_ld + '\n<script type="application/ld+json">\n' + faq_ld + '\n</script>'
 
     rail = build_lang_dropdown("ko")
-    tags = ["140,000원 셀프 키트 (부가세 별도)", "해외 결제 US$103", "72시간(3일) 먼저 써 보고 결제", "원본 HTML은 결제 후 100% 인계", "15개국어 + 국내외 결제 + 명함·허브"]
+    tags = ["150,000원 셀프 키트 (부가세 별도)", "해외 결제 US$110", "72시간(3일) 먼저 써 보고 결제", "원본 HTML은 결제 후 100% 인계", "15개국어 + 국내외 결제 + 명함·허브 + 전용 로고·3D 모션"]
     tags_html = "".join(f'<span class="hero-tag">{esc(x)}</span>' for x in tags)
 
     what = [
@@ -5701,6 +5701,7 @@ def render_showroom_slot_page(data, slot):
         ("해외 결제 연결", "PayPal 등 해외 결제 버튼을 연결해 15개국 방문자가 바로 결제하게 합니다.", "1만"),
         ("모바일 명함 (.vcf)", "연락처 저장·전화·카카오톡·오시는 길이 들어간 15개국어 모바일 명함을 만듭니다.", "1만"),
         ("5링크 허브", "유튜브·인스타그램·틱톡·페이스북·X(트위터) + 블로그를 한 페이지로 묶습니다.", "1만"),
+        ("C-7 전용 로고 + 5초 3D 모션 로고", "브랜드 전용 로고를 3색 컬러 구성으로 제작하고, 5초 동안 살아 움직이는 3D 모션 로고를 만듭니다.", "1만"),
         ("GEO 구조화", "JSON-LD·llms.txt·질문형 FAQ로 AI 추천과 검색이 읽기 좋은 구조를 세팅합니다.", "포함"),
     ]
     what_html = "\n        ".join(
@@ -5710,7 +5711,7 @@ def render_showroom_slot_page(data, slot):
     steps = [
         ("선결제 0원 · 체험 신청", "성함·연락처·이메일만 적으시면 72시간 체험 링크를 이메일로 보내 드립니다."),
         ("72시간(3일) 먼저 써 보기", "우리 도메인 체험 링크에서 15개국어 전환·결제 동선을 직접 써 보세요. 원본은 결제 후 인계합니다."),
-        ("마음에 드시면 결제 → 원본 인계", "140,000원을 결제하시면 원본 HTML 전체와 영구 링크를 100% 인계해 드립니다."),
+        ("마음에 드시면 결제 → 원본 인계", "150,000원을 결제하시면 원본 HTML 전체와 영구 링크를 100% 인계해 드립니다."),
     ]
     steps_html = "\n        ".join(
         f'<article class="sh-step"><span class="n" aria-hidden="true">{i}</span><b>{esc(a)}</b><p>{esc(b)}</p></article>'
@@ -5729,12 +5730,12 @@ def render_showroom_slot_page(data, slot):
 <meta name="theme-color" content="#F7ECD2">
 {robots}
 <meta name="generator" content="{GENERATOR_MARK}">
-<title>2호 · 15개국어 AI 웹 쇼룸 — 72시간 먼저 써 보고 결제 · 140,000원 | 쇼츠 에볼브</title>
-<meta name="description" content="C 블록 15개국어 AI 웹 쇼룸을 독립 상품으로 출격. 선결제 0원으로 72시간(3일) 먼저 써 보시고 마음에 드실 때 140,000원 결제하면 원본 HTML 전체와 영구 링크를 100% 인계합니다. 원본 다운로드·코드 복사는 결제 후에만 열립니다.">
+<title>2호 · 15개국어 AI 웹 쇼룸 — 72시간 먼저 써 보고 결제 · 150,000원 | 쇼츠 에볼브</title>
+<meta name="description" content="C 블록 15개국어 AI 웹 쇼룸을 독립 상품으로 출격. 선결제 0원으로 72시간(3일) 먼저 써 보시고 마음에 드실 때 150,000원 결제하면 원본 HTML 전체와 영구 링크를 100% 인계합니다. 원본 다운로드·코드 복사는 결제 후에만 열립니다.">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="EVOLVE GATE · 에볼브 게이트">
 <meta property="og:title" content="2호 · 15개국어 AI 웹 쇼룸 — 72시간 먼저 써 보고 결제">
-<meta property="og:description" content="선결제 0원 · 72시간(3일) 먼저 써 보고 결제 · 140,000원 셀프 키트 · 원본 HTML은 결제 후 인계">
+<meta property="og:description" content="선결제 0원 · 72시간(3일) 먼저 써 보고 결제 · 150,000원 셀프 키트 · 원본 HTML은 결제 후 인계">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:image" content="{esc(p_img)}?v=20261226a">
 <meta property="og:locale" content="ko_KR">
@@ -5802,7 +5803,7 @@ def render_showroom_slot_page(data, slot):
               <p class="td-price-old"><span>정가</span> <s>{esc(p_regular)}</s></p>
               <p class="td-price-now">{esc(p_price)}</p>
               <p class="td-price-note">{esc(p2.get("price_note", ""))}</p>
-              <p class="td-price-alt">해외 결제 US$103</p>
+              <p class="td-price-alt">해외 결제 US$110</p>
             </div>
             <span class="td-save">{esc(p2.get("save_label", ""))}</span>
           </div>
@@ -5810,7 +5811,7 @@ def render_showroom_slot_page(data, slot):
             <a class="btn" href="/deals/#apply" id="shApplyCta">72시간 먼저 써 보기 신청하기 <span aria-hidden="true">&#8594;</span></a>
             <p class="cta-note">{esc(p2.get("cta_note", ""))}</p>
             <div class="td-pp-row">
-              <a class="btn btn-paypal" href="{esc(pp2_url)}" target="_blank" rel="noopener noreferrer" data-td-paypal="2">PayPal · US$103 바로 결제 <span aria-hidden="true">&#8594;</span></a>
+              <a class="btn btn-paypal" href="{esc(pp2_url)}" target="_blank" rel="noopener noreferrer" data-td-paypal="2">PayPal · US$110 바로 결제 <span aria-hidden="true">&#8594;</span></a>
               <p class="td-pp-note">바로 결제를 원하시면 PayPal USD로 즉시 결제하실 수 있습니다(새 창). 결제가 확인되면 원본 HTML 인계를 바로 진행합니다.</p>
             </div>
           </div>
@@ -5837,7 +5838,7 @@ def render_showroom_slot_page(data, slot):
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker"><span class="sec-idx">03</span>WHAT'S INCLUDED</p>
-        <h2 id="shWhatTitle">140,000원에 포함되는 것 — 대행가 140만 원의 1/10</h2>
+        <h2 id="shWhatTitle">150,000원에 포함되는 것 — 대행가 150만 원의 1/10</h2>
       </div>
       <div class="sh-list">
         {what_html}
