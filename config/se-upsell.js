@@ -1,0 +1,506 @@
+/*! se-upsell.js — 1클릭 묶음 업셀 + 바로 결제 창 + 상단 결과 목업 문구 (2026-12-27 · #119669)
+ *  · /free/ · /check/ · /card/ 가 함께 읽는다. (se-fence.js 와 같은 4색 토큰 · 같은 15개국어 규칙)
+ *  · [data-se-upsell] 자리에 결과 직후 3칸 원클릭 업셀(10,000원 · 20,000원 · 월 9,800원)을 그리고,
+ *    버튼 한 번으로 그 자리에서 결제 창을 연다 — PayPal(USD) 직통 링크 + 국내 계좌이체(복사·메일).
+ *  · 울타리 안쪽(/card/ /hub/ /chatbot/)과 결제(PayPal · 계좌이체) 외 바깥 링크는 넣지 않는다.
+ *  · [data-su-t="키"] 글자는 html[lang] 에 맞춰 15개국어로 바꾼다.
+ */
+(function () {
+  'use strict';
+  if (window.SE_UPSELL) return;
+
+  var L = {
+    ko: {
+      k: '1클릭 바로 결제', title: '이 결과, 15개국어로 바로 열기',
+      gbar: '무료 미리보기 후 바로 결제 · 7일 내 무료 수정 및 100% 환불 · 부가세 별도',
+      go: '바로 결제 →',
+      p1: '10,000원', s1: '부가세 별도 · US$7', n1: '15개국어 전자명함', d1: '맞춤 URL·QR·15개국어 자동 변환',
+      p2: '20,000원', s2: '부가세 별도 · US$19', n2: '15개국어 명함 + 5링크허브 1+1', d2: '한 번 결제 · 약정 없음', b2: '가장 많이 선택',
+      p3: '월 9,800원', s3: '부가세 별도 · 연 79,000원(US$59)', n3: '15개국어 AI 상담 챗봇', d3: '24시간 · 15개국어 자동 응대',
+      foot2: '결제 수단 · PayPal(USD) · 국내 계좌이체 · 세금계산서 발행',
+      mk: '바로 결제', vat: '부가세 별도', mg: '무료 미리보기 후 바로 결제 · 7일 내 무료 수정 및 100% 환불',
+      pp: 'PayPal로 지금 결제 ({usd}) →', or: '또는 국내 계좌이체',
+      bl: '입금 계좌', bh: '예금주 장시헌', bn: '입금 후 성함·입금자명을 보내 주시면 확인 즉시 시작합니다.',
+      copy: '복사', copied: '복사됨 ✓', mail: '입금 확인 메일 보내기 →',
+      mfoot: '사업자등록번호 601-03-37655 · 세금계산서 발행 가능',
+      pvCard: '명함 미리보기 →', pvHub: '링크허브 미리보기 →', pvBot: '챗봇 미리보기 →',
+      close: '닫기',
+      vk: '2칸만 입력하면 이렇게 나옵니다 · 실제 결과 화면 예시',
+      v1t: '15개국어 전자명함', v1d: '맞춤 URL·QR·연락처 저장',
+      v2t: 'AI 추천 진단서', v2d: '5축 100점 · 처방까지 한 화면',
+      v3t: 'AI 상담 챗봇', v3d: '24시간 · 15개국어 자동 응대'
+    },
+    en: {
+      k: '1-CLICK · PAY NOW', title: 'Open this result in 15 languages',
+      gbar: 'Free preview, then pay · free fixes within 7 days and a 100% refund · VAT excluded',
+      go: 'Pay now →',
+      p1: '$7', s1: 'VAT excluded', n1: '15-language digital card', d1: 'Custom URL · QR · auto switch to 15 languages',
+      p2: '$19', s2: 'VAT excluded', n2: '15-language card + 5-link hub (1+1)', d2: 'One-time payment · no subscription', b2: 'Most chosen',
+      p3: '$7/mo', s3: 'VAT excluded · $59/yr', n3: '15-language AI consultation chatbot', d3: '24/7 automatic replies in 15 languages',
+      foot2: 'Payment · PayPal (USD) · Korean bank transfer · tax invoice',
+      mk: 'Pay now', vat: 'VAT excluded', mg: 'Free preview, then pay · free fixes within 7 days and a 100% refund',
+      pp: 'Pay now with PayPal ({usd}) →', or: 'or Korean bank transfer',
+      bl: 'Bank account', bh: 'Account holder: Siheon Jang', bn: 'After transferring, send your name and the sender name — we start as soon as it is confirmed.',
+      copy: 'Copy', copied: 'Copied ✓', mail: 'Email transfer confirmation →',
+      mfoot: 'Business reg. no. 601-03-37655 · tax invoice available',
+      pvCard: 'Card preview →', pvHub: 'Link hub preview →', pvBot: 'Chatbot preview →',
+      close: 'Close',
+      vk: 'Enter 2 fields and this is what you get — real result screens',
+      v1t: '15-language digital card', v1d: 'Custom URL · QR · save contact',
+      v2t: 'AI recommendation report', v2d: '5 axes · 100 points · fixes on one screen',
+      v3t: 'AI consultation chatbot', v3d: '24/7 automatic replies in 15 languages'
+    },
+    ja: {
+      k: '1クリック・今すぐ決済', title: 'この結果を15言語ですぐ開く',
+      gbar: '無料プレビューのあとすぐ決済 · 7日以内の無料修正と100%返金 · 税別',
+      go: '今すぐ決済 →',
+      p1: '$7', s1: '税別', n1: '15言語のデジタル名刺', d1: '専用URL・QR・15言語に自動切替',
+      p2: '$19', s2: '税別', n2: '15言語の名刺 + 5リンクハブ 1+1', d2: '1回払い · 契約なし', b2: '最も選ばれています',
+      p3: '月 $7', s3: '税別 · 年 $59', n3: '15言語AI相談チャットボット', d3: '24時間・15言語で自動応答',
+      foot2: '決済方法 · PayPal(USD) · 韓国国内振込 · 適格請求書発行',
+      mk: '今すぐ決済', vat: '税別', mg: '無料プレビューのあとすぐ決済 · 7日以内の無料修正と100%返金',
+      pp: 'PayPalで今すぐ決済 ({usd}) →', or: 'または韓国国内振込',
+      bl: '振込先口座', bh: '口座名義：チャン・シホン', bn: '振込後、お名前と振込名義をご連絡いただければ確認後すぐに開始します。',
+      copy: 'コピー', copied: 'コピーしました ✓', mail: '振込確認メールを送る →',
+      mfoot: '事業者登録番号 601-03-37655 · 適格請求書発行可',
+      pvCard: '名刺を見る →', pvHub: 'リンクハブを見る →', pvBot: 'チャットボットを見る →',
+      close: '閉じる',
+      vk: '2項目入れると、この画面が届きます — 実際の結果画面例',
+      v1t: '15言語のデジタル名刺', v1d: '専用URL・QR・連絡先保存',
+      v2t: 'AI推薦診断書', v2d: '5軸100点 · 処方まで1画面',
+      v3t: 'AI相談チャットボット', v3d: '24時間・15言語で自動応答'
+    },
+    zh: {
+      k: '一键立即付款', title: '用15种语言立刻打开这个结果',
+      gbar: '免费预览后即可付款 · 7天内免费修改并100%退款 · 不含税',
+      go: '立即付款 →',
+      p1: '$7', s1: '不含税', n1: '15种语言电子名片', d1: '专属网址·二维码·15种语言自动切换',
+      p2: '$19', s2: '不含税', n2: '15种语言名片 + 5链接中心 1+1', d2: '一次付款 · 无合约', b2: '最多人选择',
+      p3: '$7/月', s3: '不含税 · 年付 $59', n3: '15种语言 AI 咨询聊天机器人', d3: '24小时·15种语言自动回复',
+      foot2: '支付方式 · PayPal(USD) · 韩国银行转账 · 可开发票',
+      mk: '立即付款', vat: '不含税', mg: '免费预览后即可付款 · 7天内免费修改并100%退款',
+      pp: '用 PayPal 立即付款 ({usd}) →', or: '或韩国银行转账',
+      bl: '收款账户', bh: '户名：장시헌', bn: '转账后请告知姓名与汇款人姓名，确认后立即开始。',
+      copy: '复制', copied: '已复制 ✓', mail: '发送转账确认邮件 →',
+      mfoot: '营业执照号 601-03-37655 · 可开发票',
+      pvCard: '查看名片 →', pvHub: '查看链接中心 →', pvBot: '查看聊天机器人 →',
+      close: '关闭',
+      vk: '只填2栏，结果就是这样 — 实际结果画面示例',
+      v1t: '15种语言电子名片', v1d: '专属网址·二维码·保存联系人',
+      v2t: 'AI推荐诊断书', v2d: '5大项100分 · 处方一屏看完',
+      v3t: 'AI咨询聊天机器人', v3d: '24小时·15种语言自动回复'
+    },
+    es: {
+      k: '1 CLIC · PAGAR YA', title: 'Abre este resultado en 15 idiomas',
+      gbar: 'Vista previa gratis y luego pagas · correcciones gratis en 7 días y reembolso del 100 % · IVA no incluido',
+      go: 'Pagar ahora →',
+      p1: '$7', s1: 'IVA no incluido', n1: 'Tarjeta digital en 15 idiomas', d1: 'URL propia · QR · cambio automático a 15 idiomas',
+      p2: '$19', s2: 'IVA no incluido', n2: 'Tarjeta en 15 idiomas + hub de 5 enlaces (1+1)', d2: 'Un solo pago · sin suscripción', b2: 'El más elegido',
+      p3: '$7/mes', s3: 'IVA no incluido · $59 al año', n3: 'Chatbot IA de consultas en 15 idiomas', d3: 'Respuestas automáticas 24 h en 15 idiomas',
+      foot2: 'Pago · PayPal (USD) · transferencia bancaria (Corea) · factura',
+      mk: 'Pagar ahora', vat: 'IVA no incluido', mg: 'Vista previa gratis y luego pagas · correcciones gratis en 7 días y reembolso del 100 %',
+      pp: 'Pagar ahora con PayPal ({usd}) →', or: 'o transferencia bancaria (Corea)',
+      bl: 'Cuenta bancaria', bh: 'Titular: Siheon Jang', bn: 'Tras transferir, envíanos tu nombre y el del remitente: empezamos en cuanto se confirme.',
+      copy: 'Copiar', copied: 'Copiado ✓', mail: 'Enviar correo de confirmación →',
+      mfoot: 'N.º de registro 601-03-37655 · factura disponible',
+      pvCard: 'Ver la tarjeta →', pvHub: 'Ver el hub →', pvBot: 'Ver el chatbot →',
+      close: 'Cerrar',
+      vk: 'Con 2 campos, esto es lo que recibes — pantallas reales de resultado',
+      v1t: 'Tarjeta digital en 15 idiomas', v1d: 'URL propia · QR · guardar contacto',
+      v2t: 'Informe de recomendación IA', v2d: '5 ejes · 100 puntos · todo en una pantalla',
+      v3t: 'Chatbot de consultas IA', v3d: 'Respuesta automática 24 h en 15 idiomas'
+    },
+    fr: {
+      k: '1 CLIC · PAYER', title: 'Ouvrez ce résultat en 15 langues',
+      gbar: 'Aperçu gratuit puis paiement · corrections gratuites sous 7 jours et remboursement à 100 % · hors TVA',
+      go: 'Payer maintenant →',
+      p1: '$7', s1: 'hors TVA', n1: 'Carte de visite numérique en 15 langues', d1: 'URL personnalisée · QR · bascule automatique en 15 langues',
+      p2: '$19', s2: 'hors TVA', n2: 'Carte en 15 langues + hub 5 liens (1+1)', d2: 'Paiement unique · sans abonnement', b2: 'Le plus choisi',
+      p3: '7 $/mois', s3: 'hors TVA · 59 $/an', n3: 'Chatbot IA de consultation en 15 langues', d3: 'Réponses automatiques 24/7 en 15 langues',
+      foot2: 'Paiement · PayPal (USD) · virement bancaire (Corée) · facture',
+      mk: 'Payer maintenant', vat: 'hors TVA', mg: 'Aperçu gratuit puis paiement · corrections gratuites sous 7 jours et remboursement à 100 %',
+      pp: 'Payer maintenant avec PayPal ({usd}) →', or: 'ou virement bancaire (Corée)',
+      bl: 'Compte bancaire', bh: 'Titulaire : Siheon Jang', bn: 'Après le virement, envoyez votre nom et celui de l’émetteur : nous démarrons dès confirmation.',
+      copy: 'Copier', copied: 'Copié ✓', mail: 'Envoyer le mail de confirmation →',
+      mfoot: 'N° d’entreprise 601-03-37655 · facture disponible',
+      pvCard: 'Voir la carte →', pvHub: 'Voir le hub →', pvBot: 'Voir le chatbot →',
+      close: 'Fermer',
+      vk: '2 champs suffisent pour obtenir ceci — écrans réels de résultat',
+      v1t: 'Carte numérique en 15 langues', v1d: 'URL personnalisée · QR · enregistrer le contact',
+      v2t: 'Bilan de recommandation IA', v2d: '5 axes · 100 points · tout sur un écran',
+      v3t: 'Chatbot IA de consultation', v3d: 'Réponse automatique 24/7 en 15 langues'
+    },
+    hi: {
+      k: '1-क्लिक · अभी भुगतान', title: 'इस नतीजे को 15 भाषाओं में खोलें',
+      gbar: 'मुफ़्त प्रीव्यू के बाद भुगतान · 7 दिनों में मुफ़्त सुधार और 100% रिफ़ंड · वैट अलग',
+      go: 'अभी भुगतान →',
+      p1: '$7', s1: 'वैट अलग', n1: '15 भाषाओं का डिजिटल कार्ड', d1: 'कस्टम URL · QR · 15 भाषाओं में ऑटो बदलाव',
+      p2: '$19', s2: 'वैट अलग', n2: '15 भाषाओं का कार्ड + 5-लिंक हब 1+1', d2: 'एक बार भुगतान · कोई सदस्यता नहीं', b2: 'सबसे ज़्यादा चुना गया',
+      p3: '$7/माह', s3: 'वैट अलग · $59/वर्ष', n3: '15 भाषाओं का AI सलाह चैटबॉट', d3: '24/7 15 भाषाओं में ऑटो जवाब',
+      foot2: 'भुगतान · PayPal (USD) · कोरियाई बैंक ट्रांसफ़र · इनवॉइस',
+      mk: 'अभी भुगतान', vat: 'वैट अलग', mg: 'मुफ़्त प्रीव्यू के बाद भुगतान · 7 दिनों में मुफ़्त सुधार और 100% रिफ़ंड',
+      pp: 'PayPal से अभी भुगतान ({usd}) →', or: 'या कोरियाई बैंक ट्रांसफ़र',
+      bl: 'बैंक खाता', bh: 'खाताधारक: Siheon Jang', bn: 'ट्रांसफ़र के बाद अपना नाम और भेजने वाले का नाम भेजें — पुष्टि होते ही शुरू कर देंगे।',
+      copy: 'कॉपी', copied: 'कॉपी हो गया ✓', mail: 'ट्रांसफ़र पुष्टि ईमेल भेजें →',
+      mfoot: 'बिज़नेस पंजीकरण 601-03-37655 · इनवॉइस उपलब्ध',
+      pvCard: 'कार्ड देखें →', pvHub: 'लिंक हब देखें →', pvBot: 'चैटबॉट देखें →',
+      close: 'बंद करें',
+      vk: '2 फ़ील्ड भरें और नतीजा ऐसा मिलेगा — असली नतीजे की स्क्रीन',
+      v1t: '15 भाषाओं का डिजिटल कार्ड', v1d: 'कस्टम URL · QR · संपर्क सेव',
+      v2t: 'AI सुझाव रिपोर्ट', v2d: '5 पहलू · 100 अंक · एक स्क्रीन में',
+      v3t: 'AI सलाह चैटबॉट', v3d: '24/7 15 भाषाओं में ऑटो जवाब'
+    },
+    de: {
+      k: '1 KLICK · JETZT ZAHLEN', title: 'Dieses Ergebnis in 15 Sprachen öffnen',
+      gbar: 'Kostenlose Vorschau, dann bezahlen · kostenlose Korrektur innerhalb von 7 Tagen und 100 % Rückerstattung · zzgl. MwSt.',
+      go: 'Jetzt bezahlen →',
+      p1: '$7', s1: 'zzgl. MwSt.', n1: 'Digitale Visitenkarte in 15 Sprachen', d1: 'Eigene URL · QR · automatisch 15 Sprachen',
+      p2: '$19', s2: 'zzgl. MwSt.', n2: 'Karte in 15 Sprachen + 5-Link-Hub (1+1)', d2: 'Einmalige Zahlung · kein Abo', b2: 'Am häufigsten gewählt',
+      p3: '$7/Monat', s3: 'zzgl. MwSt. · 59 $/Jahr', n3: 'KI-Beratungschatbot in 15 Sprachen', d3: '24/7 automatische Antworten in 15 Sprachen',
+      foot2: 'Zahlung · PayPal (USD) · Überweisung (Korea) · Rechnung',
+      mk: 'Jetzt bezahlen', vat: 'zzgl. MwSt.', mg: 'Kostenlose Vorschau, dann bezahlen · kostenlose Korrektur innerhalb von 7 Tagen und 100 % Rückerstattung',
+      pp: 'Jetzt mit PayPal bezahlen ({usd}) →', or: 'oder Überweisung (Korea)',
+      bl: 'Bankkonto', bh: 'Kontoinhaber: Siheon Jang', bn: 'Nach der Überweisung Name und Überweisernamen senden – wir starten sofort nach Bestätigung.',
+      copy: 'Kopieren', copied: 'Kopiert ✓', mail: 'Überweisungsbestätigung mailen →',
+      mfoot: 'Handelsregister-Nr. 601-03-37655 · Rechnung möglich',
+      pvCard: 'Karte ansehen →', pvHub: 'Link-Hub ansehen →', pvBot: 'Chatbot ansehen →',
+      close: 'Schließen',
+      vk: 'Zwei Felder genügen – das ist das Ergebnis (echte Ergebnis-Screens)',
+      v1t: 'Digitale Karte in 15 Sprachen', v1d: 'Eigene URL · QR · Kontakt speichern',
+      v2t: 'KI-Empfehlungsbericht', v2d: '5 Achsen · 100 Punkte · alles auf einem Bild',
+      v3t: 'KI-Beratungschatbot', v3d: '24/7 automatische Antworten in 15 Sprachen'
+    },
+    ar: {
+      k: 'نقرة واحدة · ادفع الآن', title: 'افتح هذه النتيجة بـ15 لغة',
+      gbar: 'معاينة مجانية ثم الدفع · تعديل مجاني خلال 7 أيام واسترداد 100% · الضريبة غير مشمولة',
+      go: 'ادفع الآن ←',
+      p1: '$7', s1: 'الضريبة غير مشمولة', n1: 'بطاقة رقمية بـ15 لغة', d1: 'رابط مخصص · QR · تحويل تلقائي إلى 15 لغة',
+      p2: '$19', s2: 'الضريبة غير مشمولة', n2: 'بطاقة بـ15 لغة + مركز 5 روابط (1+1)', d2: 'دفعة واحدة · بلا التزام', b2: 'الأكثر اختيارًا',
+      p3: '$7/شهر', s3: 'الضريبة غير مشمولة · $59 سنويًا', n3: 'روبوت دردشة ذكي للاستشارات بـ15 لغة', d3: 'رد تلقائي على مدار الساعة بـ15 لغة',
+      foot2: 'الدفع · PayPal (USD) · تحويل بنكي (كوريا) · فاتورة',
+      mk: 'ادفع الآن', vat: 'الضريبة غير مشمولة', mg: 'معاينة مجانية ثم الدفع · تعديل مجاني خلال 7 أيام واسترداد 100%',
+      pp: 'ادفع الآن عبر PayPal ({usd}) ←', or: 'أو تحويل بنكي (كوريا)',
+      bl: 'الحساب البنكي', bh: 'صاحب الحساب: Siheon Jang', bn: 'بعد التحويل أرسل اسمك واسم المحوّل — نبدأ فور التأكيد.',
+      copy: 'نسخ', copied: 'تم النسخ ✓', mail: 'إرسال بريد تأكيد التحويل ←',
+      mfoot: 'رقم السجل التجاري 601-03-37655 · فاتورة متاحة',
+      pvCard: 'شاهد البطاقة ←', pvHub: 'شاهد مركز الروابط ←', pvBot: 'شاهد الروبوت ←',
+      close: 'إغلاق',
+      vk: 'حقلان فقط والنتيجة أمامك — لقطات حقيقية للنتيجة',
+      v1t: 'بطاقة رقمية بـ15 لغة', v1d: 'رابط مخصص · QR · حفظ جهة الاتصال',
+      v2t: 'تقرير توصية الذكاء الاصطناعي', v2d: '5 محاور · 100 نقطة · كل شيء في شاشة',
+      v3t: 'روبوت استشارات ذكي', v3d: 'رد تلقائي 24/7 بـ15 لغة'
+    },
+    pt: {
+      k: '1 CLIQUE · PAGAR AGORA', title: 'Abra este resultado em 15 idiomas',
+      gbar: 'Prévia grátis e depois paga · correções grátis em até 7 dias e reembolso de 100% · impostos não incluídos',
+      go: 'Pagar agora →',
+      p1: '$7', s1: 'impostos não incluídos', n1: 'Cartão digital em 15 idiomas', d1: 'URL própria · QR · mudança automática para 15 idiomas',
+      p2: '$19', s2: 'impostos não incluídos', n2: 'Cartão em 15 idiomas + hub de 5 links (1+1)', d2: 'Pagamento único · sem assinatura', b2: 'O mais escolhido',
+      p3: '$7/mês', s3: 'impostos não incluídos · $59/ano', n3: 'Chatbot de IA para atendimento em 15 idiomas', d3: 'Resposta automática 24 h em 15 idiomas',
+      foot2: 'Pagamento · PayPal (USD) · transferência bancária (Coreia) · nota fiscal',
+      mk: 'Pagar agora', vat: 'impostos não incluídos', mg: 'Prévia grátis e depois paga · correções grátis em até 7 dias e reembolso de 100%',
+      pp: 'Pagar agora com PayPal ({usd}) →', or: 'ou transferência bancária (Coreia)',
+      bl: 'Conta bancária', bh: 'Titular: Siheon Jang', bn: 'Após transferir, envie seu nome e o do remetente: começamos assim que confirmado.',
+      copy: 'Copiar', copied: 'Copiado ✓', mail: 'Enviar e-mail de confirmação →',
+      mfoot: 'Registro 601-03-37655 · nota fiscal disponível',
+      pvCard: 'Ver o cartão →', pvHub: 'Ver o hub →', pvBot: 'Ver o chatbot →',
+      close: 'Fechar',
+      vk: '2 campos e o resultado é este — telas reais do resultado',
+      v1t: 'Cartão digital em 15 idiomas', v1d: 'URL própria · QR · salvar contato',
+      v2t: 'Relatório de recomendação IA', v2d: '5 eixos · 100 pontos · tudo em uma tela',
+      v3t: 'Chatbot de atendimento IA', v3d: 'Resposta automática 24 h em 15 idiomas'
+    },
+    it: {
+      k: '1 CLIC · PAGA ORA', title: 'Apri questo risultato in 15 lingue',
+      gbar: 'Anteprima gratuita e poi paghi · correzioni gratuite entro 7 giorni e rimborso del 100% · IVA esclusa',
+      go: 'Paga ora →',
+      p1: '$7', s1: 'IVA esclusa', n1: 'Biglietto da visita digitale in 15 lingue', d1: 'URL personalizzato · QR · cambio automatico in 15 lingue',
+      p2: '$19', s2: 'IVA esclusa', n2: 'Biglietto in 15 lingue + hub di 5 link (1+1)', d2: 'Pagamento unico · nessun abbonamento', b2: 'Il più scelto',
+      p3: '$7/mese', s3: 'IVA esclusa · $59/anno', n3: 'Chatbot IA di consulenza in 15 lingue', d3: 'Risposta automatica 24/7 in 15 lingue',
+      foot2: 'Pagamento · PayPal (USD) · bonifico bancario (Corea) · fattura',
+      mk: 'Paga ora', vat: 'IVA esclusa', mg: 'Anteprima gratuita e poi paghi · correzioni gratuite entro 7 giorni e rimborso del 100%',
+      pp: 'Paga ora con PayPal ({usd}) →', or: 'o bonifico bancario (Corea)',
+      bl: 'Conto bancario', bh: 'Titolare: Siheon Jang', bn: 'Dopo il bonifico invia nome e nome del mittente: iniziamo appena confermato.',
+      copy: 'Copia', copied: 'Copiato ✓', mail: 'Invia email di conferma →',
+      mfoot: 'N. registrazione 601-03-37655 · fattura disponibile',
+      pvCard: 'Vedi il biglietto →', pvHub: 'Vedi l’hub →', pvBot: 'Vedi il chatbot →',
+      close: 'Chiudi',
+      vk: 'Bastano 2 campi: ecco il risultato — schermate reali',
+      v1t: 'Biglietto digitale in 15 lingue', v1d: 'URL personalizzato · QR · salva contatto',
+      v2t: 'Report di raccomandazione IA', v2d: '5 assi · 100 punti · tutto in una schermata',
+      v3t: 'Chatbot di consulenza IA', v3d: 'Risposta automatica 24/7 in 15 lingue'
+    },
+    th: {
+      k: 'คลิกเดียว · ชำระเลย', title: 'เปิดผลลัพธ์นี้ใน 15 ภาษา',
+      gbar: 'ดูตัวอย่างฟรีก่อนแล้วค่อยจ่าย · แก้ฟรีภายใน 7 วันและคืนเงิน 100% · ราคาไม่รวม VAT',
+      go: 'ชำระเลย →',
+      p1: '$7', s1: 'ไม่รวม VAT', n1: 'นามบัตรดิจิทัล 15 ภาษา', d1: 'URL เฉพาะ · QR · แปลง 15 ภาษาอัตโนมัติ',
+      p2: '$19', s2: 'ไม่รวม VAT', n2: 'นามบัตร 15 ภาษา + ลิงก์ฮับ 5 ลิงก์ 1+1', d2: 'จ่ายครั้งเดียว · ไม่มีสัญญา', b2: 'เลือกมากที่สุด',
+      p3: '$7/เดือน', s3: 'ไม่รวม VAT · $59/ปี', n3: 'แชทบอท AI ให้คำปรึกษา 15 ภาษา', d3: 'ตอบอัตโนมัติ 24 ชม. ใน 15 ภาษา',
+      foot2: 'ช่องทางชำระ · PayPal (USD) · โอนธนาคาร (เกาหลี) · ใบกำกับภาษี',
+      mk: 'ชำระเลย', vat: 'ไม่รวม VAT', mg: 'ดูตัวอย่างฟรีก่อนแล้วค่อยจ่าย · แก้ฟรีภายใน 7 วันและคืนเงิน 100%',
+      pp: 'ชำระเลยผ่าน PayPal ({usd}) →', or: 'หรือโอนผ่านธนาคาร (เกาหลี)',
+      bl: 'บัญชีธนาคาร', bh: 'ชื่อบัญชี: Siheon Jang', bn: 'หลังโอนแล้วส่งชื่อและชื่อผู้โอนมาให้ เราจะเริ่มทันทีที่ตรวจสอบแล้ว',
+      copy: 'คัดลอก', copied: 'คัดลอกแล้ว ✓', mail: 'ส่งอีเมลยืนยันการโอน →',
+      mfoot: 'เลขทะเบียน 601-03-37655 · ออกใบกำกับภาษีได้',
+      pvCard: 'ดูนามบัตร →', pvHub: 'ดูลิงก์ฮับ →', pvBot: 'ดูแชทบอท →',
+      close: 'ปิด',
+      vk: 'กรอกแค่ 2 ช่อง ก็ได้ผลแบบนี้ — ภาพหน้าจอผลลัพธ์จริง',
+      v1t: 'นามบัตรดิจิทัล 15 ภาษา', v1d: 'URL เฉพาะ · QR · บันทึกผู้ติดต่อ',
+      v2t: 'ผลวินิจฉัย AI', v2d: '5 แกน · 100 คะแนน · ครบในหน้าจอเดียว',
+      v3t: 'แชทบอทให้คำปรึกษา AI', v3d: 'ตอบอัตโนมัติ 24 ชม. ใน 15 ภาษา'
+    },
+    id: {
+      k: '1 KLIK · BAYAR SEKARANG', title: 'Buka hasil ini dalam 15 bahasa',
+      gbar: 'Pratinjau gratis lalu bayar · perbaikan gratis dalam 7 hari dan refund 100% · belum termasuk PPN',
+      go: 'Bayar sekarang →',
+      p1: '$7', s1: 'belum termasuk PPN', n1: 'Kartu nama digital 15 bahasa', d1: 'URL khusus · QR · ubah otomatis 15 bahasa',
+      p2: '$19', s2: 'belum termasuk PPN', n2: 'Kartu 15 bahasa + hub 5 tautan (1+1)', d2: 'Bayar sekali · tanpa langganan', b2: 'Paling banyak dipilih',
+      p3: '$7/bln', s3: 'belum termasuk PPN · $59/thn', n3: 'Chatbot AI konsultasi 15 bahasa', d3: 'Jawaban otomatis 24 jam dalam 15 bahasa',
+      foot2: 'Pembayaran · PayPal (USD) · transfer bank (Korea) · faktur',
+      mk: 'Bayar sekarang', vat: 'belum termasuk PPN', mg: 'Pratinjau gratis lalu bayar · perbaikan gratis dalam 7 hari dan refund 100%',
+      pp: 'Bayar sekarang via PayPal ({usd}) →', or: 'atau transfer bank (Korea)',
+      bl: 'Rekening bank', bh: 'Pemilik rekening: Siheon Jang', bn: 'Setelah transfer, kirim nama dan nama pengirim — kami mulai begitu dikonfirmasi.',
+      copy: 'Salin', copied: 'Tersalin ✓', mail: 'Kirim email konfirmasi transfer →',
+      mfoot: 'No. registrasi 601-03-37655 · faktur tersedia',
+      pvCard: 'Lihat kartu →', pvHub: 'Lihat hub →', pvBot: 'Lihat chatbot →',
+      close: 'Tutup',
+      vk: 'Cukup 2 kolom, hasilnya seperti ini — tangkapan layar hasil nyata',
+      v1t: 'Kartu nama digital 15 bahasa', v1d: 'URL khusus · QR · simpan kontak',
+      v2t: 'Laporan rekomendasi AI', v2d: '5 sumbu · 100 poin · semua dalam satu layar',
+      v3t: 'Chatbot konsultasi AI', v3d: 'Jawaban otomatis 24 jam dalam 15 bahasa'
+    },
+    vi: {
+      k: '1 CHẠM · THANH TOÁN NGAY', title: 'Mở kết quả này bằng 15 ngôn ngữ',
+      gbar: 'Xem trước miễn phí rồi thanh toán · sửa miễn phí trong 7 ngày và hoàn tiền 100% · chưa gồm VAT',
+      go: 'Thanh toán ngay →',
+      p1: '$7', s1: 'chưa gồm VAT', n1: 'Danh thiếp điện tử 15 ngôn ngữ', d1: 'URL riêng · QR · tự chuyển 15 ngôn ngữ',
+      p2: '$19', s2: 'chưa gồm VAT', n2: 'Danh thiếp 15 ngôn ngữ + hub 5 liên kết (1+1)', d2: 'Thanh toán một lần · không ràng buộc', b2: 'Được chọn nhiều nhất',
+      p3: '$7/tháng', s3: 'chưa gồm VAT · $59/năm', n3: 'Chatbot AI tư vấn 15 ngôn ngữ', d3: 'Tự trả lời 24/7 bằng 15 ngôn ngữ',
+      foot2: 'Thanh toán · PayPal (USD) · chuyển khoản ngân hàng (Hàn Quốc) · hóa đơn',
+      mk: 'Thanh toán ngay', vat: 'chưa gồm VAT', mg: 'Xem trước miễn phí rồi thanh toán · sửa miễn phí trong 7 ngày và hoàn tiền 100%',
+      pp: 'Thanh toán ngay bằng PayPal ({usd}) →', or: 'hoặc chuyển khoản ngân hàng (Hàn Quốc)',
+      bl: 'Tài khoản ngân hàng', bh: 'Chủ tài khoản: Siheon Jang', bn: 'Sau khi chuyển khoản, gửi tên và tên người chuyển — chúng tôi bắt đầu ngay khi xác nhận.',
+      copy: 'Sao chép', copied: 'Đã sao chép ✓', mail: 'Gửi email xác nhận chuyển khoản →',
+      mfoot: 'Mã đăng ký 601-03-37655 · có hóa đơn',
+      pvCard: 'Xem danh thiếp →', pvHub: 'Xem hub →', pvBot: 'Xem chatbot →',
+      close: 'Đóng',
+      vk: 'Nhập 2 ô là có kết quả như thế này — ảnh chụp kết quả thật',
+      v1t: 'Danh thiếp điện tử 15 ngôn ngữ', v1d: 'URL riêng · QR · lưu liên hệ',
+      v2t: 'Báo cáo gợi ý AI', v2d: '5 trục · 100 điểm · gọn trong một màn hình',
+      v3t: 'Chatbot tư vấn AI', v3d: 'Tự trả lời 24/7 bằng 15 ngôn ngữ'
+    },
+    nl: {
+      k: '1 KLIK · NU BETALEN', title: 'Open dit resultaat in 15 talen',
+      gbar: 'Gratis voorbeeld, dan betalen · gratis correcties binnen 7 dagen en 100% terugbetaling · excl. btw',
+      go: 'Nu betalen →',
+      p1: '$7', s1: 'excl. btw', n1: 'Digitale kaart in 15 talen', d1: 'Eigen URL · QR · automatisch 15 talen',
+      p2: '$19', s2: 'excl. btw', n2: 'Kaart in 15 talen + 5-link-hub (1+1)', d2: 'Eenmalige betaling · geen abonnement', b2: 'Meest gekozen',
+      p3: '$7/mnd', s3: 'excl. btw · $59/jr', n3: 'AI-advieschatbot in 15 talen', d3: '24/7 automatisch antwoord in 15 talen',
+      foot2: 'Betaling · PayPal (USD) · bankoverschrijving (Korea) · factuur',
+      mk: 'Nu betalen', vat: 'excl. btw', mg: 'Gratis voorbeeld, dan betalen · gratis correcties binnen 7 dagen en 100% terugbetaling',
+      pp: 'Nu betalen met PayPal ({usd}) →', or: 'of bankoverschrijving (Korea)',
+      bl: 'Bankrekening', bh: 'Rekeninghouder: Siheon Jang', bn: 'Stuur na de overschrijving je naam en de naam van de verzender — we starten zodra het is bevestigd.',
+      copy: 'Kopiëren', copied: 'Gekopieerd ✓', mail: 'Mail bevestiging van overschrijving →',
+      mfoot: 'KvK-nr. 601-03-37655 · factuur mogelijk',
+      pvCard: 'Bekijk de kaart →', pvHub: 'Bekijk de linkhub →', pvBot: 'Bekijk de chatbot →',
+      close: 'Sluiten',
+      vk: 'Vul 2 velden in en dit krijg je — echte resultaatschermen',
+      v1t: 'Digitale kaart in 15 talen', v1d: 'Eigen URL · QR · contact opslaan',
+      v2t: 'AI-adviesrapport', v2d: '5 assen · 100 punten · alles op één scherm',
+      v3t: 'AI-advieschatbot', v3d: '24/7 automatisch antwoord in 15 talen'
+    }
+  };
+
+  var LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi', 'nl'];
+  var PAYPAL = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=shortsevolve.ai%40gmail.com';
+  var BANK_NAME = '케이뱅크';
+  var BANK_NUM = '100223567388';
+  var BANK_HOLDER = '장시헌';
+
+  /* 상품 3칸 — 확정된 울타리 가격만 (10,000원 / 20,000원 / 월 9,800원) */
+  var PRODUCTS = {
+    card15: { idx: 1, usd: 'US$7', amount: '7.00', item: 'Shorts Evolve - 15-Language Digital Business Card (US$7)', href: '/card/', pv: 'pvCard' },
+    kit: { idx: 2, usd: 'US$19', amount: '19.00', item: 'Shorts Evolve - 15-Language Digital Card + 5-Link Hub 1+1 (Self Kit) (US$19)', href: '/hub/', pv: 'pvHub' },
+    chatbot: { idx: 3, usd: 'US$7', amount: '7.00', item: 'Shorts Evolve - 15-Language 3-in-1 Consultation Chatbot - 1-Month Plan (US$7 monthly)', href: '/chatbot/', pv: 'pvBot' }
+  };
+
+  function lang() {
+    var l = '';
+    try { l = (document.documentElement.getAttribute('lang') || 'ko').toLowerCase().split('-')[0]; } catch (e) { l = 'ko'; }
+    return L[l] ? l : 'en';
+  }
+  function T() { return L[lang()] || L.en; }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function paypalUrl(p) {
+    var here = 'https://shortsevolve.com' + (location.pathname || '/');
+    return PAYPAL + '&item_name=' + encodeURIComponent(p.item) + '&amount=' + p.amount +
+      '&currency_code=USD&no_shipping=1&charset=UTF-8&return=' + encodeURIComponent(here) + '&cancel_return=' + encodeURIComponent(here);
+  }
+
+  /* ── 1) 3칸 원클릭 업셀 ─────────────────────────────── */
+  function planHtml(t, i, id, extra) {
+    return '<button type="button" class="su-plan' + extra + '" data-su-buy="' + id + '">' +
+      (i === 2 ? '<em class="su-badge">' + esc(t.b2) + '</em>' : '') +
+      '<span class="su-price">' + esc(t['p' + i]) + '</span>' +
+      '<span class="su-n">' + esc(t['n' + i]) + '</span>' +
+      '<span class="su-d">' + esc(t['d' + i]) + '<span class="su-s"> · ' + esc(t['s' + i]) + '</span></span>' +
+      '<span class="su-go">' + esc(t.go) + '</span>' +
+      '</button>';
+  }
+  function bandHtml(t) {
+    return '<div class="su-in">' +
+      '<p class="su-k">' + esc(t.k) + '</p>' +
+      '<h3 class="su-h">' + esc(t.title) + '</h3>' +
+      '<p class="su-gbar">' + esc(t.gbar) + '</p>' +
+      '<div class="su-plans">' +
+        planHtml(t, 1, 'card15', '') +
+        planHtml(t, 2, 'kit', ' su-pop') +
+        planHtml(t, 3, 'chatbot', '') +
+      '</div>' +
+      '<p class="su-foot2">' + esc(t.foot2) + '</p>' +
+      '</div>';
+  }
+  function paint(el) {
+    var t = T();
+    el.className = 'su-band' + (el.className ? ' ' + el.className.replace(/(^|\s)su-band(\s|$)/g, ' ') : '');
+    el.innerHTML = bandHtml(t);
+    el.setAttribute('data-su-ready', '1');
+  }
+  function mount() {
+    var els = document.querySelectorAll('[data-se-upsell]');
+    for (var i = 0; i < els.length; i++) paint(els[i]);
+    var tx = document.querySelectorAll('[data-su-t]');
+    for (var j = 0; j < tx.length; j++) {
+      var k = tx[j].getAttribute('data-su-t');
+      var v = T()[k];
+      if (v) tx[j].textContent = v;
+    }
+    var al = document.querySelectorAll('[data-su-alt]');
+    for (var m = 0; m < al.length; m++) {
+      var ak = al[m].getAttribute('data-su-alt');
+      var tt = T();
+      if (tt[ak + 't']) al[m].setAttribute('alt', tt[ak + 't'] + ' — ' + (tt[ak + 'd'] || ''));
+    }
+  }
+
+  /* ── 2) 바로 결제 창 ────────────────────────────────── */
+  var modal = null, lastFocus = null, curId = '';
+  function ensureModal() {
+    if (modal) return modal;
+    modal = document.createElement('div');
+    modal.id = 'suPayModal';
+    modal.className = 'su-modal';
+    modal.hidden = true;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (ev) {
+      var el = ev.target;
+      while (el && el !== modal) {
+        if (el.getAttribute && el.getAttribute('data-su-close') !== null) { close(); return; }
+        if (el.getAttribute && el.getAttribute('data-su-copy') !== null) { copyAcct(el); return; }
+        el = el.parentNode;
+      }
+    });
+    return modal;
+  }
+  function mailHref(t, p) {
+    var idx = p.idx;
+    var subj = '[주문] ' + t['n' + idx] + ' · ' + t['p' + idx] + ' — 입금 확인 요청';
+    var body = '상품: ' + t['n' + idx] + '\n금액: ' + t['p' + idx] + ' (' + t.vat + ')\n페이지: https://shortsevolve.com' + (location.pathname || '/') +
+      '\n\n입금자명:\n성함/연락처:\n사이트 주소(선택):\n';
+    return 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  }
+  function open(id) {
+    var p = PRODUCTS[id]; if (!p) return;
+    var t = T();
+    curId = id;
+    ensureModal();
+    lastFocus = document.activeElement;
+    var idx = p.idx;
+    modal.innerHTML = '' +
+      '<div class="su-mback" data-su-close></div>' +
+      '<div class="su-mcard" role="dialog" aria-modal="true" aria-labelledby="suMTitle">' +
+        '<button type="button" class="su-mx" data-su-close aria-label="' + esc(t.close) + '">✕</button>' +
+        '<p class="su-mk2">' + esc(t.mk) + '</p>' +
+        '<h3 id="suMTitle">' + esc(t['n' + idx]) + '</h3>' +
+        '<p class="su-mprice"><b>' + esc(t['p' + idx]) + '</b><span>' + esc(t.vat) + '</span></p>' +
+        '<p class="su-mg">' + esc(t.mg) + '</p>' +
+        '<a class="su-pay su-paypp" data-su-pp href="' + esc(paypalUrl(p)) + '" target="_blank" rel="noopener noreferrer">' + esc(t.pp.replace('{usd}', p.usd)) + '</a>' +
+        '<p class="su-or"><span>' + esc(t.or) + '</span></p>' +
+        '<div class="su-bank">' +
+          '<div class="su-brow"><span class="su-bl">' + esc(t.bl) + '</span><b dir="ltr">' + BANK_NAME + ' ' + BANK_NUM + '</b>' +
+            '<button type="button" class="su-cp" data-su-copy>' + esc(t.copy) + '</button></div>' +
+          '<p class="su-bn">' + esc(t.bh) + ' · ' + esc(t.bn) + '</p>' +
+          '<a class="su-pay su-paybk" data-su-mail href="' + esc(mailHref(t, p)) + '">' + esc(t.mail) + '</a>' +
+        '</div>' +
+        '<div class="su-mine">' +
+          '<a class="su-pv" href="' + p.href + '">' + esc(t[p.pv]) + '</a>' +
+          '<span class="su-mfoot">' + esc(t.mfoot) + '</span>' +
+        '</div>' +
+      '</div>';
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    var x = modal.querySelector('.su-mx'); if (x) { try { x.focus(); } catch (e) {} }
+    try { if (typeof gtag === 'function') gtag('event', 'su_pay_open', { item: id, page: location.pathname }); } catch (e2) {}
+    var pp = modal.querySelector('.su-paypp');
+    if (pp) pp.addEventListener('click', function () { try { if (typeof gtag === 'function') gtag('event', 'su_pay_click', { item: id, method: 'paypal' }); } catch (e3) {} });
+    var bk = modal.querySelector('.su-paybk');
+    if (bk) bk.addEventListener('click', function () { try { if (typeof gtag === 'function') gtag('event', 'su_pay_click', { item: id, method: 'bank' }); } catch (e4) {} });
+  }
+  function close() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    modal.innerHTML = '';
+    document.documentElement.style.overflow = '';
+    try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {}
+  }
+  function copyAcct(btn) {
+    var t = T();
+    var done = function () {
+      btn.textContent = t.copied;
+      btn.classList.add('is-on');
+      setTimeout(function () { btn.textContent = t.copy; btn.classList.remove('is-on'); }, 1800);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(BANK_NUM).then(done, function () { fallbackCopy(); done(); });
+      else { fallbackCopy(); done(); }
+    } catch (e) { fallbackCopy(); done(); }
+    function fallbackCopy() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = BANK_NUM; ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e2) {}
+        document.body.removeChild(ta);
+      } catch (e3) {}
+    }
+  }
+
+  /* ── 클릭 위임(다시 그려도 이벤트 하나로) ─────────────── */
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    while (el && el !== document) {
+      if (el.getAttribute) {
+        var buy = el.getAttribute('data-su-buy');
+        if (buy) { ev.preventDefault(); open(buy); return; }
+      }
+      el = el.parentNode;
+    }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' || ev.key === 'Esc') close();
+  });
+
+  function init() {
+    mount();
+    try {
+      if (window.MutationObserver) new MutationObserver(function () { mount(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  window.SE_UPSELL = { open: open, close: close, mount: mount, lang: lang, products: PRODUCTS };
+})();

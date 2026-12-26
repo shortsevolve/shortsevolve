@@ -3042,6 +3042,21 @@
         }
       }
     } catch (e) {}
+    /* #119669 — 스크롤 없이 본문이 바뀔 때(진단서 열람·탭 전환·결과·업셀 표시)도 채팅 버튼이
+       버튼·글자를 가리지 않도록 다시 비켜준다. */
+    try {
+      if (window.MutationObserver && document.body) {
+        var moDoc = new MutationObserver(function (recs) {
+          for (var k = 0; k < recs.length; k++) {
+            var tg = recs[k].target;
+            if (tg && tg.closest && tg.closest('.sechat-root')) continue; /* 내 버튼·패널 변화는 무시(루프 방지) */
+            queueMeasure(); return;
+          }
+        });
+        moDoc.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'aria-hidden'] });
+      }
+    } catch (eDoc) {}
+    document.addEventListener('click', function () { window.setTimeout(queueMeasure, 320); window.setTimeout(queueMeasure, 900); }, true);
     measureBars();
     queueDodge();
   }
