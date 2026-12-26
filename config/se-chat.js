@@ -522,13 +522,13 @@
     '• 한국어·영어·일본어·중국어·스페인어·프랑스어·힌디어·독일어·아랍어·포르투갈어·이탈리아어·태국어·인도네시아어·베트남어·네덜란드어 15개 언어로 바로 전환됩니다.<br>' +
     '• 이름·직함·소개·연락처를 한 페이지에 담고, <b>.vcf 연락처 저장</b> 버튼으로 상대 휴대폰 주소록에 바로 저장됩니다.<br>' +
     '• <b>QR 코드</b>를 스캔하면 명함이 즉시 열립니다.<br>' +
-    '• 월 이용료 0원 · 평생 소장 · 수정 요청은 담당자가 직접 처리합니다.';
+    '• 월 이용료 0원 · 완납 후 결과물 파일 전달 + 계약 범위 내 상업적 사용권 · 수정 요청은 담당자가 직접 처리합니다.';
   var CARD_1_EN =
     '<b>15-language digital card — one page, fifteen languages</b><br>' +
     '• Switch instantly between Korean · English · Japanese · Chinese · Spanish · French · Hindi · German · Arabic · Portuguese · Italian · Thai · Indonesian · Vietnamese · Dutch.<br>' +
     '• Name, title, intro and contacts on one page — the <b>.vcf save</b> button adds you straight to the phone address book.<br>' +
     '• Scan the <b>QR code</b> and the card opens instantly.<br>' +
-    '• $0 monthly fee · yours for life · edits handled directly by our team.';
+    '• $0 monthly fee · result files delivered with commercial usage rights within the contracted scope · edits handled directly by our team.';
   var CARD_2_KO =
     '<b>5링크 통합 링크허브</b><br>' +
     '• 유튜브·인스타그램·틱톡·페이스북·블로그/홈페이지 <b>5개 링크를 한 페이지에</b> 모읍니다.<br>' +
@@ -557,13 +557,13 @@
     '• <b>① 15개국어 디지털 명함</b> — .vcf 연락처 저장 · QR 코드<br>' +
     '• <b>② 링크허브</b> — 5채널 통합 링크허브(본진 큐브 10만 원 상품 포함)<br>' +
     '• <b>③ 전용 로고(3색 컬러 구성) + 5초 3D 모션 로고</b> — 선착순 1~30번 얼리버드 무료 제작<br>' +
-    '• 월 이용료 0원 · 평생 소장 · 선착순 30명 · 7일 먼저 써 보고 결제';
+    '• 월 이용료 0원 · 계약 범위 내 상업적 사용권 · 선착순 30명 · 7일 먼저 써 보고 결제';
   var DEALS_1_EN =
     '<b>Deal 1 · try 7 days, then pay · 99,000 KRW — these 3 come together</b> (VAT excluded · US$75 abroad)<br>' +
     '• <b>① 15-language digital business card</b> — .vcf contact save · QR code<br>' +
     '• <b>② Link hub</b> — 5-channel integrated link hub (includes the 100,000 KRW main-cube link hub)<br>' +
     '• <b>③ Custom logo (3-colour) + 5-second 3D motion logo</b> — free for early birds No. 1–30<br>' +
-    '• $0 monthly fee · yours for life · first 30 · try 7 days, then pay';
+    '• $0 monthly fee · commercial usage rights within the contracted scope · first 30 · try 7 days, then pay';
   var DEALS_2_KO =
     '• <b>지금은 선결제 0원</b> — 7일 먼저 써 보기 신청만 받습니다. 7일 체험만으로는 결제가 이루어지지 않습니다.<br>' +
     '• 신청 순서대로 이메일로 실제 링크(7일 체험) 안내 → 마음에 드실 때 결제 → 입금 확인 후 100% 수작업·검수 제작 → 이메일 납품<br>' +
@@ -751,7 +751,7 @@
     "aLive": "担当者のリアルタイム1:1チャットに接続します。少々お待ちください。<br>ただいま担当者が不在の場合は、メールアドレスを一緒にご記入いただければ、確認後すぐにご返信します。",
     "dGreet": "こんにちは、SHORTS EVOLVE 制作チームです。<br>事前決済0円・7日間先に試してから決済・料金・制作基準をすぐにご案内します。",
     "dq1": "99,000 KRW 第1弾の構成3点",
-    "da1": "<b>第1弾 7日間先に試してから決済・99,000 KRW — この3つがセットです</b>(税別 · 海外 US$75)<br>• <b>① 15言語デジタル名刺</b> — .vcf連絡先保存 · QRコード<br>• <b>② リンクハブ</b> — 5チャンネル統合リンクハブ(本編キューブ10万ウォン単品を含む)<br>• <b>③ 専用ロゴ(3色カラー構成) + 5秒3Dモーションロゴ</b> — 先着1〜30番アーリーバード無料制作<br>• 月額0円 · 生涯所持 · 先着30名 · 7日間先に試してから決済",
+    "da1": "<b>第1弾 7日間先に試してから決済・99,000 KRW — この3つがセットです</b>(税別 · 海外 US$75)<br>• <b>① 15言語デジタル名刺</b> — .vcf連絡先保存 · QRコード<br>• <b>② リンクハブ</b> — 5チャンネル統合リンクハブ(本編キューブ10万ウォン単品を含む)<br>• <b>③ 専用ロゴ(3色カラー構成) + 5秒3Dモーションロゴ</b> — 先着1〜30番アーリーバード無料制作<br>• 月額0円 · 契約範囲内の商用利用権 · 先着30名 · 7日間先に試してから決済",
     "dq2": "7日間先に試してから決済 · 事前決済と流れ",
     "da2": "• <b>今は事前決済0円</b> — 7日間先に試す申し込みのみ受付中。試すだけで決済されません。<br>• 申込順にメールで実際のリンク(7日体験)・制作・決済のご案内 → 気に入ったら決済 → 入金確認後に100%手作業・検品で制作 → メール納品<br>• <b>1〜30番アーリーバード</b>: 専用ロゴ(3色)+5秒3Dモーションロゴ無料<br>• 納品前は全額返金可能 · 事業者登録番号 601-03-37655 で税金計算書発行",
     "dq3": "2万ウォン→79,000 KRW アップグレード · 第2弾 AIウェブショールーム(150,000 KRW)",
@@ -796,7 +796,7 @@
     "aLive": "正在为您接通专员的实时1:1聊天，请稍候。<br>若专员暂时不在，请一并留下邮箱地址，我们查看后会立即回复。",
     "dGreet": "您好，这里是 SHORTS EVOLVE 制作团队。<br>为您即时解答先付0元·先试用7天再付款·价格·制作标准。",
     "dq1": "99,000 KRW 第1号套餐含哪3项",
-    "da1": "<b>第1号 先试7天再付款 · 99,000 KRW — 这3项一起包含</b>(不含税 · 海外 US$75)<br>• <b>① 15语言数字名片</b> — .vcf 保存联系人 · 二维码<br>• <b>② 链接中心</b> — 5渠道整合链接中心(含本馆立方体10万韩元单品)<br>• <b>③ 专属标志(3色配色) + 5秒3D动态Logo</b> — 前1~30名早鸟免费制作<br>• 月费0元 · 终身拥有 · 前30名 · 先试用7天再付款",
+    "da1": "<b>第1号 先试7天再付款 · 99,000 KRW — 这3项一起包含</b>(不含税 · 海外 US$75)<br>• <b>① 15语言数字名片</b> — .vcf 保存联系人 · 二维码<br>• <b>② 链接中心</b> — 5渠道整合链接中心(含本馆立方体10万韩元单品)<br>• <b>③ 专属标志(3色配色) + 5秒3D动态Logo</b> — 前1~30名早鸟免费制作<br>• 月费0元 · 合同范围内商业使用权 · 前30名 · 先试用7天再付款",
     "dq2": "先试用7天再付款·先付与流程",
     "da2": "• <b>现在先付0元</b> — 仅接受先试用7天的申请，仅试用不会扣款。<br>• 按申请顺序通过邮件告知真实链接(7天体验)·制作·付款 → 满意再付款 → 确认到账后100%手工·检验制作 → 邮件交付<br>• <b>1~30号早鸟</b>：专属标志(3色)+5秒3D动态Logo免费<br>• 交付前可全额退款 · 营业执照号 601-03-37655 可开具发票",
     "dq3": "2万韩元→79,000 KRW 升级 · 第2号 AI 网页展厅(150,000 KRW)",
@@ -841,7 +841,7 @@
     "aLive": "Te conectamos al chat en vivo 1:1 con nuestro equipo. Un momento, por favor.<br>Si no hay nadie disponible ahora, deja tu correo y te responderemos en cuanto lo veamos.",
     "dGreet": "Hola, somos el equipo de producción de Shorts Evolve.<br>Respuestas al instante sobre $0 por adelantado, prueba de 7 días antes de pagar, precios y condiciones de producción.",
     "dq1": "Qué incluye la Oferta 1 de 99,000 KRW (3 piezas)",
-    "da1": "<b>Oferta 1 · 99,000 KRW — estas 3 piezas van juntas</b> (IVA no incluido · US$75 internacional)<br>• <b>① Tarjeta digital en 15 idiomas</b> — guardar contacto .vcf · código QR<br>• <b>② Link hub</b> — hub de 5 canales integrado (incluye el producto individual del cubo principal de 100,000 KRW)<br>• <b>③ Logo exclusivo (3 colores) + logo 3D animado de 5 s</b> — gratis para los primeros n.º 1–30<br>• Cuota mensual $0 · tuyo para siempre · primeros 30 · prueba 7 días primero y luego paga",
+    "da1": "<b>Oferta 1 · 99,000 KRW — estas 3 piezas van juntas</b> (IVA no incluido · US$75 internacional)<br>• <b>① Tarjeta digital en 15 idiomas</b> — guardar contacto .vcf · código QR<br>• <b>② Link hub</b> — hub de 5 canales integrado (incluye el producto individual del cubo principal de 100,000 KRW)<br>• <b>③ Logo exclusivo (3 colores) + logo 3D animado de 5 s</b> — gratis para los primeros n.º 1–30<br>• Cuota mensual $0 · derechos de uso comercial dentro del alcance acordado · primeros 30 · prueba 7 días primero y luego paga",
     "dq2": "Prueba 7 días primero · $0 por adelantado y pasos",
     "da2": "• <b>Ahora $0 por adelantado</b> — solo aceptamos solicitudes para probar 7 días primero; probar no cobra nada.<br>• En orden de solicitud: por email enviamos el enlace real de prueba (7 días), instrucciones de producción y pago → si te gusta, pagas → tras confirmar el pago, producción 100% manual y revisada → entrega por email<br>• <b>N.º 1–30 early bird</b>: logo exclusivo (3 colores) + logo 3D de 5 s gratis<br>• Reembolso total antes de la entrega · factura fiscal disponible (n.º de empresa 601-03-37655)",
     "dq3": "Mejora 20,000 → 79,000 KRW · showroom web IA Oferta 2 (150,000 KRW)",
@@ -886,7 +886,7 @@
     "aLive": "Vous êtes mis en relation avec le chat en direct 1:1 de notre équipe. Un instant s’il vous plaît.<br>Si personne n’est disponible pour l’instant, laissez votre adresse email et nous vous répondrons dès que nous la verrons.",
     "dGreet": "Bonjour, ici l’équipe de production Shorts Evolve.<br>Réponses immédiates sur 0 $ d’avance, l’essai de 7 jours avant paiement, les tarifs et les conditions de production.",
     "dq1": "Ce que comprend l’offre n°1 à 99,000 KRW (3 éléments)",
-    "da1": "<b>Offre 1 · 99,000 KRW — ces 3 éléments sont réunis</b> (TVA non incluse · US$75 à l’international)<br>• <b>① Carte de visite numérique en 15 langues</b> — enregistrement .vcf · QR code<br>• <b>② Link hub</b> — hub de 5 canaux intégré (inclut le produit unitaire du cube principal à 100,000 KRW)<br>• <b>③ Logo sur mesure (3 couleurs) + logo 3D animé de 5 s</b> — offert aux n° 1–30 early bird<br>• 0 $/mois · à vie · 30 premiers · essai 7 jours d’abord, puis paiement",
+    "da1": "<b>Offre 1 · 99,000 KRW — ces 3 éléments sont réunis</b> (TVA non incluse · US$75 à l’international)<br>• <b>① Carte de visite numérique en 15 langues</b> — enregistrement .vcf · QR code<br>• <b>② Link hub</b> — hub de 5 canaux intégré (inclut le produit unitaire du cube principal à 100,000 KRW)<br>• <b>③ Logo sur mesure (3 couleurs) + logo 3D animé de 5 s</b> — offert aux n° 1–30 early bird<br>• 0 $/mois · droits d’utilisation commerciale dans le périmètre prévu · 30 premiers · essai 7 jours d’abord, puis paiement",
     "dq2": "Essai de 7 jours d’abord · 0 $ d’avance et étapes",
     "da2": "• <b>0 $ d’avance pour l’instant</b> — nous ne prenons que des demandes d’essai de 7 jours ; essayer ne prélève rien.<br>• Dans l’ordre des demandes : lien d’essai réel (7 jours), consignes de production et de paiement par email → si cela vous plaît, vous payez → après confirmation du paiement, production 100 % manuelle et vérifiée → livraison par email<br>• <b>N° 1–30 early bird</b> : logo sur mesure (3 couleurs) + logo 3D animé 5 s offerts<br>• Remboursement intégral avant livraison · facture fiscale possible (n° d’entreprise 601-03-37655)",
     "dq3": "Passerelle 20,000 → 79,000 KRW · showroom web IA offre n°2 (150,000 KRW)",
@@ -931,7 +931,7 @@
     "aLive": "आपको हमारी टीम की लाइव 1:1 चैट से जोड़ा जा रहा है। कृपया एक पल रुकें।<br>अभी कोई उपलब्ध न हो तो अपना ईमेल भी लिख दें, देखते ही हम जवाब देंगे।",
     "dGreet": "नमस्ते, यह SHORTS EVOLVE प्रोडक्शन टीम है।<br>$0 अग्रिम · पहले 7 दिन आज़माएँ फिर भुगतान · कीमत · प्रोडक्शन मानक का तुरंत जवाब पाएँ।",
     "dq1": "99,000 KRW डील 1 में क्या-क्या (3 चीज़ें)",
-    "da1": "<b>डील 1 · पहले 7 दिन आज़माएँ, फिर भुगतान · 99,000 KRW — ये 3 चीज़ें साथ आती हैं</b> (टैक्स अलग · विदेश US$75)<br>• <b>① 15-भाषा डिजिटल कार्ड</b> — .vcf कॉन्टैक्ट सेव · QR कोड<br>• <b>② लिंक हब</b> — 5-चैनल इंटीग्रेटेड लिंक हब (मेन क्यूब का 100,000 KRW सिंगल प्रोडक्ट शामिल)<br>• <b>③ कस्टम लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो</b> — क्रम 1–30 अर्ली बर्ड मुफ़्त<br>• मासिक शुल्क $0 · जीवनभर · पहले 30 · पहले 7 दिन आज़माएँ, फिर भुगतान",
+    "da1": "<b>डील 1 · पहले 7 दिन आज़माएँ, फिर भुगतान · 99,000 KRW — ये 3 चीज़ें साथ आती हैं</b> (टैक्स अलग · विदेश US$75)<br>• <b>① 15-भाषा डिजिटल कार्ड</b> — .vcf कॉन्टैक्ट सेव · QR कोड<br>• <b>② लिंक हब</b> — 5-चैनल इंटीग्रेटेड लिंक हब (मेन क्यूब का 100,000 KRW सिंगल प्रोडक्ट शामिल)<br>• <b>③ कस्टम लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो</b> — क्रम 1–30 अर्ली बर्ड मुफ़्त<br>• मासिक शुल्क $0 · अनुबंधित सीमा में व्यावसायिक उपयोग अधिकार · पहले 30 · पहले 7 दिन आज़माएँ, फिर भुगतान",
     "dq2": "पहले 7 दिन आज़माएँ · अग्रिम भुगतान और प्रक्रिया",
     "da2": "• <b>अभी $0 अग्रिम</b> — सिर्फ़ 7 दिन पहले आज़माने के आवेदन ले रहे हैं; आज़माने से कोई शुल्क नहीं।<br>• आवेदन क्रम से ईमेल पर असली लिंक (7 दिन ट्रायल), प्रोडक्शन व भुगतान जानकारी → पसंद आने पर भुगतान → भुगतान की पुष्टि के बाद 100% हस्तनिर्मित व जाँच → ईमेल पर डिलीवरी<br>• <b>क्रम 1–30 अर्ली बर्ड</b>: कस्टम लोगो (3 रंग) + 5-सेकंड 3D मोशन लोगो मुफ़्त<br>• डिलीवरी से पहले पूरा रिफ़ंड · बिज़नेस नंबर 601-03-37655 से टैक्स इनवॉइस",
     "dq3": "20,000 → 79,000 KRW अपग्रेड · डील 2 AI वेब शोरूम (150,000 KRW)",
@@ -976,7 +976,7 @@
     "aLive": "Wir verbinden Sie mit dem Live-1:1-Chat unseres Teams. Einen Moment bitte.<br>Ist gerade niemand da, hinterlassen Sie bitte auch Ihre E-Mail-Adresse – wir antworten, sobald wir nachsehen.",
     "dGreet": "Hallo, hier ist das Shorts-Evolve-Produktionsteam.<br>Sofortige Antworten zu 0 $ im Voraus · erst 7 Tage testen, dann zahlen · Preisen und Produktionsstandards.",
     "dq1": "Was Angebot 1 zu 99,000 KRW enthält (3 Teile)",
-    "da1": "<b>Angebot 1 · erst 7 Tage testen, dann zahlen · 99,000 KRW — diese 3 Teile kommen zusammen</b> (zzgl. MwSt. · international US$75)<br>• <b>① Digitale Visitenkarte in 15 Sprachen</b> — .vcf-Kontakt speichern · QR-Code<br>• <b>② Link-Hub</b> — integrierter 5-Kanal-Link-Hub (inkl. Einzelprodukt Haupt-Cube 100,000 KRW)<br>• <b>③ Eigenes Logo (3 Farben) + 5s-3D-Motion-Logo</b> — für Early Birds Nr. 1–30 kostenlos<br>• 0 $/Monat · für immer · erste 30 · erst 7 Tage testen, dann zahlen",
+    "da1": "<b>Angebot 1 · erst 7 Tage testen, dann zahlen · 99,000 KRW — diese 3 Teile kommen zusammen</b> (zzgl. MwSt. · international US$75)<br>• <b>① Digitale Visitenkarte in 15 Sprachen</b> — .vcf-Kontakt speichern · QR-Code<br>• <b>② Link-Hub</b> — integrierter 5-Kanal-Link-Hub (inkl. Einzelprodukt Haupt-Cube 100,000 KRW)<br>• <b>③ Eigenes Logo (3 Farben) + 5s-3D-Motion-Logo</b> — für Early Birds Nr. 1–30 kostenlos<br>• 0 $/Monat · kommerzielle Nutzungsrechte im vereinbarten Umfang · erste 30 · erst 7 Tage testen, dann zahlen",
     "dq2": "Erst 7 Tage testen · Vorauszahlung & Ablauf",
     "da2": "• <b>Jetzt 0 $ im Voraus</b> — wir nehmen nur Anträge für den 7-Tage-Test an; das Testen allein kostet nichts.<br>• In Antragsreihenfolge: echter Testlink (7 Tage), Produktions- und Zahlungsinfos per E-Mail → wenn es Ihnen gefällt, zahlen Sie → nach Zahlungsbestätigung 100 % Handarbeit und Prüfung → Lieferung per E-Mail<br>• <b>Nr. 1–30 Early Bird</b>: eigenes Logo (3 Farben) + 5s-3D-Motion-Logo gratis<br>• Vollerstattung vor Lieferung · Rechnung über Registernr. 601-03-37655",
     "dq3": "Upgrade 20.000 → 79.000 KRW · Angebot-2 KI-Web-Showroom (150.000 KRW)",
@@ -1021,7 +1021,7 @@
     "aLive": "نوصلك الآن بالدردشة المباشرة 1:1 مع فريقنا. لحظة من فضلك.<br>إن لم يكن أحد متاحًا الآن فاترك بريدك الإلكتروني وسنرد فور اطّلاعنا.",
     "dGreet": "مرحبًا، هذا فريق إنتاج Shorts Evolve.<br>إجابات فورية عن الدفع المسبق $0 · جرّب 7 أيام أولًا ثم ادفع · الأسعار ومعايير الإنتاج.",
     "dq1": "ماذا يشمل عرض 99,000 KRW رقم 1 (3 عناصر)",
-    "da1": "<b>عرض 1 · جرّب 7 أيام ثم ادفع · 99,000 KRW — هذه الثلاثة معًا</b> (الضريبة غير مشمولة · خارجيًا US$75)<br>• <b>① بطاقة عمل رقمية بـ15 لغة</b> — حفظ جهة الاتصال .vcf · رمز QR<br>• <b>② مركز الروابط</b> — مركز 5 قنوات متكامل (يشمل منتج المكعب الرئيسي المنفرد بـ100,000 KRW)<br>• <b>③ شعار مخصص (3 ألوان) + شعار ثلاثي الأبعاد متحرك 5 ثوانٍ</b> — مجانًا للحجز المبكر 1–30<br>• $0 شهريًا · ملك دائم · أول 30 · جرّب 7 أيام أولًا ثم ادفع",
+    "da1": "<b>عرض 1 · جرّب 7 أيام ثم ادفع · 99,000 KRW — هذه الثلاثة معًا</b> (الضريبة غير مشمولة · خارجيًا US$75)<br>• <b>① بطاقة عمل رقمية بـ15 لغة</b> — حفظ جهة الاتصال .vcf · رمز QR<br>• <b>② مركز الروابط</b> — مركز 5 قنوات متكامل (يشمل منتج المكعب الرئيسي المنفرد بـ100,000 KRW)<br>• <b>③ شعار مخصص (3 ألوان) + شعار ثلاثي الأبعاد متحرك 5 ثوانٍ</b> — مجانًا للحجز المبكر 1–30<br>• $0 شهريًا · حقوق استخدام تجاري ضمن نطاق العقد · أول 30 · جرّب 7 أيام أولًا ثم ادفع",
     "dq2": "جرّب 7 أيام أولًا · الدفع المسبق والخطوات",
     "da2": "• <b>الآن $0 مقدمًا</b> — نستقبل طلبات تجربة 7 أيام فقط؛ التجربة وحدها لا تفرض أي مبلغ.<br>• حسب ترتيب الطلب: نرسل بالبريد الرابط الحقيقي للتجربة (7 أيام) وتفاصيل التنفيذ والدفع → إن أعجبك تدفع → بعد تأكيد الدفع، تنفيذ يدوي 100% وفحص → تسليم بالبريد<br>• <b>الحجز المبكر 1–30</b>: شعار مخصص (3 ألوان) + شعار 3D متحرك 5 ثوانٍ مجانًا<br>• استرداد كامل قبل التسليم · فاتورة ضريبية برقم السجل 601-03-37655",
     "dq3": "ترقية 20,000 → 79,000 KRW · صالة عرض ويب بالذكاء الاصطناعي للعرض 2 (150,000 KRW)",
@@ -1066,7 +1066,7 @@
     "aLive": "Conectando você ao chat ao vivo 1:1 com a equipe. Só um instante.<br>Se não houver ninguém disponível agora, deixe seu e-mail e responderemos assim que verificarmos.",
     "dGreet": "Olá, aqui é a equipe de produção da Shorts Evolve.<br>Respostas na hora sobre US$ 0 adiantado · experimente 7 dias primeiro e depois pague · preços e padrões de produção.",
     "dq1": "O que a Oferta 1 de 99.000 KRW inclui (3 itens)",
-    "da1": "<b>Oferta 1 · teste 7 dias e depois pague · 99.000 KRW — estes 3 itens vêm juntos</b> (impostos à parte · US$75 internacional)<br>• <b>① Cartão digital em 15 idiomas</b> — salvar contato .vcf · QR code<br>• <b>② Link hub</b> — hub de 5 canais integrado (inclui o produto avulso do cubo principal de 100.000 KRW)<br>• <b>③ Logo exclusivo (3 cores) + logo 3D animado de 5 s</b> — grátis para os n.º 1–30 early bird<br>• Mensalidade $0 · seu para sempre · primeiros 30 · experimente 7 dias primeiro e depois pague",
+    "da1": "<b>Oferta 1 · teste 7 dias e depois pague · 99.000 KRW — estes 3 itens vêm juntos</b> (impostos à parte · US$75 internacional)<br>• <b>① Cartão digital em 15 idiomas</b> — salvar contato .vcf · QR code<br>• <b>② Link hub</b> — hub de 5 canais integrado (inclui o produto avulso do cubo principal de 100.000 KRW)<br>• <b>③ Logo exclusivo (3 cores) + logo 3D animado de 5 s</b> — grátis para os n.º 1–30 early bird<br>• Mensalidade $0 · direitos de uso comercial dentro do escopo contratado · primeiros 30 · experimente 7 dias primeiro e depois pague",
     "dq2": "Experimente 7 dias primeiro · pagamento adiantado e etapas",
     "da2": "• <b>Agora US$ 0 adiantado</b> — só recebemos pedidos de teste de 7 dias primeiro; testar não cobra nada.<br>• Na ordem dos pedidos: enviamos por e-mail o link real de teste (7 dias) e as instruções de produção e pagamento → se gostar, paga → após confirmar o pagamento, produção 100% manual e revisada → entrega por e-mail<br>• <b>N.º 1–30 early bird</b>: logo exclusivo (3 cores) + logo 3D de 5 s grátis<br>• Reembolso total antes da entrega · nota fiscal disponível (CNPJ 601-03-37655)",
     "dq3": "Upgrade 20.000 → 79.000 KRW · showroom web IA Oferta 2 (150.000 KRW)",
@@ -1111,7 +1111,7 @@
     "aLive": "Ti stiamo collegando alla chat dal vivo 1:1 con il team. Un attimo.<br>Se ora non c’è nessuno disponibile, lascia la tua email e ti risponderemo appena controlliamo.",
     "dGreet": "Ciao, siamo il team di produzione di Shorts Evolve.<br>Risposte immediate su 0 $ in anticipo · prova 7 giorni prima, poi paghi · prezzi e standard di produzione.",
     "dq1": "Cosa include l’Offerta 1 da 99.000 KRW (3 elementi)",
-    "da1": "<b>Offerta 1 · prova 7 giorni e poi paga · 99.000 KRW — questi 3 elementi insieme</b> (IVA esclusa · internazionale US$75)<br>• <b>① Biglietto digitale in 15 lingue</b> — salva contatto .vcf · codice QR<br>• <b>② Link hub</b> — hub integrato di 5 canali (include il prodotto singolo del cubo principale da 100.000 KRW)<br>• <b>③ Logo dedicato (3 colori) + logo 3D animato di 5 s</b> — gratis per gli early bird n. 1–30<br>• Canone $0 · tuo per sempre · primi 30 · prova prima 7 giorni, poi paga",
+    "da1": "<b>Offerta 1 · prova 7 giorni e poi paga · 99.000 KRW — questi 3 elementi insieme</b> (IVA esclusa · internazionale US$75)<br>• <b>① Biglietto digitale in 15 lingue</b> — salva contatto .vcf · codice QR<br>• <b>② Link hub</b> — hub integrato di 5 canali (include il prodotto singolo del cubo principale da 100.000 KRW)<br>• <b>③ Logo dedicato (3 colori) + logo 3D animato di 5 s</b> — gratis per gli early bird n. 1–30<br>• Canone $0 · diritti d’uso commerciale nell’ambito concordato · primi 30 · prova prima 7 giorni, poi paga",
     "dq2": "Prova prima 7 giorni · pagamento anticipato e passi",
     "da2": "• <b>Ora $0 in anticipo</b> — accettiamo solo richieste per provare 7 giorni prima; provare non addebita nulla.<br>• In ordine di richiesta: inviamo via email il link reale di prova (7 giorni), istruzioni di produzione e pagamento → se ti piace, paghi → dopo la conferma del pagamento, produzione 100% manuale e verificata → consegna via email<br>• <b>N. 1–30 early bird</b>: logo dedicato (3 colori) + logo 3D di 5 s gratis<br>• Rimborso totale prima della consegna · fattura fiscale disponibile (n. azienda 601-03-37655)",
     "dq3": "Upgrade 20.000 → 79.000 KRW · showroom web IA Offerta 2 (150.000 KRW)",
@@ -1156,7 +1156,7 @@
     "aLive": "กำลังเชื่อมต่อแชทสด 1:1 กับทีมงาน โปรดรอสักครู่<br>ถ้าขณะนี้ไม่มีเจ้าหน้าที่ ฝากอีเมลไว้ด้วย แล้วเราจะตอบกลับทันทีที่ตรวจสอบ",
     "dGreet": "สวัสดี นี่คือทีมผลิต Shorts Evolve<br>ตอบทันทีเรื่องจ่ายล่วงหน้า $0 · ลองใช้ 7 วันก่อนแล้วค่อยจ่าย · ราคา และมาตรฐานการผลิต",
     "dq1": "ดีล 1 ราคา 99,000 KRW มีอะไรบ้าง (3 อย่าง)",
-    "da1": "<b>ดีล 1 · ลองใช้ 7 วันก่อนแล้วค่อยจ่าย · 99,000 KRW — สามอย่างนี้มาด้วยกัน</b> (ไม่รวมภาษี · ต่างประเทศ US$75)<br>• <b>① นามบัตรดิจิทัล 15 ภาษา</b> — บันทึกผู้ติดต่อ .vcf · QR โค้ด<br>• <b>② ลิงก์ฮับ</b> — ฮับรวม 5 ช่องทาง (รวมสินค้าเดี่ยวคิวบ์หลัก 100,000 KRW)<br>• <b>③ โลโก้เฉพาะ (3 สี) + โลโก้ 3D เคลื่อนไหว 5 วินาที</b> — ฟรีสำหรับ early bird ลำดับ 1–30<br>• รายเดือน $0 · เป็นเจ้าของตลอดชีพ · 30 คนแรก · ลองใช้ 7 วันก่อนแล้วค่อยจ่าย",
+    "da1": "<b>ดีล 1 · ลองใช้ 7 วันก่อนแล้วค่อยจ่าย · 99,000 KRW — สามอย่างนี้มาด้วยกัน</b> (ไม่รวมภาษี · ต่างประเทศ US$75)<br>• <b>① นามบัตรดิจิทัล 15 ภาษา</b> — บันทึกผู้ติดต่อ .vcf · QR โค้ด<br>• <b>② ลิงก์ฮับ</b> — ฮับรวม 5 ช่องทาง (รวมสินค้าเดี่ยวคิวบ์หลัก 100,000 KRW)<br>• <b>③ โลโก้เฉพาะ (3 สี) + โลโก้ 3D เคลื่อนไหว 5 วินาที</b> — ฟรีสำหรับ early bird ลำดับ 1–30<br>• รายเดือน $0 · สิทธิ์การใช้งานเชิงพาณิชย์ภายในขอบเขตสัญญา · 30 คนแรก · ลองใช้ 7 วันก่อนแล้วค่อยจ่าย",
     "dq2": "ลองใช้ 7 วันก่อน · การจ่ายล่วงหน้าและขั้นตอน",
     "da2": "• <b>ตอนนี้จ่ายล่วงหน้า $0</b> — รับเฉพาะคำขอทดลองใช้ 7 วัน การทดลองอย่างเดียวไม่มีการคิดเงิน<br>• ตามลำดับคำขอ: อีเมลส่งลิงก์ทดลองจริง (24 ชม.) และขั้นตอนผลิต·ชำระ → พอใจแล้วค่อยจ่าย → เมื่อยืนยันยอด ผลิตและตรวจ 100% ด้วยมือ → ส่งมอบทางอีเมล<br>• <b>early bird 1–30</b>: โลโก้เฉพาะ (3 สี) + โลโก้ 3D 5 วิ ฟรี<br>• คืนเงินเต็มก่อนส่งมอบ · ออกใบกำกับภาษีได้ (เลขทะเบียน 601-03-37655)",
     "dq3": "อัปเกรด 20,000 → 79,000 KRW · โชว์รูมเว็บ AI ดีล 2 (150,000 KRW)",
@@ -1201,7 +1201,7 @@
     "aLive": "Menghubungkan Anda ke chat langsung 1:1 dengan tim kami. Mohon tunggu sebentar.<br>Jika saat ini tidak ada yang tersedia, tinggalkan email Anda dan kami balas begitu kami cek.",
     "dGreet": "Halo, ini tim produksi Shorts Evolve.<br>Jawaban instan untuk $0 di muka · coba 7 hari dulu, baru bayar · harga dan standar produksi.",
     "dq1": "Isi Deal 1 seharga 99.000 KRW (3 item)",
-    "da1": "<b>Deal 1 · coba 7 hari lalu bayar · 99.000 KRW — ketiganya datang bersama</b> (belum termasuk PPN · luar negeri US$75)<br>• <b>① Kartu nama digital 15 bahasa</b> — simpan kontak .vcf · kode QR<br>• <b>② Link hub</b> — hub 5 kanal terpadu (termasuk produk tunggal kubus utama 100.000 KRW)<br>• <b>③ Logo khusus (3 warna) + logo 3D bergerak 5 detik</b> — gratis untuk early bird No. 1–30<br>• Biaya bulanan $0 · milik selamanya · 30 pertama · coba 7 hari dulu, baru bayar",
+    "da1": "<b>Deal 1 · coba 7 hari lalu bayar · 99.000 KRW — ketiganya datang bersama</b> (belum termasuk PPN · luar negeri US$75)<br>• <b>① Kartu nama digital 15 bahasa</b> — simpan kontak .vcf · kode QR<br>• <b>② Link hub</b> — hub 5 kanal terpadu (termasuk produk tunggal kubus utama 100.000 KRW)<br>• <b>③ Logo khusus (3 warna) + logo 3D bergerak 5 detik</b> — gratis untuk early bird No. 1–30<br>• Biaya bulanan $0 · hak penggunaan komersial dalam lingkup kontrak · 30 pertama · coba 7 hari dulu, baru bayar",
     "dq2": "Coba 7 hari dulu · pembayaran di muka dan tahapannya",
     "da2": "• <b>Sekarang $0 di muka</b> — kami hanya menerima permintaan uji coba 7 hari dulu; mencoba saja tidak menagih apa pun.<br>• Sesuai urutan permintaan: email berisi tautan uji asli (7 hari), panduan produksi dan pembayaran → kalau suka, bayar → setelah konfirmasi pembayaran, produksi 100% manual dan diperiksa → dikirim lewat email<br>• <b>No. 1–30 early bird</b>: logo khusus (3 warna) + logo 3D 5 detik gratis<br>• Refund penuh sebelum dikirim · bisa terbit faktur pajak (No. usaha 601-03-37655)",
     "dq3": "Upgrade 20.000 → 79.000 KRW · showroom web AI Deal 2 (150.000 KRW)",
@@ -1246,7 +1246,7 @@
     "aLive": "Đang kết nối bạn tới chat trực tiếp 1:1 của đội ngũ. Vui lòng chờ một chút.<br>Nếu hiện chưa có người, hãy để lại email, chúng tôi sẽ trả lời ngay khi kiểm tra.",
     "dGreet": "Xin chào, đây là đội sản xuất Shorts Evolve.<br>Trả lời ngay về $0 trả trước · dùng thử 7 ngày trước rồi thanh toán · giá và tiêu chuẩn sản xuất.",
     "dq1": "Deal 1 giá 99.000 KRW gồm những gì (3 mục)",
-    "da1": "<b>Deal 1 · dùng thử 7 ngày rồi thanh toán · 99.000 KRW — ba mục này đi cùng nhau</b> (chưa gồm VAT · quốc tế US$75)<br>• <b>① Danh thiếp số 15 ngôn ngữ</b> — lưu danh bạ .vcf · mã QR<br>• <b>② Link hub</b> — hub 5 kênh tích hợp (gồm sản phẩm lẻ khối chính 100.000 KRW)<br>• <b>③ Logo riêng (3 màu) + logo 3D chuyển động 5 giây</b> — miễn phí cho early bird số 1–30<br>• Phí tháng $0 · sở hữu trọn đời · 30 người đầu · dùng thử 7 ngày trước, rồi thanh toán",
+    "da1": "<b>Deal 1 · dùng thử 7 ngày rồi thanh toán · 99.000 KRW — ba mục này đi cùng nhau</b> (chưa gồm VAT · quốc tế US$75)<br>• <b>① Danh thiếp số 15 ngôn ngữ</b> — lưu danh bạ .vcf · mã QR<br>• <b>② Link hub</b> — hub 5 kênh tích hợp (gồm sản phẩm lẻ khối chính 100.000 KRW)<br>• <b>③ Logo riêng (3 màu) + logo 3D chuyển động 5 giây</b> — miễn phí cho early bird số 1–30<br>• Phí tháng $0 · quyền sử dụng thương mại trong phạm vi hợp đồng · 30 người đầu · dùng thử 7 ngày trước, rồi thanh toán",
     "dq2": "Dùng thử 7 ngày trước · trả trước và các bước",
     "da2": "• <b>Hiện $0 trả trước</b> — chúng tôi chỉ nhận đơn dùng thử 7 ngày; dùng thử không thu phí.<br>• Theo thứ tự đơn: email gửi liên kết dùng thử thật (7 ngày) và hướng dẫn sản xuất, thanh toán → thích thì thanh toán → sau khi xác nhận thanh toán, sản xuất và kiểm tra 100% thủ công → giao qua email<br>• <b>Số 1–30 early bird</b>: logo riêng (3 màu) + logo 3D 5 giây miễn phí<br>• Hoàn tiền toàn bộ trước khi giao · xuất hóa đơn thuế (MST 601-03-37655)",
     "dq3": "Nâng cấp 20.000 → 79.000 KRW · showroom web AI Deal 2 (150.000 KRW)",
@@ -1291,7 +1291,7 @@
     "aLive": "We verbinden u met de live 1:1-chat van ons team. Een moment alstublieft.<br>Als er op dit moment niemand aanwezig is, laat dan ook uw e-mailadres achter - wij antwoorden zodra we het controleren.",
     "dGreet": "Hallo, dit is het productieteam van Shorts Evolve.<br>Onmiddellijke antwoorden over $0 vooraf · probeer eerst 7 dagen, betaal daarna · prijzen en productienormen.",
     "dq1": "Wat Deal 1 van 99.000 KRW bevat (3 onderdelen)",
-    "da1": "<b>Deal 1 · probeer 7 dagen, betaal daarna · 99.000 KRW — deze 3 onderdelen komen samen</b> (excl. btw · internationaal US$75)<br>• <b>① Digitaal visitekaartje in 15 talen</b> — .vcf-contact opslaan · QR-code<br>• <b>② Linkhub</b> — geïntegreerde 5-kanaals linkhub (inclusief hoofd-Cube-linkhub van ₩100.000)<br>• <b>③ Logo op maat (3 kleuren) + 3D-bewegingslogo van 5 seconden</b> — gratis voor early bird Nr. 1–30<br>• $0 per maand · levenslang eigendom · eerste 30 · eerst 7 dagen proberen, dan betalen",
+    "da1": "<b>Deal 1 · probeer 7 dagen, betaal daarna · 99.000 KRW — deze 3 onderdelen komen samen</b> (excl. btw · internationaal US$75)<br>• <b>① Digitaal visitekaartje in 15 talen</b> — .vcf-contact opslaan · QR-code<br>• <b>② Linkhub</b> — geïntegreerde 5-kanaals linkhub (inclusief hoofd-Cube-linkhub van ₩100.000)<br>• <b>③ Logo op maat (3 kleuren) + 3D-bewegingslogo van 5 seconden</b> — gratis voor early bird Nr. 1–30<br>• $0 per maand · commerciële gebruiksrechten binnen de overeengekomen scope · eerste 30 · eerst 7 dagen proberen, dan betalen",
     "dq2": "Eerst 7 dagen proberen · vooruitbetaling & stappen",
     "da2": "• <b>Nu $0 vooraf</b> — wij nemen alleen aanvragen voor de 7-daagse test aan; proberen kost niets.<br>• Op aanvraagvolgorde: per e-mail een echte testlink (7 dagen) en productie- en betaalinformatie → als je het bevalt, betaal je → na betalingsbevestiging 100% handgemaakt en gecontroleerd → levering per e-mail<br>• <b>Nr. 1–30 early bird</b>: logo op maat (3 kleuren) + 3D-logo van 5 seconden gratis<br>• Volledige terugbetaling vóór levering · factuur mogelijk (KvK-nr. 601-03-37655)",
     "dq3": "Upgrade 20.000 → 79.000 KRW · Deal 2 AI-webshowroom (150.000 KRW)",

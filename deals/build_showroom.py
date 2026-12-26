@@ -1630,7 +1630,7 @@ MODAL_TPL = """
   </script>
   <script src="/config/se-fast.js?v=20261226a" defer></script>
 <script src="/config/se-track.js?v=20261226a" defer></script>
-  <script src="/config/se-chat.js?v=20261226a" defer></script>
+  <script src="/config/se-chat.js?v=20261226b" defer></script>
 """
 
 
@@ -3344,7 +3344,7 @@ window.addEventListener('hashchange', function () {
 </script>
 <script src="/config/se-fast.js?v=20261226a" defer></script>
 <script src="/config/se-track.js?v=20261226a" defer></script>
-<script src="/config/se-chat.js?v=20261226a" defer></script>
+<script src="/config/se-chat.js?v=20261226b" defer></script>
 <script src="/config/se-viral-loop.js?v=20261226a" defer></script>
 </body>
 </html>
@@ -5804,7 +5804,7 @@ def render_td_page(data, code, slot=None):
 {MLO_JS}
 <script src="/config/se-fast.js?v=20261226a" defer></script>
 <script src="/config/se-track.js?v=20261226a" defer></script>
-<script src="/config/se-chat.js?v=20261226a" defer></script>
+<script src="/config/se-chat.js?v=20261226b" defer></script>
 <script src="/config/se-viral-loop.js?v=20261226a" defer></script>
 </body>
 </html>
@@ -5866,9 +5866,9 @@ def render_showroom_slot_page(data, slot):
         ("2호 15개국어 AI 웹 쇼룸은 무엇인가요?",
          "홈·상품·FAQ·약관으로 이루어진 쇼룸 본체를 한국어 포함 15개국어로 만들고, 국내 결제(스마트스토어·계좌이체)와 해외 결제(PayPal), 모바일 명함·5링크 허브, C-7 전용 로고 제작·5초 3D 모션 로고, GEO 구조화(JSON-LD·llms.txt·hreflang)까지 한 번에 세팅해 드리는 셀프 키트입니다. 150,000원(부가세 별도)이며 대행가 150만 원의 1/10입니다."),
         ("7일 먼저 써 보고 결제는 어떻게 하나요?",
-         "선결제 0원으로 체험을 신청하시면 우리 도메인의 전용 체험 링크(shortsevolve.com/trial/내주소/)를 7일 동안 열어 드립니다. 기간 안에 먼저 써 보시고 마음에 드실 때 150,000원을 결제하시면 원본 HTML 파일 전체와 영구 링크를 100% 인계해 드립니다."),
+         "선결제 0원으로 체험을 신청하시면 우리 도메인의 전용 체험 링크(shortsevolve.com/trial/내주소/)를 7일 동안 열어 드립니다. 기간 안에 먼저 써 보시고 마음에 드실 때 150,000원을 결제하시면 완성 HTML 파일 전체와 영구 링크를 전달하고 계약 범위 내 상업적 사용권을 드립니다(공통 엔진·프로젝트 원본·제3자 라이선스 제외)."),
         ("체험 기간에는 무엇이 잠기나요?",
-         "체험 중에는 원본 HTML 다운로드와 전체 코드 복사가 잠깁니다. 우리 도메인 체험 링크 안에서 쇼룸 화면·15개국어 전환·결제 동선을 모두 써 보실 수 있고, 결제가 확인되면 원본 HTML 전체·큐브 계정·처음_시작하기 안내서를 드립니다."),
+         "체험 중에는 원본 HTML 다운로드와 전체 코드 복사가 잠깁니다. 우리 도메인 체험 링크 안에서 쇼룸 화면·15개국어 전환·결제 동선을 모두 써 보실 수 있고, 결제가 확인되면 완성 HTML 전체·큐브 계정·처음_시작하기 안내서를 드립니다."),
         ("체험 만료가 가까워지면 알려 주나요?",
          "네. 체험 만료 24시간 전과 1시간 전에 신청하신 이메일로 만료 임박 알림을 보내 드립니다. 알림을 받으신 뒤 기간 안에 결제하시면 작성하신 내용 그대로 이어서 인계해 드립니다."),
         ("1호 스타터와 어떻게 다른가요?",
@@ -5885,7 +5885,7 @@ def render_showroom_slot_page(data, slot):
     jsonld = prod_ld + '\n<script type="application/ld+json">\n' + faq_ld + '\n</script>'
 
     rail = build_lang_dropdown("ko")
-    tags = ["150,000원 셀프 키트 (부가세 별도)", "해외 결제 US$110", "7일 먼저 써 보고 결제", "원본 HTML은 결제 후 100% 인계", "15개국어 + 국내외 결제 + 명함·허브 + 전용 로고·3D 모션"]
+    tags = ["150,000원 셀프 키트 (부가세 별도)", "해외 결제 US$110", "7일 먼저 써 보고 결제", "완성 HTML은 결제 후 전달(상업적 사용권)", "15개국어 + 국내외 결제 + 명함·허브 + 전용 로고·3D 모션"]
     tags_html = "".join(f'<span class="hero-tag">{esc(x)}</span>' for x in tags)
 
     what = [
@@ -5903,8 +5903,8 @@ def render_showroom_slot_page(data, slot):
 
     steps = [
         ("선결제 0원 · 체험 신청", "성함·연락처·이메일만 적으시면 7일 체험 링크를 이메일로 보내 드립니다."),
-        ("7일 먼저 써 보기", "우리 도메인 체험 링크에서 15개국어 전환·결제 동선을 직접 써 보세요. 원본은 결제 후 인계합니다."),
-        ("마음에 드시면 결제 → 원본 인계", "150,000원을 결제하시면 원본 HTML 전체와 영구 링크를 100% 인계해 드립니다."),
+        ("7일 먼저 써 보기", "우리 도메인 체험 링크에서 15개국어 전환·결제 동선을 직접 써 보세요. 완성 파일은 결제 후 전달합니다."),
+        ("마음에 드시면 결제 → 완성 파일 전달", "150,000원을 결제하시면 완성 HTML 전체와 영구 링크를 전달하고 계약 범위 내 상업적 사용권을 드립니다(공통 엔진·프로젝트 원본·제3자 라이선스 제외)."),
     ]
     steps_html = "\n        ".join(
         f'<article class="sh-step"><span class="n" aria-hidden="true">{i}</span><b>{esc(a)}</b><p>{esc(b)}</p></article>'
@@ -5924,11 +5924,11 @@ def render_showroom_slot_page(data, slot):
 {robots}
 <meta name="generator" content="{GENERATOR_MARK}">
 <title>2호 · 15개국어 AI 웹 쇼룸 — 7일 먼저 써 보고 결제 · 150,000원 | 쇼츠 에볼브</title>
-<meta name="description" content="C 블록 15개국어 AI 웹 쇼룸을 독립 상품으로 출격. 선결제 0원으로 7일 먼저 써 보시고 마음에 드실 때 150,000원 결제하면 원본 HTML 전체와 영구 링크를 100% 인계합니다. 원본 다운로드·코드 복사는 결제 후에만 열립니다.">
+<meta name="description" content="C 블록 15개국어 AI 웹 쇼룸을 독립 상품으로 출격. 선결제 0원으로 7일 먼저 써 보시고 마음에 드실 때 150,000원 결제하면 완성 HTML 전체와 영구 링크를 전달하고 계약 범위 내 상업적 사용권을 드립니다(공통 엔진·프로젝트 원본·제3자 라이선스 제외). 원본 다운로드·코드 복사는 결제 후에만 열립니다.">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="EVOLVE GATE · 에볼브 게이트">
 <meta property="og:title" content="2호 · 15개국어 AI 웹 쇼룸 — 7일 먼저 써 보고 결제">
-<meta property="og:description" content="선결제 0원 · 7일 먼저 써 보고 결제 · 150,000원 셀프 키트 · 원본 HTML은 결제 후 인계">
+<meta property="og:description" content="선결제 0원 · 7일 먼저 써 보고 결제 · 150,000원 셀프 키트 · 완성 HTML은 결제 후 전달(상업적 사용권)">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:image" content="{esc(p_img)}?v=20261226b">
 <meta property="og:locale" content="ko_KR">
@@ -6005,7 +6005,7 @@ def render_showroom_slot_page(data, slot):
             <p class="cta-note">{esc(p2.get("cta_note", ""))}</p>
             <div class="td-pp-row">
               <a class="btn btn-paypal" href="{esc(pp2_url)}" target="_blank" rel="noopener noreferrer" data-td-paypal="2">PayPal · US$110 바로 결제 <span aria-hidden="true">&#8594;</span></a>
-              <p class="td-pp-note">바로 결제를 원하시면 PayPal USD로 즉시 결제하실 수 있습니다(새 창). 결제가 확인되면 원본 HTML 인계를 바로 진행합니다.</p>
+              <p class="td-pp-note">바로 결제를 원하시면 PayPal USD로 즉시 결제하실 수 있습니다(새 창). 결제가 확인되면 완성 HTML 전달을 바로 진행합니다.</p>
             </div>
           </div>
           {hold_hint}
@@ -6023,7 +6023,7 @@ def render_showroom_slot_page(data, slot):
       <div class="sh-steps">
         {steps_html}
       </div>
-      <p class="sh-alert">⏰ 체험 만료 24시간 전과 1시간 전, 신청하신 이메일로 만료 임박 알림을 보내 드립니다. 체험 중에는 원본 HTML 다운로드·전체 코드 복사가 잠기고, 결제 완료 시에만 원본 파일과 영구 링크를 인계합니다.</p>
+      <p class="sh-alert">⏰ 체험 만료 24시간 전과 1시간 전, 신청하신 이메일로 만료 임박 알림을 보내 드립니다. 체험 중에는 원본 HTML 다운로드·전체 코드 복사가 잠기고, 결제 완료 시에만 완성 파일과 영구 링크를 전달합니다.</p>
     </div>
   </section>
 
@@ -6087,7 +6087,7 @@ def render_showroom_slot_page(data, slot):
 
 <script src="/config/se-fast.js?v=20261226a" defer></script>
 <script src="/config/se-track.js?v=20261226a" defer></script>
-<script src="/config/se-chat.js?v=20261226a" defer></script>
+<script src="/config/se-chat.js?v=20261226b" defer></script>
 <script src="/config/se-viral-loop.js?v=20261226a" defer></script>
 </body>
 </html>
