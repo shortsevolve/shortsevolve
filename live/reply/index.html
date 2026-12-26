@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#0B3B2E">
+<meta name="theme-color" content="#8C6218">
 <meta name="robots" content="noindex, nofollow">
 <meta name="google" content="notranslate">
 <meta name="description" content="사장님이 한국어로 쓴 답장을 고객 언어로 번역해 [번역 + 한국어 원문] 이메일 본문으로 만들어 주는 통번역 답장기.">
 <title>통번역 이메일 답장기 — 쇼츠 에볼브</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B3B2E'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23FFFFFF'%3ESE%3C/text%3E%3C/svg%3E">
 <style>
-  :root{--bg:#E9F2EE;--panel:#fff;--ink:#0D211B;--muted:#5B7269;--faint:#8AA198;--line:rgba(13,33,27,.12);--brand:#0B3B2E;--brand2:#0F5A45;--mint:#34D399;--gold:#E5C76B;--me1:#0B6B4F;--me2:#0E8A63;
+  :root{--bg:#FBF5E8;--bg2:#F6ECD7;--panel:#FFFDF7;--ink:#2B2113;--muted:#7A6440;--faint:#9C8A6A;--line:rgba(140,98,24,.2);--brand:#8C6218;--brand2:#A8792A;--mint:#C8963E;--gold:#E5C76B;--me1:#8C6218;--me2:#C8963E;
     --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
   *{box-sizing:border-box}
-  body{margin:0;font-family:var(--font);color:var(--ink);background:radial-gradient(1100px 600px at 15% -10%,#DDF0E7 0%,#E9F2EE 60%,#E3EEE9 100%);-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:radial-gradient(1100px 600px at 15% -10%,#F8E8C8 0%,#FBF5E8 60%,#F3E7CE 100%);-webkit-text-size-adjust:100%}
   button,input,select,textarea{font-family:inherit}
   .wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px}
   .hd{display:flex;align-items:center;gap:10px;color:var(--brand);font-weight:900;font-size:13px;letter-spacing:.01em}
   .hd .se{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-size:12px}
   h1{margin:12px 0 6px;font-size:25px;letter-spacing:-.02em;line-height:1.25}
   .lead{margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--muted)}
-  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 14px 34px -24px rgba(11,59,46,.4)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 14px 34px -24px rgba(140,98,24,.35)}
   .card + .card{margin-top:14px}
   .row{display:flex;gap:10px;flex-wrap:wrap}
   .row > .f{flex:1 1 210px}
@@ -31,18 +31,18 @@
   .hint{font-weight:600;color:var(--faint);font-size:11.5px}
   input[type=email],input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.5;background:#fff;color:var(--ink);outline:none}
   textarea{resize:vertical;min-height:96px}
-  input:focus,select:focus,textarea:focus{border-color:var(--me2);box-shadow:0 0 0 3px rgba(14,138,99,.15)}
-  .big{width:100%;min-height:52px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--me1),#12A476);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+  input:focus,select:focus,textarea:focus{border-color:var(--me2);box-shadow:0 0 0 3px rgba(200,150,62,.22)}
+  .big{width:100%;min-height:52px;border-radius:14px;border:0;background:linear-gradient(135deg,#8C6218,#C8963E);color:#FFFBF0;font-size:16px;font-weight:800;cursor:pointer}
   .big:disabled{opacity:.6;cursor:default}
-  .big.ghost{background:#fff;color:#0B5B43;border:1px solid var(--me2)}
+  .big.ghost{background:#FFFDF7;color:#7A5514;border:1px solid var(--me2)}
   .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .btns a,.btns button{flex:1 1 190px;min-height:46px;border-radius:13px;border:1px solid var(--me2);background:linear-gradient(135deg,var(--me1),#12A476);color:#fff;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;padding:0 12px}
-  .btns .sec{background:#fff;color:#0B5B43}
+  .btns a,.btns button{flex:1 1 190px;min-height:46px;border-radius:13px;border:1px solid var(--me2);background:linear-gradient(135deg,#8C6218,#C8963E);color:#FFFBF0;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;padding:0 12px}
+  .btns .sec{background:#FFFDF7;color:#7A5514}
   .out{margin-top:14px}
   .out h2{margin:0 0 8px;font-size:15px}
-  pre.body{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.65;margin:0;padding:14px;border-radius:14px;background:#F3F8F6;border:1px solid var(--line);max-height:520px;overflow:auto}
+  pre.body{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.65;margin:0;padding:14px;border-radius:14px;background:#FBF5E8;border:1px solid var(--line);max-height:520px;overflow:auto}
   .err{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#FDECEC;border:1px solid #F3B4B4;color:#8C1D18;font-size:13px;font-weight:700}
-  .ok{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#EAF8F1;border:1px solid #9FD6C0;color:#0B5B43;font-size:13px;font-weight:700}
+  .ok{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#FBF3E2;border:1px solid #D9BE85;color:#7A5514;font-size:13px;font-weight:700}
   .foot{margin-top:18px;font-size:12px;color:var(--faint);line-height:1.6}
   .foot a{color:var(--brand)}
   .langtag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(11,59,46,.08);color:#27524A;margin-right:6px}
