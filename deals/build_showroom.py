@@ -1149,7 +1149,7 @@ CARD_CSS = """  /* ── 에볼브 게이트 · 글로벌 럭셔리 부티크 �
   .cta-note{margin:10px 0 0; font-size:11px; line-height:1.65; color:var(--muted2); text-align:center}
   .card form{margin:0}
 
-  /* ── 타임딜 슬롯 · 샴페인 골드 럭셔리 카드 ── */
+  /* ── 쇼룸 슬롯 · 샴페인 골드 럭셔리 카드 ── */
   .coming{position:relative; width:100%; height:100%; min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:22px 16px; text-align:center; overflow:hidden;
     background:radial-gradient(120% 78% at 50% 0%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 56%), linear-gradient(158deg,#FBF4E4 0%,#F2E2C4 46%,#E4CDA0 100%)}
   .coming::before{content:""; position:absolute; inset:10px; border:1px solid rgba(var(--gold-rgb),.4); border-radius:11px; pointer-events:none}
@@ -3353,7 +3353,7 @@ window.addEventListener('hashchange', function () {
 def build_feed_xml(data, currency="KRW"):
     now_rfc = datetime.now(KST).strftime("%a, %d %b %Y %H:%M:%S %z")
     live = data.get("mode", "standby") == "live"
-    # 타임딜 오픈 보류(hold) 중에는 구매 불가 상태 — 피드·JSON-LD 모두 out_of_stock
+    # 오픈 보류(hold) 중에는 구매 불가 상태 — 피드·JSON-LD 모두 out_of_stock
     hold = _td_on(data) and bool((data.get("timedeal") or {}).get("hold"))
     items = []
     for s in data.get("slots", []):
@@ -3449,7 +3449,7 @@ def _cleanup_old_slot_pages(active_slugs):
 
 
 # ══════════════════════════════════════════════════════════════════════════
-# 1호 72시간 타임딜 레이어 — timedeal.enabled=true 일 때 /deals/ 15개국어 + 상품 랜딩
+# 1호 7일 먼저 써 보고 결제 레이어 — timedeal.enabled=true 일 때 /deals/ 15개국어 + 상품 랜딩
 # ══════════════════════════════════════════════════════════════════════════
 TD_I18N_DIR = os.path.join(BASE_DIR, "timedeal_i18n")
 _TD_I18N = {}
@@ -3500,7 +3500,7 @@ def _td_short_dt(iso):
 
 
 TD_CSS = r"""
-  /* ── 1호 72시간 타임딜 레이어 (그린·라이트·다크 공통 변수) ── */
+  /* ── 1호 7일 먼저 써 보고 결제 레이어 (그린·라이트·다크 공통 변수) ── */
   .td-kicker{margin:0 0 6px; font-size:10.5px; font-weight:800; letter-spacing:.18em; color:var(--gold2)}
   .td-hero h1 em{font-style:normal; color:var(--gold2)}
   .td-hero .hero-lead b{color:var(--ink); font-weight:800}
@@ -3598,7 +3598,7 @@ TD_CSS = r"""
   .td-flow-list b{font-size:13px; font-weight:800; line-height:1.45; color:var(--ink); overflow-wrap:anywhere}
   .td-flow .td-note{margin-top:12px}
 
-  /* ── 타임딜 신청 모달 ── */
+  /* ── 체험 신청 모달 ── */
   .td-field{display:block; margin-top:10px; min-width:0}
   .td-field > span{display:block; margin:0 0 4px; font-size:11.5px; font-weight:800; color:var(--ink2)}
   .td-field input{width:100%; min-height:46px; padding:11px 13px; border:1px solid var(--line); border-radius:11px; font:inherit; font-size:14px; background:var(--paper); color:var(--ink)}
@@ -3779,7 +3779,7 @@ TD_CSS = r"""
     .glass-pill{font-size:11px}
     .foot-links a, footer a{font-size:12.5px}
   }
-  /* 터치 영역 44px — 타임딜 페이지의 작은 칩·링크 공통 */
+  /* 터치 영역 44px — 쇼룸 페이지의 작은 칩·링크 공통 */
   .td-hero .hero-tag{min-height:32px}
   @media (max-width:860px){
     .hero-tag{min-height:36px}
@@ -3879,7 +3879,7 @@ TD_CSS = r"""
 
 TD_JS = r"""
 <script>
-/* ── 1호 72시간 타임딜: 7일 먼저 써 보고 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 7일 체험 신청 · 후기/질문 ── */
+/* ── 1호 7일 먼저 써 보고 결제: 7일 먼저 써 보고 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 7일 체험 신청 · 후기/질문 ── */
 (function () {
   'use strict';
   var TD = window.__SE_TD__ || {};
@@ -5873,8 +5873,8 @@ def render_showroom_slot_page(data, slot):
          "네. 체험 만료 24시간 전과 1시간 전에 신청하신 이메일로 만료 임박 알림을 보내 드립니다. 알림을 받으신 뒤 기간 안에 결제하시면 작성하신 내용 그대로 이어서 인계해 드립니다."),
         ("1호 스타터와 어떻게 다른가요?",
          "1호는 15개국어 디지털 명함 + 링크허브 + 전용 로고·5초 3D 모션 로고(7일 먼저 써 보고 결제 · 정가 300,000원 → 선착순 30명 한정 67% 할인 99,000원 / 셀프 20,000원)이고, 2호는 C 블록 쇼룸 본체까지 통째로 만드는 상품(7일 먼저 써 보고 결제 · 150,000원)입니다. 1호를 먼저 쓴 분은 20,000원 결제분을 차감한 차액 79,000원만 추가해 1호 대행으로 업그레이드하실 수 있습니다."),
-        ("타임딜 기간이 언제까지인가요?",
-         "2026년 12월 26일 09:00(KST)까지입니다. 신청 순서대로 안내드리므로 기간 안에 신청하시면 동일한 혜택이 적용됩니다."),
+        ("신청 기간이 정해져 있나요?",
+         "아니요. 2호 상품은 기간 제한 없이 상시 운영합니다. 선결제 0원으로 7일 먼저 써 보시고 마음에 드실 때 결제하시면 됩니다."),
     ]
     faq_html = "\n          ".join(f'<details><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in faq)
     faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
@@ -6108,7 +6108,7 @@ def main():
 
     td_mode = _td_on(data)
     if td_mode:
-        # 1호 72시간 타임딜 레이어 — 한국어 메인 + 13개 언어 + 상품 랜딩(ko)
+        # 1호 7일 먼저 써 보고 결제 레이어 — 한국어 메인 + 13개 언어 + 상품 랜딩(ko)
         with open(os.path.join(BASE_DIR, "index.html"), "w", encoding="utf-8") as f:
             f.write(render_td_page(data, "ko"))
         for code in LANGS:
