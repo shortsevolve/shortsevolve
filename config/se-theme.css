@@ -1,0 +1,568 @@
+/* =========================================================
+   쇼츠 에볼브 4색 페이지 테마 — 공통 스타일 (2026-12-26 · #118632/#118639/#118644)
+   연한 그린(light) · 딥 그린(deep) · 크림 골드(cream) · 연한 핑크(pink)
+   - 각 페이지의 기본 색은 페이지 원래 CSS 그대로 (html[data-se-theme="기본"]에는 페이지 규칙 없음)
+   - 여기에는 ① 공통 색 토큰(--se-*) ② 상단 3색 버튼 바 ③ 페이지별 "기본이 아닌 3색" 덮어쓰기만 둠
+   ========================================================= */
+
+/* ── ① 4색 토큰 ── */
+html[data-se-theme="light"]{
+  --se-bg:#F1F8F5; --se-bg2:#E6F1EC; --se-glow:#D9EFE1; --se-panel:#FFFFFF; --se-panel2:#EAF8F1;
+  --se-ink:#0D211B; --se-ink2:#1E3B31; --se-muted:#5B7269; --se-faint:#8AA198;
+  --se-line:rgba(13,33,27,.12); --se-line2:rgba(13,33,27,.24);
+  --se-brand:#0B3B2E; --se-brand2:#0F5A45; --se-accent:#0E8A63; --se-accent2:#34D399;
+  --se-on-accent:#FFFFFF; --se-gold:#A9812A; --se-gold-hi:#E5C76B; --se-gold-soft:#F3EBCF;
+  --se-cta1:#0B6B4F; --se-cta2:#0E8A63; --se-cta-ink:#FFFFFF; --se-soft:rgba(14,138,99,.10);
+  --se-danger:#B42318; --se-warn:#8A5A00;
+}
+html[data-se-theme="deep"]{
+  --se-bg:#06231C; --se-bg2:#041A14; --se-glow:#0B3B2E; --se-panel:#07261E; --se-panel2:#0B3328;
+  --se-ink:#EAFBF3; --se-ink2:#D6EFE6; --se-muted:#9CC7B6; --se-faint:#7FAE9C;
+  --se-line:rgba(242,251,247,.15); --se-line2:rgba(242,251,247,.28);
+  --se-brand:#E5C76B; --se-brand2:#D9B45A; --se-accent:#34D399; --se-accent2:#34D399;
+  --se-on-accent:#06231C; --se-gold:#E5C76B; --se-gold-hi:#F2D489; --se-gold-soft:rgba(229,199,107,.14);
+  --se-cta1:#0E6B52; --se-cta2:#14906E; --se-cta-ink:#F2FBF7; --se-soft:rgba(52,211,153,.12);
+  --se-danger:#FF9A8A; --se-warn:#F2C26B;
+}
+html[data-se-theme="cream"]{
+  --se-bg:#FBF5E8; --se-bg2:#F6ECD7; --se-glow:#F8E8C8; --se-panel:#FFFDF7; --se-panel2:#FBF3E2;
+  --se-ink:#2B2113; --se-ink2:#4A3A24; --se-muted:#7A6440; --se-faint:#9C8A6A;
+  --se-line:rgba(140,98,24,.2); --se-line2:rgba(140,98,24,.36);
+  --se-brand:#8C6218; --se-brand2:#A8792A; --se-accent:#C8963E; --se-accent2:#E5C76B;
+  --se-on-accent:#FFFBF0; --se-gold:#8C6218; --se-gold-hi:#E5C76B; --se-gold-soft:#F6ECD7;
+  --se-cta1:#8C6218; --se-cta2:#C8963E; --se-cta-ink:#FFFBF0; --se-soft:rgba(140,98,24,.10);
+  --se-danger:#B03A22; --se-warn:#8A5A00;
+}
+html[data-se-theme="pink"]{
+  --se-bg:#FDF3F5; --se-bg2:#FAE8EC; --se-glow:#FBE0E6; --se-panel:#FFFBFB; --se-panel2:#FCE9EF;
+  --se-ink:#3B1F2B; --se-ink2:#5A3040; --se-muted:#7E5966; --se-faint:#A98B96;
+  --se-line:rgba(168,69,106,.2); --se-line2:rgba(168,69,106,.36);
+  --se-brand:#8A3357; --se-brand2:#B5547A; --se-accent:#D26A8E; --se-accent2:#F2C3D2;
+  --se-on-accent:#FFF7FA; --se-gold:#8A3357; --se-gold-hi:#F2C3D2; --se-gold-soft:#FBE0E6;
+  --se-cta1:#A8456A; --se-cta2:#D26A8E; --se-cta-ink:#FFF7FA; --se-soft:rgba(168,69,106,.10);
+  --se-danger:#B03A55; --se-warn:#8A5A00;
+}
+
+/* ── ② 상단 3색 버튼 바 ── */
+.se-thbar{
+  box-sizing:border-box; display:flex; align-items:center; justify-content:flex-end; gap:8px;
+  width:100%; max-width:100%; margin:0; padding:5px 10px; min-height:36px;
+  background:var(--se-bg2,#F6ECD7); border-bottom:1px solid var(--se-line,rgba(140,98,24,.2));
+  color:var(--se-muted,#7A6440);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans",sans-serif;
+  font-size:11px; font-weight:700; line-height:1.2; letter-spacing:0; text-align:start;
+  overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  position:relative; z-index:80; direction:inherit;
+}
+.se-thbar::-webkit-scrollbar{display:none}
+.se-thlab{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; letter-spacing:.01em; white-space:nowrap; color:var(--se-muted,#7A6440)}
+.se-thic{font-size:12px; line-height:1}
+.se-thbtns{flex:0 0 auto; display:flex; align-items:center; gap:5px}
+.se-thbtn{
+  box-sizing:border-box; display:inline-flex; align-items:center; gap:4px; flex:0 0 auto;
+  min-height:26px; margin:0; padding:2px 9px 2px 4px; border-radius:999px;
+  border:1px solid var(--se-line2,rgba(140,98,24,.36)); background:var(--se-panel,#FFFDF7);
+  color:var(--se-ink2,#4A3A24); font-family:inherit; font-size:10.5px; font-weight:800;
+  line-height:1.2; letter-spacing:0; white-space:nowrap; cursor:pointer;
+  -webkit-appearance:none; appearance:none; text-transform:none; box-shadow:none; text-decoration:none;
+}
+.se-thbtn i{flex:0 0 auto; display:inline-block; width:13px; height:13px; border-radius:50%; border:1px solid rgba(0,0,0,.14)}
+.se-thbtn[data-se-theme-btn="light"] i{background:linear-gradient(135deg,#D9EFE1,#34D399)}
+.se-thbtn[data-se-theme-btn="deep"] i{background:linear-gradient(135deg,#0B4E3D,#061F19)}
+.se-thbtn[data-se-theme-btn="cream"] i{background:linear-gradient(135deg,#F6ECD7,#C8963E)}
+.se-thbtn[data-se-theme-btn="pink"] i{background:linear-gradient(135deg,#FBE0E6,#D26A8E)}
+.se-thbtn:hover{border-color:var(--se-brand2,#A8792A); color:var(--se-brand,#8C6218)}
+.se-thbtn:active{transform:scale(.98)}
+.se-thbtn:focus-visible{outline:2px solid var(--se-brand2,#A8792A); outline-offset:2px}
+@media (max-width:560px){
+  .se-thbar{gap:6px; padding:4px 8px; min-height:34px}
+  .se-thlab{display:none}
+  .se-thbtn{padding:2px 7px 2px 3px; font-size:10px}
+  .se-thbtn i{width:12px; height:12px}
+}
+@media (prefers-reduced-motion:reduce){.se-thbtn{transition:none}}
+
+/* ═══════════════════════════════════════════════════════
+   ③ 페이지별 "기본이 아닌 3색" 덮어쓰기
+   ═══════════════════════════════════════════════════════ */
+
+/* ── /magazine/ — 기본 light(민트). 나머지: cream · deep · pink ── */
+html[data-se-page="magazine"][data-se-theme="cream"]{
+  --bg:#FBF5E8; --bg-rgb:251,245,232; --card:#FFFDF7; --card-rgb:255,253,247; --card2:#F6ECD7; --card2-rgb:246,236,215;
+  --text:#2B2113; --muted:#7A6440; --line:rgba(140,98,24,.2);
+  --strong:#2B2113; --soft:#3E2F1A; --body:#4A3820; --muted-2:#7A6440; --faint:#9C8A6A;
+  --gold:#8C6218; --gold-lt:#8C6218; --gold-2:#8C6218; --gold-soft:#8C6218; --gold-rgb:140,98,24; --on-gold:#FFFBF0;
+  --blue:#8C6218; --blue-2:#A8792A; --blue-lt:#8C6218; --blue-rgb:140,98,24; --blue-lt-rgb:140,98,24;
+  --link:#8C6218; --link-rgb:140,98,24; --ink-rgb:43,33,19; --cool-rgb:140,98,24;
+  --danger:#B03A22; --danger-rgb:176,58,34; --danger-bg:rgba(176,58,34,.1); --warn:#9A4A0B;
+}
+html[data-se-page="magazine"][data-se-theme="deep"]{
+  color-scheme:dark;
+  --bg:#06231C; --bg-rgb:6,35,28; --card:#07261E; --card-rgb:7,38,30; --card2:#0B3328; --card2-rgb:11,51,40;
+  --text:#EAFBF3; --muted:#9CC7B6; --line:rgba(242,251,247,.15);
+  --strong:#F2FBF7; --soft:#D6EFE6; --body:#BFE0D2; --muted-2:#9CC7B6; --faint:#7FAE9C;
+  --gold:#E5C76B; --gold-lt:#E5C76B; --gold-2:#E5C76B; --gold-soft:#E5C76B; --gold-rgb:229,199,107; --on-gold:#06231C;
+  --blue:#34D399; --blue-2:#34D399; --blue-lt:#7FE0B8; --blue-rgb:52,211,153; --blue-lt-rgb:127,224,184;
+  --link:#7FE0B8; --link-rgb:127,224,184; --ink-rgb:242,251,247; --cool-rgb:52,211,153;
+  --danger:#FF9A8A; --danger-rgb:255,154,138; --danger-bg:rgba(255,154,138,.12); --warn:#F2C26B;
+}
+html[data-se-page="magazine"][data-se-theme="pink"]{
+  --bg:#FDF3F5; --bg-rgb:253,243,245; --card:#FFFBFB; --card-rgb:255,251,251; --card2:#FAE8EC; --card2-rgb:250,232,236;
+  --text:#3B1F2B; --muted:#7E5966; --line:rgba(168,69,106,.2);
+  --strong:#3B1F2B; --soft:#5A3040; --body:#5E3A48; --muted-2:#8A6473; --faint:#A98B96;
+  --gold:#8A3357; --gold-lt:#A8456A; --gold-2:#A8456A; --gold-soft:#A8456A; --gold-rgb:168,69,106; --on-gold:#FFF7FA;
+  --blue:#A8456A; --blue-2:#C76088; --blue-lt:#A8456A; --blue-rgb:168,69,106; --blue-lt-rgb:168,69,106;
+  --link:#A8456A; --link-rgb:168,69,106; --ink-rgb:59,31,43; --cool-rgb:168,69,106;
+  --danger:#B03A55; --danger-rgb:176,58,85; --danger-bg:rgba(176,58,85,.1); --warn:#9A4A0B;
+}
+
+/* ── /hub/ — 기본 cream(크림·딥그린). 나머지: light · deep · pink ── */
+html[data-se-page="hub"][data-se-theme="light"]{
+  --bg:#F1F8F5; --bg-2:#E6F1EC; --surface:#FFFFFF; --surface-2:#F4FBF8;
+  --text:#0D211B; --text-2:#1E3B31; --muted:#5B7269; --faint:#7FA096;
+  --line:rgba(13,33,27,.14); --line-2:rgba(13,33,27,.26);
+  --accent:#0B3B2E; --accent-2:#0F5A45; --accent-text:#FFFFFF;
+  --gold:#0F5A45; --gold-2:#0E8A63; --gold-soft:rgba(14,138,99,.10); --gold-line:rgba(14,138,99,.40);
+  --shadow:0 16px 36px rgba(13,33,27,.10); --shadow-sm:0 6px 18px rgba(13,33,27,.08);
+}
+html[data-se-page="hub"][data-se-theme="light"] body{background:radial-gradient(ellipse 100% 420px at 50% 0%,#FFFFFF 0%,rgba(255,255,255,0) 72%),linear-gradient(180deg,#F8FCFA 0%,#F1F8F5 48%,#E6F1EC 100%)}
+html[data-se-page="hub"][data-se-theme="light"] .topline{background:linear-gradient(90deg,#7FD3B0,#34D399)}
+html[data-se-page="hub"][data-se-theme="light"] .logo{background:#0B3B2E;color:#E5C76B;border-color:rgba(52,211,153,.45)}
+html[data-se-page="hub"][data-se-theme="light"] .face{background:linear-gradient(170deg,#FFFFFF 0%,#F4FBF8 100%)}
+html[data-se-page="hub"][data-se-theme="light"] .face-k .chip{background:rgba(14,138,99,.08);border-color:rgba(14,138,99,.32)}
+html[data-se-page="hub"][data-se-theme="light"] .cta{background:linear-gradient(180deg,#127459 0%,#0B3B2E 60%,#082B22 100%);box-shadow:0 12px 26px rgba(11,59,46,.26)}
+html[data-se-page="hub"][data-se-theme="light"] a.hub-chat{background:linear-gradient(120deg,#FFFFFF 0%,#F4FBF8 100%)}
+html[data-se-page="hub"][data-se-theme="light"] .consult-panel{background:linear-gradient(180deg,#FFFFFF 0%,#F4FBF8 100%);border-color:#CFE6DC}
+html[data-se-page="hub"][data-se-theme="light"] .consult-x{background:#EAF4EF;border-color:#CFE6DC}
+html[data-se-page="hub"][data-se-theme="light"] .cfield input,html[data-se-page="hub"][data-se-theme="light"] .cfield textarea{border-color:#C9DED5;background:#FFFFFF}
+html[data-se-page="hub"][data-se-theme="light"] .cfield input::placeholder,html[data-se-page="hub"][data-se-theme="light"] .cfield textarea::placeholder{color:#8AA198}
+html[data-se-page="hub"][data-se-theme="light"] .cfield input:focus,html[data-se-page="hub"][data-se-theme="light"] .cfield textarea:focus{box-shadow:0 0 0 3px rgba(14,138,99,.16)}
+html[data-se-page="hub"][data-se-theme="light"] .consult-submit{box-shadow:0 12px 26px rgba(11,59,46,.24)}
+html[data-se-page="hub"][data-se-theme="light"] .done-close{background:#E6F1EC}
+
+html[data-se-page="hub"][data-se-theme="deep"]{
+  color-scheme:dark;
+  --bg:#06231C; --bg-2:#041A14; --surface:#07261E; --surface-2:#0B3328;
+  --text:#EAFBF3; --text-2:#CDEBDD; --muted:#9CC7B6; --faint:#7FAE9C;
+  --line:rgba(242,251,247,.16); --line-2:rgba(242,251,247,.30);
+  --accent:#34D399; --accent-2:#34D399; --accent-text:#06231C;
+  --gold:#E5C76B; --gold-2:#D9B45A; --gold-soft:rgba(229,199,107,.14); --gold-line:rgba(229,199,107,.45);
+  --shadow:0 16px 36px rgba(0,0,0,.5); --shadow-sm:0 6px 18px rgba(0,0,0,.4);
+}
+html[data-se-page="hub"][data-se-theme="deep"] body{background:radial-gradient(ellipse 100% 420px at 50% 0%,#0B3328 0%,rgba(11,51,40,0) 72%),linear-gradient(180deg,#07261E 0%,#06231C 48%,#041A14 100%)}
+html[data-se-page="hub"][data-se-theme="deep"] .topline{background:linear-gradient(90deg,#E5C76B,#A9812A)}
+html[data-se-page="hub"][data-se-theme="deep"] .logo{background:#0B4E3D;color:#E5C76B;border-color:rgba(229,199,107,.5)}
+html[data-se-page="hub"][data-se-theme="deep"] .face{background:linear-gradient(170deg,#0A2E24 0%,#07261E 100%)}
+html[data-se-page="hub"][data-se-theme="deep"] .face-k .chip{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.34)}
+html[data-se-page="hub"][data-se-theme="deep"] .cta{background:linear-gradient(180deg,#14906E 0%,#0E6B52 60%,#0A4F3C 100%);color:#F2FBF7;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+html[data-se-page="hub"][data-se-theme="deep"] a.hub-chat{background:linear-gradient(120deg,#0B3328 0%,#07261E 100%)}
+html[data-se-page="hub"][data-se-theme="deep"] .consult-backdrop{background:rgba(0,0,0,.62)}
+html[data-se-page="hub"][data-se-theme="deep"] .consult-panel{background:linear-gradient(180deg,#0B3328 0%,#07261E 100%);border-color:rgba(242,251,247,.16)}
+html[data-se-page="hub"][data-se-theme="deep"] .consult-x{background:#0B3328;border-color:rgba(242,251,247,.16)}
+html[data-se-page="hub"][data-se-theme="deep"] .cfield input,html[data-se-page="hub"][data-se-theme="deep"] .cfield textarea{border-color:rgba(242,251,247,.22);background:#0B3328;color:#EAFBF3}
+html[data-se-page="hub"][data-se-theme="deep"] .cfield input::placeholder,html[data-se-page="hub"][data-se-theme="deep"] .cfield textarea::placeholder{color:#7FAE9C}
+html[data-se-page="hub"][data-se-theme="deep"] .cfield input:focus,html[data-se-page="hub"][data-se-theme="deep"] .cfield textarea:focus{box-shadow:0 0 0 3px rgba(52,211,153,.2)}
+html[data-se-page="hub"][data-se-theme="deep"] .consult-submit{background:#0E6B52;color:#F2FBF7;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+html[data-se-page="hub"][data-se-theme="deep"] .done-close{background:#0B3328;color:#EAFBF3}
+
+html[data-se-page="hub"][data-se-theme="pink"]{
+  --bg:#FDF3F5; --bg-2:#FAE8EC; --surface:#FFFBFB; --surface-2:#FFF5F7;
+  --text:#3B1F2B; --text-2:#5A3040; --muted:#7E5966; --faint:#A98B96;
+  --line:rgba(168,69,106,.20); --line-2:rgba(168,69,106,.36);
+  --accent:#8A3357; --accent-2:#A8456A; --accent-text:#FFF7FA;
+  --gold:#8A3357; --gold-2:#A8456A; --gold-soft:rgba(168,69,106,.10); --gold-line:rgba(168,69,106,.42);
+  --shadow:0 16px 36px rgba(120,40,70,.12); --shadow-sm:0 6px 18px rgba(120,40,70,.08);
+}
+html[data-se-page="hub"][data-se-theme="pink"] body{background:radial-gradient(ellipse 100% 420px at 50% 0%,#FFFBFB 0%,rgba(255,251,251,0) 72%),linear-gradient(180deg,#FFF7F9 0%,#FDF3F5 48%,#FAE8EC 100%)}
+html[data-se-page="hub"][data-se-theme="pink"] .topline{background:linear-gradient(90deg,#F2B6C8,#D26A8E)}
+html[data-se-page="hub"][data-se-theme="pink"] .logo{background:#8A3357;color:#FFE9F0;border-color:rgba(210,106,142,.55)}
+html[data-se-page="hub"][data-se-theme="pink"] .face{background:linear-gradient(170deg,#FFFFFF 0%,#FFF3F6 100%)}
+html[data-se-page="hub"][data-se-theme="pink"] .face-k .chip{background:rgba(168,69,106,.08);border-color:rgba(168,69,106,.32)}
+html[data-se-page="hub"][data-se-theme="pink"] .cta{background:linear-gradient(180deg,#C76088 0%,#8A3357 60%,#6E2545 100%);box-shadow:0 12px 26px rgba(138,51,87,.26)}
+html[data-se-page="hub"][data-se-theme="pink"] a.hub-chat{background:linear-gradient(120deg,#FFFFFF 0%,#FFF3F6 100%)}
+html[data-se-page="hub"][data-se-theme="pink"] .consult-panel{background:linear-gradient(180deg,#FFFFFF 0%,#FFF3F6 100%);border-color:#F0C9D6}
+html[data-se-page="hub"][data-se-theme="pink"] .consult-x{background:#FBE9EF;border-color:#F0C9D6}
+html[data-se-page="hub"][data-se-theme="pink"] .cfield input,html[data-se-page="hub"][data-se-theme="pink"] .cfield textarea{border-color:#EFC7D4;background:#FFFFFF}
+html[data-se-page="hub"][data-se-theme="pink"] .cfield input::placeholder,html[data-se-page="hub"][data-se-theme="pink"] .cfield textarea::placeholder{color:#A98B96}
+html[data-se-page="hub"][data-se-theme="pink"] .cfield input:focus,html[data-se-page="hub"][data-se-theme="pink"] .cfield textarea:focus{box-shadow:0 0 0 3px rgba(168,69,106,.16)}
+html[data-se-page="hub"][data-se-theme="pink"] .done-close{background:#FAE8EC}
+
+/* ── /deals/seller/ — 기본 cream(샴페인 골드). 나머지: light · deep · pink ── */
+html[data-se-page="seller"][data-se-theme="light"]{
+  --bg:#F1F8F5; --bg2:#E6F1EC; --card:#FFFFFF; --card2:#F4FBF8;
+  --line:rgba(11,59,46,.14); --line2:rgba(11,59,46,.08);
+  --text:#0D211B; --muted:#5B7269; --muted2:#6C857C;
+  --accent:#0B6B4F; --accent-deep:#0A5A42; --accent-soft:rgba(14,138,99,.10); --accent-line:rgba(14,138,99,.42);
+  --shadow:0 16px 40px rgba(13,33,27,.08); --btn-text:#FFFFFF;
+}
+html[data-se-page="seller"][data-se-theme="light"] .topbar{background:rgba(244,251,248,.92)}
+html[data-se-page="seller"][data-se-theme="deep"]{
+  color-scheme:dark;
+  --bg:#06231C; --bg2:#041A14; --card:#07261E; --card2:#0B3328;
+  --line:rgba(242,251,247,.16); --line2:rgba(242,251,247,.08);
+  --text:#EAFBF3; --muted:#9CC7B6; --muted2:#7FAE9C;
+  --accent:#E5C76B; --accent-deep:#D9B45A; --accent-soft:rgba(229,199,107,.12); --accent-line:rgba(229,199,107,.42);
+  --shadow:0 16px 40px rgba(0,0,0,.4); --btn-text:#06231C;
+}
+html[data-se-page="seller"][data-se-theme="deep"] .topbar{background:rgba(6,35,28,.92)}
+html[data-se-page="seller"][data-se-theme="deep"] #apply .apf input[type=text],
+html[data-se-page="seller"][data-se-theme="deep"] #apply .apf input[type=email],
+html[data-se-page="seller"][data-se-theme="deep"] #apply .apf input[type=tel]{border-color:rgba(242,251,247,.24);background:#0B3328;color:#EAFBF3}
+html[data-se-page="seller"][data-se-theme="deep"] #apply .apply-ok code{background:rgba(242,251,247,.08);color:#EAFBF3}
+html[data-se-page="seller"][data-se-theme="pink"]{
+  --bg:#FDF3F5; --bg2:#FAE8EC; --card:#FFFBFB; --card2:#FFF5F7;
+  --line:rgba(168,69,106,.20); --line2:rgba(168,69,106,.08);
+  --text:#3B1F2B; --muted:#7E5966; --muted2:#96707F;
+  --accent:#A8456A; --accent-deep:#8A3357; --accent-soft:rgba(168,69,106,.10); --accent-line:rgba(168,69,106,.42);
+  --shadow:0 16px 40px rgba(120,40,70,.10); --btn-text:#FFF7FA;
+}
+html[data-se-page="seller"][data-se-theme="pink"] .topbar{background:rgba(255,248,250,.92)}
+
+/* ── /card/ · /ceo/ — 기본 cream(샴페인 아이보리). 나머지: light · deep · pink ── */
+html[data-se-page="card"][data-se-theme="light"], html[data-se-page="ceo"][data-se-theme="light"]{
+  --bg:#F1F8F5; --bg-rgb:241,248,245; --bg-2:#F7FCFA; --bg-3:#E1EFE8;
+  --surface:#FFFFFF; --surface-rgb:255,255,255; --surface-2:#EAF8F1;
+  --panel:#FFFFFF; --panel-2:#F2FAF6; --panel-rgb:255,255,255; --input-bg:#FFFFFF;
+  --text:#0D211B; --text-2:#1E3B31; --muted:#5B7269; --faint:#7C948B;
+  --line:rgba(13,33,27,.14); --line-2:rgba(13,33,27,.26);
+  --accent:#0B6B4F; --accent-2:#0F7A5A; --accent-rgb:14,138,99;
+  --accent-soft:rgba(14,138,99,.10); --accent-line:rgba(14,138,99,.40); --accent-ink:#FFFFFF; --ink:#0D211B;
+  --gold:#0F5A45; --gold-strong:#0E8A63; --gold-bright:#34D399; --blue:#0F5A45;
+  --cta-bg:linear-gradient(135deg,#127459 0%,#0B3B2E 52%,#082B22 100%); --cta-ink:#F2FBF7;
+  --cta-inset:rgba(255,255,255,.18); --cta-shadow:rgba(11,59,46,.30);
+  --glow-1:rgba(52,211,153,.16); --glow-2:rgba(52,211,153,.07);
+  --shadow:0 26px 60px rgba(13,33,27,.14); --shadow-sm:0 12px 28px rgba(13,33,27,.10);
+  --backdrop:rgba(13,33,27,.45); --card-frame:rgba(52,211,153,.26);
+  --door1-bg:linear-gradient(135deg,#127459 0%,#0B3B2E 58%,#082B22 100%); --door1-ink:#F2FBF7;
+  --door1-kicker:#A7E8CF; --door1-ring:rgba(255,255,255,.35);
+  --door1-go-bg:linear-gradient(135deg,#E5C76B,#C8963E); --door1-go-ink:#1E2A12; --door1-shadow:rgba(11,59,46,.32);
+  --door2-bg:linear-gradient(150deg,#F4FBF8 0%,#E6F1EC 100%); --door2-ink:#0D211B;
+  --door2-kicker:#0B6B4F; --door2-border:rgba(14,138,99,.45); --door2-go-bg:rgba(14,138,99,.14); --door2-go-ink:#0B6B4F;
+}
+html[data-se-page="card"][data-se-theme="light"] .vcard::before, html[data-se-page="ceo"][data-se-theme="light"] .vcard::before{
+  background:linear-gradient(90deg,rgba(var(--accent-rgb),0) 0%,var(--gold-bright) 16%,#A7E8CF 50%,var(--gold-bright) 84%,rgba(var(--accent-rgb),0) 100%);
+}
+
+html[data-se-page="card"][data-se-theme="deep"], html[data-se-page="ceo"][data-se-theme="deep"]{
+  color-scheme:dark;
+  --bg:#06231C; --bg-rgb:6,35,28; --bg-2:#0A2E24; --bg-3:#041A14;
+  --surface:#07261E; --surface-rgb:7,38,30; --surface-2:#0B3328;
+  --panel:#07261E; --panel-2:#0B3328; --panel-rgb:7,38,30; --input-bg:#0B3328;
+  --text:#EAFBF3; --text-2:#CDEBDD; --muted:#9CC7B6; --faint:#7FAE9C;
+  --line:rgba(242,251,247,.16); --line-2:rgba(242,251,247,.30);
+  --accent:#E5C76B; --accent-2:#EFD48A; --accent-rgb:229,199,107;
+  --accent-soft:rgba(229,199,107,.12); --accent-line:rgba(229,199,107,.42); --accent-ink:#06231C; --ink:#EAFBF3;
+  --gold:#E5C76B; --gold-strong:#EFD48A; --gold-bright:#E5C76B; --blue:#E5C76B;
+  --cta-bg:linear-gradient(135deg,#14906E 0%,#0E6B52 52%,#0A4F3C 100%); --cta-ink:#F2FBF7;
+  --cta-inset:rgba(255,255,255,.18); --cta-shadow:rgba(0,0,0,.45);
+  --glow-1:rgba(229,199,107,.10); --glow-2:rgba(52,211,153,.07);
+  --shadow:0 26px 60px rgba(0,0,0,.5); --shadow-sm:0 12px 28px rgba(0,0,0,.4);
+  --backdrop:rgba(0,0,0,.7); --card-frame:rgba(229,199,107,.24);
+  --door1-bg:linear-gradient(135deg,#127459 0%,#0B4E3D 58%,#082B22 100%); --door1-ink:#F2FBF7;
+  --door1-kicker:#E5C76B; --door1-ring:rgba(229,199,107,.4);
+  --door1-go-bg:linear-gradient(135deg,#E5C76B,#C8963E); --door1-go-ink:#06231C; --door1-shadow:rgba(0,0,0,.45);
+  --door2-bg:linear-gradient(150deg,#0B3328 0%,#07261E 100%); --door2-ink:#EAFBF3;
+  --door2-kicker:#E5C76B; --door2-border:rgba(229,199,107,.45); --door2-go-bg:rgba(229,199,107,.14); --door2-go-ink:#E5C76B;
+}
+html[data-se-page="card"][data-se-theme="deep"] .vcard::before, html[data-se-page="ceo"][data-se-theme="deep"] .vcard::before{
+  background:linear-gradient(90deg,rgba(var(--accent-rgb),0) 0%,var(--gold-bright) 16%,#F2D489 50%,var(--gold-bright) 84%,rgba(var(--accent-rgb),0) 100%);
+}
+
+html[data-se-page="card"][data-se-theme="pink"], html[data-se-page="ceo"][data-se-theme="pink"]{
+  --bg:#FDF3F5; --bg-rgb:253,243,245; --bg-2:#FFF8FA; --bg-3:#F7E2E8;
+  --surface:#FFFBFB; --surface-rgb:255,251,251; --surface-2:#FAE8EC;
+  --panel:#FFFBFB; --panel-2:#FCEFF3; --panel-rgb:255,251,251; --input-bg:#FFFFFF;
+  --text:#3B1F2B; --text-2:#5A3040; --muted:#7E5966; --faint:#9C7A88;
+  --line:rgba(168,69,106,.20); --line-2:rgba(168,69,106,.34);
+  --accent:#A8456A; --accent-2:#C76088; --accent-rgb:210,106,142;
+  --accent-soft:rgba(210,106,142,.12); --accent-line:rgba(210,106,142,.42); --accent-ink:#FFF7FA; --ink:#3B1F2B;
+  --gold:#8A3357; --gold-strong:#A8456A; --gold-bright:#D26A8E; --blue:#8A3357;
+  --cta-bg:linear-gradient(135deg,#C76088 0%,#A8456A 52%,#8A3357 100%); --cta-ink:#FFF7FA;
+  --cta-inset:rgba(255,255,255,.20); --cta-shadow:rgba(138,51,87,.30);
+  --glow-1:rgba(210,106,142,.16); --glow-2:rgba(210,106,142,.07);
+  --shadow:0 26px 60px rgba(120,40,70,.14); --shadow-sm:0 12px 28px rgba(120,40,70,.10);
+  --backdrop:rgba(60,20,35,.5); --card-frame:rgba(210,106,142,.26);
+  --door1-bg:linear-gradient(135deg,#C76088 0%,#8A3357 58%,#6E2545 100%); --door1-ink:#FFF7FA;
+  --door1-kicker:#F8D5E0; --door1-ring:rgba(255,255,255,.35);
+  --door1-go-bg:linear-gradient(135deg,#F2C3D2,#D26A8E); --door1-go-ink:#3B1F2B; --door1-shadow:rgba(138,51,87,.32);
+  --door2-bg:linear-gradient(150deg,#FFF6F8 0%,#FAE8EC 100%); --door2-ink:#3B1F2B;
+  --door2-kicker:#8A3357; --door2-border:rgba(210,106,142,.5); --door2-go-bg:rgba(210,106,142,.14); --door2-go-ink:#8A3357;
+}
+html[data-se-page="card"][data-se-theme="pink"] .vcard::before, html[data-se-page="ceo"][data-se-theme="pink"] .vcard::before{
+  background:linear-gradient(90deg,rgba(var(--accent-rgb),0) 0%,var(--gold-bright) 16%,#F2C3D2 50%,var(--gold-bright) 84%,rgba(var(--accent-rgb),0) 100%);
+}
+
+/* ── / (대문 v2) — 기본 cream(크림+딥에메랄드+골드). 나머지: light · deep · pink ── */
+html[data-se-page="home"][data-se-theme="light"]{
+  --bg:#F1F8F5; --paper:#FFFFFF; --ink:#0D211B; --ink2:#1E3B31; --muted:#5B7269;
+  --em:#0B3B2E; --em2:#0E6B4F; --em-deep:#082B22;
+  --gold:#0F5A45; --gold-hi:#E5C76B; --gold-soft:#EAF8F1;
+  --line:rgba(13,33,27,.14); --line2:rgba(13,33,27,.28); --shadow:0 14px 34px rgba(13,33,27,.08);
+}
+html[data-se-page="home"][data-se-theme="light"] body{background:radial-gradient(900px 420px at 50% -120px,#FFFFFF 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#F7FCFA 0%,#F1F8F5 46%,#E6F1EC 100%)}
+html[data-se-page="home"][data-se-theme="light"] a:focus-visible,html[data-se-page="home"][data-se-theme="light"] button:focus-visible,html[data-se-page="home"][data-se-theme="light"] select:focus-visible{outline-color:#34D399}
+html[data-se-page="home"][data-se-theme="light"] .hd{background:rgba(247,252,250,.93)}
+html[data-se-page="home"][data-se-theme="light"] .hd::before{background:linear-gradient(90deg,#0B3B2E 0%,#34D399 50%,#0B3B2E 100%)}
+html[data-se-page="home"][data-se-theme="light"] .se{background:linear-gradient(145deg,#127459 0%,#082B22 100%);color:#E5C76B;box-shadow:0 4px 10px rgba(8,43,34,.28)}
+html[data-se-page="home"][data-se-theme="light"] .lang select{background-color:#fff;box-shadow:0 2px 8px rgba(13,33,27,.06)}
+html[data-se-page="home"][data-se-theme="light"] .lang select option{color:#0D211B;background:#fff}
+html[data-se-page="home"][data-se-theme="light"] .seller{color:#06231C;background:linear-gradient(180deg,#34D399 0%,#0E8A63 100%);box-shadow:0 3px 10px rgba(14,138,99,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+html[data-se-page="home"][data-se-theme="light"] .btn.pri{color:#fff;background:linear-gradient(180deg,#127459 0%,#0B3B2E 100%);box-shadow:0 10px 24px rgba(11,59,46,.30),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-se-page="home"][data-se-theme="light"] .btn.pri:hover{box-shadow:0 14px 28px rgba(11,59,46,.34)}
+html[data-se-page="home"][data-se-theme="light"] .btn.sec{background:#fff;box-shadow:0 6px 16px rgba(11,59,46,.08)}
+html[data-se-page="home"][data-se-theme="light"] .btn.sec:hover{background:#F4FBF8}
+html[data-se-page="home"][data-se-theme="light"] .hero .hl{background:linear-gradient(transparent 64%,rgba(52,211,153,.32) 64%)}
+html[data-se-page="home"][data-se-theme="light"] .step-list li{box-shadow:0 8px 22px rgba(13,33,27,.05)}
+html[data-se-page="home"][data-se-theme="light"] .num{background:linear-gradient(160deg,#127459,#0B3B2E);color:#E5C76B;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(52,211,153,.55),0 6px 12px rgba(11,59,46,.22)}
+html[data-se-page="home"][data-se-theme="light"] .q{background:#fff}
+html[data-se-page="home"][data-se-theme="light"] .q.lead{background:var(--em);color:#fff;box-shadow:0 8px 18px rgba(11,59,46,.22)}
+html[data-se-page="home"][data-se-theme="light"] .q.lead:hover{background:#082B22}
+html[data-se-page="home"][data-se-theme="light"] .plan{box-shadow:0 10px 26px rgba(13,33,27,.06)}
+html[data-se-page="home"][data-se-theme="light"] .plan.pop{background:linear-gradient(180deg,#FFFFFF 0%,#EAF8F1 100%);box-shadow:0 18px 40px rgba(11,59,46,.16)}
+html[data-se-page="home"][data-se-theme="light"] .badge{background:linear-gradient(180deg,#34D399,#0E8A63);color:#06231C;box-shadow:0 4px 10px rgba(14,138,99,.3)}
+html[data-se-page="home"][data-se-theme="light"] .plan .pl a{background:#fff}
+html[data-se-page="home"][data-se-theme="light"] .plan .pl a:hover{background:#EAF8F1}
+html[data-se-page="home"][data-se-theme="light"] .plan.pop .pl a{background:var(--em);color:#fff}
+html[data-se-page="home"][data-se-theme="light"] .plan.pop .pl a:hover{background:#082B22}
+html[data-se-page="home"][data-se-theme="light"] .gbar{background:#EAF8F1;border-color:rgba(11,59,46,.24)}
+html[data-se-page="home"][data-se-theme="light"] .plan .pg{color:#0B3B2E;background:#E6F1EC;border-color:rgba(11,59,46,.18)}
+html[data-se-page="home"][data-se-theme="light"] .plan.pop .pg{background:#DDF0E3}
+html[data-se-page="home"][data-se-theme="light"] .tk-card{background:linear-gradient(180deg,#FFFFFF 0%,#EAF8F1 100%);border-color:#7FD3B0;box-shadow:0 12px 30px rgba(14,138,99,.10)}
+
+html[data-se-page="home"][data-se-theme="deep"]{
+  color-scheme:dark;
+  --bg:#06231C; --paper:#07261E; --ink:#EAFBF3; --ink2:#CDEBDD; --muted:#9CC7B6;
+  --em:#E5C76B; --em2:#E5C76B; --em-deep:#0B4E3D;
+  --gold:#E5C76B; --gold-hi:#F2D489; --gold-soft:rgba(229,199,107,.14);
+  --line:rgba(242,251,247,.16); --line2:rgba(242,251,247,.30); --shadow:0 14px 34px rgba(0,0,0,.5);
+}
+html[data-se-page="home"][data-se-theme="deep"] body{background:radial-gradient(900px 420px at 50% -120px,#0B3B2E 0%,rgba(11,59,46,0) 70%),linear-gradient(180deg,#0A2E24 0%,#06231C 46%,#041A14 100%)}
+html[data-se-page="home"][data-se-theme="deep"] a:focus-visible,html[data-se-page="home"][data-se-theme="deep"] button:focus-visible,html[data-se-page="home"][data-se-theme="deep"] select:focus-visible{outline-color:#E5C76B}
+html[data-se-page="home"][data-se-theme="deep"] .hd{background:rgba(6,35,28,.93)}
+html[data-se-page="home"][data-se-theme="deep"] .hd::before{background:linear-gradient(90deg,#0B4E3D 0%,#E5C76B 50%,#0B4E3D 100%)}
+html[data-se-page="home"][data-se-theme="deep"] .se{background:linear-gradient(145deg,#14906E 0%,#082B22 100%);color:#E5C76B;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+html[data-se-page="home"][data-se-theme="deep"] .lang select{background-color:#0B3328;border-color:var(--line2);color:#E5C76B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23E5C76B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html[data-se-page="home"][data-se-theme="deep"] .lang select option{color:#EAFBF3;background:#0B3328}
+html[data-se-page="home"][data-se-theme="deep"] .seller{color:#06231C}
+html[data-se-page="home"][data-se-theme="deep"] .btn.pri{color:#F2FBF7;background:linear-gradient(180deg,#14906E 0%,#0E6B52 100%);box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-se-page="home"][data-se-theme="deep"] .btn.pri:hover{box-shadow:0 14px 28px rgba(0,0,0,.45)}
+html[data-se-page="home"][data-se-theme="deep"] .btn.sec{background:#0B3328;color:#E5C76B;border-color:#E5C76B;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+html[data-se-page="home"][data-se-theme="deep"] .btn.sec:hover{background:#0B4E3D}
+html[data-se-page="home"][data-se-theme="deep"] .btn.gold{color:#06231C}
+html[data-se-page="home"][data-se-theme="deep"] .hero .hl{color:#E5C76B;background:linear-gradient(transparent 64%,rgba(229,199,107,.26) 64%)}
+html[data-se-page="home"][data-se-theme="deep"] .step-list li{box-shadow:0 8px 22px rgba(0,0,0,.3)}
+html[data-se-page="home"][data-se-theme="deep"] .num{background:linear-gradient(160deg,#14906E,#0B4E3D);color:#E5C76B;box-shadow:0 0 0 3px #06231C,0 0 0 5px rgba(229,199,107,.55),0 6px 12px rgba(0,0,0,.4)}
+html[data-se-page="home"][data-se-theme="deep"] .q{background:#0B3328;color:#E5C76B;border-color:var(--line2)}
+html[data-se-page="home"][data-se-theme="deep"] .q.lead{background:#E5C76B;color:#06231C;border-color:#E5C76B;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+html[data-se-page="home"][data-se-theme="deep"] .q.lead:hover{background:#D9B45A}
+html[data-se-page="home"][data-se-theme="deep"] .plan{box-shadow:0 10px 26px rgba(0,0,0,.35)}
+html[data-se-page="home"][data-se-theme="deep"] .plan.pop{background:linear-gradient(180deg,#0B3328 0%,#07261E 100%);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+html[data-se-page="home"][data-se-theme="deep"] .plan.pop .pp{color:#E5C76B}
+html[data-se-page="home"][data-se-theme="deep"] .badge{color:#06231C}
+html[data-se-page="home"][data-se-theme="deep"] .plan .pl a{background:#0B3328;color:#E5C76B;border-color:#E5C76B}
+html[data-se-page="home"][data-se-theme="deep"] .plan .pl a:hover{background:#0B4E3D}
+html[data-se-page="home"][data-se-theme="deep"] .plan.pop .pl a{background:#E5C76B;color:#06231C}
+html[data-se-page="home"][data-se-theme="deep"] .plan.pop .pl a:hover{background:#D9B45A}
+html[data-se-page="home"][data-se-theme="deep"] .gbar{background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.30)}
+html[data-se-page="home"][data-se-theme="deep"] .plan .pg{color:#D6EFE6;background:rgba(242,251,247,.07);border-color:rgba(242,251,247,.14)}
+html[data-se-page="home"][data-se-theme="deep"] .plan.pop .pg{background:rgba(242,251,247,.10)}
+html[data-se-page="home"][data-se-theme="deep"] .tk-card{background:linear-gradient(180deg,#0B3328 0%,#07261E 100%);border-color:rgba(229,199,107,.55);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+
+html[data-se-page="home"][data-se-theme="pink"]{
+  --bg:#FDF3F5; --paper:#FFFBFB; --ink:#3B1F2B; --ink2:#5A3040; --muted:#7E5966;
+  --em:#8A3357; --em2:#A8456A; --em-deep:#6E2545;
+  --gold:#A8456A; --gold-hi:#F2C3D2; --gold-soft:#FBE0E6;
+  --line:rgba(168,69,106,.20); --line2:rgba(168,69,106,.36); --shadow:0 14px 34px rgba(120,40,70,.10);
+}
+html[data-se-page="home"][data-se-theme="pink"] body{background:radial-gradient(900px 420px at 50% -120px,#FFFBFB 0%,rgba(255,251,251,0) 70%),linear-gradient(180deg,#FFF7F9 0%,#FDF3F5 46%,#F9E6EB 100%)}
+html[data-se-page="home"][data-se-theme="pink"] a:focus-visible,html[data-se-page="home"][data-se-theme="pink"] button:focus-visible,html[data-se-page="home"][data-se-theme="pink"] select:focus-visible{outline-color:#D26A8E}
+html[data-se-page="home"][data-se-theme="pink"] .hd{background:rgba(255,248,250,.93)}
+html[data-se-page="home"][data-se-theme="pink"] .hd::before{background:linear-gradient(90deg,#8A3357 0%,#D26A8E 50%,#8A3357 100%)}
+html[data-se-page="home"][data-se-theme="pink"] .se{background:linear-gradient(145deg,#C76088 0%,#6E2545 100%);color:#FFE9F0;box-shadow:0 4px 10px rgba(138,51,87,.28)}
+html[data-se-page="home"][data-se-theme="pink"] .lang select option{color:#3B1F2B;background:#fff}
+html[data-se-page="home"][data-se-theme="pink"] .seller{color:#3B1F2B;background:linear-gradient(180deg,#F2C3D2 0%,#D26A8E 100%);box-shadow:0 3px 10px rgba(210,106,142,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-se-page="home"][data-se-theme="pink"] .btn.pri{color:#FFF7FA;background:linear-gradient(180deg,#C76088 0%,#8A3357 100%);box-shadow:0 10px 24px rgba(138,51,87,.30),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-se-page="home"][data-se-theme="pink"] .btn.pri:hover{box-shadow:0 14px 28px rgba(138,51,87,.34)}
+html[data-se-page="home"][data-se-theme="pink"] .btn.sec{background:#FFFBFB;box-shadow:0 6px 16px rgba(138,51,87,.08)}
+html[data-se-page="home"][data-se-theme="pink"] .btn.sec:hover{background:#FCE9EF}
+html[data-se-page="home"][data-se-theme="pink"] .btn.gold{color:#3B1F2B;background:linear-gradient(180deg,#F2C3D2 0%,#D26A8E 100%);box-shadow:0 10px 22px rgba(210,106,142,.28),inset 0 1px 0 rgba(255,255,255,.55)}
+html[data-se-page="home"][data-se-theme="pink"] .hero .hl{background:linear-gradient(transparent 64%,rgba(242,195,210,.70) 64%)}
+html[data-se-page="home"][data-se-theme="pink"] .step-list li{box-shadow:0 8px 22px rgba(120,40,70,.06)}
+html[data-se-page="home"][data-se-theme="pink"] .num{background:linear-gradient(160deg,#C76088,#8A3357);color:#FFF7FA;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(210,106,142,.55),0 6px 12px rgba(138,51,87,.22)}
+html[data-se-page="home"][data-se-theme="pink"] .q{background:#fff}
+html[data-se-page="home"][data-se-theme="pink"] .q.lead{background:var(--em);color:#FFF7FA;box-shadow:0 8px 18px rgba(138,51,87,.22)}
+html[data-se-page="home"][data-se-theme="pink"] .q.lead:hover{background:#6E2545}
+html[data-se-page="home"][data-se-theme="pink"] .plan{box-shadow:0 10px 26px rgba(120,40,70,.07)}
+html[data-se-page="home"][data-se-theme="pink"] .plan.pop{background:linear-gradient(180deg,#FFFBFB 0%,#FCE9EF 100%);box-shadow:0 18px 40px rgba(138,51,87,.16)}
+html[data-se-page="home"][data-se-theme="pink"] .badge{background:linear-gradient(180deg,#F2C3D2,#D26A8E);color:#3B1F2B;box-shadow:0 4px 10px rgba(210,106,142,.3)}
+html[data-se-page="home"][data-se-theme="pink"] .plan .pl a{background:#fff}
+html[data-se-page="home"][data-se-theme="pink"] .plan .pl a:hover{background:#FCE9EF}
+html[data-se-page="home"][data-se-theme="pink"] .plan.pop .pl a{background:var(--em);color:#FFF7FA}
+html[data-se-page="home"][data-se-theme="pink"] .plan.pop .pl a:hover{background:#6E2545}
+html[data-se-page="home"][data-se-theme="pink"] .gbar{background:#FBE0E6;border-color:rgba(168,69,106,.24)}
+html[data-se-page="home"][data-se-theme="pink"] .plan .pg{color:#8A3357;background:#FCE9EF;border-color:rgba(168,69,106,.18)}
+html[data-se-page="home"][data-se-theme="pink"] .plan.pop .pg{background:#FAE0E8}
+html[data-se-page="home"][data-se-theme="pink"] .tk-card{background:linear-gradient(180deg,#FFFFFF 0%,#FBE9EE 100%);border-color:#E8A9BC;box-shadow:0 12px 30px rgba(210,106,142,.10)}
+
+/* ── /deals/ (에볼브 게이트) — 기본 cream(아이보리·샴페인 골드). 나머지: light · deep · pink ── */
+html[data-se-page="deals"][data-se-theme="light"]{
+  --bg:#E8F5EE; --bg2:#DDF0E6; --paper:#FFFFFF; --card:#FFFFFF;
+  --ink:#0E2E24; --ink2:#1F4838; --muted:#3E6557; --muted2:#4F7565;
+  --gold:#087A48; --gold2:#077646; --gold-rgb:10,135,80; --gold2-rgb:6,160,92;
+  --goldsoft:rgba(10,135,80,.12); --goldline:rgba(10,135,80,.34);
+  --coral:#C4452C; --coraldeep:#A8381F; --coralsoft:#FBEDE7; --coralink:#B03A22;
+  --line:rgba(14,46,36,.12); --line2:rgba(14,46,36,.07); --danger:#B3261E; --ok:#087A48;
+  --glass:rgba(255,255,255,.78); --glass-soft:rgba(255,255,255,.56); --glass-line:rgba(10,135,80,.28); --glass-hi:rgba(255,255,255,.90);
+  --glow-emerald:rgba(10,150,90,.16); --glow-gold:rgba(10,135,80,.10); --grid-line:rgba(14,46,36,.045);
+  --shadow:0 16px 40px rgba(10,45,33,.10); --shadow-lg:0 32px 78px rgba(10,45,33,.14);
+}
+html[data-se-page="deals"][data-se-theme="light"] .topbar{background:rgba(255,255,255,.90)}
+html[data-se-page="deals"][data-se-theme="light"] .lang-rail{background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(232,245,238,0))}
+html[data-se-page="deals"][data-se-theme="light"] .card .media{background:linear-gradient(180deg,#FFFFFF 0%,#EAF8F1 100%)}
+html[data-se-page="deals"][data-se-theme="light"] .media-stage{background:#DCEFE5;box-shadow:0 16px 36px rgba(10,60,40,.14)}
+html[data-se-page="deals"][data-se-theme="light"] .bundle-box{background:linear-gradient(180deg,#FFFFFF,#F2FAF6)}
+html[data-se-page="deals"][data-se-theme="light"] .btn{background:var(--ink);color:#F2FBF7;box-shadow:0 14px 28px rgba(10,45,33,.18)}
+html[data-se-page="deals"][data-se-theme="light"] .nav-partner{background:#0E2E24;color:#EAF8F1}
+html[data-se-page="deals"][data-se-theme="light"] .lang-menu a.active{background:#0E2E24;color:#EAF8F1}
+html[data-se-page="deals"][data-se-theme="light"] .gate-tab[aria-selected="true"]{background:#087A48;border-color:#087A48}
+html[data-se-page="deals"][data-se-theme="light"] .gate-tab[aria-selected="true"] .gt-top{color:#BFE6D3}
+html[data-se-page="deals"][data-se-theme="light"] .gate-tab[aria-selected="true"] .gt-no{color:#FFFFFF}
+html[data-se-page="deals"][data-se-theme="light"] .gate-tab[aria-selected="true"] .gt-state{color:#D7EEDF}
+html[data-se-page="deals"][data-se-theme="light"] .trust-bar{background:linear-gradient(180deg,#FFFFFF,#F2FAF6)}
+html[data-se-page="deals"][data-se-theme="light"] .trust-step b{background:#087A48;color:#FFFFFF}
+html[data-se-page="deals"][data-se-theme="light"] .partner-banner{background:#087A48;color:#EAF8F1}
+html[data-se-page="deals"][data-se-theme="light"] .pb-text{color:#EAF8F1}
+html[data-se-page="deals"][data-se-theme="light"] .pb-text b{color:#FFFFFF}
+html[data-se-page="deals"][data-se-theme="light"] .pb-btn{background:#FFFFFF;color:#0E2E24}
+html[data-se-page="deals"][data-se-theme="light"] .pb-btn:hover{background:#BFE6D3}
+html[data-se-page="deals"][data-se-theme="light"] .coming{background:radial-gradient(120% 78% at 50% 0%,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 56%),linear-gradient(158deg,#FFFFFF 0%,#EAF8F1 46%,#D9EFE1 100%)}
+html[data-se-page="deals"][data-se-theme="light"] .coming-orn::after{background:#FFFFFF}
+html[data-se-page="deals"][data-se-theme="light"] .panel{background:#FFFFFF}
+html[data-se-page="deals"][data-se-theme="light"] .panel input{background:#FFFFFF}
+html[data-se-page="deals"][data-se-theme="light"] .dock{background:rgba(8,38,30,.96)}
+html[data-se-page="deals"][data-se-theme="light"] .dock-txt span{color:#A7C8BA}
+html[data-se-page="deals"][data-se-theme="light"] .dock-txt b{color:#F2FBF7}
+
+html[data-se-page="deals"][data-se-theme="deep"]{
+  color-scheme:dark;
+  --bg:#06231C; --bg2:#041A14; --paper:#07261E; --card:#07261E;
+  --ink:#EAFBF3; --ink2:#CDEBDD; --muted:#9CC7B6; --muted2:#7FAE9C;
+  --gold:#E5C76B; --gold2:#E5C76B; --gold-rgb:229,199,107; --gold2-rgb:229,199,107;
+  --goldsoft:rgba(229,199,107,.14); --goldline:rgba(229,199,107,.40);
+  --coral:#C9472F; --coraldeep:#A83C26; --coralsoft:rgba(242,107,82,.16); --coralink:#FFB3A0;
+  --line:rgba(242,251,247,.15); --line2:rgba(242,251,247,.07); --danger:#FF9E9E; --ok:#7FE3C0;
+  --glass:rgba(6,35,28,.55); --glass-soft:rgba(242,251,247,.05); --glass-line:rgba(229,199,107,.26); --glass-hi:rgba(255,255,255,.12);
+  --glow-emerald:rgba(52,211,153,.16); --glow-gold:rgba(229,199,107,.14); --grid-line:rgba(242,251,247,.05);
+  --shadow:0 16px 40px rgba(0,0,0,.45); --shadow-lg:0 32px 78px rgba(0,0,0,.55);
+}
+html[data-se-page="deals"][data-se-theme="deep"] .topbar{background:rgba(6,35,28,.90)}
+html[data-se-page="deals"][data-se-theme="deep"] .lang-rail{background:linear-gradient(180deg,rgba(10,46,36,.6),rgba(6,35,28,0))}
+html[data-se-page="deals"][data-se-theme="deep"] .hero-tag{background:rgba(242,251,247,.06)}
+html[data-se-page="deals"][data-se-theme="deep"] .cf-frame{background:linear-gradient(155deg,rgba(242,251,247,.16) 0%,rgba(242,251,247,.05) 24%,rgba(229,199,107,.34) 62%,rgba(242,251,247,.06) 100%);box-shadow:0 34px 74px rgba(0,0,0,.6),0 0 0 1px var(--glass-line),0 0 54px var(--glow-emerald)}
+html[data-se-page="deals"][data-se-theme="deep"] .card .media{background:linear-gradient(180deg,#0B3328 0%,#07261E 100%)}
+html[data-se-page="deals"][data-se-theme="deep"] .media-stage{background:#0B3328;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+html[data-se-page="deals"][data-se-theme="deep"] .bundle-box{background:linear-gradient(180deg,#0B3328,#07261E)}
+html[data-se-page="deals"][data-se-theme="deep"] .btn{background:linear-gradient(180deg,#14906E,#0E6B52);color:#F2FBF7;box-shadow:0 14px 28px rgba(0,0,0,.4)}
+html[data-se-page="deals"][data-se-theme="deep"] .btn:hover{background:#1AA57F}
+html[data-se-page="deals"][data-se-theme="deep"] .nav-partner{background:#E5C76B;color:#06231C}
+html[data-se-page="deals"][data-se-theme="deep"] .lang-menu a.active{background:#E5C76B;color:#06231C}
+html[data-se-page="deals"][data-se-theme="deep"] .gate-tab[aria-selected="true"]{background:#0B4E3D;border-color:#E5C76B}
+html[data-se-page="deals"][data-se-theme="deep"] .gate-tab[aria-selected="true"] .gt-top{color:#E5C76B}
+html[data-se-page="deals"][data-se-theme="deep"] .gate-tab[aria-selected="true"] .gt-no{color:#F2FBF7}
+html[data-se-page="deals"][data-se-theme="deep"] .gate-tab[aria-selected="true"] .gt-state{color:#B5DCCE}
+html[data-se-page="deals"][data-se-theme="deep"] .trust-bar{background:linear-gradient(180deg,#0B3328,#07261E)}
+html[data-se-page="deals"][data-se-theme="deep"] .trust-step b{background:#E5C76B;color:#06231C}
+html[data-se-page="deals"][data-se-theme="deep"] .partner-banner{background:linear-gradient(90deg,#0B3328,#06231C);color:#D6EFE6}
+html[data-se-page="deals"][data-se-theme="deep"] .pb-text{color:#D6EFE6}
+html[data-se-page="deals"][data-se-theme="deep"] .pb-text b{color:#E5C76B}
+html[data-se-page="deals"][data-se-theme="deep"] .pb-btn{background:#E5C76B;color:#06231C}
+html[data-se-page="deals"][data-se-theme="deep"] .pb-btn:hover{background:#D9B45A}
+html[data-se-page="deals"][data-se-theme="deep"] .coming{background:radial-gradient(120% 78% at 50% 0%,rgba(229,199,107,.18) 0%,rgba(229,199,107,0) 56%),linear-gradient(158deg,#0B3328 0%,#07261E 46%,#041A14 100%)}
+html[data-se-page="deals"][data-se-theme="deep"] .coming-orn::after{background:#0B3328}
+html[data-se-page="deals"][data-se-theme="deep"] .modal::before{background:rgba(0,0,0,.65)}
+html[data-se-page="deals"][data-se-theme="deep"] .panel{background:#07261E;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+html[data-se-page="deals"][data-se-theme="deep"] .panel input{background:#0B3328;color:#EAFBF3;border-color:var(--line)}
+html[data-se-page="deals"][data-se-theme="deep"] .dock{background:rgba(6,35,28,.96)}
+html[data-se-page="deals"][data-se-theme="deep"] .dock-txt span{color:#9CC7B6}
+html[data-se-page="deals"][data-se-theme="deep"] .dock-txt b{color:#EAFBF3}
+
+html[data-se-page="deals"][data-se-theme="pink"]{
+  --bg:#FDF3F5; --bg2:#FAE8EC; --paper:#FFFBFB; --card:#FFFBFB;
+  --ink:#3B1F2B; --ink2:#5A3040; --muted:#7E5966; --muted2:#96707F;
+  --gold:#8A3357; --gold2:#A8456A; --gold-rgb:168,69,106; --gold2-rgb:168,69,106;
+  --goldsoft:rgba(168,69,106,.10); --goldline:rgba(168,69,106,.40);
+  --coral:#C4436A; --coraldeep:#A8385A; --coralsoft:#FBE0E6; --coralink:#8A3357;
+  --line:rgba(168,69,106,.16); --line2:rgba(168,69,106,.07); --danger:#B03A55; --ok:#A8456A;
+  --glass:rgba(255,251,251,.80); --glass-soft:rgba(255,251,251,.56); --glass-line:rgba(168,69,106,.28); --glass-hi:rgba(255,255,255,.90);
+  --glow-emerald:rgba(210,106,142,.16); --glow-gold:rgba(210,106,142,.10); --grid-line:rgba(168,69,106,.05);
+  --shadow:0 16px 40px rgba(120,40,70,.10); --shadow-lg:0 32px 78px rgba(120,40,70,.14);
+}
+html[data-se-page="deals"][data-se-theme="pink"] .topbar{background:rgba(255,251,251,.90)}
+html[data-se-page="deals"][data-se-theme="pink"] .lang-rail{background:linear-gradient(180deg,rgba(255,251,251,.65),rgba(253,243,245,0))}
+html[data-se-page="deals"][data-se-theme="pink"] .card .media{background:linear-gradient(180deg,#FFFBFB 0%,#FBE9EF 100%)}
+html[data-se-page="deals"][data-se-theme="pink"] .media-stage{background:#F8DEE6;box-shadow:0 16px 36px rgba(120,40,70,.14)}
+html[data-se-page="deals"][data-se-theme="pink"] .bundle-box{background:linear-gradient(180deg,#FFFBFB,#FCEFF3)}
+html[data-se-page="deals"][data-se-theme="pink"] .btn{background:#3B1F2B;color:#FFF7FA;box-shadow:0 14px 28px rgba(90,30,55,.18)}
+html[data-se-page="deals"][data-se-theme="pink"] .nav-partner{background:#8A3357;color:#FFF7FA}
+html[data-se-page="deals"][data-se-theme="pink"] .lang-menu a.active{background:#8A3357;color:#FFF7FA}
+html[data-se-page="deals"][data-se-theme="pink"] .gate-tab[aria-selected="true"]{background:#A8456A;border-color:#A8456A}
+html[data-se-page="deals"][data-se-theme="pink"] .gate-tab[aria-selected="true"] .gt-top{color:#F8D5E0}
+html[data-se-page="deals"][data-se-theme="pink"] .gate-tab[aria-selected="true"] .gt-no{color:#FFF7FA}
+html[data-se-page="deals"][data-se-theme="pink"] .gate-tab[aria-selected="true"] .gt-state{color:#F6DCE6}
+html[data-se-page="deals"][data-se-theme="pink"] .trust-bar{background:linear-gradient(180deg,#FFFBFB,#FCEFF3)}
+html[data-se-page="deals"][data-se-theme="pink"] .trust-step b{background:#A8456A;color:#FFF7FA}
+html[data-se-page="deals"][data-se-theme="pink"] .partner-banner{background:#8A3357;color:#FFF7FA}
+html[data-se-page="deals"][data-se-theme="pink"] .pb-text{color:#FFF7FA}
+html[data-se-page="deals"][data-se-theme="pink"] .pb-text b{color:#FFE0EA}
+html[data-se-page="deals"][data-se-theme="pink"] .pb-btn{background:#FFFFFF;color:#8A3357}
+html[data-se-page="deals"][data-se-theme="pink"] .pb-btn:hover{background:#F2C3D2}
+html[data-se-page="deals"][data-se-theme="pink"] .coming{background:radial-gradient(120% 78% at 50% 0%,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 56%),linear-gradient(158deg,#FFFBFB 0%,#FCE9EF 46%,#F6D3DE 100%)}
+html[data-se-page="deals"][data-se-theme="pink"] .coming-orn::after{background:#FFFBFB}
+html[data-se-page="deals"][data-se-theme="pink"] .panel{background:#FFFBFB}
+html[data-se-page="deals"][data-se-theme="pink"] .panel input{background:#FFFFFF}
+html[data-se-page="deals"][data-se-theme="pink"] .dock{background:rgba(58,24,38,.96)}
+html[data-se-page="deals"][data-se-theme="pink"] .dock-txt span{color:#D6A9B8}
+html[data-se-page="deals"][data-se-theme="pink"] .dock-txt b{color:#FFF7FA}
+html[data-se-page="deals"][data-se-theme="light"] .hero h1 em{color:#0A7A49}
+html[data-se-page="deals"][data-se-theme="deep"] .hero h1 em{color:#E5C76B}
+html[data-se-page="deals"][data-se-theme="pink"] .hero h1 em{color:#C76088}
+
+/* ── /free/ (에볼브 링크) — 기본 light(화이트·딥그린 포인트). 나머지: cream · deep · pink ── */
+html[data-se-page="free"][data-se-theme="cream"]{
+  --bg:#FBF5E8; --bg-2:#F6ECD7; --bg-3:#FFFDF7; --surface:#FFFDF7; --surface-2:#F6ECD7;
+  --text:#2B2113; --text-2:#4A3A24; --muted:#6E5A38; --faint:#77623F;
+  --gold:#8C6218; --gold-2:#A8792A; --gold-rgb:140,98,24; --gold-2-rgb:168,121,42;
+  --gold-soft:rgba(140,98,24,.08); --line:rgba(140,98,24,.20); --line-2:rgba(140,98,24,.36); --line-gold:rgba(140,98,24,.50);
+  --btn-ink:#FFFBF0; --head-bg:rgba(251,245,232,.92); --tab-bg:rgba(251,245,232,.97); --tab-bg-0:rgba(251,245,232,0); --tabs-bg:#FFFDF7;
+  --field-bg:#FFFDF7; --opt-bg:#FFFDF7; --soft-bg:#F6ECD7; --toast-bg:#FFFDF7;
+  --tint-1:rgba(140,98,24,.025); --tint-2:rgba(140,98,24,.012); --tint-3:rgba(140,98,24,.032); --tint-4:rgba(140,98,24,.02); --tint-5:rgba(140,98,24,.01);
+  --tint-line:rgba(140,98,24,.10); --zero-ink:rgba(140,98,24,.16); --zero-ink-2:rgba(140,98,24,.28); --bar-bg:rgba(140,98,24,.08);
+  --card-shadow:0 14px 36px rgba(80,58,28,.10); --red:#B03A22; --red-line:rgba(176,58,34,.30); --red-soft:rgba(176,58,34,.07); --emerald:#8C6218;
+}
+html[data-se-page="free"][data-se-theme="deep"]{
+  color-scheme:dark;
+  --bg:#06231C; --bg-2:#041A14; --bg-3:#0A2E24; --surface:#07261E; --surface-2:#0B3328;
+  --text:#EAFBF3; --text-2:#CDEBDD; --muted:#9CC7B6; --faint:#7FAE9C;
+  --gold:#E5C76B; --gold-2:#E5C76B; --gold-rgb:229,199,107; --gold-2-rgb:229,199,107;
+  --gold-soft:rgba(229,199,107,.12); --line:rgba(242,251,247,.16); --line-2:rgba(242,251,247,.30); --line-gold:rgba(229,199,107,.45);
+  --btn-ink:#06231C; --head-bg:rgba(6,35,28,.92); --tab-bg:rgba(6,35,28,.97); --tab-bg-0:rgba(6,35,28,0); --tabs-bg:#07261E;
+  --field-bg:#0B3328; --opt-bg:#0B3328; --soft-bg:#0B3328; --toast-bg:#0B3328;
+  --tint-1:rgba(242,251,247,.035); --tint-2:rgba(242,251,247,.015); --tint-3:rgba(242,251,247,.045); --tint-4:rgba(242,251,247,.03); --tint-5:rgba(242,251,247,.012);
+  --tint-line:rgba(242,251,247,.10); --zero-ink:rgba(242,251,247,.14); --zero-ink-2:rgba(242,251,247,.22); --bar-bg:rgba(242,251,247,.08);
+  --card-shadow:0 18px 44px rgba(0,0,0,.5); --red:#FF9A8A; --red-line:rgba(255,154,138,.30); --red-soft:rgba(255,154,138,.08); --emerald:#34D399;
+}
+html[data-se-page="free"][data-se-theme="pink"]{
+  --bg:#FDF3F5; --bg-2:#FAE8EC; --bg-3:#FFF7F9; --surface:#FFFBFB; --surface-2:#FAE8EC;
+  --text:#3B1F2B; --text-2:#5A3040; --muted:#7E5966; --faint:#8B6573;
+  --gold:#8A3357; --gold-2:#A8456A; --gold-rgb:168,69,106; --gold-2-rgb:168,69,106;
+  --gold-soft:rgba(168,69,106,.08); --line:rgba(168,69,106,.20); --line-2:rgba(168,69,106,.36); --line-gold:rgba(168,69,106,.45);
+  --btn-ink:#FFF7FA; --head-bg:rgba(253,243,245,.92); --tab-bg:rgba(253,243,245,.97); --tab-bg-0:rgba(253,243,245,0); --tabs-bg:#FFFBFB;
+  --field-bg:#FFFBFB; --opt-bg:#FFFBFB; --soft-bg:#FAE8EC; --toast-bg:#FFFBFB;
+  --tint-1:rgba(168,69,106,.025); --tint-2:rgba(168,69,106,.012); --tint-3:rgba(168,69,106,.032); --tint-4:rgba(168,69,106,.02); --tint-5:rgba(168,69,106,.01);
+  --tint-line:rgba(168,69,106,.10); --zero-ink:rgba(168,69,106,.16); --zero-ink-2:rgba(168,69,106,.28); --bar-bg:rgba(168,69,106,.08);
+  --card-shadow:0 14px 36px rgba(120,40,70,.10); --red:#B03A55; --red-line:rgba(176,58,85,.30); --red-soft:rgba(176,58,85,.07); --emerald:#A8456A;
+}
+/* /free/ — 테마 전환 시 남는 하드코딩 색 보정 */
+html[data-se-page="free"][data-se-theme="deep"] .lang-select option{color:#EAFBF3;background:#0B3328}
+html[data-se-page="free"][data-se-theme="cream"] .lang-select option{color:#2B2113;background:#FFFDF7}
+html[data-se-page="free"][data-se-theme="pink"] .lang-select option{color:#3B1F2B;background:#FFFBFB}

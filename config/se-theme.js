@@ -1,0 +1,147 @@
+/* =========================================================
+   쇼츠 에볼브 4색 페이지 테마 — 공통 모듈 (2026-12-26 · #118632/#118639/#118644)
+   - 각 방의 기본 색은 그대로 두고, 상단에 "현재 색을 제외한 나머지 3색" 버튼만 표시
+   - 연한 그린(light) · 딥 그린(deep) · 크림 골드(cream) · 연한 핑크(pink)
+   - 사용법:
+       <html lang="ko" data-se-page="magazine" data-se-default="light">
+       <head> ... <link rel="stylesheet" href="/config/se-theme.css?v=20261226a">
+                  <script src="/config/se-theme.js?v=20261226a"></script>
+   - 색 규칙은 /config/se-theme.css (html[data-se-page="…"][data-se-theme="…"]) 에 있음
+   ========================================================= */
+(function () {
+  'use strict';
+  var THEMES = ['light', 'deep', 'cream', 'pink'];
+  /* [연한 그린, 딥 그린, 크림 골드, 연한 핑크, 그룹 이름] — /live/ 15개국어 라벨과 같은 톤 */
+  var LABELS = {
+    ko: ['연한 그린', '딥 그린', '크림 골드', '연한 핑크', '페이지 색상 테마'],
+    en: ['Light green', 'Deep green', 'Cream gold', 'Soft pink', 'Page color theme'],
+    ja: ['ライトグリーン', 'ディープグリーン', 'クリームゴールド', 'ソフトピンク', 'ページの配色テーマ'],
+    zh: ['浅绿色', '深绿色', '奶油金色', '柔和粉色', '页面配色主题'],
+    es: ['Verde claro', 'Verde profundo', 'Crema dorado', 'Rosa suave', 'Tema de color de la página'],
+    fr: ['Vert clair', 'Vert profond', 'Crème doré', 'Rose poudré', 'Thème de couleur de la page'],
+    hi: ['हल्का हरा', 'गहरा हरा', 'क्रीम गोल्ड', 'सॉफ्ट पिंक', 'पृष्ठ रंग थीम'],
+    de: ['Hellgrün', 'Dunkelgrün', 'Cremegold', 'Zartrosa', 'Seiten-Farbthema'],
+    ar: ['أخضر فاتح', 'أخضر داكن', 'كريمي ذهبي', 'وردي ناعم', 'سمة ألوان الصفحة'],
+    pt: ['Verde claro', 'Verde escuro', 'Creme dourado', 'Rosa suave', 'Tema de cor da página'],
+    it: ['Verde chiaro', 'Verde scuro', 'Crema oro', 'Rosa pastello', 'Tema colori della pagina'],
+    th: ['เขียวอ่อน', 'เขียวเข้ม', 'ครีมโกลด์', 'ชมพูอ่อน', 'ธีมสีหน้าเว็บ'],
+    id: ['Hijau muda', 'Hijau tua', 'Krem emas', 'Merah muda lembut', 'Tema warna halaman'],
+    vi: ['Xanh nhạt', 'Xanh đậm', 'Kem vàng', 'Hồng nhạt', 'Chủ đề màu trang'],
+    nl: ['Lichtgroen', 'Diepgroen', 'Crèmegoud', 'Zachtroze', 'Paginakleurenthema']
+  };
+  var root = document.documentElement;
+  var page = root.getAttribute('data-se-page') || '';
+  var dflt = root.getAttribute('data-se-default') || 'cream';
+  if (THEMES.indexOf(dflt) < 0) dflt = 'cream';
+  var STORE = 'se_page_theme:' + (page || location.pathname);
+  var current = dflt;
+
+  function readSaved() {
+    try {
+      var v = localStorage.getItem(STORE);
+      if (v && THEMES.indexOf(v) > -1) return v;
+    } catch (e) {}
+    return '';
+  }
+  function langKey() {
+    var l = '';
+    try { l = (root.getAttribute('lang') || 'ko').toLowerCase(); } catch (e) { l = 'ko'; }
+    l = String(l).slice(0, 2);
+    return LABELS[l] ? l : 'en';
+  }
+  function labels() { return LABELS[langKey()] || LABELS.en; }
+
+  function apply(th, save) {
+    if (THEMES.indexOf(th) < 0) th = dflt;
+    current = th;
+    root.setAttribute('data-se-theme', th);
+    try { root.style.colorScheme = th === 'deep' ? 'dark' : 'light'; } catch (e) {}
+    if (save) { try { localStorage.setItem(STORE, th); } catch (e) {} }
+    paint();
+  }
+
+  var bar = null, box = null;
+  function paint() {
+    if (!bar) return;
+    var L = labels();
+    bar.setAttribute('aria-label', L[4]);
+    var lab = bar.querySelector('.se-ths');
+    if (lab) lab.textContent = L[4];
+    if (!box) return;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    /* 지금 적용된 색(처음엔 방 기본색)은 빼고 나머지 3색 버튼만 */
+    for (var i = 0; i < THEMES.length; i++) {
+      var th = THEMES[i];
+      if (th === current) continue;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'se-thbtn notranslate';
+      b.setAttribute('translate', 'no');
+      b.setAttribute('data-se-theme-btn', th);
+      var nm = L[i] || th;
+      b.setAttribute('aria-label', nm);
+      b.setAttribute('title', nm);
+      var dot = document.createElement('i');
+      dot.setAttribute('aria-hidden', 'true');
+      var sp = document.createElement('span');
+      sp.textContent = nm;
+      b.appendChild(dot);
+      b.appendChild(sp);
+      b.addEventListener('click', function () {
+        var t = this.getAttribute('data-se-theme-btn');
+        apply(t, true);
+        try { if (typeof gtag === 'function') gtag('event', 'se_theme', { page: page, theme: t }); } catch (e) {}
+      });
+      box.appendChild(b);
+    }
+  }
+
+  function build() {
+    if (bar || !document.body) return;
+    bar = document.createElement('div');
+    bar.className = 'se-thbar notranslate';
+    bar.setAttribute('translate', 'no');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('data-se-thbar', '');
+    var lab = document.createElement('span');
+    lab.className = 'se-thlab';
+    lab.setAttribute('aria-hidden', 'true');
+    var ic = document.createElement('span');
+    ic.className = 'se-thic';
+    ic.textContent = '🎨';
+    var txs = document.createElement('span');
+    txs.className = 'se-ths';
+    lab.appendChild(ic);
+    lab.appendChild(txs);
+    bar.appendChild(lab);
+    box = document.createElement('span');
+    box.className = 'se-thbtns';
+    bar.appendChild(box);
+    var first = document.body.firstElementChild;
+    if (first) document.body.insertBefore(bar, first); else document.body.appendChild(bar);
+    paint();
+    try {
+      if (window.MutationObserver) {
+        new MutationObserver(function () { paint(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
+      }
+    } catch (e) {}
+  }
+
+  /* 1) 저장된 테마를 첫 페인트 전에 즉시 적용 (깜빡임 방지) */
+  var sv = readSaved();
+  current = sv || dflt;
+  root.setAttribute('data-se-theme', current);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', build);
+  } else {
+    build();
+  }
+
+  window.SE_THEME = {
+    themes: THEMES, page: page, defaultTheme: dflt,
+    get: function () { return current; },
+    set: function (th, save) { apply(th, save !== false); },
+    reset: function () { apply(dflt, false); try { localStorage.removeItem(STORE); } catch (e) {} }
+  };
+})();
