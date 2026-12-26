@@ -1,0 +1,84 @@
+/* =========================================================
+   🔒 se-fence.css — 집중 판매 울타리 공통 컴포넌트 (2026-12-26 · #119415)
+   새 대문(/)과 같은 토큰(--se-* 4색 테마)으로 3칸 가격표 + 바로 결제 버튼을 그린다.
+   쓰는 곳: /free/ /check/ /card/ /hub/ /ceo/ /chatbot/ /deals/seller/
+   ========================================================= */
+
+.sf-band{
+  --sf-panel:var(--se-panel,#FFFDF7); --sf-panel2:var(--se-panel2,#FBF3E2);
+  --sf-ink:var(--se-ink,#0E2A22); --sf-ink2:var(--se-ink2,#2F443C); --sf-muted:var(--se-muted,#5F6F68);
+  --sf-line:var(--se-line,rgba(13,75,56,.14)); --sf-line2:var(--se-line2,rgba(13,75,56,.28));
+  --sf-brand:var(--se-brand,#0D4B38); --sf-accent:var(--se-accent,#0E8A63);
+  --sf-cta1:var(--se-cta1,#0B4232); --sf-cta2:var(--se-cta2,#12694F); --sf-cta-ink:var(--se-cta-ink,#fff);
+  --sf-gold:var(--se-gold,#A9812A); --sf-gold-hi:var(--se-gold-hi,#E5C76B); --sf-gold-soft:var(--se-gold-soft,#F3EBCF);
+  --sf-soft:var(--se-soft,rgba(14,138,99,.10));
+  box-sizing:border-box; display:block; width:100%; max-width:100%; margin:0 auto;
+  padding:clamp(26px,5.4vw,56px) 16px clamp(30px,5.4vw,58px);
+  background:transparent; color:var(--sf-ink);
+  font-family:Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Noto Sans","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5; text-align:center; -webkit-font-smoothing:antialiased;
+}
+.sf-band *,.sf-band *::before,.sf-band *::after{box-sizing:border-box}
+.sf-band .sf-in{max-width:1040px;margin:0 auto}
+.sf-band .sf-k{margin:0;font-size:.76rem;font-weight:900;letter-spacing:.13em;color:var(--sf-gold);text-transform:uppercase}
+.sf-band .sf-h2{margin:10px 0 0;font-size:clamp(1.5rem,4.8vw,2.5rem);font-weight:900;letter-spacing:-.035em;line-height:1.18;text-wrap:balance;color:var(--sf-ink)}
+.sf-band .sf-gbar{margin:16px auto 0;max-width:780px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--sf-line2);
+  background:var(--sf-soft);font-size:clamp(.92rem,2.1vw,1.04rem);font-weight:800;line-height:1.5;color:var(--sf-brand);text-wrap:balance}
+.sf-band .sf-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(20px,3.2vw,30px);text-align:start;align-items:stretch}
+.sf-band .sf-plan{position:relative;display:flex;flex-direction:column;min-width:0;padding:24px 20px 20px;border-radius:24px;
+  background:var(--sf-panel);border:1.5px solid var(--sf-line);box-shadow:0 12px 28px rgba(60,45,20,.08)}
+.sf-band .sf-plan.pop{border:2.5px solid var(--sf-brand);background:linear-gradient(180deg,var(--sf-panel,#FFFEFA) 0%,var(--sf-panel2,#F1F8F4) 100%);box-shadow:0 20px 44px rgba(11,66,50,.18)}
+.sf-band .sf-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:linear-gradient(180deg,#F1D583,#D2A540);color:#2A1B05;font-size:.8rem;font-weight:900;letter-spacing:.02em;
+  padding:5px 14px;border-radius:999px;box-shadow:0 4px 10px rgba(170,128,34,.3)}
+.sf-band .sf-pp{font-size:clamp(1.9rem,4.8vw,2.7rem);font-weight:900;letter-spacing:-.03em;line-height:1;white-space:nowrap;color:var(--sf-ink)}
+.sf-band .sf-plan.pop .sf-pp{color:var(--sf-brand)}
+.sf-band .sf-plan h3{margin:12px 0 0;font-size:clamp(1.02rem,2.5vw,1.16rem);font-weight:900;line-height:1.35;letter-spacing:-.02em;color:var(--sf-ink)}
+.sf-band .sf-plan .sf-d{margin:8px 0 0;font-size:.94rem;font-weight:600;line-height:1.6;color:var(--sf-muted)}
+.sf-band .sf-plan .sf-g{margin:10px 0 0;padding:9px 11px;border-radius:12px;background:var(--sf-soft);border:1px solid var(--sf-line);
+  font-size:.86rem;font-weight:800;line-height:1.45;color:var(--sf-brand)}
+.sf-band .sf-plan .sf-g::before{content:"✓ ";font-weight:900;color:var(--sf-accent)}
+.sf-band .sf-btns{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.sf-band .sf-btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:8px 14px;border-radius:16px;
+  font-size:.99rem;font-weight:900;letter-spacing:-.02em;line-height:1.25;border:1.5px solid var(--sf-brand);
+  color:var(--sf-brand);background:var(--sf-panel,#fff);text-decoration:none;
+  transition:transform .12s ease,background .12s ease,box-shadow .12s ease}
+.sf-band .sf-btn:hover{background:var(--sf-soft);transform:translateY(-1px)}
+.sf-band .sf-btn:active{transform:scale(.985)}
+.sf-band .sf-btn.pri{color:var(--sf-cta-ink);background:linear-gradient(180deg,var(--sf-cta2) 0%,var(--sf-cta1) 100%);
+  border-color:transparent;box-shadow:0 10px 22px rgba(11,66,50,.28), inset 0 1px 0 rgba(255,255,255,.14);min-height:60px}
+.sf-band .sf-btn.pri:hover{box-shadow:0 14px 26px rgba(11,66,50,.34)}
+.sf-band .sf-step{margin:16px auto 0;font-size:.86rem;font-weight:800;letter-spacing:.01em;color:var(--sf-muted)}
+.sf-band a:focus-visible{outline:3px solid #D9B455;outline-offset:3px;border-radius:14px}
+
+@media (max-width:820px){
+  .sf-band .sf-plans{grid-template-columns:1fr;gap:14px}
+  .sf-band .sf-plan{padding:22px 18px 18px;border-radius:22px}
+  .sf-band .sf-btns{flex-direction:row;flex-wrap:wrap}
+  .sf-band .sf-btn{flex:1 1 120px;min-height:52px;font-size:.95rem}
+  .sf-band .sf-btn.pri{flex-basis:100%}
+}
+@media (max-width:420px){
+  .sf-band{padding-left:14px;padding-right:14px}
+  .sf-band .sf-plan h3{font-size:1.06rem}
+}
+
+/* 한국어는 단어 중간 줄바꿈 금지 */
+html[lang="ko"] .sf-band h2, html[lang="ko"] .sf-band h3, html[lang="ko"] .sf-band .sf-g,
+html[lang="ko"] .sf-band .sf-d, html[lang="ko"] .sf-band .sf-btn, html[lang="ko"] .sf-band .sf-gbar{word-break:keep-all}
+[dir="rtl"] .sf-band .sf-h2,[dir="rtl"] .sf-band .sf-pp,[dir="rtl"] .sf-band .sf-btn{letter-spacing:0}
+[dir="rtl"] .sf-band .sf-pp{direction:ltr;unicode-bidi:isolate;text-align:right}
+
+@media (prefers-reduced-motion:reduce){.sf-band .sf-btn{transition:none}}
+
+/* ⚡ 원클릭 예시 체험 버튼 (#119426) — /free/ · /check/ 입력 칸 앞에서 멈추지 않게 */
+.try-example{
+  display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:56px;
+  margin:10px 0 0; padding:8px 16px; border-radius:16px;
+  border:2px dashed var(--se-gold,#C9A343); background:var(--se-gold-soft,#F6EBCB); color:var(--se-ink,#0E2A22);
+  font:inherit; font-family:inherit; font-size:clamp(.98rem,2.4vw,1.06rem); font-weight:900; letter-spacing:-.01em; line-height:1.25;
+  cursor:pointer; transition:transform .12s ease, box-shadow .12s ease;
+}
+.try-example:hover{transform:translateY(-1px); box-shadow:0 8px 18px rgba(170,128,34,.18)}
+.try-example:active{transform:scale(.985)}
+html[lang="ko"] .try-example{word-break:keep-all}

@@ -20,6 +20,9 @@
     corporate: '쇼츠 에볼브 화이트 초대장 (무료 선물 2종)'
   };
   var mounts = [];
+  /* 🔒 집중 판매 울타리(2026-12-26 · #119415) — 울타리 10개 방에서는 기업용("white invitation") 문구·링크 중
+     울타리 밖(/deals/partner/ · /deals/showroom-72h/ · 입점·쇼룸 안내)을 아예 그리지 않는다. */
+  var FENCE_PATH = /^\/($|index\.html$|free\/|check\/|card\/|hub\/|ceo\/|chatbot\/|live\/|live\/reply\/|deals\/seller\/)/.test((location.pathname || '').toLowerCase());
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -168,8 +171,9 @@
   function shell(track, lang) {
     var t = STR[lang] || STR.ko;
     var isCorp = track === 'corporate';
-    var title = isCorp ? t.corpTitle : (track === 'showroom' ? t.titleShowroom : t.title);
-    var lead = isCorp ? t.corpLead : t.lead;
+    var fenceCorp = isCorp && FENCE_PATH;
+    var title = fenceCorp ? t.title : (isCorp ? t.corpTitle : (track === 'showroom' ? t.titleShowroom : t.title));
+    var lead = fenceCorp ? t.qReviewSub : (isCorp ? t.corpLead : t.lead);
     var h = '';
     h += '<div class="svl-wrap">';
     h += '<div class="svl-claim" data-claim hidden></div>';
@@ -178,7 +182,7 @@
     h += '<h2 class="svl-title">' + esc(title) + '</h2>';
     h += '<p class="svl-lead">' + esc(lead) + '</p>';
     if (!isCorp) h += '<p class="svl-why">' + esc(t.why3) + '</p>';
-    if (isCorp) {
+    if (isCorp && !fenceCorp) {
       h += '<ul class="svl-gifts">';
       h += '<li><span class="svl-gift-n">1</span><span>' + esc(t.corpG1) + '</span></li>';
       h += '<li><span class="svl-gift-n">2</span><span>' + esc(t.corpG3) + '</span></li>';
@@ -210,8 +214,8 @@
     h += '</form></div>';
 
     h += '<div class="svl-card svl-tk-card">';
-    h += '<h3 class="svl-h3">' + esc(isCorp ? t.corpTicketsTitle : t.ticketsTitle) + '</h3>';
-    h += '<p class="svl-tk-lead">' + esc(isCorp ? t.corpTicketsLead : t.ticketsLead) + '</p>';
+    h += '<h3 class="svl-h3">' + esc(isCorp && !fenceCorp ? t.corpTicketsTitle : t.ticketsTitle) + '</h3>';
+    h += '<p class="svl-tk-lead">' + esc(isCorp && !fenceCorp ? t.corpTicketsLead : t.ticketsLead) + '</p>';
     h += '<div class="svl-lock" data-lock><b>🔒 ' + esc(t.lockedTitle) + '</b><span>' + esc(t.lockedDesc) + '</span></div>';
     h += '<ol class="svl-tickets" data-tickets hidden></ol>';
     h += '<div class="svl-tk-actions" data-tk-actions hidden><button type="button" class="svl-btn svl-btn-ghost" data-copy-all>' + esc(t.copyAll) + '</button><button type="button" class="svl-btn svl-btn-ghost" data-share>' + esc(t.share) + '</button></div>';
