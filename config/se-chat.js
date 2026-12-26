@@ -1560,7 +1560,32 @@
     '.sechat-leadcp:hover{background:rgba(229,199,107,.24)}' +
     '.sechat-root[data-lang="ar"] .sechat-cat,.sechat-root[data-lang="ar"] .sechat-sub{flex-direction:row}' +
     '@media (max-width:600px){.sechat-crumb{font-size:10px;padding:4px 10px}.sechat-cat{padding:8px 9px;min-height:42px}.sechat-compose{gap:5px}.sechat-inp{height:36px;font-size:12px}.sechat-sendbtn{min-height:36px;padding:0 9px}}' +
-    '@media (prefers-reduced-motion:reduce){.sechat-panel{animation:none}.sechat-fab{transition:none}}';
+    '@media (prefers-reduced-motion:reduce){.sechat-panel{animation:none}.sechat-fab{transition:none}}' +
+    /* ── 카톡형 메신저 레이아웃 (2026-12-26): 하단 고정 입력 바 + 가벼운 빠른 질문 칩 ── */
+    '.sechat-compose{display:flex;align-items:flex-end;gap:6px;margin:0 0 6px}' +
+    '.sechat-inp{flex:1 1 auto;min-width:0;height:42px;border-radius:21px;border:1px solid rgba(242,251,247,.18);background:rgba(242,251,247,.07);color:#F2FBF7;padding:0 16px;font-size:13px;font-family:inherit}' +
+    '.sechat-inp::placeholder{color:#8FBFAD}' +
+    '.sechat-sendbtn{flex:0 0 auto;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;border:1px solid #E5C76B;background:#E5C76B;color:#14251E;display:inline-flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18)}' +
+    '.sechat-sendbtn svg{width:19px;height:19px;display:block}' +
+    '.sechat-sendbtn:hover{filter:brightness(1.07)}' +
+    '.sechat-sendbtn:active{transform:scale(.96)}' +
+    '.sechat-sendbtn:focus-visible{outline:2px solid #F6E7B8;outline-offset:2px}' +
+    '.sechat-conv{gap:6px}' +
+    '.sechat-conv .sechat-foot-live{flex:1 1 100%;width:auto;min-height:36px;padding:6px 10px;font-size:11.5px;font-weight:800;letter-spacing:-.01em;border-radius:10px;background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.45);color:#D1FAE5;box-shadow:none}' +
+    '.sechat-conv .sechat-foot-live:hover{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.7);transform:none}' +
+    '.sechat-conv[data-multi="1"] .sechat-foot-live{flex:1 1 0;min-height:36px;padding:6px 6px;font-size:11.5px}' +
+    '.sechat-conv-b{min-height:36px;padding:6px 6px;font-size:11.5px;font-weight:800;border-radius:10px;letter-spacing:-.02em}' +
+    '.sechat-conv[data-count="3"] .sechat-conv-b{font-size:10.5px;padding:6px 3px}' +
+    '.sechat-conv-ic{font-size:12px}' +
+    '.sechat-quickchips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:96%;margin-top:1px}' +
+    '.sechat-chip{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:6px 12px;border-radius:999px;border:1px solid rgba(229,199,107,.38);background:rgba(234,251,243,.06);color:#EAFBF3;font-family:inherit;font-size:12px;font-weight:700;line-height:1.25;cursor:pointer;text-align:start;transition:background .15s ease,border-color .15s ease}' +
+    '.sechat-chip:hover{background:rgba(229,199,107,.16);border-color:rgba(229,199,107,.65)}' +
+    '.sechat-chip:active{transform:scale(.98)}' +
+    '.sechat-chip:focus-visible{outline:2px solid #E5C76B;outline-offset:2px}' +
+    '.sechat-chip-i{flex:0 0 auto;font-size:14px;line-height:1}' +
+    '.sechat-chip-t{min-width:0}' +
+    '.sechat-root[data-lang="ar"] .sechat-chip{text-align:right}' +
+    '@media (max-width:600px){.sechat-compose{gap:5px;margin-bottom:5px}.sechat-inp{height:40px;border-radius:20px;padding:0 14px;font-size:12.5px}.sechat-sendbtn{width:40px;height:40px;font-size:16px}.sechat-conv .sechat-foot-live{min-height:34px;font-size:11px;padding:5px 6px}.sechat-conv-b{min-height:34px;font-size:11px;padding:5px 4px}.sechat-chip{min-height:32px;padding:5px 10px;font-size:11.5px}}';
 
   /* ── 상태 ─────────────────────────────────────────────── */
   var root, fab, panel, bodyEl, crumbEl, lastLang = LANG;
@@ -1668,6 +1693,7 @@
     var sendC = el('button', 'sechat-sendbtn');
     sendC.type = 'button';
     sendC.id = 'sechatSend';
+    sendC.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7-7-1Z"/></svg>';
     sendC.addEventListener('click', function () { sendTyped(); });
     inpC.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.keyCode === 13) { ev.preventDefault(); sendTyped(); } });
     compose.appendChild(inpC);
@@ -1735,7 +1761,7 @@
     var inpC = panel.querySelector('#sechatInput');
     if (inpC) { var ph = getTree().ui.ph; inpC.setAttribute('placeholder', ph); inpC.setAttribute('aria-label', ph); }
     var sendC = panel.querySelector('#sechatSend');
-    if (sendC) sendC.textContent = getTree().ui.send;
+    if (sendC) { var stx = getTree().ui.send; sendC.setAttribute('aria-label', stx); sendC.setAttribute('title', stx); }
     panel.querySelector('.sechat-close').setAttribute('aria-label', c.close);
   }
 
@@ -1872,7 +1898,7 @@
     crumbEl.hidden = false;
   }
 
-  /* 시작 화면: 따뜻한 AI 인사말 + 자유 질문 입력(메인) + 접혀 있는 빠른 질문 */
+  /* 시작 화면: 카톡형 — 인사 말풍선 + 가벼운 빠른 질문 칩 (입력창은 맨 아래 고정 바) */
   function leaveRoot() {
     if (root) root.removeAttribute('data-root');
     if (composeEl && footEl && composeEl.parentNode !== footEl) {
@@ -1886,59 +1912,26 @@
     var hello = addMsg(a.greet, 'bot');
     hello.className += ' sechat-msg--hello';
 
-    var ask = el('div', 'sechat-blk sechat-ask');
-    ask.id = 'sechatAsk';
-    var lbl = el('div', 'sechat-ask-lbl');
-    lbl.innerHTML = '<span class="sechat-ask-ai" aria-hidden="true">✨</span><span class="sechat-ask-lt"></span>';
-    lbl.querySelector('.sechat-ask-lt').textContent = a.label;
-    ask.appendChild(lbl);
-    if (composeEl) {
-      composeEl.classList.add('sechat-compose--ask');
-      ask.appendChild(composeEl);
-    }
-    var hint = el('p', 'sechat-ask-hint');
-    hint.textContent = a.hint;
-    ask.appendChild(hint);
-    bodyEl.appendChild(ask);
-
-    var qw = el('div', 'sechat-quickwrap');
-    qw.id = 'sechatQuickWrap';
-    var tg = el('button', 'sechat-quick-toggle');
-    tg.type = 'button';
-    tg.id = 'sechatQuickToggle';
-    tg.setAttribute('aria-expanded', 'false');
-    tg.setAttribute('aria-controls', 'sechatQuick');
-    tg.innerHTML = '<span class="sechat-quick-ic" aria-hidden="true">💡</span><span class="sechat-quick-tx"></span><span class="sechat-quick-n" aria-hidden="true"></span><span class="sechat-quick-ar" aria-hidden="true">▾</span>';
-    tg.querySelector('.sechat-quick-tx').textContent = a.quick;
-    var list = el('div', 'sechat-blk sechat-opts sechat-opts--cats sechat-quick');
-    list.id = 'sechatQuick';
-    list.hidden = true;
+    var chips = el('div', 'sechat-blk sechat-quickchips');
+    chips.id = 'sechatQuickChips';
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', a.quick);
     var t = getTree();
     var cnt = 0;
     ['c1', 'c2', 'c3', 'c4'].forEach(function (id) {
       var n = t.nodes[id];
-      if (!n) return;
+      if (!n || cnt >= 4) return;
       cnt++;
-      var b = el('button', 'sechat-cat');
+      var b = el('button', 'sechat-chip');
       b.type = 'button';
       b.setAttribute('data-cat', id);
-      b.innerHTML = '<span class="sechat-cat-i" aria-hidden="true"></span><span class="sechat-cat-t"><b></b><small></small></span><span class="sechat-cat-a" aria-hidden="true">→</span>';
-      b.querySelector('.sechat-cat-i').textContent = emojiOf(n.t);
-      b.querySelector('b').textContent = shortOf(n.t);
-      b.querySelector('small').textContent = n.s;
+      b.innerHTML = '<span class="sechat-chip-i" aria-hidden="true"></span><span class="sechat-chip-t"></span>';
+      b.querySelector('.sechat-chip-i').textContent = emojiOf(n.t);
+      b.querySelector('.sechat-chip-t').textContent = shortOf(n.t);
       b.addEventListener('click', function () { goNode([id], { userLabel: shortOf(n.t) }); });
-      list.appendChild(b);
+      chips.appendChild(b);
     });
-    tg.querySelector('.sechat-quick-n').textContent = String(cnt);
-    tg.addEventListener('click', function () {
-      var willOpen = list.hidden;
-      list.hidden = !willOpen;
-      tg.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-      if (willOpen) qw.classList.add('open'); else qw.classList.remove('open');
-    });
-    qw.appendChild(tg);
-    qw.appendChild(list);
-    bodyEl.appendChild(qw);
+    bodyEl.appendChild(chips);
 
     if (root) { root.setAttribute('data-root', '1'); root.removeAttribute('data-active'); }
     crumbs();
@@ -2686,7 +2679,7 @@
     aiStep = 0;
     renderRootOptions();
     paintChrome();
-    try { var first = bodyEl.querySelector('.sechat-quick-toggle'); if (first) first.focus({ preventScroll: true }); } catch (e) {}
+    try { var first = bodyEl.querySelector('.sechat-chip'); if (first) first.focus({ preventScroll: true }); } catch (e) {}
   }
   function closePanel() {
     if (!panel || panel.hidden) return;
