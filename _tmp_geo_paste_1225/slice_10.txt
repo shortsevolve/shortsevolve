@@ -1,0 +1,9 @@
+<p>Amazon’s seller registration runs in five steps. Start with an email address different from any Amazon customer account you use, then have a passport or other government-issued ID, your bank details, a credit card and your tax information ready. Amazon says registration can often be completed in a few hours, and the identity check that follows usually takes three business days or less.</p>
+<div>
+<table>
+<caption>Table 4. The five registration steps and the documents each one needs (sell.amazon.com registration guide, checked 2026-12-25)</caption>
+<thead>
+<tr><th>Step</th><th>What you provide</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Step 1 — Business information</td><td>Business location (the country where the business is registered, or where you do business from as an individual) · business type · business name exactly as registered with the government office · company registration number (not your EIN) · registered business address as on the licence · phone number with country code</td><td>You do not need to be an LLC or other registered company to sell; select “None, I am an individual”.</td></tr>

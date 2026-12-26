@@ -1,0 +1,10 @@
+<p>If you need an EIN, apply with <strong>Form SS-4</strong>. The online EIN tool only accepts entities formed in the United States or U.S. territories whose principal place of business is in the U.S. — so a Korean company or a foreign-owned U.S. LLC applies from abroad by phone, fax or mail. The IRS never charges for an EIN; beware of websites that do.</p>
+<div>
+<table>
+<caption>Table 8. How to get an EIN from outside the United States (IRS “Get an employer identification number” and Instructions for Form SS-4, Rev. 12/2026, checked 2026-12-25)</caption>
+<thead>
+<tr><th>Route</th><th>How</th><th>Time</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Online</td><td>Entities formed or organised in the United States or U.S. territories, with a U.S. principal place of business and a responsible party who has an SSN, EIN or ITIN</td><td>Minutes — the EIN is issued online in the same session</td><td>Not available to an entity whose principal place of business is outside the U.S.</td></tr>
+<tr><td>Phone (international applicants only)</td><td>Call 267-941-1099 (not a toll-free number), Monday–Friday 6:00 a.m.–11:00 p.m. Eastern time</td><td>The same call</td><td>Complete Form SS-4 first; the caller must be authorised to receive the EIN.</td></tr>

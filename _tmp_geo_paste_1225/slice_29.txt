@@ -1,0 +1,10 @@
+<p>If the details do not match IRS records, Amazon emails you and gives you <strong>30 days from the date of that email</strong> to correct them; if the corrected information does not arrive, your Amazon account privileges are suspended. For non-U.S. payees, Amazon files an IRS <strong>Form 1042-S</strong> each year for U.S.-source income; if you consent to electronic delivery, you can retrieve it from your account on or before March 15, otherwise Amazon mails it by March 15. The four mistakes that trigger most of these emails are a misspelled name or TIN, a name that does not match the IRS record, a single-member LLC entering the disregarded entity’s EIN, and answering the effectively connected income question incorrectly.</p>
+<h2>What else is required? — sales tax, product compliance, insurance and account health</h2>
+<p>Four things beyond the tax interview separate a seller who launches cleanly from one who is stopped at the first listing or the first claim.</p>
+<div>
+<table>
+<caption>Table 12. Sales tax, product compliance, insurance and brand registry — what applies to an Amazon US seller (Amazon official pages, checked 2026-12-25)</caption>
+<thead>
+<tr><th>Area</th><th>What applies</th><th>Trigger / note</th></tr>
+</thead>
+<tbody>

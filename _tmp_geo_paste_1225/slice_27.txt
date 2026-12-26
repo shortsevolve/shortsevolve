@@ -1,0 +1,10 @@
+<p>Submitting the interview is not the end. Amazon validates the tax identity against IRS records; the status appears in Seller Central under Account Info → Legal Entity as “Provided and Pending Validation”. Most accounts submitted electronically with an e-signature are validated within <strong>3–5 business days</strong>, but the full process can take up to <strong>eight weeks</strong> — typically when a TIN has just been issued or IRS records are being updated. If you ticked “I have received my EIN/SSN within 60 days”, Amazon asks you to allow the full eight weeks before following up.</p>
+<div>
+<table>
+<caption>Table 11. After the Tax Information Interview — what happens next (Amazon U.S. tax identity FAQs and Tax Information Interview Guide, checked 2026-12-25)</caption>
+<thead>
+<tr><th>Stage</th><th>What you see</th><th>What to do</th></tr>
+</thead>
+<tbody>
+<tr><td>Status after submission</td><td>Account Info → Legal Entity shows “Provided and Pending Validation”</td><td>Electronic submissions with an e-signature are usually validated within 3–5 business days; the full process can take up to eight weeks (for example when the TIN was recently issued).</td></tr>
+<tr><td>Name / TIN mismatch</td><td>Amazon emails you that the tax identity is invalid</td><td>You have 30 days from that email to correct it; if not, account privileges are suspended.</td></tr>

@@ -1,0 +1,23 @@
+</thead>
+<tbody>
+<tr><td>Step 1 — Business information</td><td>Business location (the country where the business is registered, or where you do business from as an individual) · business type · business name exactly as registered with the government office · company registration number (not your EIN) · registered business address as on the licence · phone number with country code</td><td>You do not need to be an LLC or other registered company to sell; select “None, I am an individual”.</td></tr>
+<tr><td>Step 2 — Seller information</td><td>Legal name including middle name · country of citizenship · country of birth · date of birth · residential address · phone number · beneficial owner (owns more than 25% directly or indirectly) or legal representative</td><td>Use a government-issued ID such as a passport. If you are not a legal representative, a letter of authorisation may be requested.</td></tr>
+<tr><td>Step 3 — Billing</td><td>Bank account holder name (your name or the business name) and account details · credit card (American Express, Diners Club, Discover, JCB, MasterCard, Visa)</td><td>No U.S. bank account is required — Amazon Currency Converter pays out to a bank account outside the U.S. The credit card does not need to be in your name.</td></tr>
+<tr><td>Step 4 — Store and product information</td><td>Store name as it will appear to customers (unique; need not match the business name) · product codes / GTIN (UPC, EAN, ISBN or JAN) · certifications · manufacturer or brand status</td><td>Brand Registry is free and needs a pending or registered trademark — Amazon recommends enrolling before you list.</td></tr>
+<tr><td>Step 5 — Identity verification</td><td>Government-issued ID · proof of address dated within the last 180 days (bank or credit card statement) · a selfie with your face and ID, or a scheduled video call with an Amazon associate</td><td>Colour scans or photos of all four corners, legible, signed where relevant, no screenshots. Identity verification usually takes three business days or less.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Two lines cause the most rework. The <strong>company registration number</strong> is the number issued when your business was registered — Amazon notes it is not the same as an Employer Identification Number (EIN). And the <strong>proof of address</strong> must be dated within the last 180 days; bank or credit card statements are accepted, the account number and amounts may be hidden, but the rest of the document must be visible, unaltered and in colour. If you are a beneficial owner (more than 25% of the shares or voting rights) or a legal representative, say so — Amazon asks for the relevant documents.</p>
+<p>When you finish, your store name is the public name customers see in your offers and seller profile. It must be unique but does not need to match the legal business name. Product codes are usually a GTIN (a UPC, EAN, ISBN or JAN found on the packaging); in rare cases Amazon accepts a GTIN exemption.</p>
+<h2>What is the Tax Information Interview, and who must complete it?</h2>
+<p>The <strong>Tax Information Interview</strong> is a self-service questionnaire in Seller Central that collects your taxpayer information and produces the IRS form that fits your answers — then lets you sign it electronically. It is not optional and it does not depend on turnover: Amazon states that <strong>all sellers on Amazon.com</strong>, regardless of the number of transactions they have in a calendar year, must complete the Tax Information Interview.</p>
+<p>Only the primary user of the merchant account can open the interview. Answer the questions exactly — legal name, entity classification, taxpayer identification number (TIN) and permanent address — because a misspelling or a wrong TIN can invalidate the form. Where to find it: the Tax Interview page in Seller Central (Settings → Account Info → Tax Information).</p>
+<div>
+<table>
+<caption>Table 5. Which tax form the interview produces (Amazon U.S. tax identity and income reporting FAQs, checked 2026-12-25)</caption>
+<thead>
+<tr><th>Form</th><th>Who completes it</th><th>What it certifies</th><th>How it is made</th></tr>
+</thead>
+<tbody>
+<tr><td>Form W-9</td><td>A U.S. person — a U.S. citizen or resident alien, or a company, partnership or trust created or organised in the United States</td><td>U.S. taxpayer identification (name and TIN)</td><td>Tax Information Interview; the name and TIN must match IRS records</td></tr>

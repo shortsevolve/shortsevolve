@@ -50,7 +50,7 @@
 
 - `mode: "standby"` 인 동안: 모든 쇼룸 페이지 `noindex, nofollow`, 상품 JSON-LD 0건, 피드 항목 0건, 한국어 상품 랜딩 생성 0건.
 - `active: true` 슬롯이 있어도 `mode` 가 `standby` 면 피드·상품 랜딩은 나가지 않는다(실수 게시 방지).
-- 실제 상품으로 오인될 가짜 상품(타사 브랜드·상품명·사진)을 넣지 않는다. 자리 표시 문구만 둔다.
+- 실제 상품으로 오인될 허위 상품(타사 브랜드·상품명·사진)을 넣지 않는다. 자리 표시 문구만 둔다.
 
 ## 원클릭 구매 연결 (`buy_url`)
 
@@ -74,7 +74,7 @@
 - 계좌·PayPal Merchant ID·환불 기간 등은 `config/payment-config.js` 에 있다(빌더 `/builder/`, `/global/` · `/global/showroom/` 도 같은 파일을 읽음).
 - 해외 언어 페이지의 PayPal 버튼은 `global_mode: "paypal"` + `paypal_merchant_id` 일 때만 생성된다.
 
-## 1호 72시간 타임딜 레이어 (timedeal)
+## 1호 타임딜 레이어 (timedeal)
 
 `products.json` 에 `timedeal.enabled: true` 를 넣으면 `build_showroom.py` 가 일반 1+4 쇼룸 대신 **타임딜 전용 페이지**를 15개국어(한국어 `/deals/` + 13개 언어 + 한국어 상품 랜딩 `/deals/{slug}/`)로 생성합니다.
 
@@ -82,7 +82,7 @@
 - `timedeal_i18n/{ko,en,ja,zh,es,fr,hi,de,ar,pt,it,th,id,vi}.json`: 페이지 문구 81키(히어로·상품·타이머·기간별·구간별·입금·FAQ 4문·신청 모달). 구간 사은품 문구는 `tiers[].perks` 토큰과 `perk_*` 문구를 조합하므로 구간·인원이 바뀌면 `products.json` 의 `tiers` 만 고치면 됩니다.
 - 상품 카드 이미지: `deals/assets/starter-time-deal.jpg` (1200×630) · 2호 `deals/assets/showroom-72h-deal.jpg` (1200×630)
 - 타이머·기간별 진행 표시·계좌번호 원터치 복사·신청 모달(flowform `shortsevolve.ai@gmail.com`)·3단계 테마·아랍어 RTL은 생성 페이지에 포함됩니다.
-- **2호 상품(SE-TD-02 · `showroom-72h`)**: `slots`에 2번째 active 슬롯(C 블록 15개국어 AI 웹 쇼룸 · 150,000원/$110 · 7일 먼저 써 보고 결제)을 두면 15개국어 메인 페이지에 2호 섹션(`#deal2`)이 함께 생성되고, `feed.xml`·`feed-en.xml`에 2 item이 나갑니다. 2호 슬롯은 `render_showroom_slot_page`로 한국어 전용 랜딩(`/deals/showroom-72h/`)이 생성됩니다. 2호 문구는 `timedeal_i18n/{code}.json`의 `p2` 키에 있습니다. (2026-12-24: 3호 로고 상품 슬롯 제거 — 1호 사은품의 `3색 로고 + 5초 3D 모션` 설명은 그대로 유지)
+- **2호 상품(SE-TD-02 · `showroom-72h`)**: `slots`에 2번째 active 슬롯(C 블록 15개국어 AI 웹 쇼룸 · 150,000원/$110 · 무료 미리보기 후 바로 결제)을 두면 15개국어 메인 페이지에 2호 섹션(`#deal2`)이 함께 생성되고, `feed.xml`·`feed-en.xml`에 2 item이 나갑니다. 2호 슬롯은 `render_showroom_slot_page`로 한국어 전용 랜딩(`/deals/showroom-72h/`)이 생성됩니다. 2호 문구는 `timedeal_i18n/{code}.json`의 `p2` 키에 있습니다. (2026-12-24: 3호 로고 상품 슬롯 제거 — 1호 사은품의 `3색 로고 + 5초 3D 모션` 설명은 그대로 유지)
 - **예약 폼 잠금**: `TD.hold || phase !== 'live'`(09:00 오픈 전 `before` · `12-26 09:00` 이후 `ended` · `hold`)이면 `openModal()`과 제출 핸들러가 모두 차단되고 잠금 안내 패널(`#tdPanelNotice` · `#td2PanelNotice`)을 보여 줍니다. 안내 문구는 `timedeal_i18n/{code}.json`의 `lock_*` 키.
 
 ## 테스트

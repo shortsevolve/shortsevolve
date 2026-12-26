@@ -415,8 +415,8 @@ UI_EXTRA = {
         "faq": [
             ("オープン通知は本当に無料ですか？", "はい、オープン通知は無料です。お名前・ご連絡先・メールアドレスのみで、カード情報はいただきません。予約だけでは決済されず、公式提携社商品の確定後にお送りする決済リンクでご自身が決済された時点でのみ決済されます。"),
             ("配送・送料無料はどうなりますか？", "出店が確定した商品はすべて送料無料です。決済後2〜3営業日以内に発送し（土日・祝日を除く）、追跡番号をメールでお知らせします。海外配送は商品公開時に別途ご案内します。"),
-            ("7日間の交換・返品はどう申請しますか？", "お受け取り後7日以内に交換・返品をご依頼いただけます。不良・誤配送・破損は当方が全額負担して対応し、お客様都合の場合は往復送料をご負担いただきます。お問い合わせ shortsevolve.ai@gmail.com。"),
-            ("予約・注文のキャンセルはどうしますか？", "オープン通知の予約は無料のため、キャンセルしても費用は発生しません。メールでお知らせいただければすぐに手続きします。ご注文後のキャンセルは発送前まで可能で、お受け取り後は7日間の交換・返品規定に従って処理します。"),
+            ("交換・返品はどう申請しますか？", "お受け取り後7日以内に交換・返品をご依頼いただけます。不良・誤配送・破損は当方が全額負担して対応し、お客様都合の場合は往復送料をご負担いただきます。お問い合わせ shortsevolve.ai@gmail.com。"),
+            ("予約・注文のキャンセルはどうしますか？", "オープン通知の予約は無料のため、キャンセルしても費用は発生しません。メールでお知らせいただければすぐに手続きします。ご注文後のキャンセルは発送前まで可能で、お受け取り後は7日以内の交換・返品規定に従って処理します。"),
         ],
         "pb_title": "公式パートナー募集", "pb_terms": "委託手数料 0% · 月2回精算", "pb_btn": "パートナー募集に応募 →",
         "dock_cta": "オープン通知", "dock_coming": "準備中",
@@ -531,7 +531,7 @@ UI_EXTRA = {
             ("Ist der Start-Alarm wirklich kostenlos?", "Ja, der Start-Alarm ist kostenlos. Wir fragen nur Name, Kontakt und E-Mail, niemals Kartendaten. Eine Reservierung allein wird nicht berechnet; Sie zahlen erst, wenn Sie den Zahlungslink ausfüllen, den wir nach Bestätigung des offiziellen Partnerprodukts senden."),
             ("Wie funktionieren Versand und kostenloser Versand?", "Alle bestätigten Produkte werden kostenlos geliefert. Die Bestellung geht innerhalb von 2–3 Werktagen nach Zahlung raus (Wochenenden und Feiertage ausgenommen), die Sendungsnummer erhalten Sie per Nachricht. Internationaler Versand wird bei Vorstellung des Produkts gesondert genannt."),
             ("Wie beantrage ich Umtausch oder Erstattung innerhalb von 7 Tagen?", "Umtausch oder Erstattung können Sie innerhalb von 7 Tagen nach Erhalt verlangen. Mängel, Falschlieferungen oder Schäden übernehmen wir vollständig; bei reiner Meinungsänderung trägt der Kunde das Rückporto. Kontakt: shortsevolve.ai@gmail.com."),
-            ("Wie storniere ich eine Reservierung oder Bestellung?", "Der Start-Alarm ist kostenlos und eine Stornierung kostet nichts: Schreiben Sie uns kurz per E-Mail, wir erledigen das sofort. Bestellungen können bis zum Versand storniert werden; nach Erhalt gilt die 7-Tage-Umtausch- und Erstattungsregel."),
+            ("Wie storniere ich eine Reservierung oder Bestellung?", "Der Start-Alarm ist kostenlos und eine Stornierung kostet nichts: Schreiben Sie uns kurz per E-Mail, wir erledigen das sofort. Bestellungen können bis zum Versand storniert werden; nach Erhalt gilt die Vorschau-Umtausch- und Erstattungsregel."),
         ],
         "pb_title": "Aufnahme offizieller Partner", "pb_terms": "0 % Provision · Auszahlung zweimal im Monat", "pb_btn": "Als Partner bewerben →",
         "dock_cta": "Benachrichtigen", "dock_coming": "Bald verfügbar",
@@ -3449,7 +3449,7 @@ def _cleanup_old_slot_pages(active_slugs):
 
 
 # ══════════════════════════════════════════════════════════════════════════
-# 1호 7일 먼저 써 보고 결제 레이어 — timedeal.enabled=true 일 때 /deals/ 15개국어 + 상품 랜딩
+# 1호 무료 미리보기 후 바로 결제 레이어 — timedeal.enabled=true 일 때 /deals/ 15개국어 + 상품 랜딩
 # ══════════════════════════════════════════════════════════════════════════
 TD_I18N_DIR = os.path.join(BASE_DIR, "timedeal_i18n")
 _TD_I18N = {}
@@ -3500,7 +3500,7 @@ def _td_short_dt(iso):
 
 
 TD_CSS = r"""
-  /* ── 1호 7일 먼저 써 보고 결제 레이어 (그린·라이트·다크 공통 변수) ── */
+  /* ── 1호 무료 미리보기 후 바로 결제 레이어 (그린·라이트·다크 공통 변수) ── */
   .td-kicker{margin:0 0 6px; font-size:10.5px; font-weight:800; letter-spacing:.18em; color:var(--gold2)}
   .td-hero h1 em{font-style:normal; color:var(--gold2)}
   .td-hero .hero-lead b{color:var(--ink); font-weight:800}
@@ -3879,7 +3879,7 @@ TD_CSS = r"""
 
 TD_JS = r"""
 <script>
-/* ── 1호 7일 먼저 써 보고 결제: 7일 먼저 써 보고 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 7일 체험 신청 · 후기/질문 ── */
+/* ── 1호 무료 미리보기 후 바로 결제: 무료 미리보기 후 바로 결제 · 카운트다운 · 기간별 진행 표시 · 샘플/3D 모달 · 무료 미리보기 신청 · 후기/질문 ── */
 (function () {
   'use strict';
   var TD = window.__SE_TD__ || {};
@@ -4235,7 +4235,7 @@ TD_JS = r"""
     var payload = {
       _subject: TD.mailSubject + ' ' + TD.title + ' — ' + name,
       _gotcha: '',
-      '신청 구분': '에볼브 게이트 7일 체험 신청',
+      '신청 구분': '에볼브 게이트 무료 미리보기 신청',
       '상품': (product ? product + ' — ' : '') + TD.title,
       '성함': name,
       '휴대폰 번호': phone,
@@ -4251,7 +4251,7 @@ TD_JS = r"""
       '블로그/홈페이지': web || '-',
       '희망 테마': theme || '-',
       '남기실 말': memo || '-',
-      '신청 위치': 'deals 7일 체험 신청 (' + TD.code + ')',
+      '신청 위치': 'deals 무료 미리보기 신청 (' + TD.code + ')',
       '개인정보 동의': '동의',
       email: email, name: name, phone: phone
     };
@@ -5008,7 +5008,7 @@ def _ln_url(path, code, query_extra="", anchor=""):
 
 
 def _ln_card(href, badge, title, desc, price, sub, cta, cls="", product=""):
-    """라인업 카드 1장 — href 가 None 이면 7일 체험 신청 모달(data-td-open) 버튼."""
+    """라인업 카드 1장 — href 가 None 이면 무료 미리보기 신청 모달(data-td-open) 버튼."""
     if href is None:
         prod_attr = f' data-td-product="{esc(product)}"' if product else ""
         tag_open = '<button type="button" class="ln-card' + (" " + cls if cls else "") + '" data-td-open' + prod_attr + '>'
@@ -5046,7 +5046,7 @@ def render_lineup_html(code):
     cards.append(_ln_card(
         _ln_url("/check/", code), "STEP 0 · FREE",
         L["t_freecheck"], L["d_freecheck"], esc(L["ln_free"]), "", L["ln_cta_free"], cls="ln-free"))
-    # STEP 1 · 1만 원 15개국어 디지털 명함 낱개 → 7일 체험 신청 모달(상품 지정)
+    # STEP 1 · 1만 원 15개국어 디지털 명함 낱개 → 무료 미리보기 신청 모달(상품 지정)
     if ko:
         p1_price, p1_sub = px("₩10,000"), "US$7"
         prod1 = "15개국어 디지털 명함 낱개 (10,000원)"
@@ -5112,7 +5112,7 @@ def render_lineup_html(code):
         '  <section class="td-sec lineup-sec" id="lineup" aria-label="' + esc(L["ln_aria"]) + '">\n'
         '    <div class="wrap">\n'
         '      <div class="sec-head">\n'
-        '        <p class="kicker"><span class="sec-idx">00</span>FULL LINEUP &middot; 7-DAY TRY, THEN PAY</p>\n'
+        '        <p class="kicker"><span class="sec-idx">00</span>FULL LINEUP &middot; free preview, then pay</p>\n'
         '        <h2 id="lineupTitle">' + esc(L["ln_title"]) + '</h2>\n'
         '        <span class="sec-note">' + esc(L["ln_note"]) + '</span>\n'
         '      </div>\n'
@@ -5341,7 +5341,7 @@ def render_td_page(data, code, slot=None):
     js_data = {
         "code": code, "start": td.get("starts_at"), "end": td.get("ends_at"), "hold": hold, "days": js_days, "i18n": js_i18n,
         "samples": samples_js, "reviews": reviews,
-        "title": t["title"], "mailSubject": "[7-DAY TRIAL]" if code != "ko" else "[7일 체험 신청]",
+        "title": t["title"], "mailSubject": "[free preview]" if code != "ko" else "[무료 미리보기 신청]",
         "mlo": {"memo": mlo["memo"]},
     }
     js_data_txt = json.dumps(js_data, ensure_ascii=False).replace("</", "<\\/")
@@ -5835,7 +5835,7 @@ SHOWROOM_LP_CSS = r"""
 
 
 def render_showroom_slot_page(data, slot):
-    """2호(SE-TD-02) 전용 한국어 상품 랜딩 — /deals/showroom-72h/ (C 블록 15개국어 AI 웹 쇼룸 · 7일 먼저 써 보고 결제)."""
+    """2호(SE-TD-02) 전용 한국어 상품 랜딩 — /deals/showroom-72h/ (C 블록 15개국어 AI 웹 쇼룸 · 무료 미리보기 후 바로 결제)."""
     td = data.get("timedeal") or {}
     t = _td_i18n("ko")
     p2 = t.get("p2") or {}
@@ -5865,16 +5865,16 @@ def render_showroom_slot_page(data, slot):
     faq = [
         ("2호 15개국어 AI 웹 쇼룸은 무엇인가요?",
          "홈·상품·FAQ·약관으로 이루어진 쇼룸 본체를 한국어 포함 15개국어로 만들고, 국내 결제(스마트스토어·계좌이체)와 해외 결제(PayPal), 모바일 명함·5링크 허브, C-7 전용 로고 제작·5초 3D 모션 로고, GEO 구조화(JSON-LD·llms.txt·hreflang)까지 한 번에 세팅해 드리는 셀프 키트입니다. 150,000원(부가세 별도)이며 대행가 150만 원의 1/10입니다."),
-        ("7일 먼저 써 보고 결제는 어떻게 하나요?",
-         "선결제 0원으로 체험을 신청하시면 우리 도메인의 전용 체험 링크(shortsevolve.com/trial/내주소/)를 7일 동안 열어 드립니다. 기간 안에 먼저 써 보시고 마음에 드실 때 150,000원을 결제하시면 완성 HTML 파일 전체와 영구 링크를 전달하고 계약 범위 내 상업적 사용권을 드립니다(공통 엔진·프로젝트 원본·제3자 라이선스 제외)."),
-        ("체험 기간에는 무엇이 잠기나요?",
-         "체험 중에는 원본 HTML 다운로드와 전체 코드 복사가 잠깁니다. 우리 도메인 체험 링크 안에서 쇼룸 화면·15개국어 전환·결제 동선을 모두 써 보실 수 있고, 결제가 확인되면 완성 HTML 전체·큐브 계정·처음_시작하기 안내서를 드립니다."),
+        ("무료 미리보기 후 바로 결제는 어떻게 하나요?",
+         "무료 미리보기로 체험을 신청하시면 우리 도메인의 전용 미리보기 링크(shortsevolve.com/trial/내주소/)를 7일 동안 열어 드립니다. 기간 안에 먼저 써 보시고 마음에 드실 때 150,000원을 결제하시면 완성 HTML 파일 전체와 영구 링크를 전달하고 계약 범위 내 상업적 사용권을 드립니다(공통 엔진·프로젝트 원본·제3자 라이선스 제외)."),
+        ("미리보기 기간에는 무엇이 잠기나요?",
+         "미리보기 중에는 원본 HTML 다운로드와 전체 코드 복사가 잠깁니다. 우리 도메인 미리보기 링크 안에서 쇼룸 화면·15개국어 전환·결제 동선을 모두 써 보실 수 있고, 결제가 확인되면 완성 HTML 전체·큐브 계정·처음_시작하기 안내서를 드립니다."),
         ("체험 만료가 가까워지면 알려 주나요?",
          "네. 체험 만료 24시간 전과 1시간 전에 신청하신 이메일로 만료 임박 알림을 보내 드립니다. 알림을 받으신 뒤 기간 안에 결제하시면 작성하신 내용 그대로 이어서 인계해 드립니다."),
         ("1호 스타터와 어떻게 다른가요?",
-         "1호는 15개국어 디지털 명함 + 링크허브 + 전용 로고·5초 3D 모션 로고(7일 먼저 써 보고 결제 · 정가 300,000원 → 선착순 30명 한정 67% 할인 99,000원 / 셀프 20,000원)이고, 2호는 C 블록 쇼룸 본체까지 통째로 만드는 상품(7일 먼저 써 보고 결제 · 150,000원)입니다. 1호를 먼저 쓴 분은 20,000원 결제분을 차감한 차액 79,000원만 추가해 1호 대행으로 업그레이드하실 수 있습니다."),
+         "1호는 15개국어 디지털 명함 + 링크허브 + 전용 로고·5초 3D 모션 로고(무료 미리보기 후 바로 결제 · 정가 300,000원 → 선착순 30명 한정 67% 할인 99,000원 / 셀프 20,000원)이고, 2호는 C 블록 쇼룸 본체까지 통째로 만드는 상품(무료 미리보기 후 바로 결제 · 150,000원)입니다. 1호를 먼저 쓴 분은 20,000원 결제분을 차감한 차액 79,000원만 추가해 1호 대행으로 업그레이드하실 수 있습니다."),
         ("신청 기간이 정해져 있나요?",
-         "아니요. 2호 상품은 기간 제한 없이 상시 운영합니다. 선결제 0원으로 7일 먼저 써 보시고 마음에 드실 때 결제하시면 됩니다."),
+         "아니요. 2호 상품은 기간 제한 없이 상시 운영합니다. 무료 미리보기로 무료로 미리 보시고 마음에 드실 때 결제하시면 됩니다."),
     ]
     faq_html = "\n          ".join(f'<details><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in faq)
     faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
@@ -5885,7 +5885,7 @@ def render_showroom_slot_page(data, slot):
     jsonld = prod_ld + '\n<script type="application/ld+json">\n' + faq_ld + '\n</script>'
 
     rail = build_lang_dropdown("ko")
-    tags = ["150,000원 셀프 키트 (부가세 별도)", "해외 결제 US$110", "7일 먼저 써 보고 결제", "완성 HTML은 결제 후 전달(상업적 사용권)", "15개국어 + 국내외 결제 + 명함·허브 + 전용 로고·3D 모션"]
+    tags = ["150,000원 셀프 키트 (부가세 별도)", "해외 결제 US$110", "무료 미리보기 후 바로 결제", "완성 HTML은 결제 후 전달(상업적 사용권)", "15개국어 + 국내외 결제 + 명함·허브 + 전용 로고·3D 모션"]
     tags_html = "".join(f'<span class="hero-tag">{esc(x)}</span>' for x in tags)
 
     what = [
@@ -5902,15 +5902,15 @@ def render_showroom_slot_page(data, slot):
         for a, b, c in what)
 
     steps = [
-        ("선결제 0원 · 체험 신청", "성함·연락처·이메일만 적으시면 7일 체험 링크를 이메일로 보내 드립니다."),
-        ("7일 먼저 써 보기", "우리 도메인 체험 링크에서 15개국어 전환·결제 동선을 직접 써 보세요. 완성 파일은 결제 후 전달합니다."),
+        ("무료 미리보기 · 체험 신청", "성함·연락처·이메일만 적으시면 무료 미리보기 링크를 이메일로 보내 드립니다."),
+        ("무료 미리보기", "우리 도메인 미리보기 링크에서 15개국어 전환·결제 동선을 직접 써 보세요. 완성 파일은 결제 후 전달합니다."),
         ("마음에 드시면 결제 → 완성 파일 전달", "150,000원을 결제하시면 완성 HTML 전체와 영구 링크를 전달하고 계약 범위 내 상업적 사용권을 드립니다(공통 엔진·프로젝트 원본·제3자 라이선스 제외)."),
     ]
     steps_html = "\n        ".join(
         f'<article class="sh-step"><span class="n" aria-hidden="true">{i}</span><b>{esc(a)}</b><p>{esc(b)}</p></article>'
         for i, (a, b) in enumerate(steps, start=1))
 
-    hold_hint = '<p class="sh-alert">지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 7일 체험을 신청할 수 있습니다.</p>' if hold else ''
+    hold_hint = '<p class="sh-alert">지금은 최종 검수 중입니다. 오픈되면 이 신청서로 바로 무료 미리보기를 신청할 수 있습니다.</p>' if hold else ''
 
     return f'''<!doctype html>
 <html lang="ko" dir="ltr" data-theme="light">
@@ -5923,12 +5923,12 @@ def render_showroom_slot_page(data, slot):
 <meta name="theme-color" content="#F7ECD2">
 {robots}
 <meta name="generator" content="{GENERATOR_MARK}">
-<title>2호 · 15개국어 AI 웹 쇼룸 — 7일 먼저 써 보고 결제 · 150,000원 | 쇼츠 에볼브</title>
-<meta name="description" content="C 블록 15개국어 AI 웹 쇼룸을 독립 상품으로 출격. 선결제 0원으로 7일 먼저 써 보시고 마음에 드실 때 150,000원 결제하면 완성 HTML 전체와 영구 링크를 전달하고 계약 범위 내 상업적 사용권을 드립니다(공통 엔진·프로젝트 원본·제3자 라이선스 제외). 원본 다운로드·코드 복사는 결제 후에만 열립니다.">
+<title>2호 · 15개국어 AI 웹 쇼룸 — 무료 미리보기 후 바로 결제 · 150,000원 | 쇼츠 에볼브</title>
+<meta name="description" content="C 블록 15개국어 AI 웹 쇼룸을 독립 상품으로 출격. 무료 미리보기로 무료로 미리 보시고 마음에 드실 때 150,000원 결제하면 완성 HTML 전체와 영구 링크를 전달하고 계약 범위 내 상업적 사용권을 드립니다(공통 엔진·프로젝트 원본·제3자 라이선스 제외). 원본 다운로드·코드 복사는 결제 후에만 열립니다.">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="EVOLVE GATE · 에볼브 게이트">
-<meta property="og:title" content="2호 · 15개국어 AI 웹 쇼룸 — 7일 먼저 써 보고 결제">
-<meta property="og:description" content="선결제 0원 · 7일 먼저 써 보고 결제 · 150,000원 셀프 키트 · 완성 HTML은 결제 후 전달(상업적 사용권)">
+<meta property="og:title" content="2호 · 15개국어 AI 웹 쇼룸 — 무료 미리보기 후 바로 결제">
+<meta property="og:description" content="무료 미리보기 후 바로 결제 · 150,000원 셀프 키트 · 완성 HTML은 결제 후 전달(상업적 사용권)">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:image" content="{esc(p_img)}?v=20261226b">
 <meta property="og:locale" content="ko_KR">
@@ -5962,12 +5962,12 @@ def render_showroom_slot_page(data, slot):
     <div class="wrap sh-hero-grid">
       <div class="hero-copy">
         <p class="hero-kicker">2호 상품 · C 블록 · 15개국어 AI 웹 쇼룸</p>
-        <h1 id="heroTitle">15개국어 AI 웹 쇼룸,<br><em>7일 먼저 써 보고 결제</em></h1>
-        <p class="hero-lead"><b>선결제 0원</b>으로 7일 동안 우리 도메인 체험 링크에서 먼저 써 보시고, 마음에 드실 때만 결제하세요. <b>원가 0원·회수 100% 가능한 C 블록</b>만 독립 상품으로 출격했습니다. 쇼룸 본체(홈·상품·FAQ·약관) 15개국어 + 국내외 결제 연결 + 모바일 명함·링크허브 + GEO 구조화까지 포함합니다.</p>
+        <h1 id="heroTitle">15개국어 AI 웹 쇼룸,<br><em>무료 미리보기 후 바로 결제</em></h1>
+        <p class="hero-lead"><b>무료 미리보기</b>으로 7일 동안 우리 도메인 미리보기 링크에서 먼저 써 보시고, 마음에 드실 때만 결제하세요. <b>원가 0원·회수 100% 가능한 C 블록</b>만 독립 상품으로 출격했습니다. 쇼룸 본체(홈·상품·FAQ·약관) 15개국어 + 국내외 결제 연결 + 모바일 명함·링크허브 + GEO 구조화까지 포함합니다.</p>
         <div class="hero-tags">{tags_html}</div>
       </div>
       <figure class="sh-shot">
-        <img src="{esc(p_img_local)}?v=20261226b" alt="2호 · 15개국어 AI 웹 쇼룸 — 7일 먼저 써 보고 결제" width="1200" height="630" decoding="async">
+        <img src="{esc(p_img_local)}?v=20261226b" alt="2호 · 15개국어 AI 웹 쇼룸 — 무료 미리보기 후 바로 결제" width="1200" height="630" decoding="async">
       </figure>
     </div>
   </section>
@@ -5975,7 +5975,7 @@ def render_showroom_slot_page(data, slot):
   <section class="td-sec" id="apply" aria-labelledby="shPriceTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">01</span>2호 상품 · 7일 먼저 써 보고 결제</p>
+        <p class="kicker"><span class="sec-idx">01</span>2호 상품 · 무료 미리보기 후 바로 결제</p>
         <h2 id="shPriceTitle">{esc(p2.get("heading", ""))}</h2>
         <span class="sec-note">{esc(p2.get("note", ""))}</span>
       </div>
@@ -6001,7 +6001,7 @@ def render_showroom_slot_page(data, slot):
             <span class="td-save">{esc(p2.get("save_label", ""))}</span>
           </div>
           <div class="cta-wrap">
-            <a class="btn" href="/deals/#apply" id="shApplyCta">7일 먼저 써 보기 신청하기 <span aria-hidden="true">&#8594;</span></a>
+            <a class="btn" href="/deals/#apply" id="shApplyCta">무료 미리보기 신청하기 <span aria-hidden="true">&#8594;</span></a>
             <p class="cta-note">{esc(p2.get("cta_note", ""))}</p>
             <div class="td-pp-row">
               <a class="btn btn-paypal" href="{esc(pp2_url)}" target="_blank" rel="noopener noreferrer" data-td-paypal="2">PayPal · US$110 바로 결제 <span aria-hidden="true">&#8594;</span></a>
@@ -6017,13 +6017,13 @@ def render_showroom_slot_page(data, slot):
   <section class="td-sec" id="steps" aria-labelledby="shStepsTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-idx">02</span>7-DAY TRY, THEN PAY</p>
-        <h2 id="shStepsTitle">선결제 0원 — 7일 먼저 써 보는 3단계</h2>
+        <p class="kicker"><span class="sec-idx">02</span>free preview, then pay</p>
+        <h2 id="shStepsTitle">무료 미리보기 — 무료로 미리 보는 3단계</h2>
       </div>
       <div class="sh-steps">
         {steps_html}
       </div>
-      <p class="sh-alert">⏰ 체험 만료 24시간 전과 1시간 전, 신청하신 이메일로 만료 임박 알림을 보내 드립니다. 체험 중에는 원본 HTML 다운로드·전체 코드 복사가 잠기고, 결제 완료 시에만 완성 파일과 영구 링크를 전달합니다.</p>
+      <p class="sh-alert">⏰ 체험 만료 24시간 전과 1시간 전, 신청하신 이메일로 만료 임박 알림을 보내 드립니다. 미리보기 중에는 원본 HTML 다운로드·전체 코드 복사가 잠기고, 결제 완료 시에만 완성 파일과 영구 링크를 전달합니다.</p>
     </div>
   </section>
 
@@ -6108,7 +6108,7 @@ def main():
 
     td_mode = _td_on(data)
     if td_mode:
-        # 1호 7일 먼저 써 보고 결제 레이어 — 한국어 메인 + 13개 언어 + 상품 랜딩(ko)
+        # 1호 무료 미리보기 후 바로 결제 레이어 — 한국어 메인 + 13개 언어 + 상품 랜딩(ko)
         with open(os.path.join(BASE_DIR, "index.html"), "w", encoding="utf-8") as f:
             f.write(render_td_page(data, "ko"))
         for code in LANGS:

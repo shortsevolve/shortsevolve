@@ -1,0 +1,13 @@
+<p>The statutory U.S. withholding rate on <strong>U.S.-source payments</strong> to a non-U.S. person is <strong>30%</strong>. A resident of a country that has an income tax treaty with the United States may claim a reduced rate — but only with a TIN and the treaty’s conditions. The U.S.–Korea income tax treaty was signed in Seoul on June 4, 1976 (U.S. Senate advice and consent July 9, 1979); the IRS country code is <strong>KS</strong>. Article 14 covers royalties; Article 12 covers dividends.</p>
+<div>
+<table>
+<caption>Table 9. U.S.–Korea treaty withholding rates (IRS Tax Treaty Table 1, Rev. May 2023; treaty text Article 14(1)–(2) and Article 12(2))</caption>
+<thead>
+<tr><th>Income (Form 1042-S category)</th><th>Treaty rate</th><th>Article</th></tr>
+</thead>
+<tbody>
+<tr><td>Royalties — know-how and other industrial royalties</td><td>15%</td><td>Article 14(1)</td></tr>
+<tr><td>Royalties — patents</td><td>15%</td><td>Article 14(1)</td></tr>
+<tr><td>Royalties — motion picture and television copyrights</td><td>10%</td><td>Article 14(1) and (2)</td></tr>
+<tr><td>Royalties — copyrights (literary, dramatic, musical or artistic works)</td><td>10%</td><td>Article 14(1) and (2)</td></tr>
+<tr><td>Dividends — general</td><td>15%</td><td>Article 12(2)</td></tr>

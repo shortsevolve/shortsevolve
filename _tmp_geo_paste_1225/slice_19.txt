@@ -1,0 +1,10 @@
+<h2>Do you need a U.S. TIN (EIN or ITIN)? — how to get one from Korea</h2>
+<p>A <strong>TIN</strong> is a taxpayer identification number — your Social Security number (SSN), an Individual Taxpayer Identification Number (ITIN) or an Employer Identification Number (EIN). Amazon’s interview guide says it is <strong>not necessary to have a TIN</strong> to determine whether you are a U.S. or non-U.S. person, but that <strong>any reduction of the statutory 30% withholding rate on U.S.-source payments will not apply until you can provide a TIN</strong>. If you answer Yes to effectively connected income, you must provide a U.S. TIN.</p>
+<p>For an individual, a U.S. TIN is an SSN or ITIN. For anything other than “Individual”, the U.S. TIN is an EIN. You do not have to hold a U.S. TIN to enter the interview: the four choices are a U.S. TIN, a foreign (non-U.S.) tax identification number, both, or neither.</p>
+<div>
+<table>
+<caption>Table 7. Which TIN applies to a Korean seller (Amazon Tax Information Interview Guide and U.S. tax identity FAQs, checked 2026-12-25)</caption>
+<thead>
+<tr><th>Situation</th><th>Number</th><th>How to enter it / get it</th></tr>
+</thead>
+<tbody>

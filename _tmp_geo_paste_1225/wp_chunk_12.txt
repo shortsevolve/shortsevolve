@@ -1,0 +1,25 @@
+<p>Under IRS rules a Form W-8BEN remains in effect from the date it is signed through the last day of the third succeeding calendar year, unless a change in circumstances makes it incorrect — a form provided to Amazon in 2026 is valid through December 31, 2029. Amazon states that a W-8BEN or W-8BEN-E expires on December 31 following three years after you provide it, and that failure to maintain a current form results in suspension of selling privileges.</p>
+<h3>What is the withholding rate for a Korean seller — does the U.S.–Korea treaty help?</h3>
+<p>The statutory U.S. withholding rate on U.S.-source payments to a non-U.S. person is 30%. Under the U.S.–Korea income tax treaty (signed 1976, Article 14) the rate on royalties is generally capped at 15% of the gross amount, and at 10% for copyrights and motion picture or television royalties (IRS Tax Treaty Table 1, Rev. May 2023). A treaty claim requires a TIN, residence in the treaty country, beneficial ownership and the other conditions of the treaty. Amazon calculates the rate that applies to your payments from your interview answers and shows it during the interview.</p>
+<h3>What happens if the tax interview is wrong or the form expires?</h3>
+<p>If the name and TIN do not match IRS records, Amazon emails you and you have 30 days from that email to correct it before account privileges are suspended. Most electronic submissions with an e-signature are validated within 3–5 business days, though the full process can take up to eight weeks. When a W-8 form expires, retake the tax interview in Seller Central before the expiry date to keep selling.</p>
+<h2>What is not promised — the honest limits</h2>
+<ul>
+<li><strong>This article is not legal or tax advice.</strong> It is a checklist of requirements published by the IRS and Amazon as of 2026-12-25. Tax, corporate and product-compliance questions belong to a qualified adviser in your country.</li>
+<li><strong>Amazon and IRS rules change.</strong> Fees, forms, validity periods and thresholds were checked on the pages listed below on 2026-12-25; confirm the current version in Seller Central before you act.</li>
+<li><strong>No affiliation or endorsement.</strong> This article is published by Shorts Evolve, an independent studio. Amazon, Amazon.com, Seller Central, Fulfillment by Amazon and Brand Registry are trademarks of Amazon.com, Inc. or its affiliates.</li>
+<li><strong>No guarantee of approval, sales, ranking or recommendation.</strong> Completing the checklist does not guarantee that Amazon will approve a listing or that any AI service will recommend a brand.</li>
+<li><strong>The AI Recommendation Report score is a reference simulation</strong>, produced from the two fields you enter — not a live crawl of search or AI results.</li>
+<li><strong>No fake reviews.</strong> A review is published only after a customer’s production and delivery are complete and verified.</li>
+<li><strong>Prices exclude 10% VAT</strong>; USD is converted at KRW 1,380 = US$1 and confirmed on the invoice; paid media is never included; there is no monthly retainer after handover.</li>
+<li><strong>Time deals can close early.</strong> Deal 01 closes when the first 100 reservations are filled or the time window ends.</li>
+</ul>
+<h3>Official sources (checked 2026-12-25)</h3>
+<ul>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-w-8-ben">IRS — About Form W-8 BEN</a> (page reviewed 2026-10-02; form and instructions Rev. October 2021)</li>
+<li><a href="https://www.irs.gov/instructions/iw8ben">IRS — Instructions for Form W-8BEN (Rev. October 2021)</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-w-8-ben-e">IRS — About Form W-8 BEN-E</a> (page reviewed 2026-10-25; form Rev. October 2021)</li>
+<li><a href="https://www.irs.gov/individuals/international-taxpayers/claiming-tax-treaty-benefits">IRS — Claiming tax treaty benefits</a></li>
+<li><a href="https://www.irs.gov/individuals/international-taxpayers/tax-treaty-tables">IRS — Tax treaty tables</a> (Table 1, Rev. May 2023)</li>
+<li><a href="https://www.irs.gov/pub/irs-trty/korea.pdf">IRS — U.S.–Korea income tax treaty (signed 1976)</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online">IRS — Get an employer identification number</a> (page reviewed 2026-12-23) and <a href="https://www.irs.gov/instructions/iss4">Instructions for Form SS-4 (Rev. 12/2026)</a></li>

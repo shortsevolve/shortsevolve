@@ -5,7 +5,7 @@
 /deals/sample-card/  모바일 전자명함 체험 (15개국어 전환 · .vcf 저장 · QR · 연락 버튼 · 허브 이동)
 /deals/sample-hub/   5링크 통합 링크허브 체험 (5개 채널 · 바로 이용하기 · 17초 홍보영상 모달 · 명함 이동)
 
-- 모든 페이지 noindex, nofollow · se-track.js 포함 · 'AI' 단어 0 · 옛 사업장 주소 0 · 가짜 후기 0
+- 모든 페이지 noindex, nofollow · se-track.js 포함 · 'AI' 단어 0 · 옛 사업장 주소 0 · 허위 후기 0
 - 상단에 '가상의 체험용 데모 샘플' 안내 고정
 - ?preset=a|b|c · ?lang=ko|en|ja|zh|es|fr|hi|de|ar|pt|it|th|id|vi 지원
 - build_showroom.py 의 main() 에서 write_sample_pages(BASE_DIR) 로 호출 · 재빌드에도 유지

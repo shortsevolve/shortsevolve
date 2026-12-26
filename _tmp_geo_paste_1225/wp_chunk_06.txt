@@ -1,0 +1,29 @@
+<tr><td>Online</td><td>Entities formed or organised in the United States or U.S. territories, with a U.S. principal place of business and a responsible party who has an SSN, EIN or ITIN</td><td>Minutes — the EIN is issued online in the same session</td><td>Not available to an entity whose principal place of business is outside the U.S.</td></tr>
+<tr><td>Phone (international applicants only)</td><td>Call 267-941-1099 (not a toll-free number), Monday–Friday 6:00 a.m.–11:00 p.m. Eastern time</td><td>The same call</td><td>Complete Form SS-4 first; the caller must be authorised to receive the EIN.</td></tr>
+<tr><td>Fax</td><td>Fax Form SS-4 to 855-215-1627 from inside the U.S., or 304-707-9471 from outside the U.S.</td><td>Generally within 4 business days</td><td>Provide a return fax number.</td></tr>
+<tr><td>Mail</td><td>IRS, Attn: EIN International Operation, Cincinnati, OH 45999</td><td>Approximately 4 weeks</td><td>Form SS-4 (Rev. 12/2026); one EIN per responsible party per day.</td></tr>
+</tbody>
+</table>
+</div>
+<p>An <strong>ITIN</strong> is for individuals who need a U.S. taxpayer number but are not eligible for an SSN: apply with <strong>Form W-7</strong>. The W-8BEN instructions say it usually takes four to six weeks to get an ITIN. An ITIN is for tax use only — it does not give you social security benefits or change your immigration status. If you formed a U.S. LLC, the EIN comes after the state formation, and its ongoing filings are set out in <a href="https://shortsevolve.com/magazine/us-llc-year-1-maintenance-annual-report-2026.html">GEO Magazine Column 06</a>.</p>
+<h2>What does the U.S.–Korea tax treaty change? — royalties and the treaty claim</h2>
+<p>The statutory U.S. withholding rate on <strong>U.S.-source payments</strong> to a non-U.S. person is <strong>30%</strong>. A resident of a country that has an income tax treaty with the United States may claim a reduced rate — but only with a TIN and the treaty’s conditions. The U.S.–Korea income tax treaty was signed in Seoul on June 4, 1976 (U.S. Senate advice and consent July 9, 1979); the IRS country code is <strong>KS</strong>. Article 14 covers royalties; Article 12 covers dividends.</p>
+<div>
+<table>
+<caption>Table 9. U.S.–Korea treaty withholding rates (IRS Tax Treaty Table 1, Rev. May 2023; treaty text Article 14(1)–(2) and Article 12(2))</caption>
+<thead>
+<tr><th>Income (Form 1042-S category)</th><th>Treaty rate</th><th>Article</th></tr>
+</thead>
+<tbody>
+<tr><td>Royalties — know-how and other industrial royalties</td><td>15%</td><td>Article 14(1)</td></tr>
+<tr><td>Royalties — patents</td><td>15%</td><td>Article 14(1)</td></tr>
+<tr><td>Royalties — motion picture and television copyrights</td><td>10%</td><td>Article 14(1) and (2)</td></tr>
+<tr><td>Royalties — copyrights (literary, dramatic, musical or artistic works)</td><td>10%</td><td>Article 14(1) and (2)</td></tr>
+<tr><td>Dividends — general</td><td>15%</td><td>Article 12(2)</td></tr>
+<tr><td>Dividends — direct (company owning at least 10% of voting stock)</td><td>10%</td><td>Article 12(2)</td></tr>
+<tr><td>Interest — general</td><td>12%</td><td>Article 13(2)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Article 14(1) caps the tax on royalties at <strong>15% of the gross amount</strong>; Article 14(2) caps royalties from copyrights of literary, dramatic, musical or artistic works — and films and tapes used for radio or television broadcasting — at <strong>10%</strong>. Industrial, commercial or scientific equipment rentals are not covered by the royalty article (IRS Table 1 shows “n/a”).</p>
+<p>To claim a reduced rate, the IRS requires that the payee provide a U.S. or foreign TIN (except for certain marketable securities) and certify that it is a resident of the treaty country, is the beneficial owner of the income, and (for an entity) derives the income within the meaning of section 894 and meets any limitation on benefits provision. Amazon’s interview guide puts it plainly: if you wish to claim treaty benefits and your local tax authority does not issue a TIN, you may apply for a U.S. TIN (ITIN or EIN); <strong>Amazon cannot reduce the 30% rate until you provide a U.S. or foreign TIN</strong>. The interview calculates the rate that applies to the type of income you receive and shows it before you sign.</p>

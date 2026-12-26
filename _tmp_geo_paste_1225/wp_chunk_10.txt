@@ -1,0 +1,24 @@
+<tr><td>Using a U.S. virtual office as the permanent address</td><td>The permanent address is the address in the country where you claim tax residence; a U.S. address is a change of circumstances</td><td>Enter your Korean address; use the mailing address line if needed</td></tr>
+<tr><td>Entering a trade name or nickname</td><td>The name must match the tax return or the IRS record for your TIN</td><td>Use the exact legal name on the tax ID</td></tr>
+<tr><td>A single-member LLC entering its own EIN</td><td>Amazon asks for the owner's SSN or EIN — not the disregarded entity's EIN</td><td>Enter the owner's number; the LLC's year-1 maintenance is Column 06</td></tr>
+<tr><td>Answering “Yes” to effectively connected income without a U.S. TIN</td><td>A Yes answer requires a U.S. TIN (EIN, SSN or ITIN) and may change the withholding analysis</td><td>Answer only after checking whether you have a U.S. permanent establishment</td></tr>
+<tr><td>Not claiming treaty benefits</td><td>Without a valid treaty claim the statutory 30% rate applies to U.S.-source payments</td><td>Enter the treaty article and rate with your TIN; Amazon shows the rate during the interview</td></tr>
+<tr><td>Letting the W-8 form expire</td><td>Failure to maintain a current W-8BEN or W-8BEN-E suspends selling privileges</td><td>Note December 31 of the third year after submission and retake the interview before it</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Before the listing — what should be in place on your own domain?</h2>
+<p>An Amazon listing is a rented shelf: the page belongs to Amazon, the search results change with every fee and every competitor, and the buyer’s first impression of your brand comes from a product page shared with thousands of others. Before — or alongside — the listing, the brand should exist as a <strong>property of its own</strong>: a 15-language web showroom on your own domain, written so that both a buyer and an AI assistant can read it.</p>
+<p>Shorts Evolve builds the pieces that sit around the Amazon listing: a 17.00-second vertical video, a five-channel package, the 15-language GEO showroom (Korean · English · Japanese · Chinese · Spanish · French · Hindi · German · Arabic RTL · Portuguese · Italian · Thai · Indonesian · Vietnamese · Dutch) with one canonical URL per language and reciprocal hreflang, and the global marketplaces. The showroom is the page an AI assistant can quote when someone asks “who sells this in my country?” — Amazon, by contrast, is a place to buy.</p>
+<p>Where to start without paying: two entrances are free — the <a href="https://shortsevolve.com/check/?lang=en">AI Recommendation Report</a> (five axes, 100 points, about a minute; the score is a reference simulation) and the <a href="https://shortsevolve.com/free/?tab=card&amp;lang=en">free GEO digital card trial</a> (a one-language self-service digital business card). Paid kits can be tried first with US$0 upfront, and you pay only if you keep what you used.</p>
+<div>
+<table>
+<caption>Table 15. Free entrances and the US$0-upfront try-then-pay structure (published terms, 2026-12-25; VAT excluded)</caption>
+<thead>
+<tr><th>Entrance</th><th>What you get</th><th>Cost</th><th>Condition</th></tr>
+</thead>
+<tbody>
+<tr><td>AI Recommendation Report · <code>/check/?lang=en</code></td><td>Five-axis 100-point report on your current structure (AI structured data · 15-language coverage · video citation evidence · channels and feed · instant conversion)</td><td><strong>Free</strong></td><td>Company name and representative's name; about one minute; the score is a reference simulation</td></tr>
+<tr><td>Free GEO digital card trial · <code>/free/?tab=card&amp;lang=en</code></td><td>A 1-language self-service digital business card — .vcf contact save and HTML download, built in the browser</td><td><strong>Free</strong></td><td>Open in the browser</td></tr>
+<tr><td>24-hour try, then pay — Self / Entry Kit</td><td>15-language digital card + 5-link hub 1+1 starter</td><td>US$19 · KRW 20,000</td><td>Apply with US$0 upfront; use the real link for 24 hours; pay only if you keep it</td></tr>
+<tr><td>24-hour try, then pay — Deal 01 (done for you)</td><td>15-language digital card + link hub + custom logo (3 colour versions) and 5-second 3D motion logo</td><td>US$75 · KRW 99,000 (regular US$150 · KRW 200,000)</td><td>Time deal, first 100, until 2026-12-26 09:00 KST; US$0 upfront, try 24 hours then pay</td></tr>

@@ -1,0 +1,11 @@
+<p>Form W-8BEN is the individual form; <strong>entities must use Form W-8BEN-E</strong>. As of 2026-12-25 the current revision of both forms — and of the W-8BEN instructions — is <strong>October 2021</strong> (IRS “About Form” pages, reviewed October 2026). The interview fills the form for you, but you should know what each line will say before you start.</p>
+<div>
+<table>
+<caption>Table 6. Form W-8BEN / W-8BEN-E — the fields that matter for a Korean seller (IRS Form W-8BEN and W-8BEN-E, Rev. October 2021; Amazon Tax Information Interview Guide)</caption>
+<thead>
+<tr><th>Field</th><th>What to enter</th><th>Common error</th></tr>
+</thead>
+<tbody>
+<tr><td>Type of beneficial owner</td><td>Individual for W-8BEN; the entity's classification for W-8BEN-E. W-8BEN is for individuals only — entities must use W-8BEN-E</td><td>A one-member Korean company or a U.S. LLC selecting the individual form</td></tr>
+<tr><td>Legal name</td><td>The name on your tax return or tax ID; for a U.S. TIN, the name on record with the IRS</td><td>A trade name, English nickname or store name instead of the legal name</td></tr>
+<tr><td>Country of citizenship / organisation</td><td>Korea for a Korean individual or Korean company; for an entity, the place it is created or organised</td><td>Country of the U.S. registered agent instead of Korea</td></tr>

@@ -16,7 +16,7 @@
     "logo": "https://shortsevolve.com/deals/assets/logo.jpg",
     "country": "KR",
     "max_products": 5,
-    "description": "쇼츠 에볼브 자체 디지털 상품 2종 — 1호 15개국어 디지털 명함 + 링크허브 + 전용 로고·5초 3D 모션 스타터(정가 300,000원 → 선착순 30명 한정 67% 할인 99,000원 · 7일 먼저 써 보고 결제) · 2호 C 블록 15개국어 AI 웹 쇼룸 7종(150,000원 = 대행가 150만 원의 1/10 · 7일 먼저 써 보고 결제) · 7일 먼저 써 보고 결제"
+    "description": "쇼츠 에볼브 자체 디지털 상품 2종 — 1호 15개국어 디지털 명함 + 링크허브 + 전용 로고·5초 3D 모션 스타터(정가 300,000원 → 선착순 30명 한정 67% 할인 99,000원 · 무료 미리보기 후 바로 결제) · 2호 C 블록 15개국어 AI 웹 쇼룸 7종(150,000원 = 대행가 150만 원의 1/10 · 무료 미리보기 후 바로 결제) · 무료 미리보기 후 바로 결제"
   },
   "rotation": {
     "mode": "one_table",
@@ -58,19 +58,19 @@
       },
       "i18n": {
         "ko": {
-          "title": "[7일 먼저 써 보고 결제] 15개국어 명함 + 링크허브 + 전용 로고·5초 3D 모션 스타터 (정가 30만 원 → 선착순 30명 67% 할인)",
+          "title": "[무료 미리보기 후 바로 결제] 15개국어 명함 + 링크허브 + 전용 로고·5초 3D 모션 스타터 (정가 30만 원 → 선착순 30명 67% 할인)",
           "line": "15개국어 모바일 명함(C-5) + 5링크 통합 링크허브(C-6) + 3색 전용 로고·5초 3D 모션 로고(C-7)를 묶은 수작업 스타터 패키지. 정가 300,000원(명함 10만 + 허브 10만 + 로고·3D 모션 10만)을 오픈 기념 선착순 30명 한정 67% 할인한 99,000원입니다(해외 US$75). 월 이용료 0원, 완납 후 결과물 파일 전달 + 계약 범위 내 상업적 사용권(공통 엔진·프로젝트 원본·제3자 라이선스 제외), 3단계 테마와 QR 코드까지 포함됩니다."
         },
         "en": {
-          "title": "[Try 7 days, then pay] 15-Language Card + Link Hub + Custom Logo & 5s 3D Motion Starter (regular KRW 300,000 → 67% off for the first 30)",
+          "title": "[FREE PREVIEW, THEN PAY] 15-Language Card + Link Hub + Custom Logo & 5s 3D Motion Starter (regular KRW 300,000 → 67% off for the first 30)",
           "line": "A handcrafted starter package pairing a 15-language mobile business card (C-5), a 5-link integrated link hub (C-6) and a custom 3-colour logo + 5-second 3D motion logo (C-7). Regular price KRW 300,000 (card 100,000 + hub 100,000 + logo & 3D motion 100,000), now 67% off at KRW 99,000 (US$75) for the first 30 customers only as an opening promotion. $0 monthly fee, result files delivered with commercial usage rights within the contracted scope (common engine, source project and third-party licences excluded), 3 theme tones and a QR code included."
         },
         "ja": {
-          "title": "【まず7日試してから決済】15言語名刺 + リンクハブ + 専用ロゴ・5秒3Dモーション スターター（定価30万ウォン → 先着30名67%OFF）",
+          "title": "【まず無料プレビューのあとすぐ決済】15言語名刺 + リンクハブ + 専用ロゴ・5秒3Dモーション スターター（定価30万ウォン → 先着30名67%OFF）",
           "line": "15言語モバイル名刺（C-5）＋5リンク統合リンクハブ（C-6）＋3色専用ロゴ・5秒3Dモーションロゴ（C-7）を束ねた手作りスタートパッケージ。通常価格300,000ウォン（名刺10万＋ハブ10万＋ロゴ・3Dモーション10万）を、オープン記念・先着30名限定67%OFFの99,000ウォン（海外US$75）でご提供します。月額0円・成果物ファイルのお渡し＋契約範囲内の商用利用権（共通エンジン・原本プロジェクト・第三者ライセンスは除く）、3段階テーマとQRコード付き。"
         },
         "zh": {
-          "title": "【先试7天再付款】15语种名片 + 链接中心 + 专属Logo·5秒3D动感 入门套装（原价30万韩元 → 前30名67%折扣）",
+          "title": "【免费预览后即可付款】15语种名片 + 链接中心 + 专属Logo·5秒3D动感 入门套装（原价30万韩元 → 前30名67%折扣）",
           "line": "把15语种手机名片（C-5）+ 5链接聚合中心（C-6）+ 3色专属Logo·5秒3D动感Logo（C-7）打包的手工制作入门套餐。原价300,000韩元（名片10万 + 链接中心10万 + Logo·3D动感10万），开业纪念仅限前30名享67%折扣，99,000韩元（海外US$75）。月费0元，交付成果文件并授予合同范围内的商业使用权（通用引擎、原项目及第三方许可除外），含3档主题与二维码。"
         },
         "es": {
@@ -86,7 +86,7 @@
           "line": "15 भाषाओं में मोबाइल विज़िटिंग कार्ड (C-5) + 5-लिंक हब (C-6) + 3-रंग कस्टम लोगो और 5-सेकंड 3D मोशन लोगो (C-7) का हस्तनिर्मित स्टार्टर पैकेज। नियमित मूल्य KRW 300,000 (कार्ड 100,000 + हब 100,000 + लोगो और 3D मोशन 100,000), ओपनिंग ऑफ़र में केवल पहले 30 ग्राहकों के लिए 67% छूट पर KRW 99,000 (US$75)। मासिक शुल्क $0, परिणाम फ़ाइलें + अनुबंधित सीमा में व्यावसायिक उपयोग अधिकार (साझा इंजन, मूल प्रोजेक्ट और तृतीय-पक्ष लाइसेंस को छोड़कर), 3 थीम टोन और QR कोड शामिल।"
         },
         "de": {
-          "title": "[Erst 7 Tage testen, dann zahlen] 15-Sprachen-Karte + Link-Hub + eigenes Logo und 5s-3D-Bewegungslogo Starter (regulär 300.000 KRW → 67% Rabatt für die ersten 30)",
+          "title": "[Kostenlose Vorschau, dann bezahlen] 15-Sprachen-Karte + Link-Hub + eigenes Logo und 5s-3D-Bewegungslogo Starter (regulär 300.000 KRW → 67% Rabatt für die ersten 30)",
           "line": "Handgefertigtes Starter-Paket aus mobiler Visitenkarte in 15 Sprachen (C-5), 5-Link-Hub (C-6) und eigenem 3-Farben-Logo + 5-Sekunden-3D-Bewegungslogo (C-7). Regulärer Preis 300.000 KRW (Karte 100.000 + Hub 100.000 + Logo und 3D-Bewegung 100.000), jetzt zur Eröffnung 67 % Rabatt auf 99.000 KRW (US$75) nur für die ersten 30 Kunden. 0 $ Monatsgebühr, Übergabe der Ergebnisdateien + kommerzielle Nutzungsrechte im vereinbarten Umfang (gemeinsame Engine, Originalprojekt und Drittlizenzen ausgeschlossen), 3 Farbthemen und QR-Code inklusive."
         },
         "ar": {
@@ -102,7 +102,7 @@
           "line": "Kit starter artigianale che unisce biglietto da visita mobile in 15 lingue (C-5), hub da 5 link (C-6) e logo dedicato a 3 colori + logo animato 3D di 5 secondi (C-7). Prezzo normale KRW 300.000 (biglietto 100.000 + hub 100.000 + logo e animazione 3D 100.000), ora sconto del 67% a KRW 99.000 (US$75) solo per i primi 30 clienti, in promozione di apertura. Canone $0; consegna dei file finali e diritti d’uso commerciale nell’ambito concordato (motore comune, progetto originale e licenze di terze parti esclusi); 3 temi e QR code inclusi."
         },
         "th": {
-          "title": "[ลองใช้ 7 วันก่อนแล้วค่อยจ่าย] นามบัตร 15 ภาษา + ฮับลิงก์ + โลโก้เฉพาะและโลโก้เคลื่อนไหว 3D 5 วินาที สตาร์ทเตอร์ (ราคาปกติ 300,000 วอน → ลด 67% สำหรับ 30 คนแรก)",
+          "title": "[ดูตัวอย่างฟรีก่อนแล้วค่อยจ่าย] นามบัตร 15 ภาษา + ฮับลิงก์ + โลโก้เฉพาะและโลโก้เคลื่อนไหว 3D 5 วินาที สตาร์ทเตอร์ (ราคาปกติ 300,000 วอน → ลด 67% สำหรับ 30 คนแรก)",
           "line": "แพ็กเกจสตาร์ทเตอร์ทำมือที่รวมนามบัตรมือถือ 15 ภาษา (C-5) + ฮับ 5 ลิงก์ (C-6) + โลโก้เฉพาะ 3 สีและโลโก้เคลื่อนไหว 3D 5 วินาที (C-7) ราคาปกติ 300,000 วอน (นามบัตร 100,000 + ฮับ 100,000 + โลโก้และโมชัน 3D 100,000) ลด 67% เหลือ 99,000 วอน (US$75) สำหรับ 30 ลูกค้าแรกเท่านั้นในโปรเปิดตัว ค่าบริการรายเดือน $0 ส่งมอบไฟล์ผลงาน + สิทธิ์การใช้งานเชิงพาณิชย์ภายในขอบเขตสัญญา (ไม่รวมเอนจินกลาง โปรเจกต์ต้นฉบับ และไลเซนส์บุคคลที่สาม) พร้อม 3 ธีมและ QR โค้ด"
         },
         "id": {
@@ -110,11 +110,11 @@
           "line": "Paket starter buatan tangan yang menggabungkan kartu nama ponsel 15 bahasa (C-5), hub 5 tautan (C-6), serta logo khusus 3 warna + logo gerak 3D 5 detik (C-7). Harga normal KRW 300.000 (kartu 100.000 + hub 100.000 + logo & gerak 3D 100.000), kini diskon 67% menjadi KRW 99.000 (US$75) hanya untuk 30 pelanggan pertama sebagai promo pembukaan. Biaya bulanan $0, penyerahan file hasil + hak penggunaan komersial dalam lingkup kontrak (mesin bersama, proyek sumber, dan lisensi pihak ketiga dikecualikan), 3 tema dan kode QR termasuk."
         },
         "vi": {
-          "title": "[Dùng thử 7 ngày rồi thanh toán] Danh thiếp 15 ngôn ngữ + Hub liên kết + Logo riêng & logo chuyển động 3D 5 giây Starter (giá gốc 300.000 KRW → giảm 67% cho 30 người đầu tiên)",
+          "title": "[Xem trước miễn phí rồi thanh toán] Danh thiếp 15 ngôn ngữ + Hub liên kết + Logo riêng & logo chuyển động 3D 5 giây Starter (giá gốc 300.000 KRW → giảm 67% cho 30 người đầu tiên)",
           "line": "Bộ starter thủ công kết hợp danh thiếp di động 15 ngôn ngữ (C-5) + hub 5 liên kết (C-6) + logo riêng 3 màu và logo chuyển động 3D 5 giây (C-7). Giá gốc 300.000 KRW (danh thiếp 100.000 + hub 100.000 + logo & chuyển động 3D 100.000), nay giảm 67% còn 99.000 KRW (US$75) chỉ dành cho 30 khách hàng đầu tiên trong chương trình khai trương. Phí hàng tháng $0, bàn giao tệp thành phẩm + quyền sử dụng thương mại trong phạm vi hợp đồng (không gồm engine chung, dự án gốc và giấy phép bên thứ ba), có 3 giao diện và mã QR."
         },
         "nl": {
-          "title": "[Probeer 7 dagen, betaal daarna] Kaart 15 talen + Linkhub + Eigen logo & 5s 3D-bewegingslogo Starter (normale prijs KRW 300.000 → 67% korting voor de eerste 30)",
+          "title": "[Gratis voorbeeld, dan betalen] Kaart 15 talen + Linkhub + Eigen logo & 5s 3D-bewegingslogo Starter (normale prijs KRW 300.000 → 67% korting voor de eerste 30)",
           "line": "Handgemaakt starterspakket met mobiel visitekaartje in 15 talen (C-5), linkhub van 5 links (C-6) en een eigen logo in 3 kleuren + 5 seconden 3D-bewegingslogo (C-7). Normale prijs KRW 300.000 (kaart 100.000 + hub 100.000 + logo en 3D-beweging 100.000), nu 67% korting naar KRW 99.000 (US$75) alleen voor de eerste 30 klanten als openingsactie. $0 per maand, oplevering van de resultaatbestanden + commerciële gebruiksrechten binnen de overeengekomen scope (gemeenschappelijke engine, bronproject en licenties van derden uitgesloten), 3 themakleuren en een QR-code inbegrepen."
         }
       }
@@ -142,27 +142,27 @@
       },
       "i18n": {
         "ko": {
-          "title": "[7일 먼저 써 보고 결제] 2호 · 15개국어 AI 웹 쇼룸 — 150,000원 셀프 키트",
-          "line": "원가 0원·회수 100% 가능한 C 블록(15개국어 AI 웹 쇼룸)만 독립 상품으로 출격했습니다. 7일 동안 우리 도메인 체험 링크로 먼저 써 보시고, 마음에 드실 때 결제하시면 완성 HTML 전체와 영구 링크를 전달하고 계약 범위 내 상업적 사용권을 드립니다(공통 엔진·프로젝트 원본·제3자 라이선스 제외). 쇼룸 본체(홈·상품·FAQ·약관) 15개국어 + 국내외 결제 연결 + 모바일 명함·링크허브 포함. 체험 중에는 원본 다운로드·코드 복사가 잠깁니다."
+          "title": "[무료 미리보기 후 바로 결제] 2호 · 15개국어 AI 웹 쇼룸 — 150,000원 셀프 키트",
+          "line": "원가 0원·회수 100% 가능한 C 블록(15개국어 AI 웹 쇼룸)만 독립 상품으로 출격했습니다. 7일 동안 우리 도메인 미리보기 링크로 먼저 써 보시고, 마음에 드실 때 결제하시면 완성 HTML 전체와 영구 링크를 전달하고 계약 범위 내 상업적 사용권을 드립니다(공통 엔진·프로젝트 원본·제3자 라이선스 제외). 쇼룸 본체(홈·상품·FAQ·약관) 15개국어 + 국내외 결제 연결 + 모바일 명함·링크허브 포함. 미리보기 중에는 원본 다운로드·코드 복사가 잠깁니다."
         },
         "en": {
-          "title": "[Try 7 days, then pay] Deal 02 — 15-Language AI Web Showroom · ₩150,000 Self Kit",
-          "line": "Only the C Block (15-language AI web showroom) — zero cost, 100% recoverable — has launched as a standalone product. Try it for 7 days on our domain trial link, and when you love it, pay to receive the full finished HTML and a permanent link, with commercial usage rights within the contracted scope (common engine, source project and third-party licences excluded). Showroom body (home, products, FAQ, terms) in 15 languages + domestic & global payment links + mobile card and link hub included. Original download and code copy stay locked during the trial. C-7 custom logo + 5-second 3D motion logo is included (agency KRW 100,000 / self kit KRW 10,000)."
+          "title": "[FREE PREVIEW, THEN PAY] Deal 02 — 15-Language AI Web Showroom · ₩150,000 Self Kit",
+          "line": "Only the C Block (15-language AI web showroom) — zero cost, 100% recoverable — has launched as a standalone product. Get a free preview on our domain trial link, and when you love it, pay to receive the full finished HTML and a permanent link, with commercial usage rights within the contracted scope (common engine, source project and third-party licences excluded). Showroom body (home, products, FAQ, terms) in 15 languages + domestic & global payment links + mobile card and link hub included. Original download and code copy stay locked during the trial. C-7 custom logo + 5-second 3D motion logo is included (agency KRW 100,000 / self kit KRW 10,000)."
         },
         "ja": {
-          "title": "【まず7日試してから決済】第2弾 · 15言語AIウェブショールーム — 150,000ウォン セルフキット",
+          "title": "【まず無料プレビューのあとすぐ決済】第2弾 · 15言語AIウェブショールーム — 150,000ウォン セルフキット",
           "line": "原価0円・回収100%可能なCブロック（15言語AIウェブショールーム）だけを独立商品として出撃しました。7日、当社ドメインの体験リンクで先に試し、気に入ったら決済すると完成HTML全体と永久リンクをお渡しし、契約範囲内の商用利用権を付与します（共通エンジン・原本プロジェクト・第三者ライセンスは除く）。ショールーム本体（ホーム・商品・FAQ・規約）の15言語＋国内・海外決済＋モバイル名刺・リンクハブを含みます。体験中は原本ダウンロード・コードコピーはロックされます。 C-7 専用ロゴ＋5秒3Dモーションロゴが含まれます（代行10万ウォン／セルフキット1万ウォン）。"
         },
         "zh": {
-          "title": "【先试7天再付款】第2号 · 15语种 AI 网页展厅 — 150,000韩元 自助套件",
-          "line": "只有零成本·100%可回收的 C 模块（15语种 AI 网页展厅）作为独立商品出击。先在我们的域名体验链接试用7天，满意后付款即交付完整成品HTML与永久链接，并授予合同范围内的商业使用权（通用引擎、原项目及第三方许可除外）。含展厅本体（首页·商品·FAQ·条款）15语种 + 国内外汇款 + 手机名片·链接中心。试用期间原HTML下载与代码复制保持锁定。 包含C-7 专属Logo+5秒3D动感Logo（代理10万韩元 / 自助套件1万韩元）。"
+          "title": "【免费预览后即可付款】第2号 · 15语种 AI 网页展厅 — 150,000韩元 自助套件",
+          "line": "只有零成本·100%可回收的 C 模块（15语种 AI 网页展厅）作为独立商品出击。先在我们的域名体验链接免费预览，满意后付款即交付完整成品HTML与永久链接，并授予合同范围内的商业使用权（通用引擎、原项目及第三方许可除外）。含展厅本体（首页·商品·FAQ·条款）15语种 + 国内外汇款 + 手机名片·链接中心。试用期间原HTML下载与代码复制保持锁定。 包含C-7 专属Logo+5秒3D动感Logo（代理10万韩元 / 自助套件1万韩元）。"
         },
         "es": {
           "title": "[Pruebe 7 días y luego pague] Producto 02 — Showroom web AI en 15 idiomas · Kit Self ₩150.000",
           "line": "Solo el Bloque C (showroom web AI en 15 idiomas) — coste 0 y 100% recuperable — se lanzó como producto independiente. Pruébelo 7 días en nuestro enlace de prueba y, si le gusta, pague para recibir el HTML final completo y un enlace permanente, con derechos de uso comercial dentro del alcance acordado (motor común, proyecto original y licencias de terceros excluidos). Incluye showroom (inicio, productos, FAQ, términos) en 15 idiomas + pagos nacionales e internacionales + tarjeta móvil y hub de enlaces. Durante la prueba, la descarga del original y la copia del código quedan bloqueadas. Incluye C-7 logotipo exclusivo + logotipo animado 3D de 5 s (agencia KRW 100.000 / kit self KRW 10.000)."
         },
         "fr": {
-          "title": "[Essai 7 jours puis paiement] Produit 02 — Showroom web IA en 15 langues · Kit Self ₩150 000",
+          "title": "[Aperçu gratuit puis paiement] Produit 02 — Showroom web IA en 15 langues · Kit Self ₩150 000",
           "line": "Seul le Bloc C (showroom web IA en 15 langues) — coût 0, 100 % récupérable — est lancé en produit indépendant. Essayez-le 7 jours sur notre lien d'essai et, s'il vous plaît, payez pour recevoir le HTML final complet et un lien permanent, avec droits d’utilisation commerciale dans le périmètre prévu (moteur commun, projet source et licences tierces exclus). Comprend le showroom (accueil, produits, FAQ, conditions) en 15 langues + paiements locaux et internationaux + carte mobile et hub de liens. Pendant l'essai, le téléchargement de l'original et la copie du code sont verrouillés. Comprend C-7 logo exclusif + logo animé 3D de 5 s (agence 100 000 KRW / kit self 10 000 KRW)."
         },
         "hi": {
@@ -170,7 +170,7 @@
           "line": "केवल C ब्लॉक (15-भाषा AI वेब शोरूम) — लागत 0, 100% वसूली योग्य — एक स्वतंत्र उत्पाद के रूप में लॉन्च हुआ है। 7 दिन हमारे डोमेन ट्रायल लिंक पर आज़माएँ और पसंद आने पर भुगतान करके पूरी तैयार HTML व स्थायी लिंक प्राप्त करें, साथ ही अनुबंधित सीमा में व्यावसायिक उपयोग अधिकार (साझा इंजन, मूल प्रोजेक्ट और तृतीय-पक्ष लाइसेंस को छोड़कर)। शोरूम बॉडी (होम, उत्पाद, FAQ, शर्तें) 15 भाषाओं में + घरेलू व अंतरराष्ट्रीय भुगतान + मोबाइल कार्ड व लिंक हब शामिल। ट्रायल के दौरान मूल डाउनलोड व कोड कॉपी लॉक रहते हैं। C-7 कस्टम लोगो + 5-सेकंड 3D मोशन लोगो शामिल है (एजेंसी KRW 100,000 / सेल्फ किट KRW 10,000)।"
         },
         "de": {
-          "title": "[Erst 7 Tage testen, dann zahlen] Produkt 02 — KI-Web-Showroom in 15 Sprachen · ₩150.000 Self-Kit",
+          "title": "[Kostenlose Vorschau, dann bezahlen] Produkt 02 — KI-Web-Showroom in 15 Sprachen · ₩150.000 Self-Kit",
           "line": "Nur der C-Block (KI-Web-Showroom in 15 Sprachen) — 0 Kosten, 100 % einholbar — ist als eigenständiges Produkt gestartet. Testen Sie 7 Tage über unseren Domänen-Testlink und zahlen Sie, wenn es Ihnen gefällt, um das vollständige fertige HTML und einen dauerhaften Link samt kommerziellen Nutzungsrechten im vereinbarten Umfang zu erhalten (gemeinsame Engine, Originalprojekt und Drittlizenzen ausgeschlossen). Inklusive Showroom (Start, Produkte, FAQ, AGB) in 15 Sprachen + nationale & internationale Zahlungen + mobile Karte und Link-Hub. Während des Tests bleiben Original-Download und Code-Kopieren gesperrt. C-7 eigenes Logo + 5s-3D-Bewegungslogo ist enthalten (Agentur 100.000 KRW / Self-Kit 10.000 KRW)."
         },
         "ar": {
@@ -182,11 +182,11 @@
           "line": "Só o Bloco C (showroom web de IA em 15 idiomas) — custo 0, 100% recuperável — estreou como produto independente. Experimente 7 dias no nosso link de teste e, se gostar, pague para receber todo o HTML final e um link permanente, com direitos de uso comercial dentro do escopo contratado (motor comum, projeto original e licenças de terceiros excluídos). Inclui showroom (início, produtos, FAQ, termos) em 15 idiomas + pagamentos nacionais e internacionais + cartão móvel e hub de links. Durante o teste, o download do original e a cópia do código ficam bloqueados. Inclui C-7 logotipo exclusivo + logotipo animado 3D de 5 s (agência KRW 100.000 / kit self KRW 10.000)."
         },
         "it": {
-          "title": "[Prova 7 giorni e poi paga] Prodotto 02 — Showroom web IA in 15 lingue · Kit Self ₩150.000",
-          "line": "Solo il Blocco C (showroom web IA in 15 lingue) — costo 0, recupero 100% — è stato lanciato come prodotto indipendente. Provalo 7 giorni sul nostro link di prova e, se ti piace, paga per ricevere tutto l'HTML finale e un link permanente, con diritti d’uso commerciale nell’ambito concordato (motore comune, progetto originale e licenze di terze parti esclusi). Include showroom (home, prodotti, FAQ, termini) in 15 lingue + pagamenti nazionali e internazionali + biglietto mobile e hub di link. Durante la prova, download dell'originale e copia del codice restano bloccati. Include C-7 logo dedicato + logo animato 3D di 5 s (agenzia KRW 100.000 / kit self KRW 10.000)."
+          "title": "[anteprima gratuita e poi paga] Prodotto 02 — Showroom web IA in 15 lingue · Kit Self ₩150.000",
+          "line": "Solo il Blocco C (showroom web IA in 15 lingue) — costo 0, recupero 100% — è stato lanciato come prodotto indipendente. Vedi l'anteprima gratuita sul nostro link di prova e, se ti piace, paga per ricevere tutto l'HTML finale e un link permanente, con diritti d’uso commerciale nell’ambito concordato (motore comune, progetto originale e licenze di terze parti esclusi). Include showroom (home, prodotti, FAQ, termini) in 15 lingue + pagamenti nazionali e internazionali + biglietto mobile e hub di link. Durante la prova, download dell'originale e copia del codice restano bloccati. Include C-7 logo dedicato + logo animato 3D di 5 s (agenzia KRW 100.000 / kit self KRW 10.000)."
         },
         "th": {
-          "title": "[ลองใช้ 7 วันก่อนแล้วค่อยจ่าย] สินค้า 02 — โชว์รูมเว็บ AI 15 ภาษา · ชุดเซลฟ์ ₩150,000",
+          "title": "[ดูตัวอย่างฟรีก่อนแล้วค่อยจ่าย] สินค้า 02 — โชว์รูมเว็บ AI 15 ภาษา · ชุดเซลฟ์ ₩150,000",
           "line": "เฉพาะบล็อก C (โชว์รูมเว็บ AI 15 ภาษา) — ต้นทุน 0 กู้คืนได้ 100% — ออกเป็นสินค้าอิสระแล้ว ลองใช้ 7 วัน ผ่านลิงก์ทดลองบนโดเมนของเรา พอใจแล้วค่อยจ่ายเพื่อรับ HTML ฉบับสมบูรณ์ทั้งหมดและลิงก์ถาวร พร้อมสิทธิ์การใช้งานเชิงพาณิชย์ภายในขอบเขตสัญญา (ไม่รวมเอนจินกลาง โปรเจกต์ต้นฉบับ และไลเซนส์บุคคลที่สาม) รวมโชว์รูม (หน้าแรก สินค้า FAQ ข้อกำหนด) 15 ภาษา + ชำระเงินในและต่างประเทศ + นามบัตรมือถือและฮับลิงก์ ระหว่างทดลองการดาวน์โหลดต้นฉบับและการคัดลอกโค้ดจะถูกล็อก รวม C-7 โลโก้เฉพาะ + โลโก้เคลื่อนไหว 3D 5 วินาที (เอเจนซี่ 100,000 วอน / ชุดเซลฟ์ 10,000 วอน)"
         },
         "id": {
@@ -194,11 +194,11 @@
           "line": "Hanya Blok C (showroom web AI 15 bahasa) — biaya 0, 100% kembali — diluncurkan sebagai produk mandiri. Coba 7 hari lewat tautan uji coba domain kami dan, jika suka, bayar untuk menerima seluruh HTML final dan tautan permanen, dengan hak penggunaan komersial dalam lingkup kontrak (mesin bersama, proyek sumber, dan lisensi pihak ketiga dikecualikan). Termasuk showroom (beranda, produk, FAQ, ketentuan) dalam 15 bahasa + pembayaran domestik & internasional + kartu mobile dan hub tautan. Selama uji coba, unduh asli dan salin kode terkunci. Termasuk C-7 logo khusus + logo gerak 3D 5 dtk (agensi KRW 100.000 / kit self KRW 10.000)."
         },
         "vi": {
-          "title": "[Dùng thử 7 ngày rồi thanh toán] Sản phẩm 02 — Showroom web AI 15 ngôn ngữ · Bộ Self ₩150.000",
-          "line": "Chỉ Khối C (showroom web AI 15 ngôn ngữ) — chi phí 0, thu hồi 100% — đã ra mắt thành sản phẩm độc lập. Dùng thử 7 ngày qua liên kết dùng thử trên tên miền của chúng tôi, nếu thích hãy thanh toán để nhận toàn bộ HTML hoàn chỉnh và liên kết vĩnh viễn, kèm quyền sử dụng thương mại trong phạm vi hợp đồng (không gồm engine chung, dự án gốc và giấy phép bên thứ ba). Gồm showroom (trang chủ, sản phẩm, FAQ, điều khoản) bằng 15 ngôn ngữ + thanh toán trong & ngoài nước + danh thiếp di động và hub liên kết. Trong thời gian dùng thử, tải bản gốc và sao chép mã bị khóa. Bao gồm C-7 logo riêng + logo chuyển động 3D 5 giây (đại lý 100.000 KRW / kit tự làm 10.000 KRW)."
+          "title": "[Xem trước miễn phí rồi thanh toán] Sản phẩm 02 — Showroom web AI 15 ngôn ngữ · Bộ Self ₩150.000",
+          "line": "Chỉ Khối C (showroom web AI 15 ngôn ngữ) — chi phí 0, thu hồi 100% — đã ra mắt thành sản phẩm độc lập. Xem trước miễn phí qua liên kết dùng thử trên tên miền của chúng tôi, nếu thích hãy thanh toán để nhận toàn bộ HTML hoàn chỉnh và liên kết vĩnh viễn, kèm quyền sử dụng thương mại trong phạm vi hợp đồng (không gồm engine chung, dự án gốc và giấy phép bên thứ ba). Gồm showroom (trang chủ, sản phẩm, FAQ, điều khoản) bằng 15 ngôn ngữ + thanh toán trong & ngoài nước + danh thiếp di động và hub liên kết. Trong thời gian dùng thử, tải bản gốc và sao chép mã bị khóa. Bao gồm C-7 logo riêng + logo chuyển động 3D 5 giây (đại lý 100.000 KRW / kit tự làm 10.000 KRW)."
         },
         "nl": {
-          "title": "[Probeer 7 dagen, betaal daarna] Deal 02 — AI-webshowroom in 15 talen · ₩150,000 selfkit",
+          "title": "[Gratis voorbeeld, dan betalen] Deal 02 — AI-webshowroom in 15 talen · ₩150,000 selfkit",
           "line": "Alleen het C-blok (AI-webshowroom in 15 talen) — nul kosten, 100% herstelbaar — is als los product gelanceerd. Probeer het 7 dagen op onze proeflink op ons domein en betaal, als je het geweldig vindt, om de volledige definitieve HTML en een permanente link te ontvangen, met commerciële gebruiksrechten binnen de overeengekomen scope (gemeenschappelijke engine, bronproject en licenties van derden uitgesloten). Showroom zelf (home, producten, FAQ, voorwaarden) in 15 talen + binnenlandse en wereldwijde betaallinks + mobiel kaartje en linkhub inbegrepen. Downloaden van originelen en code kopiëren blijven tijdens de proef vergrendeld. Inclusief C-7 eigen logo + 5s 3D-bewegingslogo (bureau KRW 100.000 / selfkit KRW 10.000)."
         }
       }
@@ -207,7 +207,7 @@
   "timedeal": {
     "enabled": true,
     "hold": false,
-    "hold_note": "상시 운영 — 기간 제한 없이 7일 먼저 써 보고 결제(2026-12-26 전환)",
+    "hold_note": "상시 운영 — 기간 제한 없이 무료 미리보기 후 바로 결제(2026-12-26 전환)",
     "id": "SE-TD-01",
     "starts_at": "2026-12-23T09:00:00+09:00",
     "ends_at": "2027-12-31T23:59:00+09:00",

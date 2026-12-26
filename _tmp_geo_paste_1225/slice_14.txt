@@ -1,0 +1,6 @@
+<tr><td>Form W-9</td><td>A U.S. person — a U.S. citizen or resident alien, or a company, partnership or trust created or organised in the United States</td><td>U.S. taxpayer identification (name and TIN)</td><td>Tax Information Interview; the name and TIN must match IRS records</td></tr>
+<tr><td>Form W-8BEN</td><td>A non-U.S. individual (nonresident alien)</td><td>Foreign status of the beneficial owner; optional claim of treaty benefits (Part II)</td><td>Tax Information Interview → electronic signature (or signed paper copy by post)</td></tr>
+<tr><td>Form W-8BEN-E</td><td>A non-U.S. business or entity — corporation, partnership, LLC, trust, estate or any other person that is not a U.S. person</td><td>Status of the beneficial owner (entity); optional treaty claim (Part III)</td><td>Tax Information Interview → electronic signature (or signed paper copy by post)</td></tr>
+</tbody>
+</table>
+</div>

@@ -1,0 +1,5 @@
+<tr><td>Using a U.S. virtual office as the permanent address</td><td>The permanent address is the address in the country where you claim tax residence; a U.S. address is a change of circumstances</td><td>Enter your Korean address; use the mailing address line if needed</td></tr>
+<tr><td>Entering a trade name or nickname</td><td>The name must match the tax return or the IRS record for your TIN</td><td>Use the exact legal name on the tax ID</td></tr>
+<tr><td>A single-member LLC entering its own EIN</td><td>Amazon asks for the owner's SSN or EIN — not the disregarded entity's EIN</td><td>Enter the owner's number; the LLC's year-1 maintenance is Column 06</td></tr>
+<tr><td>Answering “Yes” to effectively connected income without a U.S. TIN</td><td>A Yes answer requires a U.S. TIN (EIN, SSN or ITIN) and may change the withholding analysis</td><td>Answer only after checking whether you have a U.S. permanent establishment</td></tr>
+<tr><td>Not claiming treaty benefits</td><td>Without a valid treaty claim the statutory 30% rate applies to U.S.-source payments</td><td>Enter the treaty article and rate with your TIN; Amazon shows the rate during the interview</td></tr>

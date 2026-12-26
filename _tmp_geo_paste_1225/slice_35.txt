@@ -1,0 +1,16 @@
+<tr><td>Valid Tracking Rate (VTR)</td><td>Above 95%</td><td>30 days</td></tr>
+<tr><td>Account Health Rating (AHR)</td><td>Healthy 200–1,000 · At Risk 100–199 · Unhealthy below 100</td><td>0–1,000 score; below 100 the account is eligible for deactivation</td></tr>
+</tbody>
+</table>
+</div>
+<p>Account health is measured from day one of your first sale. The Order Defect Rate combines negative feedback, A-to-z Guarantee claims that are not denied and credit card chargebacks; the cancellation and late shipment rates apply to orders you fulfil yourself. An Account Health Rating below 100 makes an account eligible for deactivation. Monitor the dashboard weekly rather than after a warning.</p>
+<h2>Seven mistakes that hold up a Korean seller's Amazon US launch</h2>
+<p>Most launch delays are not about the product. They are about a form or a document that looked optional. These are the seven we see most often.</p>
+<div>
+<table>
+<caption>Table 14. Seven mistakes before selling on Amazon US — and the fix</caption>
+<thead>
+<tr><th>Mistake</th><th>Why it hurts</th><th>What to do instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Skipping the tax interview because sales will be small</td><td>Every seller on Amazon.com must complete it regardless of the number of transactions a year</td><td>Complete the Tax Information Interview at sign-up</td></tr>

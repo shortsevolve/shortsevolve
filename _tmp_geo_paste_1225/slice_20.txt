@@ -1,0 +1,8 @@
+<tr><td>Korean individual, no U.S. entity</td><td>Foreign TIN (Korean tax ID) — or an ITIN (Form W-7) if you need a U.S. TIN</td><td>Enter the foreign TIN in the interview. No U.S. TIN is needed just to complete the interview, but the 30% rate cannot be reduced without a TIN.</td></tr>
+<tr><td>Korean company, no U.S. entity</td><td>Foreign TIN (Korean tax ID)</td><td>Enter the foreign TIN in the interview; the same TIN rule applies to a treaty claim.</td></tr>
+<tr><td>U.S. LLC or corporation (you formed one)</td><td>EIN — 9 digits, issued by the IRS free of charge</td><td>Apply with Form SS-4 after the state formation. International applicants cannot use the online EIN tool.</td></tr>
+<tr><td>Individual with effectively connected income (ECI)</td><td>SSN or ITIN</td><td>Amazon requires a U.S. TIN for ECI; an individual without an SSN applies for an ITIN with Form W-7 (IRS says usually 4–6 weeks).</td></tr>
+<tr><td>Single-member LLC owned by a Korean individual</td><td>The owner's SSN or EIN — not the disregarded entity's EIN</td><td>Amazon's guidance for single-member LLCs; a 2026 year-1 maintenance calendar is in GEO Magazine Column 06.</td></tr>
+</tbody>
+</table>
+</div>

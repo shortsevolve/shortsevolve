@@ -1,0 +1,10 @@
+<blockquote><p><b>This is a map, not a tax opinion.</b> Whether a payment is a royalty, a sale of goods or something else, whether a treaty claim is valid for your entity, and what you owe in Korea are questions for a qualified tax adviser. The treaty text and the IRS table are linked in Section 14.</p></blockquote>
+<h2>How long is Form W-8BEN valid — and what happens when it expires?</h2>
+<p>Under the IRS instructions, a Form W-8BEN remains in effect for establishing foreign status <strong>from the date it is signed through the last day of the third succeeding calendar year</strong>, unless a change in circumstances makes any information on it incorrect. The instructions give an example: a form signed on September 30, 2015 remains valid through December 31, 2018. Amazon states the same rule in its own words: a W-8BEN or W-8BEN-E <strong>expires on December 31 following three years after you provide it</strong>, and you must retake the tax interview to submit a new form.</p>
+<div>
+<table>
+<caption>Table 10. When a form provided to Amazon expires (IRS Instructions for Form W-8BEN, Rev. October 2021; Amazon U.S. tax identity FAQs)</caption>
+<thead>
+<tr><th>Year provided to Amazon</th><th>Valid through</th><th>What to do</th></tr>
+</thead>
+<tbody>

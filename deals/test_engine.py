@@ -297,12 +297,12 @@ def main():
         shutil.rmtree(rbu["tmp"], ignore_errors=True)
 
 
-    # 10) 7-day after-pay trial unification (2026-12-26) — live generated deals pages + i18n
+    # 10) free preview unification (2026-12-26) — live generated deals pages + i18n
     SEVEN = {"ko": "7일", "en": "7 days", "ja": "7日", "zh": "7天", "es": "7 días", "fr": "7 jours",
              "de": "7 Tage", "ar": "7 أيام", "pt": "7 dias", "it": "7 giorni", "th": "7 วัน",
              "id": "7 hari", "vi": "7 ngày", "hi": "7 दिन", "nl": "7 dagen"}
     OLDTRIAL = [
-        r"24시간\s*먼저", r"72시간\s*먼저", r"24시간\s*체험", r"72시간\s*체험",
+        r"24\s*시간\s*먼저", r"72\s*시간\s*먼저", r"24\s*시간\s*체험", r"72\s*시간\s*체험",
         r"24\s*-?\s*hour\s+(?:free\s+)?trial", r"72\s*-?\s*hour\s+(?:free\s+)?trial",
         r"try\s+it\s+for\s+(?:24|72)", r"try\s+(?:24|72)\s+hours", r"(?:24|72)\s+hours?\s+first",
         r"24時間先に", r"72時間先に", r"24時間体験", r"72時間体験",
@@ -337,7 +337,7 @@ def main():
         else:
             assert SEVEN[c] in open(pg, encoding="utf-8").read(), f"{c}: 7-day wording missing"
             assert SEVEN[c] in open(os.path.join(HERE, "timedeal_i18n", c + ".json"), encoding="utf-8").read(), f"{c}: timedeal_i18n 7-day missing"
-    checks.append("7-day after-pay trial unification: 0 old 24h/72h trial wording · 15-language 7-day wording present in live pages + i18n")
+    checks.append("free preview unification: 0 old 24h/72h trial wording · 15-language 7-day wording present in live pages + i18n")
 
     print("PASS — all engine tests (15 languages)")
     for c in checks:

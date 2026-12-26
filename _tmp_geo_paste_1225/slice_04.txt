@@ -1,0 +1,9 @@
+<caption>Table 1. The nine-item Amazon US checklist (Amazon Seller Central and sell.amazon.com, checked 2026-12-25)</caption>
+<thead>
+<tr><th>#</th><th>Item</th><th>What you need</th><th>Where it comes from</th><th>When</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Selling plan</td><td>Individual (US$0.99 per item sold) or Professional (US$39.99 per month)</td><td>Chosen at sign-up; can be switched or cancelled after registration</td><td>At sign-up</td></tr>
+<tr><td>2</td><td>Business information</td><td>Business location (country), business type (or “None, I am an individual”), business name as registered, company registration number, registered business address, phone with country code</td><td>Registration step 1</td><td>At sign-up</td></tr>
+<tr><td>3</td><td>Primary contact</td><td>Legal name including middle name, country of citizenship, country of birth, date of birth, residential address, phone; whether you are a beneficial owner (over 25%) or a legal representative</td><td>Registration step 2 — use a government-issued ID such as a passport</td><td>At sign-up</td></tr>
+<tr><td>4</td><td>Billing</td><td>Bank account in your name or your business's name (no U.S. bank account needed) and a credit card (Amex, Diners Club, Discover, JCB, MasterCard or Visa)</td><td>Registration step 3</td><td>At sign-up</td></tr>

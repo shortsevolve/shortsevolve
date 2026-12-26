@@ -1,0 +1,23 @@
+<p>“Amazon US” here means selling on <strong>Amazon.com</strong>, the U.S. store. You do not need to be a U.S. company, a U.S. resident or a U.S. bank account holder to sell there: Amazon lets an individual or a company registered in Korea open a selling account from <em>sell.amazon.com</em>. What you do need is a complete set of details and documents that Amazon can verify — and, before your first sale, a tax form and identity verification that both pass.</p>
+<p>This checklist gathers every item from Amazon’s own seller registration guide and its tax pages. Nine items cover the whole path from sign-up to a healthy account.</p>
+<div>
+<table>
+<caption>Table 1. The nine-item Amazon US checklist (Amazon Seller Central and sell.amazon.com, checked 2026-12-25)</caption>
+<thead>
+<tr><th>#</th><th>Item</th><th>What you need</th><th>Where it comes from</th><th>When</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Selling plan</td><td>Individual (US$0.99 per item sold) or Professional (US$39.99 per month)</td><td>Chosen at sign-up; can be switched or cancelled after registration</td><td>At sign-up</td></tr>
+<tr><td>2</td><td>Business information</td><td>Business location (country), business type (or “None, I am an individual”), business name as registered, company registration number, registered business address, phone with country code</td><td>Registration step 1</td><td>At sign-up</td></tr>
+<tr><td>3</td><td>Primary contact</td><td>Legal name including middle name, country of citizenship, country of birth, date of birth, residential address, phone; whether you are a beneficial owner (over 25%) or a legal representative</td><td>Registration step 2 — use a government-issued ID such as a passport</td><td>At sign-up</td></tr>
+<tr><td>4</td><td>Billing</td><td>Bank account in your name or your business's name (no U.S. bank account needed) and a credit card (Amex, Diners Club, Discover, JCB, MasterCard or Visa)</td><td>Registration step 3</td><td>At sign-up</td></tr>
+<tr><td>5</td><td>Store and products</td><td>Store name (unique, public), product codes (GTIN such as UPC, EAN, ISBN or JAN; GTIN exemption in rare cases), certifications, manufacturer or brand status</td><td>Registration step 4</td><td>At sign-up</td></tr>
+<tr><td>6</td><td>Identity verification</td><td>Government-issued ID + proof of residential or business address dated within the last 180 days (bank or credit card statement) → selfie with the ID or video call</td><td>Registration step 5 — identity verification usually takes three business days or less</td><td>Before selling</td></tr>
+<tr><td>7</td><td>Tax identity</td><td>Tax Information Interview in Seller Central → Form W-8BEN (non-U.S. individual) or Form W-8BEN-E (non-U.S. business or entity); e-signature</td><td>Required for every seller, regardless of sales volume</td><td>Before selling</td></tr>
+<tr><td>8</td><td>Product compliance</td><td>CPC (children's products), GCC, FCC, FDA and other rules that apply to your category; test reports from a production run</td><td>Amazon Compliance Reference Tool (sellercentral.amazon.com/ckp)</td><td>Before listing</td></tr>
+<tr><td>9</td><td>Insurance and account health</td><td>Commercial liability insurance once gross sales exceed US$10,000 in one month; Order Defect Rate under 1%, cancellation rate under 2.5%, late shipment rate under 4%</td><td>Business Solutions Agreement §9 · Account Health dashboard</td><td>After launch</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote><p><b>Do I need a U.S. LLC to sell on Amazon US?</b> No. Amazon’s registration guide says you don’t need to be an LLC or registered business to sell in the Amazon store — select “None, I am an individual” as the business type. A U.S. LLC becomes useful for other reasons (banking, liability, a U.S. presence); its year-1 upkeep is a separate subject, covered in <a href="https://shortsevolve.com/magazine/us-llc-year-1-maintenance-annual-report-2026.html">GEO Magazine Column 06</a> (Korean). The whole order of a Korean SME’s U.S. export is in the <a href="https://shortsevolve.com/guide/us-export-amazon-showroom-llc.html">U.S. export guide</a> (Korean) and its <a href="https://shortsevolve.com/global/guide/us-export-amazon-showroom-llc.html">English edition</a>.</p></blockquote>
+<h2>Which selling plan, and what does it cost?</h2>

@@ -1,0 +1,24 @@
+<tr><td>Expiry</td><td>W-8BEN or W-8BEN-E reaches December 31 of the third year</td><td>Retake the interview; a non-U.S. person who fails to maintain a current W-8 loses selling privileges.</td></tr>
+<tr><td>Copy of the form</td><td>Download the electronic copy at the end of the interview</td><td>Amazon does not send paper copies; keep the copy with your tax records. Amazon never asks for a TIN by email or phone.</td></tr>
+</tbody>
+</table>
+</div>
+<p>If the details do not match IRS records, Amazon emails you and gives you <strong>30 days from the date of that email</strong> to correct them; if the corrected information does not arrive, your Amazon account privileges are suspended. For non-U.S. payees, Amazon files an IRS <strong>Form 1042-S</strong> each year for U.S.-source income; if you consent to electronic delivery, you can retrieve it from your account on or before March 15, otherwise Amazon mails it by March 15. The four mistakes that trigger most of these emails are a misspelled name or TIN, a name that does not match the IRS record, a single-member LLC entering the disregarded entity’s EIN, and answering the effectively connected income question incorrectly.</p>
+<h2>What else is required? — sales tax, product compliance, insurance and account health</h2>
+<p>Four things beyond the tax interview separate a seller who launches cleanly from one who is stopped at the first listing or the first claim.</p>
+<div>
+<table>
+<caption>Table 12. Sales tax, product compliance, insurance and brand registry — what applies to an Amazon US seller (Amazon official pages, checked 2026-12-25)</caption>
+<thead>
+<tr><th>Area</th><th>What applies</th><th>Trigger / note</th></tr>
+</thead>
+<tbody>
+<tr><td>Sales tax (marketplace facilitator)</td><td>Amazon calculates, collects, remits and refunds sales tax on third-party seller transactions destined to states with marketplace facilitator legislation. All states with a sales and use tax have such laws (Missouri from 2023-01-01). Some local jurisdictions are outside it, such as Colorado home rule cities and some Alaska cities and boroughs.</td><td>No separate seller registration is needed for sales Amazon collects; Amazon does not file income or gross receipts tax returns for you.</td></tr>
+<tr><td>Product compliance</td><td>Products must comply with all applicable laws, mandatory standards and Amazon policies. Amazon may request certificates and test reports; CPSC-regulated products need independent third-party testing at a CPSC-accepted laboratory. Children's products (12 or younger) need a Children's Product Certificate (CPC) issued by the manufacturer or importer based on that testing.</td><td>Test reports must be from a production run — pre-production or prototype testing is not accepted. The Compliance Reference Tool lists the documents for each product type.</td></tr>
+<tr><td>Restricted products</td><td>Prohibited products, products restricted in certain regions, and regulated products (for example EPA-registered pesticides) may not be listed or need approval.</td><td>Listing a restricted product can lead to suspension or account closure.</td></tr>
+<tr><td>Commercial liability insurance</td><td>Commercial general, umbrella or excess liability insurance on an occurrence basis; at least US$1,000,000 per occurrence and in aggregate; deductible no more than US$10,000; names “Amazon.com Services LLC and its affiliates and assignees” as additional insureds; insurer rated S&amp;P A- or AM Best A- or better.</td><td>Required within 30 days after gross proceeds exceed US$10,000 in sales in one month on Amazon.com, or if Amazon requests it (Section 9, Amazon Services Business Solutions Agreement).</td></tr>
+<tr><td>Brand Registry</td><td>Free programme with brand protection tools, enhanced product pages and a digital store.</td><td>Requires a pending or registered trademark; Amazon recommends enrolling before listing.</td></tr>
+<tr><td>Product IDs</td><td>A GTIN — usually a UPC, or ISBN, EAN or JAN — ties an offer to the right product detail page.</td><td>A GTIN exemption is possible in rare cases.</td></tr>
+</tbody>
+</table>
+</div>

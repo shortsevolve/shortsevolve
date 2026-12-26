@@ -1,0 +1,11 @@
+<p><strong>Insurance.</strong> Under Section 9 of the Amazon Services Business Solutions Agreement you must obtain and maintain commercial liability insurance within <strong>30 days after exceeding US$10,000 in gross proceeds in sales in one month</strong> on Amazon.com, or when Amazon requests it. The policy must be commercial general, umbrella or excess liability on an occurrence basis, at least <strong>US$1,000,000 per occurrence and in aggregate</strong>, with a deductible no greater than US$10,000, cover all products you list, name “Amazon.com Services LLC and its affiliates and assignees” as additional insureds, and come from an insurer with an S&amp;P A- or AM Best A- rating or better.</p>
+<div>
+<table>
+<caption>Table 13. Account health targets in Seller Central (Amazon Seller Central staff posts, 2025–2026; Amazon account health guide)</caption>
+<thead>
+<tr><th>Metric</th><th>Target</th><th>Window / note</th></tr>
+</thead>
+<tbody>
+<tr><td>Order Defect Rate (ODR)</td><td>Under 1%</td><td>60 days — negative feedback, A-to-z Guarantee claims not denied, credit card chargebacks</td></tr>
+<tr><td>Pre-fulfilment Cancellation Rate (CR)</td><td>Under 2.5%</td><td>7 days — seller-fulfilled orders only</td></tr>
+<tr><td>Late Shipment Rate (LSR)</td><td>Under 4%</td><td>10 days and 30 days — seller-fulfilled orders only</td></tr>

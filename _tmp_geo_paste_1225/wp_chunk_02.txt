@@ -1,0 +1,45 @@
+<p>There is no fee to create a selling account, but you choose a selling plan at sign-up and you pay selling fees on each sale. Amazon has two plans: the <strong>Individual</strong> plan at <strong>US$0.99 per item sold</strong> and the <strong>Professional</strong> plan at <strong>US$39.99 per month</strong>, plus applicable selling fees. You can switch or cancel the plan after registration.</p>
+<div>
+<table>
+<caption>Table 2. Individual versus Professional selling plan (sell.amazon.com, checked 2026-12-25)</caption>
+<thead>
+<tr><th></th><th>Individual plan</th><th>Professional plan</th></tr>
+</thead>
+<tbody>
+<tr><td>Fee</td><td><strong>US$0.99 per item sold</strong> + applicable selling fees</td><td><strong>US$39.99 per month</strong> + applicable selling fees, no matter how many items you sell</td></tr>
+<tr><td>Best for</td><td>New sellers with lower sales volumes (under 40 items per month); casual sellers and a limited product range</td><td>Sellers expecting higher volumes, or who want advertising, brand tools and detailed reports</td></tr>
+<tr><td>Tools</td><td>Essential programs and tools</td><td>100+ programs and tools — bulk listings, brand management tools, detailed sales reports, advertising and more</td></tr>
+<tr><td>Note</td><td>No monthly subscription fee</td><td>Monthly subscription is waived until you list your first product (Amazon seller site, checked 2026-12-25)</td></tr>
+</tbody>
+</table>
+</div>
+<p>On top of the plan fee come <strong>referral fees</strong>. They vary by product category: for every item sold you pay a percentage of the total sales price or a minimum amount, whichever is greater. Amazon’s own summary says most categories fall between <strong>8% and 15%</strong>, and the minimum for most categories is <strong>US$0.30</strong> per item.</p>
+<div>
+<table>
+<caption>Table 3. Referral fee examples from Amazon’s standard selling fee table (checked 2026-12-25)</caption>
+<thead>
+<tr><th>Category</th><th>Referral fee</th><th>Minimum per item</th></tr>
+</thead>
+<tbody>
+<tr><td>Most categories (Amazon summary)</td><td>8% – 15%</td><td>US$0.30</td></tr>
+<tr><td>Home and Kitchen</td><td>15%</td><td>US$0.30</td></tr>
+<tr><td>Beauty, Health and Personal Care</td><td>8% for products US$10.00 or less · 15% above US$10.00</td><td>US$0.30</td></tr>
+<tr><td>Consumer Electronics</td><td>8%</td><td>US$0.30</td></tr>
+<tr><td>Clothing and Accessories</td><td>5% up to US$15.00 · 10% above US$15.00 and up to US$20.00 · 17% above US$20.00</td><td>US$0.30</td></tr>
+<tr><td>Toys and Games</td><td>15%</td><td>US$0.30</td></tr>
+<tr><td>Electronics Accessories</td><td>15% up to US$100.00 · 8% above US$100.00</td><td>US$0.30</td></tr>
+<tr><td>Furniture</td><td>15% up to US$200.00 · 10% above US$200.00</td><td>US$0.30</td></tr>
+<tr><td>Watches</td><td>16% up to US$1,500.00 · 3% above US$1,500.00</td><td>US$0.30</td></tr>
+<tr><td>Everything Else</td><td>15%</td><td>US$0.30</td></tr>
+</tbody>
+</table>
+</div>
+<p>Three details decide the real number. First, the <strong>total sales price</strong> includes the item’s list price as well as shipping and gift-wrapping charges. Second, a product’s <strong>fee category may not be the same</strong> as the category customers see on the store page. Third, media items (books, DVD, music, software, video) add a <strong>US$1.80 closing fee</strong> per item, and optional services such as Fulfillment by Amazon (FBA) and Amazon Ads are charged separately.</p>
+<blockquote><p><b>The monthly fee is not the only fee.</b> Before you price a product, calculate the referral fee for its category, add FBA or shipping cost and any closing fee, and leave room for returns. The fee table is published at <a href="https://sell.amazon.com/pricing">sell.amazon.com/pricing</a> and can change.</p></blockquote>
+<h2>What does Amazon ask for at registration? — five steps and the documents</h2>
+<p>Amazon’s seller registration runs in five steps. Start with an email address different from any Amazon customer account you use, then have a passport or other government-issued ID, your bank details, a credit card and your tax information ready. Amazon says registration can often be completed in a few hours, and the identity check that follows usually takes three business days or less.</p>
+<div>
+<table>
+<caption>Table 4. The five registration steps and the documents each one needs (sell.amazon.com registration guide, checked 2026-12-25)</caption>
+<thead>
+<tr><th>Step</th><th>What you provide</th><th>Notes</th></tr>

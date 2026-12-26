@@ -14,8 +14,8 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFDF8">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>체험 링크 | 쇼츠 에볼브</title>
-<meta name="description" content="쇼츠 에볼브 후불 체험 링크 — 체험 남은 시간을 확인하고, 체험이 끝나기 전에 결제하고 상업적 사용권을 받으세요.">
+<title>미리보기 링크 | 쇼츠 에볼브</title>
+<meta name="description" content="쇼츠 에볼브 무료 미리보기 링크 — 체험 남은 시간을 확인하고, 체험이 끝나기 전에 결제하고 상업적 사용권을 받으세요.">
 <style>
   :root{
     --bg:#FFFDF8; --paper:#FFFFFF; --ink:#1A1712; --ink2:#3D362B; --muted:#6E6555;
@@ -330,7 +330,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <span class="strip-ico" id="stripIco" aria-hidden="true">⏳</span>
       <div class="strip-txt">
         <b id="stripLabel">체험 남은 시간</b>
-        <span id="stripType">15개국어 AI 웹 쇼룸 · 7일 체험</span>
+        <span id="stripType">15개국어 AI 웹 쇼룸 · 무료 미리보기</span>
       </div>
       <span class="strip-clock" id="stripClock" aria-live="polite">D-2 · 00:00:00</span>
       <button class="strip-btn" id="stripPay" type="button">지금 결제하고 사용권 받기 →</button>
@@ -340,10 +340,10 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
 
 <main class="wrap">
   <section class="hero">
-    <p class="hero-kicker" id="heroKicker">TRIAL SHOWROOM · 체험 링크</p>
-    <h1 id="heroTitle">체험 링크</h1>
+    <p class="hero-kicker" id="heroKicker">TRIAL SHOWROOM · 미리보기 링크</p>
+    <h1 id="heroTitle">미리보기 링크</h1>
     <p class="hero-lead" id="heroLead"></p>
-    <p class="hero-link"><span id="trialLinkLabel">내 체험 링크</span> <code dir="ltr" id="heroLink">shortsevolve.com/trial/my-showroom/</code></p>
+    <p class="hero-link"><span id="trialLinkLabel">내 미리보기 링크</span> <code dir="ltr" id="heroLink">shortsevolve.com/trial/my-showroom/</code></p>
   </section>
 
   <section class="pv-sec" aria-label="체험 미리보기">
@@ -355,7 +355,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <div class="pv-inner" id="pvInner"></div>
       <div class="lock" id="lockOverlay" data-mode="modal" hidden>
         <div class="lock-card" id="lockCard" role="alertdialog" aria-modal="true" aria-labelledby="lockTitle" hidden>
-          <p class="lock-kicker" id="lockKicker">체험 기간이 끝났습니다</p>
+          <p class="lock-kicker" id="lockKicker">미리보기 기간이 끝났습니다</p>
           <h2 class="lock-title" id="lockTitle">잠깐만요! 지금 결제하지 않으시면 아래 4가지 혜택이 모두 사라집니다</h2>
           <ul class="perks" id="lockPerks"></ul>
           <p class="lock-grace" id="lockGrace" aria-live="polite"></p>
@@ -391,7 +391,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   </section>
 
   <section class="perks-sec" id="perksSec" aria-labelledby="perksHead" hidden>
-    <p class="pk-kicker" id="perksKicker">체험 기간이 끝났습니다</p>
+    <p class="pk-kicker" id="perksKicker">미리보기 기간이 끝났습니다</p>
     <h2 id="perksHead">잠깐만요! 지금 결제하지 않으시면 아래 4가지 혜택이 모두 사라집니다</h2>
     <ul class="perks big" id="perksList"></ul>
     <div class="pay-grid">
@@ -416,7 +416,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       <a id="footNext" href="https://shortsevolve.com/builder/">넥스트 에볼브</a>
       <a id="footCheck" href="https://shortsevolve.com/check/">AI 추천 진단서 (무료)</a>
     </div>
-    <span id="footNote">이 페이지는 체험 링크입니다 · 체험 중에는 미리보기만 열리고, 원본 HTML·고화질 로고·전체 코드는 결제(입금 확정) 후 1초 만에 열립니다.</span>
+    <span id="footNote">이 페이지는 미리보기 링크입니다 · 미리보기 중에는 미리보기만 열리고, 원본 HTML·고화질 로고·전체 코드는 결제(입금 확정) 후 1초 만에 열립니다.</span>
   </div>
 </footer>
 
@@ -508,7 +508,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   var slugAscii = /^[a-zA-Z0-9][a-zA-Z0-9-]{1,23}$/.test(nameParam) ? nameParam.toLowerCase() : '';
   var slug = slugParam || slugAscii || (type === 'card' ? 'my-card' : 'my-showroom');
   var displayLink = (slugParam || slugAscii) ? ('shortsevolve.com/trial/' + slug + '/') : ('shortsevolve.com/trial/?name=' + nameParam);
-  var durMs = 7 * 24 * 3600 * 1000; /* 전 상품 7일 무료 체험 통일 (명함·쇼룸 공통) */
+  var durMs = 7 * 24 * 3600 * 1000; /* 전 상품 무료 미리보기 통일 (명함·쇼룸 공통) */
   var now0 = Date.now();
   var expAt = parseExp(q.get('exp'));
   var forced = q.get('expired') === '1';
@@ -519,7 +519,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   var isExpired = forced || now0 >= expAt;
   var expExplicit = !!parseExp(q.get('exp'));
   var goldenForced = q.get('golden') === '1';
-  var GOLDEN_MS = (type === 'card' ? 6 : 24) * 3600 * 1000; /* 7일 체험: 명함 = 만료 6시간 전 · 쇼룸 = 만료 24시간 전 */
+  var GOLDEN_MS = (type === 'card' ? 6 : 24) * 3600 * 1000; /* 무료 미리보기: 명함 = 만료 6시간 전 · 쇼룸 = 만료 24시간 전 */
   var GOLDEN_KEY = 'se_trial_golden_seen_v1';
 
   /* ── language picker ── */
@@ -917,8 +917,8 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
 
   /* bank mailto */
   (function setBankMail() {
-    var subj = '[체험 링크 · 입금 확인 요청] ' + brandName + ' · ' + (type === 'card' ? '1호 1+1' : '2호 쇼룸');
-    var body = '체험 링크: https://shortsevolve.com/trial/' + slug + '/\n'
+    var subj = '[미리보기 링크 · 입금 확인 요청] ' + brandName + ' · ' + (type === 'card' ? '1호 1+1' : '2호 쇼룸');
+    var body = '미리보기 링크: https://shortsevolve.com/trial/' + slug + '/\n'
       + '상품: ' + (type === 'card' ? '1호 · 15개국어 디지털 명함 + 5링크 허브 1+1 스타터' : '2호 · 15개국어 AI 웹 쇼룸 (C 블록) 셀프 키트') + '\n'
       + '입금 금액: ' + (type === 'card' ? '99,000원 (부가세 별도 · 해외 US$75)' : '150,000원 (부가세 별도 · 해외 US$110)') + '\n'
       + '입금자명: \n세금계산서 발행 정보(선택): ';
@@ -938,11 +938,11 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     btn.disabled = true; btn.textContent = T.paypalSending;
     msg.hidden = true;
     var payload = {
-      _subject: '[체험 링크 · PayPal USD 결제 요청] ' + brandName + ' · 2호 쇼룸 150,000원',
+      _subject: '[미리보기 링크 · PayPal USD 결제 요청] ' + brandName + ' · 2호 쇼룸 150,000원',
       _gotcha: '',
-      '접수 유형': '체험 링크 만료 · PayPal USD 결제 요청 (2호 쇼룸)',
+      '접수 유형': '미리보기 링크 만료 · PayPal USD 결제 요청 (2호 쇼룸)',
       '브랜드': brandName,
-      '체험 링크': 'https://shortsevolve.com/trial/' + slug + '/',
+      '미리보기 링크': 'https://shortsevolve.com/trial/' + slug + '/',
       '상품': '2호 · 15개국어 AI 웹 쇼룸 (C 블록) 셀프 키트 — 150,000원 (부가세 별도)',
       '이메일': email,
       email: email,
