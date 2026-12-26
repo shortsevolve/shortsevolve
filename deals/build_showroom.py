@@ -5048,10 +5048,10 @@ def render_lineup_html(code):
         L["t_freecheck"], L["d_freecheck"], esc(L["ln_free"]), "", L["ln_cta_free"], cls="ln-free"))
     # STEP 1 · 1만 원 15개국어 디지털 명함 낱개 → 7일 체험 신청 모달(상품 지정)
     if ko:
-        p1_price, p1_sub = px("₩10,000"), "US$9"
+        p1_price, p1_sub = px("₩10,000"), "US$7"
         prod1 = "15개국어 디지털 명함 낱개 (10,000원)"
     else:
-        p1_price, p1_sub = px("$9"), "₩10,000"
+        p1_price, p1_sub = px("$7"), "₩10,000"
         prod1 = L["t_card10"]
     cards.append(_ln_card(
         None, "STEP 1", L["t_card10"], L["d_card10"], p1_price, p1_sub, L["ln_cta_try"], product=prod1))
