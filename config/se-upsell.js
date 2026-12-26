@@ -14,10 +14,12 @@
       k: '1클릭 바로 결제', title: '이 결과, 15개국어로 바로 열기',
       gbar: '무료 미리보기 후 바로 결제 · 7일 내 무료 수정 및 100% 환불 · 부가세 별도',
       go: '바로 결제 →',
+      nv: '네이버페이·카드 바로 결제 →', orpp: '또는 해외 결제 · PayPal',
+      t1: '1개월 9,800원 · US$7', t2: '6개월 54,000원 · US$40', t3: '1년 79,000원 · US$59',
       p1: '10,000원', s1: '부가세 별도 · US$7', n1: '15개국어 전자명함', d1: '맞춤 URL·QR·15개국어 자동 변환',
       p2: '20,000원', s2: '부가세 별도 · US$19', n2: '15개국어 명함 + 5링크허브 1+1', d2: '한 번 결제 · 약정 없음', b2: '가장 많이 선택',
-      p3: '월 9,800원', s3: '부가세 별도 · 연 79,000원(US$59)', n3: '15개국어 AI 상담 챗봇', d3: '24시간 · 15개국어 자동 응대',
-      foot2: '결제 수단 · PayPal(USD) · 국내 계좌이체 · 세금계산서 발행',
+      p3: '월 9,800원', s3: '부가세 별도 · US$7/$40/$59', n3: '15개국어 AI 상담 챗봇', d3: '1개월 9,800원 · 6개월 54,000원 · 1년 79,000원',
+      foot2: '결제 수단 · 네이버페이·카드 · PayPal(USD) · 국내 계좌이체 · 세금계산서 발행',
       mk: '바로 결제', vat: '부가세 별도', mg: '무료 미리보기 후 바로 결제 · 7일 내 무료 수정 및 100% 환불',
       pp: 'PayPal로 지금 결제 ({usd}) →', or: '또는 국내 계좌이체',
       bl: '입금 계좌', bh: '예금주 장시헌', bn: '입금 후 성함·입금자명을 보내 주시면 확인 즉시 시작합니다.',
@@ -34,10 +36,12 @@
       k: '1-CLICK · PAY NOW', title: 'Open this result in 15 languages',
       gbar: 'Free preview, then pay · free fixes within 7 days and a 100% refund · VAT excluded',
       go: 'Pay now →',
+      nv: 'Pay now with Naver Pay · card →', orpp: 'or pay from abroad · PayPal',
+      t1: '1 month 9,800 KRW · US$7', t2: '6 months 54,000 KRW · US$40', t3: '1 year 79,000 KRW · US$59',
       p1: '$7', s1: 'VAT excluded', n1: '15-language digital card', d1: 'Custom URL · QR · auto switch to 15 languages',
       p2: '$19', s2: 'VAT excluded', n2: '15-language card + 5-link hub (1+1)', d2: 'One-time payment · no subscription', b2: 'Most chosen',
-      p3: '$7/mo', s3: 'VAT excluded · $59/yr', n3: '15-language AI consultation chatbot', d3: '24/7 automatic replies in 15 languages',
-      foot2: 'Payment · PayPal (USD) · Korean bank transfer · tax invoice',
+      p3: '$7/mo', s3: 'VAT excluded · US$7/$40/$59', n3: '15-language AI consultation chatbot', d3: '1 month 9,800 · 6 months 54,000 · 1 year 79,000 KRW',
+      foot2: 'Payment · Naver Pay · card · PayPal (USD) · Korean bank transfer · tax invoice',
       mk: 'Pay now', vat: 'VAT excluded', mg: 'Free preview, then pay · free fixes within 7 days and a 100% refund',
       pp: 'Pay now with PayPal ({usd}) →', or: 'or Korean bank transfer',
       bl: 'Bank account', bh: 'Account holder: Siheon Jang', bn: 'After transferring, send your name and the sender name — we start as soon as it is confirmed.',
@@ -54,10 +58,12 @@
       k: '1クリック・今すぐ決済', title: 'この結果を15言語ですぐ開く',
       gbar: '無料プレビューのあとすぐ決済 · 7日以内の無料修正と100%返金 · 税別',
       go: '今すぐ決済 →',
+      nv: 'Naver Pay・カードですぐ決済 →', orpp: 'または海外決済 · PayPal',
+      t1: '1か月 9,800ウォン · US$7', t2: '6か月 54,000ウォン · US$40', t3: '1年 79,000ウォン · US$59',
       p1: '$7', s1: '税別', n1: '15言語のデジタル名刺', d1: '専用URL・QR・15言語に自動切替',
       p2: '$19', s2: '税別', n2: '15言語の名刺 + 5リンクハブ 1+1', d2: '1回払い · 契約なし', b2: '最も選ばれています',
-      p3: '月 $7', s3: '税別 · 年 $59', n3: '15言語AI相談チャットボット', d3: '24時間・15言語で自動応答',
-      foot2: '決済方法 · PayPal(USD) · 韓国国内振込 · 適格請求書発行',
+      p3: '月 $7', s3: '税別 · US$7/$40/$59', n3: '15言語AI相談チャットボット', d3: '1か月 9,800 · 6か月 54,000 · 1年 79,000ウォン',
+      foot2: '決済方法 · Naver Pay・カード · PayPal(USD) · 韓国国内振込 · 適格請求書発行',
       mk: '今すぐ決済', vat: '税別', mg: '無料プレビューのあとすぐ決済 · 7日以内の無料修正と100%返金',
       pp: 'PayPalで今すぐ決済 ({usd}) →', or: 'または韓国国内振込',
       bl: '振込先口座', bh: '口座名義：チャン・シホン', bn: '振込後、お名前と振込名義をご連絡いただければ確認後すぐに開始します。',
@@ -74,10 +80,12 @@
       k: '一键立即付款', title: '用15种语言立刻打开这个结果',
       gbar: '免费预览后即可付款 · 7天内免费修改并100%退款 · 不含税',
       go: '立即付款 →',
+      nv: 'Naver Pay·银行卡 立即付款 →', orpp: '或海外支付 · PayPal',
+      t1: '1个月 9,800韩元 · US$7', t2: '6个月 54,000韩元 · US$40', t3: '1年 79,000韩元 · US$59',
       p1: '$7', s1: '不含税', n1: '15种语言电子名片', d1: '专属网址·二维码·15种语言自动切换',
       p2: '$19', s2: '不含税', n2: '15种语言名片 + 5链接中心 1+1', d2: '一次付款 · 无合约', b2: '最多人选择',
-      p3: '$7/月', s3: '不含税 · 年付 $59', n3: '15种语言 AI 咨询聊天机器人', d3: '24小时·15种语言自动回复',
-      foot2: '支付方式 · PayPal(USD) · 韩国银行转账 · 可开发票',
+      p3: '$7/月', s3: '不含税 · US$7/$40/$59', n3: '15种语言 AI 咨询聊天机器人', d3: '1个月 9,800 · 6个月 54,000 · 1年 79,000韩元',
+      foot2: '支付方式 · Naver Pay·银行卡 · PayPal(USD) · 韩国银行转账 · 可开发票',
       mk: '立即付款', vat: '不含税', mg: '免费预览后即可付款 · 7天内免费修改并100%退款',
       pp: '用 PayPal 立即付款 ({usd}) →', or: '或韩国银行转账',
       bl: '收款账户', bh: '户名：장시헌', bn: '转账后请告知姓名与汇款人姓名，确认后立即开始。',
@@ -94,10 +102,12 @@
       k: '1 CLIC · PAGAR YA', title: 'Abre este resultado en 15 idiomas',
       gbar: 'Vista previa gratis y luego pagas · correcciones gratis en 7 días y reembolso del 100 % · IVA no incluido',
       go: 'Pagar ahora →',
+      nv: 'Pagar con Naver Pay · tarjeta →', orpp: 'o pago internacional · PayPal',
+      t1: '1 mes 9.800 KRW · US$7', t2: '6 meses 54.000 KRW · US$40', t3: '1 año 79.000 KRW · US$59',
       p1: '$7', s1: 'IVA no incluido', n1: 'Tarjeta digital en 15 idiomas', d1: 'URL propia · QR · cambio automático a 15 idiomas',
       p2: '$19', s2: 'IVA no incluido', n2: 'Tarjeta en 15 idiomas + hub de 5 enlaces (1+1)', d2: 'Un solo pago · sin suscripción', b2: 'El más elegido',
-      p3: '$7/mes', s3: 'IVA no incluido · $59 al año', n3: 'Chatbot IA de consultas en 15 idiomas', d3: 'Respuestas automáticas 24 h en 15 idiomas',
-      foot2: 'Pago · PayPal (USD) · transferencia bancaria (Corea) · factura',
+      p3: '$7/mes', s3: 'IVA no incluido · US$7/$40/$59', n3: 'Chatbot IA de consultas en 15 idiomas', d3: '1 mes 9.800 · 6 meses 54.000 · 1 año 79.000 KRW',
+      foot2: 'Pago · Naver Pay · tarjeta · PayPal (USD) · transferencia bancaria (Corea) · factura',
       mk: 'Pagar ahora', vat: 'IVA no incluido', mg: 'Vista previa gratis y luego pagas · correcciones gratis en 7 días y reembolso del 100 %',
       pp: 'Pagar ahora con PayPal ({usd}) →', or: 'o transferencia bancaria (Corea)',
       bl: 'Cuenta bancaria', bh: 'Titular: Siheon Jang', bn: 'Tras transferir, envíanos tu nombre y el del remitente: empezamos en cuanto se confirme.',
@@ -114,10 +124,12 @@
       k: '1 CLIC · PAYER', title: 'Ouvrez ce résultat en 15 langues',
       gbar: 'Aperçu gratuit puis paiement · corrections gratuites sous 7 jours et remboursement à 100 % · hors TVA',
       go: 'Payer maintenant →',
+      nv: 'Payer avec Naver Pay · carte →', orpp: 'ou paiement international · PayPal',
+      t1: '1 mois 9 800 KRW · US$7', t2: '6 mois 54 000 KRW · US$40', t3: '1 an 79 000 KRW · US$59',
       p1: '$7', s1: 'hors TVA', n1: 'Carte de visite numérique en 15 langues', d1: 'URL personnalisée · QR · bascule automatique en 15 langues',
       p2: '$19', s2: 'hors TVA', n2: 'Carte en 15 langues + hub 5 liens (1+1)', d2: 'Paiement unique · sans abonnement', b2: 'Le plus choisi',
-      p3: '7 $/mois', s3: 'hors TVA · 59 $/an', n3: 'Chatbot IA de consultation en 15 langues', d3: 'Réponses automatiques 24/7 en 15 langues',
-      foot2: 'Paiement · PayPal (USD) · virement bancaire (Corée) · facture',
+      p3: '7 $/mois', s3: 'hors TVA · US$7/$40/$59', n3: 'Chatbot IA de consultation en 15 langues', d3: '1 mois 9 800 · 6 mois 54 000 · 1 an 79 000 KRW',
+      foot2: 'Paiement · Naver Pay · carte · PayPal (USD) · virement bancaire (Corée) · facture',
       mk: 'Payer maintenant', vat: 'hors TVA', mg: 'Aperçu gratuit puis paiement · corrections gratuites sous 7 jours et remboursement à 100 %',
       pp: 'Payer maintenant avec PayPal ({usd}) →', or: 'ou virement bancaire (Corée)',
       bl: 'Compte bancaire', bh: 'Titulaire : Siheon Jang', bn: 'Après le virement, envoyez votre nom et celui de l’émetteur : nous démarrons dès confirmation.',
@@ -134,10 +146,12 @@
       k: '1-क्लिक · अभी भुगतान', title: 'इस नतीजे को 15 भाषाओं में खोलें',
       gbar: 'मुफ़्त प्रीव्यू के बाद भुगतान · 7 दिनों में मुफ़्त सुधार और 100% रिफ़ंड · वैट अलग',
       go: 'अभी भुगतान →',
+      nv: 'Naver Pay · कार्ड से भुगतान →', orpp: 'या विदेशी भुगतान · PayPal',
+      t1: '1 माह 9,800 KRW · US$7', t2: '6 माह 54,000 KRW · US$40', t3: '1 वर्ष 79,000 KRW · US$59',
       p1: '$7', s1: 'वैट अलग', n1: '15 भाषाओं का डिजिटल कार्ड', d1: 'कस्टम URL · QR · 15 भाषाओं में ऑटो बदलाव',
       p2: '$19', s2: 'वैट अलग', n2: '15 भाषाओं का कार्ड + 5-लिंक हब 1+1', d2: 'एक बार भुगतान · कोई सदस्यता नहीं', b2: 'सबसे ज़्यादा चुना गया',
-      p3: '$7/माह', s3: 'वैट अलग · $59/वर्ष', n3: '15 भाषाओं का AI सलाह चैटबॉट', d3: '24/7 15 भाषाओं में ऑटो जवाब',
-      foot2: 'भुगतान · PayPal (USD) · कोरियाई बैंक ट्रांसफ़र · इनवॉइस',
+      p3: '$7/माह', s3: 'वैट अलग · US$7/$40/$59', n3: '15 भाषाओं का AI सलाह चैटबॉट', d3: '1 माह 9,800 · 6 माह 54,000 · 1 वर्ष 79,000 KRW',
+      foot2: 'भुगतान · Naver Pay · कार्ड · PayPal (USD) · कोरियाई बैंक ट्रांसफ़र · इनवॉइस',
       mk: 'अभी भुगतान', vat: 'वैट अलग', mg: 'मुफ़्त प्रीव्यू के बाद भुगतान · 7 दिनों में मुफ़्त सुधार और 100% रिफ़ंड',
       pp: 'PayPal से अभी भुगतान ({usd}) →', or: 'या कोरियाई बैंक ट्रांसफ़र',
       bl: 'बैंक खाता', bh: 'खाताधारक: Siheon Jang', bn: 'ट्रांसफ़र के बाद अपना नाम और भेजने वाले का नाम भेजें — पुष्टि होते ही शुरू कर देंगे।',
@@ -154,10 +168,12 @@
       k: '1 KLICK · JETZT ZAHLEN', title: 'Dieses Ergebnis in 15 Sprachen öffnen',
       gbar: 'Kostenlose Vorschau, dann bezahlen · kostenlose Korrektur innerhalb von 7 Tagen und 100 % Rückerstattung · zzgl. MwSt.',
       go: 'Jetzt bezahlen →',
+      nv: 'Mit Naver Pay · Karte bezahlen →', orpp: 'oder Auslandszahlung · PayPal',
+      t1: '1 Monat 9.800 KRW · US$7', t2: '6 Monate 54.000 KRW · US$40', t3: '1 Jahr 79.000 KRW · US$59',
       p1: '$7', s1: 'zzgl. MwSt.', n1: 'Digitale Visitenkarte in 15 Sprachen', d1: 'Eigene URL · QR · automatisch 15 Sprachen',
       p2: '$19', s2: 'zzgl. MwSt.', n2: 'Karte in 15 Sprachen + 5-Link-Hub (1+1)', d2: 'Einmalige Zahlung · kein Abo', b2: 'Am häufigsten gewählt',
-      p3: '$7/Monat', s3: 'zzgl. MwSt. · 59 $/Jahr', n3: 'KI-Beratungschatbot in 15 Sprachen', d3: '24/7 automatische Antworten in 15 Sprachen',
-      foot2: 'Zahlung · PayPal (USD) · Überweisung (Korea) · Rechnung',
+      p3: '$7/Monat', s3: 'zzgl. MwSt. · US$7/$40/$59', n3: 'KI-Beratungschatbot in 15 Sprachen', d3: '1 Monat 9.800 · 6 Monate 54.000 · 1 Jahr 79.000 KRW',
+      foot2: 'Zahlung · Naver Pay · Karte · PayPal (USD) · Überweisung (Korea) · Rechnung',
       mk: 'Jetzt bezahlen', vat: 'zzgl. MwSt.', mg: 'Kostenlose Vorschau, dann bezahlen · kostenlose Korrektur innerhalb von 7 Tagen und 100 % Rückerstattung',
       pp: 'Jetzt mit PayPal bezahlen ({usd}) →', or: 'oder Überweisung (Korea)',
       bl: 'Bankkonto', bh: 'Kontoinhaber: Siheon Jang', bn: 'Nach der Überweisung Name und Überweisernamen senden – wir starten sofort nach Bestätigung.',
@@ -174,10 +190,12 @@
       k: 'نقرة واحدة · ادفع الآن', title: 'افتح هذه النتيجة بـ15 لغة',
       gbar: 'معاينة مجانية ثم الدفع · تعديل مجاني خلال 7 أيام واسترداد 100% · الضريبة غير مشمولة',
       go: 'ادفع الآن ←',
+      nv: 'ادفع عبر Naver Pay · البطاقة ←', orpp: 'أو الدفع الدولي · PayPal',
+      t1: 'شهر واحد 9,800 وون · US$7', t2: '6 أشهر 54,000 وون · US$40', t3: 'سنة واحدة 79,000 وون · US$59',
       p1: '$7', s1: 'الضريبة غير مشمولة', n1: 'بطاقة رقمية بـ15 لغة', d1: 'رابط مخصص · QR · تحويل تلقائي إلى 15 لغة',
       p2: '$19', s2: 'الضريبة غير مشمولة', n2: 'بطاقة بـ15 لغة + مركز 5 روابط (1+1)', d2: 'دفعة واحدة · بلا التزام', b2: 'الأكثر اختيارًا',
-      p3: '$7/شهر', s3: 'الضريبة غير مشمولة · $59 سنويًا', n3: 'روبوت دردشة ذكي للاستشارات بـ15 لغة', d3: 'رد تلقائي على مدار الساعة بـ15 لغة',
-      foot2: 'الدفع · PayPal (USD) · تحويل بنكي (كوريا) · فاتورة',
+      p3: '$7/شهر', s3: 'الضريبة غير مشمولة · US$7/$40/$59', n3: 'روبوت دردشة ذكي للاستشارات بـ15 لغة', d3: 'شهر 9,800 · 6 أشهر 54,000 · سنة 79,000 وون',
+      foot2: 'الدفع · Naver Pay · البطاقة · PayPal (USD) · تحويل بنكي (كوريا) · فاتورة',
       mk: 'ادفع الآن', vat: 'الضريبة غير مشمولة', mg: 'معاينة مجانية ثم الدفع · تعديل مجاني خلال 7 أيام واسترداد 100%',
       pp: 'ادفع الآن عبر PayPal ({usd}) ←', or: 'أو تحويل بنكي (كوريا)',
       bl: 'الحساب البنكي', bh: 'صاحب الحساب: Siheon Jang', bn: 'بعد التحويل أرسل اسمك واسم المحوّل — نبدأ فور التأكيد.',
@@ -194,10 +212,12 @@
       k: '1 CLIQUE · PAGAR AGORA', title: 'Abra este resultado em 15 idiomas',
       gbar: 'Prévia grátis e depois paga · correções grátis em até 7 dias e reembolso de 100% · impostos não incluídos',
       go: 'Pagar agora →',
+      nv: 'Pagar com Naver Pay · cartão →', orpp: 'ou pagamento internacional · PayPal',
+      t1: '1 mês 9.800 KRW · US$7', t2: '6 meses 54.000 KRW · US$40', t3: '1 ano 79.000 KRW · US$59',
       p1: '$7', s1: 'impostos não incluídos', n1: 'Cartão digital em 15 idiomas', d1: 'URL própria · QR · mudança automática para 15 idiomas',
       p2: '$19', s2: 'impostos não incluídos', n2: 'Cartão em 15 idiomas + hub de 5 links (1+1)', d2: 'Pagamento único · sem assinatura', b2: 'O mais escolhido',
-      p3: '$7/mês', s3: 'impostos não incluídos · $59/ano', n3: 'Chatbot de IA para atendimento em 15 idiomas', d3: 'Resposta automática 24 h em 15 idiomas',
-      foot2: 'Pagamento · PayPal (USD) · transferência bancária (Coreia) · nota fiscal',
+      p3: '$7/mês', s3: 'impostos não incluídos · US$7/$40/$59', n3: 'Chatbot de IA para atendimento em 15 idiomas', d3: '1 mês 9.800 · 6 meses 54.000 · 1 ano 79.000 KRW',
+      foot2: 'Pagamento · Naver Pay · cartão · PayPal (USD) · transferência bancária (Coreia) · nota fiscal',
       mk: 'Pagar agora', vat: 'impostos não incluídos', mg: 'Prévia grátis e depois paga · correções grátis em até 7 dias e reembolso de 100%',
       pp: 'Pagar agora com PayPal ({usd}) →', or: 'ou transferência bancária (Coreia)',
       bl: 'Conta bancária', bh: 'Titular: Siheon Jang', bn: 'Após transferir, envie seu nome e o do remetente: começamos assim que confirmado.',
@@ -214,10 +234,12 @@
       k: '1 CLIC · PAGA ORA', title: 'Apri questo risultato in 15 lingue',
       gbar: 'Anteprima gratuita e poi paghi · correzioni gratuite entro 7 giorni e rimborso del 100% · IVA esclusa',
       go: 'Paga ora →',
+      nv: 'Paga con Naver Pay · carta →', orpp: 'o pagamento internazionale · PayPal',
+      t1: '1 mese 9.800 KRW · US$7', t2: '6 mesi 54.000 KRW · US$40', t3: '1 anno 79.000 KRW · US$59',
       p1: '$7', s1: 'IVA esclusa', n1: 'Biglietto da visita digitale in 15 lingue', d1: 'URL personalizzato · QR · cambio automatico in 15 lingue',
       p2: '$19', s2: 'IVA esclusa', n2: 'Biglietto in 15 lingue + hub di 5 link (1+1)', d2: 'Pagamento unico · nessun abbonamento', b2: 'Il più scelto',
-      p3: '$7/mese', s3: 'IVA esclusa · $59/anno', n3: 'Chatbot IA di consulenza in 15 lingue', d3: 'Risposta automatica 24/7 in 15 lingue',
-      foot2: 'Pagamento · PayPal (USD) · bonifico bancario (Corea) · fattura',
+      p3: '$7/mese', s3: 'IVA esclusa · US$7/$40/$59', n3: 'Chatbot IA di consulenza in 15 lingue', d3: '1 mese 9.800 · 6 mesi 54.000 · 1 anno 79.000 KRW',
+      foot2: 'Pagamento · Naver Pay · carta · PayPal (USD) · bonifico bancario (Corea) · fattura',
       mk: 'Paga ora', vat: 'IVA esclusa', mg: 'Anteprima gratuita e poi paghi · correzioni gratuite entro 7 giorni e rimborso del 100%',
       pp: 'Paga ora con PayPal ({usd}) →', or: 'o bonifico bancario (Corea)',
       bl: 'Conto bancario', bh: 'Titolare: Siheon Jang', bn: 'Dopo il bonifico invia nome e nome del mittente: iniziamo appena confermato.',
@@ -234,10 +256,12 @@
       k: 'คลิกเดียว · ชำระเลย', title: 'เปิดผลลัพธ์นี้ใน 15 ภาษา',
       gbar: 'ดูตัวอย่างฟรีก่อนแล้วค่อยจ่าย · แก้ฟรีภายใน 7 วันและคืนเงิน 100% · ราคาไม่รวม VAT',
       go: 'ชำระเลย →',
+      nv: 'ชำระด้วย Naver Pay · บัตร →', orpp: 'หรือชำระจากต่างประเทศ · PayPal',
+      t1: '1 เดือน 9,800 วอน · US$7', t2: '6 เดือน 54,000 วอน · US$40', t3: '1 ปี 79,000 วอน · US$59',
       p1: '$7', s1: 'ไม่รวม VAT', n1: 'นามบัตรดิจิทัล 15 ภาษา', d1: 'URL เฉพาะ · QR · แปลง 15 ภาษาอัตโนมัติ',
       p2: '$19', s2: 'ไม่รวม VAT', n2: 'นามบัตร 15 ภาษา + ลิงก์ฮับ 5 ลิงก์ 1+1', d2: 'จ่ายครั้งเดียว · ไม่มีสัญญา', b2: 'เลือกมากที่สุด',
-      p3: '$7/เดือน', s3: 'ไม่รวม VAT · $59/ปี', n3: 'แชทบอท AI ให้คำปรึกษา 15 ภาษา', d3: 'ตอบอัตโนมัติ 24 ชม. ใน 15 ภาษา',
-      foot2: 'ช่องทางชำระ · PayPal (USD) · โอนธนาคาร (เกาหลี) · ใบกำกับภาษี',
+      p3: '$7/เดือน', s3: 'ไม่รวม VAT · US$7/$40/$59', n3: 'แชทบอท AI ให้คำปรึกษา 15 ภาษา', d3: '1 เดือน 9,800 · 6 เดือน 54,000 · 1 ปี 79,000 วอน',
+      foot2: 'ช่องทางชำระ · Naver Pay · บัตร · PayPal (USD) · โอนธนาคาร (เกาหลี) · ใบกำกับภาษี',
       mk: 'ชำระเลย', vat: 'ไม่รวม VAT', mg: 'ดูตัวอย่างฟรีก่อนแล้วค่อยจ่าย · แก้ฟรีภายใน 7 วันและคืนเงิน 100%',
       pp: 'ชำระเลยผ่าน PayPal ({usd}) →', or: 'หรือโอนผ่านธนาคาร (เกาหลี)',
       bl: 'บัญชีธนาคาร', bh: 'ชื่อบัญชี: Siheon Jang', bn: 'หลังโอนแล้วส่งชื่อและชื่อผู้โอนมาให้ เราจะเริ่มทันทีที่ตรวจสอบแล้ว',
@@ -254,10 +278,12 @@
       k: '1 KLIK · BAYAR SEKARANG', title: 'Buka hasil ini dalam 15 bahasa',
       gbar: 'Pratinjau gratis lalu bayar · perbaikan gratis dalam 7 hari dan refund 100% · belum termasuk PPN',
       go: 'Bayar sekarang →',
+      nv: 'Bayar dengan Naver Pay · kartu →', orpp: 'atau pembayaran internasional · PayPal',
+      t1: '1 bulan 9.800 KRW · US$7', t2: '6 bulan 54.000 KRW · US$40', t3: '1 tahun 79.000 KRW · US$59',
       p1: '$7', s1: 'belum termasuk PPN', n1: 'Kartu nama digital 15 bahasa', d1: 'URL khusus · QR · ubah otomatis 15 bahasa',
       p2: '$19', s2: 'belum termasuk PPN', n2: 'Kartu 15 bahasa + hub 5 tautan (1+1)', d2: 'Bayar sekali · tanpa langganan', b2: 'Paling banyak dipilih',
-      p3: '$7/bln', s3: 'belum termasuk PPN · $59/thn', n3: 'Chatbot AI konsultasi 15 bahasa', d3: 'Jawaban otomatis 24 jam dalam 15 bahasa',
-      foot2: 'Pembayaran · PayPal (USD) · transfer bank (Korea) · faktur',
+      p3: '$7/bln', s3: 'belum termasuk PPN · US$7/$40/$59', n3: 'Chatbot AI konsultasi 15 bahasa', d3: '1 bulan 9.800 · 6 bulan 54.000 · 1 tahun 79.000 KRW',
+      foot2: 'Pembayaran · Naver Pay · kartu · PayPal (USD) · transfer bank (Korea) · faktur',
       mk: 'Bayar sekarang', vat: 'belum termasuk PPN', mg: 'Pratinjau gratis lalu bayar · perbaikan gratis dalam 7 hari dan refund 100%',
       pp: 'Bayar sekarang via PayPal ({usd}) →', or: 'atau transfer bank (Korea)',
       bl: 'Rekening bank', bh: 'Pemilik rekening: Siheon Jang', bn: 'Setelah transfer, kirim nama dan nama pengirim — kami mulai begitu dikonfirmasi.',
@@ -274,10 +300,12 @@
       k: '1 CHẠM · THANH TOÁN NGAY', title: 'Mở kết quả này bằng 15 ngôn ngữ',
       gbar: 'Xem trước miễn phí rồi thanh toán · sửa miễn phí trong 7 ngày và hoàn tiền 100% · chưa gồm VAT',
       go: 'Thanh toán ngay →',
+      nv: 'Thanh toán bằng Naver Pay · thẻ →', orpp: 'hoặc thanh toán quốc tế · PayPal',
+      t1: '1 tháng 9.800 KRW · US$7', t2: '6 tháng 54.000 KRW · US$40', t3: '1 năm 79.000 KRW · US$59',
       p1: '$7', s1: 'chưa gồm VAT', n1: 'Danh thiếp điện tử 15 ngôn ngữ', d1: 'URL riêng · QR · tự chuyển 15 ngôn ngữ',
       p2: '$19', s2: 'chưa gồm VAT', n2: 'Danh thiếp 15 ngôn ngữ + hub 5 liên kết (1+1)', d2: 'Thanh toán một lần · không ràng buộc', b2: 'Được chọn nhiều nhất',
-      p3: '$7/tháng', s3: 'chưa gồm VAT · $59/năm', n3: 'Chatbot AI tư vấn 15 ngôn ngữ', d3: 'Tự trả lời 24/7 bằng 15 ngôn ngữ',
-      foot2: 'Thanh toán · PayPal (USD) · chuyển khoản ngân hàng (Hàn Quốc) · hóa đơn',
+      p3: '$7/tháng', s3: 'chưa gồm VAT · US$7/$40/$59', n3: 'Chatbot AI tư vấn 15 ngôn ngữ', d3: '1 tháng 9.800 · 6 tháng 54.000 · 1 năm 79.000 KRW',
+      foot2: 'Thanh toán · Naver Pay · thẻ · PayPal (USD) · chuyển khoản ngân hàng (Hàn Quốc) · hóa đơn',
       mk: 'Thanh toán ngay', vat: 'chưa gồm VAT', mg: 'Xem trước miễn phí rồi thanh toán · sửa miễn phí trong 7 ngày và hoàn tiền 100%',
       pp: 'Thanh toán ngay bằng PayPal ({usd}) →', or: 'hoặc chuyển khoản ngân hàng (Hàn Quốc)',
       bl: 'Tài khoản ngân hàng', bh: 'Chủ tài khoản: Siheon Jang', bn: 'Sau khi chuyển khoản, gửi tên và tên người chuyển — chúng tôi bắt đầu ngay khi xác nhận.',
@@ -294,10 +322,12 @@
       k: '1 KLIK · NU BETALEN', title: 'Open dit resultaat in 15 talen',
       gbar: 'Gratis voorbeeld, dan betalen · gratis correcties binnen 7 dagen en 100% terugbetaling · excl. btw',
       go: 'Nu betalen →',
+      nv: 'Betalen met Naver Pay · kaart →', orpp: 'of internationaal betalen · PayPal',
+      t1: '1 maand 9.800 KRW · US$7', t2: '6 maanden 54.000 KRW · US$40', t3: '1 jaar 79.000 KRW · US$59',
       p1: '$7', s1: 'excl. btw', n1: 'Digitale kaart in 15 talen', d1: 'Eigen URL · QR · automatisch 15 talen',
       p2: '$19', s2: 'excl. btw', n2: 'Kaart in 15 talen + 5-link-hub (1+1)', d2: 'Eenmalige betaling · geen abonnement', b2: 'Meest gekozen',
-      p3: '$7/mnd', s3: 'excl. btw · $59/jr', n3: 'AI-advieschatbot in 15 talen', d3: '24/7 automatisch antwoord in 15 talen',
-      foot2: 'Betaling · PayPal (USD) · bankoverschrijving (Korea) · factuur',
+      p3: '$7/mnd', s3: 'excl. btw · US$7/$40/$59', n3: 'AI-advieschatbot in 15 talen', d3: '1 maand 9.800 · 6 maanden 54.000 · 1 jaar 79.000 KRW',
+      foot2: 'Betaling · Naver Pay · kaart · PayPal (USD) · bankoverschrijving (Korea) · factuur',
       mk: 'Nu betalen', vat: 'excl. btw', mg: 'Gratis voorbeeld, dan betalen · gratis correcties binnen 7 dagen en 100% terugbetaling',
       pp: 'Nu betalen met PayPal ({usd}) →', or: 'of bankoverschrijving (Korea)',
       bl: 'Bankrekening', bh: 'Rekeninghouder: Siheon Jang', bn: 'Stuur na de overschrijving je naam en de naam van de verzender — we starten zodra het is bevestigd.',
@@ -319,10 +349,16 @@
   var BANK_HOLDER = '장시헌';
 
   /* 상품 3칸 — 확정된 울타리 가격만 (10,000원 / 20,000원 / 월 9,800원) */
+  var STORE = 'https://smartstore.naver.com/shortsevolve/products/';
   var PRODUCTS = {
-    card15: { idx: 1, usd: 'US$7', amount: '7.00', item: 'Shorts Evolve - 15-Language Digital Business Card (US$7)', href: '/card/', pv: 'pvCard' },
-    kit: { idx: 2, usd: 'US$19', amount: '19.00', item: 'Shorts Evolve - 15-Language Digital Card + 5-Link Hub 1+1 (Self Kit) (US$19)', href: '/hub/', pv: 'pvHub' },
-    chatbot: { idx: 3, usd: 'US$7', amount: '7.00', item: 'Shorts Evolve - 15-Language 3-in-1 Consultation Chatbot - 1-Month Plan (US$7 monthly)', href: '/chatbot/', pv: 'pvBot' }
+    card15: { idx: 1, usd: 'US$7', amount: '7.00', item: 'Shorts Evolve - 15-Language Digital Business Card (US$7)', href: '/card/', pv: 'pvCard', nv: STORE + '13978434789' },
+    kit: { idx: 2, usd: 'US$19', amount: '19.00', item: 'Shorts Evolve - 15-Language Digital Card + 5-Link Hub 1+1 (Self Kit) (US$19)', href: '/hub/', pv: 'pvHub', nv: STORE + '13978437487' },
+    chatbot: { idx: 3, usd: 'US$7', amount: '7.00', item: 'Shorts Evolve - 15-Language 3-in-1 Consultation Chatbot - 1-Month Plan (US$7 monthly)', href: '/chatbot/', pv: 'pvBot', nv: STORE + '13978442383',
+      tiers: [
+        { usd: 'US$7', amount: '7.00', item: 'Shorts Evolve - 15-Language 3-in-1 Consultation Chatbot - 1-Month Plan (US$7 monthly)' },
+        { usd: 'US$40', amount: '40.00', item: 'Shorts Evolve - 15-Language 3-in-1 Consultation Chatbot - 6-Month Plan (US$40)' },
+        { usd: 'US$59', amount: '59.00', item: 'Shorts Evolve - 15-Language 3-in-1 Consultation Chatbot - 12-Month Plan (US$59)' }
+      ] }
   };
 
   function lang() {
@@ -404,6 +440,13 @@
     });
     return modal;
   }
+  function tierBox(t, p) {
+    var h = '<div class="su-tierbox">';
+    for (var k = 0; k < p.tiers.length; k++) {
+      h += '<div class="su-tierrow' + (k === p.tiers.length - 1 ? ' su-hot' : '') + '">' + esc(t['t' + (k + 1)]) + '</div>';
+    }
+    return h + '</div>';
+  }
   function mailHref(t, p) {
     var idx = p.idx;
     var subj = '[주문] ' + t['n' + idx] + ' · ' + t['p' + idx] + ' — 입금 확인 요청';
@@ -426,7 +469,12 @@
         '<h3 id="suMTitle">' + esc(t['n' + idx]) + '</h3>' +
         '<p class="su-mprice"><b>' + esc(t['p' + idx]) + '</b><span>' + esc(t.vat) + '</span></p>' +
         '<p class="su-mg">' + esc(t.mg) + '</p>' +
-        '<a class="su-pay su-paypp" data-su-pp href="' + esc(paypalUrl(p)) + '" target="_blank" rel="noopener noreferrer">' + esc(t.pp.replace('{usd}', p.usd)) + '</a>' +
+        '<a class="su-pay su-paynv" data-su-nv href="' + esc(p.nv) + '" target="_blank" rel="noopener noreferrer">' + esc(t.nv) + '</a>' +
+        (p.tiers ? tierBox(t, p) : '') +
+        '<p class="su-or"><span>' + esc(t.orpp) + '</span></p>' +
+        (p.tiers
+          ? '<div class="su-tierlinks">' + p.tiers.map(function (ti, k) { return '<a class="su-tierpp" data-su-pp href="' + esc(paypalUrl(ti)) + '" target="_blank" rel="noopener noreferrer">' + esc(t['t' + (k + 1)]) + ' →</a>'; }).join('') + '</div>'
+          : '<a class="su-pay su-paypp" data-su-pp href="' + esc(paypalUrl(p)) + '" target="_blank" rel="noopener noreferrer">' + esc(t.pp.replace('{usd}', p.usd)) + '</a>') +
         '<p class="su-or"><span>' + esc(t.or) + '</span></p>' +
         '<div class="su-bank">' +
           '<div class="su-brow"><span class="su-bl">' + esc(t.bl) + '</span><b dir="ltr">' + BANK_NAME + ' ' + BANK_NUM + '</b>' +
@@ -443,8 +491,10 @@
     document.documentElement.style.overflow = 'hidden';
     var x = modal.querySelector('.su-mx'); if (x) { try { x.focus(); } catch (e) {} }
     try { if (typeof gtag === 'function') gtag('event', 'su_pay_open', { item: id, page: location.pathname }); } catch (e2) {}
-    var pp = modal.querySelector('.su-paypp');
-    if (pp) pp.addEventListener('click', function () { try { if (typeof gtag === 'function') gtag('event', 'su_pay_click', { item: id, method: 'paypal' }); } catch (e3) {} });
+    var pps = modal.querySelectorAll('.su-paypp, .su-tierpp');
+    for (var pk = 0; pk < pps.length; pk++) pps[pk].addEventListener('click', function () { try { if (typeof gtag === 'function') gtag('event', 'su_pay_click', { item: id, method: 'paypal' }); } catch (e3) {} });
+    var nvb = modal.querySelector('.su-paynv');
+    if (nvb) nvb.addEventListener('click', function () { try { if (typeof gtag === 'function') gtag('event', 'su_pay_click', { item: id, method: 'naverpay' }); } catch (e4) {} });
     var bk = modal.querySelector('.su-paybk');
     if (bk) bk.addEventListener('click', function () { try { if (typeof gtag === 'function') gtag('event', 'su_pay_click', { item: id, method: 'bank' }); } catch (e4) {} });
   }
