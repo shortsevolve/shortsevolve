@@ -223,5 +223,27 @@
     for (var k = 0; k < KEYS.length; k++) o[KEYS[k]] = arr[k] != null ? arr[k] : T.en[k];
     STR[l] = o;
   }
+  /* 4색 테마 스위치 라벨 (#118575 · #118588): 연한 그린 · 딥 그린 · 크림 골드 · 연한 핑크 */
+  var TH = {
+    ko: ['연한 그린', '딥 그린', '크림 골드', '연한 핑크', '채팅창 색 테마'],
+    en: ['Light green', 'Deep green', 'Cream gold', 'Soft pink', 'Chat color theme'],
+    ja: ['ライトグリーン', 'ディープグリーン', 'クリームゴールド', 'ソフトピンク', 'チャットの配色テーマ'],
+    zh: ['浅绿色', '深绿色', '奶油金色', '柔和粉色', '聊天配色主题'],
+    es: ['Verde claro', 'Verde profundo', 'Crema dorado', 'Rosa suave', 'Tema de color del chat'],
+    fr: ['Vert clair', 'Vert profond', 'Crème doré', 'Rose poudré', 'Thème de couleur du chat'],
+    hi: ['हल्का हरा', 'गहरा हरा', 'क्रीम गोल्ड', 'सॉफ्ट पिंक', 'चैट रंग थीम'],
+    de: ['Hellgrün', 'Dunkelgrün', 'Cremegold', 'Zartrosa', 'Chat-Farbthema'],
+    ar: ['أخضر فاتح', 'أخضر داكن', 'كريمي ذهبي', 'وردي ناعم', 'سمة ألوان الدردشة'],
+    pt: ['Verde claro', 'Verde escuro', 'Creme dourado', 'Rosa suave', 'Tema de cor do chat'],
+    it: ['Verde chiaro', 'Verde scuro', 'Crema oro', 'Rosa pastello', 'Tema colori della chat'],
+    th: ['เขียวอ่อน', 'เขียวเข้ม', 'ครีมโกลด์', 'ชมพูอ่อน', 'ธีมสีแชท'],
+    id: ['Hijau muda', 'Hijau tua', 'Krem emas', 'Merah muda lembut', 'Tema warna chat'],
+    vi: ['Xanh nhạt', 'Xanh đậm', 'Kem vàng', 'Hồng nhạt', 'Chủ đề màu trò chuyện'],
+    nl: ['Lichtgroen', 'Diepgroen', 'Crèmegoud', 'Zachtroze', 'Chat-kleurenthema']
+  };
+  for (var ti = 0; ti < LANGS.length; ti++) {
+    var tl = LANGS[ti], tv = TH[tl] || TH.en;
+    STR[tl]['th.light'] = tv[0]; STR[tl]['th.deep'] = tv[1]; STR[tl]['th.cream'] = tv[2]; STR[tl]['th.pink'] = tv[3]; STR[tl]['th.aria'] = tv[4];
+  }
   window.SE_LIVE_I18N = { LANGS: LANGS, NATIVE: NATIVE, SPEECH: SPEECH, KEYS: KEYS, STR: STR };
 })();
