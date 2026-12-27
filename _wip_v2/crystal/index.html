@@ -301,6 +301,11 @@
   .avatar.photo img{ width: 100%; height: 100%; object-fit: cover; filter: none; }
   .avatar .initials{ font-size: 34px; font-weight: 800; letter-spacing: -.02em; color: var(--act-ink); line-height: 1; }
   .avatar::after{ content:''; position:absolute; inset:0; background: linear-gradient(130deg, rgba(255,255,255,.55), transparent 38%); pointer-events:none; }
+  /* 아바타 탭 → 한화면 전환 (2026-12-27 #123546) — 커서·확대 터치감·포커스 링 */
+  .avatar{ cursor: pointer; -webkit-user-select: none; user-select: none; transition: transform .18s cubic-bezier(.2,.8,.2,1); }
+  @media (hover: hover){ .avatar:hover{ transform: scale(1.03); } }
+  .avatar:active{ transform: scale(1.03); }
+  .avatar:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
 
   .org{ font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
   .name{ font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.14; margin: 5px 0 2px; word-break: keep-all; }
@@ -691,7 +696,7 @@
           <i class="prism" aria-hidden="true"></i>
           <span class="badge" id="cardBadge"></span>
           <div class="cf-in">
-            <div class="avatar" id="avatar"></div>
+            <div class="avatar" id="avatar" role="button" tabindex="0" data-i18n-aria="fsToggleAria"></div>
             <div class="org" id="cOrg"></div>
             <h1 class="name" id="cName"></h1>
             <div class="role" id="cTitle"></div>
@@ -1210,6 +1215,14 @@
     var b = $('fsToggle');
     if (b) b.setAttribute('aria-pressed', full ? 'true' : 'false');
   }
+  /* 보기 방식 전환 한 곳 — [✨ 한화면] 토글·아바타 클릭 공용 */
+  function setLayout(mode) {
+    state.layout = mode === 'full' ? 'full' : 'card';
+    setFlip(false);
+    resetTilt();
+    paintLayout();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
   function paintLayoutOpts() {
     var opts = document.querySelectorAll('#fLayoutOpts .lopt');
     for (var i = 0; i < opts.length; i++) opts[i].setAttribute('aria-pressed', opts[i].getAttribute('data-lo') === layoutSel ? 'true' : 'false');
@@ -1655,11 +1668,19 @@
 
     // [✨ 한화면] 토글 — 내용은 그대로, 배열과 배경만 즉시 전환
     $('fsToggle').addEventListener('click', function () {
-      state.layout = state.layout === 'full' ? 'card' : 'full';
-      setFlip(false);
-      resetTilt();
-      paintLayout();
-      try { window.scrollTo(0, 0); } catch (e) {}
+      setLayout(state.layout === 'full' ? 'card' : 'full');
+    });
+    // 아바타(사진/로고) 클릭 → QR 뒤집기 대신 즉시 한 화면 풀스크린 (#123546)
+    $('avatar').addEventListener('click', function (e) {
+      e.stopPropagation();
+      setLayout('full');
+    });
+    $('avatar').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        setLayout('full');
+      }
     });
     // 풀스크린 연락 버튼 — 연락처 저장 · QR 모달 · @카톡 복사
     $('fsView').addEventListener('click', function (e) {
