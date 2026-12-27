@@ -443,7 +443,7 @@
       .nx-step-head em { flex-basis: 100%; }
     }@media (max-width: 640px){
     }/* ══════════════════════════════════════════════════════════
-       v6 · 모바일 1순위 최적화 (루나 ⑧)
+       v6 · 모바일 1순위 최적화
        ① iOS Safari 입력 확대 방지(16px+) ② 하단 바 안전영역·44px 터치
        ③ C 블록 모바일 동선 ④ D 탭 가격 선명 표시
        ══════════════════════════════════════════════════════════ */
@@ -503,7 +503,7 @@
       .toast { bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     }/* ══════════════════════════════════════════════════════════
        v7 · 하이엔드 UI/UX 고도화 (2026-12-21) — 스노우·일렉트릭 블루 + 4색 큐브
-       · 고정 팔레트(테크 화이트 × 코발트 블루) / 루나⑦ 확정 카피 / 루나⑧ 모바일 16px·44px·safe-area
+       · 고정 팔레트(테크 화이트 × 코발트 블루) / 확정 카피 / 모바일 16px·44px·safe-area
        ══════════════════════════════════════════════════════════ */
     :root{
       --ring-blue: rgba(29, 78, 216, .24);
@@ -653,7 +653,7 @@
     .nx-optline{ margin: 6px auto 0; max-width: 860px; text-align: center; font-size: 11.5px; line-height: 1.6; color: var(--muted); font-weight: 600; }
     .nx-optline a{ color: var(--blue, #1D4ED8); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 
-    /* 2026-12-26 루나 ㉚차 M3·M4 — 모바일 390px 가로 넘침·큐브 카드 제목 잘림 수정 */
+    /* 2026-12-26 M3·M4 — 모바일 390px 가로 넘침·큐브 카드 제목 잘림 수정 */
     .nx-bar-in{ max-width:100%; flex-wrap:wrap; }
     .nx-bar-actions .pay-btn{ min-width:0; flex:1 1 auto; white-space:normal; line-height:1.25; }
     .nx-cube strong{ word-break:break-word; overflow-wrap:anywhere; }
@@ -1653,7 +1653,7 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
     <p class="privacy-note">🔐 체험·미리보기는 이 브라우저 안에서만 동작하며 입력값은 어디에도 저장·전송되지 않습니다. (C 블록 무료 미리보기 시작일만 이 브라우저에 저장됩니다.) 주문서를 보내기 전에는 금액이 청구되지 않습니다. <a href="../privacy/" style="text-decoration:underline;text-underline-offset:2px">개인정보처리방침</a> · <a href="../terms/" style="text-decoration:underline;text-underline-offset:2px">이용약관</a></p>
   </section>
 
-  <!-- 무한 순환 엔진 · 후기 → 3장 티켓 (config/se-viral-loop.js) -->
+  <!-- 후기 → 3장 티켓 위젯 (config/se-viral-loop.js) -->
   <div data-se-viral-loop data-track="general"></div>
 </main>
 
