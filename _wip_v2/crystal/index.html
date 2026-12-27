@@ -25,7 +25,7 @@
 <link rel="preload" href="/_wip_v2/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/_wip_v2/crystal/crystal-i18n.js?v=20261228a"></script>
+<script src="/_wip_v2/crystal/crystal-i18n.js?v=20261228b"></script>
 <script>
 /* PWA (2026-12-27) — 네이티브 설치 창(beforeinstallprompt) 미리 잡아 두고, 서비스 워커를 등록한다 */
 window.__seInstallPrompt = null;
@@ -745,6 +745,23 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .price-name{ font-size: 12.5px; font-weight: 800; line-height: 1.35; word-break: keep-all; }
   .price-note{ font-size: 10.5px; color: var(--muted); margin-top: 1px; }
   .price-val{ flex: none; font-size: 16px; font-weight: 800; color: var(--accent); white-space: nowrap; letter-spacing: -.01em; }
+
+  /* ══ 결제 게이트 모달 (Paywall · 10,000원) — 2026-12-28 회장님 지시: 꾸미기·미리보기는 무료, 저장·공유·QR·앱설치는 결제/주문번호 확인 뒤 ══ */
+  .pay-card{ padding-bottom: 16px; }
+  .pay-card .m-sub{ font-size: 13px; line-height: 1.5; margin-bottom: 12px; }
+  .pay-ref{ margin: -4px 0 10px; padding: 8px 10px; border-radius: 12px; background: var(--code-bg); border: 1px dashed var(--accent); color: var(--accent); font-size: 11.5px; font-weight: 800; line-height: 1.4; text-align: center; word-break: break-all; }
+  .pay-ref[hidden]{ display: none; }
+  .pay-store-btn{ display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border-radius: 15px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); font-family: inherit; font-size: 14.5px; font-weight: 800; line-height: 1.25; text-align: center; text-decoration: none; padding: 8px 10px; word-break: keep-all; cursor: pointer; box-shadow: 0 12px 26px var(--glow); }
+  .pay-store-btn:active{ transform: scale(.98); }
+  .pay-have-btn{ display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; margin-top: 8px; border-radius: 14px; border: 1.5px solid var(--accent); background: var(--act-bg); color: var(--accent); font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1.25; text-align: center; padding: 6px 10px; word-break: keep-all; cursor: pointer; }
+  .pay-have-btn:active{ transform: scale(.98); }
+  .pay-order{ margin-top: 10px; padding: 10px 11px; border-radius: 14px; background: var(--code-bg); border: 1px solid var(--line); text-align: start; }
+  .pay-order[hidden]{ display: none; }
+  .pay-order-note{ margin: 0 0 6px; font-size: 11.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+  .pay-order-inp{ width: 100%; }
+  .pay-order-msg{ margin: 6px 0 0; font-size: 11.5px; font-weight: 800; line-height: 1.4; color: var(--accent); word-break: keep-all; }
+  .pay-order-msg.err{ color: #C0392B; }
+  .pay-order-ok{ width: 100%; min-height: 44px; margin-top: 7px; border-radius: 12px; font-size: 13px; }
   @media (max-width: 374px){ .brand b{ letter-spacing: .08em; font-size: 12px; } .btn-share{ padding: 6px 9px 6px 8px; } }
 
   @media (max-width: 359px){
@@ -1055,6 +1072,28 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   </div>
 </div>
 
+<!-- ══ 결제 게이트 모달 (Paywall · 10,000원) — 2026-12-28 ══
+     · 미결제 신규 제작자가 [저장]·[보내기]·[QR]·[앱으로 깔기]를 누르면 열린다
+     · 버튼 1: 스마트스토어(네이버페이) 10,000원 결제 → 새 탭
+     · 버튼 2: 이미 스마트스토어에서 결제한 손님 — 주문번호(8자리 이상 숫자·영문) 확인 시 즉시 통과(2중 결제 차단) -->
+<div class="modal" id="payModal">
+  <div class="mcard info-card pay-card" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <div class="info-kicker">CRYSTAL COMPLETE · ₩10,000</div>
+    <h2 id="payTitle" data-i18n="payTitle"></h2>
+    <p class="m-sub" id="payMsg" data-i18n="payMsg"></p>
+    <p class="pay-ref" id="payRef" hidden></p>
+    <a class="pay-store-btn" id="payStoreBtn" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore"></a>
+    <button type="button" class="pay-have-btn" id="payHaveBtn" data-i18n="payBtnHave"></button>
+    <div class="pay-order" id="payOrderBox" hidden>
+      <p class="pay-order-note" data-i18n="payOrderNote"></p>
+      <input class="inp pay-order-inp" id="payOrderNo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="payOrderPh" data-i18n-aria="payOrderPh">
+      <p class="pay-order-msg" id="payOrderMsg" role="status" aria-live="polite"></p>
+      <button type="button" class="btn-solid pay-order-ok" id="payOrderBtn" data-i18n="payOrderBtn"></button>
+    </div>
+    <button type="button" class="m-close" id="payClose" data-i18n="cancel"></button>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -1068,6 +1107,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var I18N = window.CRYSTAL_I18N || {};
   var OWN_KEY = 'se_crystal_own_v1';
   var LANG_KEY = 'se_crystal_lang';
+  var PAID_KEY = 'se_crystal_paid_v1';   /* 2026-12-28 결제 게이트 — 주문번호 확인 기록(기기별) */
+  var PAY_STORE_URL = 'https://smartstore.naver.com/shortsevolve/products/13978434789';   /* 크리스탈 완전체 10,000원 (실제 스마트스토어 상품 ID) */
   var TYPE_KEYS = [['instagram', 'ltInstagram'], ['youtube', 'ltYoutube'], ['x', 'ltX'], ['tiktok', 'ltTiktok'], ['facebook', 'ltFacebook'], ['threads', 'ltThreads'], ['store', 'ltStore'], ['homepage', 'ltHomepage'], ['blog', 'ltBlog'], ['kakao', 'ltKakao'], ['chat', 'ltChat'], ['booking', 'ltBooking'], ['coupang', 'ltCoupang'], ['link', 'ltLink']];
   var ICON_NAMES = ['instagram', 'youtube', 'x', 'tiktok', 'facebook', 'threads', 'store', 'homepage', 'blog', 'kakao', 'chat', 'booking', 'coupang', 'link'];
   /* 링크 입력 1박스 아래 플랫폼 칩 12종 — 누르면 제목·아이콘이 세팅되고 주소 입력칸으로 포커스가 간다 */
@@ -1216,6 +1257,110 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     return (o && o.id === id && o.key) ? String(o.key) : '';
   }
 
+  /* ── 결제 게이트(2026-12-28) — 꾸미기·미리보기는 100% 무료, 저장·공유·QR·앱설치는 결제/주문번호 확인 뒤 ──
+     · 통과: ① 주문번호 확인 완료(localStorage) ② 이미 발행된 명함(?id=… 열람·공유·QR·앱설치) ③ 기존 소유자(ownerKey 보유)
+     · 미결제 신규 체험자: 결제 모달 → [네이버페이 10,000원 결제] 또는 [이미 스마트스토어에서 결제했어요 → 주문번호] */
+  var payPending = null;
+  var payTimer = null;
+  function loadPaid() {
+    try { var o = JSON.parse(localStorage.getItem(PAID_KEY) || 'null'); return (o && o.orderNo) ? o : null; } catch (e) { return null; }
+  }
+  function isPaid() { return !!loadPaid(); }
+  function markPaid(orderNo) {
+    try { localStorage.setItem(PAID_KEY, JSON.stringify({ orderNo: String(orderNo || ''), ts: Date.now(), product: '13978434789' })); } catch (e) {}
+  }
+  function payAllowed() {
+    if (isPaid()) return true;
+    if (state.mode === 'card' && state.id) return true;
+    var o = loadOwn();
+    if (o && o.id && o.key) return true;
+    return false;
+  }
+  /* 저장(수정)은 한 겹 더 — 남의 ?id= 명함을 열어 둔 남이 새 명함을 저장하는 경우까지 막는다 */
+  function payAllowedForSave() {
+    if (isPaid()) return true;
+    if (editingId && editingKey) return true;
+    var o = loadOwn();
+    if (o && o.id && o.key) return true;
+    return false;
+  }
+  function payGate(action) {
+    if (payAllowed()) { action(); return true; }
+    payPending = action;
+    openPaywall();
+    return false;
+  }
+  function paintPayRef() {
+    var el = $('payRef'); if (!el) return;
+    var ref = (typeof window.seGetRef === 'function') ? String(window.seGetRef() || '') : '';
+    if (!ref) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = (t().payRefTpl || 'Partner code: {ref}').replace('{ref}', ref);
+  }
+  function resetPayOrder() {
+    var box = $('payOrderBox'); if (box) box.hidden = true;
+    var inp = $('payOrderNo'); if (inp) inp.value = '';
+    var msg = $('payOrderMsg'); if (msg) { msg.textContent = ''; msg.className = 'pay-order-msg'; }
+    if (payTimer) { clearTimeout(payTimer); payTimer = null; }
+  }
+  function openPaywall() {
+    menuClose();
+    resetPayOrder();
+    paintPayRef();
+    var st = $('payStoreBtn');
+    if (st) st.setAttribute('href', PAY_STORE_URL);
+    $('payModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePaywall() {
+    $('payModal').classList.remove('open');
+    payPending = null;
+    if (payTimer) { clearTimeout(payTimer); payTimer = null; }
+    if (!anyModalOpen() && !$('makerMask').classList.contains('open')) document.body.style.overflow = '';
+  }
+  function showPayOrderBox() {
+    $('payOrderBox').hidden = false;
+    try { $('payOrderNo').focus(); } catch (e) {}
+  }
+  function normOrderNo(v) { return String(v == null ? '' : v).replace(/[\s\-]/g, ''); }
+  function validOrderNo(v) { return /^[A-Za-z0-9]{8,}$/.test(v); }
+  function completePayOrder() {
+    var d = t();
+    var msg = $('payOrderMsg');
+    var raw = normOrderNo($('payOrderNo').value);
+    if (payTimer) { clearTimeout(payTimer); payTimer = null; }
+    if (!validOrderNo(raw)) {
+      msg.textContent = d.payOrderErr || '';
+      msg.className = 'pay-order-msg err';
+      try { $('payOrderNo').focus(); } catch (e) {}
+      return;
+    }
+    markPaid(raw);
+    msg.textContent = d.payOrderOk || '';
+    msg.className = 'pay-order-msg';
+    toast(d.payOrderOk || '');
+    var act = payPending;
+    payPending = null;
+    $('payModal').classList.remove('open');
+    if (payTimer) { clearTimeout(payTimer); payTimer = null; }
+    if (!anyModalOpen() && !$('makerMask').classList.contains('open')) document.body.style.overflow = '';
+    if (act) { try { act(); } catch (e) {} }
+  }
+  /* 주문번호 입력 — 8자리 이상 숫자·영문이면 '주문번호 확인 완료!' 표시 후 잠시 뒤 자동 확인(입력 중에 8자리에서 끊지 않는다) */
+  function onPayOrderInput() {
+    var msg = $('payOrderMsg');
+    var raw = normOrderNo($('payOrderNo').value);
+    if (payTimer) { clearTimeout(payTimer); payTimer = null; }
+    if (validOrderNo(raw)) {
+      msg.textContent = t().payOrderOk || '';
+      msg.className = 'pay-order-msg';
+      payTimer = setTimeout(function () { payTimer = null; completePayOrder(); }, 700);
+    } else {
+      msg.textContent = '';
+      msg.className = 'pay-order-msg';
+    }
+  }
+
   /* ── QR ── */
   function makeQR(text, cell) {
     try {
@@ -1257,6 +1402,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     }
     $('themeName').textContent = d[THEME_LABEL_KEY[state.theme]] || '';
     paintLinkBox();
+    paintPayRef();
   }
 
   /* ── 언어 바 ── */
@@ -1499,6 +1645,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     for (var i = 0; i < opts.length; i++) opts[i].setAttribute('aria-pressed', opts[i].getAttribute('data-lo') === layoutSel ? 'true' : 'false');
   }
   function openQrModal() {
+    payGate(qrModalNow);
+  }
+  function qrModalNow() {
     $('qrModal').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -1569,6 +1718,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     } else { legacyCopy(txt); done(); }
   }
   function doShare() {
+    payGate(shareNow);
+  }
+  function shareNow() {
     var url = publicUrl(), d = t();
     var fallback = function () { copyText(url, d.shareCopiedToast || d.copied || 'Copied'); };
     if (navigator.share) {
@@ -1649,6 +1801,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if (howto) howto.hidden = has;
   }
   function doInstall() {
+    payGate(installNow);
+  }
+  function installNow() {
     menuClose();
     var p = window.__seInstallPrompt;
     if (p) {
@@ -2049,6 +2204,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var vRaw = $('fVideoUrl').value.trim();
     if (vRaw && !safeVideoUrl(vRaw)) { setFormError(d.errVideo || ''); $('fVideoUrl').focus(); return; }
     if (editingId && editingKey) { body.id = editingId; body.key = editingKey; }
+    // 💳 결제 게이트(2026-12-28) — 신규 제작자가 [저장]을 누르는 순간: 미결제면 결제 모달 → 주문번호 확인 후 이어서 저장
+    if (!payAllowedForSave()) {
+      payPending = doSave;
+      openPaywall();
+      return;
+    }
     saving = true;
     var btn = $('saveBtn'), txt = $('saveBtnTxt');
     btn.disabled = true;
@@ -2215,7 +2376,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('bkActs').addEventListener('click', function (e) { e.stopPropagation(); });
     $('backCopy').addEventListener('click', function (e) {
       e.stopPropagation();
-      copyText(publicUrl(), t().copied || '');
+      payGate(function () { copyText(publicUrl(), t().copied || ''); });
     });
     $('backShare').addEventListener('click', function (e) {
       e.stopPropagation();
@@ -2252,6 +2413,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('stepsMake').addEventListener('click', function () { closeInfo('stepsModal'); openMaker(); });
     $('priceCta').addEventListener('click', function () { closeInfo('priceModal'); openMaker(); });
     $('stepsClose').addEventListener('click', function () { closeInfo('stepsModal'); });
+    $('payClose').addEventListener('click', closePaywall);
+    $('payHaveBtn').addEventListener('click', showPayOrderBox);
+    $('payOrderNo').addEventListener('input', onPayOrderInput);
+    $('payOrderNo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); completePayOrder(); } });
+    $('payOrderBtn').addEventListener('click', completePayOrder);
+    $('payModal').addEventListener('click', function (e) { if (e.target === $('payModal')) closePaywall(); });
     $('instClose').addEventListener('click', function () { closeInfo('installModal'); });
     $('priceClose').addEventListener('click', function () { closeInfo('priceModal'); });
     ['stepsModal', 'installModal', 'priceModal'].forEach(function (id) {
@@ -2341,7 +2508,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     // ESC
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
-      if ($('installModal').classList.contains('open')) closeInfo('installModal');
+      if ($('payModal').classList.contains('open')) closePaywall();
+      else if ($('installModal').classList.contains('open')) closeInfo('installModal');
       else if ($('stepsModal').classList.contains('open')) closeInfo('stepsModal');
       else if ($('priceModal').classList.contains('open')) closeInfo('priceModal');
       else if (!$('hmMenu').hidden) menuClose();
