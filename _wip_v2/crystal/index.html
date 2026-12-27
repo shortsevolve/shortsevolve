@@ -427,6 +427,17 @@
   .vid-btns{ display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .vid-cube{ border-color: var(--accent); color: var(--accent); font-weight: 800; }
   .vid-cube[aria-pressed="true"]{ background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); border-color: transparent; box-shadow: 0 6px 16px var(--glow); }
+  /* 배경 동영상 직접 업로드(2026-12-27) — 눈에 띄는 [🎬 동영상 올리기] 버튼 · 진행 상태 · 완료/오류 */
+  .vid-upload{ display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; padding: 11px 14px; border: 0; border-radius: 14px; cursor: pointer; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--on-accent); background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 8px 18px var(--glow); text-align: center; }
+  .vid-upload:active{ transform: scale(.98); }
+  .vid-upload.busy{ opacity: .62; pointer-events: none; }
+  .vid-upload:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  .vid-status{ margin-top: 8px; padding: 9px 11px; border-radius: 11px; font-size: 12.5px; font-weight: 700; line-height: 1.4; background: var(--inp-bg); border: 1px solid var(--line); color: var(--ink); }
+  .vid-status.ok{ border-color: var(--accent); color: var(--accent); }
+  .vid-status.err{ border-color: #D64545; color: #D64545; }
+  .vid-progress{ display: block; height: 5px; margin-top: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .vid-progress > i{ display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .15s linear; }
+  .vid-hint{ margin: 6px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
 
   /* ── 링크허브 슬림 편집기: 등록 목록 1줄 행 + 입력 1박스 + 플랫폼 칩 ── */
   .llist{ display: flex; flex-direction: column; gap: 5px; }
@@ -794,6 +805,10 @@
 
     <div class="sec">
       <div class="sec-t"><span data-i18n="fVideo"></span></div>
+      <button type="button" class="vid-upload" id="fVideoUploadBtn"><span data-i18n="fVideoUpload"></span></button>
+      <input type="file" id="fVideoFile" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden>
+      <div class="vid-status" id="fVideoStatus" role="status" aria-live="polite" hidden></div>
+      <p class="vid-hint" data-i18n="fVideoHint"></p>
       <div class="fld"><input class="inp" id="fVideoUrl" data-i18n-ph="fVideoUrlPh" data-i18n-aria="fVideoAria" maxlength="300" autocomplete="off" inputmode="url"></div>
       <div class="vid-btns">
         <button type="button" class="btn-soft vid-cube" id="fVideoCube" aria-pressed="false"><span data-i18n="fVideoCube"></span></button>
@@ -938,6 +953,10 @@
   var layoutPinned = false;   // URL ?layout= 로 보기 방식을 고정한 경우
   var layoutSel = 'card';     // 만들기 폼의 보기 방식 선택값
   var formPhoto = '';
+  var videoPreview = null;   // 만들기 창에서 아직 저장 전인 배경 동영상 주소 — 미리보기 카드에 즉시 반영 (null = 폼 편집 중 아님)
+  var videoUploading = false;
+  var videoXhr = null;
+  var videoPrevTimer = null;
   var editingId = '', editingKey = '';
   var toastTimer = null;
   /* 한화면 배경 미디어 상태 — renderFull 이 채우고 paintLayout 이 layout 에 맞게 붙인다 */
@@ -1002,8 +1021,11 @@
     };
   }
   function viewCard() {
-    if (state.mode === 'sample' || !state.card) return sampleCard(state.lang);
-    return state.card;
+    var c = (state.mode === 'sample' || !state.card) ? sampleCard(state.lang) : state.card;
+    if (videoPreview !== null && safeVideoUrl(videoPreview) !== safeVideoUrl(c.videoUrl)) {
+      c = Object.assign({}, c, { videoUrl: safeVideoUrl(videoPreview) });
+    }
+    return c;
   }
   function publicUrl() {
     if (state.mode === 'card' && state.id) return BASE_PUBLIC + '?id=' + encodeURIComponent(state.id);
@@ -1277,14 +1299,16 @@
   function applyFsMedia() {
     var full = state.layout === 'full';
     var el = $('fsMedia');
-    var kind = !full ? 'none' : (fsVideo ? 'video' : 'static');
+    var isVid = full && !!fsVideo;
+    // 서명에 동영상·사진 주소까지 넣는다 — 같은 화면에서 주소만 바뀌어도 새 배경으로 교체(2026-12-27 업로드 즉시 미리보기)
+    var sig = !full ? 'none' : (isVid ? ('video|' + fsVideo) : ('static|' + (fsPhoto ? ('p|' + fsPhoto) : 'logo')));
     $('fsBg').classList.toggle('has-photo', full && !fsVideo && !!fsPhoto);
     $('fsBg').classList.toggle('has-video', full && !!fsVideo);
-    if (el.getAttribute('data-kind') === kind) return;
-    el.setAttribute('data-kind', kind);
-    if (kind === 'none') { el.innerHTML = ''; return; }
-    el.innerHTML = kind === 'video' ? fsVideoHtml : fsStaticHtml;
-    if (kind === 'video') {
+    if (el.getAttribute('data-kind') === sig) return;
+    el.setAttribute('data-kind', sig);
+    if (sig === 'none') { el.innerHTML = ''; return; }
+    el.innerHTML = isVid ? fsVideoHtml : fsStaticHtml;
+    if (isVid) {
       var v = el.querySelector('video');
       if (v) {
         try { v.muted = true; v.defaultMuted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
@@ -1531,6 +1555,84 @@
     if (!b) return;
     b.setAttribute('aria-pressed', $('fVideoUrl').value.trim() === CUBE_VIDEO_URL ? 'true' : 'false');
   }
+
+  /* ── 배경 동영상 직접 업로드 (2026-12-27) ──
+     폰에서 고른 동영상 → Worker POST /media/upload → GitHub shortsevolve/se-media → jsDelivr CDN 주소
+     완료되면 videoUrl 칸에 자동으로 채우고 미리보기 카드에 바로 반영한다. (최대 20MB · mp4/mov/webm) */
+  var VIDEO_MAX_BYTES = 20 * 1024 * 1024;
+  var VIDEO_EXT_OK = ['mp4', 'mov', 'webm'];
+  var VIDEO_MIME_OK = ['video/mp4', 'video/quicktime', 'video/webm'];
+  function setVideoStatus(kind, text, pct) {
+    var el = $('fVideoStatus');
+    if (!el) return;
+    if (!text) { el.hidden = true; el.innerHTML = ''; el.className = 'vid-status'; return; }
+    el.hidden = false;
+    el.className = 'vid-status' + (kind ? ' ' + kind : '');
+    var hasPct = (typeof pct === 'number');
+    var html = '<span class="vid-msg">' + esc(text) + (hasPct ? ' ' + pct + '%' : '') + '</span>';
+    if (kind === 'busy' && hasPct) html += '<span class="vid-progress"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></span>';
+    el.innerHTML = html;
+  }
+  function setVideoPreview(url) {
+    if (videoPrevTimer) { clearTimeout(videoPrevTimer); videoPrevTimer = null; }
+    videoPreview = url;
+    render();
+  }
+  function scheduleVideoPreview(raw) {
+    if (videoPrevTimer) clearTimeout(videoPrevTimer);
+    videoPrevTimer = setTimeout(function () { videoPrevTimer = null; videoPreview = safeVideoUrl(raw); render(); }, 350);
+  }
+  function uploadVideoFile(file) {
+    if (!file || videoUploading) return;
+    var d = t();
+    var name = String(file.name || 'video.mp4');
+    var ext = (name.split('.').pop() || '').toLowerCase();
+    var mt = String(file.type || '').toLowerCase();
+    if (VIDEO_EXT_OK.indexOf(ext) < 0 && VIDEO_MIME_OK.indexOf(mt) < 0) { setVideoStatus('err', d.fVideoErrType || ''); return; }
+    if (file.size > VIDEO_MAX_BYTES) { setVideoStatus('err', d.fVideoErrSize || ''); return; }
+    if (!file.size) { setVideoStatus('err', d.fVideoErrFail || ''); return; }
+    videoUploading = true;
+    var btn = $('fVideoUploadBtn');
+    if (btn) { btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true'); }
+    setVideoStatus('busy', d.fVideoUploading || '', 0);
+    var fd = new FormData();
+    fd.append('file', file, name);
+    var xhr = new XMLHttpRequest();
+    videoXhr = xhr;
+    xhr.open('POST', API + '/media/upload', true);
+    xhr.timeout = 180000;
+    xhr.upload.onprogress = function (ev) {
+      if (ev.lengthComputable && ev.total) {
+        setVideoStatus('busy', d.fVideoUploading || '', Math.min(99, Math.round(ev.loaded / ev.total * 100)));
+      }
+    };
+    function finish(ok, data) {
+      if (videoXhr === xhr) videoXhr = null;
+      videoUploading = false;
+      if (btn) { btn.classList.remove('busy'); btn.removeAttribute('aria-busy'); }
+      try { $('fVideoFile').value = ''; } catch (e) {}
+      if (!ok || !data || data.ok !== true || !safeVideoUrl(data.url)) {
+        var err = data && data.error;
+        var msg = (err === 'video_too_large') ? (d.fVideoErrSize || '') : ((err === 'unsupported_type' || err === 'unsupported_media_type') ? (d.fVideoErrType || '') : (d.fVideoErrFail || ''));
+        setVideoStatus('err', msg);
+        return;
+      }
+      $('fVideoUrl').value = data.url;
+      setFormError('');
+      paintVideoBtns();
+      setVideoStatus('ok', d.fVideoDone || '');
+      setVideoPreview(data.url);
+    }
+    xhr.onload = function () {
+      var data = null;
+      try { data = JSON.parse(xhr.responseText); } catch (e) { data = null; }
+      finish(xhr.status >= 200 && xhr.status < 300, data);
+    };
+    xhr.onerror = function () { finish(false, null); };
+    xhr.ontimeout = function () { finish(false, null); };
+    xhr.onabort = function () { finish(false, null); };
+    xhr.send(fd);
+  }
   function openMaker() {
     var editing = (state.mode === 'card' && state.key);
     var c = editing ? state.card : null;
@@ -1548,6 +1650,9 @@
     $('fPhotoUrl').value = (formPhoto && /^https?:\/\//i.test(formPhoto)) ? formPhoto : '';
     $('fVideoUrl').value = c ? (safeVideoUrl(c.videoUrl) || '') : '';
     paintVideoBtns();
+    videoPreview = null;
+    setVideoStatus('', '');
+    $('fVideoFile').value = '';
     $('phFile').value = '';
     renderPhPrev();
     formLinks = [];
@@ -1575,6 +1680,13 @@
   function closeMaker() {
     $('makerMask').classList.remove('open');
     document.body.style.overflow = '';
+    if (videoXhr) { try { videoXhr.abort(); } catch (e) {} videoXhr = null; }
+    if (videoUploading) {
+      videoUploading = false;
+      var vb = $('fVideoUploadBtn');
+      if (vb) { vb.classList.remove('busy'); vb.removeAttribute('aria-busy'); }
+    }
+    if (videoPreview !== null) { videoPreview = null; render(); }
   }
 
   function readPhotoFile(file) {
@@ -1845,10 +1957,12 @@
       if (!v) { if (/^data:image\//i.test(formPhoto)) return; formPhoto = ''; renderPhPrev(); return; }
       if (/^https?:\/\//i.test(v)) { formPhoto = v; renderPhPrev(); }
     });
-    // 배경 동영상 — 3D 크리스탈 큐브 원터치 프리셋 · 비우기
-    $('fVideoUrl').addEventListener('input', function () { setFormError(''); paintVideoBtns(); });
-    $('fVideoCube').addEventListener('click', function () { $('fVideoUrl').value = CUBE_VIDEO_URL; setFormError(''); paintVideoBtns(); });
-    $('fVideoClear').addEventListener('click', function () { $('fVideoUrl').value = ''; setFormError(''); paintVideoBtns(); });
+    // 배경 동영상 — [🎬 동영상 올리기] 직접 업로드 · 3D 크리스탈 큐브 원터치 프리셋 · 비우기
+    $('fVideoUploadBtn').addEventListener('click', function () { if (!videoUploading) $('fVideoFile').click(); });
+    $('fVideoFile').addEventListener('change', function (e) { if (e.target.files && e.target.files[0]) uploadVideoFile(e.target.files[0]); });
+    $('fVideoUrl').addEventListener('input', function () { setFormError(''); paintVideoBtns(); scheduleVideoPreview($('fVideoUrl').value); });
+    $('fVideoCube').addEventListener('click', function () { $('fVideoUrl').value = CUBE_VIDEO_URL; setFormError(''); paintVideoBtns(); setVideoPreview(CUBE_VIDEO_URL); });
+    $('fVideoClear').addEventListener('click', function () { $('fVideoUrl').value = ''; setFormError(''); paintVideoBtns(); setVideoPreview(''); setVideoStatus('', ''); });
     $('saveBtn').addEventListener('click', doSave);
 
     // 링크 입력 1박스 + 플랫폼 칩 12종
