@@ -3,58 +3,76 @@
 # LLM index: https://shortsevolve.com/llms.txt
 User-agent: *
 Allow: /
+Disallow: /_wip_v2/
 
 # AI 검색 크롤러 (ChatGPT·클로드·퍼플렉시티·제미나이)
 User-agent: GPTBot
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: CCBot
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /_wip_v2/
 
 # 국내 검색
 User-agent: Yeti
 Allow: /
+Disallow: /_wip_v2/
 
 User-agent: Daum
 Allow: /
+Disallow: /_wip_v2/
 
 Sitemap: https://shortsevolve.com/sitemap.xml
