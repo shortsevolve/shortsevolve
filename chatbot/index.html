@@ -1599,8 +1599,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
         if (res.status === 200 && d && d.ok && typeof d.answer === 'string' && d.answer.replace(/\s+/g, '')) {
           addMsg('bot', esc(d.answer.trim()).replace(/\r\n?/g, '\n').replace(/\n/g, '<br>'));
           if (aiStepDemo < 2) aiStepDemo++;
-          appendRecoOpts(recoPickIds(ranked));
-          appendRecoNav();
+          /* 2026-12-27 · 카톡형 실시간 말풍선 대화만 — 답변 뒤 Q&A 버튼(트리)을 붙이지 않는다 */
           scrollEnd();
         } else {
           addMsg('bot', TD('demo.noMatch'));
