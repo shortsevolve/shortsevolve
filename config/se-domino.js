@@ -118,8 +118,7 @@
       '<div class="bc-mid"><div class="bc-name">' + esc(name || (ph.name || '')) + '</div>' +
         '<div class="bc-role">' + esc(role || (ph.role || '')) + '</div>' +
         '<div class="bc-tagline">' + esc(tag) + '</div></div>' +
-      '<div><div class="bc-contacts">' + chips.join('') + '</div>' +
-        '<div class="bc-foot"><span>SHORTS EVOLVE</span><span>shortsevolve.com</span></div></div>' +
+      '<div><div class="bc-contacts">' + chips.join('') + '</div></div>' +
       '</div>';
   }
 
@@ -150,7 +149,6 @@
       '<div class="hubv-name">' + esc(nm) + '</div>' +
       '<div class="hubv-sub">' + esc((T && T.hMyLinks) || 'MY LINKS') + '</div>' +
       '<div class="hubv-list">' + rows + '</div>' +
-      '<div class="hubv-foot">SHORTS EVOLVE · shortsevolve.com</div>' +
       '</div>';
   }
 
@@ -168,7 +166,6 @@
     if (d.email) out.push('EMAIL;TYPE=WORK:' + e(d.email));
     if (d.kakao) out.push('X-SOCIALPROFILE;TYPE=kakaotalk:' + kakaoHref(d.kakao));
     if (d.insta) out.push('X-SOCIALPROFILE;TYPE=instagram:' + instaHref(d.insta));
-    out.push('URL:https://shortsevolve.com/' + (cardLang === 'ko' ? '' : '?lang=' + cardLang));
     if (d.tagline) out.push('NOTE:' + e(d.tagline));
     out.push('END:VCARD');
     return out.join('\r\n') + '\r\n';
@@ -192,6 +189,17 @@
       qr.make();
       return qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
     } catch (e) { try { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"></svg>'; } catch (e2) { return ''; } }
+  }
+  /* QR 을 <img> 로 그린다 (2026-12-27) — 폰에서 손가락으로 꾹 누르면 [이미지 저장/공유]가 떠서
+     카톡으로 받은 QR 그림도 그대로 인식할 수 있다. */
+  function qrImg(text) {
+    try {
+      if (typeof qrcode !== 'function') return '';
+      var qr = qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+      return qr.createImgTag(6, 6, 'QR code');
+    } catch (e) { return qrSvg(text); }
   }
   function toast(msg) {
     var el = document.getElementById('dToast');
@@ -279,7 +287,7 @@
     $: $, $$: $$, esc: esc, curLang: curLang, norm: norm,
     blank: blank, clean: clean, load: load, save: save, data: data, fromQuery: fromQuery, b64e: b64e, b64d: b64d,
     telHref: telHref, mailHref: mailHref, instaHref: instaHref, kakaoHref: kakaoHref,
-    cardHTML: cardHTML, hubHTML: hubHTML, vcard: vcard, download: download, qrSvg: qrSvg,
+    cardHTML: cardHTML, hubHTML: hubHTML, vcard: vcard, download: download, qrSvg: qrSvg, qrImg: qrImg,
     toast: toast, share: share, pay: pay, closePay: closePay
   };
 })();
