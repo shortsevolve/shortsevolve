@@ -9,6 +9,7 @@
   gtag('js', new Date());
   gtag('config', 'G-SFYTT2GVT5');
 </script>
+<script src="/config/se-ref.js?v=20261228a"></script>
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2517,6 +2518,7 @@
         '진단 점수': total + '점 · ' + gradeLabel(gkey),
         '언어': cur,
         '유입경로': utmSource(),
+        '추천인': (window.seGetRef && window.seGetRef()) || '-',
         '접수 시각': kstNow()
       };
       fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) }).catch(function(){});
@@ -2737,6 +2739,7 @@
       Email: mail,
       _gotcha: '',
       '유입경로': utmSource(),
+      '추천인': (window.seGetRef && window.seGetRef()) || '-',
       '접수 시각': kstNow()
     };
 

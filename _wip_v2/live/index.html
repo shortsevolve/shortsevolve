@@ -2,6 +2,7 @@
 <html lang="ko" dir="ltr" data-theme="cream">
 <head>
 <meta charset="utf-8">
+<script src="/config/se-ref.js?v=20261228a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -520,7 +521,7 @@
     showView('err');
     fetch(API + '/live/room', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lang: S.selLang, name: '', siteId: 'shortsevolve', hybrid: true, preview: DEMO })
+      body: JSON.stringify({ lang: S.selLang, name: '', siteId: 'shortsevolve', hybrid: true, preview: DEMO, ref: (window.seGetRef && window.seGetRef()) || '' })
     }).then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d || {} }; }); }).then(function (x) {
       var d = x.d;
       if (!d || !d.ok) throw new Error(d && d.error || 'create_failed');
