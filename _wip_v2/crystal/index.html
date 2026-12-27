@@ -23,7 +23,7 @@
 <link rel="preload" href="/_wip_v2/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/_wip_v2/crystal/crystal-i18n.js"></script>
+<script src="/_wip_v2/crystal/crystal-i18n.js?v=20261227b"></script>
 <style>
   @font-face{
     font-family: 'Pretendard';
@@ -432,6 +432,10 @@
   .vid-upload:active{ transform: scale(.98); }
   .vid-upload.busy{ opacity: .62; pointer-events: none; }
   .vid-upload:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* 버튼 글자 고정(2026-12-27) — 삼성 인터넷·안드로이드 다크모드 강제 반전·구버전 캐시 잔상에서도 [🎬 동영상 올리기] 글자가 사라지지 않게 */
+  .vid-upload span{ color: inherit; -webkit-text-fill-color: inherit; }
+  html[data-theme="light"] .vid-upload, html[data-theme="pink"] .vid-upload, html[data-theme="cream"] .vid-upload{ color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF; }
+  html[data-theme="deep"] .vid-upload, html[data-theme="crystal"] .vid-upload{ color: var(--on-accent) !important; -webkit-text-fill-color: var(--on-accent); }
   .vid-status{ margin-top: 8px; padding: 9px 11px; border-radius: 11px; font-size: 12.5px; font-weight: 700; line-height: 1.4; background: var(--inp-bg); border: 1px solid var(--line); color: var(--ink); }
   .vid-status.ok{ border-color: var(--accent); color: var(--accent); }
   .vid-status.err{ border-color: #D64545; color: #D64545; }
@@ -800,7 +804,8 @@
           <button type="button" class="btn-soft" id="phDel" data-i18n="fPhotoDel"></button>
         </div>
       </div>
-      <div class="fld"><input class="inp" id="fPhotoUrl" data-i18n-ph="fPhotoUrlPh" autocomplete="off" inputmode="url"></div>
+      <!-- 숨김(2026-12-27): URL 입력칸은 손님 혼란 방지용으로 화면에서만 숨김 — JS 가 .value 를 계속 읽고 쓰므로 input 요소는 남겨 둔다 -->
+      <div class="fld" hidden><input class="inp" id="fPhotoUrl" data-i18n-ph="fPhotoUrlPh" autocomplete="off" inputmode="url" tabindex="-1" aria-hidden="true" hidden></div>
     </div>
 
     <div class="sec">
@@ -809,7 +814,8 @@
       <input type="file" id="fVideoFile" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden>
       <div class="vid-status" id="fVideoStatus" role="status" aria-live="polite" hidden></div>
       <p class="vid-hint" data-i18n="fVideoHint"></p>
-      <div class="fld"><input class="inp" id="fVideoUrl" data-i18n-ph="fVideoUrlPh" data-i18n-aria="fVideoAria" maxlength="300" autocomplete="off" inputmode="url"></div>
+      <!-- 숨김(2026-12-27): URL 입력칸은 화면에서만 숨김 — 직접 올리기·3D 큐브 버튼이 .value 를 채우고 저장 로직이 계속 읽는다 -->
+      <div class="fld" hidden><input class="inp" id="fVideoUrl" data-i18n-ph="fVideoUrlPh" data-i18n-aria="fVideoAria" maxlength="300" autocomplete="off" inputmode="url" tabindex="-1" aria-hidden="true" hidden></div>
       <div class="vid-btns">
         <button type="button" class="btn-soft vid-cube" id="fVideoCube" aria-pressed="false"><span data-i18n="fVideoCube"></span></button>
         <button type="button" class="btn-soft" id="fVideoClear"><span data-i18n="fVideoClear"></span></button>
