@@ -299,6 +299,9 @@
   }
   .avatar img{ width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(0,0,0,.24)); }
   .avatar.photo img{ width: 100%; height: 100%; object-fit: cover; filter: none; }
+  /* 배경 동영상(videoUrl) — 아바타 박스에 꽉 차게 재생 · 클릭은 아바타가 받는다 (2026-12-27 #123628·#123633) */
+  .avatar.video video{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: none; pointer-events: none; }
+  .avatar.video::after{ background: linear-gradient(130deg, rgba(255,255,255,.16), transparent 38%); }
   .avatar .initials{ font-size: 34px; font-weight: 800; letter-spacing: -.02em; color: var(--act-ink); line-height: 1; }
   .avatar::after{ content:''; position:absolute; inset:0; background: linear-gradient(130deg, rgba(255,255,255,.55), transparent 38%); pointer-events:none; }
   /* 아바타 탭 → 한화면 전환 (2026-12-27 #123546) — 커서·확대 터치감·포커스 링 */
@@ -420,6 +423,10 @@
   .photo-btns{ display: flex; gap: 6px; flex-wrap: wrap; }
   .btn-soft{ border: 1px solid var(--line); background: var(--inp-bg); color: var(--ink); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
   .btn-soft:active{ transform: scale(.97); }
+  /* 배경 동영상 원터치 프리셋 버튼 */
+  .vid-btns{ display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .vid-cube{ border-color: var(--accent); color: var(--accent); font-weight: 800; }
+  .vid-cube[aria-pressed="true"]{ background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); border-color: transparent; box-shadow: 0 6px 16px var(--glow); }
 
   /* ── 링크허브 슬림 편집기: 등록 목록 1줄 행 + 입력 1박스 + 플랫폼 칩 ── */
   .llist{ display: flex; flex-direction: column; gap: 5px; }
@@ -514,16 +521,20 @@
   html[data-layout="full"] .bg .shard{ opacity: .14; }
   .fs-media{ position: absolute; inset: 0; }
   .fs-media .fs-photo{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 26%; transform: scale(1.04); }
+  /* 한화면 배경 동영상(videoUrl) — 폰 화면 전체에 꽉 차게 재생 · 테마 유리 오버레이가 그 위에 얹혀 가독성 확보 */
+  .fs-media .fs-video{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .fs-media .fs-logo{ position: absolute; left: 50%; top: 53%; width: min(72vw, 320px); height: auto; transform: translate(-50%, -50%); opacity: var(--fs-logo-op, .92); filter: drop-shadow(0 22px 54px rgba(16,36,76,.28)); }
   html[data-theme="crystal"] .fs-media .fs-logo{ filter: drop-shadow(0 0 36px rgba(120,220,255,.5)) drop-shadow(0 22px 54px rgba(0,0,0,.5)); }
   .fs-veil{ position: absolute; inset: 0; background: var(--fs-veil); transition: background .25s ease; }
   .fs-bg.has-photo .fs-veil{ background: var(--fs-veil-photo); }
+  .fs-bg.has-video .fs-veil{ background: var(--fs-veil-video); }
   .fs-sheen{ position: absolute; inset: 0; background: var(--fs-sheen); }
 
   /* 테마별 유리 오버레이 색감 — 5색 동그라미 어느 것을 눌러도 즉시 바뀐다 */
   html[data-theme="light"]{
     --fs-veil: linear-gradient(180deg, rgba(236,249,243,.46) 0%, rgba(222,244,233,.60) 46%, rgba(201,235,243,.84) 100%);
     --fs-veil-photo: linear-gradient(180deg, rgba(236,249,243,.68) 0%, rgba(222,244,233,.74) 46%, rgba(201,235,243,.92) 100%);
+    --fs-veil-video: linear-gradient(180deg, rgba(236,249,243,.80) 0%, rgba(232,247,240,.42) 24%, rgba(226,244,240,.10) 48%, rgba(215,240,240,.36) 70%, rgba(201,235,243,.86) 100%);
     --fs-sheen: radial-gradient(92% 46% at 50% 0%, rgba(255,255,255,.68), transparent 72%);
     --fs-tile-bg: rgba(255,255,255,.52); --fs-tile-brd: rgba(255,255,255,.88);
     --fs-tile-shadow: 0 10px 24px rgba(11,59,46,.14), inset 0 1px 0 rgba(255,255,255,.82);
@@ -534,6 +545,7 @@
   html[data-theme="deep"]{
     --fs-veil: linear-gradient(180deg, rgba(4,24,19,.46) 0%, rgba(6,36,29,.62) 46%, rgba(8,44,52,.84) 100%);
     --fs-veil-photo: linear-gradient(180deg, rgba(4,24,19,.66) 0%, rgba(6,36,29,.74) 46%, rgba(8,44,52,.90) 100%);
+    --fs-veil-video: linear-gradient(180deg, rgba(4,24,19,.78) 0%, rgba(6,36,29,.42) 24%, rgba(8,40,40,.14) 50%, rgba(8,44,52,.44) 72%, rgba(8,44,52,.88) 100%);
     --fs-sheen: radial-gradient(92% 46% at 50% 0%, rgba(18,184,140,.32), transparent 72%);
     --fs-tile-bg: rgba(255,255,255,.10); --fs-tile-brd: rgba(255,255,255,.24);
     --fs-tile-shadow: 0 10px 24px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.32);
@@ -544,6 +556,7 @@
   html[data-theme="cream"]{
     --fs-veil: linear-gradient(180deg, rgba(251,244,227,.48) 0%, rgba(246,234,205,.62) 46%, rgba(238,222,187,.86) 100%);
     --fs-veil-photo: linear-gradient(180deg, rgba(251,244,227,.70) 0%, rgba(246,234,205,.76) 46%, rgba(238,222,187,.93) 100%);
+    --fs-veil-video: linear-gradient(180deg, rgba(251,244,227,.82) 0%, rgba(248,238,214,.44) 24%, rgba(246,236,214,.12) 50%, rgba(240,226,198,.40) 72%, rgba(238,222,187,.88) 100%);
     --fs-sheen: radial-gradient(92% 46% at 50% 0%, rgba(255,249,230,.72), transparent 72%);
     --fs-tile-bg: rgba(255,255,255,.50); --fs-tile-brd: rgba(255,255,255,.88);
     --fs-tile-shadow: 0 10px 24px rgba(120,86,24,.16), inset 0 1px 0 rgba(255,255,255,.82);
@@ -554,6 +567,7 @@
   html[data-theme="pink"]{
     --fs-veil: linear-gradient(180deg, rgba(253,242,246,.48) 0%, rgba(250,229,238,.64) 46%, rgba(243,218,238,.86) 100%);
     --fs-veil-photo: linear-gradient(180deg, rgba(253,242,246,.70) 0%, rgba(250,229,238,.76) 46%, rgba(243,218,238,.93) 100%);
+    --fs-veil-video: linear-gradient(180deg, rgba(253,242,246,.82) 0%, rgba(251,233,241,.44) 24%, rgba(250,234,244,.12) 50%, rgba(246,224,238,.40) 72%, rgba(243,218,238,.88) 100%);
     --fs-sheen: radial-gradient(92% 46% at 50% 0%, rgba(255,238,247,.72), transparent 72%);
     --fs-tile-bg: rgba(255,255,255,.52); --fs-tile-brd: rgba(255,255,255,.88);
     --fs-tile-shadow: 0 10px 24px rgba(150,60,96,.15), inset 0 1px 0 rgba(255,255,255,.82);
@@ -565,6 +579,7 @@
   html[data-theme="crystal"]{
     --fs-veil: linear-gradient(180deg, rgba(2,4,15,.05) 0%, rgba(4,8,28,.10) 42%, rgba(5,10,34,.46) 100%);
     --fs-veil-photo: linear-gradient(180deg, rgba(3,6,22,.52) 0%, rgba(5,10,36,.42) 38%, rgba(6,12,42,.72) 100%);
+    --fs-veil-video: linear-gradient(180deg, rgba(3,6,22,.62) 0%, rgba(4,8,28,.26) 24%, rgba(5,10,34,.04) 48%, rgba(5,10,34,.30) 70%, rgba(5,10,34,.80) 100%);
     --fs-sheen: radial-gradient(120% 56% at 50% -8%, rgba(90,160,255,.20), transparent 62%), linear-gradient(118deg, transparent 30%, rgba(255,255,255,.10) 39%, rgba(150,235,255,.08) 43%, rgba(190,150,255,.06) 47%, transparent 54%), linear-gradient(64deg, transparent 67%, rgba(255,255,255,.05) 73%, rgba(255,170,235,.05) 76%, transparent 83%);
     --fs-tile-bg: rgba(255,255,255,.07); --fs-tile-brd: rgba(255,255,255,.30);
     --fs-tile-shadow: 0 10px 26px rgba(0,0,0,.42), 0 0 22px rgba(90,130,255,.14), inset 0 1px 0 rgba(255,255,255,.5);
@@ -778,6 +793,15 @@
     </div>
 
     <div class="sec">
+      <div class="sec-t"><span data-i18n="fVideo"></span></div>
+      <div class="fld"><input class="inp" id="fVideoUrl" data-i18n-ph="fVideoUrlPh" data-i18n-aria="fVideoAria" maxlength="300" autocomplete="off" inputmode="url"></div>
+      <div class="vid-btns">
+        <button type="button" class="btn-soft vid-cube" id="fVideoCube" aria-pressed="false"><span data-i18n="fVideoCube"></span></button>
+        <button type="button" class="btn-soft" id="fVideoClear"><span data-i18n="fVideoClear"></span></button>
+      </div>
+    </div>
+
+    <div class="sec">
       <div class="fld"><label for="fOrg" data-i18n="fOrg"></label><input class="inp" id="fOrg" data-i18n-ph="fOrgPh" maxlength="80" autocomplete="organization"></div>
       <div class="frow">
         <div class="fld"><label for="fName" data-i18n="fName"></label><input class="inp" id="fName" data-i18n-ph="fNamePh" maxlength="60" autocomplete="name"></div>
@@ -916,6 +940,8 @@
   var formPhoto = '';
   var editingId = '', editingKey = '';
   var toastTimer = null;
+  /* 한화면 배경 미디어 상태 — renderFull 이 채우고 paintLayout 이 layout 에 맞게 붙인다 */
+  var fsVideo = '', fsPhoto = '', fsVideoHtml = '', fsStaticHtml = '';
 
   function $(id) { return document.getElementById(id); }
   function dict(lang) { return I18N[lang] || I18N.en || I18N.ko || {}; }
@@ -943,6 +969,15 @@
   function safeUrl(u) {
     var s = String(u == null ? '' : u).trim();
     return /^https?:\/\/[^\s<>"']+$/i.test(s) ? s : '';
+  }
+  /* 배경 동영상(3D 크리스탈 큐브) — https:// 만 허용 · 최대 300자 · javascript:·data: 차단 (Worker cardVideo 와 동일 규칙) */
+  var CUBE_VIDEO_URL = 'https://shortsevolve.com/_wip_v2/crystal/assets/cube-3d.mp4';
+  function safeVideoUrl(u) {
+    var s = String(u == null ? '' : u).trim();
+    if (!s || s.length > 300) return '';
+    if (!/^https:\/\/[^\s<>"']+$/i.test(s)) return '';
+    if (/^(javascript|data|vbscript|file):/i.test(s)) return '';
+    return s;
   }
 
   /* ── 예시 명함: 쇼츠 에볼브 (공식 로고 · 공식 정보 · 예시 가상 번호) ── */
@@ -1071,20 +1106,39 @@
     return src.charAt(0).toUpperCase();
   }
 
-  /* ── 카드 · 허브 그리기 ── */
-  function renderCard() {
-    var c = viewCard(), d = t();
+  /* ── 카드 아바타(로고·사진·글자·동영상) ──
+     · card 모드에서 videoUrl 이 있으면 .avatar 안에 동영상이 꽉 차게(object-fit: cover) 재생된다
+     · 한화면(full) 모드에서는 같은 동영상이 .fs-bg 배경으로 넘어가므로 아바타 비디오는 내린다 */
+  function paintAvatar(c) {
     var av = $('avatar');
+    var vid = (state.layout === 'card') ? safeVideoUrl(c.videoUrl) : '';
+    var photo = safeImg(c.photo);
+    var sig = vid ? ('v|' + vid) : (c.logo ? 'logo' : (photo ? ('p|' + photo) : ('i|' + initials(c))));
+    if (av.getAttribute('data-sig') === sig) return;
+    av.setAttribute('data-sig', sig);
     av.className = 'avatar';
-    if (c.logo) {
+    if (vid) {
+      av.classList.add('video');
+      av.innerHTML = '<video src="' + esc(vid) + '" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>';
+      var v = av.querySelector('video');
+      if (v) {
+        try { v.muted = true; v.defaultMuted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      }
+    } else if (c.logo) {
       av.classList.add('logo');
       av.innerHTML = '<img src="/_wip_v2/crystal/se-logo.svg" alt="SHORTS EVOLVE">';
-    } else if (safeImg(c.photo)) {
+    } else if (photo) {
       av.classList.add('photo');
-      av.innerHTML = '<img src="' + esc(safeImg(c.photo)) + '" alt="">';
+      av.innerHTML = '<img src="' + esc(photo) + '" alt="">';
     } else {
       av.innerHTML = '<span class="initials">' + esc(initials(c)) + '</span>';
     }
+  }
+
+  /* ── 카드 · 허브 그리기 ── */
+  function renderCard() {
+    var c = viewCard(), d = t();
+    paintAvatar(c);
     $('cOrg').textContent = c.org || '';
     $('cOrg').style.display = c.org ? '' : 'none';
     $('cName').textContent = c.name || '';
@@ -1161,14 +1215,16 @@
 
   /* ── 한 화면 풀스크린 화보 응축 모드 (renderCard 와 같은 내용 · 배열과 배경만 전환) ── */
   function renderFull(c, d) {
-    // 배경: 올린 사진(꽉 차게) 또는 SE 로고 워터마크 — 테마 유리 오버레이는 CSS 변수(--fs-veil)가 담당
+    // 배경: 배경 동영상(최우선) → 올린 사진(꽉 차게) → SE 로고 워터마크 — 테마 유리 오버레이는 CSS 변수(--fs-veil-video/photo)가 담당
     var photo = safeImg(c.photo);
-    $('fsBg').classList.toggle('has-photo', !!photo);
-    if (photo) {
-      $('fsMedia').innerHTML = '<img class="fs-photo" src="' + esc(photo) + '" alt="">';
-    } else {
-      $('fsMedia').innerHTML = '<img class="fs-logo" src="/_wip_v2/crystal/se-logo.svg" alt="">';
-    }
+    var video = safeVideoUrl(c.videoUrl);
+    fsVideo = video; fsPhoto = photo;
+    fsVideoHtml = video
+      ? '<video class="fs-video" src="' + esc(video) + '" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>'
+      : '';
+    fsStaticHtml = photo
+      ? '<img class="fs-photo" src="' + esc(photo) + '" alt="">'
+      : '<img class="fs-logo" src="/_wip_v2/crystal/se-logo.svg" alt="">';
     $('fsOrg').textContent = c.org || '';
     $('fsOrg').style.display = c.org ? '' : 'none';
     $('fsName').textContent = c.name || '';
@@ -1214,6 +1270,26 @@
     document.documentElement.setAttribute('data-layout', full ? 'full' : 'card');
     var b = $('fsToggle');
     if (b) b.setAttribute('aria-pressed', full ? 'true' : 'false');
+    applyFsMedia();
+    paintAvatar(viewCard());
+  }
+  /* 한화면 배경 미디어 — full 모드일 때만 동영상/사진/로고를 실제로 붙인다 (card 모드에선 비워 숨김 재생 0) */
+  function applyFsMedia() {
+    var full = state.layout === 'full';
+    var el = $('fsMedia');
+    var kind = !full ? 'none' : (fsVideo ? 'video' : 'static');
+    $('fsBg').classList.toggle('has-photo', full && !fsVideo && !!fsPhoto);
+    $('fsBg').classList.toggle('has-video', full && !!fsVideo);
+    if (el.getAttribute('data-kind') === kind) return;
+    el.setAttribute('data-kind', kind);
+    if (kind === 'none') { el.innerHTML = ''; return; }
+    el.innerHTML = kind === 'video' ? fsVideoHtml : fsStaticHtml;
+    if (kind === 'video') {
+      var v = el.querySelector('video');
+      if (v) {
+        try { v.muted = true; v.defaultMuted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      }
+    }
   }
   /* 보기 방식 전환 한 곳 — [✨ 한화면] 토글·아바타 클릭 공용 */
   function setLayout(mode) {
@@ -1449,6 +1525,12 @@
     if (msg) { el.textContent = msg; el.classList.add('show'); }
     else { el.textContent = ''; el.classList.remove('show'); }
   }
+  /* 동영상 프리셋 버튼 — 주소칸이 3D 큐브 주소와 같으면 눌린 상태로 표시 */
+  function paintVideoBtns() {
+    var b = $('fVideoCube');
+    if (!b) return;
+    b.setAttribute('aria-pressed', $('fVideoUrl').value.trim() === CUBE_VIDEO_URL ? 'true' : 'false');
+  }
   function openMaker() {
     var editing = (state.mode === 'card' && state.key);
     var c = editing ? state.card : null;
@@ -1464,6 +1546,8 @@
     $('fKakao').value = c ? (c.kakao || '') : '';
     formPhoto = c ? (c.photo || '') : '';
     $('fPhotoUrl').value = (formPhoto && /^https?:\/\//i.test(formPhoto)) ? formPhoto : '';
+    $('fVideoUrl').value = c ? (safeVideoUrl(c.videoUrl) || '') : '';
+    paintVideoBtns();
     $('phFile').value = '';
     renderPhPrev();
     formLinks = [];
@@ -1542,6 +1626,7 @@
       email: $('fEmail').value.trim(),
       kakao: $('fKakao').value.trim(),
       photo: formPhoto || '',
+      videoUrl: safeVideoUrl($('fVideoUrl').value),
       theme: state.theme,
       lang: state.lang,
       layout: layoutSel === 'full' ? 'full' : 'card',
@@ -1570,6 +1655,9 @@
       body = collectForm();
     }
     setFormError('');
+    // 배경 동영상 주소 — 비어 있으면 통과, https:// 아닌 주소는 저장 전에 안내하고 멈춘다
+    var vRaw = $('fVideoUrl').value.trim();
+    if (vRaw && !safeVideoUrl(vRaw)) { setFormError(d.errVideo || ''); $('fVideoUrl').focus(); return; }
     if (editingId && editingKey) { body.id = editingId; body.key = editingKey; }
     saving = true;
     var btn = $('saveBtn'), txt = $('saveBtnTxt');
@@ -1757,6 +1845,10 @@
       if (!v) { if (/^data:image\//i.test(formPhoto)) return; formPhoto = ''; renderPhPrev(); return; }
       if (/^https?:\/\//i.test(v)) { formPhoto = v; renderPhPrev(); }
     });
+    // 배경 동영상 — 3D 크리스탈 큐브 원터치 프리셋 · 비우기
+    $('fVideoUrl').addEventListener('input', function () { setFormError(''); paintVideoBtns(); });
+    $('fVideoCube').addEventListener('click', function () { $('fVideoUrl').value = CUBE_VIDEO_URL; setFormError(''); paintVideoBtns(); });
+    $('fVideoClear').addEventListener('click', function () { $('fVideoUrl').value = ''; setFormError(''); paintVideoBtns(); });
     $('saveBtn').addEventListener('click', doSave);
 
     // 링크 입력 1박스 + 플랫폼 칩 12종
