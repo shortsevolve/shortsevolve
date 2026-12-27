@@ -32,6 +32,8 @@
   };
   var root = document.documentElement;
   var page = root.getAttribute('data-se-page') || '';
+  /* 2026-12-28 — /check/ 상단 테마 바만 크리스탈 명함 스타일 4색 원형 구슬(라벨 없음·항상 펼침·⚙ 테마 버튼 없음). 다른 페이지는 기존 알약 칩 그대로. */
+  var isBeads = page === 'check';
   var dflt = root.getAttribute('data-se-default') || 'cream';
   if (THEMES.indexOf(dflt) < 0) dflt = 'cream';
   var STORE = 'se_page_theme:' + (page || location.pathname);
@@ -81,7 +83,7 @@
       var on = th === current;
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'se-thbtn notranslate' + (on ? ' active' : '');
+      b.className = 'se-thbtn notranslate' + (isBeads ? ' se-bead' : '') + (on ? ' active' : '');
       b.setAttribute('translate', 'no');
       b.setAttribute('data-se-theme-btn', th);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -90,10 +92,12 @@
       b.setAttribute('title', nm);
       var dot = document.createElement('i');
       dot.setAttribute('aria-hidden', 'true');
-      var sp = document.createElement('span');
-      sp.textContent = nm;
       b.appendChild(dot);
-      b.appendChild(sp);
+      if (!isBeads) {
+        var sp = document.createElement('span');
+        sp.textContent = nm;
+        b.appendChild(sp);
+      }
       b.addEventListener('click', function () {
         var t = this.getAttribute('data-se-theme-btn');
         if (t === current) return;
@@ -123,6 +127,21 @@
     box.id = 'seThBtns';
     box.hidden = true;
     bar.appendChild(box);
+    if (isBeads) {
+      /* 2026-12-28 — /check/ 전용: ⚙ 테마 버튼·글자 라벨 없이 4색 원형 구슬만 한 줄 중앙에 항상 펼쳐 둔다. */
+      bar.classList.add('se-thbar--beads');
+      box.hidden = false;
+      bar.setAttribute('data-open', '1');
+      var firstBead = document.body.firstElementChild;
+      if (firstBead) document.body.insertBefore(bar, firstBead); else document.body.appendChild(bar);
+      paint();
+      try {
+        if (window.MutationObserver) {
+          new MutationObserver(function () { paint(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
+        }
+      } catch (e) {}
+      return;
+    }
     /* 2026-12-27 P0-01 — 4색 칩은 기본 접힘. ⚙ 테마 버튼을 누르면 펼쳐진다. */
     tg = document.createElement('button');
     tg.type = 'button';
