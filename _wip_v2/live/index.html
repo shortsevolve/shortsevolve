@@ -9,7 +9,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="AI 자동 영업 ↔ 사장님 원클릭 개입 하이브리드 통번역 1:1 채팅 (비밀 테스트 페이지) — 무전기 형태 말하기·듣기·QR.">
 <title>하이브리드 AI 통역 직원 · 1:1 통번역 채팅 | 쇼츠 에볼브</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B3B2E'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23FFFFFF'%3ESE%3C/text%3E%3C/svg%3E">
+
+<!-- PWA · 폰 홈 화면에 앱처럼 깔기 (Evolve Talk) -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Evolve Talk">
+<meta name="application-name" content="Evolve Talk">
+<link rel="manifest" href="/_wip_v2/live/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/_wip_v2/live/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/_wip_v2/live/assets/se-talk-icon-192.png">
 <script src="/config/qrcode-gen.js"></script>
 <style>
   /* 하이브리드 채팅방(_wip_v2/live/) — 기본 크림 골드 + 4색 테마(연한 그린·딥 그린·크림 골드·연한 핑크)
@@ -176,10 +185,27 @@
   .lfoot{max-width:560px;margin:14px auto 0;padding:0 14px 22px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:.78rem;font-weight:800}
   .lfoot a{color:#0D4B38;text-decoration:underline;text-underline-offset:3px}
   .lfoot span{opacity:.45}
+
+  /* ── 명함(fromCard)에서 들어온 손님에게만: 1번 크리스탈 명함으로 돌아가기 바 ── */
+  .cardbar{flex:0 0 auto;display:flex;align-items:center;padding:6px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .cardback{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--brand);font-size:11.5px;font-weight:800;line-height:1.2;text-decoration:none;white-space:nowrap}
+  .cardback:active{background:var(--lgb-sel-bg)}
+
+  /* ── [📱 앱으로 깔기] 안내 모달 ── */
+  .instsub{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--muted);text-align:center}
+  .inststep{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;background:var(--bg);text-align:start}
+  .insthd{font-size:12.5px;font-weight:900;color:var(--brand);margin-bottom:3px}
+  .inststep p{margin:0;font-size:13px;line-height:1.5;color:var(--ink)}
+  .instnote{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--faint);text-align:center}
 </style>
 </head>
 <body>
 <div class="app" id="app">
+  <!-- 명함(fromCard)에서 들어온 손님에게만: 1번 크리스탈 명함으로 돌아가기 -->
+  <div class="cardbar" id="cardBar" hidden>
+    <a class="cardback" id="backCardBtn" href="#"><span aria-hidden="true">←</span> <span id="backCardTx"></span></a>
+  </div>
+
   <!-- 4색 테마 스위치: 연한 그린 · 딥 그린 · 크림 골드(기본) · 연한 핑크 -->
   <div class="thbar" id="thBar" role="group" aria-label="채팅창 색 테마">
     <button type="button" class="thbtn" data-theme-btn="light" aria-pressed="false"><i aria-hidden="true"></i><span data-th="light"></span></button>
@@ -204,6 +230,7 @@
       <button type="button" class="mbtn ai" id="modeBtn" hidden aria-pressed="false"></button>
       <button type="button" class="tbtn" id="autoReadBtn" aria-pressed="false"></button>
       <button type="button" class="tbtn" id="qrBtn">📱 QR</button>
+      <button type="button" class="tbtn" id="installBtn">📱 앱으로 깔기</button>
       <button type="button" class="tbtn" id="ownerTabBtn" hidden></button>
       <button type="button" class="tbtn" id="langBtn" hidden>🌐</button>
     </div>
@@ -253,6 +280,26 @@
   </div>
 </div>
 
+<!-- [📱 앱으로 깔기] 안내 모달 (미지원 · iOS · 인앱 브라우저) -->
+<div class="modal" id="installModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="instTitle">
+    <h3 id="instTitle"></h3>
+    <p class="instsub" id="instSub"></p>
+    <div class="inststep">
+      <div class="insthd" id="instIosTitle"></div>
+      <p id="instIosSteps"></p>
+    </div>
+    <div class="inststep">
+      <div class="insthd" id="instAndTitle"></div>
+      <p id="instAndSteps"></p>
+    </div>
+    <p class="instnote" id="instNote"></p>
+    <div class="mact">
+      <button type="button" class="tbtn" id="instClose"></button>
+    </div>
+  </div>
+</div>
+
 <footer class="lfoot" aria-label="footer">
   <a id="lfHome" href="/" data-i18n="lfHome">쇼츠 에볼브 홈</a><span aria-hidden="true">·</span><a id="lfTerms" href="/terms/" data-i18n="lfTerms">이용약관</a><span aria-hidden="true">·</span><a id="lfPrivacy" href="/privacy/" data-i18n="lfPrivacy">개인정보처리방침</a>
 </footer>
@@ -277,8 +324,58 @@
     msgs: [], elBySeq: {}, lastSeq: 0, pending: {}, cidSeq: 0,
     ws: null, connected: false, retryN: 0, retryT: 0, pollT: 0, pingT: 0,
     presence: null, listening: false, rec: null, lastTypingSent: 0, typingHideT: 0,
-    autoRead: false, creating: false, autoResumed: false, speakingSeq: 0
+    autoRead: false, creating: false, autoResumed: false, speakingSeq: 0,
+    fromCard: '', installEvt: null, installed: false
   };
+
+  /* ── 명함 연동(?fromCard=<cardId> · ?card=<cardId>) ──
+     · 명함에서 상담으로 들어온 손님에게만 [← 명함으로 돌아가기]를 띄운다
+     · 파라미터가 없으면 독립 에볼브 톡 앱으로 동작하고, 주소 정리(replaceState)에도 fromCard를 보존한다 */
+  var CARD_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+  function initFromCard() {
+    var id = String(params.get('fromCard') || params.get('card') || '').trim();
+    var bar = $('cardBar'), btn = $('backCardBtn');
+    if (!id || !CARD_ID_RE.test(id)) {
+      S.fromCard = '';
+      if (bar) bar.hidden = true;
+      return;
+    }
+    S.fromCard = id;
+    if (btn) btn.setAttribute('href', '/_wip_v2/crystal/?id=' + enc(id));
+    if (bar) bar.hidden = false;
+  }
+  function liveQuery(obj) {
+    var parts = [], k;
+    for (k in obj) if (Object.prototype.hasOwnProperty.call(obj, k) && obj[k] != null && obj[k] !== '') parts.push(k + '=' + enc(obj[k]));
+    if (S.fromCard) parts.push('fromCard=' + enc(S.fromCard));
+    return parts.length ? ('?' + parts.join('&')) : '';
+  }
+
+  /* ── PWA [📱 앱으로 깔기] — beforeinstallprompt 캡처 · 미지원/iOS/인앱은 안내 모달 ── */
+  function isStandaloneApp() {
+    try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; }
+  }
+  function syncInstallUi() {
+    var b = $('installBtn');
+    if (!b) return;
+    b.hidden = !!(S.installed || isStandaloneApp());
+  }
+  function openInstallGuide() { if ($('installModal')) $('installModal').hidden = false; }
+  function closeInstallGuide() { if ($('installModal')) $('installModal').hidden = true; }
+  function onInstallClick() {
+    var ev = S.installEvt;
+    if (ev && typeof ev.prompt === 'function') {
+      S.installEvt = null;
+      try {
+        ev.prompt();
+        if (ev.userChoice && typeof ev.userChoice.then === 'function') {
+          ev.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { S.installed = true; syncInstallUi(); } }).catch(function () {});
+        }
+        return;
+      } catch (e) { /* 실패하면 안내 모달로 */ }
+    }
+    openInstallGuide();
+  }
 
   function t(k) {
     var a = (STR[UI] && STR[UI][k]) || (EXTRA[UI] && EXTRA[UI][k]);
@@ -322,6 +419,18 @@
     if ($('micBtn')) { $('micBtn').setAttribute('aria-label', t('mic')); $('micBtn').setAttribute('title', t('mic')); }
     if ($('retryBtn')) $('retryBtn').textContent = t('tryAgain');
     if ($('qrBtn')) { $('qrBtn').textContent = t('qrBtn'); $('qrBtn').setAttribute('aria-label', t('qrTitle')); }
+    if ($('installBtn')) { $('installBtn').textContent = t('installBtn'); $('installBtn').setAttribute('aria-label', t('installTitle')); }
+    if ($('instTitle')) $('instTitle').textContent = t('installTitle');
+    if ($('instSub')) $('instSub').textContent = t('installSub');
+    if ($('instIosTitle')) $('instIosTitle').textContent = t('installIosTitle');
+    if ($('instIosSteps')) $('instIosSteps').textContent = t('installIosSteps');
+    if ($('instAndTitle')) $('instAndTitle').textContent = t('installAndroidTitle');
+    if ($('instAndSteps')) $('instAndSteps').textContent = t('installAndroidSteps');
+    if ($('instNote')) $('instNote').textContent = t('installNote');
+    if ($('instClose')) $('instClose').textContent = t('close');
+    if ($('backCardTx')) $('backCardTx').textContent = t('backToCard');
+    if ($('backCardBtn')) $('backCardBtn').setAttribute('aria-label', t('backToCard'));
+    syncInstallUi();
     if ($('qrTitle')) $('qrTitle').textContent = t('qrTitle');
     if ($('qrEntry')) $('qrEntry').textContent = t('qrEntry');
     if ($('qrCopy')) $('qrCopy').textContent = t('copyLink');
@@ -417,7 +526,7 @@
       S.mode = d.mode || (d.room && d.room.mode) || 'ai';
       S.ownerUrl = d.ownerUrl || '';
       S.msgs = []; S.elBySeq = {}; S.pending = {}; S.lastSeq = 0; S.retryN = 0; S._wasDown = false;
-      try { history.replaceState(null, '', PAGE + '?room=' + enc(d.roomId) + '&token=' + enc(d.token) + '&lang=' + enc(S.selLang)); } catch (e) {}
+      try { history.replaceState(null, '', PAGE + liveQuery({ room: d.roomId, token: d.token, lang: S.selLang })); } catch (e) {}
       saveSession();
       $('retryBtn').hidden = false;
       showView('chat'); applyI18n(); updateHeader(); updateModeUi();
@@ -436,7 +545,7 @@
     S.msgs = []; S.elBySeq = {}; S.pending = {}; S.lastSeq = 0; S.creating = false; S.retryN = 0;
     $('msgs').innerHTML = '';
     clearSession();
-    try { history.replaceState(null, '', PAGE + '?lang=' + enc(S.selLang)); } catch (e) {}
+    try { history.replaceState(null, '', PAGE + liveQuery({ lang: S.selLang })); } catch (e) {}
   }
 
   /* ── 헤더 ── */
@@ -964,6 +1073,14 @@
   $('qrClose').addEventListener('click', closeQr);
   $('qrCopy').addEventListener('click', copyQrUrl);
   $('qrModal').addEventListener('click', function (ev) { if (ev.target === $('qrModal')) closeQr(); });
+  $('installBtn').addEventListener('click', onInstallClick);
+  $('instClose').addEventListener('click', closeInstallGuide);
+  $('installModal').addEventListener('click', function (ev) { if (ev.target === $('installModal')) closeInstallGuide(); });
+  window.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); S.installEvt = ev; });
+  window.addEventListener('appinstalled', function () { S.installEvt = null; S.installed = true; syncInstallUi(); });
+  if ('serviceWorker' in navigator) {
+    try { navigator.serviceWorker.register('/_wip_v2/live/sw.js', { scope: '/_wip_v2/live/' }).catch(function () {}); } catch (e) {}
+  }
   $('ownerTabBtn').addEventListener('click', function () { if (S.ownerUrl) window.open(S.ownerUrl, '_blank'); });
   $('langBtn').addEventListener('click', openLang);
   $('langClose').addEventListener('click', closeLang);
@@ -1007,6 +1124,7 @@
     UI = pickUiLang();
     S.selLang = UI;
     loadAutoRead();
+    initFromCard();
     buildLangGrid();
     applyI18n();
     syncSend();

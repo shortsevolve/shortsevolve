@@ -313,7 +313,16 @@
       swAi: '🤖 AI 자동 응대 중', swOwner: '👤 내가 직접 답장하기',
       swAiHint: '누르면 사장님이 직접 답장합니다', swOwnerHint: '누르면 AI가 다시 자동 응대합니다',
       ownerPh: '한국어로 답장하세요 — 손님 언어로 자동 번역됩니다',
-      ownerTab: '👤 사장님 화면', guestTab: '👤 손님 화면', aiBadge: 'AI'
+      ownerTab: '👤 사장님 화면', guestTab: '👤 손님 화면', aiBadge: 'AI',
+      installBtn: '📱 앱으로 깔기',
+      installTitle: '에볼브 톡, 폰에 앱처럼 깔기',
+      installSub: '홈 화면에 추가하면 주소창 없이 앱처럼 바로 열려요.',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: '아래쪽 공유 버튼(□↑) → 「홈 화면에 추가」 → 「추가」를 누르세요.',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: '오른쪽 위 ⋮ → 「앱 설치」 또는 「홈 화면에 추가」를 누르세요.',
+      installNote: '카카오톡·인스타그램 같은 앱 안에서 열었다면 먼저 「브라우저에서 열기」를 누른 뒤 설치해 주세요.',
+      backToCard: '명함으로 돌아가기'
     },
     en: {
       aiMode: '🤖 AI assistant is answering', ownerMode: '👤 The owner is replying',
@@ -326,7 +335,16 @@
       copyLink: 'Copy link', copied: 'Copied', close: 'Close',
       langBtn: '🌐 Language', langTitle: 'Choose chat language', newChat: 'Start a new chat',
       starting: 'Starting…', tryAgain: 'Try again',
-      ownerTab: '👤 Owner view', guestTab: '👤 Guest view', aiBadge: 'AI'
+      ownerTab: '👤 Owner view', guestTab: '👤 Guest view', aiBadge: 'AI',
+      installBtn: '📱 Install app',
+      installTitle: 'Install Evolve Talk like an app',
+      installSub: 'Add it to your home screen and it opens full screen, just like an app.',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: 'Tap the Share button (□↑) → “Add to Home Screen” → “Add”.',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: 'Tap ⋮ at the top right → “Install app” or “Add to Home screen”.',
+      installNote: 'If you opened this inside KakaoTalk, Instagram or another app, tap “Open in browser” first, then install.',
+      backToCard: 'Back to card'
     },
     ja: {
       aiMode: '🤖 AIスタッフが応答中', ownerMode: '👤 担当者が直接返信中',
@@ -335,7 +353,16 @@
       qrBtn: '📱 QR', qrTitle: 'お客様用チャットリンクのQR', qrEntry: 'QRを読み取ると、このチャットがすぐに開きます。',
       copyLink: 'リンクをコピー', copied: 'コピーしました', close: '閉じる',
       langBtn: '🌐 言語', langTitle: 'チャットの言語を選択', newChat: '新しいチャットを始める',
-      starting: '開始中…', tryAgain: 'もう一度試す'
+      starting: '開始中…', tryAgain: 'もう一度試す',
+      installBtn: '📱 アプリとして追加',
+      installTitle: 'Evolve Talk をアプリのように追加',
+      installSub: 'ホーム画面に追加すると、アドレスバーなしでアプリのようにすぐ開きます。',
+      installIosTitle: 'iPhone · iPad（Safari）',
+      installIosSteps: '下の共有ボタン（□↑）→「ホーム画面に追加」→「追加」をタップします。',
+      installAndroidTitle: 'Android（Chrome）',
+      installAndroidSteps: '右上の ⋮ →「アプリをインストール」または「ホーム画面に追加」をタップします。',
+      installNote: 'KakaoTalk・Instagram などのアプリ内で開いた場合は、先に「ブラウザで開く」を押してから追加してください。',
+      backToCard: '名刺に戻る'
     },
     zh: {
       aiMode: '🤖 AI 客服正在回复', ownerMode: '👤 老板正在直接回复',
@@ -344,7 +371,16 @@
       qrBtn: '📱 QR', qrTitle: '客户聊天链接二维码', qrEntry: '扫码即可直接打开此聊天。',
       copyLink: '复制链接', copied: '已复制', close: '关闭',
       langBtn: '🌐 语言', langTitle: '选择聊天语言', newChat: '开始新对话',
-      starting: '正在开始…', tryAgain: '重试'
+      starting: '正在开始…', tryAgain: '重试',
+      installBtn: '📱 安装为应用',
+      installTitle: '把 Evolve Talk 装成手机应用',
+      installSub: '添加到主屏幕后，无需地址栏，像应用一样直接打开。',
+      installIosTitle: 'iPhone · iPad（Safari）',
+      installIosSteps: '点底部分享按钮（□↑）→“添加到主屏幕”→“添加”。',
+      installAndroidTitle: 'Android（Chrome）',
+      installAndroidSteps: '点右上角 ⋮ →“安装应用”或“添加到主屏幕”。',
+      installNote: '如果在 KakaoTalk、Instagram 等应用内打开，请先点“在浏览器中打开”再安装。',
+      backToCard: '返回名片'
     },
     es: {
       aiMode: '🤖 El asistente de IA está respondiendo', ownerMode: '👤 El propietario está respondiendo',
@@ -353,7 +389,16 @@
       qrBtn: '📱 QR', qrTitle: 'QR del enlace de chat para el cliente', qrEntry: 'Escanea el QR para abrir este chat al instante.',
       copyLink: 'Copiar enlace', copied: 'Copiado', close: 'Cerrar',
       langBtn: '🌐 Idioma', langTitle: 'Elige el idioma del chat', newChat: 'Iniciar un chat nuevo',
-      starting: 'Iniciando…', tryAgain: 'Reintentar'
+      starting: 'Iniciando…', tryAgain: 'Reintentar',
+      installBtn: '📱 Instalar app',
+      installTitle: 'Instala Evolve Talk como aplicación',
+      installSub: 'Añádela a la pantalla de inicio y se abrirá a pantalla completa, como una app.',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: 'Toca el botón Compartir (□↑) → «Añadir a pantalla de inicio» → «Añadir».',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: 'Toca ⋮ arriba a la derecha → «Instalar app» o «Añadir a pantalla de inicio».',
+      installNote: 'Si la abriste dentro de KakaoTalk, Instagram u otra app, toca primero «Abrir en el navegador».',
+      backToCard: 'Volver a la tarjeta'
     },
     fr: {
       aiMode: '🤖 L\'assistant IA répond', ownerMode: '👤 Le responsable répond',
@@ -362,7 +407,16 @@
       qrBtn: '📱 QR', qrTitle: 'QR du lien de chat client', qrEntry: 'Scannez le QR pour ouvrir ce chat immédiatement.',
       copyLink: 'Copier le lien', copied: 'Copié', close: 'Fermer',
       langBtn: '🌐 Langue', langTitle: 'Choisissez la langue du chat', newChat: 'Démarrer un nouveau chat',
-      starting: 'Démarrage…', tryAgain: 'Réessayer'
+      starting: 'Démarrage…', tryAgain: 'Réessayer',
+      installBtn: '📱 Installer l’app',
+      installTitle: 'Installer Evolve Talk comme une app',
+      installSub: 'Ajoutez-la à l’écran d’accueil : elle s’ouvre en plein écran, comme une app.',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: 'Touchez Partager (□↑) → « Sur l’écran d’accueil » → « Ajouter ».',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: 'Touchez ⋮ en haut à droite → « Installer l’application » ou « Ajouter à l’écran d’accueil ».',
+      installNote: 'Si vous l’avez ouverte dans KakaoTalk, Instagram ou une autre app, touchez d’abord « Ouvrir dans le navigateur ».',
+      backToCard: 'Retour à la carte'
     },
     hi: {
       aiMode: '🤖 AI सहायक जवाब दे रहा है', ownerMode: '👤 मालिक स्वयं जवाब दे रहे हैं',
@@ -371,7 +425,16 @@
       qrBtn: '📱 QR', qrTitle: 'ग्राहक चैट लिंक का QR', qrEntry: 'इस चैट को सीधे खोलने के लिए QR स्कैन करें।',
       copyLink: 'लिंक कॉपी करें', copied: 'कॉपी हो गया', close: 'बंद करें',
       langBtn: '🌐 भाषा', langTitle: 'चैट की भाषा चुनें', newChat: 'नई चैट शुरू करें',
-      starting: 'शुरू हो रहा है…', tryAgain: 'फिर कोशिश करें'
+      starting: 'शुरू हो रहा है…', tryAgain: 'फिर कोशिश करें',
+      installBtn: '📱 ऐप की तरह इंस्टॉल करें',
+      installTitle: 'Evolve Talk को फ़ोन ऐप की तरह इंस्टॉल करें',
+      installSub: 'होम स्क्रीन पर जोड़ें — बिना पता-पट्टी के ऐप की तरह सीधे खुलेगा।',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: 'नीचे शेयर बटन (□↑) → “होम स्क्रीन में जोड़ें” → “जोड़ें” दबाएँ।',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: 'ऊपर दाएँ ⋮ → “ऐप इंस्टॉल करें” या “होम स्क्रीन में जोड़ें” दबाएँ।',
+      installNote: 'अगर KakaoTalk, Instagram जैसे ऐप के अंदर खोला है, तो पहले “ब्राउज़र में खोलें” दबाएँ, फिर इंस्टॉल करें।',
+      backToCard: 'कार्ड पर वापस जाएँ'
     },
     de: {
       aiMode: '🤖 KI-Assistent antwortet', ownerMode: '👤 Der Inhaber antwortet persönlich',
@@ -380,7 +443,16 @@
       qrBtn: '📱 QR', qrTitle: 'QR für den Kunden-Chatlink', qrEntry: 'QR scannen und diesen Chat sofort öffnen.',
       copyLink: 'Link kopieren', copied: 'Kopiert', close: 'Schließen',
       langBtn: '🌐 Sprache', langTitle: 'Chatsprache wählen', newChat: 'Neuen Chat starten',
-      starting: 'Startet…', tryAgain: 'Erneut versuchen'
+      starting: 'Startet…', tryAgain: 'Erneut versuchen',
+      installBtn: '📱 Als App installieren',
+      installTitle: 'Evolve Talk wie eine App installieren',
+      installSub: 'Zum Homescreen hinzufügen – dann öffnet sie sich im Vollbild wie eine App.',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: 'Teilen-Button (□↑) → „Zum Home-Bildschirm“ → „Hinzufügen“ tippen.',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: 'Oben rechts ⋮ → „App installieren“ oder „Zum Startbildschirm hinzufügen“ tippen.',
+      installNote: 'Wenn du das in KakaoTalk, Instagram oder einer anderen App geöffnet hast, tippe zuerst auf „Im Browser öffnen“.',
+      backToCard: 'Zurück zur Karte'
     },
     ar: {
       aiMode: '🤖 مساعد الذكاء الاصطناعي يرد', ownerMode: '👤 صاحب المتجر يرد بنفسه',
@@ -389,7 +461,16 @@
       qrBtn: '📱 QR', qrTitle: 'رمز QR لرابط دردشة العميل', qrEntry: 'امسح رمز QR لفتح هذه الدردشة فوراً.',
       copyLink: 'نسخ الرابط', copied: 'تم النسخ', close: 'إغلاق',
       langBtn: '🌐 اللغة', langTitle: 'اختر لغة الدردشة', newChat: 'بدء دردشة جديدة',
-      starting: 'جارٍ البدء…', tryAgain: 'حاول مرة أخرى'
+      starting: 'جارٍ البدء…', tryAgain: 'حاول مرة أخرى',
+      installBtn: '📱 تثبيت كتطبيق',
+      installTitle: 'ثبّت Evolve Talk كتطبيق على هاتفك',
+      installSub: 'أضفه إلى الشاشة الرئيسية ليُفتح بملء الشاشة تمامًا كالتطبيق.',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: 'اضغط زر المشاركة (□↑) ← «إضافة إلى الشاشة الرئيسية» ← «إضافة».',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: 'اضغط ⋮ أعلى اليمين ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',
+      installNote: 'إذا فتحته داخل KakaoTalk أو Instagram أو تطبيق آخر، اضغط أولًا «فتح في المتصفح» ثم ثبّته.',
+      backToCard: 'العودة إلى البطاقة'
     },
     pt: {
       aiMode: '🤖 O assistente de IA está respondendo', ownerMode: '👤 O proprietário está respondendo',
@@ -398,7 +479,16 @@
       qrBtn: '📱 QR', qrTitle: 'QR do link de chat do cliente', qrEntry: 'Escaneie o QR para abrir este chat na hora.',
       copyLink: 'Copiar link', copied: 'Copiado', close: 'Fechar',
       langBtn: '🌐 Idioma', langTitle: 'Escolha o idioma do chat', newChat: 'Iniciar uma nova conversa',
-      starting: 'Iniciando…', tryAgain: 'Tentar novamente'
+      starting: 'Iniciando…', tryAgain: 'Tentar novamente',
+      installBtn: '📱 Instalar app',
+      installTitle: 'Instale o Evolve Talk como aplicativo',
+      installSub: 'Adicione à tela inicial e ele abre em tela cheia, como um app.',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: 'Toque em Compartilhar (□↑) → “Adicionar à Tela de Início” → “Adicionar”.',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: 'Toque em ⋮ no canto superior direito → “Instalar app” ou “Adicionar à tela inicial”.',
+      installNote: 'Se abriu dentro do KakaoTalk, Instagram ou outro app, toque primeiro em “Abrir no navegador”.',
+      backToCard: 'Voltar ao cartão'
     },
     it: {
       aiMode: '🤖 L\'assistente IA sta rispondendo', ownerMode: '👤 Il titolare sta rispondendo',
@@ -407,7 +497,16 @@
       qrBtn: '📱 QR', qrTitle: 'QR del link chat per il cliente', qrEntry: 'Scansiona il QR per aprire subito questa chat.',
       copyLink: 'Copia link', copied: 'Copiato', close: 'Chiudi',
       langBtn: '🌐 Lingua', langTitle: 'Scegli la lingua della chat', newChat: 'Inizia una nuova chat',
-      starting: 'Avvio…', tryAgain: 'Riprova'
+      starting: 'Avvio…', tryAgain: 'Riprova',
+      installBtn: '📱 Installa come app',
+      installTitle: 'Installa Evolve Talk come app',
+      installSub: 'Aggiungila alla schermata Home: si apre a schermo intero, come un’app.',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: 'Tocca Condividi (□↑) → “Aggiungi a Home” → “Aggiungi”.',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: 'Tocca ⋮ in alto a destra → “Installa app” o “Aggiungi alla schermata Home”.',
+      installNote: 'Se l’hai aperta in KakaoTalk, Instagram o un’altra app, tocca prima “Apri nel browser”.',
+      backToCard: 'Torna al biglietto'
     },
     th: {
       aiMode: '🤖 ผู้ช่วย AI กำลังตอบ', ownerMode: '👤 เจ้าของร้านกำลังตอบเอง',
@@ -416,7 +515,16 @@
       qrBtn: '📱 QR', qrTitle: 'QR ลิงก์แชทสำหรับลูกค้า', qrEntry: 'สแกน QR เพื่อเปิดแชทนี้ได้ทันที',
       copyLink: 'คัดลอกลิงก์', copied: 'คัดลอกแล้ว', close: 'ปิด',
       langBtn: '🌐 ภาษา', langTitle: 'เลือกภาษาที่จะคุย', newChat: 'เริ่มแชทใหม่',
-      starting: 'กำลังเริ่ม…', tryAgain: 'ลองอีกครั้ง'
+      starting: 'กำลังเริ่ม…', tryAgain: 'ลองอีกครั้ง',
+      installBtn: '📱 ติดตั้งเป็นแอป',
+      installTitle: 'ติดตั้ง Evolve Talk เป็นแอปบนมือถือ',
+      installSub: 'เพิ่มไปที่หน้าจอโฮมแล้วจะเปิดเต็มจอเหมือนแอปทันที',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: 'แตะปุ่มแชร์ (□↑) → “เพิ่มไปที่หน้าจอโฮม” → “เพิ่ม”',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: 'แตะ ⋮ มุมขวาบน → “ติดตั้งแอป” หรือ “เพิ่มไปที่หน้าจอโฮม”',
+      installNote: 'ถ้าเปิดจากใน KakaoTalk, Instagram หรือแอปอื่น ให้แตะ “เปิดในเบราว์เซอร์” ก่อน แล้วค่อยติดตั้ง',
+      backToCard: 'กลับไปที่นามบัตร'
     },
     id: {
       aiMode: '🤖 Asisten AI sedang menjawab', ownerMode: '👤 Pemilik sedang membalas langsung',
@@ -425,7 +533,16 @@
       qrBtn: '📱 QR', qrTitle: 'QR tautan chat pelanggan', qrEntry: 'Pindai QR untuk langsung membuka chat ini.',
       copyLink: 'Salin tautan', copied: 'Tersalin', close: 'Tutup',
       langBtn: '🌐 Bahasa', langTitle: 'Pilih bahasa chat', newChat: 'Mulai chat baru',
-      starting: 'Memulai…', tryAgain: 'Coba lagi'
+      starting: 'Memulai…', tryAgain: 'Coba lagi',
+      installBtn: '📱 Pasang sebagai aplikasi',
+      installTitle: 'Pasang Evolve Talk seperti aplikasi',
+      installSub: 'Tambahkan ke layar utama dan ia terbuka layar penuh seperti aplikasi.',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: 'Ketuk tombol Bagikan (□↑) → “Tambah ke Layar Utama” → “Tambah”.',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: 'Ketuk ⋮ di kanan atas → “Instal aplikasi” atau “Tambahkan ke layar utama”.',
+      installNote: 'Jika dibuka di dalam KakaoTalk, Instagram, atau aplikasi lain, ketuk “Buka di browser” dulu, lalu pasang.',
+      backToCard: 'Kembali ke kartu'
     },
     vi: {
       aiMode: '🤖 Trợ lý AI đang trả lời', ownerMode: '👤 Chủ cửa hàng đang trả lời trực tiếp',
@@ -434,7 +551,16 @@
       qrBtn: '📱 QR', qrTitle: 'Mã QR link chat cho khách', qrEntry: 'Quét mã QR để mở ngay cuộc trò chuyện này.',
       copyLink: 'Sao chép liên kết', copied: 'Đã sao chép', close: 'Đóng',
       langBtn: '🌐 Ngôn ngữ', langTitle: 'Chọn ngôn ngữ trò chuyện', newChat: 'Bắt đầu cuộc trò chuyện mới',
-      starting: 'Đang bắt đầu…', tryAgain: 'Thử lại'
+      starting: 'Đang bắt đầu…', tryAgain: 'Thử lại',
+      installBtn: '📱 Cài như ứng dụng',
+      installTitle: 'Cài Evolve Talk như ứng dụng trên điện thoại',
+      installSub: 'Thêm vào màn hình chính để mở toàn màn hình như ứng dụng.',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: 'Nhấn nút Chia sẻ (□↑) → “Thêm vào MH chính” → “Thêm”.',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: 'Nhấn ⋮ ở góc trên bên phải → “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.',
+      installNote: 'Nếu mở trong KakaoTalk, Instagram hay ứng dụng khác, hãy nhấn “Mở trong trình duyệt” trước rồi cài.',
+      backToCard: 'Quay lại danh thiếp'
     },
     nl: {
       aiMode: '🤖 AI-assistent antwoordt', ownerMode: '👤 De eigenaar antwoordt zelf',
@@ -443,7 +569,16 @@
       qrBtn: '📱 QR', qrTitle: 'QR voor de klantchatlink', qrEntry: 'Scan de QR om deze chat direct te openen.',
       copyLink: 'Link kopiëren', copied: 'Gekopieerd', close: 'Sluiten',
       langBtn: '🌐 Taal', langTitle: 'Kies de chatttaal', newChat: 'Nieuwe chat starten',
-      starting: 'Starten…', tryAgain: 'Opnieuw proberen'
+      starting: 'Starten…', tryAgain: 'Opnieuw proberen',
+      installBtn: '📱 Als app installeren',
+      installTitle: 'Installeer Evolve Talk als app',
+      installSub: 'Zet het op je beginscherm en het opent schermvullend, net als een app.',
+      installIosTitle: 'iPhone · iPad (Safari)',
+      installIosSteps: 'Tik op Delen (□↑) → “Zet op beginscherm” → “Voeg toe”.',
+      installAndroidTitle: 'Android (Chrome)',
+      installAndroidSteps: 'Tik rechtsboven op ⋮ → “App installeren” of “Toevoegen aan startscherm”.',
+      installNote: 'Heb je dit in KakaoTalk, Instagram of een andere app geopend? Tik dan eerst op “Openen in browser”.',
+      backToCard: 'Terug naar kaart'
     }
   };
   if (window.SE_LIVE_I18N) window.SE_LIVE_I18N.EXTRA = E;

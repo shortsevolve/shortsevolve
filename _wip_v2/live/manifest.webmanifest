@@ -1,0 +1,16 @@
+{
+  "id": "/_wip_v2/live/",
+  "name": "Evolve Talk",
+  "short_name": "Evolve Talk",
+  "description": "Evolve Talk — AI auto-reply ↔ owner takeover live chat with 15-language walkie-talkie translation, installable like an app.",
+  "start_url": "/_wip_v2/live/?lang=ko",
+  "scope": "/_wip_v2/live/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#064e3b",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "/_wip_v2/live/assets/se-talk-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/_wip_v2/live/assets/se-talk-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
