@@ -314,6 +314,8 @@
   var WS = API.replace(/^https:/, 'wss:').replace(/^http:/, 'ws:');
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
+  /* 관리자·회장님 테스트용에만 [👤 사장님 화면] 체험 버튼 허용 — 일반 손님에게는 사장님 토큰(ownerUrl)을 내려받지 않는다 */
+  var DEMO = (params.get('demo') === '1' || params.get('preview') === '1');
   var UI = 'ko';
   var PAGE = location.pathname || '/_wip_v2/live/';
   var SESSION_KEY = 'se_live_session_v2';
@@ -348,6 +350,7 @@
     var parts = [], k;
     for (k in obj) if (Object.prototype.hasOwnProperty.call(obj, k) && obj[k] != null && obj[k] !== '') parts.push(k + '=' + enc(obj[k]));
     if (S.fromCard) parts.push('fromCard=' + enc(S.fromCard));
+    if (DEMO) parts.push('demo=1');
     return parts.length ? ('?' + parts.join('&')) : '';
   }
 
@@ -517,14 +520,14 @@
     showView('err');
     fetch(API + '/live/room', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lang: S.selLang, name: '', siteId: 'shortsevolve', hybrid: true, preview: true })
+      body: JSON.stringify({ lang: S.selLang, name: '', siteId: 'shortsevolve', hybrid: true, preview: DEMO })
     }).then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d || {} }; }); }).then(function (x) {
       var d = x.d;
       if (!d || !d.ok) throw new Error(d && d.error || 'create_failed');
       S.creating = false;
       S.role = 'customer'; S.roomId = d.roomId; S.token = d.token; S.room = d.room;
       S.mode = d.mode || (d.room && d.room.mode) || 'ai';
-      S.ownerUrl = d.ownerUrl || '';
+      S.ownerUrl = DEMO ? (d.ownerUrl || '') : '';
       S.msgs = []; S.elBySeq = {}; S.pending = {}; S.lastSeq = 0; S.retryN = 0; S._wasDown = false;
       try { history.replaceState(null, '', PAGE + liveQuery({ room: d.roomId, token: d.token, lang: S.selLang })); } catch (e) {}
       saveSession();
@@ -1132,6 +1135,7 @@
     if (qRoom && qTok) {
       S.roomId = qRoom; S.token = qTok; S.role = wantOwner ? 'owner' : 'customer';
       if (wantOwner) { UI = 'ko'; applyI18n(); }
+      else if (DEMO) { var sv0 = readSession(); if (sv0 && sv0.roomId === qRoom && sv0.ownerUrl) S.ownerUrl = sv0.ownerUrl; }
       S._wasDown = false; S.retryN = 0;
       showView('chat');
       updateHeader(); updatePresence(null); updateModeUi();
@@ -1143,7 +1147,7 @@
     var saved = readSession();
     if (saved) {
       S.roomId = saved.roomId; S.token = saved.token; S.role = 'customer'; S.autoResumed = true;
-      S.ownerUrl = saved.ownerUrl || '';
+      S.ownerUrl = DEMO ? (saved.ownerUrl || '') : '';
       if (saved.lang && LANGS.indexOf(saved.lang) > -1) { S.selLang = saved.lang; UI = saved.lang; }
       applyI18n(); showView('chat'); updateHeader(); updatePresence(null); updateModeUi();
       connect();

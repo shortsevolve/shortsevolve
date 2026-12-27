@@ -1,8 +1,8 @@
 {
   "id": "/_wip_v2/crystal/",
-  "name": "Crystal Card",
-  "short_name": "Crystal Card",
-  "description": "Crystal 3D digital card + link hub in 15 languages.",
+  "name": "Crystal Complete",
+  "short_name": "Crystal Complete",
+  "description": "Crystal Complete — moving 3D video digital card + 8-link hub + app install, in 15 languages.",
   "start_url": "/_wip_v2/crystal/",
   "scope": "/_wip_v2/crystal/",
   "display": "standalone",
