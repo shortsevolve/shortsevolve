@@ -367,6 +367,7 @@
   .hic.tiktok{ background: linear-gradient(140deg, #25F4EE 0%, #15171C 48%, #FE2C55 100%); }
   .hic.facebook{ background: linear-gradient(140deg, #4D9BFF, #1877F2 55%, #0B4FBF); }
   .hic.threads{ background: linear-gradient(140deg, #3A3F4A, #101216); }
+  .hic.coupang{ background: linear-gradient(140deg, #FF7A45, #E52528 60%, #B4121B); }
   .htx{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .h-title{ font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .h-desc{ font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -389,7 +390,8 @@
   .sheet-sub{ font-size: 12.5px; color: var(--muted); margin: 4px 0 8px; line-height: 1.45; }
   .xbtn{ flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink2); font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
   .sec{ margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
-  .sec-t{ font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .04em; margin-bottom: 6px; }
+  .sec-t{ display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .04em; margin-bottom: 6px; }
+  .sec-t .cnt{ font-weight: 800; color: var(--accent); letter-spacing: 0; }
   .frow{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .fld{ display: flex; flex-direction: column; gap: 5px; margin-top: 9px; min-width: 0; }
   .fld label{ font-size: 12px; font-weight: 700; color: var(--muted); }
@@ -414,10 +416,42 @@
   .btn-soft{ border: 1px solid var(--line); background: var(--inp-bg); color: var(--ink); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
   .btn-soft:active{ transform: scale(.97); }
 
-  .lblock{ margin-top: 10px; padding: 9px; border-radius: 16px; border: 1px solid var(--line); background: color-mix(in srgb, var(--inp-bg) 60%, transparent); }
-  .lrow-top{ display: grid; grid-template-columns: 118px 1fr; gap: 6px; }
-  .lrow-mid{ display: grid; grid-template-columns: 1fr 1.15fr; gap: 6px; margin-top: 6px; }
-  .lblock .inp{ min-height: 42px; font-size: 13.5px; border-radius: 11px; padding: 0 9px; }
+  /* ── 링크허브 슬림 편집기: 등록 목록 1줄 행 + 입력 1박스 + 플랫폼 칩 ── */
+  .llist{ display: flex; flex-direction: column; gap: 5px; }
+  .lempty{ font-size: 11.5px; color: var(--muted); padding: 1px 2px 3px; }
+  .lrow-i{ display: flex; align-items: center; gap: 8px; padding: 5px 6px 5px 7px; border-radius: 13px; border: 1px solid var(--line); background: color-mix(in srgb, var(--inp-bg) 70%, transparent); min-width: 0; }
+  .lrow-i .lic.hic{ width: 30px; height: 30px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.35); }
+  .lrow-i .lic.hic .ic{ width: 16px; height: 16px; }
+  .lrow-i .ltx{ flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+  .lrow-i .lt{ font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lrow-i .lu{ font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .ldel{ flex: none; height: 30px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .ldel:active{ transform: scale(.96); }
+  .ladd{ margin-top: 8px; padding: 8px; border-radius: 16px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--inp-bg) 75%, transparent); }
+  .ladd-top{ display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 5px; }
+  .ladd-bot{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; margin-top: 5px; }
+  .ladd .inp{ min-height: 42px; font-size: 13.5px; border-radius: 11px; padding: 0 9px; }
+  .lico-wrap{ display: flex; align-items: center; gap: 3px; min-width: 0; border: 1px solid var(--line); border-radius: 11px; background: var(--inp-bg); padding: 0 2px 0 5px; min-height: 42px; }
+  .lico-wrap:focus-within{ border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
+  .lico.hic{ width: 26px; height: 26px; border-radius: 9px; flex: none; box-shadow: none; }
+  .lico.hic .ic{ width: 14px; height: 14px; }
+  .lico-wrap .inp{ flex: 1; min-width: 0; border: 0; background: transparent; padding: 0 4px 0 2px; box-shadow: none; }
+  .ladd-btn{ min-height: 42px; padding: 0 11px; border: 0; border-radius: 11px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .ladd-btn:active{ transform: scale(.97); }
+  .ladd-btn[disabled]{ opacity: .45; cursor: not-allowed; }
+  .ladd-note{ display: none; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: #B3261E; line-height: 1.4; word-break: keep-all; }
+  .ladd-note.show{ display: block; }
+  html[data-theme="deep"] .ladd-note, html[data-theme="crystal"] .ladd-note{ color: #FFB4AC; }
+  .lauto{ margin: 6px 2px 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+  .lchips-lbl{ margin: 10px 0 5px; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .lchips{ display: flex; flex-wrap: wrap; gap: 5px; }
+  .pchip{ display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 4px; min-height: 32px; max-width: 100%; border-radius: 999px; border: 1.5px solid var(--line); background: var(--inp-bg); color: var(--ink2); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .pchip .pchip-ic.hic{ width: 22px; height: 22px; border-radius: 50%; flex: none; box-shadow: none; }
+  .pchip .pchip-ic.hic .ic{ width: 12px; height: 12px; }
+  .pchip > span:last-child{ overflow: hidden; text-overflow: ellipsis; }
+  .pchip[aria-pressed="true"]{ border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
+  .pchip[aria-pressed="true"] .pchip-ic.hic{ box-shadow: 0 0 0 2px var(--accent); }
+  .pchip:active{ transform: scale(.97); }
 
   .form-err{ display: none; margin-top: 10px; padding: 9px 11px; border-radius: 12px; background: rgba(220,60,60,.12); color: #B3261E; font-size: 12.5px; font-weight: 700; }
   .form-err.show{ display: block; }
@@ -581,8 +615,25 @@
     </div>
 
     <div class="sec">
-      <div class="sec-t" data-i18n="fLinks"></div>
-      <div id="linkRows"></div>
+      <div class="sec-t"><span data-i18n="fLinks"></span><span class="cnt" id="linkCount">0/8</span></div>
+      <div id="linkList" class="llist"></div>
+      <div class="ladd" id="linkAddBox">
+        <div class="ladd-top">
+          <div class="lico-wrap">
+            <span class="lico hic link" id="lPrev" aria-hidden="true"></span>
+            <input class="inp ltitle" id="lInTitle" data-i18n-ph="fLinkTitlePh" data-i18n-aria="fLinkTitle" maxlength="60" autocomplete="off">
+          </div>
+          <input class="inp lurl" id="lInUrl" data-i18n-ph="fLinkUrlPh" data-i18n-aria="fLinkUrl" maxlength="500" autocomplete="off" inputmode="url">
+        </div>
+        <div class="ladd-bot">
+          <input class="inp ldesc" id="lInDesc" data-i18n-ph="fLinkDescPh" data-i18n-aria="fLinkDesc" maxlength="90" autocomplete="off">
+          <button type="button" class="ladd-btn" id="lAddBtn" data-i18n="addLink"></button>
+        </div>
+        <div class="ladd-note" id="lAddNote" role="status"></div>
+      </div>
+      <p class="lauto" data-i18n="linkAutoNote"></p>
+      <div class="lchips-lbl" data-i18n="fLinkPick"></div>
+      <div class="lchips" id="linkChips" role="group"></div>
     </div>
 
     <div class="form-err" id="formErr" role="alert"></div>
@@ -644,8 +695,12 @@
   var I18N = window.CRYSTAL_I18N || {};
   var OWN_KEY = 'se_crystal_own_v1';
   var LANG_KEY = 'se_crystal_lang';
-  var TYPE_KEYS = [['instagram', 'ltInstagram'], ['youtube', 'ltYoutube'], ['x', 'ltX'], ['tiktok', 'ltTiktok'], ['facebook', 'ltFacebook'], ['threads', 'ltThreads'], ['store', 'ltStore'], ['homepage', 'ltHomepage'], ['blog', 'ltBlog'], ['kakao', 'ltKakao'], ['chat', 'ltChat'], ['booking', 'ltBooking'], ['link', 'ltLink']];
-  var ICON_NAMES = ['instagram', 'youtube', 'x', 'tiktok', 'facebook', 'threads', 'store', 'homepage', 'blog', 'kakao', 'chat', 'booking', 'link'];
+  var TYPE_KEYS = [['instagram', 'ltInstagram'], ['youtube', 'ltYoutube'], ['x', 'ltX'], ['tiktok', 'ltTiktok'], ['facebook', 'ltFacebook'], ['threads', 'ltThreads'], ['store', 'ltStore'], ['homepage', 'ltHomepage'], ['blog', 'ltBlog'], ['kakao', 'ltKakao'], ['chat', 'ltChat'], ['booking', 'ltBooking'], ['coupang', 'ltCoupang'], ['link', 'ltLink']];
+  var ICON_NAMES = ['instagram', 'youtube', 'x', 'tiktok', 'facebook', 'threads', 'store', 'homepage', 'blog', 'kakao', 'chat', 'booking', 'coupang', 'link'];
+  /* 링크 입력 1박스 아래 플랫폼 칩 12종 — 누르면 제목·아이콘이 세팅되고 주소 입력칸으로 포커스가 간다 */
+  var LINK_CHIPS = ['homepage', 'instagram', 'youtube', 'chat', 'store', 'coupang', 'tiktok', 'x', 'facebook', 'threads', 'blog', 'booking'];
+  var TYPE_LABEL_KEY = { instagram: 'ltInstagram', youtube: 'ltYoutube', x: 'ltX', tiktok: 'ltTiktok', facebook: 'ltFacebook', threads: 'ltThreads', store: 'ltStore', homepage: 'ltHomepage', blog: 'ltBlog', kakao: 'ltKakao', chat: 'ltChat', booking: 'ltBooking', coupang: 'ltCoupang', link: 'ltLink' };
+  var CHIP_PH = { homepage: 'https://shortsevolve.com/', instagram: 'https://instagram.com/yourid', youtube: 'https://youtube.com/@yourchannel', chat: 'https://shortsevolve.com/chatbot/', store: 'https://smartstore.naver.com/yourshop', coupang: 'https://shop.coupang.com/...', tiktok: 'https://tiktok.com/@yourid', x: 'https://x.com/yourid', facebook: 'https://facebook.com/yourpage', threads: 'https://threads.net/@yourid', blog: 'https://blog.naver.com/yourid', booking: 'https://booking.example.com/' };
 
   var ICONS = {
     phone: '<path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z" fill="currentColor"/>',
@@ -668,7 +723,8 @@
     x: '<path d="M4.2 4h4.3l4.1 5.6L17.5 4h2.3l-6.1 7.1L20.4 20h-4.3l-4.5-6.1L6.6 20H4.3l6.6-7.6L4.2 4z" fill="currentColor"/>',
     tiktok: '<path d="M14.6 3.6c.3 2.5 1.9 4.2 4.4 4.4v2.8c-1.7 0-3.2-.5-4.4-1.5v5.9c0 3.3-2.4 5.4-5.4 5.4-3 0-5.2-2.2-5.2-5.2 0-2.9 2.3-5.2 5.5-5.2.3 0 .6 0 .9.1v3c-.3-.1-.6-.1-.9-.1-1.5 0-2.6 1-2.6 2.3 0 1.3 1 2.3 2.4 2.3 1.6 0 2.6-1.1 2.6-2.9V3.6h2.7z" fill="currentColor"/>',
     facebook: '<path d="M13.8 20.5v-6.7h2.3l.4-2.8h-2.7V9.2c0-.8.3-1.4 1.5-1.4h1.3V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.7v2.1H8.3V13h2.4v6.7h3.1z" fill="currentColor"/>',
-    threads: '<circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.8 14.6c-.9 1.2-2 1.8-3.4 1.8-2.7 0-4.6-2.1-4.6-5.3s1.9-5.3 4.6-5.3c2.4 0 4.1 1.6 4.1 4.2v1.3c0 1 .4 1.6 1.1 1.6.9 0 1.5-.9 1.5-2.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'
+    threads: '<circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.8 14.6c-.9 1.2-2 1.8-3.4 1.8-2.7 0-4.6-2.1-4.6-5.3s1.9-5.3 4.6-5.3c2.4 0 4.1 1.6 4.1 4.2v1.3c0 1 .4 1.6 1.1 1.6.9 0 1.5-.9 1.5-2.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+    coupang: '<path d="M16.6 7.6A6.6 6.6 0 1 0 16.6 16.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
   };
 
   var state = {
@@ -791,6 +847,7 @@
       ths[i].setAttribute('aria-label', d[THEME_LABEL_KEY[th]] || th);
     }
     $('themeName').textContent = d[THEME_LABEL_KEY[state.theme]] || '';
+    paintLinkBox();
   }
 
   /* ── 언어 바 ── */
@@ -1028,24 +1085,104 @@
   }
 
   /* ── 시트(내 명함 만들기 / 수정하기) ── */
-  function buildLinkRows() {
-    var opts = '';
-    for (var k = 0; k < TYPE_KEYS.length; k++) {
-      opts += '<option value="' + TYPE_KEYS[k][0] + '" data-i18n="' + TYPE_KEYS[k][1] + '"></option>';
-    }
+  /* 링크허브 슬림 편집기: formLinks = 이미 추가된 링크(최대 8) · linkSel = 입력 박스의 선택 아이콘 */
+  var formLinks = [];
+  var linkSel = 'link';
+
+  function buildLinkChips() {
     var html = '';
-    for (var i = 0; i < 8; i++) {
-      html += '<div class="lblock" data-i="' + i + '">' +
-        '<div class="lrow-top">' +
-          '<select class="inp ltype" data-i18n-aria="fLinkType">' + opts + '</select>' +
-          '<input class="inp lurl" data-i18n-ph="fLinkUrlPh" autocomplete="off" inputmode="url">' +
-        '</div>' +
-        '<div class="lrow-mid">' +
-          '<input class="inp ltitle" data-i18n-ph="fLinkTitlePh" autocomplete="off">' +
-          '<input class="inp ldesc" data-i18n-ph="fLinkDescPh" autocomplete="off">' +
-        '</div></div>';
+    for (var i = 0; i < LINK_CHIPS.length; i++) {
+      var ic = LINK_CHIPS[i];
+      html += '<button type="button" class="pchip" data-ic="' + ic + '" aria-pressed="false">' +
+        '<span class="pchip-ic hic ' + ic + '" aria-hidden="true">' + icon(ic, 12) + '</span>' +
+        '<span data-i18n="' + TYPE_LABEL_KEY[ic] + '"></span></button>';
     }
-    $('linkRows').innerHTML = html;
+    $('linkChips').innerHTML = html;
+    paintLinkBox();
+  }
+  function paintLinkBox() {
+    var ic = (linkSel && linkSel !== 'link' && ICON_NAMES.indexOf(linkSel) > -1) ? linkSel : 'link';
+    var pv = $('lPrev');
+    if (pv) {
+      pv.className = 'lico hic ' + ic;
+      pv.innerHTML = icon(ic, 15);
+    }
+    var urlEl = $('lInUrl');
+    if (urlEl) urlEl.setAttribute('placeholder', CHIP_PH[ic] || (t().fLinkUrlPh || 'https://'));
+    var chs = document.querySelectorAll('#linkChips .pchip');
+    for (var i = 0; i < chs.length; i++) {
+      chs[i].setAttribute('aria-pressed', (ic !== 'link' && chs[i].getAttribute('data-ic') === ic) ? 'true' : 'false');
+    }
+  }
+  function normLinkUrl(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return '';
+    if (/^\/\//.test(s)) s = 'https:' + s;
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) {
+      if (/^[^\s]+\.[^\s]{2,}/.test(s)) s = 'https://' + s; else return '';
+    }
+    return /^https?:\/\/[^\s<>"']+$/i.test(s) ? s : '';
+  }
+  function shortUrl(u) {
+    return String(u || '').replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
+  }
+  /* 입력 박스에 적어 둔 내용을 링크 1개로 변환 — 비어 있으면 {empty:true}, 주소가 잘못됐으면 {error:'url'} */
+  function pendingLink() {
+    var title = $('lInTitle').value.trim();
+    var rawUrl = $('lInUrl').value.trim();
+    var desc = $('lInDesc').value.trim();
+    if (!rawUrl && !title && !desc) return { empty: true };
+    var url = normLinkUrl(rawUrl);
+    if (!url) return { error: 'url' };
+    var d = t();
+    if (!title) {
+      if (linkSel !== 'link') title = d[TYPE_LABEL_KEY[linkSel]] || '';
+      if (!title) {
+        var m = url.match(/^https?:\/\/([^\/?#]+)/i);
+        title = m ? m[1].replace(/^www\./i, '') : (d.ltLink || 'Link');
+      }
+    }
+    return { link: { icon: (linkSel !== 'link' && ICON_NAMES.indexOf(linkSel) > -1) ? linkSel : 'link', title: title.slice(0, 60), desc: desc.slice(0, 90), url: url } };
+  }
+  function setLinkNote(msg) {
+    var n = $('lAddNote');
+    if (!n) return;
+    n.textContent = msg || '';
+    n.classList.toggle('show', !!msg);
+  }
+  function renderLinkList() {
+    var d = t(), html = '';
+    for (var i = 0; i < formLinks.length; i++) {
+      var l = formLinks[i];
+      var ik = ICON_NAMES.indexOf(l.icon) > -1 ? l.icon : 'link';
+      html += '<div class="lrow-i" data-i="' + i + '">' +
+        '<span class="lic hic ' + ik + '" aria-hidden="true">' + icon(ik, 16) + '</span>' +
+        '<span class="ltx"><span class="lt">' + esc(l.title || '') + '</span><span class="lu">' + esc(shortUrl(l.url)) + '</span></span>' +
+        '<button type="button" class="ldel" data-del="' + i + '" aria-label="' + esc(d.linkDel || '') + '">× ' + esc(d.linkDel || '') + '</button>' +
+        '</div>';
+    }
+    if (!formLinks.length) html = '<div class="lempty">' + esc(d.linkEmpty || '') + '</div>';
+    $('linkList').innerHTML = html;
+    var cnt = $('linkCount'); if (cnt) cnt.textContent = formLinks.length + '/8';
+    var full = formLinks.length >= 8;
+    var btn = $('lAddBtn'); if (btn) btn.disabled = full;
+    if (full) setLinkNote(d.linkMax || ''); else setLinkNote('');
+  }
+  function clearPendingLink() {
+    $('lInTitle').value = ''; $('lInUrl').value = ''; $('lInDesc').value = '';
+    linkSel = 'link';
+    paintLinkBox();
+  }
+  function addPendingLink(showErr) {
+    var p = pendingLink(), d = t();
+    if (p.empty) { if (showErr) { setLinkNote(d.errLinkUrl || ''); $('lInUrl').focus(); } return false; }
+    if (p.error) { if (showErr) { setLinkNote(d.errLinkUrl || ''); $('lInUrl').focus(); } return false; }
+    if (formLinks.length >= 8) { setLinkNote(d.linkMax || ''); return false; }
+    formLinks.push(p.link);
+    clearPendingLink();
+    renderLinkList();
+    $('lInTitle').focus();
+    return true;
   }
   function renderPhPrev() {
     var el = $('phPrev');
@@ -1074,15 +1211,19 @@
     $('fPhotoUrl').value = (formPhoto && /^https?:\/\//i.test(formPhoto)) ? formPhoto : '';
     $('phFile').value = '';
     renderPhPrev();
-    var blocks = $('linkRows').children;
-    for (var i = 0; i < blocks.length; i++) {
-      var b = blocks[i], l = c && c.links ? c.links[i] : null;
-      var sel = b.querySelector('.ltype');
-      sel.value = (l && l.icon) ? l.icon : 'link';
-      b.querySelector('.ltitle').value = l ? (l.title || '') : '';
-      b.querySelector('.ldesc').value = l ? (l.desc || '') : '';
-      b.querySelector('.lurl').value = l ? (l.url || '') : '';
+    formLinks = [];
+    if (c && c.links && c.links.length) {
+      for (var li = 0; li < c.links.length && formLinks.length < 8; li++) {
+        var L = c.links[li];
+        if (L && L.title && safeUrl(L.url)) {
+          formLinks.push({ icon: ICON_NAMES.indexOf(L.icon) > -1 ? L.icon : 'link', title: String(L.title), desc: String(L.desc || ''), url: safeUrl(L.url) });
+        }
+      }
     }
+    linkSel = 'link';
+    $('lInTitle').value = ''; $('lInUrl').value = ''; $('lInDesc').value = '';
+    renderLinkList();
+    paintLinkBox();
     // 폼의 테마 스와치도 현재 테마로
     paintTheme();
     $('makerMask').classList.add('open');
@@ -1129,17 +1270,10 @@
   function collectForm() {
     var d = t();
     var links = [];
-    var blocks = $('linkRows').children;
-    for (var i = 0; i < blocks.length; i++) {
-      var b = blocks[i];
-      var title = b.querySelector('.ltitle').value.trim();
-      var url = b.querySelector('.lurl').value.trim();
-      var desc = b.querySelector('.ldesc').value.trim();
-      var ty = b.querySelector('.ltype').value || 'link';
-      if (!title && !url) continue;
-      if (!url) continue;
-      if (!/^https?:\/\//i.test(url)) url = 'https://' + url.replace(/^\/+/, '');
-      links.push({ icon: ty, title: title, desc: desc, url: url });
+    for (var i = 0; i < formLinks.length && links.length < 8; i++) {
+      var l = formLinks[i];
+      if (!l || !l.title || !safeUrl(l.url)) continue;
+      links.push({ icon: ICON_NAMES.indexOf(l.icon) > -1 ? l.icon : 'link', title: String(l.title).slice(0, 60), desc: String(l.desc || '').slice(0, 90), url: safeUrl(l.url) });
     }
     return {
       org: $('fOrg').value.trim(),
@@ -1165,6 +1299,16 @@
       setFormError(d.errRequired || '');
       (body.org ? $('fName') : $('fOrg')).focus();
       return;
+    }
+    // [+ 링크 추가]를 누르지 않고 입력 박스에 주소만 적어 둔 채 [저장]을 눌러도 그 링크가 누락되지 않게 함께 저장한다.
+    var pend = pendingLink();
+    if (!pend.empty) {
+      if (pend.error) { setFormError(d.errLinkUrl || ''); $('lInUrl').focus(); return; }
+      if (formLinks.length >= 8) { setFormError(d.linkMax || ''); $('lInUrl').focus(); return; }
+      formLinks.push(pend.link);
+      clearPendingLink();
+      renderLinkList();
+      body = collectForm();
     }
     setFormError('');
     if (editingId && editingKey) { body.id = editingId; body.key = editingKey; }
@@ -1315,6 +1459,32 @@
     });
     $('saveBtn').addEventListener('click', doSave);
 
+    // 링크 입력 1박스 + 플랫폼 칩 12종
+    $('linkChips').addEventListener('click', function (e) {
+      var b = e.target.closest('.pchip');
+      if (!b) return;
+      var ic = b.getAttribute('data-ic');
+      if (LINK_CHIPS.indexOf(ic) < 0) return;
+      linkSel = ic;
+      $('lInTitle').value = t()[TYPE_LABEL_KEY[ic]] || '';
+      paintLinkBox();
+      if (formLinks.length < 8) setLinkNote('');
+      $('lInUrl').focus();
+    });
+    $('lAddBtn').addEventListener('click', function () { addPendingLink(true); });
+    $('linkAddBox').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addPendingLink(true); }
+    });
+    $('linkList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-del]');
+      if (!b) return;
+      var i = parseInt(b.getAttribute('data-del'), 10);
+      if (i >= 0 && i < formLinks.length) { formLinks.splice(i, 1); renderLinkList(); }
+    });
+    ['lInTitle', 'lInUrl', 'lInDesc'].forEach(function (id) {
+      $(id).addEventListener('input', function () { if (formLinks.length < 8) setLinkNote(''); });
+    });
+
     // 결과 모달
     $('resCopy').addEventListener('click', function () { copyText($('resUrl').textContent || publicUrl(), t().copied || ''); });
     $('resShare').addEventListener('click', doShare);
@@ -1371,7 +1541,7 @@
     state.theme = 'light';
 
     buildLangBar();
-    buildLinkRows();
+    buildLinkChips();
     bind();
 
     var id = String(params.get('id') || '').trim().toLowerCase();
