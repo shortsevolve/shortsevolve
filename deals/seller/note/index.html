@@ -206,6 +206,20 @@
   .pbtn:disabled{opacity:.55;}
   .pnote{margin:0; font-size:10.5px; color:var(--mut); line-height:1.55; word-break:break-all;}
 
+  /* ⚠️ 스팸 차단 안전 가이드 · 오늘 발송 카운터 · 안전 한도 도달 시 잠금 (2026-12-28) */
+  .sgbox{margin-top:12px; padding:12px 13px; border-radius:16px; background:linear-gradient(135deg, var(--gold-soft), transparent 70%), var(--card); border:1px solid var(--gold-line); box-shadow:var(--shadow-card);}
+  .sgbox:first-child{margin-top:0;}
+  .sgtxt{margin:0; font-size:11.5px; font-weight:750; color:var(--strong); line-height:1.62;}
+  .sgcnt{margin:8px 0 0; font-size:12.5px; font-weight:850; color:var(--strong); line-height:1.5; font-variant-numeric:tabular-nums; letter-spacing:-.01em;}
+  .sgcnt b{color:var(--gold); font-weight:850;}
+  .sgcnt b.cnt-lock{color:var(--red);}
+  .sgnote{margin:5px 0 0; font-size:10.5px; color:var(--mut); line-height:1.55;}
+  .sgbadge{display:inline-block; margin:8px 0 0; padding:4px 11px; border-radius:999px; background:var(--red); color:var(--card); font-size:11.5px; font-weight:850; line-height:1.4;}
+  .sglock{margin:6px 0 0; font-size:10.5px; color:var(--red-ink); font-weight:750; line-height:1.55;}
+  .sgbox.is-locked{border:1.5px solid var(--red); background:linear-gradient(135deg, var(--warn-bg), transparent 70%), var(--card);}
+  .pbtn.mail{grid-column:1 / -1; border-color:var(--gold-line); background:var(--gold-soft); color:var(--gold); font-size:12px; min-height:42px;}
+  .pbtn.is-locked, .pbtn.is-locked[aria-disabled="true"]{opacity:.5; border:1.5px solid var(--red) !important; filter:grayscale(.35); cursor:not-allowed;}
+
   label.fl{display:block; margin:12px 0 5px; font-size:11.5px; font-weight:750; color:var(--gold); letter-spacing:.03em;}
   label.fl:first-child{margin-top:0;}
   .ta{display:block; width:100%; min-height:70px; padding:10px 11px; border-radius:12px; border:1px solid var(--input-line); background:var(--input-bg); color:var(--input-ink); font-size:13px; line-height:1.55; resize:vertical; outline:none;}
@@ -342,10 +356,18 @@
   <main id="panes">
     <!-- 1. 📤 상품 발사대 -->
     <section class="pane is-on" id="t1" role="tabpanel">
+      <!-- ⚠️ 스팸 안전 가이드 · 오늘 발송 카운터 (2026-12-28) -->
+      <div class="sgbox" id="spamGuard" role="note" aria-label="스팸 차단 안전 수량 안내">
+        <p class="sgtxt">⚠️ 스팸 차단 주의: 개인 번호·계정 정지를 막기 위해 문자·카톡은 하루 20~30건, 이메일은 하루 15~20건 이내로 간격(2~3분)을 두고 보내세요. 불특정 다수 대량 발송은 절대 금지입니다.</p>
+        <p class="sgcnt" id="sendCount">오늘 카톡·문자 0/25건 · 이메일 0/15건</p>
+        <p class="sgnote">안전 한도(카톡·문자 25건 · 이메일 15건)에 도달하면 해당 버튼이 잠기고, 자정이 지나 날짜가 바뀌면 자동으로 다시 열립니다. · 이 폰에서만 세는 오늘 발송 횟수입니다.</p>
+        <p class="sgbadge" id="sendWarn" role="alert" hidden>🔴 오늘 안전 한도 도달 · 발송 잠금</p>
+        <p class="sglock" id="sendWarnWhich" hidden></p>
+      </div>
       <div class="card">
         <p class="kick">MY CODE · 내 추천코드</p>
-        <h2>📤 상품을 골라 카톡·문자로 바로 쏘세요</h2>
-        <p class="lead">[💬 카톡/문자로 바로 쏘기]를 누르면 <b>상품 소개 + 내 추천 링크(?ref=)</b> + 스마트스토어 결제 링크가 한 번에 담깁니다. 받은 분은 링크만 누르면 바로 결제까지 끝납니다.</p>
+        <h2>📤 상품을 골라 카톡·문자·이메일로 바로 쏘세요</h2>
+        <p class="lead">[💬 카톡/문자로 바로 쏘기]나 [📧 이메일 보내기]를 누르면 <b>상품 소개 + 내 추천 링크(?ref=)</b> + 스마트스토어 결제 링크가 한 번에 담깁니다. 받은 분은 링크만 누르면 바로 결제까지 끝납니다.</p>
         <span class="codepill">내 코드 <code id="myCode"></code></span>
       </div>
       <div id="prodList"></div>
@@ -436,6 +458,9 @@
   var LS_LOGS = 'se_note_logs_v1';
   var LS_THEME = 'se_note_theme';
   var LS_LANG = 'se_note_lang';
+  var LS_SEND = 'se_note_send_v1';   // { date:'YYYY-MM-DD', sms:N, email:M } — 이 폰에만
+  var SEND_LIMIT = { sms: 25, email: 15 };   // 오늘 안전 발송 한도 (도달하면 버튼 잠금)
+  var SPAM_LOCK_MSG = '🔴 스팸 보호를 위해 오늘 안전 발송 한도에 도달했습니다. 내일 다시 열립니다.';
   var PIN_ITER = 150000;
   var STATUS = {
     contact: { label: '접촉', cls: 'st-contact', next: 'interest' },
@@ -503,6 +528,69 @@
   function withRef(url, code){ return url + (url.indexOf('?') > -1 ? '&' : '?') + 'ref=' + encodeURIComponent(code); }
   function shareText(p, code){
     return p.text + '\n👉 상품 보기: ' + withRef(p.view, code) + '\n🛒 바로 구매(스마트스토어): ' + p.buy + '\n(결제 시 추천인 칸에 "' + code + '" 적어 주세요!)';
+  }
+
+  /* ── 📧 이메일 보내기 (mailto:) · 이메일 문구 복사 (2026-12-28) ── */
+  function emailSubject(p){ return p.no + ' ' + p.name + ' · ' + p.price; }
+  function emailBody(p, code){ return shareText(p, code); }
+  function mailtoHref(p, code){
+    var body = emailBody(p, code).replace(/\r?\n/g, '\r\n');
+    return 'mailto:?subject=' + encodeURIComponent(emailSubject(p)) + '&body=' + encodeURIComponent(body);
+  }
+  function emailCopyText(p, code){ return '제목: ' + emailSubject(p) + '\n\n' + emailBody(p, code); }
+
+  /* ── ⚠️ 오늘 발송 카운터 · 안전 한도 잠금 (날짜별 · 이 폰 localStorage) ── */
+  var sendState = null;
+  function loadSendState(){
+    var today = todayKst();
+    var s = readJSON(LS_SEND, null);
+    if (!s || typeof s !== 'object' || s.date !== today) s = { date: today, sms: 0, email: 0 };
+    s.sms = Math.max(0, parseInt(s.sms, 10) || 0);
+    s.email = Math.max(0, parseInt(s.email, 10) || 0);
+    return s;
+  }
+  function smsLocked(){ if (!sendState) sendState = loadSendState(); return sendState.sms >= SEND_LIMIT.sms; }
+  function emailLocked(){ if (!sendState) sendState = loadSendState(); return sendState.email >= SEND_LIMIT.email; }
+  function setLockedStatus(box, locked){
+    if (!box) return;
+    if (locked) { box.classList.add('is-locked'); box.setAttribute('aria-disabled', 'true'); }
+    else { box.classList.remove('is-locked'); box.removeAttribute('aria-disabled'); }
+  }
+  function renderSendUI(){
+    var s = loadSendState(); sendState = s;
+    var smsL = s.sms >= SEND_LIMIT.sms, mailL = s.email >= SEND_LIMIT.email;
+    var cnt = $('sendCount');
+    if (cnt) {
+      cnt.textContent = '';
+      cnt.appendChild(document.createTextNode('오늘 카톡·문자 '));
+      cnt.appendChild(el('b', smsL ? 'cnt-lock' : '', s.sms + '/' + SEND_LIMIT.sms + '건'));
+      cnt.appendChild(document.createTextNode(' · 이메일 '));
+      cnt.appendChild(el('b', mailL ? 'cnt-lock' : '', s.email + '/' + SEND_LIMIT.email + '건'));
+    }
+    var guard = $('spamGuard');
+    if (guard) guard.classList.toggle('is-locked', smsL || mailL);
+    var badge = $('sendWarn'), which = $('sendWarnWhich');
+    if (badge) badge.hidden = !(smsL || mailL);
+    if (which) {
+      var parts = [];
+      if (smsL) parts.push('💬 카톡·문자 ' + s.sms + '/' + SEND_LIMIT.sms + '건');
+      if (mailL) parts.push('📧 이메일 ' + s.email + '/' + SEND_LIMIT.email + '건');
+      which.hidden = !parts.length;
+      which.textContent = parts.length ? parts.join(' · ') + ' — 해당 버튼은 내일 자정에 다시 열립니다.' : '';
+    }
+    var smsBtns = document.querySelectorAll('#prodList [data-act="share"]');
+    for (var i = 0; i < smsBtns.length; i++) setLockedStatus(smsBtns[i], smsL);
+    var mailBtns = document.querySelectorAll('#prodList [data-act="email"], #prodList [data-act="emailcopy"]');
+    for (var j = 0; j < mailBtns.length; j++) setLockedStatus(mailBtns[j], mailL);
+  }
+  function bumpSend(kind){
+    var s = loadSendState();
+    if (kind === 'email') { if (s.email >= SEND_LIMIT.email) return s; s.email += 1; }
+    else { if (s.sms >= SEND_LIMIT.sms) return s; s.sms += 1; }
+    safeSet(LS_SEND, JSON.stringify(s));
+    sendState = s;
+    renderSendUI();
+    return s;
   }
 
   /* ── 4색 원형 구슬 테마 ── */
@@ -586,6 +674,7 @@
     $('appWho').textContent = '셀러 · ' + p.code;
     $('myCode').textContent = p.code;
     renderProducts();
+    renderSendUI();
     renderMemos();
     renderSentLogs();
     $('diaryDate').textContent = todayKst();
@@ -604,7 +693,9 @@
     $('noticeMeta').textContent = '';
     $('dReact').value = ''; $('dSug').value = ''; $('dCount').value = '0'; $('dMsg').textContent = '';
     $('mName').value = ''; $('mContact').value = ''; $('mMemo').value = ''; $('mMsg').textContent = '';
-    profile = null; memos = []; sentLogs = [];
+    var sw = $('sendWarn'), swi = $('sendWarnWhich'); if (sw) sw.hidden = true; if (swi) { swi.hidden = true; swi.textContent = ''; }
+    var sg = $('spamGuard'); if (sg) sg.classList.remove('is-locked');
+    profile = null; memos = []; sentLogs = []; sendState = null;
     showLock();
   }
 
@@ -667,8 +758,8 @@
   $('resetBtn').addEventListener('click', function(){
     var ok = window.confirm('이 폰에 저장된 내 수첩(프로필 · 고객 메모 · 보낸 일지 기록)이 모두 지워집니다. 계속할까요?');
     if (!ok) return;
-    safeDel(LS_PROFILE); safeDel(LS_MEMOS); safeDel(LS_LOGS);
-    profile = null; memos = []; sentLogs = [];
+    safeDel(LS_PROFILE); safeDel(LS_MEMOS); safeDel(LS_LOGS); safeDel(LS_SEND);
+    profile = null; memos = []; sentLogs = []; sendState = null;
     $('setupMsg').textContent = '';
     showSetup();
   });
@@ -679,6 +770,7 @@
   function showTab(id){
     for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('is-on', tabs[i].getAttribute('data-pane') === id);
     for (var j = 0; j < panes.length; j++) panes[j].classList.toggle('is-on', panes[j].id === id);
+    if (id === 't1' && profile) renderSendUI();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   for (var ti = 0; ti < tabs.length; ti++) (function(t){ t.addEventListener('click', function(){ showTab(t.getAttribute('data-pane')); }); })(tabs[ti]);
@@ -707,15 +799,18 @@
         card.appendChild(linkBox);
         var btns = el('div', 'pbtns');
         var bShare = el('button', 'pbtn primary', '💬 카톡/문자로 바로 쏘기'); bShare.type = 'button'; bShare.setAttribute('data-act', 'share'); bShare.setAttribute('data-pid', p.id);
+        var aMail = el('a', 'pbtn mail wide', '📧 이메일 보내기'); aMail.href = mailtoHref(p, code); aMail.setAttribute('data-act', 'email'); aMail.setAttribute('data-pid', p.id); aMail.setAttribute('aria-label', p.no + ' ' + p.name + ' 이메일로 보내기');
         var bLink = el('button', 'pbtn', '🔗 내 링크 복사'); bLink.type = 'button'; bLink.setAttribute('data-act', 'copylink'); bLink.setAttribute('data-pid', p.id);
         var bBuy = el('button', 'pbtn', '🛒 결제 링크 복사'); bBuy.type = 'button'; bBuy.setAttribute('data-act', 'copybuy'); bBuy.setAttribute('data-pid', p.id);
-        var aView = el('a', 'pbtn ghost wide', '👀 상품 화면 보기'); aView.href = p.view; aView.target = '_blank'; aView.rel = 'noopener';
-        btns.appendChild(bShare); btns.appendChild(bLink); btns.appendChild(bBuy); btns.appendChild(aView);
+        var aView = el('a', 'pbtn ghost', '👀 상품 화면 보기'); aView.href = p.view; aView.target = '_blank'; aView.rel = 'noopener';
+        var bMailCopy = el('button', 'pbtn ghost', '📋 메일 문구 복사'); bMailCopy.type = 'button'; bMailCopy.setAttribute('data-act', 'emailcopy'); bMailCopy.setAttribute('data-pid', p.id);
+        btns.appendChild(bShare); btns.appendChild(aMail); btns.appendChild(bLink); btns.appendChild(bBuy); btns.appendChild(aView); btns.appendChild(bMailCopy);
         card.appendChild(btns);
-        card.appendChild(el('p', 'pnote', '결제: 스마트스토어 공식 상품 페이지 (' + p.buy + ') · 결제 시 추천인 칸에 "' + code + '" 한 줄!'));
+        card.appendChild(el('p', 'pnote', '결제: 스마트스토어 공식 상품 페이지 (' + p.buy + ') · 결제 시 추천인 칸에 "' + code + '" 한 줄! · 메일 앱이 안 열리면 [📋 메일 문구 복사]를 눌러 붙여넣으세요.'));
         box.appendChild(card);
       })(PRODUCTS[i]);
     }
+    renderSendUI();
   }
   function findProduct(pid){ for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === pid) return PRODUCTS[i]; return null; }
 
@@ -727,6 +822,8 @@
     if (!profile) return;
     var p = findProduct(pid); if (!p) return;
     if (act === 'share') {
+      if (smsLocked()) { toast(SPAM_LOCK_MSG); return; }
+      bumpSend('sms');
       var text = shareText(p, profile.code);
       if (navigator.share) {
         navigator.share({ title: p.no + ' ' + p.name + ' ' + p.price, text: text }).then(function(){ toast('공유 창으로 보냈습니다 ✓'); }).catch(function(err){
@@ -736,6 +833,16 @@
       } else {
         copyText(text); toast('카톡·문자에 붙여넣을 내용을 복사했습니다 ✓');
       }
+    } else if (act === 'email') {
+      // 기본 메일 앱으로 mailto: 이동 — 한도 도달 시에는 막고 토스트만
+      if (emailLocked()) { ev.preventDefault(); toast(SPAM_LOCK_MSG); return; }
+      var se = bumpSend('email');
+      toast('📧 메일 앱을 엽니다 ✓ 이메일 ' + se.email + '/' + SEND_LIMIT.email + '건');
+    } else if (act === 'emailcopy') {
+      if (emailLocked()) { toast(SPAM_LOCK_MSG); return; }
+      var sc = bumpSend('email');
+      copyText(emailCopyText(p, profile.code));
+      toast('📋 메일 문구를 복사했습니다 ✓ 이메일 ' + sc.email + '/' + SEND_LIMIT.email + '건');
     } else if (act === 'copylink') {
       copyText(withRef(p.view, profile.code)); toast('내 추천 링크(?ref=' + profile.code + ')를 복사했습니다 ✓');
     } else if (act === 'copybuy') {
@@ -912,6 +1019,9 @@
     var p = loadProfile();
     if (p) { profile = p; showLock(); }
     else { profile = null; showSetup(); }
+    // 자정이 지나 날짜(YYYY-MM-DD)가 바뀌면 자동으로 0건으로 초기화·잠금 해제
+    setInterval(function(){ try { if (profile && $('app') && !$('app').hidden) renderSendUI(); } catch(e){} }, 30000);
+    document.addEventListener('visibilitychange', function(){ try { if (!document.hidden && profile && $('app') && !$('app').hidden) renderSendUI(); } catch(e){} });
   })();
 })();
 </script>
