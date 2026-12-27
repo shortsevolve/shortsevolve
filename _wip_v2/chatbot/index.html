@@ -664,7 +664,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
           <p class="lead" data-i18n="hero.lead">방문자의 브라우저 언어를 자동으로 알아채 15개국어로 바로 답하는 가벼운 3-in-1 상담 챗봇 구독입니다. 무료로 미리 보시고, 마음에 드시면 1개월 9,800원 · 6개월 54,000원 · 1년 79,000원(약 33% 할인 · 4개월 무료) 중에 고르시면 됩니다. 설치비 0원 — 코드 1줄로 우리 명함·링크허브는 물론, 이미 쓰고 계신 홈페이지 어디에나 바로 붙습니다.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#pricing" data-i18n="hero.cta1">지금 바로 내 가게에 달기 ↓</a>
-            <a class="btn btn-ghost" href="/live/" data-i18n="hero.cta2">실시간 통번역 채팅 체험</a>
+            <a class="btn btn-ghost" href="/_wip_v2/live/" data-i18n="hero.cta2">실시간 통번역 채팅 체험</a>
           </div>
         </div>
 
@@ -1791,7 +1791,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     for (var tbj = 0; tbj < dpThemeBtns.length; tbj++) dpThemeBtns[tbj].addEventListener('click', function () { setDpTheme(this.getAttribute('data-dp-theme')); });
     var savedDpTheme = 'deep'; try { savedDpTheme = localStorage.getItem('se_dp_theme') || 'deep'; } catch (eDt2) {}
     setDpTheme(savedDpTheme);
-    var cLive = $('dpConvLive'); if (cLive) cLive.addEventListener('click', function () { window.location.href = '/live/'; });
+    var cLive = $('dpConvLive'); if (cLive) cLive.addEventListener('click', function () { window.location.href = '/_wip_v2/live/' + (demoLang && demoLang !== 'ko' ? ('?lang=' + encodeURIComponent(demoLang)) : ''); });
     var cWa = $('dpConvWa'); if (cWa) cWa.addEventListener('click', function () { demoConvHint('conv.hintWa'); });
     var cTel = $('dpConvTel'); if (cTel) cTel.addEventListener('click', function () { demoConvHint('conv.hintTel'); });
     var sel = $('demoLang');
