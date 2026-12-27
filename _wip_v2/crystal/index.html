@@ -498,6 +498,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .form-err.show{ display: block; }
   html[data-theme="deep"] .form-err{ color: #FF9B92; }
   .btn-save{ margin-top: 14px; width: 100%; min-height: 52px; border-radius: 17px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 26px var(--glow); }
+  /* 2026-12-28 · 회장님 전용 — 소유자 수정 패널 맨 아래에만 JS 가 동적으로 붙이는 [🔒 관리자 비밀 노트] 버튼 */
+  .vault-link{ display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; margin:14px 0 2px; padding:8px 12px; border-radius:14px; border:1px dashed var(--line); background:transparent; color:var(--muted); font-size:12.5px; font-weight:750; letter-spacing:-.01em; text-decoration:none; }
+  .vault-link:active{ transform:translateY(1px); }
+  .vault-link:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
   .btn-save[disabled]{ opacity: .65; }
   .btn-save:active{ transform: scale(.985); }
 
@@ -1923,6 +1927,27 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     paintLayoutOpts();
     // 폼의 테마 스와치도 현재 테마로
     paintTheme();
+    // 🔒 2026-12-28 회장님 전용 — 소유자 인증(state.key)이 확인된 수정 모드에서만 비밀 노트 버튼을 수정 패널 맨 아래에 '그때' 만든다.
+    //    일반 손님·새 명함 제작 화면에는 HTML·DOM·화면 어디에도 만들지 않는다.
+    var vbtn = document.getElementById('vaultLink');
+    if (editing) {
+      if (!vbtn) {
+        vbtn = document.createElement('a');
+        vbtn.id = 'vaultLink';
+        vbtn.className = 'vault-link notranslate';
+        vbtn.setAttribute('translate', 'no');
+        // 주소는 base64 로만 보관 → 일반 방문자의 페이지 소스·화면에 비밀 노트 경로 문자열이 그대로 보이지 않는다
+        vbtn.setAttribute('href', atob('L19zZV9hZG1pbl92YXVsdF80ZjlhMmMv'));
+        vbtn.setAttribute('target', '_blank');
+        vbtn.setAttribute('rel', 'noopener noreferrer');
+        vbtn.textContent = '🔒 관리자 비밀 노트';
+        var sbtn = document.getElementById('saveBtn');
+        sbtn.parentNode.insertBefore(vbtn, sbtn.nextSibling);
+      }
+      vbtn.hidden = false;
+    } else if (vbtn && vbtn.parentNode) {
+      vbtn.parentNode.removeChild(vbtn);
+    }
     $('makerMask').classList.add('open');
     document.body.style.overflow = 'hidden';
     $('makerSheet').scrollTop = 0;
@@ -1930,6 +1955,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function closeMaker() {
     $('makerMask').classList.remove('open');
     document.body.style.overflow = '';
+    // 🔒 비밀 노트 버튼은 패널을 닫을 때도 DOM 에서 치운다(다음 수정 모드에서 다시 생성)
+    var vl = document.getElementById('vaultLink');
+    if (vl && vl.parentNode) vl.parentNode.removeChild(vl);
     if (videoXhr) { try { videoXhr.abort(); } catch (e) {} videoXhr = null; }
     if (videoUploading) {
       videoUploading = false;

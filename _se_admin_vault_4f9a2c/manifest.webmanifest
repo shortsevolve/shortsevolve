@@ -1,0 +1,18 @@
+{
+  "id": "/_se_admin_vault_4f9a2c/",
+  "name": "SE 비밀노트",
+  "short_name": "SE 비밀노트",
+  "description": "쇼츠 에볼브 회장님 전용 암호화 관리자 비밀 노트 — 홈 화면에 깔아 두고 한 번에 열기.",
+  "lang": "ko",
+  "start_url": "/_se_admin_vault_4f9a2c/",
+  "scope": "/_se_admin_vault_4f9a2c/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#07140f",
+  "background_color": "#07140f",
+  "icons": [
+    { "src": "/_se_admin_vault_4f9a2c/assets/se-vault-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/_se_admin_vault_4f9a2c/assets/se-vault-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/_se_admin_vault_4f9a2c/assets/se-vault-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

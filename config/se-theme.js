@@ -32,8 +32,8 @@
   };
   var root = document.documentElement;
   var page = root.getAttribute('data-se-page') || '';
-  /* 2026-12-28 — /check/ 상단 테마 바만 크리스탈 명함 스타일 4색 원형 구슬(라벨 없음·항상 펼침·⚙ 테마 버튼 없음). 다른 페이지는 기존 알약 칩 그대로. */
-  var isBeads = page === 'check';
+  /* 2026-12-28 — /check/ · /deals/seller/ 상단 테마 바는 크리스탈 명함 스타일 4색 원형 구슬(라벨 없음·항상 펼침·⚙ 테마 버튼 없음). 다른 페이지는 기존 알약 칩 그대로. */
+  var isBeads = page === 'check' || page === 'seller';
   var dflt = root.getAttribute('data-se-default') || 'cream';
   if (THEMES.indexOf(dflt) < 0) dflt = 'cream';
   var STORE = 'se_page_theme:' + (page || location.pathname);
@@ -132,8 +132,12 @@
       bar.classList.add('se-thbar--beads');
       box.hidden = false;
       bar.setAttribute('data-open', '1');
-      var firstBead = document.body.firstElementChild;
-      if (firstBead) document.body.insertBefore(bar, firstBead); else document.body.appendChild(bar);
+      /* 2026-12-28 — data-se-beads-after="선택자" 가 있으면 그 요소 바로 아래(예: seller 헤더 바로 아래)에 끼워 넣는다. 없으면 body 맨 위(/check/). */
+      var afterSel = root.getAttribute('data-se-beads-after') || '';
+      var anchor = null;
+      if (afterSel) { try { anchor = document.querySelector(afterSel); } catch (e) { anchor = null; } }
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+      else { var firstBead = document.body.firstElementChild; if (firstBead) document.body.insertBefore(bar, firstBead); else document.body.appendChild(bar); }
       paint();
       try {
         if (window.MutationObserver) {

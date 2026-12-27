@@ -1,0 +1,159 @@
+/* ===============================================================
+   쇼츠 에볼브 4색 페이지 테마 — /deals/seller/ (파트너 프로그램) 전용
+   2026-12-28 · /check/ 4색 원형 구슬(709a659)과 같은 구슬·4색 체계
+   - 테마 키: light(화이트·연한 그린) · deep(에메랄드·딥 그린) · cream(크림 골드) · pink(로즈 핑크)
+   - 기본값 light 의 색은 기존 /deals/seller/ 색 그대로(인라인 :root 와 동일)
+   =============================================================== */
+
+/* ── ① 4색 원형 구슬 바 (/check/ 의 .se-thbar--beads 와 동일한 모양) ── */
+html[data-se-page="seller"] .se-thbar.se-thbar--beads{
+  justify-content:center; align-items:center; gap:0;
+  padding:9px 12px 1px; min-height:0;
+  background:transparent; border-bottom:0; overflow:visible;
+  z-index:50;
+}
+html[data-se-page="seller"] .se-thbar--beads .se-thbtns{
+  flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:11px; flex-wrap:nowrap;
+  padding:5px 14px; border-radius:999px;
+  background:var(--se-panel,#FFFDF7);
+  border:1px solid var(--se-line,rgba(13,33,27,.12));
+  box-shadow:0 6px 18px rgba(11,59,46,.08), inset 0 1px 0 rgba(255,255,255,.55);
+}
+html[data-se-page="seller"] .se-thbar--beads .se-thbtn{
+  position:relative; display:inline-block; flex:0 0 auto;
+  width:26px; height:26px; min-height:26px; margin:0; padding:0;
+  border-radius:50%; border:2px solid rgba(255,255,255,.9);
+  background:var(--bead-bg,none);
+  box-shadow:0 3px 8px rgba(0,0,0,.16), inset 0 2px 3px rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.12);
+  cursor:pointer; -webkit-appearance:none; appearance:none; overflow:visible;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+html[data-se-page="seller"] .se-thbar--beads .se-thbtn i{display:none;}
+html[data-se-page="seller"] .se-thbar--beads .se-thbtn[data-se-theme-btn="light"]{--bead-bg:linear-gradient(140deg,#EAF8F1,#8FE0BE 55%,#9FD4FF);}
+html[data-se-page="seller"] .se-thbar--beads .se-thbtn[data-se-theme-btn="deep"]{--bead-bg:linear-gradient(140deg,#0E6B52,#052019 55%,#0B4E5A);}
+html[data-se-page="seller"] .se-thbar--beads .se-thbtn[data-se-theme-btn="cream"]{--bead-bg:linear-gradient(140deg,#FBF4E3,#E5C76B 55%,#C8963E);}
+html[data-se-page="seller"] .se-thbar--beads .se-thbtn[data-se-theme-btn="pink"]{--bead-bg:linear-gradient(140deg,#FDF2F6,#F6A9C6 55%,#D9A6F0);}
+html[data-se-page="seller"] .se-thbar--beads .se-thbtn:hover{transform:scale(1.08);}
+html[data-se-page="seller"] .se-thbar--beads .se-thbtn:active{transform:scale(.96);}
+html[data-se-page="seller"] .se-thbar--beads .se-thbtn.active,
+html[data-se-page="seller"] .se-thbar--beads .se-thbtn[aria-pressed="true"]{
+  border-color:#fff; background:var(--bead-bg,none); font-weight:inherit; color:inherit;
+  box-shadow:0 0 0 2px var(--se-panel,#FFFFFF), 0 0 0 3.5px var(--se-accent,#0E8A63), 0 4px 12px rgba(0,0,0,.16);
+}
+html[data-se-page="seller"] .se-thbar--beads .se-thbtn:focus-visible{
+  outline:2px solid var(--se-accent,#0E8A63); outline-offset:3px;
+}
+@media (max-width:380px){
+  html[data-se-page="seller"] .se-thbar--beads .se-thbtns{gap:9px; padding:5px 12px;}
+  html[data-se-page="seller"] .se-thbar--beads .se-thbtn{width:24px; height:24px; min-height:24px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-se-page="seller"] .se-thbar--beads .se-thbtn{transition:none;}
+}
+
+/* ── ② light (화이트 · 연한 그린) — 기본색. 인라인 :root 와 같은 값 ── */
+html[data-se-page="seller"][data-se-theme="light"]{
+  color-scheme:light;
+  --ink:#0B1F18; --green:#0E3D2F; --green2:#145941; --green3:#1E8E6E;
+  --gold:#C29A3B; --gold-deep:#94701A; --gold-l:#E9C56A;
+  --muted:#566B62; --line:#DCE7E1; --tint:#F4F9F6; --card:#FFFFFF; --bg:#F7FBF9;
+  --top-bg:rgba(255,255,255,.93); --panel:#FFFFFF; --field-bg:#FFFFFF; --field-line:#C8DAD1; --field-ph:#9BACA4;
+  --on-green:#FFFFFF; --on-gold:#FFFFFF; --mk-ink:#E9C56A;
+  --link-ink:#3C5B4E; --err:#B42318; --faint:#8AA096; --focus:rgba(30,142,110,.14);
+  --sel-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23566B62' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --hero-bg:radial-gradient(120% 85% at 88% -5%, rgba(233,197,106,.26), rgba(233,197,106,0) 55%), linear-gradient(158deg,#09271D 0%, #0E3D2F 56%, #0B3327 100%);
+  --hero-ink:#F2FAF6; --hero-lead:#CBE2D8; --hero-hi:#F4D98C; --hero-kicker:#E9C56A;
+  --hero-ring:rgba(233,197,106,.18); --hero-chip-line:rgba(233,197,106,.52); --hero-chip-bg:rgba(255,255,255,.06); --hero-chip-ink:#F5E7BD;
+  --hero-jump-bg:rgba(255,255,255,.10); --hero-jump-line:rgba(255,255,255,.16); --hero-jump-ink:#EAF6F0; --hero-jump-act:rgba(255,255,255,.2);
+  --t2-bg:linear-gradient(180deg,#E9F3EE 0%,#F5FAF7 100%); --t2-line:#C6DDD2;
+  --t3-bg:radial-gradient(120% 100% at 100% 0%, rgba(233,197,106,.2), rgba(233,197,106,0) 52%), linear-gradient(150deg,#0D392C 0%,#155C43 100%);
+  --t3-line:#0E3D2F; --t3-ink:#F2FAF6; --t3-sub:#B9D6C8; --t3-reward-bg:rgba(255,255,255,.075); --t3-reward-line:rgba(233,197,106,.32); --t3-hi:#E9C56A; --t3-desc:#D3E7DD;
+  --cmp-line:#EAF0ED; --us-bg:linear-gradient(135deg,#0E3D2F 0%,#17654A 100%); --us-ink:#FFFFFF; --us-hi:#E9C56A; --us-sub:#F1DDA6;
+  --big-bg:#FBF3D9; --big-line:#E5CC85; --big-ink:#5C4307;
+  --track-bg:#F9F5E7; --track-line:#E8D9AE; --track-h:#5E4508; --track-ink:#5D5130;
+  --promo-line:#E3EEE8; --promo-ink:#22392F;
+  --inv-bg:linear-gradient(180deg,#FFFCF3 0%,#FFF6DF 100%); --inv-line:#C29A3B; --inv-promo-bg:#FFFFFF; --inv-promo-line:#EAD9A8;
+  --done-bg:#F4FBF6; --done-line:#CBE5D5; --done-ink:#355045;
+  --foot-bg:#F1F8F4; --biz:#6E8178; --biz-b:#42584E;
+}
+
+/* ── ③ deep (에메랄드 · 딥 그린 · 다크) ── */
+html[data-se-page="seller"][data-se-theme="deep"]{
+  color-scheme:dark;
+  --ink:#EAFBF3; --green:#34D399; --green2:#22B884; --green3:#5FE0AF;
+  --gold:#E5C76B; --gold-deep:#D9B45A; --gold-l:#F2D489;
+  --muted:#9CC7B6; --line:rgba(242,251,247,.15); --tint:#0B3328; --card:#0A2E24; --bg:#06231C;
+  --top-bg:rgba(6,35,28,.92); --panel:#0B3328; --field-bg:#08281F; --field-line:rgba(242,251,247,.26); --field-ph:#7FAE9C;
+  --on-green:#04231B; --on-gold:#231A05; --mk-ink:#04231B;
+  --link-ink:#B5E6D6; --err:#FF9A8A; --faint:#7FAE9C; --focus:rgba(52,211,153,.26);
+  --sel-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239CC7B6' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --shadow:0 12px 30px rgba(0,0,0,.35);
+  --hero-bg:radial-gradient(120% 85% at 88% -5%, rgba(52,211,153,.22), rgba(52,211,153,0) 55%), linear-gradient(158deg,#04140F 0%, #0B3B2E 56%, #06231C 100%);
+  --hero-ink:#F2FBF7; --hero-lead:#B5DCCE; --hero-hi:#F2D489; --hero-kicker:#E5C76B;
+  --hero-ring:rgba(229,199,107,.20); --hero-chip-line:rgba(229,199,107,.46); --hero-chip-bg:rgba(255,255,255,.07); --hero-chip-ink:#F2E7C4;
+  --hero-jump-bg:rgba(255,255,255,.10); --hero-jump-line:rgba(255,255,255,.18); --hero-jump-ink:#EAFBF3; --hero-jump-act:rgba(255,255,255,.2);
+  --t2-bg:linear-gradient(180deg,#0B3328 0%,#08281F 100%); --t2-line:rgba(242,251,247,.16);
+  --t3-bg:radial-gradient(120% 100% at 100% 0%, rgba(52,211,153,.22), rgba(52,211,153,0) 52%), linear-gradient(150deg,#0E6B52 0%,#052019 100%);
+  --t3-line:#14906E; --t3-ink:#F2FBF7; --t3-sub:#B5DCCE; --t3-reward-bg:rgba(255,255,255,.08); --t3-reward-line:rgba(233,197,106,.35); --t3-hi:#F2D489; --t3-desc:#D3E7DD;
+  --cmp-line:rgba(242,251,247,.10); --us-bg:linear-gradient(135deg,#0E6B52 0%,#14906E 100%); --us-ink:#F2FBF7; --us-hi:#F2D489; --us-sub:#F5E7BD;
+  --big-bg:#0B3328; --big-line:rgba(233,197,106,.45); --big-ink:#F2D489;
+  --track-bg:#0B3328; --track-line:rgba(233,197,106,.32); --track-h:#F2D489; --track-ink:#D6EFE6;
+  --promo-line:rgba(242,251,247,.16); --promo-ink:#EAFBF3;
+  --inv-bg:linear-gradient(180deg,#0E3B2F 0%,#0A2E24 100%); --inv-line:#E5C76B; --inv-promo-bg:#08281F; --inv-promo-line:rgba(233,197,106,.4);
+  --done-bg:#0B3328; --done-line:rgba(52,211,153,.4); --done-ink:#D6EFE6;
+  --foot-bg:#08281F; --biz:#9CC7B6; --biz-b:#D6EFE6;
+}
+
+/* ── ④ cream (크림 골드) ── */
+html[data-se-page="seller"][data-se-theme="cream"]{
+  color-scheme:light;
+  --ink:#2B2113; --green:#8C6218; --green2:#7C5A14; --green3:#A8792A;
+  --gold:#C29A3B; --gold-deep:#8C6218; --gold-l:#E9C56A;
+  --muted:#7A6440; --line:#E8DCC4; --tint:#F6ECD7; --card:#FFFDF7; --bg:#FBF5E8;
+  --top-bg:rgba(251,245,232,.93); --panel:#FFFDF7; --field-bg:#FFFDF7; --field-line:#E0CFA8; --field-ph:#9C8A6A;
+  --on-green:#FFFBF0; --on-gold:#FFFBF0; --mk-ink:#E9C56A;
+  --link-ink:#6B4E14; --err:#B03A22; --faint:#9C8A6A; --focus:rgba(140,98,24,.16);
+  --sel-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237A6440' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --shadow:0 12px 30px rgba(90,62,14,.10);
+  --hero-bg:radial-gradient(120% 85% at 88% -5%, rgba(233,197,106,.35), rgba(233,197,106,0) 55%), linear-gradient(158deg,#4A3208 0%, #8C6218 56%, #6B4A10 100%);
+  --hero-ink:#FFF9EC; --hero-lead:#F3E3BF; --hero-hi:#F6D98A; --hero-kicker:#F2D489;
+  --hero-ring:rgba(233,197,106,.22); --hero-chip-line:rgba(233,197,106,.6); --hero-chip-bg:rgba(255,255,255,.08); --hero-chip-ink:#FBEFCF;
+  --hero-jump-bg:rgba(255,255,255,.12); --hero-jump-line:rgba(255,255,255,.2); --hero-jump-ink:#FFF9EC; --hero-jump-act:rgba(255,255,255,.22);
+  --t2-bg:linear-gradient(180deg,#FBF3E2 0%,#FFFDF7 100%); --t2-line:#E7D3A6;
+  --t3-bg:radial-gradient(120% 100% at 100% 0%, rgba(255,240,200,.30), rgba(255,240,200,0) 52%), linear-gradient(150deg,#6B4A10 0%,#8C6218 100%);
+  --t3-line:#8C6218; --t3-ink:#FFF9EC; --t3-sub:#F0DDB0; --t3-reward-bg:rgba(255,255,255,.10); --t3-reward-line:rgba(233,197,106,.45); --t3-hi:#F6D98A; --t3-desc:#F3E6C6;
+  --cmp-line:#EFE4CC; --us-bg:linear-gradient(135deg,#8C6218 0%,#A8792A 100%); --us-ink:#FFF9EC; --us-hi:#F6D98A; --us-sub:#F8E7BE;
+  --big-bg:#FBF3D9; --big-line:#E5CC85; --big-ink:#5C4307;
+  --track-bg:#F6ECD7; --track-line:#E8D9AE; --track-h:#5E4508; --track-ink:#5D5130;
+  --promo-line:#E7D8B4; --promo-ink:#3B2C14;
+  --inv-bg:linear-gradient(180deg,#FFF8E6 0%,#FBF0D2 100%); --inv-line:#C29A3B; --inv-promo-bg:#FFFDF7; --inv-promo-line:#EAD9A8;
+  --done-bg:#FBF3E2; --done-line:#E0CCA0; --done-ink:#4A3820;
+  --foot-bg:#F6ECD7; --biz:#7A6440; --biz-b:#4A3A24;
+}
+
+/* ── ⑤ pink (로즈 핑크) ── */
+html[data-se-page="seller"][data-se-theme="pink"]{
+  color-scheme:light;
+  --ink:#3B1F2B; --green:#A8456A; --green2:#8E3A5F; --green3:#B5547A;
+  --gold:#D26A8E; --gold-deep:#A8456A; --gold-l:#F2C3D2;
+  --muted:#7E5966; --line:#F2D5DE; --tint:#FCE9EF; --card:#FFFBFB; --bg:#FDF3F5;
+  --top-bg:rgba(253,243,245,.93); --panel:#FFFBFB; --field-bg:#FFFFFF; --field-line:#EBC7D3; --field-ph:#A98B96;
+  --on-green:#FFF7FA; --on-gold:#FFF7FA; --mk-ink:#FDE0E8;
+  --link-ink:#7A2A47; --err:#B03A55; --faint:#A98B96; --focus:rgba(210,106,142,.18);
+  --sel-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237E5966' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --shadow:0 12px 30px rgba(120,30,60,.08);
+  --hero-bg:radial-gradient(120% 85% at 88% -5%, rgba(242,195,210,.30), rgba(242,195,210,0) 55%), linear-gradient(158deg,#5E1E3B 0%, #8E3A5F 56%, #6E2646 100%);
+  --hero-ink:#FFF5F8; --hero-lead:#F8D5E0; --hero-hi:#FBD3E0; --hero-kicker:#F8D5E0;
+  --hero-ring:rgba(242,195,210,.22); --hero-chip-line:rgba(242,195,210,.6); --hero-chip-bg:rgba(255,255,255,.08); --hero-chip-ink:#FDE6EC;
+  --hero-jump-bg:rgba(255,255,255,.12); --hero-jump-line:rgba(255,255,255,.2); --hero-jump-ink:#FFF5F8; --hero-jump-act:rgba(255,255,255,.22);
+  --t2-bg:linear-gradient(180deg,#FCE9EF 0%,#FFF7F9 100%); --t2-line:#F0CDD9;
+  --t3-bg:radial-gradient(120% 100% at 100% 0%, rgba(242,195,210,.35), rgba(242,195,210,0) 52%), linear-gradient(150deg,#8E3A5F 0%,#B5547A 100%);
+  --t3-line:#A8456A; --t3-ink:#FFF7FA; --t3-sub:#F8D5E0; --t3-reward-bg:rgba(255,255,255,.10); --t3-reward-line:rgba(242,195,210,.5); --t3-hi:#FDE0E8; --t3-desc:#FBE3EA;
+  --cmp-line:#F5E2E8; --us-bg:linear-gradient(135deg,#A8456A 0%,#C76088 100%); --us-ink:#FFF7FA; --us-hi:#FDE0E8; --us-sub:#FBD3E0;
+  --big-bg:#FBE3E9; --big-line:#F0BCCB; --big-ink:#6B2340;
+  --track-bg:#FBE8EE; --track-line:#F0CDD9; --track-h:#7A2A47; --track-ink:#5A3040;
+  --promo-line:#F0D2DC; --promo-ink:#3B1F2B;
+  --inv-bg:linear-gradient(180deg,#FFF0F4 0%,#FCE4EB 100%); --inv-line:#D26A8E; --inv-promo-bg:#FFFBFB; --inv-promo-line:#F0CDD9;
+  --done-bg:#FCE9EF; --done-line:#F0CDD9; --done-ink:#5A3040;
+  --foot-bg:#FAE8EC; --biz:#7E5966; --biz-b:#5A3040;
+}

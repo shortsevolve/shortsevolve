@@ -73,15 +73,21 @@
     --ctl-bg:#FFFDFD; --mic-bg:#FBEDF1; --inp-ink:#3B1F2B; --ph:#A98B96; --focus:rgba(210,106,142,.22);
     --lgb-sel-bg:#FCE9EF; --lgb-sel-ink:#8A3357;
   }
-  .thbar{flex:0 0 auto;display:flex;justify-content:flex-end;align-items:center;gap:5px;padding:6px 10px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto}
-  .thbtn{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:2px 8px 2px 3px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:inherit;font-size:10.5px;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap}
-  .thbtn i{width:13px;height:13px;border-radius:50%;display:inline-block;border:1px solid rgba(13,33,27,.16)}
-  .thbtn[data-theme-btn="light"] i{background:linear-gradient(135deg,#D9EFE1,#34D399)}
-  .thbtn[data-theme-btn="deep"] i{background:linear-gradient(135deg,#0B4E3D,#061F19)}
-  .thbtn[data-theme-btn="cream"] i{background:linear-gradient(135deg,#F6ECD7,#C8963E)}
-  .thbtn[data-theme-btn="pink"] i{background:linear-gradient(135deg,#FBE0E6,#D26A8E)}
-  .thbtn[aria-pressed="true"]{border-color:var(--me2);color:var(--brand);box-shadow:inset 0 0 0 1px var(--me2)}
-  @media(max-width:420px){.thbar{gap:4px;padding:5px 8px}.thbtn{padding:2px 6px 2px 3px;font-size:10px}.thbtn i{width:12px;height:12px}}
+  /* 2026-12-28 — 4색 테마 스위치를 /check/·크리스탈 명함과 같은 원형 구슬 4개로(글자 라벨 없음 · aria-label만) */
+  .thbar{flex:0 0 auto;display:flex;justify-content:center;align-items:center;padding:7px 10px 5px;background:var(--bg);overflow:visible}
+  .thpill{display:inline-flex;align-items:center;justify-content:center;gap:11px;flex-wrap:nowrap;padding:5px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px rgba(11,59,46,.08),inset 0 1px 0 rgba(255,255,255,.55)}
+  .thbtn{position:relative;display:inline-block;flex:0 0 auto;width:26px;height:26px;min-height:26px;margin:0;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:var(--bead-bg,none);box-shadow:0 3px 8px rgba(0,0,0,.16),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.12);font-size:0;line-height:0;color:transparent;cursor:pointer;-webkit-appearance:none;appearance:none;overflow:visible;transition:transform .16s ease,box-shadow .16s ease}
+  .thbtn i,.thbtn span{display:none}
+  .thbtn[data-theme-btn="light"]{--bead-bg:linear-gradient(140deg,#EAF8F1,#8FE0BE 55%,#9FD4FF)}
+  .thbtn[data-theme-btn="deep"]{--bead-bg:linear-gradient(140deg,#0E6B52,#052019 55%,#0B4E5A)}
+  .thbtn[data-theme-btn="cream"]{--bead-bg:linear-gradient(140deg,#FBF4E3,#E5C76B 55%,#C8963E)}
+  .thbtn[data-theme-btn="pink"]{--bead-bg:linear-gradient(140deg,#FDF2F6,#F6A9C6 55%,#D9A6F0)}
+  .thbtn:hover{transform:scale(1.08)}
+  .thbtn:active{transform:scale(.96)}
+  .thbtn[aria-pressed="true"]{border-color:#fff;background:var(--bead-bg,none);box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--me2),0 4px 12px rgba(0,0,0,.16)}
+  .thbtn:focus-visible{outline:2px solid var(--me2);outline-offset:3px}
+  @media(max-width:380px){.thpill{gap:9px;padding:5px 12px}.thbtn{width:24px;height:24px;min-height:24px}}
+  @media(prefers-reduced-motion:reduce){.thbtn{transition:none}}
   *{box-sizing:border-box}
   html,body{height:100%}
   body{margin:0;font-family:var(--font);color:var(--ink);background:radial-gradient(1200px 700px at 15% -10%,var(--glow) 0%,var(--bg) 55%,var(--bg2) 100%);-webkit-text-size-adjust:100%}
@@ -209,10 +215,12 @@
 
   <!-- 4색 테마 스위치: 연한 그린 · 딥 그린 · 크림 골드(기본) · 연한 핑크 -->
   <div class="thbar" id="thBar" role="group" aria-label="채팅창 색 테마">
-    <button type="button" class="thbtn" data-theme-btn="light" aria-pressed="false"><i aria-hidden="true"></i><span data-th="light"></span></button>
-    <button type="button" class="thbtn" data-theme-btn="deep" aria-pressed="false"><i aria-hidden="true"></i><span data-th="deep"></span></button>
-    <button type="button" class="thbtn" data-theme-btn="cream" aria-pressed="true"><i aria-hidden="true"></i><span data-th="cream"></span></button>
-    <button type="button" class="thbtn" data-theme-btn="pink" aria-pressed="false"><i aria-hidden="true"></i><span data-th="pink"></span></button>
+    <span class="thpill">
+      <button type="button" class="thbtn" data-theme-btn="light" aria-pressed="false"><i aria-hidden="true"></i><span data-th="light"></span></button>
+      <button type="button" class="thbtn" data-theme-btn="deep" aria-pressed="false"><i aria-hidden="true"></i><span data-th="deep"></span></button>
+      <button type="button" class="thbtn" data-theme-btn="cream" aria-pressed="true"><i aria-hidden="true"></i><span data-th="cream"></span></button>
+      <button type="button" class="thbtn" data-theme-btn="pink" aria-pressed="false"><i aria-hidden="true"></i><span data-th="pink"></span></button>
+    </span>
   </div>
 
   <!-- 채팅 화면 (손님·사장님 공용) -->
