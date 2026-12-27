@@ -509,7 +509,7 @@
   html[data-layout="full"] .bg .shard{ opacity: .14; }
   .fs-media{ position: absolute; inset: 0; }
   .fs-media .fs-photo{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 26%; transform: scale(1.04); }
-  .fs-media .fs-logo{ position: absolute; left: 50%; top: 45%; width: min(74vw, 330px); height: auto; transform: translate(-50%, -50%); opacity: var(--fs-logo-op, .92); filter: drop-shadow(0 22px 54px rgba(16,36,76,.28)); }
+  .fs-media .fs-logo{ position: absolute; left: 50%; top: 53%; width: min(72vw, 320px); height: auto; transform: translate(-50%, -50%); opacity: var(--fs-logo-op, .92); filter: drop-shadow(0 22px 54px rgba(16,36,76,.28)); }
   html[data-theme="crystal"] .fs-media .fs-logo{ filter: drop-shadow(0 0 36px rgba(120,220,255,.5)) drop-shadow(0 22px 54px rgba(0,0,0,.5)); }
   .fs-veil{ position: absolute; inset: 0; background: var(--fs-veil); transition: background .25s ease; }
   .fs-bg.has-photo .fs-veil{ background: var(--fs-veil-photo); }
@@ -568,37 +568,49 @@
     --fs-logo-op: .95;
   }
 
-  /* 풀스크린 모드에서는 일반 카드·허브·하단 CTA를 숨기고 응축 뷰만 */
+  /* ── 2번 버전: 상단 헤더·언어바 경계 완전 제거 — 배경 사진/우주가 맨 꼭대기부터 바닥까지 한 장으로 이어진다 ── */
+  html[data-layout="full"] .top{ position: relative; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; box-shadow: none; }
+  html[data-layout="full"] .top-row{ height: 46px; }
+  html[data-layout="full"] .langs{ background: transparent; border: 0; box-shadow: none; }
+  html[data-layout="full"] .brand b{ text-shadow: var(--fs-text-glow); }
+  html[data-layout="full"] .btn-mini,
+  html[data-layout="full"] .lchip{ -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); }
+
+  /* 풀스크린 모드에서는 일반 카드·허브·하단 CTA를 숨기고 응축 뷰만 — body를 세로 flex로 만들어 남는 높이를 전부 .fs(가운데 숨통)에 준다 */
   html[data-layout="full"] .stage,
   html[data-layout="full"] .hub,
   html[data-layout="full"] .cta-row{ display: none; }
-  html[data-layout="full"] .wrap{ padding: 6px 14px calc(12px + env(safe-area-inset-bottom)); }
-  html[data-layout="full"] .themebar{ margin-bottom: 6px; }
+  html[data-layout="full"] body{ display: flex; flex-direction: column; min-height: 100dvh; }
+  html[data-layout="full"] .top{ flex: none; }
+  html[data-layout="full"] .wrap{ flex: 1 1 auto; width: 100%; display: flex; flex-direction: column; padding: 4px 14px calc(10px + env(safe-area-inset-bottom)); }
+  html[data-layout="full"] .themebar{ flex: none; margin-bottom: 4px; }
 
   .fs{ display: none; }
-  html[data-layout="full"] .fs{ display: flex; flex-direction: column; gap: 14px; min-height: calc(100dvh - 196px); }
+  html[data-layout="full"] .fs{ flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 0; }
   .fs-id{ text-align: center; padding: 6px 4px 0; }
   .fs-org{ font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--ink2); text-shadow: var(--fs-text-glow); }
   .fs-name{ font-size: 40px; font-weight: 800; letter-spacing: -.025em; line-height: 1.08; margin: 6px 0 4px; color: var(--ink); word-break: keep-all; text-shadow: var(--fs-text-glow); }
   .fs-role{ font-size: 15.5px; font-weight: 800; color: var(--accent); letter-spacing: .01em; word-break: keep-all; text-shadow: var(--fs-text-glow); }
   .fs-tag{ font-size: 13.5px; line-height: 1.45; color: var(--ink2); margin: 9px auto 0; max-width: 316px; word-break: keep-all; text-shadow: var(--fs-text-glow); }
-  .fs-bottom{ margin-top: auto; display: flex; flex-direction: column; gap: 14px; }
-  .fs-acts{ display: flex; gap: 7px; }
-  .fs-act{ flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 2px 9px; border-radius: 20px; border: 1px solid var(--fs-tile-brd); background: var(--fs-tile-bg); color: var(--ink);
-    font-family: inherit; font-size: 10.5px; font-weight: 800; line-height: 1.15; text-decoration: none; cursor: pointer; box-shadow: var(--fs-tile-shadow);
+  .fs-bottom{ margin-top: auto; display: flex; flex-direction: column; gap: 9px; }
+  /* 원터치 연락 5종 — 납작한 투명 유리 알약 1줄 (높이 40px · 아이콘 위 + 짧은 라벨) */
+  .fs-acts{ display: flex; gap: 6px; }
+  .fs-act{ flex: 1 1 0; min-width: 0; height: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 2px 3px; border-radius: 999px; border: 1px solid var(--fs-tile-brd); background: var(--fs-tile-bg); color: var(--ink);
+    font-family: inherit; font-size: 10px; font-weight: 800; line-height: 1.05; text-decoration: none; cursor: pointer; box-shadow: var(--fs-tile-shadow);
     -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
   .fs-act:active{ transform: scale(.955); }
-  .fs-act .fic{ width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--fs-ico-bg); color: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 10px rgba(0,0,0,.10); }
-  .fs-act .fic .ic{ width: 21px; height: 21px; }
+  .fs-act .fic{ width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--fs-ico-bg); color: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 2px 6px rgba(0,0,0,.10); }
+  .fs-act .fic .ic{ width: 12px; height: 12px; }
   .fs-act[data-act="call"] .fic{ background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); }
   .fs-act > span:last-child{ max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .fs-links{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px 8px; }
-  .fs-link{ display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 11px 4px 9px; border-radius: 20px; border: 1px solid var(--fs-tile-brd); background: var(--fs-tile-bg); color: var(--ink); text-decoration: none; box-shadow: var(--fs-tile-shadow);
+  /* 링크허브 8개 — 4열 × 2줄 납작한 유리 튜브 (높이 44px · 작은 아이콘 위 + 한 줄 라벨 말줄임) */
+  .fs-links{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px 6px; }
+  .fs-link{ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; height: 44px; padding: 3px 4px; border-radius: 14px; border: 1px solid var(--fs-tile-brd); background: var(--fs-tile-bg); color: var(--ink); text-decoration: none; box-shadow: var(--fs-tile-shadow);
     -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
   .fs-link:active{ transform: scale(.955); }
-  .fs-link .fs-lic.hic{ width: 44px; height: 44px; border-radius: 15px; box-shadow: 0 6px 14px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.4); }
-  .fs-link .fs-lic.hic .ic{ width: 23px; height: 23px; }
-  .fs-lt{ font-size: 11px; font-weight: 800; line-height: 1.2; text-align: center; max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .fs-link .fs-lic.hic{ width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 3px 8px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.4); }
+  .fs-link .fs-lic.hic .ic{ width: 12px; height: 12px; }
+  .fs-lt{ display: block; font-size: 10.5px; font-weight: 800; line-height: 1.1; text-align: center; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; word-break: keep-all; }
 
   /* 만들기 시트 — 보기 방식(일반 / 한화면) 선택 */
   .lseg{ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -612,7 +624,14 @@
 
   @media (max-width: 359px){
     .fs-name{ font-size: 33px; }
-    .fs-lt{ font-size: 10.5px; }
+    .fs-lt{ font-size: 9.5px; }
+    .fs-act{ font-size: 9.5px; }
+  }
+  /* 짧은 화면(구형 폰·분할 화면) — 이름과 워터마크 로고를 줄여 가운데 숨통을 지킨다 */
+  @media (max-height: 600px){
+    .fs-id{ padding-top: 0; }
+    .fs-name{ font-size: 32px; margin: 4px 0 2px; }
+    .fs-media .fs-logo{ width: min(50vw, 160px); top: 57%; }
   }
 </style>
 </head>
