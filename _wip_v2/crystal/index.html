@@ -18,12 +18,25 @@
 <meta name="application-name" content="Crystal Card">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="/_wip_v2/crystal/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/_wip_v2/crystal/icon-180.png">
-<link rel="icon" type="image/png" href="/_wip_v2/crystal/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/_wip_v2/crystal/assets/se-icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/_wip_v2/crystal/assets/se-icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/_wip_v2/crystal/assets/apple-touch-icon.png">
 <link rel="preload" href="/_wip_v2/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/_wip_v2/crystal/crystal-i18n.js?v=20261227b"></script>
+<script src="/_wip_v2/crystal/crystal-i18n.js?v=20261227c"></script>
+<script>
+/* PWA (2026-12-27) — 네이티브 설치 창(beforeinstallprompt) 미리 잡아 두고, 서비스 워커를 등록한다 */
+window.__seInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__seInstallPrompt = e; });
+window.addEventListener('appinstalled', function () { window.__seInstallPrompt = null; });
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    try { navigator.serviceWorker.register('/_wip_v2/crystal/sw.js', { scope: '/_wip_v2/crystal/' }).catch(function () {}); } catch (e) {}
+  });
+})();
+</script>
 <style>
   @font-face{
     font-family: 'Pretendard';
@@ -657,6 +670,78 @@
   /* QR 모달 — 공유하기 추가(복사·공유·닫기) */
   .m-btns .span2{ grid-column: 1 / -1; }
 
+  /* ══ 2026-12-27 업그레이드: [📤 보내기] · ≡ 햄버거 메뉴 · PWA 설치 · 🔇/🔊 소리 · 3단계/가격 안내 ══ */
+  .top-acts{ display: flex; align-items: center; gap: 6px; flex: none; }
+  .btn-share{ flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 6px 12px 6px 10px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 16px var(--glow), inset 0 1px 0 rgba(255,255,255,.32); }
+  .btn-share:active{ transform: scale(.96); }
+  .btn-share .bs-ic{ font-size: 13px; line-height: 1; }
+  .ham-btn{ flex: none; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid var(--glass-brd); background: var(--act-bg); color: var(--act-ink); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.6); }
+  .ham-btn i{ display: block; width: 15px; height: 2px; border-radius: 2px; background: currentColor; }
+  .ham-btn:active{ transform: scale(.95); }
+  .ham-btn[aria-expanded="true"]{ background: var(--accent); border-color: transparent; color: var(--on-accent); }
+  /* 햄버거 드롭다운 — 둥글고 깨끗한 화이트 카드 */
+  .hm-menu{ position: absolute; top: 48px; inset-inline-end: max(12px, calc((100vw - var(--maxw)) / 2 + 12px)); z-index: 55; width: min(272px, calc(100vw - 24px)); padding: 7px; border-radius: 20px; background: #FFFFFF; color: #0B2A22; border: 1px solid rgba(11,42,34,.08); box-shadow: 0 22px 56px rgba(4,26,20,.30), 0 4px 14px rgba(4,26,20,.12); display: flex; flex-direction: column; gap: 2px; animation: hmIn .16s cubic-bezier(.2,.8,.2,1); }
+  .hm-menu[hidden]{ display: none; }
+  @keyframes hmIn{ from{ opacity: 0; transform: translateY(-6px) scale(.98); } to{ opacity: 1; transform: none; } }
+  .hm-item{ width: 100%; display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 9px 11px; border: 0; border-radius: 14px; background: transparent; color: #12362C; font-family: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.3; text-align: start; cursor: pointer; }
+  .hm-item:hover, .hm-item:focus-visible{ background: #EEF7F2; outline: none; }
+  .hm-item:active{ transform: scale(.985); }
+  .hm-item .hm-ic{ flex: none; width: 22px; text-align: center; font-size: 16px; line-height: 1; }
+  .hm-item .hm-tx{ flex: 1; min-width: 0; word-break: keep-all; }
+  .hm-item.primary{ background: linear-gradient(135deg, #0E8A63, #14AD7C); color: #FFFFFF; box-shadow: 0 8px 18px rgba(14,138,99,.28); }
+  .hm-item.primary:hover, .hm-item.primary:focus-visible{ background: linear-gradient(135deg, #0C7C59, #12A274); }
+  .hm-sep{ height: 1px; margin: 4px 6px; background: rgba(11,42,34,.08); }
+
+  /* 🔇/🔊 동영상 소리 토글 — 반투명 유리 원형 (동영상이 있을 때만 표시) */
+  .snd-btn{ position: absolute; z-index: 6; width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); background: rgba(10,28,22,.44); color: #fff; -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); display: grid; place-items: center; font-family: inherit; font-size: 15px; line-height: 1; cursor: pointer; box-shadow: 0 5px 14px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.35); }
+  .snd-btn[hidden]{ display: none; }
+  .snd-btn:active{ transform: scale(.93); }
+  .snd-btn[aria-pressed="true"]{ background: rgba(14,138,99,.84); border-color: rgba(255,255,255,.78); }
+  .face.front .snd-btn{ top: 12px; inset-inline-start: 12px; }
+  .fs{ position: relative; }
+  .fs .fs-snd{ top: 0; inset-inline-end: 0; }
+  .fs.has-snd .fs-id{ padding-inline: 38px; }
+
+  /* 저장 완료 모달 — [📱 내 폰에 앱으로 깔기] 버튼 */
+  .btn-install{ width: 100%; margin-top: 11px; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 14px; border: 1.5px solid var(--accent); background: var(--act-bg); color: var(--accent); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px var(--glow); }
+  .btn-install:active{ transform: scale(.98); }
+  .btn-install .bi-ic{ font-size: 16px; line-height: 1; }
+
+  /* 3단계 과정 · 설치 안내 · 가격 안내 — 화이트 카드(조슈아 스타일) */
+  .info-card{ text-align: start; padding: 22px 18px 16px; }
+  .info-kicker{ font-size: 10.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .info-card h2{ font-size: 23px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; margin: 5px 0 5px; word-break: keep-all; }
+  .info-card .m-sub{ margin-bottom: 12px; }
+  .step-list{ list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .step-row{ display: flex; align-items: center; gap: 11px; padding: 11px 12px; border-radius: 16px; background: var(--code-bg); border: 1px solid var(--line); }
+  .step-ic{ position: relative; flex: none; width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font-size: 22px; background: linear-gradient(140deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 8px 16px var(--glow); }
+  .step-n{ position: absolute; top: -6px; inset-inline-start: -6px; width: 19px; height: 19px; border-radius: 50%; background: var(--modal-bg); color: var(--accent); border: 2px solid var(--accent); font-size: 10.5px; font-weight: 800; display: grid; place-items: center; line-height: 1; }
+  .step-tx{ flex: 1; min-width: 0; }
+  .step-t{ font-size: 14px; font-weight: 800; line-height: 1.25; word-break: keep-all; }
+  .step-d{ font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; word-break: keep-all; }
+  .step-arrow{ text-align: center; font-size: 11px; font-weight: 800; color: var(--accent); line-height: 1; opacity: .7; }
+  .info-cta{ width: 100%; min-height: 50px; border-radius: 15px; font-size: 14.5px; }
+  .info-close{ margin-top: 8px; }
+  /* 설치 안내 */
+  .inst-now{ width: 100%; min-height: 50px; border-radius: 15px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 26px var(--glow); display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .inst-now[hidden]{ display: none; }
+  .inst-howto{ font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0 0 10px; padding: 10px 12px; border-radius: 13px; background: var(--code-bg); word-break: keep-all; }
+  .inst-howto[hidden]{ display: none; }
+  .inst-list{ display: flex; flex-direction: column; gap: 7px; margin-bottom: 6px; }
+  .inst-row{ display: flex; align-items: flex-start; gap: 10px; padding: 10px 11px; border-radius: 15px; background: var(--code-bg); border: 1px solid var(--line); }
+  .inst-ic{ flex: none; width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; border: 1px solid var(--line); display: grid; place-items: center; font-size: 18px; line-height: 1; }
+  .inst-t{ font-size: 12.5px; font-weight: 800; line-height: 1.3; }
+  .inst-d{ font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 1px; word-break: keep-all; }
+  /* 가격 안내 */
+  .price-rows{ display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+  .price-row{ display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 13px; border-radius: 16px; background: var(--code-bg); border: 1px solid var(--line); }
+  .price-l{ display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .price-em{ flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; background: var(--act-bg); border: 1px solid var(--line); }
+  .price-name{ font-size: 12.5px; font-weight: 800; line-height: 1.35; word-break: keep-all; }
+  .price-note{ font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+  .price-val{ flex: none; font-size: 16px; font-weight: 800; color: var(--accent); white-space: nowrap; letter-spacing: -.01em; }
+  @media (max-width: 374px){ .brand b{ letter-spacing: .08em; font-size: 12px; } .btn-share{ padding: 6px 9px 6px 8px; } }
+
   @media (max-width: 359px){
     .fs-name{ font-size: 33px; }
     .fs-lt{ font-size: 9.5px; }
@@ -688,8 +773,20 @@
       <img src="/_wip_v2/crystal/se-logo.svg" alt="">
       <b>Crystal Card</b>
     </a>
-    <button type="button" class="btn-mini" id="makerTop"></button>
+    <div class="top-acts">
+      <button type="button" class="btn-share" id="topShare"><span class="bs-ic" aria-hidden="true">📤</span><span data-i18n="topShare"></span></button>
+      <button type="button" class="ham-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="hmMenu" aria-label="메뉴" data-i18n-aria="menuAria"><i></i><i></i><i></i></button>
+    </div>
   </div>
+  <!-- ≡ 햄버거 메뉴 — 둥글고 깨끗한 화이트 카드 -->
+  <nav class="hm-menu" id="hmMenu" aria-labelledby="menuBtn" hidden>
+    <button type="button" class="hm-item" id="menuEdit" hidden><span class="hm-ic" aria-hidden="true">✏️</span><span class="hm-tx" data-i18n="makerEdit"></span></button>
+    <button type="button" class="hm-item" id="menuMake"><span class="hm-ic" aria-hidden="true">✨</span><span class="hm-tx" data-i18n="makerOpen"></span></button>
+    <div class="hm-sep" aria-hidden="true"></div>
+    <button type="button" class="hm-item" id="menuSteps"><span class="hm-ic" aria-hidden="true">🎬</span><span class="hm-tx" data-i18n="menuSteps"></span></button>
+    <button type="button" class="hm-item" id="menuInstall"><span class="hm-ic" aria-hidden="true">📱</span><span class="hm-tx" data-i18n="menuInstall"></span></button>
+    <button type="button" class="hm-item" id="menuPrice"><span class="hm-ic" aria-hidden="true">💰</span><span class="hm-tx" data-i18n="menuPrice"></span></button>
+  </nav>
   <nav class="langs" id="langBar" aria-label="Select language"></nav>
 </header>
 
@@ -706,6 +803,7 @@
 
   <!-- ══ 한 화면 풀스크린 화보 응축 모드 (data-layout="full") — 일반 카드·허브와 같은 내용을 배열만 바꿔 한 화면에 ══ -->
   <section class="fs" id="fsView" aria-label="Full-screen card">
+    <button type="button" class="snd-btn fs-snd" id="fsSound" aria-pressed="false" hidden>🔇</button>
     <div class="fs-id">
       <div class="fs-org" id="fsOrg"></div>
       <h1 class="fs-name" id="fsName"></h1>
@@ -725,6 +823,7 @@
           <i class="glare" aria-hidden="true"></i>
           <i class="prism" aria-hidden="true"></i>
           <span class="badge" id="cardBadge"></span>
+          <button type="button" class="snd-btn" id="cardSound" aria-pressed="false" hidden>🔇</button>
           <div class="cf-in">
             <div class="avatar" id="avatar" role="button" tabindex="0" data-i18n-aria="fsToggleAria"></div>
             <div class="org" id="cOrg"></div>
@@ -879,11 +978,7 @@
       <button type="button" class="btn-soft" id="resView" data-i18n="viewCard"></button>
       <button type="button" class="btn-soft" id="resNew" data-i18n="newCard"></button>
     </div>
-    <div class="homebox">
-      <div class="home-t" data-i18n="homeAdd"></div>
-      <div class="home-i">📱 <span data-i18n="homeIos"></span></div>
-      <div class="home-i">🤖 <span data-i18n="homeAndroid"></span></div>
-    </div>
+    <button type="button" class="btn-install" id="resInstall"><span class="bi-ic" aria-hidden="true">📱</span><span data-i18n="menuInstall"></span></button>
     <button type="button" class="m-close" id="resClose" data-i18n="cancel"></button>
   </div>
 </div>
@@ -904,6 +999,56 @@
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ══ 만드는 과정 (3단계) 모달 ══ -->
+<div class="modal" id="stepsModal">
+  <div class="mcard info-card" role="dialog" aria-modal="true" aria-labelledby="stepsTitle">
+    <div class="info-kicker">CRYSTAL CARD · 3 STEPS</div>
+    <h2 id="stepsTitle" data-i18n="stepsTitle"></h2>
+    <p class="m-sub" data-i18n="stepsSub"></p>
+    <ol class="step-list">
+      <li class="step-row"><span class="step-ic"><span class="step-n">1</span><span aria-hidden="true">📷</span></span><div class="step-tx"><div class="step-t" data-i18n="step1T"></div><div class="step-d" data-i18n="step1D"></div></div></li>
+      <li class="step-arrow" aria-hidden="true">▼</li>
+      <li class="step-row"><span class="step-ic"><span class="step-n">2</span><span aria-hidden="true">📞</span></span><div class="step-tx"><div class="step-t" data-i18n="step2T"></div><div class="step-d" data-i18n="step2D"></div></div></li>
+      <li class="step-arrow" aria-hidden="true">▼</li>
+      <li class="step-row"><span class="step-ic"><span class="step-n">3</span><span aria-hidden="true">📲</span></span><div class="step-tx"><div class="step-t" data-i18n="step3T"></div><div class="step-d" data-i18n="step3D"></div></div></li>
+    </ol>
+    <button type="button" class="btn-solid info-cta" id="stepsMake" data-i18n="stepsCta"></button>
+    <button type="button" class="m-close info-close" id="stepsClose" data-i18n="cancel"></button>
+  </div>
+</div>
+
+<!-- ══ 폰 홈 화면에 앱으로 깔기 안내 모달 ══ -->
+<div class="modal" id="installModal">
+  <div class="mcard info-card" role="dialog" aria-modal="true" aria-labelledby="instTitle">
+    <div class="info-kicker">CRYSTAL CARD · APP</div>
+    <h2 id="instTitle" data-i18n="instTitle"></h2>
+    <p class="m-sub" data-i18n="instSub"></p>
+    <button type="button" class="inst-now" id="instNow" hidden><span aria-hidden="true">📱</span><span data-i18n="instNow"></span></button>
+    <p class="inst-howto" id="instHowto" data-i18n="instHowTo"></p>
+    <div class="inst-list">
+      <div class="inst-row"><span class="inst-ic" aria-hidden="true">🍎</span><div><div class="inst-t" data-i18n="instIosT"></div><div class="inst-d" data-i18n="instIosD"></div></div></div>
+      <div class="inst-row"><span class="inst-ic" aria-hidden="true">🤖</span><div><div class="inst-t" data-i18n="instAndT"></div><div class="inst-d" data-i18n="instAndD"></div></div></div>
+      <div class="inst-row"><span class="inst-ic" aria-hidden="true">💬</span><div><div class="inst-t" data-i18n="instKkT"></div><div class="inst-d" data-i18n="instKkD"></div></div></div>
+    </div>
+    <button type="button" class="m-close info-close" id="instClose" data-i18n="cancel"></button>
+  </div>
+</div>
+
+<!-- ══ 가격 안내 모달 ══ -->
+<div class="modal" id="priceModal">
+  <div class="mcard info-card" role="dialog" aria-modal="true" aria-labelledby="priceTitle">
+    <div class="info-kicker">CRYSTAL CARD · PRICE</div>
+    <h2 id="priceTitle" data-i18n="priceTitle"></h2>
+    <p class="m-sub" data-i18n="priceSub"></p>
+    <div class="price-rows">
+      <div class="price-row"><div class="price-l"><span class="price-em" aria-hidden="true">💎</span><div><div class="price-name" data-i18n="priceP1"></div><div class="price-note" data-i18n="priceP1Note"></div></div></div><div class="price-val" data-i18n="priceP1Val"></div></div>
+      <div class="price-row"><div class="price-l"><span class="price-em" aria-hidden="true">🤖</span><div><div class="price-name" data-i18n="priceP2"></div><div class="price-note" data-i18n="priceP2Note"></div></div></div><div class="price-val" data-i18n="priceP2Val"></div></div>
+    </div>
+    <button type="button" class="btn-solid info-cta" id="priceCta" data-i18n="stepsCta"></button>
+    <button type="button" class="m-close info-close" id="priceClose" data-i18n="cancel"></button>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -967,6 +1112,7 @@
   var toastTimer = null;
   /* 한화면 배경 미디어 상태 — renderFull 이 채우고 paintLayout 이 layout 에 맞게 붙인다 */
   var fsVideo = '', fsPhoto = '', fsVideoHtml = '', fsStaticHtml = '';
+  var soundOn = false;   // 동영상 소리 토글 — 기본은 음소거(자동재생 정책), 사용자가 누르면 켜진다
 
   function $(id) { return document.getElementById(id); }
   function dict(lang) { return I18N[lang] || I18N.en || I18N.ko || {}; }
@@ -1149,9 +1295,7 @@
       av.classList.add('video');
       av.innerHTML = '<video src="' + esc(vid) + '" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>';
       var v = av.querySelector('video');
-      if (v) {
-        try { v.muted = true; v.defaultMuted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
-      }
+      if (v) startVideo(v);
     } else if (c.logo) {
       av.classList.add('logo');
       av.innerHTML = '<img src="/_wip_v2/crystal/se-logo.svg" alt="SHORTS EVOLVE">';
@@ -1226,10 +1370,12 @@
     $('hubList').innerHTML = html;
     renderFull(c, d);
 
-    // CTA 라벨
-    var editLabel = (state.mode === 'card' && state.key) ? d.makerEdit : d.makerOpen;
-    $('makerTop').textContent = (state.mode === 'card' && state.key) ? ('✎ ' + d.makerEdit) : ('＋ ' + d.makerOpen);
-    $('makerBottom').textContent = (state.mode === 'card' && state.key) ? ('✎ ' + d.makerEdit) : ('＋ ' + d.makerOpen);
+    // CTA · 햄버거 메뉴 — 본인 명함(수정 키 보유)이면 [✏️ 이 명함 수정하기]를 강조
+    var isOwner = (state.mode === 'card' && !!state.key);
+    $('makerBottom').textContent = isOwner ? ('✎ ' + d.makerEdit) : ('＋ ' + d.makerOpen);
+    $('menuEdit').hidden = !isOwner;
+    $('menuEdit').classList.toggle('primary', isOwner);
+    $('menuMake').classList.toggle('primary', !isOwner);
     var own = loadOwn();
     var mine = $('openMineLink');
     if (own && own.id && !(state.mode === 'card' && state.id === own.id)) {
@@ -1300,6 +1446,7 @@
     if (b) b.setAttribute('aria-pressed', full ? 'true' : 'false');
     applyFsMedia();
     paintAvatar(viewCard());
+    paintSound();
   }
   /* 한화면 배경 미디어 — full 모드일 때만 동영상/사진/로고를 실제로 붙인다 (card 모드에선 비워 숨김 재생 0) */
   function applyFsMedia() {
@@ -1316,9 +1463,7 @@
     el.innerHTML = isVid ? fsVideoHtml : fsStaticHtml;
     if (isVid) {
       var v = el.querySelector('video');
-      if (v) {
-        try { v.muted = true; v.defaultMuted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
-      }
+      if (v) startVideo(v);
     }
   }
   /* 보기 방식 전환 한 곳 — [✨ 한화면] 토글·아바타 클릭 공용 */
@@ -1405,14 +1550,96 @@
   }
   function doShare() {
     var url = publicUrl(), d = t();
-    var fallback = function () { copyText(url, d.copied || 'Copied'); };
+    var fallback = function () { copyText(url, d.shareCopiedToast || d.copied || 'Copied'); };
     if (navigator.share) {
       try {
-        navigator.share({ title: d.docTitle || 'Crystal Card', text: d.shareText || '', url: url }).catch(fallback);
+        var pr = navigator.share({ title: d.docTitle || 'Crystal Card', text: d.shareText || '', url: url });
+        if (pr && pr.catch) pr.catch(function (err) { if (err && err.name === 'AbortError') return; fallback(); });
       } catch (e) { fallback(); }
     } else {
       fallback();
     }
+  }
+
+  /* ── 동영상 소리 토글(🔇/🔊) — 지금 화면(일반 카드 아바타 / 한화면 배경)에 동영상이 실제로 있을 때만 보인다 ── */
+  function activeVideo() {
+    return state.layout === 'full' ? document.querySelector('#fsMedia video') : document.querySelector('#avatar video');
+  }
+  function startVideo(v) {
+    if (!v) return;
+    try { v.addEventListener('error', paintSound); } catch (e) {}
+    try {
+      v.muted = !soundOn; v.defaultMuted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {
+        if (!v.muted) {            // 소리 때문에 자동재생이 막혔으면 음소거로라도 재생
+          soundOn = false;
+          try { v.muted = true; v.play().catch(function () {}); } catch (e) {}
+          paintSound();
+        }
+      });
+    } catch (e) {}
+  }
+  function paintSound() {
+    var d = t();
+    var full = state.layout === 'full';
+    var v = activeVideo();
+    var btn = full ? $('fsSound') : $('cardSound');
+    var other = full ? $('cardSound') : $('fsSound');
+    var show = !!(v && !v.error);
+    if (other) other.hidden = true;
+    if (btn) {
+      btn.hidden = !show;
+      btn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+      btn.setAttribute('aria-label', soundOn ? (d.soundMute || '') : (d.soundUnmute || ''));
+      btn.setAttribute('title', soundOn ? (d.soundMute || '') : (d.soundUnmute || ''));
+      btn.textContent = soundOn ? '🔊' : '🔇';
+    }
+    var fsv = $('fsView');
+    if (fsv) fsv.classList.toggle('has-snd', !!(full && show));
+    if (v) { try { v.muted = !soundOn; } catch (e) {} }
+  }
+  function toggleSound() {
+    var v = activeVideo();
+    if (!v) return;
+    soundOn = !soundOn;
+    try { v.muted = !soundOn; } catch (e) {}
+    if (soundOn) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    paintSound();
+  }
+
+  /* ── ≡ 햄버거 메뉴 · 안내 모달(PWA 설치 / 3단계 과정 / 가격) ── */
+  function menuOpen() { $('hmMenu').hidden = false; $('menuBtn').setAttribute('aria-expanded', 'true'); }
+  function menuClose() { $('hmMenu').hidden = true; $('menuBtn').setAttribute('aria-expanded', 'false'); }
+  function anyModalOpen() { return !!document.querySelector('.modal.open'); }
+  function openInfo(id) {
+    menuClose();
+    $(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (id === 'installModal') paintInstall();
+  }
+  function closeInfo(id) {
+    $(id).classList.remove('open');
+    if (!anyModalOpen() && !$('makerMask').classList.contains('open')) document.body.style.overflow = '';
+  }
+  function paintInstall() {
+    var has = !!window.__seInstallPrompt;
+    var now = $('instNow'), howto = $('instHowto');
+    if (now) now.hidden = !has;
+    if (howto) howto.hidden = has;
+  }
+  function doInstall() {
+    menuClose();
+    var p = window.__seInstallPrompt;
+    if (p) {
+      try {
+        window.__seInstallPrompt = null;
+        p.prompt();
+        if (p.userChoice && p.userChoice.then) p.userChoice.then(function () { paintInstall(); }).catch(function () {});
+      } catch (e) {}
+      return;
+    }
+    openInfo('installModal');   // iOS Safari·인앱 브라우저 등 — 그림·번호 안내 카드
   }
 
   /* ── 연락처(.vcf) 저장 ── */
@@ -1640,6 +1867,7 @@
     xhr.send(fd);
   }
   function openMaker() {
+    menuClose();
     var editing = (state.mode === 'card' && state.key);
     var c = editing ? state.card : null;
     editingId = editing ? state.id : '';
@@ -1809,6 +2037,7 @@
       syncUrl();
       render();
       $('resUrl').textContent = r.data.url || publicUrl();
+      paintInstall();
       $('resModal').classList.add('open');
       document.body.style.overflow = 'hidden';
       window.scrollTo(0, 0);
@@ -1950,10 +2179,40 @@
     });
 
     // 만들기/수정하기 열기
-    $('makerTop').addEventListener('click', openMaker);
     $('makerBottom').addEventListener('click', openMaker);
     $('makerClose').addEventListener('click', closeMaker);
     $('makerMask').addEventListener('click', function (e) { if (e.target === $('makerMask')) closeMaker(); });
+
+    // 상단 [📤 보내기] · ≡ 햄버거 메뉴
+    $('topShare').addEventListener('click', function (e) { e.stopPropagation(); doShare(); });
+    $('menuBtn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      if ($('hmMenu').hidden) menuOpen(); else menuClose();
+    });
+    $('menuMake').addEventListener('click', function () { menuClose(); openMaker(); });
+    $('menuEdit').addEventListener('click', function () { menuClose(); openMaker(); });
+    $('menuSteps').addEventListener('click', function () { openInfo('stepsModal'); });
+    $('menuInstall').addEventListener('click', doInstall);
+    $('menuPrice').addEventListener('click', function () { openInfo('priceModal'); });
+    document.addEventListener('click', function (e) {
+      if (!$('hmMenu').hidden && !e.target.closest('#hmMenu') && !e.target.closest('#menuBtn')) menuClose();
+    });
+
+    // 🔇/🔊 동영상 소리 토글 (일반 카드 · 한화면 각각)
+    $('cardSound').addEventListener('click', function (e) { e.stopPropagation(); toggleSound(); });
+    $('fsSound').addEventListener('click', function (e) { e.stopPropagation(); toggleSound(); });
+
+    // 저장 완료 모달 — [📱 내 폰에 앱으로 깔기] · 안내 모달들
+    $('resInstall').addEventListener('click', doInstall);
+    $('instNow').addEventListener('click', doInstall);
+    $('stepsMake').addEventListener('click', function () { closeInfo('stepsModal'); openMaker(); });
+    $('priceCta').addEventListener('click', function () { closeInfo('priceModal'); openMaker(); });
+    $('stepsClose').addEventListener('click', function () { closeInfo('stepsModal'); });
+    $('instClose').addEventListener('click', function () { closeInfo('installModal'); });
+    $('priceClose').addEventListener('click', function () { closeInfo('priceModal'); });
+    ['stepsModal', 'installModal', 'priceModal'].forEach(function (id) {
+      $(id).addEventListener('click', function (e) { if (e.target === $(id)) closeInfo(id); });
+    });
 
     // 사진
     $('phFile').addEventListener('change', function (e) { if (e.target.files && e.target.files[0]) readPhotoFile(e.target.files[0]); });
@@ -2038,7 +2297,11 @@
     // ESC
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
-      if ($('qrModal').classList.contains('open')) { $('qrModal').classList.remove('open'); if (!$('resModal').classList.contains('open')) document.body.style.overflow = ''; }
+      if ($('installModal').classList.contains('open')) closeInfo('installModal');
+      else if ($('stepsModal').classList.contains('open')) closeInfo('stepsModal');
+      else if ($('priceModal').classList.contains('open')) closeInfo('priceModal');
+      else if (!$('hmMenu').hidden) menuClose();
+      else if ($('qrModal').classList.contains('open')) { $('qrModal').classList.remove('open'); if (!$('resModal').classList.contains('open')) document.body.style.overflow = ''; }
       else if ($('resModal').classList.contains('open')) { $('resModal').classList.remove('open'); document.body.style.overflow = ''; }
       else if ($('makerMask').classList.contains('open')) closeMaker();
     });
@@ -2068,6 +2331,7 @@
     } else {
       render();
     }
+    paintInstall();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

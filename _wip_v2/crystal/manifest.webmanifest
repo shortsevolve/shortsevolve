@@ -1,15 +1,17 @@
 {
-  "name": "Crystal Card · 15 Languages",
+  "id": "/_wip_v2/crystal/",
+  "name": "Crystal Card",
   "short_name": "Crystal Card",
   "description": "Crystal 3D digital card + link hub in 15 languages.",
   "start_url": "/_wip_v2/crystal/",
   "scope": "/_wip_v2/crystal/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#EAF7F1",
-  "theme_color": "#0B3B2E",
+  "theme_color": "#064e3b",
+  "background_color": "#ffffff",
   "icons": [
-    { "src": "/_wip_v2/crystal/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/_wip_v2/crystal/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "/_wip_v2/crystal/assets/se-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/_wip_v2/crystal/assets/se-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/_wip_v2/crystal/assets/se-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
