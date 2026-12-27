@@ -222,8 +222,16 @@
   .qr-tile{ background: #FFFFFF; border-radius: 20px; padding: 10px; margin: 12px 0 10px; box-shadow: 0 14px 30px rgba(0,0,0,.16), inset 0 0 0 1px rgba(0,0,0,.05); width: min(214px, 58vw); aspect-ratio: 1 / 1; display: grid; place-items: center; }
   .qr-tile svg{ width: 100%; height: 100%; display: block; }
   .bk-name{ font-size: 15px; font-weight: 800; }
-  .bk-hint{ font-size: 11.5px; color: var(--muted); margin: 5px 0 12px; max-width: 260px; word-break: keep-all; }
-  .face.back .flip-cta{ margin-top: 0; max-width: 240px; }
+  .bk-hint{ font-size: 11.5px; color: var(--muted); margin: 5px 0 10px; max-width: 260px; word-break: keep-all; }
+  /* 뒷면: 링크 복사 · 공유하기 (2열) + 되돌리기 */
+  .bk-acts{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 280px; margin: 0 0 8px; }
+  .bk-act{ display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 7px 6px; border-radius: 16px; background: var(--act-bg); border: 1px solid var(--act-brd); color: var(--act-ink); font-size: 12.5px; font-weight: 800; cursor: pointer; line-height: 1.15;
+    box-shadow: 0 6px 16px rgba(0,0,0,.07), inset 0 1px 0 rgba(255,255,255,.75); }
+  .bk-act .ic{ width: 17px; height: 17px; flex: none; }
+  .bk-act span{ word-break: keep-all; }
+  .bk-act:active{ transform: scale(.965); }
+  .bk-act.primary{ border: 0; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); box-shadow: 0 8px 20px var(--glow), inset 0 1px 0 rgba(255,255,255,.3); }
+  .face.back .flip-cta{ margin-top: 0; max-width: 280px; }
 
   /* ── 통합 링크허브 블록 ── */
   .hub{ margin-top: 14px; border-radius: 26px; padding: 14px 11px 12px; border: 1px solid var(--glass-brd);
@@ -388,6 +396,10 @@
             <div class="qr-tile" id="qrTile"></div>
             <div class="bk-name" id="bkName"></div>
             <div class="bk-hint" id="bkHint"></div>
+            <div class="bk-acts" id="bkActs">
+              <button type="button" class="bk-act primary" id="backCopy"></button>
+              <button type="button" class="bk-act" id="backShare"></button>
+            </div>
             <button type="button" class="flip-cta" id="backBtn"></button>
           </div>
         </div>
@@ -526,6 +538,8 @@
     save: '<path d="M12 3.5v10.5m0 0l-3.6-3.6M12 14l3.6-3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 16.5v1.6c0 1.3 1 2.4 2.4 2.4h10.2c1.3 0 2.4-1 2.4-2.4v-1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
     qr: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M14 14h2.6v2.6H14zM18.2 18.2h2.3v2.3h-2.3zM14 18.2h2.6M18.2 14v2.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
     flip: '<path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L19.5 9M19.5 4.5V9H15M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4.5 15M4.5 19.5V15H9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15 5.5H6.5A2.5 2.5 0 0 0 4 8v8.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+    share: '<path d="M12 15V4M12 4L8 8M12 4l4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12.5v6c0 1 .8 1.8 1.8 1.8h10.4c1 0 1.8-.8 1.8-1.8v-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
     arrow: '<path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>',
     youtube: '<rect x="2.5" y="5" width="19" height="14" rx="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor"/>',
@@ -743,6 +757,8 @@
 
     $('bkTitle').textContent = d.backTitle || '';
     $('bkHint').textContent = d.backHint || '';
+    $('backCopy').innerHTML = icon('copy', 17) + '<span>' + esc(d.copyLink) + '</span>';
+    $('backShare').innerHTML = icon('share', 17) + '<span>' + esc(d.share) + '</span>';
     $('backBtn').innerHTML = icon('flip', 18) + '<span>' + esc(d.backBtn) + '</span>';
     $('bkName').textContent = [c.name, c.org].filter(Boolean).join(' · ');
 
@@ -848,10 +864,13 @@
   }
   function doShare() {
     var url = publicUrl(), d = t();
+    var fallback = function () { copyText(url, d.copied || 'Copied'); };
     if (navigator.share) {
-      try { navigator.share({ title: d.docTitle || 'Crystal Card', text: d.shareText || '', url: url }).catch(function () {}); } catch (e) {}
+      try {
+        navigator.share({ title: d.docTitle || 'Crystal Card', text: d.shareText || '', url: url }).catch(fallback);
+      } catch (e) { fallback(); }
     } else {
-      copyText(url, d.copied || 'Copied');
+      fallback();
     }
   }
 
@@ -1147,6 +1166,15 @@
     });
     $('flipBtn').addEventListener('click', function (e) { e.stopPropagation(); setFlip(true); });
     $('backBtn').addEventListener('click', function (e) { e.stopPropagation(); setFlip(false); });
+    $('bkActs').addEventListener('click', function (e) { e.stopPropagation(); });
+    $('backCopy').addEventListener('click', function (e) {
+      e.stopPropagation();
+      copyText(publicUrl(), t().copied || '');
+    });
+    $('backShare').addEventListener('click', function (e) {
+      e.stopPropagation();
+      doShare();
+    });
 
     // 만들기/수정하기 열기
     $('makerTop').addEventListener('click', openMaker);
