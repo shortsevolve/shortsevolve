@@ -33,7 +33,7 @@
   var root = document.documentElement;
   var page = root.getAttribute('data-se-page') || '';
   /* 2026-12-28 — /check/ · /deals/seller/ 상단 테마 바는 크리스탈 명함 스타일 4색 원형 구슬(라벨 없음·항상 펼침·⚙ 테마 버튼 없음). 다른 페이지는 기존 알약 칩 그대로. */
-  var isBeads = page === 'check' || page === 'seller';
+  var isBeads = page === 'check' || page === 'seller' || page === 'home';
   var dflt = root.getAttribute('data-se-default') || 'cream';
   if (THEMES.indexOf(dflt) < 0) dflt = 'cream';
   var STORE = 'se_page_theme:' + (page || location.pathname);
