@@ -477,8 +477,14 @@
   function livePaid() { try { return !!localStorage.getItem(PAY_KEY); } catch (e) { return false; } }
   function payHintSeen() { try { return localStorage.getItem(PAYHINT_KEY) === '1'; } catch (e) { return true; } }
   function aiReplyCount() {
-    var n = 0;
-    for (var i = 0; i < S.msgs.length; i++) if (S.msgs[i] && S.msgs[i].from === 'ai') n++;
+    /* 첫 인사말(첫 손님 메시지보다 앞선 AI 메시지)은 응답 횟수에서 뺀다 — 손님이 실제로 물어본 횟수만 센다 */
+    var seenCustomer = false, n = 0;
+    for (var i = 0; i < S.msgs.length; i++) {
+      var m = S.msgs[i];
+      if (!m) continue;
+      if (m.from === 'customer') seenCustomer = true;
+      else if (m.from === 'ai' && seenCustomer) n++;
+    }
     return n;
   }
   function updatePayUi() {
