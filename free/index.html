@@ -1,7 +1,6 @@
 <!doctype html>
-<html lang="ko" data-theme="light" data-se-page="free" data-se-default="light">
+<html lang="ko" dir="ltr" data-se-page="free">
 <head>
-<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -14,8 +13,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B3B2D'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23E9C56A'%3ESE%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FFFFFF">
-<meta name="description" id="metaDesc" content="0원으로 먼저 보고, 마음에 들면 10,000원. 가게 이름 한 칸만 넣으면 1초 만에 15개국어 명함이 실시간으로 나타납니다. 카드 없이 0원 · 7일 내 무료 수정, 안 되면 100% 환불.">
+<meta name="theme-color" content="#FBF7EC">
+<title id="pageTitle">0원 무료 명함 만들기 | 쇼츠 에볼브</title>
+<meta name="description" id="metaDesc" content="상호·이름·직함·연락처를 넣으면 내 명함이 실시간으로 완성됩니다. 0원 · 결제 없음 · 연락처(.vcf)·QR 저장.">
 <link rel="canonical" href="https://shortsevolve.com/free/">
 <link rel="alternate" hreflang="ko" href="https://shortsevolve.com/free/">
 <link rel="alternate" hreflang="en" href="https://shortsevolve.com/free/?lang=en">
@@ -34,353 +34,403 @@
 <link rel="alternate" hreflang="nl" href="https://shortsevolve.com/free/?lang=nl">
 <link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/free/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="쇼츠 에볼브 · SHORTS EVOLVE">
-<meta property="og:title" id="ogTitle" content="0원 15개국어 명함 미리보기 — 가게 이름만 넣으면 1초 | 쇼츠 에볼브">
-<meta property="og:description" id="ogDesc" content="0원으로 먼저 보고, 마음에 들면 10,000원. 가게 이름 한 칸만 넣으면 1초 만에 15개국어 명함이 실시간으로 나타납니다.">
+<meta property="og:site_name" content="SHORTS EVOLVE">
+<meta property="og:title" id="ogTitle" content="0원 무료 명함 만들기 | 쇼츠 에볼브">
+<meta property="og:description" id="ogDesc" content="상호·이름·직함·연락처를 넣으면 내 명함이 실시간으로 완성됩니다. 0원 · 결제 없음 · 연락처(.vcf)·QR 저장.">
 <meta property="og:url" content="https://shortsevolve.com/free/">
-<meta property="og:image" content="https://shortsevolve.com/home-v2/img/og-home-1200x630.jpg?v=20261227a">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta property="og:locale" id="ogLocale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" id="twTitle" content="0원 15개국어 명함 미리보기 — 가게 이름만 넣으면 1초 | 쇼츠 에볼브">
-<meta name="twitter:description" id="twDesc" content="0원으로 먼저 보고, 마음에 들면 10,000원. 가게 이름 한 칸만 넣으면 1초 만에 15개국어 명함이 실시간으로 나타납니다.">
-<title id="pageTitle">0원 15개국어 명함 미리보기 — 가게 이름만 넣으면 1초 | 쇼츠 에볼브</title>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"쇼츠 에볼브 15개국어 명함 무료 미리보기","url":"https://shortsevolve.com/free/","applicationCategory":"BusinessApplication","operatingSystem":"All","inLanguage":"ko","description":"가게 이름 한 칸만 넣으면 1초 만에 15개국어 명함이 실시간으로 나타나는 0원 미리보기. 마음에 들면 10,000원(부가세 포함).","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"쇼츠 에볼브 (Shorts Evolve)","url":"https://shortsevolve.com/"},"publisher":{"@type":"Organization","name":"쇼츠 에볼브 (Shorts Evolve)","url":"https://shortsevolve.com/"}}
-</script>
-<link rel="stylesheet" href="/config/se-theme.css?v=20261227a">
-<link rel="stylesheet" href="/config/se-upsell.css?v=20261227c">
-<script src="/config/se-theme.js?v=20261227a"></script>
-<style>
-  :root{
-    color-scheme:light;
-    --bg:#FFFFFF; --bg-2:#F4F8F6; --bg-3:#FAFCFB;
-    --surface:#FFFFFF; --surface-2:#EDF3EF;
-    --text:#0B1F18; --text-2:#1E3B31; --muted:#48605A; --faint:#52695F;
-    --gold:#0E3D2F; --gold-2:#145941; --gold-rgb:14,61,47; --gold-2-rgb:20,89,65;
-    --gold-soft:rgba(14,61,47,.07);
-    --line:rgba(11,31,24,.14); --line-2:rgba(11,31,24,.26); --line-gold:rgba(194,154,59,.50);
-    --btn-ink:#FFFFFF; --head-bg:rgba(255,255,255,.92);
-    --field-bg:#FFFFFF; --soft-bg:#F1F5F2;
-    --max:680px;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
-  html,body{max-width:100%;overflow-x:clip}
-  body{margin:0;color:var(--text);background:var(--bg);
-    font-family:Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Noto Sans","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2.5px solid var(--gold-2);outline-offset:2px}
-  h1,h2,h3,p{margin:0}
-  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 16px}
-
-  /* header */
-  .hd{position:sticky;top:0;z-index:40;background:var(--head-bg);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-  .hd-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 16px}
-  .brand{display:inline-flex;align-items:center;gap:9px;min-width:0}
-  .el{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#127459 0%,#0B3B2D 100%);color:#E9C56A;font-family:Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.5px;flex:0 0 auto}
-  .bt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-  .bt b{font-size:15px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
-  .bt span{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
-  .lang select{-webkit-appearance:none;appearance:none;cursor:pointer;border:1.5px solid var(--line-2);border-radius:999px;background-color:#fff;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230E3D2F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 9px center;background-size:10px 6px;
-    padding:7px 24px 7px 12px;font:inherit;font-size:12.5px;font-weight:800;color:var(--gold);max-width:120px;text-overflow:ellipsis;white-space:nowrap}
-  .lang select option{color:#0B1F18;background:#fff}
-
-  /* hero */
-  .hero{max-width:640px;margin:0 auto;padding:22px 16px 6px;text-align:center}
-  .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;letter-spacing:.08em;color:var(--gold-2);text-transform:uppercase}
-  .eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--gold-2)}
-  .hero h1{margin-top:10px;font-size:clamp(1.55rem,5.6vw,2.15rem);font-weight:900;line-height:1.2;letter-spacing:-.035em;text-wrap:balance;word-break:keep-all}
-  .hero .hl{color:var(--gold);background:linear-gradient(transparent 62%, rgba(233,197,106,.62) 62%);padding:0 .06em;border-radius:4px}
-  .hero .sub{margin-top:10px;font-size:clamp(1rem,2.6vw,1.1rem);font-weight:800;color:var(--text-2);letter-spacing:-.02em;word-break:keep-all}
-
-  /* form panel */
-  .panel{max-width:640px;margin:14px auto 0;padding:0 16px}
-  .pbox{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:16px 16px 14px;box-shadow:0 10px 26px rgba(11,31,24,.06)}
-  .field label{display:block;font-size:12.5px;font-weight:900;color:var(--text-2);margin-bottom:6px;letter-spacing:-.01em}
-  #shopName,#ownerName{width:100%;padding:15px 15px;border-radius:14px;border:2px solid var(--line-2);background:var(--field-bg);color:var(--text);font:inherit;font-size:19px;font-weight:900;letter-spacing:-.02em}
-  #shopName::placeholder,#ownerName::placeholder{color:#9AA8A2;font-weight:700}
-  #shopName:focus,#ownerName:focus{border-color:var(--gold-2);box-shadow:0 0 0 4px rgba(20,89,65,.14);outline:none}
-  .ow-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:800;color:var(--text-2);cursor:pointer}
-  .ow-toggle input{width:18px;height:18px;accent-color:var(--gold);margin:0}
-  #ownerField{margin-top:10px}
-  #ownerName{font-size:16px;padding:12px 13px}
-  .hint{margin-top:10px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5;word-break:keep-all}
-
-  /* result */
-  .result{max-width:640px;margin:14px auto 0;padding:0 16px}
-  .ltabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .ltabs::-webkit-scrollbar{display:none}
-  .ltab{flex:0 0 auto;min-height:34px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line-2);background:#fff;color:var(--text-2);font:inherit;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none}
-  .ltab[aria-selected="true"]{border-color:var(--gold);background:var(--gold);color:#fff;font-weight:900}
-  .bcard{position:relative;border-radius:22px;padding:22px 18px 16px;border:1.5px solid rgba(180,140,60,.45);
-    background:linear-gradient(165deg,#FFFDF6 0%,#FBF3DE 100%);color:#1E2A22;
-    box-shadow:0 14px 32px rgba(120,90,30,.14)}
-  .bcard[dir="rtl"]{text-align:right}
-  .bc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:900;letter-spacing:.12em;color:#7A5C1C}
-  .bc-lang{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;border:1px solid rgba(150,110,40,.4);background:#FFFDF6;letter-spacing:0;font-size:10.5px;font-weight:800;color:#5A4416}
-  .bc-brand{margin-top:14px;font-size:clamp(1.5rem,5.4vw,2.05rem);font-weight:900;letter-spacing:-.03em;line-height:1.15;color:#16231C;overflow-wrap:anywhere;word-break:keep-all}
-  .bc-owner{margin-top:6px;font-size:14.5px;font-weight:800;color:#2B3E34}
-  .bc-role{display:inline-block;margin-inline-end:5px;padding:2px 8px;border-radius:8px;background:rgba(14,61,47,.1);color:#0E3D2F;font-size:12px;font-weight:900}
-  .bc-tag{margin-top:10px;padding-top:12px;border-top:1px dashed rgba(150,110,40,.45);font-size:15px;font-weight:800;color:#33463C;letter-spacing:-.01em;word-break:keep-all}
-  .bc-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:14px}
-  .bc-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:6px 4px;border-radius:12px;border:1px solid rgba(150,110,40,.4);background:#FFFDF7;font-size:11.5px;font-weight:800;color:#24382D;line-height:1.2;text-align:center}
-  .bc-btn i{font-style:normal;font-size:12px}
-  .bc-btn.bc-dark{grid-column:span 2;background:#221A0E;color:#F7E7B8;border-color:#221A0E}
-  .bc-foot{margin-top:12px;font-size:10.5px;font-weight:700;color:#7A6A4A;letter-spacing:.01em}
-
-  .cta{display:flex;flex-direction:column;gap:9px;margin-top:14px}
-  .btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:56px;padding:10px 16px;border-radius:16px;font:inherit;font-size:clamp(1.02rem,2.8vw,1.12rem);font-weight:900;letter-spacing:-.02em;line-height:1.25;cursor:pointer;-webkit-appearance:none;appearance:none;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
-  .btn:active{transform:scale(.985)}
-  .btn.pri{color:#fff;border:0;background:linear-gradient(180deg,#12694F 0%,#0B4232 100%);box-shadow:0 10px 22px rgba(11,66,50,.28), inset 0 1px 0 rgba(255,255,255,.14)}
-  .btn.sec{color:var(--gold);background:#fff;border:2px solid var(--line-2)}
-  .btn.sec:hover{background:var(--soft-bg)}
-  .btn.warm{color:#2A1B05;background:linear-gradient(180deg,#F2D584 0%,#D6A840 100%);border:0;box-shadow:0 8px 18px rgba(170,128,34,.24);min-height:50px;font-size:1rem}
-  .trust{margin:12px 2px 0;text-align:center;font-size:12px;font-weight:800;color:var(--muted);line-height:1.5;word-break:keep-all}
-  .mailrow{margin:8px 0 0;text-align:center}
-  .mailrow a{display:inline-block;padding:6px 4px;font-size:12.5px;font-weight:800;color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
-  .empty{max-width:640px;margin:6px auto 0;padding:0 16px}
-  .empty p{padding:18px 14px;border:1.5px dashed var(--line-2);border-radius:16px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);line-height:1.5}
-
-  footer{margin-top:26px;padding:18px 16px max(30px, env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center}
-  .flinks{display:flex;justify-content:center;gap:4px 10px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--text-2)}
-  .flinks a{padding:4px 6px;border-radius:6px}
-  .flinks a:hover{text-decoration:underline;text-underline-offset:3px}
-  .fbiz{margin-top:8px;font-size:11px;font-weight:700;color:var(--muted);line-height:1.5}
-
-  /* 결과 화면: 상단 메뉴 · 테마 칩 · 히어로 숨김 (이탈 차단 · 2026-12-27 P0-05) */
-  body.is-result .hd,body.is-result .se-thbar,body.is-result .hero{display:none!important}
-  body.is-result .panel{padding-top:14px}
-
-  html[lang="ko"] .hero h1,html[lang="ko"] .hero .sub,html[lang="ko"] .btn,html[lang="ko"] .bc-tag,html[lang="ko"] .trust,html[lang="ko"] .empty p,html[lang="ko"] .hint{word-break:keep-all}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+<meta name="twitter:title" id="twTitle" content="0원 무료 명함 만들기 | 쇼츠 에볼브">
+<meta name="twitter:description" id="twDesc" content="상호·이름·직함·연락처를 넣으면 내 명함이 실시간으로 완성됩니다. 0원 · 결제 없음 · 연락처(.vcf)·QR 저장.">
+<link rel="stylesheet" href="/config/se-domino.css?v=20261227a">
 </head>
-<body>
-
-<header class="hd">
-  <div class="hd-in">
-    <a class="brand notranslate" href="/" aria-label="SHORTS EVOLVE" translate="no">
-      <span class="el" aria-hidden="true">EL</span>
-      <span class="bt"><b data-i18n="footHome">쇼츠 에볼브 홈</b><span>EVOLVE LINK · SHORTS EVOLVE</span></span>
+<body id="top">
+<header class="d-hd">
+  <div class="d-hd-in">
+    <a class="d-brand notranslate" data-href="/" href="/" aria-label="SHORTS EVOLVE" translate="no">
+      <span class="d-se" aria-hidden="true">SE</span>
+      <span class="d-bn notranslate" translate="no">SHORTS EVOLVE</span>
     </a>
-    <label class="lang notranslate" translate="no">
-      <select id="langSel" aria-label="언어 선택" data-i18n-aria="langAria" class="notranslate" translate="no">
-        <option value="ko">한국어</option>
-        <option value="en">English</option>
-        <option value="ja">日本語</option>
-        <option value="zh">简体中文</option>
-        <option value="es">Español</option>
-        <option value="fr">Français</option>
-        <option value="hi">हिन्दी</option>
-        <option value="de">Deutsch</option>
-        <option value="ar">العربية</option>
-        <option value="pt">Português</option>
-        <option value="it">Italiano</option>
-        <option value="th">ไทย</option>
-        <option value="id">Bahasa Indonesia</option>
-        <option value="vi">Tiếng Việt</option>
-        <option value="nl">Nederlands</option>
-      </select>
+    <label class="d-lang notranslate" translate="no">
+      <select id="langSel" aria-label="언어 선택" data-i18n-aria="langAria" class="notranslate" translate="no"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="pt">Português</option><option value="it">Italiano</option><option value="th">ไทย</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="nl">Nederlands</option></select>
     </label>
   </div>
 </header>
-
-<main id="top">
-  <section class="hero">
-    <p class="eyebrow" data-i18n="eyebrow">무료 미리보기 · 0원 · 1분</p>
-    <h1 data-i18n-html="h1">가게 이름만 넣으면, <span class="hl">15개국어 명함</span>이 바로 나옵니다</h1>
-    <p class="sub" data-i18n="sub">0원으로 먼저 보고, 마음에 들면 10,000원.</p>
+<main>
+  <section class="d-hero" aria-label="Free card">
+    <span class="d-eyebrow"><i aria-hidden="true"></i><span data-i18n="fBadge">1단계 · 무료 명함 · 0원</span></span>
+    <h1 data-i18n="fH1">내 무료 명함, 1분 만에 완성</h1>
+    <p class="sub" data-i18n="fSub">상호·이름·직함을 넣으면 위 프레임의 내 명함이 실시간으로 채워집니다.</p>
+    <div class="d-ctas">
+      <button type="button" class="d-btn pri" id="startBtn">▼ <span data-i18n="hCta1">0원 무료 명함 만들기 →</span></button>
+    </div>
+    <ul class="d-chks"><li data-i18n="hTrust">0원 · 카드 등록 없음 · 결제 없음</li></ul>
   </section>
 
-  <section class="panel" aria-label="가게 이름 입력">
-    <div class="pbox">
-      <div class="field">
-        <label for="shopName" data-i18n="nameLabel">가게(브랜드) 이름</label>
-        <input id="shopName" type="text" maxlength="30" placeholder="예: 온꿈 스페이스" data-i18n-ph="namePh" autocomplete="organization" autocapitalize="off" enterkeyhint="done">
+  <section class="d-feat" aria-labelledby="fFeatH">
+    <div class="d-wrap">
+      <h2 class="d-sh" id="fFeatH" data-i18n="fFeatK">이 무료 명함, 이렇게 씁니다</h2>
+      <div class="d-feat-grid">
+        <article class="d-feat-card"><span class="ic" aria-hidden="true">🪪</span><h3 data-i18n="fFeat1t">기능</h3><p data-i18n="fFeat1d">상호·이름·직함·연락처와 4색 테마를 넣으면 명함이 바로 완성됩니다.</p></article>
+        <article class="d-feat-card"><span class="ic" aria-hidden="true">🤝</span><h3 data-i18n="fFeat2t">용도</h3><p data-i18n="fFeat2d">명함 교환, 매장 카운터 QR, 문자·메신저 서명에 그대로 씁니다.</p></article>
+        <article class="d-feat-card"><span class="ic" aria-hidden="true">🌏</span><h3 data-i18n="fFeat3t">해외 활용</h3><p data-i18n="fFeat3d">해외 손님이 생기면 다음 단계에서 같은 정보 그대로 15개국어 명함으로 바꿉니다.</p></article>
       </div>
-      <label class="ow-toggle" for="ownerOn"><input type="checkbox" id="ownerOn"><span data-i18n="ownerToggle">대표 이름도 넣기 (선택)</span></label>
-      <div class="field" id="ownerField" hidden>
-        <label for="ownerName" data-i18n="ownerLabel">대표 이름</label>
-        <input id="ownerName" type="text" maxlength="20" placeholder="예: 장시헌" data-i18n-ph="ownerPh" autocomplete="name">
-      </div>
-      <p class="hint" data-i18n="hint">입력하는 즉시 아래 15개국어 명함이 실시간으로 바뀝니다 · 카드 없이 0원</p>
     </div>
   </section>
 
-  <section class="result" id="result" hidden aria-live="polite">
-    <div class="ltabs" role="tablist" aria-label="명함 언어 선택" data-i18n-aria="tabsAria">
-            <button type="button" role="tab" class="ltab" data-cl="ko" aria-selected="true" lang="ko">한국어</button>
-            <button type="button" role="tab" class="ltab" data-cl="en" aria-selected="false" lang="en">English</button>
-            <button type="button" role="tab" class="ltab" data-cl="ja" aria-selected="false" lang="ja">日本語</button>
-            <button type="button" role="tab" class="ltab" data-cl="zh" aria-selected="false" lang="zh-CN">简体中文</button>
-            <button type="button" role="tab" class="ltab" data-cl="es" aria-selected="false" lang="es">Español</button>
-            <button type="button" role="tab" class="ltab" data-cl="fr" aria-selected="false" lang="fr">Français</button>
-            <button type="button" role="tab" class="ltab" data-cl="hi" aria-selected="false" lang="hi">हिन्दी</button>
-            <button type="button" role="tab" class="ltab" data-cl="de" aria-selected="false" lang="de">Deutsch</button>
-            <button type="button" role="tab" class="ltab" data-cl="ar" aria-selected="false" lang="ar">العربية</button>
-            <button type="button" role="tab" class="ltab" data-cl="pt" aria-selected="false" lang="pt-BR">Português</button>
-            <button type="button" role="tab" class="ltab" data-cl="it" aria-selected="false" lang="it">Italiano</button>
-            <button type="button" role="tab" class="ltab" data-cl="th" aria-selected="false" lang="th">ไทย</button>
-            <button type="button" role="tab" class="ltab" data-cl="id" aria-selected="false" lang="id">Bahasa Indonesia</button>
-            <button type="button" role="tab" class="ltab" data-cl="vi" aria-selected="false" lang="vi">Tiếng Việt</button>
-            <button type="button" role="tab" class="ltab" data-cl="nl" aria-selected="false" lang="nl">Nederlands</button>
+  <section class="d-studio" id="studio" hidden aria-labelledby="studioH">
+    <div class="d-wrap d-studio-head">
+      <h2 id="studioH" data-i18n="fBadge">1단계 · 무료 명함 · 0원</h2>
+      <p data-i18n="fHint">입력하는 즉시 위 명함이 실시간으로 바뀝니다 · 0원 · 결제 없음</p>
     </div>
-    <article class="bcard" id="bcard" lang="ko" dir="ltr">
-      <div class="bc-top"><span>DIGITAL BUSINESS CARD</span><span class="bc-lang" id="bcLang">한국어</span></div>
-      <p class="bc-brand" id="bcBrand"></p>
-      <p class="bc-owner" id="bcOwner" hidden><span class="bc-role" id="bcRole">대표</span> <span id="bcOwnerName"></span></p>
-      <p class="bc-tag" id="bcTag">15개국어로 통하는 디지털 명함</p>
-      <div class="bc-actions" aria-hidden="true">
-        <span class="bc-btn"><i>✉</i><span data-card="cMail">이메일</span></span>
-        <span class="bc-btn"><i>💬</i><span data-card="cKakao">카카오톡 1:1</span></span>
-        <span class="bc-btn"><i>◉</i><span data-card="cInsta">인스타 DM</span></span>
-        <span class="bc-btn bc-dark"><i>📇</i><span data-card="cSave">연락처 저장 (.vcf)</span></span>
-        <span class="bc-btn"><i>▦</i><span data-card="cQr">QR 코드</span></span>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="pv-zone">
+          <div class="pv-head"><span class="pv-tag">PREVIEW</span><span class="pv-hint">● LIVE</span></div>
+          <div id="bcHost" aria-live="polite"></div>
+        </div>
+<div class="form-zone">
+  <div class="fz-grid">
+    <div class="fld"><label for="fShop" data-i18n="fShop">상호명</label><input id="fShop" type="text" maxlength="40" autocomplete="organization" data-i18n-ph="fShopPh" placeholder="예: 내 가게 이름"></div>
+    <div class="fz-row2">
+      <div class="fld"><label for="fName" data-i18n="fName">내 이름</label><input id="fName" type="text" maxlength="30" autocomplete="name" data-i18n-ph="fNamePh" placeholder="예: 홍길동"></div>
+      <div class="fld"><label for="fRole" data-i18n="fRole">직함</label><input id="fRole" type="text" maxlength="30" data-i18n-ph="fRolePh" placeholder="예: 대표 · 원장 · 작가"></div>
+    </div>
+    <div class="fld"><label id="thLbl" data-i18n="fTheme">명함 색</label>
+      <div class="thchips" role="group" aria-labelledby="thLbl">
+        <button type="button" class="thchip" data-th="light" aria-pressed="true"><i aria-hidden="true"></i><span data-i18n="thLight">연한 그린</span></button>
+        <button type="button" class="thchip" data-th="deep" aria-pressed="false"><i aria-hidden="true"></i><span data-i18n="thDeep">딥 그린</span></button>
+        <button type="button" class="thchip" data-th="cream" aria-pressed="false"><i aria-hidden="true"></i><span data-i18n="thCream">크림 골드</span></button>
+        <button type="button" class="thchip" data-th="pink" aria-pressed="false"><i aria-hidden="true"></i><span data-i18n="thPink">연한 핑크</span></button>
       </div>
-      <p class="bc-foot">SHORTS EVOLVE · shortsevolve.com</p>
-    </article>
-
-    <div class="cta">
-      <button type="button" class="btn pri" data-su-buy="card15" data-i18n="cta1">이 명함 그대로 받기 · 10,000원 →</button>
-      <button type="button" class="btn warm" data-su-buy="kit" data-i18n="ctaKit">+10,000원 링크허브(20,000원)</button>
-      <a class="btn sec" href="/chatbot/" data-i18n="ctaChat">+ 월 9,800원 AI 통역 직원 →</a>
     </div>
-    <p class="trust" data-i18n="trust">무료 미리보기 후 바로 결제 · 7일 내 무료 수정, 안 되면 100% 환불 · 부가세 포함</p>
-    <p class="mailrow"><a href="mailto:shortsevolve.ai@gmail.com" data-i18n="ctaMail">도움이 필요하시면 이메일 상담 →</a></p>
+    <div class="fz-row2">
+      <div class="fld"><label for="fPhone" data-i18n="fPhone">전화번호 (선택)</label><input id="fPhone" type="tel" maxlength="30" inputmode="tel" data-i18n-ph="fPhonePh" placeholder="010-0000-0000"></div>
+      <div class="fld"><label for="fEmail" data-i18n="fEmail">이메일 (선택)</label><input id="fEmail" type="email" maxlength="60" inputmode="email" data-i18n-ph="fEmailPh" placeholder="name@shop.com"></div>
+    </div>
+    <div class="fz-row2">
+      <div class="fld"><label for="fKakao" data-i18n="fKakao">카카오톡 (선택)</label><input id="fKakao" type="text" maxlength="40" data-i18n-ph="fKakaoPh" placeholder="@내카카오톡"></div>
+      <div class="fld"><label for="fInsta" data-i18n="fInsta">인스타그램 (선택)</label><input id="fInsta" type="text" maxlength="40" data-i18n-ph="fInstaPh" placeholder="@my_insta"></div>
+    </div>
+  </div>
+</div>
+<div class="chat-zone">
+  <div class="chat-head">
+    <span class="chat-av" aria-hidden="true">AI</span>
+    <div class="chat-tt"><b data-i18n="chatTitle">AI 실시간 수정</b><span data-i18n="chatSub">온라인 · 바로 수정해 드려요</span></div>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    <input id="chatIn" type="text" maxlength="200" enterkeyhint="send" data-i18n-ph="chatPh" placeholder="예: 직함을 디렉터로 바꿔 줘" aria-label="AI 실시간 수정 메시지">
+    <button type="submit" data-i18n="chatSend">전송</button>
+  </form>
+</div>
+      </div>
+    </div>
+
+    <div class="d-pay" id="saveSec">
+      <div class="d-pay-box">
+        <button type="button" class="d-btn pri" id="saveBtn" style="width:100%" data-i18n="fSaveBtn">1개국어 무료로 저장하기 · 0원</button>
+        <p class="d-pay-sub" data-i18n="fSaveHint">결제창 없음 · 카드 등록 없음 · 0원</p>
+        <div class="d-save-panel" id="savePanel" hidden>
+          <p class="d-save-ok" data-i18n="fSaved">무료 명함이 저장되었습니다 ✓</p>
+          <div class="d-save-btns">
+            <button type="button" id="btnVcf" data-i18n="fVcf">연락처(.vcf) 저장</button>
+            <button type="button" id="btnImg" data-i18n="fImg">명함 이미지 저장</button>
+            <button type="button" id="btnQr" data-i18n="fQrBtn">QR 코드 보기</button>
+            <button type="button" id="btnShare" data-i18n="fShare">공유하기</button>
+          </div>
+          <div class="d-qr-wrap" id="qrWrap" hidden><div class="qrbox" id="qrBox"></div><p data-i18n="fQrTitle">QR 코드 — 휴대폰으로 찍으면 연락처가 저장됩니다</p></div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="empty" id="empty">
-    <p data-i18n="emptyHint">가게 이름을 넣으면 여기에 15개국어 명함이 바로 나타납니다.</p>
+  <section class="d-next" aria-label="next">
+    <div class="d-wrap">
+      <a class="d-next-link" id="nextMain" data-href="/card/" data-nolocalize href="/card/"><span data-i18n="fNext">이 명함, 15개국어로도 바꿔 볼까요? →</span></a>
+      <a class="d-next-link alt" data-href="/check/" href="/check/"><span data-i18n="fNextCheck">무료 AI 추천 진단서도 받아 보실래요? →</span></a>
+    </div>
   </section>
 </main>
-
-<footer>
-  <nav class="flinks" aria-label="Footer">
-    <a href="/" data-i18n="footHome">쇼츠 에볼브 홈</a>
-    <a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a>
-    <a href="/terms/" data-i18n="footTerms">이용약관</a>
+<footer class="d-ft">
+  <nav aria-label="Footer">
+    <a data-href="/terms/" href="/terms/" data-i18n="fTerms">이용약관</a><span class="dot" aria-hidden="true">·</span><a data-href="/privacy/" href="/privacy/" data-i18n="fPrivacy">개인정보처리방침</a>
   </nav>
-  <p class="fbiz"><span data-i18n="bizLine">상호 쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 이메일</span> <a href="mailto:shortsevolve.ai@gmail.com">shortsevolve.ai@gmail.com</a></p>
+  <p class="biz" data-i18n="bizLine">상호 쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 이메일 shortsevolve.ai@gmail.com</p>
+  <p class="cp" data-i18n="copy">© 2026 SHORTS EVOLVE · shortsevolve.com</p>
 </footer>
-
-<script type="application/json" id="freeI18n">{"ko":{"pageTitle":"0원 15개국어 명함 미리보기 — 가게 이름만 넣으면 1초 | 쇼츠 에볼브","metaDesc":"0원으로 먼저 보고, 마음에 들면 10,000원. 가게 이름 한 칸만 넣으면 1초 만에 15개국어 명함이 실시간으로 나타납니다. 카드 없이 0원 · 7일 내 무료 수정, 안 되면 100% 환불.","eyebrow":"무료 미리보기 · 0원 · 1분","h1":"가게 이름만 넣으면, <span class=\"hl\">15개국어 명함<\/span>이 바로 나옵니다","sub":"0원으로 먼저 보고, 마음에 들면 10,000원.","nameLabel":"가게(브랜드) 이름","namePh":"예: 온꿈 스페이스","ownerToggle":"대표 이름도 넣기 (선택)","ownerLabel":"대표 이름","ownerPh":"예: 장시헌","hint":"입력하는 즉시 아래 15개국어 명함이 실시간으로 바뀝니다 · 카드 없이 0원","emptyHint":"가게 이름을 넣으면 여기에 15개국어 명함이 바로 나타납니다.","tabsAria":"명함 언어 선택","tagline":"15개국어로 통하는 디지털 명함","role":"대표","cta1":"이 명함 그대로 받기 · 10,000원 →","ctaKit":"+10,000원 링크허브(20,000원)","ctaChat":"+ 월 9,800원 AI 통역 직원 →","ctaMail":"도움이 필요하시면 이메일 상담 →","trust":"무료 미리보기 후 바로 결제 · 7일 내 무료 수정, 안 되면 100% 환불 · 부가세 포함","footHome":"쇼츠 에볼브 홈","footPrivacy":"개인정보처리방침","footTerms":"이용약관","bizLine":"상호 쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 이메일","cMail":"이메일","cKakao":"카카오톡 1:1","cInsta":"인스타 DM","cSave":"연락처 저장 (.vcf)","cQr":"QR 코드","langAria":"언어 선택"},"en":{"pageTitle":"Free 15-language card preview — type your shop name, see it in 1 second | SHORTS EVOLVE","metaDesc":"See it free first, 10,000 KRW if you like it. Type just your shop name and your 15-language card appears live in a second. No card, 0 KRW · free fixes within 7 days, 100% refund if not satisfied.","eyebrow":"Free preview · 0 KRW · 1 minute","h1":"Type just your shop name — <span class=\"hl\">a 15-language card<\/span> appears right away","sub":"See it free first — 10,000 KRW only if you like it.","nameLabel":"Shop (brand) name","namePh":"e.g. Onkum Space","ownerToggle":"Add the owner's name (optional)","ownerLabel":"Owner's name","ownerPh":"e.g. Siheon Jang","hint":"Your 15-language card below updates live as you type · no card, 0 KRW","emptyHint":"Type your shop name and your 15-language card appears here.","tabsAria":"Choose card language","tagline":"A digital business card that speaks 15 languages","role":"Owner","cta1":"Get this card as is · 10,000 KRW →","ctaKit":"+10,000 KRW link hub (20,000 KRW)","ctaChat":"+ 9,800 KRW/mo AI interpreter →","ctaMail":"Need help? Email us →","trust":"Free preview, then pay · free fixes within 7 days, 100% refund if not satisfied · VAT included","footHome":"SHORTS EVOLVE home","footPrivacy":"Privacy Policy","footTerms":"Terms of Service","bizLine":"SHORTS EVOLVE · Representative: Siheon Jang · Business reg. no. 601-03-37655 · Email","cMail":"Email","cKakao":"KakaoTalk 1:1","cInsta":"Insta DM","cSave":"Save contact (.vcf)","cQr":"QR code","langAria":"Select language"},"ja":{"pageTitle":"0円 15言語名刺プレビュー — 店名だけで1秒 | SHORTS EVOLVE","metaDesc":"まず0円で見て、気に入ったら10,000ウォン。店名を1欄に入れるだけで、1秒で15言語の名刺がリアルタイムに表示されます。カードなし・0円 · 7日以内の無料修正、気に入らなければ100%返金。","eyebrow":"無料プレビュー · 0円 · 1分","h1":"店名を入れるだけで、<span class=\"hl\">15言語の名刺<\/span>がすぐにできます","sub":"まず0円で見て、気に入ったら10,000ウォン。","nameLabel":"店名（ブランド名）","namePh":"例：オンクム スペース","ownerToggle":"代表の名前も入れる（任意）","ownerLabel":"代表の名前","ownerPh":"例：チャン・シホン","hint":"入力するたびに下の15言語名刺がリアルタイムで変わります · カードなし・0円","emptyHint":"店名を入れると、ここに15言語の名刺がすぐ表示されます。","tabsAria":"名刺の言語を選択","tagline":"15言語で通じるデジタル名刺","role":"代表","cta1":"この名刺をそのまま受け取る · 10,000ウォン →","ctaKit":"+10,000ウォン リンクハブ（20,000ウォン）","ctaChat":"+ 月9,800ウォン AI通訳スタッフ →","ctaMail":"お困りならメール相談 →","trust":"無料プレビューのあとすぐ決済 · 7日以内の無料修正、気に入らなければ100%返金 · 税込","footHome":"SHORTS EVOLVE ホーム","footPrivacy":"プライバシーポリシー","footTerms":"利用規約","bizLine":"SHORTS EVOLVE · 代表 チャン・シホン · 事業者登録番号 601-03-37655 · メール","cMail":"メール","cKakao":"KakaoTalk 1:1","cInsta":"Insta DM","cSave":"連絡先を保存 (.vcf)","cQr":"QRコード","langAria":"言語を選択"},"zh":{"pageTitle":"0元 15种语言名片预览 — 只填店名，1秒 | SHORTS EVOLVE","metaDesc":"先0元看，满意再付10,000韩元。只填一栏店名，1秒内实时生成15种语言名片。不用卡 · 0元 · 7天内免费修改，不满意100%退款。","eyebrow":"免费预览 · 0元 · 1分钟","h1":"只填店名，<span class=\"hl\">15种语言名片<\/span>立刻生成","sub":"先0元看，满意再付10,000韩元。","nameLabel":"店名（品牌名）","namePh":"例：Onkum Space","ownerToggle":"也要加老板名字（可选）","ownerLabel":"老板名字","ownerPh":"例：Siheon Jang","hint":"输入时下方15种语言名片实时变化 · 不用卡 · 0元","emptyHint":"填上店名，15种语言名片立刻出现在这里。","tabsAria":"选择名片语言","tagline":"15种语言通用的电子名片","role":"老板","cta1":"就按这张名片交付 · 10,000韩元 →","ctaKit":"+10,000韩元 链接中心（20,000韩元）","ctaChat":"+ 每月9,800韩元 AI翻译员工 →","ctaMail":"需要帮助？邮件咨询 →","trust":"免费预览后立即付款 · 7天内免费修改，不满意100%退款 · 含税","footHome":"SHORTS EVOLVE 首页","footPrivacy":"隐私政策","footTerms":"服务条款","bizLine":"商号 SHORTS EVOLVE · 代表 장시헌 · 营业执照号 601-03-37655 · 邮箱","cMail":"邮件","cKakao":"KakaoTalk 1:1","cInsta":"Insta 私信","cSave":"保存联系人 (.vcf)","cQr":"二维码","langAria":"选择语言"},"es":{"pageTitle":"Vista previa gratis de tarjeta en 15 idiomas — escribe el nombre de tu tienda, en 1 segundo | SHORTS EVOLVE","metaDesc":"Míralo primero gratis y, si te gusta, 10,000 KRW. Escribe solo el nombre de tu tienda y tu tarjeta en 15 idiomas aparece en vivo en un segundo. Sin tarjeta, 0 KRW · correcciones gratis en 7 días y reembolso del 100 % si no te convence.","eyebrow":"Vista previa gratis · 0 KRW · 1 minuto","h1":"Escribe solo el nombre de tu tienda y <span class=\"hl\">tu tarjeta en 15 idiomas<\/span> aparece al instante","sub":"Míralo primero gratis y, si te gusta, 10,000 KRW.","nameLabel":"Nombre de la tienda (marca)","namePh":"Ej.: Onkum Space","ownerToggle":"Añadir el nombre del dueño (opcional)","ownerLabel":"Nombre del dueño","ownerPh":"Ej.: Siheon Jang","hint":"La tarjeta en 15 idiomas de abajo cambia en vivo mientras escribes · sin tarjeta, 0 KRW","emptyHint":"Escribe el nombre de tu tienda y aquí aparece tu tarjeta en 15 idiomas.","tabsAria":"Elegir idioma de la tarjeta","tagline":"Una tarjeta digital que habla 15 idiomas","role":"Propietario","cta1":"Recibir esta tarjeta tal cual · 10,000 KRW →","ctaKit":"+10,000 KRW hub de enlaces (20,000 KRW)","ctaChat":"+ Asistente intérprete IA 9,800 KRW/mes →","ctaMail":"¿Necesitas ayuda? Escríbenos →","trust":"Vista previa gratis y luego pagas · correcciones gratis en 7 días y reembolso del 100 % si no te convence · IVA incluido","footHome":"Inicio de SHORTS EVOLVE","footPrivacy":"Política de privacidad","footTerms":"Términos del servicio","bizLine":"SHORTS EVOLVE · Representante: Siheon Jang · N.º de registro 601-03-37655 · Correo","cMail":"Correo","cKakao":"KakaoTalk 1:1","cInsta":"DM de Insta","cSave":"Guardar contacto (.vcf)","cQr":"Código QR","langAria":"Seleccionar idioma"},"fr":{"pageTitle":"Aperçu gratuit d'une carte en 15 langues — le nom de votre boutique suffit, en 1 seconde | SHORTS EVOLVE","metaDesc":"Voyez d'abord gratuitement, puis 10 000 KRW si cela vous plaît. Tapez seulement le nom de votre boutique et votre carte en 15 langues s'affiche en direct en une seconde. Sans carte, 0 KRW · corrections gratuites sous 7 jours, remboursement 100 % sinon.","eyebrow":"Aperçu gratuit · 0 KRW · 1 minute","h1":"Tapez seulement le nom de votre boutique, <span class=\"hl\">votre carte en 15 langues<\/span> s'affiche aussitôt","sub":"Voyez d'abord gratuitement, puis 10 000 KRW si cela vous plaît.","nameLabel":"Nom de la boutique (marque)","namePh":"Ex. : Onkum Space","ownerToggle":"Ajouter le nom du propriétaire (optionnel)","ownerLabel":"Nom du propriétaire","ownerPh":"Ex. : Siheon Jang","hint":"La carte en 15 langues ci-dessous change en direct pendant la saisie · sans carte, 0 KRW","emptyHint":"Tapez le nom de votre boutique et votre carte en 15 langues apparaît ici.","tabsAria":"Choisir la langue de la carte","tagline":"Une carte numérique qui parle 15 langues","role":"Gérant","cta1":"Recevoir cette carte telle quelle · 10 000 KRW →","ctaKit":"+10 000 KRW hub de liens (20 000 KRW)","ctaChat":"+ Interprète IA 9 800 KRW/mois →","ctaMail":"Besoin d'aide ? Écrivez-nous →","trust":"Aperçu gratuit puis paiement · corrections gratuites sous 7 jours, remboursement 100 % sinon · TVA incluse","footHome":"Accueil SHORTS EVOLVE","footPrivacy":"Politique de confidentialité","footTerms":"Conditions d'utilisation","bizLine":"SHORTS EVOLVE · Représentant : Siheon Jang · N° d'enregistrement 601-03-37655 · E-mail","cMail":"E-mail","cKakao":"KakaoTalk 1:1","cInsta":"DM Insta","cSave":"Enregistrer le contact (.vcf)","cQr":"QR code","langAria":"Choisir la langue"},"hi":{"pageTitle":"0 वॉन में 15 भाषा कार्ड प्रीव्यू — सिर्फ दुकान का नाम डालें, 1 सेकंड में | SHORTS EVOLVE","metaDesc":"पहले 0 वॉन में देखें, पसंद आए तो 10,000 वॉन। सिर्फ दुकान का नाम डालें और 1 सेकंड में 15 भाषाओं वाला कार्ड लाइव दिखता है। कार्ड बिना, 0 वॉन · 7 दिन में मुफ़्त सुधार, पसंद न आए तो 100% रिफ़ंड।","eyebrow":"मुफ़्त प्रीव्यू · 0 वॉन · 1 मिनट","h1":"सिर्फ दुकान का नाम डालें, <span class=\"hl\">15 भाषाओं वाला कार्ड<\/span> तुरंत तैयार","sub":"पहले 0 वॉन में देखें, पसंद आए तो 10,000 वॉन।","nameLabel":"दुकान (ब्रांड) का नाम","namePh":"जैसे: Onkum Space","ownerToggle":"मालिक का नाम भी जोड़ें (वैकल्पिक)","ownerLabel":"मालिक का नाम","ownerPh":"जैसे: Siheon Jang","hint":"टाइप करते ही नीचे 15 भाषाओं वाला कार्ड लाइव बदलता है · कार्ड बिना, 0 वॉन","emptyHint":"दुकान का नाम डालें — यहाँ 15 भाषाओं वाला कार्ड तुरंत दिखेगा।","tabsAria":"कार्ड की भाषा चुनें","tagline":"15 भाषाओं में काम आने वाला डिजिटल कार्ड","role":"मालिक","cta1":"यही कार्ड ऐसा ही पाएँ · 10,000 वॉन →","ctaKit":"+10,000 वॉन लिंक हब (20,000 वॉन)","ctaChat":"+ 9,800 वॉन/माह AI दुभाषिया →","ctaMail":"मदद चाहिए? ईमेल करें →","trust":"मुफ़्त प्रीव्यू के बाद भुगतान · 7 दिन में मुफ़्त सुधार, पसंद न आए तो 100% रिफ़ंड · वैट शामिल","footHome":"SHORTS EVOLVE होम","footPrivacy":"गोपनीयता नीति","footTerms":"सेवा की शर्तें","bizLine":"SHORTS EVOLVE · प्रतिनिधि: Siheon Jang · व्यवसाय पंजीकरण संख्या 601-03-37655 · ईमेल","cMail":"ईमेल","cKakao":"KakaoTalk 1:1","cInsta":"Insta DM","cSave":"संपर्क सहेजें (.vcf)","cQr":"QR कोड","langAria":"भाषा चुनें"},"de":{"pageTitle":"Kostenlose Vorschau der 15-Sprachen-Karte — Ladenname eingeben, in 1 Sekunde | SHORTS EVOLVE","metaDesc":"Erst gratis ansehen, dann 10.000 KRW, wenn es gefällt. Nur den Ladenname eingeben und die Karte in 15 Sprachen erscheint live in einer Sekunde. Ohne Karte, 0 KRW · kostenlose Korrekturen in 7 Tagen, sonst 100 % Rückerstattung.","eyebrow":"Kostenlose Vorschau · 0 KRW · 1 Minute","h1":"Nur den Ladenname eingeben — <span class=\"hl\">Visitenkarte in 15 Sprachen<\/span> erscheint sofort","sub":"Erst gratis ansehen, dann 10.000 KRW, wenn es gefällt.","nameLabel":"Name des Ladens (Marke)","namePh":"z. B. Onkum Space","ownerToggle":"Namen des Inhabers hinzufügen (optional)","ownerLabel":"Name des Inhabers","ownerPh":"z. B. Siheon Jang","hint":"Die Karte in 15 Sprachen unten ändert sich live beim Tippen · ohne Karte, 0 KRW","emptyHint":"Ladenname eingeben – hier erscheint sofort die Karte in 15 Sprachen.","tabsAria":"Sprache der Karte wählen","tagline":"Eine digitale Visitenkarte, die 15 Sprachen spricht","role":"Inhaber","cta1":"Diese Karte genauso erhalten · 10.000 KRW →","ctaKit":"+10.000 KRW Link-Hub (20.000 KRW)","ctaChat":"+ KI-Dolmetscher 9.800 KRW/Monat →","ctaMail":"Hilfe nötig? Schreiben Sie uns →","trust":"Kostenlose Vorschau, dann zahlen · kostenlose Korrekturen in 7 Tagen, sonst 100 % Rückerstattung · inkl. MwSt.","footHome":"SHORTS EVOLVE Startseite","footPrivacy":"Datenschutzerklärung","footTerms":"Nutzungsbedingungen","bizLine":"SHORTS EVOLVE · Inhaber: Siheon Jang · Handelsregisternr. 601-03-37655 · E-Mail","cMail":"E-Mail","cKakao":"KakaoTalk 1:1","cInsta":"Insta-DM","cSave":"Kontakt speichern (.vcf)","cQr":"QR-Code","langAria":"Sprache wählen"},"ar":{"pageTitle":"معاينة مجانية لبطاقة بـ15 لغة — اكتب اسم متجرك فقط، في ثانية | SHORTS EVOLVE","metaDesc":"شاهدها أولًا مجانًا، وإن أعجبتك فـ10,000 وون. اكتب اسم متجرك فقط فتظهر بطاقة بـ15 لغة مباشرة في ثانية. بدون بطاقة، 0 وون · تعديل مجاني خلال 7 أيام، وإن لم تعجبك فاسترداد 100%.","eyebrow":"معاينة مجانية · 0 وون · دقيقة واحدة","h1":"اكتب اسم متجرك فقط، <span class=\"hl\">بطاقة بـ15 لغة<\/span> تظهر فورًا","sub":"شاهدها أولًا مجانًا، وإن أعجبتك فـ10,000 وون.","nameLabel":"اسم المتجر (العلامة)","namePh":"مثال: Onkum Space","ownerToggle":"أضف اسم المالك (اختياري)","ownerLabel":"اسم المالك","ownerPh":"مثال: Siheon Jang","hint":"بطاقة الـ15 لغة أدناه تتغير مباشرة أثناء الكتابة · بدون بطاقة، 0 وون","emptyHint":"اكتب اسم متجرك وستظهر بطاقة الـ15 لغة هنا فورًا.","tabsAria":"اختر لغة البطاقة","tagline":"بطاقة رقمية تتحدث 15 لغة","role":"المالك","cta1":"احصل على هذه البطاقة كما هي · 10,000 وون →","ctaKit":"+10,000 وون مركز روابط (20,000 وون)","ctaChat":"+ مترجم ذكي 9,800 وون شهريًا →","ctaMail":"تحتاج مساعدة؟ راسلنا بالبريد →","trust":"معاينة مجانية ثم الدفع · تعديل مجاني خلال 7 أيام، وإن لم تعجبك فاسترداد 100% · شامل الضريبة","footHome":"صفحة SHORTS EVOLVE","footPrivacy":"سياسة الخصوصية","footTerms":"شروط الاستخدام","bizLine":"SHORTS EVOLVE · الممثل: Siheon Jang · رقم السجل 601-03-37655 · البريد","cMail":"بريد","cKakao":"KakaoTalk 1:1","cInsta":"رسائل إنستا","cSave":"حفظ جهة الاتصال (.vcf)","cQr":"رمز QR","langAria":"اختر اللغة"},"pt":{"pageTitle":"Prévia grátis do cartão em 15 idiomas — digite o nome da loja, em 1 segundo | SHORTS EVOLVE","metaDesc":"Veja primeiro grátis e, se gostar, 10.000 KRW. Digite só o nome da sua loja e o cartão em 15 idiomas aparece ao vivo em 1 segundo. Sem cartão, 0 KRW · correções grátis em 7 dias, reembolso de 100% se não gostar.","eyebrow":"Prévia grátis · 0 KRW · 1 minuto","h1":"Digite só o nome da sua loja, <span class=\"hl\">cartão em 15 idiomas<\/span> aparece na hora","sub":"Veja primeiro grátis e, se gostar, 10.000 KRW.","nameLabel":"Nome da loja (marca)","namePh":"Ex.: Onkum Space","ownerToggle":"Adicionar o nome do dono (opcional)","ownerLabel":"Nome do dono","ownerPh":"Ex.: Siheon Jang","hint":"O cartão em 15 idiomas abaixo muda ao vivo enquanto você digita · sem cartão, 0 KRW","emptyHint":"Digite o nome da loja e o cartão em 15 idiomas aparece aqui.","tabsAria":"Escolher idioma do cartão","tagline":"Um cartão digital que fala 15 idiomas","role":"Proprietário","cta1":"Receber este cartão assim como está · 10.000 KRW →","ctaKit":"+10.000 KRW hub de links (20.000 KRW)","ctaChat":"+ Intérprete de IA 9.800 KRW/mês →","ctaMail":"Precisa de ajuda? Fale por e-mail →","trust":"Prévia grátis e depois paga · correções grátis em 7 dias, reembolso de 100% se não gostar · IVA incluído","footHome":"Início SHORTS EVOLVE","footPrivacy":"Política de privacidade","footTerms":"Termos de uso","bizLine":"SHORTS EVOLVE · Representante: Siheon Jang · Nº de registro 601-03-37655 · E-mail","cMail":"E-mail","cKakao":"KakaoTalk 1:1","cInsta":"DM do Insta","cSave":"Salvar contato (.vcf)","cQr":"Código QR","langAria":"Escolher idioma"},"it":{"pageTitle":"Anteprima gratuita del biglietto in 15 lingue — scrivi il nome del negozio, in 1 secondo | SHORTS EVOLVE","metaDesc":"Guarda prima gratis, poi 10.000 KRW se ti piace. Scrivi solo il nome del negozio e il biglietto in 15 lingue appare in tempo reale in un secondo. Senza carta, 0 KRW · modifiche gratuite entro 7 giorni, rimborso del 100% se non ti piace.","eyebrow":"Anteprima gratuita · 0 KRW · 1 minuto","h1":"Scrivi solo il nome del negozio: <span class=\"hl\">biglietto in 15 lingue<\/span> appare subito","sub":"Guarda prima gratis, poi 10.000 KRW se ti piace.","nameLabel":"Nome del negozio (marchio)","namePh":"Es.: Onkum Space","ownerToggle":"Aggiungi il nome del titolare (facoltativo)","ownerLabel":"Nome del titolare","ownerPh":"Es.: Siheon Jang","hint":"Il biglietto in 15 lingue qui sotto cambia in tempo reale mentre scrivi · senza carta, 0 KRW","emptyHint":"Scrivi il nome del negozio: qui appare subito il biglietto in 15 lingue.","tabsAria":"Scegli la lingua del biglietto","tagline":"Un biglietto digitale che parla 15 lingue","role":"Titolare","cta1":"Ricevi proprio questo biglietto · 10.000 KRW →","ctaKit":"+10.000 KRW hub di link (20.000 KRW)","ctaChat":"+ Interprete IA 9.800 KRW/mese →","ctaMail":"Serve aiuto? Scrivici via e-mail →","trust":"Anteprima gratuita e poi paghi · modifiche gratuite entro 7 giorni, rimborso del 100% se non ti piace · IVA inclusa","footHome":"Home SHORTS EVOLVE","footPrivacy":"Informativa sulla privacy","footTerms":"Termini di servizio","bizLine":"SHORTS EVOLVE · Titolare: Siheon Jang · N. registrazione 601-03-37655 · E-mail","cMail":"E-mail","cKakao":"KakaoTalk 1:1","cInsta":"DM Insta","cSave":"Salva contatto (.vcf)","cQr":"Codice QR","langAria":"Scegli la lingua"},"th":{"pageTitle":"พรีวิวนามบัตร 15 ภาษาฟรี — ใส่แค่ชื่อร้าน ใน 1 วินาที | SHORTS EVOLVE","metaDesc":"ดูฟรีก่อน พอใจค่อยจ่าย 10,000 วอน ใส่แค่ชื่อร้านในช่องเดียว นามบัตร 15 ภาษาก็ขึ้นเรียลไทม์ใน 1 วินาที · ไม่ใช้บัตร 0 วอน · แก้ไขฟรีภายใน 7 วัน ไม่พอใจคืนเงิน 100%","eyebrow":"ดูตัวอย่างฟรี · 0 วอน · 1 นาที","h1":"ใส่แค่ชื่อร้าน <span class=\"hl\">นามบัตร 15 ภาษา<\/span>ก็ขึ้นทันที","sub":"ดูฟรีก่อน พอใจค่อยจ่าย 10,000 วอน","nameLabel":"ชื่อร้าน (แบรนด์)","namePh":"เช่น Onkum Space","ownerToggle":"ใส่ชื่อเจ้าของด้วย (ไม่บังคับ)","ownerLabel":"ชื่อเจ้าของ","ownerPh":"เช่น Siheon Jang","hint":"พิมพ์แล้วนามบัตร 15 ภาษาด้านล่างเปลี่ยนทันที · ไม่ใช้บัตร 0 วอน","emptyHint":"ใส่ชื่อร้าน แล้วนามบัตร 15 ภาษาจะขึ้นที่นี่ทันที","tabsAria":"เลือกภาษาของนามบัตร","tagline":"นามบัตรดิจิทัลที่สื่อสารได้ 15 ภาษา","role":"เจ้าของ","cta1":"รับนามบัตรนี้ตามนี้เลย · 10,000 วอน →","ctaKit":"+10,000 วอน ลิงก์ฮับ (20,000 วอน)","ctaChat":"+ ผู้ช่วยล่าม AI เดือนละ 9,800 วอน →","ctaMail":"ต้องการความช่วยเหลือ? อีเมลหาเรา →","trust":"ดูตัวอย่างฟรีก่อนแล้วค่อยจ่าย · แก้ไขฟรีภายใน 7 วัน ไม่พอใจคืนเงิน 100% · รวม VAT","footHome":"หน้าแรก SHORTS EVOLVE","footPrivacy":"นโยบายความเป็นส่วนตัว","footTerms":"ข้อกำหนดการใช้งาน","bizLine":"SHORTS EVOLVE · ผู้แทน Siheon Jang · เลขทะเบียน 601-03-37655 · อีเมล","cMail":"อีเมล","cKakao":"KakaoTalk 1:1","cInsta":"Insta DM","cSave":"บันทึกผู้ติดต่อ (.vcf)","cQr":"คิวอาร์โค้ด","langAria":"เลือกภาษา"},"id":{"pageTitle":"Pratinjau kartu 15 bahasa gratis — isi nama toko, dalam 1 detik | SHORTS EVOLVE","metaDesc":"Lihat gratis dulu, kalau suka 10.000 KRW. Isi satu kolom nama toko dan kartu 15 bahasa muncul langsung dalam 1 detik. Tanpa kartu, 0 KRW · revisi gratis dalam 7 hari, tidak puas uang kembali 100%.","eyebrow":"Pratinjau gratis · 0 KRW · 1 menit","h1":"Cukup isi nama toko, <span class=\"hl\">kartu 15 bahasa<\/span> langsung muncul","sub":"Lihat gratis dulu, kalau suka 10.000 KRW.","nameLabel":"Nama toko (merek)","namePh":"mis. Onkum Space","ownerToggle":"Tambahkan nama pemilik (opsional)","ownerLabel":"Nama pemilik","ownerPh":"mis. Siheon Jang","hint":"Kartu 15 bahasa di bawah berubah langsung saat Anda mengetik · tanpa kartu, 0 KRW","emptyHint":"Isi nama toko dan kartu 15 bahasa muncul di sini.","tabsAria":"Pilih bahasa kartu","tagline":"Kartu digital yang bisa 15 bahasa","role":"Pemilik","cta1":"Ambil kartu ini apa adanya · 10.000 KRW →","ctaKit":"+10.000 KRW link hub (20.000 KRW)","ctaChat":"+ Staf penerjemah AI 9.800 KRW/bulan →","ctaMail":"Butuh bantuan? Email kami →","trust":"Pratinjau gratis lalu bayar · revisi gratis dalam 7 hari, tidak puas uang kembali 100% · termasuk PPN","footHome":"Beranda SHORTS EVOLVE","footPrivacy":"Kebijakan privasi","footTerms":"Ketentuan layanan","bizLine":"SHORTS EVOLVE · Perwakilan: Siheon Jang · No. registrasi 601-03-37655 · Email","cMail":"Email","cKakao":"KakaoTalk 1:1","cInsta":"DM Insta","cSave":"Simpan kontak (.vcf)","cQr":"Kode QR","langAria":"Pilih bahasa"},"vi":{"pageTitle":"Xem trước danh thiếp 15 ngôn ngữ miễn phí — chỉ nhập tên cửa hàng, trong 1 giây | SHORTS EVOLVE","metaDesc":"Xem thử miễn phí trước, ưng thì 10.000 KRW. Chỉ nhập một ô tên cửa hàng, danh thiếp 15 ngôn ngữ hiện ngay trong 1 giây. Không cần thẻ, 0 KRW · sửa miễn phí trong 7 ngày, không ưng hoàn tiền 100%.","eyebrow":"Xem thử miễn phí · 0 KRW · 1 phút","h1":"Chỉ cần nhập tên cửa hàng, <span class=\"hl\">danh thiếp 15 ngôn ngữ<\/span> hiện ra ngay","sub":"Xem thử miễn phí trước, ưng thì 10.000 KRW.","nameLabel":"Tên cửa hàng (thương hiệu)","namePh":"VD: Onkum Space","ownerToggle":"Thêm tên chủ cửa hàng (tùy chọn)","ownerLabel":"Tên chủ cửa hàng","ownerPh":"VD: Siheon Jang","hint":"Danh thiếp 15 ngôn ngữ bên dưới thay đổi ngay khi bạn nhập · không cần thẻ, 0 KRW","emptyHint":"Nhập tên cửa hàng, danh thiếp 15 ngôn ngữ hiện ngay tại đây.","tabsAria":"Chọn ngôn ngữ danh thiếp","tagline":"Danh thiếp số dùng được 15 ngôn ngữ","role":"Chủ cửa hàng","cta1":"Nhận danh thiếp này nguyên như vậy · 10.000 KRW →","ctaKit":"+10.000 KRW hub liên kết (20.000 KRW)","ctaChat":"+ Trợ lý phiên dịch AI 9.800 KRW/tháng →","ctaMail":"Cần trợ giúp? Gửi email cho chúng tôi →","trust":"Xem thử miễn phí rồi thanh toán · sửa miễn phí trong 7 ngày, không ưng hoàn tiền 100% · đã gồm VAT","footHome":"Trang chủ SHORTS EVOLVE","footPrivacy":"Chính sách quyền riêng tư","footTerms":"Điều khoản sử dụng","bizLine":"SHORTS EVOLVE · Người đại diện: Siheon Jang · Mã ĐKKD 601-03-37655 · Email","cMail":"Email","cKakao":"KakaoTalk 1:1","cInsta":"DM Insta","cSave":"Lưu danh bạ (.vcf)","cQr":"Mã QR","langAria":"Chọn ngôn ngữ"},"nl":{"pageTitle":"Gratis voorbeeld van je kaart in 15 talen — typ je winkelnaam, in 1 seconde | SHORTS EVOLVE","metaDesc":"Bekijk het eerst gratis en, als het bevalt, 10.000 KRW. Typ alleen je winkelnaam en je kaart in 15 talen verschijnt live in een seconde. Zonder kaart, 0 KRW · gratis correcties binnen 7 dagen, 100% terugbetaling als het niet bevalt.","eyebrow":"Gratis preview · 0 KRW · 1 minuut","h1":"Typ alleen je winkelnaam, <span class=\"hl\">een kaart in 15 talen<\/span> verschijnt direct","sub":"Bekijk het eerst gratis en, als het bevalt, 10.000 KRW.","nameLabel":"Naam van de winkel (merk)","namePh":"Bijv. Onkum Space","ownerToggle":"Naam van de eigenaar toevoegen (optioneel)","ownerLabel":"Naam van de eigenaar","ownerPh":"Bijv. Siheon Jang","hint":"De kaart in 15 talen hieronder verandert live terwijl je typt · zonder kaart, 0 KRW","emptyHint":"Typ je winkelnaam en je kaart in 15 talen verschijnt hier.","tabsAria":"Taal van de kaart kiezen","tagline":"Een digitale kaart die 15 talen spreekt","role":"Eigenaar","cta1":"Deze kaart precies zo ontvangen · 10.000 KRW →","ctaKit":"+10.000 KRW linkhub (20.000 KRW)","ctaChat":"+ AI-tolk 9.800 KRW/maand →","ctaMail":"Hulp nodig? Mail ons →","trust":"Gratis preview en dan betalen · gratis correcties binnen 7 dagen, 100% terugbetaling als het niet bevalt · incl. btw","footHome":"Startpagina SHORTS EVOLVE","footPrivacy":"Privacybeleid","footTerms":"Gebruiksvoorwaarden","bizLine":"SHORTS EVOLVE · Vertegenwoordiger: Siheon Jang · Bedrijfsnr. 601-03-37655 · E-mail","cMail":"E-mail","cKakao":"KakaoTalk 1:1","cInsta":"Insta-DM","cSave":"Contact opslaan (.vcf)","cQr":"QR-code","langAria":"Taal kiezen"}}</script>
+<script type="application/json" id="dominoI18n">{"ko": {"langAria": "언어 선택", "fTerms": "이용약관", "fPrivacy": "개인정보처리방침", "bizLine": "상호 쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 이메일 shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "무료 미리보기 후 바로 결제 · 7일 내 무료 수정 및 100% 환불 · 부가세 포함", "close": "닫기", "payTitle": "결제하기", "payNote": "결제 후 7일 내 무료 수정 및 100% 환불 · 부가세 포함", "payNaver": "네이버페이·카드로 결제 →", "payPaypal": "PayPal로 결제 ({usd}) →", "payOr": "또는 국내 계좌이체", "payBankLbl": "입금 계좌", "payBankName": "케이뱅크 100223567388 (예금주 장시헌)", "payBankNote": "입금 후 성함·입금자명을 보내 주시면 확인 즉시 시작합니다.", "payCopy": "복사", "payCopied": "복사됨 ✓", "payMail": "입금 확인 메일 보내기 →", "payBiz": "사업자등록번호 601-03-37655 · 세금계산서 발행 가능", "payDone": "결제 확인 중입니다. 입금·결제 후 아래 다음 단계로 이어가세요.", "fShop": "상호명", "fShopPh": "예: 내 가게 이름", "fName": "내 이름", "fNamePh": "예: 홍길동", "fRole": "직함", "fRolePh": "예: 대표 · 원장 · 작가", "fTheme": "명함 색", "thLight": "연한 그린", "thDeep": "딥 그린", "thCream": "크림 골드", "thPink": "연한 핑크", "fPhone": "전화번호 (선택)", "fPhonePh": "010-0000-0000", "fEmail": "이메일 (선택)", "fEmailPh": "name@shop.com", "fKakao": "카카오톡 (선택)", "fKakaoPh": "@내카카오톡", "fInsta": "인스타그램 (선택)", "fInstaPh": "@my_insta", "fMetaTitle": "0원 무료 명함 만들기 | 쇼츠 에볼브", "fMetaDesc": "상호·이름·직함·연락처를 넣으면 내 명함이 실시간으로 완성됩니다. 0원 · 결제 없음 · 연락처(.vcf)·QR 저장.", "fBadge": "1단계 · 무료 명함 · 0원", "fH1": "내 무료 명함, 1분 만에 완성", "fSub": "상호·이름·직함을 넣으면 위 프레임의 내 명함이 실시간으로 채워집니다.", "fHint": "입력하는 즉시 위 명함이 실시간으로 바뀝니다 · 0원 · 결제 없음", "fEmpty": "상호명을 입력하면 내 명함이 여기에 나타납니다.", "fSaveBtn": "1개국어 무료로 저장하기 · 0원", "fSaveHint": "결제창 없음 · 카드 등록 없음 · 0원", "fVcf": "연락처(.vcf) 저장", "fImg": "명함 이미지 저장", "fQrBtn": "QR 코드 보기", "fShare": "공유하기", "fQrTitle": "QR 코드 — 휴대폰으로 찍으면 연락처가 저장됩니다", "fShareOk": "공유 링크를 복사했습니다 ✓", "fSaved": "무료 명함이 저장되었습니다 ✓", "fNext": "이 명함, 15개국어로도 바꿔 볼까요? →", "fNextCheck": "무료 AI 추천 진단서도 받아 보실래요? →", "fFeatK": "이 무료 명함, 이렇게 씁니다", "fFeat1t": "기능", "fFeat1d": "상호·이름·직함·연락처와 4색 테마를 넣으면 명함이 바로 완성됩니다.", "fFeat2t": "용도", "fFeat2d": "명함 교환, 매장 카운터 QR, 문자·메신저 서명에 그대로 씁니다.", "fFeat3t": "해외 활용", "fFeat3d": "해외 손님이 생기면 다음 단계에서 같은 정보 그대로 15개국어 명함으로 바꿉니다.", "fNeedShop": "상호명을 먼저 입력해 주세요.", "hCta1": "0원 무료 명함 만들기 →", "hTrust": "0원 · 카드 등록 없음 · 결제 없음", "chatTitle": "AI 실시간 수정", "chatSub": "온라인 · 바로 수정해 드려요", "chatPh": "예: 직함을 디렉터로 바꿔 줘", "chatSend": "전송", "aiHello": "완성됐어요! 혹시 문구, 직함, 색상, 외국어 표현 중 마음에 안 드는 부분이 있으면 편하게 말씀해 주세요. 바로 수정해 드릴게요!", "aiHelloHub": "완성됐어요! 혹시 문구, 이름, 링크 중 마음에 안 드는 부분이 있으면 편하게 말씀해 주세요. 바로 수정해 드릴게요!", "aiDone": "정말 마음에 드셨다니 기뻐요! 짧은 한 줄 소감을 남겨 주시면 큰 힘이 됩니다. 다음으로는 이걸 추천해요 👇", "aiFail": "지금 잠시 연결이 느려요. 다시 한 번 말씀해 주시겠어요? (예: 색상을 딥 그린으로 바꿔 줘)", "aiApplied": "반영됨", "aiNextHint": "다음 단계", "aiStart": "아래에서 상호·이름·직함을 넣어 완성해 보세요. 완성되면 제가 먼저 말을 걸게요!", "payMailSubj": "입금 확인", "pageTitle": "0원 무료 명함 만들기 | 쇼츠 에볼브", "pageDesc": "상호·이름·직함·연락처를 넣으면 내 명함이 실시간으로 완성됩니다. 0원 · 결제 없음 · 연락처(.vcf)·QR 저장."}, "en": {"langAria": "Select language", "fTerms": "Terms of Service", "fPrivacy": "Privacy Policy", "bizLine": "SHORTS EVOLVE · Representative: Siheon Jang · Business reg. no. 601-03-37655 · Email shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "Free preview, then pay · free fixes within 7 days and a 100% refund · VAT included", "close": "Close", "payTitle": "Pay now", "payNote": "Free fixes within 7 days and a 100% refund after payment · VAT included", "payNaver": "Pay with Naver Pay · card →", "payPaypal": "Pay with PayPal ({usd}) →", "payOr": "or Korean bank transfer", "payBankLbl": "Bank account", "payBankName": "K Bank 100223567388 (holder: Siheon Jang)", "payBankNote": "After transferring, send your name and the sender name — we start as soon as it is confirmed.", "payCopy": "Copy", "payCopied": "Copied ✓", "payMail": "Email transfer confirmation →", "payBiz": "Business reg. no. 601-03-37655 · tax invoice available", "payDone": "Checking your payment. After paying, continue to the next step below.", "fShop": "Shop name", "fShopPh": "e.g. My shop name", "fName": "Your name", "fNamePh": "e.g. Alex Kim", "fRole": "Title", "fRolePh": "e.g. Owner · Director · Artist", "fTheme": "Card color", "thLight": "Light green", "thDeep": "Deep green", "thCream": "Cream gold", "thPink": "Soft pink", "fPhone": "Phone (optional)", "fPhonePh": "010-0000-0000", "fEmail": "Email (optional)", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk (optional)", "fKakaoPh": "@mykakao", "fInsta": "Instagram (optional)", "fInstaPh": "@my_insta", "fMetaTitle": "Free business card · 0 KRW | SHORTS EVOLVE", "fMetaDesc": "Type your shop name, name, title and contacts — your card appears live. 0 KRW · no payment · save contact (.vcf) and QR.", "fBadge": "Step 1 · Free card · 0 KRW", "fH1": "Your free business card in a minute", "fSub": "Type your shop name, your name and a title — the card in the frame above fills in live.", "fHint": "Your card above updates live as you type · 0 KRW · no payment", "fEmpty": "Type your shop name and your card appears here.", "fSaveBtn": "Save my 1-language card · free", "fSaveHint": "No payment window · no card details · 0 KRW", "fVcf": "Save contact (.vcf)", "fImg": "Save card image", "fQrBtn": "Show QR code", "fShare": "Share", "fQrTitle": "QR code — scan with a phone to save your contact", "fShareOk": "Share link copied ✓", "fSaved": "Your free card is saved ✓", "fNext": "Want this card in 15 languages too? →", "fNextCheck": "Also get a free AI recommendation report →", "fFeatK": "How this free card works for you", "fFeat1t": "What it does", "fFeat1d": "Enter shop, name, title, contacts and pick one of 4 colors — your card is ready.", "fFeat2t": "Where it fits", "fFeat2d": "Card exchanges, counter QR codes, text and messenger signatures.", "fFeat3t": "Overseas use", "fFeat3d": "When overseas customers come, switch the same details to a 15-language card in the next step.", "fNeedShop": "Please enter your shop name first.", "hCta1": "Build my free card →", "hTrust": "0 KRW · no card details · no payment", "chatTitle": "AI live editing", "chatSub": "Online · changes applied right away", "chatPh": "e.g. Change my title to Director", "chatSend": "Send", "aiHello": "All done! If anything feels off — wording, title, color or a phrase in another language — just tell me. I'll fix it right away!", "aiHelloHub": "All done! If anything feels off — wording, name or a link — just tell me. I'll fix it right away!", "aiDone": "So glad you like it! A short one-line comment would mean a lot. Here's what I'd recommend next 👇", "aiFail": "The connection is slow right now. Could you say that once more? (e.g. Change the color to deep green)", "aiApplied": "Updated", "aiNextHint": "Next step", "aiStart": "Fill in your shop, name and title below. Once it's complete, I'll say hello first!", "payMailSubj": "Payment confirmation", "pageTitle": "Free business card · 0 KRW | SHORTS EVOLVE", "pageDesc": "Type your shop name, name, title and contacts — your card appears live. 0 KRW · no payment · save contact (.vcf) and QR."}, "ja": {"langAria": "言語を選択", "fTerms": "利用規約", "fPrivacy": "プライバシーポリシー", "bizLine": "SHORTS EVOLVE · 代表 チャン・シホン · 事業者登録番号 601-03-37655 · メール shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "無料プレビューのあとすぐ決済 · 7日以内の無料修正と100%返金 · 税込", "close": "閉じる", "payTitle": "お支払い", "payNote": "決済後7日以内の無料修正と100%返金 · 税込", "payNaver": "Naver Pay・カードで支払う →", "payPaypal": "PayPalで支払う ({usd}) →", "payOr": "または韓国国内振込", "payBankLbl": "振込先口座", "payBankName": "Kバンク 100223567388（口座名義：チャン・シホン）", "payBankNote": "振込後、お名前と振込名義をご連絡いただければ確認後すぐに開始します。", "payCopy": "コピー", "payCopied": "コピーしました ✓", "payMail": "振込確認メールを送る →", "payBiz": "事業者登録番号 601-03-37655 · 適格請求書発行可", "payDone": "お支払いを確認しています。お支払い後、下の次のステップへ進んでください。", "fShop": "店名", "fShopPh": "例：私のお店の名前", "fName": "お名前", "fNamePh": "例：キム・ハヌル", "fRole": "肩書き", "fRolePh": "例：代表 · 院長 · 作家", "fTheme": "名刺の色", "thLight": "ライトグリーン", "thDeep": "ディープグリーン", "thCream": "クリームゴールド", "thPink": "ソフトピンク", "fPhone": "電話番号（任意）", "fPhonePh": "010-0000-0000", "fEmail": "メール（任意）", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk（任意）", "fKakaoPh": "@mykakao", "fInsta": "Instagram（任意）", "fInstaPh": "@my_insta", "fMetaTitle": "0円の無料名刺づくり | SHORTS EVOLVE", "fMetaDesc": "店名・名前・肩書き・連絡先を入れると名刺がリアルタイムで完成。0円・決済なし・連絡先(.vcf)・QR保存。", "fBadge": "ステップ1 · 無料名刺 · 0円", "fH1": "無料名刺が1分で完成", "fSub": "店名・名前・肩書きを入れると、上のフレームの名刺がリアルタイムで埋まります。", "fHint": "入力するたびに上の名刺がリアルタイムで変わります · 0円 · 決済なし", "fEmpty": "店名を入力すると、ここに名刺が表示されます。", "fSaveBtn": "1言語の名刺を無料で保存 · 0円", "fSaveHint": "決済画面なし · カード登録なし · 0円", "fVcf": "連絡先(.vcf)を保存", "fImg": "名刺画像を保存", "fQrBtn": "QRコードを見る", "fShare": "共有する", "fQrTitle": "QRコード — スマホで読み取ると連絡先が保存されます", "fShareOk": "共有リンクをコピーしました ✓", "fSaved": "無料名刺を保存しました ✓", "fNext": "この名刺、15言語でも変えてみますか？ →", "fNextCheck": "無料のAI推薦診断書も受け取りますか？ →", "fFeatK": "この無料名刺の使い方", "fFeat1t": "機能", "fFeat1d": "店名・名前・肩書き・連絡先と4色テーマを入れると名刺がすぐ完成します。", "fFeat2t": "用途", "fFeat2d": "名刺交換、レジのQR、メッセージの署名にそのまま使えます。", "fFeat3t": "海外での活用", "fFeat3d": "海外のお客様が来たら、次のステップで同じ情報のまま15言語名刺に変えます。", "fNeedShop": "先に店名を入力してください。", "hCta1": "0円の無料名刺を作る →", "hTrust": "0円 · カード登録なし · 決済なし", "chatTitle": "AIリアルタイム修正", "chatSub": "オンライン · すぐ修正します", "chatPh": "例：肩書きをディレクターに変えて", "chatSend": "送信", "aiHello": "完成しました！文面・肩書き・色・外国語の表現で気になる所があれば、気軽に言ってください。すぐ直します！", "aiHelloHub": "完成しました！文面・名前・リンクで気になる所があれば、気軽に言ってください。すぐ直します！", "aiDone": "気に入っていただけて嬉しいです！一言コメントをいただけると励みになります。次はこちらがおすすめです 👇", "aiFail": "今は少し接続が遅いです。もう一度言っていただけますか？（例：色をディープグリーンに変えて）", "aiApplied": "反映済み", "aiNextHint": "次のステップ", "aiStart": "下で店名・名前・肩書きを入れて完成させてください。完成したら私から声をかけます！", "payMailSubj": "振込確認", "pageTitle": "0円の無料名刺づくり | SHORTS EVOLVE", "pageDesc": "店名・名前・肩書き・連絡先を入れると名刺がリアルタイムで完成。0円・決済なし・連絡先(.vcf)・QR保存。"}, "zh": {"langAria": "选择语言", "fTerms": "服务条款", "fPrivacy": "隐私政策", "bizLine": "SHORTS EVOLVE · 代表 장시헌 · 营业执照号 601-03-37655 · 邮箱 shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "免费预览后立即付款 · 7天内免费修改，不满意100%退款 · 含税", "close": "关闭", "payTitle": "立即支付", "payNote": "支付后7天内免费修改，不满意100%退款 · 含税", "payNaver": "用 Naver Pay·银行卡支付 →", "payPaypal": "用 PayPal 支付 ({usd}) →", "payOr": "或韩国银行转账", "payBankLbl": "收款账户", "payBankName": "K银行 100223567388（户名：장시헌）", "payBankNote": "转账后请告知姓名与汇款人姓名，确认后立即开始。", "payCopy": "复制", "payCopied": "已复制 ✓", "payMail": "发送转账确认邮件 →", "payBiz": "营业执照号 601-03-37655 · 可开发票", "payDone": "正在确认您的付款。付款后请继续下方的下一步。", "fShop": "店名", "fShopPh": "例：我的店名", "fName": "姓名", "fNamePh": "例：张伟", "fRole": "头衔", "fRolePh": "例：老板 · 院长 · 作者", "fTheme": "名片颜色", "thLight": "浅绿色", "thDeep": "深绿色", "thCream": "奶油金色", "thPink": "柔和粉色", "fPhone": "电话（可选）", "fPhonePh": "010-0000-0000", "fEmail": "邮箱（可选）", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk（可选）", "fKakaoPh": "@mykakao", "fInsta": "Instagram（可选）", "fInstaPh": "@my_insta", "fMetaTitle": "0元免费做名片 | SHORTS EVOLVE", "fMetaDesc": "填写店名、姓名、头衔、联系方式，名片实时完成。0元 · 无需付款 · 保存联系人(.vcf)与二维码。", "fBadge": "第1步 · 免费名片 · 0元", "fH1": "1分钟做好免费名片", "fSub": "填写店名、姓名、头衔，上方框架里的名片就会实时填入。", "fHint": "输入时上方名片实时变化 · 0元 · 无需付款", "fEmpty": "填写店名后，名片会显示在这里。", "fSaveBtn": "免费保存 1种语言名片 · 0元", "fSaveHint": "无付款窗口 · 无需银行卡 · 0元", "fVcf": "保存联系人(.vcf)", "fImg": "保存名片图片", "fQrBtn": "查看二维码", "fShare": "分享", "fQrTitle": "二维码 — 用手机扫描即可保存联系人", "fShareOk": "已复制分享链接 ✓", "fSaved": "免费名片已保存 ✓", "fNext": "这张名片，也换成15种语言试试？ →", "fNextCheck": "还想领取免费的AI推荐诊断书吗？ →", "fFeatK": "这张免费名片怎么用", "fFeat1t": "功能", "fFeat1d": "填店名、姓名、头衔、联系方式并选4色主题，名片立刻完成。", "fFeat2t": "用途", "fFeat2d": "交换名片、柜台二维码、短信与聊天签名都能直接用。", "fFeat3t": "海外使用", "fFeat3d": "遇到海外客人时，在下一步用同样信息换成15种语言名片。", "fNeedShop": "请先填写店名。", "hCta1": "0元免费做名片 →", "hTrust": "0元 · 无需银行卡 · 无需付款", "chatTitle": "AI 实时修改", "chatSub": "在线 · 马上为您修改", "chatPh": "例：把头衔改成总监", "chatSend": "发送", "aiHello": "完成了！文案、头衔、颜色或外语表达有任何不满意，请随时告诉我，我马上改！", "aiHelloHub": "完成了！文案、名称或链接有任何不满意，请随时告诉我，我马上改！", "aiDone": "真高兴您喜欢！留一句简短感想就是对我最大的鼓励。接下来推荐这个 👇", "aiFail": "现在连接有点慢，能再说一次吗？（例：把颜色换成深绿色）", "aiApplied": "已应用", "aiNextHint": "下一步", "aiStart": "在下方填写店名、姓名、头衔完成它。完成后我会先和您打招呼！", "payMailSubj": "转账确认", "pageTitle": "0元免费做名片 | SHORTS EVOLVE", "pageDesc": "填写店名、姓名、头衔、联系方式，名片实时完成。0元 · 无需付款 · 保存联系人(.vcf)与二维码。"}, "es": {"langAria": "Elegir idioma", "fTerms": "Términos del servicio", "fPrivacy": "Política de privacidad", "bizLine": "SHORTS EVOLVE · Representante: Siheon Jang · N.º de registro 601-03-37655 · Correo shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "Vista previa gratis y luego pagas · correcciones gratis en 7 días y reembolso del 100 % · IVA incluido", "close": "Cerrar", "payTitle": "Pagar ahora", "payNote": "Correcciones gratis en 7 días y reembolso del 100 % tras pagar · IVA incluido", "payNaver": "Pagar con Naver Pay · tarjeta →", "payPaypal": "Pagar con PayPal ({usd}) →", "payOr": "o transferencia bancaria (Corea)", "payBankLbl": "Cuenta bancaria", "payBankName": "K Bank 100223567388 (titular: Siheon Jang)", "payBankNote": "Tras transferir, envíanos tu nombre y el del remitente: empezamos en cuanto se confirme.", "payCopy": "Copiar", "payCopied": "Copiado ✓", "payMail": "Enviar correo de confirmación →", "payBiz": "N.º de registro 601-03-37655 · factura disponible", "payDone": "Estamos comprobando tu pago. Después de pagar, continúa con el siguiente paso.", "fShop": "Nombre de la tienda", "fShopPh": "Ej.: Nombre de mi tienda", "fName": "Tu nombre", "fNamePh": "Ej.: Ana García", "fRole": "Cargo", "fRolePh": "Ej.: Propietario · Director · Artista", "fTheme": "Color de la tarjeta", "thLight": "Verde claro", "thDeep": "Verde profundo", "thCream": "Crema dorado", "thPink": "Rosa suave", "fPhone": "Teléfono (opcional)", "fPhonePh": "010-0000-0000", "fEmail": "Correo (opcional)", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk (opcional)", "fKakaoPh": "@mykakao", "fInsta": "Instagram (opcional)", "fInstaPh": "@my_insta", "fMetaTitle": "Tarjeta de visita gratis · 0 KRW | SHORTS EVOLVE", "fMetaDesc": "Escribe tienda, nombre, cargo y contactos: tu tarjeta aparece en vivo. 0 KRW · sin pago · guarda contacto (.vcf) y QR.", "fBadge": "Paso 1 · Tarjeta gratis · 0 KRW", "fH1": "Tu tarjeta de visita gratis en un minuto", "fSub": "Escribe el nombre de tu tienda, tu nombre y tu cargo: la tarjeta del marco de arriba se rellena en vivo.", "fHint": "La tarjeta de arriba cambia en vivo mientras escribes · 0 KRW · sin pago", "fEmpty": "Escribe el nombre de tu tienda y tu tarjeta aparecerá aquí.", "fSaveBtn": "Guardar mi tarjeta en 1 idioma · gratis", "fSaveHint": "Sin ventana de pago · sin datos de tarjeta · 0 KRW", "fVcf": "Guardar contacto (.vcf)", "fImg": "Guardar imagen de la tarjeta", "fQrBtn": "Ver código QR", "fShare": "Compartir", "fQrTitle": "Código QR — escanéalo con el móvil para guardar tu contacto", "fShareOk": "Enlace de compartir copiado ✓", "fSaved": "Tu tarjeta gratis está guardada ✓", "fNext": "¿Probamos esta tarjeta en 15 idiomas? →", "fNextCheck": "¿Quieres también un informe de recomendación IA gratis? →", "fFeatK": "Cómo usar esta tarjeta gratis", "fFeat1t": "Qué hace", "fFeat1d": "Escribe tienda, nombre, cargo y contactos y elige un color de 4: tu tarjeta queda lista.", "fFeat2t": "Dónde encaja", "fFeat2d": "Intercambio de tarjetas, QR en el mostrador, firmas de mensajes y chats.", "fFeat3t": "Uso en el extranjero", "fFeat3d": "Si llegan clientes del exterior, en el siguiente paso pasa los mismos datos a una tarjeta en 15 idiomas.", "fNeedShop": "Escribe primero el nombre de tu tienda.", "hCta1": "Crear mi tarjeta gratis →", "hTrust": "0 KRW · sin datos de tarjeta · sin pago", "chatTitle": "Edición en vivo con IA", "chatSub": "En línea · cambios al instante", "chatPh": "Ej.: Cambia el cargo a Director", "chatSend": "Enviar", "aiHello": "¡Listo! Si algo no te convence —texto, cargo, color o una frase en otro idioma— dímelo. ¡Lo cambio al momento!", "aiHelloHub": "¡Listo! Si algo no te convence —texto, nombre o un enlace— dímelo. ¡Lo cambio al momento!", "aiDone": "¡Me alegra que te guste! Un comentario breve me ayudaría mucho. Esto es lo que te recomiendo ahora 👇", "aiFail": "La conexión está algo lenta. ¿Me lo repites? (Ej.: Cambia el color a verde profundo)", "aiApplied": "Aplicado", "aiNextHint": "Siguiente paso", "aiStart": "Escribe tienda, nombre y cargo abajo. Cuando esté lista, yo hablo primero.", "payMailSubj": "Confirmación de pago", "pageTitle": "Tarjeta de visita gratis · 0 KRW | SHORTS EVOLVE", "pageDesc": "Escribe tienda, nombre, cargo y contactos: tu tarjeta aparece en vivo. 0 KRW · sin pago · guarda contacto (.vcf) y QR."}, "fr": {"langAria": "Choisir la langue", "fTerms": "Conditions d'utilisation", "fPrivacy": "Politique de confidentialité", "bizLine": "SHORTS EVOLVE · Représentant : Siheon Jang · N° d'enregistrement 601-03-37655 · E-mail shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "Aperçu gratuit puis paiement · corrections gratuites sous 7 jours, remboursement 100 % sinon · TVA incluse", "close": "Fermer", "payTitle": "Payer", "payNote": "Corrections gratuites sous 7 jours, remboursement 100 % sinon après paiement · TVA incluse", "payNaver": "Payer avec Naver Pay · carte →", "payPaypal": "Payer avec PayPal ({usd}) →", "payOr": "ou virement bancaire (Corée)", "payBankLbl": "Compte bancaire", "payBankName": "K Bank 100223567388 (titulaire : Siheon Jang)", "payBankNote": "Après le virement, envoyez votre nom et celui de l'émetteur : nous commençons dès confirmation.", "payCopy": "Copier", "payCopied": "Copié ✓", "payMail": "Envoyer le mail de confirmation →", "payBiz": "N° d'enregistrement 601-03-37655 · facture disponible", "payDone": "Nous vérifions votre paiement. Après paiement, passez à l'étape suivante ci-dessous.", "fShop": "Nom de la boutique", "fShopPh": "Ex. : Nom de ma boutique", "fName": "Votre nom", "fNamePh": "Ex. : Camille Martin", "fRole": "Fonction", "fRolePh": "Ex. : Gérant · Directeur · Artiste", "fTheme": "Couleur de la carte", "thLight": "Vert clair", "thDeep": "Vert profond", "thCream": "Crème doré", "thPink": "Rose doux", "fPhone": "Téléphone (facultatif)", "fPhonePh": "010-0000-0000", "fEmail": "E-mail (facultatif)", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk (facultatif)", "fKakaoPh": "@mykakao", "fInsta": "Instagram (facultatif)", "fInstaPh": "@my_insta", "fMetaTitle": "Carte de visite gratuite · 0 KRW | SHORTS EVOLVE", "fMetaDesc": "Saisissez boutique, nom, fonction et contacts : votre carte s'affiche en direct. 0 KRW · sans paiement · contact (.vcf) et QR.", "fBadge": "Étape 1 · Carte gratuite · 0 KRW", "fH1": "Votre carte de visite gratuite en une minute", "fSub": "Saisissez le nom de votre boutique, votre nom et une fonction : la carte du cadre ci-dessus se remplit en direct.", "fHint": "La carte ci-dessus change en direct pendant la saisie · 0 KRW · sans paiement", "fEmpty": "Saisissez le nom de votre boutique et votre carte apparaît ici.", "fSaveBtn": "Enregistrer ma carte en 1 langue · gratuit", "fSaveHint": "Aucune fenêtre de paiement · aucune carte bancaire · 0 KRW", "fVcf": "Enregistrer le contact (.vcf)", "fImg": "Enregistrer l'image de la carte", "fQrBtn": "Voir le QR code", "fShare": "Partager", "fQrTitle": "QR code — scannez avec un téléphone pour enregistrer votre contact", "fShareOk": "Lien de partage copié ✓", "fSaved": "Votre carte gratuite est enregistrée ✓", "fNext": "Et si on essayait cette carte en 15 langues ? →", "fNextCheck": "Recevoir aussi un rapport de recommandation IA gratuit ? →", "fFeatK": "Comment utiliser cette carte gratuite", "fFeat1t": "Fonction", "fFeat1d": "Saisissez boutique, nom, fonction, contacts et choisissez une couleur parmi 4 : la carte est prête.", "fFeat2t": "Usage", "fFeat2d": "Échange de cartes, QR au comptoir, signature de messages et de chats.", "fFeat3t": "Usage à l'étranger", "fFeat3d": "Si des clients étrangers arrivent, passez les mêmes infos en carte 15 langues à l'étape suivante.", "fNeedShop": "Saisissez d'abord le nom de votre boutique.", "hCta1": "Créer ma carte gratuite →", "hTrust": "0 KRW · sans carte bancaire · sans paiement", "chatTitle": "Retouche IA en direct", "chatSub": "En ligne · modification immédiate", "chatPh": "Ex. : Change ma fonction en Directeur", "chatSend": "Envoyer", "aiHello": "C'est prêt ! Si un texte, une fonction, une couleur ou une tournure dans une autre langue vous déplaît, dites-le-moi. Je corrige tout de suite !", "aiHelloHub": "C'est prêt ! Si un texte, un nom ou un lien vous déplaît, dites-le-moi. Je corrige tout de suite !", "aiDone": "Ravi que ça vous plaise ! Un petit mot en une ligne me ferait très plaisir. Voici ce que je recommande ensuite 👇", "aiFail": "La connexion est un peu lente. Pouvez-vous répéter ? (Ex. : Passe la couleur en vert profond)", "aiApplied": "Appliqué", "aiNextHint": "Étape suivante", "aiStart": "Saisissez boutique, nom et fonction ci-dessous. Une fois terminé, je vous parle en premier !", "payMailSubj": "Confirmation de virement", "pageTitle": "Carte de visite gratuite · 0 KRW | SHORTS EVOLVE", "pageDesc": "Saisissez boutique, nom, fonction et contacts : votre carte s'affiche en direct. 0 KRW · sans paiement · contact (.vcf) et QR."}, "hi": {"langAria": "भाषा चुनें", "fTerms": "सेवा की शर्तें", "fPrivacy": "गोपनीयता नीति", "bizLine": "SHORTS EVOLVE · प्रतिनिधि: Siheon Jang · व्यवसाय पंजीकरण संख्या 601-03-37655 · ईमेल shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "मुफ़्त प्रीव्यू के बाद भुगतान · 7 दिन में मुफ़्त सुधार, पसंद न आए तो 100% रिफ़ंड · वैट शामिल", "close": "बंद करें", "payTitle": "भुगतान करें", "payNote": "भुगतान के बाद 7 दिन में मुफ़्त सुधार, पसंद न आए तो 100% रिफ़ंड · वैट शामिल", "payNaver": "Naver Pay · कार्ड से भुगतान →", "payPaypal": "PayPal से भुगतान ({usd}) →", "payOr": "या कोरियाई बैंक ट्रांसफ़र", "payBankLbl": "बैंक खाता", "payBankName": "K बैंक 100223567388 (खाताधारक: Siheon Jang)", "payBankNote": "ट्रांसफ़र के बाद अपना नाम और भेजने वाले का नाम बताएँ — पुष्टि होते ही हम शुरू कर देंगे।", "payCopy": "कॉपी", "payCopied": "कॉपी हो गया ✓", "payMail": "भुगतान पुष्टि ईमेल भेजें →", "payBiz": "व्यवसाय पंजीकरण संख्या 601-03-37655 · टैक्स इनवॉइस उपलब्ध", "payDone": "आपका भुगतान जाँचा जा रहा है। भुगतान के बाद नीचे अगले चरण पर जाएँ।", "fShop": "दुकान का नाम", "fShopPh": "जैसे: मेरी दुकान का नाम", "fName": "आपका नाम", "fNamePh": "जैसे: राहुल शर्मा", "fRole": "पद", "fRolePh": "जैसे: मालिक · निदेशक · कलाकार", "fTheme": "कार्ड का रंग", "thLight": "हल्का हरा", "thDeep": "गहरा हरा", "thCream": "क्रीम गोल्ड", "thPink": "हल्का गुलाबी", "fPhone": "फ़ोन (वैकल्पिक)", "fPhonePh": "010-0000-0000", "fEmail": "ईमेल (वैकल्पिक)", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk (वैकल्पिक)", "fKakaoPh": "@mykakao", "fInsta": "Instagram (वैकल्पिक)", "fInstaPh": "@my_insta", "fMetaTitle": "मुफ़्त विज़िटिंग कार्ड · 0 वॉन | SHORTS EVOLVE", "fMetaDesc": "दुकान, नाम, पद, संपर्क डालें — कार्ड लाइव बनता है। 0 वॉन · कोई भुगतान नहीं · संपर्क (.vcf) और QR सेव करें।", "fBadge": "चरण 1 · मुफ़्त कार्ड · 0 वॉन", "fH1": "एक मिनट में मुफ़्त विज़िटिंग कार्ड", "fSub": "दुकान का नाम, अपना नाम और पद डालें — ऊपर फ़्रेम का कार्ड लाइव भरता जाएगा।", "fHint": "टाइप करते ही ऊपर कार्ड लाइव बदलता है · 0 वॉन · कोई भुगतान नहीं", "fEmpty": "दुकान का नाम डालें और आपका कार्ड यहाँ दिखेगा।", "fSaveBtn": "1 भाषा कार्ड मुफ़्त सेव करें · 0 वॉन", "fSaveHint": "कोई भुगतान विंडो नहीं · कार्ड की जानकारी नहीं · 0 वॉन", "fVcf": "संपर्क (.vcf) सेव करें", "fImg": "कार्ड इमेज सेव करें", "fQrBtn": "QR कोड देखें", "fShare": "शेयर करें", "fQrTitle": "QR कोड — फ़ोन से स्कैन करें, संपर्क सेव हो जाएगा", "fShareOk": "शेयर लिंक कॉपी हो गया ✓", "fSaved": "मुफ़्त कार्ड सेव हो गया ✓", "fNext": "यह कार्ड 15 भाषाओं में भी बदलें? →", "fNextCheck": "मुफ़्त AI सुझाव रिपोर्ट भी लें? →", "fFeatK": "यह मुफ़्त कार्ड कैसे काम आएगा", "fFeat1t": "क्या करता है", "fFeat1d": "दुकान, नाम, पद, संपर्क डालें और 4 रंगों में से चुनें — कार्ड तुरंत तैयार।", "fFeat2t": "कहाँ काम आएगा", "fFeat2d": "कार्ड बाँटना, काउंटर QR, मैसेज और चैट के सिग्नेचर में।", "fFeat3t": "विदेश में उपयोग", "fFeat3d": "विदेशी ग्राहक आएँ तो अगले चरण में वही जानकारी 15 भाषा कार्ड बना दें।", "fNeedShop": "पहले दुकान का नाम डालें।", "hCta1": "मुफ़्त कार्ड बनाएँ →", "hTrust": "0 वॉन · कार्ड की जानकारी नहीं · कोई भुगतान नहीं", "chatTitle": "AI लाइव एडिट", "chatSub": "ऑनलाइन · तुरंत बदलाव", "chatPh": "जैसे: पद को डायरेक्टर कर दो", "chatSend": "भेजें", "aiHello": "तैयार है! टेक्स्ट, पद, रंग या किसी दूसरी भाषा के शब्द में कुछ ठीक न लगे तो बेझिझक बताइए। मैं तुरंत ठीक कर दूँगा!", "aiHelloHub": "तैयार है! टेक्स्ट, नाम या किसी लिंक में कुछ ठीक न लगे तो बताइए। मैं तुरंत ठीक कर दूँगा!", "aiDone": "बहुत अच्छा कि यह पसंद आया! एक छोटी लाइन की राय मेरे लिए बहुत मायने रखेगी। आगे मैं यह सुझाता हूँ 👇", "aiFail": "अभी कनेक्शन थोड़ा धीमा है। क्या दोबारा कहेंगे? (जैसे: रंग गहरा हरा कर दो)", "aiApplied": "लागू हुआ", "aiNextHint": "अगला चरण", "aiStart": "नीचे दुकान, नाम और पद भरें। पूरा होते ही मैं पहले बात करूँगा!", "payMailSubj": "भुगतान पुष्टि", "pageTitle": "मुफ़्त विज़िटिंग कार्ड · 0 वॉन | SHORTS EVOLVE", "pageDesc": "दुकान, नाम, पद, संपर्क डालें — कार्ड लाइव बनता है। 0 वॉन · कोई भुगतान नहीं · संपर्क (.vcf) और QR सेव करें।"}, "de": {"langAria": "Sprache wählen", "fTerms": "Nutzungsbedingungen", "fPrivacy": "Datenschutzerklärung", "bizLine": "SHORTS EVOLVE · Inhaber: Siheon Jang · Handelsregisternr. 601-03-37655 · E-Mail shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "Kostenlose Vorschau, dann zahlen · kostenlose Korrekturen in 7 Tagen, sonst 100 % Rückerstattung · inkl. MwSt.", "close": "Schließen", "payTitle": "Jetzt bezahlen", "payNote": "Kostenlose Korrekturen in 7 Tagen, sonst 100 % Rückerstattung nach Zahlung · inkl. MwSt.", "payNaver": "Mit Naver Pay · Karte zahlen →", "payPaypal": "Mit PayPal zahlen ({usd}) →", "payOr": "oder koreanische Überweisung", "payBankLbl": "Bankkonto", "payBankName": "K Bank 100223567388 (Inhaber: Siheon Jang)", "payBankNote": "Nach der Überweisung Name und Absendernamen senden — wir starten sofort nach Bestätigung.", "payCopy": "Kopieren", "payCopied": "Kopiert ✓", "payMail": "Überweisungsbestätigung mailen →", "payBiz": "Handelsregisternr. 601-03-37655 · Rechnung möglich", "payDone": "Ihre Zahlung wird geprüft. Nach der Zahlung geht es unten mit dem nächsten Schritt weiter.", "fShop": "Ladenname", "fShopPh": "z. B. Name meines Ladens", "fName": "Ihr Name", "fNamePh": "z. B. Anna Müller", "fRole": "Titel", "fRolePh": "z. B. Inhaber · Direktor · Künstler", "fTheme": "Kartenfarbe", "thLight": "Hellgrün", "thDeep": "Tiefgrün", "thCream": "Cremegold", "thPink": "Zartrosa", "fPhone": "Telefon (optional)", "fPhonePh": "010-0000-0000", "fEmail": "E-Mail (optional)", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk (optional)", "fKakaoPh": "@mykakao", "fInsta": "Instagram (optional)", "fInstaPh": "@my_insta", "fMetaTitle": "Visitenkarte kostenlos · 0 KRW | SHORTS EVOLVE", "fMetaDesc": "Laden, Name, Titel und Kontakte eingeben – die Karte erscheint live. 0 KRW · keine Zahlung · Kontakt (.vcf) und QR speichern.", "fBadge": "Schritt 1 · Kostenlose Karte · 0 KRW", "fH1": "Ihre kostenlose Visitenkarte in einer Minute", "fSub": "Ladenname, Name und Titel eingeben – die Karte im Rahmen oben füllt sich live.", "fHint": "Die Karte oben ändert sich live beim Tippen · 0 KRW · keine Zahlung", "fEmpty": "Ladenname eingeben – hier erscheint Ihre Karte.", "fSaveBtn": "Meine 1-Sprachen-Karte kostenlos speichern", "fSaveHint": "Kein Zahlungsfenster · keine Kartendaten · 0 KRW", "fVcf": "Kontakt (.vcf) speichern", "fImg": "Kartenbild speichern", "fQrBtn": "QR-Code anzeigen", "fShare": "Teilen", "fQrTitle": "QR-Code — mit dem Handy scannen und Ihren Kontakt speichern", "fShareOk": "Teilen-Link kopiert ✓", "fSaved": "Ihre kostenlose Karte ist gespeichert ✓", "fNext": "Diese Karte auch in 15 Sprachen? →", "fNextCheck": "Auch einen kostenlosen KI-Empfehlungsbericht erhalten? →", "fFeatK": "So nutzen Sie diese kostenlose Karte", "fFeat1t": "Funktion", "fFeat1d": "Laden, Name, Titel, Kontakte eingeben und eine von 4 Farben wählen – Karte sofort fertig.", "fFeat2t": "Einsatz", "fFeat2d": "Visitenkartentausch, QR an der Theke, Signatur in Nachrichten und Chats.", "fFeat3t": "Im Ausland", "fFeat3d": "Kommen internationale Gäste, schalten Sie dieselben Daten im nächsten Schritt auf 15 Sprachen um.", "fNeedShop": "Bitte zuerst den Ladenname eingeben.", "hCta1": "Kostenlose Karte erstellen →", "hTrust": "0 KRW · keine Kartendaten · keine Zahlung", "chatTitle": "KI-Live-Änderung", "chatSub": "Online · sofort angepasst", "chatPh": "z. B. Titel in Direktor ändern", "chatSend": "Senden", "aiHello": "Fertig! Wenn Ihnen Text, Titel, Farbe oder eine Formulierung in einer anderen Sprache nicht gefällt, sagen Sie es einfach. Ich ändere es sofort!", "aiHelloHub": "Fertig! Wenn Ihnen Text, Name oder ein Link nicht gefällt, sagen Sie es einfach. Ich ändere es sofort!", "aiDone": "Schön, dass es Ihnen gefällt! Ein kurzer Kommentar in einer Zeile wäre toll. Das empfehle ich als Nächstes 👇", "aiFail": "Die Verbindung ist gerade langsam. Können Sie das noch einmal sagen? (z. B. Farbe auf Tiefgrün ändern)", "aiApplied": "Übernommen", "aiNextHint": "Nächster Schritt", "aiStart": "Tragen Sie unten Laden, Name und Titel ein. Sobald es fertig ist, spreche ich Sie zuerst an!", "payMailSubj": "Überweisungsbestätigung", "pageTitle": "Visitenkarte kostenlos · 0 KRW | SHORTS EVOLVE", "pageDesc": "Laden, Name, Titel und Kontakte eingeben – die Karte erscheint live. 0 KRW · keine Zahlung · Kontakt (.vcf) und QR speichern."}, "ar": {"langAria": "اختر اللغة", "fTerms": "شروط الاستخدام", "fPrivacy": "سياسة الخصوصية", "bizLine": "SHORTS EVOLVE · الممثل: Siheon Jang · رقم السجل 601-03-37655 · البريد shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "معاينة مجانية ثم الدفع · تعديل مجاني خلال 7 أيام واسترداد 100% · شامل الضريبة", "close": "إغلاق", "payTitle": "ادفع الآن", "payNote": "تعديل مجاني خلال 7 أيام واسترداد 100% بعد الدفع · شامل الضريبة", "payNaver": "الدفع بـ Naver Pay · البطاقة →", "payPaypal": "الدفع عبر PayPal ({usd}) →", "payOr": "أو تحويل بنكي كوري", "payBankLbl": "الحساب البنكي", "payBankName": "K Bank 100223567388 (صاحب الحساب: Siheon Jang)", "payBankNote": "بعد التحويل أرسل اسمك واسم المُحوِّل — نبدأ فور التأكيد.", "payCopy": "نسخ", "payCopied": "تم النسخ ✓", "payMail": "أرسل بريد تأكيد التحويل →", "payBiz": "رقم السجل 601-03-37655 · فاتورة ضريبية متاحة", "payDone": "نتحقق من الدفع. بعد الدفع تابع إلى الخطوة التالية أدناه.", "fShop": "اسم المتجر", "fShopPh": "مثال: اسم متجري", "fName": "اسمك", "fNamePh": "مثال: أحمد علي", "fRole": "المسمّى", "fRolePh": "مثال: المالك · مدير · فنان", "fTheme": "لون البطاقة", "thLight": "أخضر فاتح", "thDeep": "أخضر داكن", "thCream": "كريمي ذهبي", "thPink": "وردي ناعم", "fPhone": "الهاتف (اختياري)", "fPhonePh": "010-0000-0000", "fEmail": "البريد (اختياري)", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk (اختياري)", "fKakaoPh": "@mykakao", "fInsta": "إنستغرام (اختياري)", "fInstaPh": "@my_insta", "fMetaTitle": "بطاقة زيارة مجانية · 0 وون | SHORTS EVOLVE", "fMetaDesc": "اكتب المتجر والاسم والمسمّى وجهات الاتصال — البطاقة تظهر مباشرة. 0 وون · بلا دفع · حفظ جهة الاتصال (.vcf) و QR.", "fBadge": "الخطوة 1 · البطاقة المجانية · 0 وون", "fH1": "بطاقتك المجانية في دقيقة", "fSub": "اكتب اسم المتجر واسمك ومسمّاك — تمتلئ بطاقة الإطار أعلاه مباشرة.", "fHint": "تتغير البطاقة أعلاه مباشرة أثناء الكتابة · 0 وون · بلا دفع", "fEmpty": "اكتب اسم متجرك وستظهر بطاقتك هنا.", "fSaveBtn": "احفظ بطاقة بلغة واحدة مجانًا · 0 وون", "fSaveHint": "لا نافذة دفع · بلا بطاقة بنكية · 0 وون", "fVcf": "حفظ جهة الاتصال (.vcf)", "fImg": "حفظ صورة البطاقة", "fQrBtn": "عرض رمز QR", "fShare": "مشاركة", "fQrTitle": "رمز QR — امسحه بالهاتف لحفظ جهة الاتصال", "fShareOk": "تم نسخ رابط المشاركة ✓", "fSaved": "تم حفظ بطاقتك المجانية ✓", "fNext": "هل تجرّب هذه البطاقة بـ15 لغة أيضًا؟ →", "fNextCheck": "هل تريد تقرير توصية AI مجانيًا أيضًا؟ →", "fFeatK": "كيف تستخدم هذه البطاقة المجانية", "fFeat1t": "الوظيفة", "fFeat1d": "اكتب المتجر والاسم والمسمّى وجهات الاتصال واختر لونًا من 4 — بطاقة جاهزة.", "fFeat2t": "الاستخدام", "fFeat2d": "تبادل البطاقات، QR على الكاونتر، توقيع الرسائل والمحادثات.", "fFeat3t": "الاستخدام بالخارج", "fFeat3d": "إن جاء زوار أجانب حوّل البيانات نفسها إلى بطاقة بـ15 لغة في الخطوة التالية.", "fNeedShop": "اكتب اسم المتجر أولًا.", "hCta1": "اصنع بطاقتي المجانية →", "hTrust": "0 وون · بلا بطاقة بنكية · بلا دفع", "chatTitle": "تعديل مباشر بالذكاء الاصطناعي", "chatSub": "متصل · التعديل فورًا", "chatPh": "مثال: غيّر المسمّى إلى مدير", "chatSend": "إرسال", "aiHello": "جاهزة! إن لم يعجبك أي نص أو مسمّى أو لون أو عبارة بلغة أخرى فأخبرني، وسأعدّلها فورًا!", "aiHelloHub": "جاهز! إن لم يعجبك أي نص أو اسم أو رابط فأخبرني، وسأعدّله فورًا!", "aiDone": "يسعدني أنه أعجبك! تعليق قصير في سطر واحد يعني لي الكثير. وهذا ما أنصح به تاليًا 👇", "aiFail": "الاتصال بطيء قليلًا الآن. هل تعيد ما قلته؟ (مثال: اجعل اللون أخضر داكنًا)", "aiApplied": "تم التطبيق", "aiNextHint": "الخطوة التالية", "aiStart": "اكتب المتجر والاسم والمسمّى أدناه. عند الاكتمال سأبدأ أنا بالكلام أولًا!", "payMailSubj": "تأكيد التحويل", "pageTitle": "بطاقة زيارة مجانية · 0 وون | SHORTS EVOLVE", "pageDesc": "اكتب المتجر والاسم والمسمّى وجهات الاتصال — البطاقة تظهر مباشرة. 0 وون · بلا دفع · حفظ جهة الاتصال (.vcf) و QR."}, "pt": {"langAria": "Escolher idioma", "fTerms": "Termos de uso", "fPrivacy": "Política de privacidade", "bizLine": "SHORTS EVOLVE · Representante: Siheon Jang · Nº de registro 601-03-37655 · E-mail shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "Prévia grátis e depois paga · correções grátis em 7 dias, reembolso de 100% se não gostar · IVA incluído", "close": "Fechar", "payTitle": "Pagar agora", "payNote": "Correções grátis em 7 dias, reembolso de 100% se não gostar após o pagamento · IVA incluído", "payNaver": "Pagar com Naver Pay · cartão →", "payPaypal": "Pagar com PayPal ({usd}) →", "payOr": "ou transferência bancária (Coreia)", "payBankLbl": "Conta bancária", "payBankName": "K Bank 100223567388 (titular: Siheon Jang)", "payBankNote": "Após transferir, envie seu nome e o do remetente: começamos assim que confirmado.", "payCopy": "Copiar", "payCopied": "Copiado ✓", "payMail": "Enviar e-mail de confirmação →", "payBiz": "Nº de registro 601-03-37655 · nota fiscal disponível", "payDone": "Verificando seu pagamento. Após pagar, continue no próximo passo abaixo.", "fShop": "Nome da loja", "fShopPh": "Ex.: Nome da minha loja", "fName": "Seu nome", "fNamePh": "Ex.: Ana Souza", "fRole": "Cargo", "fRolePh": "Ex.: Proprietário · Diretor · Artista", "fTheme": "Cor do cartão", "thLight": "Verde claro", "thDeep": "Verde profundo", "thCream": "Creme dourado", "thPink": "Rosa suave", "fPhone": "Telefone (opcional)", "fPhonePh": "010-0000-0000", "fEmail": "E-mail (opcional)", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk (opcional)", "fKakaoPh": "@mykakao", "fInsta": "Instagram (opcional)", "fInstaPh": "@my_insta", "fMetaTitle": "Cartão de visita grátis · 0 KRW | SHORTS EVOLVE", "fMetaDesc": "Digite loja, nome, cargo e contatos: o cartão aparece ao vivo. 0 KRW · sem pagamento · salve contato (.vcf) e QR.", "fBadge": "Passo 1 · Cartão grátis · 0 KRW", "fH1": "Seu cartão de visita grátis em 1 minuto", "fSub": "Digite o nome da loja, seu nome e cargo: o cartão no quadro acima se preenche ao vivo.", "fHint": "O cartão acima muda ao vivo enquanto você digita · 0 KRW · sem pagamento", "fEmpty": "Digite o nome da loja e seu cartão aparece aqui.", "fSaveBtn": "Salvar meu cartão em 1 idioma · grátis", "fSaveHint": "Sem janela de pagamento · sem dados de cartão · 0 KRW", "fVcf": "Salvar contato (.vcf)", "fImg": "Salvar imagem do cartão", "fQrBtn": "Ver código QR", "fShare": "Compartilhar", "fQrTitle": "Código QR — escaneie com o celular para salvar seu contato", "fShareOk": "Link de compartilhamento copiado ✓", "fSaved": "Seu cartão grátis foi salvo ✓", "fNext": "E este cartão em 15 idiomas? →", "fNextCheck": "Quer também um relatório de recomendação IA grátis? →", "fFeatK": "Como usar este cartão grátis", "fFeat1t": "Função", "fFeat1d": "Digite loja, nome, cargo, contatos e escolha uma das 4 cores: cartão pronto.", "fFeat2t": "Onde usar", "fFeat2d": "Troca de cartões, QR no balcão, assinatura de mensagens e chats.", "fFeat3t": "Uso no exterior", "fFeat3d": "Se chegarem clientes estrangeiros, no próximo passo os mesmos dados viram cartão em 15 idiomas.", "fNeedShop": "Digite primeiro o nome da loja.", "hCta1": "Criar meu cartão grátis →", "hTrust": "0 KRW · sem dados de cartão · sem pagamento", "chatTitle": "Edição ao vivo com IA", "chatSub": "Online · alteração na hora", "chatPh": "Ex.: Troque o cargo para Diretor", "chatSend": "Enviar", "aiHello": "Pronto! Se algo não agradar — texto, cargo, cor ou uma frase em outro idioma — é só falar. Eu corrijo na hora!", "aiHelloHub": "Pronto! Se algo não agradar — texto, nome ou um link — é só falar. Eu corrijo na hora!", "aiDone": "Que bom que você gostou! Um comentário curto de uma linha ajuda muito. A seguir, recomendo isto 👇", "aiFail": "A conexão está lenta agora. Pode repetir? (Ex.: Mude a cor para verde profundo)", "aiApplied": "Aplicado", "aiNextHint": "Próximo passo", "aiStart": "Preencha loja, nome e cargo abaixo. Quando ficar pronto, eu falo primeiro!", "payMailSubj": "Confirmação de transferência", "pageTitle": "Cartão de visita grátis · 0 KRW | SHORTS EVOLVE", "pageDesc": "Digite loja, nome, cargo e contatos: o cartão aparece ao vivo. 0 KRW · sem pagamento · salve contato (.vcf) e QR."}, "it": {"langAria": "Scegli la lingua", "fTerms": "Termini di servizio", "fPrivacy": "Informativa sulla privacy", "bizLine": "SHORTS EVOLVE · Titolare: Siheon Jang · N. registrazione 601-03-37655 · E-mail shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "Anteprima gratuita e poi paghi · modifiche gratuite entro 7 giorni, rimborso del 100% se non ti piace · IVA inclusa", "close": "Chiudi", "payTitle": "Paga ora", "payNote": "Modifiche gratuite entro 7 giorni, rimborso del 100% se non ti piace dopo il pagamento · IVA inclusa", "payNaver": "Paga con Naver Pay · carta →", "payPaypal": "Paga con PayPal ({usd}) →", "payOr": "o bonifico bancario (Corea)", "payBankLbl": "Conto bancario", "payBankName": "K Bank 100223567388 (titolare: Siheon Jang)", "payBankNote": "Dopo il bonifico invia nome e nome del mittente: iniziamo appena confermato.", "payCopy": "Copia", "payCopied": "Copiato ✓", "payMail": "Invia email di conferma bonifico →", "payBiz": "N. registrazione 601-03-37655 · fattura disponibile", "payDone": "Stiamo verificando il pagamento. Dopo il pagamento continua al passaggio successivo.", "fShop": "Nome del negozio", "fShopPh": "Es.: Nome del mio negozio", "fName": "Il tuo nome", "fNamePh": "Es.: Marco Rossi", "fRole": "Ruolo", "fRolePh": "Es.: Titolare · Direttore · Artista", "fTheme": "Colore del biglietto", "thLight": "Verde chiaro", "thDeep": "Verde profondo", "thCream": "Crema oro", "thPink": "Rosa tenue", "fPhone": "Telefono (facoltativo)", "fPhonePh": "010-0000-0000", "fEmail": "E-mail (facoltativo)", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk (facoltativo)", "fKakaoPh": "@mykakao", "fInsta": "Instagram (facoltativo)", "fInstaPh": "@my_insta", "fMetaTitle": "Biglietto da visita gratuito · 0 KRW | SHORTS EVOLVE", "fMetaDesc": "Scrivi negozio, nome, ruolo e contatti: il biglietto appare in diretta. 0 KRW · senza pagamento · salva contatto (.vcf) e QR.", "fBadge": "Passaggio 1 · Biglietto gratuito · 0 KRW", "fH1": "Il tuo biglietto gratuito in un minuto", "fSub": "Scrivi il nome del negozio, il tuo nome e il ruolo: il biglietto nel riquadro sopra si riempie in diretta.", "fHint": "Il biglietto sopra cambia in diretta mentre scrivi · 0 KRW · senza pagamento", "fEmpty": "Scrivi il nome del negozio e il tuo biglietto appare qui.", "fSaveBtn": "Salva il mio biglietto in 1 lingua · gratis", "fSaveHint": "Nessuna finestra di pagamento · nessuna carta · 0 KRW", "fVcf": "Salva contatto (.vcf)", "fImg": "Salva immagine del biglietto", "fQrBtn": "Mostra codice QR", "fShare": "Condividi", "fQrTitle": "Codice QR — inquadralo con il telefono per salvare il contatto", "fShareOk": "Link di condivisione copiato ✓", "fSaved": "Il tuo biglietto gratuito è stato salvato ✓", "fNext": "Proviamo questo biglietto anche in 15 lingue? →", "fNextCheck": "Vuoi anche un report di raccomandazione IA gratuito? →", "fFeatK": "Come usare questo biglietto gratuito", "fFeat1t": "Funzione", "fFeat1d": "Scrivi negozio, nome, ruolo, contatti e scegli uno dei 4 colori: biglietto pronto.", "fFeat2t": "Uso", "fFeat2d": "Scambio di biglietti, QR al bancone, firma di messaggi e chat.", "fFeat3t": "Uso all'estero", "fFeat3d": "Se arrivano clienti esteri, nel passaggio successivo gli stessi dati diventano biglietto in 15 lingue.", "fNeedShop": "Inserisci prima il nome del negozio.", "hCta1": "Crea il mio biglietto gratis →", "hTrust": "0 KRW · nessuna carta · nessun pagamento", "chatTitle": "Modifica live con IA", "chatSub": "Online · modifica subito", "chatPh": "Es.: Cambia il ruolo in Direttore", "chatSend": "Invia", "aiHello": "Fatto! Se qualcosa non ti convince — testo, ruolo, colore o una frase in un'altra lingua — dimmelo. Correggo subito!", "aiHelloHub": "Fatto! Se qualcosa non ti convince — testo, nome o un link — dimmelo. Correggo subito!", "aiDone": "Che bello che ti piaccia! Un breve commento di una riga mi farebbe molto piacere. Ecco cosa ti consiglio dopo 👇", "aiFail": "La connessione è lenta in questo momento. Puoi ripetere? (Es.: Cambia il colore in verde profondo)", "aiApplied": "Applicato", "aiNextHint": "Passaggio successivo", "aiStart": "Inserisci negozio, nome e ruolo qui sotto. Quando è completo, ti parlo io per primo!", "payMailSubj": "Conferma pagamento", "pageTitle": "Biglietto da visita gratuito · 0 KRW | SHORTS EVOLVE", "pageDesc": "Scrivi negozio, nome, ruolo e contatti: il biglietto appare in diretta. 0 KRW · senza pagamento · salva contatto (.vcf) e QR."}, "th": {"langAria": "เลือกภาษา", "fTerms": "ข้อกำหนดการใช้งาน", "fPrivacy": "นโยบายความเป็นส่วนตัว", "bizLine": "SHORTS EVOLVE · ผู้แทน Siheon Jang · เลขทะเบียน 601-03-37655 · อีเมล shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "ดูตัวอย่างฟรีก่อนแล้วค่อยจ่าย · แก้ไขฟรีภายใน 7 วัน ไม่พอใจคืนเงิน 100% · รวม VAT", "close": "ปิด", "payTitle": "ชำระเงิน", "payNote": "แก้ไขฟรีภายใน 7 วัน ไม่พอใจคืนเงิน 100% หลังชำระ · รวม VAT", "payNaver": "จ่ายด้วย Naver Pay · บัตร →", "payPaypal": "จ่ายด้วย PayPal ({usd}) →", "payOr": "หรือโอนผ่านธนาคาร (เกาหลี)", "payBankLbl": "บัญชีธนาคาร", "payBankName": "K Bank 100223567388 (ชื่อบัญชี: Siheon Jang)", "payBankNote": "หลังโอนแล้วแจ้งชื่อและชื่อผู้โอน เราจะเริ่มทันทีที่ยืนยัน", "payCopy": "คัดลอก", "payCopied": "คัดลอกแล้ว ✓", "payMail": "ส่งอีเมลยืนยันการโอน →", "payBiz": "เลขทะเบียน 601-03-37655 · ออกใบกำกับภาษีได้", "payDone": "กำลังตรวจสอบการชำระเงิน หลังชำระแล้วไปต่อขั้นถัดไปด้านล่าง", "fShop": "ชื่อร้าน", "fShopPh": "เช่น ชื่อร้านของฉัน", "fName": "ชื่อของคุณ", "fNamePh": "เช่น สมชาย ใจดี", "fRole": "ตำแหน่ง", "fRolePh": "เช่น เจ้าของ · ผู้อำนวยการ · ศิลปิน", "fTheme": "สีของนามบัตร", "thLight": "เขียวอ่อน", "thDeep": "เขียวเข้ม", "thCream": "ครีมโกลด์", "thPink": "ชมพูอ่อน", "fPhone": "โทรศัพท์ (ไม่บังคับ)", "fPhonePh": "010-0000-0000", "fEmail": "อีเมล (ไม่บังคับ)", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk (ไม่บังคับ)", "fKakaoPh": "@mykakao", "fInsta": "Instagram (ไม่บังคับ)", "fInstaPh": "@my_insta", "fMetaTitle": "ทำนามบัตรฟรี · 0 วอน | SHORTS EVOLVE", "fMetaDesc": "ใส่ชื่อร้าน ชื่อ ตำแหน่ง และช่องทางติดต่อ นามบัตรขึ้นเรียลไทม์ 0 วอน · ไม่มีค่าใช้จ่าย · บันทึกผู้ติดต่อ (.vcf) และ QR", "fBadge": "ขั้นที่ 1 · นามบัตรฟรี · 0 วอน", "fH1": "นามบัตรฟรีของคุณเสร็จใน 1 นาที", "fSub": "ใส่ชื่อร้าน ชื่อ และตำแหน่ง นามบัตรในกรอบด้านบนจะเติมให้ทันที", "fHint": "พิมพ์แล้วนามบัตรด้านบนเปลี่ยนทันที · 0 วอน · ไม่มีค่าใช้จ่าย", "fEmpty": "ใส่ชื่อร้าน แล้วนามบัตรจะขึ้นที่นี่", "fSaveBtn": "บันทึกนามบัตร 1 ภาษา ฟรี · 0 วอน", "fSaveHint": "ไม่มีหน้าต่างชำระเงิน · ไม่ต้องใช้บัตร · 0 วอน", "fVcf": "บันทึกผู้ติดต่อ (.vcf)", "fImg": "บันทึกรูปนามบัตร", "fQrBtn": "ดูคิวอาร์โค้ด", "fShare": "แชร์", "fQrTitle": "คิวอาร์โค้ด — สแกนด้วยมือถือเพื่อบันทึกผู้ติดต่อ", "fShareOk": "คัดลอกลิงก์แชร์แล้ว ✓", "fSaved": "บันทึกนามบัตรฟรีแล้ว ✓", "fNext": "ลองเปลี่ยนนามบัตรนี้เป็น 15 ภาษาดูไหม? →", "fNextCheck": "รับรายงานแนะนำ AI ฟรีด้วยไหม? →", "fFeatK": "นามบัตรฟรีนี้ใช้อย่างไร", "fFeat1t": "ฟังก์ชัน", "fFeat1d": "ใส่ชื่อร้าน ชื่อ ตำแหน่ง ช่องทางติดต่อ และเลือก 1 ใน 4 สี นามบัตรเสร็จทันที", "fFeat2t": "การใช้งาน", "fFeat2d": "แลกนามบัตร, QR หน้าเคาน์เตอร์, ลายเซ็นในข้อความและแชต", "fFeat3t": "ใช้ต่างประเทศ", "fFeat3d": "มีลูกค้าต่างชาติ ขั้นถัดไปข้อมูลเดิมเปลี่ยนเป็นนามบัตร 15 ภาษา", "fNeedShop": "กรุณาใส่ชื่อร้านก่อน", "hCta1": "ทำนามบัตรฟรี →", "hTrust": "0 วอน · ไม่ต้องใช้บัตร · ไม่มีค่าใช้จ่าย", "chatTitle": "AI แก้ไขเรียลไทม์", "chatSub": "ออนไลน์ · แก้ให้ทันที", "chatPh": "เช่น เปลี่ยนตำแหน่งเป็นผู้อำนวยการ", "chatSend": "ส่ง", "aiHello": "เสร็จแล้ว! ถ้าข้อความ ตำแหน่ง สี หรือสำนวนภาษาอื่นไม่ถูกใจ บอกได้เลยครับ ผมแก้ให้ทันที!", "aiHelloHub": "เสร็จแล้ว! ถ้าข้อความ ชื่อ หรือลิงก์ไม่ถูกใจ บอกได้เลยครับ ผมแก้ให้ทันที!", "aiDone": "ดีใจที่ชอบครับ! ฝากคอมเมนต์สั้น ๆ สักบรรทัดจะขอบคุณมากครับ ต่อไปขอแนะนำสิ่งนี้ 👇", "aiFail": "ตอนนี้การเชื่อมต่อช้าเล็กน้อย พูดอีกครั้งได้ไหม? (เช่น เปลี่ยนสีเป็นเขียวเข้ม)", "aiApplied": "อัปเดตแล้ว", "aiNextHint": "ขั้นถัดไป", "aiStart": "กรอกชื่อร้าน ชื่อ และตำแหน่งด้านล่างให้ครบ เสร็จแล้วผมจะทักก่อนเลย!", "payMailSubj": "ยืนยันการโอน", "pageTitle": "ทำนามบัตรฟรี · 0 วอน | SHORTS EVOLVE", "pageDesc": "ใส่ชื่อร้าน ชื่อ ตำแหน่ง และช่องทางติดต่อ นามบัตรขึ้นเรียลไทม์ 0 วอน · ไม่มีค่าใช้จ่าย · บันทึกผู้ติดต่อ (.vcf) และ QR"}, "id": {"langAria": "Pilih bahasa", "fTerms": "Ketentuan layanan", "fPrivacy": "Kebijakan privasi", "bizLine": "SHORTS EVOLVE · Perwakilan: Siheon Jang · No. registrasi 601-03-37655 · Email shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "Pratinjau gratis lalu bayar · revisi gratis dalam 7 hari, tidak puas uang kembali 100% · termasuk PPN", "close": "Tutup", "payTitle": "Bayar sekarang", "payNote": "Revisi gratis dalam 7 hari, tidak puas uang kembali 100% setelah bayar · termasuk PPN", "payNaver": "Bayar dengan Naver Pay · kartu →", "payPaypal": "Bayar dengan PayPal ({usd}) →", "payOr": "atau transfer bank (Korea)", "payBankLbl": "Rekening bank", "payBankName": "K Bank 100223567388 (pemilik: Siheon Jang)", "payBankNote": "Setelah transfer, kirim nama dan nama pengirim — kami mulai begitu dikonfirmasi.", "payCopy": "Salin", "payCopied": "Tersalin ✓", "payMail": "Kirim email konfirmasi transfer →", "payBiz": "No. registrasi 601-03-37655 · faktur pajak tersedia", "payDone": "Kami sedang mengecek pembayaran Anda. Setelah membayar, lanjut ke langkah berikutnya.", "fShop": "Nama toko", "fShopPh": "mis. Nama toko saya", "fName": "Nama Anda", "fNamePh": "mis. Budi Santoso", "fRole": "Jabatan", "fRolePh": "mis. Pemilik · Direktur · Seniman", "fTheme": "Warna kartu", "thLight": "Hijau muda", "thDeep": "Hijau tua", "thCream": "Krem emas", "thPink": "Merah muda lembut", "fPhone": "Telepon (opsional)", "fPhonePh": "010-0000-0000", "fEmail": "Email (opsional)", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk (opsional)", "fKakaoPh": "@mykakao", "fInsta": "Instagram (opsional)", "fInstaPh": "@my_insta", "fMetaTitle": "Kartu nama gratis · 0 KRW | SHORTS EVOLVE", "fMetaDesc": "Isi toko, nama, jabatan, kontak — kartu muncul langsung. 0 KRW · tanpa bayar · simpan kontak (.vcf) dan QR.", "fBadge": "Langkah 1 · Kartu gratis · 0 KRW", "fH1": "Kartu nama gratis Anda dalam 1 menit", "fSub": "Isi nama toko, nama, dan jabatan — kartu di bingkai atas terisi langsung.", "fHint": "Kartu di atas berubah langsung saat mengetik · 0 KRW · tanpa bayar", "fEmpty": "Isi nama toko dan kartu Anda muncul di sini.", "fSaveBtn": "Simpan kartu 1 bahasa · gratis", "fSaveHint": "Tanpa jendela pembayaran · tanpa kartu · 0 KRW", "fVcf": "Simpan kontak (.vcf)", "fImg": "Simpan gambar kartu", "fQrBtn": "Lihat kode QR", "fShare": "Bagikan", "fQrTitle": "Kode QR — pindai dengan ponsel untuk menyimpan kontak", "fShareOk": "Tautan bagikan disalin ✓", "fSaved": "Kartu gratis Anda tersimpan ✓", "fNext": "Coba kartu ini dalam 15 bahasa juga? →", "fNextCheck": "Mau juga laporan rekomendasi AI gratis? →", "fFeatK": "Cara memakai kartu gratis ini", "fFeat1t": "Fungsi", "fFeat1d": "Isi toko, nama, jabatan, kontak dan pilih 1 dari 4 warna: kartu langsung jadi.", "fFeat2t": "Penggunaan", "fFeat2d": "Bertukar kartu, QR di kasir, tanda tangan pesan dan chat.", "fFeat3t": "Pemakaian luar negeri", "fFeat3d": "Ada pelanggan asing? Di langkah berikutnya data yang sama jadi kartu 15 bahasa.", "fNeedShop": "Isi nama toko dulu.", "hCta1": "Buat kartu gratis →", "hTrust": "0 KRW · tanpa kartu · tanpa bayar", "chatTitle": "Edit langsung dengan AI", "chatSub": "Online · langsung diubah", "chatPh": "mis. Ganti jabatan jadi Direktur", "chatSend": "Kirim", "aiHello": "Selesai! Kalau ada teks, jabatan, warna, atau ungkapan bahasa lain yang kurang pas, bilang saja. Saya ubah langsung!", "aiHelloHub": "Selesai! Kalau ada teks, nama, atau tautan yang kurang pas, bilang saja. Saya ubah langsung!", "aiDone": "Senang Anda suka! Komentar singkat satu baris sangat berarti. Berikutnya saya sarankan ini 👇", "aiFail": "Koneksi sedang lambat. Bisa ulangi? (mis. Ganti warna jadi hijau tua)", "aiApplied": "Diterapkan", "aiNextHint": "Langkah berikutnya", "aiStart": "Isi toko, nama, dan jabatan di bawah. Begitu lengkap, saya akan menyapa duluan!", "payMailSubj": "Konfirmasi transfer", "pageTitle": "Kartu nama gratis · 0 KRW | SHORTS EVOLVE", "pageDesc": "Isi toko, nama, jabatan, kontak — kartu muncul langsung. 0 KRW · tanpa bayar · simpan kontak (.vcf) dan QR."}, "vi": {"langAria": "Chọn ngôn ngữ", "fTerms": "Điều khoản sử dụng", "fPrivacy": "Chính sách quyền riêng tư", "bizLine": "SHORTS EVOLVE · Người đại diện: Siheon Jang · Mã ĐKKD 601-03-37655 · Email shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "Xem thử miễn phí rồi thanh toán · sửa miễn phí trong 7 ngày, không ưng hoàn tiền 100% · đã gồm VAT", "close": "Đóng", "payTitle": "Thanh toán", "payNote": "Sửa miễn phí trong 7 ngày, không ưng hoàn tiền 100% sau thanh toán · đã gồm VAT", "payNaver": "Thanh toán bằng Naver Pay · thẻ →", "payPaypal": "Thanh toán bằng PayPal ({usd}) →", "payOr": "hoặc chuyển khoản ngân hàng (Hàn Quốc)", "payBankLbl": "Tài khoản ngân hàng", "payBankName": "K Bank 100223567388 (chủ tài khoản: Siheon Jang)", "payBankNote": "Sau khi chuyển, gửi tên và tên người chuyển — chúng tôi bắt đầu ngay khi xác nhận.", "payCopy": "Sao chép", "payCopied": "Đã sao chép ✓", "payMail": "Gửi email xác nhận chuyển khoản →", "payBiz": "Mã ĐKKD 601-03-37655 · xuất hóa đơn VAT được", "payDone": "Đang kiểm tra thanh toán. Sau khi thanh toán, tiếp tục bước kế tiếp bên dưới.", "fShop": "Tên cửa hàng", "fShopPh": "VD: Tên cửa hàng của tôi", "fName": "Tên của bạn", "fNamePh": "VD: Nguyễn Văn An", "fRole": "Chức danh", "fRolePh": "VD: Chủ cửa hàng · Giám đốc · Nghệ sĩ", "fTheme": "Màu danh thiếp", "thLight": "Xanh nhạt", "thDeep": "Xanh đậm", "thCream": "Kem vàng", "thPink": "Hồng nhạt", "fPhone": "Điện thoại (tùy chọn)", "fPhonePh": "010-0000-0000", "fEmail": "Email (tùy chọn)", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk (tùy chọn)", "fKakaoPh": "@mykakao", "fInsta": "Instagram (tùy chọn)", "fInstaPh": "@my_insta", "fMetaTitle": "Danh thiếp miễn phí · 0 KRW | SHORTS EVOLVE", "fMetaDesc": "Nhập cửa hàng, tên, chức danh, liên hệ — danh thiếp hiện ngay. 0 KRW · không thanh toán · lưu liên hệ (.vcf) và QR.", "fBadge": "Bước 1 · Danh thiếp miễn phí · 0 KRW", "fH1": "Danh thiếp miễn phí của bạn trong 1 phút", "fSub": "Nhập tên cửa hàng, tên và chức danh — danh thiếp trong khung trên điền trực tiếp.", "fHint": "Danh thiếp phía trên đổi trực tiếp khi bạn gõ · 0 KRW · không thanh toán", "fEmpty": "Nhập tên cửa hàng, danh thiếp hiện ngay tại đây.", "fSaveBtn": "Lưu danh thiếp 1 ngôn ngữ · miễn phí", "fSaveHint": "Không cửa sổ thanh toán · không cần thẻ · 0 KRW", "fVcf": "Lưu danh bạ (.vcf)", "fImg": "Lưu ảnh danh thiếp", "fQrBtn": "Xem mã QR", "fShare": "Chia sẻ", "fQrTitle": "Mã QR — quét bằng điện thoại để lưu liên hệ", "fShareOk": "Đã sao chép liên kết chia sẻ ✓", "fSaved": "Đã lưu danh thiếp miễn phí ✓", "fNext": "Đổi danh thiếp này sang 15 ngôn ngữ nhé? →", "fNextCheck": "Nhận thêm báo cáo gợi ý AI miễn phí? →", "fFeatK": "Cách dùng danh thiếp miễn phí này", "fFeat1t": "Chức năng", "fFeat1d": "Nhập cửa hàng, tên, chức danh, liên hệ và chọn 1 trong 4 màu: danh thiếp xong ngay.", "fFeat2t": "Công dụng", "fFeat2d": "Trao danh thiếp, QR ở quầy, chữ ký tin nhắn và chat.", "fFeat3t": "Dùng ở nước ngoài", "fFeat3d": "Có khách nước ngoài, bước tiếp theo dùng cùng thông tin thành danh thiếp 15 ngôn ngữ.", "fNeedShop": "Vui lòng nhập tên cửa hàng trước.", "hCta1": "Tạo danh thiếp miễn phí →", "hTrust": "0 KRW · không cần thẻ · không thanh toán", "chatTitle": "AI sửa trực tiếp", "chatSub": "Trực tuyến · sửa ngay", "chatPh": "VD: Đổi chức danh thành Giám đốc", "chatSend": "Gửi", "aiHello": "Xong rồi! Nếu chữ, chức danh, màu hay cách diễn đạt ở ngôn ngữ khác chưa vừa ý, cứ nói nhé. Tôi sửa ngay!", "aiHelloHub": "Xong rồi! Nếu chữ, tên hay liên kết chưa vừa ý, cứ nói nhé. Tôi sửa ngay!", "aiDone": "Vui quá vì bạn thích! Một dòng cảm nhận ngắn sẽ giúp tôi rất nhiều. Tiếp theo tôi gợi ý cái này 👇", "aiFail": "Kết nối hơi chậm. Bạn nhắc lại giúp nhé? (VD: Đổi màu sang xanh đậm)", "aiApplied": "Đã áp dụng", "aiNextHint": "Bước tiếp theo", "aiStart": "Nhập cửa hàng, tên và chức danh bên dưới. Khi xong, tôi sẽ chào trước!", "payMailSubj": "Xác nhận chuyển khoản", "pageTitle": "Danh thiếp miễn phí · 0 KRW | SHORTS EVOLVE", "pageDesc": "Nhập cửa hàng, tên, chức danh, liên hệ — danh thiếp hiện ngay. 0 KRW · không thanh toán · lưu liên hệ (.vcf) và QR."}, "nl": {"langAria": "Taal kiezen", "fTerms": "Gebruiksvoorwaarden", "fPrivacy": "Privacybeleid", "bizLine": "SHORTS EVOLVE · Vertegenwoordiger: Siheon Jang · Bedrijfsnr. 601-03-37655 · E-mail shortsevolve.ai@gmail.com", "copy": "© 2026 SHORTS EVOLVE · shortsevolve.com", "trust": "Gratis voorbeeld en dan betalen · gratis correcties binnen 7 dagen, 100% terugbetaling als het niet bevalt · incl. btw", "close": "Sluiten", "payTitle": "Nu betalen", "payNote": "Gratis correcties binnen 7 dagen, 100% terugbetaling als het niet bevalt na betaling · incl. btw", "payNaver": "Betalen met Naver Pay · kaart →", "payPaypal": "Betalen met PayPal ({usd}) →", "payOr": "of Koreaanse bankoverschrijving", "payBankLbl": "Bankrekening", "payBankName": "K Bank 100223567388 (houder: Siheon Jang)", "payBankNote": "Stuur na de overschrijving je naam en de naam van de verzender — we starten zodra het is bevestigd.", "payCopy": "Kopiëren", "payCopied": "Gekopieerd ✓", "payMail": "Mail bevestiging van overschrijving →", "payBiz": "Bedrijfsnr. 601-03-37655 · factuur mogelijk", "payDone": "We controleren je betaling. Ga na betaling verder met de volgende stap hieronder.", "fShop": "Winkelnaam", "fShopPh": "Bijv. Naam van mijn winkel", "fName": "Je naam", "fNamePh": "Bijv. Jan Jansen", "fRole": "Functie", "fRolePh": "Bijv. Eigenaar · Directeur · Kunstenaar", "fTheme": "Kleur van de kaart", "thLight": "Lichtgroen", "thDeep": "Diepgroen", "thCream": "Crèmegoud", "thPink": "Zachtroze", "fPhone": "Telefoon (optioneel)", "fPhonePh": "010-0000-0000", "fEmail": "E-mail (optioneel)", "fEmailPh": "name@shop.com", "fKakao": "KakaoTalk (optioneel)", "fKakaoPh": "@mykakao", "fInsta": "Instagram (optioneel)", "fInstaPh": "@my_insta", "fMetaTitle": "Gratis visitekaartje · 0 KRW | SHORTS EVOLVE", "fMetaDesc": "Vul winkel, naam, functie en contacten in: de kaart verschijnt live. 0 KRW · geen betaling · contact (.vcf) en QR opslaan.", "fBadge": "Stap 1 · Gratis kaart · 0 KRW", "fH1": "Je gratis visitekaartje in een minuut", "fSub": "Vul winkelnaam, je naam en functie in — de kaart in het kader boven vult zich live.", "fHint": "De kaart hierboven verandert live terwijl je typt · 0 KRW · geen betaling", "fEmpty": "Typ je winkelnaam en je kaart verschijnt hier.", "fSaveBtn": "Sla mijn kaart in 1 taal op · gratis", "fSaveHint": "Geen betaalvenster · geen kaartgegevens · 0 KRW", "fVcf": "Contact opslaan (.vcf)", "fImg": "Kaartafbeelding opslaan", "fQrBtn": "QR-code tonen", "fShare": "Delen", "fQrTitle": "QR-code — scan met een telefoon om je contact op te slaan", "fShareOk": "Deellink gekopieerd ✓", "fSaved": "Je gratis kaart is opgeslagen ✓", "fNext": "Deze kaart ook in 15 talen proberen? →", "fNextCheck": "Ook een gratis AI-adviesrapport ontvangen? →", "fFeatK": "Zo gebruik je dit gratis kaartje", "fFeat1t": "Functie", "fFeat1d": "Vul winkel, naam, functie, contacten in en kies een van 4 kleuren: kaart direct klaar.", "fFeat2t": "Gebruik", "fFeat2d": "Kaartjes uitwisselen, QR aan de toonbank, signatuur in berichten en chats.", "fFeat3t": "In het buitenland", "fFeat3d": "Komen er buitenlandse gasten, zet dan in de volgende stap dezelfde gegevens om naar 15 talen.", "fNeedShop": "Vul eerst de winkelnaam in.", "hCta1": "Maak mijn gratis kaart →", "hTrust": "0 KRW · geen kaartgegevens · geen betaling", "chatTitle": "Live AI-bewerking", "chatSub": "Online · direct aangepast", "chatPh": "Bijv. Verander mijn functie in Directeur", "chatSend": "Verstuur", "aiHello": "Klaar! Als er iets niet bevalt — tekst, functie, kleur of een zin in een andere taal — zeg het gerust. Ik pas het direct aan!", "aiHelloHub": "Klaar! Als er iets niet bevalt — tekst, naam of een link — zeg het gerust. Ik pas het direct aan!", "aiDone": "Fijn dat het bevalt! Een korte reactie van één regel zou me veel helpen. Dit raad ik hierna aan 👇", "aiFail": "De verbinding is even traag. Kunt u het nog eens zeggen? (Bijv. Zet de kleur op diepgroen)", "aiApplied": "Aangepast", "aiNextHint": "Volgende stap", "aiStart": "Vul hieronder winkel, naam en functie in. Zodra het klaar is, spreek ik u als eerste aan!", "payMailSubj": "Bevestiging overschrijving", "pageTitle": "Gratis visitekaartje · 0 KRW | SHORTS EVOLVE", "pageDesc": "Vul winkel, naam, functie en contacten in: de kaart verschijnt live. 0 KRW · geen betaling · contact (.vcf) en QR opslaan."}}</script>
+<script type="application/json" id="cardTxt">{"ko": {"tag15": "15개국어로 통하는 디지털 명함", "tag1": "디지털 명함 · 연락처 저장", "phone": "전화", "email": "이메일", "kakao": "카카오톡", "insta": "인스타그램", "role": "대표", "links": "내 링크", "save": "연락처 저장"}, "en": {"tag15": "A digital card that speaks 15 languages", "tag1": "Digital business card · save contact", "phone": "Call", "email": "Email", "kakao": "KakaoTalk", "insta": "Instagram", "role": "Owner", "links": "My links", "save": "Save contact"}, "ja": {"tag15": "15言語で通じるデジタル名刺", "tag1": "デジタル名刺 · 連絡先を保存", "phone": "電話", "email": "メール", "kakao": "KakaoTalk", "insta": "Instagram", "role": "代表", "links": "リンク", "save": "連絡先を保存"}, "zh": {"tag15": "15种语言通用的电子名片", "tag1": "电子名片 · 保存联系人", "phone": "电话", "email": "邮箱", "kakao": "KakaoTalk", "insta": "Instagram", "role": "负责人", "links": "我的链接", "save": "保存联系人"}, "es": {"tag15": "Una tarjeta digital que habla 15 idiomas", "tag1": "Tarjeta digital · guardar contacto", "phone": "Teléfono", "email": "Correo", "kakao": "KakaoTalk", "insta": "Instagram", "role": "Titular", "links": "Mis enlaces", "save": "Guardar contacto"}, "fr": {"tag15": "Une carte numérique qui parle 15 langues", "tag1": "Carte numérique · enregistrer le contact", "phone": "Téléphone", "email": "E-mail", "kakao": "KakaoTalk", "insta": "Instagram", "role": "Gérant", "links": "Mes liens", "save": "Enregistrer le contact"}, "hi": {"tag15": "15 भाषाओं में काम आने वाला डिजिटल कार्ड", "tag1": "डिजिटल कार्ड · संपर्क सहेजें", "phone": "फ़ोन", "email": "ईमेल", "kakao": "KakaoTalk", "insta": "Instagram", "role": "मालिक", "links": "मेरे लिंक", "save": "संपर्क सहेजें"}, "de": {"tag15": "Eine digitale Visitenkarte, die 15 Sprachen spricht", "tag1": "Digitale Visitenkarte · Kontakt speichern", "phone": "Telefon", "email": "E-Mail", "kakao": "KakaoTalk", "insta": "Instagram", "role": "Inhaber", "links": "Meine Links", "save": "Kontakt speichern"}, "ar": {"tag15": "بطاقة رقمية تتحدث 15 لغة", "tag1": "بطاقة رقمية · حفظ جهة الاتصال", "phone": "هاتف", "email": "البريد", "kakao": "KakaoTalk", "insta": "إنستغرام", "role": "المالك", "links": "روابطي", "save": "حفظ جهة الاتصال"}, "pt": {"tag15": "Um cartão digital que fala 15 idiomas", "tag1": "Cartão digital · salvar contato", "phone": "Telefone", "email": "E-mail", "kakao": "KakaoTalk", "insta": "Instagram", "role": "Proprietário", "links": "Meus links", "save": "Salvar contato"}, "it": {"tag15": "Un biglietto digitale che parla 15 lingue", "tag1": "Biglietto digitale · salva contatto", "phone": "Telefono", "email": "E-mail", "kakao": "KakaoTalk", "insta": "Instagram", "role": "Titolare", "links": "I miei link", "save": "Salva contatto"}, "th": {"tag15": "นามบัตรดิจิทัลที่สื่อสารได้ 15 ภาษา", "tag1": "นามบัตรดิจิทัล · บันทึกผู้ติดต่อ", "phone": "โทร", "email": "อีเมล", "kakao": "KakaoTalk", "insta": "Instagram", "role": "เจ้าของ", "links": "ลิงก์ของฉัน", "save": "บันทึกผู้ติดต่อ"}, "id": {"tag15": "Kartu digital yang bisa 15 bahasa", "tag1": "Kartu digital · simpan kontak", "phone": "Telepon", "email": "Email", "kakao": "KakaoTalk", "insta": "Instagram", "role": "Pemilik", "links": "Tautan saya", "save": "Simpan kontak"}, "vi": {"tag15": "Danh thiếp số dùng được 15 ngôn ngữ", "tag1": "Danh thiếp số · lưu danh bạ", "phone": "Điện thoại", "email": "Email", "kakao": "KakaoTalk", "insta": "Instagram", "role": "Chủ cửa hàng", "links": "Liên kết của tôi", "save": "Lưu danh bạ"}, "nl": {"tag15": "Een digitale kaart die 15 talen spreekt", "tag1": "Digitale kaart · contact opslaan", "phone": "Telefoon", "email": "E-mail", "kakao": "KakaoTalk", "insta": "Instagram", "role": "Eigenaar", "links": "Mijn links", "save": "Contact opslaan"}}</script>
 <script>
-(function () {
+(function(){
   'use strict';
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var LANGS = ['ko','en','ja','zh','es','fr','hi','de','ar','pt','it','th','id','vi','nl'];
-  var HTML_LANG = { zh: 'zh-CN', pt: 'pt-BR' };
-  var OG = { ko:'ko_KR', en:'en_US', ja:'ja_JP', zh:'zh_CN', es:'es_ES', fr:'fr_FR', hi:'hi_IN', de:'de_DE', ar:'ar_AR', pt:'pt_BR', it:'it_IT', th:'th_TH', id:'id_ID', vi:'vi_VN', nl:'nl_NL' };
-  var NATIVE = {"ko":"한국어","en":"English","ja":"日本語","zh":"简体中文","es":"Español","fr":"Français","hi":"हिन्दी","de":"Deutsch","ar":"العربية","pt":"Português","it":"Italiano","th":"ไทย","id":"Bahasa Indonesia","vi":"Tiếng Việt","nl":"Nederlands"};
+  var HTML_LANG = {zh:'zh-CN', pt:'pt-BR'};
+  var OG = {ko:'ko_KR',en:'en_US',ja:'ja_JP',zh:'zh_CN',es:'es_ES',fr:'fr_FR',hi:'hi_IN',de:'de_DE',ar:'ar_AR',pt:'pt_BR',it:'it_IT',th:'th_TH',id:'id_ID',vi:'vi_VN',nl:'nl_NL'};
   var KEY = 'se_lang_manual';
-  var cur = 'ko', cardLang = 'ko', cardTouched = false;
-  var D = {};
-  try { D = JSON.parse($('#freeI18n').textContent); } catch (e) { D = {}; }
-
-  function norm(v) { v = String(v == null ? '' : v).toLowerCase().replace(/_/g, '-'); var p = v.split('-')[0]; return LANGS.indexOf(p) > -1 ? p : ''; }
-  function isBot() {
-    try { return /(googlebot|bingbot|yandex|baiduspider|slurp|applebot|gptbot|oai-searchbot|chatgpt-user|claudebot|perplexitybot|ccbot|amazonbot|facebookexternalhit|twitterbot|linkedinbot|slackbot|discordbot|telegrambot|whatsapp|embedly|pinterestbot|redditbot|semrushbot|ahrefsbot|mj12bot|dotbot|petalbot|bytespider|crawler|spider|bot[-_\/;\) ])/i.test(navigator.userAgent || ''); } catch (e) { return false; }
-  }
-  function detect() {
+  var D = {}; try { D = JSON.parse(document.getElementById('dominoI18n').textContent); } catch(e){ D = {}; }
+  var cur = 'ko';
+  window.SED_D = D;
+  window.SED_cur = function(){ return cur; };
+  function norm(v){ v = String(v==null?'':v).toLowerCase().replace(/_/g,'-'); var p = v.split('-')[0]; return LANGS.indexOf(p) > -1 ? p : ''; }
+  function isBot(){ try { return /(googlebot|bingbot|bingpreview|yandex|baiduspider|slurp|applebot|gptbot|oai-searchbot|chatgpt-user|claudebot|perplexitybot|ccbot|amazonbot|facebookexternalhit|twitterbot|linkedinbot|slackbot|discordbot|telegrambot|whatsapp|embedly|pinterestbot|redditbot|semrushbot|ahrefsbot|mj12bot|dotbot|petalbot|bytespider|crawler|spider|bot[-_\/;\) ])/i.test(navigator.userAgent||''); } catch(e){ return false; } }
+  function detect(){
     if (isBot()) return 'ko';
-    try { var q = norm(new URLSearchParams(location.search).get('lang')); if (q) return q; } catch (e) {}
-    try { var m = norm(localStorage.getItem(KEY) || sessionStorage.getItem(KEY)); if (m) return m; } catch (e) {}
+    try { var q = norm(new URLSearchParams(location.search).get('lang')); if (q) return q; } catch(e){}
+    try { var m = norm(localStorage.getItem(KEY) || sessionStorage.getItem(KEY)); if (m) return m; } catch(e){}
     var list = [];
-    try { if (navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages); } catch (e) {}
-    try { if (navigator.language) list.push(navigator.language); } catch (e) {}
-    for (var i = 0; i < list.length; i++) { var n = norm(list[i]); if (n) return n; }
-    return 'ko';
+    try { if (navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages); } catch(e){}
+    try { if (navigator.language) list.push(navigator.language); } catch(e){}
+    for (var i=0;i<list.length;i++){ var n = norm(list[i]); if (n) return n; }
+    return list.length ? 'en' : 'ko';
   }
-  function setMeta(id, val) { var el = document.getElementById(id); if (el && val) el.setAttribute('content', val); }
-
-  function applyLang(lang, manual) {
+  function setMeta(id, v){ var el = document.getElementById(id); if (el && v) el.setAttribute('content', v); }
+  function get(k){ return (D[cur]||D.ko||{})[k]; }
+  window.SED_T = function(){ return D[cur] || D.ko || {}; };
+  function localizeLinks(lang){
+    var as = document.querySelectorAll('a[data-href]');
+    for (var i=0;i<as.length;i++){
+      var a = as[i], raw = a.getAttribute('data-href') || '';
+      if (a.hasAttribute('data-nolocalize')) continue;
+      var hi = raw.indexOf('#'), base = hi > -1 ? raw.slice(0, hi) : raw, hash = hi > -1 ? raw.slice(hi) : '';
+      if (!base || base.charAt(0) !== '/') { a.setAttribute('href', raw); continue; }
+      if (lang === 'ko') a.setAttribute('href', base + hash);
+      else a.setAttribute('href', base + (base.indexOf('?') > -1 ? '&' : '?') + 'lang=' + lang + hash);
+    }
+  }
+  function apply(lang, manual){
     cur = LANGS.indexOf(lang) > -1 ? lang : 'ko';
     var d = D[cur] || D.ko || {};
     document.documentElement.setAttribute('lang', HTML_LANG[cur] || cur);
     document.documentElement.setAttribute('dir', cur === 'ar' ? 'rtl' : 'ltr');
-    if (d.pageTitle) { document.title = d.pageTitle; setMeta('ogTitle', d.pageTitle); setMeta('twTitle', d.pageTitle); }
-    if (d.metaDesc) { setMeta('metaDesc', d.metaDesc); setMeta('ogDesc', d.metaDesc); setMeta('twDesc', d.metaDesc); }
+    if (d.pageTitle){ document.title = d.pageTitle; setMeta('ogTitle', d.pageTitle); setMeta('twTitle', d.pageTitle); }
+    if (d.pageDesc){ setMeta('metaDesc', d.pageDesc); setMeta('ogDesc', d.pageDesc); setMeta('twDesc', d.pageDesc); }
     setMeta('ogLocale', OG[cur] || 'ko_KR');
-    var els = $$('[data-i18n]'), i;
-    for (i = 0; i < els.length; i++) { var k = els[i].getAttribute('data-i18n'), v = d[k]; if (v) els[i].textContent = v; }
-    els = $$('[data-i18n-html]');
-    for (i = 0; i < els.length; i++) { var kh = els[i].getAttribute('data-i18n-html'), vh = d[kh]; if (vh) els[i].innerHTML = vh; }
-    els = $$('[data-i18n-ph]');
-    for (i = 0; i < els.length; i++) { var kp = els[i].getAttribute('data-i18n-ph'), vp = d[kp]; if (vp) els[i].setAttribute('placeholder', vp); }
-    els = $$('[data-i18n-aria]');
-    for (i = 0; i < els.length; i++) { var ka = els[i].getAttribute('data-i18n-aria'), va = d[ka]; if (va) els[i].setAttribute('aria-label', va); }
-    var sel = $('#langSel'); if (sel && sel.value !== cur) sel.value = cur;
-    if (!cardTouched) cardLang = cur;
-    paintTabs(); renderCard();
-    if (manual && typeof gtag === 'function') { try { gtag('event', 'free_lang', { lang: cur }); } catch (e2) {} }
+    var els = document.querySelectorAll('[data-i18n]'), i, k, v;
+    for (i=0;i<els.length;i++){ k = els[i].getAttribute('data-i18n'); v = d[k]; if (v != null) els[i].textContent = v; }
+    els = document.querySelectorAll('[data-i18n-html]');
+    for (i=0;i<els.length;i++){ k = els[i].getAttribute('data-i18n-html'); v = d[k]; if (v != null) els[i].innerHTML = v; }
+    els = document.querySelectorAll('[data-i18n-ph]');
+    for (i=0;i<els.length;i++){ k = els[i].getAttribute('data-i18n-ph'); v = d[k]; if (v != null) els[i].setAttribute('placeholder', v); }
+    els = document.querySelectorAll('[data-i18n-aria]');
+    for (i=0;i<els.length;i++){ k = els[i].getAttribute('data-i18n-aria'); v = d[k]; if (v != null) els[i].setAttribute('aria-label', v); }
+    var sel = document.getElementById('langSel'); if (sel && sel.value !== cur) sel.value = cur;
+    localizeLinks(cur);
+    if (typeof window.__onLang === 'function') window.__onLang(cur);
+    if (manual && typeof gtag === 'function'){ try { gtag('event','domino_lang',{lang:cur,page:document.documentElement.getAttribute('data-se-page')}); } catch(e){} }
   }
-  function manualPick(lang) {
+  function manualPick(lang){
     lang = LANGS.indexOf(lang) > -1 ? lang : 'ko';
-    applyLang(lang, true);
-    try { localStorage.setItem(KEY, lang); sessionStorage.setItem(KEY, lang); } catch (e) {}
-    try { var u = new URL(location.href); if (lang === 'ko') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang); history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || '')); } catch (e2) {}
+    apply(lang, true);
+    try { localStorage.setItem(KEY, lang); sessionStorage.setItem(KEY, lang); } catch(e){}
+    try { var u = new URL(location.href); if (lang === 'ko') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang); history.replaceState(null, '', u.pathname + (u.search||'') + (u.hash||'')); } catch(e){}
   }
-
-  var shopName = $('#shopName'), ownerOn = $('#ownerOn'), ownerName = $('#ownerName'), ownerField = $('#ownerField');
-  var result = $('#result'), empty = $('#empty'), bcard = $('#bcard'), bcBrand = $('#bcBrand'), bcOwner = $('#bcOwner'),
-      bcRole = $('#bcRole'), bcOwnerName = $('#bcOwnerName'), bcTag = $('#bcTag'), bcLang = $('#bcLang');
-  var wasResult = false;
-
-  function paintTabs() {
-    var bs = $$('.ltab');
-    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-selected', bs[i].getAttribute('data-cl') === cardLang ? 'true' : 'false');
-  }
-  function renderCard() {
-    var name = (shopName.value || '').trim();
-    var has = name.length > 0;
-    result.hidden = !has; empty.hidden = has;
-    if (has !== wasResult) {
-      document.body.classList.toggle('is-result', has);
-      if (has) { try { if (typeof gtag === 'function') gtag('event', 'free_preview_show', { lang: cur }); } catch (e0) {} }
-      wasResult = has;
-    }
-    if (!has) return;
-    var cd = D[cardLang] || D.ko || {};
-    bcBrand.textContent = name;
-    var own = ownerOn.checked ? (ownerName.value || '').trim() : '';
-    bcOwner.hidden = !own;
-    if (own) { bcRole.textContent = cd.role || ''; bcOwnerName.textContent = own; }
-    bcTag.textContent = cd.tagline || '';
-    bcLang.textContent = NATIVE[cardLang] || cardLang;
-    bcard.setAttribute('lang', HTML_LANG[cardLang] || cardLang);
-    bcard.setAttribute('dir', cardLang === 'ar' ? 'rtl' : 'ltr');
-    var cs = $$('[data-card]');
-    for (var i = 0; i < cs.length; i++) { var k = cs[i].getAttribute('data-card'); cs[i].textContent = cd[k] || ''; }
-  }
-
-  shopName.addEventListener('input', renderCard);
-  ownerName.addEventListener('input', renderCard);
-  ownerOn.addEventListener('change', function () {
-    ownerField.hidden = !ownerOn.checked;
-    if (ownerOn.checked) { try { ownerName.focus(); } catch (e) {} }
-    renderCard();
-    try { if (typeof gtag === 'function') gtag('event', 'free_owner_toggle', { on: ownerOn.checked ? 1 : 0 }); } catch (e1) {}
-  });
-  $$('.ltab').forEach(function (b) {
-    b.addEventListener('click', function () {
-      cardLang = b.getAttribute('data-cl') || 'ko'; cardTouched = true;
-      paintTabs(); renderCard();
-      try { if (typeof gtag === 'function') gtag('event', 'free_card_lang', { lang: cardLang }); } catch (e2) {}
-    });
-  });
-  var sel = $('#langSel'); if (sel) sel.addEventListener('change', function () { manualPick(this.value); });
-
-  applyLang(detect(), false);
-  if (!shopName.value && location.hash === '#card') { try { shopName.focus(); } catch (e3) {} }
+  var sel = document.getElementById('langSel');
+  if (sel) sel.addEventListener('change', function(){ manualPick(this.value); });
+  window.SED_applyLang = apply;
+  apply(detect(), false);
 })();
 </script>
-<script src="/config/se-upsell.js?v=20261227c" defer></script>
+<script src="/config/qrcode-gen.js"></script>
+<script src="/config/se-domino.js"></script>
+<script>
+(function(){
+  'use strict';
+  var S = window.SED, $ = S.$, $$ = S.$$, esc = S.esc;
+  var CARD = JSON.parse(document.getElementById('cardTxt').textContent);
+  var cur = window.SED_cur ? window.SED_cur() : 'ko';
+  function T(){ return window.SED_T(); }
+  var data = S.data() || S.blank();
+  var f = {shop:$('#fShop'), name:$('#fName'), role:$('#fRole'), phone:$('#fPhone'), email:$('#fEmail'), kakao:$('#fKakao'), insta:$('#fInsta')};
+  function ph(){ return {shop:T().fShop, name:T().fName, role:T().fRole}; }
+  function qs(){ var d = S.clean(data); var p = ''; if (cur !== 'ko') p += '&lang=' + cur; return '/card/?d=' + S.b64e(JSON.stringify(d)) + p; }
+  window.__onLang = function(l){ cur = l; render(); };
+
+  var ENDPOINT = 'https://se-chatbot-ai.shortsevolve-ai.workers.dev/';
+  var chatBody = document.getElementById('chatBody');
+  var chatForm = document.getElementById('chatForm');
+  var chatIn = document.getElementById('chatIn');
+  var greeted = false;
+  function addMsg(role, html){
+    var el = document.createElement('div');
+    el.className = 'msg ' + role;
+    el.innerHTML = (role === 'bot' ? '<span class="av" aria-hidden="true">AI</span>' : '') + '<div class="bb">' + html + '</div>';
+    chatBody.appendChild(el);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    return el;
+  }
+  function addBot(text, opt){
+    opt = opt || {};
+    var h = S.esc(text).replace(/\n/g, '<br>');
+    if (opt.tr) h += '<span class="tr"><span class="lg">' + S.esc(opt.trLang || '') + '</span>' + S.esc(opt.tr).replace(/\n/g, '<br>') + '</span>';
+    if (opt.acts) h += '<span class="act">' + opt.acts + '</span>';
+    return addMsg('bot', h);
+  }
+  function addTyping(){ return addMsg('bot', '<span class="typing"><i></i><i></i><i></i></span>'); }
+  function chatFail(){ addBot(T().aiFail); }
+  var SAT = {
+    ko: /(좋아|좋아요|좋습니다|마음에|완벽|최고|만족|괜찮|굿|고마워|감사)/, en: /\b(love|like it|good|great|perfect|done|nice|thank|awesome|ok|okay)\b/i,
+    ja: /(いい|良い|最高|完璧|満足|大丈夫|ありがとう|好き)/, zh: /(好|喜欢|完美|满意|不错|谢谢|可以)/,
+    es: /(me gusta|perfecto|genial|bien|listo|gracias|excelente)/i, fr: /(j'aime|parfait|super|bien|merci|excellent)/i,
+    hi: /(अच्छा|बढ़िया|पसंद|परफेक्ट|धन्यवाद|बहुत अच्छा)/, de: /(gut|gefällt|perfekt|passt|toll|danke|super)/i,
+    ar: /(ممتاز|رائع|أعجبني|جيد|شكرا|تمام)/, pt: /(gosto|perfeito|bom|ótimo|obrigad|legal)/i,
+    it: /(mi piace|perfetto|ottimo|bene|grazie|bello)/i, th: /(ดี|ชอบ|เยี่ยม|พอใจ|ขอบคุณ|สวย)/,
+    id: /(bagus|suka|sempurna|oke|terima kasih|mantap)/i, vi: /(tốt|thích|hoàn hảo|được|cảm ơn|đẹp)/i,
+    nl: /(goed|mooi|perfect|fijn|bedankt|top)/i
+  };
+  var THEME_WORDS = {
+    light: ['연한 그린', '연한그린', '라이트', 'light green', 'light', 'ライトグリーン', '浅绿', 'verde claro', 'vert clair', 'हल्का हरा', 'hellgrün', 'أخضر فاتح', 'verde chiaro', 'เขียวอ่อน', 'hijau muda', 'xanh nhạt', 'lichtgroen'],
+    deep: ['딥 그린', '딥그린', '딥', 'deep green', 'deep', 'ディープグリーン', '深绿', 'verde profundo', 'vert profond', 'गहरा हरा', 'tiefgrün', 'أخضر داكن', 'verde scuro', 'เขียวเข้ม', 'hijau tua', 'xanh đậm', 'diepgroen'],
+    cream: ['크림 골드', '크림골드', '크림', 'cream gold', 'cream', 'クリームゴールド', '奶油金', 'crema dorado', 'crème', 'क्रीम गोल्ड', 'cremegold', 'كريمي', 'crema oro', 'ครีมโกลด์', 'krem emas', 'kem vàng', 'crèmegoud'],
+    pink: ['연한 핑크', '핑크', '분홍', 'pink', 'soft pink', 'ソフトピンク', 'ピンク', '粉', 'rosa', 'रोज़', 'rosa', 'وردي', 'ชมพู', ' merah muda', 'hồng', 'roze']
+  };
+  function detectTheme(text){
+    var t = String(text || '').toLowerCase();
+    var best = null, bestLen = 0;
+    Object.keys(THEME_WORDS).forEach(function(k){
+      THEME_WORDS[k].forEach(function(w){ if (t.indexOf(String(w).toLowerCase()) > -1 && String(w).length > bestLen) { best = k; bestLen = String(w).length; } });
+    });
+    return best;
+  }
+  function themeLabel(k){ return T()['th' + k.charAt(0).toUpperCase() + k.slice(1)] || k; }
+
+  function render(){
+    $('#bcHost').innerHTML = S.cardHTML(data, cur, CARD, 'free', ph());
+    $$('.thchip').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-th') === data.theme ? 'true' : 'false'); });
+    syncNext();
+    if ($('#qrWrap') && !$('#qrWrap').hidden) $('#qrBox').innerHTML = S.qrSvg(S.vcard(data, cur));
+  }
+  function complete(){ return !!(String(data.shop).trim() && String(data.name).trim()); }
+  function maybeGreet(){ if (complete() && !greeted){ greeted = true; addBot(T().aiHello); } }
+  function syncFromInputs(){
+    Object.keys(f).forEach(function(k){ data[k] = f[k].value.trim(); });
+    S.save(data); render(); maybeGreet(); syncNext();
+  }
+  function syncNext(){
+    var nm = $('#nextMain');
+    var url = '/card/?d=' + S.b64e(JSON.stringify(S.clean(data))) + (cur === 'ko' ? '' : '&lang=' + cur);
+    nm.setAttribute('data-href', url); nm.setAttribute('href', url);
+  }
+  Object.keys(f).forEach(function(k){ f[k].value = data[k] || ''; f[k].addEventListener('input', syncFromInputs); f[k].addEventListener('change', syncFromInputs); });
+  $$('.thchip').forEach(function(b){
+    b.addEventListener('click', function(){ data.theme = b.getAttribute('data-th'); S.save(data); render(); try { gtag('event','domino_theme',{theme:data.theme}); } catch(e){} });
+  });
+
+  /* 스튜디오 열기 */
+  var studio = document.getElementById('studio');
+  function openStudio(scroll){
+    studio.hidden = false;
+    if (scroll !== false) { try { studio.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){ studio.scrollIntoView(); } }
+    if (!data.shop) { setTimeout(function(){ try { f.shop.focus({preventScroll:true}); } catch(e){} }, 420); }
+  }
+  document.getElementById('startBtn').addEventListener('click', function(){ openStudio(true); try { gtag('event','domino_start',{page:'free'}); } catch(e){} });
+  if (location.hash === '#studio' || S.fromQuery()) openStudio(false);
+
+  /* ── 무료 저장 ── */
+  function doVcf(){ S.download('my-card.vcf', 'text/vcard;charset=utf-8', S.vcard(data, cur)); }
+  function drawCard(){
+    try {
+      var cv = document.createElement('canvas'); cv.width = 1000; cv.height = 620;
+      var x = cv.getContext('2d');
+      var TH = {
+        light: ['#FFFFFF', '#D8EDE0', '#10291F', '#1B7A58'], deep: ['#134536', '#061B15', '#F5EEDB', '#E8C86E'],
+        cream: ['#FFFEF8', '#EEDDB0', '#33260F', '#8A661D'], pink: ['#FFFAFB', '#F7CFDC', '#3D1A27', '#B14A72']
+      }[data.theme] || ['#FFFFFF', '#D8EDE0', '#10291F', '#1B7A58'];
+      var g = x.createLinearGradient(0, 0, 1000, 620); g.addColorStop(0, TH[0]); g.addColorStop(1, TH[1]);
+      x.fillStyle = g; x.fillRect(0, 0, 1000, 620);
+      x.strokeStyle = TH[3]; x.globalAlpha = .3; x.lineWidth = 2; x.strokeRect(34, 34, 932, 552); x.globalAlpha = 1;
+      var F = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+      x.fillStyle = TH[2]; x.textBaseline = 'alphabetic';
+      x.font = '900 58px ' + F; x.fillText((data.shop || '').slice(0, 20), 70, 130);
+      x.font = '800 16px ' + F; x.fillStyle = TH[3]; x.fillText('DIGITAL BUSINESS CARD', 70, 166);
+      x.fillStyle = TH[2]; x.font = '900 84px ' + F; x.fillText((data.name || '').slice(0, 14), 70, 320);
+      x.font = '700 34px ' + F; x.globalAlpha = .85; x.fillText((data.role || '').slice(0, 20), 70, 372); x.globalAlpha = 1;
+      var cd = CARD[cur] || CARD.ko;
+      x.font = '700 22px ' + F; x.fillStyle = TH[3];
+      x.fillText(cd.tag1 || '', 70, 420);
+      var line = [];
+      if (data.phone) line.push(cd.phone + ' ' + data.phone);
+      if (data.email) line.push(cd.email + ' ' + data.email);
+      if (data.kakao) line.push(cd.kakao + ' ' + data.kakao);
+      if (data.insta) line.push(cd.insta + ' ' + data.insta);
+      x.font = '800 24px ' + F; x.fillStyle = TH[2];
+      x.fillText(line.join('   ·   ').slice(0, 70), 70, 500);
+      x.font = '800 16px ' + F; x.fillStyle = TH[3]; x.globalAlpha = .75;
+      x.fillText('SHORTS EVOLVE · shortsevolve.com', 70, 566); x.globalAlpha = 1;
+      var a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'my-card.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      S.toast(T().fSaved);
+    } catch(e){ S.toast(T().fSaved); }
+  }
+  document.getElementById('saveBtn').addEventListener('click', function(){
+    if (!String(data.shop).trim()){ S.toast(T().fNeedShop); try { f.shop.focus(); } catch(e){} return; }
+    doVcf();
+    document.getElementById('savePanel').hidden = false;
+    S.toast(T().fSaved);
+    try { gtag('event','domino_free_save',{lang:cur}); } catch(e){}
+  });
+  document.getElementById('btnVcf').addEventListener('click', function(){ doVcf(); S.toast(T().fSaved); });
+  document.getElementById('btnImg').addEventListener('click', drawCard);
+  document.getElementById('btnQr').addEventListener('click', function(){
+    var w = document.getElementById('qrWrap'); w.hidden = !w.hidden;
+    if (!w.hidden) $('#qrBox').innerHTML = S.qrSvg(S.vcard(data, cur));
+  });
+  document.getElementById('btnShare').addEventListener('click', function(){
+    var url = location.origin + '/free/?d=' + S.b64e(JSON.stringify(S.clean(data))) + (cur === 'ko' ? '' : '&lang=' + cur);
+    var r = S.share(data.shop || 'My card', (data.name || '') + ' · ' + (data.role || ''), url);
+    if (r === 'copy') S.toast(T().fShareOk);
+  });
+
+  /* ── AI 실시간 수정 채팅 ── */
+  function applyPatch(p){
+    if (!p || typeof p !== 'object') return false;
+    var changed = false;
+    ['shop','name','role','tagline','phone','email','kakao','insta'].forEach(function(k){
+      if (typeof p[k] === 'string' && p[k].trim() !== '' && p[k] !== data[k]) { data[k] = p[k].trim().slice(0, 60); changed = true; }
+    });
+    if (typeof p.theme === 'string' && S.THEMES.indexOf(p.theme) > -1 && p.theme !== data.theme) { data.theme = p.theme; changed = true; }
+    if (changed){ S.save(data); Object.keys(f).forEach(function(k){ if (f[k].value !== (data[k] || '')) f[k].value = data[k] || ''; }); render(); syncNext(); }
+    return changed;
+  }
+  function satisfied(){
+    var acts = '<a href="' + $('#nextMain').getAttribute('href') + '">' + esc(T().fNext) + '</a><a class="alt" href="' + ($('.d-next-link.alt') ? $('.d-next-link.alt').getAttribute('href') : '/check/') + '">' + esc(T().fNextCheck) + '</a>';
+    addBot(T().aiDone, {acts: acts});
+  }
+  function localFallback(text){
+    if (SAT[cur] && SAT[cur].test(text)) { satisfied(); return; }
+    var th = detectTheme(text);
+    if (th){ data.theme = th; S.save(data); render(); addBot(T().aiApplied + ' ✓ ' + T().fTheme + ' → ' + themeLabel(th)); return; }
+    chatFail();
+  }
+  function sendText(text){
+    text = String(text || '').trim(); if (!text) return;
+    addMsg('me', esc(text));
+    var typing = addTyping();
+    var payload = {kind:'card', lang:cur, cardLang:cur, fields:{shop:data.shop,name:data.name,role:data.role,theme:data.theme,phone:data.phone,email:data.email,kakao:data.kakao,insta:data.insta,tagline:data.tagline}, message:text};
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ try{ctrl.abort();}catch(e){} }, 14000) : null;
+    var opts = {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)};
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(ENDPOINT + 'edit', opts).then(function(r){ return r.json().catch(function(){return null;}).then(function(d){ return {s:r.status, d:d}; }); }).then(function(res){
+      if (timer) clearTimeout(timer); if (typing.parentNode) typing.remove();
+      var d = res && res.d;
+      if (res.s === 200 && d && d.ok) {
+        var changed = applyPatch(d.patch);
+        var acts = '';
+        if (d.satisfied) acts = '<a href="' + $('#nextMain').getAttribute('href') + '">' + esc(T().fNext) + '</a><a class="alt" href="' + ($('.d-next-link.alt') ? $('.d-next-link.alt').getAttribute('href') : '/check/') + '">' + esc(T().fNextCheck) + '</a>';
+        addBot(d.reply || '', {tr: (d.reply_translated && d.reply_translated !== d.reply) ? d.reply_translated : '', trLang: (d.reply_lang || ''), acts: acts});
+        if (changed && !d.satisfied) { /* reply already says it */ }
+      } else { localFallback(text); }
+    }).catch(function(){ if (timer) clearTimeout(timer); if (typing.parentNode) typing.remove(); localFallback(text); });
+  }
+  chatForm.addEventListener('submit', function(ev){ ev.preventDefault(); var v = chatIn.value; chatIn.value = ''; sendText(v); });
+
+  render(); syncNext();
+  if (complete()) { greeted = false; maybeGreet(); }
+  if (data.shop) openStudio(false);
+})();
+</script>
 <script src="/config/se-track.js?v=20261226a" defer></script>
 </body>
 </html>

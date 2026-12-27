@@ -168,6 +168,10 @@
     .lgb{font-size:12.5px;min-height:42px}
     .row{max-width:88%}
   }
+
+  .lfoot{max-width:560px;margin:14px auto 0;padding:0 14px 22px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:.78rem;font-weight:800}
+  .lfoot a{color:#0D4B38;text-decoration:underline;text-underline-offset:3px}
+  .lfoot span{opacity:.45}
 </style>
 </head>
 <body>
@@ -220,6 +224,10 @@
     <a class="big" id="goHome" href="/live/"></a>
   </section>
 </div>
+
+<footer class="lfoot" aria-label="footer">
+  <a id="lfHome" href="/" data-i18n="lfHome">쇼츠 에볼브 홈</a><span aria-hidden="true">·</span><a id="lfTerms" href="/terms/" data-i18n="lfTerms">이용약관</a><span aria-hidden="true">·</span><a id="lfPrivacy" href="/privacy/" data-i18n="lfPrivacy">개인정보처리방침</a>
+</footer>
 
 <script src="live-i18n.js"></script>
 <script>
@@ -280,6 +288,8 @@
     var thBar = $('thBar');
     if (thBar) { thBar.setAttribute('aria-label', t('th.aria')); var thSps = thBar.querySelectorAll('[data-th]'); for (var thi = 0; thi < thSps.length; thi++) { thSps[thi].textContent = t('th.' + thSps[thi].getAttribute('data-th')); thSps[thi].parentNode.setAttribute('aria-label', t('th.' + thSps[thi].getAttribute('data-th'))); thSps[thi].parentNode.setAttribute('title', t('th.' + thSps[thi].getAttribute('data-th'))); } }
     if ($('startBtn') && !$('startBtn').disabled) $('startBtn').textContent = t('startBtn');
+    var lfMap = { lfHome: '/', lfTerms: '/terms/', lfPrivacy: '/privacy/' };
+    for (var lfK in lfMap) { var lfEl = $(lfK); if (lfEl) lfEl.setAttribute('href', UI === 'ko' ? lfMap[lfK] : (lfMap[lfK] + '?lang=' + UI)); }
     document.title = (S.role === 'owner' && S.room ? (((S.room.name || t('guest')) + ' · ')) : '') + t('title');
   }
 
@@ -373,8 +383,9 @@
   function updatePresence(p) {
     S.presence = p || {};
     var online = S.role === 'owner' ? !!S.presence.customerOnline : !!S.presence.ownerOnline;
-    $('hDot').className = 'dot' + (online ? ' on' : '');
-    $('hPresTx').textContent = online ? t('online') : t('offline');
+    /* 2026-12-27 — 대화를 시작해 연결된 상태인데 상대만 아직 없을 때 '오프라인'으로 보이던 오류 수정 */
+    $('hDot').className = 'dot' + ((online || S.connected) ? ' on' : '');
+    $('hPresTx').textContent = online ? t('online') : (S.connected ? t('presOk') : t('offline'));
   }
 
   /* ── 말풍선 (원문 + 번역 2줄 위계 · #118380) ──
@@ -554,6 +565,7 @@
     ws.onopen = function () {
       if (S.ws !== ws) return;
       S.connected = true; S.retryN = 0; stopPolling();
+      try { updatePresence(S.presence || {}); } catch (ePr) {}
       if (S._wasDown) { S._wasDown = false; appendSys(t('reconnected')); scrollBottom(); }
     };
     ws.onmessage = function (ev) { var d = null; try { d = JSON.parse(ev.data); } catch (e) { return; } handleEvent(d); };

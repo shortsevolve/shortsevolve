@@ -18,7 +18,8 @@
     'title', 'tag', 'startTitle', 'startSub', 'pick', 'namePh', 'startBtn', 'note', 'connecting',
     'transOn', 'connected', 'ownerConnected', 'ph', 'send', 'mic', 'listening', 'micOff', 'typing',
     'transFail', 'retry', 'empty', 'rate', 'reconnecting', 'reconnected', 'err401', 'err404', 'errNet',
-    'goHome', 'online', 'offline', 'guest', 'ownerWord', 'sendFail', 'translating'
+    'goHome', 'online', 'offline', 'guest', 'ownerWord', 'sendFail', 'translating',
+    'presOk', 'lfHome', 'lfTerms', 'lfPrivacy'
   ];
   var T = {
     ko: [
@@ -31,7 +32,10 @@
       '이 브라우저는 음성 입력을 지원하지 않아요. 직접 입력해 주세요.', '입력 중…', '자동 번역에 실패했어요', '다시 번역',
       '메시지를 먼저 입력해 주세요', '너무 빨리 보냈어요. 잠시 후 다시 보내 주세요.', '다시 연결하고 있어요…', '다시 연결됐어요',
       '대화 링크가 만료됐거나 올바르지 않아요.', '대화방을 찾을 수 없어요.', '서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.',
-      '새 대화 시작하기', '온라인', '오프라인', '손님', '사장님', '전송에 실패했어요. 다시 눌러 주세요.', '번역 중…'
+      '새 대화 시작하기', '온라인', '오프라인', '손님', '사장님', '전송에 실패했어요. 다시 눌러 주세요.', '번역 중…',"연결됨",
+      "쇼츠 에볼브 홈",
+      "이용약관",
+      "개인정보처리방침"
     ],
     en: [
       '15-Language Live Translation 1:1 Chat | Shorts Evolve', 'Live translation in 15 languages',
@@ -44,7 +48,10 @@
       'Voice input isn\'t supported in this browser. Please type instead.', 'typing…', 'Auto-translation failed', 'Translate again',
       'Type a message first', 'You\'re sending too fast. Please wait a moment.', 'Connection lost — reconnecting…', 'Reconnected',
       'This chat link is invalid or has expired.', 'Chat room not found.', 'Can\'t reach the server. Please try again in a moment.',
-      'Start a new chat', 'Online', 'Offline', 'Customer', 'Owner', 'Couldn\'t send. Tap send again.', 'Translating…'
+      'Start a new chat', 'Online', 'Offline', 'Customer', 'Owner', 'Couldn\'t send. Tap send again.', 'Translating…',"Connected",
+      "Shorts Evolve home",
+      "Terms of Service",
+      "Privacy Policy"
     ],
     ja: [
       '15言語リアルタイム自動翻訳 1:1チャット | Shorts Evolve', '15言語リアルタイム翻訳', 'オーナーと1:1翻訳チャット',
@@ -56,7 +63,10 @@
       'このブラウザは音声入力に対応していません。入力してください。', '入力中…', '自動翻訳に失敗しました', '再翻訳',
       'メッセージを入力してください', '送信が速すぎます。少し待ってからお願いします。', '再接続しています…', '再接続しました',
       'チャットリンクが無効か期限切れです。', 'チャットルームが見つかりません。', 'サーバーに接続できません。少ししてからもう一度お試しください。',
-      '新しいチャットを始める', 'オンライン', 'オフライン', 'お客様', 'オーナー', '送信できませんでした。もう一度押してください。', '翻訳中…'
+      '新しいチャットを始める', 'オンライン', 'オフライン', 'お客様', 'オーナー', '送信できませんでした。もう一度押してください。', '翻訳中…',"接続済み",
+      "Shorts Evolve ホーム",
+      "利用規約",
+      "プライバシーポリシー"
     ],
     zh: [
       '15种语言实时翻译 1:1 聊天 | Shorts Evolve', '15种语言实时翻译', '与老板 1:1 翻译聊天',
@@ -68,7 +78,10 @@
       '此浏览器不支持语音输入，请直接输入。', '正在输入…', '自动翻译失败', '重新翻译',
       '请先输入消息', '发送太快了，请稍等一下。', '正在重新连接…', '已重新连接',
       '聊天链接无效或已过期。', '找不到聊天室。', '无法连接服务器，请稍后再试。',
-      '开始新对话', '在线', '离线', '客户', '老板', '发送失败，请再按一次。', '翻译中…'
+      '开始新对话', '在线', '离线', '客户', '老板', '发送失败，请再按一次。', '翻译中…',"已连接",
+      "Shorts Evolve 首页",
+      "使用条款",
+      "隐私政策"
     ],
     es: [
       'Chat 1:1 con traducción en vivo en 15 idiomas | Shorts Evolve', 'Traducción en vivo en 15 idiomas',
@@ -81,7 +94,10 @@
       'Este navegador no admite entrada de voz. Escribe, por favor.', 'escribiendo…', 'No se pudo traducir automáticamente', 'Traducir otra vez',
       'Escribe un mensaje primero', 'Envías demasiado rápido. Espera un momento.', 'Sin conexión: reconectando…', 'Reconectado',
       'El enlace del chat no es válido o ha caducado.', 'No se encontró la sala de chat.', 'No se puede conectar al servidor. Inténtalo en un momento.',
-      'Iniciar un chat nuevo', 'En línea', 'Desconectado', 'Cliente', 'Propietario', 'No se pudo enviar. Pulsa enviar otra vez.', 'Traduciendo…'
+      'Iniciar un chat nuevo', 'En línea', 'Desconectado', 'Cliente', 'Propietario', 'No se pudo enviar. Pulsa enviar otra vez.', 'Traduciendo…',"Conectado",
+      "Inicio de Shorts Evolve",
+      "Términos de servicio",
+      "Política de privacidad"
     ],
     fr: [
       'Chat 1:1 avec traduction en direct en 15 langues | Shorts Evolve', 'Traduction en direct en 15 langues',
@@ -95,7 +111,10 @@
       'Échec de la traduction automatique', 'Retraduire',
       'Écrivez d\'abord un message', 'Vous envoyez trop vite. Patientez un instant.', 'Connexion perdue — reconnexion…', 'Reconnecté',
       'Ce lien de chat est invalide ou expiré.', 'Salle de chat introuvable.', 'Impossible de joindre le serveur. Réessayez dans un instant.',
-      'Démarrer un nouveau chat', 'En ligne', 'Hors ligne', 'Client', 'Responsable', 'Échec de l\'envoi. Appuyez à nouveau sur envoyer.', 'Traduction…'
+      'Démarrer un nouveau chat', 'En ligne', 'Hors ligne', 'Client', 'Responsable', 'Échec de l\'envoi. Appuyez à nouveau sur envoyer.', 'Traduction…',"Connecté",
+      "Accueil Shorts Evolve",
+      "Conditions d'utilisation",
+      "Politique de confidentialité"
     ],
     hi: [
       '15 भाषाओं में रीयल-टाइम अनुवाद 1:1 चैट | Shorts Evolve', '15 भाषाओं में रीयल-टाइम अनुवाद',
@@ -108,7 +127,10 @@
       'यह ब्राउज़र वॉइस इनपुट सपोर्ट नहीं करता। कृपया टाइप करें।', 'टाइप कर रहे हैं…', 'ऑटो अनुवाद नहीं हुआ', 'फिर से अनुवाद करें',
       'पहले संदेश लिखें', 'बहुत तेज़ भेज रहे हैं। कृपया थोड़ा रुकें।', 'कनेक्शन टूट गया — फिर से जोड़ रहे हैं…', 'फिर से जुड़ गया',
       'यह चैट लिंक अमान्य या समय-बाहर है।', 'चैट रूम नहीं मिला।', 'सर्वर से नहीं जुड़ पा रहे। थोड़ी देर बाद फिर कोशिश करें।',
-      'नई चैट शुरू करें', 'ऑनलाइन', 'ऑफ़लाइन', 'ग्राहक', 'मालिक', 'भेजा नहीं गया। फिर से भेजें दबाएँ।', 'अनुवाद हो रहा है…'
+      'नई चैट शुरू करें', 'ऑनलाइन', 'ऑफ़लाइन', 'ग्राहक', 'मालिक', 'भेजा नहीं गया। फिर से भेजें दबाएँ।', 'अनुवाद हो रहा है…',"कनेक्टेड",
+      "Shorts Evolve होम",
+      "सेवा की शर्तें",
+      "गोपनीयता नीति"
     ],
     de: [
       '1:1-Chat mit Live-Übersetzung in 15 Sprachen | Shorts Evolve', 'Live-Übersetzung in 15 Sprachen',
@@ -121,7 +143,10 @@
       'Dieser Browser unterstützt keine Spracheingabe. Bitte tippen Sie.', 'schreibt…', 'Automatische Übersetzung fehlgeschlagen', 'Neu übersetzen',
       'Bitte zuerst eine Nachricht schreiben', 'Sie senden zu schnell. Bitte kurz warten.', 'Verbindung weg – verbinde neu…', 'Wieder verbunden',
       'Dieser Chat-Link ist ungültig oder abgelaufen.', 'Chatraum nicht gefunden.', 'Der Server ist nicht erreichbar. Bitte gleich noch einmal versuchen.',
-      'Neuen Chat starten', 'Online', 'Offline', 'Kunde', 'Inhaber', 'Senden fehlgeschlagen. Bitte erneut tippen.', 'Übersetze…'
+      'Neuen Chat starten', 'Online', 'Offline', 'Kunde', 'Inhaber', 'Senden fehlgeschlagen. Bitte erneut tippen.', 'Übersetze…',"Verbunden",
+      "Shorts Evolve Startseite",
+      "Nutzungsbedingungen",
+      "Datenschutzrichtlinie"
     ],
     ar: [
       'دردشة 1:1 مع ترجمة فورية بـ15 لغة | Shorts Evolve', 'ترجمة فورية بـ15 لغة', 'دردشة مترجَمة 1:1 مع صاحب المتجر',
@@ -133,7 +158,10 @@
       'هذا المتصفح لا يدعم الإدخال الصوتي. اكتب رسالتك.', 'يكتب…', 'تعذّرت الترجمة التلقائية', 'أعد الترجمة',
       'اكتب رسالة أولًا', 'ترسل بسرعة كبيرة. انتظر لحظة.', 'انقطع الاتصال — جارٍ إعادة الاتصال…', 'تمت إعادة الاتصال',
       'رابط الدردشة غير صالح أو منتهي الصلاحية.', 'لم يتم العثور على غرفة الدردشة.', 'تعذّر الاتصال بالخادم. حاول بعد لحظة.',
-      'ابدأ دردشة جديدة', 'متصل', 'غير متصل', 'العميل', 'صاحب المتجر', 'فشل الإرسال. اضغط إرسال مرة أخرى.', 'جارٍ الترجمة…'
+      'ابدأ دردشة جديدة', 'متصل', 'غير متصل', 'العميل', 'صاحب المتجر', 'فشل الإرسال. اضغط إرسال مرة أخرى.', 'جارٍ الترجمة…',"متصل",
+      "صفحة Shorts Evolve",
+      "شروط الاستخدام",
+      "سياسة الخصوصية"
     ],
     pt: [
       'Chat 1:1 com tradução ao vivo em 15 idiomas | Shorts Evolve', 'Tradução ao vivo em 15 idiomas',
@@ -146,7 +174,10 @@
       'Este navegador não oferece entrada de voz. Digite, por favor.', 'digitando…', 'Falha na tradução automática', 'Traduzir novamente',
       'Digite uma mensagem primeiro', 'Você está enviando rápido demais. Aguarde um momento.', 'Conexão caiu — reconectando…', 'Reconectado',
       'Este link de chat é inválido ou expirou.', 'Sala de chat não encontrada.', 'Não foi possível conectar ao servidor. Tente em um instante.',
-      'Iniciar um novo chat', 'On-line', 'Off-line', 'Cliente', 'Responsável', 'Não foi possível enviar. Toque em enviar novamente.', 'Traduzindo…'
+      'Iniciar um novo chat', 'On-line', 'Off-line', 'Cliente', 'Responsável', 'Não foi possível enviar. Toque em enviar novamente.', 'Traduzindo…',"Conectado",
+      "Início do Shorts Evolve",
+      "Termos de serviço",
+      "Política de privacidade"
     ],
     it: [
       'Chat 1:1 con traduzione live in 15 lingue | Shorts Evolve', 'Traduzione live in 15 lingue',
@@ -159,7 +190,10 @@
       'Questo browser non supporta l\'input vocale. Scrivi il messaggio.', 'sta scrivendo…', 'Traduzione automatica non riuscita', 'Traduci di nuovo',
       'Scrivi prima un messaggio', 'Stai inviando troppo veloce. Attendi un momento.', 'Connessione persa — riconnessione…', 'Riconnesso',
       'Questo link di chat non è valido o è scaduto.', 'Stanza di chat non trovata.', 'Impossibile raggiungere il server. Riprova tra un attimo.',
-      'Inizia una nuova chat', 'Online', 'Offline', 'Cliente', 'Titolare', 'Invio non riuscito. Tocca di nuovo invia.', 'Traduzione…'
+      'Inizia una nuova chat', 'Online', 'Offline', 'Cliente', 'Titolare', 'Invio non riuscito. Tocca di nuovo invia.', 'Traduzione…',"Connesso",
+      "Home di Shorts Evolve",
+      "Termini di servizio",
+      "Informativa sulla privacy"
     ],
     th: [
       'แชท 1:1 แปลอัตโนมัติ 15 ภาษาแบบเรียลไทม์ | Shorts Evolve', 'แปลอัตโนมัติ 15 ภาษาแบบเรียลไทม์',
@@ -172,7 +206,10 @@
       'เบราว์เซอร์นี้ไม่รองรับการป้อนด้วยเสียง กรุณาพิมพ์แทน', 'กำลังพิมพ์…', 'แปลอัตโนมัติไม่สำเร็จ', 'แปลอีกครั้ง',
       'กรุณาพิมพ์ข้อความก่อน', 'ส่งเร็วเกินไป กรุณารอสักครู่', 'การเชื่อมต่อหลุด — กำลังเชื่อมต่อใหม่…', 'เชื่อมต่อใหม่แล้ว',
       'ลิงก์แชทไม่ถูกต้องหรือหมดอายุแล้ว', 'ไม่พบห้องแชท', 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่อีกครั้งในอีกสักครู่',
-      'เริ่มแชทใหม่', 'ออนไลน์', 'ออฟไลน์', 'ลูกค้า', 'เจ้าของร้าน', 'ส่งไม่สำเร็จ กดส่งอีกครั้ง', 'กำลังแปล…'
+      'เริ่มแชทใหม่', 'ออนไลน์', 'ออฟไลน์', 'ลูกค้า', 'เจ้าของร้าน', 'ส่งไม่สำเร็จ กดส่งอีกครั้ง', 'กำลังแปล…',"เชื่อมต่อแล้ว",
+      "หน้าแรก Shorts Evolve",
+      "ข้อกำหนดการใช้งาน",
+      "นโยบายความเป็นส่วนตัว"
     ],
     id: [
       'Chat 1:1 dengan terjemahan langsung 15 bahasa | Shorts Evolve', 'Terjemahan langsung 15 bahasa',
@@ -185,7 +222,10 @@
       'Browser ini tidak mendukung input suara. Silakan ketik.', 'sedang mengetik…', 'Terjemahan otomatis gagal', 'Terjemahkan lagi',
       'Tulis pesan terlebih dahulu', 'Anda mengirim terlalu cepat. Tunggu sebentar.', 'Koneksi terputus — menyambung ulang…', 'Tersambung kembali',
       'Tautan chat tidak valid atau sudah kedaluwarsa.', 'Ruang chat tidak ditemukan.', 'Tidak dapat terhubung ke server. Coba lagi sebentar lagi.',
-      'Mulai chat baru', 'Online', 'Offline', 'Pelanggan', 'Pemilik', 'Gagal mengirim. Ketuk kirim lagi.', 'Menerjemahkan…'
+      'Mulai chat baru', 'Online', 'Offline', 'Pelanggan', 'Pemilik', 'Gagal mengirim. Ketuk kirim lagi.', 'Menerjemahkan…',"Terhubung",
+      "Beranda Shorts Evolve",
+      "Ketentuan layanan",
+      "Kebijakan privasi"
     ],
     vi: [
       'Chat 1:1 dịch tự động 15 ngôn ngữ theo thời gian thực | Shorts Evolve', 'Dịch tự động 15 ngôn ngữ theo thời gian thực',
@@ -198,7 +238,10 @@
       'Trình duyệt này không hỗ trợ nhập giọng nói. Vui lòng gõ phím.', 'đang nhập…', 'Dịch tự động thất bại', 'Dịch lại',
       'Hãy nhập tin nhắn trước', 'Bạn gửi quá nhanh. Vui lòng đợi một chút.', 'Mất kết nối — đang kết nối lại…', 'Đã kết nối lại',
       'Liên kết chat không hợp lệ hoặc đã hết hạn.', 'Không tìm thấy phòng chat.', 'Không thể kết nối máy chủ. Vui lòng thử lại sau giây lát.',
-      'Bắt đầu cuộc trò chuyện mới', 'Trực tuyến', 'Ngoại tuyến', 'Khách hàng', 'Chủ cửa hàng', 'Gửi thất bại. Hãy nhấn gửi lại.', 'Đang dịch…'
+      'Bắt đầu cuộc trò chuyện mới', 'Trực tuyến', 'Ngoại tuyến', 'Khách hàng', 'Chủ cửa hàng', 'Gửi thất bại. Hãy nhấn gửi lại.', 'Đang dịch…',"Đã kết nối",
+      "Trang chủ Shorts Evolve",
+      "Điều khoản sử dụng",
+      "Chính sách bảo mật"
     ],
     nl: [
       '1:1-chat met live vertaling in 15 talen | Shorts Evolve', 'Live vertaling in 15 talen',
@@ -211,7 +254,10 @@
       'Deze browser ondersteunt geen spraakinvoer. Typ het bericht.', 'typt…', 'Automatische vertaling mislukt', 'Opnieuw vertalen',
       'Typ eerst een bericht', 'Je stuurt te snel. Even geduld.', 'Verbinding verbroken — opnieuw verbinden…', 'Opnieuw verbonden',
       'Deze chatlink is ongeldig of verlopen.', 'Chatruimte niet gevonden.', 'Kan de server niet bereiken. Probeer het zo opnieuw.',
-      'Nieuwe chat starten', 'Online', 'Offline', 'Klant', 'Eigenaar', 'Verzenden mislukt. Tik opnieuw op verzenden.', 'Vertalen…'
+      'Nieuwe chat starten', 'Online', 'Offline', 'Klant', 'Eigenaar', 'Verzenden mislukt. Tik opnieuw op verzenden.', 'Vertalen…',"Verbonden",
+      "Shorts Evolve startpagina",
+      "Gebruiksvoorwaarden",
+      "Privacybeleid"
     ]
   };
 
