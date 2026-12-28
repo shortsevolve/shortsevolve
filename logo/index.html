@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261228a"></script>
-<script src="/config/se-friend.js?v=20261228a"></script>
+<script src="/config/se-friend.js?v=20261229a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -180,6 +180,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .vip-h{margin:0 0 6px; font-size:17px; font-weight:900; line-height:1.3; letter-spacing:-.02em; word-break:keep-all;}
   .vip-body{margin:0; font-size:13px; line-height:1.62; font-weight:750; color:var(--ink); word-break:keep-all;}
   .vip-how{margin:7px 0 0; font-size:12px; line-height:1.55; color:var(--mut); word-break:keep-all;}
+  .vip-cap{margin:8px 0 0; padding-top:8px; border-top:1px dashed var(--line); font-size:11.5px; line-height:1.5; font-weight:750; color:var(--ink); word-break:keep-all;}
+  .vip-cap-live{margin:4px 0 0; font-size:11.5px; line-height:1.45; font-weight:850; color:var(--brand); word-break:keep-all;}
+  .vip-cap-live.full{color:#B42318;}
   .vip-cta{display:flex; align-items:center; justify-content:center; width:100%; min-height:48px; margin-top:11px; border-radius:14px; border:1px solid var(--brand); background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-family:inherit; font-size:13.5px; font-weight:850; cursor:pointer; word-break:keep-all;}
   .vip-cta:active{transform:scale(.985)}
   .payvip{margin-top:10px; padding:10px 11px; border-radius:14px; text-align:start; border:1.5px dashed var(--brand); background:var(--chip);}
@@ -357,6 +360,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <h2 class="vip-h" id="vipTitle"></h2>
     <p class="vip-body" id="vipBody"></p>
     <p class="vip-how" id="vipHow"></p>
+    <p class="vip-cap" id="vipCapNote" hidden></p>
+    <p class="vip-cap-live" id="vipCapLive" hidden></p>
     <button type="button" class="vip-cta" id="vipCta"></button>
   </section>
 
@@ -394,6 +399,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <label class="fl" for="industry" data-i18n="labelIndustry">업종 *</label>
     <input class="fld" id="industry" name="industry" type="text" maxlength="60" placeholder="예: 병원 · 미용실 · 카페 · 쇼핑몰" data-i18n-ph="phIndustry">
 
+    <label class="fl" for="shopLink" data-i18n="labelShop">내 가게 · 운영 링크 (인스타·스토어·홈페이지) *</label>
+    <input class="fld" id="shopLink" name="shopLink" type="text" maxlength="160" autocomplete="off" spellcheck="false" placeholder="예: instagram.com/my_shop · smartstore.naver.com/… · 내 가게 이름" data-i18n-ph="phShop">
+
     <label class="fl" data-i18n="labelLogo">기존 로고 이미지 (선택)</label>
     <input type="file" id="logoFile" accept="image/*" hidden>
     <div class="logo-row">
@@ -427,6 +435,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <dl class="sum">
       <div><dt data-i18n="doneBrand">브랜드명</dt><dd id="dBrand"></dd></div>
       <div><dt data-i18n="doneIndustry">업종</dt><dd id="dIndustry"></dd></div>
+      <div><dt data-i18n="doneShop">내 가게 · 운영 링크</dt><dd id="dShop"></dd></div>
       <div><dt data-i18n="doneMemo">요청 메모</dt><dd id="dMemo"></dd></div>
       <div><dt data-i18n="doneLogo">로고 파일</dt><dd id="dLogo"></dd></div>
       <div><dt data-i18n="doneOrder">주문번호</dt><dd id="dOrder"></dd></div>
@@ -504,7 +513,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20261228b"></script>
+<script src="/logo/logo-i18n.js?v=20261229a"></script>
 <script>
 (function () {
   'use strict';
@@ -653,12 +662,16 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
           $('vipBody').textContent = friendTr('closedSub');
           $('vipHow').hidden = true;
           $('vipCta').hidden = true;
+          if ($('vipCapNote')) $('vipCapNote').hidden = true;
+          if ($('vipCapLive')) $('vipCapLive').hidden = true;
         } else {
           $('vipKick').textContent = friendTr('vipLogoKick');
           $('vipTitle').textContent = friendTr('vipLogoTitle');
           $('vipBody').textContent = friendTr('logoLead');
           $('vipHow').hidden = false; $('vipHow').textContent = friendTr('vipLogoHow');
           $('vipCta').hidden = false; $('vipCta').textContent = friendTr('vipLogoCta');
+          if ($('vipCapNote')) { $('vipCapNote').textContent = friendTr('logoCapNote'); $('vipCapNote').hidden = false; }
+          loadCapStatus();
         }
       }
     }
@@ -833,8 +846,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function validateForm() {
     var brand = $('brand').value.trim();
     var industry = $('industry').value.trim();
+    var shop = $('shopLink') ? $('shopLink').value.trim() : '';
     if (!brand) { setFormErr('errBrand'); try { $('brand').focus(); } catch (e) {} return false; }
     if (!industry) { setFormErr('errIndustry'); try { $('industry').focus(); } catch (e) {} return false; }
+    if (!shop) { setFormErr('errShop'); try { $('shopLink').focus(); } catch (e) {} return false; }
     return true;
   }
   function onCta() {
@@ -849,6 +864,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       'Logo order — SHORTS EVOLVE',
       'Brand: ' + payload.brand,
       'Industry: ' + payload.industry,
+      'Shop / link: ' + (payload.shopLink || '-'),
       'Memo: ' + (payload.memo || '-'),
       'Logo file: ' + (payload.logoFile || '-') + (payload.logoUrl ? ' (' + payload.logoUrl + ')' : ''),
       'Contact: ' + (payload.contact || '-'),
@@ -866,13 +882,63 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     m.setAttribute('href', buildMailto(payload));
     m.textContent = t().doneMail || '✉️ 이메일로도 보내기';
   }
+  /* ── 🎟️ 2026-12-29 무료 로고 선착순 캡 — GET /friends/logo-cap · POST /friends/logo-claim ── */
+  var claimBusy = false, logoClaimOk = false, capLoaded = false;
+  function paintCapStatus(j) {
+    var note = $('vipCapNote'), live = $('vipCapLive');
+    if (note) { note.textContent = friendTr('logoCapNote'); note.hidden = !(window.SEFriend && !SEFriend.localEnded()); }
+    if (!live) return;
+    if (!j || !j.ok) { live.hidden = true; return; }
+    if (j.full) { live.textContent = friendTr('logoCapFullT'); live.className = 'vip-cap-live full'; live.hidden = false; return; }
+    live.textContent = (friendTr('logoCapLive') || '').replace('{d}', String(j.remainingToday)).replace('{t}', String(j.remainingTotal));
+    live.className = 'vip-cap-live';
+    live.hidden = false;
+  }
+  function loadCapStatus() {
+    if (capLoaded) return;
+    capLoaded = true;
+    try {
+      fetch(API + '/friends/logo-cap', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(paintCapStatus).catch(function () { capLoaded = false; });
+    } catch (e) { capLoaded = false; }
+  }
+  function showCapFull() {
+    var el = $('formErr');
+    if (el) { el.textContent = (friendTr('logoCapFullT') + ' ' + friendTr('logoCapFullD')).trim(); }
+    logoClaimOk = false;
+    claimBusy = false;
+    if ($('vipCapLive')) { $('vipCapLive').textContent = friendTr('logoCapFullT'); $('vipCapLive').className = 'vip-cap-live full'; $('vipCapLive').hidden = false; }
+    try { if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
   function doSubmit() {
     var paid = loadPaid() || { orderNo: '' };
+    if (paid && paid.vip) {
+      if (logoClaimOk) { doSubmitNow(paid); return; }
+      if (claimBusy) return;
+      claimBusy = true;
+      var tk = paid.token || (window.SEFriend && SEFriend.vipToken()) || '';
+      try {
+        fetch(API + '/friends/logo-claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: tk, lang: cur }) })
+          .then(function (r) { return r.json().catch(function () { return null; }); })
+          .then(function (j) {
+            claimBusy = false;
+            if (j && j.ok && j.granted) { logoClaimOk = true; doSubmitNow(paid); return; }
+            if (j && j.ok && j.granted === false) { showCapFull(); return; }
+            setFormErr('errClaim');
+          })
+          .catch(function () { claimBusy = false; setFormErr('errClaim'); });
+      } catch (e) { claimBusy = false; setFormErr('errClaim'); }
+      return;
+    }
+    doSubmitNow(paid);
+  }
+  function doSubmitNow(paid) {
+    paid = paid || { orderNo: '' };
     var payload = {
       form: 'logo',
       lang: cur,
       brand: $('brand').value.trim(),
       industry: $('industry').value.trim(),
+      shopLink: ($('shopLink') ? $('shopLink').value.trim() : ''),
       memo: $('memo').value.trim(),
       logoFile: logoFileName || '',
       logoUrl: logoUrl || '',
@@ -886,7 +952,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     try { localStorage.setItem(REQ_KEY, JSON.stringify(payload)); } catch (e) {}
     /* 구조화 주문·고객 리스트에 적재 — Worker POST /order/apply (실패해도 화면은 막지 않는다) */
     try {
-      fetch(API + '/order/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: 'logo', orderNo: payload.orderNo, contact: payload.contact, brand: payload.brand, industry: payload.industry, note: payload.memo, fileUrl: payload.logoUrl, fileName: payload.logoFile, lang: cur, ref: payload.ref, fromCard: payload.fromCard, source: 'logo' }) })
+      fetch(API + '/order/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: 'logo', orderNo: payload.orderNo, contact: payload.contact, brand: payload.brand, industry: payload.industry, shopLink: payload.shopLink, note: payload.memo, fileUrl: payload.logoUrl, fileName: payload.logoFile, lang: cur, ref: payload.ref, fromCard: payload.fromCard, source: 'logo' }) })
         .then(function (r) { return r.json().catch(function () { return null; }); })
         .then(function (j) { if (j && j.ok && j.appId) { try { localStorage.setItem(REQ_KEY, JSON.stringify(Object.assign({}, payload, { appId: j.appId }))); } catch (e) {} } })
         .catch(function () {});
@@ -894,6 +960,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     // 접수 완료 패널
     $('dBrand').textContent = payload.brand;
     $('dIndustry').textContent = payload.industry;
+    if ($('dShop')) $('dShop').textContent = payload.shopLink || (t().doneNone || '');
     $('dMemo').textContent = payload.memo || t().doneNone || '';
     $('dLogo').textContent = payload.logoFile ? (payload.logoFile + (payload.logoUrl ? ' ✓' : '')) : (t().doneNone || '');
     $('dOrder').textContent = payload.orderNo || t().doneNone || '';

@@ -649,7 +649,14 @@
     "payOrderUsed": "이미 사용된 주문번호입니다.",
     "payOrderNet": "확인 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.",
     "payOrderBusy": "잠시 후 다시 시도해 주세요.",
-    "payPlanNote": "🛒 스마트스토어 상품의 [이용기간] 옵션에서 선택한 요금제와 같은 기간(1개월·6개월·1년)을 골라 주세요."
+    "payPlanNote": "🛒 스마트스토어 상품의 [이용기간] 옵션에서 선택한 요금제와 같은 기간(1개월·6개월·1년)을 골라 주세요.",
+    "pdLinksTitle": "🔗 내 링크 2개를 꼭 저장해 두세요",
+    "pdCustT": "① 내 고객용 채팅 링크",
+    "pdCustS": "손님에게 이 링크를 보내면 24시간 15개국어 AI가 먼저 답해요. 가게 홈페이지·인스타·QR에 붙여도 돼요.",
+    "pdOwnerT": "② 사장님 관리 링크 (나만 보기)",
+    "pdOwnerOpen": "열기",
+    "pdOwnerS": "열고 위쪽 [🤖 AI 자동 응대 중] 스위치를 누르면 내가 직접 답장할 수 있어요 — 쓴 말은 손님 언어로 자동 번역돼요.",
+    "pdOwnerS2": "손님이 새 대화를 시작하면 연락처로도 그 대화의 사장님 전용 링크가 자동 발송돼요. 이 링크는 손님에게 보내지 마세요."
   },
   "en": {
     "payBarBtn": "💼 Put it on my shop · ₩9,800/mo",
@@ -687,7 +694,14 @@
     "payOrderUsed": "This order number has already been used.",
     "payOrderNet": "Couldn't reach the verification server. Please try again in a moment.",
     "payOrderBusy": "Please try again in a moment.",
-    "payPlanNote": "🛒 On the Smart Store product page, choose the [Period] option that matches your plan (1 month · 6 months · 1 year)."
+    "payPlanNote": "🛒 On the Smart Store product page, choose the [Period] option that matches your plan (1 month · 6 months · 1 year).",
+    "pdLinksTitle": "🔗 Save these two links",
+    "pdCustT": "① Your customer chat link",
+    "pdCustS": "Send this link to customers — your 24/7 AI answers first in 15 languages. Put it on your website, Instagram or QR code.",
+    "pdOwnerT": "② Your owner link (keep private)",
+    "pdOwnerOpen": "Open",
+    "pdOwnerS": "Open it and tap the [🤖 AI auto-reply] switch at the top to reply yourself — your message is translated into the customer's language automatically.",
+    "pdOwnerS2": "When a customer starts a new chat, the owner link for that conversation is also emailed to your contact. Never send this link to a customer."
   },
   "ja": {
     "payBarBtn": "💼 お店に設置する · 月9,800ウォン",
@@ -725,7 +739,14 @@
     "payOrderUsed": "すでに使用された注文番号です。",
     "payOrderNet": "確認サーバーに接続できませんでした。しばらくしてから再度お試しください。",
     "payOrderBusy": "しばらくしてから再度お試しください。",
-    "payPlanNote": "🛒 スマートストアの商品ページで、選んだプランと同じ［利用期間］オプション（1か月・6か月・1年）を選んでください。"
+    "payPlanNote": "🛒 スマートストアの商品ページで、選んだプランと同じ［利用期間］オプション（1か月・6か月・1年）を選んでください。",
+    "pdLinksTitle": "🔗 この2つのリンクを必ず保存してください",
+    "pdCustT": "① お客様用チャットリンク",
+    "pdCustS": "お客様にこのリンクを送ると、24時間15言語のAIが先に応答します。お店のホームページ・Instagram・QRに貼れます。",
+    "pdOwnerT": "② オーナー管理リンク（自分だけ）",
+    "pdOwnerOpen": "開く",
+    "pdOwnerS": "開いて上部の [🤖 AI 自動応答中] スイッチを押すと、自分で返信できます — 書いた言葉はお客様の言語に自動翻訳されます。",
+    "pdOwnerS2": "お客様が新しい会話を始めると、その会話のオーナー専用リンクが登録の連絡先にも自動送信されます。このリンクはお客様に送らないでください。"
   },
   "zh": {
     "payBarBtn": "💼 挂到我的店铺 · 每月9,800韩元",
@@ -763,7 +784,14 @@
     "payOrderUsed": "该订单号已被使用。",
     "payOrderNet": "无法连接确认服务器，请稍后重试。",
     "payOrderBusy": "请稍后重试。",
-    "payPlanNote": "🛒 请在Smart Store商品页的[使用期间]选项中，选择与所选套餐相同的期间（1个月·6个月·1年）。"
+    "payPlanNote": "🛒 请在Smart Store商品页的[使用期间]选项中，选择与所选套餐相同的期间（1个月·6个月·1年）。",
+    "pdLinksTitle": "🔗 请保存这两个链接",
+    "pdCustT": "① 您的客户聊天链接",
+    "pdCustS": "把此链接发给客户，24小时15国语言的AI会先回复。可放在店铺主页、Instagram 或二维码上。",
+    "pdOwnerT": "② 老板管理链接（仅自己可见）",
+    "pdOwnerOpen": "打开",
+    "pdOwnerS": "打开后按顶部 [🤖 AI 自动回复中] 开关即可亲自回复 — 您写的内容会自动翻译成客户的语言。",
+    "pdOwnerS2": "客户开始新对话时，该对话的老板专用链接也会自动发送到您留下的联系方式。请勿把此链接发给客户。"
   },
   "es": {
     "payBarBtn": "💼 Ponerlo en mi tienda · 9.800 KRW/mes",
@@ -801,7 +829,14 @@
     "payOrderUsed": "Este número de pedido ya se ha utilizado.",
     "payOrderNet": "No se pudo conectar con el servidor de verificación. Inténtalo de nuevo en un momento.",
     "payOrderBusy": "Inténtalo de nuevo en un momento.",
-    "payPlanNote": "🛒 En la página del producto en Smart Store, elige la opción [Periodo] que coincida con tu plan (1 mes · 6 meses · 1 año)."
+    "payPlanNote": "🛒 En la página del producto en Smart Store, elige la opción [Periodo] que coincida con tu plan (1 mes · 6 meses · 1 año).",
+    "pdLinksTitle": "🔗 Guarda estos dos enlaces",
+    "pdCustT": "① Tu enlace de chat para clientes",
+    "pdCustS": "Envía este enlace a tus clientes: la IA 24 h responde primero en 15 idiomas. Puedes ponerlo en tu web, Instagram o código QR.",
+    "pdOwnerT": "② Tu enlace de dueño (privado)",
+    "pdOwnerOpen": "Abrir",
+    "pdOwnerS": "Ábrelo y pulsa el interruptor [🤖 IA respondiendo] de arriba para responder tú — tu mensaje se traduce automáticamente al idioma del cliente.",
+    "pdOwnerS2": "Cuando un cliente inicia una conversación nueva, también enviamos el enlace de dueño de esa conversación a tu contacto. No envíes este enlace a clientes."
   },
   "fr": {
     "payBarBtn": "💼 Ajouter à ma boutique · 9 800 KRW/mois",
@@ -839,7 +874,14 @@
     "payOrderUsed": "Ce numéro de commande a déjà été utilisé.",
     "payOrderNet": "Impossible de joindre le serveur de vérification. Réessayez dans un instant.",
     "payOrderBusy": "Veuillez réessayer dans un instant.",
-    "payPlanNote": "🛒 Sur la page produit Smart Store, choisissez l’option [Durée] correspondant à votre formule (1 mois · 6 mois · 1 an)."
+    "payPlanNote": "🛒 Sur la page produit Smart Store, choisissez l’option [Durée] correspondant à votre formule (1 mois · 6 mois · 1 an).",
+    "pdLinksTitle": "🔗 Enregistrez ces deux liens",
+    "pdCustT": "① Votre lien de chat client",
+    "pdCustS": "Envoyez ce lien à vos clients : l’IA 24 h répond en premier en 15 langues. Placez-le sur votre site, Instagram ou QR code.",
+    "pdOwnerT": "② Votre lien propriétaire (privé)",
+    "pdOwnerOpen": "Ouvrir",
+    "pdOwnerS": "Ouvrez-le et appuyez sur l’interrupteur [🤖 IA en train de répondre] en haut pour répondre vous-même — votre message est traduit automatiquement dans la langue du client.",
+    "pdOwnerS2": "Quand un client démarre une nouvelle conversation, le lien propriétaire de cette conversation est aussi envoyé à votre contact. N’envoyez jamais ce lien à un client."
   },
   "hi": {
     "payBarBtn": "💼 मेरी दुकान पर लगाएँ · 9,800 वॉन/माह",
@@ -877,7 +919,14 @@
     "payOrderUsed": "यह ऑर्डर नंबर पहले ही उपयोग हो चुका है।",
     "payOrderNet": "सत्यापन सर्वर से कनेक्ट नहीं हो सका। कृपया कुछ देर बाद फिर कोशिश करें।",
     "payOrderBusy": "कृपया कुछ देर बाद फिर कोशिश करें।",
-    "payPlanNote": "🛒 Smart Store उत्पाद पृष्ठ पर चुने गए प्लान जैसा ही [अवधि] विकल्प (1 माह · 6 माह · 1 वर्ष) चुनें।"
+    "payPlanNote": "🛒 Smart Store उत्पाद पृष्ठ पर चुने गए प्लान जैसा ही [अवधि] विकल्प (1 माह · 6 माह · 1 वर्ष) चुनें।",
+    "pdLinksTitle": "🔗 इन दो लिंकों को ज़रूर सेव करें",
+    "pdCustT": "① आपका ग्राहक चैट लिंक",
+    "pdCustS": "यह लिंक ग्राहकों को भेजें — 24 घंटे 15 भाषाओं वाला AI पहले जवाब देता है। इसे अपनी वेबसाइट, Instagram या QR पर लगाएँ।",
+    "pdOwnerT": "② मालिक प्रबंधन लिंक (सिर्फ़ आपके लिए)",
+    "pdOwnerOpen": "खोलें",
+    "pdOwnerS": "इसे खोलकर ऊपर [🤖 AI उत्तर दे रहा है] स्विच दबाएँ, तब आप खुद जवाब दे सकते हैं — आपका लिखा संदेश अपने-आप ग्राहक की भाषा में अनूदित होता है।",
+    "pdOwnerS2": "जब कोई ग्राहक नई चैट शुरू करता है, तो उस बातचीत का मालिक लिंक आपके दिए संपर्क पर भी अपने-आप भेजा जाता है। यह लिंक ग्राहक को न भेजें।"
   },
   "de": {
     "payBarBtn": "💼 In meinen Shop einbauen · 9.800 KRW/Monat",
@@ -915,7 +964,14 @@
     "payOrderUsed": "Diese Bestellnummer wurde bereits verwendet.",
     "payOrderNet": "Der Bestätigungsserver ist nicht erreichbar. Bitte versuche es gleich noch einmal.",
     "payOrderBusy": "Bitte versuche es gleich noch einmal.",
-    "payPlanNote": "🛒 Wähle im Smart-Store-Produkt die Option [Laufzeit], die zu deinem Tarif passt (1 Monat · 6 Monate · 1 Jahr)."
+    "payPlanNote": "🛒 Wähle im Smart-Store-Produkt die Option [Laufzeit], die zu deinem Tarif passt (1 Monat · 6 Monate · 1 Jahr).",
+    "pdLinksTitle": "🔗 Speichere diese beiden Links",
+    "pdCustT": "① Dein Kunden-Chat-Link",
+    "pdCustS": "Sende diesen Link an Kunden — die 24/7-KI antwortet zuerst in 15 Sprachen. Er passt auf Website, Instagram oder QR-Code.",
+    "pdOwnerT": "② Dein Inhaber-Link (privat)",
+    "pdOwnerOpen": "Öffnen",
+    "pdOwnerS": "Öffne ihn und tippe oben auf den Schalter [🤖 KI antwortet] — dann antwortest du selbst; deine Nachricht wird automatisch in die Sprache des Kunden übersetzt.",
+    "pdOwnerS2": "Startet ein Kunde einen neuen Chat, senden wir den Inhaber-Link dieser Unterhaltung auch an deinen Kontakt. Gib diesen Link nie an Kunden weiter."
   },
   "ar": {
     "payBarBtn": "💼 أضِفه إلى متجري · 9,800 وون شهريًا",
@@ -953,7 +1009,14 @@
     "payOrderUsed": "تم استخدام رقم الطلب هذا من قبل.",
     "payOrderNet": "تعذّر الاتصال بخادم التحقق. يرجى المحاولة مرة أخرى بعد قليل.",
     "payOrderBusy": "يرجى المحاولة مرة أخرى بعد قليل.",
-    "payPlanNote": "🛒 في صفحة المنتج على Smart Store اختر خيار [المدة] المطابق للخطة التي اخترتها (شهر · 6 أشهر · سنة)."
+    "payPlanNote": "🛒 في صفحة المنتج على Smart Store اختر خيار [المدة] المطابق للخطة التي اخترتها (شهر · 6 أشهر · سنة).",
+    "pdLinksTitle": "🔗 احفظ هذين الرابطين",
+    "pdCustT": "① رابط دردشة عملائك",
+    "pdCustS": "أرسل هذا الرابط للعملاء — يرد الذكاء الاصطناعي على مدار الساعة بـ15 لغة أولاً. يمكن وضعه على موقعك أو إنستغرام أو رمز QR.",
+    "pdOwnerT": "② رابط إدارة صاحب العمل (خاص بك)",
+    "pdOwnerOpen": "فتح",
+    "pdOwnerS": "افتحه واضغط مفتاح [🤖 الذكاء الاصطناعي يرد] في الأعلى لتجيب بنفسك — تُترجم رسالتك تلقائيًا إلى لغة العميل.",
+    "pdOwnerS2": "عندما يبدأ عميل محادثة جديدة، نرسل رابط المالك لتلك المحادثة أيضًا إلى جهة الاتصال التي أدخلتها. لا ترسل هذا الرابط للعملاء."
   },
   "pt": {
     "payBarBtn": "💼 Colocar na minha loja · 9.800 KRW/mês",
@@ -991,7 +1054,14 @@
     "payOrderUsed": "Este número de pedido já foi utilizado.",
     "payOrderNet": "Não foi possível conectar ao servidor de verificação. Tente novamente em instantes.",
     "payOrderBusy": "Tente novamente em instantes.",
-    "payPlanNote": "🛒 Na página do produto no Smart Store, escolha a opção [Período] igual ao plano escolhido (1 mês · 6 meses · 1 ano)."
+    "payPlanNote": "🛒 Na página do produto no Smart Store, escolha a opção [Período] igual ao plano escolhido (1 mês · 6 meses · 1 ano).",
+    "pdLinksTitle": "🔗 Guarde estes dois links",
+    "pdCustT": "① Seu link de chat para clientes",
+    "pdCustS": "Envie este link aos clientes — a IA 24 h responde primeiro em 15 idiomas. Coloque no site, Instagram ou QR code.",
+    "pdOwnerT": "② Seu link de dono (privado)",
+    "pdOwnerOpen": "Abrir",
+    "pdOwnerS": "Abra e toque no botão [🤖 IA respondendo] no topo para responder você mesmo — sua mensagem é traduzida automaticamente para o idioma do cliente.",
+    "pdOwnerS2": "Quando um cliente inicia uma nova conversa, também enviamos o link de dono dessa conversa ao seu contato. Nunca envie este link a um cliente."
   },
   "it": {
     "payBarBtn": "💼 Mettilo nel mio negozio · 9.800 KRW/mese",
@@ -1029,7 +1099,14 @@
     "payOrderUsed": "Questo numero d'ordine è già stato usato.",
     "payOrderNet": "Impossibile raggiungere il server di verifica. Riprova tra poco.",
     "payOrderBusy": "Riprova tra poco.",
-    "payPlanNote": "🛒 Nella pagina prodotto di Smart Store scegli l’opzione [Durata] corrispondente al piano scelto (1 mese · 6 mesi · 1 anno)."
+    "payPlanNote": "🛒 Nella pagina prodotto di Smart Store scegli l’opzione [Durata] corrispondente al piano scelto (1 mese · 6 mesi · 1 anno).",
+    "pdLinksTitle": "🔗 Salva questi due link",
+    "pdCustT": "① Il tuo link chat per i clienti",
+    "pdCustS": "Invia questo link ai clienti: l’IA 24 h risponde per prima in 15 lingue. Puoi metterlo sul sito, su Instagram o in un QR code.",
+    "pdOwnerT": "② Il tuo link proprietario (privato)",
+    "pdOwnerOpen": "Apri",
+    "pdOwnerS": "Aprilo e tocca l’interruttore [🤖 IA in risposta] in alto per rispondere tu — il tuo messaggio viene tradotto automaticamente nella lingua del cliente.",
+    "pdOwnerS2": "Quando un cliente avvia una nuova conversazione, il link proprietario di quella conversazione viene inviato anche al tuo contatto. Non inviare mai questo link a un cliente."
   },
   "th": {
     "payBarBtn": "💼 ติดตั้งในร้านของฉัน · 9,800 วอน/เดือน",
@@ -1067,7 +1144,14 @@
     "payOrderUsed": "เลขคำสั่งซื้อนี้ถูกใช้งานแล้ว",
     "payOrderNet": "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ตรวจสอบได้ กรุณาลองใหม่อีกครั้ง",
     "payOrderBusy": "กรุณาลองใหม่อีกครั้ง",
-    "payPlanNote": "🛒 ในหน้าสินค้าบน Smart Store ให้เลือกตัวเลือก [ระยะเวลา] ให้ตรงกับแพ็กเกจที่เลือก (1 เดือน · 6 เดือน · 1 ปี)"
+    "payPlanNote": "🛒 ในหน้าสินค้าบน Smart Store ให้เลือกตัวเลือก [ระยะเวลา] ให้ตรงกับแพ็กเกจที่เลือก (1 เดือน · 6 เดือน · 1 ปี)",
+    "pdLinksTitle": "🔗 บันทึกลิงก์ 2 รายการนี้ไว้",
+    "pdCustT": "① ลิงก์แชทสำหรับลูกค้าของคุณ",
+    "pdCustS": "ส่งลิงก์นี้ให้ลูกค้า — AI 24 ชั่วโมง 15 ภาษาจะตอบก่อน วางบนเว็บไซต์ Instagram หรือ QR ได้",
+    "pdOwnerT": "② ลิงก์จัดการเจ้าของร้าน (เฉพาะคุณ)",
+    "pdOwnerOpen": "เปิด",
+    "pdOwnerS": "เปิดแล้วแตะสวิตช์ [🤖 AI กำลังตอบ] ด้านบนเพื่อตอบเอง — ข้อความของคุณจะแปลเป็นภาษาลูกค้าอัตโนมัติ",
+    "pdOwnerS2": "เมื่อลูกค้าเริ่มแชทใหม่ ลิงก์เจ้าของของบทสนทนานั้นจะส่งไปที่ช่องทางติดต่อของคุณด้วย อย่าส่งลิงก์นี้ให้ลูกค้า"
   },
   "id": {
     "payBarBtn": "💼 Pasang di toko saya · 9.800 KRW/bulan",
@@ -1105,7 +1189,14 @@
     "payOrderUsed": "Nomor pesanan ini sudah digunakan.",
     "payOrderNet": "Tidak dapat terhubung ke server verifikasi. Coba lagi sebentar lagi.",
     "payOrderBusy": "Coba lagi sebentar lagi.",
-    "payPlanNote": "🛒 Di halaman produk Smart Store, pilih opsi [Durasi] yang sama dengan paket yang dipilih (1 bulan · 6 bulan · 1 tahun)."
+    "payPlanNote": "🛒 Di halaman produk Smart Store, pilih opsi [Durasi] yang sama dengan paket yang dipilih (1 bulan · 6 bulan · 1 tahun).",
+    "pdLinksTitle": "🔗 Simpan dua tautan ini",
+    "pdCustT": "① Tautan chat pelanggan Anda",
+    "pdCustS": "Kirim tautan ini ke pelanggan — AI 24 jam menjawab lebih dulu dalam 15 bahasa. Pasang di situs, Instagram, atau QR.",
+    "pdOwnerT": "② Tautan pemilik (pribadi)",
+    "pdOwnerOpen": "Buka",
+    "pdOwnerS": "Buka dan ketuk sakelar [🤖 AI sedang menjawab] di atas untuk membalas sendiri — pesan Anda diterjemahkan otomatis ke bahasa pelanggan.",
+    "pdOwnerS2": "Saat pelanggan memulai obrolan baru, tautan pemilik untuk obrolan itu juga dikirim otomatis ke kontak Anda. Jangan kirim tautan ini ke pelanggan."
   },
   "vi": {
     "payBarBtn": "💼 Gắn vào cửa hàng của tôi · 9.800 KRW/tháng",
@@ -1143,7 +1234,14 @@
     "payOrderUsed": "Mã đơn hàng này đã được sử dụng.",
     "payOrderNet": "Không thể kết nối máy chủ xác minh. Vui lòng thử lại sau giây lát.",
     "payOrderBusy": "Vui lòng thử lại sau giây lát.",
-    "payPlanNote": "🛒 Trên trang sản phẩm Smart Store, hãy chọn đúng tùy chọn [Thời hạn] như gói bạn đã chọn (1 tháng · 6 tháng · 1 năm)."
+    "payPlanNote": "🛒 Trên trang sản phẩm Smart Store, hãy chọn đúng tùy chọn [Thời hạn] như gói bạn đã chọn (1 tháng · 6 tháng · 1 năm).",
+    "pdLinksTitle": "🔗 Hãy lưu hai liên kết này",
+    "pdCustT": "① Liên kết chat cho khách hàng",
+    "pdCustS": "Gửi liên kết này cho khách — AI 24 giờ trả lời trước bằng 15 ngôn ngữ. Gắn lên website, Instagram hoặc mã QR.",
+    "pdOwnerT": "② Liên kết quản lý chủ shop (riêng tư)",
+    "pdOwnerOpen": "Mở",
+    "pdOwnerS": "Mở ra và nhấn công tắc [🤖 AI đang trả lời] ở trên để tự trả lời — tin nhắn của bạn được dịch tự động sang ngôn ngữ khách.",
+    "pdOwnerS2": "Khi khách bắt đầu cuộc trò chuyện mới, liên kết chủ cho cuộc đó cũng được gửi tự động đến liên hệ của bạn. Đừng gửi liên kết này cho khách."
   },
   "nl": {
     "payBarBtn": "💼 Op mijn winkel zetten · 9.800 KRW/maand",
@@ -1181,9 +1279,16 @@
     "payOrderUsed": "Dit bestelnummer is al gebruikt.",
     "payOrderNet": "Kan de verificatieserver niet bereiken. Probeer het zo opnieuw.",
     "payOrderBusy": "Probeer het zo opnieuw.",
-    "payPlanNote": "🛒 Kies op de Smart Store-productpagina de optie [Looptijd] die bij je gekozen abonnement past (1 maand · 6 maanden · 1 jaar)."
+    "payPlanNote": "🛒 Kies op de Smart Store-productpagina de optie [Looptijd] die bij je gekozen abonnement past (1 maand · 6 maanden · 1 jaar).",
+    "pdLinksTitle": "🔗 Bewaar deze twee links",
+    "pdCustT": "① Je klanten-chatlink",
+    "pdCustS": "Stuur deze link naar klanten — de 24/7-AI antwoordt eerst in 15 talen. Zet hem op je website, Instagram of QR-code.",
+    "pdOwnerT": "② Je eigenaarslink (privé)",
+    "pdOwnerOpen": "Openen",
+    "pdOwnerS": "Open hem en tik bovenaan op de schakelaar [🤖 KI antwoordt] om zelf te antwoorden — je bericht wordt automatisch naar de taal van de klant vertaald.",
+    "pdOwnerS2": "Als een klant een nieuw gesprek start, sturen we de eigenaarslink van dat gesprek ook naar je contact. Stuur deze link nooit naar een klant."
   }
-};
+};;
   for (var pk in PAY) {
     if (!Object.prototype.hasOwnProperty.call(PAY, pk)) continue;
     E[pk] = E[pk] || {};

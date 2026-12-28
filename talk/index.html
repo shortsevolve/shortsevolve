@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261228a"></script>
-<script src="/config/se-friend.js?v=20261228a"></script>
+<script src="/config/se-friend.js?v=20261229a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -132,7 +132,7 @@
   .ambbar[hidden]{display:none}
   .ambbar-btn[hidden]{display:none}
   .ambbar-btn{width:100%;min-height:38px;padding:6px 12px;border:0;border-radius:12px;background:linear-gradient(135deg,#FFE9A8,#FFD35E);color:#5A3E00;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 12px rgba(216,166,0,.25)}
-  html[data-client="onkkum"] .ambbar{display:none !important}
+  html[data-client] .ambbar{display:none !important}
 
   .msgs{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 12px 14px;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
   .sys{align-self:center;max-width:92%;text-align:center;font-size:12px;line-height:1.5;color:var(--sys-ink);background:var(--sys-bg);padding:7px 13px;border-radius:999px}
@@ -245,6 +245,17 @@
   .paycontact-lb{display:block;margin:0 0 4px;font-size:11px;font-weight:800;color:var(--muted);line-height:1.4;word-break:keep-all;}
   .payterms{margin:9px 0 0;font-size:10.5px;font-weight:700;line-height:1.45;color:var(--muted);text-align:center;word-break:keep-all;}
   .paydone-c{margin:6px 0 0;font-size:11px;font-weight:800;line-height:1.45;color:var(--brand);word-break:keep-all;}
+  /* 🔗 완료 화면 — 내 고객용 채팅 링크 · 사장님 관리 링크 (2026-12-29) */
+  .pdlinks{margin:10px 0 0;display:flex;flex-direction:column;gap:8px;text-align:start}
+  .pdlinks-t{margin:0;font-size:12px;font-weight:900;color:var(--brand);line-height:1.35;word-break:keep-all}
+  .pdlink{padding:9px 10px;border-radius:13px;border:1px solid var(--line);background:var(--panel)}
+  .pdlink-t{margin:0 0 5px;font-size:11.5px;font-weight:900;color:var(--ink);line-height:1.35;word-break:keep-all}
+  .pdlink-row{display:flex;gap:5px;align-items:stretch}
+  .pdurl{flex:1 1 auto;min-width:0;height:34px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:10.5px;font-weight:700;direction:ltr;text-align:start}
+  .pdcopy,.pdopen{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 9px;border-radius:9px;border:1px solid var(--me2);background:var(--lgb-sel-bg);color:var(--brand);font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .pdopen{border-color:transparent;background:linear-gradient(135deg,var(--me1),var(--me2));color:var(--me-ink)}
+  .pdlink-s{margin:6px 0 0;font-size:10.5px;line-height:1.45;font-weight:650;color:var(--muted);word-break:keep-all}
+  .pdlink-s + .pdlink-s{margin-top:3px}
   .payhint-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
   .payhint-terms{margin:0;font-size:10px;font-weight:700;line-height:1.35;color:var(--muted);word-break:keep-all;}
   @media(max-width:360px){.payplans{gap:4px}.payplan .pp-price{font-size:12.5px}.payplan .pp-term{font-size:10.5px}.payplan .pp-badge{font-size:8.5px}}
@@ -261,7 +272,8 @@
   .lfoot .lf-biz{flex:1 1 100%;margin:2px 0 0;text-align:center;font-size:11px;font-weight:700;opacity:.72;line-height:1.5;word-break:keep-all}
   .pp-note{margin:6px 0 0;font-size:11px;font-weight:700;line-height:1.45;color:var(--muted);text-align:center;word-break:keep-all}
   /* 온꿈 스페이스 전용 모드(?client=onkkum) — 쇼츠 에볼브 결제 배너·손님 화면의 사장님 버튼은 보이지 않는다(사장님 개입 스위치 modeBtn 은 사장님에게만 그대로) */
-  html[data-client="onkkum"] .paybar, html[data-client="onkkum"] .payhint, html[data-client="onkkum"] #ownerTabBtn { display:none !important; }
+  html[data-client] .paybar, html[data-client] .payhint, html[data-client] #ownerTabBtn { display:none !important; }
+  html[data-client] .pdlinks { display:none !important; }
 
   /* ── 명함(fromCard)에서 들어온 손님에게만: 1번 크리스탈 명함으로 돌아가기 바 ── */
   .cardbar{flex:0 0 auto;display:flex;align-items:center;padding:6px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -425,6 +437,28 @@
         <p class="paydone-t" id="payDoneT" data-i18n="payDoneT"></p>
         <p class="paydone-d" id="payDoneD" data-i18n="payDoneD"></p>
         <p class="paydone-c" id="payDoneC"></p>
+        <!-- 🔗 2026-12-29 · 완료 화면에 내 고객용 채팅 링크 · 사장님 관리 링크를 바로 보여 주고 복사 -->
+        <div class="pdlinks" id="pdLinks" hidden>
+          <p class="pdlinks-t" data-i18n="pdLinksTitle"></p>
+          <div class="pdlink">
+            <p class="pdlink-t" data-i18n="pdCustT"></p>
+            <div class="pdlink-row">
+              <input class="pdurl" id="pdCustUrl" type="text" readonly spellcheck="false" data-i18n-aria="pdCustT">
+              <button type="button" class="pdcopy" id="pdCustCopy"></button>
+            </div>
+            <p class="pdlink-s" data-i18n="pdCustS"></p>
+          </div>
+          <div class="pdlink">
+            <p class="pdlink-t" data-i18n="pdOwnerT"></p>
+            <div class="pdlink-row">
+              <input class="pdurl" id="pdOwnerUrl" type="text" readonly spellcheck="false" data-i18n-aria="pdOwnerT">
+              <button type="button" class="pdcopy" id="pdOwnerCopy"></button>
+              <a class="pdopen" id="pdOwnerOpen" target="_blank" rel="noopener noreferrer" data-i18n="pdOwnerOpen"></a>
+            </div>
+            <p class="pdlink-s" data-i18n="pdOwnerS"></p>
+            <p class="pdlink-s" data-i18n="pdOwnerS2"></p>
+          </div>
+        </div>
       </div>
     </div>
     <p class="payterms" data-i18n="termsLine"></p>
@@ -437,7 +471,7 @@
   <p class="lf-biz notranslate" translate="no">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · shortsevolve.ai@gmail.com</p>
 </footer>
 
-<script src="live-i18n.js?v=20261228c"></script>
+<script src="live-i18n.js?v=20261229a"></script>
 <script>
 (function () {
   'use strict';
@@ -451,13 +485,15 @@
      · siteId=onkkum 으로 방을 만들고, 온꿈 브랜드로 보이고 쇼츠 에볼브 결제 배너·하단 링크를 감춘다
      · 이 모드에서는 preview/demo 를 보내도 사장님 화면 링크(ownerUrl)를 손님에게 내려 주지 않는다 */
   var CLIENT = String(params.get('client') || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '').slice(0, 24);
+  /* 2026-12-29 · 고객사 전용 모드(?client=<고객사>) 일반화 — 온꿈(onkkum) 뿐 아니라 nsakib 등 모든 고객사에 적용
+     · siteId=client · 결제 배너·앰배서더 바·완료 링크 카드 숨김 · 고객사 페이지에서는 preview/demo ownerUrl 미제공 */
   var IS_ONKKUM = CLIENT === 'onkkum';
-  var SITE_ID = IS_ONKKUM ? 'onkkum' : 'shortsevolve';
+  var SITE_ID = CLIENT || 'shortsevolve';
   /* 관리자·회장님 테스트용에만 [👤 사장님 화면] 체험 버튼 허용 — 일반 손님에게는 사장님 토큰(ownerUrl)을 내려받지 않는다 */
-  var DEMO = !IS_ONKKUM && (params.get('demo') === '1' || params.get('preview') === '1');
+  var DEMO = !CLIENT && (params.get('demo') === '1' || params.get('preview') === '1');
   var UI = 'ko';
   var PAGE = location.pathname || '/talk/';
-  var SESSION_KEY = IS_ONKKUM ? 'se_live_session_onkkum' : 'se_live_session_v2';
+  var SESSION_KEY = IS_ONKKUM ? 'se_live_session_onkkum' : ('se_live_session_v2' + (CLIENT ? '_' + CLIENT : ''));
   var AUTOREAD_KEY = 'se_live_autoread';
   /* 2026-12-28 결제 타이밍 — 주문번호 확인 기록(=이미 결제한 손님) · 2회 응대 안내 카드 1회 표시 기록 · 에볼브 톡 스마트스토어 상품 */
   var PAY_KEY = 'se_live_paid_v1';
@@ -583,7 +619,7 @@
   function updatePayUi() {
     var bar = $('payBar'), hint = $('payHint');
     if (!bar) return;
-    if (IS_ONKKUM) { bar.hidden = true; if (hint) hint.hidden = true; return; }  /* 온꿈 모드: 쇼츠 에볼브 결제 배너 0 */
+    if (CLIENT) { bar.hidden = true; if (hint) hint.hidden = true; return; }  /* 고객사 모드: 쇼츠 에볼브 결제 배너 0 */
     var trial = (S.role !== 'owner') && !$('chatView').hidden && !livePaid();
     bar.hidden = !trial;
     if (!trial && hint) hint.hidden = true;
@@ -631,10 +667,11 @@
     if ($('payContact')) $('payContact').value = '';
     $('payDoneC').textContent = '';
     $('payErr').textContent = '';
+    if ($('pdLinks')) $('pdLinks').hidden = true;
     paintPayPlans();
   }
   function openPay() {
-    if (IS_ONKKUM) return;
+    if (CLIENT) return;
     resetPayModal();
     paintPayRefLive();
     paintPayVip();
@@ -682,6 +719,7 @@
         $('payDone').hidden = false;
         $('payDoneC').textContent = friendTr('vipDoneTalk');
         paySheetDone(true);
+        paintMyLinks();
         return;
       }
       if (j && j.error === 'event_ended') { if (!silent) liveOrderFail('vipEnded'); }
@@ -764,12 +802,56 @@
           $('payDone').hidden = false;
           $('payDoneC').textContent = isVip ? friendTr('vipDoneTalk') : (t('payDoneToTpl') || '').replace('{contact}', contact).replace('{plan}', payPlanLabel(payPlan));
           paySheetDone(true);
+          paintMyLinks();
           updatePayUi();
           /* 🎁 구독 완료 직후 — 결제 모달을 닫으면 「지인 3명 30% 할인 티켓」 팝업 (친구 VIP 무료는 제외) */
           if (!isVip) { try { if (window.SEAmbassador) window.SEAmbassador.celebrate({ page: 'talk', lang: 'ko', waitHidden: '#payModal' }); } catch (e) {} }
         })
         .catch(function () { orderBusy = false; liveOrderFail('payOrderNet'); });
     } catch (e) { orderBusy = false; liveOrderFail('payOrderNet'); }
+  }
+  /* ── 🔗 2026-12-29 완료 화면 링크 — 내 고객용 채팅 링크(내 상담방 손님 링크) · 사장님 관리 링크(사장님 화면) ──
+     · /live/room (preview:true) 로 이 기기 전용 상담방 1개를 만들어 localStorage 에 보관하고 두 링크를 바로 보여·복사한다
+     · ?client= 고객사 페이지에서는 손님용이므로 표시하지 않는다 */
+  var MYROOM_KEY = 'se_live_myroom_v1';
+  var myLinksBusy = false;
+  function paintMyLinks() {
+    var box = $('pdLinks'); if (!box) return;
+    if (CLIENT) { box.hidden = true; return; }
+    function fill(o) {
+      if (!o || !o.ownerUrl || !o.customerUrl) return;
+      $('pdCustUrl').value = o.customerUrl;
+      $('pdOwnerUrl').value = o.ownerUrl;
+      $('pdCustUrl').setAttribute('aria-label', t('pdCustT'));
+      $('pdOwnerUrl').setAttribute('aria-label', t('pdOwnerT'));
+      $('pdOwnerOpen').setAttribute('href', o.ownerUrl);
+      $('pdCustCopy').textContent = t('copyLink');
+      $('pdOwnerCopy').textContent = t('copyLink');
+      box.hidden = false;
+    }
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(MYROOM_KEY) || 'null'); } catch (e) {}
+    if (saved && saved.roomId && saved.ownerUrl && saved.customerUrl && saved.lang === S.selLang && Date.now() - (saved.ts || 0) < 30 * 24 * 3600 * 1000) { fill(saved); return; }
+    if (myLinksBusy) return;
+    myLinksBusy = true;
+    fetch(API + '/live/room', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: S.selLang, name: '', siteId: SITE_ID, hybrid: true, preview: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        myLinksBusy = false;
+        if (!d || !d.ok || !d.ownerUrl || !d.customerUrl) return;
+        var o = { roomId: d.roomId, customerUrl: d.customerUrl, ownerUrl: d.ownerUrl, lang: S.selLang, ts: Date.now() };
+        try { localStorage.setItem(MYROOM_KEY, JSON.stringify(o)); } catch (e) {}
+        fill(o);
+      }).catch(function () { myLinksBusy = false; });
+  }
+  function copyField(id, btn) {
+    var el = $(id); if (!el) return;
+    var v = el.value || '';
+    function done() { if (!btn) return; btn.textContent = t('copied'); setTimeout(function () { btn.textContent = t('copyLink'); }, 1500); }
+    function fb() {
+      try { el.removeAttribute('readonly'); el.select(); el.setSelectionRange(0, v.length); document.execCommand('copy'); el.setAttribute('readonly', 'readonly'); done(); } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fb); else fb();
   }
   /* 주문번호 입력 — 타이핑 중에는 조용히, 확인 버튼(또는 Enter)에서 서버 검증 */
   function onLiveOrderInput() {
@@ -880,7 +962,7 @@
     if ($('langBtn')) $('langBtn').hidden = isOwner;
     if ($('ownerTabBtn')) $('ownerTabBtn').hidden = !(DEMO && S.role === 'customer' && !!S.ownerUrl);
     /* 🎁 앰배서더 추천 버튼 — 구독자(사장님) 화면에만. 손님 화면에는 글자·DOM 모두 0 (2026-12-28) */
-    var ambOn = !!(isOwner && !IS_ONKKUM);
+    var ambOn = !!(isOwner && !CLIENT);
     if ($('ambBar')) $('ambBar').hidden = !ambOn;
     if ($('ambBtn')) { $('ambBtn').textContent = ambOn ? '🎁 지인 3명 30% 할인 선물하기' : ''; $('ambBtn').hidden = !ambOn; }
     updatePayUi();
@@ -971,6 +1053,7 @@
     var cl = (S.room && S.room.lang) || 'en';
     $('hPair').textContent = cl === 'ko' ? 'KO' : (codeOf(cl) + ' ⇄ KO');
     if (IS_ONKKUM) applyOnkkumChrome();
+    else if (CLIENT) document.title = nm + ' · 1:1 Chat';
     else document.title = (S.role === 'owner' && S.room ? ((nm || t('guest')) + ' · ') : '') + t('title');
   }
 
@@ -1512,6 +1595,8 @@
     try { navigator.serviceWorker.register('/talk/sw.js', { scope: '/talk/' }).catch(function () {}); } catch (e) {}
   }
   $('ownerTabBtn').addEventListener('click', function () { if (S.ownerUrl) window.open(S.ownerUrl, '_blank'); });
+  $('pdCustCopy').addEventListener('click', function () { copyField('pdCustUrl', this); });
+  $('pdOwnerCopy').addEventListener('click', function () { copyField('pdOwnerUrl', this); });
   $('ambBtn').addEventListener('click', function () { if (window.SEAmbassador) window.SEAmbassador.open({ page: 'talk', lang: 'ko' }); });
 
   /* 💼 내 가게에 달기 결제 타이밍 — 배너 · 안내 카드 · 결제 모달 · 주문번호 확인 */
@@ -1576,7 +1661,7 @@
     var wantOwner = String(params.get('role') || '').toLowerCase() === 'owner';
     UI = pickUiLang();
     S.selLang = UI;
-    if (IS_ONKKUM) document.documentElement.setAttribute('data-client', 'onkkum');
+    if (CLIENT) document.documentElement.setAttribute('data-client', CLIENT);
     loadAutoRead();
     initFromCard();
     buildLangGrid();
@@ -1611,7 +1696,7 @@
   setTimeout(function () {
     try {
       paintPayVip();
-      if (!IS_ONKKUM && (String(params.get('vip') || '').toLowerCase() === 'friend' || (window.SEFriend && SEFriend.vipToken()))) tryFriendVip(true);
+      if (!CLIENT && (String(params.get('vip') || '').toLowerCase() === 'friend' || (window.SEFriend && SEFriend.vipToken()))) tryFriendVip(true);
     } catch (e) {}
   }, 0);
 })();
