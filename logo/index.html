@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261228a"></script>
-<script src="/config/se-friend.js?v=20261229d"></script>
+<script src="/config/se-friend.js?v=20261229e"></script>
+<script src="/config/se-support.js?v=20261229a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -363,6 +364,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="vip-cap" id="vipCapNote" hidden></p>
     <p class="vip-cap-live" id="vipCapLive" hidden></p>
     <button type="button" class="vip-cta" id="vipCta"></button>
+    <!-- 💛 공식 서포터즈 응원 리워드 — 친구 VIP 신청 흐름 안 (config/se-support.js · 2026-12-29 · #129869) -->
+    <div data-se-support="inline" data-se-source="logo" data-se-mode="event" hidden></div>
   </section>
 
   <!-- ══ 5초 3D 모션 로고 샘플 미리보기 ══ -->
@@ -432,6 +435,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <h2 data-i18n="doneTitle">로고 신청이 접수되었습니다</h2>
     <p class="sec-sub" id="doneSub" data-i18n="doneSub">주문번호가 확인되면 신청이 접수됩니다. 신청 후 3~4일 뒤 제작 시작 · 7일 내 수령</p>
     <p class="done-vip" id="doneVip" hidden></p>
+    <!-- 💛 접수 완료 화면 서포터즈 응원 버튼 — 친구 VIP 상태에서만 노출 -->
+    <div data-se-support="inline" data-se-source="logo" hidden></div>
     <dl class="sum">
       <div><dt data-i18n="doneBrand">브랜드명</dt><dd id="dBrand"></dd></div>
       <div><dt data-i18n="doneIndustry">업종</dt><dd id="dIndustry"></dd></div>
@@ -468,6 +473,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p><a href="/" data-i18n="footHome">쇼츠 에볼브 홈</a><span class="sep" aria-hidden="true">·</span><a href="/terms/" data-i18n="footTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a></p>
     <p class="biz notranslate" translate="no">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655</p>
   </footer>
+
+  <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
+  <section data-se-support="banner" data-se-source="logo" hidden></section>
 </main>
 
 <!-- ══ 폰 홈 화면에 앱으로 깔기 안내 모달 ══ -->
@@ -567,6 +575,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var html = document.documentElement;
     html.setAttribute('lang', HTML_LANG[cur] || cur);
     html.setAttribute('dir', cur === 'ar' ? 'rtl' : 'ltr');
+    try { if (window.SESupport) SESupport.setLang(cur); } catch (e0) {}
     if (d.docTitle) { document.title = d.docTitle; $('pageTitle').textContent = d.docTitle; }
     var md = $('metaDesc'); if (md && d.metaDesc) md.setAttribute('content', d.metaDesc);
     var els = document.querySelectorAll('[data-i18n]'), i;
@@ -883,7 +892,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     m.textContent = t().doneMail || '✉️ 이메일로도 보내기';
   }
   /* ── 🎟️ 2026-12-29 무료 로고 선착순 캡 — GET /friends/logo-cap · POST /friends/logo-claim ── */
-  var claimBusy = false, logoClaimOk = false, capLoaded = false;
+  var claimBusy = false, logoClaimOk = false, capLoaded = false, logoClaimId = '';
   function paintCapStatus(j) {
     var note = $('vipCapNote'), live = $('vipCapLive');
     if (note) { note.textContent = friendTr('logoCapNote'); note.hidden = !(window.SEFriend && !SEFriend.localEnded()); }
@@ -909,6 +918,13 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if ($('vipCapLive')) { $('vipCapLive').textContent = friendTr('logoCapFullT'); $('vipCapLive').className = 'vip-cap-live full'; $('vipCapLive').hidden = false; }
     try { if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
   }
+  /* 🎁 1인 1회 한정 중복 안내 (2026-12-29 · #129881) — 서버 message 우선 · 없으면 se-friend 15개국어 logoDup */
+  function logoDupMsg(msg) {
+    var el = $('formErr');
+    logoClaimOk = false; claimBusy = false;
+    if (el) el.textContent = msg || friendTr('logoDup') || '';
+    try { if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
   function doSubmit() {
     var paid = loadPaid() || { orderNo: '' };
     if (paid && paid.vip) {
@@ -916,13 +932,30 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       if (claimBusy) return;
       claimBusy = true;
       var tk = paid.token || (window.SEFriend && SEFriend.vipToken()) || '';
+      /* 🎁 1인 1회 한정 — 정규화 연락처·가게 링크를 함께 보내 서버가 중복을 막는다 */
+      var claimBody = {
+        token: tk, lang: cur,
+        contact: ($('contact') ? $('contact').value.trim() : ''),
+        shopLink: ($('shopLink') ? $('shopLink').value.trim() : ''),
+        brand: ($('brand') ? $('brand').value.trim() : '')
+      };
+      /* 접수 도중 새로고침되면 같은 claimId 로 이어가기 (자리 차감 없음) */
+      try { var savedClaim = JSON.parse(localStorage.getItem('se_logo_claim_v1') || 'null'); if (savedClaim && savedClaim.claimId) claimBody.claimId = savedClaim.claimId; } catch (e) {}
       try {
-        fetch(API + '/friends/logo-claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: tk, lang: cur }) })
+        fetch(API + '/friends/logo-claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(claimBody) })
           .then(function (r) { return r.json().catch(function () { return null; }); })
           .then(function (j) {
             claimBusy = false;
-            if (j && j.ok && j.granted) { logoClaimOk = true; doSubmitNow(paid); return; }
-            if (j && j.ok && j.granted === false) { showCapFull(); return; }
+            if (j && j.ok && j.granted) {
+              logoClaimOk = true;
+              logoClaimId = j.claimId || '';
+              try { if (logoClaimId) localStorage.setItem('se_logo_claim_v1', JSON.stringify({ claimId: logoClaimId, ts: Date.now() })); } catch (e) {}
+              doSubmitNow(paid); return;
+            }
+            if (j && j.ok && j.granted === false) {
+              if (j.reason === 'duplicate') { logoDupMsg(j.message); return; }
+              showCapFull(); return;
+            }
             setFormErr('errClaim');
           })
           .catch(function () { claimBusy = false; setFormErr('errClaim'); });
@@ -950,37 +983,63 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       ts: new Date().toISOString()
     };
     try { localStorage.setItem(REQ_KEY, JSON.stringify(payload)); } catch (e) {}
-    /* 구조화 주문·고객 리스트에 적재 — Worker POST /order/apply (실패해도 화면은 막지 않는다) */
+    var vipDone = !!(paid && paid.vip);
+    var applyBody = { product: 'logo', orderNo: payload.orderNo, contact: payload.contact, brand: payload.brand, industry: payload.industry, shopLink: payload.shopLink, note: payload.memo, fileUrl: payload.logoUrl, fileName: payload.logoFile, lang: cur, ref: payload.ref, fromCard: payload.fromCard, source: 'logo' };
+    if (vipDone && logoClaimId) applyBody.claimId = logoClaimId;
+    function paintDone() {
+      // 접수 완료 패널
+      $('dBrand').textContent = payload.brand;
+      $('dIndustry').textContent = payload.industry;
+      if ($('dShop')) $('dShop').textContent = payload.shopLink || (t().doneNone || '');
+      $('dMemo').textContent = payload.memo || t().doneNone || '';
+      $('dLogo').textContent = payload.logoFile ? (payload.logoFile + (payload.logoUrl ? ' ✓' : '')) : (t().doneNone || '');
+      $('dOrder').textContent = payload.orderNo || t().doneNone || '';
+      if ($('doneVip')) { $('doneVip').hidden = !vipDone; }
+      paintVip();
+      $('doneFail').hidden = true;
+      paintMail();
+      $('formCard').hidden = true;
+      $('donePanel').hidden = false;
+      try { localStorage.removeItem('se_logo_claim_v1'); } catch (e) {}
+      try { $('donePanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      /* 🎁 주문 완료 직후 — 「지인 3명 30% 할인 티켓」 팝업 (config/se-ambassador.js) · 친구 VIP 무료는 제외 */
+      if (!vipDone && window.SEAmbassador) { try { window.SEAmbassador.celebrate({ page: 'logo', lang: cur, delay: 800 }); } catch (e) {} }
+      try { if (typeof gtag === 'function') gtag('event', 'logo_order', { lang: cur }); } catch (e) {}
+      // FlowForm 접수 알림 — 실패해도 기기에는 저장되므로 아래 이메일 안내를 띄운다
+      try {
+        fetch(FLOWFORM, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+          .then(function (r) { if (!r.ok) throw new Error('bad'); })
+          .catch(function () { $('doneFail').hidden = false; });
+      } catch (e) { $('doneFail').hidden = false; }
+    }
+    function sendApply() {
+      return fetch(API + '/order/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(applyBody) })
+        .then(function (r) { return r.json().catch(function () { return null; }); });
+    }
+    /* 구조화 주문·고객 리스트에 적재 — Worker POST /order/apply
+       · 친구 VIP 는 1인 1회 한정 중복이면 서버가 409 duplicate_friend_logo 로 막는다 → 완료 화면 대신 안내 */
+    if (vipDone) {
+      try {
+        sendApply().then(function (j) {
+          if (j && j.error === 'duplicate_friend_logo') {
+            logoClaimOk = false;
+            var el = $('formErr'); if (el) el.textContent = j.message || friendTr('logoDup') || '';
+            try { if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+            return;
+          }
+          if (j && j.ok && j.appId) { try { localStorage.setItem(REQ_KEY, JSON.stringify(Object.assign({}, payload, { appId: j.appId }))); } catch (e) {} }
+          paintDone();
+        }).catch(function () { paintDone(); });
+      } catch (e) { paintDone(); }
+      return;
+    }
+    /* 일반 유료 — 기존처럼 실패해도 화면은 막지 않는다 */
     try {
-      fetch(API + '/order/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: 'logo', orderNo: payload.orderNo, contact: payload.contact, brand: payload.brand, industry: payload.industry, shopLink: payload.shopLink, note: payload.memo, fileUrl: payload.logoUrl, fileName: payload.logoFile, lang: cur, ref: payload.ref, fromCard: payload.fromCard, source: 'logo' }) })
-        .then(function (r) { return r.json().catch(function () { return null; }); })
+      sendApply()
         .then(function (j) { if (j && j.ok && j.appId) { try { localStorage.setItem(REQ_KEY, JSON.stringify(Object.assign({}, payload, { appId: j.appId }))); } catch (e) {} } })
         .catch(function () {});
     } catch (e) {}
-    // 접수 완료 패널
-    $('dBrand').textContent = payload.brand;
-    $('dIndustry').textContent = payload.industry;
-    if ($('dShop')) $('dShop').textContent = payload.shopLink || (t().doneNone || '');
-    $('dMemo').textContent = payload.memo || t().doneNone || '';
-    $('dLogo').textContent = payload.logoFile ? (payload.logoFile + (payload.logoUrl ? ' ✓' : '')) : (t().doneNone || '');
-    $('dOrder').textContent = payload.orderNo || t().doneNone || '';
-    var vipDone = !!(paid && paid.vip);
-    if ($('doneVip')) { $('doneVip').hidden = !vipDone; }
-    paintVip();
-    $('doneFail').hidden = true;
-    paintMail();
-    $('formCard').hidden = true;
-    $('donePanel').hidden = false;
-    try { $('donePanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
-    /* 🎁 주문 완료 직후 — 「지인 3명 30% 할인 티켓」 팝업 (config/se-ambassador.js) · 친구 VIP 무료는 제외 */
-    if (!vipDone && window.SEAmbassador) { try { window.SEAmbassador.celebrate({ page: 'logo', lang: cur, delay: 800 }); } catch (e) {} }
-    try { if (typeof gtag === 'function') gtag('event', 'logo_order', { lang: cur }); } catch (e) {}
-    // FlowForm 접수 알림 — 실패해도 기기에는 저장되므로 아래 이메일 안내를 띄운다
-    try {
-      fetch(FLOWFORM, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
-        .then(function (r) { if (!r.ok) throw new Error('bad'); })
-        .catch(function () { $('doneFail').hidden = false; });
-    } catch (e) { $('doneFail').hidden = false; }
+    paintDone();
   }
   function onDoneEdit() {
     $('donePanel').hidden = true;
