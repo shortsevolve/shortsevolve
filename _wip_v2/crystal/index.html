@@ -711,6 +711,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .btn-install{ width: 100%; margin-top: 11px; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 14px; border: 1.5px solid var(--accent); background: var(--act-bg); color: var(--accent); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px var(--glow); }
   .btn-install:active{ transform: scale(.98); }
   .btn-install .bi-ic{ font-size: 16px; line-height: 1; }
+  /* ✨ 5초 3D 모션 로고 만들기 버튼 (명함 수정 창 — 아바타/동영상 섹션) */
+  .btn-logo3d{ display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 48px; margin-top: 10px; padding: 7px 12px; border-radius: 14px; border: 1.5px solid var(--accent); background: var(--act-bg); color: var(--accent); font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.25; text-align: center; text-decoration: none; box-shadow: 0 6px 16px var(--glow); }
+  .btn-logo3d:active{ transform: scale(.98); }
+  .btn-logo3d .lo-spark{ font-size: 15px; line-height: 1; }
+  .logo3d-note{ margin: 6px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
 
   /* 3단계 과정 · 설치 안내 · 가격 안내 — 화이트 카드(조슈아 스타일) */
   .info-card{ text-align: start; padding: 22px 18px 16px; }
@@ -941,6 +946,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         <button type="button" class="btn-soft vid-cube" id="fVideoCube" aria-pressed="false"><span data-i18n="fVideoCube"></span></button>
         <button type="button" class="btn-soft" id="fVideoClear"><span data-i18n="fVideoClear"></span></button>
       </div>
+      <!-- ✨ 5초 3D 모션 로고 만들기 — /_wip_v2/logo/?fromCard={cardId} 로 연결 (2026-12-28) -->
+      <a class="btn-logo3d" id="openLogoStudio" href="/_wip_v2/logo/" target="_blank" rel="noopener noreferrer"><span class="lo-spark" aria-hidden="true">✨</span><span data-i18n="logo3dBtn"></span></a>
+      <p class="logo3d-note" data-i18n="logo3dNote"></p>
     </div>
 
     <div class="sec">
@@ -1066,6 +1074,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <div class="price-rows">
       <div class="price-row"><div class="price-l"><span class="price-em" aria-hidden="true">💎</span><div><div class="price-name" data-i18n="priceP1"></div><div class="price-note" data-i18n="priceP1Note"></div></div></div><div class="price-val" data-i18n="priceP1Val"></div></div>
       <div class="price-row"><div class="price-l"><span class="price-em" aria-hidden="true">🤖</span><div><div class="price-name" data-i18n="priceP2"></div><div class="price-note" data-i18n="priceP2Note"></div></div></div><div class="price-val" data-i18n="priceP2Val"></div></div>
+      <div class="price-row" id="priceRowLogo"><div class="price-l"><span class="price-em" aria-hidden="true">🎬</span><div><div class="price-name" data-i18n="priceP3"></div><div class="price-note" data-i18n="priceP3Note"></div></div></div><div class="price-val" data-i18n="priceP3Val"></div></div>
     </div>
     <button type="button" class="btn-solid info-cta" id="priceCta" data-i18n="stepsCta"></button>
     <button type="button" class="m-close info-close" id="priceClose" data-i18n="cancel"></button>
@@ -1403,6 +1412,21 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('themeName').textContent = d[THEME_LABEL_KEY[state.theme]] || '';
     paintLinkBox();
     paintPayRef();
+    paintLogoStudioLink();
+  }
+
+  /* ── ✨ 5초 3D 모션 로고 만들기 — /_wip_v2/logo/?fromCard={cardId} (2026-12-28) ── */
+  function logoStudioHref() {
+    var id = (state.mode === 'card' && state.id) ? state.id : '';
+    if (!id) { var own = loadOwn(); if (own && own.id) id = own.id; }
+    var q = [];
+    if (id) q.push('fromCard=' + encodeURIComponent(id));
+    if (state.lang && state.lang !== 'ko') q.push('lang=' + encodeURIComponent(state.lang));
+    return '/_wip_v2/logo/' + (q.length ? '?' + q.join('&') : '');
+  }
+  function paintLogoStudioLink() {
+    var a = $('openLogoStudio'); if (!a) return;
+    a.setAttribute('href', logoStudioHref());
   }
 
   /* ── 언어 바 ── */
@@ -2082,6 +2106,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     paintLayoutOpts();
     // 폼의 테마 스와치도 현재 테마로
     paintTheme();
+    paintLogoStudioLink();
     // 🔒 2026-12-28 회장님 전용 — 소유자 인증(state.key)이 확인된 수정 모드에서만 비밀 노트 버튼을 수정 패널 맨 아래에 '그때' 만든다.
     //    일반 손님·새 명함 제작 화면에는 HTML·DOM·화면 어디에도 만들지 않는다.
     var vbtn = document.getElementById('vaultLink');
