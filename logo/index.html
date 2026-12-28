@@ -662,8 +662,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function paintVip() {
     var card = $('vipCard'), box = $('payVipBox');
     var ended = !window.SEFriend || SEFriend.localEnded();
+    /* 2026-12-29 · #130032 — 친구 VIP 상태(?vip=friend · 공용 VIP 세션 · 친구 VIP 기록)에서만 노출. 일반 유료 방문자에게 0원 선물 행사 완전 격리 */
+    var vipNow = false;
+    try { vipNow = !!((loadPaid() || {}).vip) || !!(window.SEFriend && SEFriend.vipToken && SEFriend.vipToken()); } catch (e) {}
     if (card) {
-      card.hidden = ended && !(loadPaid() || {}).vip;
+      card.hidden = !vipNow;
       if (!card.hidden) {
         if (ended) {
           $('vipKick').textContent = '';
@@ -685,7 +688,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       }
     }
     if (box) {
-      if (ended) { box.hidden = true; }
+      if (ended || !vipNow) { box.hidden = true; }
       else { box.hidden = false; $('payVipTx').textContent = friendTr('vipHint'); $('payVipChip').textContent = friendTr('vipChip'); }
     }
     var dv = $('doneVip');
@@ -1134,6 +1137,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
-<script defer src="/config/se-guide-bot.js?v=20261228a" data-page="logo"></script>
+<script defer src="/config/se-chat.js?v=20261229a"></script>
 </body>
 </html>

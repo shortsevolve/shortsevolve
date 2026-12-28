@@ -134,6 +134,23 @@
 
   /* ── 맥락 · 톤 · 언어 판별 ─────────────────────────────── */
   var PATH = (location.pathname || '/').toLowerCase();
+  /* ── 6개 핵심 방 전담 상담 직원 (2026-12-29 · #129983) ──
+     / , /friends/ , /deals/seller/ , /crystal/ , /logo/ , /talk/ 에서만 경로로 방을 판별한다. */
+  var ROOM = '';
+  if (PATH === '/' || PATH === '/index.html') ROOM = 'home';
+  else if (/^\/friends(\/|$)/.test(PATH)) ROOM = 'friends';
+  else if (/^\/deals\/seller(\/|$)/.test(PATH)) ROOM = 'seller';
+  else if (/^\/crystal(\/|$)/.test(PATH)) ROOM = 'crystal';
+  else if (/^\/logo(\/|$)/.test(PATH)) ROOM = 'logo';
+  else if (/^\/talk(\/|$)/.test(PATH)) ROOM = 'talk';
+  /* /talk/ 손님 전용 상담방(?room= · ?client=) 모드에서는 본진 챗봇 런처를 띄우지 않는다 */
+  var SKIP_BOT = false;
+  if (ROOM === 'talk') {
+    try {
+      var _seQ = String(location.search || '');
+      if (/[?&](room|client)=/.test(_seQ)) SKIP_BOT = true;
+    } catch (eSk) {}
+  }
   var CTX = 'general';
   /* 구간(CTX) 완전 분리 — 섞임·중복 0: partner / builder / deals(둘째) / card·starter·free(명함·진단) / cube·home(첫째 스튜디오) / hospital */
   if (/\/deals\/partner\//.test(PATH)) CTX = 'partner';
@@ -171,6 +188,42 @@
 
   /* ── 빠른 질문 시나리오 트리 15개국어 데이터 (2026-12-28 · 신상 3종 + 무료 진단서 전용) ── */
   var SE_TREE = {"ko":{"ui":{"online":"온라인 · 보통 몇 초 안에 답변","back":"⬅️ 이전","home":"🏠 처음으로","reco":"질문을 바로 찾지 못했어요. 혹시 아래 중 하나를 찾으셨나요?","typing":"답변을 준비하고 있어요","step":"{n}/{total} 단계","hint":"아래에서 원하시는 항목을 골라 주세요.","ph":"궁금한 점을 편하게 물어보세요","send":"보내기","crumbHome":"처음","after":"처음으로 돌아왔습니다. 아래에서 다시 골라 주세요."},"c1":{"t":"💎 신상 3종","i":"신상 3종 중 궁금한 상품을 골라 주세요. 직접 체험해 보고 저장하는 순간 결제합니다.","k":"신상 3종 크리스탈 완전체 에볼브 톡 3D 모션 로고 crystal evolve talk"},"c2":{"t":"🔍 무료 진단서","b":"<b>🔍 무료 AI 검색 노출 진단서 · 0원</b><br>챗GPT·제미나이·퍼플렉시티에 내 회사를 물어보면 추천이 뜰까요?<br>1분 만에 5축 진단서로 빈틈을 찾아 드립니다. 무료입니다.","c":"무료 진단서 받아 보기 →","k":"무료 진단서 AI 검색 노출 진단 챗GPT 제미나이 퍼플렉시티 check","x":"/check/"},"c3":{"t":"💳 결제·환불","b":"<b>💳 결제·환불 안내</b><br>· 먼저 직접 만들어 보고 체험한 뒤, 저장하는 순간 결제합니다.<br>· 결제 후 7일 안에 마음에 들지 않으면 100% 환불 가능해 드립니다.<br>· 7일 안의 수정은 무료이며, 모든 가격은 부가세 포함입니다.","c":"크리스탈 완전체 시작하기 →","k":"결제 환불 무료 수정 부가세 7일","x":"/crystal/"},"c4":{"t":"📩 문의·도움","b":"<b>📩 문의·도움</b><br>궁금한 점은 이메일로 편하게 남겨 주세요. 담당자가 확인 후 바로 답변드립니다.<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"문의 도움 이메일 연락","x":"mailto:shortsevolve.ai@gmail.com"}},"en":{"ui":{"online":"Online · replies in seconds","back":"⬅️ Back","home":"🏠 Start over","reco":"I couldn't find that right away. Did you mean one of these?","typing":"Preparing the answer","step":"Step {n} of {total}","hint":"Pick what you need below.","ph":"Ask anything — type your question","send":"Send","crumbHome":"Home","after":"You're back at the start. Pick again below."},"c1":{"t":"💎 3 new products","i":"Pick the product you are curious about. Try it first — you pay at the moment you save.","k":"new products Crystal Complete Evolve Talk 3D Motion Logo crystal evolve talk"},"c2":{"t":"🔍 Free report","b":"<b>🔍 Free AI search visibility report · ₩0</b><br>If you ask ChatGPT, Gemini or Perplexity about your company, will it be recommended?<br>Find the gaps with a 5-axis report in one minute. It is free.","c":"Get the free report →","k":"free report AI search visibility ChatGPT Gemini Perplexity check","x":"/check/?lang=en"},"c3":{"t":"💳 Payment & refund","b":"<b>💳 Payment & refund</b><br>· Make and try it first — you pay at the moment you save.<br>· Not happy? 100% refund within 7 days after payment.<br>· Free edits within 7 days · VAT included in every price.","c":"Start Crystal Complete →","k":"payment refund free edits VAT 7 days","x":"/crystal/?lang=en"},"c4":{"t":"📩 Help","b":"<b>📩 Help</b><br>Leave your question by email and our team will reply shortly.<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"help question email contact","x":"mailto:shortsevolve.ai@gmail.com"}},"ja":{"ui":{"online":"オンライン · 数秒以内に返信","back":"⬅️ 戻る","home":"🏠 最初から","reco":"すぐには見つかりませんでした。もしかしてこちらのどれかでしょうか？","typing":"回答を準備しています","step":"{n}/{total} ステップ","hint":"下からお選びください。","ph":"ご質問を気軽にどうぞ","send":"送信","crumbHome":"最初","after":"最初に戻りました。下からもう一度お選びください。"},"c1":{"t":"💎 新商品3種","i":"新商品3種の中から気になる商品を選んでください。直接体験して、保存する瞬間にお支払いです。","k":"新商品3種 クリスタル完全版 Evolve Talk 3Dモーションロゴ crystal evolve talk"},"c2":{"t":"🔍 無料診断書","b":"<b>🔍 無料AI検索露出診断書 · 0ウォン</b><br>ChatGPT・Gemini・Perplexityに自社について尋ねたら、おすすめに表示されるでしょうか？<br>1分で5軸の診断書から弱点を見つけます。無料です。","c":"無料診断書を受け取る →","k":"無料診断書 AI検索露出 診断 ChatGPT Gemini Perplexity check","x":"/check/?lang=ja"},"c3":{"t":"💳 お支払い·返金","b":"<b>💳 お支払い・返金のご案内</b><br>· まず自分で作って体験し、保存する瞬間にお支払いです。<br>· お支払い後7日以内にご満足いただけなければ100%返金します。<br>· 7日以内の修正は無料、すべての価格は税込です。","c":"クリスタル完全版を始める →","k":"支払い 返金 無料修正 税込 7日","x":"/crystal/?lang=ja"},"c4":{"t":"📩 お問い合わせ","b":"<b>📩 お問い合わせ・サポート</b><br>ご不明な点はメールでお気軽にどうぞ。担当者が確認後すぐにご返信します。<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"問い合わせ サポート メール 連絡","x":"mailto:shortsevolve.ai@gmail.com"}},"zh":{"ui":{"online":"在线 · 几秒内回复","back":"⬅️ 返回","home":"🏠 回到首页","reco":"没找到相关答案。您要找的是下面哪一项？","typing":"正在准备回答","step":"第 {n}/{total} 步","hint":"请在下方选择。","ph":"有问题请随时问我","send":"发送","crumbHome":"首页","after":"已回到首页。请在下方重新选择。"},"c1":{"t":"💎 3款新品","i":"请选择您想了解的新品。先亲自体验，保存的瞬间再付款。","k":"3款新品 水晶名片完整版 Evolve Talk 3D动态标志 crystal evolve talk"},"c2":{"t":"🔍 免费诊断书","b":"<b>🔍 免费AI搜索曝光诊断书 · 0韩元</b><br>在 ChatGPT、Gemini、Perplexity 上询问我的公司，会被推荐吗？<br>1分钟免费查看5轴诊断书，找出缺口。","c":"领取免费诊断书 →","k":"免费诊断书 AI搜索曝光 诊断 ChatGPT Gemini Perplexity check","x":"/check/?lang=zh"},"c3":{"t":"💳 付款·退款","b":"<b>💳 付款与退款说明</b><br>· 先亲手制作体验，保存的瞬间再付款。<br>· 付款后7天内不满意可100%退款。<br>· 7天内修改免费，所有价格均含税。","c":"开始 水晶名片完整版 →","k":"付款 退款 免费修改 含税 7天","x":"/crystal/?lang=zh"},"c4":{"t":"📩 咨询·帮助","b":"<b>📩 咨询·帮助</b><br>有疑问请用邮件留言，我们会尽快回复。<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"咨询 帮助 邮件 联系","x":"mailto:shortsevolve.ai@gmail.com"}},"es":{"ui":{"online":"En línea · responde en segundos","back":"⬅️ Atrás","home":"🏠 Volver al inicio","reco":"No lo encontré al instante. ¿Buscabas alguna de estas opciones?","typing":"Preparando la respuesta","step":"Paso {n} de {total}","hint":"Elige lo que necesitas abajo.","ph":"Pregunta lo que quieras","send":"Enviar","crumbHome":"Inicio","after":"Has vuelto al inicio. Elige de nuevo abajo."},"c1":{"t":"💎 3 productos nuevos","i":"Elige el producto que te interesa. Pruébalo primero: pagas en el momento de guardar.","k":"productos nuevos Crystal Completo Evolve Talk logo animado 3D crystal evolve talk"},"c2":{"t":"🔍 Informe gratis","b":"<b>🔍 Informe gratis de visibilidad en la búsqueda con IA · 0 KRW</b><br>Si preguntas a ChatGPT, Gemini o Perplexity por tu empresa, ¿aparecerá recomendada?<br>Descubre los huecos con un informe de 5 ejes en 1 minuto. Es gratis.","c":"Recibir el informe gratis →","k":"informe gratis visibilidad búsqueda IA ChatGPT Gemini Perplexity check","x":"/check/?lang=es"},"c3":{"t":"💳 Pago y reembolso","b":"<b>💳 Pago y reembolso</b><br>· Créalo y pruébalo primero: pagas en el momento de guardar.<br>· ¿No te convence? Reembolso del 100 % en 7 días tras el pago.<br>· Correcciones gratis en 7 días · IVA incluido en todos los precios.","c":"Empezar con Crystal Completo →","k":"pago reembolso correcciones gratis IVA 7 días","x":"/crystal/?lang=es"},"c4":{"t":"📩 Ayuda","b":"<b>📩 Consultas y ayuda</b><br>Escríbenos por email y te responderemos enseguida.<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"consulta ayuda email contacto","x":"mailto:shortsevolve.ai@gmail.com"}},"fr":{"ui":{"online":"En ligne · réponse en quelques secondes","back":"⬅️ Retour","home":"🏠 Revenir au début","reco":"Je n'ai pas trouvé tout de suite. Cherchiez-vous l'une de ces options ?","typing":"Je prépare la réponse","step":"Étape {n} sur {total}","hint":"Choisissez ci-dessous.","ph":"Posez votre question librement","send":"Envoyer","crumbHome":"Début","after":"Vous êtes revenu au début. Choisissez à nouveau ci-dessous."},"c1":{"t":"💎 3 nouveaux produits","i":"Choisissez le produit qui vous intéresse. Essayez-le d'abord : vous payez au moment d'enregistrer.","k":"nouveaux produits Crystal Complet Evolve Talk logo animé 3D crystal evolve talk"},"c2":{"t":"🔍 Rapport gratuit","b":"<b>🔍 Rapport gratuit de visibilité dans la recherche IA · 0 KRW</b><br>Si vous demandez à ChatGPT, Gemini ou Perplexity des informations sur votre entreprise, sera-t-elle recommandée ?<br>Repérez les failles avec un rapport en 5 axes en 1 minute. C'est gratuit.","c":"Recevoir le rapport gratuit →","k":"rapport gratuit visibilité recherche IA ChatGPT Gemini Perplexity check","x":"/check/?lang=fr"},"c3":{"t":"💳 Paiement et remboursement","b":"<b>💳 Paiement et remboursement</b><br>· Créez et essayez d'abord : vous payez au moment d'enregistrer.<br>· Pas convaincu ? Remboursement 100 % sous 7 jours après paiement.<br>· Corrections gratuites sous 7 jours · TVA incluse dans tous les prix.","c":"Démarrer Crystal Complet →","k":"paiement remboursement corrections gratuites TVA 7 jours","x":"/crystal/?lang=fr"},"c4":{"t":"📩 Aide","b":"<b>📩 Questions et aide</b><br>Écrivez-nous par email, notre équipe vous répond rapidement.<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"question aide email contact","x":"mailto:shortsevolve.ai@gmail.com"}},"hi":{"ui":{"online":"ऑनलाइन · कुछ सेकंड में जवाब","back":"⬅️ पीछे","home":"🏠 शुरुआत पर","reco":"मुझे तुरंत नहीं मिला। क्या आप इनमें से कोई एक ढूंढ रहे थे?","typing":"जवाब तैयार हो रहा है","step":"चरण {n}/{total}","hint":"नीचे से अपनी ज़रूरत चुनें।","ph":"जो चाहें खुलकर पूछिए","send":"भेजें","crumbHome":"शुरुआत","after":"आप शुरुआत पर वापस आ गए हैं। नीचे फिर से चुनें।"},"c1":{"t":"💎 3 नए प्रोडक्ट","i":"जो प्रोडक्ट जानना चाहें उसे चुनें। पहले खुद आज़माएँ — सेव करते ही भुगतान करें।","k":"नए प्रोडक्ट क्रिस्टल कम्प्लीट Evolve Talk 3D मोशन लोगो crystal evolve talk"},"c2":{"t":"🔍 मुफ़्त रिपोर्ट","b":"<b>🔍 मुफ़्त AI सर्च विज़िबिलिटी रिपोर्ट · ₩0</b><br>ChatGPT, Gemini या Perplexity से अपनी कंपनी के बारे में पूछेंगे तो क्या वह सुझाव में आएगी?<br>1 मिनट में 5-एक्सिस रिपोर्ट से कमियाँ पता करें। यह मुफ़्त है।","c":"मुफ़्त रिपोर्ट लें →","k":"मुफ़्त रिपोर्ट AI सर्च विज़िबिलिटी ChatGPT Gemini Perplexity check","x":"/check/?lang=hi"},"c3":{"t":"💳 भुगतान·रिफ़ंड","b":"<b>💳 भुगतान और रिफ़ंड</b><br>· पहले खुद बनाकर आज़माएँ — सेव करते ही भुगतान करें।<br>· भुगतान के 7 दिन में पसंद न आए तो 100% रिफ़ंड।<br>· 7 दिन में सुधार मुफ़्त · सभी कीमतों में वैट शामिल।","c":"क्रिस्टल कम्प्लीट शुरू करें →","k":"भुगतान रिफ़ंड मुफ़्त सुधार वैट 7 दिन","x":"/crystal/?lang=hi"},"c4":{"t":"📩 मदद","b":"<b>📩 पूछताछ और मदद</b><br>कोई सवाल हो तो ईमेल करें, हमारी टीम जल्द जवाब देगी।<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"पूछताछ मदद ईमेल संपर्क","x":"mailto:shortsevolve.ai@gmail.com"}},"de":{"ui":{"online":"Online · Antwort in Sekunden","back":"⬅️ Zurück","home":"🏠 Von vorn","reco":"Das habe ich nicht sofort gefunden. Meinten Sie eines davon?","typing":"Antwort wird vorbereitet","step":"Schritt {n} von {total}","hint":"Bitte unten auswählen.","ph":"Fragen Sie einfach drauflos","send":"Senden","crumbHome":"Start","after":"Sie sind wieder am Anfang. Bitte unten neu wählen."},"c1":{"t":"💎 3 neue Produkte","i":"Wählen Sie das Produkt, das Sie interessiert. Erst testen – bezahlt wird in dem Moment, in dem Sie speichern.","k":"neue Produkte Crystal Komplett Evolve Talk 3D-Bewegungslogo crystal evolve talk"},"c2":{"t":"🔍 Kostenloser Bericht","b":"<b>🔍 Kostenloser KI-Sichtbarkeitsbericht · ₩0</b><br>Wenn Sie ChatGPT, Gemini oder Perplexity nach Ihrem Unternehmen fragen — wird es empfohlen?<br>Finden Sie die Lücken in 1 Minute mit einem 5-Achsen-Bericht. Kostenlos.","c":"Kostenlosen Bericht holen →","k":"kostenloser Bericht KI Sichtbarkeit ChatGPT Gemini Perplexity check","x":"/check/?lang=de"},"c3":{"t":"💳 Zahlung & Erstattung","b":"<b>💳 Zahlung & Erstattung</b><br>· Erst selbst gestalten und testen – bezahlt wird in dem Moment, in dem Sie speichern.<br>· Nicht zufrieden? 100 % Erstattung innerhalb von 7 Tagen nach Zahlung.<br>· Korrekturen in 7 Tagen kostenlos · alle Preise inkl. MwSt.","c":"Crystal Komplett starten →","k":"Zahlung Erstattung kostenlose Korrekturen MwSt 7 Tage","x":"/crystal/?lang=de"},"c4":{"t":"📩 Hilfe","b":"<b>📩 Fragen & Hilfe</b><br>Schreiben Sie uns gern per E-Mail, unser Team antwortet schnell.<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"Frage Hilfe E-Mail Kontakt","x":"mailto:shortsevolve.ai@gmail.com"}},"ar":{"ui":{"online":"متصل الآن · يرد خلال ثوانٍ","back":"⬅️ السابق","home":"🏠 البدء من جديد","reco":"لم أجد ذلك فورًا. هل تقصد أحد هذه الخيارات؟","typing":"جارٍ تجهيز الإجابة","step":"الخطوة {n} من {total}","hint":"اختر ما تريد أدناه.","ph":"اسأل عن أي شيء براحتك","send":"إرسال","crumbHome":"البداية","after":"عدت إلى البداية. اختر مرة أخرى من الأسفل."},"c1":{"t":"💎 3 منتجات جديدة","i":"اختر المنتج الذي يهمك. جرّبه أولًا، والدفع يكون لحظة الحفظ.","k":"منتجات جديدة كريستال الكاملة Evolve Talk شعار متحرك 3D crystal evolve talk"},"c2":{"t":"🔍 تقرير مجاني","b":"<b>🔍 تقرير ظهورك في بحث الذكاء الاصطناعي مجانًا · 0 وون</b><br>إذا سألت ChatGPT أو Gemini أو Perplexity عن شركتك، فهل ستظهر في التوصيات؟<br>اكتشف الثغرات بتقرير من 5 محاور خلال دقيقة. مجانًا.","c":"احصل على التقرير المجاني ←","k":"تقرير مجاني ظهور بحث الذكاء الاصطناعي ChatGPT Gemini Perplexity check","x":"/check/?lang=ar"},"c3":{"t":"💳 الدفع والاسترداد","b":"<b>💳 الدفع والاسترداد</b><br>· اصنع وجرّب أولًا، والدفع يكون لحظة الحفظ.<br>· إن لم يعجبك، استرداد 100% خلال 7 أيام بعد الدفع.<br>· التعديل مجاني خلال 7 أيام · جميع الأسعار شاملة الضريبة.","c":"ابدأ كريستال الكاملة ←","k":"الدفع الاسترداد تعديل مجاني الضريبة 7 أيام","x":"/crystal/?lang=ar"},"c4":{"t":"📩 استفسار ومساعدة","b":"<b>📩 استفسار ومساعدة</b><br>راسلنا بالبريد وسيرد عليك فريقنا سريعًا.<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"استفسار مساعدة بريد تواصل","x":"mailto:shortsevolve.ai@gmail.com"}},"pt":{"ui":{"online":"Online · responde em segundos","back":"⬅️ Voltar","home":"🏠 Do início","reco":"Não encontrei isso na hora. Você procurava uma destas opções?","typing":"Preparando a resposta","step":"Passo {n} de {total}","hint":"Escolha abaixo.","ph":"Pergunte o que quiser","send":"Enviar","crumbHome":"Início","after":"Você voltou ao início. Escolha de novo abaixo."},"c1":{"t":"💎 3 produtos novos","i":"Escolha o produto que quiser. Teste primeiro: o pagamento acontece no momento de salvar.","k":"produtos novos Crystal Completo Evolve Talk logotipo animado 3D crystal evolve talk"},"c2":{"t":"🔍 Relatório grátis","b":"<b>🔍 Relatório grátis de visibilidade na busca com IA · ₩0</b><br>Se você perguntar ao ChatGPT, Gemini ou Perplexity sobre sua empresa, ela será recomendada?<br>Descubra as lacunas com um relatório de 5 eixos em 1 minuto. É grátis.","c":"Receber o relatório grátis →","k":"relatório grátis visibilidade busca IA ChatGPT Gemini Perplexity check","x":"/check/?lang=pt"},"c3":{"t":"💳 Pagamento e reembolso","b":"<b>💳 Pagamento e reembolso</b><br>· Crie e teste primeiro: o pagamento acontece no momento de salvar.<br>· Não gostou? Reembolso de 100% em até 7 dias após o pagamento.<br>· Correções grátis em 7 dias · IVA incluído em todos os preços.","c":"Começar com Crystal Completo →","k":"pagamento reembolso correções grátis IVA 7 dias","x":"/crystal/?lang=pt"},"c4":{"t":"📩 Ajuda","b":"<b>📩 Dúvidas e ajuda</b><br>Envie sua dúvida por e-mail que respondemos rapidinho.<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"dúvida ajuda email contato","x":"mailto:shortsevolve.ai@gmail.com"}},"it":{"ui":{"online":"Online · risponde in pochi secondi","back":"⬅️ Indietro","home":"🏠 Da capo","reco":"Non l'ho trovato subito. Cercavi una di queste voci?","typing":"Sto preparando la risposta","step":"Passo {n} di {total}","hint":"Scegli qui sotto.","ph":"Chiedi pure quello che vuoi","send":"Invia","crumbHome":"Inizio","after":"Sei tornato all'inizio. Scegli di nuovo qui sotto."},"c1":{"t":"💎 3 nuovi prodotti","i":"Scegli il prodotto che ti interessa. Provalo prima: paghi nel momento in cui salvi.","k":"nuovi prodotti Crystal Completo Evolve Talk logo animato 3D crystal evolve talk"},"c2":{"t":"🔍 Report gratuito","b":"<b>🔍 Report gratuito di visibilità nella ricerca AI · ₩0</b><br>Se chiedi a ChatGPT, Gemini o Perplexity della tua azienda, verrà consigliata?<br>Scopri i punti deboli con un report a 5 assi in 1 minuto. È gratuito.","c":"Ricevi il report gratuito →","k":"report gratuito visibilità ricerca AI ChatGPT Gemini Perplexity check","x":"/check/?lang=it"},"c3":{"t":"💳 Pagamento e rimborso","b":"<b>💳 Pagamento e rimborso</b><br>· Crea e prova prima: paghi nel momento in cui salvi.<br>· Non ti piace? Rimborso del 100% entro 7 giorni dal pagamento.<br>· Modifiche gratuite entro 7 giorni · IVA inclusa in tutti i prezzi.","c":"Inizia con Crystal Completo →","k":"pagamento rimborso modifiche gratuite IVA 7 giorni","x":"/crystal/?lang=it"},"c4":{"t":"📩 Aiuto","b":"<b>📩 Domande e aiuto</b><br>Scrivici via email, il team risponde subito.<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"domande aiuto email contatto","x":"mailto:shortsevolve.ai@gmail.com"}},"th":{"ui":{"online":"ออนไลน์ · ตอบภายในไม่กี่วินาที","back":"⬅️ ย้อนกลับ","home":"🏠 เริ่มใหม่","reco":"ไม่พบสิ่งที่ถามทันที คุณกำลังมองหาหนึ่งในตัวเลือกนี้หรือไม่?","typing":"กำลังเตรียมคำตอบ","step":"ขั้นที่ {n}/{total}","hint":"เลือกจากด้านล่าง","ph":"ถามอะไรก็ได้ตามสบาย","send":"ส่ง","crumbHome":"หน้าแรก","after":"กลับมาที่หน้าแรกแล้ว เลือกใหม่อีกครั้งด้านล่าง"},"c1":{"t":"💎 สินค้าใหม่ 3 รายการ","i":"เลือกสินค้าที่สนใจ ลองใช้งานจริงก่อน แล้วชำระเงินในจังหวะที่บันทึก","k":"สินค้าใหม่ 3 รายการ คริสตัลฉบับสมบูรณ์ Evolve Talk โลโก้เคลื่อนไหว 3D crystal evolve talk"},"c2":{"t":"🔍 รายงานฟรี","b":"<b>🔍 รายงานการมองเห็นบนการค้นหา AI ฟรี · ₩0</b><br>ถ้าถาม ChatGPT, Gemini หรือ Perplexity เกี่ยวกับบริษัทของคุณ จะมีคำแนะนำขึ้นไหม?<br>ตรวจพบจุดอ่อนด้วยรายงาน 5 แกนใน 1 นาที ฟรี","c":"รับรายงานฟรี →","k":"รายงานฟรี การมองเห็น การค้นหา AI ChatGPT Gemini Perplexity check","x":"/check/?lang=th"},"c3":{"t":"💳 การชำระเงิน·คืนเงิน","b":"<b>💳 การชำระเงินและการคืนเงิน</b><br>· สร้างและลองใช้ก่อน แล้วชำระเงินในจังหวะที่บันทึก<br>· ไม่ถูกใจคืนเงิน 100% ภายใน 7 วันหลังชำระ<br>· แก้ไขฟรีภายใน 7 วัน · ทุกราคารวม VAT","c":"เริ่ม คริสตัลฉบับสมบูรณ์ →","k":"ชำระเงิน คืนเงิน แก้ไขฟรี VAT 7 วัน","x":"/crystal/?lang=th"},"c4":{"t":"📩 สอบถาม·ช่วยเหลือ","b":"<b>📩 สอบถามและช่วยเหลือ</b><br>ส่งคำถามทางอีเมลได้เลย ทีมงานจะรีบตอบกลับ<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"สอบถาม ช่วยเหลือ อีเมล ติดต่อ","x":"mailto:shortsevolve.ai@gmail.com"}},"id":{"ui":{"online":"Online · membalas dalam hitungan detik","back":"⬅️ Kembali","home":"🏠 Mulai dari awal","reco":"Saya belum menemukannya. Mungkin Anda mencari salah satu ini?","typing":"Sedang menyiapkan jawaban","step":"Langkah {n} dari {total}","hint":"Pilih di bawah.","ph":"Tanya apa saja dengan santai","send":"Kirim","crumbHome":"Awal","after":"Anda kembali ke awal. Silakan pilih lagi di bawah."},"c1":{"t":"💎 3 produk baru","i":"Pilih produk yang ingin Anda ketahui. Coba dulu langsung — pembayaran terjadi saat Anda menyimpan.","k":"produk baru Crystal Lengkap Evolve Talk logo animasi 3D crystal evolve talk"},"c2":{"t":"🔍 Laporan gratis","b":"<b>🔍 Laporan visibilitas pencarian AI gratis · ₩0</b><br>Kalau Anda bertanya ke ChatGPT, Gemini, atau Perplexity tentang perusahaan Anda, apakah namanya muncul sebagai rekomendasi?<br>Temukan celahnya lewat laporan 5 sumbu dalam 1 menit. Gratis.","c":"Terima laporan gratis →","k":"laporan gratis visibilitas pencarian AI ChatGPT Gemini Perplexity check","x":"/check/?lang=id"},"c3":{"t":"💳 Pembayaran & refund","b":"<b>💳 Pembayaran & pengembalian dana</b><br>· Buat dan coba dulu — pembayaran terjadi saat Anda menyimpan.<br>· Tidak puas? Uang kembali 100% dalam 7 hari setelah pembayaran.<br>· Revisi gratis dalam 7 hari · semua harga termasuk PPN.","c":"Mulai Crystal Lengkap →","k":"pembayaran refund revisi gratis PPN 7 hari","x":"/crystal/?lang=id"},"c4":{"t":"📩 Tanya & bantuan","b":"<b>📩 Pertanyaan & bantuan</b><br>Kirim pertanyaan lewat email, tim kami segera membalas.<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"tanya bantuan email kontak","x":"mailto:shortsevolve.ai@gmail.com"}},"vi":{"ui":{"online":"Đang online · trả lời trong vài giây","back":"⬅️ Quay lại","home":"🏠 Về đầu","reco":"Tôi chưa tìm thấy ngay. Bạn đang tìm một trong các mục này phải không?","typing":"Đang chuẩn bị câu trả lời","step":"Bước {n}/{total}","hint":"Chọn bên dưới.","ph":"Cứ thoải mái đặt câu hỏi","send":"Gửi","crumbHome":"Đầu","after":"Bạn đã về đầu. Hãy chọn lại bên dưới."},"c1":{"t":"💎 3 sản phẩm mới","i":"Chọn sản phẩm bạn quan tâm. Trải nghiệm trực tiếp trước — thanh toán ngay khi lưu.","k":"sản phẩm mới Crystal Trọn Gói Evolve Talk logo chuyển động 3D crystal evolve talk"},"c2":{"t":"🔍 Báo cáo miễn phí","b":"<b>🔍 Báo cáo hiển thị tìm kiếm AI miễn phí · ₩0</b><br>Nếu bạn hỏi ChatGPT, Gemini hay Perplexity về công ty của mình, liệu công ty có được đề xuất không?<br>Kiểm tra điểm yếu bằng báo cáo 5 trục trong 1 phút. Miễn phí.","c":"Nhận báo cáo miễn phí →","k":"báo cáo miễn phí hiển thị tìm kiếm AI ChatGPT Gemini Perplexity check","x":"/check/?lang=vi"},"c3":{"t":"💳 Thanh toán & hoàn tiền","b":"<b>💳 Thanh toán và hoàn tiền</b><br>· Tự làm và trải nghiệm trước — thanh toán ngay khi lưu.<br>· Không hài lòng? Hoàn tiền 100% trong 7 ngày sau thanh toán.<br>· Sửa miễn phí trong 7 ngày · mọi giá đã gồm VAT.","c":"Bắt đầu Crystal Trọn Gói →","k":"thanh toán hoàn tiền sửa miễn phí VAT 7 ngày","x":"/crystal/?lang=vi"},"c4":{"t":"📩 Hỏi đáp & trợ giúp","b":"<b>📩 Hỏi đáp và trợ giúp</b><br>Gửi câu hỏi qua email, đội ngũ sẽ phản hồi nhanh.<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"hỏi đáp trợ giúp email liên hệ","x":"mailto:shortsevolve.ai@gmail.com"}},"nl":{"ui":{"online":"Online · antwoordt binnen enkele seconden","back":"⬅️ Terug","home":"🏠 Opnieuw beginnen","reco":"Ik vond het niet direct. Bedoelde u een van deze opties?","typing":"Antwoord wordt voorbereid","step":"Stap {n} van {total}","hint":"Kies hieronder.","ph":"Vraag gerust wat u wilt weten","send":"Versturen","crumbHome":"Start","after":"U bent terug bij het begin. Kies hieronder opnieuw."},"c1":{"t":"💎 3 nieuwe producten","i":"Kies het product dat je interesseert. Probeer het eerst — je betaalt op het moment dat je opslaat.","k":"nieuwe producten Crystal Compleet Evolve Talk 3D-bewegend logo crystal evolve talk"},"c2":{"t":"🔍 Gratis rapport","b":"<b>🔍 Gratis AI-zoekzichtbaarheidsrapport · ₩0</b><br>Als je ChatGPT, Gemini of Perplexity naar je bedrijf vraagt, wordt het dan aanbevolen?<br>Vind de gaten met een 5-assen rapport in 1 minuut. Het is gratis.","c":"Gratis rapport ontvangen →","k":"gratis rapport AI zoekzichtbaarheid ChatGPT Gemini Perplexity check","x":"/check/?lang=nl"},"c3":{"t":"💳 Betaling & restitutie","b":"<b>💳 Betaling en restitutie</b><br>· Maak en probeer het eerst — je betaalt op het moment dat je opslaat.<br>· Niet tevreden? 100% restitutie binnen 7 dagen na betaling.<br>· Gratis aanpassingen binnen 7 dagen · alle prijzen incl. btw.","c":"Start Crystal Compleet →","k":"betaling restitutie gratis aanpassingen btw 7 dagen","x":"/crystal/?lang=nl"},"c4":{"t":"📩 Vraag & hulp","b":"<b>📩 Vragen en hulp</b><br>Stuur je vraag per e-mail, ons team antwoordt snel.<br>shortsevolve.ai@gmail.com","c":"✉️ shortsevolve.ai@gmail.com","k":"vraag hulp email contact","x":"mailto:shortsevolve.ai@gmail.com"}}};
+
+  /* ── 6개 핵심 방 전담 상담 직원 (2026-12-29 · #129983) ──
+     방별 15개국어 문안은 /config/se-room/{lang}.js 가 window.SE_ROOM_TEXT[lang] 에 담는다 (지금 언어 1개만 받아 온다).
+     room = home | friends | seller | crystal | logo | talk · vipFaq/vipGreet 는 친구 VIP 상태(?vip=friend 또는 /friends/)에서만 쓴다. */
+  var ROOM_TEXT = (window.SE_ROOM_TEXT = window.SE_ROOM_TEXT || {});
+  var ROOM_KEYS = ['home', 'friends', 'seller', 'crystal', 'logo', 'talk'];
+  var ROOM_DATA_BASE = '/config/se-room/';
+  var ROOM_DATA_VER = '20261229a';
+  var roomLoadQ = {};
+  function ensureRoomLang(l, cb) {
+    if (!ROOM) { cb(); return; }
+    if (ROOM_TEXT[l]) { cb(); return; }
+    if (roomLoadQ[l]) { roomLoadQ[l].push(cb); return; }
+    roomLoadQ[l] = [cb];
+    var sc = document.createElement('script');
+    sc.src = ROOM_DATA_BASE + l + '.js?v=' + ROOM_DATA_VER;
+    sc.async = true;
+    sc.onload = function () { var q = roomLoadQ[l] || []; roomLoadQ[l] = null; for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} } };
+    sc.onerror = function () { roomLoadQ[l] = null; };
+    document.head.appendChild(sc);
+  }
+  /* 친구 VIP 상태 판별 — /friends/ 이거나 ?vip=friend 이거나 공용 VIP 세션(SEFriend.vipToken)이 살아 있을 때만 true */
+  function isFriendVip() {
+    try {
+      if (ROOM === 'friends') return true;
+      if (/[?&]vip=friend(?:&|$)/i.test(String(location.search || ''))) return true;
+      if (window.SEFriend && typeof window.SEFriend.vipToken === 'function' && window.SEFriend.vipToken()) return true;
+    } catch (e) {}
+    return false;
+  }
+  function roomData() {
+    if (!ROOM) return null;
+    var pk = ROOM_TEXT[LANG];
+    if (!pk) return null;
+    return (pk && pk[ROOM]) ? pk[ROOM] : null;
+  }
 
 
 
@@ -426,6 +479,69 @@
     '.sechat-plusmenu .sechat-conv[data-count="1"] .sechat-foot-live,.sechat-plusmenu .sechat-conv[data-multi="1"] .sechat-foot-live{flex:0 0 auto}' +
     '.sechat-plusmenu .sechat-conv-b--kakao,.sechat-plusmenu .sechat-conv-b--wa,.sechat-plusmenu .sechat-conv-b--tel{background:rgba(242,251,247,.05);border-color:rgba(242,251,247,.14);color:#F2FBF7}' +
     '.sechat-panel{min-height:min(470px,72vh)}';
+  /* ── 6개 핵심 방 전담 상담 직원 — 런처(말풍선 라벨) + 4색 구슬 테마(se-theme.css / data-theme) 반영 (2026-12-29) ── */
+  var ROOM_CSS =
+    '.sechat-hav{display:none}' +
+    '.sechat-brand-tx{display:flex;flex-direction:column;gap:1px;min-width:0}' +
+    '.sechat-root[data-room]{z-index:45;pointer-events:none;--scr-panel:#07261E;--scr-body:#07261E;--scr-head1:#0B4E3D;--scr-head2:#093A2D;--scr-ink:#EAFBF3;--scr-ink2:#B5DCCE;--scr-muted:#9CC7B6;--scr-line:rgba(242,251,247,.16);--scr-bot:rgba(234,251,243,.07);--scr-botb:rgba(242,251,247,.12);--scr-me1:#E5C76B;--scr-me2:#C9A24D;--scr-me-ink:#14251E;--scr-acc:#E5C76B;--scr-acc-ink:#14251E;--scr-chip:rgba(234,251,243,.06);--scr-chipb:rgba(229,199,107,.38);--scr-foot:#061F19;--scr-inp:rgba(242,251,247,.07);--scr-inpb:rgba(242,251,247,.2);--scr-inp-ink:#F2FBF7;--scr-fab1:#0B4E3D;--scr-fab2:#0E6B52;--scr-fab-ink:#F2FBF7;--scr-fabb:rgba(229,199,107,.6);--scr-fic1:#E5C76B;--scr-fic2:#C9A24D;--scr-fic-ink:#14251E;--scr-headink:#F6F1E3;--scr-headsub:#A7F3D0;--scr-ok:#34D399;--scr-danger:#FCA5A5;--scr-shadow:0 12px 28px rgba(5,28,22,.34)}' +
+    'html[data-se-theme="light"] .sechat-root[data-room],html[data-theme="light"] .sechat-root[data-room]{--scr-panel:#FFFFFF;--scr-body:#F5FBF8;--scr-head1:#0B4E3D;--scr-head2:#0E6B52;--scr-ink:#0D211B;--scr-ink2:#1E3B31;--scr-muted:#5B7269;--scr-line:rgba(13,33,27,.14);--scr-bot:#FFFFFF;--scr-botb:rgba(13,33,27,.13);--scr-me1:#0E8A63;--scr-me2:#0B6B4F;--scr-me-ink:#FFFFFF;--scr-acc:#0E8A63;--scr-acc-ink:#FFFFFF;--scr-chip:#FFFFFF;--scr-chipb:rgba(13,33,27,.18);--scr-foot:#EAF4EF;--scr-inp:#FFFFFF;--scr-inpb:rgba(13,33,27,.18);--scr-inp-ink:#0D211B;--scr-fab1:#FFFFFF;--scr-fab2:#F1FAF6;--scr-fab-ink:#0B3B2E;--scr-fabb:rgba(14,138,99,.35);--scr-fic1:#0E6B52;--scr-fic2:#0B4E3D;--scr-fic-ink:#E5C76B;--scr-headink:#F6F1E3;--scr-headsub:#BFEBD9;--scr-ok:#0E8A63;--scr-danger:#B42318;--scr-shadow:0 12px 28px rgba(13,33,27,.16)}' +
+    'html[data-se-theme="cream"] .sechat-root[data-room],html[data-theme="cream"] .sechat-root[data-room]{--scr-panel:#FFFDF7;--scr-body:#FBF5E8;--scr-head1:#8C6218;--scr-head2:#A8792A;--scr-ink:#2B2113;--scr-ink2:#4A3A24;--scr-muted:#7A6440;--scr-line:rgba(140,98,24,.22);--scr-bot:#FFFFFF;--scr-botb:rgba(140,98,24,.2);--scr-me1:#C8963E;--scr-me2:#A8792A;--scr-me-ink:#2B2113;--scr-acc:#8C6218;--scr-acc-ink:#FFFBF0;--scr-chip:#FFFFFF;--scr-chipb:rgba(140,98,24,.28);--scr-foot:#F6ECD7;--scr-inp:#FFFFFF;--scr-inpb:rgba(140,98,24,.3);--scr-inp-ink:#2B2113;--scr-fab1:#FFFDF7;--scr-fab2:#FBF3E2;--scr-fab-ink:#4A3410;--scr-fabb:rgba(140,98,24,.35);--scr-fic1:#C8963E;--scr-fic2:#8C6218;--scr-fic-ink:#FFFBF0;--scr-headink:#FFF8E7;--scr-headsub:#F6E3B0;--scr-ok:#8C6218;--scr-danger:#B03A22;--scr-shadow:0 12px 28px rgba(120,86,24,.2)}' +
+    'html[data-se-theme="pink"] .sechat-root[data-room],html[data-theme="pink"] .sechat-root[data-room]{--scr-panel:#FFFBFB;--scr-body:#FDF3F5;--scr-head1:#8A3357;--scr-head2:#B5547A;--scr-ink:#3B1F2B;--scr-ink2:#5A3040;--scr-muted:#7E5966;--scr-line:rgba(168,69,106,.2);--scr-bot:#FFFFFF;--scr-botb:rgba(168,69,106,.18);--scr-me1:#D26A8E;--scr-me2:#A8456A;--scr-me-ink:#FFFFFF;--scr-acc:#A8456A;--scr-acc-ink:#FFF7FA;--scr-chip:#FFFFFF;--scr-chipb:rgba(168,69,106,.28);--scr-foot:#FBE9EF;--scr-inp:#FFFFFF;--scr-inpb:rgba(168,69,106,.3);--scr-inp-ink:#3B1F2B;--scr-fab1:#FFFFFF;--scr-fab2:#FDF2F6;--scr-fab-ink:#5E2038;--scr-fabb:rgba(168,69,106,.3);--scr-fic1:#B5547A;--scr-fic2:#8A3357;--scr-fic-ink:#FFF7FA;--scr-headink:#FFF4F8;--scr-headsub:#F8CFDD;--scr-ok:#A8456A;--scr-danger:#B03A55;--scr-shadow:0 12px 28px rgba(150,60,96,.2)}' +
+    'html[data-theme="crystal"] .sechat-root[data-room]{--scr-panel:#080D2A;--scr-body:#070B24;--scr-head1:#141E5A;--scr-head2:#0B1038;--scr-ink:#F5FAFF;--scr-ink2:#C9DAF7;--scr-muted:#9FB3DE;--scr-line:rgba(255,255,255,.2);--scr-bot:rgba(255,255,255,.06);--scr-botb:rgba(255,255,255,.22);--scr-me1:#8DEBFF;--scr-me2:#BCA4FF;--scr-me-ink:#04122B;--scr-acc:#8DEBFF;--scr-acc-ink:#04122B;--scr-chip:rgba(255,255,255,.07);--scr-chipb:rgba(141,235,255,.45);--scr-foot:#050920;--scr-inp:rgba(255,255,255,.07);--scr-inpb:rgba(255,255,255,.25);--scr-inp-ink:#F5FAFF;--scr-fab1:#101A4E;--scr-fab2:#0B1038;--scr-fab-ink:#F5FAFF;--scr-fabb:rgba(141,235,255,.5);--scr-fic1:#8DEBFF;--scr-fic2:#BCA4FF;--scr-fic-ink:#04122B;--scr-headink:#F5FAFF;--scr-headsub:#9FE8FF;--scr-ok:#8DEBFF;--scr-danger:#FF9A8A;--scr-shadow:0 12px 28px rgba(0,0,0,.5)}' +
+    '.sechat-root[data-room] .sechat-fab{position:fixed;display:inline-flex;align-items:center;gap:8px;min-height:46px;max-width:calc(100vw - 24px);padding:5px 15px 5px 5px;border-radius:999px;border:1px solid var(--scr-fabb);background:linear-gradient(135deg,var(--scr-fab1),var(--scr-fab2));color:var(--scr-fab-ink);font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1.2;box-shadow:var(--scr-shadow)}' +
+    '.sechat-root[data-room] .sechat-fab:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(5,28,22,.3)}' +
+    '.sechat-root[data-room] .sechat-fab::after{content:"";position:absolute;left:25px;bottom:-4px;width:10px;height:10px;transform:rotate(45deg);border-radius:2px;background:var(--scr-fab2);border-right:1px solid var(--scr-fabb);border-bottom:1px solid var(--scr-fabb)}' +
+    '.sechat-root[data-room] .sechat-fab-ic{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1;background:linear-gradient(135deg,var(--scr-fic1),var(--scr-fic2));color:var(--scr-fic-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.32)}' +
+    '.sechat-root[data-room] .sechat-fab-tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;text-align:start;max-width:min(226px,calc(100vw - 104px));font-size:12px;line-height:1.22}' +
+    '.sechat-root[data-room] .sechat-hav{display:inline-flex;flex:0 0 auto;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;font-size:17px;line-height:1;background:linear-gradient(135deg,var(--scr-fic1),var(--scr-fic2));color:var(--scr-fic-ink)}' +
+    '.sechat-root[data-room] .sechat-brand{flex-direction:row;align-items:center;gap:9px}' +
+    '.sechat-root[data-room] .sechat-panel{background:var(--scr-panel);border-color:var(--scr-line);color:var(--scr-ink);box-shadow:0 24px 60px rgba(2,14,10,.35)}' +
+    '.sechat-root[data-room] .sechat-head{background:linear-gradient(135deg,var(--scr-head1),var(--scr-head2));border-bottom-color:rgba(255,255,255,.14)}' +
+    '.sechat-root[data-room] .sechat-brand strong{color:var(--scr-headink)}' +
+    '.sechat-root[data-room] .sechat-brand-sub{color:var(--scr-headsub)}' +
+    '.sechat-root[data-room] .sechat-brand-sub::before{background:var(--scr-headsub)}' +
+    '.sechat-root[data-room] .sechat-close{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:var(--scr-headink)}' +
+    '.sechat-root[data-room] .sechat-body{background:var(--scr-body)}' +
+    '.sechat-root[data-room] .sechat-msg.bot{background:var(--scr-bot);border-color:var(--scr-botb);color:var(--scr-ink)}' +
+    '.sechat-root[data-room] .sechat-msg b{color:var(--scr-acc)}' +
+    '.sechat-root[data-room] .sechat-msg.me{background:linear-gradient(135deg,var(--scr-me1),var(--scr-me2));color:var(--scr-me-ink)}' +
+    '.sechat-root[data-room] .sechat-msg--hello{background:var(--scr-bot);border-color:var(--scr-botb)}' +
+    '.sechat-root[data-room] .sechat-leaf-t{color:var(--scr-acc)}' +
+    '.sechat-root[data-room] .sechat-opt{background:var(--scr-chip);border-color:var(--scr-chipb);color:var(--scr-ink)}' +
+    '.sechat-root[data-room] .sechat-opt:hover{background:var(--scr-chip);filter:brightness(1.06)}' +
+    '.sechat-root[data-room] .sechat-opt-a{color:var(--scr-acc)}' +
+    '.sechat-root[data-room] .sechat-opt-t{display:flex;align-items:center;gap:8px;min-width:0}' +
+    '.sechat-root[data-room] .sechat-roomfaq-i{flex:0 0 auto;font-size:15px;line-height:1}' +
+    '.sechat-root[data-room] .sechat-roomfaq-t{flex:1 1 auto;min-width:0}' +
+    '.sechat-root[data-room] .sechat-chip{background:var(--scr-chip);border-color:var(--scr-chipb);color:var(--scr-ink)}' +
+    '.sechat-root[data-room] .sechat-act{border-color:var(--scr-chipb);background:var(--scr-chip);color:var(--scr-ink)}' +
+    '.sechat-root[data-room] .sechat-act.primary,.sechat-root[data-room] .sechat-act.sechat-leadact{background:var(--scr-acc);border-color:var(--scr-acc);color:var(--scr-acc-ink)}' +
+    '.sechat-root[data-room] .sechat-navbtn{border-color:var(--scr-line);background:var(--scr-bot);color:var(--scr-ink2)}' +
+    '.sechat-root[data-room] .sechat-crumb{background:var(--scr-body);border-bottom-color:var(--scr-line);color:var(--scr-muted)}' +
+    '.sechat-root[data-room] .sechat-crumb .sc-cur{color:var(--scr-ink)}' +
+    '.sechat-root[data-room] .sechat-foot{background:var(--scr-foot);border-top-color:var(--scr-line)}' +
+    '.sechat-root[data-room] .sechat-inp{background:var(--scr-inp);border-color:var(--scr-inpb);color:var(--scr-inp-ink)}' +
+    '.sechat-root[data-room] .sechat-inp::placeholder{color:var(--scr-muted)}' +
+    '.sechat-root[data-room] .sechat-sendbtn{background:var(--scr-acc);border-color:var(--scr-acc);color:var(--scr-acc-ink)}' +
+    '.sechat-root[data-room] .sechat-plus-b{border-color:var(--scr-line);background:var(--scr-bot);color:var(--scr-ink)}' +
+    '.sechat-root[data-room] .sechat-plusmenu{background:var(--scr-panel);border-color:var(--scr-line)}' +
+    '.sechat-root[data-room] .sechat-plus-i{background:var(--scr-bot);border-color:var(--scr-line);color:var(--scr-ink)}' +
+    '.sechat-root[data-room] .sechat-dots i{background:var(--scr-muted)}' +
+    '.sechat-root[data-room] .sechat-read{border-color:var(--scr-chipb);background:var(--scr-chip);color:var(--scr-ink)}' +
+    '.sechat-root[data-room] .sechat-leadform{background:var(--scr-bot);border-color:var(--scr-chipb)}' +
+    '.sechat-root[data-room] .sechat-leadform h4,.sechat-root[data-room] .sechat-leadok strong{color:var(--scr-acc)}' +
+    '.sechat-root[data-room] .sechat-lead-d,.sechat-root[data-room] .sechat-leadok p{color:var(--scr-muted)}' +
+    '.sechat-root[data-room] .sechat-leadin{background:var(--scr-inp);border-color:var(--scr-inpb);color:var(--scr-inp-ink)}' +
+    '.sechat-root[data-room] .sechat-leadin::placeholder{color:var(--scr-muted)}' +
+    '.sechat-root[data-room] .sechat-leadchk{color:var(--scr-ink2)}' +
+    '.sechat-root[data-room] .sechat-leadchk input{accent-color:var(--scr-acc)}' +
+    '.sechat-root[data-room] .sechat-leadsub{background:var(--scr-acc);border-color:var(--scr-acc);color:var(--scr-acc-ink)}' +
+    '.sechat-root[data-room] .sechat-leaderr{color:var(--scr-danger)}' +
+    '.sechat-root[data-room] .sechat-leadok{border-color:var(--scr-ok);background:var(--scr-bot)}' +
+    '.sechat-root[data-room] .sechat-leadsum{background:var(--scr-inp);border-color:var(--scr-line);color:var(--scr-ink)}' +
+    '.sechat-root[data-room] .sechat-leadcp{border-color:var(--scr-chipb);background:var(--scr-chip);color:var(--scr-ink)}' +
+    '.sechat-root[data-room] .sechat-leadbtn{background:linear-gradient(135deg,var(--scr-me1),var(--scr-me2));border-color:var(--scr-acc);color:var(--scr-me-ink)}' +
+    '@media (max-width:600px){.sechat-root[data-room] .sechat-fab{right:12px;min-height:44px;padding:4px 13px 4px 4px;gap:7px}.sechat-root[data-room] .sechat-fab-ic{width:32px;height:32px;font-size:16px}.sechat-root[data-room] .sechat-fab-tx{font-size:11.5px;max-width:min(206px,calc(100vw - 100px))}}';
 
   /* ── 상태 ─────────────────────────────────────────────── */
   var root, fab, panel, bodyEl, crumbEl, lastLang = LANG;
@@ -452,13 +568,14 @@
     if (!style) {
       style = document.createElement('style');
       style.id = 'sechat-style';
-      style.textContent = CSS;
+      style.textContent = CSS + (ROOM ? ROOM_CSS : '');
       document.head.appendChild(style);
     }
 
     root = el('div', 'sechat-root');
     root.id = 'sechatRoot';
     root.setAttribute('data-context', CTX);
+    if (ROOM) root.setAttribute('data-room', ROOM);
     root.setAttribute('data-tone', TONE);
     root.setAttribute('data-lang', LANG);
 
@@ -468,7 +585,7 @@
     fab.setAttribute('aria-haspopup', 'dialog');
     fab.setAttribute('aria-expanded', 'false');
     fab.setAttribute('aria-controls', 'sechatPanel');
-    fab.innerHTML = (TONE === 'lux' ? ICON_LUX : ICON_FULL) + '<span class="sechat-fab-tx"></span>';
+    fab.innerHTML = ROOM ? '<span class="sechat-fab-ic" aria-hidden="true"></span><span class="sechat-fab-tx"></span>' : ((TONE === 'lux' ? ICON_LUX : ICON_FULL) + '<span class="sechat-fab-tx"></span>');
     fab.addEventListener('click', openPanel);
 
     panel = el('section', 'sechat-panel');
@@ -480,7 +597,7 @@
 
     var head = el('header', 'sechat-head');
     var brand = el('div', 'sechat-brand');
-    brand.innerHTML = '<span class="sechat-ttl"><strong id="sechatTitle">쇼츠 에볼브</strong><span class="sechat-badge" id="sechatBadge"></span></span><span class="sechat-brand-sub"></span>';
+    brand.innerHTML = '<span class="sechat-hav" aria-hidden="true"></span><span class="sechat-brand-tx"><span class="sechat-ttl"><strong id="sechatTitle">쇼츠 에볼브</strong><span class="sechat-badge" id="sechatBadge"></span></span><span class="sechat-brand-sub"></span></span>';
     var closeBtn = el('button', 'sechat-close', '✕');
     closeBtn.type = 'button';
     closeBtn.addEventListener('click', closePanel);
@@ -555,8 +672,7 @@
     transLink.href = transLiveHref();
     transLink.innerHTML = '<span aria-hidden="true">🌐</span> <span class="sechat-plus-trans-t"></span>';
     transLink.querySelector('.sechat-plus-trans-t').textContent = transT().t;
-    plusMenu.appendChild(transLink);
-    plusMenu.appendChild(convBar);
+    if (!ROOM) { plusMenu.appendChild(transLink); plusMenu.appendChild(convBar); }
     plusBtn.addEventListener('click', function (ev) { if (ev) ev.stopPropagation(); togglePlusMenu(); });
     document.addEventListener('click', function (ev) {
       if (!plusMenu || plusMenu.hidden) return;
@@ -587,13 +703,18 @@
 
   function paintChrome() {
     var c = getContent();
+    var rd = ROOM ? roomData() : null;
     root.setAttribute('data-lang', LANG);
     var brandEl = panel.querySelector('#sechatTitle');
-    if (brandEl) brandEl.textContent = (LANG === 'ko') ? '쇼츠 에볼브' : 'SHORTS EVOLVE';
+    if (brandEl) brandEl.textContent = rd ? (rd.name || '') : ((LANG === 'ko') ? '쇼츠 에볼브' : 'SHORTS EVOLVE');
+    var havEl = panel.querySelector('.sechat-hav');
+    if (havEl) havEl.textContent = rd ? (rd.emoji || '💬') : '';
+    var ficEl = fab.querySelector('.sechat-fab-ic');
+    if (ficEl) ficEl.textContent = rd ? (rd.emoji || '💬') : '';
     var badgeEl = panel.querySelector('#sechatBadge');
-    if (badgeEl) { badgeEl.textContent = c.badge || ''; badgeEl.hidden = !c.badge; }
-    fab.querySelector('.sechat-fab-tx').textContent = c.fab;
-    fab.setAttribute('aria-label', c.title);
+    if (badgeEl) { badgeEl.textContent = rd ? '' : (c.badge || ''); badgeEl.hidden = rd ? true : !c.badge; }
+    fab.querySelector('.sechat-fab-tx').textContent = rd ? (rd.bubble || '') : c.fab;
+    fab.setAttribute('aria-label', rd ? ((rd.name || '') + ' · ' + (rd.bubble || '')) : c.title);
     var STATUS_L10N = { ko: '15개국어 상담', en: 'Chat in 15 languages', ja: '15言語サポート', zh: '15语种咨询', es: 'Atención en 15 idiomas', fr: 'Conseil en 15 langues', hi: '15 भाषाओं में सहायता', de: 'Beratung in 15 Sprachen', ar: 'استشارة بـ15 لغة', pt: 'Atendimento em 15 idiomas', it: 'Assistenza in 15 lingue', th: 'ให้คำปรึกษา 15 ภาษา', id: 'Layanan 15 bahasa', vi: 'Tư vấn 15 ngôn ngữ', nl: 'Advies in 15 talen' };
     panel.querySelector('.sechat-brand-sub').textContent = STATUS_L10N[LANG] || STATUS_L10N.en;
     var ql = panel.querySelector('.sechat-plus-q'); if (ql) ql.textContent = askT().quick;
@@ -665,6 +786,25 @@
   function emojiOf(t) { var i = String(t).indexOf(' '); return i > 0 ? String(t).slice(0, i) : ''; }
 
   function buildTree() {
+    if (ROOM) {
+      var rd0 = roomData();
+      var ui0 = (SE_TREE[LANG] || SE_TREE.en).ui || {};
+      var ui1 = {};
+      for (var uk0 in ui0) { if (Object.prototype.hasOwnProperty.call(ui0, uk0)) ui1[uk0] = ui0[uk0]; }
+      if (rd0 && rd0.ph) ui1.ph = rd0.ph;
+      var nodes0 = {};
+      if (rd0) {
+        var vip0 = isFriendVip();
+        var fl0 = (vip0 && rd0.vipFaq && rd0.vipFaq.length) ? rd0.faq.concat(rd0.vipFaq) : rd0.faq;
+        for (var ri0 = 0; ri0 < fl0.length; ri0++) {
+          var f0 = fl0[ri0], id0 = 'r' + (ri0 + 1), cta0 = null;
+          if (f0.x) cta0 = { label: f0.c || '', href: f0.x };
+          else if (f0.act) cta0 = { label: f0.c || '', act: f0.act };
+          nodes0[id0] = { id: id0, t: f0.q || '', s: '', i: '', b: f0.a || '', k: f0.k || f0.q || '', c: f0.c || '', kids: [], cta: cta0 };
+        }
+      }
+      return { ui: ui1, nodes: nodes0 };
+    }
     var src = SE_TREE[LANG] || SE_TREE.en;
     var nodes = {};
     var id;
@@ -727,8 +867,10 @@
     var h = '<span class="sc-home">' + escapeHtml(ui.crumbHome) + '</span>';
     if (treePath.length >= 1) h += sep + '<span>' + escapeHtml(shortOf(getTree().nodes[treePath[0]].t)) + '</span>';
     if (treePath.length >= 2) h += sep + '<span class="sc-cur">' + escapeHtml(getTree().nodes[treePath[1]].t) + '</span>';
-    var n = Math.min(treePath.length + 1, 3);
-    h += '<span class="sc-step">' + escapeHtml(String(ui.step).replace('{n}', String(n)).replace('{total}', '3')) + '</span>';
+    if (!ROOM) {
+      var n = Math.min(treePath.length + 1, 3);
+      h += '<span class="sc-step">' + escapeHtml(String(ui.step).replace('{n}', String(n)).replace('{total}', '3')) + '</span>';
+    }
     crumbEl.innerHTML = h;
     crumbEl.hidden = false;
   }
@@ -742,6 +884,7 @@
     }
   }
   function buildQuickChips() {
+    if (ROOM) { var rc = buildRoomChips(); rc.id = 'sechatQuickChips'; return rc; }
     var a = askT();
     var chips = el('div', 'sechat-blk sechat-quickchips');
     chips.id = 'sechatQuickChips';
@@ -783,13 +926,38 @@
     if (m) m.hidden = true;
     if (b) b.setAttribute('aria-expanded', 'false');
   }
+  /* ROOM 첫 화면 추천 질문 버튼 — 그 방 FAQ 목록을 세로 버튼으로 보여 준다 */
+  function buildRoomChips() {
+    var t = getTree();
+    var wrap = el('div', 'sechat-blk sechat-opts sechat-opts--sub sechat-roomfaq');
+    wrap.id = 'sechatRoomFaq';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', (t.ui && t.ui.hint) ? t.ui.hint : 'FAQ');
+    Object.keys(t.nodes).forEach(function (id) {
+      var n = t.nodes[id];
+      if (!n) return;
+      var b = el('button', 'sechat-opt sechat-sub sechat-roomfaq-b');
+      b.type = 'button';
+      b.setAttribute('data-faq', id);
+      b.innerHTML = '<span class="sechat-opt-t"><span class="sechat-roomfaq-i" aria-hidden="true"></span><span class="sechat-roomfaq-t"></span></span><span class="sechat-opt-a" aria-hidden="true">→</span>';
+      b.querySelector('.sechat-roomfaq-i').textContent = emojiOf(n.t);
+      b.querySelector('.sechat-roomfaq-t').textContent = shortOf(n.t);
+      var ul = shortOf(n.t);
+      b.addEventListener('click', function () { goNode([id], { userLabel: ul }); });
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
   function renderRootView() {
     removeBlocks();
     var a = askT();
-    var hello = addMsg(a.greet, 'bot');
+    var rd = ROOM ? roomData() : null;
+    var vp = ROOM ? isFriendVip() : false;
+    var hello = addMsg(rd ? ((vp && rd.vipGreet) ? rd.vipGreet : rd.greet) : a.greet, 'bot');
     hello.className += ' sechat-msg--hello';
     if (root) { root.setAttribute('data-root', '1'); root.removeAttribute('data-active'); }
     crumbs();
+    if (rd) { bodyEl.appendChild(buildRoomChips()); scrollToMsg(hello); return; }
     // 🌐 사장님과 1:1 통번역 채팅 — 첫 화면 바로가기
     var tr = transT();
     var cta = el('a', 'sechat-blk sechat-transcta');
@@ -868,14 +1036,14 @@
       } else {
         var msgL = addMsg('<span class="sechat-leaf-t">' + escapeHtml(n.t) + '</span><br>' + n.b, 'bot');
         logTurn('assistant', plainOf(n.t + ' ' + n.b));
-        if (n.cta) {
+        if (n.cta || ROOM) {
           var acts = el('div', 'sechat-blk sechat-acts');
-          if (n.cta.href) {
+          if (n.cta && n.cta.href) {
             var a = el('a', 'sechat-act primary');
             a.href = n.cta.href;
             a.textContent = n.cta.label;
             acts.appendChild(a);
-          } else {
+          } else if (n.cta) {
             var b2 = el('button', 'sechat-act primary');
             b2.type = 'button';
             b2.textContent = n.cta.label;
@@ -888,11 +1056,13 @@
           leadA.textContent = leadT().cta;
           leadA.addEventListener('click', function () { openLeadForm(); });
           acts.appendChild(leadA);
-          var live = el('button', 'sechat-act sechat-act--live');
-          live.type = 'button';
-          live.textContent = '💬 ' + liveCta();
-          live.addEventListener('click', function () { openLiveChat(); });
-          acts.appendChild(live);
+          if (!ROOM) {
+            var live = el('button', 'sechat-act sechat-act--live');
+            live.type = 'button';
+            live.textContent = '💬 ' + liveCta();
+            live.addEventListener('click', function () { openLiveChat(); });
+            acts.appendChild(live);
+          }
           bodyEl.appendChild(acts);
         }
         addNavRow();
@@ -985,7 +1155,7 @@
       var r = ranked[i];
       if (r.score > 0 && t.nodes[r.id] && picks.indexOf(r.id) === -1) picks.push(r.id);
     }
-    var defs = ['x1', 'c2', 'c4'];
+    var defs = ROOM ? Object.keys(t.nodes).slice(0, 3) : ['x1', 'c2', 'c4'];
     for (var j = 0; j < defs.length && picks.length < 3; j++) {
       if (picks.indexOf(defs[j]) === -1 && t.nodes[defs[j]]) picks.push(defs[j]);
     }
@@ -1003,7 +1173,7 @@
       b.setAttribute('data-reco', id);
       b.innerHTML = '<span class="sechat-opt-t"></span><span class="sechat-opt-a" aria-hidden="true">→</span>';
       b.querySelector('.sechat-opt-t').textContent = kn.t;
-      b.addEventListener('click', function () { goNode((id.charAt(0) === 'c' && id.length === 2) ? [id] : [leafParent(id), id], { userLabel: kn.t }); });
+      b.addEventListener('click', function () { goNode(ROOM ? [id] : ((id.charAt(0) === 'c' && id.length === 2) ? [id] : [leafParent(id), id]), { userLabel: kn.t }); });
       wrap.appendChild(b);
     });
     bodyEl.appendChild(wrap);
@@ -1087,7 +1257,7 @@
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timer = ctrl ? window.setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 12000) : null;
     var finish = function () { if (timer) { window.clearTimeout(timer); timer = null; } };
-    var opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, lang: LANG, manual: cfg.manual, siteId: cfg.siteId, step: Math.min(aiStep, 2) }) };
+    var opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, lang: LANG, manual: cfg.manual, siteId: cfg.siteId, step: Math.min(aiStep, 2), room: ROOM || undefined, vip: (ROOM && isFriendVip()) ? 1 : undefined }) };
     if (ctrl) opts.signal = ctrl.signal;
     fetch(cfg.endpoint, opts)
       .then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { status: r.status, data: d }; }); })
@@ -1438,7 +1608,8 @@
       matched = (bestR && bestKw >= thr) ? bestR : null;
     }
     if (matched) {
-      if (matched.id.charAt(0) === 'c' && matched.id.length === 2) goNode([matched.id], {});
+      if (ROOM) goNode([matched.id], {});
+      else if (matched.id.charAt(0) === 'c' && matched.id.length === 2) goNode([matched.id], {});
       else goNode([leafParent(matched.id), matched.id], {});
     } else if (cfg) {
       askAI(q, ranked);
@@ -1470,6 +1641,18 @@
 
   function runAct(act) {
     if (act === 'tawk') { openLiveChat(); return; }
+    /* ── 6개 핵심 방 전담 상담 — 그 방의 실제 버튼을 눌러 준다 ── */
+    if (act === 'room:gift') { closePanel(); if (!clickOrScroll('#giftBtn')) clickOrScroll('#pwdBtn'); return; }
+    if (act === 'room:mk') { closePanel(); clickOrScroll('#mkBarBtn'); return; }
+    if (act === 'room:pay') { closePanel(); if (!clickOrScroll('#payBarBtn')) clickOrScroll('#payHintCta'); return; }
+    if (act === 'room:form') {
+      closePanel();
+      var fcr = document.getElementById('formCard');
+      if (fcr) { try { fcr.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (eFc) {} }
+      var brd = document.getElementById('brand');
+      if (brd) { window.setTimeout(function () { try { brd.focus({ preventScroll: true }); } catch (eB) {} }, 420); }
+      return;
+    }
     if (act === 'consult') {
       closePanel();
       if (!clickOrScroll('[data-consult-open]')) {
@@ -1648,7 +1831,7 @@
     var b = vw <= 640 ? 24 : 16;
     try {
       var vh = window.innerHeight || document.documentElement.clientHeight || 0;
-      var bars = document.querySelectorAll('.mbar, .dock, .nx-bar');
+      var bars = document.querySelectorAll('.mbar, .dock, .nx-bar' + (ROOM === 'talk' ? ', #ft, #payBar, #payHint' : ''));
       for (var i = 0; i < bars.length; i++) {
         var node = bars[i];
         if (node.classList && node.classList.contains('dock') && !node.classList.contains('on')) continue;
@@ -1690,7 +1873,7 @@
       rects.push({ t: Math.min(r.top, r.bottom), b: Math.max(r.top, r.bottom) });
     }
     /* 모바일(≤640px): 본문·제목 글자 줄과 겹치면 비켜설 자리를 찾는다(찾지 못하면 잠시 숨김) */
-    if (isMobile) {
+    if (isMobile && !ROOM) {
       try {
         var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
         var tn;
@@ -1719,7 +1902,7 @@
       } catch (eTxt) {}
     }
     var base = baseBottom;
-    var maxUp = isMobile ? Math.min(160, Math.round(vh * 0.22)) : Math.min(480, Math.round(vh * 0.55));
+    var maxUp = isMobile ? (ROOM ? Math.min(330, Math.round(vh * 0.42)) : Math.min(160, Math.round(vh * 0.22))) : Math.min(480, Math.round(vh * 0.55));
     var chosen = base;
     var found = false;
     for (var up = 0; up <= maxUp; up += 6) {
@@ -1734,6 +1917,7 @@
       }
       if (!hit) { chosen = d; found = true; break; }
     }
+    if (!found && ROOM) { found = true; chosen = base; }   /* 전담 방 런처는 숨기지 않는다 — 글자 위에 떠도 버튼·링크와 겹치지만 않게 */
     if (!found) {
       /* 비켜설 빈 자리가 없으면(꽉 찬 카드 묶음 등) 잠시 숨겨 본문 조작을 가리지 않는다 */
       if (dodgePx) { dodgePx = 0; setBottom(baseBottom); }
@@ -1801,6 +1985,10 @@
 
   /* ── 시작 ─────────────────────────────────────────────── */
   function start() {
+    /* 페이지가 DOMContentLoaded 뒤에 html lang 을 바꾸는 경우(예: /crystal/?lang=en) 가 있어 시작 직전에 다시 읽는다 */
+    var cl0 = getLang();
+    if (cl0 !== LANG) { LANG = cl0; lastLang = cl0; treeObj = null; }
+    if (ROOM && !ROOM_TEXT[LANG]) { ensureRoomLang(LANG, start); return; }
     build();
     paintChrome();
     watchBars();
@@ -1815,6 +2003,10 @@
           lastLang = nl;
           LANG = nl;
           treeObj = null;
+          if (ROOM && !ROOM_TEXT[LANG]) {
+            ensureRoomLang(LANG, function () { treeObj = null; paintChrome(); if (panel && !panel.hidden) openPanel(); });
+            return;
+          }
           paintChrome();
           if (panel && !panel.hidden) openPanel();
         });
@@ -1823,6 +2015,8 @@
     } catch (e) {}
   }
 
+  /* /talk/?room= · ?client= 손님 전용 상담방에서는 본진 챗봇을 띄우지 않는다 */
+  if (SKIP_BOT) return;
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start);
   } else {

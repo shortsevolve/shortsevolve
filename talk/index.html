@@ -701,7 +701,10 @@
   function friendTr(k) { return (window.SEFriend && SEFriend.t(UI, k)) || ''; }
   function paintPayVip() {
     var box = $('payVipBox'); if (!box) return;
-    if (!window.SEFriend || SEFriend.localEnded()) { box.hidden = true; return; }
+    /* 2026-12-29 · #130032 — 친구 VIP 상태(?vip=friend · 공용 VIP 세션 · 친구 VIP 기록)에서만 노출. 일반 유료 방문자에게 0원 선물 행사 완전 격리 */
+    var vipNow = false;
+    try { var vo = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); vipNow = !!(vo && vo.vip) || !!(window.SEFriend && SEFriend.vipToken && SEFriend.vipToken()); } catch (e) {}
+    if (!vipNow || !window.SEFriend || SEFriend.localEnded()) { box.hidden = true; return; }
     box.hidden = false;
     $('payVipTx').textContent = friendTr('vipHint');
     $('payVipChip').textContent = friendTr('vipChip');
@@ -1710,6 +1713,7 @@
   }, 0);
 })();
 </script>
+<script defer src="/config/se-chat.js?v=20261229a"></script>
 <script defer src="/config/se-traffic.js"></script>
 </body>
 </html>
