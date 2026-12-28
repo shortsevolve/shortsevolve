@@ -61,7 +61,7 @@ A separate one-page landing door (tech-white × cobalt blue) for people whose AI
 
 ## Crystal Complete — /crystal/ (15 languages, live 2026-12-28 · 정식 URL)
 
-- URL: https://shortsevolve.com/crystal/ (old /free/, /hub/, /card/ and /_wip_v2/crystal/ redirect here) — 15 languages (ko · en · ja · zh · es · fr · de · pt · id · vi · th · ar RTL · hi · ru · it), ?lang=
+- URL: https://shortsevolve.com/crystal/ (old /free/, /hub/, /card/ and /_wip_v2/crystal/ redirect here) — 15 languages (ko · en · ja · zh · es · fr · hi · de · ar RTL · pt · it · th · id · vi · nl), ?lang=
 - What it is: a 3D digital business card — moving 3D video background (or the built-in 3D crystal cube), photo/logo avatar, contact buttons (call · email · SMS · KakaoTalk), up to 8 links (link hub: Instagram · YouTube · X · TikTok · Facebook · Threads · store · homepage · blog · KakaoTalk channel · AI chat · booking · Coupang …), QR flip, install as an app on the phone home screen (PWA), .vcf contact save. Each card gets a short private URL (/crystal/?id=xxxxxxx).
 - Price: KRW 10,000 one-time, VAT included — yours for life. Free to design and preview; saving · sharing · QR · app install open after the order number is verified.
 - Checkout: Naver SmartStore (product 13978434789), then enter the 16-digit order number (or a one-time SE code) in the payment modal — verified on our server (POST /order/verify), one order number = one use.
