@@ -10,6 +10,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 Disallow: /deals/seller/note/
 
 # AI 검색 크롤러 (ChatGPT·클로드·퍼플렉시티·제미나이)
@@ -22,6 +23,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -32,6 +34,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: ChatGPT-User
 Allow: /
@@ -42,6 +45,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: ClaudeBot
 Allow: /
@@ -52,6 +56,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: Claude-SearchBot
 Allow: /
@@ -62,6 +67,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: Claude-User
 Allow: /
@@ -72,6 +78,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: Claude-Web
 Allow: /
@@ -82,6 +89,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: anthropic-ai
 Allow: /
@@ -92,6 +100,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: PerplexityBot
 Allow: /
@@ -102,6 +111,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: Perplexity-User
 Allow: /
@@ -112,6 +122,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: Google-Extended
 Allow: /
@@ -122,6 +133,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: Bingbot
 Allow: /
@@ -132,6 +144,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: Applebot-Extended
 Allow: /
@@ -142,6 +155,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: CCBot
 Allow: /
@@ -152,6 +166,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: meta-externalagent
 Allow: /
@@ -162,6 +177,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 # 국내 검색
 User-agent: Yeti
@@ -173,6 +189,7 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 User-agent: Daum
 Allow: /
@@ -183,5 +200,6 @@ Allow: /deals/
 Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
+Disallow: /friends/
 
 Sitemap: https://shortsevolve.com/sitemap.xml
