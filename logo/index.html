@@ -403,7 +403,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <input class="fld" id="industry" name="industry" type="text" maxlength="60" placeholder="예: 병원 · 미용실 · 카페 · 쇼핑몰" data-i18n-ph="phIndustry">
 
     <label class="fl" for="shopLink" data-i18n="labelShop">내 가게 · 운영 링크 (인스타·스토어·홈페이지) *</label>
-    <input class="fld" id="shopLink" name="shopLink" type="text" maxlength="160" autocomplete="off" spellcheck="false" placeholder="예: instagram.com/my_shop · smartstore.naver.com/… · 내 가게 이름" data-i18n-ph="phShop">
+    <input class="fld" id="shopLink" name="shopLink" type="text" maxlength="160" autocomplete="off" spellcheck="false" required aria-required="true" placeholder="예: instagram.com/my_shop · smartstore.naver.com/… · 내 가게 이름" data-i18n-ph="phShop">
 
     <label class="fl" data-i18n="labelLogo">기존 로고 이미지 (선택)</label>
     <input type="file" id="logoFile" accept="image/*" hidden>

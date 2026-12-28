@@ -287,9 +287,12 @@
   .insthd{font-size:12.5px;font-weight:900;color:var(--brand);margin-bottom:3px}
   .inststep p{margin:0;font-size:13px;line-height:1.5;color:var(--ink)}
   .instnote{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--faint);text-align:center}
+  /* 시각 숨김 페이지 제목 (h1 1개 — 루나 55차 · 디자인·모바일 레이아웃 유지) */
+  .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
 </style>
 </head>
 <body>
+<h1 class="sr-only">에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅 | 쇼츠 에볼브</h1>
 <div class="app" id="app">
   <!-- 명함(fromCard)에서 들어온 손님에게만: 1번 크리스탈 명함으로 돌아가기 -->
   <div class="cardbar" id="cardBar" hidden>

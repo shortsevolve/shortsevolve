@@ -283,6 +283,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .tname{ font-size: 11.5px; font-weight: 700; color: var(--muted); min-width: 52px; }
 
   /* ── 3D 크리스탈 카드 ── */
+  .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
   .stage{ perspective: 1200px; }
   .card-tilt{ position: relative; transform-style: preserve-3d; transition: transform .18s ease-out; touch-action: pan-y; cursor: pointer; }
   .card-tilt.tilting{ transition: transform .05s linear; }
@@ -919,6 +920,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </header>
 
 <main class="wrap">
+  <h1 class="sr-only" data-i18n="docTitle">크리스탈 완전체 · 링크허브</h1>
   <div class="themebar" id="themeBar" role="group" aria-label="Card color">
     <button type="button" class="tswatch t-light" data-th="light" aria-pressed="true" aria-label="Light green"></button>
     <button type="button" class="tswatch t-deep" data-th="deep" aria-pressed="false" aria-label="Deep green"></button>
@@ -934,7 +936,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <button type="button" class="snd-btn fs-snd" id="fsSound" aria-pressed="false" hidden>🔇</button>
     <div class="fs-id">
       <div class="fs-org" id="fsOrg"></div>
-      <h1 class="fs-name" id="fsName"></h1>
+      <div class="fs-name" id="fsName"></div>
       <div class="fs-role" id="fsRole"></div>
       <p class="fs-tag" id="fsTag"></p>
     </div>
@@ -955,7 +957,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
           <div class="cf-in">
             <div class="avatar" id="avatar" role="button" tabindex="0" data-i18n-aria="fsToggleAria"></div>
             <div class="org" id="cOrg"></div>
-            <h1 class="name" id="cName"></h1>
+            <div class="name" id="cName"></div>
             <div class="role" id="cTitle"></div>
             <p class="tagline" id="cTag"></p>
             <div class="cdiv" aria-hidden="true"></div>
@@ -1885,6 +1887,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     prevTimer = setTimeout(function () { prevTimer = null; previewNow(); }, 90);
   }
 
+  /* 예시 명함의 가상 번호(010-0000-0000)는 클릭 가능한 tel: 링크로 만들지 않는다 (루나 55차) */
+  function isSampleTel(c, phone) {
+    if (c && c.isSample) return true;
+    return String(phone || '').replace(/\D/g, '') === '01000000000';
+  }
   /* ── 카드 · 허브 그리기 ── */
   function renderCard() {
     var c = viewCard(), d = t();
@@ -1899,14 +1906,16 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
     var phone = String(c.phone || '').replace(/[^0-9+\-() ]/g, '').trim();
     var telHref = phone.replace(/[\s()]/g, '');
+    var sampleTel = isSampleTel(c, phone);
     var acts = [];
-    if (phone) acts.push('<a class="act" href="tel:' + esc(telHref) + '" data-act="call">' + icon('phone', 19) + '<span>' + esc(d.actCall) + '</span></a>');
+    if (phone && sampleTel) acts.push('<span class="act" data-act="sample-call" aria-disabled="true">' + icon('phone', 19) + '<span>' + esc(d.actCall) + '</span></span>');
+    else if (phone) acts.push('<a class="act" href="tel:' + esc(telHref) + '" data-act="call">' + icon('phone', 19) + '<span>' + esc(d.actCall) + '</span></a>');
     if (c.email) acts.push('<a class="act" href="mailto:' + esc(c.email) + '" data-act="email">' + icon('mail', 19) + '<span>' + esc(d.actEmail) + '</span></a>');
     if (c.kakao && /^https?:\/\//i.test(c.kakao)) {
       acts.push('<a class="act" href="' + esc(c.kakao) + '" target="_blank" rel="noopener noreferrer" data-act="kakao">' + icon('chat', 19) + '<span>' + esc(d.actKakao) + '</span></a>');
     } else if (c.kakao && /^@/.test(c.kakao)) {
       acts.push('<button type="button" class="act" data-act="kakao-id" data-val="' + esc(c.kakao) + '">' + icon('chat', 19) + '<span>' + esc(d.actKakao) + '</span></button>');
-    } else if (phone) {
+    } else if (phone && !sampleTel) {
       acts.push('<a class="act" href="sms:' + esc(telHref) + '" data-act="sms">' + icon('chat', 19) + '<span>' + esc(d.actSms) + '</span></a>');
     }
     acts.push('<button type="button" class="act" data-act="vcf">' + icon('save', 19) + '<span>' + esc(d.actSave) + '</span></button>');
@@ -1989,14 +1998,16 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     // 원터치 연락 5종 가로 1줄 — 📞 전화 · ✉️ 메일 · 💬 카톡 · 📥 저장 · 📱 QR
     var phone = String(c.phone || '').replace(/[^0-9+\-() ]/g, '').trim();
     var telHref = phone.replace(/[\s()]/g, '');
+    var sampleTel = isSampleTel(c, phone);
     var acts = [];
-    if (phone) acts.push('<a class="fs-act" href="tel:' + esc(telHref) + '" data-act="call"><span class="fic">' + icon('phone', 21) + '</span><span>' + esc(d.fsCall) + '</span></a>');
+    if (phone && sampleTel) acts.push('<span class="fs-act" data-act="sample-call" aria-disabled="true"><span class="fic">' + icon('phone', 21) + '</span><span>' + esc(d.fsCall) + '</span></span>');
+    else if (phone) acts.push('<a class="fs-act" href="tel:' + esc(telHref) + '" data-act="call"><span class="fic">' + icon('phone', 21) + '</span><span>' + esc(d.fsCall) + '</span></a>');
     if (c.email) acts.push('<a class="fs-act" href="mailto:' + esc(c.email) + '" data-act="email"><span class="fic">' + icon('mail', 21) + '</span><span>' + esc(d.fsMail) + '</span></a>');
     if (c.kakao && /^https?:\/\//i.test(c.kakao)) {
       acts.push('<a class="fs-act" href="' + esc(c.kakao) + '" target="_blank" rel="noopener noreferrer" data-act="kakao"><span class="fic">' + icon('chat', 21) + '</span><span>' + esc(d.fsKakao) + '</span></a>');
     } else if (c.kakao && /^@/.test(c.kakao)) {
       acts.push('<button type="button" class="fs-act" data-act="kakao-id" data-val="' + esc(c.kakao) + '"><span class="fic">' + icon('chat', 21) + '</span><span>' + esc(d.fsKakao) + '</span></button>');
-    } else if (phone) {
+    } else if (phone && !sampleTel) {
       acts.push('<a class="fs-act" href="sms:' + esc(telHref) + '" data-act="sms"><span class="fic">' + icon('chat', 21) + '</span><span>' + esc(d.fsKakao) + '</span></a>');
     }
     acts.push('<button type="button" class="fs-act" data-act="vcf"><span class="fic">' + icon('save', 21) + '</span><span>' + esc(d.fsSave) + '</span></button>');
@@ -2787,9 +2798,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       paintLayoutOpts();
     });
 
-    // 카드 클릭 → 뒤집기 (버튼·링크 제외)
+    // 카드 클릭 → 뒤집기 (버튼·링크·액션 제외)
     $('cardTilt').addEventListener('click', function (e) {
-      if (e.target.closest('a,button,input,select,textarea')) return;
+      if (e.target.closest('a,button,input,select,textarea,[data-act]')) return;
       setFlip(!state.flipped);
     });
     $('cardFlip').addEventListener('keydown', function (e) {

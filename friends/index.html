@@ -503,6 +503,9 @@
   /* ── 통계 ── */
   function paintStats(s) {
     if (s && typeof s === 'object') {
+      /* 서버 마감(ended) 또는 서버 expiresAt 경과 → 로컬 시계와 무관하게 즉시 마감 화면 전환 (루나 55차) */
+      var srvEnd = s.expiresAt ? Date.parse(s.expiresAt) : NaN;
+      if (s.ended === true || (isFinite(srvEnd) && Date.now() > srvEnd)) { state.ended = true; showClosed(); return; }
       if (typeof s.joined === 'number') state.joined = s.joined;
       if (typeof s.relays === 'number') state.relays = s.relays;
       if (typeof s.comments === 'number') state.comments = s.comments;
@@ -649,7 +652,8 @@
         return;
       }
       var err = (j && j.error) || '';
-      if (err === 'too_short') setCMsg('wallErrShort');
+      if (err === 'event_ended') { showClosed(); setCMsg('evClosed'); }
+      else if (err === 'too_short') setCMsg('wallErrShort');
       else if (err === 'too_long') setCMsg('wallErrLong');
       else if (err === 'bad_words') setCMsg('wallErrBad');
       else if (err === 'spam') setCMsg('wallErrSpam');

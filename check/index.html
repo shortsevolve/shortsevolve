@@ -1471,6 +1471,18 @@
   .outro-btns{display:flex; gap:9px; justify-content:center; flex-wrap:wrap;}
   .outro-btn{display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 16px; border-radius:12px; border:1.5px solid var(--line); background:#FFFFFF; color:var(--ink); font-size:13.5px; font-weight:760; text-decoration:none; word-break:keep-all;}
   .outro-btn.pri{background:var(--green); border-color:var(--green); color:#FFFFFF;}
+  /* ⚡ 예시로 바로 체험 버튼 — 모바일 터치 영역 44px+ (루나 55차) */
+  .try-example{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    width:100%; min-height:48px; margin:10px 0 0; padding:10px 16px;
+    border-radius:14px; border:2px dashed var(--gold); background:#FBF3DC; color:var(--ink);
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-.01em; line-height:1.25;
+    cursor:pointer; word-break:keep-all;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .try-example:hover{transform:translateY(-1px); box-shadow:0 8px 18px rgba(170,128,34,.18);}
+  .try-example:active{transform:scale(.985);}
+  .try-example:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
   @media (max-width:640px){ .outro-btns{flex-direction:column;} .outro-btn{width:100%;} .mode-tab{font-size:13.5px;} }
 </style>
 <script type="application/ld+json" id="ldWebPage">
