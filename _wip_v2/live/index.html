@@ -219,6 +219,8 @@
   .lfoot{max-width:560px;margin:14px auto 0;padding:0 14px 22px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:.78rem;font-weight:800}
   .lfoot a{color:#0D4B38;text-decoration:underline;text-underline-offset:3px}
   .lfoot span{opacity:.45}
+  /* 온꿈 스페이스 전용 모드(?client=onkkum) — 쇼츠 에볼브 결제 배너·손님 화면의 사장님 버튼은 보이지 않는다(사장님 개입 스위치 modeBtn 은 사장님에게만 그대로) */
+  html[data-client="onkkum"] .paybar, html[data-client="onkkum"] .payhint, html[data-client="onkkum"] #ownerTabBtn { display:none !important; }
 
   /* ── 명함(fromCard)에서 들어온 손님에게만: 1번 크리스탈 명함으로 돌아가기 바 ── */
   .cardbar{flex:0 0 auto;display:flex;align-items:center;padding:6px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -382,11 +384,17 @@
   var WS = API.replace(/^https:/, 'wss:').replace(/^http:/, 'ws:');
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
+  /* 고객사 전용 모드(2026-12-28 · 온꿈 스페이스 VIP 1호 납품) — ?client=onkkum
+     · siteId=onkkum 으로 방을 만들고, 온꿈 브랜드로 보이고 쇼츠 에볼브 결제 배너·하단 링크를 감춘다
+     · 이 모드에서는 preview/demo 를 보내도 사장님 화면 링크(ownerUrl)를 손님에게 내려 주지 않는다 */
+  var CLIENT = String(params.get('client') || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '').slice(0, 24);
+  var IS_ONKKUM = CLIENT === 'onkkum';
+  var SITE_ID = IS_ONKKUM ? 'onkkum' : 'shortsevolve';
   /* 관리자·회장님 테스트용에만 [👤 사장님 화면] 체험 버튼 허용 — 일반 손님에게는 사장님 토큰(ownerUrl)을 내려받지 않는다 */
-  var DEMO = (params.get('demo') === '1' || params.get('preview') === '1');
+  var DEMO = !IS_ONKKUM && (params.get('demo') === '1' || params.get('preview') === '1');
   var UI = 'ko';
   var PAGE = location.pathname || '/_wip_v2/live/';
-  var SESSION_KEY = 'se_live_session_v2';
+  var SESSION_KEY = IS_ONKKUM ? 'se_live_session_onkkum' : 'se_live_session_v2';
   var AUTOREAD_KEY = 'se_live_autoread';
   /* 2026-12-28 결제 타이밍 — 주문번호 확인 기록(=이미 결제한 손님) · 2회 응대 안내 카드 1회 표시 기록 · 에볼브 톡 스마트스토어 상품 */
   var PAY_KEY = 'se_live_paid_v1';
@@ -423,8 +431,27 @@
     var parts = [], k;
     for (k in obj) if (Object.prototype.hasOwnProperty.call(obj, k) && obj[k] != null && obj[k] !== '') parts.push(k + '=' + enc(obj[k]));
     if (S.fromCard) parts.push('fromCard=' + enc(S.fromCard));
+    if (CLIENT) parts.push('client=' + enc(CLIENT));
     if (DEMO) parts.push('demo=1');
     return parts.length ? ('?' + parts.join('&')) : '';
+  }
+  /* 고객사 전용 모드 크롬 — 제목·하단 링크·결제 배너를 온꿈 스페이스 기준으로 바꾼다 */
+  function applyOnkkumChrome() {
+    if (!IS_ONKKUM) return;
+    document.documentElement.setAttribute('data-client', 'onkkum');
+    var ko = (UI === 'ko');
+    var ttl = ko ? '온꿈 스페이스 · 1:1 상담' : 'Onkkum Space · 1:1 Chat';
+    if (S.role === 'owner' && S.room) ttl = ((S.room.name || (ko ? '손님' : 'Guest')) + ' · ') + (ko ? '온꿈 스페이스 상담 (사장님)' : 'Onkkum Space chat (owner)');
+    document.title = ttl;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', ko ? '온꿈 스페이스 1:1 상담 — 15개국어 실시간 통번역 채팅' : 'Onkkum Space 1:1 chat — live translation in 15 languages');
+    var home = $('lfHome'), hub = $('lfTerms'), luna = $('lfPrivacy');
+    if (home) { home.textContent = ko ? '온꿈 스페이스' : 'Onkkum Space'; home.setAttribute('href', 'https://onkumspace.github.io/'); }
+    if (hub) { hub.textContent = ko ? '공식 채널' : 'Official channels'; hub.setAttribute('href', 'https://onkumspace.github.io/hub/'); }
+    if (luna) { luna.textContent = ko ? '루나 · 크로미 명함' : 'LUNA · KROMI cards'; luna.setAttribute('href', 'https://onkumspace.github.io/luna/'); }
+    var pb = $('payBar'), ph = $('payHint');
+    if (pb) pb.hidden = true;
+    if (ph) ph.hidden = true;
   }
 
   /* ── PWA [📱 앱으로 깔기] — beforeinstallprompt 캡처 · 미지원/iOS/인앱은 안내 모달 ── */
@@ -490,6 +517,7 @@
   function updatePayUi() {
     var bar = $('payBar'), hint = $('payHint');
     if (!bar) return;
+    if (IS_ONKKUM) { bar.hidden = true; if (hint) hint.hidden = true; return; }  /* 온꿈 모드: 쇼츠 에볼브 결제 배너 0 */
     var trial = (S.role !== 'owner') && !$('chatView').hidden && !livePaid();
     bar.hidden = !trial;
     if (!trial && hint) hint.hidden = true;
@@ -524,6 +552,7 @@
     $('payErr').textContent = '';
   }
   function openPay() {
+    if (IS_ONKKUM) return;
     resetPayModal();
     paintPayRefLive();
     $('payGo').setAttribute('href', PAY_STORE_URL);
@@ -619,6 +648,7 @@
     var lfMap = { lfHome: '/', lfTerms: '/terms/', lfPrivacy: '/privacy/' };
     for (var lfK in lfMap) { var lfEl = $(lfK); if (lfEl) lfEl.setAttribute('href', UI === 'ko' ? lfMap[lfK] : (lfMap[lfK] + '?lang=' + UI)); }
     if (S.role) document.title = (S.role === 'owner' && S.room ? (((S.room.name || t('guest')) + ' · ')) : '') + t('title');
+    applyOnkkumChrome();
     updateModeUi();
     paintPayRefLive();
     updatePayUi();
@@ -694,7 +724,7 @@
     showView('err');
     fetch(API + '/live/room', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lang: S.selLang, name: '', siteId: 'shortsevolve', hybrid: true, preview: DEMO, ref: (window.seGetRef && window.seGetRef()) || '' })
+      body: JSON.stringify({ lang: S.selLang, name: '', siteId: SITE_ID, client: CLIENT || undefined, hybrid: true, preview: DEMO, ref: (window.seGetRef && window.seGetRef()) || '' })
     }).then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d || {} }; }); }).then(function (x) {
       var d = x.d;
       if (!d || !d.ok) throw new Error(d && d.error || 'create_failed');
@@ -728,8 +758,10 @@
   /* ── 헤더 ── */
   function otherName() {
     if (S.role === 'owner') return (S.room && S.room.name) || t('guest');
+    if (S.room && S.room.ownerName) return S.room.ownerName;
+    if (IS_ONKKUM) return '온꿈 스페이스 ONKKUM SPACE';
     var l = S.room ? S.room.lang : 'en';
-    if (l === 'ko') return (S.room && S.room.ownerName) || '쇼츠 에볼브';
+    if (l === 'ko') return '쇼츠 에볼브';
     return 'Shorts Evolve';
   }
   function updateHeader() {
@@ -739,7 +771,8 @@
     $('hSub').textContent = t('transOn');
     var cl = (S.room && S.room.lang) || 'en';
     $('hPair').textContent = cl === 'ko' ? 'KO' : (codeOf(cl) + ' ⇄ KO');
-    document.title = (S.role === 'owner' && S.room ? ((nm || t('guest')) + ' · ') : '') + t('title');
+    if (IS_ONKKUM) applyOnkkumChrome();
+    else document.title = (S.role === 'owner' && S.room ? ((nm || t('guest')) + ' · ') : '') + t('title');
   }
 
   function updatePresence(p) {
@@ -1118,13 +1151,14 @@
   /* ── QR 모달 (기존 /config/qrcode-gen.js 활용) ── */
   function qrTargetUrl() {
     var origin = location.origin;
+    var cq = CLIENT ? ('&client=' + enc(CLIENT)) : '';
     if (S.role === 'owner') {
-      return origin + PAGE + '?lang=' + enc((S.room && S.room.lang) || S.selLang);   /* 손님용 입구 QR — 찍으면 AI와 새 대화 */
+      return origin + PAGE + '?lang=' + enc((S.room && S.room.lang) || S.selLang) + cq;   /* 손님용 입구 QR — 찍으면 AI와 새 대화 */
     }
     if (S.roomId && S.token) {
-      return origin + PAGE + '?room=' + enc(S.roomId) + '&token=' + enc(S.token) + '&lang=' + enc(S.selLang); /* 이 대화방 QR */
+      return origin + PAGE + '?room=' + enc(S.roomId) + '&token=' + enc(S.token) + '&lang=' + enc(S.selLang) + cq; /* 이 대화방 QR */
     }
-    return origin + PAGE + '?lang=' + enc(S.selLang);
+    return origin + PAGE + '?lang=' + enc(S.selLang) + cq;
   }
   function openQr() {
     var url = qrTargetUrl();
@@ -1313,6 +1347,7 @@
     var wantOwner = String(params.get('role') || '').toLowerCase() === 'owner';
     UI = pickUiLang();
     S.selLang = UI;
+    if (IS_ONKKUM) document.documentElement.setAttribute('data-client', 'onkkum');
     loadAutoRead();
     initFromCard();
     buildLangGrid();
