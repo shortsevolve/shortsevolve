@@ -12,20 +12,10 @@
 <meta charset="utf-8">
 <script>
   /* 09:00 프리 오픈 자동 전환 — 09:00 전에는 무대 커튼(preopen), 09:00 이후에는 정식 대문(live)
-     🎭 첫 방문자(se_grand_opening_seen_v1 미보유) 또는 ?opening=1 → 2겹 오페라 벨벳 커튼 개막식(go-active)
-     ♻️ 재방문자(2회 이상) · 크롤러 → 커튼·영상 없이 0초 만에 신상 3종 본무대로 바로 입장 */
+  /* 🚪 정식 대문(live) — 첫 방문자·외부 유입 모두 커튼/오프닝 대기 0초, 즉시 본론(신상 3종) 노출 */
   (function(){
     try{
-      var T = Date.parse('2026-12-28T09:00:00+09:00');
-      var live = Date.now() >= T;
-      var cls = live ? 'live' : 'preopen cs-closed';
-      if (live){
-        var q = /[?&]opening=1(?:&|$)/.test(location.search);
-        var seen = false; try { seen = !!localStorage.getItem('se_grand_opening_seen_v1'); } catch(e){}
-        var bot = /(googlebot|bingbot|bingpreview|yandex|baiduspider|applebot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-web|perplexitybot|perplexity-user|ccbot|facebookexternalhit|twitterbot|linkedinbot|slackbot|discordbot|telegrambot|whatsapp|embedly|crawler|spider|bot[-_\/;\) ])/i.test(navigator.userAgent || '');
-        if (q || (!seen && !bot)) cls += ' go-active';
-      }
-      document.documentElement.className = cls;
+      document.documentElement.className = 'live';
     }catch(e){ document.documentElement.className = 'live'; }
   })();
 </script>
@@ -538,7 +528,7 @@
 <!-- 🎭✨ GRAND PRE-OPEN · 2겹 오페라 벨벳 커튼 개막식 + 강마을 루나·크로미 6초 환영식 & 3D 로고 엔딩 (첫 방문자 · ?opening=1 강제) -->
 <div class="goc" id="goc" role="dialog" aria-modal="true" aria-label="GRAND PRE-OPEN">
   <div class="goc-stage" aria-hidden="true"></div>
-  <video class="goc-video" id="gocVideo" playsinline muted preload="auto" poster="/deals/seller/media/poster_motion_logo.jpg" disablepictureinpicture>
+  <video class="goc-video" id="gocVideo" playsinline muted preload="none" poster="/deals/seller/media/poster_motion_logo.jpg" disablepictureinpicture>
     <source src="/deals/seller/media/se_opening_gangmaeul_6s.mp4" type="video/mp4">
   </video>
   <div class="goc-beam" aria-hidden="true"></div>
