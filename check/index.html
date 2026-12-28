@@ -367,6 +367,11 @@
     position:relative; z-index:2;
   }
   .intro-foot b{color:var(--green-2); font-weight:800;}
+  /* 2026-12-28 · 주치의 P1-2 — 진입 화면 하단 공통 사업자 푸터 (대표·사업자등록번호·이메일·약관 링크) */
+  .intro-foot p{margin:0; line-height:1.6;}
+  .intro-foot .if-biz{margin-top:3px; word-break:keep-all;}
+  .intro-foot .if-links{margin-top:1px;}
+  .intro-foot .if-links a{color:#0B6B4F; font-weight:800; text-decoration:underline; text-underline-offset:2px;}
 
   /* =========================================================
      LOADER — 3색 도넛 프로그레스
@@ -1673,7 +1678,11 @@
       </div>
     </main>
 
-    <p class="intro-foot" data-i18n-html="ui.footHtml"><b class="notranslate" translate="no">쇼츠 에볼브 · SHORTS EVOLVE</b> — AI 전문 영상 스튜디오 · shortsevolve.com</p>
+    <footer class="intro-foot" aria-label="footer">
+      <p class="if-tag" data-i18n-html="ui.footHtml"><b class="notranslate" translate="no">쇼츠 에볼브 · SHORTS EVOLVE</b> — AI 전문 영상 스튜디오 · shortsevolve.com</p>
+      <p class="if-biz notranslate" translate="no">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · shortsevolve.ai@gmail.com</p>
+      <p class="if-links"><a href="https://shortsevolve.com/terms/" data-i18n="ui.footTerms">이용약관</a> · <a href="https://shortsevolve.com/privacy/" data-i18n="ui.footPrivacy">개인정보처리방침</a></p>
+    </footer>
   </div>
 </section>
 
