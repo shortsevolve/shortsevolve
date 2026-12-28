@@ -243,10 +243,9 @@
     if (opts.paypal) html += '<a class="paym-btn paym-pp" href="' + esc(opts.paypal) + '" target="_blank" rel="noopener noreferrer">' + esc((T.payPaypal || 'PayPal {usd}').replace('{usd}', opts.usd || '')) + '</a>';
     if (opts.bank) {
       html += '<p class="paym-or"><span>' + esc(T.payOr || 'or bank transfer') + '</span></p>' +
-        '<div class="paym-bank"><span class="bl">' + esc(T.payBankLbl || 'Bank') + '</span><b dir="ltr">' + esc(T.payBankName || '') + '</b>' +
+        '<div class="paym-bank"><span class="bl">' + esc(T.payBankLbl || 'Korea bank transfer · 1:1 info') + '</span><b dir="ltr">' + esc(T.payBankName || 'shortsevolve.ai@gmail.com · Evolve Talk') + '</b>' +
         '<p>' + esc(T.payBankNote || '') + '</p>' +
-        '<div class="row"><button type="button" data-pay-copy>' + esc(T.payCopy || 'Copy') + '</button>' +
-        '<a href="' + esc(mailHref('shortsevolve.ai@gmail.com') + '?subject=' + encodeURIComponent((T.payMailSubj || 'Payment confirmation') + ' — ' + (opts.item || ''))) + '">' + esc(T.payMail || 'Email us →') + '</a></div></div>';
+        '<div class="row"><a href="' + esc(mailHref('shortsevolve.ai@gmail.com') + '?subject=' + encodeURIComponent((T.payMailSubj || 'Bank transfer info request 1:1') + ' — ' + (opts.item || ''))) + '">' + esc(T.payMail || 'Request account info 1:1 →') + '</a></div></div>';
     }
     html += '</div>' +
       '<p class="paym-note">' + esc(opts.note || T.payNote || '') + '</p>' +
@@ -268,13 +267,6 @@
     while (el && el !== document) {
       if (el.getAttribute) {
         if (el.hasAttribute('data-pay-close')) { closePay(); return; }
-        if (el.hasAttribute('data-pay-copy')) {
-          var num = '100223567388';
-          var btn = el;
-          var done = function () { var T = (window.SED_T || {}); btn.textContent = T.payCopied || 'Copied ✓'; setTimeout(function () { btn.textContent = T.payCopy || 'Copy'; }, 1800); };
-          try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(num).then(done, done); else done(); } catch (e) { done(); }
-          return;
-        }
       }
       el = el.parentNode;
     }

@@ -730,7 +730,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
         <header class="sec-head">
           <p class="kicker">PRICING &amp; APPLY · 요금과 신청</p>
           <h2 class="sec-title" id="applyTitle">99,000원, 입금하고 신청서를 남기시면 시작됩니다</h2>
-          <p class="sec-desc">아래 계좌로 입금하신 뒤 간편 신청서를 보내 주세요. 입금 확인 후 영업일 2~3일 내에 완성해 드립니다.</p>
+          <p class="sec-desc">아래 신청서를 보내 주시면 1:1로 계좌번호를 안내해 드립니다. 입금 확인 후 영업일 2~3일 내에 완성해 드립니다.</p>
         </header>
 
         <div class="apply-grid">
@@ -755,15 +755,15 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
               <li><b>⏰ 선착순 30명 한정 이벤트</b> — 3색 전용 로고 + 5초 3D 모션 로고 포함 (30명 마감 시 종료)</li>
             </ul>
 
-            <div class="pay-box" aria-label="입금 계좌 안내">
-              <p class="pay-box-k">입금 계좌 · BANK TRANSFER</p>
+            <div class="pay-box" aria-label="국내 계좌이체 1:1 안내">
+              <p class="pay-box-k">국내 계좌이체 · 1:1 안내 · BANK TRANSFER</p>
               <div class="acct-row">
                 <div class="acct-main">
-                  <span class="acct-bank">케이뱅크 (K bank)</span>
-                  <span class="acct-num" id="acctNumber">100223567388</span>
-                  <span class="acct-holder">예금주: 장시헌</span>
+                  <span class="acct-bank">국내 계좌이체 1:1 안내</span>
+                  <span class="acct-holder" style="font-size:15px; font-weight:850; color:var(--text)" dir="ltr">shortsevolve.ai@gmail.com · 에볼브 톡</span>
+                  <span class="acct-holder">이메일 또는 에볼브 톡 1:1 문의로 계좌번호를 안내해 드립니다. 입금 확인 후 바로 시작합니다.</span>
                 </div>
-                <button class="copy-btn" type="button" id="copyAcct" data-copy="100223567388">📋 계좌번호 복사</button>
+                <a class="copy-btn" href="mailto:shortsevolve.ai@gmail.com?subject=%5B%EC%8A%A4%ED%83%80%ED%84%B0%209.9%EB%A7%8C%5D%20%EA%B3%84%EC%A2%8C%20%EC%95%88%EB%82%B4%201%3A1%20%EC%9A%94%EC%B2%AD" style="text-decoration:none">✉️ 계좌 안내 1:1 요청</a>
               </div>
               <ul class="pay-notes">
                 <li><b>사업자등록번호</b><br>601-03-37655</li>
@@ -771,7 +771,7 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
                 <li><b>완성 일정</b><br>입금 후 2~3영업일 내 완성</li>
                 <li><b>금액 안내</b><br>99,000원 (부가세 별도 · 묶음 런칭 특가)</li>
               </ul>
-              <p class="pay-foot">입금하신 뒤 아래 신청서를 남겨 주시면, 입금 확인 후 남겨 주신 연락처로 제작 안내를 보내 드립니다.</p>
+              <p class="pay-foot">아래 신청서를 남겨 주시면 남겨 주신 연락처로 계좌번호와 입금 안내를 1:1로 보내 드립니다. 입금 확인 후 제작을 시작합니다.</p>
             </div>
 
             <ol class="steps" aria-label="진행 순서">
@@ -899,15 +899,14 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
 
             <div class="form-done" id="applyDone" hidden>
               <h3>신청이 접수되었습니다 ✅</h3>
-              <p>아래 계좌로 <b>99,000원(부가세 별도)</b>을 입금해 주시면, 확인 후 <b>영업일 2~3일 내</b>에 완성해 드립니다.</p>
+              <p>남겨 주신 연락처로 <b>계좌번호와 입금 안내</b>를 1:1로 보내 드립니다. <b>99,000원(부가세 별도)</b> 입금이 확인되면 <b>영업일 2~3일 내</b>에 완성해 드립니다.</p>
               <div class="done-acct">
                 <div class="acct-row">
                   <div class="acct-main">
-                    <span class="acct-bank">케이뱅크 (K bank)</span>
-                    <span class="acct-num">100223567388</span>
-                    <span class="acct-holder">예금주: 장시헌 · 사업자등록번호 601-03-37655</span>
+                    <span class="acct-bank">국내 계좌이체 1:1 안내</span>
+                    <span class="acct-holder" dir="ltr">shortsevolve.ai@gmail.com · 에볼브 톡 1:1 문의</span>
+                    <span class="acct-holder">사업자등록번호 601-03-37655</span>
                   </div>
-                  <button class="copy-btn" type="button" data-copy="100223567388">📋 계좌번호 복사</button>
                 </div>
               </div>
               <p>세금계산서가 필요하시면 회신으로 말씀해 주세요. 법인·개인 모두 발행 가능합니다.</p>
@@ -984,57 +983,6 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
       </div>
     </div>
   </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- 토스트 + 원터치 계좌번호 복사 -->
-  <script>
-  (function(){
-    'use strict';
-    var toast = document.getElementById('toast');
-    var tTimer = null;
-    function showToast(msg){
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.classList.add('is-show');
-      clearTimeout(tTimer);
-      tTimer = setTimeout(function(){ toast.classList.remove('is-show'); }, 2200);
-    }
-    function legacyCopy(text){
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-      document.body.removeChild(ta);
-      return ok;
-    }
-    function copyText(text){
-      if (navigator.clipboard && window.isSecureContext) {
-        return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
-      }
-      return Promise.resolve(legacyCopy(text));
-    }
-    document.addEventListener('click', function(e){
-      var btn = e.target.closest ? e.target.closest('[data-copy]') : null;
-      if (!btn) return;
-      var val = btn.getAttribute('data-copy');
-      copyText(val).then(function(ok){
-        if (!ok) { showToast('계좌번호를 직접 선택해 복사해 주세요: ' + val); return; }
-        showToast('계좌번호가 복사되었습니다: ' + val);
-        if (btn.id === 'copyAcct') {
-          var label = btn.getAttribute('data-label') || btn.textContent;
-          btn.setAttribute('data-label', label);
-          btn.textContent = '✓ 복사 완료';
-          btn.classList.add('is-done');
-          setTimeout(function(){ btn.textContent = label; btn.classList.remove('is-done'); }, 2200);
-        }
-        if (window.gtag) { try { gtag('event', 'copy_account', { page: location.pathname }); } catch (err) {} }
-      });
-    });
-  })();
-  </script>
 
   <!-- 간편 신청 폼 — 본진(/)과 같은 접수 창구(flowform) -->
   <script>

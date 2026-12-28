@@ -53,11 +53,18 @@ window.SE_PAYMENT = {
   paypalMerchantId: 'MLJK829RNQY8N',
   paypalMe: '',
 
-  // Receiving account, printed on the invoice and shown at the payment step.
+  // Receiving account — removed from every public page (2026-12-29).
+  // Domestic bank transfer is guided 1:1 by email / Evolve Talk only.
   account: {
-    holder: '장시헌',
-    bankName: '케이뱅크 (K bank)',
-    accountNumber: '100223567388'
+    holder: '',
+    bankName: '',
+    accountNumber: ''
+  },
+  bankGuide: {
+    label: '국내 계좌이체 1:1 안내',
+    email: 'shortsevolve.ai@gmail.com',
+    talk: '에볼브 톡',
+    note: '이메일 또는 에볼브 톡 1:1 문의로 계좌번호를 안내해 드립니다. 입금 확인 후 진행합니다.'
   },
 
   // Share of the total taken before production starts, released to us only

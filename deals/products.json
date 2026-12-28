@@ -230,8 +230,9 @@
     ],
     "bank": {
       "bank_name_key": "bank_name",
-      "account": "100223567388",
-      "holder_key": "holder_name"
+      "account": "",
+      "holder_key": "holder_name",
+      "guide": "국내 계좌이체 1:1 안내 — shortsevolve.ai@gmail.com 또는 에볼브 톡 1:1 문의"
     },
     "business_number": "601-03-37655",
     "paypal_merchant_id": "MLJK829RNQY8N",

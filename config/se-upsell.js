@@ -22,8 +22,8 @@
       foot2: '결제 수단 · 네이버페이·카드 · PayPal(USD) · 국내 계좌이체 · 세금계산서 발행',
       mk: '바로 결제', vat: '부가세 포함', mg: '무료 미리보기 후 바로 결제 · 7일 내 무료 수정 및 100% 환불 가능',
       pp: 'PayPal로 지금 결제 ({usd}) →', or: '또는 국내 계좌이체',
-      bl: '입금 계좌', bh: '예금주 장시헌', bn: '입금 후 성함·입금자명을 보내 주시면 확인 즉시 시작합니다.',
-      copy: '복사', copied: '복사됨 ✓', mail: '입금 확인 메일 보내기 →',
+      bl: '국내 계좌이체 1:1 안내', bh: 'shortsevolve.ai@gmail.com · 에볼브 톡', bn: '이메일 또는 에볼브 톡 1:1 문의로 계좌번호를 안내해 드립니다. 입금 확인 후 바로 시작합니다.',
+      copy: '복사', copied: '복사됨 ✓', mail: '계좌 안내 1:1 요청하기 →',
       mfoot: '사업자등록번호 601-03-37655 · 세금계산서 발행 가능',
       pvCard: '명함 미리보기 →', pvHub: '링크허브 미리보기 →', pvBot: '챗봇 미리보기 →',
       close: '닫기',
@@ -44,8 +44,8 @@
       foot2: 'Payment · Naver Pay · card · PayPal (USD) · Korean bank transfer · tax invoice',
       mk: 'Pay now', vat: 'VAT included', mg: 'Free preview, then pay · free fixes within 7 days and a 100% refund',
       pp: 'Pay now with PayPal ({usd}) →', or: 'or Korean bank transfer',
-      bl: 'Bank account', bh: 'Account holder: Siheon Jang', bn: 'After transferring, send your name and the sender name — we start as soon as it is confirmed.',
-      copy: 'Copy', copied: 'Copied ✓', mail: 'Email transfer confirmation →',
+      bl: 'Korea bank transfer · 1:1 info', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'Email us or message Evolve Talk 1:1 and we\'ll send the account number. We start as soon as the transfer is confirmed.',
+      copy: 'Copy', copied: 'Copied ✓', mail: 'Request account info 1:1 →',
       mfoot: 'Business reg. no. 601-03-37655 · tax invoice available',
       pvCard: 'Card preview →', pvHub: 'Link hub preview →', pvBot: 'Chatbot preview →',
       close: 'Close',
@@ -66,8 +66,8 @@
       foot2: '決済方法 · Naver Pay・カード · PayPal(USD) · 韓国国内振込 · 適格請求書発行',
       mk: '今すぐ決済', vat: '税込', mg: '無料プレビューのあとすぐ決済 · 7日以内の無料修正と100%返金',
       pp: 'PayPalで今すぐ決済 ({usd}) →', or: 'または韓国国内振込',
-      bl: '振込先口座', bh: '口座名義：チャン・シホン', bn: '振込後、お名前と振込名義をご連絡いただければ確認後すぐに開始します。',
-      copy: 'コピー', copied: 'コピーしました ✓', mail: '振込確認メールを送る →',
+      bl: '韓国国内振込 · 1:1のご案内', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'メールまたは Evolve Talk の1:1チャットでお問い合わせいただければ、口座番号をご案内します。入金確認後すぐに開始します。',
+      copy: 'コピー', copied: 'コピーしました ✓', mail: '口座情報を1:1で依頼する →',
       mfoot: '事業者登録番号 601-03-37655 · 適格請求書発行可',
       pvCard: '名刺を見る →', pvHub: 'リンクハブを見る →', pvBot: 'チャットボットを見る →',
       close: '閉じる',
@@ -88,8 +88,8 @@
       foot2: '支付方式 · Naver Pay·银行卡 · PayPal(USD) · 韩国银行转账 · 可开发票',
       mk: '立即付款', vat: '含税', mg: '免费预览后即可付款 · 7天内免费修改并100%退款',
       pp: '用 PayPal 立即付款 ({usd}) →', or: '或韩国银行转账',
-      bl: '收款账户', bh: '户名：장시헌', bn: '转账后请告知姓名与汇款人姓名，确认后立即开始。',
-      copy: '复制', copied: '已复制 ✓', mail: '发送转账确认邮件 →',
+      bl: '韩国银行转账 · 1:1 告知', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: '请通过邮件或 Evolve Talk 1:1 咨询联系我们，我们会告知银行账号。确认到账后立即开始。',
+      copy: '复制', copied: '已复制 ✓', mail: '1:1 申请账户告知 →',
       mfoot: '营业执照号 601-03-37655 · 可开发票',
       pvCard: '查看名片 →', pvHub: '查看链接中心 →', pvBot: '查看聊天机器人 →',
       close: '关闭',
@@ -110,8 +110,8 @@
       foot2: 'Pago · Naver Pay · tarjeta · PayPal (USD) · transferencia bancaria (Corea) · factura',
       mk: 'Pagar ahora', vat: 'IVA incluido', mg: 'Vista previa gratis y luego pagas · correcciones gratis en 7 días y reembolso del 100 %',
       pp: 'Pagar ahora con PayPal ({usd}) →', or: 'o transferencia bancaria (Corea)',
-      bl: 'Cuenta bancaria', bh: 'Titular: Siheon Jang', bn: 'Tras transferir, envíanos tu nombre y el del remitente: empezamos en cuanto se confirme.',
-      copy: 'Copiar', copied: 'Copiado ✓', mail: 'Enviar correo de confirmación →',
+      bl: 'Transferencia (Corea) · info 1:1', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'Escríbenos por correo o por Evolve Talk 1:1 y te enviamos el número de cuenta. Empezamos al confirmar la transferencia.',
+      copy: 'Copiar', copied: 'Copiado ✓', mail: 'Pedir datos de cuenta 1:1 →',
       mfoot: 'N.º de registro 601-03-37655 · factura disponible',
       pvCard: 'Ver la tarjeta →', pvHub: 'Ver el hub →', pvBot: 'Ver el chatbot →',
       close: 'Cerrar',
@@ -132,8 +132,8 @@
       foot2: 'Paiement · Naver Pay · carte · PayPal (USD) · virement bancaire (Corée) · facture',
       mk: 'Payer maintenant', vat: 'TVA incluse', mg: 'Aperçu gratuit puis paiement · corrections gratuites sous 7 jours et remboursement à 100 %',
       pp: 'Payer maintenant avec PayPal ({usd}) →', or: 'ou virement bancaire (Corée)',
-      bl: 'Compte bancaire', bh: 'Titulaire : Siheon Jang', bn: 'Après le virement, envoyez votre nom et celui de l’émetteur : nous démarrons dès confirmation.',
-      copy: 'Copier', copied: 'Copié ✓', mail: 'Envoyer le mail de confirmation →',
+      bl: 'Virement (Corée) · infos 1:1', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'Écrivez-nous par e-mail ou via Evolve Talk 1:1 et nous vous envoyons le numéro de compte. Nous démarrons dès confirmation du virement.',
+      copy: 'Copier', copied: 'Copié ✓', mail: 'Demander les infos de compte 1:1 →',
       mfoot: 'N° d’entreprise 601-03-37655 · facture disponible',
       pvCard: 'Voir la carte →', pvHub: 'Voir le hub →', pvBot: 'Voir le chatbot →',
       close: 'Fermer',
@@ -154,8 +154,8 @@
       foot2: 'भुगतान · Naver Pay · कार्ड · PayPal (USD) · कोरियाई बैंक ट्रांसफ़र · इनवॉइस',
       mk: 'अभी भुगतान', vat: 'वैट शामिल', mg: 'मुफ़्त प्रीव्यू के बाद भुगतान · 7 दिनों में मुफ़्त सुधार और 100% रिफ़ंड',
       pp: 'PayPal से अभी भुगतान ({usd}) →', or: 'या कोरियाई बैंक ट्रांसफ़र',
-      bl: 'बैंक खाता', bh: 'खाताधारक: Siheon Jang', bn: 'ट्रांसफ़र के बाद अपना नाम और भेजने वाले का नाम भेजें — पुष्टि होते ही शुरू कर देंगे।',
-      copy: 'कॉपी', copied: 'कॉपी हो गया ✓', mail: 'ट्रांसफ़र पुष्टि ईमेल भेजें →',
+      bl: 'कोरियाई बैंक ट्रांसफ़र · 1:1 जानकारी', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'ईमेल या Evolve Talk 1:1 संदेश से संपर्क करें — हम खाता संख्या भेज देंगे। भुगतान की पुष्टि होते ही शुरू कर देंगे।',
+      copy: 'कॉपी', copied: 'कॉपी हो गया ✓', mail: 'खाता जानकारी 1:1 में मँगाएँ →',
       mfoot: 'बिज़नेस पंजीकरण 601-03-37655 · इनवॉइस उपलब्ध',
       pvCard: 'कार्ड देखें →', pvHub: 'लिंक हब देखें →', pvBot: 'चैटबॉट देखें →',
       close: 'बंद करें',
@@ -176,8 +176,8 @@
       foot2: 'Zahlung · Naver Pay · Karte · PayPal (USD) · Überweisung (Korea) · Rechnung',
       mk: 'Jetzt bezahlen', vat: 'inkl. MwSt.', mg: 'Kostenlose Vorschau, dann bezahlen · kostenlose Korrektur innerhalb von 7 Tagen und 100 % Rückerstattung',
       pp: 'Jetzt mit PayPal bezahlen ({usd}) →', or: 'oder Überweisung (Korea)',
-      bl: 'Bankkonto', bh: 'Kontoinhaber: Siheon Jang', bn: 'Nach der Überweisung Name und Überweisernamen senden – wir starten sofort nach Bestätigung.',
-      copy: 'Kopieren', copied: 'Kopiert ✓', mail: 'Überweisungsbestätigung mailen →',
+      bl: 'Überweisung (Korea) · Info 1:1', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'Schreiben Sie per E-Mail oder über Evolve Talk 1:1 – wir nennen Ihnen die Kontonummer. Wir starten direkt nach Bestätigung der Überweisung.',
+      copy: 'Kopieren', copied: 'Kopiert ✓', mail: 'Kontodaten 1:1 anfragen →',
       mfoot: 'Handelsregister-Nr. 601-03-37655 · Rechnung möglich',
       pvCard: 'Karte ansehen →', pvHub: 'Link-Hub ansehen →', pvBot: 'Chatbot ansehen →',
       close: 'Schließen',
@@ -198,8 +198,8 @@
       foot2: 'الدفع · Naver Pay · البطاقة · PayPal (USD) · تحويل بنكي (كوريا) · فاتورة',
       mk: 'ادفع الآن', vat: 'شامل الضريبة', mg: 'معاينة مجانية ثم الدفع · تعديل مجاني خلال 7 أيام واسترداد 100%',
       pp: 'ادفع الآن عبر PayPal ({usd}) ←', or: 'أو تحويل بنكي (كوريا)',
-      bl: 'الحساب البنكي', bh: 'صاحب الحساب: Siheon Jang', bn: 'بعد التحويل أرسل اسمك واسم المحوّل — نبدأ فور التأكيد.',
-      copy: 'نسخ', copied: 'تم النسخ ✓', mail: 'إرسال بريد تأكيد التحويل ←',
+      bl: 'تحويل بنكي (كوريا) · تفاصيل 1:1', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'راسلنا بالبريد أو عبر Evolve Talk 1:1 وسنرسل لك رقم الحساب، ونبدأ فور تأكيد التحويل.',
+      copy: 'نسخ', copied: 'تم النسخ ✓', mail: 'اطلب بيانات الحساب 1:1 ←',
       mfoot: 'رقم السجل التجاري 601-03-37655 · فاتورة متاحة',
       pvCard: 'شاهد البطاقة ←', pvHub: 'شاهد مركز الروابط ←', pvBot: 'شاهد الروبوت ←',
       close: 'إغلاق',
@@ -220,8 +220,8 @@
       foot2: 'Pagamento · Naver Pay · cartão · PayPal (USD) · transferência bancária (Coreia) · nota fiscal',
       mk: 'Pagar agora', vat: 'impostos incluídos', mg: 'Prévia grátis e depois paga · correções grátis em até 7 dias e reembolso de 100%',
       pp: 'Pagar agora com PayPal ({usd}) →', or: 'ou transferência bancária (Coreia)',
-      bl: 'Conta bancária', bh: 'Titular: Siheon Jang', bn: 'Após transferir, envie seu nome e o do remetente: começamos assim que confirmado.',
-      copy: 'Copiar', copied: 'Copiado ✓', mail: 'Enviar e-mail de confirmação →',
+      bl: 'Transferência (Coreia) · info 1:1', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'Fale com a gente por e-mail ou pelo Evolve Talk 1:1 e enviamos o número da conta. Começamos assim que a transferência for confirmada.',
+      copy: 'Copiar', copied: 'Copiado ✓', mail: 'Pedir dados da conta 1:1 →',
       mfoot: 'Registro 601-03-37655 · nota fiscal disponível',
       pvCard: 'Ver o cartão →', pvHub: 'Ver o hub →', pvBot: 'Ver o chatbot →',
       close: 'Fechar',
@@ -242,8 +242,8 @@
       foot2: 'Pagamento · Naver Pay · carta · PayPal (USD) · bonifico bancario (Corea) · fattura',
       mk: 'Paga ora', vat: 'IVA inclusa', mg: 'Anteprima gratuita e poi paghi · correzioni gratuite entro 7 giorni e rimborso del 100%',
       pp: 'Paga ora con PayPal ({usd}) →', or: 'o bonifico bancario (Corea)',
-      bl: 'Conto bancario', bh: 'Titolare: Siheon Jang', bn: 'Dopo il bonifico invia nome e nome del mittente: iniziamo appena confermato.',
-      copy: 'Copia', copied: 'Copiato ✓', mail: 'Invia email di conferma →',
+      bl: 'Bonifico (Corea) · info 1:1', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'Scrivici via e-mail o su Evolve Talk 1:1 e ti inviamo il numero di conto. Iniziamo appena il bonifico è confermato.',
+      copy: 'Copia', copied: 'Copiato ✓', mail: 'Chiedi i dati del conto 1:1 →',
       mfoot: 'N. registrazione 601-03-37655 · fattura disponibile',
       pvCard: 'Vedi il biglietto →', pvHub: 'Vedi l’hub →', pvBot: 'Vedi il chatbot →',
       close: 'Chiudi',
@@ -264,8 +264,8 @@
       foot2: 'ช่องทางชำระ · Naver Pay · บัตร · PayPal (USD) · โอนธนาคาร (เกาหลี) · ใบกำกับภาษี',
       mk: 'ชำระเลย', vat: 'รวม VAT', mg: 'ดูตัวอย่างฟรีก่อนแล้วค่อยจ่าย · แก้ฟรีภายใน 7 วันและคืนเงิน 100%',
       pp: 'ชำระเลยผ่าน PayPal ({usd}) →', or: 'หรือโอนผ่านธนาคาร (เกาหลี)',
-      bl: 'บัญชีธนาคาร', bh: 'ชื่อบัญชี: Siheon Jang', bn: 'หลังโอนแล้วส่งชื่อและชื่อผู้โอนมาให้ เราจะเริ่มทันทีที่ตรวจสอบแล้ว',
-      copy: 'คัดลอก', copied: 'คัดลอกแล้ว ✓', mail: 'ส่งอีเมลยืนยันการโอน →',
+      bl: 'โอนธนาคาร (เกาหลี) · ข้อมูล 1:1', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'ติดต่อทางอีเมลหรือ Evolve Talk 1:1 แล้วเราจะส่งเลขบัญชีให้ เริ่มงานทันทีที่ยืนยันเงินเข้า',
+      copy: 'คัดลอก', copied: 'คัดลอกแล้ว ✓', mail: 'ขอข้อมูลบัญชีแบบ 1:1 →',
       mfoot: 'เลขทะเบียน 601-03-37655 · ออกใบกำกับภาษีได้',
       pvCard: 'ดูนามบัตร →', pvHub: 'ดูลิงก์ฮับ →', pvBot: 'ดูแชทบอท →',
       close: 'ปิด',
@@ -286,8 +286,8 @@
       foot2: 'Pembayaran · Naver Pay · kartu · PayPal (USD) · transfer bank (Korea) · faktur',
       mk: 'Bayar sekarang', vat: 'termasuk PPN', mg: 'Pratinjau gratis lalu bayar · perbaikan gratis dalam 7 hari dan refund 100%',
       pp: 'Bayar sekarang via PayPal ({usd}) →', or: 'atau transfer bank (Korea)',
-      bl: 'Rekening bank', bh: 'Pemilik rekening: Siheon Jang', bn: 'Setelah transfer, kirim nama dan nama pengirim — kami mulai begitu dikonfirmasi.',
-      copy: 'Salin', copied: 'Tersalin ✓', mail: 'Kirim email konfirmasi transfer →',
+      bl: 'Transfer bank (Korea) · info 1:1', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'Hubungi lewat email atau Evolve Talk 1:1 — kami kirimkan nomor rekening. Kami mulai begitu transfer terkonfirmasi.',
+      copy: 'Salin', copied: 'Tersalin ✓', mail: 'Minta info rekening 1:1 →',
       mfoot: 'No. registrasi 601-03-37655 · faktur tersedia',
       pvCard: 'Lihat kartu →', pvHub: 'Lihat hub →', pvBot: 'Lihat chatbot →',
       close: 'Tutup',
@@ -308,8 +308,8 @@
       foot2: 'Thanh toán · Naver Pay · thẻ · PayPal (USD) · chuyển khoản ngân hàng (Hàn Quốc) · hóa đơn',
       mk: 'Thanh toán ngay', vat: 'đã gồm VAT', mg: 'Xem trước miễn phí rồi thanh toán · sửa miễn phí trong 7 ngày và hoàn tiền 100%',
       pp: 'Thanh toán ngay bằng PayPal ({usd}) →', or: 'hoặc chuyển khoản ngân hàng (Hàn Quốc)',
-      bl: 'Tài khoản ngân hàng', bh: 'Chủ tài khoản: Siheon Jang', bn: 'Sau khi chuyển khoản, gửi tên và tên người chuyển — chúng tôi bắt đầu ngay khi xác nhận.',
-      copy: 'Sao chép', copied: 'Đã sao chép ✓', mail: 'Gửi email xác nhận chuyển khoản →',
+      bl: 'Chuyển khoản (Hàn Quốc) · báo 1:1', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'Liên hệ qua email hoặc Evolve Talk 1:1 để nhận số tài khoản. Chúng tôi bắt đầu ngay khi xác nhận chuyển khoản.',
+      copy: 'Sao chép', copied: 'Đã sao chép ✓', mail: 'Yêu cầu thông tin tài khoản 1:1 →',
       mfoot: 'Mã đăng ký 601-03-37655 · có hóa đơn',
       pvCard: 'Xem danh thiếp →', pvHub: 'Xem hub →', pvBot: 'Xem chatbot →',
       close: 'Đóng',
@@ -330,8 +330,8 @@
       foot2: 'Betaling · Naver Pay · kaart · PayPal (USD) · bankoverschrijving (Korea) · factuur',
       mk: 'Nu betalen', vat: 'incl. btw', mg: 'Gratis voorbeeld, dan betalen · gratis correcties binnen 7 dagen en 100% terugbetaling',
       pp: 'Nu betalen met PayPal ({usd}) →', or: 'of bankoverschrijving (Korea)',
-      bl: 'Bankrekening', bh: 'Rekeninghouder: Siheon Jang', bn: 'Stuur na de overschrijving je naam en de naam van de verzender — we starten zodra het is bevestigd.',
-      copy: 'Kopiëren', copied: 'Gekopieerd ✓', mail: 'Mail bevestiging van overschrijving →',
+      bl: 'Overschrijving (Korea) · info 1:1', bh: 'shortsevolve.ai@gmail.com · Evolve Talk', bn: 'Mail ons of stuur een 1:1 bericht via Evolve Talk — je ontvangt het rekeningnummer. We starten zodra de overschrijving is bevestigd.',
+      copy: 'Kopiëren', copied: 'Gekopieerd ✓', mail: 'Rekeninggegevens 1:1 aanvragen →',
       mfoot: 'KvK-nr. 601-03-37655 · factuur mogelijk',
       pvCard: 'Bekijk de kaart →', pvHub: 'Bekijk de linkhub →', pvBot: 'Bekijk de chatbot →',
       close: 'Sluiten',
@@ -344,9 +344,6 @@
 
   var LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi', 'nl'];
   var PAYPAL = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=shortsevolve.ai%40gmail.com';
-  var BANK_NAME = '케이뱅크';
-  var BANK_NUM = '100223567388';
-  var BANK_HOLDER = '장시헌';
 
   /* 상품 3칸 — 확정된 울타리 가격만 (10,000원 / 20,000원 / 월 9,800원) */
   var STORE = 'https://smartstore.naver.com/shortsevolve/products/';
@@ -434,7 +431,6 @@
       var el = ev.target;
       while (el && el !== modal) {
         if (el.getAttribute && el.getAttribute('data-su-close') !== null) { close(); return; }
-        if (el.getAttribute && el.getAttribute('data-su-copy') !== null) { copyAcct(el); return; }
         el = el.parentNode;
       }
     });
@@ -449,9 +445,9 @@
   }
   function mailHref(t, p) {
     var idx = p.idx;
-    var subj = '[주문] ' + t['n' + idx] + ' · ' + t['p' + idx] + ' — 입금 확인 요청';
+    var subj = '[주문] ' + t['n' + idx] + ' · ' + t['p' + idx] + ' — 국내 계좌이체 1:1 안내 요청';
     var body = '상품: ' + t['n' + idx] + '\n금액: ' + t['p' + idx] + ' (' + t.vat + ')\n페이지: https://shortsevolve.com' + (location.pathname || '/') +
-      '\n\n입금자명:\n성함/연락처:\n사이트 주소(선택):\n';
+      '\n\n성함/연락처:\n사이트 주소(선택):\n';
     return 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
   }
   function open(id) {
@@ -477,9 +473,8 @@
           : '<a class="su-pay su-paypp" data-su-pp href="' + esc(paypalUrl(p)) + '" target="_blank" rel="noopener noreferrer">' + esc(t.pp.replace('{usd}', p.usd)) + '</a>') +
         '<p class="su-or"><span>' + esc(t.or) + '</span></p>' +
         '<div class="su-bank">' +
-          '<div class="su-brow"><span class="su-bl">' + esc(t.bl) + '</span><b dir="ltr">' + BANK_NAME + ' ' + BANK_NUM + '</b>' +
-            '<button type="button" class="su-cp" data-su-copy>' + esc(t.copy) + '</button></div>' +
-          '<p class="su-bn">' + esc(t.bh) + ' · ' + esc(t.bn) + '</p>' +
+          '<div class="su-brow"><span class="su-bl">' + esc(t.bl) + '</span><b dir="ltr">' + esc(t.bh) + '</b></div>' +
+          '<p class="su-bn">' + esc(t.bn) + '</p>' +
           '<a class="su-pay su-paybk" data-su-mail href="' + esc(mailHref(t, p)) + '">' + esc(t.mail) + '</a>' +
         '</div>' +
         '<div class="su-mine">' +
@@ -504,28 +499,6 @@
     modal.innerHTML = '';
     document.documentElement.style.overflow = '';
     try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {}
-  }
-  function copyAcct(btn) {
-    var t = T();
-    var done = function () {
-      btn.textContent = t.copied;
-      btn.classList.add('is-on');
-      setTimeout(function () { btn.textContent = t.copy; btn.classList.remove('is-on'); }, 1800);
-    };
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(BANK_NUM).then(done, function () { fallbackCopy(); done(); });
-      else { fallbackCopy(); done(); }
-    } catch (e) { fallbackCopy(); done(); }
-    function fallbackCopy() {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = BANK_NUM; ta.setAttribute('readonly', 'readonly');
-        ta.style.position = 'fixed'; ta.style.left = '-9999px';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch (e2) {}
-        document.body.removeChild(ta);
-      } catch (e3) {}
-    }
   }
 
   /* ── 클릭 위임(다시 그려도 이벤트 하나로) ─────────────── */

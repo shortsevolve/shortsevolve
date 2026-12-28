@@ -444,14 +444,12 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     </div>
     <div class="mpane" id="paneBank" hidden>
       <div class="bank-box">
-        <span id="bankAccountLbl">입금 계좌</span>
-        <code dir="ltr">케이뱅크 100223567388</code>
-        <span id="bankHolderLbl">예금주 장시헌</span>
-        <button class="bank-copy" type="button" id="copyAcct">복사</button>
+        <span id="bankAccountLbl">국내 계좌이체 1:1 안내</span>
+        <span id="bankHolderLbl" dir="ltr" style="font-size:14px">shortsevolve.ai@gmail.com · 에볼브 톡</span>
       </div>
       <p id="bankNote" style="margin-top:9px"></p>
       <p id="taxNote"></p>
-      <a class="pay-btn pay-bank" id="bankMail" href="mailto:shortsevolve.ai@gmail.com">입금 확인 요청 메일 보내기 →</a>
+      <a class="pay-btn pay-bank" id="bankMail" href="mailto:shortsevolve.ai@gmail.com">계좌 안내 1:1 요청하기 →</a>
       <p class="pmsg" id="bankMsg" role="status" hidden></p>
     </div>
     <div class="quick-row modal-quick">
@@ -764,16 +762,16 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     $('paypalEmail').placeholder = T.paypalEmailPh;
     $('paypalSendBtn').textContent = T.paypalSend;
     $('bankAccountLbl').textContent = T.bankAccount;
-    $('bankHolderLbl').textContent = T.bankHolder + ' 장시헌';
+    $('bankHolderLbl').textContent = T.bankHolder;
     $('bankNote').textContent = T.bankNote;
     $('taxNote').textContent = T.taxNote;
     $('bankMail').textContent = ({
-      ko: '입금 확인 요청 메일 보내기 →', en: 'Email transfer confirmation →', ja: '入金確認のメールを送る →',
-      zh: '发送入账确认邮件 →', es: 'Enviar correo de confirmación →', fr: 'Envoyer un e-mail de confirmation →',
-      hi: 'ट्रांसफ़र पुष्टि ईमेल भेजें →', de: 'Überweisungsbestätigung per E-Mail →', ar: 'أرسل بريد تأكيد التحويل →',
-      pt: 'Enviar e-mail de confirmação →', it: 'Invia e-mail di conferma →', th: 'ส่งอีเมลยืนยันการโอน →',
-      id: 'Kirim email konfirmasi transfer →', vi: 'Gửi email xác nhận chuyển khoản →', nl: 'E-mail overschrijvingsbevestiging →'
-    })[lang] || 'Email →';
+      ko: '계좌 안내 1:1 요청하기 →', en: 'Request account info 1:1 →', ja: '口座情報を1:1で依頼する →',
+      zh: '1:1 申请账户告知 →', es: 'Pedir datos de cuenta 1:1 →', fr: 'Demander les infos de compte 1:1 →',
+      hi: 'खाता जानकारी 1:1 में मँगाएँ →', de: 'Kontodaten 1:1 anfragen →', ar: 'اطلب بيانات الحساب 1:1 ←',
+      pt: 'Pedir dados da conta 1:1 →', it: 'Chiedi i dati del conto 1:1 →', th: 'ขอข้อมูลบัญชีแบบ 1:1 →',
+      id: 'Minta info rekening 1:1 →', vi: 'Yêu cầu thông tin tài khoản 1:1 →', nl: 'Rekeninggegevens 1:1 aanvragen →'
+    })[lang] || 'Request account info 1:1 →';
     $('modalDeals').textContent = T.payDeals + ' →';
     $('modalShowroom').textContent = T.payShowroom + ' →';
     $('navHome').textContent = T.navHome + ' · Shorts Evolve →';
@@ -899,30 +897,13 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
     if (!$('payModal').hidden) closePay();
   });
 
-  /* copy account */
-  $('copyAcct').addEventListener('click', function () {
-    var btn = this, old = btn.textContent, txt = '100223567388';
-    function done(ok) { btn.textContent = ok ? T.copied : T.copy; setTimeout(function () { btn.textContent = old; }, 1800); }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(fallback()); });
-      } else { done(fallback()); }
-    } catch (e) { done(fallback()); }
-    function fallback() {
-      try {
-        var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.top = '-1000px';
-        document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
-      } catch (e) { return false; }
-    }
-  });
-
-  /* bank mailto */
+  /* bank mailto — 국내 계좌이체 1:1 안내 요청 */
   (function setBankMail() {
-    var subj = '[미리보기 링크 · 입금 확인 요청] ' + brandName + ' · ' + (type === 'card' ? '1호 1+1' : '2호 쇼룸');
+    var subj = '[미리보기 링크 · 국내 계좌이체 1:1 안내 요청] ' + brandName + ' · ' + (type === 'card' ? '1호 1+1' : '2호 쇼룸');
     var body = '미리보기 링크: https://shortsevolve.com/trial/' + slug + '/\n'
       + '상품: ' + (type === 'card' ? '1호 · 15개국어 디지털 명함 + 5링크 허브 1+1 스타터' : '2호 · 15개국어 AI 웹 쇼룸 (C 블록) 셀프 키트') + '\n'
-      + '입금 금액: ' + (type === 'card' ? '99,000원 (부가세 별도 · 해외 US$75)' : '150,000원 (부가세 별도 · 해외 US$110)') + '\n'
-      + '입금자명: \n세금계산서 발행 정보(선택): ';
+      + '금액: ' + (type === 'card' ? '99,000원 (부가세 별도 · 해외 US$75)' : '150,000원 (부가세 별도 · 해외 US$110)') + '\n'
+      + '성함/연락처: \n세금계산서 발행 정보(선택): ';
     $('bankMail').setAttribute('href', 'mailto:shortsevolve.ai@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body));
   })();
 
