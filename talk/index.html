@@ -126,6 +126,12 @@
   .mbtn{flex:0 0 auto;min-height:34px;padding:5px 13px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
   .mbtn.ai{background:linear-gradient(135deg,var(--me1),var(--me2));color:var(--me-ink)}
   .mbtn.owner{background:var(--gold);color:#2B2113;border-color:var(--brand)}
+  /* 🎁 앰배서더 추천 바 (사장님 화면 전용 · 2026-12-28) — 390px 에서 잘리지 않는 전용 줄 */
+  .ambbar{flex:0 0 auto;display:flex;padding:6px 10px 2px;background:var(--bg)}
+  .ambbar[hidden]{display:none}
+  .ambbar-btn[hidden]{display:none}
+  .ambbar-btn{width:100%;min-height:38px;padding:6px 12px;border:0;border-radius:12px;background:linear-gradient(135deg,#FFE9A8,#FFD35E);color:#5A3E00;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 12px rgba(216,166,0,.25)}
+  html[data-client="onkkum"] .ambbar{display:none !important}
 
   .msgs{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 12px 14px;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
   .sys{align-self:center;max-width:92%;text-align:center;font-size:12px;line-height:1.5;color:var(--sys-ink);background:var(--sys-bg);padding:7px 13px;border-radius:999px}
@@ -296,9 +302,10 @@
       <button type="button" class="tbtn" id="qrBtn">📱 QR</button>
       <button type="button" class="tbtn" id="installBtn">📱 앱으로 깔기</button>
       <button type="button" class="tbtn" id="ownerTabBtn" hidden></button>
-      <button type="button" class="tbtn" id="ambBtn" hidden></button>
       <button type="button" class="tbtn" id="langBtn" hidden>🌐</button>
     </div>
+    <!-- 🎁 앰배서더 추천 바 — 사장님(구독자) 화면에만. 손님 화면은 hidden + 문구 0 -->
+    <div class="ambbar" id="ambBar" hidden><button type="button" class="ambbar-btn" id="ambBtn" hidden></button></div>
 
     <div class="msgs" id="msgs" aria-live="polite"></div>
     <div class="typingbar" id="typingBar" hidden></div>
@@ -816,7 +823,9 @@
     if ($('langBtn')) $('langBtn').hidden = isOwner;
     if ($('ownerTabBtn')) $('ownerTabBtn').hidden = !(DEMO && S.role === 'customer' && !!S.ownerUrl);
     /* 🎁 앰배서더 추천 버튼 — 구독자(사장님) 화면에만. 손님 화면에는 글자·DOM 모두 0 (2026-12-28) */
-    if ($('ambBtn')) { var ambOn = !!(isOwner && !IS_ONKKUM); $('ambBtn').textContent = ambOn ? '🎁 지인 3명 30% 할인 선물하기' : ''; $('ambBtn').hidden = !ambOn; }
+    var ambOn = !!(isOwner && !IS_ONKKUM);
+    if ($('ambBar')) $('ambBar').hidden = !ambOn;
+    if ($('ambBtn')) { $('ambBtn').textContent = ambOn ? '🎁 지인 3명 30% 할인 선물하기' : ''; $('ambBtn').hidden = !ambOn; }
     updatePayUi();
   }
   function setModeLocal(mode, announce) {
