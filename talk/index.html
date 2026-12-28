@@ -582,6 +582,8 @@
     openInstallGuide();
   }
 
+  /* 사장님 입력칸 안내문 — 고객사(외국어) 페이지의 사장님 화면에서는 손님용 입력 안내(ph)를 쓴다 */
+  function ownerPlaceholder() { return CLIENT ? t('ph') : t('ownerPh'); }
   function t(k) {
     var a = (STR[UI] && STR[UI][k]) || (EXTRA[UI] && EXTRA[UI][k]);
     if (a) return a;
@@ -877,7 +879,7 @@
     document.documentElement.dir = (UI === 'ar') ? 'rtl' : 'ltr';
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
-    if ($('inp')) { $('inp').setAttribute('aria-label', t('ph')); $('inp').setAttribute('placeholder', (S.role === 'owner') ? t('ownerPh') : t('ph')); }
+    if ($('inp')) { $('inp').setAttribute('aria-label', t('ph')); $('inp').setAttribute('placeholder', (S.role === 'owner') ? ownerPlaceholder() : t('ph')); }
     if ($('sendBtn')) $('sendBtn').textContent = t('send');
     if ($('micBtn')) { $('micBtn').setAttribute('aria-label', t('mic')); $('micBtn').setAttribute('title', t('mic')); }
     if ($('retryBtn')) $('retryBtn').textContent = t('tryAgain');
@@ -958,7 +960,7 @@
       $('modeStat').textContent = gState === 'owner_wait' ? t('ownerWait') : (gState === 'owner' ? t('ownerMode') : t('aiMode'));
       $('modeStat').setAttribute('data-state', gState);
     }
-    if ($('inp')) $('inp').setAttribute('placeholder', isOwner ? t('ownerPh') : t('ph'));
+    if ($('inp')) $('inp').setAttribute('placeholder', isOwner ? ownerPlaceholder() : t('ph'));
     if ($('langBtn')) $('langBtn').hidden = isOwner;
     if ($('ownerTabBtn')) $('ownerTabBtn').hidden = !(DEMO && S.role === 'customer' && !!S.ownerUrl);
     /* 🎁 앰배서더 추천 버튼 — 구독자(사장님) 화면에만. 손님 화면에는 글자·DOM 모두 0 (2026-12-28) */
@@ -1670,7 +1672,7 @@
 
     if (qRoom && qTok) {
       S.roomId = qRoom; S.token = qTok; S.role = wantOwner ? 'owner' : 'customer';
-      if (wantOwner) { UI = 'ko'; applyI18n(); }
+      if (wantOwner) { UI = CLIENT ? pickUiLang() : 'ko'; applyI18n(); }
       else if (DEMO) { var sv0 = readSession(); if (sv0 && sv0.roomId === qRoom && sv0.ownerUrl) S.ownerUrl = sv0.ownerUrl; }
       S._wasDown = false; S.retryN = 0;
       showView('chat');
