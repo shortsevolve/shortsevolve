@@ -442,11 +442,17 @@
       repeating-linear-gradient(90deg, #050507 0px, #19181F 10px, #23222B 20px, #111116 30px, #050507 40px);
     box-shadow:0 8px 20px rgba(0,0,0,.6), inset 0 -10px 18px rgba(0,0,0,.5);}
 
-  /* ── 시간차 2겹 열림: 겉막(블랙) 먼저 → 0.25s 딜레이로 속막(레드)이 반 박자 뒤따라 ── */
-  html.go-opening .goc-black-l{transform:translateX(-104%);}
-  html.go-opening .goc-black-r{transform:translateX(104%);}
-  html.go-opening .goc-red-l{transform:translateX(-104%); transition-delay:.25s;}
-  html.go-opening .goc-red-r{transform:translateX(104%); transition-delay:.25s;}
+  /* ── 시간차 2겹 오페라 드레이프 열림 + 황금 스포트라이트 폭발 ── */
+  .goc-black-l, .goc-red-l{transform-origin:top left;}
+  .goc-black-r, .goc-red-r{transform-origin:top right;}
+  .goc-beam{position:absolute; inset:0; z-index:2; pointer-events:none; opacity:0;
+    background:radial-gradient(62% 72% at 50% 48%, rgba(255,232,162,.68) 0%, rgba(233,197,106,.24) 36%, rgba(233,197,106,0) 72%);}
+  html.go-opening .goc-beam{animation:gocBeam 1.25s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes gocBeam{0%{opacity:0; transform:scale(.45);} 28%{opacity:1; transform:scale(1.08);} 100%{opacity:0; transform:scale(1.35);}}
+  html.go-opening .goc-black-l{transform:translateX(-102%) translateY(-4%) scaleX(.66) skewY(-8deg);}
+  html.go-opening .goc-black-r{transform:translateX(102%) translateY(-4%) scaleX(.66) skewY(8deg);}
+  html.go-opening .goc-red-l{transform:translateX(-101%) translateY(-3%) scaleX(.70) skewY(-7deg); transition-delay:.22s;}
+  html.go-opening .goc-red-r{transform:translateX(101%) translateY(-3%) scaleX(.70) skewY(7deg); transition-delay:.22s;}
   html.go-opening .goc-curtain{pointer-events:none;}
 
   /* ── 개막 안내 (배지 · 메인 카피 · 버튼 딱 1개) ── */
@@ -531,6 +537,7 @@
   <video class="goc-video" id="gocVideo" playsinline muted preload="auto" poster="/deals/seller/media/poster_motion_logo.jpg" disablepictureinpicture>
     <source src="/deals/seller/media/se_opening_gangmaeul_6s.mp4" type="video/mp4">
   </video>
+  <div class="goc-beam" aria-hidden="true"></div>
   <div class="goc-curtain" aria-hidden="true">
     <div class="goc-panel goc-red-l"></div>
     <div class="goc-panel goc-red-r"></div>
