@@ -1272,7 +1272,7 @@
     if (!d || !d.type) return;
     if (d.type === 'init') {
       S.role = d.role || S.role;
-      if (S.role === 'owner') { UI = 'ko'; }
+      if (S.role === 'owner' && !CLIENT) { UI = 'ko'; }
       S.room = d.room || S.room;
       S.mode = d.mode || (d.room && d.room.mode) || 'owner';
       S.talkState = (S.mode === 'ai') ? 'ai' : 'owner';
