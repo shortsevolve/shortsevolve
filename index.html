@@ -1023,12 +1023,24 @@
 
   function goPlayVideo(){
     if (!goVideo) return;
-    try { goVideo.muted = !goSoundOn; goVideo.currentTime = 0; } catch(e){}
+    try { goVideo.muted = !goSoundOn; if (goSoundOn) goVideo.volume = 1; goVideo.currentTime = 0; } catch(e){}
     var pr = null;
     try { pr = goVideo.play(); } catch(e){}
     if (pr && typeof pr.catch === 'function'){
       pr.catch(function(){
-        /* 자동 재생 차단(구형 브라우저) → 잠시 후 본무대 공개 */
+        /* 혹시 unmuted 재생이 막힌 환경이면 음소거로 폴백 재생 */
+        if (goSoundOn){
+          goSoundOn = false;
+          updateGoSoundLabel();
+          try {
+            goVideo.muted = true;
+            var pr2 = goVideo.play();
+            if (pr2 && typeof pr2.catch === 'function') pr2.catch(function(){
+              window.setTimeout(function(){ if (!goFinished) goFinish('blocked'); }, 900);
+            });
+            return;
+          } catch(e){}
+        }
         window.setTimeout(function(){ if (!goFinished) goFinish('blocked'); }, 900);
       });
     }
@@ -1037,6 +1049,8 @@
   function goStart(){
     if (goStarted || goFinished || !goShouldRun()) return;
     goStarted = true;
+    goSoundOn = true;
+    updateGoSoundLabel();
     var h = document.documentElement;
     /* 동시에 재방문 스킵 플래그 저장 */
     try { localStorage.setItem(GO_KEY, '1'); } catch(e){}
@@ -1045,7 +1059,7 @@
     if (typeof gtag === 'function'){ try { gtag('event', 'grand_opening_enter', { lang: cur }); } catch(e){} }
     window.clearTimeout(goFallback);
     /* 영상 ended 이벤트가 오지 않는 예외(로딩 실패 등) 대비 안전장치 */
-    goFallback = window.setTimeout(function(){ if (!goFinished) goFinish('timeout'); }, 7000);
+    goFallback = window.setTimeout(function(){ if (!goFinished) goFinish('timeout'); }, 7500);
   }
 
   function goFinish(reason){
