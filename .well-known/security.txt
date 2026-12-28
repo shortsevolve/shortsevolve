@@ -1,0 +1,6 @@
+# Security contact for shortsevolve.com (RFC 9116)
+Contact: mailto:shortsevolve.ai@gmail.com
+Expires: 2027-12-28T23:59:59Z
+Preferred-Languages: ko, en
+Canonical: https://shortsevolve.com/.well-known/security.txt
+Policy: https://shortsevolve.com/terms/

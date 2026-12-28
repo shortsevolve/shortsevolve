@@ -321,7 +321,7 @@
       <button type="button" class="linkbtn" id="resetBtn">다른 셀러로 다시 설정</button>
     </form>
 
-    <p class="lockfoot">🔒 비밀번호는 이 폰에서만 확인됩니다(해시 저장 · 서버 전송 없음).<br>비밀번호를 잊으면 되찾을 수 없으니 꼭 기억해 주세요.</p>
+    <p class="lockfoot">🔒 비밀번호는 이 폰에서만 확인됩니다(PBKDF2 해시 · 서버 전송 없음). 고객 메모·일지 기록은 비밀번호로 암호화(AES-GCM)해 이 브라우저에만 저장됩니다.<br>비밀번호를 잊으면 되찾을 수 없으니 꼭 기억해 주세요.</p>
     <button type="button" class="instbtn" data-install>📱 앱으로 깔기</button>
   </div>
 </div>
@@ -393,7 +393,7 @@
       <div class="card">
         <p class="kick">MY CUSTOMERS · 고객 메모</p>
         <h2>📒 내 고객 메모장</h2>
-        <p class="lead">만난 고객 이름·가게명·특이사항을 적고 <b>접촉 · 관심 · 결제완료</b>로 관리하세요.</p>
+        <p class="lead">만난 고객 이름·가게명·특이사항을 적고 <b>접촉 · 관심 · 결제완료</b>로 관리하세요. <b>적지 말아야 할 것:</b> 주민등록번호·계좌번호·여권번호·카드번호 등 고객 식별정보는 입력하지 마세요(저장 자동 차단).</p>
         <form id="memoForm" autocomplete="off" novalidate>
           <label class="fl" for="mName">고객 이름 · 가게명 <span aria-hidden="true">*</span></label>
           <input class="fld" id="mName" type="text" maxlength="60" placeholder="예: 김 사장님 / 행복미용실">
@@ -418,7 +418,7 @@
         </form>
         <div class="chips" id="mChips" role="group" aria-label="상태별 보기"></div>
         <div class="mlist" id="memoList"></div>
-        <p class="warn">🔒 고객 이름·연락처는 <b>이 폰(브라우저)에만</b> 저장됩니다. 본사로 전송되지 않으니 안심하고 적으세요. (다른 사람과 폰을 같이 쓰면 [🔒 잠그기]를 눌러 주세요.)</p>
+        <p class="warn">🔒 고객 메모(이름·연락처·메모)는 <b>이 폰(브라우저) 로컬에만</b> 저장되고, 입력한 PIN 비밀번호에서 파생한 키로 <b>AES-GCM 암호화</b>되어 본사로 전송되지 않습니다. <b>주민등록번호·계좌번호·여권번호 등 고객 식별정보는 저장하지 마세요.</b> 삭제 방법: 메모의 [🗑 삭제]로 한 건씩 삭제하거나, 화면 위 [🔒 잠그기] → [다른 셀러로 다시 설정]으로 이 폰의 수첩 데이터(프로필·메모·일지) 전체를 즉시 삭제합니다. (폰을 같이 쓰면 [🔒 잠그기]를 눌러 주세요.)</p>
       </div>
     </section>
 
@@ -436,7 +436,7 @@
         <textarea class="ta" id="dSug" maxlength="500" rows="2" placeholder="예: A-2 모션 로고 예시 영상이 더 있었으면 좋겠어요."></textarea>
         <button type="button" class="go" id="dSendBtn" style="margin-top:12px">📤 오늘 일지 저장·보고</button>
         <p class="msg" id="dMsg" role="alert" aria-live="polite"></p>
-        <p class="warn">⚠️ 고객 이름·전화번호·계좌 등 개인정보는 <b>절대 적지 마세요.</b> 이 일지는 셀러 활동 확인용으로만 본사에 저장됩니다(접촉 건수 · 반응 · 건의만 전송).</p>
+        <p class="warn">⚠️ 고객 이름·전화번호·이메일·계좌·주민번호 등 개인정보는 <b>절대 적지 마세요.</b> 이 일지(접촉 건수 · 고객 반응 · 건의사항)는 셀러 활동 확인용으로만 본사에 저장되며 <b>180일 후 자동 삭제</b>됩니다. 전화번호·이메일·주민번호 형식이 들어오면 서버에서 자동으로 가려(마스킹) 저장합니다.</p>
       </div>
       <div class="card">
         <p class="kick">MY LOGS · 이 폰에 남는 기록</p>
@@ -674,8 +674,46 @@
   }
   function hasCrypto(){ return !!(window.crypto && window.crypto.subtle && window.TextEncoder); }
 
+  /* ── 메모 암호화 (PIN 파생 키 · AES-GCM 256 · 이 브라우저에만) ──
+     · PIN 확인용 해시(salt)와 암호화 키(esalt)는 서로 다른 솔트로 파생한다.
+     · 저장 형태: se_note_memos_v1 = { v:2, iv:'…', ct:'…' } (평문 이름·연락처·메모 없음) */
+  async function deriveEncKey(pin, saltU8, iter){
+    var enc = new TextEncoder();
+    var base = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name:'PBKDF2', salt: saltU8, iterations: iter || PIN_ITER, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']);
+  }
+  async function encryptJSON(obj){
+    var iv = new Uint8Array(12); crypto.getRandomValues(iv);
+    var pt = new TextEncoder().encode(JSON.stringify(obj));
+    var ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv: iv }, encKey, pt);
+    return { v: 2, iv: b64FromBytes(iv), ct: b64FromBytes(new Uint8Array(ct)) };
+  }
+  async function decryptJSON(box){
+    var iv = bytesFromB64(box.iv), ct = bytesFromB64(box.ct);
+    var pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv: iv }, encKey, ct);
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  async function readStore(key){
+    var raw = readJSON(key, null);
+    if (raw == null) return [];
+    if (Array.isArray(raw)) {
+      // 예전 평문 저장분 → 즉시 암호화해 덮어쓴다 (마이그레이션)
+      await writeStore(key, raw);
+      return raw;
+    }
+    if (raw && raw.v === 2 && raw.iv && raw.ct && encKey) {
+      try { var obj = await decryptJSON(raw); return Array.isArray(obj) ? obj : []; } catch(e){ return []; }
+    }
+    return [];
+  }
+  async function writeStore(key, arr){
+    if (!encKey) return false;
+    try { var box = await encryptJSON(arr); safeSet(key, JSON.stringify(box)); return true; } catch(e){ return false; }
+  }
+
   /* ── 상태 ── */
-  var profile = null;         // { code, salt, hash, iter, createdAt }
+  var profile = null;         // { code, salt, esalt, hash, iter, enc, createdAt }
+  var encKey = null;          // PIN 에서 파생한 AES-GCM 키 (메모리 전용 · 잠그면 폐기)
   var memos = [];             // [{id,name,contact,memo,status,createdAt,updatedAt}]
   var sentLogs = [];          // [{id,date,contactsCount,note,ts}]
   var memoFilter = 'all';
@@ -684,8 +722,7 @@
   var noticeSeq = 0;
 
   function loadProfile(){ var p = readJSON(LS_PROFILE, null); if (p && p.code && p.salt && p.hash) return p; return null; }
-  function loadMemos(){ var a = readJSON(LS_MEMOS, []); return Array.isArray(a) ? a : []; }
-  function loadSentLogs(){ var a = readJSON(LS_LOGS, []); return Array.isArray(a) ? a : []; }
+
 
   /* ── 잠금 화면 ↔ 수첩 ── */
   function showSetup(){
@@ -700,11 +737,11 @@
     try { $('lockPin').focus({ preventScroll:true }); } catch(e){}
   }
 
-  function enterApp(){
+  async function enterApp(){
     var p = profile || loadProfile(); if (!p) { showSetup(); return; }
     profile = p;
-    memos = loadMemos();
-    sentLogs = loadSentLogs();
+    memos = await readStore(LS_MEMOS);
+    sentLogs = await readStore(LS_LOGS);
     $('lock').hidden = true; $('app').hidden = false;
     $('appWho').textContent = '셀러 · ' + p.code;
     $('myCode').textContent = p.code;
@@ -730,7 +767,7 @@
     $('mName').value = ''; $('mContact').value = ''; $('mMemo').value = ''; $('mMsg').textContent = '';
     var sw = $('sendWarn'), swi = $('sendWarnWhich'); if (sw) sw.hidden = true; if (swi) { swi.hidden = true; swi.textContent = ''; }
     var sg = $('spamGuard'); if (sg) sg.classList.remove('is-locked');
-    profile = null; memos = []; sentLogs = []; sendState = null;
+    profile = null; memos = []; sentLogs = []; sendState = null; encKey = null;
     showLock();
   }
 
@@ -749,13 +786,15 @@
     setupBusy = true; $('setupGo').disabled = true; msg.textContent = '만드는 중…';
     try {
       var salt = new Uint8Array(16); crypto.getRandomValues(salt);
+      var esalt = new Uint8Array(16); crypto.getRandomValues(esalt);
       var hash = await hashPin(pin, salt, PIN_ITER);
-      var p = { code: code, salt: b64FromBytes(salt), hash: hash, iter: PIN_ITER, createdAt: Date.now() };
+      encKey = await deriveEncKey(pin, esalt, PIN_ITER);
+      var p = { code: code, salt: b64FromBytes(salt), esalt: b64FromBytes(esalt), hash: hash, iter: PIN_ITER, enc: 1, createdAt: Date.now() };
       safeSet(LS_PROFILE, JSON.stringify(p));
       profile = p;
       $('setupName').value = ''; $('setupPin').value = ''; $('setupPin2').value = '';
       msg.textContent = '';
-      enterApp();
+      await enterApp();
       toast('📒 ' + code + '님의 영업 수첩이 만들어졌습니다 ✓');
     } catch (e) {
       msg.textContent = '수첩을 만들지 못했습니다. 다시 시도해 주세요.';
@@ -775,9 +814,16 @@
     try {
       var h = await hashPin(pin, bytesFromB64(p.salt), p.iter || PIN_ITER);
       if (h === p.hash) {
+        if (!p.esalt) {
+          // 예전 수첩 프로필 → 암호화 키용 솔트를 만들어 저장 (평문 메모는 enterApp 에서 자동 암호화)
+          var es0 = new Uint8Array(16); crypto.getRandomValues(es0);
+          p.esalt = b64FromBytes(es0); p.enc = 1;
+          safeSet(LS_PROFILE, JSON.stringify(p));
+        }
+        encKey = await deriveEncKey(pin, bytesFromB64(p.esalt), p.iter || PIN_ITER);
         lockTries = 0; msg.textContent = '';
         profile = p;
-        enterApp();
+        await enterApp();
       } else {
         lockTries++;
         msg.textContent = lockTries >= 5 ? '비밀번호가 맞지 않습니다. (' + lockTries + '회 실패)' : '비밀번호가 맞지 않습니다.';
@@ -794,7 +840,7 @@
     var ok = window.confirm('이 폰에 저장된 내 수첩(프로필 · 고객 메모 · 보낸 일지 기록)이 모두 지워집니다. 계속할까요?');
     if (!ok) return;
     safeDel(LS_PROFILE); safeDel(LS_MEMOS); safeDel(LS_LOGS); safeDel(LS_SEND);
-    profile = null; memos = []; sentLogs = []; sendState = null;
+    profile = null; memos = []; sentLogs = []; sendState = null; encKey = null;
     $('setupMsg').textContent = '';
     showSetup();
   });
@@ -886,7 +932,17 @@
   });
 
   /* ── 📒 내 고객 메모장 ── */
-  $('memoForm').addEventListener('submit', function(ev){
+  function sensitiveKind(name, contact, memo){
+    var all = String(name || '') + ' ' + String(contact || '') + ' ' + String(memo || '');
+    // 주민등록번호(생년월일 6자리 + 성별 1자리 + 6자리)
+    if (/\d{6}\s?[-–]?\s?[1-4]\d{6}/.test(all)) return '주민등록번호';
+    // 전화번호 형식은 허용하고, 계좌·카드번호처럼 보이는 긴 숫자만 차단
+    var noPhone = all.replace(/(?:\+?82[-.\s]?)?0?1[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/g, ' ').replace(/0\d{1,2}[-.\s]\d{3,4}[-.\s]\d{4}/g, ' ');
+    if (/(?:계좌|은행|카드)\s*(?:번호)?\s*[:：]?\s*\d{4,}/.test(noPhone)) return '계좌·카드번호';
+    if (/\d{2,6}[-.\s]\d{2,6}[-.\s]\d{3,7}/.test(noPhone) && /계좌|은행|카드|입금/.test(noPhone)) return '계좌·카드번호';
+    return '';
+  }
+  $('memoForm').addEventListener('submit', async function(ev){
     ev.preventDefault();
     var msg = $('mMsg'); msg.textContent = '';
     var name = String($('mName').value || '').trim().slice(0, 60);
@@ -894,13 +950,16 @@
     var memo = String($('mMemo').value || '').trim().slice(0, 400);
     var status = $('mStatus').value; if (!STATUS[status]) status = 'contact';
     if (!name) { msg.textContent = '고객 이름 또는 가게명을 적어 주세요.'; try { $('mName').focus(); } catch(e){} return; }
+    var sens = sensitiveKind(name, contact, memo);
+    if (sens) { msg.textContent = sens + ' 같은 고객 식별정보는 저장하지 않습니다. 이름·연락처·간단한 메모만 적어 주세요.'; return; }
     var now = Date.now();
     memos.unshift({ id: 'm' + now + Math.floor(Math.random()*1000), name: name, contact: contact, memo: memo, status: status, createdAt: now, updatedAt: now });
-    writeJSON(LS_MEMOS, memos);
+    var saved = await writeStore(LS_MEMOS, memos);
+    if (!saved) { msg.textContent = '암호화 저장에 실패했습니다. 이 브라우저에서 다시 시도해 주세요.'; memos.shift(); return; }
     $('mName').value = ''; $('mContact').value = ''; $('mMemo').value = ''; $('mStatus').value = 'contact';
     memoFilter = 'all';
     renderMemos();
-    toast('고객 메모를 저장했습니다 ✓ (이 폰에만 저장)');
+    toast('고객 메모를 암호화해 저장했습니다 ✓ (이 폰에만 저장)');
     try { $('mName').focus(); } catch(e){}
   });
 
@@ -946,7 +1005,7 @@
     memoFilter = t.getAttribute('data-mfilter') || 'all';
     renderMemos();
   });
-  $('memoList').addEventListener('click', function(ev){
+  $('memoList').addEventListener('click', async function(ev){
     var t = ev.target; while (t && t !== this && !(t.getAttribute && t.getAttribute('data-mact'))) t = t.parentNode;
     if (!t || t === this || !t.getAttribute) return;
     var act = t.getAttribute('data-mact'), id = t.getAttribute('data-mid');
@@ -955,10 +1014,10 @@
     if (act === 'cycle') {
       var cur = STATUS[memos[idx].status] ? memos[idx].status : 'contact';
       memos[idx].status = STATUS[cur].next; memos[idx].updatedAt = Date.now();
-      writeJSON(LS_MEMOS, memos); renderMemos();
+      await writeStore(LS_MEMOS, memos); renderMemos();
     } else if (act === 'del') {
       if (!window.confirm('「' + memos[idx].name + '」 고객 메모를 삭제할까요?')) return;
-      memos.splice(idx, 1); writeJSON(LS_MEMOS, memos); renderMemos(); toast('고객 메모를 삭제했습니다');
+      memos.splice(idx, 1); await writeStore(LS_MEMOS, memos); renderMemos(); toast('고객 메모를 삭제했습니다');
     }
   });
 
@@ -982,14 +1041,16 @@
     var payload = { sellerId: profile.code, date: todayKst(), contactsCount: cnt, note: note, timestamp: Date.now() };
     fetch(API + '/seller/log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(function(res){
       return res.json().then(function(j){ return { res: res, j: j }; });
-    }).then(function(r){
+    }).then(async function(r){
       if (!r.res.ok || !r.j || !r.j.ok) throw new Error((r.j && r.j.error) || ('http_' + r.res.status));
       var k = kstParts(Date.now());
+      var savedNote = (r.j && typeof r.j.note === 'string') ? r.j.note : note;
+      var maskedN = (r.j && r.j.masked) ? r.j.masked : 0;
       msg.style.color = 'var(--ok-ink)';
-      msg.textContent = '✓ 본사에 저장됐습니다 (' + k.md + ' ' + k.hm + ')';
-      sentLogs.unshift({ id: r.j.id || '', date: payload.date, contactsCount: cnt, note: note, ts: Date.now() });
+      msg.textContent = '✓ 본사에 저장됐습니다 (' + k.md + ' ' + k.hm + ')' + (maskedN ? ' · 개인정보 형식 ' + maskedN + '건 자동 마스킹' : '');
+      sentLogs.unshift({ id: r.j.id || '', date: payload.date, contactsCount: cnt, note: savedNote, ts: Date.now() });
       if (sentLogs.length > 30) sentLogs.length = 30;
-      writeJSON(LS_LOGS, sentLogs);
+      await writeStore(LS_LOGS, sentLogs);
       $('dCount').value = '0'; $('dReact').value = ''; $('dSug').value = '';
       renderSentLogs();
       toast('📤 오늘 영업 일지를 본사에 보냈습니다 ✓');

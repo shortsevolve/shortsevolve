@@ -233,7 +233,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   html[data-theme="crystal"] .cta-main, html[data-theme="crystal"] .btn-save{ box-shadow: 0 12px 28px var(--glow), inset 0 1px 0 rgba(255,255,255,.45); }
 
   *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body{ margin:0; padding:0; max-width:100%; overflow-x:hidden; }
+  html, body{ margin:0; padding:0; max-width:100%; overflow-x:clip; }
   html{ scroll-behavior:smooth; }
   body{ font-family: var(--font); color: var(--ink); background: var(--bg1); min-height: 100dvh; line-height: 1.45; -webkit-font-smoothing: antialiased; }
   button, input, select, textarea{ font-family: inherit; }
@@ -1583,7 +1583,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function friendTr(k) { return (window.SEFriend && SEFriend.t(state.lang, k)) || ''; }
   function paintFriendVip() {
     var box = $('payVipBox'); if (!box) return;
-    if (!window.SEFriend || SEFriend.localEnded()) { box.hidden = true; return; }
+    /* 2026-12-29 · #130032 — 친구 VIP 상태(?vip=friend · 공용 VIP 세션 · 친구 VIP 기록)에서만 노출. 일반 방문자에게 0원 선물 행사 완전 격리 */
+    var vipNow = false;
+    try { var vo = JSON.parse(localStorage.getItem(PAID_KEY) || 'null'); vipNow = !!(vo && vo.vip) || !!(window.SEFriend && SEFriend.vipToken && SEFriend.vipToken()); } catch (e) {}
+    if (!vipNow || !window.SEFriend || SEFriend.localEnded()) { box.hidden = true; return; }
     box.hidden = false;
     $('payVipTx').textContent = friendTr('vipHint');
     $('payVipChip').textContent = friendTr('vipChip');
@@ -3043,7 +3046,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   else boot();
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20261229b"></script>
+<script defer src="/config/se-chat.js?v=20261229c"></script>
 <script defer src="/config/se-traffic.js"></script>
 <script defer src="/config/se-comments.js?v=20261229b"></script>
 </body>

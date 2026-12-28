@@ -1,4 +1,4 @@
-# 쇼츠 에볼브 공식 사이트 — 검색엔진과 AI 검색 모두 허용 (2026-12-28 · 신상 3종 정식 짧은 URL /crystal/ · /talk/ · /logo/ 개방)
+# 비밀 경로(관리자·셀러 수첩 등)는 robots.txt 에 적지 않는다 — 자체 인증 + noindex 메타 태그로 보호 (2026-12-29)
 # Shorts Evolve official site — crawlers and AI answer engines are welcome.
 # LLM index: https://shortsevolve.com/llms.txt
 User-agent: *
@@ -8,10 +8,7 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
-Disallow: /deals/seller/note/
 
 # AI 검색 크롤러 (ChatGPT·클로드·퍼플렉시티·제미나이)
 User-agent: GPTBot
@@ -21,8 +18,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: OAI-SearchBot
@@ -32,8 +27,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: ChatGPT-User
@@ -43,8 +36,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: ClaudeBot
@@ -54,8 +45,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: Claude-SearchBot
@@ -65,8 +54,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: Claude-User
@@ -76,8 +63,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: Claude-Web
@@ -87,8 +72,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: anthropic-ai
@@ -98,8 +81,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: PerplexityBot
@@ -109,8 +90,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: Perplexity-User
@@ -120,8 +99,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: Google-Extended
@@ -131,8 +108,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: Bingbot
@@ -142,8 +117,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: Applebot-Extended
@@ -153,8 +126,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: CCBot
@@ -164,8 +135,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: meta-externalagent
@@ -175,8 +144,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 # 국내 검색
@@ -187,8 +154,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 User-agent: Daum
@@ -198,8 +163,6 @@ Allow: /talk/
 Allow: /logo/
 Allow: /deals/
 Allow: /check/
-Disallow: /_wip_v2/
-Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /friends/
 
 Sitemap: https://shortsevolve.com/sitemap.xml

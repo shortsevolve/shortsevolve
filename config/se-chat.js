@@ -134,8 +134,8 @@
 
   /* ── 맥락 · 톤 · 언어 판별 ─────────────────────────────── */
   var PATH = (location.pathname || '/').toLowerCase();
-  /* ── 6개 핵심 방 전담 상담 직원 (2026-12-29 · #129983) ──
-     / , /friends/ , /deals/seller/ , /crystal/ , /logo/ , /talk/ 에서만 경로로 방을 판별한다. */
+  /* ── 7개 핵심 방 전담 상담 직원 (2026-12-29 · #129983 · /check/ 추가) ──
+     / , /friends/ , /deals/seller/ , /crystal/ , /logo/ , /talk/ , /check/ 에서만 경로로 방을 판별한다. */
   var ROOM = '';
   if (PATH === '/' || PATH === '/index.html') ROOM = 'home';
   else if (/^\/friends(\/|$)/.test(PATH)) ROOM = 'friends';
@@ -143,6 +143,7 @@
   else if (/^\/crystal(\/|$)/.test(PATH)) ROOM = 'crystal';
   else if (/^\/logo(\/|$)/.test(PATH)) ROOM = 'logo';
   else if (/^\/talk(\/|$)/.test(PATH)) ROOM = 'talk';
+  else if (/^\/check(\/|$)/.test(PATH)) ROOM = 'check';
   /* /talk/ 손님 전용 상담방(?room= · ?client=) 모드에서는 본진 챗봇 런처를 띄우지 않는다 */
   var SKIP_BOT = false;
   if (ROOM === 'talk') {
@@ -195,7 +196,7 @@
   var ROOM_TEXT = (window.SE_ROOM_TEXT = window.SE_ROOM_TEXT || {});
   var ROOM_KEYS = ['home', 'friends', 'seller', 'crystal', 'logo', 'talk'];
   var ROOM_DATA_BASE = '/config/se-room/';
-  var ROOM_DATA_VER = '20261229b';
+  var ROOM_DATA_VER = '20261229c';
   var roomLoadQ = {};
   function ensureRoomLang(l, cb) {
     if (!ROOM) { cb(); return; }
