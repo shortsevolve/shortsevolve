@@ -2,7 +2,7 @@
  *  · 15개 언어: ko en ja zh es fr hi de ar(RTL) pt it th id vi nl
  *  · 언어 고르기: ?lang= > 저장 선택(se_logo_lang) > 브라우저 언어 > en
  */
-window.SE_LOGO_I18N = {
+window.SE_LOGO_I18N = window.SE_LOGO_I18N = {
  "ko": {
   "docTitle": "전용 로고 + 5초 3D 모션 로고 | 쇼츠 에볼브",
   "metaDesc": "브랜드명·업종만 적고 로고를 올리면 전용 로고와 5초 3D 모션 로고를 신청할 수 있어요. 정식 대행 100,000원 → AI 특가 10,000원 · 7일 내 무료 수정 · 안 되면 100% 환불.",
@@ -18,8 +18,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "내 로고가 5초 만에 3D로 살아 움직입니다",
   "heroSub": "브랜드명과 업종만 적고 로고를 올리면, 전용 로고와 5초 3D 모션 로고를 신청할 수 있어요.",
   "priceNow": "10,000원",
-  "priceOld": "정식 대행 100,000원 → AI 1/10 특가 · 부가세 포함",
-  "priceLine": "1회 결제 · 평생 소장 · 7일 내 무료 수정 · 안 되면 100% 환불",
+  "priceOld": "정식 대행 100,000원 → AI 1/10 특가",
+  "priceLine": "부가세 포함 · 무료 미리보기 후 바로 결제 · 7일 내 무료 수정 · 100% 환불",
   "sampleTitle": "5초 3D 모션 로고 샘플 미리보기",
   "sampleSub": "실제로 받게 되는 5초 3D 모션 로고입니다. 두 가지 스타일을 눌러 보고 소리도 켜 보세요.",
   "sampleTab1": "① 3D 모션 로고",
@@ -91,7 +91,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "카카오톡·인스타그램 앱 안에서 열었을 때",
   "instKkD": "오른쪽 위 ⋯ → '다른 브라우저로 열기'로 Safari나 Chrome에서 연 뒤, 위 방법대로 추가하세요.",
   "cancel": "닫기",
-  "backToCard": "명함으로 돌아가기"
+  "backToCard": "명함으로 돌아가기",
+  "termsLine": "부가세 포함 · 무료 미리보기 후 바로 결제 · 7일 내 무료 수정 · 100% 환불"
  },
  "en": {
   "docTitle": "Custom Logo + 5-Second 3D Motion Logo | SHORTS EVOLVE",
@@ -108,8 +109,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "Your logo comes alive in 3D in 5 seconds",
   "heroSub": "Just enter your brand name and industry — upload a logo if you have one — and order a custom logo and a 5-second 3D motion logo.",
   "priceNow": "₩10,000",
-  "priceOld": "Agency ₩100,000 → AI special at 1/10 · VAT included",
-  "priceLine": "One-time payment · yours forever · free edits within 7 days · 100% refund if not satisfied",
+  "priceOld": "Agency ₩100,000 → AI special at 1/10",
+  "priceLine": "VAT included · Free preview, then pay · Free edits within 7 days · 100% refund",
   "sampleTitle": "5-second 3D motion logo sample preview",
   "sampleSub": "This is the 5-second 3D motion logo you receive. Tap to preview both styles and turn the sound on.",
   "sampleTab1": "① 3D motion logo",
@@ -181,7 +182,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "Opened inside KakaoTalk or Instagram?",
   "instKkD": "Tap ⋯ at top right → Open in browser (Safari or Chrome), then follow the steps above.",
   "cancel": "Close",
-  "backToCard": "Back to card"
+  "backToCard": "Back to card",
+  "termsLine": "VAT included · Free preview, then pay · Free edits within 7 days · 100% refund"
  },
  "ja": {
   "docTitle": "専用ロゴ + 5秒3Dモーションロゴ | SHORTS EVOLVE",
@@ -198,8 +200,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "あなたのロゴが5秒で3Dになって動き出します",
   "heroSub": "ブランド名と業種を入力し、ロゴがあればアップロードするだけ。専用ロゴと5秒3Dモーションロゴを申し込めます。",
   "priceNow": "10,000ウォン",
-  "priceOld": "通常制作 100,000ウォン → AI 1/10特別価格 · 税込",
-  "priceLine": "1回払い · 生涯保存 · 7日以内の無料修正 · 満足できなければ100%返金",
+  "priceOld": "通常制作 100,000ウォン → AI 1/10特別価格",
+  "priceLine": "税込 · 無料プレビューのあとすぐ決済 · 7日以内の無料修正 · 100%返金",
   "sampleTitle": "5秒3Dモーションロゴ サンプルプレビュー",
   "sampleSub": "実際にお届けする5秒3Dモーションロゴです。2つのスタイルを切り替えて、音声もオンにしてみてください。",
   "sampleTab1": "① 3Dモーションロゴ",
@@ -271,7 +273,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "カカオトーク・Instagramアプリ内で開いた場合",
   "instKkD": "右上の⋯ →「他のブラウザで開く」でSafariかChromeで開いてから、上の方法で追加してください。",
   "cancel": "閉じる",
-  "backToCard": "名刺に戻る"
+  "backToCard": "名刺に戻る",
+  "termsLine": "税込 · 無料プレビューのあとすぐ決済 · 7日以内の無料修正 · 100%返金"
  },
  "zh": {
   "docTitle": "专属标志 + 5秒3D动态标志 | SHORTS EVOLVE",
@@ -288,8 +291,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "你的标志5秒变3D，活起来",
   "heroSub": "只需填写品牌名称和行业，上传标志（可选），即可申请专属标志和5秒3D动态标志。",
   "priceNow": "10,000韩元",
-  "priceOld": "正规制作 100,000韩元 → AI 1/10特价 · 含税",
-  "priceLine": "一次付费 · 终身拥有 · 7天内免费修改 · 不满意100%退款",
+  "priceOld": "正规制作 100,000韩元 → AI 1/10特价",
+  "priceLine": "含税 · 免费预览后即可付款 · 7天内免费修改 · 100%退款",
   "sampleTitle": "5秒3D动态标志 样品预览",
   "sampleSub": "这是您将收到的5秒3D动态标志。切换两种风格看看，也可以打开声音。",
   "sampleTab1": "① 3D动态标志",
@@ -361,7 +364,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "在 KakaoTalk、Instagram 内打开时",
   "instKkD": "点右上角 ⋯ → 用浏览器打开（Safari 或 Chrome），再按上面的方法添加。",
   "cancel": "关闭",
-  "backToCard": "返回名片"
+  "backToCard": "返回名片",
+  "termsLine": "含税 · 免费预览后即可付款 · 7天内免费修改 · 100%退款"
  },
  "es": {
   "docTitle": "Logo exclusivo + logo animado 3D de 5 s | SHORTS EVOLVE",
@@ -378,8 +382,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "Tu logo cobra vida en 3D en 5 segundos",
   "heroSub": "Solo escribe tu marca y tu sector y sube tu logo si lo tienes: pide tu logo exclusivo y tu logo animado 3D de 5 segundos.",
   "priceNow": "10.000 KRW",
-  "priceOld": "Agencia 100.000 KRW → oferta IA a 1/10 · IVA incluido",
-  "priceLine": "Pago único · tuyo para siempre · cambios gratis en 7 días · reembolso del 100 % si no te convence",
+  "priceOld": "Agencia 100.000 KRW → oferta IA a 1/10",
+  "priceLine": "IVA incluido · Vista previa gratis y luego pagas · Correcciones gratis en 7 días · Reembolso del 100 %",
   "sampleTitle": "Vista previa del logo animado 3D de 5 segundos",
   "sampleSub": "Este es el logo animado 3D de 5 segundos que recibes. Cambia entre los dos estilos y activa el sonido.",
   "sampleTab1": "① Logo animado 3D",
@@ -451,7 +455,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "¿Lo abriste dentro de KakaoTalk o Instagram?",
   "instKkD": "Toca ⋯ arriba a la derecha → Abrir en el navegador (Safari o Chrome) y luego sigue los pasos de arriba.",
   "cancel": "Cerrar",
-  "backToCard": "Volver a la tarjeta"
+  "backToCard": "Volver a la tarjeta",
+  "termsLine": "IVA incluido · Vista previa gratis y luego pagas · Correcciones gratis en 7 días · Reembolso del 100 %"
  },
  "fr": {
   "docTitle": "Logo sur mesure + logo animé 3D de 5 s | SHORTS EVOLVE",
@@ -468,8 +473,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "Votre logo prend vie en 3D en 5 secondes",
   "heroSub": "Indiquez simplement votre marque et votre secteur — importez votre logo si vous en avez un — et commandez votre logo sur mesure et votre logo animé 3D de 5 secondes.",
   "priceNow": "10 000 KRW",
-  "priceOld": "Agence 100 000 KRW → offre IA au 1/10 · TVA incluse",
-  "priceLine": "Paiement unique · à vous pour toujours · modifications gratuites sous 7 jours · remboursement 100 % si le résultat ne vous convient pas",
+  "priceOld": "Agence 100 000 KRW → offre IA au 1/10",
+  "priceLine": "TVA incluse · Aperçu gratuit puis paiement · Corrections gratuites sous 7 jours · Remboursement à 100 %",
   "sampleTitle": "Aperçu du logo animé 3D de 5 secondes",
   "sampleSub": "Voici le logo animé 3D de 5 secondes que vous recevez. Passez d'un style à l'autre et activez le son.",
   "sampleTab1": "① Logo animé 3D",
@@ -541,7 +546,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "Ouvert depuis KakaoTalk ou Instagram ?",
   "instKkD": "Touchez ⋯ en haut à droite → Ouvrir dans le navigateur (Safari ou Chrome), puis suivez les étapes ci-dessus.",
   "cancel": "Fermer",
-  "backToCard": "Retour à la carte"
+  "backToCard": "Retour à la carte",
+  "termsLine": "TVA incluse · Aperçu gratuit puis paiement · Corrections gratuites sous 7 jours · Remboursement à 100 %"
  },
  "hi": {
   "docTitle": "कस्टम लोगो + 5 सेकंड 3D मोशन लोगो | SHORTS EVOLVE",
@@ -558,8 +564,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "आपका लोगो 5 सेकंड में 3D बनकर ज़िंदा हो जाता है",
   "heroSub": "बस ब्रांड का नाम और उद्योग लिखें — लोगो हो तो अपलोड करें — और कस्टम लोगो व 5 सेकंड 3D मोशन लोगो का ऑर्डर करें।",
   "priceNow": "10,000 वॉन",
-  "priceOld": "एजेंसी 100,000 वॉन → AI 1/10 स्पेशल · कर सहित",
-  "priceLine": "एक बार भुगतान · हमेशा आपका · 7 दिन में मुफ़्त सुधार · नापसंद हो तो 100% रिफ़ंड",
+  "priceOld": "एजेंसी 100,000 वॉन → AI 1/10 स्पेशल",
+  "priceLine": "वैट शामिल · मुफ़्त प्रीव्यू के बाद भुगतान · 7 दिनों में मुफ़्त सुधार · 100% रिफ़ंड",
   "sampleTitle": "5 सेकंड 3D मोशन लोगो सैंपल प्रीव्यू",
   "sampleSub": "यही 5 सेकंड 3D मोशन लोगो आपको मिलेगा। दोनों स्टाइल देखें और आवाज़ भी चालू करें।",
   "sampleTab1": "① 3D मोशन लोगो",
@@ -631,7 +637,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "KakaoTalk या Instagram के अंदर खोला?",
   "instKkD": "ऊपर दाएँ ⋯ दबाएँ → ब्राउज़र में खोलें (Safari या Chrome), फिर ऊपर दिए तरीके से जोड़ें।",
   "cancel": "बंद करें",
-  "backToCard": "कार्ड पर वापस जाएँ"
+  "backToCard": "कार्ड पर वापस जाएँ",
+  "termsLine": "वैट शामिल · मुफ़्त प्रीव्यू के बाद भुगतान · 7 दिनों में मुफ़्त सुधार · 100% रिफ़ंड"
  },
  "de": {
   "docTitle": "Eigenes Logo + 5-Sekunden-3D-Bewegungslogo | SHORTS EVOLVE",
@@ -648,8 +655,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "Dein Logo erwacht in 5 Sekunden in 3D zum Leben",
   "heroSub": "Einfach Markennamen und Branche eingeben – Logo hochladen, wenn du eins hast – und dein eigenes Logo plus 5-Sekunden-3D-Bewegungslogo bestellen.",
   "priceNow": "10.000 KRW",
-  "priceOld": "Agentur 100.000 KRW → KI-Angebot zum 1/10 · inkl. MwSt.",
-  "priceLine": "Einmalzahlung · für immer dein · kostenlose Änderungen innerhalb von 7 Tagen · 100 % Rückerstattung, wenn es nicht gefällt",
+  "priceOld": "Agentur 100.000 KRW → KI-Angebot zum 1/10",
+  "priceLine": "inkl. MwSt. · Kostenlose Vorschau, dann bezahlen · Kostenlose Korrektur innerhalb von 7 Tagen · 100 % Rückerstattung",
   "sampleTitle": "Vorschau: 5-Sekunden-3D-Bewegungslogo",
   "sampleSub": "Das ist das 5-Sekunden-3D-Bewegungslogo, das du bekommst. Wechsle zwischen beiden Stilen und schalte den Ton ein.",
   "sampleTab1": "① 3D-Bewegungslogo",
@@ -721,7 +728,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "In KakaoTalk oder Instagram geöffnet?",
   "instKkD": "Tippe oben rechts auf ⋯ → Im Browser öffnen (Safari oder Chrome) und folge dann den Schritten oben.",
   "cancel": "Schließen",
-  "backToCard": "Zurück zur Karte"
+  "backToCard": "Zurück zur Karte",
+  "termsLine": "inkl. MwSt. · Kostenlose Vorschau, dann bezahlen · Kostenlose Korrektur innerhalb von 7 Tagen · 100 % Rückerstattung"
  },
  "ar": {
   "docTitle": "شعار خاص + شعار متحرك ثلاثي الأبعاد لخمس ثوانٍ | SHORTS EVOLVE",
@@ -738,8 +746,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "شعارك ينبض بالحياة ثلاثية الأبعاد في 5 ثوانٍ",
   "heroSub": "اكتب اسم العلامة والنشاط فقط وارفع الشعار إن وُجد، واطلب شعارك الخاص وشعارك المتحرك ثلاثي الأبعاد لخمس ثوانٍ.",
   "priceNow": "10,000 وون",
-  "priceOld": "الوكالة 100,000 وون → عرض الذكاء الاصطناعي بعُشر السعر · شامل الضريبة",
-  "priceLine": "دفعة واحدة · ملكك للأبد · تعديل مجاني خلال 7 أيام · استرداد 100% إن لم يعجبك",
+  "priceOld": "الوكالة 100,000 وون → عرض الذكاء الاصطناعي بعُشر السعر",
+  "priceLine": "شامل الضريبة · معاينة مجانية ثم الدفع · تعديل مجاني خلال 7 أيام · استرداد 100%",
   "sampleTitle": "معاينة نموذج الشعار المتحرك ثلاثي الأبعاد (5 ثوانٍ)",
   "sampleSub": "هذا هو الشعار المتحرك ثلاثي الأبعاد الذي ستستلمه. بدّل بين النمطين وشغّل الصوت.",
   "sampleTab1": "① شعار متحرك ثلاثي الأبعاد",
@@ -811,7 +819,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "فتحتها داخل KakaoTalk أو Instagram؟",
   "instKkD": "اضغط ⋯ أعلى اليمين → افتح في المتصفح (Safari أو Chrome) ثم اتبع الخطوات أعلاه.",
   "cancel": "إغلاق",
-  "backToCard": "العودة إلى البطاقة"
+  "backToCard": "العودة إلى البطاقة",
+  "termsLine": "شامل الضريبة · معاينة مجانية ثم الدفع · تعديل مجاني خلال 7 أيام · استرداد 100%"
  },
  "pt": {
   "docTitle": "Logo exclusivo + logo animado 3D de 5 s | SHORTS EVOLVE",
@@ -828,8 +837,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "Seu logo ganha vida em 3D em 5 segundos",
   "heroSub": "Basta informar sua marca e seu segmento — envie o logo se tiver — e pedir seu logo exclusivo e seu logo animado 3D de 5 segundos.",
   "priceNow": "10.000 KRW",
-  "priceOld": "Agência 100.000 KRW → oferta IA a 1/10 · impostos incluídos",
-  "priceLine": "Pagamento único · seu para sempre · ajustes grátis em 7 dias · reembolso de 100% se não gostar",
+  "priceOld": "Agência 100.000 KRW → oferta IA a 1/10",
+  "priceLine": "impostos incluídos · Prévia grátis e depois paga · Correções grátis em até 7 dias · Reembolso de 100%",
   "sampleTitle": "Prévia do logo animado 3D de 5 segundos",
   "sampleSub": "Este é o logo animado 3D de 5 segundos que você recebe. Alterne entre os dois estilos e ligue o som.",
   "sampleTab1": "① Logo animado 3D",
@@ -901,7 +910,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "Abriu dentro do KakaoTalk ou Instagram?",
   "instKkD": "Toque em ⋯ no canto superior direito → Abrir no navegador (Safari ou Chrome) e siga os passos acima.",
   "cancel": "Fechar",
-  "backToCard": "Voltar ao cartão"
+  "backToCard": "Voltar ao cartão",
+  "termsLine": "impostos incluídos · Prévia grátis e depois paga · Correções grátis em até 7 dias · Reembolso de 100%"
  },
  "it": {
   "docTitle": "Logo su misura + logo animato 3D di 5 secondi | SHORTS EVOLVE",
@@ -918,8 +928,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "Il tuo logo prende vita in 3D in 5 secondi",
   "heroSub": "Basta inserire nome del marchio e settore — carica il logo se ce l'hai — e ordina il tuo logo su misura e il logo animato 3D di 5 secondi.",
   "priceNow": "10.000 KRW",
-  "priceOld": "Agenzia 100.000 KRW → offerta IA a 1/10 · IVA inclusa",
-  "priceLine": "Pagamento unico · tuo per sempre · modifiche gratuite entro 7 giorni · rimborso 100% se non ti piace",
+  "priceOld": "Agenzia 100.000 KRW → offerta IA a 1/10",
+  "priceLine": "IVA inclusa · Anteprima gratuita e poi paghi · Correzioni gratuite entro 7 giorni · Rimborso del 100%",
   "sampleTitle": "Anteprima del logo animato 3D di 5 secondi",
   "sampleSub": "Questo è il logo animato 3D di 5 secondi che ricevi. Prova i due stili e attiva l'audio.",
   "sampleTab1": "① Logo animato 3D",
@@ -991,7 +1001,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "Aperto dentro KakaoTalk o Instagram?",
   "instKkD": "Tocca ⋯ in alto a destra → Apri nel browser (Safari o Chrome), poi segui i passaggi qui sopra.",
   "cancel": "Chiudi",
-  "backToCard": "Torna al biglietto"
+  "backToCard": "Torna al biglietto",
+  "termsLine": "IVA inclusa · Anteprima gratuita e poi paghi · Correzioni gratuite entro 7 giorni · Rimborso del 100%"
  },
  "th": {
   "docTitle": "โลโก้เฉพาะ + โลโก้เคลื่อนไหว 3D 5 วินาที | SHORTS EVOLVE",
@@ -1008,8 +1019,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "โลโก้ของคุณมีชีวิตเป็น 3D ใน 5 วินาที",
   "heroSub": "เพียงกรอกชื่อแบรนด์และประเภทธุรกิจ อัปโหลดโลโก้ถ้ามี แล้วสั่งโลโก้เฉพาะกับโลโก้เคลื่อนไหว 3D 5 วินาทีได้เลย",
   "priceNow": "10,000 วอน",
-  "priceOld": "เอเจนซี 100,000 วอน → ราคาพิเศษ AI 1/10 · รวมภาษี",
-  "priceLine": "จ่ายครั้งเดียว · เป็นของคุณตลอดชีพ · แก้ไขฟรีภายใน 7 วัน · ไม่ถูกใจคืนเงิน 100%",
+  "priceOld": "เอเจนซี 100,000 วอน → ราคาพิเศษ AI 1/10",
+  "priceLine": "รวม VAT · ดูตัวอย่างฟรีก่อนแล้วค่อยจ่าย · แก้ฟรีภายใน 7 วัน · คืนเงิน 100%",
   "sampleTitle": "ตัวอย่างโลโก้เคลื่อนไหว 3D 5 วินาที",
   "sampleSub": "นี่คือโลโก้เคลื่อนไหว 3D 5 วินาทีที่จะได้รับ สลับดูได้ 2 สไตล์ และเปิดเสียงได้",
   "sampleTab1": "① โลโก้เคลื่อนไหว 3D",
@@ -1081,7 +1092,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "เปิดในแอป KakaoTalk หรือ Instagram?",
   "instKkD": "แตะ ⋯ มุมขวาบน → เปิดในเบราว์เซอร์ (Safari หรือ Chrome) แล้วทำตามด้านบน",
   "cancel": "ปิด",
-  "backToCard": "กลับไปที่นามบัตร"
+  "backToCard": "กลับไปที่นามบัตร",
+  "termsLine": "รวม VAT · ดูตัวอย่างฟรีก่อนแล้วค่อยจ่าย · แก้ฟรีภายใน 7 วัน · คืนเงิน 100%"
  },
  "id": {
   "docTitle": "Logo khusus + logo bergerak 3D 5 detik | SHORTS EVOLVE",
@@ -1098,8 +1110,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "Logo Anda hidup dalam 3D dalam 5 detik",
   "heroSub": "Cukup isi nama merek dan bidang usaha — unggah logo jika ada — lalu pesan logo khusus dan logo bergerak 3D 5 detik.",
   "priceNow": "10.000 KRW",
-  "priceOld": "Agensi 100.000 KRW → harga khusus AI 1/10 · sudah termasuk PPN",
-  "priceLine": "Sekali bayar · milik Anda selamanya · revisi gratis dalam 7 hari · refund 100% jika tidak cocok",
+  "priceOld": "Agensi 100.000 KRW → harga khusus AI 1/10",
+  "priceLine": "termasuk PPN · Pratinjau gratis lalu bayar · Perbaikan gratis dalam 7 hari · Refund 100%",
   "sampleTitle": "Pratinjau contoh logo bergerak 3D 5 detik",
   "sampleSub": "Inilah logo bergerak 3D 5 detik yang Anda terima. Ganti kedua gaya dan nyalakan suaranya.",
   "sampleTab1": "① Logo bergerak 3D",
@@ -1171,7 +1183,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "Dibuka di dalam KakaoTalk atau Instagram?",
   "instKkD": "Ketuk ⋯ di kanan atas → Buka di browser (Safari atau Chrome), lalu ikuti langkah di atas.",
   "cancel": "Tutup",
-  "backToCard": "Kembali ke kartu"
+  "backToCard": "Kembali ke kartu",
+  "termsLine": "termasuk PPN · Pratinjau gratis lalu bayar · Perbaikan gratis dalam 7 hari · Refund 100%"
  },
  "vi": {
   "docTitle": "Logo riêng + logo chuyển động 3D 5 giây | SHORTS EVOLVE",
@@ -1188,8 +1201,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "Logo của bạn sống động trong 3D chỉ 5 giây",
   "heroSub": "Chỉ cần nhập tên thương hiệu và ngành — tải logo lên nếu có — rồi đặt logo riêng và logo chuyển động 3D 5 giây.",
   "priceNow": "10.000 KRW",
-  "priceOld": "Agency 100.000 KRW → giá AI chỉ 1/10 · đã gồm VAT",
-  "priceLine": "Trả một lần · sở hữu trọn đời · sửa miễn phí trong 7 ngày · hoàn tiền 100% nếu không hài lòng",
+  "priceOld": "Agency 100.000 KRW → giá AI chỉ 1/10",
+  "priceLine": "đã gồm VAT · Xem trước miễn phí rồi thanh toán · Sửa miễn phí trong 7 ngày · Hoàn tiền 100%",
   "sampleTitle": "Xem trước mẫu logo chuyển động 3D 5 giây",
   "sampleSub": "Đây là logo chuyển động 3D 5 giây bạn sẽ nhận được. Chuyển thử hai phong cách và bật âm thanh.",
   "sampleTab1": "① Logo chuyển động 3D",
@@ -1261,7 +1274,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "Mở trong ứng dụng KakaoTalk hoặc Instagram?",
   "instKkD": "Chạm ⋯ ở góc trên phải → Mở trong trình duyệt (Safari hoặc Chrome), rồi làm theo cách trên.",
   "cancel": "Đóng",
-  "backToCard": "Quay lại danh thiếp"
+  "backToCard": "Quay lại danh thiếp",
+  "termsLine": "đã gồm VAT · Xem trước miễn phí rồi thanh toán · Sửa miễn phí trong 7 ngày · Hoàn tiền 100%"
  },
  "nl": {
   "docTitle": "Eigen logo + 5 seconden 3D-bewegingslogo | SHORTS EVOLVE",
@@ -1278,8 +1292,8 @@ window.SE_LOGO_I18N = {
   "heroTitle": "Je logo komt in 5 seconden tot leven in 3D",
   "heroSub": "Vul alleen je merknaam en branche in — upload je logo als je er een hebt — en bestel je eigen logo plus 5 seconden 3D-bewegingslogo.",
   "priceNow": "10.000 KRW",
-  "priceOld": "Bureaus 100.000 KRW → AI-aanbieding voor 1/10 · incl. btw",
-  "priceLine": "Eenmalige betaling · voor altijd van jou · gratis aanpassingen binnen 7 dagen · 100% terugbetaling als het niet bevalt",
+  "priceOld": "Bureaus 100.000 KRW → AI-aanbieding voor 1/10",
+  "priceLine": "incl. btw · Gratis voorbeeld, dan betalen · gratis correcties binnen 7 dagen · 100% terugbetaling",
   "sampleTitle": "Voorbeeld: 5 seconden 3D-bewegingslogo",
   "sampleSub": "Dit is het 5 seconden durende 3D-bewegingslogo dat je ontvangt. Wissel tussen beide stijlen en zet het geluid aan.",
   "sampleTab1": "① 3D-bewegingslogo",
@@ -1351,7 +1365,8 @@ window.SE_LOGO_I18N = {
   "instKkT": "Geopend in KakaoTalk of Instagram?",
   "instKkD": "Tik rechtsboven op ⋯ → Openen in browser (Safari of Chrome) en volg dan de stappen hierboven.",
   "cancel": "Sluiten",
-  "backToCard": "Terug naar kaart"
+  "backToCard": "Terug naar kaart",
+  "termsLine": "incl. btw · Gratis voorbeeld, dan betalen · gratis correcties binnen 7 dagen · 100% terugbetaling"
  }
 };
 window.SE_LOGO_LANGS = ["ko", "en", "ja", "zh", "es", "fr", "hi", "de", "ar", "pt", "it", "th", "id", "vi", "nl"];

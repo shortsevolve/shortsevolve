@@ -25,7 +25,7 @@
 <link rel="preload" href="/_wip_v2/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/_wip_v2/crystal/crystal-i18n.js?v=20261228b"></script>
+<script src="/_wip_v2/crystal/crystal-i18n.js?v=20261228c"></script>
 <script>
 /* PWA (2026-12-27) — 네이티브 설치 창(beforeinstallprompt) 미리 잡아 두고, 서비스 워커를 등록한다 */
 window.__seInstallPrompt = null;
@@ -717,6 +717,32 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .btn-logo3d .lo-spark{ font-size: 15px; line-height: 1; }
   .logo3d-note{ margin: 6px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
 
+  /* ── 💬 에볼브 톡 연결 스위치 · 실시간 미리보기 · 약관 문구 (2026-12-28) ── */
+  .talk-bar{ display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:14px; border:1px solid var(--line); background:var(--inp-bg); }
+  .talk-bar .tb-tx{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .talk-bar b{ font-size:12.5px; font-weight:800; color:var(--ink); line-height:1.3; word-break:keep-all; }
+  .talk-bar .tb-note{ font-size:10.5px; line-height:1.4; color:var(--muted); word-break:keep-all; }
+  .tgl{ position:relative; flex:none; width:50px; height:29px; padding:0; border-radius:999px; border:1.5px solid var(--line); background:var(--code-bg); cursor:pointer; transition:background .18s ease,border-color .18s ease; }
+  .tgl::after{ content:''; position:absolute; top:2px; left:2px; width:21px; height:21px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.25); transition:transform .18s ease; }
+  .tgl[aria-checked="true"]{ background:linear-gradient(135deg,var(--accent),var(--accent2)); border-color:transparent; }
+  .tgl[aria-checked="true"]::after{ transform:translateX(21px); }
+  html[dir="rtl"] .tgl[aria-checked="true"]::after{ transform:translateX(-21px); }
+  .tgl-tx{ flex:none; min-width:26px; text-align:center; font-size:11px; font-weight:900; letter-spacing:.02em; color:var(--muted); }
+  .tgl-tx.on{ color:var(--accent); }
+  .lprev{ margin:2px 0 8px; padding:9px 10px; border-radius:16px; border:1px solid var(--line); background:color-mix(in srgb, var(--inp-bg) 82%, transparent); }
+  .lprev-hd{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--muted); }
+  .lprev-badge{ padding:2px 8px; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:0; border:1px solid var(--line); color:var(--muted); }
+  .lprev-badge.on{ border-color:var(--accent); color:var(--accent); background:var(--act-bg); }
+  .lprev-card{ display:flex; align-items:center; gap:9px; min-width:0; }
+  .lprev-av{ flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; overflow:hidden; background:linear-gradient(140deg,var(--accent),var(--accent2)); color:var(--on-accent); font-size:14px; font-weight:900; }
+  .lprev-av img{ width:100%; height:100%; object-fit:cover; }
+  .lprev-tx{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; line-height:1.28; }
+  .lprev-tx b{ font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lprev-tx span{ font-size:14px; font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lprev-tx em{ font-style:normal; font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .terms-line{ margin:10px 0 0; font-size:11px; line-height:1.45; font-weight:700; color:var(--muted); text-align:center; word-break:keep-all; }
+  .terms-line.start{ text-align:start; }
+
   /* 3단계 과정 · 설치 안내 · 가격 안내 — 화이트 카드(조슈아 스타일) */
   .info-card{ text-align: start; padding: 22px 18px 16px; }
   .info-kicker{ font-size: 10.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
@@ -901,6 +927,15 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     </div>
     <p class="sheet-sub" data-i18n="makerSub"></p>
 
+    <!-- 실시간 미리보기 — 입력하는 대로 카드가 바로 바뀐다 (2026-12-28) -->
+    <div class="lprev" id="livePrev" aria-live="polite">
+      <div class="lprev-hd"><span data-i18n="livePrevLbl"></span><span class="lprev-badge" id="livePrevBadge"></span></div>
+      <div class="lprev-card">
+        <div class="lprev-av" id="livePrevAv"></div>
+        <div class="lprev-tx"><b id="livePrevOrg"></b><span id="livePrevName"></span><em id="livePrevTitle"></em></div>
+      </div>
+    </div>
+
     <div class="sec">
       <div class="sec-t" data-i18n="themeAria"></div>
       <div class="fswatches" id="fThemes" role="group" aria-label="Card color">
@@ -987,7 +1022,25 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <div class="lchips" id="linkChips" role="group"></div>
     </div>
 
+    <!-- 💬 에볼브 톡(AI·통번역) 명함 연결 ON/OFF + 내 에볼브 톡 주소 (선택) — 2026-12-28 -->
+    <div class="sec">
+      <div class="sec-t"><span data-i18n="fTalk"></span></div>
+      <div class="talk-bar">
+        <div class="tb-tx">
+          <b id="fTalkLabel" data-i18n="talkToggle"></b>
+          <span class="tb-note" data-i18n="talkHint"></span>
+        </div>
+        <button type="button" class="tgl" id="fTalkToggle" role="switch" aria-checked="true" aria-labelledby="fTalkLabel"></button>
+        <span class="tgl-tx on" id="fTalkState" aria-hidden="true">ON</span>
+      </div>
+      <div class="fld" id="fTalkUrlFld">
+        <label for="fTalkUrl" data-i18n="talkUrlLbl"></label>
+        <input class="inp" id="fTalkUrl" type="url" maxlength="500" autocomplete="off" inputmode="url" spellcheck="false" data-i18n-ph="talkUrlPh" data-i18n-aria="talkUrlLbl">
+      </div>
+    </div>
+
     <div class="form-err" id="formErr" role="alert"></div>
+    <p class="terms-line" data-i18n="termsLine"></p>
     <button type="button" class="btn-save" id="saveBtn"><span id="saveBtnTxt" data-i18n="saveBtn"></span></button>
   </section>
 </div>
@@ -1076,6 +1129,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <div class="price-row"><div class="price-l"><span class="price-em" aria-hidden="true">🤖</span><div><div class="price-name" data-i18n="priceP2"></div><div class="price-note" data-i18n="priceP2Note"></div></div></div><div class="price-val" data-i18n="priceP2Val"></div></div>
       <div class="price-row" id="priceRowLogo"><div class="price-l"><span class="price-em" aria-hidden="true">🎬</span><div><div class="price-name" data-i18n="priceP3"></div><div class="price-note" data-i18n="priceP3Note"></div></div></div><div class="price-val" data-i18n="priceP3Val"></div></div>
     </div>
+    <p class="terms-line" data-i18n="termsLine"></p>
     <button type="button" class="btn-solid info-cta" id="priceCta" data-i18n="stepsCta"></button>
     <button type="button" class="m-close info-close" id="priceClose" data-i18n="cancel"></button>
   </div>
@@ -1090,6 +1144,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <div class="info-kicker">CRYSTAL COMPLETE · ₩10,000</div>
     <h2 id="payTitle" data-i18n="payTitle"></h2>
     <p class="m-sub" id="payMsg" data-i18n="payMsg"></p>
+    <p class="terms-line" data-i18n="termsLine"></p>
     <p class="pay-ref" id="payRef" hidden></p>
     <a class="pay-store-btn" id="payStoreBtn" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore"></a>
     <button type="button" class="pay-have-btn" id="payHaveBtn" data-i18n="payBtnHave"></button>
@@ -1158,6 +1213,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   };
   var layoutPinned = false;   // URL ?layout= 로 보기 방식을 고정한 경우
   var layoutSel = 'card';     // 만들기 폼의 보기 방식 선택값
+  var makerOpen = false;      // 만들기/수정 시트가 열려 있는 동안 카드 미리보기를 폼 내용으로 실시간 반영
+  var formTalkOn = true;      // 💬 에볼브 톡(AI·통번역) 명함 연결 스위치 (기본 ON)
+  var prevTimer = null;       // 실시간 미리보기 디바운스
   var formPhoto = '';
   var videoPreview = null;   // 만들기 창에서 아직 저장 전인 배경 동영상 주소 — 미리보기 카드에 즉시 반영 (null = 폼 편집 중 아님)
   var videoUploading = false;
@@ -1211,6 +1269,62 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     } catch (e) {}
     return s;
   }
+  /* ── 💬 에볼브 톡(AI·통번역) 명함 연결 스위치 (2026-12-28) ──
+     · talkOn === false → 명함 링크허브에서 AI 상담·통번역 버튼을 숨긴다(순수 명함·허브로 분리)
+     · talkUrl 이 있으면 그 주소, 없으면 기본 /_wip_v2/live/?fromCard={id} 로 연결
+     · talkOn 이 없는 기존 저장 명함(?id=evb7huz 등)은 기본 ON 으로 그대로 보인다 */
+  var TALK_BASE = 'https://shortsevolve.com/_wip_v2/live/';
+  function isLiveUrl(u) {
+    try {
+      var x = new URL(safeUrl(u));
+      return /(^|\.)shortsevolve\.com$/i.test(x.hostname) && /^\/_wip_v2\/live\/?$/.test(x.pathname);
+    } catch (e) { return false; }
+  }
+  function talkOnOf(c) { return !(c && c.talkOn === false); }
+  function talkHref(c) {
+    var base = safeUrl(c && c.talkUrl) || TALK_BASE;
+    if (isLiveUrl(base)) {
+      try {
+        var x = new URL(base);
+        if (state.mode === 'card' && state.id && !x.searchParams.get('fromCard')) x.searchParams.set('fromCard', state.id);
+        if (!x.searchParams.get('lang')) x.searchParams.set('lang', state.lang || 'ko');
+        return x.toString();
+      } catch (e) {}
+    }
+    return base;
+  }
+  function isTalkLink(l, c) {
+    if (!l) return false;
+    var u = safeUrl(l.url);
+    if (!u) return false;
+    if (isLiveUrl(u)) return true;
+    var custom = safeUrl(c && c.talkUrl);
+    if (custom) {
+      try {
+        var a = new URL(u), b = new URL(custom);
+        if (a.hostname.toLowerCase() === b.hostname.toLowerCase() && a.pathname.replace(/\/+$/, '') === b.pathname.replace(/\/+$/, '')) return true;
+      } catch (e) {}
+    }
+    return false;
+  }
+  /* 링크허브 표시용 목록 — ON 이면 AI 상담·통번역 버튼 포함(기존 AI 링크는 주소만 최신화), OFF 면 숨긴다 */
+  function hubLinks(c, d) {
+    var src = (c && c.links) ? c.links : [];
+    var on = talkOnOf(c);
+    var out = [], found = false, i, l;
+    for (i = 0; i < src.length; i++) {
+      l = src[i];
+      if (!l || !l.title || !safeUrl(l.url)) continue;
+      if (isTalkLink(l, c)) {
+        found = true;
+        if (on) out.push({ icon: 'chat', title: l.title || d.ltChat || '', desc: l.desc || '', url: talkHref(c) });
+      } else {
+        out.push(l);
+      }
+    }
+    if (on && !found) out.unshift({ icon: 'chat', title: d.ltChat || '', desc: d.talkDesc || '', url: talkHref(c) });
+    return out.slice(0, 8);
+  }
   /* 배경 동영상(3D 크리스탈 큐브) — https:// 만 허용 · 최대 300자 · javascript:·data: 차단 (Worker cardVideo 와 동일 규칙) */
   var CUBE_VIDEO_URL = 'https://shortsevolve.com/_wip_v2/crystal/assets/cube-3d.mp4';
   function safeVideoUrl(u) {
@@ -1242,8 +1356,24 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       ]
     };
   }
+  /* 만들기/수정 중인 폼 내용 그대로 미리보기 카드 1장을 만든다 (실시간 미리보기 2026-12-28) */
+  function draftCard() {
+    var links = [];
+    for (var i = 0; i < formLinks.length && links.length < 8; i++) {
+      var l = formLinks[i];
+      if (!l || !l.title || !safeUrl(l.url)) continue;
+      links.push({ icon: ICON_NAMES.indexOf(l.icon) > -1 ? l.icon : 'link', title: String(l.title).slice(0, 60), desc: String(l.desc || '').slice(0, 90), url: safeUrl(l.url) });
+    }
+    return {
+      org: $('fOrg').value.trim(), name: $('fName').value.trim(), title: $('fTitle').value.trim(), tagline: $('fTag').value.trim(),
+      phone: $('fPhone').value.trim(), email: $('fEmail').value.trim(), kakao: $('fKakao').value.trim(),
+      photo: formPhoto || '', videoUrl: safeVideoUrl($('fVideoUrl').value),
+      theme: state.theme, lang: state.lang, layout: layoutSel === 'full' ? 'full' : 'card', links: links,
+      talkOn: formTalkOn, talkUrl: normLinkUrl($('fTalkUrl').value)
+    };
+  }
   function viewCard() {
-    var c = (state.mode === 'sample' || !state.card) ? sampleCard(state.lang) : state.card;
+    var c = makerOpen ? draftCard() : ((state.mode === 'sample' || !state.card) ? sampleCard(state.lang) : state.card);
     if (videoPreview !== null && safeVideoUrl(videoPreview) !== safeVideoUrl(c.videoUrl)) {
       c = Object.assign({}, c, { videoUrl: safeVideoUrl(videoPreview) });
     }
@@ -1497,6 +1627,39 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     }
   }
 
+  /* ── 실시간 미리보기 스트립(시트 안) · 에볼브 톡 연결 토글 (2026-12-28) ── */
+  function paintLivePrev(c, d) {
+    var org = $('livePrevOrg'), nm = $('livePrevName'), ti = $('livePrevTitle'), av = $('livePrevAv'), bd = $('livePrevBadge');
+    if (org) org.textContent = c.org || '';
+    if (nm) nm.textContent = c.name || (c.org ? '' : (d.livePrevEmpty || ''));
+    if (ti) ti.textContent = c.title || '';
+    if (av) {
+      var photo = safeImg(c.photo);
+      if (photo) av.innerHTML = '<img src="' + esc(photo) + '" alt="">';
+      else av.textContent = initials(c);
+    }
+    if (bd) {
+      var on = talkOnOf(c);
+      bd.textContent = on ? (d.talkOn || 'ON') : (d.talkOff || 'OFF');
+      bd.className = 'lprev-badge' + (on ? ' on' : '');
+    }
+  }
+  function paintTalkToggle() {
+    var b = $('fTalkToggle'), st = $('fTalkState'), fld = $('fTalkUrlFld');
+    if (b) b.setAttribute('aria-checked', formTalkOn ? 'true' : 'false');
+    if (st) { st.textContent = formTalkOn ? (t().talkOn || 'ON') : (t().talkOff || 'OFF'); st.className = 'tgl-tx' + (formTalkOn ? ' on' : ''); }
+    if (fld) fld.hidden = !formTalkOn;
+  }
+  function previewNow() {
+    if (!makerOpen) return;
+    renderCard();
+    paintLayout();
+  }
+  function schedulePreview() {
+    if (prevTimer) clearTimeout(prevTimer);
+    prevTimer = setTimeout(function () { prevTimer = null; previewNow(); }, 90);
+  }
+
   /* ── 카드 · 허브 그리기 ── */
   function renderCard() {
     var c = viewCard(), d = t();
@@ -1543,8 +1706,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('qrBig').innerHTML = makeQR(url, 8);
     $('qrUrl').textContent = url;
 
-    // 링크허브
-    var links = (c.links || []).filter(function (l) { return l && l.title && safeUrl(l.url); }).slice(0, 8);
+    // 링크허브 — 에볼브 톡 연결 스위치 ON/OFF 반영 (hubLinks)
+    var links = hubLinks(c, d);
     $('hubTitle').textContent = d.hubTitle || '';
     $('hubPanel').style.display = links.length ? '' : 'none';
     var html = '';
@@ -1558,6 +1721,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         '<span class="hgo" aria-hidden="true">' + icon('arrow', 18) + '</span></a>';
     }
     $('hubList').innerHTML = html;
+    paintLivePrev(c, d);
     renderFull(c, d);
 
     // CTA · 햄버거 메뉴 — 본인 명함(수정 키 보유)이면 [✏️ 이 명함 수정하기]를 강조
@@ -1615,7 +1779,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('fsActs').innerHTML = acts.join('');
 
     // 링크허브 8개 — 4열 × 2줄 유리 아이콘 그리드 (누르면 기존과 동일하게 새 탭 이동)
-    var links = (c.links || []).filter(function (l) { return l && l.title && safeUrl(l.url); }).slice(0, 8);
+    var links = hubLinks(c, d);
     var lh = '';
     for (var i = 0; i < links.length; i++) {
       var l = links[i];
@@ -1968,6 +2132,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     formLinks.push(p.link);
     clearPendingLink();
     renderLinkList();
+    schedulePreview();
     $('lInTitle').focus();
     return true;
   }
@@ -2072,6 +2237,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     editingId = editing ? state.id : '';
     editingKey = editing ? state.key : '';
     setFormError('');
+    formTalkOn = c ? (c.talkOn !== false) : true;
+    $('fTalkUrl').value = c ? (c.talkUrl || '') : '';
+    paintTalkToggle();
+    makerOpen = true;
     $('fOrg').value = c ? (c.org || '') : '';
     $('fName').value = c ? (c.name || '') : '';
     $('fTitle').value = c ? (c.title || '') : '';
@@ -2128,6 +2297,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     } else if (vbtn && vbtn.parentNode) {
       vbtn.parentNode.removeChild(vbtn);
     }
+    render();                // 시트를 여는 순간 빈 폼 기준 실시간 미리보기로 전환(수정이면 같은 내용)
     $('makerMask').classList.add('open');
     document.body.style.overflow = 'hidden';
     $('makerSheet').scrollTop = 0;
@@ -2135,6 +2305,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function closeMaker() {
     $('makerMask').classList.remove('open');
     document.body.style.overflow = '';
+    makerOpen = false;
+    if (prevTimer) { clearTimeout(prevTimer); prevTimer = null; }
+    render();
     // 🔒 비밀 노트 버튼은 패널을 닫을 때도 DOM 에서 치운다(다음 수정 모드에서 다시 생성)
     var vl = document.getElementById('vaultLink');
     if (vl && vl.parentNode) vl.parentNode.removeChild(vl);
@@ -2171,6 +2344,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
           formPhoto = out;
           $('fPhotoUrl').value = '';
           renderPhPrev();
+          schedulePreview();
         } catch (e) { setFormError(t().errSave); }
       };
       img.onerror = function () { setFormError(t().errSave); };
@@ -2200,7 +2374,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       theme: state.theme,
       lang: state.lang,
       layout: layoutSel === 'full' ? 'full' : 'card',
-      links: links
+      links: links,
+      talkOn: formTalkOn,
+      talkUrl: normLinkUrl($('fTalkUrl').value)
     };
   }
 
@@ -2225,6 +2401,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       body = collectForm();
     }
     setFormError('');
+    // 💬 에볼브 톡 주소 — 비어 있으면 기본 ?fromCard={id} 자동 연결, 잘못된 주소는 저장 전에 안내하고 멈춘다
+    var tRaw = $('fTalkUrl').value.trim();
+    if (formTalkOn && tRaw && !normLinkUrl(tRaw)) { setFormError(d.errTalkUrl || ''); $('fTalkUrl').focus(); return; }
     // 배경 동영상 주소 — 비어 있으면 통과, https:// 아닌 주소는 저장 전에 안내하고 멈춘다
     var vRaw = $('fVideoUrl').value.trim();
     if (vRaw && !safeVideoUrl(vRaw)) { setFormError(d.errVideo || ''); $('fVideoUrl').focus(); return; }
@@ -2452,11 +2631,24 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
     // 사진
     $('phFile').addEventListener('change', function (e) { if (e.target.files && e.target.files[0]) readPhotoFile(e.target.files[0]); });
-    $('phDel').addEventListener('click', function () { formPhoto = ''; $('fPhotoUrl').value = ''; $('phFile').value = ''; renderPhPrev(); });
+    $('phDel').addEventListener('click', function () { formPhoto = ''; $('fPhotoUrl').value = ''; $('phFile').value = ''; renderPhPrev(); schedulePreview(); });
     $('fPhotoUrl').addEventListener('input', function () {
       var v = $('fPhotoUrl').value.trim();
-      if (!v) { if (/^data:image\//i.test(formPhoto)) return; formPhoto = ''; renderPhPrev(); return; }
-      if (/^https?:\/\//i.test(v)) { formPhoto = v; renderPhPrev(); }
+      if (!v) { if (/^data:image\//i.test(formPhoto)) return; formPhoto = ''; renderPhPrev(); schedulePreview(); return; }
+      if (/^https?:\/\//i.test(v)) { formPhoto = v; renderPhPrev(); schedulePreview(); }
+    });
+
+    // 💬 에볼브 톡 연결 ON/OFF 토글 + 내 에볼브 톡 주소 (실시간 미리보기)
+    $('fTalkToggle').addEventListener('click', function () {
+      formTalkOn = !formTalkOn;
+      paintTalkToggle();
+      setFormError('');
+      schedulePreview();
+    });
+    $('fTalkUrl').addEventListener('input', function () { setFormError(''); schedulePreview(); });
+    // 입력하는 그대로 카드 미리보기 실시간 반영 — 상호·이름·직함·태그라인·연락처
+    ['fOrg', 'fName', 'fTitle', 'fTag', 'fPhone', 'fEmail', 'fKakao'].forEach(function (id) {
+      $(id).addEventListener('input', function () { setFormError(''); schedulePreview(); });
     });
     // 배경 동영상 — [🎬 동영상 올리기] 직접 업로드 · 3D 크리스탈 큐브 원터치 프리셋 · 비우기
     $('fVideoUploadBtn').addEventListener('click', function () { if (!videoUploading) $('fVideoFile').click(); });
@@ -2486,7 +2678,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       var b = e.target.closest('[data-del]');
       if (!b) return;
       var i = parseInt(b.getAttribute('data-del'), 10);
-      if (i >= 0 && i < formLinks.length) { formLinks.splice(i, 1); renderLinkList(); }
+      if (i >= 0 && i < formLinks.length) { formLinks.splice(i, 1); renderLinkList(); schedulePreview(); }
     });
     ['lInTitle', 'lInUrl', 'lInDesc'].forEach(function (id) {
       $(id).addEventListener('input', function () { if (formLinks.length < 8) setLinkNote(''); });
