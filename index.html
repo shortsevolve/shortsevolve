@@ -375,7 +375,7 @@
     html[data-se-page="home"] .se-thbar--beads .se-thbtn{transition:none;}
     .oh-btn, .oh-check{transition:none;}
   }
-  /* ══ 🎭✨ GRAND PRE-OPEN · 2겹 오페라 벨벳 커튼 개막식 + 5초 2027 오프닝 (정식 대문 첫 방문자 · ?opening=1) ══ */
+  /* ══ 🎭✨ GRAND PRE-OPEN · 2겹 오페라 벨벳 커튼 개막식 + 5초 3D 모션 로고 1번 (정식 대문 첫 방문자 · ?opening=1) ══ */
   .goc{display:none;}
   html.go-active .goc{display:block;}
   html.go-active, html.go-active body{overflow:hidden !important;}
@@ -384,7 +384,7 @@
     transition:opacity .55s ease; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent;}
   html.go-fade .goc{opacity:0; pointer-events:none;}
 
-  /* ── 무대 + 5초 2027 실버 메탈 오프닝 영상 ── */
+  /* ── 무대 + 5초 3D 모션 로고 영상 (1번 · se_motion_logo_5s.mp4) ── */
   .goc-stage{position:absolute; inset:0; z-index:1; background:radial-gradient(82% 56% at 50% 42%, #1B181C 0%, #08080B 62%, #030304 100%);}
   .goc-video{position:absolute; inset:0; z-index:1; width:100%; height:100%; display:block; object-fit:contain; background:#000;}
 
@@ -523,11 +523,11 @@
 </head>
 <body>
 
-<!-- 🎭✨ GRAND PRE-OPEN · 2겹 오페라 벨벳 커튼 개막식 + 5초 2027 실버 메탈 오프닝 (첫 방문자 · ?opening=1 강제) -->
+<!-- 🎭✨ GRAND PRE-OPEN · 2겹 오페라 벨벳 커튼 개막식 + 5초 3D 모션 로고 1번 (첫 방문자 · ?opening=1 강제 · 2027 오프닝은 1/1 새해용으로 보관) -->
 <div class="goc" id="goc" role="dialog" aria-modal="true" aria-label="GRAND PRE-OPEN">
   <div class="goc-stage" aria-hidden="true"></div>
-  <video class="goc-video" id="gocVideo" playsinline muted preload="auto" poster="/deals/seller/media/poster_opening.jpg" disablepictureinpicture>
-    <source src="/deals/seller/media/se_opening_5s.mp4" type="video/mp4">
+  <video class="goc-video" id="gocVideo" playsinline muted preload="auto" poster="/deals/seller/media/poster_motion_logo.jpg" disablepictureinpicture>
+    <source src="/deals/seller/media/se_motion_logo_5s.mp4" type="video/mp4">
   </video>
   <div class="goc-curtain" aria-hidden="true">
     <div class="goc-panel goc-red-l"></div>
@@ -987,7 +987,7 @@
   });
 
 
-  /* ── 🎭✨ GRAND PRE-OPEN · 2겹 오페라 벨벳 커튼 개막식 + 5초 2027 오프닝 + 재방문 자동 스킵 ── */
+  /* ── 🎭✨ GRAND PRE-OPEN · 2겹 오페라 벨벳 커튼 개막식 + 5초 3D 모션 로고 1번 + 재방문 자동 스킵 ── */
   var GO_KEY = 'se_grand_opening_seen_v1';
   var goEl = $('goc'), goVideo = $('gocVideo'), goEnter = $('gocEnter'), goSkip = $('gocSkip'), goSound = $('gocSound'), goSoundLb = $('gocSoundLb');
   var goStarted = false, goFinished = false, goSoundOn = false, goFallback = 0;
