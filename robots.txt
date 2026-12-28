@@ -1,8 +1,13 @@
-# 쇼츠 에볼브 공식 사이트 — 검색엔진과 AI 검색 모두 허용
+# 쇼츠 에볼브 공식 사이트 — 검색엔진과 AI 검색 모두 허용 (2026-12-28 · 신상 3종 정식 짧은 URL /crystal/ · /talk/ · /logo/ 개방)
 # Shorts Evolve official site — crawlers and AI answer engines are welcome.
 # LLM index: https://shortsevolve.com/llms.txt
 User-agent: *
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 Disallow: /deals/seller/note/
@@ -10,87 +15,172 @@ Disallow: /deals/seller/note/
 # AI 검색 크롤러 (ChatGPT·클로드·퍼플렉시티·제미나이)
 User-agent: GPTBot
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: OAI-SearchBot
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: ChatGPT-User
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: ClaudeBot
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: Claude-SearchBot
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: Claude-User
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: Claude-Web
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: anthropic-ai
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: PerplexityBot
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: Perplexity-User
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: Google-Extended
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: Bingbot
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: Applebot-Extended
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: CCBot
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: meta-externalagent
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 # 국내 검색
 User-agent: Yeti
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 
 User-agent: Daum
 Allow: /
+Allow: /crystal/
+Allow: /talk/
+Allow: /logo/
+Allow: /deals/
+Allow: /check/
 Disallow: /_wip_v2/
 Disallow: /_se_admin_vault_4f9a2c/
 

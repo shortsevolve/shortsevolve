@@ -1,5 +1,5 @@
 /* ── 쇼츠 에볼브 ?ref= 추천인 30일 자동 보관 (se_ref_partner) ──
-   · 모든 진입점(/, /check/, /_wip_v2/crystal/, /_wip_v2/live/, /deals/seller/ 등)에서 맨 먼저 실행
+   · 모든 진입점(/, /check/, /crystal/, /talk/, /deals/seller/ 등)에서 맨 먼저 실행
    · URL의 ?ref=값을 정리해 localStorage se_ref_partner 에 저장 (만료 30일 = se_ref_partner_exp)
    · 상담·신청·채팅 전송 시 window.seGetRef() 로 값을 읽어 함께 첨부
    · 외부 링크에 추천인을 이어 붙일 때는 window.seRefAppend(url) 사용 */

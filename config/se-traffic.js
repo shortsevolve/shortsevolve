@@ -1,5 +1,5 @@
 /* ── 쇼츠 에볼브 경량 유입 · 이탈 트래커 (se-traffic.js · 2026-12-28) ──────────────
-   · 5개 입구 페이지에서만 동작: '/', '/check/', '/_wip_v2/crystal/', '/_wip_v2/live/', '/deals/seller/'
+   · 입구 페이지에서만 동작: '/', '/check/', '/crystal/', '/talk/', '/logo/', '/deals/', '/deals/seller/' (+ 구 주소)
    · 보내는 것 (POST {worker}/track · 원가 0원 · 개인정보 0 — 무작위 방문자 ID만):
        view           입장 — 같은 탭에서 같은 페이지는 1회(sessionStorage)
        engage         체험/진단 실행 — /check/ 5축 점검, 크리스탈 만들기 열기, 에볼브 톡 첫 대화, 파트너 신청
@@ -15,7 +15,7 @@
 
   var EP = (typeof window.SE_AI_ENDPOINT === 'string' && window.SE_AI_ENDPOINT) || 'https://se-chatbot-ai.shortsevolve-ai.workers.dev';
   EP = String(EP).replace(/\/+$/, '');
-  var PAGES = { '/': 1, '/check/': 1, '/_wip_v2/crystal/': 1, '/_wip_v2/live/': 1, '/deals/seller/': 1 };
+  var PAGES = { '/': 1, '/check/': 1, '/crystal/': 1, '/talk/': 1, '/logo/': 1, '/deals/': 1, '/deals/seller/': 1, '/_wip_v2/crystal/': 1, '/_wip_v2/live/': 1 };
 
   function currentPage() {
     var p = String(location.pathname || '/').toLowerCase();
@@ -29,6 +29,10 @@
   /* 체험/진단 실행 트리거 — 페이지별 핵심 버튼 */
   var ENGAGE_SEL = {
     '/check/': '#runBtn, #tryExample',
+    '/crystal/': '#makerBottom, #menuMake, #menuEdit, #stepsMake, #priceCta, #mkBarBtn',
+    '/talk/': '#sendBtn, #newChatBtn',
+    '/logo/': '#submitBtn, #payHave, #payStore',
+    '/deals/': '#p1 .cta, #p2 .cta, #p3 .cta, #seller .cta, .checkline',
     '/_wip_v2/crystal/': '#makerBottom, #menuMake, #menuEdit, #stepsMake, #priceCta',
     '/_wip_v2/live/': '#sendBtn, #newChatBtn',
     '/deals/seller/': '#aBtn'
@@ -153,7 +157,7 @@
   }, true);
 
   /* 폼 전송(진단 실행·채팅 전송·파트너 신청)도 체험으로 */
-  if (PAGE === '/check/' || PAGE === '/_wip_v2/live/' || PAGE === '/deals/seller/') {
+  if (PAGE === '/check/' || PAGE === '/talk/' || PAGE === '/_wip_v2/live/' || PAGE === '/deals/seller/') {
     document.addEventListener('submit', function () { sendEngage(); }, true);
   }
 

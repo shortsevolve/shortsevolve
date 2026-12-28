@@ -23,6 +23,72 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://shortsevolve.com/crystal/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/crystal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/crystal/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/crystal/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/crystal/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/crystal/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/crystal/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/crystal/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/crystal/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/crystal/?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/crystal/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/crystal/?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/crystal/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/crystal/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shortsevolve.com/crystal/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/crystal/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/crystal/"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://shortsevolve.com/talk/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/talk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/talk/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/talk/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/talk/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/talk/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/talk/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/talk/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/talk/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/talk/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/talk/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/talk/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/talk/?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/talk/?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/talk/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/talk/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/talk/"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://shortsevolve.com/logo/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/logo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/logo/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/logo/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/logo/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/logo/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/logo/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/logo/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/logo/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/logo/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/logo/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/logo/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/logo/?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/logo/?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/logo/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/logo/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/logo/"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://shortsevolve.com/rescue/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/rescue/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/rescue/?lang=en"/>
@@ -45,50 +111,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://shortsevolve.com/chatbot/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/chatbot/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/chatbot/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/chatbot/?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/chatbot/?lang=zh"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/chatbot/?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/chatbot/?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/chatbot/?lang=hi"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/chatbot/?lang=de"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/chatbot/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/chatbot/?lang=pt"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/chatbot/?lang=it"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/chatbot/?lang=th"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/chatbot/?lang=id"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/chatbot/?lang=vi"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/chatbot/?lang=nl"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/chatbot/"/>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/free/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/free/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/free/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/free/?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/free/?lang=zh"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/free/?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/free/?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/free/?lang=hi"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/free/?lang=de"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/free/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/free/?lang=pt"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/free/?lang=it"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/free/?lang=th"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/free/?lang=id"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/free/?lang=vi"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/free/?lang=nl"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/free/"/>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
     <loc>https://shortsevolve.com/builder/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/builder/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/builder/"/>
@@ -101,7 +123,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/check/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/global/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/check/"/>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -122,12 +144,6 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://shortsevolve.com/hub/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://shortsevolve.com/hospital/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -144,12 +160,6 @@
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/card/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shortsevolve.com/card/hospital/</loc>
@@ -503,331 +513,23 @@
   <url>
     <loc>https://shortsevolve.com/deals/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/en/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/nl/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/ja/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/zh/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/es/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/fr/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/hi/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/de/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/ar/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/pt/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/it/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/th/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/id/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/deals/vi/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/deals/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/zh/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/fr/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/hi/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/de/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/ar/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/pt/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/it/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/th/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/id/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/vi/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/en/"/>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/deals/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shortsevolve.com/deals/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://shortsevolve.com/deals/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://shortsevolve.com/deals/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shortsevolve.com/deals/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://shortsevolve.com/deals/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shortsevolve.com/deals/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shortsevolve.com/deals/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://shortsevolve.com/deals/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://shortsevolve.com/deals/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://shortsevolve.com/deals/?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://shortsevolve.com/deals/?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://shortsevolve.com/deals/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://shortsevolve.com/deals/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/deals/"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>

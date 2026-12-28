@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="ko" dir="ltr" data-theme="deep">
+<head>
+<meta charset="utf-8">
+<script src="/config/se-ref.js?v=20261228a"></script>
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://shortsevolve.com/logo/">
+<meta property="og:url" content="https://shortsevolve.com/logo/">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="themeColor" content="#04180f">
+<meta name="description" id="metaDesc" content="브랜드명·업종만 적고 로고를 올리면 전용 로고와 5초 3D 모션 로고를 신청할 수 있어요. 정식 대행 100,000원 → AI 특가 10,000원 · 7일 내 무료 수정 · 안 되면 100% 환불 가능.">
+<title id="pageTitle">전용 로고 + 5초 3D 모션 로고 | 쇼츠 에볼브</title>
+
+<!-- PWA · 폰 홈 화면에 앱으로 깔기 (Logo Studio) -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Logo Studio">
+<meta name="application-name" content="Logo Studio">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/logo/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/logo/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/logo/assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/logo/assets/apple-touch-icon.png">
+<link rel="preload" href="/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
+
+<script>
+/* PWA (2026-12-28) — 네이티브 설치 창(beforeinstallprompt) 미리 잡아 두고, 서비스 워커를 등록한다 */
+window.__seInstallPrompt = null;
+window.__seLogoInstalled = false;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__seInstallPrompt = e; if (window.__seLogoSyncInstall) window.__seLogoSyncInstall(); });
+window.addEventListener('appinstalled', function () { window.__seInstallPrompt = null; window.__seLogoInstalled = true; if (window.__seLogoSyncInstall) window.__seLogoSyncInstall(); });
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    try { navigator.serviceWorker.register('/logo/sw.js', { scope: '/logo/' }).catch(function () {}); } catch (e) {}
+  });
+})();
+</script>
+<style>
+  @font-face{
+    font-family: 'Pretendard';
+    src: url('/crystal/assets/pretendard.woff2') format('woff2');
+    font-weight: 45 920;
+    font-style: normal;
+    font-display: swap;
+  }
+  /* ═══════════ 전용 로고 + 5초 3D 모션 로고 (_wip_v2/logo/) — 2026-12-28 ═══════════
+     4색 원형 구슬 테마(연한 그린·딥 그린·크림 골드·연한 핑크) · 15개국어 · PWA 앱 설치
+     브랜드명·업종 입력 + 로고 이미지 업로드(선택) + 5초 샘플 미리보기 + 제작 메모 → 신청·결제(네이버페이 10,000원) */
+  :root{
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans Thai", "Noto Sans Arabic", "Noto Sans Devanagari", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --maxw: 600px;
+  }
+  html[data-theme="deep"]{
+    color-scheme: dark;
+    --bg:#04180f; --bg2:#06231c; --glow:rgba(233,197,106,.16);
+    --card:#0b2a20; --card2:#0e3a2c;
+    --ink:#f2fbf6; --ink2:#d2e7dc; --mut:#9dbfb0; --faint:#7a9e8e;
+    --line:rgba(233,197,106,.24); --line2:rgba(233,197,106,.14);
+    --brand:#E9C56A; --brand2:#C29A3B; --on-brand:#14260f;
+    --accent:#34D399; --accent2:#E9C56A;
+    --input:#08201a; --input-brd:rgba(233,197,106,.42);
+    --shadow:0 16px 40px rgba(0,0,0,.36); --topbar:rgba(4,24,15,.88);
+    --chip:rgba(255,255,255,.05); --mask:rgba(2,10,7,.72);
+    --ok:#7DE3B4; --err:#FF9B8A;
+    --cta1:#E9C56A; --cta2:#C29A3B; --cta-ink:#14260f;
+    --hero-glow:rgba(233,197,106,.22);
+  }
+  html[data-theme="light"]{
+    color-scheme: light;
+    --bg:#F1F8F5; --bg2:#E6F1EC; --glow:rgba(14,138,99,.12);
+    --card:#FFFFFF; --card2:#F3FAF7;
+    --ink:#0D211B; --ink2:#26453A; --mut:#5B7269; --faint:#8AA198;
+    --line:rgba(13,33,27,.14); --line2:rgba(13,33,27,.09);
+    --brand:#0E7A5A; --brand2:#0B5C44; --on-brand:#FFFFFF;
+    --accent:#0E8A63; --accent2:#34D399;
+    --input:#FFFFFF; --input-brd:rgba(14,122,90,.4);
+    --shadow:0 14px 34px rgba(11,47,36,.10); --topbar:rgba(255,255,255,.9);
+    --chip:#F4F9F7; --mask:rgba(6,30,22,.55);
+    --ok:#0B7A52; --err:#B42318;
+    --cta1:#0E8A63; --cta2:#0B6B4F; --cta-ink:#FFFFFF;
+    --hero-glow:rgba(52,211,153,.18);
+  }
+  html[data-theme="cream"]{
+    color-scheme: light;
+    --bg:#FBF5E8; --bg2:#F6ECD7; --glow:rgba(200,150,62,.18);
+    --card:#FFFDF7; --card2:#FBF3E2;
+    --ink:#2B2113; --ink2:#4A3A24; --mut:#7A6440; --faint:#9C8A6A;
+    --line:rgba(140,98,24,.24); --line2:rgba(140,98,24,.14);
+    --brand:#8C6218; --brand2:#6F4C12; --on-brand:#FFFBF0;
+    --accent:#8C6218; --accent2:#E5C76B;
+    --input:#FFFDF7; --input-brd:rgba(140,98,24,.45);
+    --shadow:0 14px 34px rgba(90,62,14,.14); --topbar:rgba(251,245,232,.92);
+    --chip:#F8F0DD; --mask:rgba(40,26,6,.55);
+    --ok:#3F6B1E; --err:#B03A22;
+    --cta1:#8C6218; --cta2:#6F4C12; --cta-ink:#FFFBF0;
+    --hero-glow:rgba(229,199,107,.30);
+  }
+  html[data-theme="pink"]{
+    color-scheme: light;
+    --bg:#FDF3F5; --bg2:#FAE8EC; --glow:rgba(210,106,142,.16);
+    --card:#FFFBFB; --card2:#FCE9EF;
+    --ink:#3B1F2B; --ink2:#5A3040; --mut:#7E5966; --faint:#A98B96;
+    --line:rgba(168,69,106,.24); --line2:rgba(168,69,106,.14);
+    --brand:#A8456A; --brand2:#8E3A5F; --on-brand:#FFF7FA;
+    --accent:#A8456A; --accent2:#F6A9C6;
+    --input:#FFFFFF; --input-brd:rgba(168,69,106,.42);
+    --shadow:0 14px 34px rgba(120,30,60,.12); --topbar:rgba(253,243,245,.92);
+    --chip:#FCEFF2; --mask:rgba(48,12,24,.55);
+    --ok:#3F6B4E; --err:#B03A55;
+    --cta1:#A8456A; --cta2:#8E3A5F; --cta-ink:#FFF7FA;
+    --hero-glow:rgba(246,169,198,.30);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; padding:0; max-width:100%; overflow-x:clip;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font); color:var(--ink); min-height:100vh; font-size:14px; line-height:1.62;
+    background:radial-gradient(110% 60% at 50% -6%, var(--glow), transparent 60%), linear-gradient(170deg, var(--bg) 0%, var(--bg2) 65%, var(--bg) 100%);
+    -webkit-text-size-adjust:100%; word-break:keep-all; overflow-wrap:anywhere; letter-spacing:-.01em; -webkit-font-smoothing:antialiased;
+  }
+  button,input,select,textarea{font-family:inherit;}
+  button{cursor:pointer;}
+  [hidden]{display:none !important;}
+  .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+  a{color:inherit;}
+
+  /* ── 상단 헤더: 브랜드 · [📱 앱으로 깔기] · 언어 ── */
+  .top{position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px calc(9px + env(safe-area-inset-top,0px)); background:var(--topbar); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line2);}
+  .brand{display:inline-flex; align-items:center; gap:8px; min-width:0; text-decoration:none;}
+  .mk{flex:0 0 auto; display:inline-flex; width:30px; height:30px; border-radius:10px; background:linear-gradient(145deg,var(--card2),var(--card)); border:1.5px solid var(--brand); color:var(--brand); font-family:Georgia,'Times New Roman',serif; font-size:12px; font-weight:700; align-items:center; justify-content:center; letter-spacing:.01em;}
+  .bn{font-size:12.5px; font-weight:850; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .top-acts{display:flex; align-items:center; gap:6px; flex:0 0 auto;}
+  .inst-btn{display:inline-flex; align-items:center; gap:4px; min-height:32px; padding:4px 10px; border-radius:999px; border:1.5px solid var(--brand); background:var(--chip); color:var(--brand); font-size:10.5px; font-weight:850; line-height:1.2; white-space:nowrap;}
+  .inst-btn:active{transform:scale(.97);}
+  .lang{display:inline-flex; align-items:center;}
+  .lang select{appearance:none; -webkit-appearance:none; border:1px solid var(--line); background:var(--card); color:var(--mut); border-radius:999px; padding:6px 22px 6px 10px; font-size:10.5px; font-weight:700; max-width:86px; text-overflow:ellipsis; background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%); background-position:calc(100% - 12px) 50%, calc(100% - 8px) 50%; background-size:4px 4px, 4px 4px; background-repeat:no-repeat;}
+  .lang select option{color:#0B1210; background:#FFFFFF;}
+  .lang select:focus{outline:none; border-color:var(--brand);}
+
+  /* ── 4색 원형 구슬 테마 스위치 ── */
+  .thbar{display:flex; justify-content:center; align-items:center; padding:10px 10px 2px;}
+  .thpill{display:inline-flex; align-items:center; justify-content:center; gap:11px; flex-wrap:nowrap; padding:5px 14px; border-radius:999px; background:var(--card); border:1px solid var(--line); box-shadow:0 6px 18px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.25);}
+  .thbtn{position:relative; display:inline-block; flex:0 0 auto; width:26px; height:26px; min-height:26px; margin:0; padding:0; border-radius:50%; border:2px solid rgba(255,255,255,.9); background:var(--bead-bg,none); box-shadow:0 3px 8px rgba(0,0,0,.16), inset 0 2px 3px rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.12); font-size:0; line-height:0; color:transparent; cursor:pointer; -webkit-appearance:none; appearance:none; overflow:visible; transition:transform .16s ease, box-shadow .16s ease;}
+  .thbtn[data-theme-btn="light"]{--bead-bg:linear-gradient(140deg,#EAF8F1,#8FE0BE 55%,#9FD4FF);}
+  .thbtn[data-theme-btn="deep"]{--bead-bg:linear-gradient(140deg,#0E6B52,#052019 55%,#0B4E5A);}
+  .thbtn[data-theme-btn="cream"]{--bead-bg:linear-gradient(140deg,#FBF4E3,#E5C76B 55%,#C8963E);}
+  .thbtn[data-theme-btn="pink"]{--bead-bg:linear-gradient(140deg,#FDF2F6,#F6A9C6 55%,#D9A6F0);}
+  .thbtn:hover{transform:scale(1.08);}
+  .thbtn:active{transform:scale(.96);}
+  .thbtn[aria-pressed="true"]{border-color:#fff; box-shadow:0 0 0 2px var(--card), 0 0 0 3.5px var(--brand), 0 4px 12px rgba(0,0,0,.16);}
+  .thbtn:focus-visible{outline:2px solid var(--brand); outline-offset:3px;}
+  @media(prefers-reduced-motion:reduce){.thbtn{transition:none;}}
+
+  /* ── 명함(fromCard)에서 들어온 손님에게만: 크리스탈 명함으로 돌아가기 바 ── */
+  .cardbar{max-width:var(--maxw); margin:0 auto; padding:8px 14px 0;}
+  .cardback{display:inline-flex; align-items:center; gap:5px; min-height:32px; padding:3px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--brand); font-size:11px; font-weight:800; line-height:1.2; text-decoration:none; white-space:nowrap;}
+
+  /* ── 본문 ── */
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:8px 14px 30px;}
+  .hero{text-align:center; padding:14px 4px 8px;}
+  .kicker{display:inline-block; margin:0 0 8px; padding:4px 12px; border-radius:999px; border:1px solid var(--line); background:var(--chip); color:var(--brand); font-size:10.5px; font-weight:850; letter-spacing:.03em; line-height:1.35;}
+  .hero h1{margin:0 0 8px; font-size:clamp(22px, 6.6vw, 30px); font-weight:900; line-height:1.24; letter-spacing:-.03em; word-break:keep-all; text-wrap:balance;}
+  .hero .sub{margin:0 auto 12px; max-width:460px; font-size:13px; color:var(--mut); line-height:1.6; word-break:keep-all;}
+  .pricebox{display:flex; flex-direction:column; align-items:center; gap:3px; margin:0 auto; padding:12px 14px; max-width:460px; border-radius:18px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);}
+  .price-now{font-size:32px; font-weight:900; line-height:1.1; letter-spacing:-.03em; color:var(--brand);}
+  .price-old{font-size:11.5px; font-weight:750; color:var(--ink2); line-height:1.45;}
+  .price-line{font-size:10.5px; color:var(--mut); line-height:1.45;}
+
+  .card{margin-top:14px; padding:16px 15px; border-radius:20px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);}
+  .card h2{margin:0 0 6px; font-size:16.5px; font-weight:900; line-height:1.3; letter-spacing:-.02em;}
+  .sec-hd{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+  .sec-hd h2{margin:0;}
+  .badge{display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; background:var(--chip); border:1px solid var(--line); color:var(--brand); font-size:10px; font-weight:800; white-space:nowrap;}
+  .sec-sub{margin:0 0 10px; font-size:12px; color:var(--mut); line-height:1.55;}
+  .kicker-sm{display:inline-block; margin:0 0 4px; font-size:10px; font-weight:850; letter-spacing:.12em; text-transform:uppercase; color:var(--brand);}
+
+  /* ── 5초 샘플 미리보기 ── */
+  .sample-stage{position:relative; display:flex; justify-content:center; margin:6px 0 12px;}
+  .video-wrap{position:relative; width:min(58vw, 226px); aspect-ratio:9/16; border-radius:20px; overflow:hidden; border:1px solid var(--line); background:#04150f; box-shadow:0 18px 40px rgba(0,0,0,.32);}
+  .video-wrap video{display:block; width:100%; height:100%; object-fit:cover; background:#04150f;}
+  .snd{position:absolute; inset-inline-end:8px; bottom:8px; z-index:2; min-height:30px; padding:4px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.4); background:rgba(6,22,16,.62); color:#fff; font-size:10px; font-weight:800; line-height:1.2; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
+  .snd:active{transform:scale(.96);}
+  .sample-tabs{display:flex; gap:7px; justify-content:center; flex-wrap:wrap;}
+  .stab{min-height:34px; padding:5px 11px; border-radius:999px; border:1px solid var(--line); background:var(--chip); color:var(--ink2); font-size:11px; font-weight:800; line-height:1.25;}
+  .stab[aria-pressed="true"]{border-color:var(--brand); background:var(--card2); color:var(--brand); box-shadow:inset 0 0 0 1px var(--brand);}
+
+  /* ── 신청서 ── */
+  .fl{display:block; margin:11px 0 5px; font-size:12px; font-weight:850; color:var(--ink2);}
+  .fld{width:100%; min-height:46px; padding:10px 13px; border-radius:14px; border:1px solid var(--input-brd); background:var(--input); color:var(--ink); font-size:15px; line-height:1.45; outline:none;}
+  .fld::placeholder{color:var(--faint); opacity:.9;}
+  .fld:focus{border-color:var(--brand); box-shadow:0 0 0 3px var(--hero-glow);}
+  textarea.fld{min-height:84px; resize:vertical;}
+  .logo-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .pick-btn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:40px; padding:6px 13px; border-radius:12px; border:1.5px dashed var(--brand); background:var(--chip); color:var(--brand); font-size:12px; font-weight:850;}
+  .pick-del{min-height:38px; padding:5px 12px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--mut); font-size:11.5px; font-weight:800;}
+  .logo-prev{display:flex; align-items:center; gap:10px; margin-top:8px; padding:8px 10px; border-radius:14px; background:var(--chip); border:1px solid var(--line);}
+  .logo-prev img{width:52px; height:52px; object-fit:contain; border-radius:10px; background:#fff; border:1px solid var(--line); flex:0 0 auto;}
+  .logo-name{min-width:0; font-size:11.5px; color:var(--ink2); font-weight:750; overflow-wrap:anywhere;}
+  .hint{margin:7px 0 0; font-size:11px; color:var(--mut); line-height:1.5;}
+  .logo-up{margin:8px 0 0; padding:8px 11px; border-radius:12px; border:1px solid var(--line); background:var(--chip); font-size:11.5px; font-weight:800; line-height:1.45; color:var(--ink2); word-break:keep-all;}
+  .logo-up.busy{color:var(--brand); border-color:var(--brand);}
+  .logo-up.ok{color:var(--ok); border-color:var(--ok);}
+  .logo-up.err{color:var(--err); border-color:var(--err);}
+  .sample-note{margin:8px 0 0; font-size:11px; color:var(--mut); line-height:1.5; text-align:center; word-break:keep-all;}
+  .err{margin:8px 0 0; min-height:1.1em; font-size:11.5px; font-weight:800; color:var(--err); line-height:1.45;}
+  .cta{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:54px; margin-top:10px; padding:8px 12px; border-radius:16px; border:0; background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-size:15.5px; font-weight:900; letter-spacing:-.01em; box-shadow:0 12px 28px var(--hero-glow);}
+  .cta:active{transform:scale(.985);}
+  .cta b{font-weight:900;}
+  .note{margin:8px 0 0; font-size:10.5px; color:var(--mut); line-height:1.5; text-align:center;}
+
+  /* ── 받는 파일 · 진행 순서 ── */
+  .info h2{font-size:14px; margin:0 0 7px;}
+  .inc-list{list-style:none; margin:0; padding:0; display:grid; gap:6px;}
+  .inc-list li{display:flex; align-items:flex-start; gap:7px; font-size:12.5px; color:var(--ink2); line-height:1.5;}
+  .inc-list li i{flex:0 0 auto; font-style:normal; color:var(--accent); font-weight:900;}
+  .info hr{border:0; border-top:1px solid var(--line2); margin:13px 0;}
+  .step-list{list-style:none; margin:0; padding:0; display:grid; gap:6px;}
+  .step-list li{display:flex; align-items:flex-start; gap:8px; font-size:12.5px; color:var(--ink2); line-height:1.5;}
+  .step-list li b{flex:0 0 auto; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; background:var(--brand); color:var(--on-brand); font-size:10.5px; font-weight:900; line-height:1;}
+
+  /* ── 접수 완료 패널 ── */
+  .done{text-align:start;}
+  .done-badge{display:inline-flex; align-items:center; gap:5px; padding:3px 11px; border-radius:999px; background:var(--brand); color:var(--on-brand); font-size:10.5px; font-weight:900; letter-spacing:.02em;}
+  .done h2{margin:9px 0 5px; font-size:19px;}
+  .sum{margin:10px 0 0; padding:0; display:grid; gap:0; border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  .sum > div{display:flex; justify-content:space-between; gap:10px; padding:8px 11px; border-top:1px solid var(--line2); font-size:12px;}
+  .sum > div:first-child{border-top:0;}
+  .sum dt{flex:0 0 auto; color:var(--mut); font-weight:750;}
+  .sum dd{margin:0; min-width:0; text-align:end; font-weight:800; color:var(--ink); overflow-wrap:anywhere;}
+  .mail-link{display:flex; align-items:center; justify-content:center; min-height:44px; margin-top:9px; border-radius:13px; border:1.5px solid var(--brand); background:var(--chip); color:var(--brand); font-size:12.5px; font-weight:850; text-decoration:none; text-align:center; padding:6px 10px;}
+  .ghost{display:flex; align-items:center; justify-content:center; width:100%; min-height:42px; margin-top:8px; border-radius:13px; border:1px solid var(--line); background:transparent; color:var(--mut); font-size:12px; font-weight:800;}
+
+  /* ── 푸터 ── */
+  .foot{margin:18px auto 0; padding:0 6px; text-align:center; font-size:11px; color:var(--faint); line-height:1.7;}
+  .foot a{color:var(--mut); text-decoration:underline; text-underline-offset:3px;}
+  .foot .sep{opacity:.45; margin:0 4px;}
+
+  /* ── 모달 ── */
+  .modal{position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; padding:16px; background:var(--mask);}
+  .sheet{width:min(400px,100%); max-height:90svh; overflow-y:auto; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:22px; padding:20px 17px 15px; box-shadow:0 24px 60px -20px rgba(0,0,0,.55); text-align:center;}
+  .sheet-kicker{font-size:10px; font-weight:850; letter-spacing:.16em; text-transform:uppercase; color:var(--brand);}
+  .sheet h3{margin:5px 0 6px; font-size:19px; font-weight:900; line-height:1.28; letter-spacing:-.02em;}
+  .msub{margin:0 0 12px; font-size:12.5px; color:var(--mut); line-height:1.55;}
+  .payterms{margin:10px 0 0; font-size:10.5px; font-weight:700; line-height:1.45; color:var(--mut); text-align:center; word-break:keep-all;}
+  .btn-close{display:block; width:100%; min-height:44px; margin-top:10px; border-radius:13px; border:1px solid var(--line); background:transparent; color:var(--mut); font-size:12.5px; font-weight:800;}
+
+  /* 설치 안내 모달 */
+  .btn-inst-now{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:50px; margin:0 0 10px; border:0; border-radius:15px; background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-size:14px; font-weight:900; box-shadow:0 12px 26px var(--hero-glow);}
+  .inst-howto{margin:0 0 10px; padding:10px 12px; border-radius:13px; background:var(--chip); border:1px solid var(--line); font-size:11.5px; color:var(--mut); line-height:1.5; text-align:start;}
+  .inst-list{display:flex; flex-direction:column; gap:7px; text-align:start;}
+  .inst-row{display:flex; align-items:flex-start; gap:10px; padding:10px 11px; border-radius:15px; background:var(--chip); border:1px solid var(--line);}
+  .inst-ic{flex:none; width:34px; height:34px; border-radius:11px; background:#fff; border:1px solid var(--line); display:grid; place-items:center; font-size:17px; line-height:1;}
+  .inst-t{font-size:12.5px; font-weight:850; line-height:1.3;}
+  .inst-d{font-size:11.5px; color:var(--mut); line-height:1.45; margin-top:1px;}
+
+  /* 결제 모달 */
+  .pay-ref{margin:-4px 0 9px; padding:7px 10px; border-radius:12px; background:var(--chip); border:1px dashed var(--brand); color:var(--brand); font-size:11px; font-weight:800; line-height:1.4; text-align:center; overflow-wrap:anywhere;}
+  .pay-store{display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; padding:8px 10px; border-radius:15px; background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-size:14px; font-weight:900; line-height:1.25; text-decoration:none; text-align:center; box-shadow:0 12px 28px var(--hero-glow);}
+  .pay-store:active{transform:scale(.985);}
+  .pay-have{display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; margin-top:8px; padding:6px 10px; border-radius:14px; border:1.5px solid var(--brand); background:var(--chip); color:var(--brand); font-size:12.5px; font-weight:850; line-height:1.25;}
+  .pay-order{margin-top:10px; padding:10px 11px; border-radius:14px; background:var(--chip); border:1px solid var(--line); text-align:start;}
+  .pay-note{margin:0 0 6px; font-size:11px; color:var(--mut); line-height:1.45;}
+  .pay-msg{margin:6px 0 0; min-height:1.1em; font-size:11.5px; font-weight:800; color:var(--ok); line-height:1.4;}
+  .pay-msg.err{color:var(--err);}
+  .pay-ok{display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; margin-top:6px; border:0; border-radius:12px; background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-size:13px; font-weight:900;}
+
+  /* 토스트 */
+  .toast{position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%) translateY(12px); z-index:80; max-width:calc(100vw - 30px); padding:10px 15px; border-radius:999px; background:#0b1f18; color:#F2FBF6; border:1px solid var(--brand); font-size:12px; font-weight:800; box-shadow:0 10px 30px rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease; text-align:center;}
+  .toast.is-on{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  html[dir="rtl"] .hero, html[dir="rtl"] .sheet{text-align:center;}
+  html[dir="rtl"] .fl, html[dir="rtl"] .hint, html[dir="rtl"] .note, html[dir="rtl"] .pay-note, html[dir="rtl"] .inst-d, html[dir="rtl"] .inst-t, html[dir="rtl"] .inst-howto{text-align:right;}
+  html[dir="rtl"] .sum dd{text-align:left;}
+
+  @media(max-width:380px){
+    .bn{font-size:11.5px;}
+    .inst-btn{font-size:10px; padding:4px 8px;}
+    .lang select{max-width:76px; padding:6px 19px 6px 8px; font-size:10px;}
+    .thpill{gap:9px; padding:5px 12px;}
+    .thbtn{width:24px; height:24px; min-height:24px;}
+    .card{padding:14px 12px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="/logo/" aria-label="Logo Studio">
+    <span class="mk" aria-hidden="true">SE</span>
+    <span class="bn" data-i18n="brandName">로고 스튜디오</span>
+  </a>
+  <div class="top-acts">
+    <button type="button" class="inst-btn" id="installBtn"><span data-i18n="installBtn">📱 앱으로 깔기</span></button>
+    <label class="lang">
+      <span class="sr-only" data-i18n="langAria">언어 선택</span>
+      <select id="langSel" data-i18n-aria="langAria" aria-label="언어 선택">
+        <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="pt">Português</option><option value="it">Italiano</option><option value="th">ไทย</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="nl">Nederlands</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<!-- 4색 원형 구슬 테마 스위치: 연한 그린 · 딥 그린(기본) · 크림 골드 · 연한 핑크 -->
+<div class="thbar" id="thBar" role="group" aria-label="화면 색 테마" data-i18n-aria="themeAria">
+  <span class="thpill">
+    <button type="button" class="thbtn" data-theme-btn="light" aria-pressed="false" aria-label="연한 그린" data-i18n-aria="thLight"></button>
+    <button type="button" class="thbtn" data-theme-btn="deep" aria-pressed="true" aria-label="딥 그린" data-i18n-aria="thDeep"></button>
+    <button type="button" class="thbtn" data-theme-btn="cream" aria-pressed="false" aria-label="크림 골드" data-i18n-aria="thCream"></button>
+    <button type="button" class="thbtn" data-theme-btn="pink" aria-pressed="false" aria-label="연한 핑크" data-i18n-aria="thPink"></button>
+  </span>
+</div>
+
+<!-- 명함(fromCard)에서 들어온 손님에게만: 크리스탈 명함으로 돌아가기 -->
+<div class="cardbar" id="cardBar" hidden>
+  <a class="cardback" id="backCardBtn" href="/crystal/"><span aria-hidden="true">←</span> <span data-i18n="backToCard">명함으로 돌아가기</span></a>
+</div>
+
+<main class="wrap">
+  <!-- ══ 히어로 ══ -->
+  <section class="hero">
+    <p class="kicker" data-i18n="heroKicker">C-7 · 전용 로고 + 5초 3D 모션 로고</p>
+    <h1 data-i18n="heroTitle">내 로고가 5초 만에 3D로 살아 움직입니다</h1>
+    <p class="sub" data-i18n="heroSub">브랜드명과 업종만 적고 로고를 올리면, 전용 로고와 5초 3D 모션 로고를 신청할 수 있어요.</p>
+    <div class="pricebox">
+      <b class="price-now" id="priceNow" data-i18n="priceNow">10,000원</b>
+      <span class="price-old" data-i18n="priceOld">정식 대행 100,000원 → AI 1/10 특가 · 부가세 포함</span>
+      <span class="price-line" data-i18n="priceLine">1회 결제 · 평생 소장 · 7일 내 무료 수정 · 안 되면 100% 환불 가능</span>
+    </div>
+  </section>
+
+  <!-- ══ 5초 3D 모션 로고 샘플 미리보기 ══ -->
+  <section class="card" id="sampleCard" aria-labelledby="sampleTitle">
+    <div class="sec-hd">
+      <h2 id="sampleTitle" data-i18n="sampleTitle">5초 3D 모션 로고 샘플 미리보기</h2>
+      <span class="badge" data-i18n="sampleBadge">5초 · 세로 9:16</span>
+    </div>
+    <p class="sec-sub" style="margin-top:6px" data-i18n="sampleSub">실제로 받게 되는 5초 3D 모션 로고입니다. 두 가지 스타일을 눌러 보고 소리도 켜 보세요.</p>
+    <div class="sample-stage">
+      <div class="video-wrap">
+        <video id="sampleVideo" muted autoplay loop playsinline preload="metadata" poster="/deals/seller/media/poster_motion_logo.jpg" aria-label="5-second 3D motion logo sample">
+          <source id="sampleSrc" src="/deals/seller/media/se_motion_logo_5s.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="snd" id="sndBtn" aria-pressed="false" data-i18n="sampleSoundOn">🔊 소리 켜기</button>
+      </div>
+    </div>
+    <div class="sample-tabs" role="group">
+      <button type="button" class="stab" data-src="/deals/seller/media/se_motion_logo_5s.mp4" data-poster="/deals/seller/media/poster_motion_logo.jpg" aria-pressed="true" data-i18n="sampleTab1">① 3D 모션 로고</button>
+      <button type="button" class="stab" data-src="/deals/seller/media/se_opening_5s.mp4" data-poster="/deals/seller/media/poster_opening.jpg" aria-pressed="false" data-i18n="sampleTab2">② 2027 오프닝</button>
+    </div>
+    <p class="sample-note" id="sampleNote" data-i18n="sampleNote">※ 공통 샘플 미리보기입니다. 입력한 상호는 실제 제작 시 반영됩니다.</p>
+  </section>
+
+  <!-- ══ 신청서 ══ -->
+  <section class="card" id="formCard" aria-labelledby="formTitle">
+    <p class="kicker-sm" data-i18n="formKicker">신청서</p>
+    <h2 id="formTitle" data-i18n="formTitle">어떤 로고를 만들까요?</h2>
+    <p class="sec-sub" data-i18n="formSub">브랜드명과 업종을 적어 주세요. 로고 이미지가 있으면 올려 주시면 그대로 3D로 살려 드립니다.</p>
+
+    <label class="fl" for="brand" data-i18n="labelBrand">브랜드명 · 상호 *</label>
+    <input class="fld" id="brand" name="brand" type="text" maxlength="60" autocomplete="organization" placeholder="예: 쇼츠 에볼브" data-i18n-ph="phBrand">
+
+    <label class="fl" for="industry" data-i18n="labelIndustry">업종 *</label>
+    <input class="fld" id="industry" name="industry" type="text" maxlength="60" placeholder="예: 병원 · 미용실 · 카페 · 쇼핑몰" data-i18n-ph="phIndustry">
+
+    <label class="fl" data-i18n="labelLogo">기존 로고 이미지 (선택)</label>
+    <input type="file" id="logoFile" accept="image/*" hidden>
+    <div class="logo-row">
+      <button type="button" class="pick-btn" id="logoPickBtn" data-i18n="logoPick">🖼️ 로고 이미지 고르기</button>
+      <button type="button" class="pick-del" id="logoDelBtn" hidden data-i18n="logoRemove">지우기</button>
+    </div>
+    <div class="logo-prev" id="logoPrev" hidden>
+      <img id="logoImg" alt="">
+      <p class="logo-name" id="logoName"></p>
+    </div>
+    <p class="logo-up" id="logoUp" hidden role="status" aria-live="polite"></p>
+    <p class="hint" id="logoHint" data-i18n="logoHint">로고가 없어도 괜찮아요. 브랜드명과 업종으로 새로 만들어 드립니다.</p>
+
+    <label class="fl" for="contact" data-i18n="labelContact">연락처 (이메일 또는 카톡 ID · 선택)</label>
+    <input class="fld" id="contact" name="contact" type="text" maxlength="120" autocomplete="email" placeholder="예: you@email.com 또는 KakaoTalk ID" data-i18n-ph="phContact">
+
+    <label class="fl" for="memo" data-i18n="labelMemo">제작 요청 메모 (선택)</label>
+    <textarea class="fld" id="memo" name="memo" maxlength="600" rows="3" placeholder="원하는 느낌·색·참고 자료를 자유롭게 적어 주세요." data-i18n-ph="phMemo"></textarea>
+
+    <p class="err" id="formErr" role="alert" aria-live="polite"></p>
+    <button type="button" class="cta" id="submitBtn"><span data-i18n="ctaSubmit">✨ 로고 신청·완성하기</span> <b aria-hidden="true">→</b></button>
+    <p class="note" data-i18n="formNote">신청 → 네이버페이 10,000원 결제 → 주문번호 확인 → 제작 시작</p>
+  </section>
+
+  <!-- ══ 접수 완료 ══ -->
+  <section class="card done" id="donePanel" hidden aria-live="polite">
+    <span class="done-badge">✓ <span data-i18n="doneBadge">접수 완료</span></span>
+    <h2 data-i18n="doneTitle">로고 신청이 접수되었습니다</h2>
+    <p class="sec-sub" data-i18n="doneSub">주문번호 확인 후 제작이 시작됩니다. 영업일 기준 1~2일 안에 완성본을 보내드립니다.</p>
+    <dl class="sum">
+      <div><dt data-i18n="doneBrand">브랜드명</dt><dd id="dBrand"></dd></div>
+      <div><dt data-i18n="doneIndustry">업종</dt><dd id="dIndustry"></dd></div>
+      <div><dt data-i18n="doneMemo">요청 메모</dt><dd id="dMemo"></dd></div>
+      <div><dt data-i18n="doneLogo">로고 파일</dt><dd id="dLogo"></dd></div>
+      <div><dt data-i18n="doneOrder">주문번호</dt><dd id="dOrder"></dd></div>
+    </dl>
+    <p class="err" id="doneFail" hidden data-i18n="doneSendFail">접수 알림 전송에 실패했지만 이 기기에는 저장되었습니다. 아래 이메일로 보내 주세요.</p>
+    <a class="mail-link" id="doneMail" href="mailto:shortsevolve.ai@gmail.com">✉️ 이메일로도 보내기</a>
+    <button type="button" class="ghost" id="doneEditBtn" data-i18n="doneEdit">내용 수정하기</button>
+  </section>
+
+  <!-- ══ 받는 파일 · 진행 순서 ══ -->
+  <section class="card info" aria-labelledby="incTitle">
+    <h2 id="incTitle" data-i18n="incTitle">받는 파일</h2>
+    <ul class="inc-list">
+      <li><i aria-hidden="true">✓</i><span data-i18n="inc1">전용 로고 이미지 PNG</span></li>
+      <li><i aria-hidden="true">✓</i><span data-i18n="inc2">5초 3D 모션 로고 영상 MP4</span></li>
+      <li><i aria-hidden="true">✓</i><span data-i18n="inc3">7일 내 무료 수정 · 안 되면 100% 환불 가능</span></li>
+    </ul>
+    <p class="hint" id="revNote" data-i18n="revNote">수정 기준: 납품 후 7일 이내 오탈자·링크 오류·약정 내용과의 불일치는 무상 수정 · 그래도 만족스럽지 않으면 100% 환불 가능 (이용약관 제7·8조)</p>
+    <hr>
+    <h2 id="stepsTitle" data-i18n="stepsTitle">진행 순서</h2>
+    <ol class="step-list">
+      <li><b aria-hidden="true">1</b><span data-i18n="step1">브랜드명·업종 입력 · 로고 이미지 올리기(선택)</span></li>
+      <li><b aria-hidden="true">2</b><span data-i18n="step2">네이버페이 10,000원 결제 · 주문번호 확인</span></li>
+      <li><b aria-hidden="true">3</b><span data-i18n="step3">영업일 1~2일 안에 로고 PNG + 5초 3D 모션 MP4 완성</span></li>
+    </ol>
+  </section>
+
+  <footer class="foot">
+    <p><span class="notranslate" translate="no">© 2026 SHORTS EVOLVE</span> · <span class="notranslate" translate="no">shortsevolve.ai@gmail.com</span></p>
+    <p><a href="/" data-i18n="footHome">쇼츠 에볼브 홈</a><span class="sep" aria-hidden="true">·</span><a href="/terms/" data-i18n="footTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a></p>
+    <p class="biz notranslate" translate="no">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655</p>
+  </footer>
+</main>
+
+<!-- ══ 폰 홈 화면에 앱으로 깔기 안내 모달 ══ -->
+<div class="modal" id="installModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="instTitle">
+    <div class="sheet-kicker">LOGO STUDIO · APP</div>
+    <h3 id="instTitle" data-i18n="installTitle">로고 스튜디오를 홈 화면에 앱으로 깔기</h3>
+    <p class="msub" data-i18n="installSub">주소창 없이 앱처럼 열려요. 홈 화면 아이콘만 누르면 로고 스튜디오가 바로 떠요.</p>
+    <button type="button" class="btn-inst-now" id="instNow" hidden><span aria-hidden="true">📱</span><span data-i18n="installNow">앱으로 설치하기</span></button>
+    <p class="inst-howto" id="instHowto" data-i18n="installHowTo">이 브라우저에는 자동 설치 창이 없어요. 아래 방법으로 10초면 홈 화면에 추가돼요.</p>
+    <div class="inst-list">
+      <div class="inst-row"><span class="inst-ic" aria-hidden="true">🍎</span><div><div class="inst-t" data-i18n="instIosT">iPhone · Safari</div><div class="inst-d" data-i18n="instIosD">① 맨 아래 공유 버튼 → ② '홈 화면에 추가' → ③ '추가'</div></div></div>
+      <div class="inst-row"><span class="inst-ic" aria-hidden="true">🤖</span><div><div class="inst-t" data-i18n="instAndT">Android · Chrome</div><div class="inst-d" data-i18n="instAndD">① 오른쪽 위 ⋮ 메뉴 → ② '홈 화면에 추가' 또는 '앱 설치' → ③ '설치'</div></div></div>
+      <div class="inst-row"><span class="inst-ic" aria-hidden="true">💬</span><div><div class="inst-t" data-i18n="instKkT">카카오톡·인스타그램 앱 안에서 열었을 때</div><div class="inst-d" data-i18n="instKkD">오른쪽 위 ⋯ → '다른 브라우저로 열기'로 Safari나 Chrome에서 연 뒤, 위 방법대로 추가하세요.</div></div></div>
+    </div>
+    <button type="button" class="btn-close" id="instClose" data-i18n="cancel">닫기</button>
+  </div>
+</div>
+
+<!-- ══ 결제 모달 (네이버페이 10,000원 · 주문번호 확인) ══ -->
+<div class="modal" id="payModal" hidden>
+  <div class="sheet pay-sheet" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <div class="sheet-kicker">LOGO STUDIO · ₩10,000</div>
+    <h3 id="payTitle" data-i18n="payTitle">로고 신청 · 10,000원 결제</h3>
+    <p class="msub" data-i18n="paySub">네이버페이로 10,000원을 결제한 뒤 주문번호를 확인해 주세요. 주문번호가 확인되면 신청이 바로 접수됩니다.</p>
+    <p class="payterms" data-i18n="termsLine"></p>
+    <p class="pay-ref" id="payRef" hidden></p>
+    <a class="pay-store" id="payStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore">🛒 네이버페이 10,000원 결제하기 →</a>
+    <button type="button" class="pay-have" id="payHave" data-i18n="payBtnHave">✅ 이미 결제했어요 (주문번호 입력)</button>
+    <div class="pay-order" id="payOrderBox" hidden>
+      <p class="pay-note" data-i18n="payOrderNote">스마트스토어 주문내역의 16자리 주문번호(또는 1회용 SE 코드)를 입력해 주세요.</p>
+      <input class="fld" id="payOrderNo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="16자리 주문번호 또는 SE 코드" data-i18n-ph="payOrderPh">
+      <p class="pay-msg" id="payOrderMsg" role="status" aria-live="polite"></p>
+      <button type="button" class="pay-ok" id="payOrderBtn" data-i18n="payOrderBtn">주문번호 확인 · 신청 접수</button>
+    </div>
+    <button type="button" class="btn-close" id="payClose" data-i18n="cancel">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/logo/logo-i18n.js?v=20261228b"></script>
+<script>
+(function () {
+  'use strict';
+  var I18N = window.SE_LOGO_I18N || { ko: {} };
+  var LANGS = window.SE_LOGO_LANGS || ['ko'];
+  var NATIVE = window.SE_LOGO_NATIVE || {};
+  var HTML_LANG = { zh: 'zh-CN', pt: 'pt-BR' };
+  var THEMES = ['light', 'deep', 'cream', 'pink'];
+  var THEME_META = { light: '#F1F8F5', deep: '#04180f', cream: '#FBF5E8', pink: '#FDF3F5' };
+  var LANG_KEY = 'se_logo_lang';
+  var THEME_KEY = 'se_logo_theme';
+  var PAID_KEY = 'se_logo_paid_v1';
+  var REQ_KEY = 'se_logo_req_v1';
+  var STORE_URL = 'https://smartstore.naver.com/shortsevolve/products/13978437487';
+  var API = 'https://se-chatbot-ai.shortsevolve-ai.workers.dev';
+  var FLOWFORM = 'https://flowform.to/shortsevolve.ai@gmail.com';
+  var MAIL = 'shortsevolve.ai@gmail.com';
+  var MAX_LOGO_BYTES = 5 * 1024 * 1024;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var cur = 'ko';
+  var theme = 'deep';
+  var logoData = '';
+  var logoFileName = '';
+  var logoUrl = '';
+  var logoUpload = '';   // '' | 'busy' | 'ok' | 'err'
+  var fromCard = '';
+  var payTimer = null;
+  var toastTimer = null;
+
+  function t() { return I18N[cur] || I18N.ko || {}; }
+  function normLang(v) {
+    v = String(v == null ? '' : v).toLowerCase().replace(/_/g, '-');
+    var p = v.split('-')[0];
+    return LANGS.indexOf(p) > -1 ? p : '';
+  }
+  function detectLang() {
+    try { var q = normLang(new URLSearchParams(location.search).get('lang')); if (q) return q; } catch (e) {}
+    try { var s = normLang(localStorage.getItem(LANG_KEY)); if (s) return s; } catch (e) {}
+    var list = [];
+    try { if (navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages); } catch (e) {}
+    try { if (navigator.language) list.push(navigator.language); } catch (e) {}
+    for (var i = 0; i < list.length; i++) { var n = normLang(list[i]); if (n) return n; }
+    return 'ko';
+  }
+
+  /* ── 15개국어 적용 ── */
+  function applyLang(l, save) {
+    cur = LANGS.indexOf(l) > -1 ? l : 'ko';
+    var d = t();
+    var html = document.documentElement;
+    html.setAttribute('lang', HTML_LANG[cur] || cur);
+    html.setAttribute('dir', cur === 'ar' ? 'rtl' : 'ltr');
+    if (d.docTitle) { document.title = d.docTitle; $('pageTitle').textContent = d.docTitle; }
+    var md = $('metaDesc'); if (md && d.metaDesc) md.setAttribute('content', d.metaDesc);
+    var els = document.querySelectorAll('[data-i18n]'), i;
+    for (i = 0; i < els.length; i++) { var k = els[i].getAttribute('data-i18n'); if (d[k] != null) els[i].textContent = d[k]; }
+    els = document.querySelectorAll('[data-i18n-ph]');
+    for (i = 0; i < els.length; i++) { var pk = els[i].getAttribute('data-i18n-ph'); if (d[pk] != null) els[i].setAttribute('placeholder', d[pk]); }
+    els = document.querySelectorAll('[data-i18n-aria]');
+    for (i = 0; i < els.length; i++) { var ak = els[i].getAttribute('data-i18n-aria'); if (d[ak] != null) els[i].setAttribute('aria-label', d[ak]); }
+    var sel = $('langSel'); if (sel && sel.value !== cur) sel.value = cur;
+    if (save) { try { localStorage.setItem(LANG_KEY, cur); } catch (e) {} }
+    paintDynamic();
+  }
+  function paintDynamic() {
+    var d = t();
+    var v = $('sampleVideo');
+    var snd = $('sndBtn');
+    if (snd) { snd.textContent = (v && !v.muted) ? (d.sampleSoundOff || '') : (d.sampleSoundOn || ''); snd.setAttribute('aria-pressed', (v && !v.muted) ? 'true' : 'false'); }
+    paintPayRef();
+    paintMail();
+    paintLogoUp();
+  }
+
+  /* ── 4색 원형 구슬 테마 ── */
+  function applyTheme(th, save) {
+    if (THEMES.indexOf(th) < 0) th = 'deep';
+    theme = th;
+    document.documentElement.setAttribute('data-theme', th);
+    var btns = document.querySelectorAll('#thBar .thbtn');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-theme-btn') === th ? 'true' : 'false');
+    var mc = $('themeColor'); if (mc) mc.setAttribute('content', THEME_META[th] || '#04180f');
+    if (save) { try { localStorage.setItem(THEME_KEY, th); } catch (e) {} }
+  }
+
+  /* ── PWA [📱 앱으로 깔기] ── */
+  function isStandalone() {
+    try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; }
+  }
+  function syncInstallUi() {
+    var b = $('installBtn'); if (!b) return;
+    b.hidden = !!(window.__seLogoInstalled || isStandalone());
+  }
+  window.__seLogoSyncInstall = syncInstallUi;
+  function paintInstallModal() {
+    var has = !!window.__seInstallPrompt;
+    var now = $('instNow'), howto = $('instHowto');
+    if (now) now.hidden = !has;
+    if (howto) howto.hidden = has;
+  }
+  function openInstallModal() {
+    paintInstallModal();
+    $('installModal').hidden = false;
+    lockBody(true);
+  }
+  function closeInstallModal() { $('installModal').hidden = true; lockBody(false); }
+  function doInstallNow() {
+    var p = window.__seInstallPrompt;
+    if (p && typeof p.prompt === 'function') {
+      try {
+        window.__seInstallPrompt = null;
+        p.prompt();
+        if (p.userChoice && p.userChoice.then) p.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { window.__seLogoInstalled = true; syncInstallUi(); } paintInstallModal(); }).catch(function () {});
+      } catch (e) {}
+      closeInstallModal();
+      return;
+    }
+    openInstallModal();
+  }
+
+  function anyModalOpen() { return !$('installModal').hidden || !$('payModal').hidden; }
+  function lockBody(on) {
+    if (on) document.body.style.overflow = 'hidden';
+    else if (!anyModalOpen()) document.body.style.overflow = '';
+  }
+
+  /* ── 결제·주문번호 ── */
+  /* 2026-12-28 · 루나 37차 P0-1 — 서버(/order/verify)가 발급한 서명 토큰이 있어야 결제 완료로 본다 */
+  function loadPaid() { try { var o = JSON.parse(localStorage.getItem(PAID_KEY) || 'null'); return (o && o.orderNo && o.token) ? o : null; } catch (e) { return null; } }
+  function isPaid() { return !!loadPaid(); }
+  function markPaid(orderNo, token) { try { localStorage.setItem(PAID_KEY, JSON.stringify({ orderNo: String(orderNo || ''), token: String(token || ''), ts: Date.now(), product: '13978437487', verified: true })); } catch (e) {} }
+  function normOrderNo(v) { return String(v == null ? '' : v).replace(/[\s\-]/g, '').toUpperCase(); }
+  function validOrderNo(v) { return /^\d{16}$/.test(v) || /^SE[2-9A-HJ-NP-Z]{8}$/.test(v); }
+  function paintPayRef() {
+    var el = $('payRef'); if (!el) return;
+    var ref = '';
+    try { if (typeof window.seGetRef === 'function') ref = String(window.seGetRef() || ''); } catch (e) {}
+    if (!ref) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = (t().payRefTpl || 'Partner code: {ref}').replace('{ref}', ref);
+  }
+  function resetPayOrder() {
+    var box = $('payOrderBox'); if (box) box.hidden = true;
+    var inp = $('payOrderNo'); if (inp) inp.value = '';
+    var msg = $('payOrderMsg'); if (msg) { msg.textContent = ''; msg.className = 'pay-msg'; }
+    if (payTimer) { clearTimeout(payTimer); payTimer = null; }
+  }
+  function openPaywall() {
+    resetPayOrder();
+    paintPayRef();
+    var st = $('payStore'); if (st) st.setAttribute('href', STORE_URL);
+    $('payModal').hidden = false;
+    lockBody(true);
+  }
+  function closePaywall() {
+    $('payModal').hidden = true;
+    if (payTimer) { clearTimeout(payTimer); payTimer = null; }
+    lockBody(false);
+  }
+  function showPayOrderBox() { $('payOrderBox').hidden = false; try { $('payOrderNo').focus(); } catch (e) {} }
+  function onPayOrderInput() {
+    var msg = $('payOrderMsg');
+    if (payBusy) return;
+    if (msg) { msg.textContent = ''; msg.className = 'pay-msg'; }
+  }
+  var payBusy = false;
+  function payOrderFail(key) {
+    var msg = $('payOrderMsg');
+    msg.textContent = t()[key] || t().payOrderErr || '';
+    msg.className = 'pay-msg err';
+    try { $('payOrderNo').focus(); } catch (e) {}
+  }
+  function completePayOrder() {
+    var msg = $('payOrderMsg');
+    var raw = normOrderNo($('payOrderNo').value);
+    if (payTimer) { clearTimeout(payTimer); payTimer = null; }
+    if (payBusy) return;
+    if (!validOrderNo(raw)) { payOrderFail('payOrderErr'); return; }
+    payBusy = true;
+    msg.textContent = t().payOrderChecking || t().payOrderOk || '';
+    msg.className = 'pay-msg';
+    try {
+      fetch(API + '/order/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo: raw, product: 'logo', contact: ($('contact') ? $('contact').value.trim() : ''), brand: $('brand').value.trim(), industry: $('industry').value.trim(), fileUrl: logoUrl || '', fileName: logoFileName || '' }) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'bad_response' }; }); })
+        .then(function (j) {
+          payBusy = false;
+          if (!j || !j.ok || !j.token) {
+            var err = (j && j.error) || '';
+            if (err === 'already_used') payOrderFail('payOrderUsed');
+            else if (err === 'pending_approval') payOrderFail('payOrderPending');
+            else if (err === 'rate_limited') payOrderFail('payOrderBusy');
+            else payOrderFail('payOrderErr');
+            return;
+          }
+          markPaid(raw, j.token);
+          msg.className = 'pay-msg';
+          closePaywall();
+          toast(t().toastDone || '');
+          doSubmit();
+        })
+        .catch(function () { payBusy = false; payOrderFail('payOrderNet'); });
+    } catch (e) { payBusy = false; payOrderFail('payOrderNet'); }
+  }
+
+  /* ── 신청서 ── */
+  function setFormErr(key) {
+    var el = $('formErr');
+    el.textContent = key ? (t()[key] || '') : '';
+  }
+  function clearLogo() {
+    logoData = ''; logoFileName = ''; logoUrl = ''; logoUpload = '';
+    $('logoFile').value = '';
+    $('logoImg').removeAttribute('src');
+    $('logoPrev').hidden = true;
+    $('logoDelBtn').hidden = true;
+    $('logoHint').hidden = false;
+    paintLogoUp();
+  }
+  /* 업로드 배지 — ⏳ 올리는 중 / ✅ 서버 저장 완료 / ❌ 실패 */
+  function paintLogoUp() {
+    var el = $('logoUp'); if (!el) return;
+    var d = t();
+    if (logoUpload === 'busy') { el.hidden = false; el.className = 'logo-up busy'; el.textContent = d.logoUpBusy || ''; }
+    else if (logoUpload === 'ok') { el.hidden = false; el.className = 'logo-up ok'; el.textContent = d.logoUpOk || ''; }
+    else if (logoUpload === 'err') { el.hidden = false; el.className = 'logo-up err'; el.textContent = d.logoUpErr || ''; }
+    else { el.hidden = true; el.textContent = ''; el.className = 'logo-up'; }
+  }
+  /* 로고 이미지 실제 파일 → Worker POST /media/image (se-media/logos/ → jsDelivr CDN URL) */
+  function uploadLogo(file) {
+    logoUrl = ''; logoUpload = 'busy'; paintLogoUp();
+    try {
+      var fd = new FormData();
+      fd.append('file', file, file.name || 'logo.png');
+      fetch(API + '/media/image', { method: 'POST', body: fd })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (j) {
+          if (j && j.ok && j.url) { logoUrl = String(j.url); logoUpload = 'ok'; }
+          else { logoUrl = ''; logoUpload = 'err'; }
+          paintLogoUp();
+        })
+        .catch(function () { logoUrl = ''; logoUpload = 'err'; paintLogoUp(); });
+    } catch (e) { logoUrl = ''; logoUpload = 'err'; paintLogoUp(); }
+  }
+  function onLogoFile(file) {
+    if (!file) return;
+    if (!/^image\//i.test(file.type || '')) { setFormErr('errLogoSize'); return; }
+    if (file.size > MAX_LOGO_BYTES) { setFormErr('errLogoSize'); $('logoFile').value = ''; return; }
+    var r = new FileReader();
+    r.onload = function () {
+      logoData = String(r.result || '');
+      logoFileName = String(file.name || 'logo');
+      $('logoImg').src = logoData;
+      $('logoName').textContent = logoFileName;
+      $('logoPrev').hidden = false;
+      $('logoDelBtn').hidden = false;
+      $('logoHint').hidden = true;
+      setFormErr('');
+      uploadLogo(file);
+    };
+    r.onerror = function () { setFormErr('errLogoSize'); };
+    r.readAsDataURL(file);
+  }
+  function validateForm() {
+    var brand = $('brand').value.trim();
+    var industry = $('industry').value.trim();
+    if (!brand) { setFormErr('errBrand'); try { $('brand').focus(); } catch (e) {} return false; }
+    if (!industry) { setFormErr('errIndustry'); try { $('industry').focus(); } catch (e) {} return false; }
+    return true;
+  }
+  function onCta() {
+    if (!validateForm()) return;
+    if (logoFileName && logoUpload === 'busy') { setFormErr('errLogoUpload'); return; }
+    if (logoFileName && logoUpload !== 'ok') { setFormErr('errLogoUpload'); return; }
+    if (isPaid()) { doSubmit(); return; }
+    openPaywall();
+  }
+  function buildMailto(payload) {
+    var lines = [
+      'Logo order — SHORTS EVOLVE',
+      'Brand: ' + payload.brand,
+      'Industry: ' + payload.industry,
+      'Memo: ' + (payload.memo || '-'),
+      'Logo file: ' + (payload.logoFile || '-') + (payload.logoUrl ? ' (' + payload.logoUrl + ')' : ''),
+      'Contact: ' + (payload.contact || '-'),
+      'Order number: ' + (payload.orderNo || '-'),
+      'Ref: ' + (payload.ref || '-'),
+      'From card: ' + (payload.fromCard || '-'),
+      'Lang: ' + payload.lang
+    ];
+    return 'mailto:' + MAIL + '?subject=' + encodeURIComponent('[Logo order] ' + payload.brand) + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+  function paintMail() {
+    var m = $('doneMail'); if (!m) return;
+    var b = $('brand') ? $('brand').value.trim() : '';
+    var payload = { brand: b || '-', industry: $('industry') ? $('industry').value.trim() : '-', memo: $('memo') ? $('memo').value.trim() : '', logoFile: logoFileName, orderNo: (loadPaid() || {}).orderNo || '', ref: (typeof window.seGetRef === 'function') ? (window.seGetRef() || '') : '', fromCard: fromCard, lang: cur };
+    m.setAttribute('href', buildMailto(payload));
+    m.textContent = t().doneMail || '✉️ 이메일로도 보내기';
+  }
+  function doSubmit() {
+    var paid = loadPaid() || { orderNo: '' };
+    var payload = {
+      form: 'logo',
+      lang: cur,
+      brand: $('brand').value.trim(),
+      industry: $('industry').value.trim(),
+      memo: $('memo').value.trim(),
+      logoFile: logoFileName || '',
+      logoUrl: logoUrl || '',
+      contact: ($('contact') ? $('contact').value.trim() : ''),
+      orderNo: paid.orderNo || '',
+      ref: (typeof window.seGetRef === 'function') ? (window.seGetRef() || '') : '',
+      fromCard: fromCard || '',
+      page: location.pathname,
+      ts: new Date().toISOString()
+    };
+    try { localStorage.setItem(REQ_KEY, JSON.stringify(payload)); } catch (e) {}
+    /* 구조화 주문·고객 리스트에 적재 — Worker POST /order/apply (실패해도 화면은 막지 않는다) */
+    try {
+      fetch(API + '/order/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: 'logo', orderNo: payload.orderNo, contact: payload.contact, brand: payload.brand, industry: payload.industry, note: payload.memo, fileUrl: payload.logoUrl, fileName: payload.logoFile, lang: cur, ref: payload.ref, fromCard: payload.fromCard, source: 'logo' }) })
+        .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (j) { if (j && j.ok && j.appId) { try { localStorage.setItem(REQ_KEY, JSON.stringify(Object.assign({}, payload, { appId: j.appId }))); } catch (e) {} } })
+        .catch(function () {});
+    } catch (e) {}
+    // 접수 완료 패널
+    $('dBrand').textContent = payload.brand;
+    $('dIndustry').textContent = payload.industry;
+    $('dMemo').textContent = payload.memo || t().doneNone || '';
+    $('dLogo').textContent = payload.logoFile ? (payload.logoFile + (payload.logoUrl ? ' ✓' : '')) : (t().doneNone || '');
+    $('dOrder').textContent = payload.orderNo || t().doneNone || '';
+    $('doneFail').hidden = true;
+    paintMail();
+    $('formCard').hidden = true;
+    $('donePanel').hidden = false;
+    try { $('donePanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    try { if (typeof gtag === 'function') gtag('event', 'logo_order', { lang: cur }); } catch (e) {}
+    // FlowForm 접수 알림 — 실패해도 기기에는 저장되므로 아래 이메일 안내를 띄운다
+    try {
+      fetch(FLOWFORM, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { if (!r.ok) throw new Error('bad'); })
+        .catch(function () { $('doneFail').hidden = false; });
+    } catch (e) { $('doneFail').hidden = false; }
+  }
+  function onDoneEdit() {
+    $('donePanel').hidden = true;
+    $('formCard').hidden = false;
+    try { $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+
+  function toast(msg) {
+    var el = $('toast'); if (!el) return;
+    if (!msg) return;
+    el.textContent = msg;
+    el.classList.add('is-on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-on'); toastTimer = null; }, 3000);
+  }
+
+  /* ── 초기화 ── */
+  function init() {
+    // 명함(fromCard)에서 들어온 손님 — 크리스탈 명함으로 돌아가기 바 + 신청에 fromCard 기록
+    try { var fc = String(new URLSearchParams(location.search).get('fromCard') || '').trim(); if (/^[A-Za-z0-9_-]{1,64}$/.test(fc)) fromCard = fc; } catch (e) {}
+    if (fromCard) { $('backCardBtn').setAttribute('href', '/crystal/?id=' + encodeURIComponent(fromCard)); $('cardBar').hidden = false; }
+    // 언어
+    applyLang(detectLang(), false);
+    $('langSel').addEventListener('change', function () {
+      var l = this.value;
+      applyLang(l, true);
+      try { var u = new URL(location.href); if (l === 'ko') u.searchParams.delete('lang'); else u.searchParams.set('lang', l); history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || '')); } catch (e) {}
+    });
+    // 테마
+    try { var sv = localStorage.getItem(THEME_KEY); if (sv && THEMES.indexOf(sv) > -1) theme = sv; } catch (e) {}
+    applyTheme(theme, false);
+    var tbtns = document.querySelectorAll('#thBar .thbtn');
+    for (var i = 0; i < tbtns.length; i++) tbtns[i].addEventListener('click', function () { applyTheme(this.getAttribute('data-theme-btn'), true); });
+
+    // 설치 버튼
+    syncInstallUi();
+    $('installBtn').addEventListener('click', function () { if (window.__seInstallPrompt) doInstallNow(); else openInstallModal(); });
+    $('instNow').addEventListener('click', doInstallNow);
+    $('instClose').addEventListener('click', closeInstallModal);
+    $('installModal').addEventListener('click', function (e) { if (e.target === $('installModal')) closeInstallModal(); });
+
+    // 샘플 영상 — 소리 토글 · 스타일 탭
+    var v = $('sampleVideo');
+    $('sndBtn').addEventListener('click', function () {
+      v.muted = !v.muted;
+      if (!v.muted) { try { v.play(); } catch (e) {} }
+      paintDynamic();
+    });
+    var stabs = document.querySelectorAll('.stab');
+    for (var s = 0; s < stabs.length; s++) {
+      stabs[s].addEventListener('click', function () {
+        var src = this.getAttribute('data-src'), poster = this.getAttribute('data-poster');
+        for (var j = 0; j < stabs.length; j++) stabs[j].setAttribute('aria-pressed', stabs[j] === this ? 'true' : 'false');
+        $('sampleSrc').setAttribute('src', src);
+        v.setAttribute('poster', poster);
+        try { v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      });
+    }
+    var maybePlay = v.play(); if (maybePlay && maybePlay.catch) maybePlay.catch(function () {});
+
+    // 신청서
+    $('logoPickBtn').addEventListener('click', function () { $('logoFile').click(); });
+    $('logoFile').addEventListener('change', function (e) { if (e.target.files && e.target.files[0]) onLogoFile(e.target.files[0]); });
+    $('logoDelBtn').addEventListener('click', clearLogo);
+    $('brand').addEventListener('input', function () { if ($('formErr').textContent) setFormErr(''); });
+    $('industry').addEventListener('input', function () { if ($('formErr').textContent) setFormErr(''); });
+    $('submitBtn').addEventListener('click', onCta);
+    $('doneEditBtn').addEventListener('click', onDoneEdit);
+
+    // 결제 모달
+    $('payClose').addEventListener('click', closePaywall);
+    $('payHave').addEventListener('click', showPayOrderBox);
+    $('payOrderNo').addEventListener('input', onPayOrderInput);
+    $('payOrderNo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); completePayOrder(); } });
+    $('payOrderBtn').addEventListener('click', completePayOrder);
+    $('payModal').addEventListener('click', function (e) { if (e.target === $('payModal')) closePaywall(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        if (!$('installModal').hidden) closeInstallModal();
+        if (!$('payModal').hidden) closePaywall();
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>

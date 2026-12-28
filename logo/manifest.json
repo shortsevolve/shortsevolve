@@ -1,0 +1,18 @@
+{
+  "id": "/logo/",
+  "name": "SHORTS EVOLVE Logo Studio",
+  "short_name": "Logo Studio",
+  "description": "SHORTS EVOLVE Logo Studio — custom logo + 5-second 3D motion logo. Enter your brand name and industry, upload a logo, and order in 15 languages.",
+  "lang": "ko",
+  "start_url": "/logo/",
+  "scope": "/logo/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#06231c",
+  "background_color": "#04180f",
+  "icons": [
+    { "src": "/logo/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/logo/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/logo/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

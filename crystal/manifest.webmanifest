@@ -1,0 +1,17 @@
+{
+  "id": "/crystal/",
+  "name": "Crystal Complete",
+  "short_name": "Crystal Complete",
+  "description": "Crystal Complete — moving 3D video digital card + 8-link hub + app install, in 15 languages.",
+  "start_url": "/crystal/",
+  "scope": "/crystal/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#064e3b",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "/crystal/assets/se-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/crystal/assets/se-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/crystal/assets/se-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
