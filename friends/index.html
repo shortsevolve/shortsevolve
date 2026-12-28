@@ -45,7 +45,7 @@
 <link rel="preload" href="/check/assets/pretendard-check.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/config/se-theme.css?v=20261228a">
 <script src="/config/se-theme.js?v=20261228d"></script>
-<script src="/config/se-friend.js?v=20261229a"></script>
+<script src="/config/se-friend.js?v=20261229b"></script>
 <script type="application/ld+json" id="ldEvent">
 {"@context":"https://schema.org","@type":"Event","name":"쇼츠 에볼브 2026 연말 「친구」 무료 개방","description":"2026년 마지막 날(12월 31일 밤 12시 · 현지 시간 기준)까지만 전 세계 0원 무료. 암호 「친구」로 신상품 3종(크리스탈 완전체 · 에볼브 톡 · 전용 로고 + 5초 3D 모션 로고)을 무료로 받습니다.","startDate":"2026-12-28T00:00:00+09:00","endDate":"2026-12-31T23:59:59+09:00","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"VirtualLocation","url":"https://shortsevolve.com/friends/"},"organizer":{"@type":"Organization","name":"SHORTS EVOLVE","url":"https://shortsevolve.com/"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW","availability":"https://schema.org/InStock","url":"https://shortsevolve.com/friends/","validFrom":"2026-12-28T00:00:00+09:00","validThrough":"2026-12-31T23:59:59+09:00"}}
 </script>
@@ -189,6 +189,36 @@
   .fr-ctx{margin:3px 0 0; font-size:13px; line-height:1.55; font-weight:600; color:var(--se-ink2,#1E3B31); word-break:break-word; overflow-wrap:anywhere; white-space:pre-wrap;}
   .fr-empty{margin:12px 0 0; padding:16px 12px; text-align:center; font-size:12.5px; font-weight:650; color:var(--se-muted,#5B7269); border-radius:15px; border:1px dashed var(--se-line2,rgba(13,33,27,.24)); word-break:keep-all;}
 
+  /* ── ✨ 0원으로 선물 받기 — 압도적 메인 버튼 (2026-12-29 · #129640) ── */
+  .fr-giftwrap{margin:16px auto 0; max-width:440px; text-align:center;}
+  .fr-giftbtn{display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:62px; padding:14px 18px; border-radius:20px; border:2px solid #FFF6D8; font-family:inherit; font-size:20px; font-weight:900; letter-spacing:-.02em; color:#3B2A00; cursor:pointer; background:linear-gradient(135deg,#FFE98A 0%,#F7C948 42%,#FFB938 100%); box-shadow:0 12px 28px rgba(215,150,0,.42), 0 0 0 5px rgba(247,201,72,.18), inset 0 2px 0 rgba(255,255,255,.65); position:relative; overflow:hidden; animation:frGiftPulse 2.2s ease-in-out infinite; word-break:keep-all;}
+  .fr-giftbtn::after{content:''; position:absolute; top:0; left:-60%; width:40%; height:100%; transform:skewX(-22deg); background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); animation:frGiftShine 2.8s ease-in-out infinite; pointer-events:none;}
+  .fr-giftbtn .gs{font-size:19px;}
+  .fr-giftbtn:active{transform:scale(.985);}
+  .fr-giftbtn:focus-visible{outline:3px solid var(--se-accent,#0E8A63); outline-offset:3px;}
+  @keyframes frGiftPulse{0%,100%{box-shadow:0 12px 28px rgba(215,150,0,.42),0 0 0 5px rgba(247,201,72,.18),inset 0 2px 0 rgba(255,255,255,.65);}50%{box-shadow:0 14px 34px rgba(215,150,0,.5),0 0 0 10px rgba(247,201,72,.12),inset 0 2px 0 rgba(255,255,255,.65);}}
+  @keyframes frGiftShine{0%{left:-60%;}55%{left:120%;}100%{left:120%;}}
+  .fr-giftnote{margin:9px 0 0; font-size:11.5px; font-weight:800; line-height:1.5; color:var(--se-ink2,#1E3B31); word-break:keep-all;}
+  /* ── 💛 공식 서포터즈 응원 리워드 (하단 별도) ── */
+  .fr-sup{margin-top:16px; border-color:var(--se-gold-hi,#E5C76B); background:linear-gradient(180deg, var(--se-panel,#FFFFFF) 0%, var(--se-gold-soft,#F7F1DC) 100%);}
+  .fr-sup-kick{margin:0 0 4px; font-size:10px; font-weight:850; letter-spacing:.2em; color:var(--se-gold,#A9812A);}
+  .fr-sup-legal{margin:8px 0 0; font-size:10.5px; line-height:1.5; font-weight:700; color:var(--se-muted,#5B7269); word-break:keep-all;}
+  .fr-sup-opts{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
+  .fr-sup-opt{display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; padding:12px 14px; border-radius:15px; border:1.5px solid var(--se-line2,rgba(13,33,27,.24)); background:var(--se-panel,#FFFFFF); color:var(--se-ink,#0D211B); font-family:inherit; text-align:start; cursor:pointer;}
+  .fr-sup-opt b{font-size:14.5px; font-weight:900; word-break:keep-all;}
+  .fr-sup-opt span{font-size:11.5px; font-weight:650; color:var(--se-muted,#5B7269); word-break:keep-all;}
+  .fr-sup-opt:active{transform:scale(.99);}
+  .fr-sup-opt.vip{border-color:var(--se-gold-hi,#E5C76B); background:linear-gradient(180deg,#FFFDF4,#FBF2D6);}
+  .fr-modal{position:fixed; inset:0; z-index:200; display:flex; align-items:flex-end; justify-content:center; background:rgba(6,20,16,.55);}
+  .fr-modal[hidden]{display:none !important;}
+  .fr-modal-box{width:100%; max-width:520px; max-height:92vh; overflow-y:auto; background:var(--se-panel,#FFFFFF); border-radius:22px 22px 0 0; padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px)); text-align:start; box-shadow:0 -12px 40px rgba(0,0,0,.25);}
+  .fr-modal-box h3{margin:0 0 6px; font-size:17px; font-weight:900; color:var(--se-ink,#0D211B); word-break:keep-all;}
+  .fr-modal-sub{margin:0 0 10px; font-size:12px; line-height:1.55; font-weight:650; color:var(--se-muted,#5B7269); word-break:keep-all;}
+  .fr-suppay{width:100%; margin:4px 0 8px; background:linear-gradient(135deg,#003087 0%,#0070BA 100%); border-color:#0070BA; color:#FFFFFF;}
+  .fr-bank{display:flex; flex-direction:column; gap:6px; padding:10px 12px; border-radius:13px; border:1px dashed var(--se-line2,rgba(13,33,27,.24)); background:var(--se-panel2,#EAF8F1); margin-bottom:10px;}
+  .fr-bank span{font-size:11.5px; font-weight:750; line-height:1.45; color:var(--se-ink2,#1E3B31); word-break:keep-all;}
+  .fr-modal-box .fr-btn{width:100%; margin-top:8px;}
+  .fr-modal-box .fr-inp{width:100%;}
   .fr-nocharge{margin:10px auto 0; max-width:430px; padding:7px 12px; border-radius:12px; font-size:11.5px; line-height:1.5; font-weight:750; color:var(--se-ink2,#1E3B31); background:var(--se-panel2,#EAF8F1); border:1px dashed var(--se-line2,rgba(13,33,27,.24)); word-break:keep-all;}
   .fr-capnote{margin:9px 0 0; padding-top:8px; border-top:1px dashed var(--se-line,rgba(13,33,27,.12)); font-size:11.5px; line-height:1.5; font-weight:750; color:var(--se-ink2,#1E3B31); word-break:keep-all;}
   .fr-caplive{margin:4px 0 0; font-size:11.5px; line-height:1.45; font-weight:850; color:var(--se-accent,#0E8A63); word-break:keep-all;}
@@ -226,7 +256,12 @@
     </div>
     <p class="fr-note" data-i18n="deadlineNote">한국은 12월 31일 밤 12시(보신각 타종), 해외는 각 나라 12월 31일 밤 12시 마감 — 현지 시간 기준</p>
     <p class="fr-nocharge" data-i18n="noCharge">카드 등록 없음 · 자동 결제 없음 — 12월 31일 밤 12시(현지 시간)가 지나면 무료 이용이 끝나고 요금이 자동 청구되지 않아요. 2027년 1월 1일부터 정식 유료로 열려요.</p>
-    <p class="fr-warm" data-i18n="warm">2026년 마지막 날까지 신상품 3종(크리스탈 완전체 · 에볼브 톡 · 전용/모션 로고)을 조건 없이 100% 무료로 드립니다. 대신 따뜻한 응원 댓글 한 줄만 꼭 남겨 주세요 😊</p>
+    <p class="fr-warm" data-i18n="warm">2026년 마지막 날까지 신상품 3종(크리스탈 완전체 · 에볼브 톡 · 전용/모션 로고)을 조건 없이 100% 무료로 드립니다. 써 보시고 솔직한 한 줄 소감이나 응원을 남겨 주시면 지인 3명에게 보낼 초대장이 열려요. 카드 등록 없음 · 자동 결제 없음.</p>
+    <!-- ✨ 압도적 메인 버튼 — 0원으로 선물 받기 (2026-12-29 · #129640) -->
+    <div class="fr-giftwrap" id="giftWrap">
+      <button type="button" class="fr-giftbtn" id="giftBtn"><span class="gs" aria-hidden="true">✨</span><span data-i18n="giftBtn">0원으로 선물 받기</span><span class="gs" aria-hidden="true">✨</span></button>
+      <p class="fr-giftnote" data-i18n="giftNote">카드 입력 없음 · 자동결제 없음 · 유료와 상품 품질 100% 동일</p>
+    </div>
   </section>
 
   <!-- ══ 마감 배너 (현지 12/31 24시 이후) ══ -->
@@ -318,10 +353,40 @@
     <p class="fr-empty" id="cEmpty" data-i18n="wallEmpty">아직 첫 응원을 기다리고 있어요. 첫 번째 응원을 남겨 주세요 😊</p>
   </section>
 
+  <!-- ══ 💛 공식 서포터즈 응원 리워드 (하단 별도 · 2026-12-29 · #129640) ══ -->
+  <section class="fr-card fr-sup" id="supCard" aria-labelledby="supTitle">
+    <p class="fr-sup-kick">OFFICIAL SUPPORTERS</p>
+    <h2 id="supTitle" data-i18n="supTitle">💛 공식 서포터즈 응원 리워드</h2>
+    <p data-i18n="supSub">소상공인·1인 창업가를 돕는 도구가 오래 가길 바라는 마음으로 응원해 주세요. 보내 주신 응원은 더 많은 분께 닿는 데 쓰이고, 행사가 끝나면 응원 금액 이상의 숨은 상품·특별 혜택으로 보답해 드립니다.</p>
+    <p class="fr-sup-legal" data-i18n="supLegal">법·세무상 정식 '감사 리워드 구매'입니다 (기부금·후원금이 아닙니다).</p>
+    <div class="fr-sup-opts" id="supOpts">
+      <button type="button" class="fr-sup-opt" data-tier="basic"><b data-i18n="supB1T">기본 응원 · 10,000원</b><span data-i18n="supB1D">$10 · 상품 가격만큼 응원하고 행사 후 감사 상품으로 보답</span></button>
+      <button type="button" class="fr-sup-opt" data-tier="plus"><b data-i18n="supB2T">서포터즈 · 50,000원</b><span data-i18n="supB2D">$40 · 선배 사업가의 큰 응원 — 행사 후 특별 혜택으로 보답</span></button>
+      <button type="button" class="fr-sup-opt vip" data-tier="vip"><b data-i18n="supB3T">VIP 서포터즈 · 100,000원</b><span data-i18n="supB3D">$80 · 10만 원 이상 가치의 숨은 상품·특별 혜택으로 보답</span></button>
+    </div>
+  </section>
+
   <footer class="fr-foot">
     <p><a href="/" data-i18n="footHome">쇼츠 에볼브 홈</a> · <a href="/terms/" data-i18n="footTerms">이용약관</a> · <a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a></p>
     <p><span class="notranslate" translate="no">© 2026 SHORTS EVOLVE</span> · <span class="notranslate" translate="no">shortsevolve.ai@gmail.com</span></p>
   </footer>
+<!-- ══ 💛 공식 서포터즈 응원 결제 모달 ══ -->
+<div class="fr-modal" id="supModal" hidden role="dialog" aria-modal="true" aria-labelledby="supPayTitle">
+  <div class="fr-modal-box">
+    <h3 id="supPayTitle"><span data-i18n="supPayT">응원 결제</span> · <span id="supAmt"></span></h3>
+    <p class="fr-modal-sub" data-i18n="supPaySub">해외 카드는 PayPal, 국내는 계좌이체로 보내 주세요. 결제 후 연락처를 남기면 응원 접수가 완료됩니다.</p>
+    <a class="fr-btn primary fr-suppay" id="supPayPal" href="#" target="_blank" rel="noopener noreferrer" data-i18n="supPayPal">PayPal로 결제하기</a>
+    <div class="fr-bank">
+      <span data-i18n="supBank">국내 계좌이체 · 케이뱅크 100223567388 (예금주 장시헌)</span>
+      <button type="button" class="fr-btn ghost" id="supBankCopy" data-i18n="supBankCopy">계좌 복사</button>
+    </div>
+    <label class="fr-lb" for="supContact" data-i18n="supContactLbl">결제 후 연락처 (이메일 또는 카카오톡 ID)</label>
+    <input class="fr-inp" id="supContact" type="text" maxlength="120" autocomplete="email" spellcheck="false" placeholder="you@email.com / KakaoTalk ID" data-i18n-ph="supContactPh">
+    <p class="fr-msg" id="supMsg" role="status" aria-live="polite"></p>
+    <button type="button" class="fr-btn primary" id="supSubmit" data-i18n="supSubmit">응원 접수하기</button>
+    <button type="button" class="fr-btn ghost" id="supClose" data-i18n="supClose">닫기</button>
+  </div>
+</div>
 </main>
 
 <script>
@@ -600,6 +665,54 @@
     } catch (e) {}
   }
 
+  /* ── ✨ 0원으로 선물 받기 메인 버튼 (2026-12-29 · #129640) ── */
+  function onGift() {
+    if (F.localEnded()) { showClosed(); return; }
+    if (state.unlocked) { try { $('unlocked').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} return; }
+    doUnlock('친구');
+  }
+
+  /* ── 💛 공식 서포터즈 응원 리워드 (2026-12-29 · #129640) ── */
+  var API_FRIEND = 'https://se-chatbot-ai.shortsevolve-ai.workers.dev';
+  var SUP = { basic: { won: 10000, usd: 10 }, plus: { won: 50000, usd: 40 }, vip: { won: 100000, usd: 80 } };
+  var supTier = '', supBusy = false;
+  function supPaypalUrl(tier) {
+    var t = SUP[tier]; if (!t) return '#';
+    var item = 'Shorts Evolve Official Supporters Cheer Reward (' + tier + ')';
+    return 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=shortsevolve.ai%40gmail.com&item_name=' + encodeURIComponent(item) + '&amount=' + t.usd + '.00&currency_code=USD&no_shipping=1&charset=UTF-8&return=' + encodeURIComponent('https://shortsevolve.com/friends/?sup=done') + '&cancel_return=' + encodeURIComponent('https://shortsevolve.com/friends/');
+  }
+  function openSup(tier) {
+    var t = SUP[tier]; if (!t) return;
+    supTier = tier;
+    $('supAmt').textContent = t.won.toLocaleString('en-US') + '원 · $' + t.usd;
+    $('supPayPal').setAttribute('href', supPaypalUrl(tier));
+    $('supMsg').textContent = ''; $('supMsg').className = 'fr-msg';
+    $('supContact').value = '';
+    $('supSubmit').disabled = false;
+    $('supModal').hidden = false;
+  }
+  function closeSup() { $('supModal').hidden = true; }
+  function supPayFail(k) { var m = $('supMsg'); m.className = 'fr-msg'; m.textContent = tr(k) || k; }
+  function submitSup() {
+    if (supBusy || !supTier) return;
+    var contact = String($('supContact').value || '').replace(/\s+/g, ' ').trim();
+    if (contact.length < 3) { supPayFail('wallErrShort'); try { $('supContact').focus(); } catch (e) {} return; }
+    supBusy = true; $('supSubmit').disabled = true;
+    fetch(API_FRIEND + '/support/record', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier: supTier, method: '', contact: contact, lang: lang, source: 'friends' }) })
+      .then(function (r) { return r.json().catch(function () { return null; }); })
+      .then(function (j) {
+        supBusy = false; $('supSubmit').disabled = false;
+        if (j && j.ok) {
+          $('supMsg').className = 'fr-msg ok';
+          $('supMsg').textContent = tr('supDoneT') + ' ' + tr('supDoneD').replace('{id}', j.id);
+          try { if (typeof gtag === 'function') gtag('event', 'support_cheer', { tier: supTier, value: SUP[supTier].won }); } catch (e) {}
+          return;
+        }
+        supPayFail('wallErrNet');
+      })
+      .catch(function () { supBusy = false; $('supSubmit').disabled = false; supPayFail('wallErrNet'); });
+  }
+
   /* ── 시작 ── */
   function boot() {
     buildLangSel();
@@ -620,6 +733,13 @@
       try { location.href = 'sms:?&body=' + body; } catch (e) { copyText(shareText(), function () { relayMsg('relayCopied'); }); }
     });
     $('cBtn').addEventListener('click', sendComment);
+    /* ✨ 0원으로 선물 받기 + 💛 공식 서포터즈 응원 리워드 (2026-12-29 · #129640) */
+    $('giftBtn').addEventListener('click', onGift);
+    $('supOpts').addEventListener('click', function (ev) { var b = ev.target && ev.target.closest ? ev.target.closest('[data-tier]') : null; if (b) openSup(b.getAttribute('data-tier')); });
+    $('supClose').addEventListener('click', closeSup);
+    $('supModal').addEventListener('click', function (ev) { if (ev.target === $('supModal')) closeSup(); });
+    $('supSubmit').addEventListener('click', submitSup);
+    $('supBankCopy').addEventListener('click', function () { copyText('100223567388', function () { var b = $('supBankCopy'); if (b) { b.textContent = tr('relayCopied'); setTimeout(function () { b.textContent = tr('supBankCopy'); }, 1600); } }); });
     $('cBtn').setAttribute('type', 'button');
     loadComments();
     refreshStats();
