@@ -1495,11 +1495,19 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('payVipChip').textContent = friendTr('vipChip');
   }
   function tryFriendVip(silent) {
-    if (!window.SEFriend || isPaid()) return;
+    if (!window.SEFriend) return;
     if (SEFriend.localEnded()) { if (!silent) toast(friendTr('vipEnded')); return; }
+    /* 이미 /friends/ 등에서 열린 공용 VIP 세션 — 이 상품의 결제 기록으로도 옮겨 둔다 */
+    var shared = SEFriend.vipToken();
+    if (shared) {
+      try { var cur = JSON.parse(localStorage.getItem(PAID_KEY) || 'null'); if (!(cur && cur.token)) markPaid('SEVIP-FRIEND', shared, true); } catch (e) {}
+      return;
+    }
+    if (isPaid()) return;
     SEFriend.verify('친구', 'crystal', { relay: SEFriend.code(), ref: SEFriend.ref() }).then(function (j) {
       if (j && j.ok && j.token && j.vip) {
         markPaid('SEVIP-FRIEND', j.token, true);
+        try { SEFriend.markVip(j.token, 'crystal'); } catch (e) {}
         toast(friendTr('vipOk'));
         var act = payPending; payPending = null;
         if ($('payModal').classList.contains('open')) {
@@ -1592,7 +1600,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       payBusy = false;
       if (j && j.ok && j.token) {
         var isVip = !!j.vip;
-        markPaid(raw, j.token, isVip);
+        markPaid(isVip ? 'SEVIP-FRIEND' : raw, j.token, isVip);
+        if (isVip) { try { SEFriend.markVip(j.token, 'crystal'); } catch (e) {} }
         var okTx = isVip ? (friendTr('vipDoneCrystal') || d.payOrderOk || '') : (d.payOrderOk || '');
         msg.textContent = okTx;
         msg.className = 'pay-order-msg';
@@ -2893,7 +2902,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     paintInstall();
     /* 🎁 친구 VIP 무료 프리패스 — /friends/ 링크(?vip=friend) · 공용 세션 모두 자동 인식 */
     paintFriendVip();
-    if (!isPaid() && (String(params.get('vip') || '').toLowerCase() === 'friend' || (window.SEFriend && SEFriend.vipToken()))) tryFriendVip(true);
+    if (String(params.get('vip') || '').toLowerCase() === 'friend' || (window.SEFriend && SEFriend.vipToken())) tryFriendVip(true);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

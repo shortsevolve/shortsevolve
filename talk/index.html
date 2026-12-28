@@ -658,11 +658,19 @@
     $('payVipChip').textContent = friendTr('vipChip');
   }
   function tryFriendVip(silent) {
-    if (!window.SEFriend || livePaid()) return;
+    if (!window.SEFriend) return;
     if (SEFriend.localEnded()) { if (!silent) liveOrderFail('vipEnded'); return; }
+    /* 이미 /friends/ 등에서 열린 공용 VIP 세션 — 이 상품의 결제 기록으로도 옮겨 둔다 */
+    var shared = SEFriend.vipToken();
+    if (shared) {
+      try { var cur = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); if (!(cur && cur.token)) localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: 'SEVIP-FRIEND', token: shared, contact: '', plan: payPlan, ts: Date.now(), product: '13978442383', vip: true, friend: true })); } catch (e) {}
+      updatePayUi();
+      return;
+    }
+    if (livePaid()) return;
     SEFriend.verify('친구', 'talk', { relay: SEFriend.code(), ref: SEFriend.ref(), option: payPlan, plan: payPlan }).then(function (j) {
       if (j && j.ok && j.token && j.vip) {
-        try { localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: 'SEVIP-FRIEND', token: j.token, contact: '', plan: payPlan, ts: Date.now(), product: '13978442383', vip: true, friend: true })); } catch (e) {}
+        try { localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: 'SEVIP-FRIEND', token: j.token, contact: '', plan: payPlan, ts: Date.now(), product: '13978442383', vip: true, friend: true })); SEFriend.markVip(j.token, 'talk'); } catch (e) {}
         updatePayUi();
         $('payErr').textContent = '';
         $('payStep').hidden = false;
@@ -743,7 +751,7 @@
             return;
           }
           var isVip = !!j.vip;
-          try { localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: isVip ? 'SEVIP-FRIEND' : raw, token: j.token, contact: isVip ? '' : contact, plan: payPlan, ts: Date.now(), product: '13978442383', vip: isVip, friend: isVip })); } catch (e) {}
+          try { localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: isVip ? 'SEVIP-FRIEND' : raw, token: j.token, contact: isVip ? '' : contact, plan: payPlan, ts: Date.now(), product: '13978442383', vip: isVip, friend: isVip })); if (isVip && window.SEFriend) SEFriend.markVip(j.token, 'talk'); } catch (e) {}
           if (!isVip) sendOrderToOwner(raw, contact);
           $('payErr').textContent = '';
           $('payOrderNo').value = '';
@@ -1597,7 +1605,7 @@
   setTimeout(function () {
     try {
       paintPayVip();
-      if (!IS_ONKKUM && !livePaid() && (String(params.get('vip') || '').toLowerCase() === 'friend' || (window.SEFriend && SEFriend.vipToken()))) tryFriendVip(true);
+      if (!IS_ONKKUM && (String(params.get('vip') || '').toLowerCase() === 'friend' || (window.SEFriend && SEFriend.vipToken()))) tryFriendVip(true);
     } catch (e) {}
   }, 0);
 })();
