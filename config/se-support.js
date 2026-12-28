@@ -13,55 +13,77 @@
   if (window.SESupport) return;
   var API = 'https://se-chatbot-ai.shortsevolve-ai.workers.dev';
   var LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi', 'nl'];
-  var SUP = { basic: { won: 10000, usd: 10 }, plus: { won: 50000, usd: 40 }, vip: { won: 100000, usd: 80 } };
+  var SUP = { basic: { won: 10000, usd: 7 }, plus: { won: 50000, usd: 35 }, vip: { won: 100000, usd: 70 } };
   /* se-friend.js 가 없을 때만 쓰는 최소 폴백 (ko·en) — 실사용은 se-friend.js STR 15개국어 */
   var FALLBACK = {
     ko: {
-      supTitle: '💛 공식 서포터즈 응원 리워드',
-      supSub: '소상공인·1인 창업가를 돕는 도구가 오래 가길 바라는 마음으로 응원해 주세요. 보내 주신 응원은 더 많은 분께 닿는 데 쓰이고, 행사가 끝나면 응원 금액 이상의 숨은 상품·특별 혜택으로 보답해 드립니다.',
+      supTitle: "💛 공식 서포터즈 응원 리워드",
+      supSub: "소상공인·1인 창업가를 돕는 도구가 오래 가길 바라는 마음으로 응원해 주세요. 보내 주신 응원은 더 많은 분께 닿는 데 쓰이고, 행사가 끝나면 응원에 감사하는 마음을 담아 제작·세팅 감사 리워드(1만~10만 원대 맞춤형 감사 혜택)로 보답해 드립니다.",
       supLegal: "법·세무상 정식 '감사 리워드 구매'입니다 (기부금·후원금이 아닙니다).",
-      supB1T: '기본 응원 · 10,000원', supB1D: '$10 · 상품 가격만큼 응원하고 행사 후 감사 상품으로 보답',
-      supB2T: '서포터즈 · 50,000원', supB2D: '$40 · 선배 사업가의 큰 응원 — 행사 후 특별 혜택으로 보답',
-      supB3T: 'VIP 서포터즈 · 100,000원', supB3D: '$80 · 10만 원 이상 가치의 숨은 상품·특별 혜택으로 보답',
-      supPayT: '응원 결제',
-      supPaySub: '해외 카드는 PayPal, 국내는 계좌이체로 보내 주세요. 결제 후 연락처를 남기면 응원 접수가 완료됩니다.',
-      supPayPal: 'PayPal로 결제하기',
-      supBank: '국내 계좌이체 · 케이뱅크 100223567388 (예금주 장시헌)',
-      supBankCopy: '계좌 복사',
-      supContactLbl: '결제 후 연락처 (이메일 또는 카카오톡 ID)',
-      supContactPh: 'you@email.com 또는 KakaoTalk ID',
-      supSubmit: '응원 접수하기', supClose: '닫기',
-      supDoneT: '응원해 주셔서 감사합니다 💛',
-      supDoneD: '접수번호 {id} · 행사가 끝나면 약속한 감사 리워드를 보내 드립니다.',
-      supBtn: '💛 유료와 100% 똑같은 0원 선물! 마음이 움직이셨다면 공식 서포터즈로 응원해 주세요 (1만·5만·10만 원 감사 리워드)',
-      wallErrShort: '두 글자 이상 써 주세요.',
-      wallErrNet: '연결이 잠시 불안정해요. 다시 한 번 눌러 주세요.',
-      relayCopied: '복사됐어요 ✓'
+      supB1T: "기본 응원 · 10,000원",
+      supB1D: "$7 (USD) · 기본 응원 — 행사 후 감사 리워드로 보답",
+      supB2T: "서포터즈 · 50,000원",
+      supB2D: "$35 (USD) · 서포터즈 응원 — 행사 후 맞춤형 감사 혜택으로 보답",
+      supB3T: "VIP 서포터즈 · 100,000원",
+      supB3D: "$70 (USD) · 제작·세팅 감사 리워드 · 1만~10만 원대 맞춤형 감사 혜택",
+      supPayT: "응원 결제",
+      supPaySub: "해외 카드는 PayPal 결제창에서 결제를 마친 뒤 아래 연락처를 남겨 주세요. 결제 확인 후 최종 확정됩니다.",
+      supPayPal: "PayPal로 결제하기",
+      supFx: "해외 결제는 USD 기준이며, 환율에 따라 원화 금액과 차이가 있을 수 있습니다.",
+      supBankReq: "국내 계좌이체 1:1 안내 요청",
+      supBankNote: "연락처를 남기고 요청하시면 shortsevolve.ai@gmail.com에서 1:1로 계좌번호를 안내해 드립니다. 입금 확인 후 최종 확정됩니다.",
+      supContactLbl: "연락처 (이메일 또는 카카오톡 ID)",
+      supContactPh: "you@email.com 또는 KakaoTalk ID",
+      supConsent: "개인정보 수집·이용에 동의합니다 (연락처, 접수·계좌 안내·환불 응대 목적, 행사 종료 후 6개월 보관)",
+      supErrConsent: "개인정보 수집·이용에 동의해 주세요.",
+      supSubmit: "PayPal 결제 접수 요청",
+      supClose: "닫기",
+      supDoneT: "응원해 주셔서 감사합니다 💛",
+      supDoneD: "행사가 끝나면 약속한 감사 리워드를 보내 드립니다.",
+      supDonePayPal: "접수 요청 번호 {id}가 발급되었습니다. 확인 후 최종 확정됩니다. PayPal 결제가 확인되면 처리해 드립니다.",
+      supDoneBank: "접수 요청 번호 {id}가 발급되었습니다. 확인 후 최종 확정됩니다. 남겨주신 연락처로 계좌 안내를 1:1로 보내드립니다.",
+      supBiz: "쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · shortsevolve.ai@gmail.com",
+      supRefund: "결제일부터 7일 내 100% 환불·청약철회 가능 · 현금영수증·세금계산서는 이메일 문의 시 발급",
+      supBtn: "💛 유료와 100% 똑같은 0원 선물! 마음이 움직이셨다면 공식 서포터즈로 응원해 주세요 (1만·5만·10만 원 감사 리워드)",
+      wallErrShort: "두 글자 이상 써 주세요.",
+      wallErrNet: "연결이 잠시 불안정해요. 다시 한 번 눌러 주세요.",
+      relayCopied: "복사됐어요 ✓"
     },
     en: {
-      supTitle: '💛 Official Supporters Cheer Reward',
-      supSub: 'Cheer on the tools that help small businesses and solo founders last. Your cheer is used to reach more people — and after the event we thank you with hidden products and special benefits worth at least your amount.',
+      supTitle: "💛 Official Supporters Cheer Reward",
+      supSub: "Cheer on the tools that help small businesses and solo founders last. Your cheer is used to reach more people — and when the event ends, we thank you with a production & setup thank-you reward (a tailored thank-you benefit in the ₩10,000–₩100,000 range).",
       supLegal: "This is a formal 'thank-you reward purchase' — not a donation.",
-      supB1T: 'Basic cheer · ₩10,000', supB1D: '$10 · Cheer the price of a product — we reply with a thank-you product after the event',
-      supB2T: 'Supporter · ₩50,000', supB2D: '$40 · A big cheer from a senior founder — special benefits after the event',
-      supB3T: 'VIP Supporter · ₩100,000', supB3D: '$80 · Hidden products and special benefits worth ₩100,000+ after the event',
-      supPayT: 'Send your cheer',
-      supPaySub: 'Use PayPal for international cards, or bank transfer in Korea. Leave your contact after paying and your cheer is recorded.',
-      supPayPal: 'Pay with PayPal',
-      supBank: 'Korea bank transfer · K bank 100223567388 (holder: Siheon Jang)',
-      supBankCopy: 'Copy account',
-      supContactLbl: 'Your contact after payment (email or KakaoTalk ID)',
-      supContactPh: 'you@email.com or KakaoTalk ID',
-      supSubmit: 'Record my cheer', supClose: 'Close',
-      supDoneT: 'Thank you for cheering 💛',
-      supDoneD: "Ref. {id} · after the event we'll send the promised thank-you reward.",
-      supBtn: '💛 A ₩0 gift — 100% the same as paid! If it moved your heart, cheer as an official supporter (₩10k · ₩50k · ₩100k thank-you rewards)',
-      wallErrShort: 'Please write at least 2 characters.',
-      wallErrNet: 'The connection was unstable. Please tap once more.',
-      relayCopied: 'Copied ✓'
+      supB1T: "Basic cheer · ₩10,000",
+      supB1D: "$7 (USD) · Basic cheer — a thank-you reward after the event",
+      supB2T: "Supporter · ₩50,000",
+      supB2D: "$35 (USD) · Supporter cheer — a tailored thank-you benefit after the event",
+      supB3T: "VIP Supporter · ₩100,000",
+      supB3D: "$70 (USD) · Production & setup thank-you reward — a tailored thank-you benefit in the ₩10,000–₩100,000 range",
+      supPayT: "Send your cheer",
+      supPaySub: "For international cards, finish payment in the PayPal window, then leave your contact below. Your cheer is finalized once payment is confirmed.",
+      supPayPal: "Pay with PayPal",
+      supFx: "Overseas payments are charged in USD; the KRW amount may differ slightly with the exchange rate.",
+      supBankReq: "Request 1:1 Korea bank-transfer info",
+      supBankNote: "Leave your contact and request — we'll send the account number 1:1 from shortsevolve.ai@gmail.com. Finalized after the transfer is confirmed.",
+      supContactLbl: "Your contact (email or KakaoTalk ID)",
+      supContactPh: "you@email.com or KakaoTalk ID",
+      supConsent: "I agree to the collection and use of my personal data (contact — for records, bank info and refunds; kept 6 months after the event)",
+      supErrConsent: "Please agree to the collection and use of personal data.",
+      supSubmit: "Send PayPal payment record request",
+      supClose: "Close",
+      supDoneT: "Thank you for cheering 💛",
+      supDoneD: "After the event we'll send the promised thank-you reward.",
+      supDonePayPal: "Request number {id} has been issued. It is finalized once confirmed. We'll process it after your PayPal payment is verified.",
+      supDoneBank: "Request number {id} has been issued. It is finalized once confirmed. We'll send the account info 1:1 to the contact you left.",
+      supBiz: "Shorts Evolve · CEO Siheon Jang · Business Registration No. 601-03-37655 · shortsevolve.ai@gmail.com",
+      supRefund: "100% refund / right to cancel within 7 days of payment · Cash receipt & tax invoice issued on email request",
+      supBtn: "💛 A ₩0 gift — 100% the same as paid! If it moved your heart, cheer as an official supporter (₩10k · ₩50k · ₩100k thank-you rewards)",
+      wallErrShort: "Please write at least 2 characters.",
+      wallErrNet: "The connection was unstable. Please tap once more.",
+      relayCopied: "Copied ✓"
     }
   };
-  var state = { lang: '', tier: '', busy: false, source: '', page: '', ready: false, prevOverflow: '' };
+  var state = { lang: '', tier: '', busy: false, done: false, source: '', page: '', ready: false, prevOverflow: '' };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -147,6 +169,16 @@
       + '.sesup-modal .sesup-pay[hidden]{display:none !important;}'
       + '.sesup-modal .sesup-amt{margin:0 0 8px;font-size:14px;font-weight:900;color:var(--sesup-ink);}'
       + '.sesup-modal .sesup-paypal{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border-radius:14px;background:linear-gradient(135deg,#003087 0%,#0070BA 100%);color:#FFFFFF;font-weight:900;font-size:14px;text-decoration:none;}'
+      + '.sesup-modal .sesup-fx{margin:5px 0 10px;font-size:10.5px;line-height:1.45;font-weight:650;color:var(--sesup-mut);word-break:keep-all;}'
+      + '.sesup-modal .sesup-banknote{margin:0 0 10px;padding:10px 12px;border-radius:13px;border:1px dashed var(--sesup-line);background:var(--sesup-gold-soft);font-size:11.5px;line-height:1.5;font-weight:700;color:var(--sesup-ink);word-break:keep-all;}'
+      + '.sesup-modal .sesup-consent{display:flex;align-items:flex-start;gap:8px;margin:9px 0 0;font-size:11.5px;line-height:1.5;font-weight:650;color:var(--sesup-ink);word-break:keep-all;cursor:pointer;}'
+      + '.sesup-modal .sesup-consent input{flex:0 0 auto;width:17px;height:17px;margin:1px 0 0;accent-color:var(--sesup-gold-deep);}'
+      + '.sesup-modal .sesup-bankreq{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:8px;min-height:46px;padding:11px 14px;border-radius:15px;border:1.5px solid var(--sesup-line);background:var(--sesup-panel);color:var(--sesup-ink);font-family:inherit;font-size:13.5px;font-weight:850;cursor:pointer;box-shadow:none;word-break:keep-all;}'
+      + '.sesup-modal .sesup-bankreq:active{transform:scale(.985);}'
+      + '.sesup-modal .sesup-submit[disabled],.sesup-modal .sesup-bankreq[disabled]{opacity:.5;cursor:default;}'
+      + '.sesup-modal .sesup-law{margin:10px 0 2px;padding-top:9px;border-top:1px dashed var(--sesup-line);}'
+      + '.sesup-modal .sesup-law p{margin:0 0 3px;font-size:10.5px;line-height:1.5;font-weight:650;color:var(--sesup-mut);word-break:keep-all;}'
+      + '.sesup-modal .sesup-law .sesup-legal{margin:0 0 3px;text-align:start;}'
       + '.sesup-modal .sesup-paysub{margin:8px 0 8px;font-size:11.5px;line-height:1.55;font-weight:650;color:var(--sesup-mut);word-break:keep-all;}'
       + '.sesup-modal .sesup-bank{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:13px;border:1px dashed var(--sesup-line);background:var(--sesup-gold-soft);margin-bottom:10px;}'
       + '.sesup-modal .sesup-bank span{font-size:11.5px;font-weight:750;line-height:1.45;word-break:keep-all;color:var(--sesup-ink);}'
@@ -188,15 +220,22 @@
       + '  </div>'
       + '  <div class="sesup-pay" id="sesupPay" hidden>'
       + '    <p class="sesup-amt" id="sesupAmt"></p>'
-      + '    <a class="sesup-paypal" id="sesupPayPal" href="#" target="_blank" rel="noopener noreferrer" data-sesup-i18n="supPayPal"></a>'
       + '    <p class="sesup-paysub" data-sesup-i18n="supPaySub"></p>'
-      + '    <div class="sesup-bank"><span data-sesup-i18n="supBank"></span><button type="button" class="sesup-bankcopy" id="sesupBankCopy" data-sesup-i18n="supBankCopy"></button></div>'
+      + '    <a class="sesup-paypal" id="sesupPayPal" href="#" target="_blank" rel="noopener noreferrer" data-sesup-i18n="supPayPal"></a>'
+      + '    <p class="sesup-fx" data-sesup-i18n="supFx"></p>'
+      + '    <p class="sesup-banknote" data-sesup-i18n="supBankNote"></p>'
       + '    <label class="sesup-lb" for="sesupContact" data-sesup-i18n="supContactLbl"></label>'
       + '    <input class="sesup-inp" id="sesupContact" type="text" maxlength="120" autocomplete="email" spellcheck="false" data-sesup-ph="supContactPh">'
+      + '    <label class="sesup-consent" for="sesupConsent"><input type="checkbox" id="sesupConsent"><span data-sesup-i18n="supConsent"></span></label>'
       + '    <p class="sesup-msg" id="sesupMsg" role="status" aria-live="polite"></p>'
       + '    <button type="button" class="sesup-submit" id="sesupSubmit" data-sesup-i18n="supSubmit"></button>'
+      + '    <button type="button" class="sesup-bankreq" id="sesupBankReq" data-sesup-i18n="supBankReq"></button>'
       + '  </div>'
-      + '  <p class="sesup-legal" data-sesup-i18n="supLegal"></p>'
+      + '  <div class="sesup-law">'
+      + '    <p data-sesup-i18n="supRefund"></p>'
+      + '    <p class="sesup-legal" data-sesup-i18n="supLegal"></p>'
+      + '    <p data-sesup-i18n="supBiz"></p>'
+      + '  </div>'
       + '  <button type="button" class="sesup-close" id="sesupClose" data-sesup-i18n="supClose"></button>'
       + '</div>';
     document.body.appendChild(d);
@@ -207,40 +246,28 @@
       var b = ev.target && ev.target.closest ? ev.target.closest('[data-tier]') : null;
       if (!b) return;
       state.tier = b.getAttribute('data-tier') || '';
+      state.done = false; state.busy = false;
+      var sb = $('sesupSubmit'), bb = $('sesupBankReq'); if (sb) sb.disabled = false; if (bb) bb.disabled = false;
+      setMsg('', false);
       paint();
       var pay = $('sesupPay');
       if (pay && !pay.hidden) { try { pay.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
     });
-    $('sesupSubmit').addEventListener('click', submit);
-    $('sesupBankCopy').addEventListener('click', function () {
-      copyText('100223567388', function () {
-        var b = $('sesupBankCopy'); if (!b) return;
-        b.textContent = t('relayCopied');
-        setTimeout(function () { if ($('sesupBankCopy')) $('sesupBankCopy').textContent = t('supBankCopy'); }, 1600);
-      });
-    });
+    $('sesupSubmit').addEventListener('click', function () { submit('paypal'); });
+    $('sesupBankReq').addEventListener('click', function () { submit('bank'); });
+    $('sesupContact').addEventListener('input', function () { var mm = $('sesupMsg'); if (mm && mm.textContent) setMsg('', false); });
+    $('sesupConsent').addEventListener('change', function () { var mm = $('sesupMsg'); if (mm && mm.textContent) setMsg('', false); });
     document.addEventListener('keydown', function (ev) { if ((ev.key === 'Escape' || ev.key === 'Esc') && !$('sesupModal').hidden) closeModal(); });
-  }
-
-  function copyText(txt, cb) {
-    function legacy() {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = txt; ta.setAttribute('readonly', 'readonly');
-        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
-        document.execCommand('copy'); document.body.removeChild(ta);
-      } catch (e) {}
-    }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { cb && cb(); }, function () { legacy(); cb && cb(); }); return; }
-    } catch (e) {}
-    legacy(); if (cb) cb();
   }
 
   function openModal(tier) {
     ensureModal();
     state.tier = (tier && SUP[tier]) ? tier : '';
+    state.busy = false; state.done = false;
+    var cc = $('sesupContact'); if (cc) cc.value = '';
+    var kk = $('sesupConsent'); if (kk) kk.checked = false;
+    var sb0 = $('sesupSubmit'), bb0 = $('sesupBankReq'); if (sb0) sb0.disabled = false; if (bb0) bb0.disabled = false;
+    setMsg('', false);
     paint();
     var d = $('sesupModal');
     d.hidden = false;
@@ -259,28 +286,36 @@
     m.className = 'sesup-msg' + (ok ? ' ok' : '');
     m.textContent = key ? t(key) : '';
   }
-  function submit() {
-    if (state.busy || !state.tier) return;
+  function submit(method) {
+    if (state.busy || state.done || !state.tier) return;
     var inp = $('sesupContact');
     var contact = String((inp && inp.value) || '').replace(/\s+/g, ' ').trim();
     if (contact.length < 3) { setMsg('wallErrShort', false); try { inp.focus(); } catch (e) {} return; }
+    var chk = $('sesupConsent');
+    if (!chk || !chk.checked) { setMsg('supErrConsent', false); try { if (chk) chk.focus(); } catch (e) {} return; }
+    var m = (method === 'bank') ? 'bank' : 'paypal';
     state.busy = true;
-    var btn = $('sesupSubmit'); if (btn) btn.disabled = true;
+    var btn = $('sesupSubmit'), b2 = $('sesupBankReq');
+    if (btn) btn.disabled = true; if (b2) b2.disabled = true;
     try {
-      fetch(API + '/support/record', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier: state.tier, method: '', contact: contact, lang: curLang(), source: state.source || pageName() || 'support' }) })
+      fetch(API + '/support/record', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier: state.tier, method: m, contact: contact, consent: true, lang: curLang(), source: state.source || pageName() || 'support' }) })
         .then(function (r) { return r.json().catch(function () { return null; }); })
         .then(function (j) {
-          state.busy = false; if (btn) btn.disabled = false;
+          state.busy = false;
           if (j && j.ok) {
-            var m = $('sesupMsg');
-            if (m) { m.className = 'sesup-msg ok'; m.textContent = t('supDoneT') + ' ' + t('supDoneD').replace('{id}', j.id); }
-            try { if (typeof gtag === 'function') gtag('event', 'support_cheer', { tier: state.tier, value: SUP[state.tier].won, source: state.source || pageName() }); } catch (e) {}
+            state.done = true;
+            var st = j.status || (m === 'bank' ? 'transfer_requested' : 'paypal_redirected');
+            var key = (st === 'transfer_requested') ? 'supDoneBank' : 'supDonePayPal';
+            var mm = $('sesupMsg');
+            if (mm) { mm.className = 'sesup-msg ok'; mm.textContent = t('supDoneT') + ' ' + t(key).replace('{id}', j.id) + ' ' + t('supDoneD'); }
+            try { if (typeof gtag === 'function') gtag('event', 'support_cheer_request', { tier: state.tier, value: SUP[state.tier].won, method: m, status: st, source: state.source || pageName() }); } catch (e) {}
             return;
           }
+          if (btn) btn.disabled = false; if (b2) b2.disabled = false;
           setMsg('wallErrNet', false);
         })
-        .catch(function () { state.busy = false; if (btn) btn.disabled = false; setMsg('wallErrNet', false); });
-    } catch (e) { state.busy = false; if (btn) btn.disabled = false; setMsg('wallErrNet', false); }
+        .catch(function () { state.busy = false; if (btn) btn.disabled = false; if (b2) b2.disabled = false; setMsg('wallErrNet', false); });
+    } catch (e) { state.busy = false; if (btn) btn.disabled = false; if (b2) b2.disabled = false; setMsg('wallErrNet', false); }
   }
 
   /* ── 문안 페인트 (15개국어) ── */
@@ -300,8 +335,8 @@
       if (pay) pay.hidden = !state.tier;
       if (state.tier && SUP[state.tier]) {
         var x = SUP[state.tier];
-        var amt = $('sesupAmt'); if (amt) amt.textContent = t('supPayT') + ' · ' + x.won.toLocaleString('en-US') + '원 · $' + x.usd;
-        var pp = $('sesupPayPal'); if (pp) pp.setAttribute('href', paypalUrl(state.tier));
+        var amt = $('sesupAmt'); if (amt) amt.textContent = t('supPayT') + ' · ' + x.won.toLocaleString('en-US') + '원 · $' + x.usd + ' (USD)';
+        var pp = $('sesupPayPal'); if (pp) { pp.setAttribute('href', paypalUrl(state.tier)); pp.textContent = t('supPayPal') + ' · $' + x.usd; }
       }
     }
   }
