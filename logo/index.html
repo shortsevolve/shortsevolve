@@ -1047,6 +1047,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('logoDelBtn').addEventListener('click', clearLogo);
     $('brand').addEventListener('input', function () { if ($('formErr').textContent) setFormErr(''); });
     $('industry').addEventListener('input', function () { if ($('formErr').textContent) setFormErr(''); });
+    if ($('shopLink')) $('shopLink').addEventListener('input', function () { if ($('formErr').textContent) setFormErr(''); });
     $('submitBtn').addEventListener('click', onCta);
     $('doneEditBtn').addEventListener('click', onDoneEdit);
 
