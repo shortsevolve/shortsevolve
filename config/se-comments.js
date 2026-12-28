@@ -5,7 +5,7 @@
  *  · 톤: 대가성·강요 0건 — 순수 「솔직한 한마디 · 사용 소감 남기기」. 입력값은 textContent 로만 그려 XSS 0.
  *  · 4색 구슬 테마(--se-*·--ink·--line·--panel 등 페이지 변수)를 따라가고, 390px 가로 넘침 0 · 터치 44px+.
  *  · 댓글이 쌓이면 schema.org Comment JSON-LD(script#seCmtLd-<page>)를 갱신해 AI 검색이 읽을 수 있게 한다.
- *  · 사용법: 페이지에 <section data-se-comments="crystal"></section> + <script defer src="/config/se-comments.js?v=20261229a"></script>
+ *  · 사용법: 페이지에 <section data-se-comments="crystal"></section> + <script defer src="/config/se-comments.js?v=20261229b"></script>
  */
 (function () {
   'use strict';
@@ -332,12 +332,12 @@
     + 'html{}'
     + '[data-se-comments].se-cmt{box-sizing:border-box; width:100%; max-width:100%; font-family:inherit; color:var(--sc-ink); -webkit-text-size-adjust:100%;}'
     + '[data-se-comments].se-cmt *,[data-se-comments].se-cmt *::before,[data-se-comments].se-cmt *::after{box-sizing:border-box;}'
-    + '[data-se-comments="crystal"]{max-width:440px; margin:8px auto 0; padding:0 14px;}'
-    + '[data-se-comments="talk"]{max-width:600px; width:100%; margin:14px auto 0; padding:0 14px;}'
-    + '[data-se-comments="logo"]{margin:6px 0 20px; padding:0;}'
-    + '[data-se-comments="seller"]{width:min(760px, calc(100% - 32px)); margin:0 auto 10px; padding:0;}'
-    + '[data-se-comments="home"]{margin:12px 0 8px; padding:0;}'
-    + '@media (max-width:640px){[data-se-comments="seller"]{width:calc(100% - 22px);}}'
+    + '[data-se-comments="crystal"].se-cmt{max-width:440px; margin:8px auto 0; padding:0 14px;}'
+    + '[data-se-comments="talk"].se-cmt{max-width:600px; width:100%; margin:14px auto 0; padding:0 14px;}'
+    + '[data-se-comments="logo"].se-cmt{margin:6px 0 20px; padding:0;}'
+    + '[data-se-comments="seller"].se-cmt{width:min(760px, calc(100% - 32px)); margin:0 auto 10px; padding:0;}'
+    + '[data-se-comments="home"].se-cmt{margin:12px 0 8px; padding:0;}'
+    + '@media (max-width:640px){[data-se-comments="seller"].se-cmt{width:calc(100% - 22px);}}'
     + '[data-se-comments].se-cmt{'
     +   '--sc-ink:var(--ink, var(--se-ink, #0D211B));'
     +   '--sc-ink2:var(--ink2, var(--se-ink2, var(--se-ink, #26453A)));'
