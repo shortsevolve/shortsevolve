@@ -241,7 +241,7 @@
   </url>
   <url>
     <loc>https://shortsevolve.com/magazine/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -342,8 +342,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://shortsevolve.com/magazine/sme-9800-15-language-ai-talk-crystal-card-2026.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://shortsevolve.com/magazine/feed.xml</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>
