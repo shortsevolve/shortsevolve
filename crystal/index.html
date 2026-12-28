@@ -29,7 +29,7 @@
 <link rel="preload" href="/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20261228d"></script>
+<script src="/crystal/crystal-i18n.js?v=20261228e"></script>
 <script>
 /* PWA (2026-12-27) — 네이티브 설치 창(beforeinstallprompt) 미리 잡아 두고, 서비스 워커를 등록한다 */
 window.__seInstallPrompt = null;
@@ -825,6 +825,18 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     .fs-name{ font-size: 32px; margin: 4px 0 2px; }
     .fs-media .fs-logo{ width: min(50vw, 160px); top: 57%; }
   }
+
+  /* ══ ✨ 왜 1만 원 크리스탈 명함인가요? — 핵심 장점 안내서 (2026-12-28) ══ */
+  .why{ margin-top:14px; border-radius:26px; padding:16px 14px 14px; border:1px solid var(--glass-brd); background:linear-gradient(150deg,var(--glass),var(--glass-2)); -webkit-backdrop-filter:blur(22px) saturate(170%); backdrop-filter:blur(22px) saturate(170%); box-shadow:0 20px 50px rgba(4,26,20,.10), inset 0 1px 0 rgba(255,255,255,.45); }
+  .why-hd{ display:flex; align-items:center; gap:8px; padding:0 4px 10px; }
+  .why-dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--glow); flex:none; }
+  .why-k{ margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.01em; line-height:1.35; color:var(--ink); }
+  .why-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .why-it{ padding:11px 12px; border-radius:16px; background:var(--act-bg); border:1px solid var(--act-brd); }
+  .why-t{ display:block; font-size:13.5px; font-weight:800; line-height:1.4; letter-spacing:-.01em; color:var(--act-ink); }
+  .why-d{ margin:4px 0 0; font-size:12.5px; line-height:1.55; color:var(--ink2); word-break:keep-all; }
+  html[dir="rtl"] .why-d{ word-break:normal; }
+  html[data-layout="full"] .why{ display:none; }
 </style>
 </head>
 <body>
@@ -940,6 +952,25 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <button type="button" class="cta-main" id="makerBottom"></button>
     <a class="cta-mine" id="openMineLink" href="#" hidden></a>
   </div>
+
+  <!-- ══ ✨ 왜 1만 원 크리스탈 명함인가요? — 핵심 장점 안내서 (2026-12-28 · 15개국어) ══ -->
+  <section class="why" id="whyCard" aria-labelledby="whyTitle">
+    <div class="why-hd"><span class="why-dot" aria-hidden="true"></span><h2 class="why-k" id="whyTitle" data-i18n="whyTitle">✨ 왜 1만 원 크리스탈 명함인가요?</h2></div>
+    <ul class="why-list">
+      <li class="why-it">
+        <b class="why-t" data-i18n="why1t">🌐 도메인·서버 유지비 평생 0원</b>
+        <p class="why-d" data-i18n="why1d">매년 나가는 도메인비·호스팅비 없이 1만 원 한 번으로 평생 쓰는 나만의 15개국어 3D 미니 홈페이지!</p>
+      </li>
+      <li class="why-it">
+        <b class="why-t" data-i18n="why2t">🚀 카톡·문자 전송 영업의 강력한 무기</b>
+        <p class="why-d" data-i18n="why2d">링크 하나만 보내면 고객이 3D 화면·내 연락처·8개 링크·동영상까지 1초 만에 확인하고 저장!</p>
+      </li>
+      <li class="why-it">
+        <b class="why-t" data-i18n="why3t">🌍 15개국어 자동 번역 &amp; PWA 앱 설치</b>
+        <p class="why-d" data-i18n="why3d">외국인 고객에게도 내 명함이 그 나라 말로 바로 열리고, 폰 바탕화면에 앱처럼 쏙!</p>
+      </li>
+    </ul>
+  </section>
 </main>
 
 <!-- ══ 공통 푸터 — 사업자 정보 · 약관 · 개인정보 (2026-12-28) ══ -->
@@ -2818,6 +2849,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   else boot();
 })();
 </script>
+<script defer src="/config/se-guide-bot.js?v=20261228a" data-page="crystal"></script>
 <script defer src="/config/se-traffic.js"></script>
 </body>
 </html>
