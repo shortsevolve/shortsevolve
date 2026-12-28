@@ -367,9 +367,8 @@
     html[data-se-page="home"] .se-thbar--beads .se-thbtn{transition:none;}
     .oh-btn, .oh-check{transition:none;}
   }
-  /* ══ 🎭✨ GRAND PRE-OPEN · 2겹 오페라 벨벳 커튼 개막식 + 5초 3D 모션 로고 1번 (정식 대문 첫 방문자 · ?opening=1) ══ */
-  .goc{display:none;}
-  html.go-active .goc{display:block;}
+  /* ══ 🎭✨ GRAND PRE-OPEN · 비활성화 (즉시 본론 노출) ══ */
+  .goc{display:none !important;}
   html.go-active, html.go-active body{overflow:hidden !important;}
   html.go-active:not(.go-finish) .openhome{visibility:hidden;}
   .goc{position:fixed; inset:0; z-index:300; background:#07070a; color:#FFF7E6; overflow:hidden; opacity:1;
@@ -581,7 +580,7 @@
           <h3 class="oh-name" data-i18n="p1Name">크리스탈 완전체</h3>
           <p class="oh-desc" data-i18n="p1Desc">움직이는 동영상 전자명함 + 8링크허브 + 폰 바탕화면 앱 설치</p>
           <div class="oh-btns">
-            <a class="oh-btn primary" href="/_wip_v2/crystal/" data-href="/_wip_v2/crystal/"><span data-i18n="p1Btn1">✨ 직접 만들어 보기</span> <i aria-hidden="true">→</i></a>
+            <a class="oh-btn primary" href="/crystal/" data-href="/crystal/"><span data-i18n="p1Btn1">✨ 직접 만들어 보기</span> <i aria-hidden="true">→</i></a>
             <a class="oh-btn ghost" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener"><span data-i18n="btnStore">🛒 스마트스토어</span> <i aria-hidden="true">↗</i></a>
           </div>
         </li>
@@ -596,7 +595,7 @@
           <p class="oh-price2" data-i18n="p2Price2">6개월 54,000원 · 1년 79,000원</p>
           <p class="oh-desc" data-i18n="p2Desc">24시간 15개국어 AI 영업 상담원 + 사장님 실시간 무전기 통번역</p>
           <div class="oh-btns">
-            <a class="oh-btn primary" href="/_wip_v2/live/?lang=ko" data-href="/_wip_v2/live/"><span data-i18n="p2Btn1">💬 직접 체험해 보기</span> <i aria-hidden="true">→</i></a>
+            <a class="oh-btn primary" href="/talk/?lang=ko" data-href="/talk/"><span data-i18n="p2Btn1">💬 직접 체험해 보기</span> <i aria-hidden="true">→</i></a>
             <a class="oh-btn ghost" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener"><span data-i18n="btnStore">🛒 스마트스토어</span> <i aria-hidden="true">↗</i></a>
           </div>
         </li>
@@ -610,7 +609,7 @@
           <h3 class="oh-name" data-i18n="p3Name">전용 로고 + 5초 3D 모션 로고</h3>
           <p class="oh-desc" data-i18n="p3Desc">정식 대행 10만 원 → AI 1/10 특가</p>
           <div class="oh-btns">
-            <a class="oh-btn primary" href="/_wip_v2/logo/" data-href="/_wip_v2/logo/"><span data-i18n="p3Btn1">✨ 로고 만들어 보기</span> <i aria-hidden="true">→</i></a>
+            <a class="oh-btn primary" href="/logo/" data-href="/logo/"><span data-i18n="p3Btn1">✨ 로고 만들어 보기</span> <i aria-hidden="true">→</i></a>
             <a class="oh-btn ghost" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener"><span data-i18n="btnStore">🛒 스마트스토어</span> <i aria-hidden="true">↗</i></a>
           </div>
         </li>
@@ -672,7 +671,7 @@
         <h2 class="bs-name" data-i18n="p1Name">크리스탈 완전체</h2>
         <p class="bs-desc" data-i18n="p1Desc">움직이는 동영상 전자명함 + 8링크허브 + 폰 바탕화면 앱 설치</p>
         <div class="bs-btns">
-          <a class="bs-btn primary" href="/_wip_v2/crystal/" data-href="/_wip_v2/crystal/"><span data-i18n="p1Btn1">✨ 직접 만들어 보기</span> <i aria-hidden="true">→</i></a>
+          <a class="bs-btn primary" href="/crystal/" data-href="/crystal/"><span data-i18n="p1Btn1">✨ 직접 만들어 보기</span> <i aria-hidden="true">→</i></a>
           <a class="bs-btn ghost" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener"><span data-i18n="btnStore">🛒 스마트스토어</span> <i aria-hidden="true">↗</i></a>
         </div>
       </li>
@@ -687,7 +686,7 @@
         <p class="bs-price2" data-i18n="p2Price2">6개월 54,000원 · 1년 79,000원</p>
         <p class="bs-desc" data-i18n="p2Desc">24시간 15개국어 AI 영업 상담원 + 사장님 실시간 무전기 통번역</p>
         <div class="bs-btns">
-          <a class="bs-btn primary" href="/_wip_v2/live/?lang=ko" data-href="/_wip_v2/live/"><span data-i18n="p2Btn1">💬 직접 체험해 보기</span> <i aria-hidden="true">→</i></a>
+          <a class="bs-btn primary" href="/talk/?lang=ko" data-href="/talk/"><span data-i18n="p2Btn1">💬 직접 체험해 보기</span> <i aria-hidden="true">→</i></a>
           <a class="bs-btn ghost" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener"><span data-i18n="btnStore">🛒 스마트스토어</span> <i aria-hidden="true">↗</i></a>
         </div>
       </li>
@@ -701,7 +700,7 @@
         <h2 class="bs-name" data-i18n="p3Name">전용 로고 + 5초 3D 모션 로고</h2>
         <p class="bs-desc" data-i18n="p3Desc">정식 대행 10만 원 → AI 1/10 특가</p>
         <div class="bs-btns">
-          <a class="bs-btn primary" href="/_wip_v2/logo/" data-href="/_wip_v2/logo/"><span data-i18n="p3Btn1">✨ 로고 만들어 보기</span> <i aria-hidden="true">→</i></a>
+          <a class="bs-btn primary" href="/logo/" data-href="/logo/"><span data-i18n="p3Btn1">✨ 로고 만들어 보기</span> <i aria-hidden="true">→</i></a>
           <a class="bs-btn ghost" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener"><span data-i18n="btnStore">🛒 스마트스토어</span> <i aria-hidden="true">↗</i></a>
         </div>
       </li>
@@ -825,8 +824,8 @@
       var a = as[i], raw = a.getAttribute('data-href') || '';
       if (raw.charAt(0) !== '/') continue;
       var hi = raw.indexOf('#'), base = hi > -1 ? raw.slice(0, hi) : raw, hash = hi > -1 ? raw.slice(hi) : '';
-      if (base === '/_wip_v2/live/'){ a.setAttribute('href', base + '?lang=' + lang + hash); continue; }
-      if (base === '/check/' || base === '/_wip_v2/crystal/' || base === '/_wip_v2/logo/') a.setAttribute('href', base + (lang === 'ko' ? '' : ('?lang=' + lang)) + hash);
+      if (base === '/talk/'){ a.setAttribute('href', base + '?lang=' + lang + hash); continue; }
+      if (base === '/check/' || base === '/crystal/' || base === '/logo/') a.setAttribute('href', base + (lang === 'ko' ? '' : ('?lang=' + lang)) + hash);
     }
   }
 
@@ -1002,7 +1001,7 @@
   function goForce(){ try { return /[?&]opening=1(?:&|$)/.test(location.search); } catch(e){ return false; } }
   function goSeen(){ try { return !!localStorage.getItem(GO_KEY); } catch(e){ return false; } }
   function goIsLive(){ return document.documentElement.className.indexOf('preopen') < 0; }
-  function goShouldRun(){ return goIsLive() && (goForce() || !goSeen()); }
+  function goShouldRun(){ return false; }
 
   function updateGoSoundLabel(){
     if (!goSoundLb) return;
