@@ -422,7 +422,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <section class="card done" id="donePanel" hidden aria-live="polite">
     <span class="done-badge">✓ <span data-i18n="doneBadge">접수 완료</span></span>
     <h2 data-i18n="doneTitle">로고 신청이 접수되었습니다</h2>
-    <p class="sec-sub" id="doneSub" data-i18n="doneSub">주문번호 확인 후 제작이 시작됩니다. 영업일 기준 1~2일 안에 완성본을 보내드립니다.</p>
+    <p class="sec-sub" id="doneSub" data-i18n="doneSub">주문번호가 확인되면 신청이 접수됩니다. 신청 후 3~4일 뒤 제작 시작 · 7일 내 수령</p>
     <p class="done-vip" id="doneVip" hidden></p>
     <dl class="sum">
       <div><dt data-i18n="doneBrand">브랜드명</dt><dd id="dBrand"></dd></div>
@@ -450,7 +450,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <ol class="step-list">
       <li><b aria-hidden="true">1</b><span data-i18n="step1">브랜드명·업종 입력 · 로고 이미지 올리기(선택)</span></li>
       <li><b aria-hidden="true">2</b><span data-i18n="step2">네이버페이 10,000원 결제 · 주문번호 확인</span></li>
-      <li><b aria-hidden="true">3</b><span id="step3Tx" data-i18n="step3">영업일 1~2일 안에 로고 PNG + 5초 3D 모션 MP4 완성</span></li>
+      <li><b aria-hidden="true">3</b><span id="step3Tx" data-i18n="step3">신청 후 3~4일 뒤 제작 시작 · 7일 내 수령</span></li>
     </ol>
   </section>
 
@@ -669,7 +669,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var dv = $('doneVip');
     if (dv && !dv.hidden) {
       dv.textContent = friendTr('vipDoneLogo');
-      if ($('doneSub')) $('doneSub').hidden = true;            /* 친구 VIP 납기 문구로 통일 — 일반 1~2일 문장은 숨김 */
+      if ($('doneSub')) $('doneSub').hidden = true;            /* 친구 VIP 납기 문구로 통일 — 일반 납기 문장은 숨김 */
       if ($('step3Tx')) $('step3Tx').textContent = friendTr('logoLead');
     }
   }
