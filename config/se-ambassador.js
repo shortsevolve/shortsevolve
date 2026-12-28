@@ -650,7 +650,6 @@
       } catch (e) { /* share 실패 → 복사됨 안내 */ }
     }
     toast(d.toastCopied);
-    setTimeout(function () { if (document.hidden === false) afterSendToast(n); }, 1600);
     void url;
   }
 
