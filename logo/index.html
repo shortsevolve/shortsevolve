@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261228a"></script>
+<script src="/config/se-friend.js?v=20261228a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -172,6 +173,22 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .price-old{font-size:11.5px; font-weight:750; color:var(--ink2); line-height:1.45;}
   .price-line{font-size:10.5px; color:var(--mut); line-height:1.45;}
 
+  /* 🎁 2026 연말 「친구」 VIP 무료 신청 안내 (2026-12-28) — 납기 문구는 회장님 정정 원문 */
+  .vipcard{margin-top:12px; padding:15px 15px 14px; border-radius:20px; border:1.5px solid var(--brand); background:linear-gradient(180deg, var(--card2) 0%, var(--card) 100%); box-shadow:var(--shadow);}
+  .vipcard[hidden]{display:none}
+  .vip-kick{display:inline-block; margin:0 0 5px; font-size:10px; font-weight:850; letter-spacing:.14em; text-transform:uppercase; color:var(--brand);}
+  .vip-h{margin:0 0 6px; font-size:17px; font-weight:900; line-height:1.3; letter-spacing:-.02em; word-break:keep-all;}
+  .vip-body{margin:0; font-size:13px; line-height:1.62; font-weight:750; color:var(--ink); word-break:keep-all;}
+  .vip-how{margin:7px 0 0; font-size:12px; line-height:1.55; color:var(--mut); word-break:keep-all;}
+  .vip-cta{display:flex; align-items:center; justify-content:center; width:100%; min-height:48px; margin-top:11px; border-radius:14px; border:1px solid var(--brand); background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-family:inherit; font-size:13.5px; font-weight:850; cursor:pointer; word-break:keep-all;}
+  .vip-cta:active{transform:scale(.985)}
+  .payvip{margin-top:10px; padding:10px 11px; border-radius:14px; text-align:start; border:1.5px dashed var(--brand); background:var(--chip);}
+  .payvip[hidden]{display:none}
+  .payvip-tx{margin:0; font-size:11.5px; line-height:1.5; font-weight:750; color:var(--mut); word-break:keep-all;}
+  .payvip-chip{width:100%; min-height:42px; margin-top:8px; border-radius:12px; border:1px solid var(--brand); background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-family:inherit; font-size:12.5px; font-weight:850; cursor:pointer; word-break:keep-all; padding:6px 10px;}
+  .payvip-chip:active{transform:scale(.98)}
+  .done-vip{margin:10px 0 0; padding:11px 12px; border-radius:13px; font-size:12.5px; line-height:1.62; font-weight:750; word-break:keep-all; border:1.5px dashed var(--brand); background:var(--chip); color:var(--ink);}
+  .done-vip[hidden]{display:none}
   .card{margin-top:14px; padding:16px 15px; border-radius:20px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);}
   .card h2{margin:0 0 6px; font-size:16.5px; font-weight:900; line-height:1.3; letter-spacing:-.02em;}
   .sec-hd{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;}
@@ -334,6 +351,15 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     </div>
   </section>
 
+  <!-- ══ 🎁 친구 VIP 무료 신청 안내 (2026-12-28 · 2026-12-31 24:00 현지 시간까지) ══ -->
+  <section class="vipcard" id="vipCard" hidden aria-labelledby="vipTitle">
+    <span class="vip-kick" id="vipKick"></span>
+    <h2 class="vip-h" id="vipTitle"></h2>
+    <p class="vip-body" id="vipBody"></p>
+    <p class="vip-how" id="vipHow"></p>
+    <button type="button" class="vip-cta" id="vipCta"></button>
+  </section>
+
   <!-- ══ 5초 3D 모션 로고 샘플 미리보기 ══ -->
   <section class="card" id="sampleCard" aria-labelledby="sampleTitle">
     <div class="sec-hd">
@@ -397,6 +423,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <span class="done-badge">✓ <span data-i18n="doneBadge">접수 완료</span></span>
     <h2 data-i18n="doneTitle">로고 신청이 접수되었습니다</h2>
     <p class="sec-sub" data-i18n="doneSub">주문번호 확인 후 제작이 시작됩니다. 영업일 기준 1~2일 안에 완성본을 보내드립니다.</p>
+    <p class="done-vip" id="doneVip" hidden></p>
     <dl class="sum">
       <div><dt data-i18n="doneBrand">브랜드명</dt><dd id="dBrand"></dd></div>
       <div><dt data-i18n="doneIndustry">업종</dt><dd id="dIndustry"></dd></div>
@@ -461,6 +488,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="pay-ref" id="payRef" hidden></p>
     <a class="pay-store" id="payStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore">🛒 네이버페이 10,000원 결제하기 →</a>
     <button type="button" class="pay-have" id="payHave" data-i18n="payBtnHave">✅ 이미 결제했어요 (주문번호 입력)</button>
+    <div class="payvip" id="payVipBox" hidden>
+      <p class="payvip-tx" id="payVipTx"></p>
+      <button type="button" class="payvip-chip" id="payVipChip"></button>
+    </div>
     <div class="pay-order" id="payOrderBox" hidden>
       <p class="pay-note" data-i18n="payOrderNote">스마트스토어 주문내역의 16자리 주문번호(또는 1회용 SE 코드)를 입력해 주세요.</p>
       <input class="fld" id="payOrderNo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="16자리 주문번호 또는 SE 코드" data-i18n-ph="payOrderPh">
@@ -547,6 +578,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     paintPayRef();
     paintMail();
     paintLogoUp();
+    paintVip();
   }
 
   /* ── 4색 원형 구슬 테마 ── */
@@ -603,11 +635,57 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* ── 결제·주문번호 ── */
   /* 2026-12-28 · 루나 37차 P0-1 — 서버(/order/verify)가 발급한 서명 토큰이 있어야 결제 완료로 본다 */
-  function loadPaid() { try { var o = JSON.parse(localStorage.getItem(PAID_KEY) || 'null'); return (o && o.orderNo && o.token) ? o : null; } catch (e) { return null; } }
+  function loadPaid() { try { var o = JSON.parse(localStorage.getItem(PAID_KEY) || 'null'); if (o && o.orderNo && o.token) return o; } catch (e) {} try { var ft = window.SEFriend && SEFriend.vipToken(); if (ft) return { orderNo: 'SEVIP-FRIEND', token: ft, vip: true, friend: true }; } catch (e2) {} return null; }
   function isPaid() { return !!loadPaid(); }
-  function markPaid(orderNo, token) { try { localStorage.setItem(PAID_KEY, JSON.stringify({ orderNo: String(orderNo || ''), token: String(token || ''), ts: Date.now(), product: '13978437487', verified: true })); } catch (e) {} }
+  function markPaid(orderNo, token, vip) { try { localStorage.setItem(PAID_KEY, JSON.stringify({ orderNo: String(orderNo || ''), token: String(token || ''), ts: Date.now(), product: '13978437487', verified: true, vip: !!vip, friend: !!vip })); } catch (e) {} }
+  /* ── 🎁 2026 연말 「친구」 VIP 무료 신청 (2026-12-28) ── */
+  function friendTr(k) { return (window.SEFriend && SEFriend.t(cur, k)) || ''; }
+  function isFriendOrderNo(v) { return !!(window.SEFriend && SEFriend.isFriendCode(normOrderNo(v))); }
+  function paintVip() {
+    var card = $('vipCard'), box = $('payVipBox');
+    var ended = !window.SEFriend || SEFriend.localEnded();
+    if (card) {
+      card.hidden = ended && !(loadPaid() || {}).vip;
+      if (!card.hidden) {
+        if (ended) {
+          $('vipKick').textContent = '';
+          $('vipTitle').textContent = friendTr('evClosed');
+          $('vipBody').textContent = friendTr('closedSub');
+          $('vipHow').hidden = true;
+          $('vipCta').hidden = true;
+        } else {
+          $('vipKick').textContent = friendTr('vipLogoKick');
+          $('vipTitle').textContent = friendTr('vipLogoTitle');
+          $('vipBody').textContent = friendTr('logoLead');
+          $('vipHow').hidden = false; $('vipHow').textContent = friendTr('vipLogoHow');
+          $('vipCta').hidden = false; $('vipCta').textContent = friendTr('vipLogoCta');
+        }
+      }
+    }
+    if (box) {
+      if (ended) { box.hidden = true; }
+      else { box.hidden = false; $('payVipTx').textContent = friendTr('vipHint'); $('payVipChip').textContent = friendTr('vipChip'); }
+    }
+    var dv = $('doneVip');
+    if (dv && !dv.hidden) dv.textContent = friendTr('vipDoneLogo');
+  }
+  function tryFriendVip(silent) {
+    if (!window.SEFriend || isPaid()) return;
+    if (SEFriend.localEnded()) { if (!silent) toast(friendTr('vipEnded')); return; }
+    SEFriend.verify('친구', 'logo', { relay: SEFriend.code(), ref: SEFriend.ref() }).then(function (j) {
+      if (j && j.ok && j.token && j.vip) {
+        markPaid('SEVIP-FRIEND', j.token, true);
+        toast(friendTr('vipOk'));
+        paintVip();
+        if (!$('payModal').hidden) closePaywall();
+        return;
+      }
+      if (j && j.error === 'event_ended') { if (!silent) toast(friendTr('vipEnded')); }
+      else if (!silent) payOrderFail('payOrderErr');
+    }).catch(function () { if (!silent) payOrderFail('payOrderNet'); });
+  }
   function normOrderNo(v) { return String(v == null ? '' : v).replace(/[\s\-]/g, '').toUpperCase(); }
-  function validOrderNo(v) { return /^\d{16}$/.test(v) || /^SE[2-9A-HJ-NP-Z]{8}$/.test(v); }
+  function validOrderNo(v) { return /^\d{16}$/.test(v) || /^SE[2-9A-HJ-NP-Z]{8}$/.test(v) || !!(window.SEFriend && SEFriend.isFriendCode(v)); }
   function paintPayRef() {
     var el = $('payRef'); if (!el) return;
     var ref = '';
@@ -643,7 +721,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var payBusy = false;
   function payOrderFail(key) {
     var msg = $('payOrderMsg');
-    msg.textContent = t()[key] || t().payOrderErr || '';
+    msg.textContent = t()[key] || friendTr(key) || t().payOrderErr || '';
     msg.className = 'pay-msg err';
     try { $('payOrderNo').focus(); } catch (e) {}
   }
@@ -657,7 +735,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     msg.textContent = t().payOrderChecking || t().payOrderOk || '';
     msg.className = 'pay-msg';
     try {
-      fetch(API + '/order/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo: raw, product: 'logo', contact: ($('contact') ? $('contact').value.trim() : ''), brand: $('brand').value.trim(), industry: $('industry').value.trim(), fileUrl: logoUrl || '', fileName: logoFileName || '', ref: (typeof window.seGetRef === 'function') ? (window.seGetRef() || '') : '' }) })
+      fetch(API + '/order/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo: raw, product: 'logo', contact: ($('contact') ? $('contact').value.trim() : ''), brand: $('brand').value.trim(), industry: $('industry').value.trim(), fileUrl: logoUrl || '', fileName: logoFileName || '', relay: (window.SEFriend ? SEFriend.code() : ''), ref: (window.SEFriend && SEFriend.ref()) || ((typeof window.seGetRef === 'function') ? (window.seGetRef() || '') : '') }) })
         .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'bad_response' }; }); })
         .then(function (j) {
           payBusy = false;
@@ -666,10 +744,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
             if (err === 'already_used') payOrderFail('payOrderUsed');
             else if (err === 'pending_approval') payOrderFail('payOrderPending');
             else if (err === 'rate_limited') payOrderFail('payOrderBusy');
+            else if (err === 'event_ended') payOrderFail('vipEnded');
             else payOrderFail('payOrderErr');
             return;
           }
-          markPaid(raw, j.token);
+          markPaid(raw, j.token, !!j.vip);
           msg.className = 'pay-msg';
           closePaywall();
           toast(t().toastDone || '');
@@ -804,13 +883,15 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('dMemo').textContent = payload.memo || t().doneNone || '';
     $('dLogo').textContent = payload.logoFile ? (payload.logoFile + (payload.logoUrl ? ' ✓' : '')) : (t().doneNone || '');
     $('dOrder').textContent = payload.orderNo || t().doneNone || '';
+    var vipDone = !!(paid && paid.vip);
+    if ($('doneVip')) { $('doneVip').hidden = !vipDone; if (vipDone) $('doneVip').textContent = friendTr('vipDoneLogo'); }
     $('doneFail').hidden = true;
     paintMail();
     $('formCard').hidden = true;
     $('donePanel').hidden = false;
     try { $('donePanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
-    /* 🎁 주문 완료 직후 — 「지인 3명 30% 할인 티켓」 팝업 (config/se-ambassador.js) */
-    if (window.SEAmbassador) { try { window.SEAmbassador.celebrate({ page: 'logo', lang: cur, delay: 800 }); } catch (e) {} }
+    /* 🎁 주문 완료 직후 — 「지인 3명 30% 할인 티켓」 팝업 (config/se-ambassador.js) · 친구 VIP 무료는 제외 */
+    if (!vipDone && window.SEAmbassador) { try { window.SEAmbassador.celebrate({ page: 'logo', lang: cur, delay: 800 }); } catch (e) {} }
     try { if (typeof gtag === 'function') gtag('event', 'logo_order', { lang: cur }); } catch (e) {}
     // FlowForm 접수 알림 — 실패해도 기기에는 저장되므로 아래 이메일 안내를 띄운다
     try {
@@ -890,6 +971,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     // 결제 모달
     $('payClose').addEventListener('click', closePaywall);
     $('payHave').addEventListener('click', showPayOrderBox);
+    $('payVipChip').addEventListener('click', function () { showPayOrderBox(); $('payOrderNo').value = '친구'; try { $('payOrderNo').focus(); } catch (e) {} completePayOrder(); });
+    $('vipCta').addEventListener('click', function () { try { $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} try { $('brand').focus(); } catch (e) {} });
     $('payOrderNo').addEventListener('input', onPayOrderInput);
     $('payOrderNo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); completePayOrder(); } });
     $('payOrderBtn').addEventListener('click', completePayOrder);
@@ -901,6 +984,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         if (!$('payModal').hidden) closePaywall();
       }
     });
+
+    /* 🎁 친구 VIP 무료 신청 — /friends/ 링크(?vip=friend) · 공용 세션(se_friend_vip_v1) 자동 인식 */
+    paintVip();
+    if (!isPaid() && (String(new URLSearchParams(location.search).get('vip') || '').toLowerCase() === 'friend' || (window.SEFriend && SEFriend.vipToken()))) tryFriendVip(true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

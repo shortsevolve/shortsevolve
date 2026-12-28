@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261228a"></script>
+<script src="/config/se-friend.js?v=20261228a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -211,6 +212,12 @@
   .paygo:active{transform:scale(.98)}
   .payhave{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--me2);background:var(--lgb-sel-bg);color:var(--brand);font-family:inherit;font-size:13px;font-weight:800;line-height:1.25;cursor:pointer;word-break:keep-all}
   .payhave:active{transform:scale(.98)}
+  /* 🎁 2026 연말 「친구」 VIP 무료 프리패스 (2026-12-28) */
+  .payvip{margin-top:10px;padding:10px 11px;border-radius:14px;text-align:start;border:1.5px dashed #C9A24A;background:rgba(233,197,106,.12)}
+  .payvip[hidden]{display:none}
+  .payvip-tx{margin:0;font-size:11.5px;line-height:1.5;font-weight:750;color:var(--muted);word-break:keep-all}
+  .payvip-chip{width:100%;min-height:42px;margin-top:8px;border-radius:12px;border:1px solid #C9A24A;background:linear-gradient(135deg,#165C49 0%,#0E3D2F 100%);color:#F6E3AC;font-family:inherit;font-size:12.5px;font-weight:850;cursor:pointer;word-break:keep-all;padding:6px 10px}
+  .payvip-chip:active{transform:scale(.98)}
   .paystep{margin-top:10px;padding:10px 11px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-align:start}
   .paystep-tx{margin:0 0 6px;font-size:11.5px;line-height:1.45;color:var(--muted);word-break:keep-all}
   .payinp{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--ctl-bg);color:var(--inp-ink);font-size:15px;outline:none}
@@ -397,6 +404,10 @@
     <a class="paygo" id="payGo" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo"></a>
     <p class="pp-note" id="payPlanNote" data-i18n="payPlanNote"></p>
     <button type="button" class="payhave" id="payHave" data-i18n="payHave"></button>
+    <div class="payvip" id="payVipBox" hidden>
+      <p class="payvip-tx" id="payVipTx"></p>
+      <button type="button" class="payvip-chip" id="payVipChip"></button>
+    </div>
     <div class="paystep" id="payStep" hidden>
       <div id="payForm">
         <p class="paystep-tx" data-i18n="payStepTx"></p>
@@ -554,7 +565,7 @@
 
   /* ── 결제 타이밍(2026-12-28) — 체험 화면 슬림 배너 · 2회 AI 응대 후 소프트 안내 카드(1회) · 주문번호 확인 모달 ──
      · 사장님 화면(?role=owner)에는 표시하지 않고, 주문번호를 확인한 손님에게는 배너를 감춘다 */
-  function livePaid() { try { var o = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); return !!(o && o.orderNo && o.token); } catch (e) { return false; } }
+  function livePaid() { try { var o = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); if (o && o.orderNo && o.token) return true; } catch (e) {} try { if (window.SEFriend && SEFriend.vipToken()) return true; } catch (e2) {} return false; }
   function payHintSeen() { try { return localStorage.getItem(PAYHINT_KEY) === '1'; } catch (e) { return true; } }
   function aiReplyCount() {
     /* 첫 인사말(첫 손님 메시지보다 앞선 AI 메시지)은 응답 횟수에서 뺀다 — 손님이 실제로 물어본 횟수만 센다 */
@@ -622,6 +633,7 @@
     if (IS_ONKKUM) return;
     resetPayModal();
     paintPayRefLive();
+    paintPayVip();
     $('payModal').hidden = false;
   }
   function closePay() { $('payModal').hidden = true; }
@@ -635,7 +647,34 @@
   }
   function normOrderNo(v) { return String(v == null ? '' : v).replace(/[\s\-]/g, '').toUpperCase(); }
   /* 2026-12-28 · 루나 37차 P0-1 — 16자리 스마트스토어 주문번호 또는 1회용 SE 코드만 형식 통과. 최종 판정은 서버 /order/verify */
-  function validOrderNo(v) { return /^\d{16}$/.test(v) || /^SE[2-9A-HJ-NP-Z]{8}$/.test(v); }
+  function validOrderNo(v) { return /^\d{16}$/.test(v) || /^SE[2-9A-HJ-NP-Z]{8}$/.test(v) || !!(window.SEFriend && SEFriend.isFriendCode(v)); }
+  /* ── 🎁 2026 연말 「친구」 VIP 무료 프리패스 (2026-12-28) ── */
+  function friendTr(k) { return (window.SEFriend && SEFriend.t(UI, k)) || ''; }
+  function paintPayVip() {
+    var box = $('payVipBox'); if (!box) return;
+    if (!window.SEFriend || SEFriend.localEnded()) { box.hidden = true; return; }
+    box.hidden = false;
+    $('payVipTx').textContent = friendTr('vipHint');
+    $('payVipChip').textContent = friendTr('vipChip');
+  }
+  function tryFriendVip(silent) {
+    if (!window.SEFriend || livePaid()) return;
+    if (SEFriend.localEnded()) { if (!silent) liveOrderFail('vipEnded'); return; }
+    SEFriend.verify('친구', 'talk', { relay: SEFriend.code(), ref: SEFriend.ref(), option: payPlan, plan: payPlan }).then(function (j) {
+      if (j && j.ok && j.token && j.vip) {
+        try { localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: 'SEVIP-FRIEND', token: j.token, contact: '', plan: payPlan, ts: Date.now(), product: '13978442383', vip: true, friend: true })); } catch (e) {}
+        updatePayUi();
+        $('payErr').textContent = '';
+        $('payStep').hidden = false;
+        $('payForm').hidden = true;
+        $('payDone').hidden = false;
+        $('payDoneC').textContent = friendTr('vipDoneTalk');
+        return;
+      }
+      if (j && j.error === 'event_ended') { if (!silent) liveOrderFail('vipEnded'); }
+      else if (!silent) liveOrderFail('payErr');
+    }).catch(function () { if (!silent) liveOrderFail('payOrderNet'); });
+  }
   /* 이메일 또는 카카오톡 ID — 비어 있으면 필수 오류, @가 있으면 이메일 형식 확인 */
   function validContact(v) {
     var c = String(v == null ? '' : v).trim();
@@ -680,7 +719,9 @@
       try { $('payOrderNo').focus(); } catch (e) {}
       return;
     }
-    if (!validContact(contact)) {
+    var isVipCode = !!(window.SEFriend && SEFriend.isFriendCode(raw));
+    if (isVipCode && window.SEFriend && SEFriend.localEnded()) { liveOrderFail('vipEnded'); return; }
+    if (!isVipCode && !validContact(contact)) {
       liveOrderFail('payContactErr');
       try { $('payContact').focus(); } catch (e) {}
       return;
@@ -688,7 +729,7 @@
     orderBusy = true;
     $('payErr').textContent = t('payOrderChecking') || '';
     try {
-      fetch(API + '/order/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo: raw, product: 'talk', option: payPlan, plan: payPlan, contact: contact, ref: (window.seGetRef && window.seGetRef()) || '' }) })
+      fetch(API + '/order/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo: raw, product: 'talk', option: payPlan, plan: payPlan, contact: contact, relay: (window.SEFriend ? SEFriend.code() : ''), ref: (window.SEFriend && SEFriend.ref()) || ((window.seGetRef && window.seGetRef()) || '') }) })
         .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'bad_response' }; }); })
         .then(function (j) {
           orderBusy = false;
@@ -697,19 +738,21 @@
             if (err === 'already_used') liveOrderFail('payOrderUsed');
             else if (err === 'pending_approval') liveOrderFail('payOrderPending');
             else if (err === 'rate_limited') liveOrderFail('payOrderBusy');
+            else if (err === 'event_ended') liveOrderFail('vipEnded');
             else liveOrderFail('payErr');
             return;
           }
-          try { localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: raw, token: j.token, contact: contact, plan: payPlan, ts: Date.now(), product: '13978442383' })); } catch (e) {}
-          sendOrderToOwner(raw, contact);
+          var isVip = !!j.vip;
+          try { localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: isVip ? 'SEVIP-FRIEND' : raw, token: j.token, contact: isVip ? '' : contact, plan: payPlan, ts: Date.now(), product: '13978442383', vip: isVip, friend: isVip })); } catch (e) {}
+          if (!isVip) sendOrderToOwner(raw, contact);
           $('payErr').textContent = '';
           $('payOrderNo').value = '';
           $('payForm').hidden = true;
           $('payDone').hidden = false;
-          $('payDoneC').textContent = (t('payDoneToTpl') || '').replace('{contact}', contact).replace('{plan}', payPlanLabel(payPlan));
+          $('payDoneC').textContent = isVip ? friendTr('vipDoneTalk') : (t('payDoneToTpl') || '').replace('{contact}', contact).replace('{plan}', payPlanLabel(payPlan));
           updatePayUi();
-          /* 🎁 구독 완료 직후 — 결제 모달을 닫으면 「지인 3명 30% 할인 티켓」 팝업 */
-          try { if (window.SEAmbassador) window.SEAmbassador.celebrate({ page: 'talk', lang: 'ko', waitHidden: '#payModal' }); } catch (e) {}
+          /* 🎁 구독 완료 직후 — 결제 모달을 닫으면 「지인 3명 30% 할인 티켓」 팝업 (친구 VIP 무료는 제외) */
+          if (!isVip) { try { if (window.SEAmbassador) window.SEAmbassador.celebrate({ page: 'talk', lang: 'ko', waitHidden: '#payModal' }); } catch (e) {} }
         })
         .catch(function () { orderBusy = false; liveOrderFail('payOrderNet'); });
     } catch (e) { orderBusy = false; liveOrderFail('payOrderNet'); }
@@ -1461,6 +1504,7 @@
   $('payBarBtn').addEventListener('click', openPay);
   $('payHintCta').addEventListener('click', function () { $('payHint').hidden = true; payHintOpen = false; openPay(); });
   $('payHave').addEventListener('click', showPayOrderStep);
+  $('payVipChip').addEventListener('click', function () { showPayOrderStep(); $('payOrderNo').value = '친구'; try { $('payOrderNo').focus(); } catch (e) {} completeLiveOrder(); });
   $('payPlans').addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest('.payplan') : null;
     if (!b) return;
@@ -1549,6 +1593,13 @@
     startChat();
   }
   boot();
+  /* 🎁 친구 VIP 무료 프리패스 — ?vip=friend 또는 공용 세션(se_friend_vip_v1) 자동 인식 */
+  setTimeout(function () {
+    try {
+      paintPayVip();
+      if (!IS_ONKKUM && !livePaid() && (String(params.get('vip') || '').toLowerCase() === 'friend' || (window.SEFriend && SEFriend.vipToken()))) tryFriendVip(true);
+    } catch (e) {}
+  }, 0);
 })();
 </script>
 <script defer src="/config/se-traffic.js"></script>
