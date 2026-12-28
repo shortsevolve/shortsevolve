@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/config/se-ref.js?v=20261228a"></script>
+<script src="/config/se-ambassador.js?v=20261228a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -656,7 +657,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     msg.textContent = t().payOrderChecking || t().payOrderOk || '';
     msg.className = 'pay-msg';
     try {
-      fetch(API + '/order/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo: raw, product: 'logo', contact: ($('contact') ? $('contact').value.trim() : ''), brand: $('brand').value.trim(), industry: $('industry').value.trim(), fileUrl: logoUrl || '', fileName: logoFileName || '' }) })
+      fetch(API + '/order/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo: raw, product: 'logo', contact: ($('contact') ? $('contact').value.trim() : ''), brand: $('brand').value.trim(), industry: $('industry').value.trim(), fileUrl: logoUrl || '', fileName: logoFileName || '', ref: (typeof window.seGetRef === 'function') ? (window.seGetRef() || '') : '' }) })
         .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'bad_response' }; }); })
         .then(function (j) {
           payBusy = false;
@@ -808,6 +809,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('formCard').hidden = true;
     $('donePanel').hidden = false;
     try { $('donePanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    /* 🎁 주문 완료 직후 — 「지인 3명 30% 할인 티켓」 팝업 (config/se-ambassador.js) */
+    if (window.SEAmbassador) { try { window.SEAmbassador.celebrate({ page: 'logo', lang: cur, delay: 800 }); } catch (e) {} }
     try { if (typeof gtag === 'function') gtag('event', 'logo_order', { lang: cur }); } catch (e) {}
     // FlowForm 접수 알림 — 실패해도 기기에는 저장되므로 아래 이메일 안내를 띄운다
     try {

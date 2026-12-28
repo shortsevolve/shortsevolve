@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/config/se-ref.js?v=20261228a"></script>
+<script src="/config/se-ambassador.js?v=20261228a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -295,6 +296,7 @@
       <button type="button" class="tbtn" id="qrBtn">📱 QR</button>
       <button type="button" class="tbtn" id="installBtn">📱 앱으로 깔기</button>
       <button type="button" class="tbtn" id="ownerTabBtn" hidden></button>
+      <button type="button" class="tbtn" id="ambBtn" hidden></button>
       <button type="button" class="tbtn" id="langBtn" hidden>🌐</button>
     </div>
 
@@ -679,7 +681,7 @@
     orderBusy = true;
     $('payErr').textContent = t('payOrderChecking') || '';
     try {
-      fetch(API + '/order/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo: raw, product: 'talk', option: payPlan, plan: payPlan, contact: contact }) })
+      fetch(API + '/order/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo: raw, product: 'talk', option: payPlan, plan: payPlan, contact: contact, ref: (window.seGetRef && window.seGetRef()) || '' }) })
         .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'bad_response' }; }); })
         .then(function (j) {
           orderBusy = false;
@@ -699,6 +701,8 @@
           $('payDone').hidden = false;
           $('payDoneC').textContent = (t('payDoneToTpl') || '').replace('{contact}', contact).replace('{plan}', payPlanLabel(payPlan));
           updatePayUi();
+          /* 🎁 구독 완료 직후 — 결제 모달을 닫으면 「지인 3명 30% 할인 티켓」 팝업 */
+          try { if (window.SEAmbassador) window.SEAmbassador.celebrate({ page: 'talk', lang: 'ko', waitHidden: '#payModal' }); } catch (e) {}
         })
         .catch(function () { orderBusy = false; liveOrderFail('payOrderNet'); });
     } catch (e) { orderBusy = false; liveOrderFail('payOrderNet'); }
@@ -811,6 +815,8 @@
     if ($('inp')) $('inp').setAttribute('placeholder', isOwner ? t('ownerPh') : t('ph'));
     if ($('langBtn')) $('langBtn').hidden = isOwner;
     if ($('ownerTabBtn')) $('ownerTabBtn').hidden = !(DEMO && S.role === 'customer' && !!S.ownerUrl);
+    /* 🎁 앰배서더 추천 버튼 — 구독자(사장님) 화면에만. 손님 화면에는 글자·DOM 모두 0 (2026-12-28) */
+    if ($('ambBtn')) { var ambOn = !!(isOwner && !IS_ONKKUM); $('ambBtn').textContent = ambOn ? '🎁 지인 3명 30% 할인 선물하기' : ''; $('ambBtn').hidden = !ambOn; }
     updatePayUi();
   }
   function setModeLocal(mode, announce) {
@@ -863,6 +869,8 @@
       $('retryBtn').hidden = false;
       showView('chat'); applyI18n(); updateHeader(); updateModeUi();
       connect();
+      /* 🎁 이미 구독한 사장님이 새 방을 만들었을 때 — 방 생성 직후 팝업 */
+      if (livePaid() && window.SEAmbassador) { try { window.SEAmbassador.celebrate({ page: 'talk', lang: UI, delay: 900 }); } catch (e) {} }
     }).catch(function () {
       S.creating = false;
       $('retryBtn').hidden = false;
@@ -1438,6 +1446,7 @@
     try { navigator.serviceWorker.register('/talk/sw.js', { scope: '/talk/' }).catch(function () {}); } catch (e) {}
   }
   $('ownerTabBtn').addEventListener('click', function () { if (S.ownerUrl) window.open(S.ownerUrl, '_blank'); });
+  $('ambBtn').addEventListener('click', function () { if (window.SEAmbassador) window.SEAmbassador.open({ page: 'talk', lang: 'ko' }); });
 
   /* 💼 내 가게에 달기 결제 타이밍 — 배너 · 안내 카드 · 결제 모달 · 주문번호 확인 */
   $('payBarBtn').addEventListener('click', openPay);
