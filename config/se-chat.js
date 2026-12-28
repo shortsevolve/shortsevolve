@@ -195,7 +195,7 @@
   var ROOM_TEXT = (window.SE_ROOM_TEXT = window.SE_ROOM_TEXT || {});
   var ROOM_KEYS = ['home', 'friends', 'seller', 'crystal', 'logo', 'talk'];
   var ROOM_DATA_BASE = '/config/se-room/';
-  var ROOM_DATA_VER = '20261229a';
+  var ROOM_DATA_VER = '20261229b';
   var roomLoadQ = {};
   function ensureRoomLang(l, cb) {
     if (!ROOM) { cb(); return; }
