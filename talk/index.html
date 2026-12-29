@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <script src="/config/se-ref.js?v=20261228a"></script>
-<script src="/config/se-ambassador.js?v=20261228a"></script>
-<script src="/config/se-friend.js?v=20261229h"></script>
+<script src="/config/se-ambassador.js?v=20261229a"></script>
+<script src="/config/se-friend.js?v=20261229i"></script>
 <script src="/config/se-support.js?v=20261229b"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -137,6 +137,12 @@
   .ambbar-btn[hidden]{display:none}
   .ambbar-btn{width:100%;min-height:38px;padding:6px 12px;border:0;border-radius:12px;background:linear-gradient(135deg,#FFE9A8,#FFD35E);color:#5A3E00;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 12px rgba(216,166,0,.25)}
   html[data-client] .ambbar{display:none !important}
+  /* 🎁 친구 VIP(0원 선물) 전용 상단 안내 바 — 손님 화면에서만, 유료 금액 대신 내 채팅 링크 바로 발급 */
+  .vipbar{flex:0 0 auto;display:flex;padding:6px 10px 2px;background:var(--bg)}
+  .vipbar[hidden]{display:none}
+  .vipbar-btn{width:100%;min-height:38px;padding:6px 12px;border:0;border-radius:12px;background:linear-gradient(135deg,#FFE9A8,#FFD35E);color:#5A3E00;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 12px rgba(216,166,0,.25);word-break:keep-all}
+  .vipbar-btn:active{transform:scale(.98)}
+  html[data-client] .vipbar{display:none !important}
 
   .msgs{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 12px 14px;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
   .sys{align-self:center;max-width:92%;text-align:center;font-size:12px;line-height:1.5;color:var(--sys-ink);background:var(--sys-bg);padding:7px 13px;border-radius:999px}
@@ -366,6 +372,8 @@
     </div>
     <!-- 🎁 앰배서더 추천 바 — 사장님(구독자) 화면에만. 손님 화면은 hidden + 문구 0 -->
     <div class="ambbar" id="ambBar" hidden><button type="button" class="ambbar-btn" id="ambBtn" hidden></button></div>
+    <!-- 🎁 친구 VIP(0원 선물) 상단 안내 바 — ?vip=friend/공용 VIP 손님에게만 · 1클릭 내 채팅 링크 발급 -->
+    <div class="vipbar" id="vipBar" hidden><button type="button" class="vipbar-btn" id="vipBarBtn" hidden></button></div>
 
     <div class="msgs" id="msgs" aria-live="polite"></div>
     <div class="typingbar" id="typingBar" hidden></div>
@@ -697,6 +705,22 @@
   /* ── 결제 타이밍(2026-12-28) — 체험 화면 슬림 배너 · 2회 AI 응대 후 소프트 안내 카드(1회) · 주문번호 확인 모달 ──
      · 사장님 화면(?role=owner)에는 표시하지 않고, 주문번호를 확인한 손님에게는 배너를 감춘다 */
   function livePaid() { try { var o = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); if (o && o.orderNo && o.token) return true; } catch (e) {} try { if (window.SEFriend && SEFriend.vipToken()) return true; } catch (e2) {} return false; }
+  /* 🎁 친구 VIP(0원 선물) 상태 — ?vip=friend · 공용 VIP 토큰 · 이 상품 결제 기록(vip) · 이벤트 기간 전까지 */
+  function friendVipNow() {
+    try { if (window.SEFriend && SEFriend.localEnded && SEFriend.localEnded()) return false; } catch (e) {}
+    try { if (Date.now() > new Date(2026, 11, 31, 23, 59, 59, 999).getTime()) return false; } catch (e) {}
+    try { var vo = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); if (vo && (vo.vip || vo.friend)) return true; } catch (e) {}
+    try { if (window.SEFriend && SEFriend.vipToken && SEFriend.vipToken()) return true; } catch (e) {}
+    try { if (String(params.get('vip') || '').toLowerCase() === 'friend') return true; } catch (e) {}
+    return false;
+  }
+  /* 비교표 CTA — 친구 VIP에게는 유료 금액 대신 「🎁 0원 선물 · 내 채팅 링크 바로 발급받기」 (15개국어) */
+  function paintFriendVipCta() {
+    var cta = $('cmpCta');
+    if (!cta || CLIENT) return;
+    if (friendVipNow()) cta.textContent = friendTr('vipLinkCta') || '🎁 0원 선물 · 내 채팅 링크 바로 발급받기';
+    else cta.textContent = t('cmpCta');
+  }
   function payHintSeen() { try { return localStorage.getItem(PAYHINT_KEY) === '1'; } catch (e) { return true; } }
   function aiReplyCount() {
     /* 첫 인사말(첫 손님 메시지보다 앞선 AI 메시지)은 응답 횟수에서 뺀다 — 손님이 실제로 물어본 횟수만 센다 */
@@ -710,13 +734,20 @@
     return n;
   }
   function updatePayUi() {
-    var bar = $('payBar'), hint = $('payHint');
+    var bar = $('payBar'), hint = $('payHint'), vbar = $('vipBar');
     if (!bar) return;
-    if (CLIENT) { bar.hidden = true; if (hint) hint.hidden = true; return; }  /* 고객사 모드: 쇼츠 에볼브 결제 배너 0 */
-    var trial = (S.role !== 'owner') && !$('chatView').hidden && !livePaid();
+    if (CLIENT) { bar.hidden = true; if (hint) hint.hidden = true; if (vbar) vbar.hidden = true; return; }  /* 고객사 모드: 쇼츠 에볼브 결제 배너 0 */
+    var vipMode = (S.role !== 'owner') && friendVipNow();
+    if (vbar) {
+      vbar.hidden = !vipMode;
+      var vb = $('vipBarBtn');
+      if (vb) { vb.hidden = !vipMode; if (vipMode) vb.textContent = friendTr('vipLinkCta') || '🎁 0원 선물 · 내 채팅 링크 바로 발급받기'; }
+    }
+    var trial = (S.role !== 'owner') && !$('chatView').hidden && !livePaid() && !vipMode;
     bar.hidden = !trial;
     if (!trial && hint) hint.hidden = true;
     else if (trial) maybeShowPayHint();
+    paintFriendVipCta();
   }
   var payHintOpen = false;
   function maybeShowPayHint() {
@@ -802,6 +833,7 @@
     if (shared) {
       try { var cur = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); if (!(cur && cur.token)) localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: 'SEVIP-FRIEND', token: shared, contact: '', plan: payPlan, ts: Date.now(), product: '13978442383', vip: true, friend: true })); } catch (e) {}
       updatePayUi();
+      autoShowFriendVipDone();
       return;
     }
     if (livePaid()) return;
@@ -810,17 +842,32 @@
         try { localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: 'SEVIP-FRIEND', token: j.token, contact: '', plan: payPlan, ts: Date.now(), product: '13978442383', vip: true, friend: true })); SEFriend.markVip(j.token, 'talk'); } catch (e) {}
         updatePayUi();
         $('payErr').textContent = '';
-        $('payStep').hidden = false;
-        $('payForm').hidden = true;
-        $('payDone').hidden = false;
-        $('payDoneC').textContent = friendTr('vipDoneTalk');
-        paySheetDone(true);
-        paintMyLinks();
+        openFriendVipDone();
+        try { sessionStorage.setItem('se_vip_talk_autoshown', '1'); } catch (e) {}
         return;
       }
       if (j && j.error === 'event_ended') { if (!silent) liveOrderFail('vipEnded'); }
       else if (!silent) liveOrderFail('payErr');
     }).catch(function () { if (!silent) liveOrderFail('payOrderNet'); });
+  }
+  /* 🔗 친구 VIP 완료 화면 — 고객용·사장님용 채팅 링크를 바로 보여 주고 1클릭 복사 */
+  function openFriendVipDone() {
+    if (CLIENT || S.role === 'owner') return;
+    if (!friendVipNow()) { openPay(); return; }
+    $('payErr').textContent = '';
+    $('payDoneC').textContent = friendTr('vipDoneTalk');
+    $('payStep').hidden = false;
+    $('payForm').hidden = true;
+    $('payDone').hidden = false;
+    paySheetDone(true);
+    $('payModal').hidden = false;
+    paintMyLinks();
+  }
+  /* ?vip=friend 첫 입장 — 완료 화면을 한 번만 자동으로 열어 링크를 바로 받게 한다 */
+  function autoShowFriendVipDone() {
+    if (CLIENT || S.role === 'owner') return;
+    try { if (sessionStorage.getItem('se_vip_talk_autoshown') === '1') return; sessionStorage.setItem('se_vip_talk_autoshown', '1'); } catch (e) {}
+    openFriendVipDone();
   }
   /* 이메일 또는 카카오톡 ID — 비어 있으면 필수 오류, @가 있으면 이메일 형식 확인 */
   function validContact(v) {
@@ -1114,8 +1161,8 @@
       $('retryBtn').hidden = false;
       showView('chat'); applyI18n(); updateHeader(); updateModeUi();
       connect();
-      /* 🎁 이미 구독한 사장님이 새 방을 만들었을 때 — 방 생성 직후 팝업 */
-      if (livePaid() && window.SEAmbassador) { try { window.SEAmbassador.celebrate({ page: 'talk', lang: UI, delay: 900 }); } catch (e) {} }
+      /* 🎁 이미 구독한 사장님이 새 방을 만들었을 때 — 방 생성 직후 팝업 (친구 VIP 0원 선물은 제외) */
+      if (livePaid() && !friendVipNow() && window.SEAmbassador) { try { window.SEAmbassador.celebrate({ page: 'talk', lang: UI, delay: 900 }); } catch (e) {} }
     }).catch(function () {
       S.creating = false;
       $('retryBtn').hidden = false;
@@ -1698,10 +1745,16 @@
 
   /* 💼 내 가게에 달기 결제 타이밍 — 배너 · 안내 카드 · 결제 모달 · 주문번호 확인 */
   $('payBarBtn').addEventListener('click', openPay);
-  if ($('cmpCta')) $('cmpCta').addEventListener('click', openPay);  /* 📊 비교표 CTA — 결제 모달 열기(고객사 모드에서는 비교표 자체가 숨겨짐) */
+  $('vipBarBtn').addEventListener('click', openFriendVipDone);  /* 🎁 친구 VIP 상단 안내 바 → 완료 화면(링크 2종) 바로 */
+  if ($('cmpCta')) $('cmpCta').addEventListener('click', function () {
+    if (friendVipNow()) openFriendVipDone(); else openPay();   /* 📊 비교표 CTA — 친구 VIP는 1클릭으로 완료 화면 */
+  });
   $('payHintCta').addEventListener('click', function () { $('payHint').hidden = true; payHintOpen = false; openPay(); });
   $('payHave').addEventListener('click', showPayOrderStep);
-  $('payVipChip').addEventListener('click', function () { showPayOrderStep(); $('payOrderNo').value = '친구'; try { $('payOrderNo').focus(); } catch (e) {} completeLiveOrder(); });
+  $('payVipChip').addEventListener('click', function () {
+    if (friendVipNow()) { openFriendVipDone(); return; }
+    showPayOrderStep(); $('payOrderNo').value = '친구'; try { $('payOrderNo').focus(); } catch (e) {} completeLiveOrder();
+  });
   $('payPlans').addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest('.payplan') : null;
     if (!b) return;
@@ -1799,7 +1852,7 @@
   }, 0);
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20261229c"></script>
+<script defer src="/config/se-chat.js?v=20261229d"></script>
 <script defer src="/config/se-traffic.js"></script>
 <script defer src="/config/se-comments.js?v=20261229b"></script>
 </body>

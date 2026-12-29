@@ -360,6 +360,22 @@
   function fill(s, n, m) { return String(s == null ? '' : s).replace(/\{n\}/g, String(n)).replace(/\{m\}/g, String(m)); }
   function readJSON(k) { try { var o = JSON.parse(localStorage.getItem(k) || 'null'); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
   function writeJSON(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+  /* ── 🎁 친구 VIP(0원 선물) 가드 (2026-12-29) ──
+     · 0원 선물 손님에게는 「지인 3명 30% 할인권」 팝업도, /ambassador/issue 코드 발급도 0건
+     · 일반 유료 결제 고객(PAID 기록이 vip 아님)은 기존처럼 정상 동작 */
+  function friendVipActive() {
+    try { if (Date.now() > new Date(2026, 11, 31, 23, 59, 59, 999).getTime()) return false; } catch (e) {}
+    try { var fv = readJSON('se_friend_vip_v1'); if (fv && fv.token) return true; } catch (e) {}
+    try { if (String(new URLSearchParams(location.search).get('vip') || '').toLowerCase() === 'friend') return true; } catch (e) {}
+    try {
+      var keys = ['se_crystal_paid_v1', 'se_live_paid_v1', 'se_logo_paid_v1'];
+      for (var i = 0; i < keys.length; i++) {
+        var o = readJSON(keys[i]);
+        if (o && (o.vip === true || o.friend === true || /^SEVIP/i.test(String(o.orderNo || '')))) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
   function postJSON(url, body, cb) {
     try {
       fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
@@ -664,6 +680,7 @@
 
   /* ── 열기/닫기 ── */
   function open(opts) {
+    if (friendVipActive()) return;   /* 🎁 친구 VIP(0원 선물) — 유료 앰배서더 팝업·/ambassador/issue 0건 (이중 가드) */
     opts = opts || {};
     state.page = opts.page || state.page || 'crystal';
     if (opts.lang) state.lang = normLang(opts.lang) || state.lang;
@@ -690,6 +707,7 @@
      · waitHidden: '#payModal' → hidden 이 될 때까지 기다린다 (에볼브 톡 구독 완료 모달 닫으면)
      · 없으면 delay(기본 600ms) 뒤 연다 (로고 주문 완료 패널) */
   function celebrate(opts) {
+    if (friendVipActive()) { pending = null; if (waitTimer) { clearInterval(waitTimer); waitTimer = 0; } return; }
     opts = opts || {};
     pending = opts;
     if (waitTimer) { clearInterval(waitTimer); waitTimer = 0; }
