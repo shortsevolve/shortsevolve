@@ -931,6 +931,7 @@
     var shared = SEFriend.vipToken();
     if (!shared) return;
     try { var cur = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); if (!(cur && cur.token)) localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: 'SEVIP-FRIEND', token: shared, contact: '', plan: payPlan, ts: Date.now(), product: '13978442383', vip: true, friend: true })); } catch (e) {}
+    try { var u0 = new URL(location.href); if (u0.searchParams.get('vip')) { u0.searchParams.delete('vip'); history.replaceState(null, '', u0.pathname + (u0.search || '') + (u0.hash || '')); } } catch (e) {}
     updatePayUi();
     autoShowFriendVipDone();
   }

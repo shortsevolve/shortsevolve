@@ -1745,6 +1745,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var shared = SEFriend.vipToken();
     if (!shared) return;
     try { var cur = JSON.parse(localStorage.getItem(PAID_KEY) || 'null'); if (!(cur && cur.token)) markPaid('SEVIP-FRIEND', shared, true); } catch (e) {}
+    try { var u0 = new URL(location.href); if (u0.searchParams.get('vip')) { u0.searchParams.delete('vip'); history.replaceState(null, '', u0.pathname + (u0.search || '') + (u0.hash || '')); } } catch (e) {}
   }
   /* 🎁 주소의 ?vip=<서명 토큰> — /friends/ 가 발급한 HMAC 서명 토큰(kind 'friend')만 서버가 확인해 통과시킨다.
      · 고정 우회 파라미터는 더 이상 쓰지 않는다. 확인되면 주소에서 토큰을 지운다. */
