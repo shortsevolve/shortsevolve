@@ -173,6 +173,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .price-now{font-size:32px; font-weight:900; line-height:1.1; letter-spacing:-.03em; color:var(--brand);}
   .price-old{font-size:11.5px; font-weight:750; color:var(--ink2); line-height:1.45;}
   .price-line{font-size:10.5px; color:var(--mut); line-height:1.45;}
+  /* ══ 3초 전환 CTA — 첫 화면에서 바로 신청서(#formCard)로 이동 (2026-12-29) ══ */
+  .hero-cta{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; max-width:460px; min-height:52px; margin:10px auto 0; padding:8px 12px; border-radius:16px; border:0; background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-size:14.5px; font-weight:900; letter-spacing:-.01em; text-decoration:none; box-shadow:var(--shadow); word-break:keep-all;}
+  .hero-cta:active{transform:scale(.985);}
+  #formCard{scroll-margin-top:56px;}
 
   /* 🎁 2026 연말 「친구」 VIP 무료 신청 안내 (2026-12-28) — 납기 문구는 회장님 정정 원문 */
   .vipcard{margin-top:12px; padding:15px 15px 14px; border-radius:20px; border:1.5px solid var(--brand); background:linear-gradient(180deg, var(--card2) 0%, var(--card) 100%); box-shadow:var(--shadow);}
@@ -353,6 +357,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <span class="price-old" data-i18n="priceOld">정식 대행 100,000원 → AI 1/10 특가 · 부가세 포함</span>
       <span class="price-line" data-i18n="priceLine">1회 결제 · 평생 소장 · 7일 내 무료 수정 · 안 되면 100% 환불 가능</span>
     </div>
+    <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 10,000원으로 지금 신청하기 →</a>
   </section>
 
   <!-- ══ 🎁 친구 VIP 무료 신청 안내 (2026-12-28 · 2026-12-31 24:00 현지 시간까지) ══ -->
@@ -524,7 +529,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20261229b"></script>
+<script src="/logo/logo-i18n.js?v=20261229c"></script>
 <script>
 (function () {
   'use strict';
