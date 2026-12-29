@@ -280,8 +280,38 @@
   .codepill > span{flex:0 0 auto; white-space:nowrap;}
   .codepill code{min-width:0;}
 
+  /* ── 💬 내 1:1 상담 테이블 · 📱 QR·링크 · 🟢 직접 받기/🤖 자동 안내원 · 🔔 새 손님 메시지 (2026-12-29) ── */
+  .ttcard{border:1px solid var(--gold-line); background:linear-gradient(135deg, var(--gold-soft), transparent 70%), var(--card);}
+  .ttcard h2{margin:0 0 8px; font-size:20px; font-weight:900; color:var(--strong); letter-spacing:-.01em;}
+  .ttbtns{display:grid; grid-template-columns:1fr; gap:8px; margin-top:14px;}
+  .ttbtns .pbtn{grid-column:auto;}
+  .ttmode{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;}
+  .ttmode-btn{min-height:46px; padding:8px 10px; border-radius:13px; border:1.5px solid var(--line); background:var(--btn-bg); color:var(--soft); font-family:inherit; font-size:13.5px; font-weight:850; line-height:1.25; word-break:keep-all; cursor:pointer;}
+  .ttmode-btn[aria-pressed="true"]{border-color:transparent; background:linear-gradient(135deg,#2FA77B,#1C7A58); color:#F4FFF9;}
+  .ttstat{margin:10px 0 0; font-size:13px; font-weight:700; color:var(--mut); line-height:1.5; word-break:keep-all;}
+  .ttalert{margin-top:10px;}
+  .ttalert-btn{display:flex; align-items:center; gap:8px; width:100%; min-height:46px; padding:9px 12px; border-radius:13px; border:1px solid var(--warn-line); background:var(--warn-bg); color:var(--warn-ink); font-family:inherit; font-size:13.5px; font-weight:800; line-height:1.4; text-align:left; word-break:keep-all; cursor:pointer;}
+  .ttmask{position:fixed; inset:0; z-index:70; display:flex; align-items:flex-end; justify-content:center; background:var(--mask);}
+  .ttsheet{width:100%; max-width:520px; max-height:90vh; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:22px 22px 0 0; padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px)); box-sizing:border-box;}
+  @media (min-width:560px){ .ttmask{align-items:center; padding:18px;} .ttsheet{border-radius:22px;} }
+  .tthead{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .tthead h3{margin:0; font-size:18px; font-weight:900; color:var(--strong); letter-spacing:-.01em;}
+  .ttx{flex:0 0 auto; width:42px; height:42px; border-radius:12px; border:1px solid var(--line); background:var(--btn-bg); color:var(--ink); font-size:16px; font-weight:800; cursor:pointer;}
+  .ttsub{margin:8px 0 12px; font-size:13.5px; font-weight:650; color:var(--mut); line-height:1.5;}
+  .ttqr{display:flex; align-items:center; justify-content:center; padding:12px; border-radius:16px; background:#fff; min-height:220px;}
+  .ttqr svg{width:min(260px, 70vw); height:auto; display:block;}
+  .tturlrow{display:flex; gap:8px; margin-top:12px;}
+  .tturl{flex:1 1 auto; min-width:0; height:50px; font-size:13px; font-weight:700; padding:0 10px;}
+  .ttcopy{flex:0 0 auto; min-height:50px; padding:0 14px; border-radius:13px; border:0; background:linear-gradient(135deg,var(--gold),var(--gold2)); color:var(--gold-ink); font-family:inherit; font-size:14px; font-weight:900; cursor:pointer; white-space:nowrap;}
+  .ttsharebtn{width:100%; min-height:50px; margin-top:10px; border-radius:13px; border:1.5px solid var(--line); background:var(--btn-bg); color:var(--ink); font-family:inherit; font-size:15px; font-weight:850; cursor:pointer;}
+  .ttprod{margin-top:14px; padding-top:12px; border-top:1px dashed var(--line);}
+  .ttprodt{margin:0 0 8px; font-size:13.5px; font-weight:850; color:var(--gold);}
+  .ttprodt small{font-weight:650; color:var(--mut); font-size:12px;}
+  .ttprodrow{display:grid; gap:8px;}
+  .ttprodbtn{min-height:46px; padding:8px 12px; border-radius:13px; border:1px solid var(--gold-line); background:var(--gold-soft); color:var(--gold); font-family:inherit; font-size:14px; font-weight:850; text-align:left; cursor:pointer; word-break:keep-all;}
 </style>
 </head>
+<script src="/config/qrcode-gen.js"></script>
 <body>
 
 <!-- ══════════ 잠금 · 처음 설정 ══════════ -->
@@ -344,6 +374,25 @@
       <button type="button" class="bead" data-vth="pink" aria-pressed="false" aria-label="로즈 핑크" title="로즈 핑크"></button>
     </span>
   </div>
+
+  <!-- 💬 내 1:1 상담 테이블 — 모든 영업사원·셀러 개방 (2026-12-29 · #133186 · #133191 · #133204 · #133215 · #133226) -->
+  <section class="card ttcard" id="talkTableCard" aria-labelledby="ttTitle">
+    <p class="kick">MY 1:1 TABLE · 내 상담 테이블</p>
+    <h2 id="ttTitle">💬 내 1:1 상담 테이블</h2>
+    <p class="lead">손님이 링크·QR로 들어와 <b>15개국어</b>로 물어보면 <b>AI 안내원</b>이 먼저 인사하고 받아 주세요. 내 화면엔 <b>한국어</b>로 통역됩니다. 내가 들어가 말하면 그때부터 <b>내가 직접</b> 답장해요.</p>
+    <div class="ttbtns">
+      <a class="pbtn primary" id="ttOpen" href="#" target="_blank" rel="noopener">💬 내 1:1 상담 테이블 열기</a>
+      <button type="button" class="pbtn" id="ttShareBtn" disabled>📱 손님용 상담 테이블 QR·링크 복사/공유</button>
+    </div>
+    <div class="ttmode" id="ttMode" role="group" aria-label="상담 테이블 응대 방식" hidden>
+      <button type="button" class="ttmode-btn" id="ttModeOwner" data-mode="owner" aria-pressed="false">🟢 내가 직접 받기</button>
+      <button type="button" class="ttmode-btn" id="ttModeAi" data-mode="ai" aria-pressed="false">🤖 자동 안내원이 대신 받기</button>
+    </div>
+    <p class="ttstat" id="ttStat">상담 테이블을 준비하고 있어요…</p>
+    <div class="ttalert" id="ttAlert" hidden>
+      <button type="button" class="ttalert-btn" id="ttAlertBtn">🔔 <span id="ttAlertTx"></span></button>
+    </div>
+  </section>
 
   <!-- 📢 본사 오늘의 한마디 -->
   <div class="notice" id="noticeBanner">
@@ -462,6 +511,21 @@
   </main>
   <footer class="lockfoot" style="text-align:center;margin-top:18px">© 2026 SHORTS EVOLVE · 셀러 전용 모바일 영업 수첩</footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- 📱 손님용 상담 테이블 QR·링크 모달 (2026-12-29) -->
+<div class="ttmask" id="ttModal" hidden role="dialog" aria-modal="true" aria-labelledby="ttModalT">
+  <div class="ttsheet">
+    <div class="tthead"><h3 id="ttModalT">📱 손님용 상담 테이블 QR · 링크</h3><button type="button" class="ttx" id="ttModalClose" aria-label="닫기">✕</button></div>
+    <p class="ttsub">손님에게 이 QR을 보여 주거나 링크를 보내면 <b>15개국어</b>로 편하게 물어볼 수 있습니다. 손님이 첫 마디를 남기면 <b>AI 안내원</b>이 먼저 인사·답변하고 <b>연락처</b>(한국어 손님: 이메일·카카오톡 ID / 외국인 손님: 이메일·WhatsApp)를 여쭤 받아 이 수첩에 <b>🔔 새 손님 메시지</b>로 표시됩니다.</p>
+    <div class="ttqr" id="ttQr"></div>
+    <div class="tturlrow"><input class="fld tturl" id="ttUrl" readonly aria-label="손님용 상담 테이블 링크"><button type="button" class="ttcopy" id="ttCopy">📋 링크 복사</button></div>
+    <button type="button" class="ttsharebtn" id="ttNativeShare" hidden>💬 카톡·문자로 바로 보내기</button>
+    <div class="ttprod">
+      <p class="ttprodt">🛒 상품 링크도 함께 보내기 <small>· 내 추천코드 자동 포함</small></p>
+      <div class="ttprodrow" id="ttProdRow"></div>
+    </div>
+  </div>
 </div>
 
 <!-- [📱 앱으로 깔기] 안내 모달 (자동 설치 창 미지원 · iOS · 인앱 브라우저) -->
@@ -770,6 +834,134 @@
   function loadProfile(){ var p = readJSON(LS_PROFILE, null); if (p && p.code && p.salt && p.hash) return p; return null; }
 
 
+  /* ── 💬 내 1:1 상담 테이블 (모든 영업사원·셀러) · 📱 QR·링크 · 🟢 직접 받기/🤖 자동 안내원 · 🔔 새 손님 메시지 (2026-12-29) ── */
+  var LS_TABLE = 'se_seller_table_v1';
+  var LS_TABLE_SEEN = 'se_seller_table_seen_v1';
+  var tableState = null, tableBusy = false, tablePolling = false, tableModeBusy = false, tableLastCustSeq = 0;
+
+  function ttParse(u){ var o = {}; try { var q = String(u||'').split('?')[1] || ''; q.split('&').forEach(function(kv){ var p = kv.split('='); if (p[0]) o[p[0]] = decodeURIComponent(p[1]||''); }); } catch(e){} return o; }
+  function ttRead(){ var t = readJSON(LS_TABLE, null); return (t && t.roomId && t.ownerUrl && t.customerUrl) ? t : null; }
+  function ttSeen(){ return parseInt(safeGet(LS_TABLE_SEEN) || '0', 10) || 0; }
+  function ttSetSeen(n){ safeSet(LS_TABLE_SEEN, String(n || 0)); }
+
+  function ensureTalkTable(){
+    var t = ttRead();
+    if (t) { applyTalkTable(t); return; }
+    if (tableBusy) return;
+    tableBusy = true;
+    var st = $('ttStat'); if (st) st.textContent = '내 상담 테이블을 만드는 중…';
+    fetch(API + '/live/table', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ seller: (profile && profile.code) || '', siteId: 'shortsevolve' }) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        tableBusy = false;
+        if (!d || !d.ok || !d.ownerUrl || !d.customerUrl) throw new Error((d && d.error) || 'table_failed');
+        var t2 = { roomId: d.roomId, ownerUrl: d.ownerUrl, customerUrl: d.customerUrl, lang: d.lang || 'en', createdAt: Date.now() };
+        writeJSON(LS_TABLE, t2);
+        applyTalkTable(t2);
+      })
+      .catch(function(err){
+        tableBusy = false;
+        var st2 = $('ttStat'); if (st2) st2.textContent = '상담 테이블을 준비하지 못했어요 (' + ((err && err.message) || 'network') + '). 잠시 후 잠갔다 다시 열어 주세요.';
+      });
+  }
+
+  function applyTalkTable(t){
+    tableState = t;
+    var a = $('ttOpen'); if (a) a.setAttribute('href', t.ownerUrl);
+    var sb = $('ttShareBtn'); if (sb) sb.disabled = false;
+    var st = $('ttStat'); if (st) st.textContent = '✅ 내 상담 테이블 준비 완료 — 손님은 15개국어로 물어보고, AI 안내원이 먼저 받습니다.';
+    var md = $('ttMode'); if (md) md.hidden = false;
+    pollTalkTable();
+  }
+
+  function ttSetModeUi(mode){
+    var o = $('ttModeOwner'), a = $('ttModeAi'); if (!o || !a) return;
+    o.setAttribute('aria-pressed', mode === 'owner' ? 'true' : 'false');
+    a.setAttribute('aria-pressed', mode === 'ai' ? 'true' : 'false');
+  }
+  function ttSetMode(mode){
+    if (!tableState || tableModeBusy) return;
+    var p = ttParse(tableState.ownerUrl); if (!p.room || !p.token) return;
+    tableModeBusy = true; ttSetModeUi(mode);
+    fetch(API + '/live/mode', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ room: p.room, token: p.token, mode: mode }) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){ tableModeBusy = false; if (d && d.ok) { ttSetModeUi(d.mode || mode); toast(d.mode === 'ai' ? '🤖 자동 안내원이 대신 받습니다' : '🟢 이제 내가 직접 받습니다'); } else { toast('응대 방식 전환이 안 됐어요. 잠시 후 다시 눌러 주세요.'); pollTalkTable(); } })
+      .catch(function(){ tableModeBusy = false; toast('네트워크 오류 — 잠시 후 다시 눌러 주세요.'); pollTalkTable(); });
+  }
+
+  function pollTalkTable(){
+    if (document.hidden) return;
+    var t = tableState || ttRead(); if (!t) return;
+    if (tablePolling) return;
+    var p = ttParse(t.ownerUrl); if (!p.room || !p.token) return;
+    tablePolling = true;
+    fetch(API + '/live/state?room=' + encodeURIComponent(p.room) + '&token=' + encodeURIComponent(p.token) + '&after=0', { cache: 'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        tablePolling = false;
+        if (!d || !d.ok) return;
+        ttSetModeUi(d.mode || 'owner');
+        var msgs = d.messages || [], lastCust = 0, lastOwner = 0, unread = 0, lastCustText = '';
+        for (var i = 0; i < msgs.length; i++) {
+          var m = msgs[i]; if (!m) continue;
+          if (m.from === 'customer' && (m.seq || 0) > lastCust) { lastCust = m.seq || 0; lastCustText = m.original_text || m.translated_text || ''; }
+          if (m.from === 'owner' && (m.seq || 0) > lastOwner) lastOwner = m.seq || 0;
+        }
+        tableLastCustSeq = lastCust;
+        var seen = Math.max(ttSeen(), lastOwner);
+        for (var j = 0; j < msgs.length; j++) { var mm = msgs[j]; if (mm && mm.from === 'customer' && (mm.seq || 0) > seen) unread++; }
+        var bar = $('ttAlert'), tx = $('ttAlertTx');
+        if (!bar || !tx) return;
+        if (!unread) { bar.hidden = true; return; }
+        var contact = (d.room && d.room.contact) || '';
+        var summary = (d.room && d.room.summary) || '';
+        tx.textContent = '새 손님 메시지 ' + unread + '건' + (contact ? ' · 📧 ' + contact : '') + (summary ? ' · ' + summary : (lastCustText ? ' · ' + String(lastCustText).slice(0, 50) : '')) + ' — 놓치지 말고 확인하세요';
+        bar.hidden = false;
+      })
+      .catch(function(){ tablePolling = false; });
+  }
+
+  function ttOpenModal(){
+    if (!tableState) return;
+    var url = tableState.customerUrl;
+    $('ttUrl').value = url;
+    var box = $('ttQr'); box.innerHTML = '';
+    try {
+      if (typeof qrcode === 'function') {
+        var qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+        box.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 4 });
+        var svg = box.querySelector('svg'); if (svg) { svg.removeAttribute('width'); svg.removeAttribute('height'); }
+      } else { box.textContent = url; }
+    } catch (e) { box.textContent = url; }
+    var ns = $('ttNativeShare'); if (ns) ns.hidden = !navigator.share;
+    var row = $('ttProdRow'); row.innerHTML = '';
+    var code = (profile && profile.code) || '';
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      (function(pr){
+        var b = el('button', 'ttprodbtn', '🔗 ' + pr.no + ' ' + pr.name + ' 링크 보내기'); b.type = 'button';
+        b.addEventListener('click', function(){ ttCopyProduct(pr, code); });
+        row.appendChild(b);
+      })(PRODUCTS[i]);
+    }
+    $('ttModal').hidden = false;
+  }
+  function ttCloseModal(){ var m = $('ttModal'); if (m) m.hidden = true; }
+  function ttCopyProduct(pr, code){
+    if (!tableState) return;
+    var txt = pr.text + '\n\n' + withRef(pr.view, code) + '\n💬 궁금한 점은 내 1:1 상담 테이블에서 바로 물어보세요 → ' + tableState.customerUrl;
+    copyText(txt); toast('📋 ' + pr.no + ' 상품 링크 + 상담 테이블 링크를 복사했어요 ✓');
+  }
+  function ttShareNow(){
+    if (!tableState) return;
+    var txt = '💬 편하게 물어보세요 — 15개국어 자동 통역 상담 테이블\n' + tableState.customerUrl;
+    if (navigator.share) navigator.share({ title: '1:1 상담 테이블', text: txt }).catch(function(){});
+    else { copyText(txt); toast('📋 손님용 상담 테이블 링크를 복사했어요 ✓'); }
+  }
+  function ttOpenFromUi(){
+    ttSetSeen(tableLastCustSeq);
+    var bar = $('ttAlert'); if (bar) bar.hidden = true;
+  }
+
   /* ── 잠금 화면 ↔ 수첩 ── */
   function showSetup(){
     $('setupForm').hidden = false; $('lockForm').hidden = true;
@@ -791,6 +983,7 @@
     $('lock').hidden = true; $('app').hidden = false;
     $('appWho').textContent = '셀러 · ' + p.code;
     $('myCode').textContent = p.code;
+    ensureTalkTable();
     renderProducts();
     renderSendUI();
     renderMemos();
@@ -802,6 +995,8 @@
   }
 
   function lockApp(){
+    try { ttCloseModal(); } catch(e){}
+    var tab = $('ttAlert'); if (tab) tab.hidden = true;
     $('app').hidden = true; $('lock').hidden = false;
     // 개인 정보가 화면·DOM에 남지 않게 비운다
     $('prodList').textContent = '';
@@ -1166,7 +1361,17 @@
     else { profile = null; showSetup(); }
     // 자정이 지나 날짜(YYYY-MM-DD)가 바뀌면 자동으로 0건으로 초기화·잠금 해제
     setInterval(function(){ try { if (profile && $('app') && !$('app').hidden) renderSendUI(); } catch(e){} }, 30000);
-    document.addEventListener('visibilitychange', function(){ try { if (!document.hidden && profile && $('app') && !$('app').hidden) renderSendUI(); } catch(e){} });
+    setInterval(function(){ try { if (profile && $('app') && !$('app').hidden && !document.hidden && tableState) pollTalkTable(); } catch(e){} }, 20000);
+    document.addEventListener('visibilitychange', function(){ try { if (!document.hidden && profile && $('app') && !$('app').hidden) renderSendUI(); } catch(e){} try { if (!document.hidden && tableState) pollTalkTable(); } catch(e){} });
+    $('ttShareBtn').addEventListener('click', ttOpenModal);
+    $('ttOpen').addEventListener('click', ttOpenFromUi);
+    $('ttAlertBtn').addEventListener('click', function(){ ttOpenFromUi(); if (tableState) window.open(tableState.ownerUrl, '_blank', 'noopener'); });
+    $('ttModalClose').addEventListener('click', ttCloseModal);
+    $('ttModal').addEventListener('click', function(ev){ if (ev.target === this) ttCloseModal(); });
+    $('ttCopy').addEventListener('click', function(){ copyText($('ttUrl').value); toast('📋 손님용 상담 테이블 링크를 복사했어요 ✓'); });
+    $('ttNativeShare').addEventListener('click', ttShareNow);
+    $('ttModeOwner').addEventListener('click', function(){ ttSetMode('owner'); });
+    $('ttModeAi').addEventListener('click', function(){ ttSetMode('ai'); });
   })();
 })();
 </script>
