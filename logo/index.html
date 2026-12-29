@@ -263,6 +263,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* ── 푸터 ── */
   .foot{margin:18px auto 0; padding:0 6px; text-align:center; font-size:11px; color:var(--faint); line-height:1.7;}
+  /* 모바일 최하단 별이(채팅) FAB ↔ 푸터 겹침 0 — /friends/ 와 동일하게 110px + safe-area 확보 (2026-12-29 주치의 24차) */
+  @media(max-width:768px){ .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px));} }
   .foot a{color:var(--mut); text-decoration:underline; text-underline-offset:3px;}
   .foot .sep{opacity:.45; margin:0 4px;}
 

@@ -829,6 +829,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .cfoot a{ color:var(--muted); text-decoration:underline; text-underline-offset:3px; font-weight:800; }
   .cfoot .cf-links{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; font-size:12px; }
   .cfoot .cf-biz{ margin-top:4px; font-size:11px; word-break:keep-all; }
+  /* 모바일 최하단 별이(채팅) FAB ↔ 푸터 겹침 0 — /friends/ 와 동일하게 110px + safe-area 확보 (2026-12-29 주치의 24차) */
+  @media (max-width: 768px){ .cfoot{ margin-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); } }
 
   /* ══ 결제 게이트 모달 (Paywall · 10,000원) — 2026-12-28 회장님 지시: 꾸미기·미리보기는 무료, 저장·공유·QR·앱설치는 결제/주문번호 확인 뒤 ══ */
   .pay-card{ padding-bottom: 16px; }

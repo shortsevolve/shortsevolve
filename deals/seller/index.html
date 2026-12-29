@@ -284,6 +284,8 @@
   .footlinks a{display:inline-flex; align-items:center; min-height:34px; font-weight:700;}
   .biz{margin:10px 0 0; font-size:10.5px; line-height:1.85; color:var(--biz);}
   .biz b{color:var(--biz-b);}
+  /* 모바일 최하단 별이(채팅) FAB ↔ 푸터 겹침 0 — /friends/ 와 동일하게 110px + safe-area 확보 (2026-12-29 주치의 24차) */
+  @media (max-width: 768px){ .foot{margin-bottom:calc(110px + env(safe-area-inset-bottom, 0px));} }
 
   /* toast */
   .toast{position:fixed; inset-inline:0; bottom:20px; z-index:90; display:flex; justify-content:center; padding:0 16px; pointer-events:none;}
