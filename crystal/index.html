@@ -815,7 +815,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .price-note{ font-size: 10.5px; color: var(--muted); margin-top: 1px; }
   .price-val{ flex: none; font-size: 16px; font-weight: 800; color: var(--accent); white-space: nowrap; letter-spacing: -.01em; }
 
-  /* ══ 상단 고정 바 — ＋ 내 명함 만들기 + 10,000원(부가세 포함) 상시 노출 (2026-12-28 · 루나 37차 P0-5) ══ */
+  /* ══ 상단 고정 바 — ＋ 내 명함 만들기 + 10,000원(부가세 별도) 상시 노출 (2026-12-28 · 루나 37차 P0-5) ══ */
   .mkbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; max-width:var(--maxw); margin:0 auto; padding:6px 14px 8px; }
   .mkbar-price{ display:inline-flex; align-items:baseline; gap:5px; font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap; }
   .mkbar-price b{ font-size:15.5px; font-weight:900; color:var(--ink); letter-spacing:-.01em; }
@@ -1041,9 +1041,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <button type="button" class="hm-item" id="menuPrice"><span class="hm-ic" aria-hidden="true">💰</span><span class="hm-tx" data-i18n="menuPrice"></span></button>
   </nav>
   <nav class="langs" id="langBar" aria-label="Select language"></nav>
-  <!-- ══ 상단 고정 바 — ＋ 내 명함 만들기 + 10,000원(부가세 포함) 상시 노출 (루나 37차 P0-5) ══ -->
+  <!-- ══ 상단 고정 바 — ＋ 내 명함 만들기 + 10,000원(부가세 별도) 상시 노출 (루나 37차 P0-5) ══ -->
   <div class="mkbar" id="mkBar">
-    <span class="mkbar-price"><b data-i18n="priceP1Val">10,000원</b><span data-i18n="mkBarVat">부가세 포함</span></span>
+    <span class="mkbar-price"><b data-i18n="priceP1Val">10,000원</b><span data-i18n="mkBarVat">부가세 별도</span></span>
     <button type="button" class="mkbar-btn" id="mkBarBtn"><span aria-hidden="true">＋</span> <span data-i18n="makerOpen">내 명함 만들기</span></button>
   </div>
 </header>
@@ -1314,6 +1314,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
     <div class="form-err" id="formErr" role="alert"></div>
     <p class="terms-line" data-i18n="termsLine"></p>
+    <p class="terms-line vat-total" data-i18n="vatTotalNote"></p>
     <button type="button" class="btn-save" id="saveBtn"><span id="saveBtnTxt" data-i18n="saveBtn"></span></button>
   </section>
 </div>
@@ -1405,6 +1406,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <div class="price-row" id="priceRowLogo"><div class="price-l"><span class="price-em" aria-hidden="true">🎬</span><div><div class="price-name" data-i18n="priceP3"></div><div class="price-note" data-i18n="priceP3Note"></div></div></div><div class="price-val" data-i18n="priceP3Val"></div></div>
     </div>
     <p class="terms-line" data-i18n="termsLine"></p>
+    <p class="terms-line vat-total" data-i18n="vatTotalNote"></p>
     <button type="button" class="btn-solid info-cta" id="priceCta" data-i18n="stepsCta"></button>
     <button type="button" class="m-close info-close" id="priceClose" data-i18n="cancel"></button>
   </div>
@@ -1420,6 +1422,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <h2 id="payTitle" data-i18n="payTitle"></h2>
     <p class="m-sub" id="payMsg" data-i18n="payMsg"></p>
     <p class="terms-line" data-i18n="termsLine"></p>
+    <p class="terms-line vat-total" data-i18n="vatTotalNote"></p>
     <p class="pay-ref" id="payRef" hidden></p>
     <a class="pay-store-btn" id="payStoreBtn" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore"></a>
     <button type="button" class="pay-have-btn" id="payHaveBtn" data-i18n="payBtnHave"></button>

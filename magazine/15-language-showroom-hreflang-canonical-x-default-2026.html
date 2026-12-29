@@ -527,7 +527,7 @@
           </table>
         </div>
 
-        <h2 id="s1"><span class="num">01</span>What does “making language versions call each other” mean?</h2>
+        <h2 id="s1"><span class="num">01</span> What does “making language versions call each other” mean?</h2>
         <p>When people say “15 language versions that call each other”, they usually mean one tag. In fact there are three separate declarations and one map. <strong><code>hreflang</code></strong> answers “which URLs are the other language versions of this page?”. <strong><code>rel="canonical"</code></strong> answers “which URL is this page’s own canonical URL?”. <strong><code>x-default</code></strong> answers “which page should a visitor see when their browser language matches none of the listed versions?”. And the <strong>sitemap</strong> repeats the same cluster through <code>xhtml:link</code> entries so that a crawler reading only the sitemap sees the same 15 URLs.</p>
         <p>Two of these are easy to confuse. <code>hreflang</code> is about <em>other</em> pages: it lists siblings. <code>canonical</code> is about <em>this</em> page: it names the one URL whose signals should be counted. A 15-language showroom is not “15 duplicates of the English page” — it is 15 pages in 15 languages, each the canonical of itself, joined to each other by <code>hreflang</code>. Google’s own wording sits the two side by side: on a multilingual site, “pick a preferred version and use the <code>rel="canonical"</code> element and <code>hreflang</code> tags to make sure that the correct language or regional URL is served to searchers.”</p>
         <p>The cleanest mental picture is a family of 15 siblings. Each carries a list with the phone numbers of all 15 (itself included), and each also carries its own address card — its canonical. The <code>x-default</code> entry is the front desk that says “if you speak none of the 15 languages, start with English”. A visitor who speaks Japanese is sent to the Japanese sibling because the list says so — not because the Japanese page is a copy of the English one.</p>
@@ -550,7 +550,7 @@
           <p><b>The shortest correct answer.</b> 15 URLs, each the canonical of itself; each URL carries the same 16 <code>hreflang</code> link tags (15 languages plus <code>x-default</code> pointing to English); the same cluster appears in <code>sitemap.xml</code> as <code>xhtml:link</code> alternates; and nothing auto-redirects a visitor from one language to another.</p>
         </div>
 
-        <h2 id="s2"><span class="num">02</span>The 15-language cluster at a glance — 15 URLs, 16 link tags</h2>
+        <h2 id="s2"><span class="num">02</span> The 15-language cluster at a glance — 15 URLs, 16 link tags</h2>
         <p>Here is the whole cluster on a neutral example domain. Every URL is a real page in one language, sits in its own subdirectory, and is its own canonical. On every one of the 15 pages you place the same 16 <code>hreflang</code> link tags: the 15 languages (the page itself included) and <code>x-default</code> pointed at the English page.</p>
 
         <div class="table-wrap">
@@ -607,7 +607,7 @@
 
         <p>Our own Evolve Gate pages use exactly this pattern: <code>https://shortsevolve.com/deals/</code> (Korean at the root) plus 15 subdirectories <code>/deals/en/</code> … <code>/deals/nl/</code>, with 16 <code>hreflang</code> lines on every page, <code>x-default</code> to <code>/deals/en/</code>, a self-referencing canonical on each, <code>dir="rtl"</code> on the Arabic page, and the same cluster in <a class="inline" href="../sitemap.xml">sitemap.xml</a> as <code>xhtml:link</code> entries. You can view the source of <a class="inline" href="../deals/en/">/deals/en/</a> to see the header as it is built.</p>
 
-        <h2 id="s3"><span class="num">03</span>Three ways to announce the versions — HTML link, HTTP Link header, sitemap</h2>
+        <h2 id="s3"><span class="num">03</span> Three ways to announce the versions — HTML link, HTTP Link header, sitemap</h2>
         <p>Google supports three methods for telling it about language versions, and says the three are equivalent from Google’s perspective: you can pick the one that is most convenient. You can use all three at the same time, but “there’s no benefit in Search (in fact, it may be much harder to manage three implementations instead of just picking one)”.</p>
 
         <div class="table-wrap">
@@ -626,7 +626,7 @@
 
         <p>Our recommendation is to pick one method as the primary one — the HTML <code>&lt;head&gt;</code> cluster — and mirror it in the sitemap, because a sitemap already exists for every site and the same 15 URLs are written in both places. What you must not do is let the two disagree: Google says not to specify different URLs as canonical for the same page using different techniques, and the principle is the same for a cluster — if the sitemap says one set and the <code>&lt;head&gt;</code> says another, you are maintaining two answers to one question.</p>
 
-        <h2 id="s4"><span class="num">04</span>The rule that decides everything — return links, and why one-way hreflang is ignored</h2>
+        <h2 id="s4"><span class="num">04</span> The rule that decides everything — return links, and why one-way hreflang is ignored</h2>
         <p>The single rule that makes or breaks a 15-language showroom is reciprocity. Google states it twice in the same document: “Each language version must list itself as well as all other language versions”, and “If two pages don’t both point to each other, the tags will be ignored. This is so that someone on another site can’t arbitrarily create a tag naming itself as an alternative version of one of your pages.”</p>
         <ul>
           <li><strong>Every page lists itself.</strong> The English page carries <code>hreflang="en"</code> pointing at <code>/en/</code> — the same URL as its own canonical.</li>
@@ -650,7 +650,7 @@
           </div>
           <p class="midcta-note">The score is a reference simulation, not a live crawl.</p>
         </div>
-        <h2 id="s5"><span class="num">05</span>What URL structure for 15 languages? — subdirectory, subdomain, ccTLD or ?lang=</h2>
+        <h2 id="s5"><span class="num">05</span> What URL structure for 15 languages? — subdirectory, subdomain, ccTLD or ?lang=</h2>
         <p>Before you can write a cluster you need 15 URLs. Google recommends using different URLs for each language version of a page rather than using cookies or browser settings to adjust the content language on the page. “If you use different URLs for different languages, use <code>hreflang</code> annotations to help Google Search results link to the correct language version of a page.” If instead you change content or reroute the visitor based on language settings, be aware that Google might not find and crawl all your variations: “This is because the Googlebot crawler usually originates from the USA. In addition, the crawler sends HTTP requests without setting <code>Accept-Language</code> in the request header.”</p>
 
         <div class="table-wrap">
@@ -679,7 +679,7 @@
         </ul>
         <p>A practical note on our own pages: the 15-language showroom product uses subdirectories (<code>/deals/en/</code> …) as above, while one-page tools that switch language in the browser — the free AI Recommendation Report <a class="inline" href="../check/?lang=en">/check/?lang=en</a>, the free digital card <a class="inline" href="../free/?tab=card&amp;lang=en">/free/?tab=card&amp;lang=en</a> and the <a class="inline" href="../chatbot/?lang=en">15-language AI chat &amp; booking assistant</a> — use <code>?lang=</code>. Both carry the same 15 <code>hreflang</code> links, but when you are building a permanent 15-language showroom, follow Google’s table and choose a subdirectory.</p>
 
-        <h2 id="s6"><span class="num">06</span>The 15 language codes — ISO 639-1, regions, script tags and what is not valid</h2>
+        <h2 id="s6"><span class="num">06</span> The 15 language codes — ISO 639-1, regions, script tags and what is not valid</h2>
         <p>The <code>hreflang</code> value is built from one or two parts separated by a dash. Google: “The first code of the <code>hreflang</code> attribute is the language code (in ISO 639-1 format) followed by an optional second code that represents the region code (in ISO 3166-1 Alpha 2 format) of an alternate URL. Only language codes listed in ISO 639-1 and region codes listed in ISO 3166-1 Alpha 2 are supported; other codes that aren’t listed in those standards, such as <code>es-419</code>, aren’t supported. The <code>hreflang</code> value is case-insensitive; Google accepts lowercase and uppercase codes, but formatting region codes in uppercase (for example, <code>en-GB</code>) follows ISO 3166-1 Alpha 2 convention.”</p>
 
         <div class="table-wrap">
@@ -729,7 +729,7 @@
           </table>
         </div>
 
-        <h2 id="s7"><span class="num">07</span>x-default — the fallback, and what it is not</h2>
+        <h2 id="s7"><span class="num">07</span> x-default — the fallback, and what it is not</h2>
         <p>Google: “The reserved <code>x-default</code> value is used when no other language/region matches the user’s browser setting. This value is recommended for specifying the fallback page for users whose language settings don’t match any of your site’s localized versions. While you can use the <code>x-default</code> value for any page, it was designed for language selector pages and so it will work best with those.” It takes no language code: “the page is targeted to users whose language settings are unmatched on your site, thus the language of the page is irrelevant.”</p>
         <p>For a 15-language showroom the sensible <code>x-default</code> is the English page — <code>https://www.example.com/showroom/en/</code> — because English is the one language in the list 15 that the widest range of unmatched visitors can read. It is still an <em>annotation</em>: Google “returns the appropriate result for the user, according to their browser settings”, and the <code>x-default</code> URL is what catches the visitor whose language is, say, Polish or Turkish and matches nothing in the cluster. If your business’s primary language is Korean, the same logic points <code>x-default</code> at the Korean page instead — pick the language you would want an unmatched visitor to land on, not a rule.</p>
 
@@ -751,7 +751,7 @@
 
         <p>One practical trap: <code>x-default</code> is often pointed at a language-selector page at the root — which then has a script that redirects by IP to the visitor’s language. That is precisely the automatic redirection Google says to avoid, and it can hide the 15 versions from Googlebot, which crawls without an <code>Accept-Language</code> header. If you want a selector page, point <code>x-default</code> at the real English page and give the selector ordinary links to the 15 URLs.</p>
 
-        <h2 id="s8"><span class="num">08</span>Canonical on a multilingual site — self-referencing, same language, one rule that breaks sites</h2>
+        <h2 id="s8"><span class="num">08</span> Canonical on a multilingual site — self-referencing, same language, one rule that breaks sites</h2>
         <p>A canonical is a strong signal: Google lists redirects first, <code>rel="canonical"</code> link annotations second and sitemap inclusion third, in order of how strongly they can influence canonicalization. On a 15-language site the rule is short: <strong>each page’s canonical is its own URL, and never another language’s URL</strong>. Google puts it plainly: “If you’re using <code>hreflang</code> elements, make sure to specify a canonical page in the same language, or the best possible substitute language if a canonical page doesn’t exist for the same language.”</p>
 
         <div class="table-wrap">
@@ -787,7 +787,7 @@
           <p class="midcta-note">US$7/mo (KRW 9,800) · US$59/yr (KRW 79,000) · Free preview, see the free preview.</p>
         </div>
 
-        <h2 id="s9"><span class="num">09</span>sitemap.xml with xhtml:link — the exact markup and rules</h2>
+        <h2 id="s9"><span class="num">09</span> sitemap.xml with xhtml:link — the exact markup and rules</h2>
         <p>The sitemap method repeats the cluster in the file search engines already read. Google’s instructions: declare the XHTML namespace (<code>xmlns:xhtml="http://www.w3.org/1999/xhtml"</code>), create a separate <code>&lt;url&gt;</code> element for each URL, give each <code>&lt;url&gt;</code> a <code>&lt;loc&gt;</code> child, and give each <code>&lt;url&gt;</code> a child <code>&lt;xhtml:link rel="alternate" hreflang="…"&gt;</code> listing every alternate version of the page, including itself. The order of the children doesn’t matter. Child elements do not count toward the URL limit for sitemaps. And a sitemap “can only contain descendant URLs of the directory where the sitemap is hosted”.</p>
 
         <div class="table-wrap">
@@ -824,7 +824,7 @@
 
         <p>In short: the sitemap entry for <code>/showroom/en/</code> has a <code>&lt;loc&gt;</code> of <code>/showroom/en/</code>, and 16 <code>xhtml:link</code> children identical to those in the <code>&lt;head&gt;</code> of every page. The sitemap entry for <code>/showroom/ko/</code> has a <code>&lt;loc&gt;</code> of <code>/showroom/ko/</code> and the same 16 children. You write the block once in your template and let the 15 URLs repeat it. Our own <a class="inline" href="../sitemap.xml">sitemap.xml</a> carries <code>xhtml:link</code> alternates this way for the <code>/deals/</code> cluster and the root pages.</p>
 
-        <h2 id="s10"><span class="num">10</span>What a crawler sees — hreflang is not a language detector</h2>
+        <h2 id="s10"><span class="num">10</span> What a crawler sees — hreflang is not a language detector</h2>
         <p>It is tempting to think that a correct <code>hreflang</code> cluster makes a page “read as Korean” to every machine that opens it. It does not. Google says: “Google doesn’t use <code>hreflang</code> or the HTML <code>lang</code> attribute to detect the language of a page; instead, we use algorithms to determine the language.” Its language signal is the visible content: “Google uses the visible content of your page to determine its language. We don’t use any code-level language information such as <code>lang</code> attributes, or the URL.” The <code>hreflang</code> cluster is for Google Search’s choice of which version to show to a searcher — not a statement of what language this page is written in.</p>
 
         <div class="table-wrap">
@@ -848,7 +848,7 @@
         <div class="callout">
           <p><b>hreflang helps Search choose — the page has to do the rest.</b> A perfect 16-line cluster on a page whose body is still English is not a Korean page. Conversely, a real Korean page with a broken cluster is still readable as Korean — it just may not be the version Google shows. Do both: write the page in its language, then wire the cluster.</p>
         </div>
-        <h2 id="s11"><span class="num">11</span>JSON-LD inLanguage — the page’s own statement of its language</h2>
+        <h2 id="s11"><span class="num">11</span> JSON-LD inLanguage — the page’s own statement of its language</h2>
         <p>Structured data carries the page’s language in its own field. schema.org defines <code>inLanguage</code> as “the language of the content or performance or used in an action. Please use one of the language codes from the IETF BCP 47 standard” — and lists <code>CreativeWork</code> (which <code>Article</code> and <code>VideoObject</code> inherit from) among the types that use it. That is a different code list from <code>hreflang</code>: <code>hreflang</code> is ISO 639-1 with an optional ISO 3166-1 Alpha 2 region, while <code>inLanguage</code> follows BCP 47 (RFC 5646). For the plain 15 codes — <code>ko</code>, <code>en</code>, <code>ja</code> … — the two look identical; they diverge when you add a region or script tag.</p>
 
         <div class="table-wrap">
@@ -884,7 +884,7 @@
         <p>Two habits keep the JSON-LD honest across 15 pages. First, generate the URL fields from one variable — the same value that fills the canonical, the <code>hreflang</code> entry and the sitemap <code>&lt;loc&gt;</code> — so a typo cannot exist in only one of the four places. Second, write the <code>headline</code>, <code>description</code> and FAQ answers in the page’s own language; copying the English structured data onto the other 14 pages makes the markup contradict the visible text, which is the opposite of what structured data is for.</p>
         <p>And keep the 17.00-second film tied to the same cluster: each language page carries its own <code>VideoObject</code> with <code>inLanguage</code> set to that page’s language and the subtitle file written for that language. The film and the page then say the same thing in the same language, and the page, the canonical, the <code>hreflang</code> entry and the JSON-LD all point to one URL.</p>
 
-        <h2 id="s12"><span class="num">12</span>Seven mistakes that break a 15-language showroom</h2>
+        <h2 id="s12"><span class="num">12</span> Seven mistakes that break a 15-language showroom</h2>
         <div class="table-wrap">
           <table>
             <caption>Table 12. Seven mistakes — why each one breaks the cluster and the one-line fix</caption>
@@ -914,7 +914,7 @@
           <p class="midcta-note">The score is a reference simulation; the chatbot is US$7/mo (KRW 9,800) · US$59/yr (KRW 79,000) · free preview.</p>
         </div>
 
-        <h2 id="s13"><span class="num">13</span>How to check your own cluster in six steps</h2>
+        <h2 id="s13"><span class="num">13</span> How to check your own cluster in six steps</h2>
         <div class="steps">
         <div class="step-card"><div class="no">01</div><div><h3>View the source of one page — and count</h3><p>Open the English showroom page in view-source and count the <code>&lt;link rel="alternate" hreflang="…"&gt;</code> lines. Expect 15 + <code>x-default</code> = 16. Every <code>href</code> must start with <code>https://</code>, and one of the 16 must be this page’s own URL.</p></div></div>
         <div class="step-card"><div class="no">02</div><div><h3>Open one of the URLs it names</h3><p>Pick a different language — say Arabic — and open it. The same 16 lines must come back, including a link back to the English page. Then read the page: is the visible text actually in Arabic, with <code>lang="ar" dir="rtl"</code>?</p></div></div>
@@ -925,7 +925,7 @@
         </div>
         <p>A second, faster look at the same domain is the free <a class="inline" href="../check/?lang=en">AI Recommendation Report</a> — a company name and a representative’s name, five axes out of 100, about a minute. Its “15-language coverage” axis is a reference simulation, not a live hreflang crawl; use the six steps above for the tag-by-tag check.</p>
 
-        <h2 id="s14"><span class="num">14</span>2026-12-25 published pricing · two free entry points · $0-upfront trials · the 15-language AI chat &amp; booking assistant</h2>
+        <h2 id="s14"><span class="num">14</span> 2026-12-25 published pricing · two free entry points · $0-upfront trials · the 15-language AI chat &amp; booking assistant</h2>
         <p>Shorts Evolve publishes its build as four modules — <strong>A</strong> (video), <strong>B</strong> (five channels), <strong>C</strong> (15-language web showroom and GEO) and <strong>D</strong> (global marketplaces). Every module is priced for set-up and hand-over; there is no monthly retainer after handover. All amounts are as of <strong>2026-12-25</strong> and exclude 10% VAT (KRW 1,380 = US$1; the final amount is confirmed on the invoice).</p>
         <div class="table-wrap">
           <table>
@@ -951,7 +951,7 @@
               <tr><td><strong>Free entry ①</strong></td><td><a class="inline" href="../check/?lang=en">AI Recommendation Report</a> — a company name and a representative’s name, five axes out of 100, a reference simulation</td><td>Free</td></tr>
               <tr><td><strong>Free entry ②</strong></td><td><a class="inline" href="../free/?tab=card&amp;lang=en">GEO digital card trial</a> in one language — the finished sample is at <a class="inline" href="../card/?lang=en">/card/?lang=en</a></td><td>Free</td></tr>
               <tr><td><strong>Card + Hub (self entry kit)</strong></td><td>15-language digital card + 5-link hub — Free preview, Free Preview, Then Pay</td><td>KRW 20,000 · US$19</td></tr>
-              <tr><td><strong>Starter · free preview (Deal 01)</strong></td><td>15-language digital card + 5-link hub 1+1, done for you — Free preview, Free Preview, Then Pay</td><td>KRW 99,000 · US$75</td></tr>
+              <tr><td><strong>Starter · free preview (Deal 01)</strong></td><td>15-language digital card + 5-link hub 1+1, done for you — Free preview, Free Preview, Then Pay</td><td>old Starter No.1 (sales ended) · US$75</td></tr>
               <tr><td><strong>7-day C Showroom self kit</strong></td><td>15-language AI web showroom self kit — one tenth of the KRW 1,500,000 list price; Free Preview, Then Pay</td><td>KRW 150,000 · US$110</td></tr>
               <tr><td><strong>15-language AI chat &amp; booking assistant</strong></td><td>Answers in the visitor’s language, leads with empathy, asks three questions to take the booking or order, then emails both sides — a Korean summary with a suggested reply for the owner and a confirmation in the guest’s language. Voice input and read-aloud, 1:1 chat / WhatsApp / KakaoTalk hand-off.</td><td>US$7/mo (KRW 9,800) · US$59/yr (KRW 79,000) · free preview</td></tr>
             </tbody>
@@ -966,7 +966,7 @@
         </ul>
         <p>Where the modules come from, and how they compare with the alternatives, is in <a class="inline" href="./shorts-ad-video-15-language-showroom-cost-2026.html">GEO Magazine Column 04</a> (Korean) and <a class="inline" href="./how-ai-assistants-recommend-b2b-brands-clinics.html">Column 03</a> (English). The preparation checklist before ordering a film is <a class="inline" href="./shorts-ad-production-preparation-checklist-2026.html">Column 10</a> (Korean). For clients who also sell on Amazon US, the entry checklist is <a class="inline" href="./amazon-us-selling-w8ben-tax-interview-checklist-2026.html">Column 09</a> (English); the year-1 upkeep of a U.S. LLC set up by a Korean business is <a class="inline" href="./us-llc-year-1-maintenance-annual-report-2026.html">Column 06</a> (Korean).</p>
 
-        <h2 id="s15"><span class="num">15</span>Frequently asked questions</h2>
+        <h2 id="s15"><span class="num">15</span> Frequently asked questions</h2>
         <div class="faq">
           <div class="faq-item"><h3>What should the hreflang tags on a 15-language showroom look like?</h3><p>Each of the 15 language pages carries the same 16 link tags in its head: one &lt;link rel="alternate" hreflang="…" href="…"&gt; for each of the 15 languages plus x-default, with fully qualified https URLs. Every page includes a link to itself. If one page points to another and the other does not point back, Google says the tags will be ignored. The three supported methods — HTML, HTTP header and sitemap — are equivalent, so pick one to manage and keep the set identical on every page.</p></div>
           <div class="faq-item"><h3>Should all 15 languages point their canonical to the English page?</h3><p>No. Each page declares itself as canonical with a self-referencing rel="canonical" link, and Google says that if you use hreflang elements you should specify a canonical page in the same language. Pointing every language at the English URL tells Google that the English URL is the canonical for all 15 pages — the opposite of the rule.</p></div>
@@ -976,7 +976,7 @@
           <div class="faq-item"><h3>Does hreflang make AI assistants read a page in the right language?</h3><p>No. Google says it does not use hreflang or the HTML lang attribute to detect a page’s language; it uses the visible content. hreflang helps Google Search choose which language version to show. What states a page’s language to any reader is the page’s own text, the lang attribute, dir="rtl" for Arabic, and inLanguage in JSON-LD (BCP 47).</p></div>
         </div>
 
-        <h2 id="s16"><span class="num">16</span>What is not promised — the honest limits and official sources</h2>
+        <h2 id="s16"><span class="num">16</span> What is not promised — the honest limits and official sources</h2>
         <ul>
           <li><strong>A correct cluster is a hint, not a guarantee.</strong> hreflang tells Google which pages are language versions of one another; it does not guarantee that a particular version is shown for a particular query. Google decides what to show, and the rules and documentation can change.</li>
           <li><strong>This article is general information.</strong> Code examples use <code>example.com</code> and are illustrative. Test your own implementation with your own pages and an HTML validator before publishing.</li>
@@ -1000,7 +1000,7 @@
           <li><a class="inline" href="https://www.loc.gov/standards/iso639-2/php/code_list.php">Library of Congress — ISO 639 Language Code List</a> · <a class="inline" href="https://www.unicode.org/iso15924/iso15924-codes.html">Unicode — ISO 15924 Script Codes</a> · ISO 3166-1 Alpha 2 country codes (as referenced from Google’s localized-versions page)</li>
         </ul>
 
-        <h2 id="s17"><span class="num">17</span>Summary — the cluster in one paragraph</h2>
+        <h2 id="s17"><span class="num">17</span> Summary — the cluster in one paragraph</h2>
         <p><strong>15 URLs, one per language · 16 identical <code>hreflang</code> lines on every page (the 15 languages plus <code>x-default</code> to English) · fully qualified URLs · every page lists itself · return links on every pair · a self-referencing <code>canonical</code> on each page in the same language · <code>x-default</code> pointing at a real English page · the same 16 alternates as <code>xhtml:link</code> in <code>sitemap.xml</code> · no auto-redirects · one language per page · <code>inLanguage</code> in JSON-LD.</strong> That is what makes 15 language versions “call each other” — and what Google’s documentation allows a search engine to use. Anything less is 15 separate pages that happen to share a design.</p>
         <p>Start with the free <a class="inline" href="../check/?lang=en">AI Recommendation Report</a> — a company name and a representative’s name, about a minute, five axes scored out of 100 (a reference simulation). Then read <a class="inline" href="./how-ai-assistants-recommend-b2b-brands-clinics.html">Column 03</a> for the five axes and how each language page is built, <a class="inline" href="./ai-crawler-robots-llms-txt-guide.html">Column 02</a> (Korean) for <code>robots.txt</code> and <code>llms.txt</code>, <a class="inline" href="./accounting-tax-law-firms-ai-recommendation-showroom-2026.html">Column 11</a> for the 15-language professional-services showroom, <a class="inline" href="./how-long-should-a-shorts-ad-be-17-second-structure.html">Column 07</a> for the 17.00-second film, and <a class="inline" href="../chatbot/?lang=en">the 15-language AI chat &amp; booking assistant</a> for the other half of the 15 languages — answering the visitor.</p>
 

@@ -1777,12 +1777,12 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 64
   }
   if(now<t){
     var o=kst(t);
-    b.innerHTML='<b>Founding member deadline \u2014 '+o.day+' '+o.month+' '+o.hour+':'+o.minute+' KST</b><span class="se-dl">\u00b7</span>First 10 clinics'+'<span class="se-dl">\u2014</span>12 videos from KRW 4,000,000 (VAT incl. 4,400,000) \u00b7 no monthly fee';
+    b.innerHTML='<b>Founding member deadline \u2014 '+o.day+' '+o.month+' '+o.hour+':'+o.minute+' KST</b><span class="se-dl">\u00b7</span>First 10 clinics'+'<span class="se-dl">\u2014</span>12 videos from KRW 4,000,000 (VAT excl. 4,400,000) \u00b7 no monthly fee';
   }else{
-    b.innerHTML='<b>Founding member programme</b><span class="se-dl">\u00b7</span>First 10 clinics'+'<span class="se-dl">\u2014</span>12 videos from KRW 4,000,000 (VAT incl. 4,400,000) \u00b7 no monthly fee';
+    b.innerHTML='<b>Founding member programme</b><span class="se-dl">\u00b7</span>First 10 clinics'+'<span class="se-dl">\u2014</span>12 videos from KRW 4,000,000 (VAT excl. 4,400,000) \u00b7 no monthly fee';
   }
   var m=document.querySelector('.se-modal-deadline');
-  if(m) m.textContent='12 videos from KRW 4,000,000 (VAT incl. 4,400,000) \u00b7 no monthly fee';
+  if(m) m.textContent='12 videos from KRW 4,000,000 (VAT excl. 4,400,000) \u00b7 no monthly fee';
 })();
 </script>
 
