@@ -103,8 +103,10 @@
 
   .app{max-width:600px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--panel);overflow:hidden}
   @media(min-width:760px){
-    /* 2026-12-28 · 루나 37차 — PC 에서 푸터가 앱 컬럼 오른쪽에 떠 있던 문제: 세로 정렬(앱 → 그 아래 푸터 가운데) */
-    body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 24px}
+    /* 2026-12-28 · 루나 37차 — PC 에서 푸터가 앱 컬럼 오른쪽에 떠 있던 문제: 세로 정렬(앱 → 그 아래 푸터 가운데)
+       2026-12-29 — 비교표·사용 소감이 붙어 세로가 뷰포트보다 길어지면 가운데 정렬은 앱 위쪽이 화면 밖(음수 top)으로 잘려 스크롤로도 닿지 않았다 → 위에서부터 이어지게 수정 */
+    html,body{height:auto}
+    body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:20px 24px}
     .app{flex:0 0 auto;height:min(880px,calc(100dvh - 128px));border-radius:26px;box-shadow:0 30px 70px -30px rgba(11,59,46,.45),0 2px 6px rgba(11,59,46,.12)}
     .lfoot{margin:0 auto;padding:0 14px;max-width:600px;width:100%}
   }
@@ -290,6 +292,38 @@
   .instnote{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--faint);text-align:center}
   /* 시각 숨김 페이지 제목 (h1 1개 — 루나 55차 · 디자인·모바일 레이아웃 유지) */
   .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+
+  /* ══ 📊 익명 비교표 — 일반 AI 챗봇 A사 · 외국어 응대 대행 B사 vs 에볼브 톡 (2026-12-29 · #131635 · #131640) ══ */
+  .cmpsec{width:100%;max-width:600px;margin:14px auto 0;padding:0 14px}
+  .cmpcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:15px 14px 14px;box-shadow:0 10px 26px rgba(11,59,46,.07)}
+  .cmp-kicker{margin:0 0 4px;font-size:10px;font-weight:850;letter-spacing:.04em;line-height:1.3;color:var(--brand)}
+  .cmp-h2{margin:0 0 5px;font-size:16px;font-weight:900;line-height:1.35;letter-spacing:-.01em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  .cmp-lead{margin:0;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+  .cmptbl{margin-top:11px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+  .cmp-row{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.16fr);align-items:stretch;border-top:1px solid var(--line)}
+  .cmp-row:first-child{border-top:0}
+  .cmp-row.cmp-head{background:var(--bg2)}
+  .cmp-m{display:flex;align-items:center;padding:8px;background:var(--bg2);color:var(--brand);font-size:11px;font-weight:850;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+  .cmp-head .cmp-m{color:var(--muted);font-size:9.5px;font-weight:800}
+  .cmp-c{padding:8px;border-inline-start:1px solid var(--line);font-size:10px;line-height:1.45;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  .cmp-head .cmp-c{display:flex;align-items:center;font-size:9.5px;font-weight:800;line-height:1.3;color:var(--muted)}
+  .cmp-c.is-our{background:var(--lgb-sel-bg);color:var(--brand);font-weight:800}
+  .cmp-head .cmp-c.is-our{color:var(--brand);font-weight:900}
+  .cmp-l{display:none}
+  .cmp-note{margin:9px 0 0;font-size:10px;line-height:1.55;color:var(--faint);word-break:keep-all;overflow-wrap:anywhere}
+  .cmp-cta{display:block;width:100%;min-height:44px;margin-top:10px;padding:8px 12px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--me1),var(--me2));color:var(--me-ink);font-family:inherit;font-size:13px;font-weight:850;line-height:1.25;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
+  .cmp-cta:active{transform:scale(.98)}
+  html[data-client] .cmpsec{display:none !important}
+  @media(max-width:560px){
+    .cmp-row{display:block;padding:9px 9px 7px}
+    .cmp-row.cmp-head{display:none}
+    .cmp-m{display:block;padding:0 1px 4px;background:none;font-size:12px}
+    .cmp-c{display:block;margin-top:4px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:11.5px}
+    .cmp-c.is-our{border-color:var(--me2)}
+    .cmp-l{display:block;margin:0 0 1px;font-size:9.5px;font-weight:800;font-style:normal;line-height:1.3;color:var(--muted)}
+    .cmp-c.is-our .cmp-l{color:var(--brand)}
+    .cmp-note{font-size:9.5px}
+  }
 </style>
 </head>
 <body>
@@ -473,6 +507,50 @@
   </div>
 </div>
 
+<!-- ══ 📊 익명 비교표 — 일반 AI 챗봇 A사 · 외국어 응대 대행 B사 vs 에볼브 톡 (2026-12-29 · #131635 · #131640)
+     · 타사 실명 0건 · 익명 유형 + 객관적 사실 지표만 · 15개국어(data-i18n) · 고객사 전용 모드(data-client)에서는 숨김 ══ -->
+<section class="cmpsec" id="cmp" aria-labelledby="cmpTitle">
+  <div class="cmpcard">
+    <p class="cmp-kicker" data-i18n="cmpKicker">📊 객관적 사실 비교</p>
+    <h2 class="cmp-h2" id="cmpTitle" data-i18n="cmpTitle">일반 AI 챗봇 A사 · 외국어 응대 대행 B사 vs 에볼브 톡</h2>
+    <p class="cmp-lead" data-i18n="cmpLead">세 가지 응대 방식을 같은 기준으로 비교했습니다. A사·B사는 특정 업체가 아닌 익명의 유형입니다.</p>
+    <div class="cmptbl" role="table" aria-labelledby="cmpTitle">
+      <div class="cmp-row cmp-head" role="row">
+        <div class="cmp-m" role="columnheader" data-i18n="cmpTh">항목</div>
+        <div class="cmp-c" role="columnheader"><span data-i18n="cmpV1">일반 AI 챗봇 A사</span></div>
+        <div class="cmp-c" role="columnheader"><span data-i18n="cmpV2">외국어 응대 대행 B사</span></div>
+        <div class="cmp-c is-our" role="columnheader"><span data-i18n="cmpV3">에볼브 톡</span></div>
+      </div>
+      <div class="cmp-row" role="row">
+        <div class="cmp-m" role="rowheader" data-i18n="cmpM1">월 비용</div>
+        <div class="cmp-c" role="cell"><i class="cmp-l" data-i18n="cmpV1">일반 AI 챗봇 A사</i><span data-i18n="cmpA1">월 수만~십수만 원대 · 구축·유지 별도</span></div>
+        <div class="cmp-c" role="cell"><i class="cmp-l" data-i18n="cmpV2">외국어 응대 대행 B사</i><span data-i18n="cmpB1">월 수십만 원대 · 인건비·대행료</span></div>
+        <div class="cmp-c is-our" role="cell"><i class="cmp-l" data-i18n="cmpV3">에볼브 톡</i><span data-i18n="cmpC1">월 9,800원 · 부가세 포함</span></div>
+      </div>
+      <div class="cmp-row" role="row">
+        <div class="cmp-m" role="rowheader" data-i18n="cmpM2">지원 언어</div>
+        <div class="cmp-c" role="cell"><i class="cmp-l" data-i18n="cmpV1">일반 AI 챗봇 A사</i><span data-i18n="cmpA2">한국어·영어 등 일부 언어 · 추가 연동 필요</span></div>
+        <div class="cmp-c" role="cell"><i class="cmp-l" data-i18n="cmpV2">외국어 응대 대행 B사</i><span data-i18n="cmpB2">대행 인력이 아는 언어만</span></div>
+        <div class="cmp-c is-our" role="cell"><i class="cmp-l" data-i18n="cmpV3">에볼브 톡</i><span data-i18n="cmpC2">15개국어 자동 응대 · 실시간 통번역</span></div>
+      </div>
+      <div class="cmp-row" role="row">
+        <div class="cmp-m" role="rowheader" data-i18n="cmpM3">세팅·개설 기간</div>
+        <div class="cmp-c" role="cell"><i class="cmp-l" data-i18n="cmpV1">일반 AI 챗봇 A사</i><span data-i18n="cmpA3">수 주 구축</span></div>
+        <div class="cmp-c" role="cell"><i class="cmp-l" data-i18n="cmpV2">외국어 응대 대행 B사</i><span data-i18n="cmpB3">상담 후 수일~수 주</span></div>
+        <div class="cmp-c is-our" role="cell"><i class="cmp-l" data-i18n="cmpV3">에볼브 톡</i><span data-i18n="cmpC3">당일 즉시 · 링크 발급</span></div>
+      </div>
+      <div class="cmp-row" role="row">
+        <div class="cmp-m" role="rowheader" data-i18n="cmpM4">환불 보장</div>
+        <div class="cmp-c" role="cell"><i class="cmp-l" data-i18n="cmpV1">일반 AI 챗봇 A사</i><span data-i18n="cmpA4">업체별 상이</span></div>
+        <div class="cmp-c" role="cell"><i class="cmp-l" data-i18n="cmpV2">외국어 응대 대행 B사</i><span data-i18n="cmpB4">업체별 상이</span></div>
+        <div class="cmp-c is-our" role="cell"><i class="cmp-l" data-i18n="cmpV3">에볼브 톡</i><span data-i18n="cmpC4">7일 안심 100% 환불</span></div>
+      </div>
+    </div>
+    <p class="cmp-note" data-i18n="cmpNote">※ A사·B사는 특정 업체를 지목하지 않은 익명의 시장 유형 비교이며, 실제 비용·조건은 각 업체와 계약에 따라 다를 수 있습니다. (2026년 12월 기준)</p>
+    <button type="button" class="cmp-cta" id="cmpCta" data-i18n="cmpCta">월 9,800원으로 시작하기 →</button>
+  </div>
+</section>
+
 <!-- ══ 💬 이 페이지의 자발적 사용 소감 · 응원 댓글 벽 (config/se-comments.js · 2026-12-29 · #131060) ══ -->
 <section data-se-comments="talk" aria-label="사용 소감"></section>
 
@@ -484,7 +562,7 @@
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
 <section data-se-support="banner" data-se-source="talk" hidden></section>
 
-<script src="live-i18n.js?v=20261229d"></script>
+<script src="live-i18n.js?v=20261229e"></script>
 <script>
 (function () {
   'use strict';
@@ -1620,6 +1698,7 @@
 
   /* 💼 내 가게에 달기 결제 타이밍 — 배너 · 안내 카드 · 결제 모달 · 주문번호 확인 */
   $('payBarBtn').addEventListener('click', openPay);
+  if ($('cmpCta')) $('cmpCta').addEventListener('click', openPay);  /* 📊 비교표 CTA — 결제 모달 열기(고객사 모드에서는 비교표 자체가 숨겨짐) */
   $('payHintCta').addEventListener('click', function () { $('payHint').hidden = true; payHintOpen = false; openPay(); });
   $('payHave').addEventListener('click', showPayOrderStep);
   $('payVipChip').addEventListener('click', function () { showPayOrderStep(); $('payOrderNo').value = '친구'; try { $('payOrderNo').focus(); } catch (e) {} completeLiveOrder(); });
