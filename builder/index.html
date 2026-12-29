@@ -380,7 +380,11 @@
     html{ scroll-padding-top: 72px; }body{ padding-bottom: 98px; }/* hero — ① 확정 메인 카피 + 부연 설명 ② 25초 영상 ③ 4색 큐브 골라보기 */
     .nx-hero{ padding: 24px 0 16px; }.nx-hero-grid{ display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: 32px; align-items: center; }.nx-hero-copy{ display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }.nx-hero-title{ margin: 0; max-width: 780px; font-size: clamp(22px, 2.9vw, 38px); line-height: 1.24; letter-spacing: -.045em; font-weight: 800; color: var(--ink); word-break: keep-all; }.nx-hero-title .accent{ color: var(--blue-ink); }.nx-hero-sub{ margin: 14px 0 0; max-width: 660px; font-size: 15px; line-height: 1.65; letter-spacing: -.02em; font-weight: 500; color: var(--body); word-break: keep-all; }.nx-hero-cta{ justify-self: start; margin: 18px 0 0; display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 22px; border-radius: 13px; background: var(--blue); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.01em; box-shadow: 0 16px 30px -14px rgba(29, 78, 216, .8); transition: background-color .15s ease, transform .15s ease; }.nx-hero-cta:hover{ background: var(--blue-dark); transform: translateY(-1px); }.nx-video{ align-self: center; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; }.nx-video-frame{ width: 100%; max-width: 280px; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: #0F172A; border: 1px solid var(--line-2); box-shadow: 0 22px 50px -22px rgba(15, 23, 42, .55); }.nx-video video{ display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }.nx-video figcaption{ font-size: 11px; font-weight: 700; color: var(--muted); }/* 모바일: 도움말 FAB이 25초 소개 영상 프리뷰 위에 겹치면 잠시 비켜준다 */
     html.se-fab-over-video .sechat-root .sechat-fab{ opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }/* 정직 안내 — 얇은 1줄 바 */
-    .nx-honest{ margin: 0; padding: 9px 16px; background: #FFFBEB; border-top: 1px solid #FDE68A; border-bottom: 1px solid #FDE68A; color: #78350F; font-size: 12px; font-weight: 700; line-height: 1.45; text-align: center; letter-spacing: -.01em; }/* 4색 큐브 선택 */
+    .nx-honest{ margin: 0; padding: 9px 16px; background: #FFFBEB; border-top: 1px solid #FDE68A; border-bottom: 1px solid #FDE68A; color: #78350F; font-size: 12px; font-weight: 700; line-height: 1.45; text-align: center; letter-spacing: -.01em; }
+    .nx-legacy-stop{ margin: 0 0 18px; padding: 14px 16px; border: 2px solid #B91C1C; border-radius: 14px; background: #FEF2F2; color: #7F1D1D; font-size: 13px; line-height: 1.6; word-break: keep-all; }
+    .nx-legacy-stop strong{ display: block; font-size: 14px; font-weight: 900; }
+    .nx-legacy-stop p{ margin: 5px 0 0; }
+    .nx-legacy-stop a{ color: #1D4ED8; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }/* 4색 큐브 선택 */
     .nx-picker{ padding: 28px 0 6px; }.nx-lines{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }.nx-line{ position: relative; padding: 22px 10px 10px; border-radius: 20px; border: 1.5px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }.nx-line-content{ border-color: var(--c-a-line); background: linear-gradient(160deg, var(--c-a-soft), var(--surface) 55%); }.nx-line-showroom{ border-color: var(--c-c-line); background: linear-gradient(160deg, var(--c-c-soft), var(--surface) 55%); }.nx-line-label{ position: absolute; top: -11px; left: 16px; display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line-2); color: var(--ink-2); font-size: 11px; font-weight: 800; letter-spacing: .02em; box-shadow: var(--shadow-sm); white-space: nowrap; }.nx-line-content .nx-line-label{ border-color: var(--c-a-line); color: var(--c-a-ink); }.nx-line-showroom .nx-line-label{ border-color: var(--c-c-line); color: var(--c-c-ink); }.nx-cubes{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }.nx-cube{ --blk: var(--c-a); --blk-soft: var(--c-a-soft); --blk-line: var(--c-a-line); --blk-ink: var(--c-a-ink); position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-height: 132px; padding: 13px 13px 12px; border-radius: 16px; border: 2px solid var(--blk-line); background: linear-gradient(165deg, var(--blk-soft) 0%, var(--surface) 82%); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease, background-color .15s ease; }.nx-cube.blk-b{ --blk: var(--c-b); --blk-soft: var(--c-b-soft); --blk-line: var(--c-b-line); --blk-ink: var(--c-b-ink); }.nx-cube.blk-c{ --blk: var(--c-c); --blk-soft: var(--c-c-soft); --blk-line: var(--c-c-line); --blk-ink: var(--c-c-ink); }.nx-cube.blk-d{ --blk: var(--c-d); --blk-soft: var(--c-d-soft); --blk-line: var(--c-d-line); --blk-ink: var(--c-d-ink); }.nx-cube:hover{ border-color: var(--blk); transform: translateY(-2px); }.nx-cube[aria-selected="true"]{ border-color: var(--blk); background: linear-gradient(165deg, var(--blk-soft) 0%, var(--surface) 70%); box-shadow: 0 0 0 3px var(--blk-soft), 0 16px 28px -18px var(--blk); transform: translateY(-2px); }.nx-cube[aria-selected="true"]::after{ content: var(--nx-seen, "지금 보는 중"); position: absolute; right: 8px; top: 8px; padding: 2px 6px; border-radius: 999px; background: var(--blk); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .02em; white-space: nowrap; }.nxc-top{ display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }.nxc-letter{ display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--blk); color: #fff; font-size: 17px; font-weight: 900; box-shadow: 0 8px 16px -8px var(--blk); flex: 0 0 auto; }.nxc-in{ display: none; align-items: center; height: 19px; padding: 0 7px; border-radius: 999px; background: #0F172A; color: #fff; font-size: 9.5px; font-weight: 800; white-space: nowrap; }.nx-cube.is-in .nxc-in{ display: inline-flex; }.nx-cube strong{ font-size: 14.5px; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; color: var(--ink); }.nx-cube em{ font-style: normal; font-size: 13px; font-weight: 900; color: var(--blk-ink); letter-spacing: -.02em; }.nx-cube em span{ font-size: 10.5px; font-weight: 700; color: var(--muted); }.nx-cube em .nx-d-total{ display: block; margin-top: 1px; white-space: normal; }.nxc-desc{ margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }.nx-sets{ display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }.nx-set{ display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 7px; min-height: 40px; padding: 7px 15px; border-radius: 999px; border: 1.5px solid var(--line-2); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; box-shadow: var(--shadow-sm); transition: border-color .15s ease, background-color .15s ease, transform .15s ease; }.nx-set:hover{ border-color: var(--blue-ink); background: var(--blue-soft); transform: translateY(-1px); }.nx-set .nx-set-price{ font-size: 11px; font-weight: 800; color: var(--blue-ink); }.nx-set-full{ border-color: var(--c-c-line); background: linear-gradient(90deg, var(--c-a-soft) 0%, var(--c-b-soft) 28%, var(--c-c-soft) 58%, var(--c-d-soft) 100%); color: var(--ink); }.nx-set-full:hover{ border-color: var(--c-c); background: linear-gradient(90deg, var(--c-a-soft) 0%, var(--c-b-soft) 28%, var(--c-c-soft) 58%, var(--c-d-soft) 100%); }.nx-set-full em{ font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); }.nx-set.is-active{ box-shadow: 0 0 0 2px var(--blue-line), var(--shadow-sm); border-color: var(--blue-ink); }/* 제품 전용 화면 (한 번에 1개만 표시) */
     .nx-stage{ padding: 14px 0 10px; }.nx-panel{ --blk: var(--c-a); --blk-soft: var(--c-a-soft); --blk-line: var(--c-a-line); --blk-ink: var(--c-a-ink); position: relative; background: var(--surface); border: 1.5px solid var(--blk-line); border-radius: 22px; box-shadow: var(--shadow-md); overflow: hidden; }.nx-panel.blk-b{ --blk: var(--c-b); --blk-soft: var(--c-b-soft); --blk-line: var(--c-b-line); --blk-ink: var(--c-b-ink); }.nx-panel.blk-c{ --blk: var(--c-c); --blk-soft: var(--c-c-soft); --blk-line: var(--c-c-line); --blk-ink: var(--c-c-ink); }.nx-panel.blk-d{ --blk: var(--c-d); --blk-soft: var(--c-d-soft); --blk-line: var(--c-d-line); --blk-ink: var(--c-d-ink); }.nx-panel::before{ content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--blk); }.nx-panel-head{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; padding: 22px 22px 16px; background: linear-gradient(160deg, var(--blk-soft) 0%, var(--surface) 78%); border-bottom: 1px solid var(--blk-line); }.nx-ph-l{ display: flex; align-items: flex-start; gap: 12px; min-width: 0; }.nx-ph-badge{ display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--blk); color: #fff; font-size: 20px; font-weight: 900; flex: 0 0 auto; box-shadow: 0 10px 20px -10px var(--blk); }.nx-ph-l h2{ margin: 1px 0 3px; font-size: clamp(18px, 2.2vw, 24px); font-weight: 800; letter-spacing: -.035em; color: var(--ink); line-height: 1.2; }.nx-ph-l p{ margin: 0; font-size: 12px; color: var(--body); line-height: 1.55; }.nx-ph-price{ display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }.nx-ph-price s{ font-size: 11px; color: var(--muted); }.nx-ph-price strong{ font-size: clamp(19px, 2.4vw, 25px); font-weight: 900; letter-spacing: -.035em; color: var(--blk-ink); white-space: nowrap; }.nx-ph-price strong span{ font-size: 12px; font-weight: 700; color: var(--muted); }.nx-panel-body{ padding: 18px 22px 20px; }.nx-trial{ padding: 14px 15px 15px; border-radius: 16px; border: 1.5px dashed var(--blk-line); background: linear-gradient(160deg, var(--blk-soft) 0%, var(--surface) 70%); }.nx-trial-head h3{ margin: 7px 0 10px; font-size: 14px; font-weight: 800; letter-spacing: -.025em; color: var(--ink); line-height: 1.35; }.nx-free-flag{ display: inline-flex; align-items: center; height: 21px; padding: 0 8px; border-radius: 999px; background: var(--blk); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .02em; }.nx-trial-form{ display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }.nx-inline-field{ display: flex; flex-direction: column; gap: 4px; min-width: 0; }.nx-inline-field label{ font-size: 11px; font-weight: 800; color: var(--ink-2); }.nx-inline-field label b{ margin-left: 4px; font-size: 9.5px; font-weight: 800; color: var(--blk-ink); background: var(--surface); border: 1px solid var(--blk-line); border-radius: 999px; padding: 0 5px; }.nx-inline-field input{ width: 100%; min-height: 42px; padding: 0 11px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--field); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 500; outline: none; }.nx-inline-field input:focus{ border-color: var(--blk); box-shadow: 0 0 0 3px var(--blk-soft); }.nx-btn{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 0 16px; border-radius: 11px; border: 0; font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease, filter .15s ease; }.nx-btn-a{ background: var(--blue); color: #fff; box-shadow: 0 12px 22px -12px rgba(37, 99, 235, .8); }.nx-btn-a:hover{ background: var(--blue-dark); }.nx-trial-err{ margin: 8px 0 0; font-size: 11.5px; font-weight: 700; color: var(--danger); }.nx-hook{ margin-top: 11px; border-radius: 12px; border: 1px solid var(--blk-line); background: var(--surface); overflow: hidden; }.nx-hook-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; border-bottom: 1px solid var(--line); background: var(--bg); }.nx-hook-head strong{ font-size: 11.5px; font-weight: 800; color: var(--ink); }.nx-hook pre{ margin: 0; padding: 11px 12px; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: var(--mono); font-size: 11px; line-height: 1.65; color: var(--body); }.nx-hook-note{ margin: 0; padding: 8px 11px; border-top: 1px dashed var(--line); background: #FFFBEB; color: #92400E; font-size: 10.5px; font-weight: 700; line-height: 1.5; }.nx-block-lbl{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-bottom: 9px; font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }.nx-block-lbl em{ font-style: normal; font-size: 11px; font-weight: 600; color: var(--muted); }.nx-checks{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }.nx-check{ --blk: var(--c-b); position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 11px 11px 10px 34px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--surface); cursor: pointer; user-select: none; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; min-width: 0; }.nx-panel.blk-d .nx-check{ --blk: var(--c-d); }.nx-check input{ position: absolute; left: 11px; top: 13px; width: 15px; height: 15px; margin: 0; accent-color: var(--blk); }.nx-check b{ display: block; font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }.nx-check em{ display: block; font-style: normal; font-size: 10px; color: var(--muted); line-height: 1.4; }.nx-check:has(input:checked){ border-color: var(--blk); background: var(--blk-soft); box-shadow: inset 0 0 0 1px var(--blk); }.nx-check:has(input:focus-visible){ outline: 2px solid var(--blue-2); outline-offset: 2px; }.nx-provide{ margin-top: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); }.nx-provide > strong{ display: block; margin-bottom: 6px; font-size: 12px; font-weight: 800; color: var(--ink); }.nx-provide ul{ margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: 11.5px; color: var(--body); line-height: 1.6; }.nx-provide b{ color: var(--ink); font-weight: 700; }.nx-add-row{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line); }.nx-qty{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }.nx-qty-lbl{ font-size: 12px; font-weight: 800; color: var(--ink-2); }.nx-qty .stepper{ --blk: var(--c-a); --blk-soft: var(--c-a-soft); --blk-ink: var(--c-a-ink); }.nx-qty .stepper button{ width: 34px; height: 34px; font-size: 19px; }.nx-qty .stepper output{ min-width: 30px; font-size: 15px; }.nx-sum{ font-size: 11.5px; font-weight: 700; color: var(--blk-ink); line-height: 1.45; }.nx-btn-add{ background: var(--blk); color: #fff; box-shadow: 0 12px 24px -12px var(--blk); }.nx-btn-add:hover{ filter: brightness(.92); }.nx-btn-add.is-added{ background: #0F172A; box-shadow: none; }.nx-mate{ display: block; width: 100%; margin-top: 12px; min-height: 42px; padding: 11px 14px; border-radius: 12px; border: 1px dashed var(--line-2); background: var(--surface); color: var(--body); font: inherit; font-size: 12px; font-weight: 700; line-height: 1.5; cursor: pointer; text-align: center; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }.nx-mate b{ color: var(--ink); font-weight: 800; }.nx-mate:hover{ border-color: var(--blue-ink); background: var(--blue-soft); }/* C 패널 내부 간격 */
     .nx-c-body{ padding: 0 0 18px; }.nx-c-body .builder{ padding: 16px 16px 6px; }.nx-c-body .upload-guide{ padding: 8px 16px 4px; }.nx-c-body .nx-add-row{ margin: 12px 16px 0; }.nx-c-body .nx-mate{ width: calc(100% - 32px); margin: 12px 16px 0; }.nx-c-body .sec-head{ padding: 0 2px; }.nx-c-body .sec-head h2{ font-size: clamp(16px, 2vw, 20px); }.nx-c-body .sec-head p{ font-size: 12px; }/* FAQ */
@@ -685,7 +689,7 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
 </style>
 </head>
 <body>
-<div class="se-old-banner" role="note" style="position:relative; z-index:2000; display:block; width:100%; box-sizing:border-box; background:#0B3327; color:#F3D27C; font-size:12.5px; font-weight:800; line-height:1.5; text-align:center; padding:9px 12px; word-break:keep-all;"><a href="/deals/" style="color:#F3D27C; text-decoration:none; display:block;">구 버전(2026-12-28 이전) — 현행 신상 3종(10,000원) 보기 → <span style="color:#fff; text-decoration:underline;">/deals/</span></a></div>
+<div class="se-old-banner" role="note" aria-label="구 버전 페이지 안내" style="position:relative; z-index:2000; display:block; width:100%; box-sizing:border-box; background:#7F1D1D; color:#FEF3C7; font-size:12.5px; font-weight:800; line-height:1.55; text-align:center; padding:10px 14px; word-break:keep-all;"><strong style="display:block; font-size:13.5px; color:#fff; letter-spacing:-.01em;">⛔ 구 버전 페이지 — 새 주문·결제가 종료되었습니다</strong>2026-12-28 이전 「넥스트 에볼브」 상품 소개입니다. 현행 신상 3종(크리스탈 완전체 10,000원 · 에볼브 톡 월 9,800원 · 전용 로고 + 5초 3D 모션 로고 10,000원)은 <a href="/deals/" style="color:#FDE68A; text-decoration:underline; text-underline-offset:2px;">현행 상품 페이지 /deals/ →</a> 에서 신청하세요. · <a href="/deals/seller/" style="color:#FDE68A; text-decoration:underline; text-underline-offset:2px;">파트너 신청 →</a></div>
   <header class="topbar">
   <div class="wrap nav">
     <a class="brand notranslate" href="./" aria-label="넥스트 에볼브 (Next Evolve) 홈으로" translate="no">
@@ -734,7 +738,7 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
               <ul class="nxp-list" aria-label="일반 홈페이지와의 핵심 차이 4가지">
                 <li><b>1) 유입:</b> 검색 기다리지 않고 AI 추천에 걸리는 구조</li>
                 <li><b>2) 시장:</b> 한국어 1개 아닌 15개국어 원어민 직구</li>
-                <li><b>3) 전환:</b> 정적인 글 대신 17초 영상 + 원클릭 결제</li>
+                <li><b>3) 전환:</b> 정적인 글 대신 17초 영상 + 간편 주문</li>
                 <li><b>4) 비용:</b> 대행 490만 → 1/10(49만 원) 1분 완성</li>
               </ul>
             </div>
@@ -772,6 +776,11 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
 
   <!-- ══ 4색 큐브 선택 버튼 + 원클릭 추천 묶음 ══ -->
   <section class="nx-picker wrap" id="cubePicker" aria-labelledby="nxPickTitle">
+    <div class="nx-legacy-stop" role="note" aria-label="구 버전 주문 중단 안내">
+      <strong>⛔ 이 페이지는 2026-12-28 이전 구 버전입니다 — 옛 장바구니·계좌이체 주문서는 사용할 수 없습니다.</strong>
+      <p>아래 「담기」「C+D 세트」「주문」 버튼은 모두 <b>현행 상품 페이지(/deals/)</b>로 이동합니다. 현행 상품은 크리스탈 완전체 10,000원 · 에볼브 톡 월 9,800원 · 전용 로고 + 5초 3D 모션 로고 10,000원 3종입니다.</p>
+      <p><a href="/deals/">현행 신상 3종 보기 → /deals/</a> &nbsp;·&nbsp; <a href="/deals/seller/">셀러·크리에이터 파트너 신청 → /deals/seller/</a></p>
+    </div>
     <div class="nx-sec-head">
       <p class="nx-sec-kicker"><span class="nx-sec-idx">01</span>4색 큐브 선택<em>SELECT YOUR CUBE</em></p>
       <h2 id="nxPickTitle" class="nx-sec-title">내 사업에 필요한 색만 골라 담으세요</h2>
@@ -814,7 +823,7 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
       </div>
     </div>
 
-    <div class="nx-sets" role="group" aria-label="원클릭 추천 묶음 3종">
+    <div class="nx-sets" role="group" aria-label="구버전 추천 묶음 3종 (주문 중단)">
       <button type="button" class="nx-set" data-cube-set="ab">A+B 영상·채널 세트<span class="nx-set-price">9만 원</span></button>
       <button type="button" class="nx-set" data-cube-set="cd">C+D 쇼룸·론칭 세트<span class="nx-set-price">18만 원</span></button>
       <button type="button" class="nx-set nx-set-full" data-cube-set="full"><strong>A+B+C+D 완전체 큐브</strong><em>대행가(490만 원)의 1/10 셀프 키트 · 49만 원</em></button>
@@ -1738,20 +1747,11 @@ main > section:not(.nx-hero){content-visibility:auto;contain-intrinsic-size:auto
   </div>
 
   <!-- 화면 맨 아래 고정 — 미니 장바구니 · 원클릭 결제 바 -->
-  <div class="nx-bar" id="nxBar" role="region" aria-label="미니 장바구니 및 원클릭 결제">
-    <div class="wrap nx-bar-in">
-      <div class="nx-bar-info">
-        <span class="nx-bar-cube" aria-hidden="true"><i data-cc="A"></i><i data-cc="B"></i><i data-cc="C"></i><i data-cc="D"></i></span>
-        <span class="nx-bar-k">현재 선택</span>
-        <span class="nx-bar-sum" id="ccCount" aria-live="polite">아직 선택 없음 — 위 4색 큐브에서 골라 담아보세요</span>
-        <span class="nx-bar-total" role="group" aria-label="합계"><span aria-hidden="true">대행가의 1/10 합계</span><strong id="ccDigital" aria-live="polite">0원</strong></span>
-      </div>
-      <div class="nx-bar-btns">
-        <span class="nx-bar-safe" id="nxBarSafe"><b>안심</b> 주문서 접수 단계이며 지금 즉시 결제되지 않습니다</span>
-        <div class="nx-bar-actions">
-          <button type="button" class="pay-btn intl" data-pay="paypal" id="payIntlBtn">PayPal USD 주문</button>
-          <button type="button" class="pay-btn kr" data-pay="bank" id="payKrBtn">계좌이체·세금계산서 주문 →</button>
-        </div>
+  <div class="nx-bar" id="nxBar" role="region" aria-label="구 버전 안내 및 현행 상품 페이지 이동">
+    <div class="wrap nx-bar-in" style="justify-content:center; gap:6px 14px; flex-wrap:wrap;">
+      <span class="nx-bar-sum" style="font-weight:800;">⛔ 구 버전 장바구니·주문 중단 — 현행 신상 3종은 /deals/에서 신청하세요.</span>
+      <div class="nx-bar-actions">
+        <a class="pay-btn intl" href="/deals/" style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none;">현행 상품 페이지 /deals/ →</a>
       </div>
     </div>
   </div>
@@ -5787,6 +5787,8 @@ CLOSE_SCRIPT + '\n' +
         '<b>결제 버튼</b> ' + (state.paytype === 'kr' ? '한국형 (스마트스토어·계좌이체)' : '글로벌형 (PayPal·Stripe·자사몰)') + ' · <b>언어</b> 15개국어(KR·EN·JA·ZH·ES·FR·HI·DE·AR·PT·IT·TH·ID·VI·NL)';
     }
     function openTrial(lead) {
+      /* 🛑 2026-12-30 구버전 — 옛 무료 미리보기 신청 모달 차단, 현행 /deals/ 안내 */
+      if (window.SE_LEGACY_BUILDER_OFF !== false) { goLegacyDeals(); return; }
       var vb = valBrand(els.brand.value), vp = valProduct(els.product.value), vc = valPrice(els.price.value);
       if (vb.level !== 'ok' || vp.level !== 'ok' || vc.level !== 'ok') {
         showToast('먼저 STEP 1에 브랜드·상품·판매가를 입력해 주세요.', true);
@@ -5816,7 +5818,13 @@ CLOSE_SCRIPT + '\n' +
           : (cubeAllBlocks(t) ? '<p class="om-sum-cube">4블록 선택 — A·B·C·D 담김 (완전체는 A 6편·B 5채널·C·D 5몰)</p>' : '')) +
         (withPay === false ? '' : orderUsdHTML(s, t));
     }
+    function goLegacyDeals() {
+      try { if (window.gtag) gtag('event', 'legacy_builder_redirect', {}); } catch (e) {}
+      window.location.href = '/deals/';
+    }
     function openOrder(preBlock, lead, opts) {
+      /* 🛑 2026-12-30 구버전 — 옛 주문 모달 진입 차단, 현행 /deals/ 안내 */
+      if (window.SE_LEGACY_BUILDER_OFF !== false) { goLegacyDeals(); return; }
       var isTrialReq = !!(opts && opts.trial);
       var s = readCube();
       if (isTrialReq) {
@@ -5871,6 +5879,8 @@ CLOSE_SCRIPT + '\n' +
     }
     /* ── 명함 + 5링크 허브 셀프 키트(20,000원 · $19) — 무료 미리보기 후 바로 결제 ── */
     function openKit24(stage) {
+      /* 🛑 2026-12-30 구버전 — 옛 명함·허브 셀프 키트 결제 모달 차단, 현행 /deals/ 안내 */
+      if (window.SE_LEGACY_BUILDER_OFF !== false) { goLegacyDeals(); return; }
       var isKitTrial = stage !== 'pay';
       omMode = 'kit24';
       omKitStage = isKitTrial ? 'trial' : 'pay';
@@ -7628,5 +7638,30 @@ var QRGen = (function () {
 <script src="./builder-i18n.js?v=20261228a" defer></script>
 <script src="./builder-i18n-full.js?v=20261229a" defer></script>
 <script src="/config/se-kakao.js?v=20261226a" defer></script>
+<script>
+/* 🛑 2026-12-30 구버전 /builder/ — 옛 장바구니·주문 진입을 현행 /deals/ 3종 페이지로 안내 */
+(function(){
+  'use strict';
+  var SEL = '[data-cube-set], #aAddBtn, #bAddBtn, #cAddBtn, #dAddBtn, #chAddC, #chTrialBtn, #chCopyBtn, [data-order-open], [data-pay], [data-trial-open], #trialApplyBtn, #downloadBtn, #copyAllPrompts, #copyGeoBtn, [data-copy-prompt="1"], [data-copy-prompt="2"], #goldenCta, #trialStartBtn';
+  function go(ev){
+    ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    window.location.href = '/deals/';
+  }
+  document.addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest(SEL) : null;
+    if (t) go(ev);
+  }, true);
+  document.addEventListener('submit', function(ev){
+    if (ev.target && ev.target.id === 'omForm') { ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); window.location.href = '/deals/'; }
+  }, true);
+  function markLegacy(){
+    var add = ['aAddBtn','bAddBtn','cAddBtn','dAddBtn'];
+    for (var i=0;i<add.length;i++){ var el = document.getElementById(add[i]); if (el) el.setAttribute('title', '구버전 — 현행 상품 페이지(/deals/)로 이동합니다'); }
+    var sets = document.querySelectorAll('[data-cube-set]');
+    for (var j=0;j<sets.length;j++) sets[j].setAttribute('title', '구버전 — 현행 상품 페이지(/deals/)로 이동합니다');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markLegacy); else markLegacy();
+})();
+</script>
 </body>
 </html>
