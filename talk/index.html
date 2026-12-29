@@ -1976,7 +1976,8 @@
       S.roomId = saved.roomId; S.token = saved.token; S.role = 'customer'; S.autoResumed = true;
       S.ownerUrl = DEMO ? (saved.ownerUrl || '') : '';
       if (saved.lang && LANGS.indexOf(saved.lang) > -1) { S.selLang = saved.lang; UI = saved.lang; }
-      saveSession();   /* 재방문도 같은 방 재사용 — 유효기간(7일)을 마지막 방문 기준으로 이어 준다 */
+      /* 재방문도 같은 방 재사용 — 유효기간(7일)을 마지막 방문 기준으로 이어 준다(저장된 brand 는 그대로 보존) */
+      try { saved.ts = Date.now(); var sv = JSON.stringify(saved); try { localStorage.setItem(SESSION_KEY, sv); } catch (e) {} try { sessionStorage.setItem(SESSION_KEY + '_tab', sv); } catch (e) {} } catch (e) {}
       applyI18n(); showView('chat'); updateHeader(); updatePresence(null); updateModeUi();
       connect();
       return;
