@@ -462,7 +462,7 @@
     </div>
     <!-- 🎁 앰배서더 추천 바 — 사장님(구독자) 화면에만. 손님 화면은 hidden + 문구 0 -->
     <div class="ambbar" id="ambBar" hidden><button type="button" class="ambbar-btn" id="ambBtn" hidden></button></div>
-    <!-- 🎁 친구 VIP(0원 선물) 상단 안내 바 — ?vip=friend/공용 VIP 손님에게만 · 1클릭 내 채팅 링크 발급 -->
+    <!-- 🎁 친구 VIP(0원 선물) 상단 안내 바 — 공용 VIP 서명 토큰 손님에게만 · 1클릭 내 채팅 링크 발급 -->
     <div class="vipbar" id="vipBar" hidden><button type="button" class="vipbar-btn" id="vipBarBtn" hidden></button></div>
     <!-- 🏪 내 이름 박힌 체험 바 — ?brand= 즉시 체험 손님에게만 (2026-12-29 · #133085) -->
     <div class="brandbar" id="brandBar" hidden><span class="brandbar-tx" id="brandBarTx"></span></div>
@@ -805,13 +805,12 @@
   /* ── 결제 타이밍(2026-12-28) — 체험 화면 슬림 배너 · 2회 AI 응대 후 소프트 안내 카드(1회) · 주문번호 확인 모달 ──
      · 사장님 화면(?role=owner)에는 표시하지 않고, 주문번호를 확인한 손님에게는 배너를 감춘다 */
   function livePaid() { try { var o = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); if (o && o.orderNo && o.token) return true; } catch (e) {} try { if (window.SEFriend && SEFriend.vipToken()) return true; } catch (e2) {} return false; }
-  /* 🎁 친구 VIP(0원 선물) 상태 — ?vip=friend · 공용 VIP 토큰 · 이 상품 결제 기록(vip) · 이벤트 기간 전까지 */
+  /* 🎁 친구 VIP(0원 선물) 상태 — /friends/ 서명 토큰(공용 VIP 세션) · 이 상품 결제 기록(vip) · 이벤트 기간 전까지 */
   function friendVipNow() {
     try { if (window.SEFriend && SEFriend.localEnded && SEFriend.localEnded()) return false; } catch (e) {}
     try { if (Date.now() > new Date(2026, 11, 31, 23, 59, 59, 999).getTime()) return false; } catch (e) {}
     try { var vo = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); if (vo && (vo.vip || vo.friend)) return true; } catch (e) {}
     try { if (window.SEFriend && SEFriend.vipToken && SEFriend.vipToken()) return true; } catch (e) {}
-    try { if (String(params.get('vip') || '').toLowerCase() === 'friend') return true; } catch (e) {}
     return false;
   }
   /* 비교표 CTA — 친구 VIP에게는 유료 금액 대신 「🎁 0원 선물 · 내 채팅 링크 바로 발급받기」 (15개국어) */
@@ -917,7 +916,7 @@
   function friendTr(k) { return (window.SEFriend && SEFriend.t(UI, k)) || ''; }
   function paintPayVip() {
     var box = $('payVipBox'); if (!box) return;
-    /* 2026-12-29 · #130032 — 친구 VIP 상태(?vip=friend · 공용 VIP 세션 · 친구 VIP 기록)에서만 노출. 일반 유료 방문자에게 0원 선물 행사 완전 격리 */
+    /* 2026-12-29 · #130032 — 친구 VIP 상태(공용 VIP 세션 · 친구 VIP 기록)에서만 노출. 일반 유료 방문자에게 0원 선물 행사 완전 격리 */
     var vipNow = false;
     try { var vo = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); vipNow = !!(vo && vo.vip) || !!(window.SEFriend && SEFriend.vipToken && SEFriend.vipToken()); } catch (e) {}
     if (!vipNow || !window.SEFriend || SEFriend.localEnded()) { box.hidden = true; return; }
@@ -930,25 +929,24 @@
     if (SEFriend.localEnded()) { if (!silent) liveOrderFail('vipEnded'); return; }
     /* 이미 /friends/ 등에서 열린 공용 VIP 세션 — 이 상품의 결제 기록으로도 옮겨 둔다 */
     var shared = SEFriend.vipToken();
-    if (shared) {
-      try { var cur = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); if (!(cur && cur.token)) localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: 'SEVIP-FRIEND', token: shared, contact: '', plan: payPlan, ts: Date.now(), product: '13978442383', vip: true, friend: true })); } catch (e) {}
-      updatePayUi();
-      autoShowFriendVipDone();
-      return;
-    }
-    if (livePaid()) return;
-    SEFriend.verify('친구', 'talk', { relay: SEFriend.code(), ref: SEFriend.ref(), option: payPlan, plan: payPlan }).then(function (j) {
-      if (j && j.ok && j.token && j.vip) {
+    if (!shared) return;
+    try { var cur = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); if (!(cur && cur.token)) localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: 'SEVIP-FRIEND', token: shared, contact: '', plan: payPlan, ts: Date.now(), product: '13978442383', vip: true, friend: true })); } catch (e) {}
+    updatePayUi();
+    autoShowFriendVipDone();
+  }
+  /* 🎁 주소의 ?vip=<서명 토큰> — /friends/ 가 발급한 HMAC 서명 토큰(kind 'friend')만 서버가 확인해 통과시킨다.
+     · 고정 우회 파라미터는 더 이상 쓰지 않는다. 확인되면 주소에서 토큰을 지운다. */
+  function tryVipToken(tok) {
+    if (!window.SEFriend || !tok || tok.indexOf('.') < 1 || CLIENT || SEFriend.localEnded() || livePaid()) return;
+    fetch(API + '/order/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: tok, product: 'talk', option: payPlan, plan: payPlan }) })
+      .then(function (r) { return r.json().catch(function () { return null; }); })
+      .then(function (j) {
+        if (!j || !j.ok || !j.token || !j.vip) return;
         try { localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: 'SEVIP-FRIEND', token: j.token, contact: '', plan: payPlan, ts: Date.now(), product: '13978442383', vip: true, friend: true })); SEFriend.markVip(j.token, 'talk'); } catch (e) {}
+        try { var u = new URL(location.href); u.searchParams.delete('vip'); history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || '')); } catch (e) {}
         updatePayUi();
-        $('payErr').textContent = '';
-        openFriendVipDone();
-        try { sessionStorage.setItem('se_vip_talk_autoshown', '1'); } catch (e) {}
-        return;
-      }
-      if (j && j.error === 'event_ended') { if (!silent) liveOrderFail('vipEnded'); }
-      else if (!silent) liveOrderFail('payErr');
-    }).catch(function () { if (!silent) liveOrderFail('payOrderNet'); });
+        autoShowFriendVipDone();
+      }).catch(function () {});
   }
   /* 🔗 친구 VIP 완료 화면 — 고객용·사장님용 채팅 링크를 바로 보여 주고 1클릭 복사 */
   function openFriendVipDone() {
@@ -964,7 +962,7 @@
     $('payModal').hidden = false;
     paintMyLinks();
   }
-  /* ?vip=friend 첫 입장 — 완료 화면을 한 번만 자동으로 열어 링크를 바로 받게 한다 */
+  /* 서명 토큰 첫 입장 — 완료 화면을 한 번만 자동으로 열어 링크를 바로 받게 한다 */
   function autoShowFriendVipDone() {
     if (CLIENT || S.role === 'owner') return;
     /* 🏪 ?brand= 즉시 체험으로 들어온 손님 — 링크 발급 모달을 띄우지 않고 바로 채팅 체험 화면을 보여 준다 (2026-12-29 · #133085) */
@@ -1255,16 +1253,27 @@
 
   /* ── 저장 세션(같은 브라우저 새로고침 복구) ── */
   function saveSession() {
-    try { localStorage.setItem(SESSION_KEY, JSON.stringify({ roomId: S.roomId, token: S.token, lang: S.selLang, ownerUrl: S.ownerUrl || '', brand: BRAND || '', ts: Date.now() })); } catch (e) {}
+    var o = { roomId: S.roomId, token: S.token, lang: S.selLang, ownerUrl: S.ownerUrl || '', brand: BRAND || '', ts: Date.now() };
+    var v = JSON.stringify(o);
+    try { localStorage.setItem(SESSION_KEY, v); } catch (e) {}
+    /* 같은 탭의 sessionStorage 에도 사본 — localStorage 가 막힌 인앱 브라우저에서도 새로고침 시 같은 방을 재사용한다 */
+    try { sessionStorage.setItem(SESSION_KEY + '_tab', v); } catch (e) {}
   }
   function readSession() {
     try {
       var o = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
       if (o && o.roomId && o.token && Date.now() - (o.ts || 0) < 7 * 24 * 3600 * 1000) return o;
     } catch (e) {}
+    try {
+      var t = JSON.parse(sessionStorage.getItem(SESSION_KEY + '_tab') || 'null');
+      if (t && t.roomId && t.token && Date.now() - (t.ts || 0) < 7 * 24 * 3600 * 1000) return t;
+    } catch (e) {}
     return null;
   }
-  function clearSession() { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+  function clearSession() {
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(SESSION_KEY + '_tab'); } catch (e) {}
+  }
 
   /* ── 방 만들기 (하이브리드 · AI 자동 응대 기본) ── */
   function startChat() {
@@ -1967,6 +1976,7 @@
       S.roomId = saved.roomId; S.token = saved.token; S.role = 'customer'; S.autoResumed = true;
       S.ownerUrl = DEMO ? (saved.ownerUrl || '') : '';
       if (saved.lang && LANGS.indexOf(saved.lang) > -1) { S.selLang = saved.lang; UI = saved.lang; }
+      saveSession();   /* 재방문도 같은 방 재사용 — 유효기간(7일)을 마지막 방문 기준으로 이어 준다 */
       applyI18n(); showView('chat'); updateHeader(); updatePresence(null); updateModeUi();
       connect();
       return;
@@ -1974,16 +1984,17 @@
     startChat();
   }
   boot();
-  /* 🎁 친구 VIP 무료 프리패스 — ?vip=friend 또는 공용 세션(se_friend_vip_v1) 자동 인식 */
+  /* 🎁 친구 VIP 무료 프리패스 — /friends/ 서명 토큰(공용 세션 · 주소 ?vip=<서명 토큰>)만 자동 인식 */
   setTimeout(function () {
     try {
       paintPayVip();
-      if (!CLIENT && (String(params.get('vip') || '').toLowerCase() === 'friend' || (window.SEFriend && SEFriend.vipToken()))) tryFriendVip(true);
+      if (!CLIENT && window.SEFriend && SEFriend.vipToken()) tryFriendVip(true);
+      else if (!CLIENT) tryVipToken(String(params.get('vip') || ''));
     } catch (e) {}
   }, 0);
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20261229i"></script>
+<script defer src="/config/se-chat.js?v=20261229j"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>

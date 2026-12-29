@@ -1719,19 +1719,18 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   /* ── 🎁 2026 연말 「친구」 VIP 무료 프리패스 (2026-12-28) ── */
   function isFriendOrderNo(v) { return !!(window.SEFriend && SEFriend.isFriendCode(normOrderNo(v))); }
-  /* 🎁 친구 VIP(0원 선물) 상태 — ?vip=friend · 공용 VIP 토큰 · 이 상품 결제 기록(vip) */
+  /* 🎁 친구 VIP(0원 선물) 상태 — /friends/ 서명 토큰(공용 VIP 세션) · 이 상품 결제 기록(vip) */
   function friendVipNow() {
     try { if (window.SEFriend && SEFriend.localEnded && SEFriend.localEnded()) return false; } catch (e) {}
     try { if (Date.now() > new Date(2026, 11, 31, 23, 59, 59, 999).getTime()) return false; } catch (e) {}
     try { var vo = JSON.parse(localStorage.getItem(PAID_KEY) || 'null'); if (vo && (vo.vip || vo.friend)) return true; } catch (e) {}
     try { if (window.SEFriend && SEFriend.vipToken && SEFriend.vipToken()) return true; } catch (e) {}
-    try { if (String(new URLSearchParams(location.search).get('vip') || '').toLowerCase() === 'friend') return true; } catch (e) {}
     return false;
   }
   function friendTr(k) { return (window.SEFriend && SEFriend.t(state.lang, k)) || ''; }
   function paintFriendVip() {
     var box = $('payVipBox'); if (!box) return;
-    /* 2026-12-29 · #130032 — 친구 VIP 상태(?vip=friend · 공용 VIP 세션 · 친구 VIP 기록)에서만 노출. 일반 방문자에게 0원 선물 행사 완전 격리 */
+    /* 2026-12-29 · #130032 — 친구 VIP 상태(공용 VIP 세션 · 친구 VIP 기록)에서만 노출. 일반 방문자에게 0원 선물 행사 완전 격리 */
     var vipNow = false;
     try { var vo = JSON.parse(localStorage.getItem(PAID_KEY) || 'null'); vipNow = !!(vo && vo.vip) || !!(window.SEFriend && SEFriend.vipToken && SEFriend.vipToken()); } catch (e) {}
     if (!vipNow || !window.SEFriend || SEFriend.localEnded()) { box.hidden = true; return; }
@@ -1744,27 +1743,23 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if (SEFriend.localEnded()) { if (!silent) toast(friendTr('vipEnded')); return; }
     /* 이미 /friends/ 등에서 열린 공용 VIP 세션 — 이 상품의 결제 기록으로도 옮겨 둔다 */
     var shared = SEFriend.vipToken();
-    if (shared) {
-      try { var cur = JSON.parse(localStorage.getItem(PAID_KEY) || 'null'); if (!(cur && cur.token)) markPaid('SEVIP-FRIEND', shared, true); } catch (e) {}
-      return;
-    }
-    if (isPaid()) return;
-    SEFriend.verify('친구', 'crystal', { relay: SEFriend.code(), ref: SEFriend.ref() }).then(function (j) {
-      if (j && j.ok && j.token && j.vip) {
+    if (!shared) return;
+    try { var cur = JSON.parse(localStorage.getItem(PAID_KEY) || 'null'); if (!(cur && cur.token)) markPaid('SEVIP-FRIEND', shared, true); } catch (e) {}
+  }
+  /* 🎁 주소의 ?vip=<서명 토큰> — /friends/ 가 발급한 HMAC 서명 토큰(kind 'friend')만 서버가 확인해 통과시킨다.
+     · 고정 우회 파라미터는 더 이상 쓰지 않는다. 확인되면 주소에서 토큰을 지운다. */
+  function tryVipToken(tok) {
+    if (!window.SEFriend || !tok || tok.indexOf('.') < 1 || SEFriend.localEnded() || isPaid()) return;
+    fetch(API + '/order/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: tok, product: 'crystal' }) })
+      .then(function (r) { return r.json().catch(function () { return null; }); })
+      .then(function (j) {
+        if (!j || !j.ok || !j.token || !j.vip) return;
         markPaid('SEVIP-FRIEND', j.token, true);
         try { SEFriend.markVip(j.token, 'crystal'); } catch (e) {}
+        try { var u = new URL(location.href); u.searchParams.delete('vip'); history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || '')); } catch (e) {}
+        paintFriendVip();
         toast(friendTr('vipOk'));
-        var act = payPending; payPending = null;
-        if ($('payModal').classList.contains('open')) {
-          $('payModal').classList.remove('open');
-          if (!anyModalOpen() && !$('makerMask').classList.contains('open')) document.body.style.overflow = '';
-        }
-        if (act) { try { act(); } catch (e) {} }
-        return;
-      }
-      if (j && j.error === 'event_ended') { if (!silent) toast(friendTr('vipEnded')); }
-      else if (!silent) payOrderFail('payOrderErr');
-    }).catch(function () { if (!silent) payOrderFail('payOrderNet'); });
+      }).catch(function () {});
   }
   function payAllowed() {
     if (isPaid()) return true;
@@ -3190,16 +3185,17 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       if (pn && !state.id) { state.previewName = pn; render(); }
     } catch (e) {}
     paintInstall();
-    /* 🎁 친구 VIP 무료 프리패스 — /friends/ 링크(?vip=friend) · 공용 세션 모두 자동 인식 */
+    /* 🎁 친구 VIP 무료 프리패스 — /friends/ 서명 토큰(공용 세션 · 주소 ?vip=<서명 토큰>)만 자동 인식 */
     paintFriendVip();
-    if (String(params.get('vip') || '').toLowerCase() === 'friend' || (window.SEFriend && SEFriend.vipToken())) tryFriendVip(true);
+    if (window.SEFriend && SEFriend.vipToken()) tryFriendVip(true);
+    else tryVipToken(String(params.get('vip') || ''));
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20261229i"></script>
+<script defer src="/config/se-chat.js?v=20261229j"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>
