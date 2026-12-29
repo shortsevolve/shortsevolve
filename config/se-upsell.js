@@ -29,7 +29,7 @@
       close: '닫기',
       vk: '가게 이름 한 칸만 넣으면 이렇게 나옵니다 · 실제 결과 화면 예시',
       v1t: '15개국어 전자명함', v1d: '맞춤 URL·QR·연락처 저장',
-      v2t: 'AI 추천 적합도 정밀 분석 리포트', v2d: '5축 100점 · 처방까지 한 화면',
+      v2t: 'AI 추천 적합도 정밀 분석 리포트', v2d: '5축 95점 · 처방까지 한 화면',
       v3t: 'AI 상담 챗봇', v3d: '24시간 · 15개국어 자동 응대'
     },
     en: {
@@ -51,7 +51,7 @@
       close: 'Close',
       vk: 'Enter just your shop name and this is what you get — real result screens',
       v1t: '15-language digital card', v1d: 'Custom URL · QR · save contact',
-      v2t: 'AI recommendation report', v2d: '5 axes · 100 points · fixes on one screen',
+      v2t: 'AI recommendation report', v2d: '5 axes · 95 points · fixes on one screen',
       v3t: 'AI consultation chatbot', v3d: '24/7 automatic replies in 15 languages'
     },
     ja: {
@@ -117,7 +117,7 @@
       close: 'Cerrar',
       vk: 'Con solo el nombre de tu tienda, esto es lo que ves — pantallas reales de resultado',
       v1t: 'Tarjeta digital en 15 idiomas', v1d: 'URL propia · QR · guardar contacto',
-      v2t: 'Informe de recomendación IA', v2d: '5 ejes · 100 puntos · todo en una pantalla',
+      v2t: 'Informe de recomendación IA', v2d: '5 ejes · 95 puntos · todo en una pantalla',
       v3t: 'Chatbot de consultas IA', v3d: 'Respuesta automática 24 h en 15 idiomas'
     },
     fr: {
@@ -139,7 +139,7 @@
       close: 'Fermer',
       vk: 'Le nom de la boutique suffit pour obtenir ceci — écrans réels de résultat',
       v1t: 'Carte numérique en 15 langues', v1d: 'URL personnalisée · QR · enregistrer le contact',
-      v2t: 'Bilan de recommandation IA', v2d: '5 axes · 100 points · tout sur un écran',
+      v2t: 'Bilan de recommandation IA', v2d: '5 axes · 95 points · tout sur un écran',
       v3t: 'Chatbot IA de consultation', v3d: 'Réponse automatique 24/7 en 15 langues'
     },
     hi: {
@@ -161,7 +161,7 @@
       close: 'बंद करें',
       vk: 'सिर्फ दुकान का नाम भरें और नतीजा ऐसा मिलेगा — असली नतीजे की स्क्रीन',
       v1t: '15 भाषाओं का डिजिटल कार्ड', v1d: 'कस्टम URL · QR · संपर्क सेव',
-      v2t: 'AI सुझाव रिपोर्ट', v2d: '5 पहलू · 100 अंक · एक स्क्रीन में',
+      v2t: 'AI सुझाव रिपोर्ट', v2d: '5 पहलू · 95 अंक · एक स्क्रीन में',
       v3t: 'AI सलाह चैटबॉट', v3d: '24/7 15 भाषाओं में ऑटो जवाब'
     },
     de: {
@@ -183,7 +183,7 @@
       close: 'Schließen',
       vk: 'Der Ladenname genügt – das ist das Ergebnis (echte Ergebnis-Screens)',
       v1t: 'Digitale Karte in 15 Sprachen', v1d: 'Eigene URL · QR · Kontakt speichern',
-      v2t: 'KI-Empfehlungsbericht', v2d: '5 Achsen · 100 Punkte · alles auf einem Bild',
+      v2t: 'KI-Empfehlungsbericht', v2d: '5 Achsen · 95 Punkte · alles auf einem Bild',
       v3t: 'KI-Beratungschatbot', v3d: '24/7 automatische Antworten in 15 Sprachen'
     },
     ar: {
@@ -205,7 +205,7 @@
       close: 'إغلاق',
       vk: 'اسم المتجر فقط والنتيجة أمامك — لقطات حقيقية للنتيجة',
       v1t: 'بطاقة رقمية بـ15 لغة', v1d: 'رابط مخصص · QR · حفظ جهة الاتصال',
-      v2t: 'تقرير توصية الذكاء الاصطناعي', v2d: '5 محاور · 100 نقطة · كل شيء في شاشة',
+      v2t: 'تقرير توصية الذكاء الاصطناعي', v2d: '5 محاور · 95 نقطة · كل شيء في شاشة',
       v3t: 'روبوت استشارات ذكي', v3d: 'رد تلقائي 24/7 بـ15 لغة'
     },
     pt: {
@@ -227,7 +227,7 @@
       close: 'Fechar',
       vk: 'Só o nome da loja e o resultado é este — telas reais do resultado',
       v1t: 'Cartão digital em 15 idiomas', v1d: 'URL própria · QR · salvar contato',
-      v2t: 'Relatório de recomendação IA', v2d: '5 eixos · 100 pontos · tudo em uma tela',
+      v2t: 'Relatório de recomendação IA', v2d: '5 eixos · 95 pontos · tudo em uma tela',
       v3t: 'Chatbot de atendimento IA', v3d: 'Resposta automática 24 h em 15 idiomas'
     },
     it: {
@@ -249,7 +249,7 @@
       close: 'Chiudi',
       vk: 'Basta il nome del negozio: ecco il risultato — schermate reali',
       v1t: 'Biglietto digitale in 15 lingue', v1d: 'URL personalizzato · QR · salva contatto',
-      v2t: 'Report di raccomandazione IA', v2d: '5 assi · 100 punti · tutto in una schermata',
+      v2t: 'Report di raccomandazione IA', v2d: '5 assi · 95 punti · tutto in una schermata',
       v3t: 'Chatbot di consulenza IA', v3d: 'Risposta automatica 24/7 in 15 lingue'
     },
     th: {
@@ -271,7 +271,7 @@
       close: 'ปิด',
       vk: 'ใส่แค่ชื่อร้าน ก็ได้ผลแบบนี้ — ภาพหน้าจอผลลัพธ์จริง',
       v1t: 'นามบัตรดิจิทัล 15 ภาษา', v1d: 'URL เฉพาะ · QR · บันทึกผู้ติดต่อ',
-      v2t: 'ผลวินิจฉัย AI', v2d: '5 แกน · 100 คะแนน · ครบในหน้าจอเดียว',
+      v2t: 'ผลวินิจฉัย AI', v2d: '5 แกน · 95 คะแนน · ครบในหน้าจอเดียว',
       v3t: 'แชทบอทให้คำปรึกษา AI', v3d: 'ตอบอัตโนมัติ 24 ชม. ใน 15 ภาษา'
     },
     id: {
@@ -293,7 +293,7 @@
       close: 'Tutup',
       vk: 'Cukup isi nama toko, hasilnya seperti ini — tangkapan layar hasil nyata',
       v1t: 'Kartu nama digital 15 bahasa', v1d: 'URL khusus · QR · simpan kontak',
-      v2t: 'Laporan rekomendasi AI', v2d: '5 sumbu · 100 poin · semua dalam satu layar',
+      v2t: 'Laporan rekomendasi AI', v2d: '5 sumbu · 95 poin · semua dalam satu layar',
       v3t: 'Chatbot konsultasi AI', v3d: 'Jawaban otomatis 24 jam dalam 15 bahasa'
     },
     vi: {
@@ -315,7 +315,7 @@
       close: 'Đóng',
       vk: 'Chỉ nhập tên cửa hàng là có kết quả như thế này — ảnh chụp kết quả thật',
       v1t: 'Danh thiếp điện tử 15 ngôn ngữ', v1d: 'URL riêng · QR · lưu liên hệ',
-      v2t: 'Báo cáo gợi ý AI', v2d: '5 trục · 100 điểm · gọn trong một màn hình',
+      v2t: 'Báo cáo gợi ý AI', v2d: '5 trục · 95 điểm · gọn trong một màn hình',
       v3t: 'Chatbot tư vấn AI', v3d: 'Tự trả lời 24/7 bằng 15 ngôn ngữ'
     },
     nl: {
@@ -337,7 +337,7 @@
       close: 'Sluiten',
       vk: 'Vul alleen je winkelnaam in en dit krijg je — echte resultaatschermen',
       v1t: 'Digitale kaart in 15 talen', v1d: 'Eigen URL · QR · contact opslaan',
-      v2t: 'AI-adviesrapport', v2d: '5 assen · 100 punten · alles op één scherm',
+      v2t: 'AI-adviesrapport', v2d: '5 assen · 95 punten · alles op één scherm',
       v3t: 'AI-advieschatbot', v3d: '24/7 automatisch antwoord in 15 talen'
     }
   };
