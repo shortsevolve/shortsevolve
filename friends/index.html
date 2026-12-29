@@ -549,7 +549,7 @@
   function refreshTicket() {
     var code = F.code(); if (!code) return;
     F.get('/friends/state?code=' + encodeURIComponent(code)).then(function (j) {
-      if (j && j.ok) { state.ticket = j; paintTicketBoard(); }
+      if (j && j.ok) { state.ticket = j; paintTicketBoard(); notifyTicket(); }
     }).catch(function () {});
   }
   function spValues() {
@@ -566,7 +566,7 @@
     apiPost('/friends/sponsor', { code: F.code(), sponsorName: v.name, sponsorUrl: v.url }).then(function (j) {
       state.tBusy = false; $('spSaveBtn').disabled = false;
       if (j && j.ok) {
-        state.ticket = j; paintTicketBoard(); setTkMsg('spSaveOk', true);
+        state.ticket = j; paintTicketBoard(); notifyTicket(); setTkMsg('spSaveOk', true);
         try { if (typeof gtag === 'function') gtag('event', 'friend_sponsor_save', { lang: lang }); } catch (e) {}
       } else if (j && j.error === 'bad_sponsor_url') setTkMsg('spErrUrl');
       else if (j && j.error === 'event_ended') showClosed();
@@ -580,7 +580,7 @@
     apiPost('/friends/upgrade', { code: F.code(), sponsorName: v.name, sponsorUrl: v.url }).then(function (j) {
       state.tBusy = false; $('upgBtn').disabled = false;
       if (j && j.ok) {
-        state.ticket = j; paintTicketBoard();
+        state.ticket = j; paintTicketBoard(); notifyTicket();
         $('tkMsg').className = 'fr-msg ok';
         $('tkMsg').textContent = t2('upgOk').replace('{limit}', String(j.limit));
         try { if (typeof gtag === 'function') gtag('event', 'friend_ticket_upgrade', { stage: j.stage, limit: j.limit, lang: lang }); } catch (e) {}
@@ -592,6 +592,37 @@
       else setTkMsg('errNet');
     }).catch(function () { state.tBusy = false; $('upgBtn').disabled = false; setTkMsg('errNet'); });
   }
+
+  /* ── 💬 챗봇(안내원 별이) 연동 브리지 — 티켓 현황 · 즉시 +10장 업그레이드 · 링크 복사 · 이름표 이동 (2026-12-29 · #132289) ── */
+  function notifyTicket() {
+    try { window.dispatchEvent(new CustomEvent('se-friend-ticket', { detail: state.ticket || null })); } catch (e) {}
+  }
+  window.SEFRIEND_PAGE = {
+    isUnlocked: function () { return !!state.unlocked; },
+    ticket: function () { return state.ticket || null; },
+    upgrade: function () {
+      var v = spValues();
+      return apiPost('/friends/upgrade', { code: F.code(), sponsorName: v.name, sponsorUrl: v.url }).then(function (j) {
+        if (j && j.ok) {
+          state.ticket = j; paintTicketBoard(); notifyTicket();
+          $('tkMsg').className = 'fr-msg ok';
+          $('tkMsg').textContent = t2('upgOk').replace('{limit}', String(j.limit));
+          try { if (typeof gtag === 'function') gtag('event', 'friend_ticket_upgrade', { stage: j.stage, limit: j.limit, lang: lang, source: 'chat' }); } catch (e) {}
+        } else if (j && (j.error === 'need_referral' || j.error === 'need_progress' || j.error === 'max_stage')) {
+          if (j.limit) { state.ticket = j; paintTicketBoard(); notifyTicket(); }
+          if (j.error === 'need_referral') setTkMsg('upgNeedRef');
+        }
+        return j;
+      });
+    },
+    copyLink: function (cb) { copyText(F.shareUrl(), function (ok) { try { if (cb) cb(!!ok); } catch (e) {} }); },
+    focusNameplate: function () {
+      var card = $('ticketCard');
+      if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+      var inp = $('spName');
+      if (inp) window.setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e2) {} }, 420);
+    }
+  };
 
   /* ── 언어 ── */
   function buildLangSel() {
@@ -708,6 +739,7 @@
     if (animate) { try { $('unlocked').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
     $('tkUrl').value = F.shareUrl();
     refreshTicket();
+    notifyTicket();
   }
   function setPwdMsg(k, ok) { var m = $('pwdMsg'); m.textContent = k ? (F.t(lang, k) || k) : ''; m.className = 'fr-msg' + (ok ? ' ok' : ''); }
   function doUnlock(codeStr) {
@@ -959,6 +991,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20261229d"></script>
+<script defer src="/config/se-chat.js?v=20261229e"></script>
 </body>
 </html>

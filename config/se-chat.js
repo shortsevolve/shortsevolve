@@ -196,7 +196,7 @@
   var ROOM_TEXT = (window.SE_ROOM_TEXT = window.SE_ROOM_TEXT || {});
   var ROOM_KEYS = ['home', 'friends', 'seller', 'crystal', 'logo', 'talk'];
   var ROOM_DATA_BASE = '/config/se-room/';
-  var ROOM_DATA_VER = '20261229d';
+  var ROOM_DATA_VER = '20261229e';
   var roomLoadQ = {};
   function ensureRoomLang(l, cb) {
     if (!ROOM) { cb(); return; }
@@ -224,6 +224,223 @@
     var pk = ROOM_TEXT[LANG];
     if (!pk) return null;
     return (pk && pk[ROOM]) ? pk[ROOM] : null;
+  }
+
+  /* ── 🎁 /friends/ 전용 — 선물 티켓(3→13→23→33장) 능동 말풍선 · 대화형 즉시 발급 (2026-12-29 · #132289) ──
+     · 오직 ROOM === 'friends' 에서만 동작한다. 다른 방(home·seller·crystal·logo·talk·check)은 이 블록을 쓰지 않는다.
+     · 상태 = /friends/ 페이지의 window.SEFRIEND_PAGE(티켓 현황판) · SEFriend.vipToken() · GET /friends/state */
+  var FR_L10N = {"ko":{"zero":"🎁 3장 선물 티켓이 열렸어요! 내 링크를 카톡으로 1분께만 먼저 보내시면 +10장(총 13장)이 바로 열려요. 가게 이름표 다는 법도 물어보세요!","ready":"🎉 축하해요! 친구분이 선물을 받아 가셨네요! 혹시 드릴 분이 더 많으신가요? 지금 바로 <b>+10장 더 열어 드릴까요?</b>","wait":"🏷️ 가게 이름표(운영 링크)를 저장하시면 다음 +10장이 바로 열려요! 친구가 한 분 더 받아 가도 열려요.","next":"🔥 지금 {limit}장까지 쓰셨네요! 원하시면 <b>+10장 더(→{next}장)</b> 바로 열어 드릴게요!","max":"🏆 33장 모두 열어 주신 최우수 앰배서더시네요! 정말 감사합니다!","btnUp":"✨ 네, 지금 +10장 더 열기","btnCopy":"🔗 내 전용 링크 복사","btnName":"🏷️ 가게 이름표 칸으로 이동","btnUnlock":"🎁 0원으로 선물 받기","notVip":"먼저 0원 선물을 열어 주세요! 「🎁 0원으로 선물 받기」를 누르면 3장 선물 티켓이 바로 열려요.","needRef":"아직 친구 수령이 0명이라 1명만 내 링크로 들어오면 바로 열려요! 아래 버튼으로 내 전용 링크를 바로 복사해 보세요.","needProgress":"다음 +10장은 친구가 더 받아 가거나 가게 이름표를 저장하면 열려요!","upgNow":"지금 바로 +10장을 더 열어 드릴 수 있어요! 아래 버튼을 눌러 주세요.","upgNextNow":"+10장 더(→{next}장)를 바로 열어 드릴 수 있어요! 아래 버튼을 눌러 주세요.","upgrading":"지금 +10장을 열고 있어요…","upgDone":"🎉 총 {limit}장으로 늘었어요! 지금 현황판에 바로 반영됐습니다!","upgFail":"지금은 열 수 없어요. 잠시 후 다시 한 번 눌러 주세요.","copied":"🔗 내 전용 링크를 복사했어요! 카톡으로 1분께 먼저 보내 보세요.","copyFail":"복사가 안 되면 현황판의 「내 전용 링크」 칸을 길게 눌러 복사해 주세요.","ticketNow":"지금 내 티켓: {limit}장 중 {used}장 사용 · {left}장 남음","nameNote":"현황판 아래 「가게 / 팀 이름표」 칸에 가게·팀 이름과 운영 링크를 적고 [🏷️ 이름표 저장]을 누르면 돼요. 아래 버튼으로 바로 이동해 보세요!","playbookNote":"가게 이름표를 달면 내 링크로 들어온 손님 화면 최상단에 가게 이름이 들어간 연말 VIP 선물 배너가 15개국어로 떠요. 아래 버튼으로 바로 달아 보세요!","maxNote":"아직 33장 전이에요. 지금은 {limit}장 단계예요!"},"en":{"zero":"🎁 Your 3 gift tickets are open! Send your link to just 1 friend on KakaoTalk first and +10 more (13 total) open right away. Ask me how to add your shop nameplate too!","ready":"🎉 Congratulations! A friend has received your gift! Do you have more people to send it to? Shall I <b>open +10 more tickets for you right now?</b>","wait":"🏷️ Save your shop nameplate (business link) and the next +10 tickets open right away! They also open when one more friend receives a gift.","next":"🔥 You've used {limit} tickets so far! Want me to <b>open +10 more (→{next})</b> right now?","max":"🏆 You've opened all 33 tickets — a Top Ambassador! Thank you so much!","btnUp":"✨ Yes, open +10 more now","btnCopy":"🔗 Copy my personal link","btnName":"🏷️ Go to the nameplate field","btnUnlock":"🎁 Get the 0 KRW gift","notVip":"Please open the 0 KRW gift first! Tap 「🎁 Get the 0 KRW gift」 and your 3 gift tickets open right away.","needRef":"No friend has received a gift yet, so it opens as soon as 1 friend comes through my link! Tap the button below to copy your personal link now.","needProgress":"The next +10 tickets open when more friends receive a gift or when you save your shop nameplate!","upgNow":"I can open +10 more tickets for you right now! Tap the button below.","upgNextNow":"I can open +10 more (→{next}) right now! Tap the button below.","upgrading":"Opening +10 more tickets…","upgDone":"🎉 Your total is now {limit} tickets! It's already updated on your board!","upgFail":"Couldn't open it right now. Please tap once more in a moment.","copied":"🔗 Copied your personal link! Send it to 1 friend on KakaoTalk first.","copyFail":"If copying fails, press and hold the 「My personal link」 field on the board to copy it.","ticketNow":"Your tickets now: {used} of {limit} used · {left} left","nameNote":"In the 「Shop / team nameplate」 section below the board, enter your shop/team name and business link, then tap [🏷️ Save nameplate]. Tap the button below to jump right there!","playbookNote":"With a nameplate, a year-end VIP gift banner with your shop name shows at the top of the screen for guests coming through your link — in 15 languages. Tap below to add it now!","maxNote":"Not at 33 yet — you're on the {limit}-ticket step now!"},"ja":{"zero":"🎁 3枚のプレゼントチケットが開きました！専用リンクをカカオトークでまず1名だけに送ると、+10枚（合計13枚）がすぐに開きます。お店の名札のつけ方も聞いてみてくださいね！","ready":"🎉 おめでとうございます！お友達がプレゼントを受け取りましたね！もっと渡したい方はいますか？今すぐ<b>+10枚開けましょうか？</b>","wait":"🏷️ お店の名札（運営リンク）を保存すると、次の+10枚がすぐに開きます！お友達がもう1名受け取っても開きます。","next":"🔥 今{limit}枚まで使われましたね！よければ<b>+10枚（→{next}枚）</b>すぐ開けます！","max":"🏆 33枚すべて開いてくださった最優秀アンバサダーですね！本当にありがとうございます！","btnUp":"✨ はい、今すぐ+10枚開く","btnCopy":"🔗 専用リンクをコピー","btnName":"🏷️ お店の名札欄へ移動","btnUnlock":"🎁 0ウォンでプレゼントを受け取る","notVip":"まず0ウォンのプレゼントを開いてください！「🎁 0ウォンでプレゼントを受け取る」を押すと、3枚のプレゼントチケットがすぐに開きます。","needRef":"まだお友達の受取が0名なので、1名でも専用リンクから入ってくれたらすぐ開きます！下のボタンで専用リンクをコピーしてみてください。","needProgress":"次の+10枚は、お友達がもっと受け取るか、お店の名札を保存すると開きます！","upgNow":"今すぐ+10枚を開けられます！下のボタンを押してください。","upgNextNow":"+10枚（→{next}枚）をすぐ開けられます！下のボタンを押してください。","upgrading":"+10枚を開いています…","upgDone":"🎉 合計{limit}枚になりました！今、状況ボードにすぐ反映されました！","upgFail":"今は開けませんでした。少ししてもう一度押してください。","copied":"🔗 専用リンクをコピーしました！カカオトークでまず1名に送ってみてください。","copyFail":"コピーできないときは、ボードの「あなた専用リンク」欄を長押ししてコピーしてください。","ticketNow":"今のチケット：{limit}枚のうち{used}枚使用 · 残り{left}枚","nameNote":"ボード下の「お店・チームの名札」欄に、お店・チームの名前と運営リンクを入れて [🏷️ 名札を保存] を押すとOKです。下のボタンですぐ移動できます！","playbookNote":"名札をつけると、専用リンクから来たお客様の画面最上部に、お店の名前入りの年末VIPプレゼントバナーが15言語で表示されます。下のボタンでつけてみてください！","maxNote":"まだ33枚の前です。今は{limit}枚の段階ですよ！"},"zh":{"zero":"🎁 3张礼物门票已开启！先用专属链接发给1位朋友，立即再开+10张（共13张）。也可以问我怎么挂店铺名牌！","ready":"🎉 恭喜！有朋友领到您的礼物了！还有想送的人吗？现在<b>再为您开+10张吗？</b>","wait":"🏷️ 保存店铺名牌（运营链接），下一组+10张立即开启！再有1位朋友领取也会开启。","next":"🔥 已用到{limit}张了！需要的话，<b>立即再开+10张（→{next}张）</b>！","max":"🏆 33张全部开启——您是最优秀大使！非常感谢！","btnUp":"✨ 好，现在再开+10张","btnCopy":"🔗 复制我的专属链接","btnName":"🏷️ 前往店铺名牌栏","btnUnlock":"🎁 领取0韩元礼物","notVip":"请先领取0韩元礼物！点「🎁 领取0韩元礼物」，3张礼物门票立即开启。","needRef":"还没有朋友领取（0人），只要1位朋友通过我的链接进来就会开启！点下方按钮复制您的专属链接。","needProgress":"下一组+10张，等更多朋友领取或保存店铺名牌后就会开启！","upgNow":"现在就能再为您开+10张！请点下方按钮。","upgNextNow":"现在就能再开+10张（→{next}张）！请点下方按钮。","upgrading":"正在再开+10张…","upgDone":"🎉 总共{limit}张了！已立即反映到看板上！","upgFail":"现在暂时开不了，请稍后再点一次。","copied":"🔗 已复制专属链接！先用微信/短信发给1位朋友吧。","copyFail":"复制不了时，请长按看板上的「我的专属链接」栏复制。","ticketNow":"我的门票：{limit}张中已用{used}张 · 剩{left}张","nameNote":"在看板下方的「店铺 / 团队名牌」栏填写名称和运营链接，点[🏷️ 保存名牌]即可。点下方按钮直接跳过去！","playbookNote":"挂上名牌后，通过您链接进来的客人屏幕最上方会以15种语言显示带店名的年末VIP礼物横幅。点下方按钮现在就挂上！","maxNote":"还没到33张，现在处于{limit}张阶段！"},"es":{"zero":"🎁 ¡Tus 3 tickets de regalo ya están abiertos! Envía tu enlace a 1 amigo por KakaoTalk y se abren +10 al instante (13 en total). ¡Pregúntame también cómo poner la placa de tu tienda!","ready":"🎉 ¡Enhorabuena! ¡Un amigo ya recibió tu regalo! ¿Tienes más personas a quien enviárselo? ¿Te <b>abro +10 tickets más ahora mismo?</b>","wait":"🏷️ Si guardas la placa de tu tienda (enlace), los siguientes +10 tickets se abren al instante. También se abren cuando un amigo más recibe un regalo.","next":"🔥 ¡Ya has usado {limit} tickets! Si quieres, te <b>abro +10 más (→{next})</b> ahora mismo.","max":"🏆 ¡Has abierto los 33 tickets: Embajador Destacado! ¡Muchísimas gracias!","btnUp":"✨ Sí, abrir +10 más ahora","btnCopy":"🔗 Copiar mi enlace personal","btnName":"🏷️ Ir a la placa de mi tienda","btnUnlock":"🎁 Recibir el regalo de 0 KRW","notVip":"¡Primero abre el regalo de 0 KRW! Pulsa 「🎁 Recibir el regalo de 0 KRW」 y tus 3 tickets de regalo se abren al instante.","needRef":"Aún no hay amigos que hayan recibido el regalo: se abre en cuanto 1 amigo entre por mi enlace. Pulsa el botón de abajo para copiar tu enlace personal.","needProgress":"Los siguientes +10 tickets se abren cuando más amigos reciban un regalo o cuando guardes la placa de tu tienda.","upgNow":"¡Puedo abrirte +10 tickets más ahora mismo! Pulsa el botón de abajo.","upgNextNow":"¡Puedo abrirte +10 más (→{next}) ahora mismo! Pulsa el botón de abajo.","upgrading":"Abriendo +10 tickets más…","upgDone":"🎉 ¡Ya tienes {limit} tickets en total! ¡Se reflejó al instante en tu panel!","upgFail":"Ahora no se pudo abrir. Pulsa una vez más en un momento.","copied":"🔗 ¡Copié tu enlace personal! Envíalo primero a 1 amigo por KakaoTalk.","copyFail":"Si no se copia, mantén pulsado el campo 「Mi enlace personal」 del panel para copiarlo.","ticketNow":"Tus tickets ahora: {used} de {limit} usados · quedan {left}","nameNote":"En la sección 「Placa de tienda / equipo」 debajo del panel, escribe el nombre de tu tienda/equipo y el enlace y pulsa [🏷️ Guardar placa]. ¡Pulsa el botón de abajo para ir!","playbookNote":"Con la placa guardada, el banner de regalo VIP con el nombre de tu tienda aparece arriba del todo, en 15 idiomas, para los invitados que llegan por tu enlace. ¡Púlsalo abajo para ponerla!","maxNote":"Aún no llegas a 33. Ahora estás en el paso de {limit} tickets."},"fr":{"zero":"🎁 Vos 3 tickets cadeau sont ouverts ! Envoyez votre lien à 1 ami sur KakaoTalk et +10 s'ouvrent tout de suite (13 au total). Demandez-moi aussi comment ajouter l'enseigne de votre boutique !","ready":"🎉 Félicitations ! Un ami a reçu votre cadeau ! Avez-vous d'autres personnes à qui l'envoyer ? Je vous <b>ouvre +10 tickets de plus tout de suite ?</b>","wait":"🏷️ Enregistrez l'enseigne de votre boutique (lien) et les +10 tickets suivants s'ouvrent tout de suite ! Ils s'ouvrent aussi quand un ami de plus reçoit un cadeau.","next":"🔥 Vous avez déjà utilisé {limit} tickets ! Je vous <b>ouvre +10 de plus (→{next})</b> tout de suite ?","max":"🏆 Vous avez ouvert les 33 tickets : Ambassadeur d'exception ! Merci mille fois !","btnUp":"✨ Oui, ouvrir +10 de plus maintenant","btnCopy":"🔗 Copier mon lien personnel","btnName":"🏷️ Aller à l'enseigne de ma boutique","btnUnlock":"🎁 Recevoir le cadeau à 0 KRW","notVip":"Ouvrez d'abord le cadeau à 0 KRW ! Appuyez sur 「🎁 Recevoir le cadeau à 0 KRW」 et vos 3 tickets cadeau s'ouvrent tout de suite.","needRef":"Aucun ami n'a encore reçu de cadeau : cela s'ouvre dès qu'1 ami passe par mon lien ! Appuyez sur le bouton ci-dessous pour copier votre lien personnel.","needProgress":"Les +10 tickets suivants s'ouvrent quand d'autres amis reçoivent un cadeau ou quand vous enregistrez l'enseigne de votre boutique.","upgNow":"Je peux vous ouvrir +10 tickets de plus tout de suite ! Appuyez sur le bouton ci-dessous.","upgNextNow":"Je peux vous ouvrir +10 de plus (→{next}) tout de suite ! Appuyez sur le bouton ci-dessous.","upgrading":"Ouverture de +10 tickets…","upgDone":"🎉 Vous avez maintenant {limit} tickets au total ! C'est déjà mis à jour sur votre tableau !","upgFail":"Impossible d'ouvrir pour l'instant. Appuyez encore une fois dans un instant.","copied":"🔗 J'ai copié votre lien personnel ! Envoyez-le d'abord à 1 ami sur KakaoTalk.","copyFail":"Si la copie échoue, appuyez longuement sur le champ 「Mon lien personnel」 du tableau pour le copier.","ticketNow":"Vos tickets : {used} sur {limit} utilisés · {left} restants","nameNote":"Dans la section 「Enseigne boutique / équipe」 sous le tableau, saisissez le nom de votre boutique/équipe et le lien puis appuyez sur [🏷️ Enregistrer l'enseigne]. Appuyez sur le bouton ci-dessous pour y aller !","playbookNote":"Une fois l'enseigne enregistrée, la bannière cadeau VIP avec le nom de votre boutique s'affiche tout en haut, en 15 langues, pour les invités venus par votre lien. Appuyez ci-dessous pour la mettre !","maxNote":"Pas encore 33 : vous êtes à l'étape de {limit} tickets."},"hi":{"zero":"🎁 आपके 3 उपहार टिकट खुल गए हैं! अपना लिंक KakaoTalk पर पहले 1 दोस्त को भेजें, तो +10 (कुल 13) तुरंत खुल जाएँगे। दुकान का नामपट कैसे लगाएँ — यह भी पूछिए!","ready":"🎉 बधाई हो! एक दोस्त ने आपका उपहार ले लिया है! क्या और लोगों को देना है? क्या मैं <b>अभी +10 टिकट और खोल दूँ?</b>","wait":"🏷️ दुकान का नामपट (लिंक) सहेजिए, तो अगले +10 टिकट तुरंत खुल जाएँगे! एक और दोस्त के लेने पर भी खुलेंगे।","next":"🔥 आपने अब तक {limit} टिकट इस्तेमाल किए हैं! चाहें तो <b>+10 और (→{next})</b> अभी खोल दूँ!","max":"🏆 आपने सभी 33 टिकट खोल लिए — शीर्ष एंबेसडर! बहुत-बहुत धन्यवाद!","btnUp":"✨ हाँ, अभी +10 और खोलें","btnCopy":"🔗 मेरा निजी लिंक कॉपी करें","btnName":"🏷️ दुकान के नामपट वाले खाने पर जाएँ","btnUnlock":"🎁 0 वॉन में उपहार लें","notVip":"पहले 0 वॉन उपहार खोलिए! 「🎁 0 वॉन में उपहार लें」 दबाइए, 3 उपहार टिकट तुरंत खुल जाएँगे।","needRef":"अभी 0 दोस्तों ने उपहार लिया है — 1 दोस्त भी मेरे लिंक से आया, तो तुरंत खुल जाएगा! नीचे बटन दबाकर अपना निजी लिंक कॉपी करें।","needProgress":"अगले +10 टिकट तब खुलते हैं जब और दोस्त उपहार लें या आप दुकान का नामपट सहेजें।","upgNow":"अभी +10 टिकट और खोल सकती हूँ! नीचे बटन दबाइए।","upgNextNow":"अभी +10 और (→{next}) खोल सकती हूँ! नीचे बटन दबाइए।","upgrading":"+10 टिकट खोल रही हूँ…","upgDone":"🎉 कुल {limit} टिकट हो गए! बोर्ड पर तुरंत अपडेट हो गया!","upgFail":"अभी नहीं खुल सका। कुछ देर बाद फिर दबाइए।","copied":"🔗 आपका निजी लिंक कॉपी हो गया! KakaoTalk पर पहले 1 दोस्त को भेजिए।","copyFail":"कॉपी न हो तो बोर्ड पर 「मेरा निजी लिंक」 खाने को दबाकर रखिए।","ticketNow":"अभी आपके टिकट: {limit} में से {used} इस्तेमाल · {left} बचे","nameNote":"बोर्ड के नीचे 「दुकान / टीम नामपट」 खाने में दुकान/टीम का नाम और लिंक भरें और [🏷️ नामपट सहेजें] दबाएँ। नीचे बटन से सीधे जाइए!","playbookNote":"नामपट लगते ही आपके लिंक से आने वाले मेहमानों की स्क्रीन के सबसे ऊपर आपकी दुकान के नाम वाला VIP उपहार बैनर 15 भाषाओं में दिखता है। नीचे बटन से अभी लगाइए!","maxNote":"अभी 33 से पहले हैं — अभी {limit} टिकट वाला चरण है।"},"de":{"zero":"🎁 Ihre 3 Geschenk-Tickets sind offen! Senden Sie Ihren Link zuerst an 1 Freund per KakaoTalk – sofort öffnen sich +10 (insgesamt 13). Fragen Sie mich auch, wie Sie Ihr Shop-Schild anlegen!","ready":"🎉 Herzlichen Glückwunsch! Ein Freund hat Ihr Geschenk erhalten! Haben Sie noch mehr Leute, denen Sie es geben möchten? Soll ich <b>Ihnen sofort +10 Tickets mehr öffnen?</b>","wait":"🏷️ Speichern Sie Ihr Shop-Schild (Link), dann öffnen sich die nächsten +10 Tickets sofort! Sie öffnen sich auch, wenn noch ein Freund ein Geschenk erhält.","next":"🔥 Sie haben schon {limit} Tickets genutzt! Wenn Sie möchten, öffne ich <b>sofort +10 mehr (→{next})</b>.","max":"🏆 Sie haben alle 33 Tickets geöffnet – Top-Botschafter! Vielen herzlichen Dank!","btnUp":"✨ Ja, jetzt +10 mehr öffnen","btnCopy":"🔗 Meinen persönlichen Link kopieren","btnName":"🏷️ Zum Shop-Schild-Feld gehen","btnUnlock":"🎁 Das 0-₩-Geschenk holen","notVip":"Bitte öffnen Sie zuerst das 0-₩-Geschenk! Drücken Sie 「🎁 Das 0-₩-Geschenk holen」 – dann öffnen sich sofort 3 Geschenk-Tickets.","needRef":"Noch hat kein Freund ein Geschenk erhalten – es öffnet sich, sobald 1 Freund über meinen Link kommt! Drücken Sie unten, um Ihren persönlichen Link zu kopieren.","needProgress":"Die nächsten +10 Tickets öffnen sich, wenn mehr Freunde ein Geschenk erhalten oder Sie Ihr Shop-Schild speichern.","upgNow":"Ich kann Ihnen sofort +10 Tickets mehr öffnen! Drücken Sie den Button unten.","upgNextNow":"Ich kann Ihnen sofort +10 mehr (→{next}) öffnen! Drücken Sie den Button unten.","upgrading":"Öffne +10 Tickets mehr…","upgDone":"🎉 Insgesamt sind es jetzt {limit} Tickets! Es ist sofort im Board aktualisiert!","upgFail":"Das Öffnen hat gerade nicht geklappt. Bitte drücken Sie gleich noch einmal.","copied":"🔗 Persönlicher Link kopiert! Senden Sie ihn zuerst an 1 Freund per KakaoTalk.","copyFail":"Falls das Kopieren nicht klappt: Halten Sie das Feld 「Mein persönlicher Link」 im Board gedrückt.","ticketNow":"Ihre Tickets jetzt: {used} von {limit} genutzt · {left} übrig","nameNote":"Tragen Sie im Bereich 「Shop-/Team-Schild」 unter dem Board Name und Link ein und drücken Sie [🏷️ Schild speichern]. Der Button unten bringt Sie direkt hin!","playbookNote":"Mit dem Schild erscheint bei Gästen über Ihren Link oben auf dem Bildschirm das VIP-Geschenk-Banner mit Ihrem Shopnamen – in 15 Sprachen. Drücken Sie unten, um es anzulegen!","maxNote":"Noch nicht bei 33 – Sie sind gerade auf der Stufe {limit} Tickets."},"ar":{"zero":"🎁 تُفتحت تذاكر الهدية الثلاث! أرسل رابطك على كاكاو توك لشخص واحد أولًا، فتُفتح +10 (المجموع 13) فورًا. اسألني أيضًا عن طريقة إضافة لوحة اسم متجرك!","ready":"🎉 مبروك! لقد استلم صديق هديتك! هل لديك أشخاص آخرون تريد إهداءهم؟ هل <b>أفتح لك +10 تذاكر إضافية الآن؟</b>","wait":"🏷️ احفظ لوحة اسم متجرك (الرابط) لتُفتح الـ+10 التالية فورًا! وتُفتح أيضًا عندما يستلم صديق آخر هدية.","next":"🔥 لقد استخدمت {limit} تذكرة حتى الآن! إن أردت <b>أفتح +10 إضافية (→{next})</b> فورًا.","max":"🏆 لقد فتحت الـ33 تذكرة كلها — أفضل سفير! شكرًا جزيلًا لك!","btnUp":"✨ نعم، افتح +10 إضافية الآن","btnCopy":"🔗 انسخ رابطي الخاص","btnName":"🏷️ الانتقال إلى خانة لوحة اسم المتجر","btnUnlock":"🎁 استلم هدية الـ0 وون","notVip":"افتح هدية الـ0 وون أولًا! اضغط 「🎁 استلم هدية الـ0 وون」 لتُفتح تذاكر الهدية الثلاث فورًا.","needRef":"لا يوجد استلام بعد (0 أشخاص)، ويُفتح فور دخول شخص واحد عبر رابطي! اضغط الزر أدناه لنسخ رابطك الخاص.","needProgress":"تُفتح الـ+10 التالية عندما يستلم مزيد من الأصدقاء أو تحفظ لوحة اسم متجرك.","upgNow":"أستطيع فتح +10 تذاكر إضافية الآن! اضغط الزر أدناه.","upgNextNow":"أستطيع فتح +10 إضافية (→{next}) الآن! اضغط الزر أدناه.","upgrading":"جارٍ فتح +10 تذاكر…","upgDone":"🎉 أصبح المجموع {limit} تذكرة! وانعكس فورًا في لوحتك!","upgFail":"لم تُفتح الآن. اضغط مرة أخرى بعد قليل.","copied":"🔗 تم نسخ رابطك الخاص! أرسله أولًا لشخص واحد عبر كاكاو توك.","copyFail":"إن لم يُنسخ، اضغط مطولًا على خانة 「رابطي الخاص」 في اللوحة.","ticketNow":"تذاكرك الآن: {used} من {limit} مستخدمة · بقي {left}","nameNote":"في قسم 「لوحة اسم المتجر / الفريق」 أسفل اللوحة، اكتب اسم المتجر/الفريق والرابط ثم اضغط [🏷️ حفظ اللوحة]. الزر أدناه ينقلك مباشرة!","playbookNote":"بعد حفظ اللوحة يظهر للضيوف القادمين عبر رابطك شريط هدية VIP باسم متجرك في أعلى الشاشة بـ15 لغة. اضغط الزر أدناه لإضافتها الآن!","maxNote":"لم تصل إلى 33 بعد — أنت الآن في مرحلة {limit} تذكرة."},"pt":{"zero":"🎁 Seus 3 ingressos-presente estão abertos! Envie seu link a 1 amigo pelo KakaoTalk e +10 (total 13) abrem na hora. Pergunte também como colocar a placa da sua loja!","ready":"🎉 Parabéns! Um amigo recebeu seu presente! Tem mais gente para presentear? Quer que eu <b>abra +10 ingressos a mais agora?</b>","wait":"🏷️ Salve a placa da sua loja (link) e os próximos +10 abrem na hora! Também abrem quando mais um amigo recebe um presente.","next":"🔥 Você já usou {limit} ingressos! Se quiser, <b>abro +10 a mais (→{next})</b> agora.","max":"🏆 Você abriu todos os 33 ingressos — Melhor Embaixador! Muito obrigado!","btnUp":"✨ Sim, abrir +10 a mais agora","btnCopy":"🔗 Copiar meu link pessoal","btnName":"🏷️ Ir para o campo da placa da loja","btnUnlock":"🎁 Receber o presente de 0 KRW","notVip":"Abra primeiro o presente de 0 KRW! Toque em 「🎁 Receber o presente de 0 KRW」 e seus 3 ingressos-presente abrem na hora.","needRef":"Ainda há 0 amigos que receberam: abre assim que 1 amigo entrar pelo meu link! Toque no botão abaixo para copiar seu link pessoal.","needProgress":"Os próximos +10 abrem quando mais amigos receberem um presente ou quando você salvar a placa da sua loja.","upgNow":"Posso abrir +10 ingressos a mais agora! Toque no botão abaixo.","upgNextNow":"Posso abrir +10 a mais (→{next}) agora! Toque no botão abaixo.","upgrading":"Abrindo +10 ingressos…","upgDone":"🎉 Agora são {limit} ingressos no total! Já atualizou no seu painel!","upgFail":"Não deu para abrir agora. Toque mais uma vez em instantes.","copied":"🔗 Copiei seu link pessoal! Envie primeiro a 1 amigo pelo KakaoTalk.","copyFail":"Se não copiar, pressione e segure o campo 「Meu link pessoal」 no painel.","ticketNow":"Seus ingressos agora: {used} de {limit} usados · restam {left}","nameNote":"Na seção 「Placa da loja / equipe」 abaixo do painel, preencha o nome e o link e toque em [🏷️ Salvar placa]. O botão abaixo leva você direto para lá!","playbookNote":"Com a placa salva, o banner de presente VIP com o nome da sua loja aparece no topo da tela, em 15 idiomas, para quem chega pelo seu link. Toque abaixo para colocar já!","maxNote":"Ainda não chegou a 33 — agora você está na etapa de {limit} ingressos."},"it":{"zero":"🎁 I tuoi 3 biglietti regalo sono aperti! Invia il tuo link a 1 amico su KakaoTalk e si aprono subito +10 (13 in totale). Chiedimi anche come aggiungere l'insegna del tuo negozio!","ready":"🎉 Complimenti! Un amico ha ricevuto il tuo regalo! Hai altre persone a cui darlo? Ti <b>apro +10 biglietti in più subito?</b>","wait":"🏷️ Salva l'insegna del tuo negozio (link) e i prossimi +10 si aprono subito! Si aprono anche quando un altro amico riceve un regalo.","next":"🔥 Hai già usato {limit} biglietti! Se vuoi ti <b>apro subito +10 in più (→{next})</b>.","max":"🏆 Hai aperto tutti i 33 biglietti — Miglior Ambasciatore! Grazie mille!","btnUp":"✨ Sì, apri +10 in più ora","btnCopy":"🔗 Copia il mio link personale","btnName":"🏷️ Vai al campo dell'insegna del negozio","btnUnlock":"🎁 Ricevi il regalo a 0 KRW","notVip":"Prima apri il regalo a 0 KRW! Premi 「🎁 Ricevi il regalo a 0 KRW」 e i tuoi 3 biglietti regalo si aprono subito.","needRef":"Ancora 0 amici hanno ricevuto: si apre appena 1 amico arriva dal mio link! Premi il pulsante sotto per copiare il tuo link personale.","needProgress":"I prossimi +10 biglietti si aprono quando altri amici ricevono un regalo o quando salvi l'insegna del tuo negozio.","upgNow":"Posso aprire subito +10 biglietti in più! Premi il pulsante sotto.","upgNextNow":"Posso aprire subito +10 in più (→{next})! Premi il pulsante sotto.","upgrading":"Apro +10 biglietti in più…","upgDone":"🎉 Ora hai {limit} biglietti in totale! Già aggiornato sul tuo pannello!","upgFail":"Ora non è stato possibile aprire. Premi ancora una volta tra un attimo.","copied":"🔗 Ho copiato il tuo link personale! Invialo prima a 1 amico su KakaoTalk.","copyFail":"Se non si copia, tieni premuto il campo 「Il mio link personale」 nel pannello.","ticketNow":"I tuoi biglietti: {used} su {limit} usati · ne restano {left}","nameNote":"Nella sezione 「Insegna negozio / team」 sotto il pannello, inserisci nome e link e premi [🏷️ Salva insegna]. Il pulsante sotto ti porta subito lì!","playbookNote":"Con l'insegna salvata, in cima allo schermo degli ospiti del tuo link appare il banner regalo VIP con il nome del negozio, in 15 lingue. Premi sotto per aggiungerla subito!","maxNote":"Non ancora a 33 — ora sei alla fase di {limit} biglietti."},"th":{"zero":"🎁 ตั๋วของขวัญ 3 ใบของคุณเปิดแล้ว! ส่งลิงก์ให้เพื่อน 1 คนทาง KakaoTalk ก่อน แล้ว +10 ใบ (รวม 13 ใบ) จะเปิดทันที ถามวิธีติดป้ายชื่อร้านก็ได้นะคะ!","ready":"🎉 ยินดีด้วยค่ะ! มีเพื่อนรับของขวัญของคุณแล้ว! ยังมีคนที่อยากให้เพิ่มไหมคะ ให้ฉัน<b>เปิด +10 ใบเพิ่มตอนนี้เลยไหม?</b>","wait":"🏷️ บันทึกป้ายชื่อร้าน (ลิงก์) แล้ว +10 ใบถัดไปจะเปิดทันที! หรือมีเพื่อนรับเพิ่มอีก 1 คนก็เปิดเช่นกัน","next":"🔥 ใช้ไป {limit} ใบแล้ว! ถ้าต้องการ ฉัน<b>เปิด +10 ใบเพิ่ม (→{next})</b>ให้เลยนะคะ","max":"🏆 คุณเปิดครบทั้ง 33 ใบแล้ว — ทูตยอดเยี่ยม! ขอบคุณมาก ๆ ค่ะ","btnUp":"✨ ใช่ เปิด +10 ใบเพิ่มเลย","btnCopy":"🔗 คัดลอกลิงก์ส่วนตัว","btnName":"🏷️ ไปที่ช่องป้ายชื่อร้าน","btnUnlock":"🎁 รับของขวัญ 0 วอน","notVip":"กรุณาเปิดของขวัญ 0 วอนก่อนนะคะ! กด「🎁 รับของขวัญ 0 วอน」แล้วตั๋วของขวัญ 3 ใบจะเปิดทันที","needRef":"ยังไม่มีเพื่อนรับเลย (0 คน) แค่มี 1 คนเข้าผ่านลิงก์ก็เปิดทันที! กดปุ่มด้านล่างเพื่อคัดลอกลิงก์ส่วนตัว","needProgress":"อีก +10 ใบจะเปิดเมื่อมีเพื่อนรับเพิ่ม หรือเมื่อคุณบันทึกป้ายชื่อร้าน","upgNow":"เปิด +10 ใบเพิ่มให้คุณได้เลยตอนนี้! กดปุ่มด้านล่างนะคะ","upgNextNow":"เปิด +10 ใบเพิ่ม (→{next}) ให้ได้เลยตอนนี้! กดปุ่มด้านล่างนะคะ","upgrading":"กำลังเปิด +10 ใบ…","upgDone":"🎉 ตอนนี้เป็น {limit} ใบแล้ว! อัปเดตลงกระดานทันทีแล้วค่ะ!","upgFail":"ยังเปิดไม่ได้ในตอนนี้ ลองกดอีกครั้งในอีกสักครู่","copied":"🔗 คัดลอกลิงก์ส่วนตัวแล้ว! ส่งให้เพื่อน 1 คนทาง KakaoTalk ก่อนนะคะ","copyFail":"ถ้าคัดลอกไม่ได้ ให้กดค้างที่ช่อง「ลิงก์ส่วนตัวของฉัน」บนกระดาน","ticketNow":"ตั๋วตอนนี้: ใช้ไป {used} จาก {limit} ใบ · เหลือ {left} ใบ","nameNote":"ในช่อง「ป้ายชื่อร้าน / ทีม」ใต้กระดาน กรอกชื่อร้าน/ทีมและลิงก์ แล้วกด [🏷️ บันทึกป้ายชื่อ] กดปุ่มด้านล่างเพื่อไปทันที!","playbookNote":"ติดป้ายชื่อแล้ว แขกที่เข้าผ่านลิงก์จะเห็นแบนเนอร์ของขวัญ VIP ที่มีชื่อร้านด้านบนสุด ใน 15 ภาษา กดปุ่มด้านล่างเพื่อติดเลย!","maxNote":"ยังไม่ถึง 33 ใบ — ตอนนี้อยู่ขั้น {limit} ใบค่ะ"},"id":{"zero":"🎁 Tiket hadiah 3 Anda sudah terbuka! Kirim tautan Anda ke 1 teman lewat KakaoTalk, +10 (total 13) langsung terbuka. Tanya juga cara memasang papan nama toko Anda!","ready":"🎉 Selamat! Seorang teman sudah menerima hadiah Anda! Masih ada yang ingin diberi? Mau saya <b>buka +10 tiket lagi sekarang?</b>","wait":"🏷️ Simpan papan nama toko (tautan), +10 tiket berikutnya langsung terbuka! Juga terbuka saat satu teman lagi menerima hadiah.","next":"🔥 Anda sudah memakai {limit} tiket! Kalau mau, saya <b>buka +10 lagi (→{next})</b> sekarang.","max":"🏆 Anda membuka semua 33 tiket — Duta Terbaik! Terima kasih banyak!","btnUp":"✨ Ya, buka +10 lagi sekarang","btnCopy":"🔗 Salin tautan pribadi saya","btnName":"🏷️ Ke kolom papan nama toko","btnUnlock":"🎁 Ambil hadiah 0 KRW","notVip":"Buka dulu hadiah 0 KRW! Tekan 「🎁 Ambil hadiah 0 KRW」, tiket hadiah 3 langsung terbuka.","needRef":"Masih 0 teman yang menerima — terbuka begitu 1 teman masuk lewat tautan saya! Tekan tombol di bawah untuk menyalin tautan pribadi.","needProgress":"+10 tiket berikutnya terbuka saat lebih banyak teman menerima atau saat Anda menyimpan papan nama toko.","upgNow":"Saya bisa membuka +10 tiket lagi sekarang! Tekan tombol di bawah.","upgNextNow":"Saya bisa membuka +10 lagi (→{next}) sekarang! Tekan tombol di bawah.","upgrading":"Membuka +10 tiket…","upgDone":"🎉 Total sekarang {limit} tiket! Sudah langsung diperbarui di papan Anda!","upgFail":"Belum bisa dibuka sekarang. Tekan sekali lagi sebentar lagi.","copied":"🔗 Tautan pribadi disalin! Kirim dulu ke 1 teman lewat KakaoTalk.","copyFail":"Kalau gagal menyalin, tahan kolom 「Tautan pribadi saya」 di papan.","ticketNow":"Tiket Anda: {used} dari {limit} terpakai · sisa {left}","nameNote":"Di bagian 「Papan nama toko / tim」 di bawah papan, isi nama dan tautan lalu tekan [🏷️ Simpan papan nama]. Tekan tombol di bawah untuk langsung ke sana!","playbookNote":"Setelah papan nama terpasang, spanduk hadiah VIP dengan nama toko tampil di paling atas layar tamu lewat tautan Anda, dalam 15 bahasa. Tekan di bawah untuk memasangnya!","maxNote":"Belum sampai 33 — sekarang Anda di tahap {limit} tiket."},"vi":{"zero":"🎁 3 vé quà của bạn đã mở! Gửi liên kết cho 1 người bạn qua KakaoTalk trước, +10 (tổng 13) sẽ mở ngay. Hỏi tôi cách gắn biển tên cửa hàng nữa nhé!","ready":"🎉 Chúc mừng! Một người bạn đã nhận quà của bạn! Bạn có muốn gửi thêm cho ai không? Tôi <b>mở thêm +10 vé ngay bây giờ nhé?</b>","wait":"🏷️ Lưu biển tên cửa hàng (liên kết) thì +10 vé tiếp theo mở ngay! Thêm một người bạn nhận quà cũng sẽ mở.","next":"🔥 Bạn đã dùng {limit} vé rồi! Nếu muốn, tôi <b>mở thêm +10 (→{next})</b> ngay.","max":"🏆 Bạn đã mở đủ 33 vé — Đại sứ xuất sắc! Cảm ơn bạn rất nhiều!","btnUp":"✨ Vâng, mở thêm +10 vé ngay","btnCopy":"🔗 Sao chép liên kết riêng","btnName":"🏷️ Đến ô biển tên cửa hàng","btnUnlock":"🎁 Nhận quà 0 KRW","notVip":"Hãy mở quà 0 KRW trước! Nhấn 「🎁 Nhận quà 0 KRW」 là 3 vé quà mở ngay.","needRef":"Chưa có người bạn nào nhận (0 người) — chỉ cần 1 người bạn vào qua liên kết là mở ngay! Nhấn nút dưới để sao chép liên kết riêng.","needProgress":"+10 vé tiếp theo mở khi thêm bạn bè nhận quà hoặc khi bạn lưu biển tên cửa hàng.","upgNow":"Tôi có thể mở thêm +10 vé ngay! Nhấn nút bên dưới.","upgNextNow":"Tôi có thể mở thêm +10 (→{next}) ngay! Nhấn nút bên dưới.","upgrading":"Đang mở thêm +10 vé…","upgDone":"🎉 Tổng cộng giờ là {limit} vé! Bảng đã cập nhật ngay!","upgFail":"Chưa mở được lúc này. Hãy nhấn lại sau giây lát.","copied":"🔗 Đã sao chép liên kết riêng! Hãy gửi cho 1 người bạn qua KakaoTalk trước.","copyFail":"Nếu không sao chép được, nhấn giữ ô 「Liên kết riêng của tôi」 trên bảng.","ticketNow":"Vé hiện tại: đã dùng {used}/{limit} · còn {left}","nameNote":"Ở mục 「Biển tên cửa hàng / đội」 dưới bảng, nhập tên và liên kết rồi nhấn [🏷️ Lưu biển tên]. Nhấn nút dưới để đến ngay!","playbookNote":"Sau khi lưu biển tên, biểu ngữ quà VIP kèm tên cửa hàng hiện ở đầu màn hình cho khách vào qua liên kết của bạn, bằng 15 ngôn ngữ. Nhấn dưới để gắn ngay!","maxNote":"Chưa đến 33 — hiện bạn đang ở bước {limit} vé."},"nl":{"zero":"🎁 Je 3 cadeautickets zijn open! Stuur je link eerst naar 1 vriend via KakaoTalk en +10 (13 totaal) gaan direct open. Vraag me ook hoe je je shopnaambord instelt!","ready":"🎉 Gefeliciteerd! Een vriend heeft je cadeau ontvangen! Heb je nog meer mensen voor wie je het bedoelt? Zal ik <b>nu +10 tickets extra voor je openen?</b>","wait":"🏷️ Sla je shopnaambord (link) op en de volgende +10 tickets gaan direct open! Ze gaan ook open als er nog een vriend ontvangt.","next":"🔥 Je hebt al {limit} tickets gebruikt! Als je wilt, <b>open ik nu +10 extra (→{next})</b>.","max":"🏆 Je hebt alle 33 tickets geopend — Topambassadeur! Heel erg bedankt!","btnUp":"✨ Ja, open nu +10 extra","btnCopy":"🔗 Mijn persoonlijke link kopiëren","btnName":"🏷️ Naar het veld shopnaambord","btnUnlock":"🎁 Het cadeau van ₩0 ontvangen","notVip":"Open eerst het ₩0-cadeau! Druk op 「🎁 Het cadeau van ₩0 ontvangen」 en je 3 cadeautickets gaan direct open.","needRef":"Er heeft nog 0 vrienden ontvangen — het opent zodra 1 vriend via mijn link komt! Druk op de knop hieronder om je persoonlijke link te kopiëren.","needProgress":"De volgende +10 tickets openen als meer vrienden ontvangen of als je je shopnaambord opslaat.","upgNow":"Ik kan je nu +10 tickets extra openen! Druk op de knop hieronder.","upgNextNow":"Ik kan je nu +10 extra (→{next}) openen! Druk op de knop hieronder.","upgrading":"+10 tickets extra openen…","upgDone":"🎉 Je hebt nu {limit} tickets in totaal! Het is direct bijgewerkt op je bord!","upgFail":"Het lukte nu niet om te openen. Druk zometeen nog één keer.","copied":"🔗 Je persoonlijke link is gekopieerd! Stuur hem eerst naar 1 vriend via KakaoTalk.","copyFail":"Lukt kopiëren niet? Houd het veld 「Mijn persoonlijke link」 op het bord ingedrukt.","ticketNow":"Je tickets nu: {used} van {limit} gebruikt · {left} over","nameNote":"Vul in het vak 「Shop-/teambord」 onder het bord de naam en link in en druk op [🏷️ Naambord opslaan]. De knop hieronder brengt je er direct heen!","playbookNote":"Met het naambord verschijnt bovenaan het scherm van gasten via jouw link de VIP-cadeaubanner met je shopnaam — in 15 talen. Druk hieronder om het nu toe te voegen!","maxNote":"Nog niet bij 33 — je zit nu op de stap van {limit} tickets."}};
+  var FR = { ticket: null, dismissed: false, busy: false };
+  var nudgeEl = null, nudgeTxEl = null;
+  function frT() { return FR_L10N[LANG] || FR_L10N.en; }
+  function frUnlocked() {
+    try {
+      if (window.SEFRIEND_PAGE && typeof window.SEFRIEND_PAGE.isUnlocked === 'function' && window.SEFRIEND_PAGE.isUnlocked()) return true;
+      if (window.SEFriend && typeof window.SEFriend.vipToken === 'function' && window.SEFriend.vipToken()) return true;
+    } catch (e) {}
+    return false;
+  }
+  function frPageTicket() {
+    try { if (window.SEFRIEND_PAGE && typeof window.SEFRIEND_PAGE.ticket === 'function') return window.SEFRIEND_PAGE.ticket() || null; } catch (e) {}
+    return null;
+  }
+  function frTicket() { var t = frPageTicket() || FR.ticket; return (t && typeof t === 'object') ? t : null; }
+  /* 상태 종류 — locked(미해제) · zero(3장·0명) · ready(1명↑ 수령·+10 가능) · next(13/23장 단계·+10 가능) · wait(다음 단계 대기) · max(33장 완주) */
+  function frKind(t) {
+    if (!frUnlocked()) return 'locked';
+    if (!t) return 'unknown';
+    var stage = Number(t.stage) || 0, used = Number(t.usedCount) || 0;
+    if (stage >= 3) return 'max';
+    if (t.canUpgrade) return stage === 0 ? 'ready' : 'next';
+    if (stage === 0) return used >= 1 ? 'ready' : 'zero';
+    return 'wait';
+  }
+  function frNudgeText(kind, t) {
+    var L = frT(); t = t || frTicket() || {};
+    if (kind === 'zero') return L.zero;
+    if (kind === 'ready') return L.ready;
+    if (kind === 'wait') return L.wait;
+    if (kind === 'next') return L.next.replace('{limit}', String(t.limit || 13)).replace('{next}', String(t.nextLimit || 23));
+    if (kind === 'max') return L.max;
+    return '';
+  }
+  /* 💬 챗봇 런처 위 능동 말풍선 — 상태에 맞춰 먼저 말을 건다 */
+  function frSyncNudge() {
+    if (ROOM !== 'friends' || !nudgeEl) return;
+    var show = false, html = '', k = '';
+    try {
+      if (frUnlocked() && !FR.dismissed && panel && panel.hidden) {
+        var t = frTicket(); k = frKind(t);
+        html = frNudgeText(k, t);
+        if (html) show = true;
+      }
+    } catch (e) {}
+    if (show) { nudgeTxEl.innerHTML = html; nudgeEl.setAttribute('data-fr-kind', k); nudgeEl.hidden = false; }
+    else { nudgeEl.hidden = true; nudgeEl.removeAttribute('data-fr-kind'); }
+    try { queueMeasure(); } catch (e2) {}
+  }
+  function frRefreshRoot() {
+    if (panel && !panel.hidden && treePath.length === 0) renderRootView();
+  }
+  function frLoadState() {
+    if (ROOM !== 'friends') return;
+    try {
+      if (!window.SEFriend || typeof window.SEFriend.get !== 'function') return;
+      window.SEFriend.get('/friends/state?code=' + encodeURIComponent(window.SEFriend.code())).then(function (j) {
+        if (j && j.ok) { FR.ticket = j; frSyncNudge(); frRefreshRoot(); }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function frBind() {
+    if (ROOM !== 'friends') return;
+    try {
+      window.addEventListener('se-friend-ticket', function (ev) {
+        if (ev && ev.detail) FR.ticket = ev.detail;
+        frSyncNudge(); frRefreshRoot();
+      });
+    } catch (e) {}
+    frSyncNudge();
+    frLoadState();
+  }
+  /* 대화형 실행 버튼 — 답변 말풍선 바로 아래(상태별 안내 + 버튼) */
+  function frRepaint(wrap, tk) {
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    frPaintTicketBlock(wrap, tk);
+  }
+  function frAppendBot(html) { var m = addMsg(html, 'bot'); try { logTurn('assistant', plainOf(html)); } catch (e) {} scrollToMsg(m); return m; }
+  function frTicketBlock(tk) {
+    if (ROOM !== 'friends') return;
+    var wrap = el('div', 'sechat-blk sechat-fr-tk');
+    wrap.id = 'sechatFrTk';
+    wrap.setAttribute('data-tk', tk);
+    bodyEl.appendChild(wrap);
+    frPaintTicketBlock(wrap, tk);
+  }
+  function frPaintTicketBlock(wrap, tk) {
+    var L = frT();
+    var kind = frKind(frTicket());
+    if (kind === 'unknown') kind = 'zero';
+    var t = frTicket() || {};
+    var note = '', btns = [];
+    function B(label, fn) { btns.push({ label: label, fn: fn }); }
+    if (kind === 'locked') {
+      note = L.notVip;
+      B(L.btnUnlock, function () { runAct('room:gift'); });
+    } else if (tk === 'tk:more') {
+      if (kind === 'zero') { note = L.needRef; B(L.btnCopy, frDoCopy); }
+      else if (kind === 'ready') { note = L.upgNow; B(L.btnUp, function (b) { frDoUpgrade(wrap, b); }); B(L.btnCopy, frDoCopy); }
+      else if (kind === 'next') { note = L.upgNextNow.replace('{next}', String(t.nextLimit || 23)); B(L.btnUp, function (b) { frDoUpgrade(wrap, b); }); B(L.btnCopy, frDoCopy); }
+      else if (kind === 'wait') { note = L.needProgress; B(L.btnName, frGoNameplate); B(L.btnCopy, frDoCopy); }
+      else { note = L.max; B(L.btnCopy, frDoCopy); }
+    } else if (tk === 'tk:use') {
+      if (kind !== 'locked') note = L.ticketNow.replace('{limit}', String(t.limit || 3)).replace('{used}', String(t.usedCount || 0)).replace('{left}', String(t.remaining != null ? t.remaining : Math.max(0, (Number(t.limit) || 3) - (Number(t.usedCount) || 0))));
+      if (kind === 'ready' || kind === 'next') B(L.btnUp, function (b) { frDoUpgrade(wrap, b); });
+      B(L.btnCopy, frDoCopy);
+      B(L.btnName, frGoNameplate);
+    } else if (tk === 'tk:name') {
+      note = L.nameNote;
+      B(L.btnName, frGoNameplate);
+      if (kind === 'ready' || kind === 'next') B(L.btnUp, function (b) { frDoUpgrade(wrap, b); });
+      else B(L.btnCopy, frDoCopy);
+    } else if (tk === 'tk:playbook') {
+      note = L.playbookNote;
+      B(L.btnName, frGoNameplate);
+      if (kind === 'ready' || kind === 'next') B(L.btnUp, function (b) { frDoUpgrade(wrap, b); });
+      B(L.btnCopy, frDoCopy);
+    } else if (tk === 'tk:max') {
+      if (kind === 'max') { note = L.max; B(L.btnCopy, frDoCopy); }
+      else {
+        note = L.maxNote.replace('{limit}', String(t.limit || 3));
+        if (kind === 'ready' || kind === 'next') B(L.btnUp, function (b) { frDoUpgrade(wrap, b); });
+        else { B(L.btnCopy, frDoCopy); B(L.btnName, frGoNameplate); }
+      }
+    }
+    if (note) wrap.appendChild(el('div', 'sechat-fr-note', note));
+    if (btns.length) {
+      var acts = el('div', 'sechat-fr-acts');
+      for (var i = 0; i < btns.length; i++) {
+        (function (it, idx) {
+          var bt = el('button', 'sechat-fr-btn' + (idx === 0 ? ' primary' : ''));
+          bt.type = 'button';
+          bt.textContent = it.label;
+          bt.addEventListener('click', function () { it.fn(bt); });
+          acts.appendChild(bt);
+        })(btns[i], i);
+      }
+      wrap.appendChild(acts);
+    }
+  }
+  function frCopyFallback(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function frDoCopy() {
+    var L = frT();
+    var url = (window.SEFriend && typeof window.SEFriend.shareUrl === 'function') ? window.SEFriend.shareUrl() : '';
+    function say(ok) { frAppendBot(escapeHtml(ok ? L.copied : L.copyFail)); }
+    try {
+      if (window.SEFRIEND_PAGE && typeof window.SEFRIEND_PAGE.copyLink === 'function') {
+        window.SEFRIEND_PAGE.copyLink(function (ok) { say(!!ok); });
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText && url) {
+        navigator.clipboard.writeText(url).then(function () { say(true); }, function () { say(frCopyFallback(url)); });
+        return;
+      }
+      say(url ? frCopyFallback(url) : false);
+    } catch (e) { say(false); }
+  }
+  function frGoNameplate() {
+    closePanel();
+    try {
+      if (window.SEFRIEND_PAGE && typeof window.SEFRIEND_PAGE.focusNameplate === 'function') { window.SEFRIEND_PAGE.focusNameplate(); return; }
+      var inp = document.getElementById('spName');
+      var card = document.getElementById('ticketCard') || inp;
+      if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e1) {} }
+      if (inp) window.setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e2) {} }, 420);
+    } catch (e) {}
+  }
+  function frDoUpgrade(wrap, btn) {
+    if (FR.busy) return;
+    FR.busy = true;
+    var L = frT();
+    if (btn) { btn.disabled = true; btn.textContent = L.upgrading; }
+    var done = function (j) {
+      FR.busy = false;
+      if (j && j.ok) {
+        FR.ticket = j;
+        frSyncNudge();
+        var msg = L.upgDone.replace('{limit}', String(j.limit || ''));
+        if (Number(j.stage) >= 3) msg += ' ' + L.max;
+        frAppendBot(escapeHtml(msg));
+        frRepaint(wrap, 'tk:more');
+        return;
+      }
+      var err = (j && j.error) || '';
+      if (j && j.limit) { FR.ticket = j; frSyncNudge(); }
+      if (err === 'need_referral') frAppendBot(escapeHtml(L.needRef));
+      else if (err === 'need_progress') frAppendBot(escapeHtml(L.needProgress));
+      else if (err === 'max_stage') frAppendBot(escapeHtml(L.max));
+      else frAppendBot(escapeHtml(L.upgFail));
+      frRepaint(wrap, 'tk:more');
+    };
+    try {
+      if (window.SEFRIEND_PAGE && typeof window.SEFRIEND_PAGE.upgrade === 'function') {
+        window.SEFRIEND_PAGE.upgrade().then(done, function () { done(null); });
+        return;
+      }
+      var code = (window.SEFriend && window.SEFriend.code) ? window.SEFriend.code() : '';
+      var t = frTicket() || {};
+      window.SEFriend.post('/friends/upgrade', { code: code, sponsorName: t.sponsorName || '', sponsorUrl: t.sponsorUrl || '' }).then(done, function () { done(null); });
+    } catch (e) { done(null); }
   }
 
 
@@ -542,7 +759,21 @@
     '.sechat-root[data-room] .sechat-leadsum{background:var(--scr-inp);border-color:var(--scr-line);color:var(--scr-ink)}' +
     '.sechat-root[data-room] .sechat-leadcp{border-color:var(--scr-chipb);background:var(--scr-chip);color:var(--scr-ink)}' +
     '.sechat-root[data-room] .sechat-leadbtn{background:linear-gradient(135deg,var(--scr-me1),var(--scr-me2));border-color:var(--scr-acc);color:var(--scr-me-ink)}' +
-    '@media (max-width:600px){.sechat-root[data-room] .sechat-fab{right:12px;min-height:44px;padding:4px 13px 4px 4px;gap:7px}.sechat-root[data-room] .sechat-fab-ic{width:32px;height:32px;font-size:16px}.sechat-root[data-room] .sechat-fab-tx{font-size:11.5px;max-width:min(206px,calc(100vw - 100px))}}';
+    '@media (max-width:600px){.sechat-root[data-room] .sechat-fab{right:12px;min-height:44px;padding:4px 13px 4px 4px;gap:7px}.sechat-root[data-room] .sechat-fab-ic{width:32px;height:32px;font-size:16px}.sechat-root[data-room] .sechat-fab-tx{font-size:11.5px;max-width:min(206px,calc(100vw - 100px))}}' +
+    '.sechat-root[data-room="friends"] .sechat-nudge{position:fixed;right:12px;bottom:calc(var(--sechat-bottom,24px) + env(safe-area-inset-bottom,0px) + 54px);z-index:90;pointer-events:auto;display:flex;align-items:flex-start;gap:2px;max-width:min(302px,calc(100vw - 24px));padding:10px 6px 10px 12px;border-radius:14px;border:1px solid var(--scr-fabb);background:linear-gradient(135deg,var(--scr-fab1),var(--scr-fab2));color:var(--scr-fab-ink);box-shadow:0 12px 28px rgba(5,28,22,.34);font-family:inherit;font-size:12px;font-weight:700;line-height:1.45;text-align:start;animation:seNudgeIn .22s ease-out}' +
+    '.sechat-root[data-room="friends"] .sechat-nudge[hidden]{display:none}' +
+    '@keyframes seNudgeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}' +
+    '.sechat-root[data-room="friends"] .sechat-nudge-main{flex:1 1 auto;min-width:0;display:block;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}' +
+    '.sechat-root[data-room="friends"] .sechat-nudge-main:focus-visible{outline:2px solid var(--scr-acc);outline-offset:2px;border-radius:8px}' +
+    '.sechat-root[data-room="friends"] .sechat-nudge-tx{display:block;word-break:keep-all;overflow-wrap:anywhere}' +
+    '.sechat-root[data-room="friends"] .sechat-nudge b{color:var(--scr-acc);font-weight:900}' +
+    '.sechat-root[data-room="friends"] .sechat-nudge-x{flex:0 0 auto;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:999px;background:rgba(0,0,0,.12);color:inherit;font-size:11px;line-height:1;cursor:pointer;opacity:.85}' +
+    '.sechat-root[data-room="friends"] .sechat-fr-note{max-width:94%;padding:9px 11px;border-radius:14px;border:1px solid var(--scr-botb);background:var(--scr-bot);color:var(--scr-ink);font-size:12.5px;line-height:1.58;word-break:keep-all;overflow-wrap:anywhere}' +
+    '.sechat-root[data-room="friends"] .sechat-fr-note b{color:var(--scr-acc)}' +
+    '.sechat-root[data-room="friends"] .sechat-fr-acts{display:flex;flex-direction:column;gap:6px;max-width:94%}' +
+    '.sechat-root[data-room="friends"] .sechat-fr-btn{display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border-radius:12px;border:1px solid var(--scr-chipb);background:var(--scr-chip);color:var(--scr-ink);font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.3;text-align:center;cursor:pointer}' +
+    '.sechat-root[data-room="friends"] .sechat-fr-btn.primary{background:var(--scr-acc);border-color:var(--scr-acc);color:var(--scr-acc-ink)}' +
+    '.sechat-root[data-room="friends"] .sechat-fr-btn:disabled{opacity:.6}';
 
   /* ── 상태 ─────────────────────────────────────────────── */
   var root, fab, panel, bodyEl, crumbEl, lastLang = LANG;
@@ -695,6 +926,26 @@
 
     root.appendChild(fab);
     root.appendChild(panel);
+    if (ROOM === 'friends') {
+      nudgeEl = el('div', 'sechat-nudge se-chat-nudge');
+      nudgeEl.id = 'sechatNudge';
+      nudgeEl.hidden = true;
+      var nudgeMain = el('button', 'sechat-nudge-main');
+      nudgeMain.type = 'button';
+      nudgeMain.id = 'sechatNudgeMain';
+      nudgeTxEl = el('span', 'sechat-nudge-tx');
+      nudgeTxEl.id = 'sechatNudgeTx';
+      nudgeMain.appendChild(nudgeTxEl);
+      nudgeMain.addEventListener('click', function () { openPanel(); });
+      var nudgeX = el('button', 'sechat-nudge-x', '✕');
+      nudgeX.type = 'button';
+      nudgeX.id = 'sechatNudgeClose';
+      try { nudgeX.setAttribute('aria-label', getContent().close || 'Close'); } catch (eNc) {}
+      nudgeX.addEventListener('click', function (ev) { if (ev) ev.stopPropagation(); FR.dismissed = true; nudgeEl.hidden = true; try { queueMeasure(); } catch (eQ) {} });
+      nudgeEl.appendChild(nudgeMain);
+      nudgeEl.appendChild(nudgeX);
+      root.appendChild(nudgeEl);
+    }
     document.body.appendChild(root);
 
     document.addEventListener('keydown', function (ev) {
@@ -954,7 +1205,12 @@
     var a = askT();
     var rd = ROOM ? roomData() : null;
     var vp = ROOM ? isFriendVip() : false;
-    var hello = addMsg(rd ? ((vp && rd.vipGreet) ? rd.vipGreet : rd.greet) : a.greet, 'bot');
+    var helloHtml = rd ? ((vp && rd.vipGreet) ? rd.vipGreet : rd.greet) : a.greet;
+    if (ROOM === 'friends' && rd) {
+      var frn = frNudgeText(frKind(frTicket()), frTicket());
+      if (frn) helloHtml = escapeHtml(rd.greet) + '<br><br>' + frn;
+    }
+    var hello = addMsg(helloHtml, 'bot');
     hello.className += ' sechat-msg--hello';
     if (root) { root.setAttribute('data-root', '1'); root.removeAttribute('data-active'); }
     crumbs();
@@ -1037,7 +1293,9 @@
       } else {
         var msgL = addMsg('<span class="sechat-leaf-t">' + escapeHtml(n.t) + '</span><br>' + n.b, 'bot');
         logTurn('assistant', plainOf(n.t + ' ' + n.b));
-        if (n.cta || ROOM) {
+        var _frTk = (ROOM === 'friends' && n.cta && typeof n.cta.act === 'string' && n.cta.act.indexOf('tk:') === 0) ? n.cta.act : '';
+        if (_frTk) { frTicketBlock(_frTk); }
+        else if (n.cta || ROOM) {
           var acts = el('div', 'sechat-blk sechat-acts');
           if (n.cta && n.cta.href) {
             var a = el('a', 'sechat-act primary');
@@ -1726,6 +1984,7 @@
     aiStep = 0;
     renderRootOptions();
     paintChrome();
+    frSyncNudge();
     try { var first = bodyEl.querySelector('.sechat-chip'); if (first) first.focus({ preventScroll: true }); } catch (e) {}
   }
   function closePanel() {
@@ -1734,6 +1993,7 @@
     fab.setAttribute('aria-expanded', 'false');
     fab.style.display = '';
     window.setTimeout(dodgeFab, 60);
+    frSyncNudge();
   }
 
   /* ── Tawk.to 실시간 채팅 (지연 로드 + 기본 런처 숨김) ── */
@@ -1853,8 +2113,11 @@
     if (panel && !panel.hidden) return;
     var vw = window.innerWidth || document.documentElement.clientWidth || 0;
     var vh = window.innerHeight || document.documentElement.clientHeight || 0;
-    var fabH = fab.offsetHeight || 44;
+    var nudgeNode = (root && root.querySelector) ? root.querySelector('#sechatNudge') : null;
+    var nudgeOn = !!(nudgeNode && !nudgeNode.hidden);
+    var fabH = (fab.offsetHeight || 44) + (nudgeOn ? (nudgeNode.offsetHeight + 8) : 0);
     var fabW = fab.offsetWidth || 95;
+    if (nudgeOn) fabW = Math.max(fabW, nudgeNode.offsetWidth || 0);
     var right = parseFloat(window.getComputedStyle(fab).right) || 12;
     var x2 = vw - right;
     var x1 = x2 - fabW;
@@ -1993,6 +2256,7 @@
     build();
     paintChrome();
     watchBars();
+    frBind();
     if (pendingOpen) { pendingOpen = false; openPanel(); }
 
     // 파트너 페이지(15개국어 전환) 등: 페이지 언어가 바뀌면 즉시 다시 그린다
