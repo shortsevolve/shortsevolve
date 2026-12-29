@@ -32,15 +32,15 @@
   /* 하이브리드 채팅방(_wip_v2/live/) — 기본 크림 골드 + 4색 테마(연한 그린·딥 그린·크림 골드·연한 핑크)
      기존 /live/ 색 체계 그대로 + AI↔사장님 스위치 · 무전기(🎙️/🔊) · QR 모달 */
   :root, html[data-theme="cream"]{
-    --bg:#FBF5E8; --bg2:#F6ECD7; --glow:#F8E8C8; --panel:#FFFDF7; --ink:#2B2113; --muted:#7A6440; --faint:#9C8A6A;
+    --bg:#FBF5E8; --bg2:#F6ECD7; --glow:#F8E8C8; --panel:#FFFDF7; --ink:#2B2113; --muted:#7A6440; --faint:#786A50;
     --line:rgba(140,98,24,.2); --brand:#8C6218; --brand2:#A8792A; --mint:#C8963E; --gold:#E5C76B;
     --me1:#8C6218; --me2:#C8963E; --me-ink:#FFFBF0; --me-tr:rgba(255,248,232,.88); --other:#FFFDF8;
-    --hd1:#6F4C12; --hd2:#8C6218; --hd3:#B3872F; --hd-ink:#FFF8E8; --hd-sub:#F3E2BC; --hd-st:#F0DFBB; --pair-ink:#FFF6DF;
+    --hd1:#6F4C12; --hd2:#6F4C12; --hd3:#7E570F; --hd-ink:#FFF8E8; --hd-sub:#F3E2BC; --hd-st:#F0DFBB; --pair-ink:#FFF6DF;
     --dot:#B9A47C; --dot-on:#F2D489;
     --sys-ink:#7A5514; --sys-bg:rgba(140,98,24,.1);
-    --tr-ink:#8A6D3B; --tr-line:rgba(140,98,24,.18);
+    --tr-ink:#7F6335; --tr-line:rgba(140,98,24,.18);
     --lg-bg:rgba(140,98,24,.12); --lg-ink:#7A5514;
-    --ctl-bg:#FFFDF7; --mic-bg:#FBF3E2; --inp-ink:#2B2113; --ph:#9C8A6A; --focus:rgba(200,150,62,.22);
+    --ctl-bg:#FFFDF7; --mic-bg:#FBF3E2; --inp-ink:#2B2113; --ph:#786A50; --focus:rgba(200,150,62,.22);
     --lgb-sel-bg:#FBF3E2; --lgb-sel-ink:#7A5514; --rtl:ltr;
     --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans Thai","Noto Sans Arabic","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   }
@@ -83,7 +83,7 @@
   /* 2026-12-28 — 4색 테마 스위치를 /check/·크리스탈 명함과 같은 원형 구슬 4개로(글자 라벨 없음 · aria-label만) */
   .thbar{flex:0 0 auto;display:flex;justify-content:center;align-items:center;padding:7px 10px 5px;background:var(--bg);overflow:visible}
   .thpill{display:inline-flex;align-items:center;justify-content:center;gap:11px;flex-wrap:nowrap;padding:5px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px rgba(11,59,46,.08),inset 0 1px 0 rgba(255,255,255,.55)}
-  .thbtn{position:relative;display:inline-block;flex:0 0 auto;width:26px;height:26px;min-height:26px;margin:0;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:var(--bead-bg,none);box-shadow:0 3px 8px rgba(0,0,0,.16),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.12);font-size:0;line-height:0;color:transparent;cursor:pointer;-webkit-appearance:none;appearance:none;overflow:visible;transition:transform .16s ease,box-shadow .16s ease}
+  .thbtn{position:relative;display:inline-block;flex:0 0 auto;width:36px;height:36px;min-height:36px;margin:0;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:var(--bead-bg,none);box-shadow:0 3px 8px rgba(0,0,0,.16),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.12);font-size:0;line-height:0;color:transparent;cursor:pointer;-webkit-appearance:none;appearance:none;overflow:visible;transition:transform .16s ease,box-shadow .16s ease}
   .thbtn i,.thbtn span{display:none}
   .thbtn[data-theme-btn="light"]{--bead-bg:linear-gradient(140deg,#EAF8F1,#8FE0BE 55%,#9FD4FF)}
   .thbtn[data-theme-btn="deep"]{--bead-bg:linear-gradient(140deg,#0E6B52,#052019 55%,#0B4E5A)}
@@ -93,7 +93,7 @@
   .thbtn:active{transform:scale(.96)}
   .thbtn[aria-pressed="true"]{border-color:#fff;background:var(--bead-bg,none);box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--me2),0 4px 12px rgba(0,0,0,.16)}
   .thbtn:focus-visible{outline:2px solid var(--me2);outline-offset:3px}
-  @media(max-width:380px){.thpill{gap:9px;padding:5px 12px}.thbtn{width:24px;height:24px;min-height:24px}}
+  @media(max-width:380px){.thpill{gap:9px;padding:5px 12px}.thbtn{width:36px;height:36px;min-height:36px}}
   @media(prefers-reduced-motion:reduce){.thbtn{transition:none}}
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -117,8 +117,8 @@
   .hd .hdin{min-width:0;flex:1 1 auto}
   .hd .nm{font-weight:800;font-size:15.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hd .sb{margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--hd-sub)}
-  .hd .pair{font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.17);color:var(--pair-ink)}
-  .hd .mstat{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.2);color:var(--pair-ink);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hd .pair{font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.18);color:var(--pair-ink)}
+  .hd .mstat{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.2);color:var(--pair-ink);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hd .st{flex:0 0 auto;display:flex;align-items:center;gap:5px;font-size:11px;color:var(--hd-st)}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--dot)}
   .dot.on{background:var(--dot-on);box-shadow:0 0 0 3px rgba(242,212,137,.3)}
@@ -174,7 +174,7 @@
   .row .meta{margin-top:4px;padding:0 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;color:var(--faint)}
   .row.me .meta{justify-content:flex-end}
   .row .meta .who{font-weight:800;color:var(--tr-ink)}
-  .listen{flex:0 0 auto;padding:1px 8px;border:1px solid var(--line);border-radius:999px;background:var(--ctl-bg);color:var(--brand);font-family:inherit;font-size:10.5px;font-weight:800;line-height:1.55;cursor:pointer;white-space:nowrap}
+  .listen{flex:0 0 auto;display:inline-flex;align-items:center;min-height:36px;padding:1px 10px;border:1px solid var(--line);border-radius:999px;background:var(--ctl-bg);color:var(--brand);font-family:inherit;font-size:10.5px;font-weight:800;line-height:1.55;cursor:pointer;white-space:nowrap}
   .listen:active{background:var(--lgb-sel-bg)}
   .row.failed .bub{opacity:.55}
 
@@ -315,9 +315,9 @@
   .cmp-row:first-child{border-top:0}
   .cmp-row.cmp-head{background:var(--bg2)}
   .cmp-m{display:flex;align-items:center;padding:8px;background:var(--bg2);color:var(--brand);font-size:11px;font-weight:850;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
-  .cmp-head .cmp-m{color:var(--muted);font-size:9.5px;font-weight:800}
+  .cmp-head .cmp-m{color:var(--muted);font-size:11px;font-weight:800}
   .cmp-c{padding:8px;border-inline-start:1px solid var(--line);font-size:10px;line-height:1.45;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
-  .cmp-head .cmp-c{display:flex;align-items:center;font-size:9.5px;font-weight:800;line-height:1.3;color:var(--muted)}
+  .cmp-head .cmp-c{display:flex;align-items:center;font-size:11px;font-weight:800;line-height:1.3;color:var(--muted)}
   .cmp-c.is-our{background:var(--lgb-sel-bg);color:var(--brand);font-weight:800}
   .cmp-head .cmp-c.is-our{color:var(--brand);font-weight:900}
   .cmp-l{display:none}
@@ -658,7 +658,7 @@
 
 <footer class="lfoot" aria-label="footer">
   <a id="lfHome" href="/" data-i18n="lfHome">쇼츠 에볼브 홈</a><span aria-hidden="true">·</span><a id="lfTerms" href="/terms/" data-i18n="lfTerms">이용약관</a><span aria-hidden="true">·</span><a id="lfPrivacy" href="/privacy/" data-i18n="lfPrivacy">개인정보처리방침</a>
-  <p class="lf-biz notranslate" translate="no">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · shortsevolve.ai@gmail.com</p>
+  <p class="lf-biz notranslate" translate="no" data-i18n="lfBiz">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 주소 서울특별시 송파구 중대로 80, 2층 (문정동, 롯데마트 송파점) · 연락처 010-3358-0158 (+82-10-3358-0158) · shortsevolve.ai@gmail.com</p>
 </footer>
 
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->

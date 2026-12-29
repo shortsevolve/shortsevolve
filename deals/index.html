@@ -39,7 +39,7 @@
   .lang select option{color:#0B1210; background:#FFFFFF;}
   .thbar{display:flex; justify-content:center; align-items:center; padding:10px 10px 2px;}
   .thpill{display:inline-flex; align-items:center; justify-content:center; gap:11px; flex-wrap:nowrap; padding:5px 14px; border-radius:999px; background:var(--card); border:1px solid var(--line); box-shadow:0 6px 18px rgba(0,0,0,.12);}
-  .thbtn{position:relative; display:inline-block; flex:0 0 auto; width:26px; height:26px; border-radius:50%; border:2px solid rgba(255,255,255,.9); background:var(--bead-bg,none); box-shadow:0 3px 8px rgba(0,0,0,.16), inset 0 2px 3px rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.12); transition:transform .16s ease;}
+  .thbtn{position:relative; display:inline-block; flex:0 0 auto; width:36px; height:36px; border-radius:50%; border:2px solid rgba(255,255,255,.9); background:var(--bead-bg,none); box-shadow:0 3px 8px rgba(0,0,0,.16), inset 0 2px 3px rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.12); transition:transform .16s ease;}
   .thbtn[data-theme-btn="light"]{--bead-bg:linear-gradient(140deg,#EAF8F1,#8FE0BE 55%,#9FD4FF);}
   .thbtn[data-theme-btn="deep"]{--bead-bg:linear-gradient(140deg,#0E6B52,#052019 55%,#0B4E5A);}
   .thbtn[data-theme-btn="cream"]{--bead-bg:linear-gradient(140deg,#FBF4E3,#E5C76B 55%,#C8963E);}
@@ -69,7 +69,7 @@
   .foot .sep{opacity:.45; margin:0 4px;}
   .foot .biz{margin-top:4px; font-size:10.5px;}
   html[dir="rtl"] .desc, html[dir="rtl"] .note, html[dir="rtl"] .seller p{text-align:right;}
-  @media(max-width:380px){ .thpill{gap:9px; padding:5px 12px;} .thbtn{width:24px; height:24px;} .card{padding:14px 12px;} .bn{font-size:11.5px;} .lang select{max-width:80px; padding:6px 19px 6px 8px; font-size:10px;} }
+  @media(max-width:380px){ .thpill{gap:9px; padding:5px 12px;} .thbtn{width:36px; height:36px;} .card{padding:14px 12px;} .bn{font-size:11.5px;} .lang select{max-width:80px; padding:6px 19px 6px 8px; font-size:10px;} }
 </style>
 </head>
 <body>
@@ -148,7 +148,7 @@
   <footer class="foot">
     <p><span class="notranslate" translate="no">© 2026 SHORTS EVOLVE</span> · <span class="notranslate" translate="no">shortsevolve.ai@gmail.com</span></p>
     <p><a href="/" data-i18n="footHome">쇼츠 에볼브 홈</a><span class="sep" aria-hidden="true">·</span><a href="/terms/" data-i18n="footTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a></p>
-    <p class="biz notranslate" translate="no">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655</p>
+    <p class="biz notranslate" translate="no" data-i18n="footBiz">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 주소 서울특별시 송파구 중대로 80, 2층 (문정동, 롯데마트 송파점) · 연락처 010-3358-0158 (+82-10-3358-0158) · shortsevolve.ai@gmail.com</p>
   </footer>
 </main>
 

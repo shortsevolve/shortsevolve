@@ -61,8 +61,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   html[data-theme="light"]{
     --bg1:#ECF9F3; --bg2:#D6F0E4; --bg3:#C9EBF3;
     --aur1:#63DDB4; --aur2:#93D2FF; --aur3:#C7F3DC;
-    --ink:#0B2A22; --ink2:#33574C; --muted:#5E7C72; --faint:#86A299;
-    --accent:#0E8A63; --accent2:#14AD7C; --on-accent:#FFFFFF;
+    --ink:#0B2A22; --ink2:#33574C; --muted:#455F57; --faint:#4F625C;
+    --accent:#086B4E; --accent2:#14AD7C; --on-accent:#FFFFFF;
     --glass: rgba(255,255,255,.50); --glass-2: rgba(255,255,255,.22);
     --glass-brd: rgba(255,255,255,.78);
     --chip: rgba(255,255,255,.55); --chip-brd: rgba(255,255,255,.8);
@@ -265,7 +265,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .btn-mini:active{ transform: scale(.97); }
   .langs{ max-width: var(--maxw); margin: 0 auto; display: flex; gap: 6px; overflow-x: auto; padding: 0 14px 9px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .langs::-webkit-scrollbar{ display: none; }
-  .lchip{ flex: none; border: 1px solid var(--chip-brd); background: var(--chip); color: var(--ink2); border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; line-height: 1.2; }
+  .lchip{ flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; border: 1px solid var(--chip-brd); background: var(--chip); color: var(--ink2); border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; line-height: 1.2; }
   .lchip[aria-pressed="true"]{ background: var(--accent); color: var(--on-accent); border-color: transparent; box-shadow: 0 4px 14px var(--glow); }
 
   /* ── 본문 ── */
@@ -273,7 +273,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* 테마 4색 스위처 */
   .themebar{ display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 0 12px; }
-  .tswatch{ width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); padding: 0; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.14); position: relative; }
+  .tswatch{ width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); padding: 0; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.14); position: relative; }
   .tswatch[aria-pressed="true"]{ outline: 2px solid var(--accent); outline-offset: 2px; }
   .tswatch.t-light{ background: linear-gradient(140deg, #EAF8F1, #8FE0BE 55%, #9FD4FF); }
   .tswatch.t-deep{ background: linear-gradient(140deg, #0E6B52, #052019 55%, #0B4E5A); }
@@ -550,7 +550,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
      · 버튼 OFF(기본 card)면 지금의 일반형 그대로 — 배열과 배경만 전환한다
      ══════════════════════════════════════════════════════════════ */
   .themebar{ flex-wrap: wrap; row-gap: 6px; }
-  .fsbtn{ display: inline-flex; align-items: center; gap: 3px; flex: none; border-radius: 999px; padding: 6px 12px 6px 9px; font-size: 12px; font-weight: 800; line-height: 1.2; white-space: nowrap; cursor: pointer; color: var(--accent); background: var(--act-bg); border: 1.5px solid var(--accent); box-shadow: 0 4px 14px var(--glow), inset 0 1px 0 rgba(255,255,255,.65); }
+  .fsbtn{ display: inline-flex; align-items: center; justify-content: center; min-height: 36px; gap: 3px; flex: none; border-radius: 999px; padding: 6px 12px 6px 9px; font-size: 12px; font-weight: 800; line-height: 1.2; white-space: nowrap; cursor: pointer; color: var(--accent); background: var(--act-bg); border: 1.5px solid var(--accent); box-shadow: 0 4px 14px var(--glow), inset 0 1px 0 rgba(255,255,255,.65); }
   .fsbtn .fs-spark{ font-size: 12px; line-height: 1; }
   .fsbtn:active{ transform: scale(.96); }
   .fsbtn[aria-pressed="true"]{ background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); border-color: transparent; box-shadow: 0 6px 18px var(--glow), 0 0 0 2px var(--bg1), 0 0 0 3.5px var(--accent), inset 0 1px 0 rgba(255,255,255,.4); }
@@ -684,7 +684,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* ══ 2026-12-27 업그레이드: [📤 보내기] · ≡ 햄버거 메뉴 · PWA 설치 · 🔇/🔊 소리 · 3단계/가격 안내 ══ */
   .top-acts{ display: flex; align-items: center; gap: 6px; flex: none; }
-  .btn-share{ flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 6px 12px 6px 10px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 16px var(--glow), inset 0 1px 0 rgba(255,255,255,.32); }
+  .btn-share{ flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 6px 12px 6px 10px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 16px var(--glow), inset 0 1px 0 rgba(255,255,255,.32); }
   .btn-share:active{ transform: scale(.96); }
   .btn-share .bs-ic{ font-size: 13px; line-height: 1; }
   .ham-btn{ flex: none; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid var(--glass-brd); background: var(--act-bg); color: var(--act-ink); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.6); }
@@ -1152,7 +1152,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 <!-- ══ 공통 푸터 — 사업자 정보 · 약관 · 개인정보 (2026-12-28) ══ -->
 <footer class="cfoot" aria-label="footer">
   <p class="cf-links"><a href="/" data-i18n="footHome">쇼츠 에볼브 홈</a><span aria-hidden="true">·</span><a href="/terms/" data-i18n="footTerms">이용약관</a><span aria-hidden="true">·</span><a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a></p>
-  <p class="cf-biz notranslate" translate="no">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · shortsevolve.ai@gmail.com</p>
+  <p class="cf-biz notranslate" translate="no" data-i18n="footBiz">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 주소 서울특별시 송파구 중대로 80, 2층 (문정동, 롯데마트 송파점) · 연락처 010-3358-0158 (+82-10-3358-0158) · shortsevolve.ai@gmail.com</p>
 </footer>
 
 <!-- ══ 내 명함 만들기 / 수정하기 시트 ══ -->
