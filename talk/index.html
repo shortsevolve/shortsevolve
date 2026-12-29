@@ -138,6 +138,10 @@
   .ambbar-btn{width:100%;min-height:38px;padding:6px 12px;border:0;border-radius:12px;background:linear-gradient(135deg,#FFE9A8,#FFD35E);color:#5A3E00;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 12px rgba(216,166,0,.25)}
   html[data-client] .ambbar{display:none !important}
   /* 🎁 친구 VIP(0원 선물) 전용 상단 안내 바 — 손님 화면에서만, 유료 금액 대신 내 채팅 링크 바로 발급 */
+  /* ── 🏪 내 이름 박힌 체험 바 — ?brand= 즉시 체험 손님 (2026-12-29 · #133085) ── */
+  .brandbar{flex:0 0 auto;display:flex;padding:6px 10px 2px;background:var(--bg)}
+  .brandbar[hidden]{display:none}
+  .brandbar-tx{width:100%;padding:7px 12px;border-radius:12px;background:var(--panel);border:1px dashed var(--line);color:var(--brand);font-size:12px;font-weight:850;line-height:1.45;text-align:center;word-break:keep-all}
   .vipbar{flex:0 0 auto;display:flex;padding:6px 10px 2px;background:var(--bg)}
   .vipbar[hidden]{display:none}
   .vipbar-btn{width:100%;min-height:38px;padding:6px 12px;border:0;border-radius:12px;background:linear-gradient(135deg,#FFE9A8,#FFD35E);color:#5A3E00;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 12px rgba(216,166,0,.25);word-break:keep-all}
@@ -374,6 +378,8 @@
     <div class="ambbar" id="ambBar" hidden><button type="button" class="ambbar-btn" id="ambBtn" hidden></button></div>
     <!-- 🎁 친구 VIP(0원 선물) 상단 안내 바 — ?vip=friend/공용 VIP 손님에게만 · 1클릭 내 채팅 링크 발급 -->
     <div class="vipbar" id="vipBar" hidden><button type="button" class="vipbar-btn" id="vipBarBtn" hidden></button></div>
+    <!-- 🏪 내 이름 박힌 체험 바 — ?brand= 즉시 체험 손님에게만 (2026-12-29 · #133085) -->
+    <div class="brandbar" id="brandBar" hidden><span class="brandbar-tx" id="brandBarTx"></span></div>
 
     <div class="msgs" id="msgs" aria-live="polite"></div>
     <div class="typingbar" id="typingBar" hidden></div>
@@ -586,6 +592,11 @@
   var CLIENT = String(params.get('client') || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '').slice(0, 24);
   /* 2026-12-29 · 고객사 전용 모드(?client=<고객사>) 일반화 — 온꿈(onkkum) 뿐 아니라 nsakib 등 모든 고객사에 적용
      · siteId=client · 결제 배너·앰배서더 바·완료 링크 카드 숨김 · 고객사 페이지에서는 preview/demo ownerUrl 미제공 */
+  /* 🏪 내 이름 박힌 체험(?brand= / ?name= — /friends/ 즉시 체험에서 넘어옴 · 2026-12-29 · #133085)
+     · 상호를 방 이름(name)으로 만들고, 채팅 화면 상단에 「{상호} 님 · 15개국어 통역 체험 중」 바를 띄운다
+     · client= 와 달리 고객사 전용 모드가 아니라 손님 체험 화면 그대로 쓴다 */
+  var BRAND = '';
+  try { BRAND = String(params.get('brand') || params.get('name') || '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); } catch (e) {}
   var IS_ONKKUM = CLIENT === 'onkkum';
   var SITE_ID = CLIENT || 'shortsevolve';
   /* 관리자·회장님 테스트용에만 [👤 사장님 화면] 체험 버튼 허용 — 일반 손님에게는 사장님 토큰(ownerUrl)을 내려받지 않는다 */
@@ -632,6 +643,7 @@
     var parts = [], k;
     for (k in obj) if (Object.prototype.hasOwnProperty.call(obj, k) && obj[k] != null && obj[k] !== '') parts.push(k + '=' + enc(obj[k]));
     if (S.fromCard) parts.push('fromCard=' + enc(S.fromCard));
+    if (BRAND) parts.push('brand=' + enc(BRAND));
     if (CLIENT) parts.push('client=' + enc(CLIENT));
     if (DEMO) parts.push('demo=1');
     return parts.length ? ('?' + parts.join('&')) : '';
@@ -867,6 +879,8 @@
   /* ?vip=friend 첫 입장 — 완료 화면을 한 번만 자동으로 열어 링크를 바로 받게 한다 */
   function autoShowFriendVipDone() {
     if (CLIENT || S.role === 'owner') return;
+    /* 🏪 ?brand= 즉시 체험으로 들어온 손님 — 링크 발급 모달을 띄우지 않고 바로 채팅 체험 화면을 보여 준다 (2026-12-29 · #133085) */
+    if (BRAND) return;
     try { if (sessionStorage.getItem('se_vip_talk_autoshown') === '1') return; sessionStorage.setItem('se_vip_talk_autoshown', '1'); } catch (e) {}
     openFriendVipDone();
   }
@@ -978,7 +992,7 @@
     if (saved && saved.roomId && saved.ownerUrl && saved.customerUrl && saved.lang === S.selLang && Date.now() - (saved.ts || 0) < 30 * 24 * 3600 * 1000) { fill(saved); return; }
     if (myLinksBusy) return;
     myLinksBusy = true;
-    fetch(API + '/live/room', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: S.selLang, name: '', siteId: SITE_ID, hybrid: true, preview: true }) })
+    fetch(API + '/live/room', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: S.selLang, name: BRAND || '', siteId: SITE_ID, hybrid: true, preview: true }) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         myLinksBusy = false;
@@ -1016,6 +1030,29 @@
     return 'en';
   }
 
+  var BRAND_STR = {
+    ko: '🏪 {name} 님 · 내 이름으로 15개국어 통역 채팅 체험 중',
+    en: '🏪 {name} · trying the 15-language interpreter chat in your name',
+    ja: '🏪 {name} さん · あなたの名前で15言語の通訳チャットを体験中',
+    zh: '🏪 {name} · 正在用您的名字体验15种语言翻译聊天',
+    es: '🏪 {name} · probando el chat intérprete en 15 idiomas con su nombre',
+    fr: '🏪 {name} · vous essayez le chat interprète en 15 langues à votre nom',
+    hi: '🏪 {name} · अपने नाम से 15-भाषा दुभाषिया चैट आज़मा रहे हैं',
+    de: '🏪 {name} · du testest den 15-Sprachen-Dolmetscher-Chat mit deinem Namen',
+    ar: '🏪 {name} · تجرّب محادثة الترجمة بـ15 لغة باسمك',
+    pt: '🏪 {name} · testando o chat intérprete em 15 idiomas com o seu nome',
+    it: '🏪 {name} · stai provando la chat interprete in 15 lingue con il tuo nome',
+    th: '🏪 {name} · กำลังทดลองแชทแปลภาษา 15 ภาษาด้วยชื่อของคุณ',
+    id: '🏪 {name} · mencoba chat penerjemah 15 bahasa dengan nama Anda',
+    vi: '🏪 {name} · đang dùng thử chat phiên dịch 15 ngôn ngữ với tên của bạn',
+    nl: '🏪 {name} · je probeert de 15-talige tolkchat met je naam'
+  };
+  function paintBrandBar() {
+    var bar = $('brandBar'); if (!bar) return;
+    if (!BRAND || S.role === 'owner' || CLIENT) { bar.hidden = true; return; }
+    $('brandBarTx').textContent = (BRAND_STR[UI] || BRAND_STR.en).replace('{name}', BRAND);
+    bar.hidden = false;
+  }
   function applyI18n() {
     document.documentElement.lang = UI;
     document.documentElement.dir = (UI === 'ar') ? 'rtl' : 'ltr';
@@ -1058,8 +1095,9 @@
     if (thBar) { thBar.setAttribute('aria-label', t('th.aria')); var thSps = thBar.querySelectorAll('[data-th]'); for (var thi = 0; thi < thSps.length; thi++) { thSps[thi].textContent = t('th.' + thSps[thi].getAttribute('data-th')); thSps[thi].parentNode.setAttribute('aria-label', t('th.' + thSps[thi].getAttribute('data-th'))); thSps[thi].parentNode.setAttribute('title', t('th.' + thSps[thi].getAttribute('data-th'))); } }
     var lfMap = { lfHome: '/', lfTerms: '/terms/', lfPrivacy: '/privacy/' };
     for (var lfK in lfMap) { var lfEl = $(lfK); if (lfEl) lfEl.setAttribute('href', UI === 'ko' ? lfMap[lfK] : (lfMap[lfK] + '?lang=' + UI)); }
-    if (S.role) document.title = (S.role === 'owner' && S.room ? (((S.room.name || t('guest')) + ' · ')) : '') + t('title');
+    if (S.role) document.title = (S.role === 'owner' && S.room ? (((S.room.name || t('guest')) + ' · ')) : (BRAND ? (BRAND + ' · ') : '')) + t('title');
     applyOnkkumChrome();
+    paintBrandBar();
     updateModeUi();
     paintPayRefLive();
     updatePayUi();
@@ -1127,7 +1165,7 @@
 
   /* ── 저장 세션(같은 브라우저 새로고침 복구) ── */
   function saveSession() {
-    try { localStorage.setItem(SESSION_KEY, JSON.stringify({ roomId: S.roomId, token: S.token, lang: S.selLang, ownerUrl: S.ownerUrl || '', ts: Date.now() })); } catch (e) {}
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify({ roomId: S.roomId, token: S.token, lang: S.selLang, ownerUrl: S.ownerUrl || '', brand: BRAND || '', ts: Date.now() })); } catch (e) {}
   }
   function readSession() {
     try {
@@ -1148,7 +1186,7 @@
     showView('err');
     fetch(API + '/live/room', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lang: S.selLang, name: '', siteId: SITE_ID, client: CLIENT || undefined, hybrid: true, preview: DEMO, ref: (window.seGetRef && window.seGetRef()) || '' })
+      body: JSON.stringify({ lang: S.selLang, name: BRAND || '', siteId: SITE_ID, client: CLIENT || undefined, hybrid: true, preview: DEMO, ref: (window.seGetRef && window.seGetRef()) || '' })
     }).then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d || {} }; }); }).then(function (x) {
       var d = x.d;
       if (!d || !d.ok) throw new Error(d && d.error || 'create_failed');
@@ -1199,7 +1237,7 @@
     $('hPair').textContent = cl === 'ko' ? 'KO' : (codeOf(cl) + ' ⇄ KO');
     if (IS_ONKKUM) applyOnkkumChrome();
     else if (CLIENT) document.title = nm + ' · 1:1 Chat';
-    else document.title = (S.role === 'owner' && S.room ? ((nm || t('guest')) + ' · ') : '') + t('title');
+    else document.title = (S.role === 'owner' && S.room ? ((nm || t('guest')) + ' · ') : (BRAND ? (BRAND + ' · ') : '')) + t('title');
   }
 
   function updatePresence(p) {
@@ -1833,6 +1871,8 @@
     if (wantOwner) { UI = 'ko'; applyI18n(); showErr('err401'); return; }
 
     var saved = readSession();
+    /* 🏪 ?brand= 로 들어왔는데 저장 세션이 다른 이름(또는 이름 없음)이면 — 새 이름으로 새 방을 시작한다 (2026-12-29 · #133085) */
+    if (saved && BRAND && (saved.brand || '') !== BRAND) { clearSession(); saved = null; }
     if (saved) {
       S.roomId = saved.roomId; S.token = saved.token; S.role = 'customer'; S.autoResumed = true;
       S.ownerUrl = DEMO ? (saved.ownerUrl || '') : '';

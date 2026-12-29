@@ -311,6 +311,26 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     .thbtn{width:24px; height:24px; min-height:24px;}
     .card{padding:14px 12px;}
   }
+  /* ── ⚡ 지금 바로 내 이름으로 — 즉시 체험 · 1초 공유 (2026-12-29 · #133085) ── */
+  .ib-box{margin:14px 0 0; padding:14px 14px 13px; border-radius:18px; border:1.5px solid var(--brand); background:linear-gradient(180deg, var(--card2) 0%, var(--card) 100%); box-shadow:var(--shadow); text-align:start;}
+  .ib-box[hidden]{display:none !important;}
+  .ib-kick{margin:0 0 4px; font-size:10px; font-weight:850; letter-spacing:.2em; color:var(--brand);}
+  .ib-h{margin:0 0 5px; font-size:18px; line-height:1.32; font-weight:900; letter-spacing:-.02em; color:var(--ink); word-break:keep-all;}
+  .ib-sub{margin:0; font-size:12.5px; line-height:1.6; font-weight:650; color:var(--mut); word-break:keep-all;}
+  .ib-btns{display:flex; flex-direction:column; gap:9px; margin-top:12px;}
+  .ib-btn{display:flex; align-items:center; gap:9px; width:100%; min-height:54px; padding:11px 13px; border-radius:15px; font-family:inherit; font-size:14.5px; font-weight:900; letter-spacing:-.01em; line-height:1.3; word-break:keep-all; text-decoration:none; cursor:pointer; text-align:start;}
+  .ib-btn .ic{flex:0 0 auto; font-size:18px;}
+  .ib-btn .tx{flex:1 1 auto; min-width:0;}
+  .ib-btn .ar{flex:0 0 auto; font-size:14px; font-weight:900; opacity:.85;}
+  .ib-btn.primary{color:var(--cta-ink); background:linear-gradient(135deg,var(--cta1),var(--cta2)); border:1.5px solid var(--brand);}
+  .ib-btn.gold{color:#3B2A00; background:linear-gradient(135deg,#FFE98A 0%,#F7C948 48%,#FFB938 100%); border:1.5px solid #FFF6D8; box-shadow:0 8px 18px rgba(215,150,0,.28);}
+  .ib-btn.ghost{color:var(--ink); background:var(--chip); border:1.5px solid var(--line);}
+  .ib-btn:active{transform:scale(.985);}
+  .ib-today{margin:10px 0 0; padding:9px 11px; border-radius:12px; font-size:11.5px; line-height:1.55; font-weight:750; color:var(--ink2); background:var(--chip); border:1px dashed var(--line); word-break:keep-all;}
+  .ib-sharegift .ib-lb{display:block; margin:10px 0 6px; font-size:12px; font-weight:800; color:var(--ink);}
+  .ib-link{width:100%; height:44px; padding:0 12px; border-radius:12px; border:1.5px solid var(--line); background:var(--chip); color:var(--ink); font-size:12px; font-weight:700; direction:ltr; text-align:left;}
+  .ib-sharebtns{display:flex; flex-direction:column; gap:8px; margin-top:8px;}
+  .ib-msg{min-height:16px; margin:7px 0 0; font-size:12px; font-weight:800; color:var(--brand);}
 </style>
 </head>
 <body>
@@ -438,6 +458,28 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <section class="card done" id="donePanel" hidden aria-live="polite">
     <span class="done-badge">✓ <span data-i18n="doneBadge">접수 완료</span></span>
     <h2 data-i18n="doneTitle">로고 신청이 접수되었습니다</h2>
+    <!-- ══ ⚡ 지금 바로 내 이름으로 써 보세요! — 신청 직후 3초 체험 + 1초 공유 (2026-12-29 · #133085) ══ -->
+    <div class="ib-box" id="instantBox" hidden>
+      <p class="ib-kick" data-i18n3="ibKick">LIVE · 3초 체험</p>
+      <h3 class="ib-h" data-i18n3="ibTitle">지금 바로 내 이름으로 써 보세요!</h3>
+      <p class="ib-sub" data-i18n3="ibSub">이름을 넣으면 내 이름이 박힌 통역 채팅과 3D 명함이 바로 열려요.</p>
+      <div class="ib-btns">
+        <a class="ib-btn primary" id="ibTalk" href="/talk/?vip=friend" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span><span class="tx" data-i18n3="ibTalk">내 15개국어 통역 채팅 바로 열기</span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="ib-btn gold" id="ibCrystal" href="/crystal/?vip=friend" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💎</span><span class="tx" data-i18n3="ibCrystal">내 3D 크리스탈 명함 미리보기</span><span class="ar" aria-hidden="true">→</span></a>
+      </div>
+      <p class="ib-today" id="ibToday" data-i18n3="ibLogoNote">🎬 로고 신청은 하루 20명 안전선 안에서 오늘 당일 제작·전달돼요.</p>
+    </div>
+    <div class="ib-box ib-sharegift" id="instantShare" hidden>
+      <h3 class="ib-h" id="ibShareTitle" data-i18n3="isTitleNo">🎁 내 이름으로 친구 3명에게 바로 선물하기</h3>
+      <p class="ib-sub" data-i18n3="isSub">링크와 초대 문구가 함께 복사돼요. 받은 친구도 「친구」 한 마디로 또 3명에게 넘길 수 있어요.</p>
+      <label class="ib-lb" for="ibLink" data-i18n3="ibLinkLabel">내 선물 링크</label>
+      <input class="ib-link" id="ibLink" type="text" readonly spellcheck="false" aria-label="my gift link">
+      <div class="ib-sharebtns">
+        <button type="button" class="ib-btn primary" id="ibCopy" data-i18n3="ibCopy">🔗 링크 한 번에 복사</button>
+        <button type="button" class="ib-btn ghost" id="ibShare" data-i18n3="ibShare">📤 카톡·문자·인스타로 바로 보내기</button>
+      </div>
+      <p class="ib-msg" id="ibMsg" role="status" aria-live="polite"></p>
+    </div>
     <p class="sec-sub" id="doneSub" data-i18n="doneSub">주문번호가 확인되면 신청이 접수됩니다. 신청 후 3~4일 뒤 제작 시작 · 신청일 기준 7일 내 수령</p>
     <p class="done-vip" id="doneVip" hidden></p>
     <!-- 💛 접수 완료 화면 서포터즈 응원 버튼 — 친구 VIP 상태에서만 노출 -->
@@ -605,6 +647,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     paintMail();
     paintLogoUp();
     paintVip();
+    paint3L();
   }
 
   /* ── 4색 원형 구슬 테마 ── */
@@ -709,6 +752,78 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       if (vipNow && !ended) $('step3Tx').textContent = friendTr('logoLead');
       else $('step3Tx').textContent = (t().step3 || $('step3Tx').textContent);
     }
+  }
+  /* ── ⚡ 지금 바로 내 이름으로 — 즉시 체험(톡·크리스탈) + 1초 공유 (2026-12-29 · #133085) ── */
+  var IB_BRAND = '';
+  var STR3 = {"ko": {"ibKick": "LIVE · 3초 체험", "ibTitle": "지금 바로 내 이름으로 써 보세요!", "ibSub": "이름을 넣으면 내 이름이 박힌 통역 채팅과 3D 명함이 바로 열려요.", "ibNameLabel": "내 가게 · 팀 이름 (상호)", "ibNamePh": "예: ○○필라테스", "ibTalk": "내 15개국어 통역 채팅 바로 열기", "ibCrystal": "내 3D 크리스탈 명함 미리보기", "ibHint": "상호를 넣으면 두 버튼에 내 이름이 바로 박혀요.", "ibHintOn": "‘{name}’ 이름이 두 버튼에 박혔어요 ✓", "isTitle": "🎁 내 이름({name})으로 친구 3명에게 바로 선물하기", "isTitleNo": "🎁 내 이름으로 친구 3명에게 바로 선물하기", "isSub": "링크와 초대 문구가 함께 복사돼요. 받은 친구도 「친구」 한 마디로 또 3명에게 넘길 수 있어요.", "ibLinkLabel": "내 선물 링크", "ibCopy": "🔗 링크 한 번에 복사", "ibShare": "📤 카톡·문자·인스타로 바로 보내기", "ibCopied": "복사됐어요 ✓ — 친구 3명에게 붙여넣어 보내세요!", "ibShared": "공유 창을 열었어요 ✓", "ibShareTxt": "🎁 {name}님이 보낸 연말 VIP 선물! 쇼츠 에볼브 신상품 3종을 2026년 12월 31일 밤 12시까지 0원으로 드려요. 링크를 열고 암호 「친구」만 입력하세요 😊", "ibLogoNote": "🎬 로고 신청은 하루 20명 안전선 안에서 오늘 당일 제작·전달돼요.", "errNet": "연결이 잠시 불안정해요. 다시 한 번 눌러 주세요."}, "en": {"ibKick": "LIVE · 3-second demo", "ibTitle": "Try it right now in your own name!", "ibSub": "Type your name and the interpreter chat and 3D card open instantly with your name on them.", "ibNameLabel": "Your shop · team name", "ibNamePh": "e.g., ○○ Pilates", "ibTalk": "Open my 15-language interpreter chat", "ibCrystal": "Preview my 3D Crystal card", "ibHint": "Type your name and both buttons get your name right away.", "ibHintOn": "‘{name}’ is now on both buttons ✓", "isTitle": "🎁 Send it to 3 friends right now in my name ({name})", "isTitleNo": "🎁 Send it to 3 friends right now in my name", "isSub": "The link and invitation message are copied together. Your friend types 「친구」 and passes it on to 3 more!", "ibLinkLabel": "My gift link", "ibCopy": "🔗 Copy link + message", "ibShare": "📤 Share to KakaoTalk · SMS · Instagram", "ibCopied": "Copied ✓ — paste it to 3 friends!", "ibShared": "Share sheet opened ✓", "ibShareTxt": "🎁 A year-end VIP gift from {name}! All 3 new Shorts Evolve products are ₩0 until Dec 31, 2026 midnight. Open the link and type 「친구」 😊", "ibLogoNote": "🎬 Logo orders are made and delivered today within the 20-per-day safety line.", "errNet": "The connection was unstable. Please tap once more."}, "ja": {"ibKick": "LIVE · 3秒体験", "ibTitle": "今すぐ自分の名前で使ってみましょう！", "ibSub": "名前を入れると、自分の名前入りの通訳チャットと3D名刺がすぐに開きます。", "ibNameLabel": "お店・チーム名（屋号）", "ibNamePh": "例：○○ピラティス", "ibTalk": "15言語の通訳チャットをすぐ開く", "ibCrystal": "3Dクリスタル名刺をプレビュー", "ibHint": "屋号を入れると2つのボタンにあなたの名前がすぐ入ります。", "ibHintOn": "「{name}」の名前が2つのボタンに入りました ✓", "isTitle": "🎁 今すぐ私の名前（{name}）で友達3人にプレゼントする", "isTitleNo": "🎁 今すぐ私の名前で友達3人にプレゼントする", "isSub": "リンクと招待文が一緒にコピーされます。受け取った友達も「친구」の一言でさらに3人へ渡せます！", "ibLinkLabel": "私のプレゼントリンク", "ibCopy": "🔗 リンクを一発コピー", "ibShare": "📤 KakaoTalk・SMS・Instagramで送る", "ibCopied": "コピーしました ✓ — 友達3人に貼り付けて送りましょう！", "ibShared": "共有画面を開きました ✓", "ibShareTxt": "🎁 {name}さんからの年末VIPプレゼント！SHORTS EVOLVEの新商品3種を2026年12月31日 深夜0時まで0円で。リンクを開いて合言葉「친구」を入力するだけ 😊", "ibLogoNote": "🎬 ロゴのお申し込みは1日20名の安全ライン内で、本日中に制作・お届けします。", "errNet": "接続が一時的に不安定です。もう一度押してください。"}, "zh": {"ibKick": "LIVE · 3秒体验", "ibTitle": "现在就用我的名字试一试！", "ibSub": "输入名字，带有您名字的翻译聊天和3D名片就会立即打开。", "ibNameLabel": "我的店铺 · 团队名称（字号）", "ibNamePh": "例：○○普拉提", "ibTalk": "立即打开我的15种语言翻译聊天", "ibCrystal": "预览我的3D水晶名片", "ibHint": "输入字号，两个按钮里马上就会出现您的名字。", "ibHintOn": "「{name}」已出现在两个按钮上 ✓", "isTitle": "🎁 立刻用我的名字（{name}）送给3位朋友", "isTitleNo": "🎁 立刻用我的名字送给3位朋友", "isSub": "链接和邀请文案一起复制。收到的朋友输入「친구」也能再传给3位！", "ibLinkLabel": "我的礼物链接", "ibCopy": "🔗 一键复制链接", "ibShare": "📤 用 KakaoTalk·短信·Instagram 发送", "ibCopied": "已复制 ✓ — 粘贴发给3位朋友吧！", "ibShared": "已打开分享窗口 ✓", "ibShareTxt": "🎁 {name}送来的年末VIP礼物！SHORTS EVOLVE 3款新品到2026年12月31日午夜12点前0元。打开链接输入暗号「친구」即可 😊", "ibLogoNote": "🎬 标志申请在每天20名的安全线内，今天当天制作并交付。", "errNet": "连接暂时不稳定，请再按一次。"}, "es": {"ibKick": "LIVE · demo de 3 segundos", "ibTitle": "¡Pruébalo ya con tu propio nombre!", "ibSub": "Escribe tu nombre y el chat intérprete y la tarjeta 3D se abren al instante con tu nombre.", "ibNameLabel": "Nombre de tu tienda · equipo", "ibNamePh": "ej.: ○○ Pilates", "ibTalk": "Abrir mi chat intérprete en 15 idiomas", "ibCrystal": "Ver mi tarjeta Crystal 3D", "ibHint": "Escribe tu nombre y los dos botones lo mostrarán al instante.", "ibHintOn": "«{name}» ya aparece en los dos botones ✓", "isTitle": "🎁 Regálalo ahora a 3 amigos con mi nombre ({name})", "isTitleNo": "🎁 Regálalo ahora a 3 amigos con mi nombre", "isSub": "El enlace y el mensaje se copian juntos. Tu amigo escribe 「친구」 y lo pasa a otros 3.", "ibLinkLabel": "Mi enlace de regalo", "ibCopy": "🔗 Copiar enlace y mensaje", "ibShare": "📤 Enviar por KakaoTalk · SMS · Instagram", "ibCopied": "Copiado ✓ — pégalo y envíalo a 3 amigos!", "ibShared": "Ventana de compartir abierta ✓", "ibShareTxt": "🎁 ¡Un regalo VIP de fin de año de {name}! Los 3 productos nuevos de SHORTS EVOLVE son ₩0 hasta el 31/12/2026 a medianoche. Abre el enlace y escribe 「친구」 😊", "ibLogoNote": "🎬 El logo se produce y entrega hoy mismo dentro del límite diario de 20.", "errNet": "La conexión fue inestable. Pulsa una vez más."}, "fr": {"ibKick": "LIVE · démo de 3 secondes", "ibTitle": "Essayez tout de suite avec votre nom !", "ibSub": "Saisissez votre nom : le chat interprète et la carte 3D s'ouvrent aussitôt à votre nom.", "ibNameLabel": "Nom de votre boutique · équipe", "ibNamePh": "ex. : ○○ Pilates", "ibTalk": "Ouvrir mon chat interprète en 15 langues", "ibCrystal": "Voir ma carte Crystal 3D", "ibHint": "Saisissez votre nom et les deux boutons l'affichent aussitôt.", "ibHintOn": "« {name} » s'affiche maintenant sur les deux boutons ✓", "isTitle": "🎁 Offrez-le tout de suite à 3 amis en mon nom ({name})", "isTitleNo": "🎁 Offrez-le tout de suite à 3 amis en mon nom", "isSub": "Le lien et le message d'invitation sont copiés ensemble. Votre ami tape 「친구」 et le transmet à 3 autres.", "ibLinkLabel": "Mon lien cadeau", "ibCopy": "🔗 Copier le lien et le message", "ibShare": "📤 Partager via KakaoTalk · SMS · Instagram", "ibCopied": "Copié ✓ — collez-le et envoyez à 3 amis !", "ibShared": "Fenêtre de partage ouverte ✓", "ibShareTxt": "🎁 Un cadeau VIP de fin d'année de {name} ! Les 3 nouveaux produits SHORTS EVOLVE sont à ₩0 jusqu'au 31/12/2026 à minuit. Ouvrez le lien et tapez 「친구」 😊", "ibLogoNote": "🎬 Le logo est produit et livré aujourd'hui même, dans la limite de 20 par jour.", "errNet": "La connexion a été instable. Appuyez encore une fois."}, "hi": {"ibKick": "LIVE · 3 सेकंड डेमो", "ibTitle": "अभी अपने नाम से इसे आज़माएँ!", "ibSub": "नाम डालें — आपके नाम वाला दुभाषिया चैट और 3D कार्ड तुरंत खुल जाएगा।", "ibNameLabel": "आपकी दुकान · टीम का नाम", "ibNamePh": "उदा. ○○ पिलेट्स", "ibTalk": "मेरी 15-भाषा दुभाषिया चैट खोलें", "ibCrystal": "मेरा 3D क्रिस्टल कार्ड देखें", "ibHint": "नाम लिखते ही दोनों बटनों पर आपका नाम आ जाएगा।", "ibHintOn": "‘{name}’ अब दोनों बटनों पर है ✓", "isTitle": "🎁 अभी मेरे नाम ({name}) से 3 दोस्तों को उपहार दें", "isTitleNo": "🎁 अभी मेरे नाम से 3 दोस्तों को उपहार दें", "isSub": "लिंक और निमंत्रण संदेश साथ में कॉपी होते हैं। दोस्त 「친구」 लिखकर 3 और लोगों को भेज सकता है।", "ibLinkLabel": "मेरा उपहार लिंक", "ibCopy": "🔗 लिंक और संदेश कॉपी करें", "ibShare": "📤 KakaoTalk · SMS · Instagram से भेजें", "ibCopied": "कॉपी हो गया ✓ — 3 दोस्तों को भेजें!", "ibShared": "शेयर विंडो खुल गई ✓", "ibShareTxt": "🎁 {name} की ओर से साल-अंत का VIP उपहार! SHORTS EVOLVE के 3 नए उत्पाद 31 दिसंबर 2026 आधी रात तक ₩0 में। लिंक खोलें और 「친구」 लिखें 😊", "ibLogoNote": "🎬 लोगो का निर्माण और डिलीवरी आज ही — प्रतिदिन 20 की सीमा के भीतर।", "errNet": "कनेक्शन थोड़ी देर अस्थिर रहा। फिर से एक बार दबाएँ।"}, "de": {"ibKick": "LIVE · 3-Sekunden-Demo", "ibTitle": "Jetzt sofort mit deinem Namen testen!", "ibSub": "Namen eingeben – Dolmetscher-Chat und 3D-Karte öffnen sich sofort mit deinem Namen.", "ibNameLabel": "Name deines Shops · Teams", "ibNamePh": "z. B. ○○ Pilates", "ibTalk": "Meinen 15-Sprachen-Dolmetscher-Chat öffnen", "ibCrystal": "Meine 3D-Kristallkarte ansehen", "ibHint": "Namen eingeben – beide Buttons zeigen ihn sofort.", "ibHintOn": "„{name}“ steht jetzt auf beiden Buttons ✓", "isTitle": "🎁 Sofort an 3 Freunde verschenken – in meinem Namen ({name})", "isTitleNo": "🎁 Sofort an 3 Freunde verschenken – in meinem Namen", "isSub": "Link und Einladungstext werden zusammen kopiert. Dein Freund tippt 「친구」 und gibt es an 3 weitere weiter.", "ibLinkLabel": "Mein Geschenk-Link", "ibCopy": "🔗 Link + Text kopieren", "ibShare": "📤 Über KakaoTalk · SMS · Instagram senden", "ibCopied": "Kopiert ✓ — an 3 Freunde einfügen und senden!", "ibShared": "Teilen-Fenster geöffnet ✓", "ibShareTxt": "🎁 Ein VIP-Jahresendgeschenk von {name}! Alle 3 neuen SHORTS EVOLVE Produkte sind bis 31.12.2026 Mitternacht ₩0. Link öffnen und 「친구」 eingeben 😊", "ibLogoNote": "🎬 Logo wird heute fertiggestellt und geliefert – innerhalb von 20 pro Tag.", "errNet": "Die Verbindung war instabil. Bitte noch einmal drücken."}, "ar": {"ibKick": "LIVE · تجربة في 3 ثوانٍ", "ibTitle": "جرّبه الآن باسمك!", "ibSub": "اكتب اسمك، وستُفتح محادثة المترجم الفوري والبطاقة ثلاثية الأبعاد فورًا باسمك.", "ibNameLabel": "اسم متجرك · فريقك", "ibNamePh": "مثال: ○○ بيلاتيس", "ibTalk": "افتح محادثة الترجمة بـ15 لغة", "ibCrystal": "معاينة بطاقتي الكريستالية ثلاثية الأبعاد", "ibHint": "اكتب اسمك وستظهر فورًا على الزرين.", "ibHintOn": "ظهر «{name}» على الزرين ✓", "isTitle": "🎁 أهدِه الآن إلى 3 أصدقاء باسمي ({name})", "isTitleNo": "🎁 أهدِه الآن إلى 3 أصدقاء باسمي", "isSub": "يُنسخ الرابط ورسالة الدعوة معًا. يكتب صديقك 「친구」 ويمرّرها إلى 3 آخرين.", "ibLinkLabel": "رابط هديتي", "ibCopy": "🔗 نسخ الرابط والرسالة", "ibShare": "📤 إرسال عبر KakaoTalk · SMS · Instagram", "ibCopied": "تم النسخ ✓ — الصقه وأرسله إلى 3 أصدقاء!", "ibShared": "تم فتح نافذة المشاركة ✓", "ibShareTxt": "🎁 هدية نهاية العام VIP من {name}! منتجات SHORTS EVOLVE الجديدة الثلاثة بـ₩0 حتى 31/12/2026 منتصف الليل. افتح الرابط واكتب 「친구」 😊", "ibLogoNote": "🎬 يُصنع الشعار ويُسلَّم اليوم نفسه، ضمن حد 20 يوميًا.", "errNet": "كان الاتصال غير مستقر. اضغط مرة أخرى."}, "pt": {"ibKick": "LIVE · demonstração de 3 segundos", "ibTitle": "Experimente agora com o seu nome!", "ibSub": "Digite seu nome e o chat intérprete e o cartão 3D abrem na hora com o seu nome.", "ibNameLabel": "Nome da sua loja · equipe", "ibNamePh": "ex.: ○○ Pilates", "ibTalk": "Abrir meu chat intérprete em 15 idiomas", "ibCrystal": "Ver meu cartão Crystal 3D", "ibHint": "Digite o nome e os dois botões o mostram na hora.", "ibHintOn": "«{name}» já está nos dois botões ✓", "isTitle": "🎁 Presenteie agora 3 amigos com o meu nome ({name})", "isTitleNo": "🎁 Presenteie agora 3 amigos com o meu nome", "isSub": "O link e a mensagem de convite são copiados juntos. Seu amigo digita 「친구」 e repassa para mais 3.", "ibLinkLabel": "Meu link de presente", "ibCopy": "🔗 Copiar link e mensagem", "ibShare": "📤 Enviar por KakaoTalk · SMS · Instagram", "ibCopied": "Copiado ✓ — cole e envie a 3 amigos!", "ibShared": "Janela de compartilhamento aberta ✓", "ibShareTxt": "🎁 Um presente VIP de fim de ano de {name}! Os 3 novos produtos SHORTS EVOLVE custam ₩0 até 31/12/2026 à meia-noite. Abra o link e digite 「친구」 😊", "ibLogoNote": "🎬 O logo é produzido e entregue hoje mesmo, dentro do limite de 20 por dia.", "errNet": "A conexão ficou instável. Toque mais uma vez."}, "it": {"ibKick": "LIVE · demo di 3 secondi", "ibTitle": "Provalo subito con il tuo nome!", "ibSub": "Scrivi il tuo nome: la chat interprete e la tessera 3D si aprono all'istante con il tuo nome.", "ibNameLabel": "Nome del tuo negozio · team", "ibNamePh": "es.: ○○ Pilates", "ibTalk": "Apri la mia chat interprete in 15 lingue", "ibCrystal": "Anteprima del mio biglietto Crystal 3D", "ibHint": "Scrivi il nome e i due pulsanti lo mostrano subito.", "ibHintOn": "«{name}» ora è sui due pulsanti ✓", "isTitle": "🎁 Regalalo subito a 3 amici con il mio nome ({name})", "isTitleNo": "🎁 Regalalo subito a 3 amici con il mio nome", "isSub": "Link e messaggio d'invito vengono copiati insieme. Il tuo amico scrive 「친구」 e lo passa ad altri 3.", "ibLinkLabel": "Il mio link regalo", "ibCopy": "🔗 Copia link e messaggio", "ibShare": "📤 Invia via KakaoTalk · SMS · Instagram", "ibCopied": "Copiato ✓ — incollalo e invialo a 3 amici!", "ibShared": "Finestra di condivisione aperta ✓", "ibShareTxt": "🎁 Un regalo VIP di fine anno da {name}! I 3 nuovi prodotti SHORTS EVOLVE sono a ₩0 fino al 31/12/2026 a mezzanotte. Apri il link e scrivi 「친구」 😊", "ibLogoNote": "🎬 Il logo viene realizzato e consegnato oggi stesso, entro il limite di 20 al giorno.", "errNet": "La connessione è stata instabile. Premi di nuovo."}, "th": {"ibKick": "LIVE · ทดลอง 3 วินาที", "ibTitle": "ลองใช้ตอนนี้ในชื่อของคุณเอง!", "ibSub": "ใส่ชื่อของคุณ แชทแปลภาษาและการ์ด 3D จะเปิดทันทีพร้อมชื่อของคุณ", "ibNameLabel": "ชื่อร้าน · ทีมของคุณ", "ibNamePh": "เช่น ○○ พิลาทิส", "ibTalk": "เปิดแชทแปลภาษา 15 ภาษา", "ibCrystal": "ดูตัวอย่างการ์ดคริสตัล 3D ของฉัน", "ibHint": "ใส่ชื่อร้านแล้วชื่อจะขึ้นบนปุ่มทั้งสองทันที", "ibHintOn": "‘{name}’ ขึ้นบนปุ่มทั้งสองแล้ว ✓", "isTitle": "🎁 มอบให้เพื่อน 3 คนตอนนี้ในชื่อของฉัน ({name})", "isTitleNo": "🎁 มอบให้เพื่อน 3 คนตอนนี้ในชื่อของฉัน", "isSub": "ลิงก์และข้อความชวนจะถูกคัดลอกพร้อมกัน เพื่อนที่ได้รับพิมพ์ 「친구」 แล้วส่งต่ออีก 3 คนได้", "ibLinkLabel": "ลิงก์ของขวัญของฉัน", "ibCopy": "🔗 คัดลอกลิงก์และข้อความ", "ibShare": "📤 ส่งผ่าน KakaoTalk · SMS · Instagram", "ibCopied": "คัดลอกแล้ว ✓ — วางแล้วส่งให้เพื่อน 3 คน!", "ibShared": "เปิดหน้าต่างแชร์แล้ว ✓", "ibShareTxt": "🎁 ของขวัญปีใหม่ VIP จาก {name}! สินค้าใหม่ 3 ชิ้นของ SHORTS EVOLVE ราคา ₩0 ถึง 31/12/2026 เที่ยงคืน เปิดลิงก์แล้วพิมพ์ 「친구」 😊", "ibLogoNote": "🎬 โลโก้ผลิตและส่งวันนี้ ภายในโควตาวันละ 20 ราย", "errNet": "การเชื่อมต่อไม่เสถียรชั่วคราว กดอีกครั้ง"}, "id": {"ibKick": "LIVE · demo 3 detik", "ibTitle": "Coba sekarang dengan nama Anda sendiri!", "ibSub": "Masukkan nama Anda — chat penerjemah dan kartu 3D langsung terbuka dengan nama Anda.", "ibNameLabel": "Nama toko · tim Anda", "ibNamePh": "mis. ○○ Pilates", "ibTalk": "Buka chat penerjemah 15 bahasa saya", "ibCrystal": "Lihat pratinjau kartu Crystal 3D saya", "ibHint": "Ketik nama Anda dan kedua tombol langsung menampilkannya.", "ibHintOn": "‘{name}’ kini ada di kedua tombol ✓", "isTitle": "🎁 Hadiahkan sekarang ke 3 teman dengan nama saya ({name})", "isTitleNo": "🎁 Hadiahkan sekarang ke 3 teman dengan nama saya", "isSub": "Tautan dan pesan undangan tersalin bersamaan. Teman Anda mengetik 「친구」 lalu meneruskan ke 3 orang lagi.", "ibLinkLabel": "Tautan hadiah saya", "ibCopy": "🔗 Salin tautan + pesan", "ibShare": "📤 Bagikan via KakaoTalk · SMS · Instagram", "ibCopied": "Tersalin ✓ — tempel dan kirim ke 3 teman!", "ibShared": "Jendela berbagi terbuka ✓", "ibShareTxt": "🎁 Hadiah VIP akhir tahun dari {name}! 3 produk baru SHORTS EVOLVE ₩0 hingga 31/12/2026 tengah malam. Buka tautan dan ketik 「친구」 😊", "ibLogoNote": "🎬 Logo dibuat dan dikirim hari ini juga, dalam batas 20 per hari.", "errNet": "Koneksi sempat tidak stabil. Tekan sekali lagi."}, "vi": {"ibKick": "LIVE · dùng thử 3 giây", "ibTitle": "Dùng thử ngay với tên của bạn!", "ibSub": "Nhập tên của bạn — trò chuyện phiên dịch và danh thiếp 3D sẽ mở ngay với tên của bạn.", "ibNameLabel": "Tên cửa hàng · đội của bạn", "ibNamePh": "vd: ○○ Pilates", "ibTalk": "Mở chat phiên dịch 15 ngôn ngữ của tôi", "ibCrystal": "Xem trước danh thiếp Crystal 3D của tôi", "ibHint": "Nhập tên và hai nút sẽ hiện tên bạn ngay.", "ibHintOn": "‘{name}’ đã hiện trên cả hai nút ✓", "isTitle": "🎁 Tặng ngay cho 3 người bạn dưới tên tôi ({name})", "isTitleNo": "🎁 Tặng ngay cho 3 người bạn dưới tên tôi", "isSub": "Liên kết và lời mời được sao chép cùng lúc. Bạn của bạn gõ 「친구」 và chuyển tiếp cho 3 người nữa.", "ibLinkLabel": "Liên kết quà tặng của tôi", "ibCopy": "🔗 Sao chép liên kết + lời mời", "ibShare": "📤 Gửi qua KakaoTalk · SMS · Instagram", "ibCopied": "Đã sao chép ✓ — dán và gửi cho 3 người bạn!", "ibShared": "Đã mở cửa sổ chia sẻ ✓", "ibShareTxt": "🎁 Món quà VIP cuối năm từ {name}! 3 sản phẩm mới của SHORTS EVOLVE ₩0 đến 31/12/2026 nửa đêm. Mở liên kết và gõ 「친구」 😊", "ibLogoNote": "🎬 Logo được làm và giao ngay hôm nay, trong giới hạn 20 mỗi ngày.", "errNet": "Kết nối tạm thời không ổn định. Hãy bấm lại một lần."}, "nl": {"ibKick": "LIVE · demo van 3 seconden", "ibTitle": "Probeer het nu meteen met je eigen naam!", "ibSub": "Vul je naam in — de tolkchat en 3D-kaart openen direct met je naam erop.", "ibNameLabel": "Naam van je winkel · team", "ibNamePh": "bijv. ○○ Pilates", "ibTalk": "Mijn 15-talige tolkchat openen", "ibCrystal": "Mijn 3D Crystal-kaart bekijken", "ibHint": "Vul je naam in en beide knoppen tonen hem meteen.", "ibHintOn": "‘{name}’ staat nu op beide knoppen ✓", "isTitle": "🎁 Geef het nu meteen aan 3 vrienden met mijn naam ({name})", "isTitleNo": "🎁 Geef het nu meteen aan 3 vrienden met mijn naam", "isSub": "De link en uitnodigingstekst worden samen gekopieerd. Je vriend typt 「친구」 en geeft het door aan 3 anderen.", "ibLinkLabel": "Mijn cadeaulink", "ibCopy": "🔗 Link + bericht kopiëren", "ibShare": "📤 Delen via KakaoTalk · SMS · Instagram", "ibCopied": "Gekopieerd ✓ — plak het en stuur naar 3 vrienden!", "ibShared": "Deelvenster geopend ✓", "ibShareTxt": "🎁 Een eindejaars VIP-cadeau van {name}! Alle 3 nieuwe SHORTS EVOLVE-producten zijn ₩0 tot 31/12/2026 middernacht. Open de link en typ 「친구」 😊", "ibLogoNote": "🎬 Het logo wordt vandaag nog gemaakt en geleverd, binnen 20 per dag.", "errNet": "De verbinding was instabiel. Tik nog één keer."}};
+  function t3(k) { var d = STR3[cur] || STR3.en || {}; return d[k] != null ? d[k] : ((STR3.en && STR3.en[k]) || (STR3.ko && STR3.ko[k]) || k); }
+  function cleanBrandL(v) { return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); }
+  function ibLangQ() { return (cur && cur !== 'ko') ? ('&lang=' + encodeURIComponent(cur)) : ''; }
+  function ibTalkUrl() { return '/talk/?vip=friend' + (IB_BRAND ? ('&brand=' + encodeURIComponent(IB_BRAND)) : '') + ibLangQ(); }
+  function ibCrystalUrl() { return '/crystal/?vip=friend' + (IB_BRAND ? ('&name=' + encodeURIComponent(IB_BRAND)) : '') + ibLangQ(); }
+  function ibShareLink() {
+    var u = 'https://shortsevolve.com/friends/?' + (IB_BRAND ? ('from=' + encodeURIComponent(IB_BRAND) + '&') : '') + 'code=FRIEND';
+    try { if (window.SEFriend) u += '&ref=' + encodeURIComponent(SEFriend.code()); } catch (e) {}
+    return u;
+  }
+  function ibShareText() {
+    var tx = IB_BRAND ? t3('ibShareTxt').replace('{name}', IB_BRAND) : friendTr('relayShareTxt');
+    return tx + '\n' + ibShareLink();
+  }
+  function paint3L() {
+    var els = document.querySelectorAll('[data-i18n3]');
+    for (var i = 0; i < els.length; i++) els[i].textContent = t3(els[i].getAttribute('data-i18n3'));
+    var box = $('instantBox');
+    if (box && !box.hidden) {
+      $('ibTalk').setAttribute('href', ibTalkUrl());
+      $('ibCrystal').setAttribute('href', ibCrystalUrl());
+      $('ibLink').value = ibShareLink();
+      $('ibShareTitle').textContent = IB_BRAND ? t3('isTitle').replace('{name}', IB_BRAND) : t3('isTitleNo');
+    }
+  }
+  function paintInstant(brand, show) {
+    if (brand != null) IB_BRAND = cleanBrandL(brand);
+    var box = $('instantBox'), sh = $('instantShare');
+    if (!box || !sh) return;
+    box.hidden = !show; sh.hidden = !show;
+    if (!show) return;
+    $('ibTalk').setAttribute('href', ibTalkUrl());
+    $('ibCrystal').setAttribute('href', ibCrystalUrl());
+    $('ibLink').value = ibShareLink();
+    $('ibShareTitle').textContent = IB_BRAND ? t3('isTitle').replace('{name}', IB_BRAND) : t3('isTitleNo');
+  }
+  function ibMsgL(k) {
+    var el = $('ibMsg'); if (!el) return;
+    el.textContent = t3(k); el.className = 'ib-msg';
+    setTimeout(function () { if (el.textContent === t3(k)) { el.textContent = ''; } }, 4000);
+  }
+  function ibCopyL() { copyTextL(ibShareText(), function (ok) { ibMsgL(ok ? 'ibCopied' : 'errNet'); }); }
+  function ibShareL() {
+    var url = ibShareLink();
+    var tx = IB_BRAND ? t3('ibShareTxt').replace('{name}', IB_BRAND) : friendTr('relayShareTxt');
+    if (navigator.share) {
+      try { navigator.share({ title: document.title, text: tx, url: url }).then(function () { ibMsgL('ibShared'); }, function () {}); return; } catch (e) {}
+    }
+    ibCopyL();
+  }
+  function copyTextL(t, cb) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () { cb(true); }, function () { cb(fallbackCopyL(t)); });
+        return;
+      }
+    } catch (e) {}
+    cb(fallbackCopyL(t));
+  }
+  function fallbackCopyL(t) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
   }
   function tryFriendVip(silent) {
     if (!window.SEFriend) return;
@@ -1015,6 +1130,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       paintMail();
       $('formCard').hidden = true;
       $('donePanel').hidden = false;
+      paintInstant(payload.brand, vipDone);
       try { localStorage.removeItem('se_logo_claim_v1'); } catch (e) {}
       try { $('donePanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
       /* 🎁 주문 완료 직후 — 「지인 3명 30% 할인 티켓」 팝업 (config/se-ambassador.js) · 친구 VIP 무료는 제외 */
@@ -1124,6 +1240,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if ($('shopLink')) $('shopLink').addEventListener('input', function () { if ($('formErr').textContent) setFormErr(''); });
     $('submitBtn').addEventListener('click', onCta);
     $('doneEditBtn').addEventListener('click', onDoneEdit);
+    $('ibCopy').addEventListener('click', ibCopyL);
+    $('ibShare').addEventListener('click', ibShareL);
 
     // 결제 모달
     $('payClose').addEventListener('click', closePaywall);

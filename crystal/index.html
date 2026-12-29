@@ -1358,7 +1358,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var state = {
     lang: 'ko', theme: 'light', layout: 'card',
     mode: 'sample',          // 'sample' | 'card'
-    card: null, id: '', key: '',
+    card: null, id: '', key: '', previewName: '',
     flipped: false
   };
   var layoutPinned = false;   // URL ?layout= 로 보기 방식을 고정한 경우
@@ -1485,10 +1485,13 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     return s;
   }
 
+  /* ── 🏪 내 이름 미리보기(?name={상호} — /friends/ 즉시 체험 · 2026-12-29 · #133085) ── */
+  var PREVIEW_STR = {"ko": {"pbBadge": "내 이름 미리보기", "pbOrg": "내 크리스탈 명함 미리보기", "pbTag": "지금 내 이름으로 만든 3D 명함이에요 — 아래 버튼으로 내 것으로 저장하세요."}, "en": {"pbBadge": "My name preview", "pbOrg": "MY CRYSTAL CARD PREVIEW", "pbTag": "This is your 3D card with your own name — save it as yours with the button below."}, "ja": {"pbBadge": "私の名前プレビュー", "pbOrg": "マイ クリスタル名刺プレビュー", "pbTag": "今あなたの名前で作った3D名刺です — 下のボタンで自分の名刺として保存できます。"}, "zh": {"pbBadge": "我的名字预览", "pbOrg": "我的水晶名片预览", "pbTag": "这是用您的名字做的3D名片 — 用下方按钮保存为您自己的名片。"}, "es": {"pbBadge": "Vista previa con mi nombre", "pbOrg": "VISTA PREVIA DE MI TARJETA CRYSTAL", "pbTag": "Esta es tu tarjeta 3D con tu nombre — guárdala como tuya con el botón de abajo."}, "fr": {"pbBadge": "Aperçu à mon nom", "pbOrg": "APERÇU DE MA CARTE CRYSTAL", "pbTag": "Voici votre carte 3D à votre nom — enregistrez-la avec le bouton ci-dessous."}, "hi": {"pbBadge": "मेरे नाम का प्रीव्यू", "pbOrg": "मेरा क्रिस्टल कार्ड प्रीव्यू", "pbTag": "यह आपके नाम वाला 3D कार्ड है — नीचे के बटन से इसे अपना बनाकर सेव करें।"}, "de": {"pbBadge": "Vorschau mit meinem Namen", "pbOrg": "MEINE KRISTALLKARTE – VORSCHAU", "pbTag": "Das ist deine 3D-Karte mit deinem Namen — speichere sie mit dem Button unten."}, "ar": {"pbBadge": "معاينة باسمي", "pbOrg": "معاينة بطاقتي الكريستالية", "pbTag": "هذه بطاقتك ثلاثية الأبعاد باسمك — احفظها كبطاقتك من الزر أدناه."}, "pt": {"pbBadge": "Prévia com o meu nome", "pbOrg": "PRÉVIA DO MEU CARTÃO CRYSTAL", "pbTag": "Este é o seu cartão 3D com o seu nome — salve como seu no botão abaixo."}, "it": {"pbBadge": "Anteprima con il mio nome", "pbOrg": "ANTEPRIMA DELLA MIA TESSERA CRYSTAL", "pbTag": "Questa è la tua tessera 3D con il tuo nome — salvala come tua con il pulsante qui sotto."}, "th": {"pbBadge": "ตัวอย่างชื่อของฉัน", "pbOrg": "ตัวอย่างการ์ดคริสตัลของฉัน", "pbTag": "นี่คือการ์ด 3D ในชื่อของคุณ — บันทึกเป็นของคุณได้จากปุ่มด้านล่าง"}, "id": {"pbBadge": "Pratinjau nama saya", "pbOrg": "PRATINJAU KARTU CRYSTAL SAYA", "pbTag": "Ini kartu 3D dengan nama Anda — simpan sebagai milik Anda lewat tombol di bawah."}, "vi": {"pbBadge": "Xem trước tên của tôi", "pbOrg": "XEM TRƯỚC DANH THIẾP CRYSTAL CỦA TÔI", "pbTag": "Đây là danh thiếp 3D với tên của bạn — nhấn nút bên dưới để lưu thành của bạn."}, "nl": {"pbBadge": "Voorbeeld met mijn naam", "pbOrg": "VOORBEELD VAN MIJN CRYSTALKAART", "pbTag": "Dit is je 3D-kaart met je eigen naam — sla hem op als de jouwe met de knop hieronder."}};
+  function previewStr(lang) { return PREVIEW_STR[lang] || PREVIEW_STR.en || {}; }
   /* ── 예시 명함: 쇼츠 에볼브 (공식 로고 · 공식 정보 · 예시 가상 번호) ── */
   function sampleCard(lang) {
     var d = dict(lang);
-    return {
+    var c = {
       isSample: true, logo: true,
       org: d.sOrg, name: d.sName, title: d.sTitle, tagline: d.sTagline,
       phone: '010-0000-0000', email: 'shortsevolve.ai@gmail.com',
@@ -1505,6 +1508,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         { icon: 'facebook', title: d.ltFacebook, desc: d.sL8d, url: 'https://www.facebook.com/profile.php?id=61597298396840' }
       ]
     };
+    /* 🏪 내 이름 미리보기 — 넘어온 상호를 3D 카드의 이름 자리에 박는다 (2026-12-29 · #133085) */
+    if (state.previewName) {
+      var pb = previewStr(lang);
+      c.org = pb.pbOrg || ''; c.name = state.previewName; c.title = ''; c.tagline = pb.pbTag || '';
+    }
+    return c;
   }
   /* 만들기/수정 중인 폼 내용 그대로 미리보기 카드 1장을 만든다 (실시간 미리보기 2026-12-28) */
   /* 🌟 광고 모델 풀 희망 형태(실사 / AI 애니메이션 캐릭터 / 둘 다) — 2026-12-29 */
@@ -1940,7 +1949,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
     $('flipHint').textContent = d.flipHint || '';
     $('flipBtn').innerHTML = icon('qr', 18) + '<span>' + esc(d.actQr) + '</span>';
-    $('cardBadge').textContent = state.mode === 'sample' ? (d.sampleBadge || '') : (d.myCardBadge || '');
+    $('cardBadge').textContent = state.mode === 'sample' ? (state.previewName ? (previewStr(state.lang).pbBadge || d.sampleBadge || '') : (d.sampleBadge || '')) : (d.myCardBadge || '');
     $('cardBadge').style.display = (state.mode === 'sample' || (state.mode === 'card' && state.key)) ? '' : 'none';
 
     $('bkTitle').textContent = d.backTitle || '';
@@ -2496,7 +2505,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     paintMpType();
     makerOpen = true;
     $('fOrg').value = c ? (c.org || '') : '';
-    $('fName').value = c ? (c.name || '') : '';
+    $('fName').value = c ? (c.name || '') : (state.previewName || '');
     $('fTitle').value = c ? (c.title || '') : '';
     $('fTag').value = c ? (c.tagline || '') : '';
     $('fPhone').value = c ? (c.phone || '') : '';
@@ -3045,6 +3054,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     } else {
       render();
     }
+    /* 🏪 내 이름 미리보기(?name={상호} — /friends/ 즉시 체험에서 넘어옴 · 2026-12-29 · #133085) */
+    try {
+      var pn = String(params.get('name') || params.get('brand') || '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
+      if (pn && !state.id) { state.previewName = pn; render(); }
+    } catch (e) {}
     paintInstall();
     /* 🎁 친구 VIP 무료 프리패스 — /friends/ 링크(?vip=friend) · 공용 세션 모두 자동 인식 */
     paintFriendVip();
