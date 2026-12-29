@@ -287,8 +287,98 @@
   .fr-sharegift .fr-sharebtns{margin-top:10px;}
   .fr-sharegift .fr-sharebtns .fr-btn{flex:1 1 100%; min-height:52px; font-size:14.5px;}
   .fr-sharegift .fr-msg{margin-top:6px;}
+  /* ══ 📱 모바일 가독성 타이포그래피 밸런스 (2026-12-29 · #133265/#133272/#133285) ══
+     작은 글씨만 따로 키우지 않고 제목 → 소제목 → 본문 → 보조설명 → 라벨/배지 순서로 비례를 맞춘 모바일 스케일.
+     본문 15.2px · 보조설명 13.5px · 보조라벨 14.5px · 마이크로 배지 12.5px · 버튼 15.5px · 줄간격 1.55~1.65 */
+  body{font-size:16px;}
+  .fr-mk{width:30px; height:30px; font-size:13px;}
+  .fr-bn{font-size:13px; letter-spacing:.14em;}
+  #langSel{font-size:13px; padding:7px 28px 7px 13px; max-width:142px;}
+  .fr-eyebrow{font-size:12.5px; letter-spacing:.22em;}
+  .fr-h1{font-size:30px; line-height:1.28;}
+  p.fr-deadline{font-size:14.5px; line-height:1.5;}
+  p.fr-cdlabel{font-size:13.5px;}
+  .fr-cd .cell b{font-size:26px;}
+  .fr-cd .cell span{font-size:12.5px;}
+  p.fr-note{font-size:13.5px; line-height:1.6;}
+  p.fr-warm{font-size:15px; line-height:1.68;}
+  .fr-giftbtn{font-size:21px; min-height:64px;}
+  .fr-giftbtn .gs{font-size:20px;}
+  p.fr-giftnote{font-size:13.5px; line-height:1.55;}
+  p.fr-nocharge{font-size:14px; line-height:1.6; padding:9px 13px;}
+  .fr-card h2{font-size:20.5px; line-height:1.34;}
+  .fr-card p{font-size:15.2px; line-height:1.65;}
+  .fr-lb{font-size:14.5px; line-height:1.4;}
+  .fr-inp{font-size:16px; height:50px;}
+  .fr-inp::placeholder{font-size:14.5px;}
+  .fr-btn{font-size:15.5px;}
+  p.fr-msg{font-size:13.5px;}
+  p.fr-hint{font-size:13.5px; line-height:1.55;}
+  .fr-closed h2{font-size:19px;}
+  .fr-unl h2{font-size:22px;}
+  p.fr-ref{font-size:13.5px;}
+  .fr-pr-num{width:28px; height:28px; font-size:14.5px;}
+  .fr-pr-name{font-size:18px;}
+  p.fr-pr-desc{font-size:14.5px; line-height:1.6;}
+  .fr-pr-cta{font-size:15px; min-height:50px;}
+  p.fr-pr-note{font-size:13.5px; line-height:1.65;}
+  .fr-pr-note b{font-size:13px;}
+  .fr-stats .st b{font-size:21px;}
+  .fr-stats .st span{font-size:12.5px; line-height:1.4;}
+  .fr-slots .lb{font-size:13.5px;}
+  .fr-urlrow input{font-size:14px; height:48px;}
+  .fr-sharebtns .fr-btn{font-size:14.5px;}
+  .fr-wall #cName{font-size:16px; height:46px;}
+  .fr-wall textarea{font-size:16px; line-height:1.55;}
+  .fr-cmeta .cnt{font-size:13px;}
+  .fr-av{font-size:14px;}
+  .fr-ch b{font-size:14.5px;}
+  .fr-ch .t{font-size:12.5px;}
+  p.fr-ctx{font-size:15px; line-height:1.62;}
+  p.fr-empty{font-size:14.5px; line-height:1.55;}
+  p.fr-sup-kick{font-size:12.5px; letter-spacing:.18em;}
+  p.fr-sup-legal{font-size:13.5px; line-height:1.6;}
+  .fr-sup-opt b{font-size:16px;}
+  .fr-sup-opt span{font-size:13.5px; line-height:1.5;}
+  .fr-modal-box h3{font-size:19.5px;}
+  p.fr-modal-sub{font-size:14px;}
+  .fr-bank span{font-size:14px;}
+  p.fr-fx{font-size:13px; line-height:1.55;}
+  p.fr-banknote{font-size:13.5px; line-height:1.6;}
+  .fr-consent{font-size:13.5px; line-height:1.55;}
+  .fr-sup-legalbox p{font-size:13px; line-height:1.55;}
+  p.fr-capnote{font-size:13.5px; line-height:1.6;}
+  p.fr-caplive{font-size:13.5px;}
+  p.fr-sponsor-t{font-size:15px;}
+  .fr-sponsor-a{font-size:13.5px;}
+  .fr-tk-grid .cell b{font-size:24px;}
+  .fr-tk-grid .cell span{font-size:12.5px; line-height:1.4;}
+  .fr-tk-grid .cell i{font-size:12px;}
+  .fr-tk-steps .stp{font-size:13.5px; height:30px;}
+  .fr-tk-steps .ar{font-size:12.5px;}
+  p.fr-tk-super{font-size:14.5px;}
+  p.fr-tk-hint{font-size:14px; line-height:1.6;}
+  p.fr-tk-formh{font-size:14px;}
+  .fr-tk-form .fr-inp{font-size:16px; height:48px;}
+  p.fr-tk-note{font-size:13.5px; line-height:1.6;}
+  .fr-foot, p.fr-foot{font-size:13px; line-height:1.8;}
+  p.fr-inst-kick{font-size:12.5px; letter-spacing:.18em;}
+  .fr-inst h2{font-size:21.5px;}
+  .fr-inst-btn{font-size:16px; min-height:58px; padding:13px 15px;}
+  .fr-inst-btn .ic{font-size:20px;}
+  .fr-inst-btn .ar{font-size:16px;}
+  p.fr-inst-note{font-size:13.5px; line-height:1.55;}
+  .fr-sharegift h2{font-size:20.5px;}
+  .fr-sharegift .fr-sharebtns .fr-btn{font-size:15.5px;}
+  @media (max-width:359px){
+    .fr-h1{font-size:26px;}
+    .fr-cd .cell b{font-size:22px;}
+    .fr-card h2{font-size:19px;}
+    .fr-giftbtn{font-size:19px;}
+  }
   @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important;} }
 </style>
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261229a">
 </head>
 <body>
 

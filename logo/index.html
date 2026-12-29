@@ -331,7 +331,91 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .ib-link{width:100%; height:44px; padding:0 12px; border-radius:12px; border:1.5px solid var(--line); background:var(--chip); color:var(--ink); font-size:12px; font-weight:700; direction:ltr; text-align:left;}
   .ib-sharebtns{display:flex; flex-direction:column; gap:8px; margin-top:8px;}
   .ib-msg{min-height:16px; margin:7px 0 0; font-size:12px; font-weight:800; color:var(--brand);}
+  /* ══ 📱 모바일 가독성 타이포그래피 밸런스 (2026-12-29 · #133265/#133272/#133285) ══
+     제목 → 소제목 → 본문 → 보조설명 → 라벨/배지 순서로 비례를 맞춘 모바일 스케일. */
+  body{font-size:15.5px;}
+  .mk{font-size:13px;}
+  .bn{font-size:13px; letter-spacing:.02em;}
+  .inst-btn{font-size:13px; min-height:36px; padding:5px 11px;}
+  .lang select{font-size:13px; max-width:104px; padding:7px 22px 7px 10px;}
+  .cardback{font-size:13px; min-height:36px;}
+  .kicker{font-size:12.5px; letter-spacing:.1em;}
+  .hero h1{font-size:clamp(26px, 7.4vw, 33px); line-height:1.26;}
+  .hero .sub{font-size:15.2px; line-height:1.65;}
+  .price-now{font-size:34px;}
+  .price-old{font-size:13.5px;}
+  .price-line{font-size:13px;}
+  .hero-cta{font-size:16px;}
+  .vip-kick{font-size:12.5px; letter-spacing:.16em;}
+  .vip-h{font-size:19.5px; line-height:1.32;}
+  .vip-body{font-size:15px; line-height:1.62;}
+  .vip-how{font-size:14px; line-height:1.6;}
+  .vip-cap{font-size:13px; line-height:1.55;}
+  .vip-cap-live{font-size:13px; line-height:1.5;}
+  .vip-cta{font-size:15.5px;}
+  .payvip-tx{font-size:13.5px;}
+  .payvip-chip{font-size:13.5px;}
+  .done-vip{font-size:14px;}
+  .card h2{font-size:20px; line-height:1.34;}
+  .badge{font-size:12px;}
+  .sec-sub{font-size:14.5px; line-height:1.62;}
+  .kicker-sm{font-size:12.5px;}
+  .snd{font-size:12.5px; min-height:36px; padding:5px 11px;}
+  .stab{font-size:13.5px; min-height:42px;}
+  .fl{font-size:14.5px; line-height:1.4;}
+  .fld{font-size:16px;}
+  .pick-btn{font-size:14px;}
+  .pick-del{font-size:13px;}
+  .logo-name{font-size:13.5px;}
+  .hint{font-size:13.5px; line-height:1.55;}
+  .logo-up{font-size:13.5px;}
+  .sample-note{font-size:13.5px; line-height:1.55;}
+  .err{font-size:13.5px;}
+  .cta{font-size:16.5px;}
+  .note{font-size:13.5px; line-height:1.55;}
+  .info h2{font-size:17.5px; line-height:1.34;}
+  .inc-list li, .step-list li{font-size:14.5px; line-height:1.6;}
+  .step-list li b{font-size:12.5px;}
+  .done-badge{font-size:12.5px;}
+  .done h2{font-size:21.5px;}
+  .sum > div{font-size:14px;}
+  .mail-link{font-size:14px;}
+  .ghost{font-size:14px;}
+  .foot{font-size:13px; line-height:1.75;}
+  .sheet-kicker{font-size:12.5px; letter-spacing:.16em;}
+  .sheet h3{font-size:21px;}
+  .msub{font-size:14.5px; line-height:1.6;}
+  .payterms{font-size:13px; line-height:1.55;}
+  .btn-close{font-size:14px;}
+  .btn-inst-now{font-size:16px;}
+  .inst-howto{font-size:13.5px; line-height:1.55;}
+  .inst-ic{font-size:19px;}
+  .inst-t{font-size:14.5px; line-height:1.35;}
+  .inst-d{font-size:13.5px; line-height:1.55;}
+  .pay-ref{font-size:13.5px;}
+  .pay-store{font-size:16px;}
+  .pay-have{font-size:14px;}
+  .pay-note{font-size:13.5px; line-height:1.55;}
+  .pay-msg{font-size:13.5px;}
+  .pay-ok{font-size:14.5px;}
+  .toast{font-size:14px;}
+  .ib-kick{font-size:12.5px; letter-spacing:.18em;}
+  .ib-h{font-size:21px;}
+  .ib-sub{font-size:14.5px; line-height:1.62;}
+  .ib-btn{font-size:16px; min-height:58px; padding:12px 14px;}
+  .ib-btn .ic{font-size:20px;}
+  .ib-btn .ar{font-size:16px;}
+  .ib-today{font-size:13.5px; line-height:1.6;}
+  .ib-sharegift .ib-lb{font-size:14.5px;}
+  .ib-link{font-size:14px; height:48px;}
+  .ib-msg{font-size:13.5px;}
+  @media(max-width:380px){
+    .bn{font-size:12.5px;}
+    .inst-btn{font-size:12.5px; padding:4px 9px;}
+    .lang select{max-width:92px; padding:6px 20px 6px 9px; font-size:12.5px;}
+  }
 </style>
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261229a">
 </head>
 <body>
 
@@ -1268,6 +1352,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261229h"></script>
-<script defer src="/config/se-comments.js?v=20261229b"></script>
+<script defer src="/config/se-comments.js?v=20261229c"></script>
 </body>
 </html>

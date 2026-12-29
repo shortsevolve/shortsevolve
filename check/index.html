@@ -1617,7 +1617,176 @@
     .p95-gnode{padding:8px 4px;}
     .p95-gnode span{font-size:9px;}
   }
+
+  /* ══ 📱 모바일 가독성 타이포그래피 밸런스 (2026-12-29 · #133265/#133272/#133285) ══
+     진단 입력 화면 · 리포트 본문 위계(제목 → 소제목 → 본문 → 보조설명 → 라벨)를 비례에 맞게 상향. */
+  body{font-size:15.5px;}
+  /* ── 진단 첫 화면 ── */
+  .brand-en{font-size:13px;}
+  .brand-kr{font-size:12.5px;}
+  .top-pill, .top-right{font-size:12.5px;}
+  .lang-pick-ic{font-size:12px;}
+  .lang-select{font-size:13px;}
+  .intro-kicker{font-size:14px;}
+  .intro h1{font-size:clamp(24px, 6.8vw, 32px);}
+  .intro-sub{font-size:clamp(15px, 4vw, 18.5px); line-height:1.6;}
+  .mode-tab{font-size:15px;}
+  .flabel{font-size:14px;}
+  .finp{font-size:16.5px;}
+  .form-err{font-size:13.5px;}
+  .run{font-size:17.5px;}
+  .note{font-size:13.5px; line-height:1.55;}
+  .note-ic{font-size:11px;}
+  .bic{font-size:18px;}
+  .btitle{font-size:14.5px;}
+  .bdesc{font-size:13px; line-height:1.5;}
+  .bfree{font-size:11.5px;}
+  .intro-foot{font-size:12.5px;}
+  .if-tag{font-size:13px;}
+  .if-tag b{font-size:13px;}
+  .if-biz{font-size:12.5px; line-height:1.65;}
+  .intro-disc{font-size:13.5px; line-height:1.6;}
+  .url-hint{font-size:13.5px; line-height:1.55;}
+  .contact-note{font-size:13.5px;}
+  .diag-privacy{font-size:13px;}
+  .diag-consent{font-size:13.5px;}
+  .outro-t{font-size:15.5px;}
+  .outro-sub{font-size:14px;}
+  .outro-btn{font-size:14.5px;}
+  .try-example{font-size:16px;}
+  .sb-lb{font-size:13.5px;}
+  .sb-btn{font-size:14px;}
+  .sb-toast{font-size:13.5px;}
+  .cb-txt b{font-size:15px;}
+  .cb-txt span{font-size:13.5px;}
+  .cb-go{font-size:14px;}
+  .steps li{font-size:13.5px;}
+  .steps li i{font-size:12px;}
+  /* ── 리포트 본문 ── */
+  .sim-badge{font-size:14px;}
+  .score-disc{font-size:12.5px;}
+  .nx-a span{font-size:12.5px;}
+  .loader-title{font-size:13.5px;}
+  .loader-msg{font-size:19px;}
+  .rep-back{font-size:13px;}
+  .rep-kicker{font-size:12.5px;}
+  .rep-who{font-size:clamp(24px, 6.6vw, 30px);}
+  .rep-sub-line{font-size:14px;}
+  .rep-date{font-size:13px;}
+  .sh-title b{font-size:18.5px;}
+  .chip-model{font-size:12px;}
+  .sh-sub{font-size:12.5px;}
+  .score-lb{font-size:12px;}
+  .score-of{font-size:12.5px;}
+  .badge{font-size:12.5px;}
+  .cm span{font-size:11.5px;}
+  .cm b{font-size:13.5px;}
+  .cm b.mono{font-size:12.5px;}
+  .sec-no{font-size:12.5px;}
+  .sec-h h3{font-size:17px; line-height:1.34;}
+  .sec-en{font-size:12px;}
+  .st{font-size:12px;}
+  .rcz{font-size:12px;}
+  .rc-pin i{font-size:12.5px;}
+  .rc-pin i b{font-size:13.5px;}
+  .rc-nums{font-size:11px;}
+  .rc-legend{font-size:12px;}
+  .rc-delta span{font-size:12px;}
+  .rc-delta b{font-size:17px;}
+  .rc-delta em{font-size:12px;}
+  .ov-verdict{font-size:14.5px; line-height:1.6;}
+  #radarHost .rd-lab{font-size:12px;}
+  #radarHost .rd-code{font-size:11px;}
+  #radarHost .rd-val{font-size:14px;}
+  .radar-legend{font-size:12px;}
+  .ax-code{font-size:11.5px;}
+  .ax-name{font-size:14.5px;}
+  .ax-sub{font-size:12px;}
+  .ax-val{font-size:17px;}
+  .ax-cause{font-size:13.5px; line-height:1.55;}
+  .zone-legend{font-size:12px;}
+  .rxm-head>div{font-size:12px;}
+  .rxm-row .k-code{font-size:11px;}
+  .rxm-row .k-rank{font-size:11px;}
+  .rxm-row .c-ax b{font-size:14px;}
+  .rxm-row .k-sub{font-size:12px;}
+  .rxm-row .c-score{font-size:17px;}
+  .rxm-row .c-score em{font-size:11px;}
+  .rxm-row .c-why, .rxm-row .c-how{font-size:14px; line-height:1.6;}
+  .mchip{font-size:12px;}
+  .rx-concl{font-size:14.5px; line-height:1.62;}
+  .matrix .m-corner{font-size:11px;}
+  .matrix .mh i{font-size:15px;}
+  .matrix .mh span{font-size:11px;}
+  .matrix .mm-code{font-size:10.5px;}
+  .matrix .mm-name{font-size:12px;}
+  .matrix .mm-sc{font-size:11px;}
+  .matrix td{font-size:15px;}
+  .matrix td.mc-none{font-size:13px;}
+  .matrix tfoot th, .matrix tfoot td{font-size:12px;}
+  .matrix-note{font-size:12.5px; line-height:1.55;}
+  .cb-letter{font-size:18px;}
+  .cb-name{font-size:15px;}
+  .cb-name small{font-size:12px;}
+  .cb-desc{font-size:13.5px;}
+  .cb-tag{font-size:12px;}
+  .cb-price{font-size:13px;}
+  .cb-link{font-size:12.5px;}
+  .cube-total{font-size:13.5px;}
+  .lead-kicker{font-size:12.5px;}
+  .gifts h2, .lead-card h2{font-size:clamp(19px, 5vw, 23px);}
+  .gift-lead{font-size:13.5px;}
+  .gift b{font-size:15.5px;}
+  .gift .gd{font-size:13.5px;}
+  .gift em{font-size:13.5px;}
+  .lead-desc{font-size:14.5px;}
+  .lead-mail input{font-size:16px;}
+  .lead-btn{font-size:16px;}
+  .lead-consent{font-size:13.5px;}
+  .lead-privacy{font-size:13px;}
+  .lead-msg{font-size:13.5px;}
+  .lead-done{font-size:15px;}
+  .lead-gifts b{font-size:14px;}
+  .lead-gifts span{font-size:13.5px;}
+  .final-cta{font-size:17px;}
+  .final-cta .go{font-size:14.5px;}
+  .final-alt{font-size:14.5px;}
+  .final-lead{font-size:14.5px;}
+  .ftrack-k{font-size:13px;}
+  .ftrack-t{font-size:15.5px;}
+  .ftrack-d{font-size:13.5px;}
+  .cube-hint{font-size:13.5px;}
+  .basis{font-size:13px; line-height:1.7;}
+  .rep-foot{font-size:13px;}
+  /* ── 95점 기술 뼈대 실측 ── */
+  .p95-seg{font-size:12.5px;}
+  .p95-legend{font-size:12px;}
+  .p95-row{font-size:13.5px;}
+  .p95-m{font-size:12.5px;}
+  .p95-v{font-size:14px;}
+  .p95-total .p95-v{font-size:15px;}
+  .p95-clause{font-size:13px;}
+  .p95-interp{font-size:13.5px;}
+  .p95-i{font-size:12px;}
+  .ref-chip{font-size:13px;}
+  .scan-badge{font-size:13.5px;}
+  .scan-badge b{font-size:15px;}
+  .scan-meta{font-size:13px;}
+  .scan-ox{font-size:15px;}
+  .scan-name{font-size:14.5px;}
+  .scan-pts{font-size:13.5px;}
+  .scan-detail{font-size:12.5px;}
+  .scan-why{font-size:13px;}
+  .p95-gnode span{font-size:12px;}
+  .p95-road li b{font-size:13.5px;}
+  .p95-road li span{font-size:13px;}
+  .p95-summary{font-size:13.5px;}
+  .p95-funnel-k{font-size:13.5px;}
+  .p95-step>b{font-size:13.5px;}
+  .p95-step>span{font-size:12.5px;}
+  .p95-links a{font-size:12.5px;}
 </style>
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261229a">
 </head>
 <body>
 

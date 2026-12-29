@@ -569,8 +569,96 @@
     html.go-finish .oh-hero, html.go-finish .oh-card, html.go-finish .oh-check{animation:none;}
   }
 
+  /* ══ 📱 모바일 가독성 타이포그래피 밸런스 (2026-12-29 · #133265/#133272/#133285) ══
+     제목 → 소제목 → 본문 → 보조설명 → 라벨/배지 순서로 비례를 맞춘 모바일 스케일.
+     본문 15~15.2px · 보조설명 13.5px · 마이크로 배지 12.5px · 버튼 16px · 줄간격 1.6~1.65 */
+  body{font-size:16px;}
+  .mk{width:28px; height:28px; font-size:13px;}
+  .bn{font-size:13px; letter-spacing:.14em;}
+  .lang select, .oh-hd .lang select{font-size:13px; padding:7px 28px 7px 13px; max-width:142px;}
+  /* ── 신상 3종 본무대 ── */
+  .oh-mk{width:30px; height:30px; font-size:13px;}
+  .oh-bn{font-size:13px; letter-spacing:.14em;}
+  .oh-eyebrow{font-size:12.5px; letter-spacing:.22em;}
+  .oh-title{font-size:29px; line-height:1.28;}
+  .oh-sub{font-size:15.2px; line-height:1.65;}
+  .oh-dates{font-size:13.5px; line-height:1.6;}
+  .oh-quick a{min-height:62px; padding:7px 5px;}
+  .oh-quick i{font-size:17px;}
+  .oh-quick b{font-size:13.5px;}
+  .oh-quick span{font-size:12.5px;}
+  .oh-sec{font-size:14.5px; letter-spacing:.06em;}
+  .oh-num{width:28px; height:28px; font-size:14.5px;}
+  .oh-kicker{font-size:12.5px;}
+  .oh-price{font-size:20px;}
+  .oh-name{font-size:21.5px;}
+  .oh-price2{font-size:13.5px;}
+  .oh-desc{font-size:15px; line-height:1.62;}
+  .oh-btn{font-size:16px; min-height:50px;}
+  .oh-terms{font-size:13px; line-height:1.55;}
+  .oh-check-t{font-size:20.5px;}
+  .oh-check-d{font-size:14.5px; line-height:1.6;}
+  .oh-check-go{font-size:16px; width:32px; height:32px; margin-top:-16px;}
+  .oh-vid-lb{font-size:14.5px;}
+  .oh-vid-play{font-size:13px;}
+  .oh-collab-badge{font-size:11px; padding:4px 8px;}
+  .oh-collab-k{font-size:12px;}
+  .oh-collab-t{font-size:17px;}
+  .oh-collab-s{font-size:13.5px; line-height:1.6;}
+  .oh-collab-p{font-size:13.5px; line-height:1.6;}
+  .oh-collab-btn{font-size:13.5px; min-height:40px; padding:7px 13px;}
+  .oh-ft{font-size:13px; line-height:1.75;}
+  /* ── 커튼(진단 카드 · 오픈 예고 알림) ── */
+  .eyebrow{font-size:12.5px; letter-spacing:.22em;}
+  .diag-t{font-size:22px;}
+  .diag-d{font-size:15px; line-height:1.62;}
+  .diag-arrow{font-size:15px;}
+  .cd-cell b{font-size:20px;}
+  .cd-cell span{font-size:12px;}
+  .date-lb{font-size:13px;}
+  .date-lb2{font-size:12.5px;}
+  .openline{font-size:14.5px; line-height:1.65;}
+  .nlabel{font-size:13.5px;}
+  .nrow input{font-size:16px;}
+  .nrow button{font-size:15px;}
+  .consent{font-size:13.5px; line-height:1.55;}
+  .nmsg{font-size:13.5px;}
+  .ndone{font-size:14.5px; line-height:1.62;}
+  .ndone b{font-size:16px;}
+  .ft{font-size:13px; line-height:1.75;}
+  /* ── 백스테이지(소책자) ── */
+  .bs-brand .bn{font-size:12.5px;}
+  .bs-tools .lang select{font-size:13px; max-width:96px;}
+  .bs-close{font-size:13px; height:34px;}
+  .bs-eyebrow{font-size:12.5px; letter-spacing:.22em;}
+  .bs-title{font-size:25px;}
+  .bs-rule{font-size:12px;}
+  .bs-sub{font-size:14.5px; line-height:1.65;}
+  .bs-kicker{font-size:12.5px;}
+  .bs-price{font-size:19px;}
+  .bs-name{font-size:21px;}
+  .bs-price2{font-size:13.5px;}
+  .bs-desc{font-size:15px; line-height:1.62;}
+  .bs-btn{font-size:16px;}
+  .bs-terms{font-size:13px; line-height:1.55;}
+  .bs-check{font-size:14.5px;}
+  .bs-ft{font-size:13px; line-height:1.75;}
+  @media (max-width:359px){
+    .oh-title{font-size:25px;}
+    .oh-name{font-size:19.5px;}
+    .oh-price{font-size:18px;}
+    .oh-check-t{font-size:18.5px;}
+    .oh-collab-t{font-size:15px;}
+    .diag-t{font-size:19px;}
+    .diag-d{font-size:13.5px;}
+    .bs-title{font-size:22px;}
+    .bs-name{font-size:19px;}
+    .bs-price{font-size:17px;}
+  }
+
 </style>
 
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261229a">
 </head>
 <body>
 
@@ -1227,6 +1315,6 @@
 </script>
 <script defer src="/config/se-chat.js?v=20261229h"></script>
 <script defer src="/config/se-traffic.js"></script>
-<script defer src="/config/se-comments.js?v=20261229b"></script>
+<script defer src="/config/se-comments.js?v=20261229c"></script>
 </body>
 </html>

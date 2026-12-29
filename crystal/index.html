@@ -877,7 +877,133 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .why-d{ margin:4px 0 0; font-size:12.5px; line-height:1.55; color:var(--ink2); word-break:keep-all; }
   html[dir="rtl"] .why-d{ word-break:normal; }
   html[data-layout="full"] .why{ display:none; }
+  /* ══ 📱 모바일 가독성 타이포그래피 밸런스 (2026-12-29 · #133265/#133272/#133285) ══
+     제목 → 소제목 → 본문 → 보조설명 → 라벨/배지 순서로 비례를 맞춘 모바일 스케일. */
+  body{ font-size: 15.5px; }
+  .brand b{ font-size: 15px; }
+  .btn-mini{ font-size: 13.5px; }
+  .lchip{ font-size: 13.5px; padding: 7px 12px; }
+  .tname{ font-size: 13px; }
+  .badge{ font-size: 12px; }
+  .org{ font-size: 14px; }
+  .name{ font-size: 30px; }
+  .role{ font-size: 16px; }
+  .tagline{ font-size: 14.5px; }
+  .act{ font-size: 15px; }
+  .flip-cta{ font-size: 14.5px; }
+  .flip-hint{ font-size: 13px; }
+  .bk-title{ font-size: 14px; }
+  .bk-name{ font-size: 17px; }
+  .bk-hint{ font-size: 13px; }
+  .bk-act{ font-size: 14px; }
+  .hub-k{ font-size: 13.5px; }
+  .h-title{ font-size: 16px; }
+  .h-desc{ font-size: 13.5px; }
+  .cta-main{ font-size: 16.5px; }
+  .cta-mine{ font-size: 14.5px; }
+  .sheet-hd h2{ font-size: 21px; }
+  .sheet-sub{ font-size: 14.5px; line-height: 1.6; }
+  .sec-t{ font-size: 14px; }
+  .fld label{ font-size: 14px; }
+  .inp{ font-size: 16px; }
+  .fsw{ font-size: 12.5px; }
+  .btn-soft{ font-size: 14px; }
+  .vid-upload{ font-size: 15.5px; }
+  .vid-status{ font-size: 13.5px; }
+  .vid-hint{ font-size: 13px; }
+  .lempty{ font-size: 13.5px; }
+  .lrow-i .lt{ font-size: 14px; }
+  .lrow-i .lu{ font-size: 12.5px; }
+  .ldel{ font-size: 13px; }
+  .ladd .inp{ font-size: 16px; }
+  .ladd-btn{ font-size: 14px; }
+  .ladd-note{ font-size: 13px; }
+  .lauto{ font-size: 12.5px; }
+  .lchips-lbl{ font-size: 12.5px; }
+  .pchip{ font-size: 13px; }
+  .form-err{ font-size: 13.5px; }
+  .btn-save{ font-size: 16.5px; }
+  .vault-link{ font-size: 13.5px; }
+  .mcard h3{ font-size: 20px; }
+  .m-sub{ font-size: 14.5px; line-height: 1.6; }
+  .lb-lbl{ font-size: 12.5px; }
+  .linkbox code, .qr-url{ font-size: 13px; }
+  .btn-solid{ font-size: 14.5px; }
+  .home-t{ font-size: 13.5px; }
+  .home-i{ font-size: 14px; }
+  .m-close{ font-size: 14.5px; }
+  #toast{ font-size: 14px; }
+  .fsbtn{ font-size: 13px; }
+  .fs-org{ font-size: 13.5px; }
+  .fs-role{ font-size: 16.5px; }
+  .fs-tag{ font-size: 14.5px; }
+  .fs-act{ font-size: 12px; }
+  .fs-lt{ font-size: 12px; }
+  .lopt{ font-size: 14.5px; }
+  .btn-share{ font-size: 13.5px; }
+  .hm-item{ font-size: 15px; }
+  .btn-install{ font-size: 15px; }
+  .btn-logo3d{ font-size: 14px; }
+  .logo3d-note{ font-size: 12.5px; }
+  .talk-bar b{ font-size: 14px; }
+  .talk-bar .tb-note{ font-size: 12.5px; }
+  .tgl-tx{ font-size: 12.5px; }
+  .mp-lb{ font-size: 14px; }
+  .mp-nt{ font-size: 12.5px; }
+  .mp-path{ font-size: 12.5px; }
+  .mp-portal{ font-size: 13.5px; }
+  .mp-portal-ar{ font-size: 12.5px; }
+  .mp-guide-t{ font-size: 14px; }
+  .mp-guide-p{ font-size: 13.5px; }
+  .mp-guide-l li{ font-size: 13px; }
+  .mp-ask{ font-size: 13.5px; }
+  .mp-types-lb{ font-size: 12.5px; }
+  .mp-type span{ font-size: 13px; }
+  .lprev-hd{ font-size: 12.5px; }
+  .lprev-badge{ font-size: 11.5px; }
+  .lprev-tx b{ font-size: 13.5px; }
+  .lprev-tx span{ font-size: 15px; }
+  .lprev-tx em{ font-size: 13px; }
+  .terms-line{ font-size: 13px; }
+  .info-kicker{ font-size: 12.5px; }
+  .info-card h2{ font-size: 24px; }
+  .step-n{ font-size: 12px; }
+  .step-t{ font-size: 16px; }
+  .step-d{ font-size: 13.5px; }
+  .step-arrow{ font-size: 12.5px; }
+  .info-cta{ font-size: 16px; }
+  .inst-now{ font-size: 16px; }
+  .inst-howto{ font-size: 13.5px; }
+  .inst-t{ font-size: 14.5px; }
+  .inst-d{ font-size: 13.5px; }
+  .price-em{ font-size: 21px; }
+  .price-name{ font-size: 14px; }
+  .price-note{ font-size: 12.5px; }
+  .price-val{ font-size: 17px; }
+  .mkbar-price{ font-size: 13px; }
+  .mkbar-price b{ font-size: 17px; }
+  .mkbar-btn{ font-size: 15px; }
+  .cfoot{ font-size: 13.5px; }
+  .cfoot .cf-links{ font-size: 13.5px; }
+  .cfoot .cf-biz{ font-size: 12.5px; }
+  .pay-card .m-sub{ font-size: 14.5px; }
+  .pay-ref{ font-size: 13.5px; }
+  .pay-store-btn{ font-size: 16px; }
+  .pay-have-btn{ font-size: 14.5px; }
+  .pay-order-note{ font-size: 13.5px; }
+  .pay-order-msg{ font-size: 13.5px; }
+  .pay-order-ok{ font-size: 14.5px; }
+  .pay-vip-tx{ font-size: 13.5px; }
+  .pay-vip-chip{ font-size: 13.5px; }
+  .why-k{ font-size: 17px; }
+  .why-t{ font-size: 15.5px; }
+  .why-d{ font-size: 14.5px; line-height: 1.62; }
+  @media (max-width: 359px){
+    .name{ font-size: 27px; }
+    .act{ font-size: 14px; }
+  }
 </style>
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261229a">
 </head>
 <body>
 <div class="bg" aria-hidden="true">
@@ -3071,6 +3197,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </script>
 <script defer src="/config/se-chat.js?v=20261229h"></script>
 <script defer src="/config/se-traffic.js"></script>
-<script defer src="/config/se-comments.js?v=20261229b"></script>
+<script defer src="/config/se-comments.js?v=20261229c"></script>
 </body>
 </html>

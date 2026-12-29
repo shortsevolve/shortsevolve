@@ -360,7 +360,94 @@
   .rule{min-width:0;}
   .rule .rh{min-width:0;}
   .rule h3, .rule p{overflow-wrap:anywhere;}
+  /* ══ 📱 모바일 가독성 타이포그래피 밸런스 (2026-12-29 · #133265/#133272/#133285) ══
+     제목 → 소제목 → 본문 → 보조설명 → 라벨/배지 순서로 비례를 맞춘 모바일 스케일. */
+  body{font-size:15.5px;}
+  .mk{font-size:13px;}
+  .brand .bn{font-size:13px;}
+  .lang select{font-size:13px;}
+  .kicker{font-size:12.5px;}
+  h1{font-size:clamp(28px, 7.6vw, 42px);}
+  .hero .lead{font-size:15.2px; line-height:1.7;}
+  .chips li{font-size:13px; padding:6px 12px;}
+  .jump a{font-size:13.5px;}
+  h2{font-size:clamp(22px, 5.8vw, 30px);}
+  .sec-lead{font-size:14.5px; line-height:1.65;}
+  .tname{font-size:20px;}
+  .tsub{font-size:13.5px;}
+  .rlabel{font-size:17px;}
+  .rdesc{font-size:13.5px; line-height:1.6;}
+  .tnote{font-size:13.5px; line-height:1.6;}
+  .tier-foot{font-size:13px; line-height:1.65;}
+  .cmp-head{font-size:12.5px;}
+  .cmp-name{font-size:14px;}
+  .cmp-rate{font-size:16px;}
+  .cmp-get{font-size:13.5px;}
+  .cmp-type{font-size:12.5px;}
+  .cmp-row.is-us .cmp-name{font-size:15.5px;}
+  .cmp-row.is-us .cmp-rate{font-size:17.5px;}
+  .cmp-rate::before, .cmp-get::before, .cmp-type::before{font-size:11.5px;}
+  .cmpbig{font-size:15px;}
+  .cmpnote{font-size:13px;}
+  .lbl{font-size:14px;}
+  .field{font-size:16px;}
+  .ref-empty{font-size:13.5px;}
+  .refk{font-size:12.5px;}
+  .refurl{font-size:13.5px;}
+  .copybtn{font-size:14px;}
+  .ref-copyfail{font-size:13px;}
+  .track h3{font-size:14.5px;}
+  .track li{font-size:13.5px; line-height:1.6;}
+  .pc-t{font-size:15px;}
+  .pc-d{font-size:13.5px; line-height:1.5;}
+  .minibtn{font-size:13.5px;}
+  .promo{font-size:13.5px; line-height:1.62;}
+  .invblock .promo{font-size:14.5px;}
+  .subh3{font-size:18px;}
+  .play{font-size:16px;}
+  .mcard h4{font-size:14.5px;}
+  .mcard p{font-size:13px; line-height:1.55;}
+  .dlbtn{font-size:13.5px;}
+  .sharebtn{font-size:13.5px;}
+  .icard span{font-size:13px;}
+  .fld>span{font-size:14px;}
+  .chipset legend{font-size:14px;}
+  .cchip{font-size:13.5px;}
+  .consent{font-size:13.5px; line-height:1.55;}
+  .err{font-size:13.5px;}
+  .btn{font-size:16.5px;}
+  .mailrow{font-size:13.5px;}
+  .done h3{font-size:20px;}
+  .done p{font-size:14.5px; line-height:1.65;}
+  .donelbl{font-size:13px;}
+  .donelink code{font-size:13.5px;}
+  .terms .ts-tx b{font-size:14.5px;}
+  .terms .ts-tx small{font-size:13px; line-height:1.5;}
+  .terms .ts-chev{font-size:14.5px;}
+  .rule .rn{font-size:12.5px;}
+  .rule h3{font-size:14.5px;}
+  .rule p{font-size:13.5px; line-height:1.7;}
+  .rules-more{font-size:13.5px;}
+  .terms-consent{font-size:13.5px;}
+  .foot{font-size:13px;}
+  .biz{font-size:12.5px; line-height:1.8;}
+  .toast span{font-size:13.5px;}
+  .vtitle{font-size:14.5px;}
+  .vbox .dlbtn{font-size:14.5px;}
+  .noteapp .na-tx b{font-size:15.5px;}
+  .noteapp .na-tx small{font-size:13px; line-height:1.5;}
+  .edgebox b{font-size:16px;}
+  .edgebox span{font-size:13.5px; line-height:1.55;}
+  .contract b{font-size:14.5px;}
+  .contract p{font-size:14px; line-height:1.6;}
+  .paychips li{font-size:13px;}
+  @media (max-width:359px){
+    h1{font-size:26px;}
+    h2{font-size:21px;}
+    .cmp-name{font-size:13.5px;}
+  }
 </style>
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261229a">
 </head>
 <body>
 
@@ -1204,6 +1291,6 @@
 
 <script defer src="/config/se-chat.js?v=20261229h"></script>
 <script defer src="/config/se-traffic.js"></script>
-<script defer src="/config/se-comments.js?v=20261229b"></script>
+<script defer src="/config/se-comments.js?v=20261229c"></script>
 </body>
 </html>
