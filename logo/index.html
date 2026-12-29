@@ -53,7 +53,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   /* ═══════════ 전용 로고 + 5초 3D 모션 로고 (_wip_v2/logo/) — 2026-12-28 ═══════════
      4색 원형 구슬 테마(연한 그린·딥 그린·크림 골드·연한 핑크) · 15개국어 · PWA 앱 설치
-     브랜드명·업종 입력 + 로고 이미지 업로드(선택) + 5초 샘플 미리보기 + 제작 메모 → 신청·결제(네이버페이 10,000원) */
+     브랜드명·업종 입력 + 로고 이미지 업로드(선택) + 5초 샘플 미리보기 + 제작 메모 → 신청·결제(네이버페이 11,000원 = 공급가 10,000원 + 부가세 1,000원) */
   :root{
     --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans Thai", "Noto Sans Arabic", "Noto Sans Devanagari", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
     --maxw: 600px;
@@ -464,7 +464,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <span class="price-old" data-i18n="priceOld">정식 대행 100,000원 → AI 1/10 특가 · 부가세 별도</span>
       <span class="price-line" data-i18n="priceLine">1회 결제 · 평생 소장 · 7일 내 무료 수정 · 안 되면 100% 환불 가능</span>
     </div>
-    <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 10,000원으로 지금 신청하기 →</a>
+    <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 11,000원(공급가 10,000원 + 부가세 1,000원)으로 지금 신청하기 →</a>
   </section>
 
   <!-- ══ 🎁 친구 VIP 무료 신청 안내 (2026-12-28 · 2026-12-31 24:00 현지 시간까지) ══ -->
@@ -538,7 +538,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
     <p class="err" id="formErr" role="alert" aria-live="polite"></p>
     <button type="button" class="cta" id="submitBtn"><span data-i18n="ctaSubmit">✨ 로고 신청·완성하기</span> <b aria-hidden="true">→</b></button>
-    <p class="note" data-i18n="formNote">신청 → 네이버페이 10,000원 결제 → 주문번호 확인 → 제작 시작</p>
+    <p class="note" data-i18n="formNote">신청 → 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 → 주문번호 확인 → 제작 시작</p>
   </section>
 
   <!-- ══ 접수 완료 ══ -->
@@ -597,7 +597,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <h2 id="stepsTitle" data-i18n="stepsTitle">진행 순서</h2>
     <ol class="step-list">
       <li><b aria-hidden="true">1</b><span data-i18n="step1">브랜드명·업종 입력 · 로고 이미지 올리기(선택)</span></li>
-      <li><b aria-hidden="true">2</b><span data-i18n="step2">네이버페이 10,000원 결제 · 주문번호 확인</span></li>
+      <li><b aria-hidden="true">2</b><span data-i18n="step2">네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 · 주문번호 확인</span></li>
       <li><b aria-hidden="true">3</b><span id="step3Tx" data-i18n="step3">신청 후 3~4일 뒤 제작 시작 · 신청일 기준 7일 내 수령</span></li>
     </ol>
   </section>
@@ -632,15 +632,15 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   </div>
 </div>
 
-<!-- ══ 결제 모달 (네이버페이 10,000원 · 주문번호 확인) ══ -->
+<!-- ══ 결제 모달 (네이버페이 11,000원 = 공급가 10,000원 + 부가세 1,000원 · 주문번호 확인) ══ -->
 <div class="modal" id="payModal" hidden>
   <div class="sheet pay-sheet" role="dialog" aria-modal="true" aria-labelledby="payTitle">
-    <div class="sheet-kicker">LOGO STUDIO · ₩10,000</div>
-    <h3 id="payTitle" data-i18n="payTitle">로고 신청 · 10,000원 결제</h3>
-    <p class="msub" data-i18n="paySub">네이버페이로 10,000원을 결제한 뒤 주문번호를 확인해 주세요. 주문번호가 확인되면 신청이 바로 접수됩니다.</p>
+    <div class="sheet-kicker">LOGO STUDIO · ₩11,000 (VAT incl.)</div>
+    <h3 id="payTitle" data-i18n="payTitle">로고 신청 · 11,000원 결제 (공급가 10,000원 + 부가세 1,000원)</h3>
+    <p class="msub" data-i18n="paySub">네이버페이로 11,000원(공급가 10,000원 + 부가세 1,000원)을 결제한 뒤 주문번호를 확인해 주세요. 주문번호가 확인되면 신청이 바로 접수됩니다.</p>
     <p class="payterms" data-i18n="termsLine"></p>
     <p class="pay-ref" id="payRef" hidden></p>
-    <a class="pay-store" id="payStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore">🛒 네이버페이 10,000원 결제하기 →</a>
+    <a class="pay-store" id="payStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore">🛒 네이버페이 11,000원 결제하기 →</a>
     <button type="button" class="pay-have" id="payHave" data-i18n="payBtnHave">✅ 이미 결제했어요 (주문번호 입력)</button>
     <div class="payvip" id="payVipBox" hidden>
       <p class="payvip-tx" id="payVipTx"></p>
