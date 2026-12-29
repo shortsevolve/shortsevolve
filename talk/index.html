@@ -856,6 +856,7 @@
     if (!friendVipNow()) { openPay(); return; }
     $('payErr').textContent = '';
     $('payDoneC').textContent = friendTr('vipDoneTalk');
+    $('payHave').hidden = true;
     $('payStep').hidden = false;
     $('payForm').hidden = true;
     $('payDone').hidden = false;
