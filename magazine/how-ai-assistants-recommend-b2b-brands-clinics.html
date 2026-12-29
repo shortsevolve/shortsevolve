@@ -446,7 +446,7 @@
         <a href="./">GEO Magazine</a>
         <a href="../global/guide/">Global Guide</a>
         <a href="../guide/">Korean Guide</a>
-        <a class="nav-cta" href="../#consult">Request a quote</a>
+        <a class="nav-cta" href="/check/">Request a quote</a>
       </nav>
     </div>
   </header>
@@ -855,7 +855,7 @@
 (function () {
   var box = document.getElementById('ctaConsent');
   var err = document.getElementById('ctaConsentError');
-  var links = document.querySelectorAll('a.btn-primary[href="../#consult"]');
+  var links = document.querySelectorAll('a.btn-primary[href="/check/"]');
   if (!box || !links.length) return;
   var wrap = box.closest ? box.closest('.cta-consent') : null;
   for (var i = 0; i < links.length; i++) {

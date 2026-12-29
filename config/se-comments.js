@@ -305,6 +305,19 @@
 
   var state = { lang: '', ready: false, seq: 0 };
   var widgets = [];
+  /* 루나 66차 · KV 읽기·Worker 호출 절감 — 같은 페이지 GET /page/comments 는 진행 중이거나 15초 안에 받은 응답(공유 Promise)을 재사용해 페이지당 1회만 요청한다 */
+  var pageLoads = {};
+  var LOAD_TTL = 15000;
+  function fetchPageComments(page, force) {
+    var now = Date.now(), c = pageLoads[page];
+    if (!force && c && (c.pending || (now - c.ts) < LOAD_TTL)) return c.promise;
+    var promise = fetch(API + '/page/comments?page=' + encodeURIComponent(page) + '&limit=' + GET_LIMIT, { method: 'GET', headers: { 'Accept': 'application/json' } })
+      .then(function (res) { return res.json().catch(function () { return { ok: false }; }); })
+      .then(function (j) { if (pageLoads[page] && pageLoads[page].promise === promise) { pageLoads[page].pending = false; pageLoads[page].ts = Date.now(); } return j; })
+      .catch(function (err) { if (pageLoads[page] && pageLoads[page].promise === promise) delete pageLoads[page]; throw err; });
+    pageLoads[page] = { promise: promise, ts: now, pending: true };
+    return promise;
+  }
 
   function normLang(l) {
     var s = String(l == null ? '' : l).toLowerCase().split('-')[0];
@@ -558,9 +571,8 @@
     for (var i = 0; i < widgets.length; i++) paintWidget(widgets[i]);
   }
 
-  function loadComments(w) {
-    fetch(API + '/page/comments?page=' + encodeURIComponent(w.page) + '&limit=' + GET_LIMIT, { method: 'GET', headers: { 'Accept': 'application/json' } })
-      .then(function (res) { return res.json().catch(function () { return { ok: false }; }); })
+  function loadComments(w, force) {
+    fetchPageComments(w.page, !!force)
       .then(function (j) {
         if (j && j.ok && Array.isArray(j.comments)) {
           w.comments = j.comments;
@@ -568,12 +580,13 @@
           w.loaded = true; w.failed = false;
           renderList(w); paintCount(w);
         } else {
+          if (pageLoads[w.page]) delete pageLoads[w.page];
           w.failed = true; paintEmpty(w);
         }
       })
       .catch(function () {
         w.failed = true; paintEmpty(w);
-        if (!w.retried) { w.retried = true; setTimeout(function () { loadComments(w); }, 2500); }
+        if (!w.retried) { w.retried = true; setTimeout(function () { loadComments(w, true); }, 2500); }
       });
   }
 
@@ -608,6 +621,7 @@
           if (w.comments.length > GET_LIMIT) w.comments.length = GET_LIMIT;
           w.total = typeof j.total === 'number' ? j.total : (w.total + 1);
           w.loaded = true; w.failed = false;
+          if (pageLoads[w.page]) delete pageLoads[w.page];   /* 새 소감이 들어왔으니 다음 조회는 새로 받는다 */
           if (m) m.value = '';
           renderList(w); paintCount(w);
           setMsg(w, t('ok'), 'ok');
@@ -682,7 +696,7 @@
 
   window.SEComments = {
     setLang: function (l) { state.lang = normLang(l) || ''; paintAll(); },
-    refresh: function () { for (var i = 0; i < widgets.length; i++) loadComments(widgets[i]); },
+    refresh: function () { for (var i = 0; i < widgets.length; i++) loadComments(widgets[i], true); },
     pages: PAGES,
     t: t
   };

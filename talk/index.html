@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://shortsevolve.com/talk/">
 <meta property="og:type" content="website">
 <meta name="description" content="에볼브 톡 — AI 자동 응대 ↔ 사장님 원클릭 개입, 15개국어 실시간 통번역 1:1 채팅. 말하기·듣기·QR · 월 9,800원(부가세 포함) · 7일 내 무료 수정 · 100% 환불 가능.">
-<title>하이브리드 AI 통역 직원 · 1:1 통번역 채팅 | 쇼츠 에볼브</title>
+<title>에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅</title>
 
 <!-- PWA · 폰 홈 화면에 앱처럼 깔기 (Evolve Talk) -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -228,6 +228,7 @@
   .paygo:active{transform:scale(.98)}
   .payhave{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--me2);background:var(--lgb-sel-bg);color:var(--brand);font-family:inherit;font-size:13px;font-weight:800;line-height:1.25;cursor:pointer;word-break:keep-all}
   .payhave:active{transform:scale(.98)}
+  .pay-overseas{margin:9px 0 0; padding:8px 10px; border-radius:11px; border:1px solid var(--line); background:var(--bg); font-size:11px; font-weight:750; line-height:1.5; color:var(--muted); text-align:center; word-break:break-word; overflow-wrap:anywhere}
   /* 🎁 2026 연말 「친구」 VIP 무료 프리패스 (2026-12-28) */
   .payvip{margin-top:10px;padding:10px 11px;border-radius:14px;text-align:start;border:1.5px dashed #C9A24A;background:rgba(233,197,106,.12)}
   .payvip[hidden]{display:none}
@@ -422,7 +423,7 @@
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20261229a">
 </head>
 <body>
-<h1 class="sr-only">에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅 | 쇼츠 에볼브</h1>
+<h1 class="sr-only">에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅</h1>
 <div class="app" id="app">
   <!-- 명함(fromCard)에서 들어온 손님에게만: 1번 크리스탈 명함으로 돌아가기 -->
   <div class="cardbar" id="cardBar" hidden>
@@ -602,6 +603,7 @@
       </div>
     </div>
     <p class="payterms" data-i18n="termsLine"></p>
+    <p class="pay-overseas" data-i18n="payOverseas"></p>
     <button type="button" class="tbtn payclose" id="payClose" data-i18n="close"></button>
   </div>
 </div>
@@ -662,7 +664,7 @@
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
 <section data-se-support="banner" data-se-source="talk" hidden></section>
 
-<script src="live-i18n.js?v=20261229f"></script>
+<script src="live-i18n.js?v=20261229g"></script>
 <script>
 (function () {
   'use strict';
@@ -1181,7 +1183,9 @@
     if (thBar) { thBar.setAttribute('aria-label', t('th.aria')); var thSps = thBar.querySelectorAll('[data-th]'); for (var thi = 0; thi < thSps.length; thi++) { thSps[thi].textContent = t('th.' + thSps[thi].getAttribute('data-th')); thSps[thi].parentNode.setAttribute('aria-label', t('th.' + thSps[thi].getAttribute('data-th'))); thSps[thi].parentNode.setAttribute('title', t('th.' + thSps[thi].getAttribute('data-th'))); } }
     var lfMap = { lfHome: '/', lfTerms: '/terms/', lfPrivacy: '/privacy/' };
     for (var lfK in lfMap) { var lfEl = $(lfK); if (lfEl) lfEl.setAttribute('href', UI === 'ko' ? lfMap[lfK] : (lfMap[lfK] + '?lang=' + UI)); }
-    if (S.role) document.title = (S.role === 'owner' && S.room ? (((S.room.name || t('guest')) + ' · ')) : (BRAND ? (BRAND + ' · ') : '')) + t('title');
+    var h1El = document.querySelector('h1');
+    if (h1El) h1El.textContent = t('h1');
+    document.title = (S.role === 'owner' && S.room ? (((S.room.name || t('guest')) + ' · ')) : (S.role && BRAND ? (BRAND + ' · ') : '')) + t('pageTitle');
     applyOnkkumChrome();
     paintBrandBar();
     updateModeUi();
@@ -1323,7 +1327,7 @@
     $('hPair').textContent = cl === 'ko' ? 'KO' : (codeOf(cl) + ' ⇄ KO');
     if (IS_ONKKUM) applyOnkkumChrome();
     else if (CLIENT) document.title = nm + ' · 1:1 Chat';
-    else document.title = (S.role === 'owner' && S.room ? ((nm || t('guest')) + ' · ') : (BRAND ? (BRAND + ' · ') : '')) + t('title');
+    else document.title = (S.role === 'owner' && S.room ? ((nm || t('guest')) + ' · ') : (BRAND ? (BRAND + ' · ') : '')) + t('pageTitle');
   }
 
   function updatePresence(p) {
@@ -1980,7 +1984,7 @@
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261229i"></script>
-<script defer src="/config/se-traffic.js"></script>
-<script defer src="/config/se-comments.js?v=20261229c"></script>
+<script defer src="/config/se-traffic.js?v=20261229a"></script>
+<script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>
 </html>

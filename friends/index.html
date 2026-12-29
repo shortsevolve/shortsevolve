@@ -1104,7 +1104,7 @@
   }
   function loadLogoCap() {
     try {
-      fetch('https://se-chatbot-ai.shortsevolve-ai.workers.dev/friends/logo-cap', { cache: 'no-store' })
+      fetch('https://se-chatbot-ai.shortsevolve-ai.workers.dev/friends/logo-cap', { cache: 'default' })
         .then(function (r) { return r.json(); })
         .then(paintLogoCap)
         .catch(function () {});

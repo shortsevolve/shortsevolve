@@ -113,8 +113,10 @@
 
   /* 1) view — 입장 (같은 탭·같은 페이지는 1회) */
   var viewKey = '_se_tv_v_' + PAGE;
+  var viewSent = false;
   if (!lsGet('s', viewKey)) {
     lsSet('s', viewKey, '1');
+    viewSent = true;
     post({ event: 'view', page: PAGE, vid: VID, src: SRC, utm: UTM, ref: REF, rf: REFERRER });
   }
 
@@ -126,18 +128,21 @@
     post({ event: 'engage', page: PAGE, vid: VID, src: SRC }, true);
   }
 
-  /* 3) checkout_click — 스마트스토어/결제 버튼 클릭 */
+  /* 3) checkout_click — 스마트스토어/결제 버튼 클릭 (루나 66차 · 같은 페이지에서 1회만 보내 KV·DO 쓰기 절감) */
   var checkoutCount = 0;
   function sendCheckout() {
-    if (checkoutCount >= 5) return;
+    if (checkoutCount >= 1) return;
     checkoutCount++;
     post({ event: 'checkout_click', page: PAGE, vid: VID, src: SRC }, true);
   }
 
-  /* 4) leave — pagehide / beforeunload 이탈 (페이지당 1회) */
+  /* 4) leave — pagehide / beforeunload 이탈 (페이지당 1회)
+     · 루나 66차 — 이 탭에서 이미 본 페이지를 새로고침만 한 경우(이번 로드에 view·engage·결제 클릭 없음)는
+       leave 만 따로 쌓이지 않게 보내지 않는다 (이탈률 왜곡 방지 + 쓰기 절감) */
   var left = false;
   function sendLeave() {
     if (left) return;
+    if (!viewSent && !engageSent && !checkoutCount) return;
     left = true;
     post({ event: 'leave', page: PAGE, vid: VID, src: SRC }, true);
   }

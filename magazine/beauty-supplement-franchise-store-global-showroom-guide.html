@@ -446,7 +446,7 @@
         <a href="../guide/">백과사전</a>
         <a href="../hospital/">병원·클리닉</a>
         <a href="../franchise/">프랜차이즈</a>
-        <a class="nav-cta" href="../#consult">상담·견적 문의</a>
+        <a class="nav-cta" href="/check/">상담·견적 문의</a>
       </nav>
     </div>
   </header>
@@ -972,7 +972,7 @@
 (function () {
   var box = document.getElementById('ctaConsent');
   var err = document.getElementById('ctaConsentError');
-  var links = document.querySelectorAll('a.btn-primary[href="../#consult"]');
+  var links = document.querySelectorAll('a.btn-primary[href="/check/"]');
   if (!box || !links.length) return;
   var wrap = box.closest ? box.closest('.cta-consent') : null;
   for (var i = 0; i < links.length; i++) {

@@ -300,6 +300,7 @@
   'use strict';
   var E = {
     ko: {
+      pageTitle: "에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅", h1: "에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅", payOverseas: "🌍 해외 고객 · PayPal(USD) 결제 문의: shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI 응답 중', ownerMode: '👤 사장님 응답 중', ownerWait: '⏳ 사장님 연결 요청 중',
       guestWelcomeAi: '🤖 AI 상담원이 답하고 있어요. 15개국어로 편하게 물어보세요.',
       guestHandoff: '⏳ 사장님께 연결을 요청했어요. 잠시만 기다려 주세요.',
@@ -327,6 +328,7 @@
       backToCard: '명함으로 돌아가기'
     },
     en: {
+      pageTitle: "Evolve Talk — 15-Language Real-Time AI Translation 1:1 Chat", h1: "Evolve Talk — 15-Language Real-Time AI Translation 1:1 Chat", payOverseas: "🌍 Overseas customers · PayPal (USD) payment inquiries: shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI is replying', ownerMode: '👤 Owner is replying', ownerWait: '⏳ Requesting the owner…',
       guestWelcomeAi: '🤖 The AI assistant is answering. Ask in any of 15 languages.',
       guestHandoff: '⏳ We’ve asked the owner to join. Please wait a moment.',
@@ -351,6 +353,7 @@
       backToCard: 'Back to card'
     },
     ja: {
+      pageTitle: "エボルブ・トーク — 15言語リアルタイムAI通訳 1:1チャット", h1: "エボルブ・トーク — 15言語リアルタイムAI通訳 1:1チャット", payOverseas: "🌍 海外のお客様 · PayPal（USD）決済のお問い合わせ: shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI 応答中', ownerMode: '👤 オーナー応答中', ownerWait: '⏳ オーナーに接続を依頼中',
       guestWelcomeAi: '🤖 AIスタッフが応答中です。15言語でお気軽にどうぞ。',
       guestHandoff: '⏳ オーナーに接続を依頼しました。少しお待ちください。',
@@ -371,6 +374,7 @@
       backToCard: '名刺に戻る'
     },
     zh: {
+      pageTitle: "Evolve Talk — 15种语言实时AI翻译 1:1 聊天", h1: "Evolve Talk — 15种语言实时AI翻译 1:1 聊天", payOverseas: "🌍 海外客户 · PayPal(USD) 支付咨询: shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI 客服回复中', ownerMode: '👤 老板回复中', ownerWait: '⏳ 正在请求老板接入',
       guestWelcomeAi: '🤖 AI 客服正在回复。请用 15 种语言随时提问。',
       guestHandoff: '⏳ 已请求老板接入，请稍等片刻。',
@@ -391,6 +395,7 @@
       backToCard: '返回名片'
     },
     es: {
+      pageTitle: "Evolve Talk — Chat 1:1 con traducción en tiempo real por IA en 15 idiomas", h1: "Evolve Talk — Chat 1:1 con traducción en tiempo real por IA en 15 idiomas", payOverseas: "🌍 Clientes internacionales · Consultas de pago con PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 La IA está respondiendo', ownerMode: '👤 El dueño está respondiendo', ownerWait: '⏳ Solicitando conexión con el dueño…',
       guestWelcomeAi: '🤖 El asistente de IA está respondiendo. Pregunta en cualquiera de los 15 idiomas.',
       guestHandoff: '⏳ Hemos pedido al dueño que se una. Espera un momento.',
@@ -411,6 +416,7 @@
       backToCard: 'Volver a la tarjeta'
     },
     fr: {
+      pageTitle: "Evolve Talk — Chat 1:1 avec traduction IA en temps réel en 15 langues", h1: "Evolve Talk — Chat 1:1 avec traduction IA en temps réel en 15 langues", payOverseas: "🌍 Clients à l'étranger · Demandes de paiement PayPal (USD) : shortsevolve.ai@gmail.com",
       aiMode: '🤖 IA en train de répondre', ownerMode: '👤 Le propriétaire répond', ownerWait: '⏳ Demande de connexion au propriétaire…',
       guestWelcomeAi: '🤖 L’assistant IA répond. Posez votre question dans l’une des 15 langues.',
       guestHandoff: '⏳ Nous avons demandé au propriétaire de rejoindre. Merci de patienter un instant.',
@@ -431,6 +437,7 @@
       backToCard: 'Retour à la carte'
     },
     hi: {
+      pageTitle: "Evolve Talk — 15 भाषाओं में रीयल-टाइम AI अनुवाद 1:1 चैट", h1: "Evolve Talk — 15 भाषाओं में रीयल-टाइम AI अनुवाद 1:1 चैट", payOverseas: "🌍 विदेशी ग्राहक · PayPal (USD) भुगतान पूछताछ: shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI उत्तर दे रहा है', ownerMode: '👤 मालिक उत्तर दे रहे हैं', ownerWait: '⏳ मालिक से जुड़ने का अनुरोध…',
       guestWelcomeAi: '🤖 AI सहायक उत्तर दे रहा है। 15 भाषाओं में बेझिझक पूछें।',
       guestHandoff: '⏳ हमने मालिक से जुड़ने का अनुरोध किया है। कृपया थोड़ा इंतज़ार करें।',
@@ -451,6 +458,7 @@
       backToCard: 'कार्ड पर वापस जाएँ'
     },
     de: {
+      pageTitle: "Evolve Talk — 15-Sprachen-Echtzeit-KI-Übersetzung im 1:1-Chat", h1: "Evolve Talk — 15-Sprachen-Echtzeit-KI-Übersetzung im 1:1-Chat", payOverseas: "🌍 Internationale Kunden · PayPal(USD)-Zahlungsanfragen: shortsevolve.ai@gmail.com",
       aiMode: '🤖 KI antwortet', ownerMode: '👤 Inhaber antwortet', ownerWait: '⏳ Verbindung zum Inhaber wird angefragt…',
       guestWelcomeAi: '🤖 Der KI-Assistent antwortet. Frag gern in einer der 15 Sprachen.',
       guestHandoff: '⏳ Wir haben den Inhaber gebeten beizutreten. Bitte einen Moment Geduld.',
@@ -471,6 +479,7 @@
       backToCard: 'Zurück zur Karte'
     },
     ar: {
+      pageTitle: "Evolve Talk — دردشة 1:1 بترجمة فورية بالذكاء الاصطناعي بـ15 لغة", h1: "Evolve Talk — دردشة 1:1 بترجمة فورية بالذكاء الاصطناعي بـ15 لغة", payOverseas: "🌍 العملاء الدوليون · استفسارات الدفع عبر PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 الذكاء الاصطناعي يرد', ownerMode: '👤 صاحب المتجر يرد', ownerWait: '⏳ طلب الاتصال بصاحب المتجر…',
       guestWelcomeAi: '🤖 مساعد الذكاء الاصطناعي يرد. اسأل بأي من اللغات الـ15.',
       guestHandoff: '⏳ طلبنا من صاحب المتجر الانضمام. يرجى الانتظار قليلًا.',
@@ -491,6 +500,7 @@
       backToCard: 'العودة إلى البطاقة'
     },
     pt: {
+      pageTitle: "Evolve Talk — Chat 1:1 com tradução por IA em tempo real em 15 idiomas", h1: "Evolve Talk — Chat 1:1 com tradução por IA em tempo real em 15 idiomas", payOverseas: "🌍 Clientes internacionais · Dúvidas de pagamento via PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 A IA está respondendo', ownerMode: '👤 O dono está respondendo', ownerWait: '⏳ Solicitando conexão com o dono…',
       guestWelcomeAi: '🤖 O assistente de IA está respondendo. Pergunte em qualquer um dos 15 idiomas.',
       guestHandoff: '⏳ Pedimos ao dono que entre. Aguarde um instante.',
@@ -511,6 +521,7 @@
       backToCard: 'Voltar ao cartão'
     },
     it: {
+      pageTitle: "Evolve Talk — Chat 1:1 con traduzione IA in tempo reale in 15 lingue", h1: "Evolve Talk — Chat 1:1 con traduzione IA in tempo reale in 15 lingue", payOverseas: "🌍 Clienti internazionali · Richieste di pagamento PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 L’IA sta rispondendo', ownerMode: '👤 Il titolare sta rispondendo', ownerWait: '⏳ Richiesta di connessione al titolare…',
       guestWelcomeAi: '🤖 L’assistente IA sta rispondendo. Chiedi in una delle 15 lingue.',
       guestHandoff: '⏳ Abbiamo chiesto al titolare di unirsi. Attendi un momento.',
@@ -531,6 +542,7 @@
       backToCard: 'Torna al biglietto'
     },
     th: {
+      pageTitle: "Evolve Talk — แชทแปลภาษา AI แบบเรียลไทม์ 1:1 ใน 15 ภาษา", h1: "Evolve Talk — แชทแปลภาษา AI แบบเรียลไทม์ 1:1 ใน 15 ภาษา", payOverseas: "🌍 ลูกค้าต่างประเทศ · สอบถามการชำระเงินผ่าน PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI กำลังตอบ', ownerMode: '👤 เจ้าของร้านกำลังตอบ', ownerWait: '⏳ กำลังขอเชื่อมต่อเจ้าของร้าน…',
       guestWelcomeAi: '🤖 ผู้ช่วย AI กำลังตอบ ถามได้ใน 15 ภาษา',
       guestHandoff: '⏳ เราได้ขอให้เจ้าของร้านเข้าร่วมแล้ว โปรดรอสักครู่',
@@ -551,6 +563,7 @@
       backToCard: 'กลับไปที่นามบัตร'
     },
     id: {
+      pageTitle: "Evolve Talk — Chat 1:1 terjemahan AI langsung dalam 15 bahasa", h1: "Evolve Talk — Chat 1:1 terjemahan AI langsung dalam 15 bahasa", payOverseas: "🌍 Pelanggan internasional · Pertanyaan pembayaran PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI sedang menjawab', ownerMode: '👤 Pemilik sedang menjawab', ownerWait: '⏳ Meminta pemilik bergabung…',
       guestWelcomeAi: '🤖 Asisten AI sedang menjawab. Tanya dalam 15 bahasa.',
       guestHandoff: '⏳ Kami sudah meminta pemilik bergabung. Mohon tunggu sebentar.',
@@ -571,6 +584,7 @@
       backToCard: 'Kembali ke kartu'
     },
     vi: {
+      pageTitle: "Evolve Talk — Chat 1:1 dịch AI thời gian thực bằng 15 ngôn ngữ", h1: "Evolve Talk — Chat 1:1 dịch AI thời gian thực bằng 15 ngôn ngữ", payOverseas: "🌍 Khách hàng quốc tế · Hỏi về thanh toán PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI đang trả lời', ownerMode: '👤 Chủ cửa hàng đang trả lời', ownerWait: '⏳ Đang yêu cầu chủ cửa hàng kết nối…',
       guestWelcomeAi: '🤖 Trợ lý AI đang trả lời. Hỏi bằng bất kỳ ngôn ngữ nào trong 15 ngôn ngữ.',
       guestHandoff: '⏳ Chúng tôi đã mời chủ cửa hàng tham gia. Vui lòng chờ một chút.',
@@ -591,6 +605,7 @@
       backToCard: 'Quay lại danh thiếp'
     },
     nl: {
+      pageTitle: "Evolve Talk — 1:1-chat met realtime AI-vertaling in 15 talen", h1: "Evolve Talk — 1:1-chat met realtime AI-vertaling in 15 talen", payOverseas: "🌍 Internationale klanten · Vragen over betaling via PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI antwoordt', ownerMode: '👤 Eigenaar antwoordt', ownerWait: '⏳ Verbinding met eigenaar gevraagd…',
       guestWelcomeAi: '🤖 De AI-assistent antwoordt. Vraag gerust in een van de 15 talen.',
       guestHandoff: '⏳ We hebben de eigenaar gevraagd aan te sluiten. Even geduld.',

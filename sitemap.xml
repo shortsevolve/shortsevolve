@@ -111,14 +111,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://shortsevolve.com/builder/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/builder/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/builder/"/>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://shortsevolve.com/check/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/check/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shortsevolve.com/check/?lang=en"/>
@@ -434,14 +426,6 @@
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://shortsevolve.com/starter/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shortsevolve.com/starter/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortsevolve.com/starter/"/>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shortsevolve.com/tape/</loc>

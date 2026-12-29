@@ -31,7 +31,7 @@
 <link rel="preload" href="/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20261228e"></script>
+<script src="/crystal/crystal-i18n.js?v=20261229g"></script>
 <script>
 /* PWA (2026-12-27) — 네이티브 설치 창(beforeinstallprompt) 미리 잡아 두고, 서비스 워커를 등록한다 */
 window.__seInstallPrompt = null;
@@ -841,6 +841,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .pay-store-btn:active{ transform: scale(.98); }
   .pay-have-btn{ display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; margin-top: 8px; border-radius: 14px; border: 1.5px solid var(--accent); background: var(--act-bg); color: var(--accent); font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1.25; text-align: center; padding: 6px 10px; word-break: keep-all; cursor: pointer; }
   .pay-have-btn:active{ transform: scale(.98); }
+  .pay-overseas{ margin:10px 0 0; padding:8px 10px; border-radius:12px; border:1px solid var(--line); background:var(--code-bg); font-size:11px; font-weight:750; line-height:1.5; color:var(--muted); text-align:center; word-break:break-word; overflow-wrap:anywhere; }
   .pay-order{ margin-top: 10px; padding: 10px 11px; border-radius: 14px; background: var(--code-bg); border: 1px solid var(--line); text-align: start; }
   .pay-order[hidden]{ display: none; }
   .pay-order-note{ margin: 0 0 6px; font-size: 11.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
@@ -1432,6 +1433,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <p class="pay-order-msg" id="payOrderMsg" role="status" aria-live="polite"></p>
       <button type="button" class="btn-solid pay-order-ok" id="payOrderBtn" data-i18n="payOrderBtn"></button>
     </div>
+    <p class="pay-overseas" data-i18n="payOverseas"></p>
     <button type="button" class="m-close" id="payClose" data-i18n="cancel"></button>
   </div>
 </div>
@@ -1622,7 +1624,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var c = {
       isSample: true, logo: true,
       org: d.sOrg, name: d.sName, title: d.sTitle, tagline: d.sTagline,
-      phone: '010-0000-0000', email: 'shortsevolve.ai@gmail.com',
+      phone: '010-1234-5678', email: 'shortsevolve.ai@gmail.com',
       kakao: 'https://pf.kakao.com/_xahqxmX/chat',
       photo: '', theme: state.theme, lang: lang,
       links: [
@@ -2039,10 +2041,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     prevTimer = setTimeout(function () { prevTimer = null; previewNow(); }, 90);
   }
 
-  /* 예시 명함의 가상 번호(010-0000-0000)는 클릭 가능한 tel: 링크로 만들지 않는다 (루나 55차) */
+  /* 예시 명함의 가상 번호(010-1234-5678)는 클릭 가능한 tel: 링크로 만들지 않는다 (루나 55차 · 루나 66차 중립 예시) */
   function isSampleTel(c, phone) {
     if (c && c.isSample) return true;
-    return String(phone || '').replace(/\D/g, '') === '01000000000';
+    return String(phone || '').replace(/\D/g, '') === '01012345678';
   }
   /* ── 카드 · 허브 그리기 ── */
   function renderCard() {
@@ -3198,7 +3200,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261229i"></script>
-<script defer src="/config/se-traffic.js"></script>
-<script defer src="/config/se-comments.js?v=20261229c"></script>
+<script defer src="/config/se-traffic.js?v=20261229a"></script>
+<script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>
 </html>
