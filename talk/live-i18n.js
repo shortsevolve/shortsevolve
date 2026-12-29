@@ -1469,6 +1469,7 @@
 "cmpB4": "업체별 상이",
 "cmpC4": "7일 안심 100% 환불",
 "cmpNote": "※ A사·B사는 특정 업체를 지목하지 않은 익명의 시장 유형 비교이며, 실제 비용·조건은 각 업체와 계약에 따라 다를 수 있습니다. (2026년 12월 기준)",
+"cmpEstNote": "※ 타사 참고 수치는 자체 조사·참고 추정치(2026.12)입니다.",
 "cmpCta": "월 9,800원으로 시작하기 →"
 },
 "en": {
@@ -1496,6 +1497,7 @@
 "cmpB4": "Varies by provider",
 "cmpC4": "100% refund within 7 days",
 "cmpNote": "※ A and B are anonymous market categories, not specific companies. Actual costs and terms vary by provider and contract. (As of December 2026)",
+"cmpEstNote": "※ Third-party reference figures are based on our own research and are reference estimates (Dec 2026).",
 "cmpCta": "Start at ₩9,800/mo →"
 },
 "ja": {
@@ -1523,6 +1525,7 @@
 "cmpB4": "業者により異なる",
 "cmpC4": "7日以内に100%返金",
 "cmpNote": "※ A社・B社は特定の企業を指さない匿名の市場類型です。実際の費用・条件は各業者との契約により異なります。（2026年12月時点）",
+"cmpEstNote": "※ 他社の参考数値は独自調査・参考推定値（2026.12）です。",
 "cmpCta": "月9,800ウォンで始める →"
 },
 "zh": {
@@ -1550,6 +1553,7 @@
 "cmpB4": "因服务商而异",
 "cmpC4": "7天内100%退款",
 "cmpNote": "※ A公司、B公司是不指向特定企业的匿名市场类型。实际费用·条件因服务商与合同而异。（2026年12月）",
+"cmpEstNote": "※ 他社参考数值为自主调查·参考估算值（2026.12）。",
 "cmpCta": "每月9,800韩元开始使用 →"
 },
 "es": {
@@ -1577,6 +1581,7 @@
 "cmpB4": "Varía según el proveedor",
 "cmpC4": "Reembolso del 100% en 7 días",
 "cmpNote": "※ A y B son categorías de mercado anónimas, no empresas concretas. Los costes y condiciones reales varían según el proveedor y el contrato. (Diciembre de 2026)",
+"cmpEstNote": "※ Las cifras de referencia de terceros proceden de investigación propia y son estimaciones de referencia (dic. 2026).",
 "cmpCta": "Empezar por ₩9.800/mes →"
 },
 "fr": {
@@ -1604,6 +1609,7 @@
 "cmpB4": "Selon le prestataire",
 "cmpC4": "Remboursement 100 % sous 7 jours",
 "cmpNote": "※ A et B sont des catégories de marché anonymes, pas des entreprises précises. Les coûts et conditions réels varient selon le prestataire et le contrat. (Décembre 2026)",
+"cmpEstNote": "※ Les chiffres de référence des tiers proviennent de nos recherches et sont des estimations indicatives (déc. 2026).",
 "cmpCta": "Commencer pour 9 800 ₩/mois →"
 },
 "hi": {
@@ -1631,6 +1637,7 @@
 "cmpB4": "प्रदाता के अनुसार अलग",
 "cmpC4": "7 दिन के भीतर 100% रिफ़ंड",
 "cmpNote": "※ A और B किसी खास कंपनी नहीं, अनाम बाज़ार श्रेणियाँ हैं। वास्तविक खर्च व शर्तें प्रदाता और अनुबंध के अनुसार बदल सकती हैं। (दिसंबर 2026)",
+"cmpEstNote": "※ तृतीय-पक्ष संदर्भ आँकड़े हमारी स्वयं की जाँच पर आधारित संदर्भ अनुमान हैं (दिसंबर 2026)।",
 "cmpCta": "₩9,800/माह में शुरू करें →"
 },
 "de": {
@@ -1658,6 +1665,7 @@
 "cmpB4": "Je nach Anbieter",
 "cmpC4": "100 % Rückerstattung innerhalb von 7 Tagen",
 "cmpNote": "※ A und B sind anonyme Marktkategorien, keine konkreten Firmen. Tatsächliche Kosten und Bedingungen hängen vom Anbieter und Vertrag ab. (Stand Dezember 2026)",
+"cmpEstNote": "※ Referenzzahlen Dritter sind eigene Recherchen bzw. Referenzschätzungen (Dez. 2026).",
 "cmpCta": "Für 9.800 ₩/Monat starten →"
 },
 "ar": {
@@ -1685,6 +1693,7 @@
 "cmpB4": "يختلف حسب المزود",
 "cmpC4": "استرداد 100% خلال 7 أيام",
 "cmpNote": "※ A وB فئتان سوقيتان مجهولتان وليستا شركتين محددتين. التكاليف والشروط الفعلية تختلف حسب المزود والعقد. (ديسمبر 2026)",
+"cmpEstNote": "※ أرقام المرجع للجهات الأخرى مبنية على بحثنا الخاص وتقديرات مرجعية (ديسمبر 2026).",
 "cmpCta": "ابدأ بـ 9,800 وون شهرياً →"
 },
 "pt": {
@@ -1712,6 +1721,7 @@
 "cmpB4": "Varia por fornecedor",
 "cmpC4": "100% de reembolso em 7 dias",
 "cmpNote": "※ A e B são categorias de mercado anônimas, não empresas específicas. Custos e condições reais variam por fornecedor e contrato. (Dezembro de 2026)",
+"cmpEstNote": "※ Os números de referência de terceiros são de pesquisa própria e estimativas de referência (dez. 2026).",
 "cmpCta": "Começar por ₩9.800/mês →"
 },
 "it": {
@@ -1739,6 +1749,7 @@
 "cmpB4": "Varia per fornitore",
 "cmpC4": "Rimborso 100% entro 7 giorni",
 "cmpNote": "※ A e B sono categorie di mercato anonime, non aziende specifiche. Costi e condizioni reali variano per fornitore e contratto. (Dicembre 2026)",
+"cmpEstNote": "※ I valori di riferimento di terzi sono frutto di ricerche proprie e stime indicative (dic. 2026).",
 "cmpCta": "Inizia con 9.800 ₩/mese →"
 },
 "th": {
@@ -1766,6 +1777,7 @@
 "cmpB4": "ขึ้นอยู่กับผู้ให้บริการ",
 "cmpC4": "คืนเงิน 100% ภายใน 7 วัน",
 "cmpNote": "※ A และ B เป็นประเภทตลาดแบบไม่ระบุชื่อ ไม่ใช่บริษัทเฉพาะ ค่าใช้จ่ายและเงื่อนไขจริงขึ้นอยู่กับผู้ให้บริการและสัญญา (ธันวาคม 2026)",
+"cmpEstNote": "※ ตัวเลขอ้างอิงของบุคคลภายนอกมาจากการสำรวจของเราเองและเป็นการประมาณการอ้างอิง (ธ.ค. 2026)",
 "cmpCta": "เริ่มต้นที่ 9,800 วอน/เดือน →"
 },
 "id": {
@@ -1793,6 +1805,7 @@
 "cmpB4": "Berbeda per penyedia",
 "cmpC4": "Refund 100% dalam 7 hari",
 "cmpNote": "※ A dan B adalah kategori pasar anonim, bukan perusahaan tertentu. Biaya dan syarat sebenarnya berbeda menurut penyedia dan kontrak. (Desember 2026)",
+"cmpEstNote": "※ Angka referensi pihak lain berasal dari riset kami sendiri dan merupakan estimasi referensi (Des 2026).",
 "cmpCta": "Mulai ₩9.800/bulan →"
 },
 "vi": {
@@ -1820,6 +1833,7 @@
 "cmpB4": "Khác nhau tùy nhà cung cấp",
 "cmpC4": "Hoàn tiền 100% trong 7 ngày",
 "cmpNote": "※ A và B là nhóm thị trường ẩn danh, không phải công ty cụ thể. Chi phí và điều kiện thực tế khác nhau tùy nhà cung cấp và hợp đồng. (Tháng 12/2026)",
+"cmpEstNote": "※ Số liệu tham khảo của bên thứ ba dựa trên khảo sát của chúng tôi và là ước tính tham khảo (12/2026).",
 "cmpCta": "Bắt đầu với 9.800 won/tháng →"
 },
 "nl": {
@@ -1847,6 +1861,7 @@
 "cmpB4": "Verschilt per aanbieder",
 "cmpC4": "100% terugbetaling binnen 7 dagen",
 "cmpNote": "※ A en B zijn anonieme marktcategorieën, geen specifieke bedrijven. Werkelijke kosten en voorwaarden verschillen per aanbieder en contract. (December 2026)",
+"cmpEstNote": "※ Referentiecijfers van derden zijn gebaseerd op eigen onderzoek en zijn indicatieve schattingen (dec. 2026).",
 "cmpCta": "Start voor ₩9.800/maand →"
 }
   };
