@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261229c"></script>
-<script src="/config/se-friend.js?v=20261229k"></script>
+<script src="/config/se-friend.js?v=20261229l"></script>
 <script src="/config/se-support.js?v=20261229d"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -703,7 +703,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if (dv && !dv.hidden) {
       dv.textContent = friendTr('vipDoneLogo');
       if ($('doneSub')) $('doneSub').hidden = true;            /* 친구 VIP 납기 문구로 통일 — 일반 납기 문장은 숨김 */
-      if ($('step3Tx')) $('step3Tx').textContent = friendTr('logoLead');
+    }
+    /* 🎁 친구 VIP 무료선물 적용(?vip=friend·공용 VIP 세션) 시 진행 순서 3번도 당일 제작 문구로 통일 — 일반 유료 주문은 기존 납기 문구 유지 (2026-12-29 · #133068) */
+    if ($('step3Tx')) {
+      if (vipNow && !ended) $('step3Tx').textContent = friendTr('logoLead');
+      else $('step3Tx').textContent = (t().step3 || $('step3Tx').textContent);
     }
   }
   function tryFriendVip(silent) {
@@ -1145,7 +1149,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20261229g"></script>
+<script defer src="/config/se-chat.js?v=20261229h"></script>
 <script defer src="/config/se-comments.js?v=20261229b"></script>
 </body>
 </html>
