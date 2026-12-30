@@ -31,7 +31,7 @@
 <link rel="preload" href="/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20261230b"></script>
+<script src="/crystal/crystal-i18n.js?v=20261230c"></script>
 <script>
 /* PWA (2026-12-27 · 2026-12-30 v2) — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록
    버전을 붙인 서비스 워커를 등록(updateViaCache:'none')하고, 새 워커가 제어를 넘겨받으면 한 번 새로고침한다 */
@@ -48,7 +48,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20261230b', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20261230c', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -667,7 +667,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .fs-bottom{ margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
   /* 중앙 워터마크 — 글자·버튼과 같은 흐름(flex) 안에 두어 빈 공간 정중앙에서 자동으로 맞춰진다 (겹침 0 · 2026-12-30) */
   .fs-wm{ display: none; }
-  html[data-layout="full"] .fs-wm{ flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; padding: 10px 0; }
+  html[data-layout="full"] .fs-wm{ flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: auto; cursor: pointer; padding: 10px 0; -webkit-tap-highlight-color: transparent; }
+  html[data-layout="full"] .fs-wm:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 16px; }
+  html[data-layout="full"] .fs-wm:active{ transform: scale(.985); }
+  html[data-layout="full"] .fs-wm.mv-tap{ cursor: zoom-in; }
+  html[data-layout="full"] .fs-wm.mv-tap img{ display: none; }
   .fs-wm img{ display: block; width: auto; height: auto; max-width: min(56vw, 224px); max-height: 100%; object-fit: contain; opacity: var(--fs-logo-op, .88); filter: drop-shadow(0 18px 40px rgba(16,36,76,.20)); }
   html[data-theme="crystal"] .fs-wm img{ filter: drop-shadow(0 0 30px rgba(120,220,255,.40)) drop-shadow(0 18px 44px rgba(0,0,0,.5)); }
   /* 원터치 연락 5종 — 크고 시원한 유리 타일 1줄 (2026-12-30 확대: 높이 58px · 아이콘 28px · 글자 12px) */
@@ -704,6 +708,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .btn-share{ flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 6px 12px 6px 10px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 16px var(--glow), inset 0 1px 0 rgba(255,255,255,.32); }
   .btn-share:active{ transform: scale(.96); }
   .btn-share .bs-ic{ font-size: 13px; line-height: 1; }
+  /* 2026-12-30 — 소유자 전용 [✎ 수정하기] 상단 바 버튼 (일반·한화면 모드 공통 노출) */
+  .btn-edit{ flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 6px 12px 6px 9px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--act-bg); color: var(--accent); font-family: inherit; font-size: 12px; font-weight: 850; line-height: 1; white-space: nowrap; cursor: pointer; box-shadow: 0 4px 12px var(--glow), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-edit:active{ transform: scale(.96); }
+  .btn-edit[hidden]{ display: none; }
+  .btn-edit .be-ic{ font-size: 13px; line-height: 1; }
   .ham-btn{ flex: none; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid var(--glass-brd); background: var(--act-bg); color: var(--act-ink); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.6); }
   .ham-btn i{ display: block; width: 15px; height: 2px; border-radius: 2px; background: currentColor; }
   .ham-btn:active{ transform: scale(.95); }
@@ -831,11 +840,20 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .price-name{ font-size: 12.5px; font-weight: 800; line-height: 1.35; word-break: keep-all; }
   .price-note{ font-size: 10.5px; color: var(--muted); margin-top: 1px; }
   .price-val{ flex: none; font-size: 16px; font-weight: 800; color: var(--accent); white-space: nowrap; letter-spacing: -.01em; }
+  /* 2026-12-30 Q 지적 P2 — 공급가 10,000원 + 부가세 1,000원 = 총 11,000원 연결 표시 */
+  .price-link{ margin: 0 0 10px; padding: 9px 11px; border-radius: 13px; background: var(--act-bg); border: 1px solid var(--accent); color: var(--ink); font-size: 12px; font-weight: 850; line-height: 1.45; text-align: center; word-break: keep-all; }
+  .pay-link{ margin: 2px 0 10px; padding: 9px 11px; border-radius: 13px; background: var(--act-bg); border: 1px solid var(--accent); color: var(--ink); font-size: 12px; font-weight: 850; line-height: 1.45; text-align: center; word-break: keep-all; }
+  .why-price{ margin: 10px 0 0; padding: 10px 12px; border-radius: 14px; background: var(--act-bg); border: 1px solid var(--accent); color: var(--act-ink); font-size: 12px; font-weight: 800; line-height: 1.5; text-align: center; word-break: keep-all; }
+  html[dir="rtl"] .price-link, html[dir="rtl"] .pay-link, html[dir="rtl"] .why-price{ word-break: normal; }
+  /* 2026-12-30 — 360px에서도 일본어·중국어 긴 모달 제목이 카드 밖으로 넘치지 않게 */
+  html[lang="ja"] .info-card h2, html[lang="zh"] .info-card h2{ word-break: normal; overflow-wrap: anywhere; }
 
   /* ══ 상단 고정 바 — ＋ 내 명함 만들기 + 10,000원(부가세 별도) 상시 노출 (2026-12-28 · 루나 37차 P0-5) ══ */
   .mkbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; max-width:var(--maxw); margin:0 auto; padding:6px 14px 8px; }
-  .mkbar-price{ display:inline-flex; align-items:baseline; gap:5px; font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap; }
-  .mkbar-price b{ font-size:15.5px; font-weight:900; color:var(--ink); letter-spacing:-.01em; }
+  .mkbar-price{ flex:1 1 auto; min-width:0; font-size:11.5px; font-weight:800; line-height:1.4; color:var(--muted); word-break:keep-all; }
+  .mkbar-price b{ font-size:15.5px; font-weight:900; color:var(--ink); letter-spacing:-.01em; margin-inline-end:3px; white-space:nowrap; }
+  .mkbar-price span{ display:inline; }
+  html[lang="ar"] .mkbar-price, html[lang="hi"] .mkbar-price, html[lang="th"] .mkbar-price{ word-break:normal; }
   .mkbar-btn{ flex:none; min-height:38px; padding:0 15px; border:0; border-radius:999px; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--on-accent); font-family:inherit; font-size:13.5px; font-weight:850; letter-spacing:.01em; cursor:pointer; white-space:nowrap; box-shadow:0 8px 18px var(--glow); }
   .mkbar-btn:active{ transform:scale(.97); }
   html[data-layout="full"] .mkbar{ display:none; }
@@ -991,6 +1009,18 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     .fs-tag{ font-size: 14px; }
     .fs-links{ gap: 8px 5px; }
   }
+
+  /* ══ 전체 화면 미디어 뷰어 — 가운데 로고·사진·배경 영상/모션 그래픽을 꽉 차게 (2026-12-30 복구) ══ */
+  .mv{ position: fixed; inset: 0; z-index: 140; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: calc(58px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom)); background: rgba(4,10,9,.94); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: mvIn .2s ease; }
+  .mv[hidden]{ display: none; }
+  @keyframes mvIn{ from{ opacity: 0; } to{ opacity: 1; } }
+  .mv-stage{ flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+  .mv-media{ display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 16px; box-shadow: 0 24px 70px rgba(0,0,0,.55); background: #000; }
+  img.mv-media.mv-logo{ background: transparent; box-shadow: none; border-radius: 0; width: min(80vw, 440px); height: auto; object-fit: contain; filter: drop-shadow(0 20px 50px rgba(120,200,255,.35)); }
+  video.mv-media{ width: 100%; max-height: 100%; background: #000; }
+  .mv-cap{ margin: 0; font-size: 13px; font-weight: 800; color: #EAF6F0; text-align: center; word-break: keep-all; letter-spacing: .01em; }
+  .mv-close{ position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.14); color: #fff; font-size: 19px; font-weight: 800; line-height: 1; display: grid; place-items: center; cursor: pointer; }
+  .mv-close:active{ transform: scale(.94); }
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20261230a">
 </head>
@@ -1013,6 +1043,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <b><span class="bt-l">Crystal Complete</span><span class="bt-s">Crystal</span></b>
     </a>
     <div class="top-acts">
+      <button type="button" class="btn-edit" id="topEdit" hidden data-i18n-aria="makerEdit"><span class="be-ic" aria-hidden="true">✎</span><span data-i18n="editBtn">수정하기</span></button>
       <button type="button" class="btn-share" id="topShare"><span class="bs-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5"/><path d="M7.2 8.2 12 3.4l4.8 4.8"/><path d="M5 13.5v5.1A1.4 1.4 0 0 0 6.4 20h11.2a1.4 1.4 0 0 0 1.4-1.4v-5.1"/></svg></span><span data-i18n="topShare"></span></button>
       <button type="button" class="ham-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="hmMenu" aria-label="메뉴" data-i18n-aria="menuAria"><i></i><i></i><i></i></button>
     </div>
@@ -1030,7 +1061,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <nav class="langs" id="langBar" aria-label="Select language"></nav>
   <!-- ══ 상단 고정 바 — ＋ 내 명함 만들기 + 10,000원(부가세 별도) 상시 노출 (루나 37차 P0-5) ══ -->
   <div class="mkbar" id="mkBar">
-    <span class="mkbar-price"><b data-i18n="priceP1Val">10,000원</b><span data-i18n="mkBarVat">부가세 별도</span></span>
+    <span class="mkbar-price"><b data-i18n="priceP1Val">10,000원</b> <span data-i18n="mkBarVat">+ 부가세 1,000원 = 총 11,000원</span></span>
     <button type="button" class="mkbar-btn" id="mkBarBtn"><span aria-hidden="true">＋</span> <span data-i18n="makerOpen">내 명함 만들기</span></button>
   </div>
 </header>
@@ -1056,7 +1087,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <div class="fs-role" id="fsRole"></div>
       <p class="fs-tag" id="fsTag"></p>
     </div>
-    <div class="fs-wm" id="fsWm" aria-hidden="true"><img src="/crystal/se-logo.svg" alt=""></div>
+    <div class="fs-wm" id="fsWm" role="button" tabindex="0" data-i18n-aria="fsZoomAria"><img src="/crystal/se-logo.svg" alt=""></div>
     <div class="fs-bottom">
       <div class="fs-acts" id="fsActs"></div>
       <nav class="fs-links" id="fsLinks" aria-label="Link hub"></nav>
@@ -1128,6 +1159,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         <p class="why-d" data-i18n="why3d">외국인 고객에게도 내 명함이 그 나라 말로 바로 열리고, 폰 바탕화면에 앱처럼 쏙!</p>
       </li>
     </ul>
+    <p class="why-price" data-i18n="whyPriceLink">💡 1만 원은 부가세 별도 공급가 — 공급가 10,000원 + 부가세 1,000원 = 결제 총액 11,000원</p>
   </section>
 
   <!-- ══ 💛 공식 서포터즈 응원 리워드 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js · 2026-12-29 · #129869) ══ -->
@@ -1401,6 +1433,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <div class="price-row"><div class="price-l"><span class="price-em" aria-hidden="true">🤖</span><div><div class="price-name" data-i18n="priceP2"></div><div class="price-note" data-i18n="priceP2Note"></div></div></div><div class="price-val" data-i18n="priceP2Val"></div></div>
       <div class="price-row" id="priceRowLogo"><div class="price-l"><span class="price-em" aria-hidden="true">🎬</span><div><div class="price-name" data-i18n="priceP3"></div><div class="price-note" data-i18n="priceP3Note"></div></div></div><div class="price-val" data-i18n="priceP3Val"></div></div>
     </div>
+    <p class="price-link" data-i18n="priceLinkNote">공급가 10,000원 + 부가세 1,000원 = 총 11,000원</p>
     <p class="terms-line" data-i18n="termsLine"></p>
     <p class="terms-line vat-total" data-i18n="vatTotalNote"></p>
     <button type="button" class="btn-solid info-cta" id="priceCta" data-i18n="stepsCta"></button>
@@ -1420,6 +1453,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="terms-line" data-i18n="termsLine"></p>
     <p class="terms-line vat-total" data-i18n="vatTotalNote"></p>
     <p class="pay-ref" id="payRef" hidden></p>
+    <p class="pay-link" data-i18n="priceLinkNote">공급가 10,000원 + 부가세 1,000원 = 총 11,000원</p>
     <a class="pay-store-btn" id="payStoreBtn" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore"></a>
     <button type="button" class="pay-have-btn" id="payHaveBtn" data-i18n="payBtnHave"></button>
     <div class="pay-vip-box" id="payVipBox" hidden>
@@ -1435,6 +1469,13 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="pay-overseas" data-i18n="payOverseas"></p>
     <button type="button" class="m-close" id="payClose" data-i18n="cancel"></button>
   </div>
+</div>
+
+<!-- ══ 전체 화면 미디어 뷰어 — 가운데 로고·사진·배경 영상/모션 그래픽을 꽉 차게 (2026-12-30 복구) ══ -->
+<div class="mv" id="mediaView" hidden role="dialog" aria-modal="true" aria-labelledby="mvCap">
+  <button type="button" class="mv-close" id="mvClose" data-i18n-aria="cancel" aria-label="닫기">✕</button>
+  <div class="mv-stage" id="mvStage"></div>
+  <p class="mv-cap" id="mvCap"></p>
 </div>
 
 <script>
@@ -2113,6 +2154,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('menuEdit').hidden = !isOwner;
     $('menuEdit').classList.toggle('primary', isOwner);
     $('menuMake').classList.toggle('primary', !isOwner);
+    // 2026-12-30 복구 — 상단 바 [✎ 수정하기] 는 일반 모드·한화면 모드 모두에서 항상 보인다(소유자 전용)
+    if ($('topEdit')) $('topEdit').hidden = !isOwner;
+    if ($('mkBarBtn')) {
+      var mbLbl = $('mkBarBtn').querySelector('[data-i18n]');
+      if (mbLbl) mbLbl.textContent = isOwner ? d.makerEdit : d.makerOpen;
+      var mbIc = $('mkBarBtn').querySelector('[aria-hidden]');
+      if (mbIc) mbIc.textContent = isOwner ? '✎' : '＋';
+    }
     var own = loadOwn();
     var mine = $('openMineLink');
     if (own && own.id && !(state.mode === 'card' && state.id === own.id)) {
@@ -2224,8 +2273,13 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('fsBg').classList.toggle('has-photo', full && !fsVideo && !!fsPhoto);
     $('fsBg').classList.toggle('has-video', full && !!fsVideo);
     // 기본 워터마크(사진·동영상 없음)는 .fs 흐름 안 .fs-wm 에서 — 글자·버튼과 절대 겹치지 않는다 (2026-12-30)
+    // 2026-12-30 복구: full 에서는 사진·영상이 있어도 .fs-wm 을 투명 탭 영역(mv-tap)으로 남겨 눌러서 전체 화면으로 크게 본다
     var wm = $('fsWm');
-    if (wm) wm.style.display = (sig === 'static|logo') ? '' : 'none';
+    if (wm) {
+      var logoMode = (sig === 'static|logo');
+      wm.style.display = full ? '' : 'none';
+      wm.classList.toggle('mv-tap', full && !logoMode);
+    }
     if (el.getAttribute('data-kind') === sig) return;
     el.setAttribute('data-kind', sig);
     if (sig === 'none' || sig === 'static|logo') { el.innerHTML = ''; return; }
@@ -2253,6 +2307,44 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function qrModalNow() {
     $('qrModal').classList.add('open');
     document.body.style.overflow = 'hidden';
+  }
+  /* ── 전체 화면 미디어 뷰어 (2026-12-30 복구) — 가운데 로고·사진·배경 영상/모션 그래픽 크게 보기 ──
+     · 순서: 배경 동영상(모션 그래픽) → 업로드한 사진(개인·가족 사진) → 공식 SE 로고
+     · 닫기: ✕ 버튼 · 빈 배경/사진 탭 · ESC */
+  function openMediaViewer() {
+    var mv = $('mediaView'), stage = $('mvStage'), cap = $('mvCap');
+    if (!mv || !stage) return;
+    var c = viewCard();
+    var video = safeVideoUrl(c.videoUrl);
+    var photo = safeImg(c.photo);
+    stage.innerHTML = '';
+    if (video) {
+      var v = document.createElement('video');
+      v.className = 'mv-media'; v.src = video; v.controls = true; v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute('playsinline', ''); v.setAttribute('aria-label', c.name || '');
+      stage.appendChild(v);
+      try { v.play().catch(function () {}); } catch (e) {}
+    } else if (photo) {
+      var im = document.createElement('img');
+      im.className = 'mv-media'; im.src = photo; im.alt = c.name || '';
+      stage.appendChild(im);
+    } else {
+      var lg = document.createElement('img');
+      lg.className = 'mv-media mv-logo'; lg.src = '/crystal/se-logo.svg'; lg.alt = 'Crystal Complete';
+      stage.appendChild(lg);
+    }
+    cap.textContent = [c.org, c.name].filter(Boolean).join(' · ');
+    mv.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMediaViewer() {
+    var mv = $('mediaView');
+    if (!mv || mv.hidden) return;
+    var v = mv.querySelector('video');
+    if (v) { try { v.pause(); } catch (e) {} }
+    $('mvStage').innerHTML = '';
+    mv.hidden = true;
+    if (!anyModalOpen() && !$('makerMask').classList.contains('open')) document.body.style.overflow = '';
   }
 
   function syncUrl() {
@@ -2957,10 +3049,18 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         setLayout('full');
       }
     });
-    // 풀스크린 연락 버튼 — 연락처 저장 · QR 모달 · @카톡 복사
+    // 풀스크린 연락 버튼 — 연락처 저장 · QR 모달 · @카톡 복사 · 가운데 로고/사진 누르면 전체 화면 미디어 뷰어 (2026-12-30 복구)
     $('fsView').addEventListener('click', function (e) {
       var b = e.target.closest('[data-act]');
-      if (!b) return;
+      if (!b) {
+        // 가운데 로고·사진 영역(.fs-wm)을 누르면 전체 화면 미디어 뷰어 (글자·버튼은 제외)
+        var wmEl = $('fsWm');
+        if (wmEl && !e.target.closest('a,button')) {
+          var wr = wmEl.getBoundingClientRect();
+          if (wmEl.contains(e.target) || (e.clientY >= wr.top && e.clientY <= wr.bottom)) openMediaViewer();
+        }
+        return;
+      }
       var act = b.getAttribute('data-act');
       if (act === 'vcf') { e.preventDefault(); downloadVcf(); }
       else if (act === 'qr') { e.preventDefault(); openQrModal(); }
@@ -2968,6 +3068,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         e.preventDefault();
         copyText(b.getAttribute('data-val') || '', t().kakaoCopied || '');
       }
+    });
+    if ($('fsWm')) $('fsWm').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMediaViewer(); }
+    });
+    if ($('mvClose')) $('mvClose').addEventListener('click', closeMediaViewer);
+    if ($('mvStage')) $('mvStage').addEventListener('click', function (e) {
+      var t = e.target;
+      if (t === $('mvStage') || (t && t.tagName === 'IMG')) closeMediaViewer();
     });
     // 만들기 폼 — 보기 방식 선택
     $('fLayoutOpts').addEventListener('click', function (e) {
@@ -3021,6 +3129,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     // 만들기/수정하기 열기
     $('makerBottom').addEventListener('click', openMaker);
     if ($('mkBarBtn')) $('mkBarBtn').addEventListener('click', openMaker);
+    if ($('topEdit')) $('topEdit').addEventListener('click', function (e) { e.stopPropagation(); menuClose(); openMaker(); });
     $('makerClose').addEventListener('click', closeMaker);
     $('makerMask').addEventListener('click', function (e) { if (e.target === $('makerMask')) closeMaker(); });
 
@@ -3178,7 +3287,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     // ESC
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
-      if ($('payModal').classList.contains('open')) closePaywall();
+      if (!$('mediaView').hidden) closeMediaViewer();
+      else if ($('payModal').classList.contains('open')) closePaywall();
       else if ($('installModal').classList.contains('open')) closeInfo('installModal');
       else if ($('stepsModal').classList.contains('open')) closeInfo('stepsModal');
       else if ($('priceModal').classList.contains('open')) closeInfo('priceModal');

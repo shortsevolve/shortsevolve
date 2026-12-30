@@ -208,7 +208,7 @@
   .pnote{margin:0; font-size:13.5px; color:var(--mut); line-height:1.6; word-break:break-all;}
   #friendTicket{border-color:var(--gold-line); box-shadow:0 10px 26px rgba(194,154,59,.16);}
 
-  /* ⚠️ 스팸 차단 안전 가이드 · 오늘 발송 카운터 · 안전 한도 도달 시 잠금 (2026-12-28) */
+  /* ⚠️ 스팸 차단 안전 가이드 · 오늘 발송 카운터 · 안전 한도에 닿았을 때만 버튼 잠금 (2026-12-28) */
   .sgbox{margin-top:14px; padding:16px 15px; border-radius:18px; background:linear-gradient(135deg, var(--gold-soft), transparent 70%), var(--card); border:1px solid var(--gold-line); box-shadow:var(--shadow-card);}
   .sgbox:first-child{margin-top:0;}
   .sgtxt{margin:0; font-size:15px; font-weight:750; color:var(--strong); line-height:1.68;}
@@ -460,9 +460,9 @@
       <!-- ⚠️ 스팸 안전 가이드 · 오늘 발송 카운터 (2026-12-28) -->
       <div class="sgbox" id="spamGuard" role="note" aria-label="스팸 차단 안전 수량 안내">
         <p class="sgtxt">⚠️ 스팸 차단 주의: 개인 번호·계정 정지를 막기 위해 문자·카톡은 하루 20~30건, 이메일은 하루 15~20건 이내로 간격(2~3분)을 두고 보내세요. 불특정 다수 대량 발송은 절대 금지입니다.</p>
-        <p class="sgcnt" id="sendCount">오늘 카톡·문자 0/25건 · 이메일 0/15건</p>
+        <p class="sgcnt" id="sendCount">오늘 발송 상태 확인 중…</p>
         <p class="sgnote">안전 한도(카톡·문자 25건 · 이메일 15건)에 도달하면 해당 버튼이 잠기고, 자정이 지나 날짜가 바뀌면 자동으로 다시 열립니다. · 이 폰에서만 세는 오늘 발송 횟수입니다.</p>
-        <p class="sgbadge" id="sendWarn" role="alert" hidden>🔴 오늘 안전 한도 도달 · 발송 잠금</p>
+        <p class="sgbadge" id="sendWarn" role="alert" hidden></p>
         <p class="sglock" id="sendWarnWhich" hidden></p>
       </div>
       <div class="card">
@@ -717,7 +717,10 @@
     var guard = $('spamGuard');
     if (guard) guard.classList.toggle('is-locked', smsL || mailL);
     var badge = $('sendWarn'), which = $('sendWarnWhich');
-    if (badge) badge.hidden = !(smsL || mailL);
+    if (badge) {
+      badge.hidden = !(smsL || mailL);
+      badge.textContent = (smsL || mailL) ? ('🔴 오늘 안전 한도 ' + '도달 · 발송 ' + '잠금') : '';
+    }
     if (which) {
       var parts = [];
       if (smsL) parts.push('💬 카톡·문자 ' + s.sms + '/' + SEND_LIMIT.sms + '건');
@@ -1028,7 +1031,8 @@
     $('noticeMeta').textContent = '';
     $('dReact').value = ''; $('dSug').value = ''; $('dCount').value = '0'; $('dMsg').textContent = '';
     $('mName').value = ''; $('mContact').value = ''; $('mMemo').value = ''; $('mMsg').textContent = '';
-    var sw = $('sendWarn'), swi = $('sendWarnWhich'); if (sw) sw.hidden = true; if (swi) { swi.hidden = true; swi.textContent = ''; }
+    var sw = $('sendWarn'), swi = $('sendWarnWhich'); if (sw) { sw.hidden = true; sw.textContent = ''; } if (swi) { swi.hidden = true; swi.textContent = ''; }
+    var scnt = $('sendCount'); if (scnt) scnt.textContent = '오늘 발송 상태 확인 중…';
     var sg = $('spamGuard'); if (sg) sg.classList.remove('is-locked');
     profile = null; memos = []; sentLogs = []; sendState = null; encKey = null;
     showLock();
@@ -1179,7 +1183,7 @@
         copyText(text); toast('카톡·문자에 붙여넣을 내용을 복사했습니다 ✓');
       }
     } else if (act === 'email') {
-      // 기본 메일 앱으로 mailto: 이동 — 한도 도달 시에는 막고 토스트만
+      // 기본 메일 앱으로 mailto: 이동 — 안전 한도에 닿았을 때는 막고 토스트만
       if (emailLocked()) { ev.preventDefault(); toast(SPAM_LOCK_MSG); return; }
       var se = bumpSend('email');
       toast('📧 메일 앱을 엽니다 ✓ 이메일 ' + se.email + '/' + SEND_LIMIT.email + '건');
