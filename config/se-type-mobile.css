@@ -53,3 +53,34 @@ html body .sesup-submit, html body .sesup-paypal{font-size:15.5px !important;}
 html body .sesup-bankreq, html body .sesup-close, html body .sesup-x{font-size:14.5px !important;}
 html body .sesup-bank span{font-size:13.5px !important; line-height:1.5 !important;}
 html body .sesup-bankcopy{font-size:13.5px !important;}
+
+/* ══════════════════════════════════════════════════════════════
+   🎨 2026-12-30 모바일 UI/UX 품격 리뉴얼 — 떠 있는 '별이' 배너 걷어내기
+   · 폰(≤768px)에서는 떠 있는 sechat-fab(넓은 홍보 알약)를 숨기고, 본문 흐름 속
+     「별이에게 묻기」 버튼(data-se-byuri · se-byuri.js)으로만 상담을 연다 → 글자·버튼 위 겹침 0
+   · 떠 있는 버튼 자리를 비워 두었던 하단 빈 여백도 정갈하게 정리
+   ══════════════════════════════════════════════════════════════ */
+.se-byuri{ display:flex; align-items:center; gap:12px; width:calc(100% - 28px); max-width:420px; margin:16px auto 6px; padding:12px 14px; border-radius:18px;
+  border:1px solid var(--sb-line, var(--se-line, var(--line, rgba(13,33,27,.14))));
+  background:var(--sb-bg, var(--se-panel, var(--panel, var(--card, rgba(255,255,255,.72)))));
+  color:var(--sb-ink, var(--se-ink, var(--ink, #0D211B)));
+  font-family:inherit; text-align:start; cursor:pointer; box-shadow:0 8px 22px rgba(13,33,27,.08); -webkit-tap-highlight-color:transparent; }
+.se-byuri:active{ transform:scale(.985); }
+.se-byuri-ic{ flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-size:18px; line-height:1;
+  background:linear-gradient(135deg, var(--sb-ac, var(--se-cta1, var(--cta1, var(--accent, var(--me1, #0E8A63))))), var(--sb-ac2, var(--se-cta2, var(--cta2, var(--accent2, var(--me2, #0E8A63))))));
+  color:var(--sb-on, var(--se-cta-ink, var(--cta-ink, var(--me-ink, #FFFFFF)))); box-shadow:0 5px 14px rgba(0,0,0,.14); }
+.se-byuri-tx{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.se-byuri-t{ font-size:13.5px; font-weight:800; line-height:1.35; word-break:keep-all; }
+.se-byuri-s{ font-size:11.5px; line-height:1.45; font-weight:500; word-break:keep-all; color:var(--sb-mut, var(--se-muted, var(--mut, var(--muted, #5B6E66)))); }
+.se-byuri-ar{ flex:none; font-size:17px; font-weight:800; color:var(--sb-ac, var(--se-cta1, var(--cta1, var(--accent, var(--me1, #0E8A63))))); }
+html[dir="rtl"] .se-byuri{ text-align:right; }
+html[dir="rtl"] .se-byuri-ar{ transform:scaleX(-1); }
+
+@media (max-width: 768px){
+  html body .sechat-root .sechat-fab,
+  html body .sechat-root .sechat-nudge{ display:none !important; }
+  html body .sechat-root{ --sechat-bottom: 12px !important; }
+  html[data-se-page="home"] body .openhome{ padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important; }
+  html[data-se-page="friends"] body .fr-wrap{ padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)) !important; }
+  html[data-se-page="seller"] body .foot{ margin-bottom: 0 !important; }
+}

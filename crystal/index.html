@@ -31,7 +31,7 @@
 <link rel="preload" href="/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20261229g"></script>
+<script src="/crystal/crystal-i18n.js?v=20261230a"></script>
 <script>
 /* PWA (2026-12-27) — 네이티브 설치 창(beforeinstallprompt) 미리 잡아 두고, 서비스 워커를 등록한다 */
 window.__seInstallPrompt = null;
@@ -880,133 +880,65 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .why-d{ margin:4px 0 0; font-size:12.5px; line-height:1.55; color:var(--ink2); word-break:keep-all; }
   html[dir="rtl"] .why-d{ word-break:normal; }
   html[data-layout="full"] .why{ display:none; }
-  /* ══ 📱 모바일 가독성 타이포그래피 밸런스 (2026-12-29 · #133265/#133272/#133285) ══
-     제목 → 소제목 → 본문 → 보조설명 → 라벨/배지 순서로 비례를 맞춘 모바일 스케일. */
-  body{ font-size: 15.5px; }
-  .brand b{ font-size: 15px; }
-  .btn-mini{ font-size: 13.5px; }
-  .lchip{ font-size: 13.5px; padding: 7px 12px; }
-  .tname{ font-size: 13px; }
-  .badge{ font-size: 12px; }
-  .org{ font-size: 14px; }
-  .name{ font-size: 30px; }
-  .role{ font-size: 16px; }
-  .tagline{ font-size: 14.5px; }
-  .act{ font-size: 15px; }
-  .flip-cta{ font-size: 14.5px; }
-  .flip-hint{ font-size: 13px; }
-  .bk-title{ font-size: 14px; }
-  .bk-name{ font-size: 17px; }
-  .bk-hint{ font-size: 13px; }
-  .bk-act{ font-size: 14px; }
-  .hub-k{ font-size: 13.5px; }
-  .h-title{ font-size: 16px; }
-  .h-desc{ font-size: 13.5px; }
-  .cta-main{ font-size: 16.5px; }
-  .cta-mine{ font-size: 14.5px; }
-  .sheet-hd h2{ font-size: 21px; }
-  .sheet-sub{ font-size: 14.5px; line-height: 1.6; }
-  .sec-t{ font-size: 14px; }
-  .fld label{ font-size: 14px; }
-  .inp{ font-size: 16px; }
-  .fsw{ font-size: 12.5px; }
-  .btn-soft{ font-size: 14px; }
-  .vid-upload{ font-size: 15.5px; }
-  .vid-status{ font-size: 13.5px; }
-  .vid-hint{ font-size: 13px; }
-  .lempty{ font-size: 13.5px; }
-  .lrow-i .lt{ font-size: 14px; }
-  .lrow-i .lu{ font-size: 12.5px; }
-  .ldel{ font-size: 13px; }
-  .ladd .inp{ font-size: 16px; }
-  .ladd-btn{ font-size: 14px; }
-  .ladd-note{ font-size: 13px; }
-  .lauto{ font-size: 12.5px; }
-  .lchips-lbl{ font-size: 12.5px; }
-  .pchip{ font-size: 13px; }
-  .form-err{ font-size: 13.5px; }
-  .btn-save{ font-size: 16.5px; }
-  .vault-link{ font-size: 13.5px; }
-  .mcard h3{ font-size: 20px; }
-  .m-sub{ font-size: 14.5px; line-height: 1.6; }
-  .lb-lbl{ font-size: 12.5px; }
-  .linkbox code, .qr-url{ font-size: 13px; }
-  .btn-solid{ font-size: 14.5px; }
-  .home-t{ font-size: 13.5px; }
-  .home-i{ font-size: 14px; }
-  .m-close{ font-size: 14.5px; }
-  #toast{ font-size: 14px; }
-  .fsbtn{ font-size: 13px; }
-  .fs-org{ font-size: 13.5px; }
-  .fs-role{ font-size: 16.5px; }
-  .fs-tag{ font-size: 14.5px; }
-  .fs-act{ font-size: 12px; }
-  .fs-lt{ font-size: 12px; }
-  .lopt{ font-size: 14.5px; }
-  .btn-share{ font-size: 13.5px; }
-  .hm-item{ font-size: 15px; }
-  .btn-install{ font-size: 15px; }
-  .btn-logo3d{ font-size: 14px; }
-  .logo3d-note{ font-size: 12.5px; }
-  .talk-bar b{ font-size: 14px; }
-  .talk-bar .tb-note{ font-size: 12.5px; }
-  .tgl-tx{ font-size: 12.5px; }
-  .mp-lb{ font-size: 14px; }
-  .mp-nt{ font-size: 12.5px; }
-  .mp-path{ font-size: 12.5px; }
-  .mp-portal{ font-size: 13.5px; }
-  .mp-portal-ar{ font-size: 12.5px; }
-  .mp-guide-t{ font-size: 14px; }
-  .mp-guide-p{ font-size: 13.5px; }
-  .mp-guide-l li{ font-size: 13px; }
-  .mp-ask{ font-size: 13.5px; }
-  .mp-types-lb{ font-size: 12.5px; }
-  .mp-type span{ font-size: 13px; }
-  .lprev-hd{ font-size: 12.5px; }
-  .lprev-badge{ font-size: 11.5px; }
-  .lprev-tx b{ font-size: 13.5px; }
-  .lprev-tx span{ font-size: 15px; }
-  .lprev-tx em{ font-size: 13px; }
-  .terms-line{ font-size: 13px; }
-  .info-kicker{ font-size: 12.5px; }
-  .info-card h2{ font-size: 24px; }
-  .step-n{ font-size: 12px; }
-  .step-t{ font-size: 16px; }
-  .step-d{ font-size: 13.5px; }
-  .step-arrow{ font-size: 12.5px; }
-  .info-cta{ font-size: 16px; }
-  .inst-now{ font-size: 16px; }
-  .inst-howto{ font-size: 13.5px; }
-  .inst-t{ font-size: 14.5px; }
-  .inst-d{ font-size: 13.5px; }
-  .price-em{ font-size: 21px; }
-  .price-name{ font-size: 14px; }
-  .price-note{ font-size: 12.5px; }
-  .price-val{ font-size: 17px; }
-  .mkbar-price{ font-size: 13px; }
-  .mkbar-price b{ font-size: 17px; }
-  .mkbar-btn{ font-size: 15px; }
-  .cfoot{ font-size: 13.5px; }
-  .cfoot .cf-links{ font-size: 13.5px; }
-  .cfoot .cf-biz{ font-size: 12.5px; }
-  .pay-card .m-sub{ font-size: 14.5px; }
-  .pay-ref{ font-size: 13.5px; }
-  .pay-store-btn{ font-size: 16px; }
-  .pay-have-btn{ font-size: 14.5px; }
-  .pay-order-note{ font-size: 13.5px; }
-  .pay-order-msg{ font-size: 13.5px; }
-  .pay-order-ok{ font-size: 14.5px; }
-  .pay-vip-tx{ font-size: 13.5px; }
-  .pay-vip-chip{ font-size: 13.5px; }
-  .why-k{ font-size: 17px; }
-  .why-t{ font-size: 15.5px; }
-  .why-d{ font-size: 14.5px; line-height: 1.62; }
-  @media (max-width: 359px){
-    .name{ font-size: 27px; }
-    .act{ font-size: 14px; }
+
+  /* ══════════════════════════════════════════════════════════════
+     🎨 2026-12-30 모바일 UI/UX 품격 리뉴얼 — 12-28 황금 기본기(레이아웃·여백) 위에
+     ① 헤더 워드마크: 좁은 폰(≤430px)은 간결한 CRYSTAL — 절대 안 잘림
+     ② 링크허브 아이콘: 원색 브랜드 배지 → 테마 컬러 단일 톤의 절제된 SVG 칩
+     ③ 한화면(풀스크린) 첫 화면 = 명함 + 링크 허브만 (100dvh에서 딱 끝맺음)
+     ④ 첫 화면 아래 단락은 구분선 + 넉넉한 여백으로 완전히 분리
+     ⑤ 떠 있는 별이 배너 제거 → 본문 흐름 속 「별이에게 묻기」 버튼(겹침 0)
+     ══════════════════════════════════════════════════════════════ */
+  html{ -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  /* ① 헤더 워드마크 — 모바일은 간결 타이틀(CRYSTAL), 넓은 화면은 Crystal Complete */
+  .brand{ min-width:0; overflow:hidden; }
+  .brand b{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .brand .bt-s{ display:none; }
+  @media (max-width: 430px){
+    .brand .bt-l{ display:none; }
+    .brand .bt-s{ display:inline; }
+    .brand b{ letter-spacing:.18em; }
+  }
+
+  /* ② 링크허브 아이콘 — 테마 컬러 한 톤(accent)으로 절제된 유리 칩 */
+  html body .hic.hic{ background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 17%, transparent), color-mix(in srgb, var(--accent) 9%, transparent)); color: var(--accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), inset 0 1px 0 rgba(255,255,255,.35); }
+  html[data-theme="deep"] body .hic.hic, html[data-theme="crystal"] body .hic.hic{ background: rgba(255,255,255,.10); color: var(--accent); box-shadow: inset 0 0 0 1px rgba(255,255,255,.24); }
+  html[data-theme="crystal"] body .hic.hic{ background: linear-gradient(140deg, rgba(141,235,255,.18), rgba(188,164,255,.10)); }
+
+  /* ③ 한화면 첫 화면 — 100dvh에서 정확히 끝맺음 (아래 단락이 치고 올라오지 않는다) */
+  html[data-layout="full"] .wrap{ min-height: calc(100dvh - 91px); padding-bottom: 12px; }
+  /* 한화면 배경 워터마크 — 글자·버튼과 겹치지 않는 가운데 여백에만 조용히 */
+  .fs-media .fs-logo{ top: 49%; width: min(56vw, 232px); }
+
+  /* ④ 첫 화면 아래 단락 구분 — 가는 선 + 다이아몬드 한 점 */
+  .below-fold-break{ max-width: var(--maxw); margin: 30px auto 0; padding: 0 22px; display: flex; align-items: center; gap: 10px; }
+  .below-fold-break::before, .below-fold-break::after{ content: ""; flex: 1 1 auto; height: 1px; background: var(--line); }
+  .below-fold-break i{ flex: none; width: 6px; height: 6px; transform: rotate(45deg); background: var(--accent); opacity: .55; border-radius: 1px; }
+  html body section[data-se-comments="crystal"].se-cmt{ margin-top: 16px; }
+
+  /* ⑤ 떠 있는 별이 배너 제거 — 본문 흐름 속 「별이에게 묻기」 버튼 */
+  #sechatRoot{ --sechat-bottom: 12px !important; }
+  html body #sechatRoot .sechat-fab{ display: none !important; }
+  .byuri-cta{ display: flex; align-items: center; gap: 12px; width: calc(100% - 28px); max-width: calc(var(--maxw) - 28px); margin: 16px auto 0; padding: 12px 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); font-family: inherit; text-align: start; cursor: pointer; box-shadow: 0 8px 20px rgba(11,59,46,.07); }
+  .byuri-cta:active{ transform: scale(.985); }
+  .byuri-cta .bc-ic{ flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--on-accent); box-shadow: 0 5px 14px var(--glow); }
+  .byuri-cta .bc-tx{ flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .byuri-cta b{ font-size: 13.5px; font-weight: 800; line-height: 1.35; word-break: keep-all; }
+  .byuri-cta span.bc-sub{ font-size: 11.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+  .byuri-cta .bc-ar{ flex: none; color: var(--accent); font-size: 17px; font-weight: 800; }
+
+  /* ⑥ 푸터 — 떠 있는 버튼이 없어졌으니 110px 빈 여백을 걷고 정갈하게 끝맺음 */
+  @media (max-width: 768px){ .cfoot{ margin-bottom: 0; } }
+
+  /* ⑦ 좁은 폰(≤374px) — 긴 라벨도 말줄임표 0건 */
+  @media (max-width: 374px){
+    .fs-act{ padding: 2px 1px; }
+    .fs-act > span:last-child{ letter-spacing: -.02em; }
+    html[lang="ja"] .fs-lt{ font-size: 9.4px; letter-spacing: -.02em; }
   }
 </style>
-<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261229a">
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261230a">
 </head>
 <body>
 <div class="bg" aria-hidden="true">
@@ -1024,10 +956,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <div class="top-row">
     <a class="brand" href="/crystal/" aria-label="Crystal Complete">
       <img src="/crystal/se-logo.svg" alt="">
-      <b>Crystal Complete</b>
+      <b><span class="bt-l">Crystal Complete</span><span class="bt-s">Crystal</span></b>
     </a>
     <div class="top-acts">
-      <button type="button" class="btn-share" id="topShare"><span class="bs-ic" aria-hidden="true">📤</span><span data-i18n="topShare"></span></button>
+      <button type="button" class="btn-share" id="topShare"><span class="bs-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5"/><path d="M7.2 8.2 12 3.4l4.8 4.8"/><path d="M5 13.5v5.1A1.4 1.4 0 0 0 6.4 20h11.2a1.4 1.4 0 0 0 1.4-1.4v-5.1"/></svg></span><span data-i18n="topShare"></span></button>
       <button type="button" class="ham-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="hmMenu" aria-label="메뉴" data-i18n-aria="menuAria"><i></i><i></i><i></i></button>
     </div>
   </div>
@@ -1039,6 +971,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <button type="button" class="hm-item" id="menuSteps"><span class="hm-ic" aria-hidden="true">🎬</span><span class="hm-tx" data-i18n="menuSteps"></span></button>
     <button type="button" class="hm-item" id="menuInstall"><span class="hm-ic" aria-hidden="true">📱</span><span class="hm-tx" data-i18n="menuInstall"></span></button>
     <button type="button" class="hm-item" id="menuPrice"><span class="hm-ic" aria-hidden="true">💰</span><span class="hm-tx" data-i18n="menuPrice"></span></button>
+    <button type="button" class="hm-item" id="menuByuri"><span class="hm-ic" aria-hidden="true">💬</span><span class="hm-tx" data-i18n="byuriAsk"></span></button>
   </nav>
   <nav class="langs" id="langBar" aria-label="Select language"></nav>
   <!-- ══ 상단 고정 바 — ＋ 내 명함 만들기 + 10,000원(부가세 별도) 상시 노출 (루나 37차 P0-5) ══ -->
@@ -1145,6 +1078,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <!-- ══ 💛 공식 서포터즈 응원 리워드 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js · 2026-12-29 · #129869) ══ -->
   <section data-se-support="banner" data-se-source="crystal" hidden></section>
 </main>
+
+<!-- ══ 2026-12-30 · 첫 화면 아래 단락 구분선 + 본문 흐름 속 「별이에게 묻기」(떠 있는 배너 없음 · 겹침 0) ══ -->
+<div class="below-fold-break" aria-hidden="true"><i></i></div>
+<button type="button" class="byuri-cta" id="byuriOpen">
+  <span class="bc-ic" aria-hidden="true">💎</span>
+  <span class="bc-tx"><b data-i18n="byuriTitle"></b><span class="bc-sub" data-i18n="byuriSub"></span></span>
+  <span class="bc-ar" aria-hidden="true">→</span>
+</button>
 
 <!-- ══ 💬 이 페이지의 자발적 사용 소감 · 응원 댓글 벽 (config/se-comments.js · 2026-12-29 · #131060) ══ -->
 <section data-se-comments="crystal" aria-label="사용 소감"></section>
@@ -2358,6 +2299,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
 
   /* ── ≡ 햄버거 메뉴 · 안내 모달(PWA 설치 / 3단계 과정 / 가격) ── */
+  /* 💬 명함 디자이너 별이 상담 열기 — 떠 있는 배너 대신 본문 흐름 버튼·메뉴에서 호출 (2026-12-30) */
+  function openByuri() { var fab = document.getElementById('sechatFab'); if (fab) { try { fab.click(); } catch (e) {} } }
   function menuOpen() { $('hmMenu').hidden = false; $('menuBtn').setAttribute('aria-expanded', 'true'); }
   function menuClose() { $('hmMenu').hidden = true; $('menuBtn').setAttribute('aria-expanded', 'false'); }
   function anyModalOpen() { return !!document.querySelector('.modal.open'); }
@@ -3007,6 +2950,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('menuSteps').addEventListener('click', function () { openInfo('stepsModal'); });
     $('menuInstall').addEventListener('click', doInstall);
     $('menuPrice').addEventListener('click', function () { openInfo('priceModal'); });
+    $('menuByuri').addEventListener('click', function () { menuClose(); openByuri(); });
+    if ($('byuriOpen')) $('byuriOpen').addEventListener('click', openByuri);
     document.addEventListener('click', function (e) {
       if (!$('hmMenu').hidden && !e.target.closest('#hmMenu') && !e.target.closest('#menuBtn')) menuClose();
     });

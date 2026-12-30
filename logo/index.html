@@ -264,7 +264,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   /* ── 푸터 ── */
   .foot{margin:18px auto 0; padding:0 6px; text-align:center; font-size:11px; color:var(--faint); line-height:1.7;}
   /* 모바일 최하단 별이(채팅) FAB ↔ 푸터 겹침 0 — /friends/ 와 동일하게 110px + safe-area 확보 (2026-12-29 주치의 24차) */
-  @media(max-width:768px){ .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px));} }
+  @media(max-width:768px){ .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom, 0px));} }
   .foot a{color:var(--mut); text-decoration:underline; text-underline-offset:3px;}
   .foot .sep{opacity:.45; margin:0 4px;}
 
@@ -417,8 +417,19 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     .inst-btn{font-size:12.5px; padding:4px 9px;}
     .lang select{max-width:92px; padding:6px 20px 6px 9px; font-size:12.5px;}
   }
+
+  /* ══ 2026-12-30 · 헤더 품격 리뉴얼 — 15개국어 어느 언어에서도 워드마크가 잘리지 않는다 ══ */
+  .top{ gap:6px; }
+  .brand{ flex:1 1 auto; }
+  .top-acts{ flex:0 1 auto; min-width:0; }
+  .bn{ min-width:0; }
+  @media(max-width:430px){
+    .top .bn{ font-size:12.5px; letter-spacing:.01em; }
+    .top .inst-btn{ font-size:11.5px; min-height:32px; padding:4px 9px; }
+    .top .lang select{ font-size:11.5px; max-width:84px; padding:6px 20px 6px 9px; }
+  }
 </style>
-<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261229a">
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261230a">
 </head>
 <body>
 
@@ -602,6 +613,13 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     </ol>
   </section>
 
+  <!-- ══ 2026-12-30 · 떠 있는 별이 배너 대신 본문 흐름 속 「별이에게 묻기」 ══ -->
+    <button type="button" class="se-byuri" data-se-byuri>
+    <span class="se-byuri-ic" aria-hidden="true">💎</span>
+    <span class="se-byuri-tx"><b class="se-byuri-t"></b><span class="se-byuri-s"></span></span>
+    <span class="se-byuri-ar" aria-hidden="true">→</span>
+  </button>
+
   <!-- ══ 💬 이 페이지의 자발적 사용 소감 · 응원 댓글 벽 (config/se-comments.js · 2026-12-29 · #131060) ══ -->
   <section data-se-comments="logo" aria-label="사용 소감"></section>
 
@@ -659,7 +677,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20261229d"></script>
+<script src="/logo/logo-i18n.js?v=20261230a"></script>
 <script>
 (function () {
   'use strict';
@@ -1360,6 +1378,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261229j"></script>
+<script defer src="/config/se-byuri.js?v=20261230a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>
 </html>

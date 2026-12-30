@@ -434,7 +434,7 @@
   }
   @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important;} }
 </style>
-<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261229a">
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261230a">
 </head>
 <body>
 
@@ -490,6 +490,13 @@
     <p class="fr-msg" id="pwdMsg" role="status" aria-live="polite"></p>
     <p class="fr-hint" id="pwdHint" data-i18n="pwdHint">힌트: 암호는 「친구」 — 우리말 「친구」나 영어 FRIEND, 어느 쪽이든 돼요</p>
   </section>
+
+  <!-- ══ 2026-12-30 · 떠 있는 별이 배너 대신 본문 흐름 속 「별이에게 묻기」 ══ -->
+    <button type="button" class="se-byuri" data-se-byuri>
+    <span class="se-byuri-ic" aria-hidden="true">💎</span>
+    <span class="se-byuri-tx"><b class="se-byuri-t"></b><span class="se-byuri-s"></span></span>
+    <span class="se-byuri-ar" aria-hidden="true">→</span>
+  </button>
 
   <!-- ══ VIP 프리패스 열림 ══ -->
   <section id="unlocked" hidden>
@@ -1425,5 +1432,6 @@
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261229j"></script>
+<script defer src="/config/se-byuri.js?v=20261230a"></script>
 </body>
 </html>
