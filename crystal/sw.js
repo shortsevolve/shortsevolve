@@ -1,8 +1,10 @@
-/* Crystal Card PWA — 최소 안전 서비스 워커 (2026-12-27)
+/* Crystal Card PWA — 최소 안전 서비스 워커 (2026-12-27 · 2026-12-30 v2)
    · 설치 가능 조건(매니페스트 + 서비스 워커 + fetch 핸들러)을 채운다
    · 같은 출처의 /crystal/ 안만 다룬다 — API(POST·외부 Worker)·동영상·폰트·다른 페이지는 손대지 않고 그대로 통과
-   · 네트워크 우선: 항상 최신을 받고, 성공한 응답만 캐시에 덮어쓴다(오프라인일 때만 캐시 사용) → 캐시 꼬임 없음 */
-var CACHE = 'crystal-card-shell-v1';
+   · 네트워크 우선 + 페이지·스크립트·CSS 는 HTTP 캐시까지 무시(no-store) → 항상 최신을 받는다
+   · 성공한 응답만 캐시에 덮어쓴다(오프라인일 때만 캐시 사용)
+   · CACHE 이름을 올리면(v2) activate 에서 옛 캐시를 즉시 삭제하고 새 워커가 바로 제어를 넘겨받는다(skipWaiting + clients.claim) */
+var CACHE = 'crystal-card-shell-v2';
 var SCOPE = '/crystal/';
 var SHELL = [SCOPE, SCOPE + 'manifest.webmanifest', SCOPE + 'assets/se-icon-192.png'];
 
@@ -30,12 +32,27 @@ self.addEventListener('fetch', function (e) {
   if (u.pathname.indexOf(SCOPE) !== 0) return;            // 크리스탈 명함 폴더 밖은 손대지 않는다
   if (/\.(mp4|mov|webm|m4v|woff2?|ttf|otf)$/i.test(u.pathname)) return;  // 동영상·폰트는 브라우저가 직접 받게 둔다(대용량 캐시 금지)
 
-  // 페이지 · 스크립트 · 매니페스트 · 이미지: 네트워크 우선(항상 최신), 오프라인일 때만 캐시 폴백
+  // 페이지·스크립트·스타일·매니페스트: HTTP 캐시(max-age=600)까지 무시하고 네트워크에서 새로 받는다.
+  // 이미지 등 나머지: 일반 네트워크 우선 요청(브라우저 캐시 허용). 실패(오프라인) 시에만 캐시 폴백.
+  var path = u.pathname;
+  var isDoc = req.mode === 'navigate' || path === SCOPE || path === SCOPE + 'index.html' || /\.html?$/i.test(path);
+  var isCode = /\.(js|css|webmanifest)$/i.test(path);
+  var netPromise;
+  if (isDoc && req.mode === 'navigate') {
+    // navigate 요청은 Request 로 다시 만들 수 없으므로 URL 로 직접 새로 받는다
+    netPromise = fetch(u.href, { cache: 'no-store', credentials: 'same-origin' });
+  } else if (isDoc || isCode) {
+    netPromise = fetch(req, { cache: 'no-store' });
+  } else {
+    netPromise = fetch(req);
+  }
+
   e.respondWith(
-    fetch(req).then(function (res) {
+    netPromise.then(function (res) {
       if (res && res.ok) {
         var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
+        var key = (req.mode === 'navigate') ? new Request(SCOPE) : req;
+        caches.open(CACHE).then(function (c) { return c.put(key, copy); }).catch(function () {});
       }
       return res;
     }).catch(function () {
