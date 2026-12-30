@@ -4,9 +4,9 @@
    이 파일을 불러 폰 화면 기준 크기로 올린다. 제목·본문·보조설명·버튼의 위계 비율을 유지한 스케일. */
 
 /* ── 🎁 안내원 별이 챗봇 ── */
-html body .sechat-fab{font-size:13.5px !important; min-height:48px !important; padding:5px 15px 5px 5px !important;}
-html body .sechat-fab-tx{font-size:13.5px !important; line-height:1.25 !important;}
-html body .sechat-root .sechat-fab-ic{width:36px !important; height:36px !important; font-size:18px !important;}
+html body .sechat-fab{font-size:11.5px !important; min-height:40px !important; padding:3px 12px 3px 3px !important;}
+html body .sechat-fab-tx{font-size:11.5px !important; line-height:1.2 !important;}
+html body .sechat-root .sechat-fab-ic{width:30px !important; height:30px !important; font-size:15px !important;}
 html body .sechat-ttl{font-size:15.5px !important; line-height:1.25 !important;}
 html body .sechat-brand-sub{font-size:12px !important; line-height:1.3 !important;}
 html body .sechat-brand-tx{font-size:14px !important;}

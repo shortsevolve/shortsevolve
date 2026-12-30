@@ -111,7 +111,7 @@
   /* 4색 원형 구슬 테마 */
   .beadbar{display:flex; justify-content:center; align-items:center; margin:12px 0 0; padding:0 12px;}
   .beads{display:inline-flex; align-items:center; justify-content:center; gap:12px; flex-wrap:nowrap; padding:6px 16px; border-radius:999px; background:var(--card); border:1px solid var(--line); box-shadow:0 6px 18px rgba(11,59,46,.08), inset 0 1px 0 rgba(255,255,255,.25);}
-  .bead{position:relative; display:inline-block; flex:0 0 auto; width:30px; height:30px; min-height:30px; margin:0; padding:0; border-radius:50%; border:2px solid rgba(255,255,255,.9); background:var(--bead-bg,none); box-shadow:0 3px 8px rgba(0,0,0,.16), inset 0 2px 3px rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.12); cursor:pointer; -webkit-appearance:none; appearance:none; overflow:visible; transition:transform .16s ease, box-shadow .16s ease;}
+  .bead{position:relative; display:inline-block; flex:0 0 auto; width:40px; height:40px; min-height:40px; margin:0; padding:0; border-radius:50%; border:2px solid rgba(255,255,255,.9); background:var(--bead-bg,none); box-shadow:0 3px 8px rgba(0,0,0,.16), inset 0 2px 3px rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.12); cursor:pointer; -webkit-appearance:none; appearance:none; overflow:visible; transition:transform .16s ease, box-shadow .16s ease;}
   .bead[data-vth="light"]{--bead-bg:linear-gradient(140deg,#EAF8F1,#8FE0BE 55%,#9FD4FF);}
   .bead[data-vth="deep"]{--bead-bg:linear-gradient(140deg,#0E6B52,#052019 55%,#0B4E5A);}
   .bead[data-vth="cream"]{--bead-bg:linear-gradient(140deg,#FBF4E3,#E5C76B 55%,#C8963E);}
@@ -120,7 +120,7 @@
   .bead:active{transform:scale(.96);}
   .bead[aria-pressed="true"]{border-color:#fff; box-shadow:0 0 0 2px var(--card), 0 0 0 3.5px var(--gold), 0 4px 12px rgba(0,0,0,.16);}
   .bead:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
-  @media (max-width:380px){ .beads{gap:9px; padding:5px 12px;} .bead{width:28px; height:28px; min-height:28px;} }
+  @media (max-width:380px){ .beads{gap:9px; padding:5px 12px;} .bead{width:40px; height:40px; min-height:40px;} }
   @media (prefers-reduced-motion:reduce){ .bead{transition:none;} }
 
   /* 잠금·설정 화면 */
@@ -444,9 +444,9 @@
   <main id="panes">
     <!-- 1. 📤 상품 발사대 -->
     <section class="pane is-on" id="t1" role="tabpanel">
-      <!-- 🎁 2026 연말 「친구」 무료 선물 티켓 — 12/31 24시 마감 (2026-12-29 · 영업 수첩 전용 / 공개 홈페이지 비노출) -->
+      <!-- 🎁 2026 연말 「친구」 VIP 이용권 — 12/31 24시 마감 (2026-12-29 · 영업 수첩 전용 / 공개 홈페이지 비노출) -->
       <div class="card friendticket" id="friendTicket">
-        <p class="kick">🎁 연말 「친구」 무료 선물 티켓 · 12/31 24시 마감</p>
+        <p class="kick">🎁 연말 「친구」 VIP 이용권 · 12/31 24시 마감</p>
         <h2>🎁 신상품 0원 선물 — 암호 「친구」 한 마디면 끝</h2>
         <p class="lead">지인에게 <b>암호 「친구」</b>(영어 <b>FRIEND</b>도 OK)만 전하면 <b>2026년 12월 31일 밤 12시(현지 시간)</b>까지 <b>명함(크리스탈 완전체)·통역 톡(에볼브 톡)</b>이 <b>0원 선물</b>로 열립니다. 전용 로고 제작만 하루 20명·전체 100명 선착순. 받은 분도 3명에게 또 보낼 수 있는 무한 릴레이예요.</p>
         <div class="pcard" style="border-color:var(--gold-line);">
@@ -645,7 +645,7 @@
   function writeJSON(k, o){ safeSet(k, JSON.stringify(o)); }
   function cleanCode(v){ var s = String(v == null ? '' : v).trim().slice(0, 60); s = s.replace(/\s+/g, '-').replace(/[^\w\u00C0-\uFFFF.@+-]/g, '').slice(0, 48); return s; }
   function withRef(url, code){ return url + (url.indexOf('?') > -1 ? '&' : '?') + 'ref=' + encodeURIComponent(code); }
-  /* ── 🎁 2026 연말 「친구」 무료 선물 티켓 (12/31 24시 마감 · 영업 수첩 전용) ── */
+  /* ── 🎁 2026 연말 「친구」 VIP 이용권 (12/31 24시 마감 · 영업 수첩 전용) ── */
   var FRIEND_TICKET_URL = 'https://shortsevolve.com/friends/';
   var FRIEND_TICKET_SUBJECT = '🎁 2026 연말 「친구」 무료 선물 — 쇼츠 에볼브 신상품 0원';
   var FRIEND_TICKET_TEXT = '🎁 2026 연말 「친구」 VIP 선물! 2026년 12월 31일 밤 12시(현지 시간)까지 — 명함(크리스탈 완전체)·통역 톡(에볼브 톡)은 0원 선물! 전용 로고 제작은 하루 20명·전체 100명 선착순이에요.\n아래 링크에서 암호 「친구」만 입력하세요 😊 (영어 FRIEND도 OK)\n👉 ' + FRIEND_TICKET_URL;
