@@ -95,7 +95,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     --sheet-bg:#F2FAF6; --modal-bg:#F4FBF7;
     --shadow: 0 26px 60px rgba(11,59,46,.20), 0 6px 18px rgba(11,59,46,.10);
     --glow: rgba(99,221,180,.55);
-    --hd-bg: rgba(236,249,243,.78);
+    --hd-bg: #ECF9F3;
     --code-bg: rgba(11,59,46,.08);
     --badge-bg: rgba(255,255,255,.5);
   }
@@ -112,7 +112,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     --sheet-bg:#08251E; --modal-bg:#0A2A22;
     --shadow: 0 30px 70px rgba(0,0,0,.55), 0 8px 22px rgba(0,0,0,.35);
     --glow: rgba(52,211,153,.42);
-    --hd-bg: rgba(4,30,24,.74);
+    --hd-bg: #041E18;
     --code-bg: rgba(255,255,255,.10);
     --badge-bg: rgba(255,255,255,.10);
   }
@@ -129,7 +129,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     --sheet-bg:#FBF5E6; --modal-bg:#FCF7EA;
     --shadow: 0 26px 60px rgba(120,86,24,.22), 0 6px 18px rgba(120,86,24,.10);
     --glow: rgba(235,203,122,.6);
-    --hd-bg: rgba(251,244,227,.78);
+    --hd-bg: #FBF4E3;
     --code-bg: rgba(90,74,46,.08);
     --badge-bg: rgba(255,255,255,.5);
   }
@@ -146,7 +146,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     --sheet-bg:#FDF4F7; --modal-bg:#FEF6F9;
     --shadow: 0 26px 60px rgba(150,60,96,.20), 0 6px 18px rgba(150,60,96,.10);
     --glow: rgba(246,169,198,.6);
-    --hd-bg: rgba(253,242,246,.78);
+    --hd-bg: #FDF2F6;
     --code-bg: rgba(107,67,84,.08);
     --badge-bg: rgba(255,255,255,.5);
   }
@@ -166,7 +166,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     --sheet-bg:#080D2A; --modal-bg:#090F2E;
     --shadow: 0 34px 84px rgba(0,0,0,.6), 0 0 44px rgba(90,130,255,.20), 0 8px 24px rgba(30,50,160,.26);
     --glow: rgba(124,235,255,.42);
-    --hd-bg: rgba(3,6,22,.66);
+    --hd-bg: #030616;
     --code-bg: rgba(255,255,255,.08);
     --badge-bg: rgba(255,255,255,.08);
   }
@@ -280,6 +280,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   @media (prefers-reduced-motion: reduce){ .blob, .shard{ animation: none; } }
 
   /* ── 상단 고정 헤더 + 언어 선택기 ── */
+  /* 2027-01-01 · 뮤즈 P2 — 고정 헤더 뒤로 본문·알약·버튼이 비쳐 겹침: 헤더 배경을 불투명으로 + 앵커 이동 시 헤더 높이(99px)만큼 띄운다 */
+  html{ scroll-padding-top: 110px; }
   .top{ position: sticky; top: 0; z-index: 40; background: var(--hd-bg); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); border-bottom: 1px solid var(--glass-brd); }
   /* 2026-12-31 · 뮤즈 P0 4차 — 헤더 바로 위(화면 맨 위 1줄) 0원 행사 배너 */
   body > .sel-pbanner{ position: relative; z-index: 41; margin: 6px auto 4px; width: calc(100% - 20px); max-width: var(--maxw); }
@@ -1404,7 +1406,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <div class="cr-cases-ask">
       <p class="cr-cases-ask-q" data-i18n="showAsk">원하시는 업종을 댓글로 남겨 주시면 맞춤 미리보기 순서를 안내해 드려요.</p>
       <a class="cr-case-btn" id="crCaseAsk" href="#crComments" data-i18n="showAskCta">💬 댓글로 업종 남기기 →</a>
-      <p class="cr-cases-count" id="crCaseCount" role="status" aria-live="polite"></p>
+      <p class="cr-cases-count" id="crCaseCount" role="status" aria-live="polite" data-i18n="showCount0">아직 댓글 0개 — 첫 번째로 업종을 남겨 주세요</p>
     </div>
     <p class="cr-cases-note" data-i18n="showNote">※ 지어낸 후기·별점 없음 — 실제로 완성된 결과물과 라이브 데모만 보여 드립니다.</p>
   </section>
@@ -3349,10 +3351,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var cs = document.querySelectorAll('#qnTpl .qn-chip');
     for (var i = 0; i < cs.length; i++) cs[i].setAttribute('aria-pressed', cs[i].getAttribute('data-tpl') === sel ? 'true' : 'false');
   }
+  /* 2027-01-01 · 뮤즈 P1-2 — Worker 응답 전·느릴 때·실패해도 기본 0줄을 항상 표시 (실측 0이면 그대로 0 · 허위 숫자 0건) */
   function paintCrCount() {
-    var el = $('crCaseCount'); if (!el || crCount < 0) return;
+    var el = $('crCaseCount'); if (!el) return;
     var d = t();
-    el.textContent = crCount > 0 ? String(d.showCount || '{n}').replace('{n}', String(crCount)) : (d.showCount0 || '');
+    var txt = crCount > 0 ? String(d.showCount || '{n}').replace('{n}', String(crCount)) : (d.showCount0 || '');
+    el.textContent = txt || '아직 댓글 0개 — 첫 번째로 업종을 남겨 주세요';
   }
 
   /* ── 이벤트 묶기 ── */
