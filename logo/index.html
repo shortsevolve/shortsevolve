@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" id="themeColor" content="#04180f">
-<meta name="description" id="metaDesc" content="브랜드명·업종만 적고 로고를 올리면 전용 로고와 5초 3D 모션 로고를 신청할 수 있어요. 정식 대행 100,000원 → AI 특가 10,000원 · 7일 내 무료 수정 · 안 되면 100% 환불 가능.">
+<meta name="description" id="metaDesc" content="브랜드명·업종만 적고 로고를 올리면 전용 로고와 5초 3D 모션 로고를 신청할 수 있어요. 정식 대행 100,000원 → AI 특가 10,000원 · 납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능.">
 <title id="pageTitle">전용 로고 + 5초 3D 모션 로고 | 쇼츠 에볼브</title>
 
 <!-- PWA · 폰 홈 화면에 앱으로 깔기 (Logo Studio) -->
@@ -473,7 +473,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <div class="pricebox">
       <b class="price-now" id="priceNow" data-i18n="priceNow">10,000원</b>
       <span class="price-old" data-i18n="priceOld">정식 대행 100,000원 → AI 1/10 특가 · 부가세 별도</span>
-      <span class="price-line" data-i18n="priceLine">1회 결제 · 평생 소장 · 7일 내 무료 수정 · 안 되면 100% 환불 가능</span>
+      <span class="price-line" data-i18n="priceLine">1회 결제 · 평생 소장 · 납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능</span>
     </div>
     <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 11,000원(공급가 10,000원 + 부가세 1,000원)으로 지금 신청하기 →</a>
   </section>
@@ -543,6 +543,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
     <label class="fl" for="contact" data-i18n="labelContact">연락처 (이메일 또는 카톡 ID · 선택)</label>
     <input class="fld" id="contact" name="contact" type="text" maxlength="120" autocomplete="email" placeholder="예: you@email.com 또는 KakaoTalk ID" data-i18n-ph="phContact">
+    <p class="hint" id="contactHint" data-i18n="contactHint">연락처를 비워 두셔도 접수됩니다. 남겨 주시면 완성본을 그 이메일·카톡으로 보내 드리고, 비워 두신 경우에는 shortsevolve.ai@gmail.com에 주문번호를 알려 주시면 납품·수정·환불 안내를 확인해 드립니다.</p>
 
     <label class="fl" for="memo" data-i18n="labelMemo">제작 요청 메모 (선택)</label>
     <textarea class="fld" id="memo" name="memo" maxlength="600" rows="3" placeholder="원하는 느낌·색·참고 자료를 자유롭게 적어 주세요." data-i18n-ph="phMemo"></textarea>
@@ -550,6 +551,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="err" id="formErr" role="alert" aria-live="polite"></p>
     <button type="button" class="cta" id="submitBtn"><span data-i18n="ctaSubmit">✨ 로고 신청·완성하기</span> <b aria-hidden="true">→</b></button>
     <p class="note" data-i18n="formNote">신청 → 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 → 주문번호 확인 → 하루 20건 선착순 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</p>
+    <p class="hint" id="privacyNote"><span data-i18n="privacyNote">신청서를 제출하시면 입력하신 정보를 로고 제작·납품 목적으로 수집·이용하는 데 동의하시는 것으로 봅니다.</span> <a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a></p>
   </section>
 
   <!-- ══ 접수 완료 ══ -->
@@ -601,9 +603,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <ul class="inc-list">
       <li><i aria-hidden="true">✓</i><span data-i18n="inc1">전용 로고 이미지 PNG</span></li>
       <li><i aria-hidden="true">✓</i><span data-i18n="inc2">5초 3D 모션 로고 영상 MP4</span></li>
-      <li><i aria-hidden="true">✓</i><span data-i18n="inc3">7일 내 무료 수정 · 안 되면 100% 환불 가능</span></li>
+      <li><i aria-hidden="true">✓</i><span data-i18n="inc3">납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능</span></li>
     </ul>
-    <p class="hint" id="revNote" data-i18n="revNote">수정 기준: 납품 후 7일 이내 오탈자·링크 오류·약정 내용과의 불일치는 무상 수정 · 그래도 만족스럽지 않으면 100% 환불 가능 (이용약관 제7·8조)</p>
+    <p class="hint" id="revNote" data-i18n="revNote">수정 기준: 납품 후 7일 이내 오탈자·링크 오류·약정 내용과의 불일치는 무상 수정 · 환불 기준: 결제 후 7일 이내 100% 환불 가능 — 납품이 결제 다음 날이어도 수정 기한은 납품일부터, 환불 기한은 결제일부터 각각 셉니다 (이용약관 제7·8조)</p>
     <hr>
     <h2 id="stepsTitle" data-i18n="stepsTitle">진행 순서</h2>
     <ol class="step-list">
@@ -677,7 +679,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20261231a"></script>
+<script src="/logo/logo-i18n.js?v=20261231b"></script>
 <script>
 (function () {
   'use strict';
