@@ -444,18 +444,18 @@
   <main id="panes">
     <!-- 1. 📤 상품 발사대 -->
     <section class="pane is-on" id="t1" role="tabpanel">
-      <!-- 🎁 2026 연말 「친구」 VIP 이용권 — 12/31 24시 마감 (2026-12-29 · 영업 수첩 전용 / 공개 홈페이지 비노출) -->
+      <!-- 🎉 2027 새해 그랜드 오픈 — 「친구」 에볼브 톡 1개월 무료 + 신상 3종 정식 유료 (2027-01-01 정비 · 영업 수첩 전용 / 공개 홈페이지 비노출) -->
       <div class="card friendticket" id="friendTicket">
-        <p class="kick">🎁 연말 「친구」 VIP 이용권 · 12/31 24시 마감</p>
-        <h2>🎁 신상품 0원 선물 — 암호 「친구」 한 마디면 끝</h2>
-        <p class="lead">지인에게 <b>암호 「친구」</b>(영어 <b>FRIEND</b>도 OK)만 전하면 <b>2026년 12월 31일 밤 12시(현지 시간)</b>까지 <b>명함(크리스탈 완전체)·통역 톡(에볼브 톡)</b>이 <b>0원 선물</b>로 열립니다. 전용 로고 제작만 하루 20건·전체 100건 선착순. 받은 분도 3명에게 또 보낼 수 있는 무한 릴레이예요.</p>
+        <p class="kick">🎉 2027 새해 그랜드 오픈 · 에볼브 톡 1개월 무료 체험(암호 「친구」)</p>
+        <h2>🎉 신상 3종 정식 유료 + 에볼브 톡 1개월 무료 — 암호 「친구」 한 마디면 끝</h2>
+        <p class="lead">지인에게 <b>암호 「친구」</b>(영어 <b>FRIEND</b>도 OK)만 전하면 <b>에볼브 톡 1개월 무료 체험</b>이 열립니다(자동 결제 없음 · 카드 등록 없음). 크리스탈 완전체 11,000원 · 전용 로고 + 5초 모션 로고 11,000원 · 에볼브 톡 월 10,780원(모두 부가세 포함 결제 총액) — 미리보기 무료, 선착순 100명 또는 1월 7일까지.</p>
         <div class="pcard" style="border-color:var(--gold-line);">
           <div class="pbtns">
             <button type="button" class="pbtn primary" data-act="frcopy" id="frCopyBtn">📋 초대 문구 + 링크 + 암호 한 번에 복사</button>
             <button type="button" class="pbtn" data-act="frshare" id="frShareBtn">💬 카톡·문자·이메일로 바로 보내기</button>
-            <a class="pbtn" data-act="fremail" id="frMailBtn" href="mailto:?subject=%F0%9F%8E%81%202026%20%EC%97%B0%EB%A7%90%20%E3%80%8C%EC%B9%9C%EA%B5%AC%E3%80%8D%20%EB%AC%B4%EB%A3%8C%20%EC%84%A0%EB%AC%BC">📧 이메일로 보내기</a>
+            <a class="pbtn" data-act="fremail" id="frMailBtn" href="mailto:?subject=2027%20%EC%83%88%ED%95%B4%20%EA%B7%B8%EB%9E%9C%EB%93%9C%20%EC%98%A4%ED%94%88%20%EC%B4%88%EB%8C%80">📧 이메일로 보내기</a>
           </div>
-          <p class="pnote">👉 https://shortsevolve.com/friends/ · 암호 「친구」 / FRIEND · ⏰ 2026-12-31 24:00(현지 시간) 마감 · 메일 앱이 안 열리면 [📋 한 번에 복사]로 붙여넣으세요.</p>
+          <p class="pnote">👉 https://shortsevolve.com/friends/ · 암호 「친구」 / FRIEND · 🎁 에볼브 톡 1개월 무료 체험은 기간 없이 계속 · 메일 앱이 안 열리면 [📋 한 번에 복사]로 붙여넣으세요.</p>
         </div>
       </div>
       <!-- ⚠️ 스팸 안전 가이드 · 오늘 발송 카운터 (2026-12-28) -->
@@ -645,10 +645,10 @@
   function writeJSON(k, o){ safeSet(k, JSON.stringify(o)); }
   function cleanCode(v){ var s = String(v == null ? '' : v).trim().slice(0, 60); s = s.replace(/\s+/g, '-').replace(/[^\w\u00C0-\uFFFF.@+-]/g, '').slice(0, 48); return s; }
   function withRef(url, code){ return url + (url.indexOf('?') > -1 ? '&' : '?') + 'ref=' + encodeURIComponent(code); }
-  /* ── 🎁 2026 연말 「친구」 VIP 이용권 (12/31 24시 마감 · 영업 수첩 전용) ── */
+  /* ── 🎉 2027 새해 그랜드 오픈 — 「친구」 에볼브 톡 1개월 무료 + 신상 3종 정식 유료 (영업 수첩 전용) ── */
   var FRIEND_TICKET_URL = 'https://shortsevolve.com/friends/';
-  var FRIEND_TICKET_SUBJECT = '🎁 2026 연말 「친구」 무료 선물 — 쇼츠 에볼브 신상품 0원';
-  var FRIEND_TICKET_TEXT = '🎁 2026 연말 「친구」 VIP 선물! 2026년 12월 31일 밤 12시(현지 시간)까지 — 명함(크리스탈 완전체)·통역 톡(에볼브 톡)은 0원 선물! 전용 로고 제작은 하루 20건·전체 100건 선착순이에요.\n아래 링크에서 암호 「친구」만 입력하세요 😊 (영어 FRIEND도 OK)\n👉 ' + FRIEND_TICKET_URL;
+  var FRIEND_TICKET_SUBJECT = '🎉 2027 새해 그랜드 오픈 — 쇼츠 에볼브 신상 3종 정식 유료 · 에볼브 톡 1개월 무료(암호 「친구」)';
+  var FRIEND_TICKET_TEXT = '🎉 2027 새해 그랜드 오픈! 쇼츠 에볼브 신상 3종이 정식 유료로 열렸어요 — 크리스탈 완전체 11,000원 · 전용 로고+5초 모션 로고 11,000원 · 에볼브 톡 월 10,780원(모두 부가세 포함 결제 총액), 미리보기는 무료입니다. 에볼브 톡 1개월 무료 체험은 아래 링크에서 암호 「친구」만 입력하면 기간 없이 시작됩니다 😊 (영어 FRIEND도 OK)\n👉 ' + FRIEND_TICKET_URL;
   function friendTicketAct(act, elx, ev){
     if (act === 'frcopy') { copyText(FRIEND_TICKET_TEXT); toast('🎁 초대 문구·링크·암호를 복사했습니다 ✓'); return; }
     if (act === 'frshare') {

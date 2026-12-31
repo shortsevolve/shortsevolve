@@ -61,23 +61,23 @@
       ln: { crystal: ['Kristal Lounge', 'Waar je een glanzende 3D-digitale kaart in 15 talen maakt en aankleedt'], talk: ['Talk Lounge', 'Waar je meertalige assistent 24/7 aan blijft staan'], logo: ['Logo Lounge', 'Waar je de kleur van je logo verandert en de 3D-beweging bewaart'], friends: ['Friends Lounge', 'Grand Opening 2027 — alle 3 nieuwe producten te koop · Evolve Talk 1 maand gratis proberen'], check: ['Rapport Lounge', 'Waar je merk en socials in één oogopslag worden doorgelicht'], deals: ['Partner Lounge', 'Waar we samen bekendheid geven en de opbrengst delen'], view: ['Kluis van de Logo Lounge', 'Waar je de kleur van je logo opnieuw kiest en de HD-PNG downloadt'] } }
   };
 
-  /* 톡 라운지 상단 VIP 안내 바 — 「0원 선물」 예전 표현을 「VIP 이용권」 톤으로 (15개국어) */
+  /* 톡 라운지 상단 안내 바 — 2027 그랜드 오픈: 에볼브 톡 1개월 무료 체험(암호 「친구」) 톤 (15개국어) */
   var VIP_LINK = {
-    ko: '🎟️ VIP 이용권 · 내 채팅 링크 바로 발급받기',
-    en: '🎟️ VIP pass · Get my chat link instantly',
-    ja: '🎟️ VIPパス · マイチャットリンクをすぐ発行',
-    zh: '🎟️ VIP通行证 · 立即领取我的聊天链接',
-    es: '🎟️ Pase VIP · Obtener mi enlace de chat al instante',
-    fr: '🎟️ Pass VIP · Obtenir mon lien de chat immédiatement',
-    hi: '🎟️ VIP पास · मेरा चैट लिंक तुरंत पाएँ',
-    de: '🎟️ VIP-Pass · Meinen Chat-Link sofort erhalten',
-    ar: '🎟️ بطاقة VIP · احصل على رابط محادثتي فورًا',
-    pt: '🎟️ Passe VIP · Receber meu link de chat na hora',
-    it: '🎟️ Pass VIP · Ottieni subito il link della mia chat',
-    th: '🎟️ บัตร VIP · รับลิงก์แชทของฉันทันที',
-    id: '🎟️ Pas VIP · Dapatkan tautan obrolan saya sekarang',
-    vi: '🎟️ Thẻ VIP · Nhận ngay liên kết trò chuyện của tôi',
-    nl: '🎟️ VIP-pas · Ontvang direct mijn chatlink'
+    ko: '🎁 에볼브 톡 1개월 무료 체험(암호 「친구」) · 내 채팅 링크 바로 발급받기',
+    en: '🎁 Evolve Talk 1-month free trial (codeword 「친구」) · Get my chat link instantly',
+    ja: '🎁 エボルブ トーク1か月無料体験（合言葉「친구」）· マイチャットリンクをすぐ発行',
+    zh: '🎁 Evolve Talk 免费体验1个月（暗号「친구」）· 立即领取我的聊天链接',
+    es: '🎁 Prueba gratis de 1 mes de Evolve Talk (clave 「친구」) · Obtener mi enlace de chat al instante',
+    fr: '🎁 Essai gratuit d’1 mois d’Evolve Talk (code 「친구」) · Obtenir mon lien de chat immédiatement',
+    hi: '🎁 इवॉल्व टॉक 1 महीना मुफ़्त ट्रायल (कोडवर्ड 「친구」) · मेरा चैट लिंक तुरंत पाएँ',
+    de: '🎁 Evolve Talk 1 Monat gratis testen (Kennwort 「친구」) · Meinen Chat-Link sofort erhalten',
+    ar: '🎁 تجربة إيفولف توك المجانية لشهر (الرمز 「친구」) · احصل على رابط محادثتي فورًا',
+    pt: '🎁 Teste grátis de 1 mês do Evolve Talk (senha 「친구」) · Receber meu link de chat na hora',
+    it: '🎁 Prova gratuita di 1 mese di Evolve Talk (codice 「친구」) · Ottieni subito il link della mia chat',
+    th: '🎁 ทดลองใช้ Evolve Talk ฟรี 1 เดือน (รหัส 「친구」) · รับลิงก์แชทของฉันทันที',
+    id: '🎁 Uji coba gratis 1 bulan Evolve Talk (kode 「친구」) · Dapatkan tautan obrolan saya sekarang',
+    vi: '🎁 Dùng thử miễn phí 1 tháng Evolve Talk (mật danh 「친구」) · Nhận ngay liên kết trò chuyện của tôi',
+    nl: '🎁 Evolve Talk 1 maand gratis proberen (wachtwoord 「친구」) · Ontvang direct mijn chatlink'
   };
 
   /* 정문(/) 상단 연말 행사 1줄 배너 — /friends/ 연결 (15개국어) */

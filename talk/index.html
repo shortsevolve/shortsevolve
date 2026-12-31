@@ -13,7 +13,7 @@
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261229c"></script>
 <script src="/config/se-friend.js?v=20261229l"></script>
-<script src="/config/se-codeword.js?v=20261231a"></script>
+<script src="/config/se-codeword.js?v=20270101a"></script>
 <script src="/config/se-support.js?v=20261229d"></script>
 <script src="/config/se-funnel.js?v=20270101a"></script>
 <meta name="google" content="notranslate">
@@ -159,7 +159,7 @@
   .brandbar-tx{width:100%;padding:7px 12px;border-radius:12px;background:var(--panel);border:1px dashed var(--line);color:var(--brand);font-size:12px;font-weight:850;line-height:1.45;text-align:center;word-break:keep-all}
   .vipbar{flex:0 0 auto;display:flex;padding:6px 10px 2px;background:var(--bg)}
   .vipbar[hidden]{display:none}
-  .vipbar-btn{width:100%;min-height:38px;padding:6px 12px;border:0;border-radius:12px;background:linear-gradient(135deg,#FFE9A8,#FFD35E);color:#5A3E00;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 12px rgba(216,166,0,.25);word-break:keep-all}
+  .vipbar-btn{width:100%;min-height:40px;padding:6px 12px;border:0;border-radius:12px;background:linear-gradient(135deg,#FFE9A8,#FFD35E);color:#5A3E00;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 12px rgba(216,166,0,.25);word-break:keep-all}
   .vipbar-btn:active{transform:scale(.98)}
   html[data-client] .vipbar{display:none !important}
 
@@ -174,10 +174,10 @@
   .tstatic-gpay-en,.paybar-gpay-en{display:block; margin:2px 0 0; font-size:9.5px; line-height:1.3; font-weight:650; color:var(--muted); letter-spacing:.01em; text-align:center;}
   .paybar .paybar-gpay-en{margin-top:-1px;}
   .pay-trust{display:block; margin:1px 0 2px; font-size:9.5px; line-height:1.35; font-weight:750; color:var(--muted); text-align:center; word-break:keep-all;}
-  .tstatic-vip{align-self:center; display:inline-flex; align-items:center; margin-top:2px; padding:4px 11px; border-radius:999px; border:1px solid var(--brand); background:var(--panel); color:var(--brand); font-size:11.5px; font-weight:850; line-height:1.3; text-decoration:none; word-break:keep-all;}
+  .tstatic-vip{align-self:center; display:inline-flex; align-items:center; justify-content:center; min-height:40px; margin-top:2px; padding:4px 14px; border-radius:999px; border:1px solid var(--brand); background:var(--panel); color:var(--brand); font-size:11.5px; font-weight:850; line-height:1.3; text-decoration:none; word-break:keep-all;}
   /* 2026-12-31 · 뮤즈 P0 4차 — 정적 HTML에도 0원 배너·무료 시작 버튼 문구를 그대로 포함 */
   .tstatic-zero{margin:0; text-align:center; font-size:11px; font-weight:850; line-height:1.4; color:#5B4408; background:linear-gradient(135deg,#FFF3CE,#FFE29A); border:1px solid rgba(190,150,40,.42); border-radius:999px; padding:4px 10px; word-break:keep-all;}
-  .tstatic-free{align-self:center; display:inline-flex; align-items:center; margin-top:3px; padding:6px 14px; border-radius:999px; border:0; background:var(--brand); color:#fff; font-size:12.5px; font-weight:850; line-height:1.3; text-decoration:none; word-break:keep-all;}
+  .tstatic-free{align-self:center; display:inline-flex; align-items:center; justify-content:center; min-height:40px; margin-top:3px; padding:6px 16px; border-radius:999px; border:0; background:var(--brand); color:#fff; font-size:12.5px; font-weight:850; line-height:1.3; text-decoration:none; word-break:keep-all;}
   .val-lead{margin:0;font-size:14px;font-weight:900;letter-spacing:-.01em;line-height:1.35;color:var(--ink);word-break:keep-all;}
   .val-sub{margin:2px 0 0;font-size:11px;font-weight:750;line-height:1.45;color:var(--muted,#5B7269);word-break:keep-all;letter-spacing:-.02em;}
   .msgs{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 12px 14px;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
@@ -257,16 +257,16 @@
 
   /* ── 결제 타이밍 (2026-12-28) — 슬림 배너 · 2회 AI 응대 후 소프트 안내 카드(1회) · 주문번호 확인 모달 ── */
   .paybar{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px 2px;background:var(--panel)}
-  .paybar-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:5px 16px;border-radius:999px;border:1.5px solid #D9A520;background:linear-gradient(135deg,#FFE9A6,#FFC94D);color:#5B4408;font-family:inherit;font-size:12.5px;font-weight:850;line-height:1.2;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(180,130,20,.22)}
+  .paybar-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:5px 16px;border-radius:999px;border:1.5px solid #D9A520;background:linear-gradient(135deg,#FFE9A6,#FFC94D);color:#5B4408;font-family:inherit;font-size:12.5px;font-weight:850;line-height:1.2;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(180,130,20,.22)}
   .paybar-btn:active{transform:scale(.97)}
   /* 2026-12-31 · 뮤즈 P0 3차 — 유료(월 9,800원 → 부가세 포함 10,780원)는 메인 CTA 아래 깔끔한 보조 표기 */
-  .paybar-paid{border:0;background:none;padding:1px 6px 0;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.35;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
+  .paybar-paid{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:0;background:none;padding:0 8px;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.35;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
   .paybar-paid:active{opacity:.7}
-  .paybar-gpay{display:inline-flex;align-items:center;justify-content:center;min-height:34px;margin-top:2px;padding:4px 12px;border-radius:999px;border:1.5px solid #6BB6E8;background:#F3F9FF;color:#0B5FA5;font-family:inherit;font-size:12px;font-weight:850;line-height:1.25;text-decoration:none;text-align:center;word-break:keep-all;}
+  .paybar-gpay{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:2px;padding:4px 12px;border-radius:999px;border:1.5px solid #6BB6E8;background:#F3F9FF;color:#0B5FA5;font-family:inherit;font-size:12px;font-weight:850;line-height:1.25;text-decoration:none;text-align:center;word-break:keep-all;}
   .paybar-gpay:active{transform:scale(.98)}
   .payhint{flex:0 0 auto;margin:6px 10px 0;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:stretch;gap:6px}
   .payhint-tx{margin:0;flex:1 1 auto;min-width:0;font-size:12px;line-height:1.45;font-weight:700;color:var(--ink);word-break:keep-all}
-  .payhint-cta{flex:none;width:100%;min-height:36px;padding:6px 12px;border-radius:12px;border:1.5px solid #D9A520;background:linear-gradient(135deg,#FFE9A6,#FFC94D);color:#5B4408;font-family:inherit;font-size:12.5px;font-weight:850;line-height:1.2;cursor:pointer;white-space:nowrap}
+  .payhint-cta{flex:none;width:100%;min-height:40px;padding:6px 12px;border-radius:12px;border:1.5px solid #D9A520;background:linear-gradient(135deg,#FFE9A6,#FFC94D);color:#5B4408;font-family:inherit;font-size:12.5px;font-weight:850;line-height:1.2;cursor:pointer;white-space:nowrap}
   .payhint-cta:active{transform:scale(.97)}
   .pay-sheet{text-align:center}
   /* 주문번호 확인 완료 상태 — 요금제·결제 버튼·VIP 안내를 감춰 성공 안내만 보이게(이중 결제 혼동 방지 · 2026-12-28 실전 테스트) */
@@ -389,7 +389,7 @@
   .cmp-note{margin:9px 0 0;font-size:10px;line-height:1.55;color:var(--faint);word-break:keep-all;overflow-wrap:anywhere}
   .cmp-cta{display:block;width:100%;min-height:44px;margin-top:10px;padding:8px 12px;border:1.5px solid #D9A520;border-radius:13px;background:linear-gradient(135deg,#FFE9A6,#FFC94D);color:#5B4408;font-family:inherit;font-size:13px;font-weight:850;line-height:1.25;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
   .cmp-cta:active{transform:scale(.98)}
-  .cmp-paid{display:block;width:100%;margin:4px 0 0;padding:4px 8px;border:0;background:none;font-family:inherit;font-size:11px;font-weight:700;line-height:1.4;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:center;word-break:keep-all}
+  .cmp-paid{display:flex;align-items:center;justify-content:center;min-height:40px;width:100%;margin:4px 0 0;padding:4px 8px;border:0;background:none;font-family:inherit;font-size:11px;font-weight:700;line-height:1.4;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:center;word-break:keep-all}
   .cmp-paid:active{opacity:.7}
   html[data-client] .cmpsec{display:none !important}
   @media(max-width:560px){
@@ -432,7 +432,7 @@
   .qrurl{font-size:13.5px;}
   .qrentry{font-size:14px;}
   .lgb{font-size:14px; min-height:46px;}
-  .paybar-btn{font-size:13.5px; min-height:38px;}
+  .paybar-btn{font-size:13.5px; min-height:40px;}
   .payhint-tx{font-size:14px;}
   .payhint-cta{font-size:13.5px;}
   .paysub{font-size:14.5px;}
@@ -786,7 +786,7 @@
 <footer class="lfoot" aria-label="footer">
   <a id="lfHome" href="/" data-i18n="lfHome">쇼츠 에볼브 홈</a><span aria-hidden="true">·</span><a id="lfTerms" href="/terms/" data-i18n="lfTerms">이용약관</a><span aria-hidden="true">·</span><a id="lfPrivacy" href="/privacy/" data-i18n="lfPrivacy">개인정보처리방침</a>
   <p class="lf-biz notranslate" translate="no" data-i18n="lfBiz">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 주소 서울특별시 송파구 중대로 80, 2층 (문정동, 롯데마트 송파점) · 연락처 010-3358-0158 (+82-10-3358-0158) · shortsevolve.ai@gmail.com</p>
-  <p class="lf-copy" dir="ltr">© 2027 SHORTS EVOLVE · shortsevolve.ai@gmail.com</p>
+  <p class="lf-copy" dir="ltr">© 2027 SHORTS EVOLVE</p>
 </footer>
 
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
@@ -937,7 +937,7 @@
   /* ── 결제 타이밍(2026-12-28) — 체험 화면 슬림 배너 · 2회 AI 응대 후 소프트 안내 카드(1회) · 주문번호 확인 모달 ──
      · 사장님 화면(?role=owner)에는 표시하지 않고, 주문번호를 확인한 손님에게는 배너를 감춘다 */
   function livePaid() { try { var o = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); if (o && o.orderNo && o.token) return true; } catch (e) {} try { if (window.SEFriend && SEFriend.vipToken()) return true; } catch (e2) {} return false; }
-  /* 🎁 친구 VIP(0원 선물) 상태 — /friends/ 서명 토큰(공용 VIP 세션) · 이 상품 결제 기록(vip) · 이벤트 기간 전까지 */
+  /* 2027-01-01 정리 — 연말 0원 선물 행사 종료(그랜드 오픈 전환). localEnded() 이후에는 항상 false(그랜드 오픈 무료 체험은 암호 「친구」로 /order/verify 판정) */
   function friendVipNow() {
     try { if (window.SEFriend && SEFriend.localEnded && SEFriend.localEnded()) return false; } catch (e) {}
     try { if (Date.now() > new Date(2026, 11, 31, 23, 59, 59, 999).getTime()) return false; } catch (e) {}
@@ -949,7 +949,7 @@
   function paintFriendVipCta() {
     var cta = $('cmpCta');
     if (!cta || CLIENT) return;
-    if (friendVipNow()) cta.textContent = friendTr('vipLinkCta') || '🎁 0원 선물 · 내 채팅 링크 바로 발급받기';
+    if (friendVipNow()) cta.textContent = friendTr('vipLinkCta') || '🎁 1개월 무료로 시작하기 (암호: 친구)';
     else cta.textContent = t('cmpCta');
   }
   function payHintSeen() { try { return localStorage.getItem(PAYHINT_KEY) === '1'; } catch (e) { return true; } }
@@ -972,7 +972,7 @@
     if (vbar) {
       vbar.hidden = !vipMode;
       var vb = $('vipBarBtn');
-      if (vb) { vb.hidden = !vipMode; if (vipMode) vb.textContent = friendTr('vipLinkCta') || '🎁 0원 선물 · 내 채팅 링크 바로 발급받기'; }
+      if (vb) { vb.hidden = !vipMode; if (vipMode) vb.textContent = friendTr('vipLinkCta') || '🎁 1개월 무료로 시작하기 (암호: 친구)'; }
     }
     var trial = (S.role !== 'owner') && !$('chatView').hidden && !livePaid() && !vipMode;
     bar.hidden = !trial;
@@ -2234,7 +2234,7 @@
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20270101b"></script>
-<script defer src="/config/se-lounge.js?v=20270101e"></script>
+<script defer src="/config/se-lounge.js?v=20270101f"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20270101b"></script>
