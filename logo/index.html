@@ -495,6 +495,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   @keyframes seDoneFocus{0%{box-shadow:0 0 0 0 var(--hero-glow), var(--shadow); transform:scale(.985);} 45%{box-shadow:0 0 0 6px var(--hero-glow), 0 18px 42px rgba(0,0,0,.25); transform:scale(1.01);} 100%{box-shadow:var(--shadow); transform:scale(1);}}
   @media (prefers-reduced-motion:reduce){ .donut, .done.is-focus{animation:none;} }
   /* ── 2026-12-31 · 뮤즈 P0 2차: 첫 CTA = 친구 VIP 0원 신청(암호: 친구), 유료 신청은 보조(2번째) ── */
+
+  /* ══ 2027-01-01 · 뮤즈 74%→90% 팩 — Global Pay 영문 1줄 · 결제 신뢰 1줄 ══ */
+  .hero-gpay-en{margin:0; text-align:center; font-size:10px; line-height:1.35; font-weight:650; color:var(--mut); letter-spacing:.01em;}
+  .pay-trust{margin:0; text-align:center; font-size:10.5px; line-height:1.4; font-weight:750; color:var(--mut); word-break:keep-all;}
   .vip-hero{display:flex; flex-direction:column; gap:6px; margin:0 0 12px; padding:11px 11px 12px; border-radius:18px; border:1.5px solid var(--brand); background:var(--chip); box-shadow:var(--shadow);}
   .vip-hero-cta{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:54px; padding:9px 12px; border-radius:15px; background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-size:15.5px; font-weight:900; letter-spacing:-.02em; text-align:center; text-decoration:none; word-break:keep-all; box-shadow:0 12px 26px var(--hero-glow);}
   .vip-hero-cta:active{transform:scale(.985);}
@@ -503,6 +507,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .hero-gpay{display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; padding:8px 12px; border-radius:15px; border:1.5px solid #6BB6E8; background:#F3F9FF; color:#0B5FA5; font-size:13.5px; font-weight:850; line-height:1.25; text-decoration:none; text-align:center; word-break:keep-all;}
   .hero-gpay:active{transform:scale(.985);}
   .price-vat{font-size:12.5px; font-weight:850; color:var(--brand); line-height:1.4; text-align:center; word-break:keep-all;}
+  @media (max-width:430px){ .price-now{font-size:27px; letter-spacing:-.02em;} }
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20270101a">
 </head>
@@ -546,6 +551,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <section class="vip-hero" id="logoVipHero" aria-label="로고 신청">
     <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 11,000원(부가세 포함)으로 지금 신청하기 →</a>
     <a class="hero-gpay" id="heroGpay" href="https://www.paypal.com/ncp/payment/WSWNCRSCJMWG8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay ($8 · Card/PayPal)</a>
+    <p class="hero-gpay-en">International card · PayPal · Instant USD checkout</p>
+    <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
   </section>
   <!-- ══ 2026-12-31 · 뮤즈 P0: 첫 화면 주인공은 로고 작업대(#seStudio) — 가격표는 신청서 마지막 단계로 이동 ══ -->
   <h1 class="sr-only" data-i18n="heroTitle">내 로고가 5초 만에 3D로 살아 움직입니다</h1>
@@ -630,7 +637,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <input class="fld" id="contact" name="contact" type="text" maxlength="120" autocomplete="email" placeholder="예: you@email.com 또는 KakaoTalk ID" data-i18n-ph="phContact">
     <details class="se-more">
       <summary data-i18n="moreSee">자세히 보기</summary>
-      <div class="se-more-body"><p class="hint" id="contactHint" data-i18n="contactHint">연락처를 비워 두셔도 접수됩니다. 남겨 주시면 완성본을 그 이메일·카톡으로 보내 드리고, 비워 두신 경우에는 shortsevolve.ai@gmail.com에 주문번호(또는 VIP 이용권 암호명)를 알려 주시면 납품·수정·환불 안내를 확인해 드립니다.</p></div>
+      <div class="se-more-body"><p class="hint" id="contactHint" data-i18n="contactHint">연락처를 비워 두셔도 접수됩니다. 남겨 주시면 완성본을 그 이메일·카톡으로 보내 드리고, 비워 두신 경우에는 shortsevolve.ai@gmail.com에 주문번호를 알려 주시면 납품·수정·환불 안내를 확인해 드립니다.</p></div>
     </details>
 
     <label class="fl" for="memo" data-i18n="labelMemo">제작 요청 메모 (선택)</label>
@@ -643,8 +650,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
     <!-- ══ 가격표 — 마지막 단계(신청서)로 이동 ══ -->
     <div class="pricebox" id="priceBox">
-      <b class="price-now" id="priceNow" data-i18n="priceNow">10,000원</b>
-      <span class="price-vat" id="priceVat" data-i18n="priceVat">부가세 포함 결제 총액 11,000원 (공급가 10,000원 + 부가세 1,000원)</span>
+      <b class="price-now" id="priceNow" data-i18n="priceNow">11,000원 (부가세 포함)</b>
+      <span class="price-vat" id="priceVat" data-i18n="priceVat">공급가 10,000원 + 부가세 1,000원</span>
       <span class="price-old" data-i18n="priceOld">정식 대행 100,000원</span>
       <span class="price-line" data-i18n="priceLine">부가세 포함 · 무료 미리보기 후 바로 결제 · 납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능</span>
     </div>
@@ -654,7 +661,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <button type="button" class="cta" id="submitBtn"><span id="submitTx" data-i18n="ctaSubmit">✨ 로고 신청·완성하기</span> <b aria-hidden="true">→</b></button>
     <details class="se-more">
       <summary data-i18n="moreSee">자세히 보기</summary>
-      <div class="se-more-body"><p class="note" data-i18n="formNote">신청 → ① 신청서의 VIP 이용권 암호명 칸에 「친구」/FRIEND를 넣으면 결제 없이 0원으로 바로 접수 ② 일반 유료는 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 → 주문번호 확인 → 하루 20건 선착순 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</p></div>
+      <div class="se-more-body"><p class="note" data-i18n="formNote">신청 → 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 → 주문번호 확인 → 하루 20건 선착순 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</p></div>
     </details>
     <p class="hint" id="privacyNote"><span data-i18n="privacyNote">신청서를 제출하시면 입력하신 정보를 로고 제작·납품 목적으로 수집·이용하는 데 동의하시는 것으로 봅니다.</span> <a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a></p>
   </section>
@@ -718,13 +725,13 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <h2 id="stepsTitle" data-i18n="stepsTitle">진행 순서</h2>
     <ol class="step-list">
       <li><b aria-hidden="true">1</b><span data-i18n="step1">브랜드명·업종 입력 · 로고 이미지 올리기(선택)</span></li>
-      <li><b aria-hidden="true">2</b><span data-i18n="step2">네이버페이 11,000원 결제(또는 VIP 암호명) → 주문번호 확인</span></li>
+      <li><b aria-hidden="true">2</b><span data-i18n="step2">네이버페이 11,000원 결제 → 주문번호 확인</span></li>
       <li><b aria-hidden="true">3</b><span id="step3Tx" data-i18n="step3">하루 20건 선착순 · 신청 당일 순차 제작·전달</span></li>
     </ol>
     <details class="se-more">
       <summary data-i18n="moreSee">자세히 보기</summary>
       <div class="se-more-body">
-        <p class="hint" data-i18n="step2Full">일반 유료는 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 · 주문번호 확인 / VIP 이용권 암호명(예: 친구 / FRIEND)이 있으면 결제 없이 바로 접수</p>
+        <p class="hint" data-i18n="step2Full">일반 유료는 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 · 주문번호 확인</p>
         <p class="hint" data-i18n="step3Full">하루 20건 선착순 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</p>
       </div>
     </details>
@@ -743,7 +750,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <footer class="foot">
     <p><span class="notranslate" translate="no">© 2026 SHORTS EVOLVE</span> · <span class="notranslate" translate="no">shortsevolve.ai@gmail.com</span></p>
     <p><a href="/" data-i18n="footHome">쇼츠 에볼브 홈</a><span class="sep" aria-hidden="true">·</span><a href="/terms/" data-i18n="footTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a></p>
-    <p class="biz notranslate" translate="no" data-i18n="footBiz">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 주소 서울특별시 송파구 중대로 80, 2층 (문정동, 롯데마트 송파점) · 연락처 010-3358-0158 (+82-10-3358-0158) · shortsevolve.ai@gmail.com</p>
+    <p class="biz notranslate" translate="no" data-i18n="footBiz">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 주소 서울특별시 송파구 중대로 80, 2층 (문정동, 롯데마트 송파점) · 연락처 010-3358-0158 (+82-10-3358-0158) · shortsevolve.ai@gmail.com · 문의 응답 보통 24시간 이내</p>
   </footer>
 
   <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
@@ -772,7 +779,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <div class="sheet pay-sheet" role="dialog" aria-modal="true" aria-labelledby="payTitle">
     <div class="sheet-kicker">LOGO STUDIO · ₩11,000 (VAT incl.)</div>
     <h3 id="payTitle" data-i18n="payTitle">로고 신청 · 11,000원 결제 (공급가 10,000원 + 부가세 1,000원)</h3>
-    <p class="msub" data-i18n="paySub">일반 유료 신청은 네이버페이로 11,000원(공급가 10,000원 + 부가세 1,000원)을 결제한 뒤 주문번호를 넣으면 됩니다. VIP 이용권이 있으면 결제 없이 아래 암호명만 넣으면 바로 접수돼요.</p>
+    <p class="msub" data-i18n="paySub">일반 유료 신청은 네이버페이로 11,000원(공급가 10,000원 + 부가세 1,000원)을 결제한 뒤 주문번호를 넣으면 됩니다.</p>
     <p class="payterms" data-i18n="termsLine"></p>
     <p class="pay-ref" id="payRef" hidden></p>
     <a class="pay-store" id="payStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore">🛒 네이버페이 11,000원 결제하기 →</a>
@@ -806,7 +813,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20270101a"></script>
+<script src="/logo/logo-i18n.js?v=20270101b"></script>
 <script>
 (function () {
   'use strict';

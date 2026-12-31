@@ -45,7 +45,7 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20261231a">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101a"></script>
+<script src="/crystal/crystal-i18n.js?v=20270101b"></script>
 <script>
 /* PWA (2026-12-27 · 2026-12-30 v2) — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록
    버전을 붙인 서비스 워커를 등록(updateViaCache:'none')하고, 새 워커가 제어를 넘겨받으면 한 번 새로고침한다 */
@@ -868,11 +868,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   /* 2026-12-30 — 360px에서도 일본어·중국어 긴 모달 제목이 카드 밖으로 넘치지 않게 */
   html[lang="ja"] .info-card h2, html[lang="zh"] .info-card h2{ word-break: normal; overflow-wrap: anywhere; }
 
-  /* ══ 상단 고정 바 — ＋ 내 명함 만들기 + 10,000원(부가세 별도) 상시 노출 (2026-12-28 · 루나 37차 P0-5) ══ */
+  /* ══ 상단 고정 바 — ＋ 내 명함 만들기 + 11,000원(부가세 포함) 상시 노출 (2026-12-28 · 루나 37차 P0-5) ══ */
   .mkbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; max-width:var(--maxw); margin:0 auto; padding:6px 14px 8px; }
   .mkbar-price{ flex:1 1 auto; min-width:0; font-size:11.5px; font-weight:800; line-height:1.4; color:var(--muted); word-break:keep-all; }
-  .mkbar-price b{ font-size:15.5px; font-weight:900; color:var(--ink); letter-spacing:-.01em; margin-inline-end:3px; white-space:nowrap; }
-  .mkbar-price span{ display:inline; }
+  .mkbar-price{ display:flex; flex-direction:column; justify-content:center; }
+  .mkbar-price b{ display:block; font-size:15.5px; font-weight:900; color:var(--ink); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mkbar-price span{ display:block; font-size:10.5px; line-height:1.25; font-weight:700; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   html[lang="ar"] .mkbar-price, html[lang="hi"] .mkbar-price, html[lang="th"] .mkbar-price{ word-break:normal; }
   .mkbar-btn{ flex:none; min-height:38px; padding:0 15px; border:0; border-radius:999px; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--on-accent); font-family:inherit; font-size:13.5px; font-weight:850; letter-spacing:.01em; cursor:pointer; white-space:nowrap; box-shadow:0 8px 18px var(--glow); }
   .mkbar-btn:active{ transform:scale(.97); }
@@ -1094,7 +1095,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .circ-tip{font-size:10px; line-height:1.35; color:var(--muted); text-align:center; word-break:keep-all;}
   .tname{display:none !important;}
   .mkbar{flex-wrap:nowrap; gap:6px;}
-  .mkbar-price{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .mkbar-price span{white-space:nowrap;}
   @media (max-width:430px){
     .mkbar{padding:5px 10px 7px; gap:6px;}
@@ -1117,10 +1117,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .price-swap s{color:var(--muted); font-weight:700;}
   .price-swap b{font-size:19px; color:var(--accent); letter-spacing:-.02em;}
   .price-swap span{font-size:11.5px; font-weight:750; color:var(--muted);}
-  /* ── 2026-12-31 · 뮤즈 P0 2차: 정적 핵심 안내 카드 (가치 제안 · 부가세 별도/총액 · 암호 친구 VIP 이용권) ── */
+  /* ── 2026-12-31 · 뮤즈 P0 2차: 정적 핵심 안내 카드 (가치 제안 · 부가세 포함 총액) ── */
   .statcard{display:flex; flex-direction:column; gap:4px; margin:0 0 10px; padding:10px 12px; border-radius:16px; border:1px solid var(--line); background:var(--act-bg);}
   .stat-lead{margin:0; font-size:13px; font-weight:850; line-height:1.45; color:var(--ink); word-break:keep-all;}
   .stat-vat{margin:0; font-size:11.5px; font-weight:750; line-height:1.45; color:var(--muted); word-break:keep-all;}
+
+  /* ══ 2027-01-01 · 뮤즈 74%→90% 팩 — Global Pay 영문 1줄 · 결제 신뢰 1줄 ══ */
+  .stat-gpay-en{display:block; margin:1px 0 0; font-size:10px; line-height:1.35; font-weight:650; color:var(--muted); letter-spacing:.01em;}
+  .pay-trust{display:block; margin:7px 0 0; font-size:10.5px; line-height:1.4; font-weight:750; color:var(--muted); text-align:center; word-break:keep-all;}
   .stat-vip{align-self:flex-start; display:inline-flex; align-items:center; min-height:40px; margin-top:5px; padding:8px 14px; border-radius:999px; border:1.5px solid #6BB6E8; background:#F3F9FF; color:#0B5FA5; font-size:13px; font-weight:850; line-height:1.3; text-decoration:none; word-break:keep-all;}
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20270101a">
@@ -1163,9 +1167,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <button type="button" class="hm-item" id="menuByuri"><span class="hm-ic" aria-hidden="true">💬</span><span class="hm-tx" data-i18n="byuriAsk"></span></button>
   </nav>
   <nav class="langs" id="langBar" aria-label="Select language"></nav>
-  <!-- ══ 상단 고정 바 — ＋ 내 명함 만들기 + 10,000원(부가세 별도) 상시 노출 (루나 37차 P0-5) ══ -->
+  <!-- ══ 상단 고정 바 — ＋ 내 명함 만들기 + 11,000원(부가세 포함) 상시 노출 (루나 37차 P0-5) ══ -->
   <div class="mkbar" id="mkBar">
-    <span class="mkbar-price"><b data-i18n="priceP1Val">10,000원</b> <span data-i18n="mkBarVat">+ 부가세 1,000원 = 총 11,000원</span></span>
+    <span class="mkbar-price"><b data-i18n="priceP1Val">11,000원 (부가세 포함)</b><span data-i18n="mkBarVat">공급가 10,000원 + 부가세 1,000원</span></span>
     <button type="button" class="mkbar-btn" id="mkBarBtn"><span aria-hidden="true">＋</span> <span data-i18n="makerOpen">내 명함 만들기</span></button>
   </div>
 </header>
@@ -1178,6 +1182,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="stat-lead" data-i18n="statLead">💎 크리스탈 라운지 — 15개국어 3D 동영상 전자명함 + 8개 링크 허브를 만들고 꾸미는 곳</p>
     <p class="stat-vat" data-i18n="statVat">부가세 포함 · 결제 총액: 11,000원 (공급가 10,000원 + 부가세 1,000원)</p>
     <a class="stat-vip" href="https://www.paypal.com/ncp/payment/8G6RLEG6UMGJ8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay ($8 · Card/PayPal)</a>
+    <p class="stat-gpay-en">International card · PayPal · Instant USD checkout</p>
+    <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
   </section>
   <h1 class="sr-only" data-i18n="docTitle">크리스탈 완전체 · 링크허브</h1>
   <div class="themebar" id="themeBar" role="group" aria-label="Card color">
@@ -1291,7 +1297,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         <p data-i18n="why3dFull">외국인 고객에게도 내 명함이 그 나라 말로 바로 열리고, 폰 바탕화면에 앱처럼 쏙!</p>
       </div>
     </details>
-    <p class="why-price" data-i18n="whyPriceLink">💡 1만 원은 공급가 — 공급가 10,000원 + 부가세 1,000원 = 결제 총액 11,000원</p>
+    <p class="why-price" data-i18n="whyPriceLink">💡 결제 총액 11,000원(부가세 포함) — 공급가 10,000원 + 부가세 1,000원</p>
   </details>
 
   <!-- ══ 💛 공식 서포터즈 응원 리워드 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js · 2026-12-29 · #129869) ══ -->
@@ -1318,7 +1324,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 <!-- ══ 공통 푸터 — 사업자 정보 · 약관 · 개인정보 (2026-12-28) ══ -->
 <footer class="cfoot" aria-label="footer">
   <p class="cf-links"><a href="/" data-i18n="footHome">쇼츠 에볼브 홈</a><span aria-hidden="true">·</span><a href="/terms/" data-i18n="footTerms">이용약관</a><span aria-hidden="true">·</span><a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a></p>
-  <p class="cf-biz notranslate" translate="no" data-i18n="footBiz">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 주소 서울특별시 송파구 중대로 80, 2층 (문정동, 롯데마트 송파점) · 연락처 010-3358-0158 (+82-10-3358-0158) · shortsevolve.ai@gmail.com</p>
+  <p class="cf-biz notranslate" translate="no" data-i18n="footBiz">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 주소 서울특별시 송파구 중대로 80, 2층 (문정동, 롯데마트 송파점) · 연락처 010-3358-0158 (+82-10-3358-0158) · shortsevolve.ai@gmail.com · 문의 응답 보통 24시간 이내</p>
 </footer>
 
 <!-- ══ 내 명함 만들기 / 수정하기 시트 ══ -->
@@ -1588,7 +1594,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <div class="price-row"><div class="price-l"><span class="price-em" aria-hidden="true">🤖</span><div><div class="price-name" data-i18n="priceP2"></div><div class="price-note" data-i18n="priceP2Note"></div></div></div><div class="price-val" data-i18n="priceP2Val"></div></div>
       <div class="price-row" id="priceRowLogo"><div class="price-l"><span class="price-em" aria-hidden="true">🎬</span><div><div class="price-name" data-i18n="priceP3"></div><div class="price-note" data-i18n="priceP3Note"></div></div></div><div class="price-val" data-i18n="priceP3Val"></div></div>
     </div>
-    <p class="price-link" data-i18n="priceLinkNote">공급가 10,000원 + 부가세 1,000원 = 총 11,000원</p>
+    <p class="price-link" data-i18n="priceLinkNote">총 11,000원(부가세 포함) · 공급가 10,000원 + 부가세 1,000원</p>
     <p class="terms-line" data-i18n="termsLine"></p>
     <p class="terms-line vat-total" data-i18n="vatTotalNote"></p>
     <button type="button" class="btn-solid info-cta" id="priceCta" data-i18n="stepsCta"></button>
@@ -1608,7 +1614,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="terms-line" data-i18n="termsLineCrystal"></p>
     <p class="terms-line vat-total" data-i18n="vatTotalNoteCrystal"></p>
     <p class="pay-ref" id="payRef" hidden></p>
-    <p class="pay-link" data-i18n="priceLinkNote">공급가 10,000원 + 부가세 1,000원 = 총 11,000원</p>
+    <p class="pay-link" data-i18n="priceLinkNote">총 11,000원(부가세 포함) · 공급가 10,000원 + 부가세 1,000원</p>
     <a class="pay-store-btn" id="payStoreBtn" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore"></a>
     <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/8G6RLEG6UMGJ8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay ($8 · Card/PayPal)</a>
     <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 열림 -->
@@ -2615,10 +2621,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   function shareNow() {
     var url = publicUrl(), d = t();
-    var fallback = function () { copyText(url, d.shareCopiedToast || d.copied || 'Copied'); };
+    var fallback = function () { copyText(((d.shareText || '') ? (d.shareText + ' ') : '') + url, d.shareCopiedToast || d.copied || 'Copied'); };
     if (navigator.share) {
       try {
-        var pr = navigator.share({ title: d.docTitle || 'Crystal Complete', text: d.shareText || '', url: url });
+        var pr = navigator.share({ title: (d.shareText || d.docTitle || 'Crystal Complete'), text: d.shareText || '', url: url });
         if (pr && pr.catch) pr.catch(function (err) { if (err && err.name === 'AbortError') return; fallback(); });
       } catch (e) { fallback(); }
     } else {

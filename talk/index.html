@@ -165,10 +165,15 @@
 
   /* ── 2026-12-31 · 뮤즈 P0 — 첫 화면 상단 1줄 가치 제안 + 무료/유료 한 줄 ── */
   .valbar{flex:0 0 auto;padding:8px 12px 8px;text-align:center;background:var(--bg);border-bottom:1px solid var(--line);}
-  /* ── 2026-12-31 · 뮤즈 P0 2차: 정적 핵심 안내 (가치 제안 · 부가세 별도/총액 · 암호 친구 VIP 이용권) ── */
+  /* ── 2026-12-31 · 뮤즈 P0 2차: 정적 핵심 안내 (가치 제안 · 부가세 포함 총액) ── */
   .tstatic{flex:0 0 auto; display:flex; flex-direction:column; gap:2px; padding:6px 12px 7px; background:var(--bg); border-bottom:1px solid var(--line);}
   .tstatic-lead{margin:0; text-align:center; font-size:12.5px; font-weight:850; line-height:1.4; color:var(--ink); word-break:keep-all;}
   .tstatic-vat{margin:0; text-align:center; font-size:10.5px; font-weight:750; line-height:1.4; color:var(--muted); word-break:keep-all;}
+
+  /* ══ 2027-01-01 · 뮤즈 74%→90% 팩 — Global Pay 영문 1줄 · 결제 신뢰 1줄 ══ */
+  .tstatic-gpay-en,.paybar-gpay-en{display:block; margin:2px 0 0; font-size:9.5px; line-height:1.3; font-weight:650; color:var(--muted); letter-spacing:.01em; text-align:center;}
+  .paybar .paybar-gpay-en{margin-top:-1px;}
+  .pay-trust{display:block; margin:1px 0 2px; font-size:9.5px; line-height:1.35; font-weight:750; color:var(--muted); text-align:center; word-break:keep-all;}
   .tstatic-vip{align-self:center; display:inline-flex; align-items:center; margin-top:2px; padding:4px 11px; border-radius:999px; border:1px solid var(--brand); background:var(--panel); color:var(--brand); font-size:11.5px; font-weight:850; line-height:1.3; text-decoration:none; word-break:keep-all;}
   /* 2026-12-31 · 뮤즈 P0 4차 — 정적 HTML에도 0원 배너·무료 시작 버튼 문구를 그대로 포함 */
   .tstatic-zero{margin:0; text-align:center; font-size:11px; font-weight:850; line-height:1.4; color:#5B4408; background:linear-gradient(135deg,#FFF3CE,#FFE29A); border:1px solid rgba(190,150,40,.42); border-radius:999px; padding:4px 10px; word-break:keep-all;}
@@ -516,6 +521,8 @@
     <a class="tstatic-free" href="#" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</a>
     <p class="tstatic-vat" data-i18n="statVat">부가세 포함 · 결제 총액: 월 10,780원 · 6개월 59,400원 · 1년 86,900원</p>
     <a class="tstatic-vip" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay ($8/월 · Card/PayPal)</a>
+    <p class="tstatic-gpay-en">International card · PayPal · Instant USD checkout</p>
+    <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
   </section>
 
   <!-- 채팅 화면 (손님·사장님 공용) -->
@@ -562,8 +569,10 @@
     </div>
     <div class="paybar" id="payBar" hidden>
       <button type="button" class="paybar-btn" id="payBarBtn" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</button>
-      <button type="button" class="paybar-paid" id="payBarPaid" data-i18n="payBarPaid">유료로 시작하기 · 월 9,800원 (부가세 포함 10,780원)</button>
+      <button type="button" class="paybar-paid" id="payBarPaid" data-i18n="payBarPaid">유료로 시작하기 · 월 10,780원 (부가세 포함)</button>
       <a class="paybar-gpay" id="payBarGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay ($8/월 · Card/PayPal)</a>
+      <p class="paybar-gpay-en">International card · PayPal · Instant USD checkout</p>
+      <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
     </div>
     <!-- ══ 2026-12-31 · 뮤즈 10번 — 채팅 첫 화면(입력창 위) 1초 번역 체험 예문 칩 3개 · 누르면 바로 입력·전송 ══ -->
     <div class="tryrow" id="tryRow" hidden>
@@ -733,7 +742,7 @@
         <div class="cmp-m" role="rowheader" data-i18n="cmpM1">월 비용</div>
         <div class="cmp-c" role="cell"><i class="cmp-l" data-i18n="cmpV1">일반 AI 챗봇 A사</i><span data-i18n="cmpA1">월 수만~십수만 원대 · 구축·유지 별도</span></div>
         <div class="cmp-c" role="cell"><i class="cmp-l" data-i18n="cmpV2">외국어 응대 대행 B사</i><span data-i18n="cmpB1">월 수십만 원대 · 인건비·대행료</span></div>
-        <div class="cmp-c is-our" role="cell"><i class="cmp-l" data-i18n="cmpV3">에볼브 톡</i><span data-i18n="cmpC1">월 9,800원 · 부가세 포함 월 10,780원</span></div>
+        <div class="cmp-c is-our" role="cell"><i class="cmp-l" data-i18n="cmpV3">에볼브 톡</i><span data-i18n="cmpC1">월 10,780원 (부가세 포함)</span></div>
       </div>
       <div class="cmp-row" role="row">
         <div class="cmp-m" role="rowheader" data-i18n="cmpM2">지원 언어</div>
@@ -756,9 +765,9 @@
     </div>
     <p class="cmp-note" data-i18n="cmpNote">※ A사·B사는 특정 업체를 지목하지 않은 익명의 시장 유형 비교이며, 실제 비용·조건은 각 업체와 계약에 따라 다를 수 있습니다. (2026년 12월 기준)</p>
     <p class="cmp-note cmp-est" data-i18n="cmpEstNote">※ 타사 참고 수치는 자체 조사·참고 추정치(2026.12)입니다.</p>
-    <p class="cmp-note cmp-price" data-i18n="cmpPriceNote">※ 요금 안내 — 표시 금액은 공급가(부가세 별도)입니다. 1개월 9,800원(매월 결제) · 6개월 54,000원 · 1년 79,000원(해당 기간 일시불 선결제). 여기에 부가세 10%를 더한 결제 총액은 1개월 10,780원 · 6개월 59,400원 · 1년 86,900원입니다. 1개월 요금 기준으로 6개월은 54,000원(4,800원·약 8% 절약), 1년은 79,000원(38,600원·약 33% 절약)입니다.</p>
+    <p class="cmp-note cmp-price" data-i18n="cmpPriceNote">※ 요금 안내 — 결제 총액(부가세 포함)은 1개월 10,780원 · 6개월 59,400원 · 1년 86,900원입니다. (공급가 기준 1개월 9,800원 · 6개월 54,000원 · 1년 79,000원에 부가세 10%를 더한 금액) 1개월 요금 기준으로 6개월은 4,800원(약 8%), 1년은 38,600원(약 33%) 절약입니다.</p>
     <button type="button" class="cmp-cta" id="cmpCta" data-i18n="cmpCta">🎁 1개월 무료로 시작하기 (암호: 친구)</button>
-    <button type="button" class="cmp-paid" id="cmpPaid" data-i18n="cmpPaid">유료로 시작하기 · 월 9,800원 (부가세 포함 10,780원)</button>
+    <button type="button" class="cmp-paid" id="cmpPaid" data-i18n="cmpPaid">유료로 시작하기 · 월 10,780원 (부가세 포함)</button>
   </div>
 </section>
 
@@ -782,7 +791,7 @@
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
 <section data-se-support="banner" data-se-source="talk" hidden></section>
 
-<script src="live-i18n.js?v=20270101a"></script>
+<script src="live-i18n.js?v=20270101b"></script>
 <script>
 (function () {
   'use strict';
