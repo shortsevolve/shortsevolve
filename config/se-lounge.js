@@ -217,6 +217,8 @@
     /* 별이 패널을 열면 40px 구슬 위로 패널을 올린다 — 구슬이 보내기 버튼을 가리지 않게 */
     'html body #sechatRoot:has(#sechatFab[aria-expanded="true"]) .sechat-panel{bottom:calc(var(--sel-bead-b,16px) + 46px) !important;max-height:calc(100dvh - var(--sel-bead-b,16px) - 64px) !important}',
     'html body #sechatRoot:has(#sechatFab[aria-expanded="true"]) .sechat-nudge{display:none !important}',
+    /* 2027-01-01 · 뮤즈 82 확인 ② — 모바일(<=768px)에서 패널을 열면 구슬이 패널 머리(닫기 ×)를 가리지 않게 구슬을 잠시 숨긴다 (패널 닫으면 원래대로) */
+    '@media (max-width:768px){ html body .sel-bead.is-open{visibility:hidden !important;pointer-events:none !important} }',
     /* ── 2026-12-31f · 살아 움직이는 별이 단계별 반짝 코치 (순수 CSS 키프레임) ── */
     '.sel-bead{overflow:visible}',
     '.sel-bead.sel-guide{animation:selCoachBreath 2.5s ease-in-out infinite}',
