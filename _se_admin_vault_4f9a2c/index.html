@@ -105,7 +105,7 @@
   /* 4색 원형 구슬 테마 스위치 (/check/ 709a659 와 같은 구슬) */
   .beadbar{display:flex; justify-content:center; align-items:center; margin:12px 0 0; padding:0 12px;}
   .beads{display:inline-flex; align-items:center; justify-content:center; gap:12px; flex-wrap:nowrap; padding:6px 16px; border-radius:999px; background:var(--card); border:1px solid var(--line); box-shadow:0 6px 18px rgba(11,59,46,.08), inset 0 1px 0 rgba(255,255,255,.25);}
-  .bead{position:relative; display:inline-block; flex:0 0 auto; width:30px; height:30px; min-height:30px; margin:0; padding:0; border-radius:50%; border:2px solid rgba(255,255,255,.9); background:var(--bead-bg,none); box-shadow:0 3px 8px rgba(0,0,0,.16), inset 0 2px 3px rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.12); cursor:pointer; -webkit-appearance:none; appearance:none; overflow:visible; transition:transform .16s ease, box-shadow .16s ease;}
+  .bead{position:relative; display:inline-block; flex:0 0 auto; width:40px; height:40px; min-height:40px; margin:0; padding:0; border-radius:50%; border:2px solid rgba(255,255,255,.9); background:var(--bead-bg,none); box-shadow:0 3px 8px rgba(0,0,0,.16), inset 0 2px 3px rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.12); cursor:pointer; -webkit-appearance:none; appearance:none; overflow:visible; transition:transform .16s ease, box-shadow .16s ease;}
   .bead[data-vth="light"]{--bead-bg:linear-gradient(140deg,#EAF8F1,#8FE0BE 55%,#9FD4FF);}
   .bead[data-vth="deep"]{--bead-bg:linear-gradient(140deg,#0E6B52,#052019 55%,#0B4E5A);}
   .bead[data-vth="cream"]{--bead-bg:linear-gradient(140deg,#FBF4E3,#E5C76B 55%,#C8963E);}
@@ -114,7 +114,7 @@
   .bead:active{transform:scale(.96);}
   .bead[aria-pressed="true"]{border-color:#fff; box-shadow:0 0 0 2px var(--card), 0 0 0 3.5px var(--gold), 0 4px 12px rgba(0,0,0,.16);}
   .bead:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
-  @media (max-width:380px){ .beads{gap:9px; padding:5px 12px;} .bead{width:28px; height:28px; min-height:28px;} }
+  @media (max-width:380px){ .beads{gap:9px; padding:5px 12px;} .bead{width:40px; height:40px; min-height:40px;} }
   @media (prefers-reduced-motion:reduce){ .bead{transition:none;} }
 
   /* 잠금화면 */
