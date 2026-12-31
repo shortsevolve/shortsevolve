@@ -6,6 +6,7 @@
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261229c"></script>
 <script src="/config/se-friend.js?v=20261229l"></script>
+<script src="/config/se-codeword.js?v=20261231a"></script>
 <script src="/config/se-support.js?v=20261229d"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,7 +16,7 @@
 <link rel="canonical" href="https://shortsevolve.com/talk/">
 <meta property="og:url" content="https://shortsevolve.com/talk/">
 <meta property="og:type" content="website">
-<meta name="description" content="에볼브 톡 — 사장님은 편히 주무셔도 됩니다. 24시간 밤새 일하는 자동 안내원이 15개국어로 다 응대하고, 필요하실 때만 버튼 하나로 한국어로 끼어드실 수 있습니다. 말하기·듣기·QR · 월 9,800원(부가세 별도) · 7일 내 무료 수정 · 100% 환불 가능.">
+<meta name="description" content="에볼브 톡 — 사장님은 편히 주무셔도 됩니다. 24시간 밤새 일하는 자동 안내원이 15개국어로 다 응대하고, 필요하실 때만 버튼 하나로 한국어로 끼어드실 수 있습니다. 말하기·듣기·QR · 월 9,800원(부가세 포함 10,780원) · 7일 내 무료 수정 · 100% 환불 가능.">
 <title>에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅</title>
 
 <!-- PWA · 폰 홈 화면에 앱처럼 깔기 (Evolve Talk) -->
@@ -221,7 +222,7 @@
   .payhint-cta:active{transform:scale(.97)}
   .pay-sheet{text-align:center}
   /* 주문번호 확인 완료 상태 — 요금제·결제 버튼·VIP 안내를 감춰 성공 안내만 보이게(이중 결제 혼동 방지 · 2026-12-28 실전 테스트) */
-  .pay-sheet.is-done #payTitle, .pay-sheet.is-done .paysub, .pay-sheet.is-done .payplans, .pay-sheet.is-done #payRef, .pay-sheet.is-done #payGo, .pay-sheet.is-done #payPlanNote, .pay-sheet.is-done #payVipBox{display:none !important}
+  .pay-sheet.is-done #payTitle, .pay-sheet.is-done .paysub, .pay-sheet.is-done .payplans, .pay-sheet.is-done #payRef, .pay-sheet.is-done #payGo, .pay-sheet.is-done #payPlanNote, .pay-sheet.is-done #payVipBox, .pay-sheet.is-done #payCodeBox, .pay-sheet.is-done #payPaidDetails{display:none !important}
   .paysub{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
   .payref{margin:0 0 9px;padding:7px 9px;border-radius:11px;background:var(--bg);border:1px dashed var(--me2);color:var(--brand);font-size:11.5px;font-weight:800;line-height:1.4;word-break:break-all}
   .paygo{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:6px 10px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--me1),var(--me2));color:var(--me-ink);font-size:14px;font-weight:800;line-height:1.25;text-decoration:none;text-align:center;cursor:pointer;word-break:keep-all}
@@ -241,6 +242,16 @@
   .payinp:focus{border-color:var(--me2);box-shadow:0 0 0 3px var(--focus)}
   .payerr{margin:6px 0 0;font-size:11.5px;font-weight:800;line-height:1.4;color:#B42318;word-break:keep-all}
   .payok{width:100%;min-height:44px;margin-top:8px;border-radius:12px;border:0;background:linear-gradient(135deg,var(--me1),var(--me2));color:var(--me-ink);font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+  /* 🎟️ 2026-12-31 — VIP 이용권 암호명(결제 없이 바로 접수) + 유료 주문번호 접힘 분리 */
+  .paycode{margin-top:10px;padding:10px 11px 11px;border-radius:14px;text-align:start;border:1.5px solid var(--me2);background:var(--lgb-sel-bg)}
+  .paycode-lb{display:block;margin:0 0 6px;font-size:12.5px;font-weight:850;color:var(--brand);line-height:1.3;word-break:keep-all}
+  .paycode-hint{margin:6px 0 0;font-size:11.5px;font-weight:800;line-height:1.45;color:var(--brand);word-break:keep-all}
+  .pay-paid{margin-top:9px;border-radius:14px;border:1px dashed var(--line);background:transparent;text-align:start}
+  .pay-paid > summary{list-style:none;margin-top:0}
+  .pay-paid > summary::-webkit-details-marker{display:none}
+  .pay-paid > summary::after{content:'▾';margin-inline-start:6px;font-size:11px}
+  .pay-paid[open] > summary{border-radius:14px 14px 0 0}
+  .pay-paid .paystep{margin-top:0;border-radius:0 0 14px 14px;border-top:0}
   .paydone{margin-top:2px}
   .paydone-t{margin:0 0 4px;font-size:13.5px;font-weight:800;color:var(--brand);line-height:1.35;word-break:keep-all}
   .paydone-d{margin:0;font-size:12px;line-height:1.5;color:var(--muted);word-break:keep-all}
@@ -250,6 +261,7 @@
   .payplan{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:9px 4px 7px;border-radius:13px;border:1.5px solid var(--line);background:var(--ctl-bg);color:var(--ink);font-family:inherit;cursor:pointer;line-height:1.2;}
   .payplan .pp-term{font-size:11.5px;font-weight:800;color:var(--muted);}
   .payplan .pp-price{font-size:13.5px;font-weight:900;color:var(--brand);letter-spacing:-.02em;white-space:nowrap;}
+  .payplan .pp-vat{font-size:9.5px;font-weight:800;color:var(--muted);white-space:nowrap;line-height:1.15;}
   .payplan .pp-badge{font-size:9.5px;font-weight:800;color:var(--muted);white-space:normal;text-align:center;line-height:1.2;word-break:keep-all;}
   .payplan[aria-pressed="true"]{border-color:var(--me2);background:var(--lgb-sel-bg);box-shadow:inset 0 0 0 1px var(--me2),0 4px 12px rgba(0,0,0,.07);}
   .payplan[aria-pressed="true"] .pp-term{color:var(--lgb-sel-ink);}
@@ -549,59 +561,70 @@
     <h3 id="payTitle" data-i18n="payTitle"></h3>
     <p class="paysub" id="paySub" data-i18n="paySub"></p>
     <div class="payplans" id="payPlans" role="group" aria-labelledby="payTitle">
-      <button type="button" class="payplan" data-plan="1" aria-pressed="true"><span class="pp-term" data-i18n="payPlan1T"></span><span class="pp-price" data-i18n="payPlan1P"></span><span class="pp-badge" data-i18n="payPlan1B"></span></button>
-      <button type="button" class="payplan" data-plan="6" aria-pressed="false"><span class="pp-term" data-i18n="payPlan6T"></span><span class="pp-price" data-i18n="payPlan6P"></span><span class="pp-badge" data-i18n="payPlan6B"></span></button>
-      <button type="button" class="payplan" data-plan="12" aria-pressed="false"><span class="payplan-flag" data-i18n="payPlanBest"></span><span class="pp-term" data-i18n="payPlan12T"></span><span class="pp-price" data-i18n="payPlan12P"></span><span class="pp-badge" data-i18n="payPlan12B"></span></button>
+      <button type="button" class="payplan" data-plan="1" aria-pressed="true"><span class="pp-term" data-i18n="payPlan1T"></span><span class="pp-price" data-i18n="payPlan1P"></span><span class="pp-vat" data-i18n="payPlan1V"></span><span class="pp-badge" data-i18n="payPlan1B"></span></button>
+      <button type="button" class="payplan" data-plan="6" aria-pressed="false"><span class="pp-term" data-i18n="payPlan6T"></span><span class="pp-price" data-i18n="payPlan6P"></span><span class="pp-vat" data-i18n="payPlan6V"></span><span class="pp-badge" data-i18n="payPlan6B"></span></button>
+      <button type="button" class="payplan" data-plan="12" aria-pressed="false"><span class="payplan-flag" data-i18n="payPlanBest"></span><span class="pp-term" data-i18n="payPlan12T"></span><span class="pp-price" data-i18n="payPlan12P"></span><span class="pp-vat" data-i18n="payPlan12V"></span><span class="pp-badge" data-i18n="payPlan12B"></span></button>
     </div>
     <p class="payref" id="payRef" hidden></p>
     <a class="paygo" id="payGo" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo"></a>
     <p class="pp-note" id="payPlanNote" data-i18n="payPlanNote"></p>
     <p class="pp-note vat-total" data-i18n="vatTotalNote"></p>
-    <button type="button" class="payhave" id="payHave" data-i18n="payHave"></button>
+    <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 접수 -->
+    <div class="paycode" id="payCodeBox">
+      <label class="paycode-lb" for="payOrderNo" data-i18n="payCodeLabel"></label>
+      <input class="payinp" id="payOrderNo" name="payCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="payCodePh" data-i18n-aria="payCodeLabel">
+      <p class="paycode-hint" data-i18n="payCodeHint"></p>
+      <p class="payerr" id="payErr" role="alert"></p>
+      <button type="button" class="payok" id="payCodeBtn" data-i18n="payCodeBtn"></button>
+    </div>
     <div class="payvip" id="payVipBox" hidden>
       <p class="payvip-tx" id="payVipTx"></p>
       <button type="button" class="payvip-chip" id="payVipChip"></button>
     </div>
-    <div class="paystep" id="payStep" hidden>
-      <div id="payForm">
-        <p class="paystep-tx" data-i18n="payStepTx"></p>
-        <input class="payinp" id="payOrderNo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="payOrderPh" data-i18n-aria="payOrderPh">
-        <div class="paycontact">
-          <label class="paycontact-lb" for="payContact" data-i18n="payContactLbl"></label>
-          <input class="payinp" id="payContact" type="text" maxlength="120" autocomplete="off" spellcheck="false" data-i18n-ph="payContactPh" data-i18n-aria="payContactLbl">
-        </div>
-        <p class="payerr" id="payErr" role="alert"></p>
-        <button type="button" class="payok" id="payOrderBtn" data-i18n="payOrderBtn"></button>
-      </div>
-      <div class="paydone" id="payDone" hidden>
-        <p class="paydone-t" id="payDoneT" data-i18n="payDoneT"></p>
-        <p class="paydone-d" id="payDoneD" data-i18n="payDoneD"></p>
-        <p class="paydone-c" id="payDoneC"></p>
-        <!-- 🔗 2026-12-29 · 완료 화면에 내 고객용 채팅 링크 · 사장님 관리 링크를 바로 보여 주고 복사 -->
-        <div class="pdlinks" id="pdLinks" hidden>
-          <p class="pdlinks-t" data-i18n="pdLinksTitle"></p>
-          <div class="pdlink">
-            <p class="pdlink-t" data-i18n="pdCustT"></p>
-            <div class="pdlink-row">
-              <input class="pdurl" id="pdCustUrl" type="text" readonly spellcheck="false" data-i18n-aria="pdCustT">
-              <button type="button" class="pdcopy" id="pdCustCopy"></button>
-            </div>
-            <p class="pdlink-s" data-i18n="pdCustS"></p>
+    <!-- 💳 유료 구매 고객용 — 주문번호는 접힌 별도 칸으로 분리 -->
+    <details class="pay-paid" id="payPaidDetails">
+      <summary class="payhave" id="payHave" data-i18n="payHave"></summary>
+      <div class="paystep" id="payStep">
+        <div id="payForm">
+          <p class="paystep-tx" data-i18n="payStepTx"></p>
+          <input class="payinp" id="payOrderPaid" name="payOrderNo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="payOrderPh" data-i18n-aria="payOrderPh">
+          <div class="paycontact">
+            <label class="paycontact-lb" for="payContact" data-i18n="payContactLbl"></label>
+            <input class="payinp" id="payContact" type="text" maxlength="120" autocomplete="off" spellcheck="false" data-i18n-ph="payContactPh" data-i18n-aria="payContactLbl">
           </div>
-          <div class="pdlink">
-            <p class="pdlink-t" data-i18n="pdOwnerT"></p>
-            <div class="pdlink-row">
-              <input class="pdurl" id="pdOwnerUrl" type="text" readonly spellcheck="false" data-i18n-aria="pdOwnerT">
-              <button type="button" class="pdcopy" id="pdOwnerCopy"></button>
-              <a class="pdopen" id="pdOwnerOpen" target="_blank" rel="noopener noreferrer" data-i18n="pdOwnerOpen"></a>
-            </div>
-            <p class="pdlink-s" data-i18n="pdOwnerS"></p>
-            <p class="pdlink-s" data-i18n="pdOwnerS2"></p>
-          </div>
+          <p class="payerr" id="payPaidErr" role="alert"></p>
+          <button type="button" class="payok" id="payOrderBtn" data-i18n="payOrderBtn"></button>
         </div>
-        <!-- 💛 친구 VIP 완료 화면 서포터즈 응원 버튼 — 친구 VIP 상태에서만 노출 (config/se-support.js · 2026-12-29 · #129869) -->
-        <div data-se-support="inline" data-se-source="talk" hidden></div>
       </div>
+    </details>
+    <div class="paydone" id="payDone" hidden>
+      <p class="paydone-t" id="payDoneT" data-i18n="payDoneT"></p>
+      <p class="paydone-d" id="payDoneD" data-i18n="payDoneD"></p>
+      <p class="paydone-c" id="payDoneC"></p>
+      <!-- 🔗 2026-12-29 · 완료 화면에 내 고객용 채팅 링크 · 사장님 관리 링크를 바로 보여 주고 복사 -->
+      <div class="pdlinks" id="pdLinks" hidden>
+        <p class="pdlinks-t" data-i18n="pdLinksTitle"></p>
+        <div class="pdlink">
+          <p class="pdlink-t" data-i18n="pdCustT"></p>
+          <div class="pdlink-row">
+            <input class="pdurl" id="pdCustUrl" type="text" readonly spellcheck="false" data-i18n-aria="pdCustT">
+            <button type="button" class="pdcopy" id="pdCustCopy"></button>
+          </div>
+          <p class="pdlink-s" data-i18n="pdCustS"></p>
+        </div>
+        <div class="pdlink">
+          <p class="pdlink-t" data-i18n="pdOwnerT"></p>
+          <div class="pdlink-row">
+            <input class="pdurl" id="pdOwnerUrl" type="text" readonly spellcheck="false" data-i18n-aria="pdOwnerT">
+            <button type="button" class="pdcopy" id="pdOwnerCopy"></button>
+            <a class="pdopen" id="pdOwnerOpen" target="_blank" rel="noopener noreferrer" data-i18n="pdOwnerOpen"></a>
+          </div>
+          <p class="pdlink-s" data-i18n="pdOwnerS"></p>
+          <p class="pdlink-s" data-i18n="pdOwnerS2"></p>
+        </div>
+      </div>
+      <!-- 💛 친구 VIP 완료 화면 서포터즈 응원 버튼 — 친구 VIP 상태에서만 노출 (config/se-support.js · 2026-12-29 · #129869) -->
+      <div data-se-support="inline" data-se-source="talk" hidden></div>
     </div>
     <p class="payterms" data-i18n="termsLine"></p>
     <p class="pay-overseas" data-i18n="payOverseas"></p>
@@ -882,25 +905,32 @@
     var k = (n === '6' || n === '12') ? n : '1';
     return t('payPlan' + k + 'T') + ' ' + t('payPlan' + k + 'P');
   }
+  function payPlanTotal(n) {
+    var k = (n === '6' || n === '12') ? n : '1';
+    return t('payPlan' + k + 'V');
+  }
   function paintPayPlans() {
     var btns = document.querySelectorAll('#payPlans .payplan');
     for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-plan') === payPlan ? 'true' : 'false');
     var a = $('payGo');
-    if (a) { a.textContent = t('payGoTpl').replace('{plan}', payPlanLabel(payPlan)); a.setAttribute('href', PAY_STORE_URL); }
+    if (a) { a.textContent = t('payGoTpl').replace('{plan}', payPlanLabel(payPlan)).replace('{total}', payPlanTotal(payPlan)); a.setAttribute('href', PAY_STORE_URL); }
   }
   function paySheetDone(on) { var sh = document.querySelector('#payModal .pay-sheet'); if (sh) sh.classList.toggle('is-done', !!on); }
   function resetPayModal() {
     if (payTimer) { clearTimeout(payTimer); payTimer = null; }
     paySheetDone(false);
     payPlan = '1';
-    $('payStep').hidden = true;
+    var det = $('payPaidDetails'); if (det) det.open = false;
+    if ($('payStep')) $('payStep').hidden = false;
     $('payForm').hidden = false;
     $('payDone').hidden = true;
     $('payHave').hidden = false;
     $('payOrderNo').value = '';
+    if ($('payOrderPaid')) $('payOrderPaid').value = '';
     if ($('payContact')) $('payContact').value = '';
     $('payDoneC').textContent = '';
     $('payErr').textContent = '';
+    if ($('payPaidErr')) $('payPaidErr').textContent = '';
     if ($('pdLinks')) $('pdLinks').hidden = true;
     paintPayPlans();
   }
@@ -913,12 +943,13 @@
   }
   function closePay() { $('payModal').hidden = true; }
   function showPayOrderStep() {
+    var det = $('payPaidDetails');
     $('payStep').hidden = false;
     $('payForm').hidden = false;
     $('payDone').hidden = true;
-    $('payHave').hidden = true;
     $('payErr').textContent = '';
-    try { $('payOrderNo').focus(); } catch (e) {}
+    if ($('payPaidErr')) $('payPaidErr').textContent = '';
+    setTimeout(function () { if (det && det.open) { try { $('payOrderPaid').focus(); } catch (e) {} } }, 0);
   }
   function normOrderNo(v) { return String(v == null ? '' : v).replace(/[\s\-]/g, '').toUpperCase(); }
   /* 2026-12-28 · 루나 37차 P0-1 — 16자리 스마트스토어 주문번호 또는 1회용 SE 코드만 형식 통과. 최종 판정은 서버 /order/verify */
@@ -967,6 +998,7 @@
     $('payErr').textContent = '';
     $('payDoneC').textContent = friendTr('vipDoneTalk');
     $('payHave').hidden = true;
+    var detV = $('payPaidDetails'); if (detV) detV.open = false;
     $('payStep').hidden = false;
     $('payForm').hidden = true;
     $('payDone').hidden = false;
@@ -1015,15 +1047,21 @@
     } catch (e) {}
   }
   var orderBusy = false;
-  function liveOrderFail(key) { $('payErr').textContent = t(key) || t('payErr') || ''; }
-  function completeLiveOrder() {
-    var raw = normOrderNo($('payOrderNo').value);
+  var orderSrc = 'code';
+  function orderErrEl() { return (orderSrc === 'paid' && $('payPaidErr')) ? $('payPaidErr') : $('payErr'); }
+  function orderInpEl() { return orderSrc === 'paid' ? $('payOrderPaid') : $('payOrderNo'); }
+  function liveOrderFail(key) { orderErrEl().textContent = t(key) || t('payErr') || ''; }
+  function completeLiveOrder(src) {
+    orderSrc = (src === 'paid') ? 'paid' : 'code';
+    var inp = orderInpEl(), alt = (orderSrc === 'paid') ? $('payOrderNo') : $('payOrderPaid');
+    var raw = normOrderNo(inp ? inp.value : '');
+    if (!raw && alt && normOrderNo(alt.value)) { raw = normOrderNo(alt.value); orderSrc = (orderSrc === 'paid') ? 'code' : 'paid'; }
     var contact = String($('payContact') ? $('payContact').value : '').trim();
     if (payTimer) { clearTimeout(payTimer); payTimer = null; }
     if (orderBusy) return;
     if (!validOrderNo(raw)) {
       liveOrderFail('payErr');
-      try { $('payOrderNo').focus(); } catch (e) {}
+      try { orderInpEl().focus(); } catch (e) {}
       return;
     }
     var isVipCode = !!(window.SEFriend && SEFriend.isFriendCode(raw));
@@ -1034,7 +1072,7 @@
       return;
     }
     orderBusy = true;
-    $('payErr').textContent = t('payOrderChecking') || '';
+    orderErrEl().textContent = t('payOrderChecking') || '';
     try {
       fetch(API + '/order/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo: raw, product: 'talk', option: payPlan, plan: payPlan, contact: contact, relay: (window.SEFriend ? SEFriend.code() : ''), ref: (window.SEFriend && SEFriend.ref()) || ((window.seGetRef && window.seGetRef()) || '') }) })
         .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'bad_response' }; }); })
@@ -1053,7 +1091,10 @@
           try { localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: isVip ? 'SEVIP-FRIEND' : raw, token: j.token, contact: isVip ? '' : contact, plan: payPlan, ts: Date.now(), product: '13978442383', vip: isVip, friend: isVip })); if (isVip && window.SEFriend) SEFriend.markVip(j.token, 'talk'); } catch (e) {}
           if (!isVip) sendOrderToOwner(raw, contact);
           $('payErr').textContent = '';
+          if ($('payPaidErr')) $('payPaidErr').textContent = '';
           $('payOrderNo').value = '';
+          if ($('payOrderPaid')) $('payOrderPaid').value = '';
+          var detC = $('payPaidDetails'); if (detC) detC.open = false;
           $('payForm').hidden = true;
           $('payDone').hidden = false;
           $('payDoneC').textContent = isVip ? friendTr('vipDoneTalk') : (t('payDoneToTpl') || '').replace('{contact}', contact).replace('{plan}', payPlanLabel(payPlan));
@@ -1113,6 +1154,7 @@
   function onLiveOrderInput() {
     if (orderBusy) return;
     $('payErr').textContent = '';
+    if ($('payPaidErr')) $('payPaidErr').textContent = '';
   }
 
   /* ── UI 언어 결정 ── */
@@ -1183,7 +1225,8 @@
     if ($('langClose')) $('langClose').textContent = t('close');
     /* 👤 사장님 화면 버튼은 관리자 테스트(?demo=1/?preview=1)에서만 글자를 넣는다 — 일반 손님 DOM·화면에 문구 0 (2026-12-28) */
     if ($('ownerTabBtn')) { var canOwnerTab = !!(DEMO && S.role === 'customer' && S.ownerUrl); $('ownerTabBtn').textContent = canOwnerTab ? t('ownerTab') : ''; $('ownerTabBtn').hidden = !canOwnerTab; }
-    if ($('payOrderNo')) { $('payOrderNo').setAttribute('placeholder', t('payOrderPh')); $('payOrderNo').setAttribute('aria-label', t('payOrderPh')); }
+    if ($('payOrderNo')) { $('payOrderNo').setAttribute('placeholder', t('payCodePh')); $('payOrderNo').setAttribute('aria-label', t('payCodeLabel')); }
+    if ($('payOrderPaid')) { $('payOrderPaid').setAttribute('placeholder', t('payOrderPh')); $('payOrderPaid').setAttribute('aria-label', t('payOrderPh')); }
     if ($('payContact')) { $('payContact').setAttribute('placeholder', t('payContactPh')); $('payContact').setAttribute('aria-label', t('payContactLbl')); }
     if ($('payGo')) { $('payGo').setAttribute('href', PAY_STORE_URL); }
     paintPayPlans();
@@ -1903,7 +1946,7 @@
   $('payHave').addEventListener('click', showPayOrderStep);
   $('payVipChip').addEventListener('click', function () {
     if (friendVipNow()) { openFriendVipDone(); return; }
-    showPayOrderStep(); $('payOrderNo').value = '친구'; try { $('payOrderNo').focus(); } catch (e) {} completeLiveOrder();
+    $('payOrderNo').value = '친구'; try { $('payOrderNo').focus(); } catch (e) {} completeLiveOrder('code');
   });
   $('payPlans').addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest('.payplan') : null;
@@ -1914,10 +1957,15 @@
     paintPayPlans();
   });
   $('payOrderNo').addEventListener('input', onLiveOrderInput);
-  $('payContact').addEventListener('input', function () { $('payErr').textContent = ''; });
-  $('payOrderNo').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); $('payContact').focus(); } });
-  $('payContact').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); completeLiveOrder(); } });
-  $('payOrderBtn').addEventListener('click', completeLiveOrder);
+  $('payContact').addEventListener('input', function () { $('payErr').textContent = ''; if ($('payPaidErr')) $('payPaidErr').textContent = ''; });
+  $('payOrderNo').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); completeLiveOrder('code'); } });
+  $('payCodeBtn').addEventListener('click', function () { completeLiveOrder('code'); });
+  if ($('payOrderPaid')) {
+    $('payOrderPaid').addEventListener('input', onLiveOrderInput);
+    $('payOrderPaid').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); if (!$('payContact').value.trim()) { try { $('payContact').focus(); } catch (e) {} } else completeLiveOrder('paid'); } });
+  }
+  $('payContact').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); completeLiveOrder('paid'); } });
+  $('payOrderBtn').addEventListener('click', function () { completeLiveOrder('paid'); });
   $('payClose').addEventListener('click', closePay);
   $('payModal').addEventListener('click', function (ev) { if (ev.target === $('payModal')) closePay(); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('payModal').hidden) closePay(); });

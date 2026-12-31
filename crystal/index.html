@@ -5,6 +5,7 @@
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261229c"></script>
 <script src="/config/se-friend.js?v=20261229l"></script>
+<script src="/config/se-codeword.js?v=20261231a"></script>
 <script src="/config/se-support.js?v=20261229d"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -884,6 +885,16 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .pay-order-msg{ margin: 6px 0 0; font-size: 11.5px; font-weight: 800; line-height: 1.4; color: var(--accent); word-break: keep-all; }
   .pay-order-msg.err{ color: #C0392B; }
   .pay-order-ok{ width: 100%; min-height: 44px; margin-top: 7px; border-radius: 12px; font-size: 13px; }
+  /* 🎟️ 2026-12-31 — VIP 이용권 암호명(결제 없이 바로 접수) + 유료 주문번호 접힘 분리 */
+  .pay-code{ margin-top: 10px; padding: 10px 11px 11px; border-radius: 14px; text-align: start; border: 1.5px solid var(--accent); background: var(--act-bg); }
+  .pay-code-lb{ display: block; margin: 0 0 6px; font-size: 12.5px; font-weight: 850; color: var(--accent); line-height: 1.3; word-break: keep-all; }
+  .pay-code-hint{ margin: 6px 0 0; font-size: 11.5px; font-weight: 800; line-height: 1.45; color: var(--accent); word-break: keep-all; }
+  .pay-paid{ margin-top: 9px; border-radius: 14px; border: 1px dashed var(--line); background: transparent; text-align: start; }
+  .pay-paid > summary{ list-style: none; margin-top: 0; }
+  .pay-paid > summary::-webkit-details-marker{ display: none; }
+  .pay-paid > summary::after{ content: '▾'; margin-inline-start: 6px; font-size: 11px; }
+  .pay-paid[open] > summary{ border-radius: 14px 14px 0 0; }
+  .pay-paid .pay-order{ margin-top: 0; border-radius: 0 0 14px 14px; border-top: 0; }
   /* 🎁 2026 연말 「친구」 VIP 무료 프리패스 (2026-12-28) */
   .pay-vip-box{ margin-top: 10px; padding: 10px 11px; border-radius: 14px; text-align: start; border: 1.5px dashed #C9A24A; background: rgba(233,197,106,.12); }
   .pay-vip-box[hidden]{ display: none; }
@@ -1455,17 +1466,28 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="pay-ref" id="payRef" hidden></p>
     <p class="pay-link" data-i18n="priceLinkNote">공급가 10,000원 + 부가세 1,000원 = 총 11,000원</p>
     <a class="pay-store-btn" id="payStoreBtn" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore"></a>
-    <button type="button" class="pay-have-btn" id="payHaveBtn" data-i18n="payBtnHave"></button>
+    <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 열림 -->
+    <div class="pay-code" id="payCodeBox">
+      <label class="pay-code-lb" for="payOrderNo" data-i18n="payCodeLabel"></label>
+      <input class="inp pay-order-inp" id="payOrderNo" name="payCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="payCodePh" data-i18n-aria="payCodeLabel">
+      <p class="pay-code-hint" data-i18n="payCodeHint"></p>
+      <p class="pay-order-msg" id="payOrderMsg" role="status" aria-live="polite"></p>
+      <button type="button" class="btn-solid pay-order-ok" id="payCodeBtn" data-i18n="payCodeBtn"></button>
+    </div>
     <div class="pay-vip-box" id="payVipBox" hidden>
       <p class="pay-vip-tx" id="payVipTx"></p>
       <button type="button" class="pay-vip-chip" id="payVipChip"></button>
     </div>
-    <div class="pay-order" id="payOrderBox" hidden>
-      <p class="pay-order-note" data-i18n="payOrderNote"></p>
-      <input class="inp pay-order-inp" id="payOrderNo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="payOrderPh" data-i18n-aria="payOrderPh">
-      <p class="pay-order-msg" id="payOrderMsg" role="status" aria-live="polite"></p>
-      <button type="button" class="btn-solid pay-order-ok" id="payOrderBtn" data-i18n="payOrderBtn"></button>
-    </div>
+    <!-- 💳 유료 구매 고객용 — 주문번호는 접힌 별도 칸으로 분리 -->
+    <details class="pay-paid" id="payPaidDetails">
+      <summary class="pay-have-btn" id="payHaveBtn" data-i18n="payBtnHave"></summary>
+      <div class="pay-order" id="payOrderBox">
+        <p class="pay-order-note" data-i18n="payOrderNote"></p>
+        <input class="inp pay-order-inp" id="payOrderPaid" name="payOrderNo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="payOrderPh" data-i18n-aria="payOrderPh">
+        <p class="pay-order-msg" id="payPaidMsg" role="status" aria-live="polite"></p>
+        <button type="button" class="btn-solid pay-order-ok" id="payOrderBtn" data-i18n="payOrderBtn"></button>
+      </div>
+    </details>
     <p class="pay-overseas" data-i18n="payOverseas"></p>
     <button type="button" class="m-close" id="payClose" data-i18n="cancel"></button>
   </div>
@@ -1831,9 +1853,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     el.textContent = (t().payRefTpl || 'Partner code: {ref}').replace('{ref}', ref);
   }
   function resetPayOrder() {
-    var box = $('payOrderBox'); if (box) box.hidden = true;
-    var inp = $('payOrderNo'); if (inp) inp.value = '';
+    var det = $('payPaidDetails'); if (det) det.open = false;
+    var i1 = $('payOrderNo'); if (i1) i1.value = '';
+    var i2 = $('payOrderPaid'); if (i2) i2.value = '';
     var msg = $('payOrderMsg'); if (msg) { msg.textContent = ''; msg.className = 'pay-order-msg'; }
+    var msg2 = $('payPaidMsg'); if (msg2) { msg2.textContent = ''; msg2.className = 'pay-order-msg'; }
     if (payTimer) { clearTimeout(payTimer); payTimer = null; }
   }
   function openPaywall() {
@@ -1853,24 +1877,30 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if (!anyModalOpen() && !$('makerMask').classList.contains('open')) document.body.style.overflow = '';
   }
   function showPayOrderBox() {
-    $('payOrderBox').hidden = false;
-    try { $('payOrderNo').focus(); } catch (e) {}
+    var det = $('payPaidDetails');
+    setTimeout(function () { if (det && det.open) { try { $('payOrderPaid').focus(); } catch (e) {} } }, 0);
   }
   function normOrderNo(v) { return String(v == null ? '' : v).replace(/[\s\-]/g, '').toUpperCase(); }
   /* 2026-12-28 루나 37차 P0-1 — 형식만 먼저 거른다: 16자리 스마트스토어 주문번호 또는 1회용 SE 코드.
      아무 8자리 영문·숫자는 여기서 즉시 거부하고, 최종 통과는 서버 POST /order/verify 가 판정한다. */
   function validOrderNo(v) { return /^\d{16}$/.test(v) || /^SE[2-9A-HJ-NP-Z]{8}$/.test(v) || !!(window.SEFriend && SEFriend.isFriendCode(v)); }
   var payBusy = false;
+  var paySrc = 'code';
+  function payMsgEl() { return (paySrc === 'paid' && $('payPaidMsg')) ? $('payPaidMsg') : $('payOrderMsg'); }
+  function payInpEl() { return paySrc === 'paid' ? $('payOrderPaid') : $('payOrderNo'); }
   function payOrderFail(key) {
-    var d = t(); var msg = $('payOrderMsg');
+    var d = t(); var msg = payMsgEl();
     msg.textContent = d[key] || friendTr(key) || d.payOrderErr || '';
     msg.className = 'pay-order-msg err';
-    try { $('payOrderNo').focus(); } catch (e) {}
+    try { payInpEl().focus(); } catch (e) {}
   }
-  function completePayOrder() {
+  function completePayOrder(src) {
     var d = t();
-    var msg = $('payOrderMsg');
-    var raw = normOrderNo($('payOrderNo').value);
+    paySrc = (src === 'paid') ? 'paid' : 'code';
+    var inp = payInpEl(), alt = (paySrc === 'paid') ? $('payOrderNo') : $('payOrderPaid');
+    var raw = normOrderNo(inp ? inp.value : '');
+    if (!raw && alt && normOrderNo(alt.value)) { raw = normOrderNo(alt.value); paySrc = (paySrc === 'paid') ? 'code' : 'paid'; }
+    var msg = payMsgEl();
     if (payTimer) { clearTimeout(payTimer); payTimer = null; }
     if (payBusy) return;
     if (!validOrderNo(raw)) { payOrderFail('payOrderErr'); return; }
@@ -1911,9 +1941,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   /* 주문번호 입력 — 타이핑 중에는 조용히, 확인 버튼(또는 Enter)을 누르면 서버 검증 */
   function onPayOrderInput() {
-    var msg = $('payOrderMsg');
     if (payBusy) return;
-    if (msg) { msg.textContent = ''; msg.className = 'pay-order-msg'; }
+    var m1 = $('payOrderMsg'); if (m1) { m1.textContent = ''; m1.className = 'pay-order-msg'; }
+    var m2 = $('payPaidMsg'); if (m2) { m2.textContent = ''; m2.className = 'pay-order-msg'; }
   }
 
   /* ── QR ── */
@@ -3162,10 +3192,15 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('stepsClose').addEventListener('click', function () { closeInfo('stepsModal'); });
     $('payClose').addEventListener('click', closePaywall);
     $('payHaveBtn').addEventListener('click', showPayOrderBox);
-    $('payVipChip').addEventListener('click', function () { $('payOrderBox').hidden = false; $('payOrderNo').value = '친구'; try { $('payOrderNo').focus(); } catch (e) {} completePayOrder(); });
+    $('payVipChip').addEventListener('click', function () { $('payOrderNo').value = '친구'; try { $('payOrderNo').focus(); } catch (e) {} completePayOrder('code'); });
     $('payOrderNo').addEventListener('input', onPayOrderInput);
-    $('payOrderNo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); completePayOrder(); } });
-    $('payOrderBtn').addEventListener('click', completePayOrder);
+    $('payOrderNo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); completePayOrder('code'); } });
+    $('payCodeBtn').addEventListener('click', function () { completePayOrder('code'); });
+    if ($('payOrderPaid')) {
+      $('payOrderPaid').addEventListener('input', onPayOrderInput);
+      $('payOrderPaid').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); completePayOrder('paid'); } });
+    }
+    $('payOrderBtn').addEventListener('click', function () { completePayOrder('paid'); });
     $('payModal').addEventListener('click', function (e) { if (e.target === $('payModal')) closePaywall(); });
     $('instClose').addEventListener('click', function () { closeInfo('installModal'); });
     $('priceClose').addEventListener('click', function () { closeInfo('priceModal'); });
