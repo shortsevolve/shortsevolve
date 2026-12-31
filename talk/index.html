@@ -2,6 +2,13 @@
 <html lang="ko" dir="ltr" data-theme="cream">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SFYTT2GVT5');
+</script>
 <meta name="referrer" content="no-referrer">
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261229c"></script>
@@ -17,7 +24,7 @@
 <link rel="canonical" href="https://shortsevolve.com/talk/">
 <meta property="og:url" content="https://shortsevolve.com/talk/">
 <meta property="og:type" content="website">
-<meta name="description" content="에볼브 톡 — 사장님은 편히 주무셔도 됩니다. 24시간 밤새 일하는 자동 안내원이 15개국어로 다 응대하고, 필요하실 때만 버튼 하나로 한국어로 끼어드실 수 있습니다. 말하기·듣기·QR · 월 9,800원(부가세 포함 10,780원) · 납품 후 7일 이내 무료 수정 · 100% 환불 가능.">
+<meta name="description" content="에볼브 톡 — 사장님은 편히 주무셔도 됩니다. 24시간 밤새 일하는 자동 안내원이 15개국어로 다 응대하고, 필요하실 때만 버튼 하나로 한국어로 끼어드실 수 있습니다. 말하기·듣기·QR · 월 10,780원(부가세 포함) · 납품 후 7일 이내 무료 수정 · 100% 환불 가능.">
 <title>에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅</title>
 
 <!-- PWA · 폰 홈 화면에 앱처럼 깔기 (Evolve Talk) -->
@@ -250,6 +257,8 @@
   /* 2026-12-31 · 뮤즈 P0 3차 — 유료(월 9,800원 → 부가세 포함 10,780원)는 메인 CTA 아래 깔끔한 보조 표기 */
   .paybar-paid{border:0;background:none;padding:1px 6px 0;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.35;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
   .paybar-paid:active{opacity:.7}
+  .paybar-gpay{display:inline-flex;align-items:center;justify-content:center;min-height:34px;margin-top:2px;padding:4px 12px;border-radius:999px;border:1.5px solid #6BB6E8;background:#F3F9FF;color:#0B5FA5;font-family:inherit;font-size:12px;font-weight:850;line-height:1.25;text-decoration:none;text-align:center;word-break:keep-all;}
+  .paybar-gpay:active{transform:scale(.98)}
   .payhint{flex:0 0 auto;margin:6px 10px 0;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:stretch;gap:6px}
   .payhint-tx{margin:0;flex:1 1 auto;min-width:0;font-size:12px;line-height:1.45;font-weight:700;color:var(--ink);word-break:keep-all}
   .payhint-cta{flex:none;width:100%;min-height:36px;padding:6px 12px;border-radius:12px;border:1.5px solid #D9A520;background:linear-gradient(135deg,#FFE9A6,#FFC94D);color:#5B4408;font-family:inherit;font-size:12.5px;font-weight:850;line-height:1.2;cursor:pointer;white-space:nowrap}
@@ -471,7 +480,7 @@
     .lgb{font-size:13.5px;}
   }
 </style>
-<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231e">
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20270101a">
 <!-- 2026-12-31 · 뮤즈 P0 4차 — 힌디어·아랍어·태국어 웹폰트(시스템 폰트 없어도 선명 렌더링) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -482,7 +491,7 @@
 <h1 class="sr-only">에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅</h1>
 <div class="app" id="app">
   <!-- ══ 2026-12-31 · 뮤즈 P0 3차 — 첫 화면 상단 얇은 1줄 0원 행사 배너 (15개국어 · config/se-lounge.js) ══ -->
-  <a class="sel-pbanner" id="selPageBanner" href="/friends/">🎁 오늘 자정까지 · 암호 「친구」 입력 시 0원 →</a>
+  <a class="sel-pbanner" id="selPageBanner" href="#payBar">🎉 2027 그랜드 오픈 · 신상 3종 정식 오픈 →</a>
   <!-- 명함(fromCard)에서 들어온 손님에게만: 1번 크리스탈 명함으로 돌아가기 -->
   <div class="cardbar" id="cardBar" hidden>
     <a class="cardback" id="backCardBtn" href="#"><span aria-hidden="true">←</span> <span id="backCardTx"></span></a>
@@ -503,10 +512,10 @@
   <!-- ══ 2026-12-31 · 뮤즈 P0 2차 — 정적 HTML 핵심 안내 (검색엔진·AI 크롤러·curl도 읽음 · 15개국어) ══ -->
   <section class="tstatic" id="talkStatic" aria-label="톡 라운지 안내">
     <p class="tstatic-lead" data-i18n="statLead">💬 톡 라운지 — 외국 손님이 와도 번역은 1초, 24시간 15개국어 AI 영업 상담원</p>
-    <p class="tstatic-zero" data-i18n="statZero">🎁 오늘 자정까지 · 암호 「친구」 입력 시 0원</p>
-    <a class="tstatic-free" href="/friends/" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</a>
+    <p class="tstatic-zero" data-i18n="statZero">🎉 2027 그랜드 오픈 · 정식 유료 월 10,780원 (부가세 포함)</p>
+    <a class="tstatic-free" href="#" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</a>
     <p class="tstatic-vat" data-i18n="statVat">부가세 포함 · 결제 총액: 월 10,780원 · 6개월 59,400원 · 1년 86,900원</p>
-    <a class="tstatic-vip" href="/friends/" data-i18n="statVip">🎟️ 암호 친구 · 1종씩 0원 VIP 이용권 →</a>
+    <a class="tstatic-vip" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay ($8/월 · Card/PayPal)</a>
   </section>
 
   <!-- 채팅 화면 (손님·사장님 공용) -->
@@ -554,6 +563,7 @@
     <div class="paybar" id="payBar" hidden>
       <button type="button" class="paybar-btn" id="payBarBtn" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</button>
       <button type="button" class="paybar-paid" id="payBarPaid" data-i18n="payBarPaid">유료로 시작하기 · 월 9,800원 (부가세 포함 10,780원)</button>
+      <a class="paybar-gpay" id="payBarGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay ($8/월 · Card/PayPal)</a>
     </div>
     <!-- ══ 2026-12-31 · 뮤즈 10번 — 채팅 첫 화면(입력창 위) 1초 번역 체험 예문 칩 3개 · 누르면 바로 입력·전송 ══ -->
     <div class="tryrow" id="tryRow" hidden>
@@ -772,7 +782,7 @@
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
 <section data-se-support="banner" data-se-source="talk" hidden></section>
 
-<script src="live-i18n.js?v=20261231e"></script>
+<script src="live-i18n.js?v=20270101a"></script>
 <script>
 (function () {
   'use strict';
@@ -2070,13 +2080,22 @@
   function goFreeTalkStart() {
     if (CLIENT) return;
     if (friendVipNow()) { openFriendVipDone(); return; }
-    var l = (UI && UI !== 'ko') ? ('&lang=' + encodeURIComponent(UI)) : '';
-    location.href = '/friends/?code=FRIEND' + l;
+    /* 2027-01-01 그랜드 오픈 — /friends/ 선물 마감 뒤: 톡 결제창에서 암호 「친구」로 1개월 무료 시작 */
+    openPay();
+    try { var pn = $('payOrderNo'); if (pn) { pn.value = '친구'; pn.focus(); } } catch (e) {}
   }
   $('payBarBtn').addEventListener('click', goFreeTalkStart);
+  /* 2027-01-01 — 첫 화면 「1개월 무료로 시작하기」 알약 + 최상단 그랜드 오픈 배너 */
+  (function () {
+    var tf = document.querySelector('.tstatic-free');
+    if (tf) tf.addEventListener('click', function (ev) { ev.preventDefault(); goFreeTalkStart(); });
+    var pb = $('selPageBanner');
+    if (pb) pb.addEventListener('click', function (ev) { if (CLIENT) return; ev.preventDefault(); openPay(); });
+  })();
   if ($('payBarPaid')) $('payBarPaid').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', lang: UI }); openPay(); });
   if ($('payGo')) $('payGo').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', lang: UI }); });
   if ($('payGlobal')) $('payGlobal').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', method: 'global_pay', lang: UI }); });
+  if ($('payBarGlobal')) $('payBarGlobal').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', method: 'global_pay', lang: UI }); });
   $('vipBarBtn').addEventListener('click', openFriendVipDone);  /* 🎁 친구 VIP 상단 안내 바 → 완료 화면(링크 2종) 바로 */
   if ($('cmpCta')) $('cmpCta').addEventListener('click', goFreeTalkStart);
   if ($('cmpPaid')) $('cmpPaid').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', lang: UI }); openPay(); });
@@ -2194,9 +2213,9 @@
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231m"></script>
+<script defer src="/config/se-lounge.js?v=20270101a"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
-<script defer src="/config/se-comments.js?v=20261229d"></script>
+<script defer src="/config/se-comments.js?v=20270101a"></script>
 </body>
 </html>

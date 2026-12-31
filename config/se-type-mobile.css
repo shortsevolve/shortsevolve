@@ -84,3 +84,6 @@ html[dir="rtl"] .se-byuri-ar{ transform:scaleX(-1); }
   html[data-se-page="friends"] body .fr-wrap{ padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)) !important; }
   html[data-se-page="seller"] body .foot{ margin-bottom: 0 !important; }
 }
+
+/* ══ 2027-01-01 · 띄어쓰기 또렷하게 — 12~15px 작은 글씨에서도 단어 경계가 보이도록 (그랜드 오픈 P1-1) ══ */
+html body p, html body li, html body label, html body button, html body a, html body summary, html body figcaption{word-spacing:.05em !important;}

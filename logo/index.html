@@ -2,6 +2,13 @@
 <html lang="ko" dir="ltr" data-theme="deep">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SFYTT2GVT5');
+</script>
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261229c"></script>
 <script src="/config/se-friend.js?v=20261229l"></script>
@@ -492,14 +499,16 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .vip-hero-cta{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:54px; padding:9px 12px; border-radius:15px; background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-size:15.5px; font-weight:900; letter-spacing:-.02em; text-align:center; text-decoration:none; word-break:keep-all; box-shadow:0 12px 26px var(--hero-glow);}
   .vip-hero-cta:active{transform:scale(.985);}
   .vip-hero-note{margin:0; text-align:center; font-size:12px; font-weight:800; line-height:1.45; color:var(--brand); word-break:keep-all;}
-  .vip-hero .hero-cta{background:var(--card); color:var(--brand); border:1.5px solid var(--brand); box-shadow:none; margin:0 auto; min-height:46px; font-size:clamp(11.5px,3.45vw,14px);}
+  .vip-hero .hero-cta{background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); border:0; box-shadow:0 12px 26px var(--hero-glow); margin:0 auto; min-height:54px; font-size:15.5px; font-weight:900;}
+  .hero-gpay{display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; padding:8px 12px; border-radius:15px; border:1.5px solid #6BB6E8; background:#F3F9FF; color:#0B5FA5; font-size:13.5px; font-weight:850; line-height:1.25; text-decoration:none; text-align:center; word-break:keep-all;}
+  .hero-gpay:active{transform:scale(.985);}
   .price-vat{font-size:12.5px; font-weight:850; color:var(--brand); line-height:1.4; text-align:center; word-break:keep-all;}
 </style>
-<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231e">
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20270101a">
 </head>
 <body>
 
-<a class="sel-pbanner" id="selPageBanner" href="/friends/">🎁 오늘 자정까지 · 암호 「친구」 입력 시 0원 →</a>
+<a class="sel-pbanner" id="selPageBanner" href="#formCard">🎉 2027 그랜드 오픈 · 신상 3종 정식 오픈 →</a>
 <header class="top" id="top">
   <a class="brand" href="/logo/" aria-label="Logo Studio">
     <img class="mk-img" src="/crystal/se-logo.svg" alt="" width="30" height="30" decoding="async">
@@ -534,10 +543,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 <main class="wrap">
   <!-- ══ 2026-12-31 · 뮤즈 P0 4차 — 0원 배너는 body 최상단(헤더 바로 위)으로 이동, 여기서 중복 제거 ══ -->
   <!-- ══ 2026-12-31 · 뮤즈 P0 2차 — 첫 화면 첫 CTA는 「친구 VIP 0원 신청 (암호: 친구)」, 유료 신청은 보조(2번째) ══ -->
-  <section class="vip-hero" id="logoVipHero" aria-label="친구 VIP 0원 신청">
-    <a class="vip-hero-cta" id="logoVipCta" href="#formCard" data-i18n="vipHeroCta">🎁 친구 VIP 0원 신청 (암호: 친구)</a>
-    <p class="vip-hero-note" data-i18n="vipHeroNote">오늘 밤 12시까지 · 신상 3종 모두 0원 — 암호 「친구」를 넣으면 0원</p>
+  <section class="vip-hero" id="logoVipHero" aria-label="로고 신청">
     <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 11,000원(부가세 포함)으로 지금 신청하기 →</a>
+    <a class="hero-gpay" id="heroGpay" href="https://www.paypal.com/ncp/payment/WSWNCRSCJMWG8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay ($8 · Card/PayPal)</a>
   </section>
   <!-- ══ 2026-12-31 · 뮤즈 P0: 첫 화면 주인공은 로고 작업대(#seStudio) — 가격표는 신청서 마지막 단계로 이동 ══ -->
   <h1 class="sr-only" data-i18n="heroTitle">내 로고가 5초 만에 3D로 살아 움직입니다</h1>
@@ -629,9 +637,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <textarea class="fld" id="memo" name="memo" maxlength="600" rows="3" placeholder="원하는 느낌·색·참고 자료를 자유롭게 적어 주세요." data-i18n-ph="phMemo"></textarea>
 
     <!-- 🎟️ 2026-12-31 · VIP 이용권 암호명 칸 — 「친구」/FRIEND 입력 즉시 0원으로 실시간 변경 -->
-    <label class="fl" for="formCode" data-i18n="payCodeLabel">🎟️ VIP 이용권 암호명</label>
-    <input class="fld" id="formCode" name="formCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: 친구 / FRIEND" data-i18n-ph="payCodePh">
-    <p class="hint" id="formCodeHint" data-i18n="formCodeHint">「친구」 또는 FRIEND를 입력하면 결제 없이 0원으로 신청돼요. (선택)</p>
+    <label class="fl" for="formCode" data-i18n="payCodeLabel" hidden>🎟️ VIP 이용권 암호명</label>
+    <input class="fld" id="formCode" name="formCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: 친구 / FRIEND" data-i18n-ph="payCodePh" hidden>
+    <p class="hint" id="formCodeHint" data-i18n="formCodeHint" hidden>「친구」 또는 FRIEND를 입력하면 결제 없이 0원으로 신청돼요. (선택)</p>
 
     <!-- ══ 가격표 — 마지막 단계(신청서)로 이동 ══ -->
     <div class="pricebox" id="priceBox">
@@ -770,7 +778,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <a class="pay-store" id="payStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore">🛒 네이버페이 11,000원 결제하기 →</a>
     <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/WSWNCRSCJMWG8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay ($8 · Card/PayPal)</a>
     <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 접수 -->
-    <div class="pay-code" id="payCodeBox">
+    <div class="pay-code" id="payCodeBox" hidden>
       <label class="pay-code-lb" for="payOrderNo" data-i18n="payCodeLabel">🎟️ VIP 이용권 암호명</label>
       <input class="fld" id="payOrderNo" name="payCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: 친구 / FRIEND" data-i18n-ph="payCodePh">
       <p class="pay-code-hint" data-i18n="payCodeHint">결제하기 안 누르셔도 암호명만 넣으면 바로 접수돼요!</p>
@@ -798,7 +806,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20261231i"></script>
+<script src="/logo/logo-i18n.js?v=20270101a"></script>
 <script>
 (function () {
   'use strict';
@@ -1617,9 +1625,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231m"></script>
+<script defer src="/config/se-lounge.js?v=20270101a"></script>
 <script defer src="/config/se-logo-studio.js?v=20261231i"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
-<script defer src="/config/se-comments.js?v=20261229d"></script>
+<script defer src="/config/se-comments.js?v=20270101a"></script>
 </body>
 </html>

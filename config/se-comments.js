@@ -405,6 +405,7 @@
     + '.se-cmt-text{margin:4px 0 0; font-size:15px; line-height:1.62; font-weight:600; color:var(--sc-ink2); white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word;}'
     + '.se-cmt-empty{margin:12px 0 0; padding:16px 12px; text-align:center; font-size:14.5px; line-height:1.55; font-weight:650; color:var(--sc-mut); border-radius:15px; border:1px dashed var(--sc-line2); word-break:keep-all;}'
     + '.se-cmt-empty[hidden]{display:none;}'
+    + '[data-se-comments].se-cmt-hide{display:none !important;}'
     + '@media (max-width:380px){.se-cmt-card{padding:16px 12px 14px;} .se-cmt-act .se-cmt-btn{width:100%;}}';
 
   function injectCss() {
@@ -543,6 +544,9 @@
     for (var i = 0; i < w.comments.length; i++) list.appendChild(itemNode(w.comments[i]));
     paintEmpty(w);
     updateLd(w);
+    /* 2027-01-01 — 소감이 1건 이상 쌓였을 때만 벽을 보여 준다 (빈 벽 복귀 방지) */
+    if (w.comments.length) w.el.classList.remove('se-cmt-hide');
+    else w.el.classList.add('se-cmt-hide');
   }
   function setMsg(w, text, kind) {
     var m = w.el.querySelector('.se-cmt-msg');
@@ -658,6 +662,7 @@
     el.setAttribute('role', 'region');
     el.setAttribute('aria-labelledby', rid + 'T');
     el.innerHTML = skeleton(rid);
+    el.classList.add('se-cmt-hide');   /* 2027-01-01 — 소감이 쌓일 때까지 빈 소감 벽은 숨김 */
     var f = el.querySelector('.se-cmt-form');
     if (f) f.addEventListener('submit', function (ev) { submitComment(w, ev); });
     var ins = el.querySelectorAll('.se-cmt-in,.se-cmt-ta');
