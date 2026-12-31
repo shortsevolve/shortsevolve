@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101a">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101c"></script>
+<script src="/crystal/crystal-i18n.js?v=20270101d"></script>
 <script>
 /* PWA (2026-12-27 · 2026-12-30 v2) — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록
    버전을 붙인 서비스 워커를 등록(updateViaCache:'none')하고, 새 워커가 제어를 넘겨받으면 한 번 새로고침한다 */
@@ -912,6 +912,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .cr-case-d{margin:4px 0 0; font-size:10.5px; line-height:1.5; font-weight:550; color:var(--muted); word-break:keep-all;}
   .cr-case-btn{display:flex; align-items:center; justify-content:center; width:100%; min-height:38px; margin-top:7px; padding:5px 8px; border-radius:11px; background:linear-gradient(135deg,var(--accent2) 0%,var(--accent) 100%); color:var(--on-accent); font-size:11.5px; font-weight:850; line-height:1.3; text-align:center; text-decoration:none; word-break:keep-all;-webkit-appearance:none; appearance:none;}
   .cr-cases-note{margin:9px 2px 0; font-size:10px; line-height:1.45; font-weight:650; color:var(--muted); text-align:center; word-break:keep-all;}
+  .cr-cases-ask{margin:10px 0 0; padding:10px; border-radius:14px; border:1px dashed var(--line); background:var(--chip);}
+  .cr-cases-ask-q{margin:0 0 8px; font-size:11.5px; line-height:1.5; font-weight:750; color:var(--ink); word-break:keep-all;}
+  .cr-case-btn.g{background:var(--chip); color:var(--ink); border:1px solid var(--line);}
+  .cr-case-btns{display:flex; flex-direction:column; gap:6px;}
+  .cr-cases-count{margin:8px 0 0; font-size:10.5px; line-height:1.45; font-weight:750; color:var(--muted); text-align:center; word-break:keep-all;}
+  .cr-cases-count:empty{display:none;}
   .pay-gpay-en{display:block; margin:4px 0 0; font-size:10px; line-height:1.35; font-weight:650; color:var(--muted); letter-spacing:.01em; text-align:center;}
   .pay-global{ display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; margin-top: 8px; padding: 8px 10px; border-radius: 15px; border: 1.5px solid #6BB6E8; background: #F3F9FF; color: #0B5FA5; font-family: inherit; font-size: 13.5px; font-weight: 850; line-height: 1.25; text-align: center; text-decoration: none; word-break: keep-all; cursor: pointer; }
   .pay-global:active{ transform: scale(.98); }
@@ -1099,6 +1105,13 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .qn-inp{width:100%; min-height:46px; padding:10px 13px; border-radius:12px; border:1px solid var(--line); background:var(--card,#fff); color:var(--ink); font-family:inherit; font-size:16px; font-weight:800;}
   .qn-inp:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--glow);}
   .qn-hint{margin:0; font-size:11.5px; color:var(--muted); line-height:1.45; word-break:keep-all;}
+  /* ── 2027-01-01 · 뮤즈 82%→88% — 빠른 시작 업종 템플릿 칩 4종 (카페·뷰티·병원·쇼핑몰) ── */
+  .qn-tpl{display:flex; flex-direction:column; gap:5px; margin:2px 0 0;}
+  .qn-tpl-k{font-size:11.5px; font-weight:800; color:var(--muted); line-height:1.3;}
+  .qn-tpl-row{display:flex; flex-wrap:wrap; gap:6px;}
+  .qn-chip{display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 11px; border-radius:999px; border:1.5px solid var(--accent); background:var(--card,#fff); color:var(--ink); font-family:inherit; font-size:13px; font-weight:850; line-height:1.2; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;}
+  .qn-chip[aria-pressed="true"]{background:var(--accent); color:var(--on-accent,#fff);}
+  .qn-chip:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
   /* 2026-12-31 · 뮤즈 8·12번 — 이름 입력 위 1줄 훅 + 명함 아래 자랑·공유 + 하단 순환 배지 */
   .qn-hook{margin:0; font-size:14px; font-weight:900; line-height:1.35; letter-spacing:-.01em; color:var(--accent); word-break:keep-all;}
   .brag-row{display:flex; justify-content:center; margin:10px 0 2px;}
@@ -1217,6 +1230,16 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="qn-hook" data-i18n="hookLine">✨ 내 이름 넣으면 10초 만에 빛나는 내 명함이 나와요!</p>
     <label class="qn-lb" for="quickName" data-i18n="qnLabel">내 이름을 넣어 보세요</label>
     <input class="qn-inp" id="quickName" type="text" maxlength="40" autocomplete="name" placeholder="예: 장려웅 · 내 가게 이름" data-i18n-ph="qnPh">
+    <!-- ══ 2027-01-01 · 뮤즈 82%→88% — 빠른 시작 업종 템플릿 칩 4종 (한 번 누르면 예시 이름·문구가 미리보기와 #fName·#fTag 에 즉시 채워짐 · 15개국어) ══ -->
+    <div class="qn-tpl" id="qnTpl" role="group" aria-label="업종 예시 선택" data-i18n-aria="tplAria">
+      <span class="qn-tpl-k" data-i18n="tplK">⚡ 빠른 시작 · 업종 예시</span>
+      <div class="qn-tpl-row">
+        <button type="button" class="qn-chip" data-tpl="cafe" aria-pressed="false"><span data-i18n="tplCafe">☕ 카페</span></button>
+        <button type="button" class="qn-chip" data-tpl="beauty" aria-pressed="false"><span data-i18n="tplBeauty">💄 뷰티</span></button>
+        <button type="button" class="qn-chip" data-tpl="clinic" aria-pressed="false"><span data-i18n="tplClinic">🏥 병원</span></button>
+        <button type="button" class="qn-chip" data-tpl="shop" aria-pressed="false"><span data-i18n="tplShop">🛍️ 쇼핑몰</span></button>
+      </div>
+    </div>
     <p class="qn-hint" data-i18n="qnHint">이름을 넣으면 아래 3D 명함에 바로 새겨져요.</p>
   </div>
 
@@ -1348,6 +1371,24 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
           <a class="cr-case-btn" href="/logo/" data-i18n="showCta">나도 만들기 →</a>
         </div>
       </article>
+      <!-- ══ 2027-01-01 · 오늘 실제 완성 사례 3호 — 별이 3D 신비 정장 쇼츠(실제 영상 프레임 · 가짜 후기·별점·조회수 0건) ══ -->
+      <article class="cr-case" id="crCaseByuri">
+        <div class="cr-case-media"><img src="/deals/seller/media/poster_byuri_3d.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
+        <div class="cr-case-tx">
+          <b class="cr-case-t" data-i18n="showC3T">✨ 별이 3D 쇼츠 · 에볼브 브랜드 모델</b>
+          <time class="cr-case-date" datetime="2027-01-01">📅 <span data-i18n="showDateLb">공개</span> 2027-01-01</time>
+          <p class="cr-case-d" data-i18n="showC3D">2027-01-01 오늘 완성된 쇼츠 에볼브의 3D 브랜드 모델 쇼츠 — 실제 영상 프레임입니다.</p>
+          <div class="cr-case-btns">
+            <a class="cr-case-btn" id="crCaseByuriCta" href="/talk/" data-i18n="showCta">나도 만들기 →</a>
+            <button type="button" class="cr-case-btn g" id="crCaseShare" data-i18n="showShare">📤 공유하기</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="cr-cases-ask">
+      <p class="cr-cases-ask-q" data-i18n="showAsk">원하시는 업종을 댓글로 남겨 주시면 맞춤 미리보기 순서를 안내해 드려요.</p>
+      <a class="cr-case-btn" id="crCaseAsk" href="#crComments" data-i18n="showAskCta">💬 댓글로 업종 남기기 →</a>
+      <p class="cr-cases-count" id="crCaseCount" role="status" aria-live="polite"></p>
     </div>
     <p class="cr-cases-note" data-i18n="showNote">※ 지어낸 후기·별점 없음 — 실제로 완성된 결과물과 라이브 데모만 보여 드립니다.</p>
   </section>
@@ -1362,7 +1403,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </button>
 
 <!-- ══ 💬 이 페이지의 자발적 사용 소감 · 응원 댓글 벽 (config/se-comments.js · 2026-12-29 · #131060) ══ -->
-<section data-se-comments="crystal" aria-label="사용 소감"></section>
+<section data-se-comments="crystal" id="crComments" aria-label="사용 소감"></section>
 
 <!-- ══ 공통 푸터 — 사업자 정보 · 약관 · 개인정보 (2026-12-28) ══ -->
 <footer class="cfoot" aria-label="footer">
@@ -1750,9 +1791,17 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var state = {
     lang: 'ko', theme: 'light', layout: 'card',
     mode: 'sample',          // 'sample' | 'card'
-    card: null, id: '', key: '', previewName: '',
+    card: null, id: '', key: '', previewName: '', previewTpl: '', previewTagline: '',
     flipped: false
   };
+  /* ── ⚡ 2027-01-01 · 뮤즈 82%→88% — 빠른 시작 업종 템플릿 4종 (카페·뷰티·병원·쇼핑몰) ── */
+  var TPL = {
+    cafe: { lb: 'tplCafe', name: 'tplCafeName', tag: 'tplCafeTag' },
+    beauty: { lb: 'tplBeauty', name: 'tplBeautyName', tag: 'tplBeautyTag' },
+    clinic: { lb: 'tplClinic', name: 'tplClinicName', tag: 'tplClinicTag' },
+    shop: { lb: 'tplShop', name: 'tplShopName', tag: 'tplShopTag' }
+  };
+  var crCount = -1;
   var layoutPinned = false;   // URL ?layout= 로 보기 방식을 고정한 경우
   var layoutSel = 'card';     // 만들기 폼의 보기 방식 선택값
   var makerOpen = false;      // 만들기/수정 시트가 열려 있는 동안 카드 미리보기를 폼 내용으로 실시간 반영
@@ -1901,9 +1950,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       ]
     };
     /* 🏪 내 이름 미리보기 — 넘어온 상호를 3D 카드의 이름 자리에 박는다 (2026-12-29 · #133085) */
-    if (state.previewName) {
+    if (state.previewName || state.previewTpl) {
       var pb = previewStr(lang);
-      c.org = pb.pbOrg || ''; c.name = state.previewName; c.title = ''; c.tagline = pb.pbTag || '';
+      var tp = state.previewTpl && TPL[state.previewTpl];
+      c.org = pb.pbOrg || ''; c.name = state.previewName || ''; c.title = '';
+      c.tagline = (tp && d[tp.tag]) || state.previewTagline || pb.pbTag || '';
     }
     return c;
   }
@@ -2191,6 +2242,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     paintLinkBox();
     paintPayRef();
     paintLogoStudioLink();
+    paintCrCount();
+    var cb3 = $('crCaseByuriCta'); if (cb3) cb3.setAttribute('href', '/talk/' + (state.lang === 'ko' ? '' : ('?lang=' + state.lang)));
   }
 
   /* ── ✨ 5초 3D 모션 로고 만들기 — /logo/?fromCard={cardId} (2026-12-28) ── */
@@ -2354,7 +2407,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
     $('flipHint').textContent = d.flipHint || '';
     $('flipBtn').innerHTML = icon('qr', 18) + '<span>' + esc(d.actQr) + '</span>';
-    $('cardBadge').textContent = state.mode === 'sample' ? (state.previewName ? (previewStr(state.lang).pbBadge || d.sampleBadge || '') : (d.sampleBadge || '')) : (d.myCardBadge || '');
+    $('cardBadge').textContent = state.mode === 'sample' ? ((state.previewName || state.previewTpl) ? (previewStr(state.lang).pbBadge || d.sampleBadge || '') : (d.sampleBadge || '')) : (d.myCardBadge || '');
     $('cardBadge').style.display = (state.mode === 'sample' || (state.mode === 'card' && state.key)) ? '' : 'none';
 
     $('bkTitle').textContent = d.backTitle || '';
@@ -3005,7 +3058,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('fOrg').value = c ? (c.org || '') : '';
     $('fName').value = c ? (c.name || '') : (state.previewName || '');
     $('fTitle').value = c ? (c.title || '') : '';
-    $('fTag').value = c ? (c.tagline || '') : '';
+    $('fTag').value = c ? (c.tagline || '') : ((state.previewTpl && TPL[state.previewTpl] && t()[TPL[state.previewTpl].tag]) || state.previewTagline || '');
     $('fPhone').value = c ? (c.phone || '') : '';
     $('fEmail').value = c ? (c.email || '') : '';
     $('fKakao').value = c ? (c.kakao || '') : '';
@@ -3275,6 +3328,17 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     });
   }
 
+  /* ── ⚡ 빠른 시작 업종 칩 선택 표시 · Showcase 댓글 수(실제 Worker 수 그대로) ── */
+  function paintQnChips(sel) {
+    var cs = document.querySelectorAll('#qnTpl .qn-chip');
+    for (var i = 0; i < cs.length; i++) cs[i].setAttribute('aria-pressed', cs[i].getAttribute('data-tpl') === sel ? 'true' : 'false');
+  }
+  function paintCrCount() {
+    var el = $('crCaseCount'); if (!el || crCount < 0) return;
+    var d = t();
+    el.textContent = crCount > 0 ? String(d.showCount || '{n}').replace('{n}', String(crCount)) : (d.showCount0 || '');
+  }
+
   /* ── 이벤트 묶기 ── */
   function bind() {
     // 언어 칩
@@ -3299,10 +3363,26 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       qnTimer = setTimeout(function () {
         qnTimer = 0;
         if (state.mode === 'card' && state.id) return;   /* 내 명함 열람 중에는 덮어쓰지 않는다 */
-        state.previewName = v;
+        state.previewName = v; state.previewTpl = ''; state.previewTagline = ''; paintQnChips('');
         if (v) funnelOnce('preview_start', { product: 'crystal', source: 'quickname', lang: state.lang });
         render();
       }, 110);
+    });
+    // ⚡ 2027-01-01 · 빠른 시작 업종 템플릿 칩 — 한 번 누르면 예시 이름·문구가 3D 명함 미리보기와 #fName·#fTag 에 즉시 채워진다
+    if ($('qnTpl')) $('qnTpl').addEventListener('click', function (e) {
+      var b = e.target.closest('.qn-chip');
+      if (!b) return;
+      var key = b.getAttribute('data-tpl');
+      if (!TPL[key]) return;
+      if (state.mode === 'card' && state.id) return;   /* 내 명함 열람 중에는 덮어쓰지 않는다 */
+      var d = t(), nm = d[TPL[key].name] || '', tg = d[TPL[key].tag] || '';
+      state.previewTpl = key; state.previewTagline = tg; state.previewName = nm;
+      if ($('quickName')) $('quickName').value = nm;
+      if ($('fName')) $('fName').value = nm;
+      if ($('fTag')) $('fTag').value = tg;
+      paintQnChips(key);
+      funnelOnce('preview_start', { product: 'crystal', source: 'tpl_' + key, lang: state.lang });
+      if (makerOpen) { previewNow(); } else { render(); }
     });
     // 🎟️ 신청 창 안 VIP 이용권 암호명 — 입력 즉시 11,000원 → 0원
     var mkTimer = 0;
@@ -3418,6 +3498,23 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('backShare').addEventListener('click', function (e) {
       e.stopPropagation();
       doShare();
+    });
+
+    // ══ 2027-01-01 · 뮤즈 82%→88% — Showcase 댓글 유도(업종 남기기) · 사례 3호 공유 ══
+    if ($('crCaseAsk')) $('crCaseAsk').addEventListener('click', function (ev) {
+      var cw = $('crComments');
+      if (!cw) return;
+      ev.preventDefault();
+      cw.classList.remove('se-cmt-hide');
+      try { cw.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { cw.scrollIntoView(); } catch (e2) {} }
+      try { if (history.replaceState) history.replaceState(null, '', '#crComments'); } catch (e3) {}
+      try { var inp = cw.querySelector('input[name="name"]'); if (inp) window.setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e4) {} }, 420); } catch (e5) {}
+    });
+    if ($('crCaseShare')) $('crCaseShare').addEventListener('click', function () {
+      var d = t(); var txt = d.shareByuri || ''; var url = 'https://shortsevolve.com/talk/';
+      try { funnel('share_click', { product: 'byuri', source: 'crystal_showcase', lang: state.lang }); } catch (e) {}
+      if (navigator.share) { try { var pr = navigator.share({ title: 'SHORTS EVOLVE', text: txt, url: url }); if (pr && pr.catch) pr.catch(function () {}); copyText(txt + ' ' + url, d.showShareOk || d.copied || ''); return; } catch (e) {} }
+      copyText(txt + ' ' + url, d.showShareOk || d.copied || '');
     });
 
     // 만들기/수정하기 열기
@@ -3621,6 +3718,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     buildLangBar();
     buildLinkChips();
     bind();
+    /* 뮤즈 82%→88% — Worker 댓글 수(실제 값) 수신 → Showcase 안내 1줄 갱신 (0이면 0 그대로) */
+    document.addEventListener('se-comments-count', function (ev) {
+      var dt = ev && ev.detail; if (!dt || dt.page !== 'crystal' || !dt.loaded || dt.failed) return;
+      crCount = Number(dt.total) || 0; paintCrCount();
+    });
 
     var id = String(params.get('id') || '').trim().toLowerCase();
     if (/^[a-z0-9]{4,12}$/.test(id)) {
@@ -3649,6 +3751,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 <script defer src="/config/se-chat.js?v=20270101b"></script>
 <script defer src="/config/se-lounge.js?v=20270101e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
-<script defer src="/config/se-comments.js?v=20270101a"></script>
+<script defer src="/config/se-comments.js?v=20270101b"></script>
 </body>
 </html>

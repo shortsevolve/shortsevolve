@@ -537,6 +537,14 @@
     if (!c) return;
     c.textContent = w.total > 0 ? t('count').replace('{n}', String(w.total)) : '';
   }
+  /* 2027-01-01 — 뮤즈 82%→88%: 페이지 안 Showcase 등이 실제 댓글 수를 그대로 받아 쓸 수 있게 알린다 (0이면 0) */
+  function notifyCount(w) {
+    try {
+      if (typeof CustomEvent === 'function' && typeof document.dispatchEvent === 'function') {
+        document.dispatchEvent(new CustomEvent('se-comments-count', { detail: { page: w.page, total: Number(w.total) || 0, loaded: !!w.loaded, failed: !!w.failed } }));
+      }
+    } catch (e) {}
+  }
   function renderList(w) {
     var list = w.el.querySelector('.se-cmt-list');
     if (!list) return;
@@ -582,7 +590,7 @@
           w.comments = j.comments;
           w.total = typeof j.total === 'number' ? j.total : j.comments.length;
           w.loaded = true; w.failed = false;
-          renderList(w); paintCount(w);
+          renderList(w); paintCount(w); notifyCount(w);
         } else {
           if (pageLoads[w.page]) delete pageLoads[w.page];
           w.failed = true; paintEmpty(w);
@@ -627,7 +635,7 @@
           w.loaded = true; w.failed = false;
           if (pageLoads[w.page]) delete pageLoads[w.page];   /* 새 소감이 들어왔으니 다음 조회는 새로 받는다 */
           if (m) m.value = '';
-          renderList(w); paintCount(w);
+          renderList(w); paintCount(w); notifyCount(w);
           setMsg(w, t('ok'), 'ok');
           try { if (typeof window.gtag === 'function') window.gtag('event', 'page_comment', { page_key: w.page, lang: curLang() }); } catch (e) {}
           return;
