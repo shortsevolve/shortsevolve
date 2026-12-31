@@ -313,6 +313,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .pay-store{display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; padding:8px 10px; border-radius:15px; background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-size:14px; font-weight:900; line-height:1.25; text-decoration:none; text-align:center; box-shadow:0 12px 28px var(--hero-glow);}
   .pay-store:active{transform:scale(.985);}
   /* 2026-12-31 — 해외 결제(Global Pay · Card/PayPal/Apple Pay · $8) 보조 버튼 */
+  .pay-gpay-en{display:block; margin:4px 0 0; font-size:10px; line-height:1.35; font-weight:650; color:var(--mut); letter-spacing:.01em; text-align:center;}
   .pay-global{display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; margin-top:8px; padding:8px 10px; border-radius:15px; border:1.5px solid #6BB6E8; background:#F3F9FF; color:#0B5FA5; font-family:inherit; font-size:13.5px; font-weight:850; line-height:1.25; text-align:center; text-decoration:none; word-break:keep-all; cursor:pointer;}
   .pay-global:active{transform:scale(.985);}
   .pay-have{display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; margin-top:8px; padding:6px 10px; border-radius:14px; border:1.5px solid var(--brand); background:var(--chip); color:var(--brand); font-size:12.5px; font-weight:850; line-height:1.25;}
@@ -556,7 +557,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <section class="vip-hero" id="logoVipHero" aria-label="로고 신청">
     <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 11,000원(부가세 포함)으로 지금 신청하기 →</a>
     <a class="hero-gpay" id="heroGpay" href="https://www.paypal.com/ncp/payment/WSWNCRSCJMWG8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay ($8 · Card/PayPal)</a>
-    <p class="hero-gpay-en">International card · PayPal · Instant USD checkout</p>
+    <p class="hero-gpay-en">Preview free · No auto-billing · Card · PayPal</p>
     <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
   </section>
   <!-- ══ 2026-12-31 · 뮤즈 P0: 첫 화면 주인공은 로고 작업대(#seStudio) — 가격표는 신청서 마지막 단계로 이동 ══ -->
@@ -795,6 +796,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="pay-ref" id="payRef" hidden></p>
     <a class="pay-store" id="payStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore">🛒 네이버페이 11,000원 결제하기 →</a>
     <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/WSWNCRSCJMWG8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay ($8 · Card/PayPal)</a>
+    <p class="pay-gpay-en">Preview free · No auto-billing · Card · PayPal</p>
     <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 접수 -->
     <div class="pay-code" id="payCodeBox" hidden>
       <label class="pay-code-lb" for="payOrderNo" data-i18n="payCodeLabel">🎟️ VIP 이용권 암호명</label>
@@ -1643,8 +1645,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20270101c"></script>
-<script defer src="/config/se-logo-studio.js?v=20261231i"></script>
+<script defer src="/config/se-lounge.js?v=20270101d"></script>
+<script defer src="/config/se-logo-studio.js?v=20270101a"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-comments.js?v=20270101a"></script>
 </body>

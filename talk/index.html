@@ -275,6 +275,7 @@
   .payref{margin:0 0 9px;padding:7px 9px;border-radius:11px;background:var(--bg);border:1px dashed var(--me2);color:var(--brand);font-size:11.5px;font-weight:800;line-height:1.4;word-break:break-all}
   .paygo{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:6px 10px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--me1),var(--me2));color:var(--me-ink);font-size:14px;font-weight:800;line-height:1.25;text-decoration:none;text-align:center;cursor:pointer;word-break:keep-all}
   /* 2026-12-31 — 해외 결제(Global Pay · Card/PayPal/Apple Pay · $8/mo) 보조 버튼 */
+  .pay-gpay-en{display:block;margin:4px 0 0;font-size:10px;line-height:1.35;font-weight:650;color:var(--muted);letter-spacing:.01em;text-align:center;}
   .pay-global{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;padding:6px 10px;border-radius:14px;border:1.5px solid #6BB6E8;background:#F3F9FF;color:#0B5FA5;font-size:13px;font-weight:800;line-height:1.25;text-decoration:none;text-align:center;word-break:keep-all;cursor:pointer}
   .pay-global:active{transform:scale(.98)}
   .paygo:active{transform:scale(.98)}
@@ -521,7 +522,7 @@
     <a class="tstatic-free" href="#" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</a>
     <p class="tstatic-vat" data-i18n="statVat">부가세 포함 · 결제 총액: 월 10,780원 · 6개월 59,400원 · 1년 86,900원</p>
     <a class="tstatic-vip" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay ($8/월 · Card/PayPal)</a>
-    <p class="tstatic-gpay-en">International card · PayPal · Instant USD checkout</p>
+    <p class="tstatic-gpay-en">Preview free · No auto-billing · Card · PayPal</p>
     <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
   </section>
 
@@ -571,7 +572,7 @@
       <button type="button" class="paybar-btn" id="payBarBtn" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</button>
       <button type="button" class="paybar-paid" id="payBarPaid" data-i18n="payBarPaid">유료로 시작하기 · 월 10,780원 (부가세 포함)</button>
       <a class="paybar-gpay" id="payBarGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay ($8/월 · Card/PayPal)</a>
-      <p class="paybar-gpay-en">International card · PayPal · Instant USD checkout</p>
+      <p class="paybar-gpay-en">Preview free · No auto-billing · Card · PayPal</p>
       <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
     </div>
     <!-- ══ 2026-12-31 · 뮤즈 10번 — 채팅 첫 화면(입력창 위) 1초 번역 체험 예문 칩 3개 · 누르면 바로 입력·전송 ══ -->
@@ -659,6 +660,7 @@
     <p class="payref" id="payRef" hidden></p>
     <a class="paygo" id="payGo" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo"></a>
     <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay ($8/mo · Card/PayPal)</a>
+    <p class="pay-gpay-en">Preview free · No auto-billing · Card · PayPal</p>
     <p class="pp-note" id="payPlanNote" data-i18n="payPlanNote"></p>
     <p class="pp-note vat-total" data-i18n="vatTotalNote"></p>
     <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 접수 -->
@@ -1407,6 +1409,7 @@
       $('modeStat').textContent = gState === 'owner_wait' ? t('ownerWait') : (gState === 'owner' ? t('ownerMode') : t('aiMode'));
       $('modeStat').setAttribute('data-state', gState);
     }
+    syncPresOneLine();
     if ($('inp')) $('inp').setAttribute('placeholder', isOwner ? ownerPlaceholder() : t('ph'));
     if ($('langBtn')) $('langBtn').hidden = isOwner;
     if ($('ownerTabBtn')) $('ownerTabBtn').hidden = !(DEMO && S.role === 'customer' && !!S.ownerUrl);
@@ -1522,6 +1525,15 @@
     var online = S.role === 'owner' ? !!S.presence.customerOnline : !!S.presence.ownerOnline;
     $('hDot').className = 'dot' + ((online || S.connected) ? ' on' : '');
     $('hPresTx').textContent = online ? t('online') : (S.connected ? t('presOk') : t('offline'));
+    syncPresOneLine();
+  }
+  /* 2027-01-01 · 뮤즈 04:45 P1 — 손님 화면 상태 1줄 통일:
+     「오프라인」(구 접속 표시)과 「🤖 자동 안내원 응답 중」(#modeStat)이 동시에 떠 모순되던 것을 정리.
+     손님에게는 모드 1줄(#modeStat: 자동 안내원 응답 중 / 사장님 직접 응답 중 / 연결 요청 중)만,
+     사장님에게는 손님 접속 상태(#hPres)만 보여 준다. */
+  function syncPresOneLine() {
+    var hp = $('hPres');
+    if (hp) hp.hidden = (S.role !== 'owner');
   }
 
   /* ── 말풍선 ──
@@ -2222,7 +2234,7 @@
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20270101c"></script>
+<script defer src="/config/se-lounge.js?v=20270101d"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20270101a"></script>

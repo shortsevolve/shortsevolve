@@ -1377,17 +1377,11 @@
     if (idleShownAt && Date.now() - idleShownAt < 45000) return;
     var e = idleEl(); e.textContent = TT().idle; e.classList.add('on'); idleShownAt = Date.now();
   }
-  setInterval(function () { try { idleTick(); } catch (e) {} }, 1000);
+  /* 2027-01-01 · 뮤즈 04:45 P0-1 — 15초 멈칫 도우미(#selIdle) 자동 표시 중단 (손님이 직접 누를 때만) */
 
-  function tourInit() {
-    setTimeout(function () {
-      try { idleTick(); } catch (e) {}
-      if (!TOUR_SPEC[LOUNGE]) return;
-      if (tourDone()) return;
-      if (isPanelOpen() || anyDialogOpen()) return;
-      tourStart();
-    }, 1100);
-  }
+  /* 2027-01-01 · 뮤즈 04:45 P0-1 — 자동 투어 팝업 중단: 스크롤·지연(setTimeout)으로 공유 링크·비교표·받는 파일을 덮던 문제 해소.
+     · 손님이 별이 구슬 → 패널의 「🧭 투어 보기」(#selTourBtn) 또는 window.SELounge.tour() 를 직접 눌렀을 때만 tourStart() 실행 */
+  function tourInit() { /* 자동 팝업 금지 — 수동 경로만 유지 */ }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
