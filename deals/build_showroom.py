@@ -1906,7 +1906,7 @@ def render_lang_page(data, code, ui):
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <span dir="ltr">© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
+      <span dir="ltr">© 2027 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
       <div class="foot-links">
         <a href="https://shortsevolve.com/">{esc(ext["foot_home"])}</a>
         <a href="/deals/privacy/">{esc(ext["foot_privacy"])}</a>
@@ -2198,7 +2198,7 @@ def render_ko_slot_page(data, s):
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <span>© 2026 SHORTS EVOLVE · 에볼브 게이트 (Evolve Gate) · shortsevolve.ai@gmail.com</span>
+      <span>© 2027 SHORTS EVOLVE · 에볼브 게이트 (Evolve Gate) · shortsevolve.ai@gmail.com</span>
       <div class="foot-links">
         <a href="https://shortsevolve.com/">홈</a>
         <a href="/deals/privacy/">개인정보처리방침</a>
@@ -2920,7 +2920,7 @@ KO_MAIN_TEMPLATE = r'''<!doctype html>
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <span>© 2026 SHORTS EVOLVE · 에볼브 게이트 (Evolve Gate)</span>
+      <span>© 2027 SHORTS EVOLVE · 에볼브 게이트 (Evolve Gate)</span>
       <div class="foot-links">
         <a href="https://shortsevolve.com/">홈</a>
         <a href="/deals/privacy/">개인정보처리방침</a>
@@ -5692,7 +5692,7 @@ def render_td_page(data, code, slot=None):
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <span dir="ltr">© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
+      <span dir="ltr">© 2027 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
       <div class="foot-links">
         <a href="/deals/privacy/">{esc(ext["foot_privacy"])}</a>
         <a href="/deals/terms/">{esc(ext["foot_terms"])}</a>
@@ -6074,7 +6074,7 @@ def render_showroom_slot_page(data, slot):
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <span dir="ltr">© 2026 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
+      <span dir="ltr">© 2027 SHORTS EVOLVE · EVOLVE GATE · shortsevolve.ai@gmail.com</span>
       <div class="foot-links">
         <a href="/deals/privacy/">{esc(ext["foot_privacy"])}</a>
         <a href="/deals/terms/">{esc(ext["foot_terms"])}</a>

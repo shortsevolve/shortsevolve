@@ -349,6 +349,7 @@
   .lfoot a{color:#0D4B38;text-decoration:underline;text-underline-offset:3px}
   .lfoot span{opacity:.45}
   .lfoot .lf-biz{flex:1 1 100%;margin:2px 0 0;text-align:center;font-size:11px;font-weight:700;opacity:.72;line-height:1.5;word-break:keep-all}
+  .lfoot .lf-copy{flex:1 1 100%;margin:2px 0 0;text-align:center;font-size:11px;font-weight:700;opacity:.72;line-height:1.5;word-break:keep-all}
   .pp-note{margin:6px 0 0;font-size:11px;font-weight:700;line-height:1.45;color:var(--muted);text-align:center;word-break:keep-all}
   /* 온꿈 스페이스 전용 모드(?client=onkkum) — 쇼츠 에볼브 결제 배너·손님 화면의 사장님 버튼은 보이지 않는다(사장님 개입 스위치 modeBtn 은 사장님에게만 그대로) */
   html[data-client] .paybar, html[data-client] .payhint, html[data-client] #ownerTabBtn { display:none !important; }
@@ -488,10 +489,7 @@
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20270101a">
 <!-- 2026-12-31 · 뮤즈 P0 4차 — 힌디어·아랍어·태국어 웹폰트(시스템 폰트 없어도 선명 렌더링) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap">
-<link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20261231a">
+<link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101a">
 </head>
 <body>
 <h1 class="sr-only">에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅</h1>
@@ -788,6 +786,7 @@
 <footer class="lfoot" aria-label="footer">
   <a id="lfHome" href="/" data-i18n="lfHome">쇼츠 에볼브 홈</a><span aria-hidden="true">·</span><a id="lfTerms" href="/terms/" data-i18n="lfTerms">이용약관</a><span aria-hidden="true">·</span><a id="lfPrivacy" href="/privacy/" data-i18n="lfPrivacy">개인정보처리방침</a>
   <p class="lf-biz notranslate" translate="no" data-i18n="lfBiz">쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 주소 서울특별시 송파구 중대로 80, 2층 (문정동, 롯데마트 송파점) · 연락처 010-3358-0158 (+82-10-3358-0158) · shortsevolve.ai@gmail.com</p>
+  <p class="lf-copy" dir="ltr">© 2027 SHORTS EVOLVE · shortsevolve.ai@gmail.com</p>
 </footer>
 
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
@@ -2234,7 +2233,7 @@
   }, 0);
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20270101a"></script>
+<script defer src="/config/se-chat.js?v=20270101b"></script>
 <script defer src="/config/se-lounge.js?v=20270101d"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
