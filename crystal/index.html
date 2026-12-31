@@ -49,7 +49,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20261230c', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20261231c', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -285,7 +285,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* 테마 4색 스위처 */
   .themebar{ display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 0 12px; }
-  .tswatch{ width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); padding: 0; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.14); position: relative; }
+  .tswatch{ width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); padding: 0; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.14); position: relative; }
   .tswatch[aria-pressed="true"]{ outline: 2px solid var(--accent); outline-offset: 2px; }
   .tswatch.t-light{ background: linear-gradient(140deg, #EAF8F1, #8FE0BE 55%, #9FD4FF); }
   .tswatch.t-deep{ background: linear-gradient(140deg, #0E6B52, #052019 55%, #0B4E5A); }
@@ -1033,7 +1033,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .mv-close{ position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.14); color: #fff; font-size: 19px; font-weight: 800; line-height: 1; display: grid; place-items: center; cursor: pointer; }
   .mv-close:active{ transform: scale(.94); }
 </style>
-<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261230a">
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231c">
 </head>
 <body>
 <div class="bg" aria-hidden="true">
@@ -3375,7 +3375,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   else boot();
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20261231b"></script>
+<script defer src="/config/se-chat.js?v=20261231c"></script>
+<script defer src="/config/se-lounge.js?v=20261231c"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>

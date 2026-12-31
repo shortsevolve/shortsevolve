@@ -1,0 +1,604 @@
+/*! se-lounge.js — 2026-12-31 「○○ 라운지」 공식 명칭 + 40px 별이 상시 구슬(말로 묻기 · 글로 쓰기)
+ *  · 여섯 라운지(+ /logo/view/) 화면 맨 위에 라운지 이름·1줄 소제목·라운지 이동 네비를 그린다 (15개국어)
+ *  · 40px 별이 구슬: 모든 페이지·모든 모달 위(z-index 최상위)에서 상시 노출, 스크롤을 따라다닌다
+ *  · 별이 패널 안에 「🎤 말로 묻기」(Web Speech API) · 「✍️ 글로 쓰기」(기존 입력창) 버튼 주입
+ *  · 라운지 진입 첫인사(1~2줄) 말풍선 · sessionStorage(탭 닫으면 삭제)로 열림 상태·최근 대화만 이어 줌
+ *  · /logo/ 실시간 컬러 스튜디오(se-logo-studio.js)와 색 명령("골드", "파란색" …) 직접 연동
+ *  · 비용 0원: 외부 유료 API 없음 — 브라우저 내장 Web Speech API + DOM/CSS만 사용
+ */
+(function () {
+  'use strict';
+  if (window.SELounge) return;
+
+  var LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi', 'nl'];
+  var SR_LANG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', es: 'es-ES', fr: 'fr-FR', hi: 'hi-IN', de: 'de-DE', ar: 'ar-SA', pt: 'pt-BR', it: 'it-IT', th: 'th-TH', id: 'id-ID', vi: 'vi-VN', nl: 'nl-NL' };
+
+  var L = {
+    ko: { mic: '말로 묻기', type: '글로 쓰기', listening: '듣고 있어요… 말씀해 주세요', nosupport: '이 브라우저에서는 말로 묻기를 쓸 수 없어요. ✍️ 글로 쓰기로 물어봐 주세요.', denied: '마이크를 허용해 주시면 말로 물어볼 수 있어요. ✍️ 글로 쓰기로도 물어볼 수 있어요.', nospeech: '잘 안 들렸어요. 다시 말씀해 주시거나 ✍️ 글로 써 주세요.', verr: '말로 듣기가 잠시 멈췄어요. ✍️ 글로 써 주세요.', navAria: '라운지 이동', cont: '이어서', greet: '안녕하세요, 안내 맡은 별이예요! 여기는 {tag}, {name}이에요. 말로 묻거나 글로 써 주세요!', greetHome: '안녕하세요, 안내 맡은 별이예요! 궁금한 건 말로 묻거나 글로 써 주세요!', greetEtc: '안녕하세요, 안내 맡은 별이예요! 궁금한 건 말로 묻거나 글로 써 주세요!', bead: '안내원 별이에게 묻기',
+      ln: { crystal: ['크리스탈 라운지', '빛나는 15개국어 3D 명함을 만들고 꾸미는 곳'], talk: ['톡 라운지', '24시간 다국어 상담원을 켜 두는 곳'], logo: ['로고 라운지', '내 로고 색깔을 바꾸고 3D 모션까지 보관하는 곳'], friends: ['프렌즈 라운지', 'VIP 이용권으로 신상 3종을 먼저 경험하는 곳'], check: ['리포트 라운지', '내 브랜드·SNS를 한눈에 점검받는 곳'], deals: ['파트너 라운지', '함께 알리고 수익을 나누는 곳'], view: ['로고 라운지 보관함', '내 로고 색을 언제든 다시 바꾸고 고화질 PNG로 받는 곳'] } },
+
+    en: { mic: 'Ask by voice', type: 'Write it down', listening: 'Listening… go ahead', nosupport: 'Voice questions are not available in this browser. Please use ✍️ Write it down.', denied: 'Allow the microphone to ask by voice — or use ✍️ Write it down.', nospeech: "I didn't catch that. Please say it again or use ✍️ Write it down.", verr: 'Voice listening stopped. Please use ✍️ Write it down.', navAria: 'Go to another lounge', cont: 'Continuing', greet: "Hi, I'm Byuri, your guide! This is the {name} — {tag}. Ask by voice or write it down!", greetHome: "Hi, I'm Byuri, your guide! Ask by voice or write it down!", greetEtc: "Hi, I'm Byuri, your guide! Ask by voice or write it down!", bead: 'Ask Byuri, your guide',
+      ln: { crystal: ['Crystal Lounge', 'Where you create and style a shining 15-language 3D digital card'], talk: ['Talk Lounge', 'Where your 24/7 multilingual assistant stays switched on'], logo: ['Logo Lounge', 'Where you recolor your logo and keep its 3D motion'], friends: ['Friends Lounge', 'Where you try all 3 new products first with a VIP pass'], check: ['Report Lounge', 'Where your brand and socials get checked at a glance'], deals: ['Partner Lounge', 'Where we spread the word and share the revenue together'], view: ['Logo Lounge Vault', 'Where you recolor your logo again anytime and download the HD PNG'] } },
+
+    ja: { mic: '声で聞く', type: '文字で書く', listening: '聞き取り中…お話しください', nosupport: 'このブラウザでは音声質問を使えません。✍️ 文字で書く から質問してください。', denied: 'マイクを許可していただくと音声で質問できます。✍️ 文字で書く でも質問できます。', nospeech: 'よく聞こえませんでした。もう一度お話しいただくか、✍️ 文字で書く から質問してください。', verr: '音声の聞き取りが止まりました。✍️ 文字で書く をご利用ください。', navAria: 'ラウンジの移動', cont: '続きから', greet: 'こんにちは、案内役のビョリです！ここは{tag}、{name}です。声でも文字でも聞いてくださいね！', greetHome: 'こんにちは、案内役のビョリです！気になることは声でも文字でも聞いてくださいね！', greetEtc: 'こんにちは、案内役のビョリです！気になることは声でも文字でも聞いてくださいね！', bead: '案内役ビョリに聞く',
+      ln: { crystal: ['クリスタルラウンジ', '輝く15言語の3D名刺を作って飾る場所'], talk: ['トークラウンジ', '24時間多言語スタッフを常にオンにしておく場所'], logo: ['ロゴラウンジ', 'ロゴの色を変えて3Dモーションまで保管する場所'], friends: ['フレンズラウンジ', 'VIPパスで新商品3種をいち早く試せる場所'], check: ['レポートラウンジ', '自社ブランドとSNSをひと目で点検できる場所'], deals: ['パートナーラウンジ', '一緒に広めて収益を分かち合う場所'], view: ['ロゴラウンジ保管庫', 'ロゴの色をいつでも変えて高画質PNGで受け取る場所'] } },
+
+    zh: { mic: '语音提问', type: '打字提问', listening: '正在听…请说', nosupport: '当前浏览器无法使用语音提问。请用 ✍️ 打字提问。', denied: '请允许使用麦克风即可语音提问，也可以用 ✍️ 打字提问。', nospeech: '没听清。请再说一次，或用 ✍️ 打字提问。', verr: '语音识别已停止。请用 ✍️ 打字提问。', navAria: '前往其他会客厅', cont: '接上文', greet: '你好，我是向导 Byuri！这里是{tag}的{name}。可以语音提问，也可以打字哦！', greetHome: '你好，我是向导 Byuri！有疑问可以语音提问，也可以打字哦！', greetEtc: '你好，我是向导 Byuri！有疑问可以语音提问，也可以打字哦！', bead: '向导 Byuri 提问',
+      ln: { crystal: ['水晶会客厅', '制作并装扮闪耀的15种语言3D名片的地方'], talk: ['对话会客厅', '让24小时多语言客服一直在线的地方'], logo: ['标志会客厅', '更换标志颜色并保存3D动效的地方'], friends: ['好友会客厅', '用VIP通行证抢先体验3款新品的地方'], check: ['报告会客厅', '一眼体检您的品牌与社交媒体账号的地方'], deals: ['伙伴会客厅', '一起宣传、一起分收益的地方'], view: ['标志会客厅 · 保管箱', '随时更换标志颜色并领取高清PNG的地方'] } },
+
+    es: { mic: 'Preguntar hablando', type: 'Escribir', listening: 'Escuchando… adelante', nosupport: 'Este navegador no permite preguntar por voz. Usa ✍️ Escribir.', denied: 'Permite el micrófono para preguntar por voz o usa ✍️ Escribir.', nospeech: 'No te escuché bien. Repítelo o usa ✍️ Escribir.', verr: 'El reconocimiento de voz se detuvo. Usa ✍️ Escribir.', navAria: 'Ir a otra sala', cont: 'Continuando', greet: '¡Hola! Soy Byuri, tu guía. Este es la {name}: {tag}. ¡Pregunta hablando o escribiendo!', greetHome: '¡Hola! Soy Byuri, tu guía. ¡Pregunta hablando o escribiendo!', greetEtc: '¡Hola! Soy Byuri, tu guía. ¡Pregunta hablando o escribiendo!', bead: 'Preguntar a Byuri',
+      ln: { crystal: ['Sala Cristal', 'Donde creas y personalizas una brillante tarjeta digital 3D en 15 idiomas'], talk: ['Sala de Chat', 'Donde tu asistente multilingüe 24 h permanece encendido'], logo: ['Sala de Logos', 'Donde cambias el color de tu logo y guardas su animación 3D'], friends: ['Sala de Amigos', 'Donde pruebas primero los 3 productos nuevos con un pase VIP'], check: ['Sala de Informes', 'Donde revisas tu marca y tus redes de un vistazo'], deals: ['Sala de Socios', 'Donde difundimos juntos y compartimos los ingresos'], view: ['Baúl de la Sala de Logos', 'Donde vuelves a cambiar el color de tu logo y descargas el PNG en alta calidad'] } },
+
+    fr: { mic: 'Demander à la voix', type: 'Écrire', listening: 'J’écoute… allez-y', nosupport: 'Ce navigateur ne permet pas les questions vocales. Utilisez ✍️ Écrire.', denied: 'Autorisez le micro pour demander à la voix, ou utilisez ✍️ Écrire.', nospeech: 'Je n’ai pas bien entendu. Répétez ou utilisez ✍️ Écrire.', verr: 'La reconnaissance vocale s’est arrêtée. Utilisez ✍️ Écrire.', navAria: 'Aller à un autre salon', cont: 'Suite', greet: 'Bonjour, je suis Byuri, votre guide ! Voici le {name} — {tag}. Posez votre question à la voix ou par écrit !', greetHome: 'Bonjour, je suis Byuri, votre guide ! Posez votre question à la voix ou par écrit !', greetEtc: 'Bonjour, je suis Byuri, votre guide ! Posez votre question à la voix ou par écrit !', bead: 'Demander à Byuri',
+      ln: { crystal: ['Salon Cristal', 'Là où vous créez et personnalisez une carte de visite 3D éclatante en 15 langues'], talk: ['Salon Discussion', 'Là où votre assistant multilingue 24 h/24 reste allumé'], logo: ['Salon Logo', 'Là où vous changez la couleur de votre logo et gardez son animation 3D'], friends: ['Salon Amis', 'Là où vous essayez d’abord les 3 nouveaux produits avec un pass VIP'], check: ['Salon Rapport', 'Là où votre marque et vos réseaux sociaux sont vérifiés en un coup d’œil'], deals: ['Salon Partenaires', 'Là où nous faisons connaître ensemble et partageons les revenus'], view: ['Coffre du Salon Logo', 'Là où vous changez encore la couleur de votre logo et téléchargez le PNG haute définition'] } },
+
+    hi: { mic: 'बोलकर पूछें', type: 'लिखकर पूछें', listening: 'सुन रही हूँ… बोलिए', nosupport: 'इस ब्राउज़र में आवाज़ से पूछना उपलब्ध नहीं है। ✍️ लिखकर पूछें इस्तेमाल करें।', denied: 'माइक्रोफ़ोन की अनुमति दें तो आवाज़ से पूछ सकते हैं, या ✍️ लिखकर पूछें।', nospeech: 'ठीक से सुनाई नहीं दिया। दोबारा बोलिए या ✍️ लिखकर पूछें।', verr: 'आवाज़ सुनना रुक गया। कृपया ✍️ लिखकर पूछें।', navAria: 'दूसरे लाउंज पर जाएँ', cont: 'आगे', greet: 'नमस्ते, मैं आपकी गाइड ब्युरी हूँ! यह है {name} — {tag}। बोलकर पूछें या लिखकर पूछें!', greetHome: 'नमस्ते, मैं आपकी गाइड ब्युरी हूँ! कुछ भी पूछें — बोलकर या लिखकर!', greetEtc: 'नमस्ते, मैं आपकी गाइड ब्युरी हूँ! कुछ भी पूछें — बोलकर या लिखकर!', bead: 'गाइड ब्युरी से पूछें',
+      ln: { crystal: ['क्रिस्टल लाउंज', 'जहाँ आप चमकदार 15-भाषा वाला 3D डिजिटल कार्ड बनाते और सजाते हैं'], talk: ['टॉक लाउंज', 'जहाँ आपका 24 घंटे का बहुभाषी सहायक हमेशा चालू रहता है'], logo: ['लोगो लाउंज', 'जहाँ आप अपने लोगो का रंग बदलते हैं और उसकी 3D मोशन भी सहेजते हैं'], friends: ['फ्रेंड्स लाउंज', 'जहाँ आप VIP पास से तीनों नए उत्पाद पहले आज़माते हैं'], check: ['रिपोर्ट लाउंज', 'जहाँ आपके ब्रांड और सोशल मीडिया की एक नज़र में जाँच होती है'], deals: ['पार्टनर लाउंज', 'जहाँ हम साथ मिलकर प्रचार करते हैं और आय साझा करते हैं'], view: ['लोगो लाउंज तिजोरी', 'जहाँ आप लोगो का रंग कभी भी बदलकर HD PNG डाउनलोड करते हैं'] } },
+
+    de: { mic: 'Per Sprache fragen', type: 'Schreiben', listening: 'Ich höre zu… sprechen Sie', nosupport: 'Sprachfragen sind in diesem Browser nicht verfügbar. Bitte ✍️ Schreiben nutzen.', denied: 'Bitte das Mikrofon erlauben oder ✍️ Schreiben nutzen.', nospeech: 'Das war nicht klar. Bitte noch einmal sprechen oder ✍️ Schreiben nutzen.', verr: 'Die Spracherkennung wurde beendet. Bitte ✍️ Schreiben nutzen.', navAria: 'Zu einer anderen Lounge wechseln', cont: 'Weiter', greet: 'Hallo, ich bin Byuri, deine Begleitung! Hier ist {name} — {tag}. Frag per Sprache oder schreib es!', greetHome: 'Hallo, ich bin Byuri, deine Begleitung! Frag per Sprache oder schreib es!', greetEtc: 'Hallo, ich bin Byuri, deine Begleitung! Frag per Sprache oder schreib es!', bead: 'Byuri fragen',
+      ln: { crystal: ['Kristall-Lounge', 'Dort erstellst und gestaltest du eine glänzende 3D-Digitalkarte in 15 Sprachen'], talk: ['Talk-Lounge', 'Wo dein mehrsprachiger Assistent rund um die Uhr eingeschaltet bleibt'], logo: ['Logo-Lounge', 'Wo du die Farbe deines Logos änderst und seine 3D-Bewegung aufbewahrst'], friends: ['Friends-Lounge', 'Wo du mit einem VIP-Pass zuerst alle 3 neuen Produkte testest'], check: ['Report-Lounge', 'Wo deine Marke und deine Kanäle auf einen Blick geprüft werden'], deals: ['Partner-Lounge', 'Wo wir gemeinsam bekannt machen und die Einnahmen teilen'], view: ['Logo-Lounge-Tresor', 'Wo du die Farbe deines Logos jederzeit änderst und das HD-PNG herunterlädst'] } },
+
+    ar: { mic: 'اسأل بالصوت', type: 'اكتب سؤالك', listening: 'أستمع… تفضّل', nosupport: 'السؤال الصوتي غير متاح في هذا المتصفح. استخدم ✍️ اكتب سؤالك.', denied: 'اسمح بالمايكروفون لتسأل بالصوت، أو استخدم ✍️ اكتب سؤالك.', nospeech: 'لم أسمع جيدًا. أعد المحاولة أو استخدم ✍️ اكتب سؤالك.', verr: 'توقف الاستماع الصوتي. يرجى استخدام ✍️ اكتب سؤالك.', navAria: 'الانتقال إلى صالة أخرى', cont: 'تكملة', greet: 'مرحبًا، أنا بيوري مرشدتك! هذه {name} — {tag}. اسأل صوتيًا أو اكتب سؤالك!', greetHome: 'مرحبًا، أنا بيوري مرشدتك! اسأل صوتيًا أو اكتب سؤالك!', greetEtc: 'مرحبًا، أنا بيوري مرشدتك! اسأل صوتيًا أو اكتب سؤالك!', bead: 'اسأل المرشدة بيوري',
+      ln: { crystal: ['صالة الكريستال', 'هنا تُنشئ بطاقة رقمية ثلاثية الأبعاد متلألئة بـ15 لغة وتُنسّقها'], talk: ['صالة المحادثة', 'هنا يبقى مساعدك متعدد اللغات على مدار الساعة قيد التشغيل'], logo: ['صالة الشعار', 'هنا تغيّر لون شعارك وتحفظ حركته ثلاثية الأبعاد'], friends: ['صالة الأصدقاء', 'هنا تجرّب المنتجات الثلاثة الجديدة أولًا ببطاقة VIP'], check: ['صالة التقرير', 'هنا تُفحص علامتك التجارية وحساباتك في لمحة'], deals: ['صالة الشركاء', 'هنا نُعرّف معًا ونتقاسم الأرباح'], view: ['خزانة صالة الشعار', 'هنا تغيّر لون شعارك وقتما تشاء وتحمّل PNG بجودة عالية'] } },
+
+    pt: { mic: 'Perguntar por voz', type: 'Escrever', listening: 'Ouvindo… pode falar', nosupport: 'Este navegador não permite perguntas por voz. Use ✍️ Escrever.', denied: 'Permita o microfone para perguntar por voz ou use ✍️ Escrever.', nospeech: 'Não ouvi bem. Repita ou use ✍️ Escrever.', verr: 'O reconhecimento de voz parou. Use ✍️ Escrever.', navAria: 'Ir para outra sala', cont: 'Continuando', greet: 'Olá, sou a Byuri, sua guia! Aqui é {name} — {tag}. Pergunte por voz ou por escrito!', greetHome: 'Olá, sou a Byuri, sua guia! Pergunte por voz ou por escrito!', greetEtc: 'Olá, sou a Byuri, sua guia! Pergunte por voz ou por escrito!', bead: 'Perguntar à Byuri',
+      ln: { crystal: ['Sala Cristal', 'Onde você cria e personaliza um cartão digital 3D brilhante em 15 idiomas'], talk: ['Sala de Conversa', 'Onde seu atendente multilíngue 24 h fica sempre ligado'], logo: ['Sala do Logo', 'Onde você troca a cor do seu logo e guarda sua animação 3D'], friends: ['Sala dos Amigos', 'Onde você experimenta primeiro os 3 produtos novos com um passe VIP'], check: ['Sala do Relatório', 'Onde sua marca e suas redes são verificadas de relance'], deals: ['Sala dos Parceiros', 'Onde divulgamos juntos e compartilhamos a receita'], view: ['Cofre da Sala do Logo', 'Onde você troca a cor do logo de novo e baixa o PNG em alta qualidade'] } },
+
+    it: { mic: 'Chiedi a voce', type: 'Scrivi', listening: 'Sto ascoltando… dimmi', nosupport: 'In questo browser le domande vocali non sono disponibili. Usa ✍️ Scrivi.', denied: 'Consenti il microfono per chiedere a voce, oppure usa ✍️ Scrivi.', nospeech: 'Non ho sentito bene. Ripeti o usa ✍️ Scrivi.', verr: 'Il riconoscimento vocale si è fermato. Usa ✍️ Scrivi.', navAria: 'Vai a un’altra lounge', cont: 'Continua', greet: 'Ciao, sono Byuri, la tua guida! Questa è la {name} — {tag}. Chiedi a voce o scrivendo!', greetHome: 'Ciao, sono Byuri, la tua guida! Chiedi a voce o scrivendo!', greetEtc: 'Ciao, sono Byuri, la tua guida! Chiedi a voce o scrivendo!', bead: 'Chiedi a Byuri',
+      ln: { crystal: ['Lounge Cristallo', 'Dove crei e personalizzi un brillante biglietto da visita digitale 3D in 15 lingue'], talk: ['Lounge Chat', 'Dove il tuo assistente multilingue 24 ore su 24 resta acceso'], logo: ['Lounge Logo', 'Dove cambi il colore del tuo logo e conservi la sua animazione 3D'], friends: ['Lounge Amici', 'Dove provi prima i 3 nuovi prodotti con un pass VIP'], check: ['Lounge Report', 'Dove il tuo brand e i tuoi social vengono controllati a colpo d’occhio'], deals: ['Lounge Partner', 'Dove facciamo conoscere insieme e condividiamo i ricavi'], view: ['Cassaforte del Lounge Logo', 'Dove cambi di nuovo il colore del logo e scarichi il PNG ad alta qualità'] } },
+
+    th: { mic: 'ถามด้วยเสียง', type: 'พิมพ์ถาม', listening: 'กำลังฟัง… พูดได้เลย', nosupport: 'เบราว์เซอร์นี้ใช้การถามด้วยเสียงไม่ได้ กรุณาใช้ ✍️ พิมพ์ถาม', denied: 'อนุญาตไมโครโฟนเพื่อถามด้วยเสียง หรือใช้ ✍️ พิมพ์ถาม', nospeech: 'ฟังไม่ชัดค่ะ ลองพูดอีกครั้งหรือใช้ ✍️ พิมพ์ถาม', verr: 'การฟังเสียงหยุดไปแล้ว กรุณาใช้ ✍️ พิมพ์ถาม', navAria: 'ไปเลานจ์อื่น', cont: 'ต่อจากเดิม', greet: 'สวัสดี ฉันคือบยูรี ไกด์ของคุณ! นี่คือ {name} — {tag} ถามด้วยเสียงหรือพิมพ์ก็ได้!', greetHome: 'สวัสดี ฉันคือบยูรี ไกด์ของคุณ! ถามด้วยเสียงหรือพิมพ์ก็ได้!', greetEtc: 'สวัสดี ฉันคือบยูรี ไกด์ของคุณ! ถามด้วยเสียงหรือพิมพ์ก็ได้!', bead: 'ถามไกด์บยูรี',
+      ln: { crystal: ['คริสตัลเลานจ์', 'ที่สำหรับสร้างและตกแต่งนามบัตรดิจิทัล 3D 15 ภาษาให้เปล่งประกาย'], talk: ['ทอล์กเลานจ์', 'ที่ที่ผู้ช่วยหลายภาษาของคุณเปิดตลอด 24 ชั่วโมง'], logo: ['โลโก้เลานจ์', 'ที่สำหรับเปลี่ยนสีโลโก้และเก็บเอฟเฟกต์ 3D ไว้'], friends: ['เฟรนด์สเลานจ์', 'ที่สำหรับลองสินค้าใหม่ทั้ง 3 อย่างก่อนใครด้วยบัตร VIP'], check: ['รีพอร์ตเลานจ์', 'ที่สำหรับตรวจแบรนด์และโซเชียลของคุณได้ในพริบตา'], deals: ['พาร์ตเนอร์เลานจ์', 'ที่สำหรับช่วยกันบอกต่อและแบ่งรายได้'], view: ['ตู้เก็บโลโก้เลานจ์', 'ที่สำหรับเปลี่ยนสีโลโก้อีกครั้งและดาวน์โหลด PNG คุณภาพสูง'] } },
+
+    id: { mic: 'Tanya dengan suara', type: 'Tulis saja', listening: 'Mendengarkan… silakan', nosupport: 'Browser ini tidak mendukung pertanyaan suara. Gunakan ✍️ Tulis saja.', denied: 'Izinkan mikrofon untuk bertanya dengan suara, atau gunakan ✍️ Tulis saja.', nospeech: 'Kurang terdengar. Coba ulangi atau gunakan ✍️ Tulis saja.', verr: 'Pendengaran suara berhenti. Gunakan ✍️ Tulis saja.', navAria: 'Pindah ke lounge lain', cont: 'Lanjutan', greet: 'Halo, saya Byuri, pemandu Anda! Ini {name} — {tag}. Tanya dengan suara atau tulis saja!', greetHome: 'Halo, saya Byuri, pemandu Anda! Tanya dengan suara atau tulis saja!', greetEtc: 'Halo, saya Byuri, pemandu Anda! Tanya dengan suara atau tulis saja!', bead: 'Tanya pemandu Byuri',
+      ln: { crystal: ['Lounge Kristal', 'Tempat membuat dan menghias kartu nama digital 3D 15 bahasa yang berkilau'], talk: ['Lounge Obrolan', 'Tempat asisten multibahasa 24 jam Anda selalu menyala'], logo: ['Lounge Logo', 'Tempat mengganti warna logo dan menyimpan animasi 3D-nya'], friends: ['Lounge Teman', 'Tempat mencoba ketiga produk baru lebih dulu dengan pas VIP'], check: ['Lounge Laporan', 'Tempat merek dan media sosial Anda diperiksa sekilas'], deals: ['Lounge Mitra', 'Tempat bersama memperkenalkan dan berbagi pendapatan'], view: ['Brankas Lounge Logo', 'Tempat mengganti warna logo lagi dan mengunduh PNG berkualitas tinggi'] } },
+
+    vi: { mic: 'Hỏi bằng giọng nói', type: 'Viết câu hỏi', listening: 'Đang nghe… mời bạn nói', nosupport: 'Trình duyệt này không hỗ trợ hỏi bằng giọng nói. Hãy dùng ✍️ Viết câu hỏi.', denied: 'Hãy cho phép micro để hỏi bằng giọng nói, hoặc dùng ✍️ Viết câu hỏi.', nospeech: 'Chưa nghe rõ. Hãy nói lại hoặc dùng ✍️ Viết câu hỏi.', verr: 'Nhận giọng nói đã dừng. Hãy dùng ✍️ Viết câu hỏi.', navAria: 'Chuyển sang phòng chờ khác', cont: 'Tiếp tục', greet: 'Xin chào, tôi là Byuri, hướng dẫn viên của bạn! Đây là {name} — {tag}. Hỏi bằng giọng nói hoặc viết ra nhé!', greetHome: 'Xin chào, tôi là Byuri, hướng dẫn viên của bạn! Hỏi bằng giọng nói hoặc viết ra nhé!', greetEtc: 'Xin chào, tôi là Byuri, hướng dẫn viên của bạn! Hỏi bằng giọng nói hoặc viết ra nhé!', bead: 'Hỏi hướng dẫn viên Byuri',
+      ln: { crystal: ['Phòng chờ Pha lê', 'Nơi bạn tạo và trang trí danh thiếp số 3D 15 ngôn ngữ lấp lánh'], talk: ['Phòng chờ Trò chuyện', 'Nơi trợ lý đa ngôn ngữ 24/7 của bạn luôn bật'], logo: ['Phòng chờ Logo', 'Nơi bạn đổi màu logo và lưu cả chuyển động 3D'], friends: ['Phòng chờ Bạn bè', 'Nơi bạn trải nghiệm trước cả 3 sản phẩm mới bằng thẻ VIP'], check: ['Phòng chờ Báo cáo', 'Nơi thương hiệu và mạng xã hội của bạn được kiểm tra trong nháy mắt'], deals: ['Phòng chờ Đối tác', 'Nơi cùng lan tỏa và chia sẻ doanh thu'], view: ['Kho Phòng chờ Logo', 'Nơi bạn đổi lại màu logo và tải PNG chất lượng cao'] } },
+
+    nl: { mic: 'Vraag met je stem', type: 'Typ het', listening: 'Ik luister… ga je gang', nosupport: 'Spraakvragen werken niet in deze browser. Gebruik ✍️ Typ het.', denied: 'Sta de microfoon toe om met je stem te vragen, of gebruik ✍️ Typ het.', nospeech: 'Dat verstond ik niet. Zeg het nog eens of gebruik ✍️ Typ het.', verr: 'Spraakherkenning is gestopt. Gebruik ✍️ Typ het.', navAria: 'Naar een andere lounge', cont: 'Verder', greet: 'Hoi, ik ben Byuri, je gids! Dit is de {name} — {tag}. Vraag het met je stem of typ het!', greetHome: 'Hoi, ik ben Byuri, je gids! Vraag het met je stem of typ het!', greetEtc: 'Hoi, ik ben Byuri, je gids! Vraag het met je stem of typ het!', bead: 'Byuri vragen',
+      ln: { crystal: ['Kristal Lounge', 'Waar je een glanzende 3D-digitale kaart in 15 talen maakt en aankleedt'], talk: ['Talk Lounge', 'Waar je meertalige assistent 24/7 aan blijft staan'], logo: ['Logo Lounge', 'Waar je de kleur van je logo verandert en de 3D-beweging bewaart'], friends: ['Friends Lounge', 'Waar je met een VIP-pas als eerste alle 3 nieuwe producten probeert'], check: ['Rapport Lounge', 'Waar je merk en socials in één oogopslag worden doorgelicht'], deals: ['Partner Lounge', 'Waar we samen bekendheid geven en de opbrengst delen'], view: ['Kluis van de Logo Lounge', 'Waar je de kleur van je logo opnieuw kiest en de HD-PNG downloadt'] } }
+  };
+
+  /* 톡 라운지 상단 VIP 안내 바 — 「0원 선물」 예전 표현을 「VIP 이용권」 톤으로 (15개국어) */
+  var VIP_LINK = {
+    ko: '🎟️ VIP 이용권 · 내 채팅 링크 바로 발급받기',
+    en: '🎟️ VIP pass · Get my chat link instantly',
+    ja: '🎟️ VIPパス · マイチャットリンクをすぐ発行',
+    zh: '🎟️ VIP通行证 · 立即领取我的聊天链接',
+    es: '🎟️ Pase VIP · Obtener mi enlace de chat al instante',
+    fr: '🎟️ Pass VIP · Obtenir mon lien de chat immédiatement',
+    hi: '🎟️ VIP पास · मेरा चैट लिंक तुरंत पाएँ',
+    de: '🎟️ VIP-Pass · Meinen Chat-Link sofort erhalten',
+    ar: '🎟️ بطاقة VIP · احصل على رابط محادثتي فورًا',
+    pt: '🎟️ Passe VIP · Receber meu link de chat na hora',
+    it: '🎟️ Pass VIP · Ottieni subito il link della mia chat',
+    th: '🎟️ บัตร VIP · รับลิงก์แชทของฉันทันที',
+    id: '🎟️ Pas VIP · Dapatkan tautan obrolan saya sekarang',
+    vi: '🎟️ Thẻ VIP · Nhận ngay liên kết trò chuyện của tôi',
+    nl: '🎟️ VIP-pas · Ontvang direct mijn chatlink'
+  };
+
+  /* 정문(/) 상단 연말 행사 1줄 배너 — /friends/ 연결 (15개국어) */
+  var HOME_BANNER = {
+    ko: '🎁 연말 「친구」 VIP 이용권 — 오늘 자정(12/31)까지 신상 3종 모두 0원 · 프렌즈 라운지 →',
+    en: '🎁 Year-end “Friend” VIP pass — all 3 new products ₩0 until midnight tonight (12/31) · Friends Lounge →',
+    ja: '🎁 年末「友達」VIPパス — 今日の深夜0時(12/31)まで新商品3種すべて0円 · フレンズラウンジ →',
+    zh: '🎁 年末「好友」VIP通行证 — 今晚午夜(12/31)前 3 款新品全部 0 元 · 好友会客厅 →',
+    es: '🎁 Pase VIP «Amigo» de fin de año — los 3 productos nuevos a ₩0 hasta la medianoche de hoy (31/12) · Sala de Amigos →',
+    fr: '🎁 Pass VIP « Ami » de fin d’année — les 3 nouveaux produits à 0 ₩ jusqu’à minuit ce soir (31/12) · Salon Amis →',
+    hi: '🎁 साल के अंत का “दोस्त” VIP पास — आज आधी रात (12/31) तक तीनों नए उत्पाद ₩0 · फ्रेंड्स लाउंज →',
+    de: '🎁 Jahresend-„Freunde“-VIP-Pass — alle 3 neuen Produkte ₩0 bis heute Mitternacht (31.12.) · Friends-Lounge →',
+    ar: '🎁 بطاقة VIP «صديق» لنهاية العام — المنتجات الثلاثة الجديدة بـ0 وون حتى منتصف ليلة اليوم (31/12) · صالة الأصدقاء →',
+    pt: '🎁 Passe VIP “Amigo” de fim de ano — os 3 produtos novos por ₩0 até a meia-noite de hoje (31/12) · Sala dos Amigos →',
+    it: '🎁 Pass VIP “Amico” di fine anno — tutti e 3 i nuovi prodotti a ₩0 fino alla mezzanotte di oggi (31/12) · Lounge Amici →',
+    th: '🎁 บัตร VIP “เพื่อน” สิ้นปี — สินค้าใหม่ทั้ง 3 อย่าง ₩0 ถึงเที่ยงคืนวันนี้ (31/12) · เฟรนด์สเลานจ์ →',
+    id: '🎁 Pas VIP “Teman” akhir tahun — ketiga produk baru ₩0 hingga tengah malam nanti (31/12) · Lounge Teman →',
+    vi: '🎁 Thẻ VIP “Bạn bè” cuối năm — cả 3 sản phẩm mới đều ₩0 đến nửa đêm hôm nay (31/12) · Phòng chờ Bạn bè →',
+    nl: '🎁 Eindejaars-„Vrienden“-VIP-pas — alle 3 nieuwe producten ₩0 tot middernacht vannacht (31/12) · Friends Lounge →'
+  };
+
+  var EMO = { crystal: '💎', talk: '💬', logo: '✨', friends: '🎁', check: '🔎', deals: '🤝', view: '🗂️' };
+  var NAV = ['crystal', 'talk', 'logo', 'friends', 'check', 'deals'];
+  var NAVPATH = { crystal: '/crystal/', talk: '/talk/', logo: '/logo/', friends: '/friends/', check: '/check/', deals: '/deals/' };
+
+  function curLang() {
+    var l = String(document.documentElement.getAttribute('lang') || 'ko').toLowerCase().slice(0, 2);
+    if (L[l]) return l;
+    try { var m = String(localStorage.getItem('se_lang_manual') || localStorage.getItem('se_logo_lang') || localStorage.getItem('se_live_lang') || '').slice(0, 2).toLowerCase(); if (L[m]) return m; } catch (e) {}
+    return 'ko';
+  }
+  function T() { return L[curLang()] || L.ko; }
+
+  function loungeOf() {
+    var p = (location.pathname || '/').toLowerCase();
+    if (/^\/crystal(\/|$)/.test(p)) return 'crystal';
+    if (/^\/talk(\/|$)/.test(p)) return 'talk';
+    if (/^\/logo\/view(\/|$)/.test(p)) return 'view';
+    if (/^\/logo(\/|$)/.test(p)) return 'logo';
+    if (/^\/friends(\/|$)/.test(p)) return 'friends';
+    if (/^\/check(\/|$)/.test(p)) return 'check';
+    if (/^\/deals(\/|$)/.test(p)) return 'deals';
+    if (p === '/' || p === '/index.html') return 'home';
+    return 'other';
+  }
+  var LOUNGE = loungeOf();
+
+  /* ─────────────────────────── CSS ─────────────────────────── */
+  var CSS = [
+    'html body #sechatRoot.sechat-root{z-index:2147483200 !important}',
+    'html body .sechat-panel{z-index:2147483300 !important}',
+    'html body .sechat-root .sechat-fab{z-index:2147483290 !important}',
+    'html body .sechat-root .sechat-fab,html body .sechat-root .sechat-nudge{display:none !important}',
+    'html body .sechat-nudge{z-index:2147483280 !important}',
+    /* ── 40px 별이 구슬 ── */
+    '.sel-bead{position:fixed !important;right:12px;bottom:calc(var(--sel-bead-b,16px) + env(safe-area-inset-bottom,0px));width:40px;height:40px;min-width:40px;min-height:40px;max-width:40px;max-height:40px;padding:0;margin:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);cursor:pointer;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:conic-gradient(from 205deg,#0FD6B4,#2BA8F5 32%,#6C63FF 62%,#12C9A6 100%);box-shadow:0 8px 20px rgba(8,40,60,.34),0 2px 6px rgba(8,40,60,.22);-webkit-tap-highlight-color:transparent;transition:transform .16s ease,box-shadow .16s ease;overflow:hidden}',
+    '.sel-bead:hover{transform:scale(1.07)}',
+    '.sel-bead:active{transform:scale(.94)}',
+    '.sel-bead:focus-visible{outline:3px solid #16a34a;outline-offset:2px}',
+    '.sel-bead svg{width:26px;height:26px;display:block;pointer-events:none}',
+    '.sel-bead::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -6px 10px rgba(0,0,0,.14);pointer-events:none}',
+    '.sel-bead.is-open{box-shadow:0 0 0 3px rgba(15,214,180,.45),0 8px 20px rgba(8,40,60,.34)}',
+    /* ── 별이 말풍선 ── */
+    '.sel-say{position:fixed;right:10px;bottom:calc(var(--sel-bead-b,16px) + 50px + env(safe-area-inset-bottom,0px));max-width:min(268px,calc(100vw - 76px));padding:10px 12px;border-radius:16px 16px 4px 16px;background:#ffffff;color:#0D211B;font:600 13px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;box-shadow:0 12px 30px rgba(8,40,60,.22),0 2px 6px rgba(8,40,60,.12);border:1px solid rgba(13,33,27,.08);z-index:2147483599;word-break:keep-all;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .2s ease,transform .2s ease;pointer-events:none;text-align:start}',
+    '.sel-say.on{opacity:1;transform:none;pointer-events:auto}',
+    'html[dir="rtl"] .sel-say{right:auto;left:10px;border-radius:16px 16px 16px 4px;text-align:right}',
+    /* ── 라운지 머리글 ── */
+    '.sel-lounge{position:relative;margin:0 0 12px;padding:12px 14px 10px;border-radius:16px;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.22);color:inherit;font-family:inherit;text-align:start}',
+    '.sel-lounge-kick{margin:0 0 2px;font-size:10.5px;letter-spacing:.16em;font-weight:800;opacity:.62;text-transform:uppercase}',
+    '.sel-lounge-name{margin:0;font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.01em}',
+    '.sel-lounge-name .em{font-style:normal;margin-inline-end:4px}',
+    '.sel-lounge-sub{margin:3px 0 0;font-size:13px;line-height:1.45;font-weight:600;opacity:.82;word-break:keep-all}',
+    '.sel-nav{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}',
+    '.sel-nav::-webkit-scrollbar{display:none}',
+    '.sel-nav a{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;border:1px solid rgba(127,127,127,.28);background:rgba(127,127,127,.08);color:inherit;text-decoration:none;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}',
+    '.sel-nav a[aria-current="page"]{background:linear-gradient(135deg,#0FD6B4,#2BA8F5 55%,#6C63FF);color:#fff;border-color:transparent}',
+    '.sel-lounge--slim{margin:0;border-radius:0;border:0;border-bottom:1px solid rgba(127,127,127,.22);padding:7px 12px 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(127,127,127,.07)}',
+    '.sel-lounge--slim .sel-lounge-name{font-size:14.5px}',
+    '.sel-lounge--slim .sel-lounge-sub{font-size:11.5px;margin:0;opacity:.78}',
+    '.sel-lounge--slim .sel-lounge-kick{display:none}',
+    /* ── 별이 패널 안 말로 묻기·글로 쓰기 ── */
+    '.sel-voice{display:flex;gap:8px;padding:8px 10px 2px;background:transparent}',
+    '.sel-vbtn{flex:1 1 0;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 8px;border-radius:999px;border:1px solid rgba(127,127,127,.28);background:rgba(127,127,127,.09);color:inherit;font:800 13.5px/1.2 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;letter-spacing:-.01em;transition:transform .12s ease,background .15s ease}',
+    '.sel-vbtn b{font-weight:800}',
+    '.sel-vbtn:active{transform:scale(.97)}',
+    '.sel-vbtn-mic{background:linear-gradient(135deg,rgba(15,214,180,.20),rgba(43,168,245,.20) 55%,rgba(108,99,255,.20));border-color:rgba(43,168,245,.35)}',
+    '.sel-vbtn-mic[aria-pressed="true"]{background:linear-gradient(135deg,#0FD6B4,#2BA8F5 60%,#6C63FF);color:#fff;border-color:transparent;animation:selpulse 1.1s ease-in-out infinite}',
+    '@keyframes selpulse{0%,100%{box-shadow:0 0 0 0 rgba(15,214,180,.45)}50%{box-shadow:0 0 0 6px rgba(15,214,180,0)}}',
+    '.sel-tip{padding:2px 12px 4px;font:600 12px/1.45 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;color:#b45309;background:transparent}',
+    '.sel-tip:empty{display:none}',
+    '.sel-cont{margin:0 0 8px;padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12);font:600 12px/1.45 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;opacity:.85;word-break:break-word}',
+    '@media (max-width:768px){ .sel-lounge-name{font-size:18px} .sel-lounge-sub{font-size:12.5px} .sel-nav a{font-size:11.5px;padding:5px 9px} }',
+    '@media (prefers-reduced-motion:reduce){ .sel-bead,.sel-say,.sel-vbtn{transition:none} .sel-vbtn-mic[aria-pressed="true"]{animation:none} }',
+    /* ── 2026-12-31 긴급: 상단 4색 테마 구슬(오브) 전 페이지 40px × 40px 강제 통일 ── */
+    'html[lang] body .thbtn.thbtn,html[lang] body .tswatch.tswatch,html[lang] body .se-thbar--beads .se-thbtn.se-thbtn,html[lang] body .se-thbar .se-thbtn.se-thbtn[data-se-theme-btn]{box-sizing:border-box !important;width:40px !important;height:40px !important;min-width:40px !important;min-height:40px !important;max-width:40px !important;max-height:40px !important;flex:0 0 40px !important;padding:0 !important;margin:0 !important;transform:none !important}',
+    'html[lang] body .thbtn.thbtn:hover,html[lang] body .thbtn.thbtn:active,html[lang] body .tswatch.tswatch:hover,html[lang] body .tswatch.tswatch:active,html[lang] body .se-thbar--beads .se-thbtn.se-thbtn:hover,html[lang] body .se-thbar--beads .se-thbtn.se-thbtn:active{transform:none !important}',
+    'html[lang] body .thpill{padding:4px 9px !important;gap:8px !important}',
+    'html[lang] body .thpill .thbtn.thbtn:focus-visible,html[lang] body .tswatch.tswatch:focus-visible{outline-offset:1px !important}',
+    /* ── 정문(/) 연말 행사 1줄 배너 ── */
+    '.sel-hbanner{display:block;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#FFF3CE,#FFE29A);color:#5B4408;font:800 13px/1.45 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;text-decoration:none;text-align:center;word-break:keep-all;box-shadow:0 6px 18px rgba(120,90,10,.16);border:1px solid rgba(190,150,40,.35)}',
+    '.sel-hbanner:active{transform:scale(.99)}',
+    /* 별이 패널을 열면 40px 구슬 위로 패널을 올린다 — 구슬이 보내기 버튼을 가리지 않게 */
+    'html body #sechatRoot:has(#sechatFab[aria-expanded="true"]) .sechat-panel{bottom:calc(var(--sel-bead-b,16px) + 46px) !important;max-height:calc(100dvh - var(--sel-bead-b,16px) - 64px) !important}',
+    'html body #sechatRoot:has(#sechatFab[aria-expanded="true"]) .sechat-nudge{display:none !important}'
+  ].join('\n');
+
+  function injectCss() {
+    if (document.getElementById('seLoungeCss')) return;
+    var s = document.createElement('style'); s.id = 'seLoungeCss'; s.textContent = CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  /* ─────────────────────────── 40px 별이 구슬 ─────────────────────────── */
+  var ORB_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="selOrbG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#E8F7FF" stop-opacity=".86"/></linearGradient></defs><path d="M24 9.5c6.4 0 11.6 4.4 11.6 10.4 0 5.2-3.6 8.6-7.7 10.1-1.7.6-3.1 1-3.1 2.4v1.9c0 .8-.5 1.2-1.3 1.2h-4.2c-.8 0-1.3-.4-1.3-1.2v-2c0-1.2-.7-2.1-1.9-2.7-3.5-1.8-5.5-4.7-5.5-8.6C10.6 14.1 16.4 9.5 24 9.5Z" fill="url(#selOrbG)"/><circle cx="19.3" cy="19.2" r="2.5" fill="#0E3140"/><circle cx="28.7" cy="19.2" r="2.5" fill="#0E3140"/><path d="M20.2 24.2c1.2 1.3 2.5 1.9 3.8 1.9s2.6-.6 3.8-1.9" fill="none" stroke="#0E3140" stroke-width="1.7" stroke-linecap="round"/><path d="M35.2 9.4l1.1 2.6 2.6 1.1-2.6 1.1-1.1 2.6-1.1-2.6-2.6-1.1 2.6-1.1 1.1-2.6Z" fill="#fff"/></svg>';
+
+  function makeBead() {
+    if (document.getElementById('selBead')) return document.getElementById('selBead');
+    var b = document.createElement('button');
+    b.id = 'selBead'; b.type = 'button'; b.className = 'sel-bead'; b.setAttribute('aria-controls', 'sechatPanel');
+    b.innerHTML = ORB_SVG;
+    b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); togglePanel(); });
+    document.body.appendChild(b);
+    return b;
+  }
+
+  /* 별이 말풍선(첫인사·안내) */
+  var sayTimer = null;
+  function sayEl() {
+    var el = document.getElementById('selSay');
+    if (!el) { el = document.createElement('div'); el.id = 'selSay'; el.className = 'sel-say'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); el.addEventListener('click', function () { hideSay(); }); }
+    return el;
+  }
+  function say(text, ms) {
+    if (!text) return;
+    /* 패널이 열려 있으면 말풍선 대신 패널 안 안내줄에 보여 준다 */
+    if (isPanelOpen()) { setTip(text); if (sayTimer) clearTimeout(sayTimer); sayTimer = setTimeout(function () { var t = document.getElementById('selTip'); if (t && t.textContent === text) setTip(''); }, ms || 7000); return; }
+    var el = sayEl(); el.textContent = text; el.classList.add('on');
+    if (sayTimer) clearTimeout(sayTimer);
+    sayTimer = setTimeout(hideSay, ms || 7000);
+  }
+  function hideSay() { var el = document.getElementById('selSay'); if (el) el.classList.remove('on'); if (sayTimer) { clearTimeout(sayTimer); sayTimer = null; } }
+
+  /* 구슬이 하단 입력 바·버튼을 가리지 않도록 안전 위치 계산 */
+  var lastB = -1;
+  function calcBeadBottom() {
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var vw = window.innerWidth || 390;
+    var off = 16;
+    var sel = '.ft,[class*="paybar"],[class*="payhint"],[class*="vipbar"],[class*="brandbar"],[class*="ambbar"],[class*="composer"],[class*="bottom-bar"],[class*="bottombar"]';
+    var list = document.querySelectorAll(sel);
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i], cs;
+      try { cs = getComputedStyle(el); } catch (e) { continue; }
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
+      var r = el.getBoundingClientRect();
+      if (r.height < 24 || r.width < vw * 0.4) continue;
+      if (r.bottom >= vh - 4 && r.top > vh - 260) off = Math.max(off, vh - r.top + 10);
+      else if (cs.position === 'fixed' && r.bottom >= vh - 4) off = Math.max(off, vh - r.top + 10);
+    }
+    if (LOUNGE === 'talk' && vw <= 768) off = Math.max(off, 92);   /* 390px 모바일: 우측 하단 보내기 버튼 바로 위 */
+    return Math.round(off);
+  }
+  function applyBeadBottom() {
+    var b = calcBeadBottom();
+    if (b === lastB) return;
+    lastB = b;
+    document.documentElement.style.setProperty('--sel-bead-b', b + 'px');
+  }
+
+  /* ─────────────────────────── 별이 패널 열기/닫기 ─────────────────────────── */
+  function fab() { return document.getElementById('sechatFab'); }
+  function panel() { return document.getElementById('sechatPanel'); }
+  function isPanelOpen() {
+    var p = panel();
+    if (!p) return false;
+    try { var cs = getComputedStyle(p); return cs.display !== 'none' && cs.visibility !== 'hidden' && p.getBoundingClientRect().width > 10; } catch (e) { return false; }
+  }
+  function openPanel() {
+    if (isPanelOpen()) return true;
+    var f = fab(); if (!f) return false;
+    try { f.click(); } catch (e) { return false; }
+    return true;
+  }
+  function closePanel() {
+    var c = document.querySelector('#sechatPanel .sechat-close');
+    if (c) { try { c.click(); } catch (e) {} }
+  }
+  function togglePanel() {
+    if (isPanelOpen()) closePanel(); else { hideSay(); openPanel(); }
+  }
+  function focusInput() {
+    var inp = document.getElementById('sechatInput');
+    if (inp) { try { inp.focus(); inp.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+    return inp;
+  }
+
+  /* sessionStorage — 탭을 닫으면 사라지는 최소 상태만(개인정보 저장 0건) */
+  var SS = {
+    get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* 최근 대화 1건만 이어서 보여 주기 */
+  function snapshotLast() {
+    try {
+      var msgs = document.querySelectorAll('#sechatBody .sechat-msg');
+      if (!msgs.length) return;
+      var last = msgs[msgs.length - 1], prev = msgs.length > 1 ? msgs[msgs.length - 2] : null;
+      var q = prev ? String(prev.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 70) : '';
+      var a = String(last.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+      if (!a) return;
+      SS.set('sel_last', JSON.stringify({ q: q, a: a }));
+    } catch (e) {}
+  }
+  function paintContinuity() {
+    var raw = SS.get('sel_last'); if (!raw) return;
+    var body = document.getElementById('sechatBody'); if (!body || body.querySelector('.sel-cont')) return;
+    var o; try { o = JSON.parse(raw); } catch (e) { return; }
+    if (!o || !o.a) return;
+    var d = document.createElement('div'); d.className = 'sel-cont';
+    d.textContent = '↺ ' + T().cont + ' — ' + (o.q ? ('“' + o.q + '” ') : '') + '→ ' + o.a;
+    body.insertBefore(d, body.firstChild);
+  }
+
+  /* ─────────────────────────── 라운지 머리글 ─────────────────────────── */
+  function paintLoungeHead() {
+    paintHomeBanner();
+    if (LOUNGE === 'home' || LOUNGE === 'other') return;
+    var d = T(); var ln = d.ln[LOUNGE]; if (!ln) return;
+    var el = document.getElementById('seLoungeHead');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'seLoungeHead';
+      el.className = 'sel-lounge' + (LOUNGE === 'talk' ? ' sel-lounge--slim' : '');
+      el.setAttribute('data-lounge', LOUNGE);
+      var inside = false;
+      if (LOUNGE === 'talk') {
+        var cv = document.getElementById('chatView');
+        if (cv) { cv.insertBefore(el, cv.firstChild); inside = true; }
+      }
+      if (!inside) {
+        var m = document.querySelector('main');
+        if (m) { m.insertBefore(el, m.firstChild); inside = true; }
+      }
+      if (!inside) { return; }
+    }
+    var nav = '';
+    if (LOUNGE !== 'talk') {
+      nav = '<nav class="sel-nav" aria-label="' + esc(d.navAria) + '">';
+      for (var i = 0; i < NAV.length; i++) {
+        var k = NAV[i], nm = (d.ln[k] || [])[0] || k;
+        var cur = (LOUNGE === k || (LOUNGE === 'view' && k === 'logo')) ? ' aria-current="page"' : '';
+        nav += '<a href="' + NAVPATH[k] + '"' + cur + '>' + EMO[k] + ' ' + esc(nm) + '</a>';
+      }
+      nav += '</nav>';
+    }
+    el.innerHTML = '<p class="sel-lounge-kick">SHORTS EVOLVE · LOUNGE</p>' +
+      '<p class="sel-lounge-name"><span class="em" aria-hidden="true">' + EMO[LOUNGE] + '</span>' + esc(ln[0]) + '</p>' +
+      '<p class="sel-lounge-sub">' + esc(ln[1]) + '</p>' + nav;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  /* ─────────────────────────── 별이 패널 버튼 2개 주입 ─────────────────────────── */
+  function injectVoiceBar() {
+    var foot = document.querySelector('#sechatPanel .sechat-foot');
+    if (!foot) return;
+    if (document.getElementById('selVoice')) { paintVoiceBar(); return; }
+    var bar = document.createElement('div'); bar.className = 'sel-voice'; bar.id = 'selVoice'; bar.setAttribute('role', 'group');
+    bar.innerHTML = '<button type="button" class="sel-vbtn sel-vbtn-mic" id="selMicBtn" aria-pressed="false"><span aria-hidden="true">🎤</span> <b></b></button>' +
+                    '<button type="button" class="sel-vbtn sel-vbtn-type" id="selTypeBtn"><span aria-hidden="true">✍️</span> <b></b></button>';
+    var tip = document.createElement('div'); tip.className = 'sel-tip'; tip.id = 'selTip'; tip.setAttribute('role', 'status'); tip.setAttribute('aria-live', 'polite');
+    foot.insertBefore(tip, foot.firstChild);
+    foot.insertBefore(bar, foot.firstChild);
+    paintVoiceBar();
+    bar.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (!t) return;
+      if (t.id === 'selMicBtn') startVoice(); else { stopVoice(); setTip(''); focusInput(); }
+    });
+  }
+  function paintVoiceBar() {
+    var d = T();
+    var m = document.getElementById('selMicBtn'), ty = document.getElementById('selTypeBtn');
+    if (m) { m.querySelector('b').textContent = d.mic; m.setAttribute('aria-label', d.mic); }
+    if (ty) { ty.querySelector('b').textContent = d.type; ty.setAttribute('aria-label', d.type); }
+  }
+  function setTip(msg) { var t = document.getElementById('selTip'); if (t) t.textContent = msg || ''; }
+
+  /* ─────────────────────────── 음성(Web Speech API) ─────────────────────────── */
+  var rec = null, listening = false;
+  function stopVoice() {
+    if (rec) { try { rec.onend = null; rec.onerror = null; rec.onresult = null; rec.stop(); } catch (e) {} rec = null; }
+    listening = false;
+    var m = document.getElementById('selMicBtn'); if (m) m.setAttribute('aria-pressed', 'false');
+  }
+  function startVoice() {
+    var d = T();
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (listening) { stopVoice(); return; }
+    if (!SR) { setTip(d.nosupport); focusInput(); return; }
+    try {
+      rec = new SR();
+      rec.lang = SR_LANG[curLang()] || 'ko-KR';
+      rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+      var finalText = '', interimText = '';
+      rec.onstart = function () {
+        listening = true; setTip(d.listening);
+        var m = document.getElementById('selMicBtn'); if (m) m.setAttribute('aria-pressed', 'true');
+        var inp = document.getElementById('sechatInput'); if (inp) inp.value = '';
+      };
+      rec.onresult = function (ev) {
+        interimText = '';
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var r = ev.results[i];
+          if (r.isFinal) finalText += r[0].transcript; else interimText += r[0].transcript;
+        }
+        var inp = document.getElementById('sechatInput');
+        if (inp) inp.value = (finalText + interimText).trim();
+        if (finalText && !interimText) {
+          var text = finalText.trim(); finalText = '';
+          try { rec.stop(); } catch (e) {}
+          if (text) submitText(text);
+        }
+      };
+      rec.onerror = function (ev) {
+        var e = ev && ev.error;
+        if (e === 'not-allowed' || e === 'service-not-allowed' || e === 'audio-capture') setTip(d.denied);
+        else if (e === 'no-speech') setTip(d.nospeech);
+        else if (e === 'aborted') { /* 사용자가 멈춤 */ }
+        else setTip(d.verr);
+        listening = false;
+        var m = document.getElementById('selMicBtn'); if (m) m.setAttribute('aria-pressed', 'false');
+      };
+      rec.onend = function () {
+        listening = false;
+        var m = document.getElementById('selMicBtn'); if (m) m.setAttribute('aria-pressed', 'false');
+        if (document.getElementById('selTip') && document.getElementById('selTip').textContent === d.listening) setTip('');
+      };
+      rec.start();
+    } catch (e) { setTip(d.verr); listening = false; }
+  }
+
+  /* 색 명령(‘골드’, ‘파란색’ …) 처리 — 등록된 처리기가 먹으면 패널로 보내지 않는다 */
+  var cmdHandlers = [];
+  function runCommands(text) {
+    for (var i = 0; i < cmdHandlers.length; i++) {
+      try { if (cmdHandlers[i](text)) return true; } catch (e) {}
+    }
+    return false;
+  }
+  function submitText(text) {
+    text = String(text == null ? '' : text).trim();
+    if (!text) return;
+    if (runCommands(text)) {
+      var inp = document.getElementById('sechatInput'); if (inp) inp.value = '';
+      return;
+    }
+    var inp = document.getElementById('sechatInput'); if (!inp) return;
+    inp.value = text;
+    var send = document.getElementById('sechatSend');
+    if (send) send.click();
+  }
+
+  /* 입력창 Enter / 보내기 클릭 가로채기(캡처 단계) */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' || ev.isComposing) return;
+    var t = ev.target;
+    if (t && t.id === 'sechatInput') {
+      var text = String(t.value || '').trim();
+      if (text && runCommands(text)) { ev.preventDefault(); ev.stopImmediatePropagation(); var inp = t; inp.value = ''; }
+    }
+  }, true);
+  document.addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('#sechatSend') : null;
+    if (!t) return;
+    var inp = document.getElementById('sechatInput');
+    var text = inp ? String(inp.value || '').trim() : '';
+    if (text && runCommands(text)) { ev.preventDefault(); ev.stopImmediatePropagation(); inp.value = ''; }
+  }, true);
+
+  /* ─────────────────────────── 안내·연속성 유지 ─────────────────────────── */
+  /* 정문(/) 상단 연말 행사 배너 */
+  function paintHomeBanner() {
+    if (LOUNGE !== 'home') return;
+    var host = document.querySelector('main.oh-main') || document.querySelector('main');
+    if (!host) return;
+    var a = document.getElementById('selHomeBanner');
+    if (!a) {
+      a = document.createElement('a'); a.id = 'selHomeBanner'; a.className = 'sel-hbanner'; a.href = '/friends/';
+      host.insertBefore(a, host.firstChild);
+    }
+    var txt = HOME_BANNER[curLang()] || HOME_BANNER.ko;
+    if (a.textContent !== txt) a.textContent = txt;
+  }
+
+  /* 문서 제목에 「○○ 라운지 — 」 를 앞에 붙인다 (페이지가 제목을 바꿔도 유지) */
+  function applyTitlePrefix() {
+    if (LOUNGE === 'home' || LOUNGE === 'other') return;
+    var ln = T().ln[LOUNGE]; if (!ln) return;
+    var pre = ln[0] + ' — ';
+    var cur = String(document.title || '');
+    if (cur.indexOf(pre) === 0 || cur.indexOf(ln[0]) === 0) return;
+    if (cur.indexOf(' | ') > -1) document.title = pre + cur;
+    else document.title = pre + cur;
+  }
+
+  /* 톡 라운지: 상단 안내 바를 VIP 이용권 톤으로 */
+  function patchTalkBanner() {
+    if (LOUNGE !== 'talk') return;
+    var want = VIP_LINK[curLang()] || VIP_LINK.ko;
+    var vb = document.getElementById('vipBarBtn');
+    if (vb && vb.textContent !== want) vb.textContent = want;
+    var cta = document.getElementById('ctaBtn');
+    if (cta && /0\s*원\s*선물|0원 선물/.test(cta.textContent || '')) cta.textContent = want;
+    try {
+      if (window.SEFriend && SEFriend.t && !SEFriend.__selWrapped) {
+        var orig = SEFriend.t.bind(SEFriend);
+        SEFriend.t = function (l, k) { if (k === 'vipLinkCta') return VIP_LINK[String(l || 'ko').slice(0, 2)] || VIP_LINK.en; return orig(l, k); };
+        SEFriend.__selWrapped = true;
+      }
+    } catch (e) {}
+  }
+
+  /* 프렌즈 라운지: 참여자 0명이면 숨김 · 공유/서포터즈 유료 응원은 신청 완료(잠금 해제) 뒤에만 */
+  function polishFriends() {
+    if (LOUNGE !== 'friends') return;
+    var j = document.getElementById('stJoined');
+    if (j && j.parentElement) {
+      var zero = String(j.textContent || '').trim() === '0' || String(j.textContent || '').trim() === '';
+      j.parentElement.style.display = zero ? 'none' : '';
+    }
+    var un = document.getElementById('unlocked');
+    var sup = document.getElementById('supCard');
+    if (un && sup && !sup.hasAttribute('data-sel-keep')) sup.hidden = (un.hidden === true);
+  }
+
+  function onMeshTick() {
+    applyBeadBottom();
+    applyTitlePrefix();
+    patchTalkBanner();
+    polishFriends();
+    if (panel() && !document.getElementById('selVoice')) { injectVoiceBar(); paintContinuity(); }
+    var openNow = isPanelOpen();
+    var b = document.getElementById('selBead');
+    if (b) b.classList.toggle('is-open', openNow);
+    /* :has() 를 지원하지 않는 브러우저용 대체 — 열려 있을 때만 패널을 구슬 위로 */
+    var pn = panel();
+    if (pn) {
+      if (openNow) {
+        if (pn.style.bottom !== 'var(--sel-bead-b,16px)' || true) {
+          try { pn.style.setProperty('bottom', 'calc(var(--sel-bead-b,16px) + 46px)', 'important'); } catch (e) {}
+        }
+      } else if (pn.style.bottom) { try { pn.style.removeProperty('bottom'); } catch (e) {} }
+    }
+    SS.set('sel_open', openNow ? '1' : '0');
+    if (openNow) snapshotLast();
+  }
+
+  function greetingText() {
+    var d = T();
+    if (LOUNGE === 'home' || LOUNGE === 'other') return d.greetEtc;
+    var ln = d.ln[LOUNGE]; if (!ln) return d.greetEtc;
+    return d.greet.replace('{name}', ln[0]).replace('{tag}', ln[1]);
+  }
+  function showGreeting(force) {
+    var key = 'sel_say_' + LOUNGE;
+    if (!force && SS.get(key) === '1') return;
+    SS.set(key, '1');
+    say(greetingText(), 9000);
+  }
+
+  function paintBead() { var b = document.getElementById('selBead'); if (b) b.setAttribute('aria-label', T().bead + ' · ' + greetingText()); }
+
+  function repaint() {
+    paintLoungeHead(); paintVoiceBar(); paintBead(); applyTitlePrefix(); patchTalkBanner();
+    if (document.getElementById('selSay') && document.getElementById('selSay').classList.contains('on')) {
+      document.getElementById('selSay').textContent = greetingText();
+    }
+  }
+
+  function init() {
+    injectCss();
+    makeBead();
+    applyBeadBottom();
+    runWhenReady();
+    // 언어 변경 감지
+    try {
+      new MutationObserver(function () { repaint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+    } catch (e) {}
+    try { var sel = document.getElementById('langSel'); if (sel) sel.addEventListener('change', function () { setTimeout(repaint, 80); }); } catch (e) {}
+    window.addEventListener('resize', function () { lastB = -1; applyBeadBottom(); });
+    window.addEventListener('scroll', function () { /* fixed 구슬 — 스크롤을 따라다닌다 */ }, { passive: true });
+    setInterval(onMeshTick, 500);
+    // 세션 연속성: 직전에 패널을 열어 두고 떠났다면 다시 열어 준다
+    if (SS.get('sel_open') === '1') {
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        if (fab() && !isPanelOpen()) { try { fab().click(); } catch (e) {} }
+        if (isPanelOpen() || tries > 12) clearInterval(iv);
+      }, 300);
+    }
+  }
+
+  function runWhenReady() {
+    paintLoungeHead();
+    setTimeout(function () { injectVoiceBar(); paintContinuity(); applyBeadBottom(); showGreeting(false); }, 700);
+    setTimeout(function () { injectVoiceBar(); paintContinuity(); applyBeadBottom(); }, 1800);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  window.SELounge = {
+    lounge: LOUNGE,
+    lang: curLang,
+    T: T,
+    say: say,
+    greet: greetingText,
+    open: function (opt) { opt = opt || {}; hideSay(); if (openPanel()) { setTimeout(function () { injectVoiceBar(); if (opt.prefill) { var inp = focusInput(); if (inp) { inp.value = opt.prefill; try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} } } else if (opt.focusInput !== false) focusInput(); }, 250); } },
+    close: closePanel,
+    isOpen: isPanelOpen,
+    submit: submitText,
+    onCommand: function (fn) { if (typeof fn === 'function') cmdHandlers.push(fn); },
+    setTip: setTip,
+    repaint: repaint
+  };
+})();
