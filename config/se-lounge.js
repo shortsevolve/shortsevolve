@@ -187,7 +187,24 @@
     '.sel-hbanner:active{transform:scale(.99)}',
     /* 별이 패널을 열면 40px 구슬 위로 패널을 올린다 — 구슬이 보내기 버튼을 가리지 않게 */
     'html body #sechatRoot:has(#sechatFab[aria-expanded="true"]) .sechat-panel{bottom:calc(var(--sel-bead-b,16px) + 46px) !important;max-height:calc(100dvh - var(--sel-bead-b,16px) - 64px) !important}',
-    'html body #sechatRoot:has(#sechatFab[aria-expanded="true"]) .sechat-nudge{display:none !important}'
+    'html body #sechatRoot:has(#sechatFab[aria-expanded="true"]) .sechat-nudge{display:none !important}',
+    /* ── 2026-12-31f · 살아 움직이는 별이 단계별 반짝 코치 (순수 CSS 키프레임) ── */
+    '.sel-bead{overflow:visible}',
+    '.sel-bead.sel-guide{animation:selCoachBreath 2.5s ease-in-out infinite}',
+    '@keyframes selCoachBreath{0%,100%{box-shadow:0 0 0 1px rgba(120,200,255,.22),0 0 12px rgba(108,99,255,.35),0 8px 20px rgba(8,40,60,.34),0 2px 6px rgba(8,40,60,.22)}50%{box-shadow:0 0 0 4px rgba(108,99,255,.34),0 0 24px 6px rgba(43,168,245,.62),0 8px 20px rgba(8,40,60,.34),0 2px 6px rgba(8,40,60,.22)}}',
+    '.sel-bead.sel-guide::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,rgba(43,168,245,0) 0deg,rgba(43,168,245,.95) 70deg,rgba(108,99,255,.95) 150deg,rgba(15,214,180,.9) 230deg,rgba(43,168,245,0) 300deg,rgba(43,168,245,0) 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:selCoachRing 3.2s linear infinite}',
+    '@keyframes selCoachRing{to{transform:rotate(360deg)}}',
+    '.sel-bead.sel-happy{animation:selCoachBounce .8s cubic-bezier(.34,1.56,.64,1)}',
+    '@keyframes selCoachBounce{0%{transform:scale(1)}25%{transform:scale(1.18) translateY(-2px)}45%{transform:scale(.94)}65%{transform:scale(1.07)}82%{transform:scale(.99)}100%{transform:scale(1)}}',
+    '.sel-bead.sel-happy::before{content:"";position:absolute;inset:-3px;border-radius:50%;pointer-events:none;animation:selCoachPrism .8s ease-out}',
+    '@keyframes selCoachPrism{0%{opacity:0;transform:scale(.86);box-shadow:0 0 0 0 rgba(16,185,129,0)}25%{opacity:1;box-shadow:0 0 0 3px rgba(16,185,129,.72),0 0 20px 8px rgba(250,204,21,.85)}100%{opacity:0;transform:scale(1.5);box-shadow:0 0 0 10px rgba(250,204,21,0),0 0 30px 14px rgba(16,185,129,0)}}',
+    '.sel-bead.sel-oops{animation:selCoachWobble .5s ease-in-out}',
+    '@keyframes selCoachWobble{0%{transform:rotate(0)}18%{transform:rotate(-9deg) translateX(-2px)}38%{transform:rotate(8deg) translateX(2px)}58%{transform:rotate(-6deg)}78%{transform:rotate(4deg)}100%{transform:rotate(0)}}',
+    '.sel-bead.sel-oops::before{content:"";position:absolute;inset:-3px;border-radius:50%;pointer-events:none;animation:selCoachCoral .5s ease-out}',
+    '@keyframes selCoachCoral{0%{opacity:0;transform:scale(.9)}30%{opacity:1;box-shadow:0 0 0 3px rgba(255,107,74,.72),0 0 18px 6px rgba(255,107,74,.55)}100%{opacity:0;transform:scale(1.35);box-shadow:0 0 0 8px rgba(255,107,74,0),0 0 24px 10px rgba(255,107,74,0)}}',
+    '.se-coach-next{outline:2.5px solid rgba(43,168,245,.9) !important;outline-offset:3px !important;animation:seCoachGlow 1.5s ease-in-out infinite !important}',
+    '@keyframes seCoachGlow{0%,100%{outline-color:rgba(43,168,245,.9)}50%{outline-color:rgba(108,99,255,.95)}}',
+    '@media (prefers-reduced-motion:reduce){ .sel-bead.sel-guide,.sel-bead.sel-happy,.sel-bead.sel-oops{animation:none !important} .sel-bead.sel-guide::before,.sel-bead.sel-happy::before,.sel-bead.sel-oops::before{animation:none !important;opacity:.6} .se-coach-next{animation:none !important;outline-color:rgba(43,168,245,.8) !important} }',
   ].join('\n');
 
   function injectCss() {
@@ -768,12 +785,238 @@
         if (isPanelOpen() || tries > 12) clearInterval(iv);
       }, 300);
     }
+    try { coachInit(); } catch (e) {}
   }
 
   function runWhenReady() {
     paintLoungeHead(); paintChatAvatar();
     setTimeout(function () { injectVoiceBar(); paintContinuity(); applyBeadBottom(); showGreeting(false); }, 700);
     setTimeout(function () { injectVoiceBar(); paintContinuity(); applyBeadBottom(); }, 1800);
+  }
+
+  /* ═══════════════ 별이 단계별 반짝 코치 (2026-12-31f) ═══════════════
+     · /logo/ · /crystal/ 에서만: ① 안내(Guide) ② 성공/기쁨(Happy) ③ 실수/미입력(Oops)
+     · 순수 CSS 키프레임 + 바닐라 JS · 외부 라이브러리·유료 API 0건
+     · 강제 차단·모달 팝업 0건 — 은은한 링(.se-coach-next) + 1줄 말풍선만
+     · 사용자가 실제로 누르거나 입력을 채우면 자동으로 다음 단계로 바통 터치 */
+  var COACH = {
+    ko: { l1: '색 칩을 눌러 색을 바꿔 보세요!', l2: 'PNG로 받거나 보관함에 저장하세요!', l3: '보관함에서 언제든 다시 바꿀 수 있어요!', c1a: '「내 명함 만들기」를 눌러 시작하세요!', c1b: '사진과 이름을 넣어 주세요!', c2: '「저장」을 누르면 내 명함이 완성돼요!', c3: '「보내기」로 친구에게 공유하세요!', happy: '완료! 반짝반짝 ✨', oops: '여기 한 칸만 채워 주세요!', sent: '잘 보냈어요! ✨' },
+    en: { l1: 'Tap a color chip to recolor your logo!', l2: 'Download the PNG or save it to your vault!', l3: 'You can recolor it anytime from your vault!', c1a: 'Tap “Create my card” to start!', c1b: 'Add a photo and your name!', c2: 'Tap “Save” to finish your card!', c3: 'Tap “Share” to send it to friends!', happy: 'Done! Sparkle ✨', oops: 'Just one field is missing!', sent: 'Sent! ✨' },
+    ja: { l1: 'カラーチップを押して色を変えてみましょう！', l2: 'PNGでダウンロード、または保管庫に保存しましょう！', l3: '保管庫からいつでも色を変えられます！', c1a: '「名刺を作る」を押して始めましょう！', c1b: '写真と名前を入れてください！', c2: '「保存」を押すと名刺が完成します！', c3: '「送る」で友達にシェアしましょう！', happy: '完了！キラキラ ✨', oops: 'あと1つだけ入力してください！', sent: '送れました！ ✨' },
+    zh: { l1: '点一下色块，给标志换个颜色！', l2: '下载PNG，或保存到我的保管箱！', l3: '在保管箱里随时都能改颜色！', c1a: '点「制作我的名片」开始！', c1b: '请填入照片和名字！', c2: '点「保存」就完成名片！', c3: '点「发送」分享给朋友！', happy: '完成！闪闪 ✨', oops: '还差一格，请填一下！', sent: '已发送！ ✨' },
+    es: { l1: '¡Toca un color para cambiar tu logo!', l2: '¡Descarga el PNG o guárdalo en tu caja!', l3: '¡Puedes cambiar el color cuando quieras desde tu caja!', c1a: '¡Toca «Crear mi tarjeta» para empezar!', c1b: '¡Añade una foto y tu nombre!', c2: '¡Toca «Guardar» para terminar tu tarjeta!', c3: '¡Toca «Compartir» para enviarla a tus amigos!', happy: '¡Listo! ✨', oops: '¡Falta rellenar un campo!', sent: '¡Enviado! ✨' },
+    fr: { l1: 'Touchez une couleur pour changer votre logo !', l2: 'Téléchargez le PNG ou enregistrez-le dans votre coffre !', l3: 'Vous pouvez changer la couleur à tout moment depuis votre coffre !', c1a: 'Touchez « Créer ma carte » pour commencer !', c1b: 'Ajoutez une photo et votre nom !', c2: 'Touchez « Enregistrer » pour terminer votre carte !', c3: 'Touchez « Partager » pour l’envoyer à vos amis !', happy: 'Terminé ! ✨', oops: 'Il manque juste un champ !', sent: 'Envoyé ! ✨' },
+    hi: { l1: 'रंग चिप पर टैप करके लोगो का रंग बदलें!', l2: 'PNG डाउनलोड करें या अपने वॉल्ट में सेव करें!', l3: 'वॉल्ट से कभी भी रंग बदल सकते हैं!', c1a: 'शुरू करने के लिए 「मेरा कार्ड बनाएँ」 दबाएँ!', c1b: 'फ़ोटो और नाम भरें!', c2: '「सेव」 दबाएँ — आपका कार्ड तैयार!', c3: '「भेजें」 से दोस्तों को शेयर करें!', happy: 'हो गया! ✨', oops: 'एक खाना और भरना है!', sent: 'भेज दिया! ✨' },
+    de: { l1: 'Tippe auf eine Farbe, um dein Logo umzufärben!', l2: 'Lade das PNG herunter oder speichere es in deinem Tresor!', l3: 'Im Tresor kannst du die Farbe jederzeit ändern!', c1a: 'Tippe auf „Meine Karte erstellen“, um zu starten!', c1b: 'Foto und Namen eintragen!', c2: 'Tippe auf „Speichern“ – deine Karte ist fertig!', c3: 'Tippe auf „Teilen“, um sie an Freunde zu schicken!', happy: 'Fertig! ✨', oops: 'Da fehlt noch ein Feld!', sent: 'Gesendet! ✨' },
+    ar: { l1: 'اضغط على لون لتغيير لون شعارك!', l2: 'نزّل PNG أو احفظه في خزانتك!', l3: 'يمكنك تغيير اللون في أي وقت من خزانتك!', c1a: 'اضغط «أنشئ بطاقتي» للبدء!', c1b: 'أضف صورة واسمك!', c2: 'اضغط «حفظ» لتكتمل بطاقتك!', c3: 'اضغط «إرسال» لمشاركتها مع أصدقائك!', happy: 'تم! ✨', oops: 'بقي حقل واحد فقط!', sent: 'تم الإرسال! ✨' },
+    pt: { l1: 'Toque num cor para mudar a cor do seu logo!', l2: 'Baixe o PNG ou salve no seu cofre!', l3: 'No cofre você muda a cor quando quiser!', c1a: 'Toque em «Criar meu cartão» para começar!', c1b: 'Adicione uma foto e seu nome!', c2: 'Toque em «Salvar» para concluir seu cartão!', c3: 'Toque em «Compartilhar» para enviar aos amigos!', happy: 'Pronto! ✨', oops: 'Falta preencher um campo!', sent: 'Enviado! ✨' },
+    it: { l1: 'Tocca un colore per cambiare il tuo logo!', l2: 'Scarica il PNG o salvalo nella tua cassaforte!', l3: 'Puoi cambiare colore quando vuoi dalla cassaforte!', c1a: 'Tocca «Crea il mio biglietto» per iniziare!', c1b: 'Aggiungi una foto e il tuo nome!', c2: 'Tocca «Salva» per completare il biglietto!', c3: 'Tocca «Condividi» per inviarlo agli amici!', happy: 'Fatto! ✨', oops: 'Manca solo un campo!', sent: 'Inviato! ✨' },
+    th: { l1: 'แตะชิปสีเพื่อเปลี่ยนสีโลโก้!', l2: 'ดาวน์โหลด PNG หรือบันทึกไว้ในตู้เก็บ!', l3: 'เปลี่ยนสีใหม่ได้ทุกเมื่อจากตู้เก็บ!', c1a: 'แตะ「สร้างนามบัตรของฉัน」เพื่อเริ่ม!', c1b: 'ใส่รูปและชื่อของคุณ!', c2: 'แตะ「บันทึก」เพื่อทำนามบัตรให้เสร็จ!', c3: 'แตะ「ส่ง」เพื่อแชร์ให้เพื่อน!', happy: 'เสร็จแล้ว! ✨', oops: 'ยังขาดอีกหนึ่งช่อง!', sent: 'ส่งแล้ว! ✨' },
+    id: { l1: 'Ketuk chip warna untuk mengganti warna logo!', l2: 'Unduh PNG atau simpan ke brankas Anda!', l3: 'Ganti warna kapan saja dari brankas Anda!', c1a: 'Ketuk “Buat kartu saya” untuk mulai!', c1b: 'Tambahkan foto dan nama Anda!', c2: 'Ketuk “Simpan” untuk menyelesaikan kartu!', c3: 'Ketuk “Bagikan” untuk mengirim ke teman!', happy: 'Selesai! ✨', oops: 'Tinggal satu kolom lagi!', sent: 'Terkirim! ✨' },
+    vi: { l1: 'Chạm vào ô màu để đổi màu logo!', l2: 'Tải PNG hoặc lưu vào kho của bạn!', l3: 'Đổi màu bất cứ lúc nào từ kho của bạn!', c1a: 'Chạm “Tạo danh thiếp của tôi” để bắt đầu!', c1b: 'Thêm ảnh và tên của bạn!', c2: 'Chạm “Lưu” để hoàn tất danh thiếp!', c3: 'Chạm “Gửi” để chia sẻ với bạn bè!', happy: 'Xong! ✨', oops: 'Còn thiếu một ô nữa!', sent: 'Đã gửi! ✨' },
+    nl: { l1: 'Tik op een kleurchip om je logo te verkleuren!', l2: 'Download de PNG of sla hem op in je kluis!', l3: 'Je kunt de kleur altijd aanpassen vanuit je kluis!', c1a: 'Tik op “Mijn kaart maken” om te beginnen!', c1b: 'Voeg een foto en je naam toe!', c2: 'Tik op “Opslaan” om je kaart af te maken!', c3: 'Tik op “Delen” om hem naar vrienden te sturen!', happy: 'Klaar! ✨', oops: 'Er ontbreekt nog één veld!', sent: 'Verstuurd! ✨' }
+  };
+
+  var coach = {
+    page: (LOUNGE === 'logo' || LOUNGE === 'crystal') ? LOUNGE : '',
+    on: false, step: -1, done: false, moodTimer: 0, unwindTimer: 0, pendingTip: '', timer: 0,
+    tag0: null, errSeen: '', linkSeen: '',
+    chipHit: false, upSeen: false, upErrSeen: false, vaultSeen: false, doneSeen: false,
+    savedSeen: false, sentSeen: false, sheetSeen: false
+  };
+
+  function CT() { return COACH[curLang()] || COACH.ko; }
+  function cById(id) { return document.getElementById(id); }
+  function cVisible(el) {
+    if (!el) return false;
+    try {
+      var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return false;
+      return r.width > 2 && r.height > 2;
+    } catch (e) { return false; }
+  }
+  function coachActive() { return coach.on && !coach.done; }
+
+  /* 별이 구슬 표정: guide(안내) · happy(성공/기쁨) · oops(실수/미입력) */
+  function coachMood(mood, tip) {
+    var b = cById('selBead');
+    if (!b) return;
+    b.classList.remove('sel-guide', 'sel-happy', 'sel-oops');
+    void b.offsetWidth;                      /* 같은 표정이 연달아 와도 처음부터 다시 재생 */
+    b.classList.add('sel-' + mood);
+    if (coach.moodTimer) { clearTimeout(coach.moodTimer); coach.moodTimer = 0; }
+    if (mood !== 'guide') {
+      var ms = mood === 'happy' ? 820 : 540;
+      coach.moodTimer = setTimeout(function () {
+        coach.moodTimer = 0;
+        var e = cById('selBead'); if (!e) return;
+        e.classList.remove('sel-happy', 'sel-oops');
+        if (coachActive()) e.classList.add('sel-guide');
+      }, ms);
+    }
+    if (tip) coachSpeak(tip, false);
+  }
+  function coachSpeak(text, waitBubble) {
+    if (!text) return;
+    var el = document.getElementById('selSay');
+    var bubbleOn = !!(el && el.classList.contains('on')) && !isPanelOpen();
+    if (waitBubble && bubbleOn) { coach.pendingTip = text; return; }  /* 첫인사 말풍선이 끝난 뒤에 */
+    coach.pendingTip = '';
+    say(text, 6000);
+  }
+  function coachClearMarks() {
+    var els = document.querySelectorAll('.se-coach-next');
+    for (var i = 0; i < els.length; i++) els[i].classList.remove('se-coach-next');
+  }
+  function coachMark(sels) {
+    coachClearMarks();
+    for (var i = 0; i < sels.length; i++) {
+      var list = document.querySelectorAll(sels[i]);
+      for (var j = 0; j < list.length; j++) {
+        if (cVisible(list[j]) && !list[j].disabled) list[j].classList.add('se-coach-next');
+      }
+    }
+  }
+
+  function logoVaultOn() { var v = cById('seStudioVault'); return !!(v && !v.hidden); }
+  function logoDoneOn() { var d = cById('donePanel'); return !!(d && !d.hidden); }
+  function logoUpReady() {
+    var lp = cById('logoPrev'); if (lp && !lp.hidden) return true;
+    var lu = cById('logoUp'); if (lu && !lu.hidden && /(^|\s)ok(\s|$)/.test(lu.className)) return true;
+    var tag = cById('seStudioTag');
+    if (tag && coach.tag0 != null && String(tag.textContent || '') !== coach.tag0) return true;
+    return false;
+  }
+
+  function coachTick() {
+    if (!coach.page) return;
+    var t = CT();
+
+    /* 0) 시작 — 스튜디오(로고)가 그려진 뒤 기준값을 잡고 안내(Guide) 시작 */
+    if (!coach.on) {
+      if (coach.page === 'logo' && !cById('seStudio')) return;
+      coach.on = true; coach.step = 0; coach.done = false;
+      var tag = cById('seStudioTag'); coach.tag0 = tag ? String(tag.textContent || '') : null;
+      coachMood('guide', null);
+      coachSpeak(coach.page === 'logo' ? t.l1 : t.c1a, true);
+    }
+
+    /* 1) 실수/미입력(Oops) 감시 */
+    var fe = cById('formErr');
+    var feTxt = fe ? String(fe.textContent || '').trim() : '';
+    var feOn = fe ? ((coach.page === 'crystal' ? fe.classList.contains('show') : true) && feTxt !== '') : false;
+    if (feOn) {
+      if (feTxt !== coach.errSeen) { coach.errSeen = feTxt; coachMood('oops', t.oops); }
+      return;                                 /* 오류 안내 중에는 단계 진행을 잠시 멈춘다 */
+    }
+    coach.errSeen = '';
+
+    if (coach.page === 'logo') {
+      var lu = cById('logoUp');
+      var luErr = !!(lu && !lu.hidden && /(^|\s)err(\s|$)/.test(lu.className));
+      if (luErr && !coach.upErrSeen) { coach.upErrSeen = true; coachMood('oops', t.oops); return; }
+      if (!luErr) coach.upErrSeen = false;
+
+      var up = logoUpReady(), vaultOn = logoVaultOn(), doneOn = logoDoneOn();
+
+      if (coach.step === 0) {
+        if (up) {
+          if (!coach.upSeen) { coach.upSeen = true; coachMood('happy', null); coach.step = 1; coachSpeak(t.l2, false); }
+        } else if (coach.chipHit) {
+          coach.step = 1; coachSpeak(t.l2, true);     /* 🎨 색 변경 말풍선이 끝난 뒤에 */
+        }
+      }
+      if (coach.step === 1) {
+        if (vaultOn) {
+          if (!coach.vaultSeen) { coach.vaultSeen = true; coachMood('happy', null); coach.step = 2; coachSpeak(t.l3, false); }
+        } else if (doneOn && !coach.doneSeen) {
+          coach.doneSeen = true; coachMood('happy', t.happy); coach.step = 2;
+        }
+      }
+      if (coach.step === 2) {
+        if (doneOn && !coach.doneSeen) { coach.doneSeen = true; coachMood('happy', t.happy); }
+        if (vaultOn && !coach.vaultSeen) coach.vaultSeen = true;
+      }
+
+      if (coach.step === 0) coachMark(['#seStudio .sest-chip', '#seStudioUpload', '#logoPickBtn']);
+      else if (coach.step === 1) coachMark(['#seStudioDl', '#seStudioSave', '#submitBtn']);
+      else coachMark(vaultOn ? ['#seStudioOpen', '#submitBtn'] : ['#seStudioSave', '#submitBtn']);
+
+    } else if (coach.page === 'crystal') {
+      var mask = cById('makerMask'), sheetOpen = !!(mask && mask.classList.contains('open'));
+      var org = cById('fOrg'), nm = cById('fName');
+      var filled = !!(org && nm && org.value.trim() && nm.value.trim());
+      var res = cById('resModal'), saved = !!(res && res.classList.contains('open'));
+
+      /* 링크 추가 오류도 살짝 Oops */
+      var ln = cById('lAddNote'); var lnTxt = ln ? String(ln.textContent || '').trim() : '';
+      if (lnTxt && lnTxt !== coach.linkSeen) { coach.linkSeen = lnTxt; coachMood('oops', t.oops); }
+      if (!lnTxt) coach.linkSeen = '';
+
+      if (coach.done && sheetOpen && !saved) {   /* 새 명함 다시 만들기 → 코치 처음부터 */
+        coach.done = false; coach.step = 0; coach.savedSeen = false; coach.sentSeen = false;
+        if (coach.unwindTimer) { clearTimeout(coach.unwindTimer); coach.unwindTimer = 0; }
+        coachMood('guide', null); coachSpeak(t.c1b, true);
+      }
+
+      if (!coach.done) {
+        if (coach.step === 0) {
+          if (sheetOpen && filled) { coach.step = 1; coachMood('happy', null); coachSpeak(t.c2, false); }
+          else {
+            if (sheetOpen && !coach.sheetSeen) { coach.sheetSeen = true; coachSpeak(t.c1b, true); }
+            if (!sheetOpen) coach.sheetSeen = false;
+            coachMark(sheetOpen ? ['label[for="phFile"]', '#fOrg', '#fName'] : ['#makerBottom', '#mkBarBtn']);
+          }
+        }
+        if (coach.step === 1) {
+          if (saved) { coach.step = 2; coach.savedSeen = true; coachMood('happy', null); coachSpeak(t.c3, false); }
+          else coachMark(['#saveBtn']);
+        }
+        if (coach.step === 2) {
+          if (coach.sentSeen) {
+            coach.done = true; coachClearMarks();
+            coachMood('happy', t.sent);
+            if (coach.unwindTimer) clearTimeout(coach.unwindTimer);
+            coach.unwindTimer = setTimeout(function () {
+              coach.unwindTimer = 0;
+              if (coach.done) { var e = cById('selBead'); if (e) e.classList.remove('sel-guide'); }
+            }, 2400);
+          } else if (!sheetOpen || saved) coachMark(['#resShare', '#resCopy', '#topShare']);
+          else coachMark(['#saveBtn']);
+        }
+      }
+    }
+
+    /* 2) 말풍선이 비면 미뤄 둔 1줄 팁을 띄운다 */
+    if (coach.pendingTip) {
+      var sb = document.getElementById('selSay');
+      if (isPanelOpen() || !(sb && sb.classList.contains('on'))) {
+        var tx = coach.pendingTip; coach.pendingTip = ''; say(tx, 6000);
+      }
+    }
+  }
+
+  /* 사용자가 실제로 누른 순간 → 기쁨 표정 + 다음 단계 바통 */
+  document.addEventListener('click', function (ev) {
+    if (!coach.page || !coach.on) return;
+    var tg = ev.target;
+    if (!tg || !tg.closest) return;
+    if (coach.page === 'logo') {
+      if (tg.closest('#seStudio .sest-chip')) { coach.chipHit = true; coachMood('happy', null); return; }
+      if (tg.closest('#seStudioDl')) { coachMood('happy', null); return; }
+    } else if (coach.page === 'crystal') {
+      if (tg.closest('#fThemes .fsw') || tg.closest('#themeBar .tswatch')) { coachMood('happy', null); return; }
+      if (tg.closest('#resShare') || tg.closest('#resCopy') || tg.closest('#topShare')) {
+        if (coach.step === 2 && !coach.done) coach.sentSeen = true;
+        return;
+      }
+    }
+  }, true);
+
+  function coachInit() {
+    if (!coach.page || coach.timer) return;
+    coach.timer = setInterval(function () { try { coachTick(); } catch (e) {} }, 420);
+    setTimeout(function () { try { coachTick(); } catch (e) {} }, 900);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
@@ -792,6 +1035,7 @@
     setTip: setTip,
     isVoice: function () { return voiceMode; },
     stopVoice: stopVoice,
-    repaint: repaint
+    repaint: repaint,
+    mood: function (m, tip) { coachMood(m || 'guide', tip || null); }
   };
 })();

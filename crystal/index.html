@@ -32,7 +32,7 @@
 <link rel="preload" href="/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20261230c"></script>
+<script src="/crystal/crystal-i18n.js?v=20261231f"></script>
 <script>
 /* PWA (2026-12-27 · 2026-12-30 v2) — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록
    버전을 붙인 서비스 워커를 등록(updateViaCache:'none')하고, 새 워커가 제어를 넘겨받으면 한 번 새로고침한다 */
@@ -49,7 +49,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20261231e', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20261231f', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -1032,6 +1032,18 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .mv-cap{ margin: 0; font-size: 13px; font-weight: 800; color: #EAF6F0; text-align: center; word-break: keep-all; letter-spacing: .01em; }
   .mv-close{ position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.14); color: #fff; font-size: 19px; font-weight: 800; line-height: 1; display: grid; place-items: center; cursor: pointer; }
   .mv-close:active{ transform: scale(.94); }
+  /* ── 2026-12-31 · 토스급 글 다이어트: 긴 설명은 접어 두고 핵심만 (원문 100% 보존) ── */
+  details.se-more{ margin:10px 0 0; border-radius:14px; border:1px solid var(--glass-brd); background:var(--chip); text-align:start; }
+  details.se-more>summary{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:40px; padding:8px 12px; list-style:none; cursor:pointer; font-size:12px; font-weight:800; color:var(--accent); -webkit-tap-highlight-color:transparent; }
+  details.se-more>summary::-webkit-details-marker{ display:none; }
+  details.se-more>summary::after{ content:'\25BE'; font-size:11px; transition:transform .15s ease; }
+  details.se-more[open]>summary::after{ transform:rotate(180deg); }
+  details.se-more>summary:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  details.se-more .se-more-body{ padding:0 12px 10px; font-size:12px; color:var(--muted); line-height:1.6; word-break:keep-all; }
+  details.se-more .se-more-body p{ margin:0 0 6px; }
+  details.se-more .se-more-body p:last-child{ margin-bottom:0; }
+  details.se-more.why-more{ margin-top:8px; }
+  @media (prefers-reduced-motion:reduce){ details.se-more>summary::after{ transition:none; } }
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231e">
 </head>
@@ -1159,17 +1171,25 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <ul class="why-list">
       <li class="why-it">
         <b class="why-t" data-i18n="why1t">🌐 도메인·서버 유지비 평생 0원</b>
-        <p class="why-d" data-i18n="why1d">매년 나가는 도메인비·호스팅비 없이 1만 원 한 번으로 평생 쓰는 나만의 15개국어 3D 미니 홈페이지!</p>
+        <p class="why-d" data-i18n="why1d">1만 원 한 번으로 평생 — 도메인·호스팅비 0원</p>
       </li>
       <li class="why-it">
         <b class="why-t" data-i18n="why2t">🚀 카톡·문자 전송 영업의 강력한 무기</b>
-        <p class="why-d" data-i18n="why2d">링크 하나만 보내면 고객이 3D 화면·내 연락처·8개 링크·동영상까지 1초 만에 확인하고 저장!</p>
+        <p class="why-d" data-i18n="why2d">링크 하나로 3D 명함·연락처·링크 8개·영상까지 1초 확인</p>
       </li>
       <li class="why-it">
         <b class="why-t" data-i18n="why3t">🌍 15개국어 자동 번역 &amp; PWA 앱 설치</b>
-        <p class="why-d" data-i18n="why3d">외국인 고객에게도 내 명함이 그 나라 말로 바로 열리고, 폰 바탕화면에 앱처럼 쏙!</p>
+        <p class="why-d" data-i18n="why3d">외국인 고객에게도 그 나라 말로 열리고, 폰에 앱처럼 설치</p>
       </li>
     </ul>
+    <details class="se-more why-more">
+      <summary data-i18n="moreSee">자세히 보기</summary>
+      <div class="se-more-body">
+        <p data-i18n="why1dFull">매년 나가는 도메인비·호스팅비 없이 1만 원 한 번으로 평생 쓰는 나만의 15개국어 3D 미니 홈페이지!</p>
+        <p data-i18n="why2dFull">링크 하나만 보내면 고객이 3D 화면·내 연락처·8개 링크·동영상까지 1초 만에 확인하고 저장!</p>
+        <p data-i18n="why3dFull">외국인 고객에게도 내 명함이 그 나라 말로 바로 열리고, 폰 바탕화면에 앱처럼 쏙!</p>
+      </div>
+    </details>
     <p class="why-price" data-i18n="whyPriceLink">💡 1만 원은 부가세 별도 공급가 — 공급가 10,000원 + 부가세 1,000원 = 결제 총액 11,000원</p>
   </section>
 
@@ -1250,7 +1270,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <button type="button" class="vid-upload" id="fVideoUploadBtn"><span data-i18n="fVideoUpload"></span></button>
       <input type="file" id="fVideoFile" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden>
       <div class="vid-status" id="fVideoStatus" role="status" aria-live="polite" hidden></div>
-      <p class="vid-hint" data-i18n="fVideoHint"></p>
+      <details class="se-more"><summary data-i18n="moreSee">자세히 보기</summary><div class="se-more-body"><p class="vid-hint" data-i18n="fVideoHint"></p></div></details>
       <!-- 숨김(2026-12-27): URL 입력칸은 화면에서만 숨김 — 직접 올리기·3D 큐브 버튼이 .value 를 채우고 저장 로직이 계속 읽는다 -->
       <div class="fld" hidden><input class="inp" id="fVideoUrl" data-i18n-ph="fVideoUrlPh" data-i18n-aria="fVideoAria" maxlength="300" autocomplete="off" inputmode="url" tabindex="-1" aria-hidden="true" hidden></div>
       <div class="vid-btns">
@@ -1259,7 +1279,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       </div>
       <!-- ✨ 5초 3D 모션 로고 만들기 — /logo/?fromCard={cardId} 로 연결 (2026-12-28) -->
       <a class="btn-logo3d" id="openLogoStudio" href="/logo/" target="_blank" rel="noopener noreferrer"><span class="lo-spark" aria-hidden="true">✨</span><span data-i18n="logo3dBtn"></span></a>
-      <p class="logo3d-note" data-i18n="logo3dNote"></p>
+      <details class="se-more"><summary data-i18n="moreSee">자세히 보기</summary><div class="se-more-body"><p class="logo3d-note" data-i18n="logo3dNote"></p></div></details>
     </div>
 
     <div class="sec">
@@ -1348,7 +1368,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
           <label class="mp-type"><input type="radio" name="fModelPoolType" value="both"><span data-i18n="mpTypeBoth">둘 다 가능</span></label>
         </div>
       </div>
-      <p class="mp-path" data-i18n="mpPath">내 명함·캐릭터에서 시작해 강마을·온꿈 스페이스 캐릭터 프로덕션을 거쳐 실제 광고 모델·수익 쉐어까지 이어집니다.</p>
+      <details class="se-more"><summary data-i18n="moreSee">자세히 보기</summary><div class="se-more-body"><p class="mp-path" data-i18n="mpPath">내 명함·캐릭터에서 시작해 강마을·온꿈 스페이스 캐릭터 프로덕션을 거쳐 실제 광고 모델·수익 쉐어까지 이어집니다.</p></div></details>
     </div>
 
     <div class="form-err" id="formErr" role="alert"></div>
@@ -3376,7 +3396,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231e"></script>
+<script defer src="/config/se-lounge.js?v=20261231f"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>

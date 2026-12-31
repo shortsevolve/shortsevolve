@@ -40,7 +40,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 (function () {
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', function () {
-    try { navigator.serviceWorker.register('/logo/sw.js?v=20261231e', { scope: '/logo/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
+    try { navigator.serviceWorker.register('/logo/sw.js?v=20261231f', { scope: '/logo/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
   });
 })();
 </script>
@@ -441,6 +441,18 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     .top .inst-btn{ font-size:11.5px; min-height:32px; padding:4px 9px; }
     .top .lang select{ font-size:11.5px; max-width:84px; padding:6px 20px 6px 9px; }
   }
+  /* ── 2026-12-31 · 토스급 글 다이어트: 긴 설명은 접어 두고 핵심만 (원문 100% 보존) ── */
+  details.se-more{margin:10px 0 0; border-radius:12px; border:1px solid var(--line); background:var(--chip); text-align:start;}
+  details.se-more>summary{display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:40px; padding:8px 12px; list-style:none; cursor:pointer; font-size:11.5px; font-weight:800; color:var(--brand); -webkit-tap-highlight-color:transparent;}
+  details.se-more>summary::-webkit-details-marker{display:none;}
+  details.se-more>summary::after{content:'\25BE'; font-size:11px; transition:transform .15s ease;}
+  details.se-more[open]>summary::after{transform:rotate(180deg);}
+  details.se-more>summary:focus-visible{outline:2px solid var(--brand); outline-offset:2px;}
+  details.se-more .se-more-body{padding:0 12px 10px; font-size:11.5px; color:var(--mut); line-height:1.55; word-break:keep-all;}
+  details.se-more .se-more-body p{margin:0 0 6px;}
+  details.se-more .se-more-body p:last-child{margin-bottom:0;}
+  details.se-more.hero-more{max-width:460px; margin:8px auto 0;}
+  @media (prefers-reduced-motion:reduce){ details.se-more>summary::after{transition:none;} }
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231e">
 </head>
@@ -482,13 +494,21 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <section class="hero">
     <p class="kicker" data-i18n="heroKicker">C-7 · 전용 로고 + 5초 3D 모션 로고</p>
     <h1 data-i18n="heroTitle">내 로고가 5초 만에 3D로 살아 움직입니다</h1>
-    <p class="sub" data-i18n="heroSub">브랜드명과 업종만 적고 로고를 올리면, 전용 로고와 5초 3D 모션 로고를 신청할 수 있어요.</p>
+    <p class="sub" data-i18n="heroSub">브랜드명·업종만 적고 로고를 올리면 5초 3D 모션 로고가 완성됩니다.</p>
     <div class="pricebox">
       <b class="price-now" id="priceNow" data-i18n="priceNow">10,000원</b>
-      <span class="price-old" data-i18n="priceOld">정식 대행 100,000원 → AI 1/10 특가 · 부가세 별도</span>
-      <span class="price-line" data-i18n="priceLine">1회 결제 · 평생 소장 · 납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능</span>
+      <span class="price-old" data-i18n="priceOld">정식 대행 100,000원 → AI 1/10 특가</span>
+      <span class="price-line" data-i18n="priceLine">부가세 별도 · 무료 미리보기 후 바로 결제 · 납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능</span>
     </div>
-    <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 11,000원(공급가 10,000원 + 부가세 1,000원)으로 지금 신청하기 →</a>
+    <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 11,000원(부가세 포함)으로 지금 신청하기 →</a>
+    <details class="se-more hero-more">
+      <summary data-i18n="moreSee">자세히 보기</summary>
+      <div class="se-more-body">
+        <p data-i18n="heroSubFull">브랜드명과 업종만 적고 로고를 올리면, 전용 로고와 5초 3D 모션 로고를 신청할 수 있어요.</p>
+        <p data-i18n="priceLineFull">부가세 별도 · 무료 미리보기 후 바로 결제 · 납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능 / 부가세 10% 별도 — 결제 시 합계: 10,000원→11,000원 · 월 9,800원→10,780원 · 6개월 54,000원→59,400원 · 1년 79,000원→86,900원</p>
+        <p data-i18n="heroCtaFull">✨ 11,000원(공급가 10,000원 + 부가세 1,000원)으로 지금 신청하기 →</p>
+      </div>
+    </details>
   </section>
 
   <!-- ══ 🎁 친구 VIP 무료 신청 안내 (2026-12-28 · 2026-12-31 24:00 현지 시간까지) ══ -->
@@ -510,7 +530,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <h2 id="sampleTitle" data-i18n="sampleTitle">5초 3D 모션 로고 샘플 미리보기</h2>
       <span class="badge" data-i18n="sampleBadge">5초 · 세로 9:16</span>
     </div>
-    <p class="sec-sub" style="margin-top:6px" data-i18n="sampleSub">실제로 받게 되는 5초 3D 모션 로고입니다. 두 가지 스타일을 눌러 보고 소리도 켜 보세요.</p>
+    <p class="sec-sub" style="margin-top:6px" data-i18n="sampleSub">실제 납품되는 5초 3D 모션 로고예요. 두 스타일을 눌러 보고 소리도 켜 보세요.</p>
     <div class="sample-stage">
       <div class="video-wrap">
         <video id="sampleVideo" muted autoplay loop playsinline preload="metadata" poster="/deals/seller/media/poster_motion_logo.jpg" aria-label="5-second 3D motion logo sample">
@@ -523,14 +543,20 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <button type="button" class="stab" data-src="/deals/seller/media/se_motion_logo_5s.mp4" data-poster="/deals/seller/media/poster_motion_logo.jpg" aria-pressed="true" data-i18n="sampleTab1">① 3D 모션 로고</button>
       <button type="button" class="stab" data-src="/deals/seller/media/se_opening_5s.mp4" data-poster="/deals/seller/media/poster_opening.jpg" aria-pressed="false" data-i18n="sampleTab2">② 2027 오프닝</button>
     </div>
-    <p class="sample-note" id="sampleNote" data-i18n="sampleNote">※ 공통 샘플 미리보기입니다. 입력한 상호는 실제 제작 시 반영됩니다.</p>
+    <details class="se-more">
+      <summary data-i18n="moreSee">자세히 보기</summary>
+      <div class="se-more-body">
+        <p class="sample-note" id="sampleNote" data-i18n="sampleNote">※ 공통 샘플 미리보기입니다. 입력한 상호는 실제 제작 시 반영됩니다.</p>
+        <p data-i18n="sampleSubFull">아래 두 영상은 모든 고객에게 보여 드리는 공통 샘플입니다. 입력하신 상호·로고는 실제 제작 시 반영됩니다. 소리도 켜 보세요.</p>
+      </div>
+    </details>
   </section>
 
   <!-- ══ 신청서 ══ -->
   <section class="card" id="formCard" aria-labelledby="formTitle">
     <p class="kicker-sm" data-i18n="formKicker">신청서</p>
     <h2 id="formTitle" data-i18n="formTitle">어떤 로고를 만들까요?</h2>
-    <p class="sec-sub" data-i18n="formSub">브랜드명과 업종을 적어 주세요. 로고 이미지가 있으면 올려 주시면 그대로 3D로 살려 드립니다.</p>
+    <p class="sec-sub" data-i18n="formSub">브랜드명·업종·운영 링크만 적어 주세요. 20초면 끝나요.</p>
 
     <label class="fl" for="brand" data-i18n="labelBrand">브랜드명 · 상호 *</label>
     <input class="fld" id="brand" name="brand" type="text" maxlength="60" autocomplete="organization" placeholder="예: 쇼츠 에볼브" data-i18n-ph="phBrand">
@@ -556,14 +582,20 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
     <label class="fl" for="contact" data-i18n="labelContact">연락처 (이메일 또는 카톡 ID · 선택)</label>
     <input class="fld" id="contact" name="contact" type="text" maxlength="120" autocomplete="email" placeholder="예: you@email.com 또는 KakaoTalk ID" data-i18n-ph="phContact">
-    <p class="hint" id="contactHint" data-i18n="contactHint">연락처를 비워 두셔도 접수됩니다. 남겨 주시면 완성본을 그 이메일·카톡으로 보내 드리고, 비워 두신 경우에는 shortsevolve.ai@gmail.com에 주문번호(또는 VIP 이용권 암호명)를 알려 주시면 납품·수정·환불 안내를 확인해 드립니다.</p>
+    <details class="se-more">
+      <summary data-i18n="moreSee">자세히 보기</summary>
+      <div class="se-more-body"><p class="hint" id="contactHint" data-i18n="contactHint">연락처를 비워 두셔도 접수됩니다. 남겨 주시면 완성본을 그 이메일·카톡으로 보내 드리고, 비워 두신 경우에는 shortsevolve.ai@gmail.com에 주문번호(또는 VIP 이용권 암호명)를 알려 주시면 납품·수정·환불 안내를 확인해 드립니다.</p></div>
+    </details>
 
     <label class="fl" for="memo" data-i18n="labelMemo">제작 요청 메모 (선택)</label>
     <textarea class="fld" id="memo" name="memo" maxlength="600" rows="3" placeholder="원하는 느낌·색·참고 자료를 자유롭게 적어 주세요." data-i18n-ph="phMemo"></textarea>
 
     <p class="err" id="formErr" role="alert" aria-live="polite"></p>
     <button type="button" class="cta" id="submitBtn"><span data-i18n="ctaSubmit">✨ 로고 신청·완성하기</span> <b aria-hidden="true">→</b></button>
-    <p class="note" data-i18n="formNote">신청 → ① VIP 이용권 암호명(예: 친구 / FRIEND)이 있으면 결제 없이 바로 접수 ② 일반 유료는 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 → 주문번호 확인 → 하루 20건 선착순 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</p>
+    <details class="se-more">
+      <summary data-i18n="moreSee">자세히 보기</summary>
+      <div class="se-more-body"><p class="note" data-i18n="formNote">신청 → ① VIP 이용권 암호명(예: 친구 / FRIEND)이 있으면 결제 없이 바로 접수 ② 일반 유료는 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 → 주문번호 확인 → 하루 20건 선착순 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</p></div>
+    </details>
     <p class="hint" id="privacyNote"><span data-i18n="privacyNote">신청서를 제출하시면 입력하신 정보를 로고 제작·납품 목적으로 수집·이용하는 데 동의하시는 것으로 봅니다.</span> <a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a></p>
   </section>
 
@@ -618,14 +650,24 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <li><i aria-hidden="true">✓</i><span data-i18n="inc2">5초 3D 모션 로고 영상 MP4</span></li>
       <li><i aria-hidden="true">✓</i><span data-i18n="inc3">납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능</span></li>
     </ul>
-    <p class="hint" id="revNote" data-i18n="revNote">수정 기준: 납품 후 7일 이내 오탈자·링크 오류·약정 내용과의 불일치는 무상 수정 · 환불 기준: 결제 후 7일 이내 100% 환불 가능 — 납품이 결제 다음 날이어도 수정 기한은 납품일부터, 환불 기한은 결제일부터 각각 셉니다 (이용약관 제7·8조)</p>
+    <details class="se-more">
+      <summary data-i18n="moreSee">자세히 보기</summary>
+      <div class="se-more-body"><p class="hint" id="revNote" data-i18n="revNote">수정 기준: 납품 후 7일 이내 오탈자·링크 오류·약정 내용과의 불일치는 무상 수정 · 환불 기준: 결제 후 7일 이내 100% 환불 가능 — 납품이 결제 다음 날이어도 수정 기한은 납품일부터, 환불 기한은 결제일부터 각각 셉니다 (이용약관 제7·8조)</p></div>
+    </details>
     <hr>
     <h2 id="stepsTitle" data-i18n="stepsTitle">진행 순서</h2>
     <ol class="step-list">
       <li><b aria-hidden="true">1</b><span data-i18n="step1">브랜드명·업종 입력 · 로고 이미지 올리기(선택)</span></li>
-      <li><b aria-hidden="true">2</b><span data-i18n="step2">일반 유료는 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 · 주문번호 확인 / VIP 이용권 암호명(예: 친구 / FRIEND)이 있으면 결제 없이 바로 접수</span></li>
-      <li><b aria-hidden="true">3</b><span id="step3Tx" data-i18n="step3">하루 20건 선착순 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</span></li>
+      <li><b aria-hidden="true">2</b><span data-i18n="step2">네이버페이 11,000원 결제(또는 VIP 암호명) → 주문번호 확인</span></li>
+      <li><b aria-hidden="true">3</b><span id="step3Tx" data-i18n="step3">하루 20건 선착순 · 신청 당일 순차 제작·전달</span></li>
     </ol>
+    <details class="se-more">
+      <summary data-i18n="moreSee">자세히 보기</summary>
+      <div class="se-more-body">
+        <p class="hint" data-i18n="step2Full">일반 유료는 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 · 주문번호 확인 / VIP 이용권 암호명(예: 친구 / FRIEND)이 있으면 결제 없이 바로 접수</p>
+        <p class="hint" data-i18n="step3Full">하루 20건 선착순 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</p>
+      </div>
+    </details>
   </section>
 
   <!-- ══ 2026-12-30 · 떠 있는 별이 배너 대신 본문 흐름 속 「별이에게 묻기」 ══ -->
@@ -703,7 +745,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20261231b"></script>
+<script src="/logo/logo-i18n.js?v=20261231f"></script>
 <script>
 (function () {
   'use strict';
@@ -1416,8 +1458,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231e"></script>
-<script defer src="/config/se-logo-studio.js?v=20261231e"></script>
+<script defer src="/config/se-lounge.js?v=20261231f"></script>
+<script defer src="/config/se-logo-studio.js?v=20261231f"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>
