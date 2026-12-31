@@ -2,7 +2,7 @@
    · 설치 가능 조건(매니페스트 + 서비스 워커 + fetch 핸들러)을 채운다
    · /_se_admin_vault_4f9a2c/ 안만 다룬다 — 다른 페이지·요청은 손대지 않고 그대로 통과
    · 이 폴더의 HTML 은 암호문(AES-GCM)만 들어 있어 캐시해도 평문은 없다. 네트워크 우선(항상 최신), 성공한 응답만 캐시에 덮어쓴다 */
-var CACHE = 'se-vault-shell-v2';
+var CACHE = 'se-vault-shell-v3';
 var SCOPE = '/_se_admin_vault_4f9a2c/';
 var SHELL = [SCOPE, SCOPE + 'manifest.json', SCOPE + 'manifest.webmanifest', SCOPE + 'assets/se-vault-icon-192.png'];
 

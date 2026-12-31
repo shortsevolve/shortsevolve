@@ -432,7 +432,7 @@
     .lgb{font-size:13.5px;}
   }
 </style>
-<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231d">
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231e">
 </head>
 <body>
 <h1 class="sr-only">에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅</h1>
@@ -1929,7 +1929,7 @@
   window.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); S.installEvt = ev; });
   window.addEventListener('appinstalled', function () { S.installEvt = null; S.installed = true; syncInstallUi(); });
   if ('serviceWorker' in navigator) {
-    try { navigator.serviceWorker.register('/talk/sw.js?v=20261231d', { scope: '/talk/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
+    try { navigator.serviceWorker.register('/talk/sw.js?v=20261231e', { scope: '/talk/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
   }
   $('ownerTabBtn').addEventListener('click', function () { if (S.ownerUrl) window.open(S.ownerUrl, '_blank'); });
   $('pdCustCopy').addEventListener('click', function () { copyField('pdCustUrl', this); });
@@ -2055,9 +2055,9 @@
   }, 0);
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20261231d"></script>
-<script defer src="/config/se-lounge.js?v=20261231d"></script>
-<script defer src="/config/se-byuri.js?v=20261231d"></script>
+<script defer src="/config/se-chat.js?v=20261231e"></script>
+<script defer src="/config/se-lounge.js?v=20261231e"></script>
+<script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>

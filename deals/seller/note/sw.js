@@ -3,7 +3,7 @@
    · /deals/seller/note/ 안만 다룬다 — 다른 페이지·요청은 손대지 않고 그대로 통과
    · 고객 메모·영업 일지 같은 개인 데이터는 localStorage 에만 있고 여기(캐시)에는 없다.
      캐시에는 정적 껍데기(HTML·매니페스트·아이콘)만 담는다. 네트워크 우선(항상 최신). */
-var CACHE = 'se-note-shell-v2';
+var CACHE = 'se-note-shell-v3';
 var SCOPE = '/deals/seller/note/';
 var SHELL = [SCOPE, SCOPE + 'manifest.json', SCOPE + 'assets/note-icon-192.png'];
 

@@ -1,4 +1,4 @@
-/*! se-lounge.js — 2026-12-31 「○○ 라운지」 공식 명칭 + 40px 별이 상시 구슬(말로 묻기 · 글로 쓰기)
+/*! se-lounge.js — 2026-12-31e 「○○ 라운지」 공식 명칭 + 40px 별이 상시 구슬(공식 5각 크리스탈 별 요정) · 채팅 아바타(말로 묻기 · 글로 쓰기)
  *  · 여섯 라운지(+ /logo/view/) 화면 맨 위에 라운지 이름·1줄 소제목·라운지 이동 네비를 그린다 (15개국어)
  *  · 40px 별이 구슬: 모든 페이지·모든 모달 위(z-index 최상위)에서 상시 노출, 스크롤을 따라다닌다
  *  · 별이 패널 안에 「🎤 말로 묻기」(Web Speech API) · 「✍️ 글로 쓰기」(기존 입력창) 버튼 주입
@@ -133,13 +133,16 @@
     'html body .sechat-root .sechat-fab,html body .sechat-root .sechat-nudge{display:none !important}',
     'html body .sechat-nudge{z-index:2147483280 !important}',
     /* ── 40px 별이 구슬 ── */
-    '.sel-bead{position:fixed !important;right:12px;bottom:calc(var(--sel-bead-b,16px) + env(safe-area-inset-bottom,0px));width:40px;height:40px;min-width:40px;min-height:40px;max-width:40px;max-height:40px;padding:0;margin:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);cursor:pointer;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:conic-gradient(from 205deg,#0FD6B4,#2BA8F5 32%,#6C63FF 62%,#12C9A6 100%);box-shadow:0 8px 20px rgba(8,40,60,.34),0 2px 6px rgba(8,40,60,.22);-webkit-tap-highlight-color:transparent;transition:transform .16s ease,box-shadow .16s ease;overflow:hidden}',
+    '.sel-bead{position:fixed !important;right:12px;bottom:calc(var(--sel-bead-b,16px) + env(safe-area-inset-bottom,0px));width:40px;height:40px;min-width:40px;min-height:40px;max-width:40px;max-height:40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(226,246,255,.92);box-sizing:border-box;cursor:pointer;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:conic-gradient(from 205deg,#0FD6B4,#2BA8F5 32%,#6C63FF 62%,#12C9A6 100%);box-shadow:0 0 0 1px rgba(120,200,255,.20),0 0 12px rgba(150,215,255,.45),0 8px 20px rgba(8,40,60,.34),0 2px 6px rgba(8,40,60,.22);-webkit-tap-highlight-color:transparent;transition:transform .16s ease,box-shadow .16s ease;overflow:hidden}',
     '.sel-bead:hover{transform:scale(1.07)}',
     '.sel-bead:active{transform:scale(.94)}',
     '.sel-bead:focus-visible{outline:3px solid #16a34a;outline-offset:2px}',
-    '.sel-bead svg{width:26px;height:26px;display:block;pointer-events:none}',
+    '.sel-bead img{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:50%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}',
     '.sel-bead::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -6px 10px rgba(0,0,0,.14);pointer-events:none}',
     '.sel-bead.is-open{box-shadow:0 0 0 3px rgba(15,214,180,.45),0 8px 20px rgba(8,40,60,.34)}',
+    /* ── 별이 채팅창 프로필 아바타 — 공식 5각 크리스탈 별 요정 이미지 (2026-12-31) ── */
+    '#sechatPanel .sechat-head .sechat-hav{background:url("/assets/byuri-mascot-128.webp") center/cover no-repeat !important;color:transparent !important;font-size:0 !important;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}',
+    '#sechatPanel .sechat-head .sechat-hav img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;pointer-events:none}',
     /* ── 별이 말풍선 ── */
     '.sel-say{position:fixed;right:10px;bottom:calc(var(--sel-bead-b,16px) + 50px + env(safe-area-inset-bottom,0px));max-width:min(268px,calc(100vw - 76px));padding:10px 12px;border-radius:16px 16px 4px 16px;background:#ffffff;color:#0D211B;font:600 13px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;box-shadow:0 12px 30px rgba(8,40,60,.22),0 2px 6px rgba(8,40,60,.12);border:1px solid rgba(13,33,27,.08);z-index:2147483599;word-break:keep-all;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .2s ease,transform .2s ease;pointer-events:none;text-align:start}',
     '.sel-say.on{opacity:1;transform:none;pointer-events:auto}',
@@ -194,13 +197,15 @@
   }
 
   /* ─────────────────────────── 40px 별이 구슬 ─────────────────────────── */
-  var ORB_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="selOrbG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#E8F7FF" stop-opacity=".86"/></linearGradient></defs><path d="M24 9.5c6.4 0 11.6 4.4 11.6 10.4 0 5.2-3.6 8.6-7.7 10.1-1.7.6-3.1 1-3.1 2.4v1.9c0 .8-.5 1.2-1.3 1.2h-4.2c-.8 0-1.3-.4-1.3-1.2v-2c0-1.2-.7-2.1-1.9-2.7-3.5-1.8-5.5-4.7-5.5-8.6C10.6 14.1 16.4 9.5 24 9.5Z" fill="url(#selOrbG)"/><circle cx="19.3" cy="19.2" r="2.5" fill="#0E3140"/><circle cx="28.7" cy="19.2" r="2.5" fill="#0E3140"/><path d="M20.2 24.2c1.2 1.3 2.5 1.9 3.8 1.9s2.6-.6 3.8-1.9" fill="none" stroke="#0E3140" stroke-width="1.7" stroke-linecap="round"/><path d="M35.2 9.4l1.1 2.6 2.6 1.1-2.6 1.1-1.1 2.6-1.1-2.6-2.6-1.1 2.6-1.1 1.1-2.6Z" fill="#fff"/></svg>';
+  /* 2026-12-31 공식 별이 캐릭터(5각 크리스탈 별 요정) — 40px 구슬·채팅 헤더 아바타 공용 */
+  var MASCOT_SRC = '/assets/byuri-mascot-128.webp';
+  var MASCOT_IMG = '<img src="/assets/byuri-mascot-128.webp" alt="별이" width="40" height="40" draggable="false">';
 
   function makeBead() {
     if (document.getElementById('selBead')) return document.getElementById('selBead');
     var b = document.createElement('button');
     b.id = 'selBead'; b.type = 'button'; b.className = 'sel-bead'; b.setAttribute('aria-controls', 'sechatPanel');
-    b.innerHTML = ORB_SVG;
+    b.innerHTML = MASCOT_IMG;
     b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); togglePanel(); });
     document.body.appendChild(b);
     return b;
@@ -684,7 +689,19 @@
     if (un && sup && !sup.hasAttribute('data-sel-keep')) sup.hidden = (un.hidden === true);
   }
 
+  /* 채팅창 헤더 프로필 아바타를 공식 별이 캐릭터로 (se-chat.js 가 다시 그려도 매 틱 복구) */
+  function paintChatAvatar() {
+    var av = document.querySelector('#sechatPanel .sechat-head .sechat-hav, #sechatPanel .sechat-hav');
+    if (!av) return;
+    if (av.querySelector('img[src*="byuri-mascot"]')) return;
+    av.textContent = '';
+    var im = document.createElement('img');
+    im.src = MASCOT_SRC; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.draggable = false;
+    av.appendChild(im);
+  }
+
   function onMeshTick() {
+    paintChatAvatar();
     applyBeadBottom();
     applyTitlePrefix();
     patchTalkBanner();
@@ -754,7 +771,7 @@
   }
 
   function runWhenReady() {
-    paintLoungeHead();
+    paintLoungeHead(); paintChatAvatar();
     setTimeout(function () { injectVoiceBar(); paintContinuity(); applyBeadBottom(); showGreeting(false); }, 700);
     setTimeout(function () { injectVoiceBar(); paintContinuity(); applyBeadBottom(); }, 1800);
   }
