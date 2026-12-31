@@ -243,7 +243,7 @@
     '.se-tour-step{display:inline-flex;align-self:flex-start;padding:1px 8px;border-radius:999px;background:linear-gradient(135deg,#0FD6B4,#2BA8F5 60%,#6C63FF);color:#fff;font-size:11px;font-weight:900;letter-spacing:.02em}',
     '.se-tour-tip{word-break:keep-all}',
     '.se-tour-acts{display:flex;gap:6px;justify-content:flex-end;width:100%}',
-    '.se-tour-btn{flex:0 0 auto !important;width:auto !important;min-width:0 !important;white-space:nowrap;border:0;border-radius:999px;padding:7px 14px;background:linear-gradient(135deg,#0FD6B4,#2BA8F5 60%,#6C63FF);color:#fff;font:800 12.5px/1.2 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '.se-tour-btn{flex:0 0 auto !important;width:auto !important;min-width:0 !important;white-space:nowrap;border:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;min-width:44px;padding:0 16px;background:linear-gradient(135deg,#0FD6B4,#2BA8F5 60%,#6C63FF);color:#fff;font:800 13px/1.2 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}',
     '.se-tour-btn.ghost{background:rgba(127,127,127,.16);color:#26332F}',
     '.se-tour-btn:focus-visible{outline:2px solid #16a34a;outline-offset:2px}',
     '#seTourBubble[data-side="up"]{}',
@@ -1201,6 +1201,33 @@
     for (var i = tour.idx; i < spec.length; i++) { if (tourFind(spec[i])) return i; }
     return -1;
   }
+  /* 2027-01-01 · 트랙1 — 투어 말풍선이 최상단 배너·고정 헤더·입력칸(#fPhone 등)·구슬을 가리지 않게 자동 회피 */
+  function tourBox(e) {
+    if (!e) return null;
+    try {
+      var cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return null;
+      var r = e.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) return null;
+      if (r.bottom <= 0 || r.top >= (window.innerHeight || 800)) return null;
+      return r;
+    } catch (e0) { return null; }
+  }
+  function tourObstacles(target) {
+    var out = [], list = [];
+    try { list = document.querySelectorAll('input, textarea, select, #selPageBanner, #selBead, header, .mkbar'); } catch (e0) { list = []; }
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      if (e === target || (target && target.contains(e))) continue;
+      if (e.closest && e.closest('#seTour')) continue;
+      var ty = e.getAttribute && e.getAttribute('type');
+      if (e.tagName === 'INPUT' && (ty === 'hidden' || ty === 'file')) continue;
+      var rr = tourBox(e);
+      if (!rr) continue;
+      out.push({ l: rr.left, t: rr.top, r: rr.right, b: rr.bottom });
+    }
+    return out;
+  }
   function tourPlace() {
     if (!tour.on || !tour.els) return;
     var spec = TOUR_SPEC[LOUNGE] || [];
@@ -1215,10 +1242,38 @@
     ring.style.left = x + 'px'; ring.style.top = y + 'px'; ring.style.width = w + 'px'; ring.style.height = h + 'px';
     var b = tour.els.bubble, bw = Math.min(320, vw - 24);
     b.style.width = bw + 'px';
-    var bh = b.offsetHeight || 92;
-    var top = (y + h + 10 + bh <= vh - 8) ? (y + h + 10) : Math.max(8, y - bh - 10);
+    var bh = b.offsetHeight || 96;
     var left = Math.min(Math.max(8, r.left + r.width / 2 - bw / 2), vw - bw - 8);
-    b.style.left = left + 'px'; b.style.top = top + 'px';
+    /* 안전 여백 — 최상단 배너·고정 헤더(상단) / 구슬(safe-area, 하단) */
+    var safeTop = 8, safeBottom = 12;
+    var ban = tourBox(document.getElementById('selPageBanner'));
+    if (ban && ban.bottom > safeTop && ban.top < vh * 0.5) safeTop = Math.max(safeTop, ban.bottom + 8);
+    var hd = document.querySelector('body > header, header.top, header');
+    var hr = tourBox(hd);
+    if (hr && hr.top <= 2) safeTop = Math.max(safeTop, hr.bottom + 8);
+    if (document.getElementById('selBead')) safeBottom = Math.max(safeBottom, 64);
+    var maxTop = Math.max(safeTop, vh - safeBottom - bh);
+    var obs = tourObstacles(el);
+    var overlaps = function (tp) {
+      var bl = left, br = left + bw, bt = tp, bb = tp + bh, tot = 0;
+      for (var i = 0; i < obs.length; i++) {
+        var o = obs[i];
+        if (bl < o.r && br > o.l && bt < o.b && bb > o.t) tot += (Math.min(br, o.r) - Math.max(bl, o.l)) * (Math.min(bb, o.b) - Math.max(bt, o.t));
+      }
+      return tot;
+    };
+    var below = y + h + 10, above = y - bh - 10;
+    var clampTop = function (v) { return Math.min(maxTop, Math.max(safeTop, v)); };
+    var pref = clampTop(below <= maxTop ? below : above);
+    var cands = [clampTop(below), clampTop(above), safeTop, maxTop];
+    for (var ci = 0; ci < obs.length; ci++) { cands.push(clampTop(obs[ci].b + 6)); cands.push(clampTop(obs[ci].t - bh - 6)); }
+    var best = pref, bestScore = 1e9, bestDist = 1e9;
+    for (var k = 0; k < cands.length; k++) {
+      var tp = clampTop(cands[k]);
+      var sc = overlaps(tp), dist = Math.abs(tp - pref);
+      if (sc < bestScore - 0.5 || (Math.abs(sc - bestScore) <= 0.5 && dist < bestDist)) { bestScore = sc; bestDist = dist; best = tp; }
+    }
+    b.style.left = left + 'px'; b.style.top = Math.round(best) + 'px';
   }
   function tourPaint() {
     if (!tour.els) return;
@@ -1236,7 +1291,7 @@
     if (i >= spec.length) { tourEnd(true); return; }
     tour.idx = i;
     var real = tourRealIndex();
-    if (real < 0) { tourEnd(true); return; }
+    if (real < 0) { tourEnd(i > 0); return; } /* 실제 대상이 나타난 뒤에만 완료 처리 — 첫 단계에 대상이 없으면 done 저장 안 함 */
     tour.idx = real;
     tourPaint();
     var el = tourFind(spec[tour.idx]);

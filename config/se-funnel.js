@@ -54,4 +54,33 @@
     else if (tries >= 16) clearInterval(timer);
   }, 1200);
   try { window.addEventListener('load', function () { try { flush(); } catch (e) {} }); } catch (e) {}
+  /* 2027-01-01 · 경량 JS 오류 감시 — window.gtag가 있으면 js_error만 조용히 전송 (메시지 120자 이내 · 파일명만 · 개인정보 0 · 페이지당 최대 5건) */
+  var errCount = 0;
+  function reportJsError(msg, file, line) {
+    try {
+      if (errCount >= 5 || !hasGtag()) return;
+      errCount++;
+      var m = String(msg == null ? '' : msg).replace(/\s+/g, ' ').replace(/[?#].*$/, '').slice(0, 120);
+      var f = String(file == null ? '' : file).replace(/[?#].*$/, '').split(/[\\/]/).pop().slice(0, 60);
+      window.gtag('event', 'js_error', {
+        funnel: 'se_funnel',
+        step: 'js_error',
+        page: (location.pathname || '/'),
+        lang: (document.documentElement.getAttribute('lang') || ''),
+        message: m,
+        file: f,
+        line: (Number(line) || 0)
+      });
+    } catch (e) {}
+  }
+  try {
+    window.addEventListener('error', function (ev) {
+      if (!ev || (ev.target && ev.target !== window && ev.target.tagName)) return;
+      reportJsError(ev.message, ev.filename, ev.lineno);
+    });
+    window.addEventListener('unhandledrejection', function (ev) {
+      var rs = ev && ev.reason;
+      reportJsError(rs && (rs.message || rs), '', 0);
+    });
+  } catch (e) {}
 })();

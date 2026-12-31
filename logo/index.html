@@ -14,7 +14,7 @@
 <script src="/config/se-friend.js?v=20261229l"></script>
 <script src="/config/se-codeword.js?v=20261231a"></script>
 <script src="/config/se-support.js?v=20261229d"></script>
-<script src="/config/se-funnel.js?v=20261231a"></script>
+<script src="/config/se-funnel.js?v=20270101a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -476,6 +476,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   details.se-more .se-more-body p:last-child{margin-bottom:0;}
   details.se-more.hero-more{max-width:460px; margin:8px auto 0;}
   @media (prefers-reduced-motion:reduce){ details.se-more>summary::after{transition:none;} }
+  /* ══ 2027-01-01 · 트랙1 — 신청서 단계화: 필수(브랜드명·업종·운영 링크)만 먼저, 나머지 선택 칸은 「더 꾸미기 · 상세 요청 (선택)」 접기 ══ */
+  details.se-more.se-more-main{margin-top:14px; border-radius:16px;}
+  details.se-more.se-more-main > summary{min-height:46px; padding:11px 14px; font-size:13.5px; font-weight:850; color:var(--brand);}
+  details.se-more.se-more-main > .se-more-body.se-mainbody{padding:2px 12px 12px; color:inherit; font-size:inherit;}
+  details.se-more.se-more-main > .se-more-body.se-mainbody > .fl:first-child{margin-top:4px;}
 
   /* ── 2026-12-31 · 뮤즈 P0 1차: 단일 마스터 심벌 · 작업대 먼저 · 가격은 마지막 단계 ── */
   .brand .mk-img{flex:0 0 auto; width:30px; height:30px; border-radius:8px; display:block; object-fit:contain;}
@@ -620,6 +625,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <label class="fl" for="shopLink" data-i18n="labelShop">내 가게 · 운영 링크 (인스타·스토어·홈페이지) *</label>
     <input class="fld" id="shopLink" name="shopLink" type="text" maxlength="160" autocomplete="off" spellcheck="false" required aria-required="true" placeholder="예: instagram.com/my_shop · smartstore.naver.com/… · 내 가게 이름" data-i18n-ph="phShop">
 
+    <!-- ══ 2027-01-01 · 트랙1 — 선택 칸(로고 이미지·연락처·메모·VIP 암호명)은 「더 꾸미기 · 상세 요청 (선택)」 접기 (저장·결제 검증 로직 무변경) ══ -->
+    <details class="se-more se-more-main" id="formMore">
+      <summary data-i18n="moreForm">더 꾸미기 / 상세 요청 (선택)</summary>
+      <div class="se-more-body se-mainbody">
     <label class="fl" data-i18n="labelLogo">기존 로고 이미지 (선택)</label>
     <input type="file" id="logoFile" accept="image/*" hidden>
     <div class="logo-row">
@@ -647,6 +656,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <label class="fl" for="formCode" data-i18n="payCodeLabel" hidden>🎟️ VIP 이용권 암호명</label>
     <input class="fld" id="formCode" name="formCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: 친구 / FRIEND" data-i18n-ph="payCodePh" hidden>
     <p class="hint" id="formCodeHint" data-i18n="formCodeHint" hidden>「친구」 또는 FRIEND를 입력하면 결제 없이 0원으로 신청돼요. (선택)</p>
+      </div>
+    </details>
 
     <!-- ══ 가격표 — 마지막 단계(신청서)로 이동 ══ -->
     <div class="pricebox" id="priceBox">
@@ -813,7 +824,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20270101b"></script>
+<script src="/logo/logo-i18n.js?v=20270101c"></script>
 <script>
 (function () {
   'use strict';
@@ -1632,7 +1643,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20270101a"></script>
+<script defer src="/config/se-lounge.js?v=20270101b"></script>
 <script defer src="/config/se-logo-studio.js?v=20261231i"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-comments.js?v=20270101a"></script>
