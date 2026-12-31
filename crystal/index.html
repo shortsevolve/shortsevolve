@@ -32,7 +32,7 @@
 <link rel="preload" href="/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20261231f"></script>
+<script src="/crystal/crystal-i18n.js?v=20261231g"></script>
 <script>
 /* PWA (2026-12-27 · 2026-12-30 v2) — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록
    버전을 붙인 서비스 워커를 등록(updateViaCache:'none')하고, 새 워커가 제어를 넘겨받으면 한 번 새로고침한다 */
@@ -49,7 +49,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20261231f', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20261231g', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -275,7 +275,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .brand b{ font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
   .btn-mini{ flex: none; border: 1px solid var(--glass-brd); background: var(--act-bg); color: var(--act-ink); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.06), inset 0 1px 0 rgba(255,255,255,.6); }
   .btn-mini:active{ transform: scale(.97); }
-  .langs{ max-width: var(--maxw); margin: 0 auto; display: flex; gap: 6px; overflow-x: auto; padding: 0 14px 9px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .langs{ max-width: var(--maxw); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px; row-gap: 6px; overflow-x: visible; padding: 0 14px 9px; scrollbar-width: none; }
   .langs::-webkit-scrollbar{ display: none; }
   .lchip{ flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; border: 1px solid var(--chip-brd); background: var(--chip); color: var(--ink2); border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; line-height: 1.2; }
   .lchip[aria-pressed="true"]{ background: var(--accent); color: var(--on-accent); border-color: transparent; box-shadow: 0 4px 14px var(--glow); }
@@ -1044,6 +1044,38 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   details.se-more .se-more-body p:last-child{ margin-bottom:0; }
   details.se-more.why-more{ margin-top:8px; }
   @media (prefers-reduced-motion:reduce){ details.se-more>summary::after{ transition:none; } }
+
+  /* ── 2026-12-31 · 뮤즈 P0 1차: 내 이름 입력 → 3D 명함 즉시 미리보기 · 4구슬 통일 · 한 줄 총액 ── */
+  .quickname{display:flex; flex-direction:column; gap:6px; margin:0 0 10px; padding:11px 12px 10px; border-radius:16px; border:1.5px solid var(--accent); background:var(--act-bg);}
+  .qn-lb{font-size:13.5px; font-weight:850; color:var(--ink); line-height:1.3;}
+  .qn-inp{width:100%; min-height:46px; padding:10px 13px; border-radius:12px; border:1px solid var(--line); background:var(--card,#fff); color:var(--ink); font-family:inherit; font-size:16px; font-weight:800;}
+  .qn-inp:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--glow);}
+  .qn-hint{margin:0; font-size:11.5px; color:var(--muted); line-height:1.45; word-break:keep-all;}
+  .tname{display:none !important;}
+  .mkbar{flex-wrap:nowrap; gap:6px;}
+  .mkbar-price{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .mkbar-price span{white-space:nowrap;}
+  @media (max-width:430px){
+    .mkbar{padding:5px 10px 7px; gap:6px;}
+    .mkbar-price{font-size:10.5px; line-height:1.3;}
+    .mkbar-price b{font-size:14px;}
+    .mkbar-btn{min-height:36px; padding:0 12px; font-size:12.5px;}
+  }
+  .langsel-top{display:none; flex:none; max-width:92px; height:36px; border-radius:999px; border:1px solid var(--chip-brd); background:var(--chip); color:var(--ink2); font-family:inherit; font-size:12px; font-weight:800; padding:0 8px;}
+  @media (max-width:560px){ .langs{display:none !important;} .langsel-top{display:inline-block;} }
+  .why-fold{display:block;}
+  .why-fold > summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px;}
+  .why-fold > summary::-webkit-details-marker{display:none;}
+  .why-fold > summary .why-chev{margin-inline-start:auto; font-size:14px; opacity:.7; transition:transform .15s ease;}
+  .why-fold[open] > summary .why-chev{transform:rotate(180deg);}
+  .why-fold .why-list{margin-top:10px;}
+  .pay-code.mcode{border:1.5px solid var(--accent);}
+  #makerSheet{padding-bottom:calc(64px + env(safe-area-inset-bottom, 0px));}
+  .price-swap{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; margin:8px 0 0; padding:8px 10px; border-radius:12px; border:1.5px solid var(--accent); background:var(--act-bg); font-size:13.5px; font-weight:900; color:var(--ink);}
+  .price-swap[hidden]{display:none !important;}
+  .price-swap s{color:var(--muted); font-weight:700;}
+  .price-swap b{font-size:19px; color:var(--accent); letter-spacing:-.02em;}
+  .price-swap span{font-size:11.5px; font-weight:750; color:var(--muted);}
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231e">
 </head>
@@ -1066,6 +1098,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <b><span class="bt-l">Crystal Complete</span><span class="bt-s">Crystal</span></b>
     </a>
     <div class="top-acts">
+      <select id="langSelTop" class="langsel-top" aria-label="Select language"></select>
       <button type="button" class="btn-edit" id="topEdit" hidden data-i18n-aria="makerEdit"><span class="be-ic" aria-hidden="true">✎</span><span data-i18n="editBtn">수정하기</span></button>
       <button type="button" class="btn-share" id="topShare"><span class="bs-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5"/><path d="M7.2 8.2 12 3.4l4.8 4.8"/><path d="M5 13.5v5.1A1.4 1.4 0 0 0 6.4 20h11.2a1.4 1.4 0 0 0 1.4-1.4v-5.1"/></svg></span><span data-i18n="topShare"></span></button>
       <button type="button" class="ham-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="hmMenu" aria-label="메뉴" data-i18n-aria="menuAria"><i></i><i></i><i></i></button>
@@ -1096,9 +1129,15 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <button type="button" class="tswatch t-deep" data-th="deep" aria-pressed="false" aria-label="Deep green"></button>
     <button type="button" class="tswatch t-cream" data-th="cream" aria-pressed="false" aria-label="Cream gold"></button>
     <button type="button" class="tswatch t-pink" data-th="pink" aria-pressed="false" aria-label="Soft pink"></button>
-    <button type="button" class="tswatch t-crystal" data-th="crystal" aria-pressed="false" aria-label="Clear crystal"></button>
     <button type="button" class="fsbtn" id="fsToggle" aria-pressed="false" data-i18n-aria="fsToggleAria"><span class="fs-spark" aria-hidden="true">✨</span><span data-i18n="fsToggle"></span></button>
     <span class="tname" id="themeName"></span>
+  </div>
+
+  <!-- ══ 2026-12-31 · 뮤즈 P0 — 내 이름 입력 → 3D 명함 즉시 미리보기 (첫 화면 주인공) ══ -->
+  <div class="quickname" id="quickNameBox">
+    <label class="qn-lb" for="quickName" data-i18n="qnLabel">내 이름을 넣어 보세요</label>
+    <input class="qn-inp" id="quickName" type="text" maxlength="40" autocomplete="name" placeholder="예: 장려웅 · 내 가게 이름" data-i18n-ph="qnPh">
+    <p class="qn-hint" data-i18n="qnHint">이름을 넣으면 아래 3D 명함에 바로 새겨져요.</p>
   </div>
 
   <!-- ══ 한 화면 풀스크린 화보 응축 모드 (data-layout="full") — 일반 카드·허브와 같은 내용을 배열만 바꿔 한 화면에 ══ -->
@@ -1166,8 +1205,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   </div>
 
   <!-- ══ ✨ 왜 1만 원 크리스탈 명함인가요? — 핵심 장점 안내서 (2026-12-28 · 15개국어) ══ -->
-  <section class="why" id="whyCard" aria-labelledby="whyTitle">
-    <div class="why-hd"><span class="why-dot" aria-hidden="true"></span><h2 class="why-k" id="whyTitle" data-i18n="whyTitle">✨ 왜 1만 원 크리스탈 명함인가요?</h2></div>
+  <details class="why why-fold" id="whyCard">
+    <summary class="why-hd"><span class="why-dot" aria-hidden="true"></span><span class="why-k" id="whyTitle" data-i18n="whyTitle">✨ 왜 1만 원 크리스탈 명함인가요?</span><span class="why-chev" aria-hidden="true">▾</span></summary>
     <ul class="why-list">
       <li class="why-it">
         <b class="why-t" data-i18n="why1t">🌐 도메인·서버 유지비 평생 0원</b>
@@ -1191,7 +1230,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       </div>
     </details>
     <p class="why-price" data-i18n="whyPriceLink">💡 1만 원은 부가세 별도 공급가 — 공급가 10,000원 + 부가세 1,000원 = 결제 총액 11,000원</p>
-  </section>
+  </details>
 
   <!-- ══ 💛 공식 서포터즈 응원 리워드 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js · 2026-12-29 · #129869) ══ -->
   <section data-se-support="banner" data-se-source="crystal" hidden></section>
@@ -1371,9 +1410,16 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <details class="se-more"><summary data-i18n="moreSee">자세히 보기</summary><div class="se-more-body"><p class="mp-path" data-i18n="mpPath">내 명함·캐릭터에서 시작해 강마을·온꿈 스페이스 캐릭터 프로덕션을 거쳐 실제 광고 모델·수익 쉐어까지 이어집니다.</p></div></details>
     </div>
 
+    <!-- 🎟️ 2026-12-31 · 뮤즈 P0 — 신청 창 안 VIP 이용권 암호명: 입력 즉시 11,000원 → 0원 -->
+    <div class="pay-code mcode" id="makerCodeBox">
+      <label class="pay-code-lb" for="makerCode" data-i18n="payCodeLabel"></label>
+      <input class="inp pay-order-inp" id="makerCode" name="makerCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="payCodePh" data-i18n-aria="payCodeLabel">
+      <p class="pay-code-hint" data-i18n="payCodeHint"></p>
+      <p class="price-swap" id="makerSwap" hidden><s id="makerWas">11,000원</s> → <b id="makerZero">0원</b> <span data-i18n="priceSwapNoteC"></span></p>
+    </div>
     <div class="form-err" id="formErr" role="alert"></div>
-    <p class="terms-line" data-i18n="termsLine"></p>
-    <p class="terms-line vat-total" data-i18n="vatTotalNote"></p>
+    <p class="terms-line" data-i18n="termsLineSheet"></p>
+    <details class="se-more"><summary data-i18n="moreSee">자세히 보기</summary><div class="se-more-body"><p class="terms-line vat-total" data-i18n="vatTotalNote"></p></div></details>
     <button type="button" class="btn-save" id="saveBtn"><span id="saveBtnTxt" data-i18n="saveBtn"></span></button>
   </section>
 </div>
@@ -2034,8 +2080,16 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       html += '<button type="button" class="lchip" data-lang="' + L + '" lang="' + L + '" aria-pressed="false">' + esc(LANG_NAMES[L]) + '</button>';
     }
     $('langBar').innerHTML = html;
+    var sel = $('langSelTop');
+    if (sel) {
+      var oh = '';
+      for (var j = 0; j < LANGS.length; j++) oh += '<option value="' + LANGS[j] + '">' + esc(LANG_NAMES[LANGS[j]]) + '</option>';
+      sel.innerHTML = oh;
+      sel.setAttribute('aria-label', t().langAria || 'Select language');
+    }
   }
   function paintLangBar() {
+    var selT = $('langSelTop'); if (selT && selT.value !== state.lang) selT.value = state.lang;
     var chips = $('langBar').children;
     for (var i = 0; i < chips.length; i++) {
       var on = chips[i].getAttribute('data-lang') === state.lang;
@@ -2411,6 +2465,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     paintLangBar();
     renderCard();
     paintLayout();
+    try { paintMakerCode(); } catch (e) {}
   }
 
   /* ── 카드 플립 · 기울기 ── */
@@ -2859,6 +2914,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     } else if (vbtn && vbtn.parentNode) {
       vbtn.parentNode.removeChild(vbtn);
     }
+    if (!editing && $('makerCode')) $('makerCode').value = '';
+    paintMakerCode();
     render();                // 시트를 여는 순간 빈 폼 기준 실시간 미리보기로 전환(수정이면 같은 내용)
     $('makerMask').classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -2944,6 +3001,15 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     };
   }
 
+  /* ── 🎟️ 2026-12-31 · 신청 창 안 VIP 이용권 암호명 상태 ── */
+  function makerCodeRaw() { return normOrderNo($('makerCode') ? $('makerCode').value : ''); }
+  function makerCodeOk() { var v = makerCodeRaw(); return !!(v && window.SEFriend && SEFriend.isFriendCode(v)); }
+  function paintMakerCode() {
+    var ok = makerCodeOk();
+    var sw = $('makerSwap'); if (sw) sw.hidden = !ok;
+    var tx = $('saveBtnTxt');
+    if (tx) { var k = ok ? 'saveBtnZero' : 'saveBtn'; tx.setAttribute('data-i18n', k); tx.textContent = t()[k] || tx.textContent; }
+  }
   var saving = false;
   function doSave() {
     if (saving) return;
@@ -2980,6 +3046,15 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if (editingId && editingKey) { body.id = editingId; body.key = editingKey; }
     // 💳 결제 게이트(2026-12-28) — 신규 제작자가 [저장]을 누르는 순간: 미결제면 결제 모달 → 주문번호 확인 후 이어서 저장
     if (!payAllowedForSave()) {
+      /* 🎟️ 신청 창 안 암호명이 있으면 결제 모달 없이 바로 검증 → 저장 */
+      var mkRaw = makerCodeRaw();
+      if (mkRaw) {
+        if (!validOrderNo(mkRaw)) { setFormError(friendTr('pwdErr') || d.errRequired || ''); $('makerCode').focus(); return; }
+        payPending = doSave;
+        $('payOrderNo').value = mkRaw;
+        completePayOrder('code');
+        return;
+      }
       payPending = doSave;
       openPaywall();
       return;
@@ -3056,15 +3131,36 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   /* ── 이벤트 묶기 ── */
   function bind() {
     // 언어 칩
-    $('langBar').addEventListener('click', function (e) {
-      var b = e.target.closest('.lchip');
-      if (!b) return;
-      var L = b.getAttribute('data-lang');
-      if (!L || L === state.lang) return;
+    function setLang(L) {
+      if (!L || L === state.lang || LANGS.indexOf(L) < 0) return;
       state.lang = L;
       try { localStorage.setItem(LANG_KEY, L); } catch (er) {}
       render();
       syncUrl();
+    }
+    $('langBar').addEventListener('click', function (e) {
+      var b = e.target.closest('.lchip');
+      if (!b) return;
+      setLang(b.getAttribute('data-lang'));
+    });
+    if ($('langSelTop')) $('langSelTop').addEventListener('change', function () { setLang(this.value); });
+    // 🏪 첫 화면 「내 이름 입력 → 3D 명함 즉시 미리보기」 (2026-12-31 · 뮤즈 P0)
+    var qnTimer = 0;
+    if ($('quickName')) $('quickName').addEventListener('input', function () {
+      var v = String(this.value || '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
+      if (qnTimer) clearTimeout(qnTimer);
+      qnTimer = setTimeout(function () {
+        qnTimer = 0;
+        if (state.mode === 'card' && state.id) return;   /* 내 명함 열람 중에는 덮어쓰지 않는다 */
+        state.previewName = v;
+        render();
+      }, 110);
+    });
+    // 🎟️ 신청 창 안 VIP 이용권 암호명 — 입력 즉시 11,000원 → 0원
+    var mkTimer = 0;
+    if ($('makerCode')) $('makerCode').addEventListener('input', function () {
+      if (mkTimer) clearTimeout(mkTimer);
+      mkTimer = setTimeout(function () { mkTimer = 0; paintMakerCode(); }, 60);
     });
     // 테마 스와치 (상단 + 시트 안)
     function pickTheme(th) {
@@ -3381,7 +3477,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     /* 🏪 내 이름 미리보기(?name={상호} — /friends/ 즉시 체험에서 넘어옴 · 2026-12-29 · #133085) */
     try {
       var pn = String(params.get('name') || params.get('brand') || '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
-      if (pn && !state.id) { state.previewName = pn; render(); }
+      if (pn && !state.id) { state.previewName = pn; if ($('quickName')) $('quickName').value = pn; render(); }
     } catch (e) {}
     paintInstall();
     try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { try { fitFsLabels(); } catch (e) {} }); } catch (e) {}
@@ -3396,7 +3492,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231f"></script>
+<script defer src="/config/se-lounge.js?v=20261231g"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>

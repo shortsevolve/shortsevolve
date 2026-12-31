@@ -268,8 +268,10 @@
       '<div class="sest-vault" id="seStudioVault" hidden><label for="seStudioVaultUrl">' + esc(t('vaultLabel')) + '</label>' +
         '<div class="sest-vrow"><input id="seStudioVaultUrl" type="text" readonly spellcheck="false"><button type="button" class="sest-btn" id="seStudioCopy">' + esc(t('copy')) + '</button><a class="sest-btn primary" id="seStudioOpen" href="#">' + esc(t('open')) + '</a></div></div>' +
       '<p class="sest-msg" id="seStudioMsg" role="status" aria-live="polite"></p>';
-    var hero = main.querySelector('.hero');
-    if (hero && hero.nextSibling) main.insertBefore(studioEl, hero.nextSibling); else main.insertBefore(studioEl, main.firstChild);
+    /* 2026-12-31 · 뮤즈 P0 — 첫 화면 주인공은 로고 작업대. 라운지 머리글 바로 아래(맨 위)에 그린다 */
+    var lh = document.getElementById('seLoungeHead');
+    if (lh && lh.parentNode === main) main.insertBefore(studioEl, lh.nextSibling);
+    else main.insertBefore(studioEl, main.firstChild);
 
     painter = new Painter(document.getElementById('seStudioCanvas'));
     document.getElementById('seStudioTag').textContent = t('master');

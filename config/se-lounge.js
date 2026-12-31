@@ -153,7 +153,9 @@
     '.sel-lounge-name{margin:0;font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.01em}',
     '.sel-lounge-name .em{font-style:normal;margin-inline-end:4px}',
     '.sel-lounge-sub{margin:3px 0 0;font-size:13px;line-height:1.45;font-weight:600;opacity:.82;word-break:keep-all}',
-    '.sel-nav{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}',
+    '.sel-nav{display:flex;flex-wrap:wrap;gap:6px;row-gap:6px;margin-top:10px;overflow-x:visible;scrollbar-width:none;padding-bottom:2px}',
+    /* 2026-12-31 · 뮤즈 P0 / 루나 82 — 390px 모바일에서 6개 라운지 탭이 잘리지 않고 100% 보이도록 줄바꿈 */
+    '@media (max-width:430px){ .sel-lounge{padding:11px 12px 10px} .sel-nav{gap:5px;row-gap:5px;margin-top:9px} .sel-nav a{font-size:11px;padding:5px 8px;gap:3px;line-height:1.15} }',
     '.sel-nav::-webkit-scrollbar{display:none}',
     '.sel-nav a{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;border:1px solid rgba(127,127,127,.28);background:rgba(127,127,127,.08);color:inherit;text-decoration:none;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}',
     '.sel-nav a[aria-current="page"]{background:linear-gradient(135deg,#0FD6B4,#2BA8F5 55%,#6C63FF);color:#fff;border-color:transparent}',
@@ -237,6 +239,7 @@
   }
   function say(text, ms) {
     if (!text) return;
+    if (anyDialogOpen()) return;   /* 모달이 열려 있으면 말풍선을 띄우지 않는다 */
     /* 패널이 열려 있으면 말풍선 대신 패널 안 안내줄에 보여 준다 */
     if (isPanelOpen()) { setTip(text); if (sayTimer) clearTimeout(sayTimer); sayTimer = setTimeout(function () { var t = document.getElementById('selTip'); if (t && t.textContent === text) setTip(''); }, ms || 7000); return; }
     var el = sayEl(); el.textContent = text; el.classList.add('on');
@@ -244,6 +247,39 @@
     sayTimer = setTimeout(hideSay, ms || 7000);
   }
   function hideSay() { var el = document.getElementById('selSay'); if (el) el.classList.remove('on'); if (sayTimer) { clearTimeout(sayTimer); sayTimer = null; } }
+
+  /* ── 2026-12-31 · 루나 82 — 모달이 열리면 별이 첫인사 말풍선을 즉시 숨긴다 ── */
+  function anyDialogOpen() {
+    try { if (document.querySelector('.modal.open, .sheet-mask.open, dialog[open], .modal:not([hidden]) , .sheet-mask.open')) {
+      var mm = document.querySelectorAll('.modal, .sheet-mask, dialog[open]');
+      for (var i = 0; i < mm.length; i++) {
+        var csm; try { csm = getComputedStyle(mm[i]); } catch (e2) { continue; }
+        if (csm.display === 'none' || csm.visibility === 'hidden' || parseFloat(csm.opacity) === 0) continue;
+        var rr = mm[i].getBoundingClientRect();
+        if (rr.width > 20 && rr.height > 20 && (mm[i].classList.contains('open') || !mm[i].hidden)) return true;
+      }
+    } } catch (e) {}
+    var ids = ['makerMask', 'resModal', 'priceModal', 'payModal', 'qrModal', 'stepsModal', 'installModal', 'mediaView', 'langModal'];
+    for (var k = 0; k < ids.length; k++) {
+      var el = document.getElementById(ids[k]); if (!el) continue;
+      var cs; try { cs = getComputedStyle(el); } catch (e3) { continue; }
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) continue;
+      if (el.classList.contains('open')) return true;
+      if ('hidden' in el && !el.hidden && el.classList.contains('modal')) return true;
+    }
+    return false;
+  }
+  var sayModalRaf = 0;
+  function hideSayIfModal() {
+    if (sayModalRaf) return;
+    sayModalRaf = requestAnimationFrame(function () {
+      sayModalRaf = 0;
+      if (!anyDialogOpen()) return;
+      var el = document.getElementById('selSay');
+      if (el && el.classList.contains('on')) hideSay();
+      if (coach.pendingTip) coach.pendingTip = '';
+    });
+  }
 
   /* 구슬이 하단 입력 바·버튼을 가리지 않도록 안전 위치 계산 */
   var lastB = -1;
@@ -718,6 +754,7 @@
   }
 
   function onMeshTick() {
+    hideSayIfModal();
     paintChatAvatar();
     applyBeadBottom();
     applyTitlePrefix();
@@ -766,6 +803,10 @@
   function init() {
     injectCss();
     makeBead();
+    try {
+      var mo = new MutationObserver(function () { hideSayIfModal(); });
+      mo.observe(document.body || document.documentElement, { attributes: true, attributeFilter: ['class', 'hidden', 'style', 'open'], subtree: true });
+    } catch (e) {}
     applyBeadBottom();
     runWhenReady();
     // 언어 변경 감지

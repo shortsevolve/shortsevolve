@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://shortsevolve.com/talk/">
 <meta property="og:url" content="https://shortsevolve.com/talk/">
 <meta property="og:type" content="website">
-<meta name="description" content="에볼브 톡 — 사장님은 편히 주무셔도 됩니다. 24시간 밤새 일하는 자동 안내원이 15개국어로 다 응대하고, 필요하실 때만 버튼 하나로 한국어로 끼어드실 수 있습니다. 말하기·듣기·QR · 월 9,800원(부가세 포함 10,780원) · 7일 내 무료 수정 · 100% 환불 가능.">
+<meta name="description" content="에볼브 톡 — 사장님은 편히 주무셔도 됩니다. 24시간 밤새 일하는 자동 안내원이 15개국어로 다 응대하고, 필요하실 때만 버튼 하나로 한국어로 끼어드실 수 있습니다. 말하기·듣기·QR · 월 9,800원(부가세 포함 10,780원) · 납품 후 7일 이내 무료 수정 · 100% 환불 가능.">
 <title>에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅</title>
 
 <!-- PWA · 폰 홈 화면에 앱처럼 깔기 (Evolve Talk) -->
@@ -125,7 +125,8 @@
   .dot.on{background:var(--dot-on);box-shadow:0 0 0 3px rgba(242,212,137,.3)}
 
   /* ── 하이브리드 툴바: AI↔사장님 스위치 · 자동 읽기 · QR · 사장님 화면 · 언어 ── */
-  .tbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:7px 10px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tbar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:visible}
+  @media (max-width:430px){ .tbar{gap:5px;padding:6px 8px} .tbar .tbtn{font-size:11px;padding:4px 9px;min-height:30px} .tbar .mbtn{font-size:11.5px;padding:4px 10px} }
   .tbar::-webkit-scrollbar{display:none}
   .tbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--ctl-bg);color:var(--brand);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap}
   .tbtn[aria-pressed="true"]{border-color:var(--me2);background:var(--lgb-sel-bg);color:var(--lgb-sel-ink);box-shadow:inset 0 0 0 1px var(--me2)}
@@ -149,6 +150,10 @@
   .vipbar-btn:active{transform:scale(.98)}
   html[data-client] .vipbar{display:none !important}
 
+  /* ── 2026-12-31 · 뮤즈 P0 — 첫 화면 상단 1줄 가치 제안 + 무료/유료 한 줄 ── */
+  .valbar{flex:0 0 auto;padding:8px 12px 8px;text-align:center;background:var(--bg);border-bottom:1px solid var(--line);}
+  .val-lead{margin:0;font-size:14px;font-weight:900;letter-spacing:-.01em;line-height:1.35;color:var(--ink);word-break:keep-all;}
+  .val-sub{margin:2px 0 0;font-size:11px;font-weight:750;line-height:1.45;color:var(--muted,#5B7269);word-break:keep-all;letter-spacing:-.02em;}
   .msgs{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 12px 14px;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
   .sys{align-self:center;max-width:92%;text-align:center;font-size:12px;line-height:1.5;color:var(--sys-ink);background:var(--sys-bg);padding:7px 13px;border-radius:999px}
   .sys.warn{background:#FFF4DE;color:#8A5A00;border:1px solid #F2D9A4}
@@ -454,6 +459,11 @@
 
   <!-- 채팅 화면 (손님·사장님 공용) -->
   <section class="chat" id="chatView" hidden>
+    <!-- ══ 2026-12-31 · 뮤즈 P0 — 첫 화면 상단 1줄 가치 제안 + 무료/유료 한 줄 ══ -->
+    <div class="valbar" id="valBar">
+      <p class="val-lead" data-i18n="valLead">외국 손님이 와도, 번역은 1초</p>
+      <p class="val-sub" data-i18n="valSub">에볼브 톡 1개월 무료(암호 친구) · 유료 월 10,780원(부가세 포함) · 자동 결제 없음</p>
+    </div>
     <header class="hd">
       <div class="av" id="av" aria-hidden="true">S</div>
       <div class="hdin">
@@ -698,7 +708,7 @@
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
 <section data-se-support="banner" data-se-source="talk" hidden></section>
 
-<script src="live-i18n.js?v=20261229g"></script>
+<script src="live-i18n.js?v=20261231a"></script>
 <script>
 (function () {
   'use strict';
@@ -1929,7 +1939,7 @@
   window.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); S.installEvt = ev; });
   window.addEventListener('appinstalled', function () { S.installEvt = null; S.installed = true; syncInstallUi(); });
   if ('serviceWorker' in navigator) {
-    try { navigator.serviceWorker.register('/talk/sw.js?v=20261231f', { scope: '/talk/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
+    try { navigator.serviceWorker.register('/talk/sw.js?v=20261231g', { scope: '/talk/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
   }
   $('ownerTabBtn').addEventListener('click', function () { if (S.ownerUrl) window.open(S.ownerUrl, '_blank'); });
   $('pdCustCopy').addEventListener('click', function () { copyField('pdCustUrl', this); });
@@ -2056,7 +2066,7 @@
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231f"></script>
+<script defer src="/config/se-lounge.js?v=20261231g"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
