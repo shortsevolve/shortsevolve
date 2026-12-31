@@ -223,12 +223,15 @@
   .lgb[aria-pressed="true"]{border-color:var(--me2);background:var(--lgb-sel-bg);color:var(--lgb-sel-ink);box-shadow:inset 0 0 0 1px var(--me2)}
 
   /* ── 결제 타이밍 (2026-12-28) — 슬림 배너 · 2회 AI 응대 후 소프트 안내 카드(1회) · 주문번호 확인 모달 ── */
-  .paybar{flex:0 0 auto;display:flex;justify-content:center;padding:6px 10px 0;background:var(--panel)}
-  .paybar-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--me2);background:var(--lgb-sel-bg);color:var(--brand);font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+  .paybar{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px 2px;background:var(--panel)}
+  .paybar-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:5px 16px;border-radius:999px;border:1.5px solid #D9A520;background:linear-gradient(135deg,#FFE9A6,#FFC94D);color:#5B4408;font-family:inherit;font-size:12.5px;font-weight:850;line-height:1.2;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(180,130,20,.22)}
   .paybar-btn:active{transform:scale(.97)}
-  .payhint{flex:0 0 auto;margin:6px 10px 0;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;gap:8px}
+  /* 2026-12-31 · 뮤즈 P0 3차 — 유료(월 9,800원 → 부가세 포함 10,780원)는 메인 CTA 아래 깔끔한 보조 표기 */
+  .paybar-paid{border:0;background:none;padding:1px 6px 0;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.35;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
+  .paybar-paid:active{opacity:.7}
+  .payhint{flex:0 0 auto;margin:6px 10px 0;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:stretch;gap:6px}
   .payhint-tx{margin:0;flex:1 1 auto;min-width:0;font-size:12px;line-height:1.45;font-weight:700;color:var(--ink);word-break:keep-all}
-  .payhint-cta{flex:none;min-height:32px;padding:4px 11px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--me1),var(--me2));color:var(--me-ink);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap}
+  .payhint-cta{flex:none;width:100%;min-height:36px;padding:6px 12px;border-radius:12px;border:1.5px solid #D9A520;background:linear-gradient(135deg,#FFE9A6,#FFC94D);color:#5B4408;font-family:inherit;font-size:12.5px;font-weight:850;line-height:1.2;cursor:pointer;white-space:nowrap}
   .payhint-cta:active{transform:scale(.97)}
   .pay-sheet{text-align:center}
   /* 주문번호 확인 완료 상태 — 요금제·결제 버튼·VIP 안내를 감춰 성공 안내만 보이게(이중 결제 혼동 방지 · 2026-12-28 실전 테스트) */
@@ -344,8 +347,10 @@
   .cmp-head .cmp-c.is-our{color:var(--brand);font-weight:900}
   .cmp-l{display:none}
   .cmp-note{margin:9px 0 0;font-size:10px;line-height:1.55;color:var(--faint);word-break:keep-all;overflow-wrap:anywhere}
-  .cmp-cta{display:block;width:100%;min-height:44px;margin-top:10px;padding:8px 12px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--me1),var(--me2));color:var(--me-ink);font-family:inherit;font-size:13px;font-weight:850;line-height:1.25;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
+  .cmp-cta{display:block;width:100%;min-height:44px;margin-top:10px;padding:8px 12px;border:1.5px solid #D9A520;border-radius:13px;background:linear-gradient(135deg,#FFE9A6,#FFC94D);color:#5B4408;font-family:inherit;font-size:13px;font-weight:850;line-height:1.25;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
   .cmp-cta:active{transform:scale(.98)}
+  .cmp-paid{display:block;width:100%;margin:4px 0 0;padding:4px 8px;border:0;background:none;font-family:inherit;font-size:11px;font-weight:700;line-height:1.4;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:center;word-break:keep-all}
+  .cmp-paid:active{opacity:.7}
   html[data-client] .cmpsec{display:none !important}
   @media(max-width:560px){
     .cmp-row{display:block;padding:9px 9px 7px}
@@ -447,6 +452,8 @@
 <body>
 <h1 class="sr-only">에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅</h1>
 <div class="app" id="app">
+  <!-- ══ 2026-12-31 · 뮤즈 P0 3차 — 첫 화면 상단 얇은 1줄 0원 행사 배너 (15개국어 · config/se-lounge.js) ══ -->
+  <a class="sel-pbanner" id="selPageBanner" href="/friends/">🎁 오늘 자정까지 · 암호 「친구」 입력 시 0원 →</a>
   <!-- 명함(fromCard)에서 들어온 손님에게만: 1번 크리스탈 명함으로 돌아가기 -->
   <div class="cardbar" id="cardBar" hidden>
     <a class="cardback" id="backCardBtn" href="#"><span aria-hidden="true">←</span> <span id="backCardTx"></span></a>
@@ -509,10 +516,11 @@
         <p class="payhint-tx" id="payHintTx" data-i18n="payHintTx"></p>
         <p class="payhint-terms" data-i18n="termsLine"></p>
       </div>
-      <button type="button" class="payhint-cta" id="payHintCta" data-i18n="payHintCta"></button>
+      <button type="button" class="payhint-cta" id="payHintCta" data-i18n="payHintCta">🎁 1개월 무료로 시작하기 (암호: 친구)</button>
     </div>
     <div class="paybar" id="payBar" hidden>
-      <button type="button" class="paybar-btn" id="payBarBtn" data-i18n="payBarBtn"></button>
+      <button type="button" class="paybar-btn" id="payBarBtn" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</button>
+      <button type="button" class="paybar-paid" id="payBarPaid" data-i18n="payBarPaid">유료로 시작하기 · 월 9,800원 (부가세 포함 10,780원)</button>
     </div>
     <form class="ft" id="ft" autocomplete="off">
       <button type="button" class="mic" id="micBtn" aria-pressed="false">
@@ -696,7 +704,8 @@
     <p class="cmp-note" data-i18n="cmpNote">※ A사·B사는 특정 업체를 지목하지 않은 익명의 시장 유형 비교이며, 실제 비용·조건은 각 업체와 계약에 따라 다를 수 있습니다. (2026년 12월 기준)</p>
     <p class="cmp-note cmp-est" data-i18n="cmpEstNote">※ 타사 참고 수치는 자체 조사·참고 추정치(2026.12)입니다.</p>
     <p class="cmp-note cmp-price" data-i18n="cmpPriceNote">※ 요금 안내 — 1개월 9,800원은 매월 결제, 6개월 54,000원·1년 79,000원은 해당 기간 전체를 한 번에 내는 일시불 선결제 총액(부가세 별도)입니다. 부가세 10% 포함 결제 총액은 1개월 10,780원 · 6개월 59,400원 · 1년 86,900원입니다. 1개월 요금 기준으로 6개월은 58,800원 → 54,000원(4,800원·약 8% 절약), 1년은 117,600원 → 79,000원(38,600원·약 33% 절약)입니다. / 부가세 10% 별도 — 결제 시 합계: 1개월 9,800원→10,780원 · 6개월 54,000원→59,400원 · 1년 79,000원→86,900원</p>
-    <button type="button" class="cmp-cta" id="cmpCta" data-i18n="cmpCta">월 9,800원(부가세 포함 10,780원)으로 시작하기 →</button>
+    <button type="button" class="cmp-cta" id="cmpCta" data-i18n="cmpCta">🎁 1개월 무료로 시작하기 (암호: 친구)</button>
+    <button type="button" class="cmp-paid" id="cmpPaid" data-i18n="cmpPaid">유료로 시작하기 · 월 9,800원 (부가세 포함 10,780원)</button>
   </div>
 </section>
 
@@ -720,7 +729,7 @@
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
 <section data-se-support="banner" data-se-source="talk" hidden></section>
 
-<script src="live-i18n.js?v=20261231b"></script>
+<script src="live-i18n.js?v=20261231c"></script>
 <script>
 (function () {
   'use strict';
@@ -1979,12 +1988,20 @@
   $('ambBtn').addEventListener('click', function () { if (window.SEAmbassador) window.SEAmbassador.open({ page: 'talk', lang: 'ko' }); });
 
   /* 💼 내 가게에 달기 결제 타이밍 — 배너 · 안내 카드 · 결제 모달 · 주문번호 확인 */
-  $('payBarBtn').addEventListener('click', openPay);
+  /* 2026-12-31 · 뮤즈 P0 3차 — /talk/ 메인 CTA 1순위는 「🎁 1개월 무료로 시작하기 (암호: 친구)」 → /friends/ 무료 적용 흐름(암호 자동 확인)
+     · 유료(월 9,800원 → 부가세 포함 10,780원)는 보조 링크로 결제 모달을 연다 */
+  function goFreeTalkStart() {
+    if (CLIENT) return;
+    if (friendVipNow()) { openFriendVipDone(); return; }
+    var l = (UI && UI !== 'ko') ? ('&lang=' + encodeURIComponent(UI)) : '';
+    location.href = '/friends/?code=FRIEND' + l;
+  }
+  $('payBarBtn').addEventListener('click', goFreeTalkStart);
+  if ($('payBarPaid')) $('payBarPaid').addEventListener('click', openPay);
   $('vipBarBtn').addEventListener('click', openFriendVipDone);  /* 🎁 친구 VIP 상단 안내 바 → 완료 화면(링크 2종) 바로 */
-  if ($('cmpCta')) $('cmpCta').addEventListener('click', function () {
-    if (friendVipNow()) openFriendVipDone(); else openPay();   /* 📊 비교표 CTA — 친구 VIP는 1클릭으로 완료 화면 */
-  });
-  $('payHintCta').addEventListener('click', function () { $('payHint').hidden = true; payHintOpen = false; openPay(); });
+  if ($('cmpCta')) $('cmpCta').addEventListener('click', goFreeTalkStart);
+  if ($('cmpPaid')) $('cmpPaid').addEventListener('click', openPay);
+  $('payHintCta').addEventListener('click', function () { $('payHint').hidden = true; payHintOpen = false; goFreeTalkStart(); });
   $('payHave').addEventListener('click', showPayOrderStep);
   $('payVipChip').addEventListener('click', function () {
     if (friendVipNow()) { openFriendVipDone(); return; }
@@ -2098,7 +2115,7 @@
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231i"></script>
+<script defer src="/config/se-lounge.js?v=20261231j"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>

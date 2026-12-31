@@ -99,6 +99,25 @@
     nl: '🎁 Eindejaars-„Vrienden“-VIP-pas — alle 3 nieuwe producten ₩0 tot middernacht vannacht (31/12) · Friends Lounge →'
   };
 
+  /* 2026-12-31 · 뮤즈 P0 3차 — /crystal/ · /talk/ · /logo/ 첫 화면 상단 얇은 0원 행사 배너 (15개국어) */
+  var PAGE_BANNER = {
+    ko: '🎁 오늘 자정까지 · 암호 「친구」 입력 시 0원 →',
+    en: '🎁 Until midnight · codeword 「친구」 → ₩0',
+    ja: '🎁 今日の深夜0時まで · 合言葉「친구」で0円 →',
+    zh: '🎁 今晚午夜前 · 输入暗号「친구」→ 0元 →',
+    es: '🎁 Hasta medianoche · clave 「친구」 → ₩0',
+    fr: '🎁 Jusqu’à minuit ce soir · code 「친구」 → 0 ₩',
+    hi: '🎁 आज आधी रात तक · कोडवर्ड 「친구」 → ₩0',
+    de: '🎁 Bis Mitternacht · Kennwort 「친구」 → ₩0',
+    ar: '🎁 حتى منتصف الليلة · الرمز 「친구」 → 0 وون',
+    pt: '🎁 Até à meia-noite · senha 「친구」 → ₩0',
+    it: '🎁 Fino a mezzanotte · codice 「친구」 → ₩0',
+    th: '🎁 ถึงเที่ยงคืนวันนี้ · ใส่รหัส「친구」รับ 0 วอน →',
+    id: '🎁 Hingga tengah malam · kode 「친구」 → ₩0',
+    vi: '🎁 Đến nửa đêm nay · mật danh 「친구」 → ₩0',
+    nl: '🎁 Tot middernacht · wachtwoord 「친구」 → ₩0'
+  };
+
   var EMO = { crystal: '💎', talk: '💬', logo: '✨', friends: '🎁', check: '🔎', deals: '🤝', view: '🗂️' };
   var NAV = ['crystal', 'talk', 'logo', 'friends', 'check', 'deals'];
   var NAVPATH = { crystal: '/crystal/', talk: '/talk/', logo: '/logo/', friends: '/friends/', check: '/check/', deals: '/deals/' };
@@ -187,6 +206,14 @@
     /* ── 정문(/) 연말 행사 1줄 배너 ── */
     '.sel-hbanner{display:block;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#FFF3CE,#FFE29A);color:#5B4408;font:800 13px/1.45 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;text-decoration:none;text-align:center;word-break:keep-all;box-shadow:0 6px 18px rgba(120,90,10,.16);border:1px solid rgba(190,150,40,.35)}',
     '.sel-hbanner:active{transform:scale(.99)}',
+    /* ── 2026-12-31 · 뮤즈 P0 3차 — /crystal/ · /talk/ · /logo/ 첫 화면 상단 얇은 0원 행사 배너 ── */
+    '.sel-pbanner{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0 0 8px;padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,#FFF3CE,#FFE29A);color:#5B4408;font:800 12px/1.35 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;text-decoration:none;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all;box-shadow:0 4px 12px rgba(120,90,10,.16);border:1px solid rgba(190,150,40,.42)}',
+    '.sel-pbanner:active{transform:scale(.99)}',
+    'main.wrap > .sel-pbanner{margin:8px 12px 2px;width:calc(100% - 24px)}',
+    '#app > .sel-pbanner{margin:6px auto 4px;width:calc(100% - 20px);flex:0 0 auto}',
+    'html[dir="rtl"] .sel-pbanner{direction:rtl}',
+    /* 한 화면(풀스크린) 명함 모드에서는 100dvh 정렬을 지키기 위해 배너를 접는다 */
+    'html[data-layout="full"] .sel-pbanner{display:none !important}',
     /* 별이 패널을 열면 40px 구슬 위로 패널을 올린다 — 구슬이 보내기 버튼을 가리지 않게 */
     'html body #sechatRoot:has(#sechatFab[aria-expanded="true"]) .sechat-panel{bottom:calc(var(--sel-bead-b,16px) + 46px) !important;max-height:calc(100dvh - var(--sel-bead-b,16px) - 64px) !important}',
     'html body #sechatRoot:has(#sechatFab[aria-expanded="true"]) .sechat-nudge{display:none !important}',
@@ -364,8 +391,16 @@
   }
 
   /* ─────────────────────────── 라운지 머리글 ─────────────────────────── */
+  function paintPageBanner() {
+    var a = document.getElementById('selPageBanner');
+    if (!a) return;
+    var txt = PAGE_BANNER[curLang()] || PAGE_BANNER.ko;
+    if (a.textContent !== txt) a.textContent = txt;
+  }
+
   function paintLoungeHead() {
     paintHomeBanner();
+    paintPageBanner();
     if (LOUNGE === 'home' || LOUNGE === 'other') return;
     var d = T(); var ln = d.ln[LOUNGE]; if (!ln) return;
     var el = document.getElementById('seLoungeHead');
@@ -380,7 +415,13 @@
       }
       if (!inside) {
         var m = document.querySelector('main');
-        if (m) { m.insertBefore(el, m.firstChild); inside = true; }
+        if (m) {
+          /* 2026-12-31 · 뮤즈 P0 3차 — 맨 위 0원 행사 배너(#selPageBanner)가 있으면 라운지 머리글은 그 아래로 */
+          var pbb = document.getElementById('selPageBanner');
+          if (pbb && pbb.parentNode === m) m.insertBefore(el, pbb.nextSibling);
+          else m.insertBefore(el, m.firstChild);
+          inside = true;
+        }
       }
       if (!inside) { return; }
     }

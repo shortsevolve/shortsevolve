@@ -32,7 +32,7 @@
 <link rel="preload" href="/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20261231h"></script>
+<script src="/crystal/crystal-i18n.js?v=20261231i"></script>
 <script>
 /* PWA (2026-12-27 · 2026-12-30 v2) — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록
    버전을 붙인 서비스 워커를 등록(updateViaCache:'none')하고, 새 워커가 제어를 넘겨받으면 한 번 새로고침한다 */
@@ -1103,7 +1103,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <b><span class="bt-l">Crystal Complete</span><span class="bt-s">Crystal</span></b>
     </a>
     <div class="top-acts">
-      <select id="langSelTop" class="langsel-top" aria-label="Select language"></select>
+      <select id="langSelTop" class="langsel-top" aria-label="언어 선택"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="pt">Português</option><option value="it">Italiano</option><option value="th">ไทย</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="nl">Nederlands</option></select>
       <button type="button" class="btn-edit" id="topEdit" hidden data-i18n-aria="makerEdit"><span class="be-ic" aria-hidden="true">✎</span><span data-i18n="editBtn">수정하기</span></button>
       <button type="button" class="btn-share" id="topShare"><span class="bs-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5"/><path d="M7.2 8.2 12 3.4l4.8 4.8"/><path d="M5 13.5v5.1A1.4 1.4 0 0 0 6.4 20h11.2a1.4 1.4 0 0 0 1.4-1.4v-5.1"/></svg></span><span data-i18n="topShare"></span></button>
       <button type="button" class="ham-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="hmMenu" aria-label="메뉴" data-i18n-aria="menuAria"><i></i><i></i><i></i></button>
@@ -1128,9 +1128,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </header>
 
 <main class="wrap">
+  <!-- ══ 2026-12-31 · 뮤즈 P0 3차 — 첫 화면 상단 얇은 1줄 0원 행사 배너 (15개국어 · config/se-lounge.js) ══ -->
+  <a class="sel-pbanner" id="selPageBanner" href="/friends/">🎁 오늘 자정까지 · 암호 「친구」 입력 시 0원 →</a>
   <!-- ══ 2026-12-31 · 뮤즈 P0 2차 — 정적 HTML 핵심 안내 (검색엔진·AI 크롤러·curl도 읽음 · 15개국어) ══ -->
   <section class="statcard" id="crystalStat" aria-label="크리스탈 라운지 안내">
-    <p class="stat-lead" data-i18n="statLead">💎 크리스탈 라운지 — 15개국어 3D 동영상 전자명함 + 8링크 허브를 만들고 꾸미는 곳</p>
+    <p class="stat-lead" data-i18n="statLead">💎 크리스탈 라운지 — 15개국어 3D 동영상 전자명함 + 8개 링크 허브를 만들고 꾸미는 곳</p>
     <p class="stat-vat" data-i18n="statVat">부가세 별도 · 결제 총액: 10,000원 → 11,000원 (공급가 10,000원 + 부가세 1,000원)</p>
     <a class="stat-vip" href="/friends/" data-i18n="statVip">🎟️ 암호 친구 · 1종씩 0원 VIP 이용권 →</a>
   </section>
@@ -3503,7 +3505,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231i"></script>
+<script defer src="/config/se-lounge.js?v=20261231j"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>
