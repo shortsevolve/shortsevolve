@@ -30,6 +30,11 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/crystal/assets/se-icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/crystal/assets/apple-touch-icon.png">
 <link rel="preload" href="/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 2026-12-31 · 뮤즈 P0 4차 — 힌디어(देवनागरी)·아랍어·태국어 웹폰트: 시스템 폰트가 없어도(리눅스/크로미움 등) 언어 버튼·본문이 빈칸/두부(□) 없이 선명하게 렌더링 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap">
+<link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20261231a">
 
 <script src="/config/qrcode-gen.js"></script>
 <script src="/crystal/crystal-i18n.js?v=20261231i"></script>
@@ -269,6 +274,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* ── 상단 고정 헤더 + 언어 선택기 ── */
   .top{ position: sticky; top: 0; z-index: 40; background: var(--hd-bg); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); border-bottom: 1px solid var(--glass-brd); }
+  /* 2026-12-31 · 뮤즈 P0 4차 — 헤더 바로 위(화면 맨 위 1줄) 0원 행사 배너 */
+  body > .sel-pbanner{ position: relative; z-index: 41; margin: 6px auto 4px; width: calc(100% - 20px); }
   .top-row{ max-width: var(--maxw); margin: 0 auto; height: 50px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .brand{ display: flex; align-items: center; gap: 8px; min-width: 0; text-decoration: none; }
   .brand img{ width: 30px; height: 30px; flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.18)); }
@@ -1085,6 +1092,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231e">
 </head>
 <body>
+<!-- ══ 2026-12-31 · 뮤즈 P0 4차 — 0원 배너를 화면 맨 위 1줄(헤더 바로 위)로 통일 (톡·로고와 동일) ══ -->
+<a class="sel-pbanner" id="selPageBanner" href="/friends/">🎁 오늘 자정까지 · 암호 「친구」 입력 시 0원 →</a>
 <div class="bg" aria-hidden="true">
   <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
   <span class="shard s1"></span><span class="shard s2"></span><span class="shard s3"></span><span class="shard s4"></span>
@@ -1129,7 +1138,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <main class="wrap">
   <!-- ══ 2026-12-31 · 뮤즈 P0 3차 — 첫 화면 상단 얇은 1줄 0원 행사 배너 (15개국어 · config/se-lounge.js) ══ -->
-  <a class="sel-pbanner" id="selPageBanner" href="/friends/">🎁 오늘 자정까지 · 암호 「친구」 입력 시 0원 →</a>
+  <!-- ══ 2026-12-31 · 뮤즈 P0 4차 — 0원 배너는 헤더 바로 위(화면 맨 위 1줄)로 이동: body 최상단 -->
   <!-- ══ 2026-12-31 · 뮤즈 P0 2차 — 정적 HTML 핵심 안내 (검색엔진·AI 크롤러·curl도 읽음 · 15개국어) ══ -->
   <section class="statcard" id="crystalStat" aria-label="크리스탈 라운지 안내">
     <p class="stat-lead" data-i18n="statLead">💎 크리스탈 라운지 — 15개국어 3D 동영상 전자명함 + 8개 링크 허브를 만들고 꾸미는 곳</p>
@@ -3505,7 +3514,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231j"></script>
+<script defer src="/config/se-lounge.js?v=20261231k"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>

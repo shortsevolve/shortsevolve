@@ -30,6 +30,11 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/logo/assets/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/logo/assets/apple-touch-icon.png">
 <link rel="preload" href="/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 2026-12-31 · 뮤즈 P0 4차 — 힌디어·아랍어·태국어 웹폰트(시스템 폰트 없어도 선명 렌더링) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap">
+<link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20261231a">
 
 <script>
 /* PWA (2026-12-28) — 네이티브 설치 창(beforeinstallprompt) 미리 잡아 두고, 서비스 워커를 등록한다 */
@@ -135,6 +140,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* ── 상단 헤더: 브랜드 · [📱 앱으로 깔기] · 언어 ── */
   .top{position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px calc(9px + env(safe-area-inset-top,0px)); background:var(--topbar); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line2);}
+  /* 2026-12-31 · 뮤즈 P0 4차 — 헤더 바로 위(화면 맨 위 1줄) 0원 행사 배너 */
+  body > .sel-pbanner{ position:relative; z-index:31; margin:6px auto 4px; width:calc(100% - 20px); }
   .brand{display:inline-flex; align-items:center; gap:8px; min-width:0; text-decoration:none;}
   .mk{flex:0 0 auto; display:inline-flex; width:30px; height:30px; border-radius:10px; background:linear-gradient(145deg,var(--card2),var(--card)); border:1.5px solid var(--brand); color:var(--brand); font-family:Georgia,'Times New Roman',serif; font-size:12px; font-weight:700; align-items:center; justify-content:center; letter-spacing:.01em;}
   .bn{font-size:12.5px; font-weight:850; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
@@ -483,6 +490,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </head>
 <body>
 
+<a class="sel-pbanner" id="selPageBanner" href="/friends/">🎁 오늘 자정까지 · 암호 「친구」 입력 시 0원 →</a>
 <header class="top" id="top">
   <a class="brand" href="/logo/" aria-label="Logo Studio">
     <img class="mk-img" src="/crystal/se-logo.svg" alt="" width="30" height="30" decoding="async">
@@ -515,8 +523,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </div>
 
 <main class="wrap">
-  <!-- ══ 2026-12-31 · 뮤즈 P0 3차 — 첫 화면 상단 얇은 1줄 0원 행사 배너 (15개국어 · config/se-lounge.js) ══ -->
-  <a class="sel-pbanner" id="selPageBanner" href="/friends/">🎁 오늘 자정까지 · 암호 「친구」 입력 시 0원 →</a>
+  <!-- ══ 2026-12-31 · 뮤즈 P0 4차 — 0원 배너는 body 최상단(헤더 바로 위)으로 이동, 여기서 중복 제거 ══ -->
   <!-- ══ 2026-12-31 · 뮤즈 P0 2차 — 첫 화면 첫 CTA는 「친구 VIP 0원 신청 (암호: 친구)」, 유료 신청은 보조(2번째) ══ -->
   <section class="vip-hero" id="logoVipHero" aria-label="친구 VIP 0원 신청">
     <a class="vip-hero-cta" id="logoVipCta" href="#formCard" data-i18n="vipHeroCta">🎁 친구 VIP 0원 신청 (암호: 친구)</a>
@@ -1556,7 +1563,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231j"></script>
+<script defer src="/config/se-lounge.js?v=20261231k"></script>
 <script defer src="/config/se-logo-studio.js?v=20261231h"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>

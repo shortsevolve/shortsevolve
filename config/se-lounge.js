@@ -783,6 +783,9 @@
     var un = document.getElementById('unlocked');
     var sup = document.getElementById('supCard');
     if (un && sup && !sup.hasAttribute('data-sel-keep')) sup.hidden = (un.hidden === true);
+    /* 2026-12-31 · 뮤즈 P0 4차 — 유료(선택) 서포터즈 안내 구분선(#supSep)도 같은 조건으로 함께 숨김/표시 */
+    var supSep = document.getElementById('supSep');
+    if (un && supSep) supSep.hidden = (un.hidden === true);
   }
 
   /* 채팅창 헤더 프로필 아바타를 공식 별이 캐릭터로 (se-chat.js 가 다시 그려도 매 틱 복구) */
