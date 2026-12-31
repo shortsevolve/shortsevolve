@@ -1164,6 +1164,17 @@
     logo: ['#brand', '#seStudio .sest-chips', '#seStudioCanvas', '#submitBtn'],
     talk: ['#tryChips', '#inp', '#langBtn', '#payBarBtn']
   };
+  /* 2027-01-01 · 품질 실측 수리 — /crystal/ 명함 만들기 시트가 열려 있으면 [1/4] 타겟은 시트 안 이름칸(#fName) */
+  function tourCrystalSheetOpen() {
+    if (LOUNGE !== 'crystal') return false;
+    var m = document.getElementById('makerMask');
+    return !!(m && m.classList && m.classList.contains('open'));
+  }
+  function tourSpec() {
+    var spec = (TOUR_SPEC[LOUNGE] || []).slice();
+    if (LOUNGE === 'crystal' && tourCrystalSheetOpen() && spec.length) spec[0] = '#fName';
+    return spec;
+  }
 
   function TT() { var l = curLang(); return TOUR_TXT[l] || TOUR_TXT.ko; }
   var tour = { on: false, idx: 0, els: null, timer: 0 };
@@ -1197,7 +1208,7 @@
     return null;
   }
   function tourRealIndex() {
-    var spec = TOUR_SPEC[LOUNGE] || [];
+    var spec = tourSpec();
     for (var i = tour.idx; i < spec.length; i++) { if (tourFind(spec[i])) return i; }
     return -1;
   }
@@ -1230,7 +1241,9 @@
   }
   function tourPlace() {
     if (!tour.on || !tour.els) return;
-    var spec = TOUR_SPEC[LOUNGE] || [];
+    /* 2027-01-01 — [2/4]~[4/4] 진행 중에 손님이 시트를 직접 열면 투어를 접고 카드 만들기로 넘긴다 */
+    if (LOUNGE === 'crystal' && tour.idx >= 1 && tourCrystalSheetOpen()) { tourEnd(true); return; }
+    var spec = tourSpec();
     var el = tourFind(spec[tour.idx]);
     if (!el) return;
     var r = el.getBoundingClientRect();
@@ -1264,20 +1277,26 @@
     };
     var below = y + h + 10, above = y - bh - 10;
     var clampTop = function (v) { return Math.min(maxTop, Math.max(safeTop, v)); };
+    /* 2027-01-01 — 반짝 링(강조 대상)도 가리지 않는다: 입력칸·헤더 다음 우선순위 */
+    var ringHit = function (tp) {
+      var bl = left, br = left + bw, bt = tp, bb = tp + bh;
+      if (bl < x + w && br > x && bt < y + h && bb > y) return (Math.min(br, x + w) - Math.max(bl, x)) * (Math.min(bb, y + h) - Math.max(bt, y));
+      return 0;
+    };
     var pref = clampTop(below <= maxTop ? below : above);
     var cands = [clampTop(below), clampTop(above), safeTop, maxTop];
     for (var ci = 0; ci < obs.length; ci++) { cands.push(clampTop(obs[ci].b + 6)); cands.push(clampTop(obs[ci].t - bh - 6)); }
-    var best = pref, bestScore = 1e9, bestDist = 1e9;
+    var best = pref, bestScore = 1e9, bestRing = 1e9, bestDist = 1e9;
     for (var k = 0; k < cands.length; k++) {
       var tp = clampTop(cands[k]);
-      var sc = overlaps(tp), dist = Math.abs(tp - pref);
-      if (sc < bestScore - 0.5 || (Math.abs(sc - bestScore) <= 0.5 && dist < bestDist)) { bestScore = sc; bestDist = dist; best = tp; }
+      var sc = overlaps(tp), rh = ringHit(tp), dist = Math.abs(tp - pref);
+      if (sc < bestScore - 0.5 || (Math.abs(sc - bestScore) <= 0.5 && (rh < bestRing - 200 || (Math.abs(rh - bestRing) <= 200 && dist < bestDist)))) { bestScore = sc; bestRing = rh; bestDist = dist; best = tp; }
     }
     b.style.left = left + 'px'; b.style.top = Math.round(best) + 'px';
   }
   function tourPaint() {
     if (!tour.els) return;
-    var spec = TOUR_SPEC[LOUNGE] || [];
+    var spec = tourSpec();
     var d = TT();
     tour.els.step.textContent = '[' + (tour.idx + 1) + '/' + spec.length + ']';
     tour.els.tip.textContent = (d[LOUNGE] || [])[tour.idx] || '';
@@ -1286,9 +1305,15 @@
     tour.els.skip.hidden = (tour.idx >= spec.length - 1);
   }
   function tourGo(i) {
-    var spec = TOUR_SPEC[LOUNGE] || [];
+    var spec = tourSpec();
     if (!tour.on) return;
     if (i >= spec.length) { tourEnd(true); return; }
+    /* 2027-01-01 — 시트 연 채 [1/4] 이름칸(#fName)을 본 뒤 [2/4]로 넘어가면 시트를 닫고 본문(색 구슬)부터 이어 안내 */
+    if (LOUNGE === 'crystal' && i >= 1 && tourCrystalSheetOpen()) {
+      var mc = document.getElementById('makerClose');
+      if (mc) { try { mc.click(); } catch (e) {} }
+      spec = tourSpec();
+    }
     tour.idx = i;
     var real = tourRealIndex();
     if (real < 0) { tourEnd(i > 0); return; } /* 실제 대상이 나타난 뒤에만 완료 처리 — 첫 단계에 대상이 없으면 done 저장 안 함 */
