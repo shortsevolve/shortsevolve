@@ -282,6 +282,8 @@
   /* ══ 2026-12-31 · 뮤즈 P0 2차 — 정적 연말 「친구」 VIP 행사 배너(15개국어) + 가격 옆 부가세 포함 총액 ══ */
   .oh-fbanner{display:block; margin:0 0 12px; padding:10px 14px; border-radius:14px; background:linear-gradient(135deg,#FFF3CE,#FFE29A); color:#5B4408; font-size:13.5px; font-weight:850; line-height:1.45; text-decoration:none; text-align:center; word-break:keep-all; box-shadow:0 6px 18px rgba(120,90,10,.16); border:1px solid rgba(190,150,40,.35);}
   .oh-fbanner:active{transform:scale(.99);}
+  /* 2026-12-31 · 뮤즈 4차 — body 최상단 1줄 황금 배너 (/crystal/·/talk/·/logo/ 의 .sel-pbanner 와 같은 얇은 알약형) */
+  body > .oh-fbanner#homeFriendBanner{box-sizing:border-box; width:calc(100% - 20px); max-width:500px; margin:6px auto 2px; padding:7px 12px; border-radius:999px; font-size:12px; font-weight:800; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow:0 4px 12px rgba(120,90,10,.16);}
   .oh-quick em.oh-vat{display:block; font-style:normal; margin-top:1px; font-size:10.5px; line-height:1.25; font-weight:750; color:var(--se-muted,#586E65); word-break:keep-all;}
   .oh-price{display:flex; flex-direction:column; align-items:flex-end;}
   .oh-price small{display:block; margin-top:3px; font-size:11px; font-weight:750; letter-spacing:0; color:var(--se-muted,#586E65); white-space:nowrap;}
@@ -336,6 +338,8 @@
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231e">
 </head>
 <body>
+<!-- ══ 2026-12-31 · 뮤즈 4차 — 홈 0원 배너를 body 최상단(헤더 위)으로 통일 (/crystal/·/talk/·/logo/ 와 동일) · 15개국어 ══ -->
+<a class="oh-fbanner" id="homeFriendBanner" href="/friends/" data-i18n="friendBanner">🎁 오늘 밤 12시까지 · 신상 3종 모두 0원 · 암호 「친구」 →</a>
 
 <section class="openhome" id="openHome">
   <div class="oh-wrap">
@@ -351,8 +355,6 @@
     </header>
 
     <main class="oh-main">
-      <!-- ══ 2026-12-31 · 뮤즈 P0 2차 — 첫 화면 연말 「친구」 VIP 행사 배너 (정적 HTML · 15개국어 · /friends/ 연결) ══ -->
-      <a class="oh-fbanner" id="homeFriendBanner" href="/friends/" data-i18n="friendBanner">🎁 오늘 밤 12시까지 · 신상 3종 모두 0원 · 암호 「친구」 →</a>
       <section class="oh-hero" aria-label="PRE-OPEN">
         <p class="oh-eyebrow" data-i18n="eyebrow">PRE-OPEN</p>
         <h1 class="oh-title" data-i18n="oTitle">지금 프리 오픈 — 원하는 1종씩 차례로 신청</h1>
@@ -535,6 +537,9 @@
     try { var q = norm(new URLSearchParams(location.search).get('lang')); if (q) return q; } catch(e){}
     if (isBot()) return 'ko';
     try { var m = norm(localStorage.getItem(KEY) || sessionStorage.getItem(KEY)); if (m) return m; } catch(e){}
+    /* 2026-12-31 · 뮤즈 4차 — 한국 접속(서울 시간대 · 한국어 브라우저)이면 ?lang 이 없는 한 무조건 한국어 */
+    try { var tz0 = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (/^Asia\/(Seoul|Pyongyang)$/i.test(tz0)) return 'ko'; } catch(e0){}
+    try { var kl0 = [navigator.language || ''].concat(Array.prototype.slice.call(navigator.languages || [])); for (var k0=0;k0<kl0.length;k0++){ if (norm(kl0[k0]) === 'ko') return 'ko'; } } catch(e1){}
     var list = [];
     try { if (navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages); } catch(e){}
     try { if (navigator.language) list.push(navigator.language); } catch(e){}
@@ -630,7 +635,7 @@
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231k"></script>
+<script defer src="/config/se-lounge.js?v=20261231m"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>

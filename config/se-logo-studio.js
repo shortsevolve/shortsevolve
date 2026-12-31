@@ -209,6 +209,10 @@
 
   var CSS = [
     '.sest{margin:0 auto 14px;max-width:960px;padding:16px 14px 14px;border-radius:20px;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.22);color:inherit;font-family:inherit}',
+    /* 2026-12-31 · 뮤즈 4차 — 스튜디오 바로 아래 브랜드명 입력 칸 (스튜디오와 한 몸처럼 보이게) */
+    '.sest-brandfld{margin:-10px auto 14px;max-width:960px;padding:2px 14px 14px;border-radius:0 0 20px 20px;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.22);border-top:0}',
+    '.sest-brandfld .fl{display:block;margin:0 0 6px;font-size:12.5px;font-weight:800;opacity:.9}',
+    '.sest-brandfld .fld{width:100%;box-sizing:border-box}',
     '.sest-kick{margin:0 0 4px;font-size:10.5px;letter-spacing:.16em;font-weight:800;opacity:.62}',
     '.sest h2{margin:0 0 6px;font-size:21px;line-height:1.25;font-weight:900;letter-spacing:-.01em}',
     '.sest-sub{margin:0 0 12px;font-size:13.5px;line-height:1.55;opacity:.85;word-break:keep-all}',
@@ -281,6 +285,20 @@
     if (vipHero && vipHero.parentNode === main) main.insertBefore(studioEl, vipHero.nextSibling);
     else if (lh && lh.parentNode === main) main.insertBefore(studioEl, lh.nextSibling);
     else main.insertBefore(studioEl, main.firstChild);
+
+    /* ══ 2026-12-31 · 뮤즈 4차 — 브랜드명 입력칸(#brand)을 스튜디오(실시간 컬러·메탈 미리보기) 바로 아래로 끌어올린다
+         · 브랜드명 입력 → 합성 미리보기 시선 1초 연결 · ID·data-i18n 은 그대로라 기존 저장·검증 로직 100% 유지 ══ */
+    try {
+      var blEl = document.querySelector('label[for="brand"]');
+      var biEl = document.getElementById('brand');
+      if (blEl && biEl && !document.getElementById('seBrandFld')) {
+        var wrapB = document.createElement('div'); wrapB.id = 'seBrandFld'; wrapB.className = 'sest-brandfld';
+        if (blEl.parentNode) blEl.parentNode.removeChild(blEl);
+        if (biEl.parentNode) biEl.parentNode.removeChild(biEl);
+        wrapB.appendChild(blEl); wrapB.appendChild(biEl);
+        studioEl.parentNode.insertBefore(wrapB, studioEl.nextSibling);
+      }
+    } catch (eB) {}
 
     painter = new Painter(document.getElementById('seStudioCanvas'));
     document.getElementById('seStudioTag').textContent = t('master');
@@ -466,6 +484,8 @@
       var chips = studioEl.querySelectorAll('.sest-chip');
       for (var i = 0; i < THEME_ORDER.length && i < chips.length; i++) chips[i].querySelector('span').textContent = themeName(THEME_ORDER[i]);
       var bl = document.getElementById('seStudioBrandLb'); if (bl) bl.textContent = t('brandLb');
+      /* 2026-12-31 · 뮤즈 4차 — 언어를 바꾸면 스튜디오 태그(마스터/내 로고)도 그 언어로 */
+      var stg = document.getElementById('seStudioTag'); if (stg) stg.textContent = (painter && painter.uploadedData) ? t('my') : t('master');
     }
   }
 

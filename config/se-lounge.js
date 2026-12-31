@@ -234,6 +234,30 @@
     '.se-coach-next{outline:2.5px solid rgba(43,168,245,.9) !important;outline-offset:3px !important;animation:seCoachGlow 1.5s ease-in-out infinite !important}',
     '@keyframes seCoachGlow{0%,100%{outline-color:rgba(43,168,245,.9)}50%{outline-color:rgba(108,99,255,.95)}}',
     '@media (prefers-reduced-motion:reduce){ .sel-bead.sel-guide,.sel-bead.sel-happy,.sel-bead.sel-oops{animation:none !important} .sel-bead.sel-guide::before,.sel-bead.sel-happy::before,.sel-bead.sel-oops::before{animation:none !important;opacity:.6} .se-coach-next{animation:none !important;outline-color:rgba(43,168,245,.8) !important} }',
+    /* ══ 2026-12-31 · 뮤즈 4차 — 별이 스포트라이트 투어 가이드 ══ */
+    '#seTour{position:fixed;inset:0;z-index:2147483700;pointer-events:none;display:none}',
+    '#seTour.on{display:block}',
+    '#seTourRing{position:absolute;border-radius:16px;border:3px solid #2BA8F5;box-shadow:0 0 0 9999px rgba(6,20,30,.42),0 0 0 4px rgba(43,168,245,.28),0 0 24px 6px rgba(43,168,245,.75);animation:seTourPulse 1.4s ease-in-out infinite;transition:left .28s cubic-bezier(.2,.8,.2,1),top .28s cubic-bezier(.2,.8,.2,1),width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1);pointer-events:none}',
+    '@keyframes seTourPulse{0%,100%{border-color:#2BA8F5;box-shadow:0 0 0 9999px rgba(6,20,30,.42),0 0 0 4px rgba(43,168,245,.28),0 0 22px 4px rgba(43,168,245,.65)}50%{border-color:#6C63FF;box-shadow:0 0 0 9999px rgba(6,20,30,.42),0 0 0 6px rgba(108,99,255,.40),0 0 34px 10px rgba(108,99,255,.85)}}',
+    '#seTourBubble{position:absolute;z-index:2;pointer-events:auto;box-sizing:border-box;max-width:calc(100vw - 24px);padding:10px 12px;border-radius:14px;background:#fff;color:#0D211B;box-shadow:0 12px 30px rgba(8,40,60,.30),0 2px 6px rgba(8,40,60,.14);border:1px solid rgba(13,33,27,.10);font:700 13px/1.45 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;display:flex;flex-direction:column;gap:8px}',
+    '.se-tour-step{display:inline-flex;align-self:flex-start;padding:1px 8px;border-radius:999px;background:linear-gradient(135deg,#0FD6B4,#2BA8F5 60%,#6C63FF);color:#fff;font-size:11px;font-weight:900;letter-spacing:.02em}',
+    '.se-tour-tip{word-break:keep-all}',
+    '.se-tour-acts{display:flex;gap:6px;justify-content:flex-end;width:100%}',
+    '.se-tour-btn{flex:0 0 auto !important;width:auto !important;min-width:0 !important;white-space:nowrap;border:0;border-radius:999px;padding:7px 14px;background:linear-gradient(135deg,#0FD6B4,#2BA8F5 60%,#6C63FF);color:#fff;font:800 12.5px/1.2 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '.se-tour-btn.ghost{background:rgba(127,127,127,.16);color:#26332F}',
+    '.se-tour-btn:focus-visible{outline:2px solid #16a34a;outline-offset:2px}',
+    '#seTourBubble[data-side="up"]{}',
+    '@media (prefers-reduced-motion:reduce){ #seTourRing{animation:none !important;transition:none !important} }',
+    /* 구슬 옆 1줄 도우미 말풍선 (15초 멈칫할 때만) */
+    '#selIdle{position:fixed;right:58px;bottom:calc(var(--sel-bead-b,16px) + env(safe-area-inset-bottom,0px) + 1px);max-width:calc(100vw - 78px);padding:8px 11px;border-radius:14px;background:#ffffff;color:#0D211B;border:1px solid rgba(13,33,27,.10);box-shadow:0 8px 20px rgba(8,40,60,.22);font:700 12px/1.35 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2147483590;cursor:pointer;display:none;text-align:start}',
+    '#selIdle.on{display:block;animation:selIdleIn .35s ease}',
+    '@keyframes selIdleIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}',
+    'html[dir="rtl"] #selIdle{right:auto;left:58px}',
+    /* 패널 안 「투어 보기」 링크 */
+    '.sel-tourlink{align-self:center;margin:5px 0 0;padding:4px 10px;border-radius:999px;border:1px solid rgba(127,127,127,.28);background:rgba(127,127,127,.08);color:inherit;font:700 11.5px/1.2 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;cursor:pointer}',
+    /* ── 2026-12-31 · 뮤즈 4차 — 모바일 대화창 컴팩트 높이(46vh) + 내부 스크롤 · 빠른 질문 가로 스크롤(무잘림) ── */
+    '@media (max-width:768px){ html body #sechatPanel.sechat-panel{max-height:46vh !important;} #sechatPanel .sechat-body{min-height:0 !important;overflow-y:auto !important;} }',
+    '@media (max-width:768px){ #sechatPanel .sechat-opts--sub{display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch;gap:6px !important;padding-bottom:4px;} #sechatPanel .sechat-opts--sub>.sechat-opt{flex:0 0 auto !important;width:auto !important;max-width:none !important;white-space:nowrap;padding:8px 10px !important;min-height:36px;} #sechatPanel .sechat-opts--sub .sechat-roomfaq-t{white-space:nowrap;} }',
   ].join('\n');
 
   function injectCss() {
@@ -324,6 +348,8 @@
       if (r.height < 24 || r.width < vw * 0.4) continue;
       if (r.bottom >= vh - 4 && r.top > vh - 260) off = Math.max(off, vh - r.top + 10);
       else if (cs.position === 'fixed' && r.bottom >= vh - 4) off = Math.max(off, vh - r.top + 10);
+      /* 2026-12-31 · 뮤즈 4차 — 화면 아래쪽(하단 절반)에 떠 있는 버튼 줄(paybar·payhint·tryrow 등)과도 겹침 0 */
+      else if (r.top > vh * 0.42 && r.bottom <= vh && r.width > vw * 0.5 && /paybar|payhint|tryrow|brandbar|ambbar|vipbar|composer|bottom/i.test(String(el.className || ''))) off = Math.max(off, vh - r.top + 10);
     }
     if (LOUNGE === 'talk' && vw <= 768) off = Math.max(off, 116);   /* 390px 모바일: 「내 가게에 달기」 버튼 위로 10px 띄움(겹침 0) — 2026-12-31 Q 15:07 */
     /* 2026-12-31 · 뮤즈 10번 — /talk/ 첫 화면 체험 예문 칸(.tryrow)이 보이면 그 위로 구슬을 올려 겹침 0 */
@@ -392,6 +418,7 @@
     } catch (e) {}
   }
   function paintContinuity() {
+    return;  /* 2026-12-31 · 뮤즈 4차 — 페이지를 넘어온 이전 대화 누적 제거 */
     var raw = SS.get('sel_last'); if (!raw) return;
     var body = document.getElementById('sechatBody'); if (!body || body.querySelector('.sel-cont')) return;
     var o; try { o = JSON.parse(raw); } catch (e) { return; }
@@ -463,6 +490,13 @@
     var tip = document.createElement('div'); tip.className = 'sel-tip'; tip.id = 'selTip'; tip.setAttribute('role', 'status'); tip.setAttribute('aria-live', 'polite');
     foot.insertBefore(tip, foot.firstChild);
     foot.insertBefore(bar, foot.firstChild);
+    /* 2026-12-31 · 뮤즈 4차 — 패널 안 「🧭 투어 보기」 링크 (다시 보고 싶을 때) */
+    if (!document.getElementById('selTourBtn')) {
+      var tkb = document.createElement('button'); tkb.type = 'button'; tkb.id = 'selTourBtn'; tkb.className = 'sel-tourlink';
+      tkb.innerHTML = '<span id="selTourBtnTx"></span>';
+      tkb.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); setTimeout(function () { tourStart(); }, 60); });
+      foot.appendChild(tkb);
+    }
     paintVoiceBar();
     bar.addEventListener('click', function (ev) {
       var t = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (!t) return;
@@ -471,6 +505,8 @@
   }
   function paintVoiceBar() {
     var d = T();
+    var tbtx = document.getElementById('selTourBtnTx');
+    if (tbtx) tbtx.textContent = TT().tour;
     var ty = document.getElementById('selTypeBtn');
     if (ty) { ty.querySelector('b').textContent = d.type; ty.setAttribute('aria-label', d.type); }
     setMicUi();
@@ -825,14 +861,18 @@
     /* :has() 를 지원하지 않는 브러우저용 대체 — 열려 있을 때만 패널을 구슬 위로 */
     var pn = panel();
     if (pn) {
+      /* 2026-12-31 · 뮤즈 4차 — 모바일(<=768px)은 화면 아래 10px 고정 + 높이 46vh 컴팩트(내부 스크롤) */
+      var mob = (window.innerWidth || 390) <= 768;
       if (openNow) {
-        if (pn.style.bottom !== 'var(--sel-bead-b,16px)' || true) {
-          try { pn.style.setProperty('bottom', 'calc(var(--sel-bead-b,16px) + 46px)', 'important'); } catch (e) {}
-        }
-      } else if (pn.style.bottom) { try { pn.style.removeProperty('bottom'); } catch (e) {} }
+        try {
+          pn.style.setProperty('bottom', mob ? '10px' : 'calc(var(--sel-bead-b,16px) + 46px)', 'important');
+          pn.style.setProperty('max-height', mob ? '46vh' : 'calc(100dvh - var(--sel-bead-b,16px) - 64px)', 'important');
+          if (mob) pn.style.setProperty('min-height', '0', 'important');
+        } catch (e) {}
+      } else {
+        try { pn.style.removeProperty('bottom'); pn.style.removeProperty('max-height'); pn.style.removeProperty('min-height'); } catch (e) {}
+      }
     }
-    SS.set('sel_open', openNow ? '1' : '0');
-    if (openNow) snapshotLast();
   }
 
   function greetingText() {
@@ -874,22 +914,17 @@
     window.addEventListener('resize', function () { lastB = -1; applyBeadBottom(); });
     window.addEventListener('scroll', function () { /* fixed 구슬 — 스크롤을 따라다닌다 */ }, { passive: true });
     setInterval(onMeshTick, 500);
-    // 세션 연속성: 직전에 패널을 열어 두고 떠났다면 다시 열어 준다
-    if (SS.get('sel_open') === '1') {
-      var tries = 0;
-      var iv = setInterval(function () {
-        tries++;
-        if (fab() && !isPanelOpen()) { try { fab().click(); } catch (e) {} }
-        if (isPanelOpen() || tries > 12) clearInterval(iv);
-      }, 300);
-    }
-    try { coachInit(); } catch (e) {}
+    /* ══ 2026-12-31 · 뮤즈 4차 — 페이지를 옮겨도 대화창은 자동으로 닫힌 채 새 화면을 보여 준다
+         (열림 상태 sel_open 복원 제거 · 이전 대화 sel_last 이어붙이기 제거) ══ */
+    try { SS.set('sel_open', '0'); SS.set('sel_last', ''); } catch (e) {}
+    try { tourInit(); } catch (e) {}
   }
 
   function runWhenReady() {
     paintLoungeHead(); paintChatAvatar();
-    setTimeout(function () { injectVoiceBar(); paintContinuity(); applyBeadBottom(); showGreeting(false); }, 700);
-    setTimeout(function () { injectVoiceBar(); paintContinuity(); applyBeadBottom(); }, 1800);
+    /* 2026-12-31 · 뮤즈 4차 — 자동 첫인사 말풍선 제거(화면 가림 0) · 첫 방문은 스포트라이트 투어, 재방문은 15초 멈칫 도우미만 */
+    setTimeout(function () { injectVoiceBar(); applyBeadBottom(); }, 700);
+    setTimeout(function () { injectVoiceBar(); applyBeadBottom(); }, 1800);
   }
 
   /* ═══════════════ 별이 단계별 반짝 코치 (2026-12-31f) ═══════════════
@@ -1117,6 +1152,163 @@
     setTimeout(function () { try { coachTick(); } catch (e) {} }, 900);
   }
 
+  /* ═══════════════ 2026-12-31 · 뮤즈 4차 — 별이 스포트라이트 투어 가이드 ═══════════════
+     · 첫 방문(또는 패널 안 「투어 보기」) → [1/4] → [2/4] → [3/4] → [4/4]
+     · 반짝이는 테두리 하이라이트 링 + 자동 스크롤 + 1줄 말풍선 + [다음] / [건너뛰기]
+     · 입력·클릭 없이 15초 멈칫하면 구슬 옆에 작은 1줄 도우미 말풍선 (입력창·채팅 절대 안 가림)
+     · 외부 라이브러리 0 · 순수 CSS 키프레임 + 바닐라 JS */
+  var TOUR_TXT = {"ko": {"next": "다음", "skip": "건너뛰기", "done": "완료", "tour": "🧭 투어 보기", "idle": "막히셨나요? 별이에게 물어보세요 👋", "crystal": ["① 이름을 넣어 보세요 — 넣는 순간 내 명함이 반짝!", "② 색 구슬을 누르면 명함 색이 0.1초 만에 바뀌어요", "③ 완성된 3D 명함이에요 — 눌러서 QR로 뒤집어 보세요", "④ [보내기]로 공유하거나 [＋ 내 명함 만들기]로 저장해요"], "logo": ["① 브랜드명을 넣어 보세요 — 미리보기에 바로 합성돼요", "② 색 칩을 누르면 로고가 0.1초 만에 바뀌어요", "③ 완성된 로고 미리보기 — PNG로 바로 받아요", "④ [로고 신청·완성하기]를 누르면 끝! (암호 「친구」면 0원)"], "talk": ["① 예문 칩을 눌러 1초 번역을 체험해 보세요", "② 여기에 메시지를 쓰면 자동으로 번역돼요", "③ 🌐 언어 버튼으로 15개국어를 바꿔요", "④ [1개월 무료로 시작하기]로 내 가게에 달아요"]}, "en": {"next": "Next", "skip": "Skip", "done": "Done", "tour": "🧭 Tour", "idle": "Stuck? Ask Byuri 👋", "crystal": ["① Type your name — your card sparkles right away!", "② Tap a color bead to recolor your card in 0.1s", "③ Your finished 3D card — tap to flip to the QR", "④ Share with [Share] or save with [＋ Create my card]"], "logo": ["① Type your brand name — it blends into the preview instantly", "② Tap a color chip to recolor your logo in 0.1s", "③ Your finished logo — download the PNG right away", "④ Tap [Apply & finish] — ₩0 with codeword 「친구」"], "talk": ["① Tap a sample chip to try 1-second translation", "② Type your message here — it translates automatically", "③ Tap 🌐 to switch between 15 languages", "④ Tap [Start 1 month free] to put it in your shop"]}, "ja": {"next": "次へ", "skip": "スキップ", "done": "完了", "tour": "🧭 ツアー", "idle": "お困りですか？ビョリに聞いてみましょう 👋", "crystal": ["① 名前を入れてみましょう — 入れた瞬間に名刺がきらめく！", "② 色の玉を押すと名刺の色が0.1秒で変わる", "③ 完成した3D名刺 — 押すとQRに裏返る", "④ [送る]で共有、[＋ 名刺を作る]で保存"], "logo": ["① ブランド名を入れてみましょう — プレビューにすぐ合成", "② 色チップを押すとロゴが0.1秒で変わる", "③ 完成したロゴのプレビュー — PNGですぐ受け取れる", "④ [ロゴ申込・完成]を押せば完了！（合言葉「친구」で0円）"], "talk": ["① 例文チップを押して1秒翻訳を体験", "② ここにメッセージを書くと自動で翻訳", "③ 🌐 言語ボタンで15言語を切り替え", "④ [1か月無料で始める]でお店に設置"]}, "zh": {"next": "下一步", "skip": "跳过", "done": "完成", "tour": "🧭 导览", "idle": "遇到问题了吗？问问 Byuri 👋", "crystal": ["① 输入名字试试 — 立刻闪亮生成您的名片！", "② 点一下色球，名片颜色0.1秒就变", "③ 完成的3D名片 — 点一下翻到二维码", "④ 用[发送]分享，或用[＋ 制作我的名片]保存"], "logo": ["① 输入品牌名试试 — 立刻合成到预览", "② 点颜色芯片，标志0.1秒就变", "③ 完成的标志预览 — 直接下载PNG", "④ 点[申请·完成标志]就完成！（暗号「친구」免费）"], "talk": ["① 点示例芯片，体验1秒翻译", "② 在这里输入消息，会自动翻译", "③ 点🌐切换15种语言", "④ 点[免费开始1个月]挂到您的店铺"]}, "es": {"next": "Siguiente", "skip": "Saltar", "done": "Listo", "tour": "🧭 Tour", "idle": "¿Atascado? Pregúntale a Byuri 👋", "crystal": ["① Escribe tu nombre — ¡tu tarjeta brilla al instante!", "② Toca una bolita de color y tu tarjeta cambia en 0,1 s", "③ Tu tarjeta 3D terminada — tócala para ver el QR", "④ Comparte con [Compartir] o guarda con [＋ Crear mi tarjeta]"], "logo": ["① Escribe tu marca — se integra al instante en la vista previa", "② Toca un chip de color y tu logo cambia en 0,1 s", "③ Vista previa del logo terminado — descarga el PNG al momento", "④ ¡Pulsa [Solicitar · finalizar logo]! (₩0 con la clave 「친구」)"], "talk": ["① Toca un chip de ejemplo y prueba la traducción en 1 s", "② Escribe aquí tu mensaje y se traduce solo", "③ Pulsa 🌐 para cambiar entre 15 idiomas", "④ Pulsa [Empezar 1 mes gratis] para añadirlo a tu tienda"]}, "fr": {"next": "Suivant", "skip": "Passer", "done": "Terminé", "tour": "🧭 Visite", "idle": "Bloqué ? Demandez à Byuri 👋", "crystal": ["① Saisissez votre nom — votre carte scintille aussitôt !", "② Touchez une pastille de couleur : la carte change en 0,1 s", "③ Votre carte 3D terminée — touchez-la pour voir le QR", "④ Partagez avec [Envoyer] ou enregistrez avec [＋ Créer ma carte]"], "logo": ["① Saisissez votre marque — elle s’intègre aussitôt à l’aperçu", "② Touchez un chip de couleur : le logo change en 0,1 s", "③ Aperçu du logo terminé — téléchargez le PNG tout de suite", "④ Touchez [Demander · finaliser le logo] (0 ₩ avec le code 「친구」)"], "talk": ["① Touchez un exemple pour essayer la traduction en 1 s", "② Écrivez ici : la traduction est automatique", "③ Touchez 🌐 pour passer entre 15 langues", "④ Touchez [Commencer 1 mois gratuit] pour l’ajouter à votre boutique"]}, "hi": {"next": "आगे", "skip": "छोड़ें", "done": "हो गया", "tour": "🧭 टूर", "idle": "अटक गए? ब्युरी से पूछें 👋", "crystal": ["① अपना नाम भरें — भरते ही कार्ड चमक उठता है!", "② रंग बॉल दबाएँ, कार्ड का रंग 0.1 सेकंड में बदलता है", "③ तैयार 3D कार्ड — दबाकर QR देखें", "④ [भेजें] से शेयर करें या [＋ मेरा कार्ड बनाएँ] से सेव करें"], "logo": ["① ब्रांड नाम भरें — तुरंत प्रीव्यू में जुड़ जाता है", "② रंग चिप दबाएँ, लोगो 0.1 सेकंड में बदलता है", "③ तैयार लोगो प्रीव्यू — PNG तुरंत डाउनलोड करें", "④ [लोगो अप्लाई · पूरा करें] दबाएँ! (कोड 「친구」 से ₩0)"], "talk": ["① उदाहरण चिप दबाकर 1 सेकंड का अनुवाद आज़माएँ", "② यहाँ संदेश लिखें — अपने आप अनुवाद होता है", "③ 🌐 दबाकर 15 भाषाएँ बदलें", "④ [1 महीना मुफ़्त शुरू करें] दबाकर अपनी दुकान पर लगाएँ"]}, "de": {"next": "Weiter", "skip": "Überspringen", "done": "Fertig", "tour": "🧭 Tour", "idle": "Hängst du fest? Frag Byuri 👋", "crystal": ["① Namen eingeben — deine Karte funkelt sofort!", "② Tippe auf eine Farbkugel: Karte wechselt in 0,1 s", "③ Deine fertige 3D-Karte — tippe für den QR-Code", "④ Teilen mit [Senden] oder speichern mit [＋ Karte erstellen]"], "logo": ["① Markennamen eingeben — sofort in der Vorschau", "② Tippe auf einen Farbchip: Logo wechselt in 0,1 s", "③ Fertige Logo-Vorschau — PNG sofort herunterladen", "④ Tippe auf [Logo beantragen · fertigstellen] (0 ₩ mit 「친구」)"], "talk": ["① Tippe auf ein Beispiel für 1-Sekunden-Übersetzung", "② Nachricht hier schreiben — wird automatisch übersetzt", "③ Tippe auf 🌐 für 15 Sprachen", "④ Tippe auf [1 Monat gratis starten], um es in deinen Shop zu legen"]}, "ar": {"next": "التالي", "skip": "تخطي", "done": "تم", "tour": "🧭 جولة", "idle": "هل تحتاج مساعدة؟ اسأل بيوري 👋", "crystal": ["① اكتب اسمك — تلمع بطاقتك فورًا!", "② اضغط كرة لون فتتغير بطاقتك في 0.1 ثانية", "③ بطاقتك ثلاثية الأبعاد جاهزة — اضغط لقلب رمز QR", "④ شارك عبر [إرسال] أو احفظ عبر [＋ أنشئ بطاقتي]"], "logo": ["① اكتب اسم علامتك — يُدمج فورًا في المعاينة", "② اضغط شريحة لون فيتغير شعارك في 0.1 ثانية", "③ معاينة الشعار الجاهز — نزّل PNG فورًا", "④ اضغط [طلب الشعار · إنهاء] (0 وون بالرمز 「친구」)"], "talk": ["① اضغط مثالًا لتجربة الترجمة في ثانية", "② اكتب رسالتك هنا — تُترجم تلقائيًا", "③ اضغط 🌐 للتبديل بين 15 لغة", "④ اضغط [ابدأ شهرًا مجانًا] لإضافته إلى متجرك"]}, "pt": {"next": "Próximo", "skip": "Pular", "done": "Concluído", "tour": "🧭 Tour", "idle": "Travou? Pergunte à Byuri 👋", "crystal": ["① Digite seu nome — seu cartão brilha na hora!", "② Toque numa bolinha de cor e o cartão muda em 0,1 s", "③ Seu cartão 3D pronto — toque para ver o QR", "④ Compartilhe com [Enviar] ou salve com [＋ Criar meu cartão]"], "logo": ["① Digite o nome da marca — entra na prévia na hora", "② Toque num chip de cor e o logo muda em 0,1 s", "③ Prévia do logo pronto — baixe o PNG na hora", "④ Toque em [Solicitar · finalizar logo] (₩0 com o código 「친구」)"], "talk": ["① Toque num exemplo e experimente a tradução em 1 s", "② Escreva aqui — a tradução é automática", "③ Toque em 🌐 para trocar entre 15 idiomas", "④ Toque em [Começar 1 mês grátis] para colocar na sua loja"]}, "it": {"next": "Avanti", "skip": "Salta", "done": "Fatto", "tour": "🧭 Tour", "idle": "Bloccato? Chiedi a Byuri 👋", "crystal": ["① Scrivi il tuo nome — il biglietto brilla all’istante!", "② Tocca una pallina di colore: il biglietto cambia in 0,1 s", "③ Il biglietto 3D finito — tocca per girare al QR", "④ Condividi con [Invia] o salva con [＋ Crea il mio biglietto]"], "logo": ["① Scrivi il nome del brand — si fonde subito nell’anteprima", "② Tocca un chip di colore: il logo cambia in 0,1 s", "③ Anteprima del logo finito — scarica il PNG subito", "④ Tocca [Richiedi · completa il logo] (₩0 con il codice 「친구」)"], "talk": ["① Tocca un esempio e prova la traduzione in 1 s", "② Scrivi qui il messaggio: si traduce da solo", "③ Tocca 🌐 per cambiare tra 15 lingue", "④ Tocca [Inizia 1 mese gratis] per metterlo nel tuo negozio"]}, "th": {"next": "ถัดไป", "skip": "ข้าม", "done": "เสร็จ", "tour": "🧭 ทัวร์", "idle": "ติดตรงไหน? ถามบยูรีได้เลย 👋", "crystal": ["① ใส่ชื่อของคุณ — นามบัตรเปล่งประกายทันที!", "② แตะลูกสี เปลี่ยนสีนามบัตรใน 0.1 วินาที", "③ นามบัตร 3D ที่เสร็จแล้ว — แตะเพื่อพลิกดู QR", "④ แชร์ด้วย [ส่ง] หรือบันทึกด้วย [＋ สร้างนามบัตรของฉัน]"], "logo": ["① ใส่ชื่อแบรนด์ — ผสานลงในตัวอย่างทันที", "② แตะชิปสี โลโก้เปลี่ยนใน 0.1 วินาที", "③ ตัวอย่างโลโก้ที่เสร็จแล้ว — ดาวน์โหลด PNG ได้ทันที", "④ แตะ [สมัคร · ทำโลโก้ให้เสร็จ] (0 วอนด้วยรหัส 「친구」)"], "talk": ["① แตะชิปตัวอย่างเพื่อลองแปลใน 1 วินาที", "② พิมพ์ข้อความที่นี่ — แปลอัตโนมัติ", "③ แตะ 🌐 เพื่อสลับ 15 ภาษา", "④ แตะ [เริ่มใช้ฟรี 1 เดือน] เพื่อติดตั้งในร้าน"]}, "id": {"next": "Lanjut", "skip": "Lewati", "done": "Selesai", "tour": "🧭 Tur", "idle": "Bingung? Tanya Byuri 👋", "crystal": ["① Ketik nama Anda — kartu langsung berkilau!", "② Ketuk bola warna, warna kartu berubah dalam 0,1 dtk", "③ Kartu 3D siap — ketuk untuk membalik ke QR", "④ Bagikan dengan [Kirim] atau simpan dengan [＋ Buat kartu saya]"], "logo": ["① Ketik nama merek — langsung menyatu di pratinjau", "② Ketuk chip warna, logo berubah dalam 0,1 dtk", "③ Pratinjau logo siap — unduh PNG langsung", "④ Ketuk [Ajukan · selesaikan logo] (₩0 dengan kode 「친구」)"], "talk": ["① Ketuk chip contoh untuk mencoba terjemahan 1 detik", "② Tulis pesan di sini — diterjemahkan otomatis", "③ Ketuk 🌐 untuk berganti 15 bahasa", "④ Ketuk [Mulai 1 bulan gratis] untuk memasang di toko"]}, "vi": {"next": "Tiếp", "skip": "Bỏ qua", "done": "Xong", "tour": "🧭 Tham quan", "idle": "Vướng mắc? Hỏi Byuri nhé 👋", "crystal": ["① Nhập tên của bạn — danh thiếp lấp lánh ngay!", "② Chạm viên màu để đổi màu danh thiếp trong 0,1 giây", "③ Danh thiếp 3D hoàn tất — chạm để lật xem QR", "④ Chia sẻ bằng [Gửi] hoặc lưu bằng [＋ Tạo danh thiếp]"], "logo": ["① Nhập tên thương hiệu — hòa ngay vào bản xem trước", "② Chạm chip màu, logo đổi trong 0,1 giây", "③ Xem trước logo hoàn tất — tải PNG ngay", "④ Chạm [Đăng ký · hoàn tất logo] (0₩ với mã 「친구」)"], "talk": ["① Chạm chip ví dụ để thử dịch trong 1 giây", "② Nhập tin nhắn ở đây — tự động dịch", "③ Chạm 🌐 để đổi 15 ngôn ngữ", "④ Chạm [Bắt đầu 1 tháng miễn phí] để gắn vào cửa hàng"]}, "nl": {"next": "Volgende", "skip": "Overslaan", "done": "Klaar", "tour": "🧭 Rondleiding", "idle": "Vastgelopen? Vraag het Byuri 👋", "crystal": ["① Typ je naam — je kaartje fonkelt meteen!", "② Tik op een kleurbol: de kaart verandert in 0,1 s", "③ Je 3D-kaartje klaar — tik om naar de QR te flippen", "④ Deel met [Verzenden] of bewaar met [＋ Mijn kaart maken]"], "logo": ["① Typ je merknaam — meteen in de preview verwerkt", "② Tik op een kleurchip: je logo verandert in 0,1 s", "③ Je logo klaar — download direct de PNG", "④ Tik op [Aanvragen · logo afronden] (₩0 met code 「친구」)"], "talk": ["① Tik op een voorbeeldchip voor 1-seconde vertaling", "② Typ hier je bericht — het vertaalt automatisch", "③ Tik op 🌐 om tussen 15 talen te wisselen", "④ Tik op [1 maand gratis starten] om het in je winkel te zetten"]}};
+
+  var TOUR_SPEC = {
+    crystal: ['#quickName', '#themeBar', '#cardFlip', '#topShare'],
+    logo: ['#brand', '#seStudio .sest-chips', '#seStudioCanvas', '#submitBtn'],
+    talk: ['#tryChips', '#inp', '#langBtn', '#payBarBtn']
+  };
+
+  function TT() { var l = curLang(); return TOUR_TXT[l] || TOUR_TXT.ko; }
+  var tour = { on: false, idx: 0, els: null, timer: 0 };
+  function tourKey() { return 'se_tour_done_v1_' + LOUNGE; }
+  function tourDone() { try { return localStorage.getItem(tourKey()) === '1'; } catch (e) { return false; } }
+  function tourMarkDone() { try { localStorage.setItem(tourKey(), '1'); } catch (e) {} }
+
+  function tourBuild() {
+    if (tour.els) return tour.els;
+    var root = document.createElement('div'); root.id = 'seTour'; root.setAttribute('aria-live', 'polite');
+    root.innerHTML = '<div id="seTourRing" class="se-tour-ring"></div>' +
+      '<div id="seTourBubble" class="se-tour-bubble" role="dialog" aria-modal="false">' +
+      '<span id="seTourStep" class="se-tour-step"></span>' +
+      '<span id="seTourTip" class="se-tour-tip"></span>' +
+      '<span class="se-tour-acts"><button type="button" id="seTourSkip" class="se-tour-btn ghost"></button><button type="button" id="seTourNext" class="se-tour-btn"></button></span>' +
+      '</div>';
+    document.body.appendChild(root);
+    tour.els = { root: root, ring: root.querySelector('#seTourRing'), bubble: root.querySelector('#seTourBubble'), step: root.querySelector('#seTourStep'), tip: root.querySelector('#seTourTip'), next: root.querySelector('#seTourNext'), skip: root.querySelector('#seTourSkip') };
+    tour.els.next.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); tourGo(tour.idx + 1); });
+    tour.els.skip.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); tourEnd(false); });
+    return tour.els;
+  }
+  function tourFind(sel) {
+    var list = []; try { list = document.querySelectorAll(sel); } catch (e) { return null; }
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i], r = e.getBoundingClientRect(), cs;
+      try { cs = getComputedStyle(e); } catch (e0) { continue; }
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
+      if (r.width > 2 && r.height > 2) return e;
+    }
+    return null;
+  }
+  function tourRealIndex() {
+    var spec = TOUR_SPEC[LOUNGE] || [];
+    for (var i = tour.idx; i < spec.length; i++) { if (tourFind(spec[i])) return i; }
+    return -1;
+  }
+  function tourPlace() {
+    if (!tour.on || !tour.els) return;
+    var spec = TOUR_SPEC[LOUNGE] || [];
+    var el = tourFind(spec[tour.idx]);
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    var vw = window.innerWidth || 390, vh = window.innerHeight || 800;
+    var pad = 6;
+    var x = Math.max(4, r.left - pad), y = Math.max(4, r.top - pad);
+    var w = Math.min(vw - 8, r.width + pad * 2), h = Math.min(vh - 8, r.height + pad * 2);
+    var ring = tour.els.ring;
+    ring.style.left = x + 'px'; ring.style.top = y + 'px'; ring.style.width = w + 'px'; ring.style.height = h + 'px';
+    var b = tour.els.bubble, bw = Math.min(320, vw - 24);
+    b.style.width = bw + 'px';
+    var bh = b.offsetHeight || 92;
+    var top = (y + h + 10 + bh <= vh - 8) ? (y + h + 10) : Math.max(8, y - bh - 10);
+    var left = Math.min(Math.max(8, r.left + r.width / 2 - bw / 2), vw - bw - 8);
+    b.style.left = left + 'px'; b.style.top = top + 'px';
+  }
+  function tourPaint() {
+    if (!tour.els) return;
+    var spec = TOUR_SPEC[LOUNGE] || [];
+    var d = TT();
+    tour.els.step.textContent = '[' + (tour.idx + 1) + '/' + spec.length + ']';
+    tour.els.tip.textContent = (d[LOUNGE] || [])[tour.idx] || '';
+    tour.els.next.textContent = (tour.idx >= spec.length - 1) ? d.done : d.next;
+    tour.els.skip.textContent = d.skip;
+    tour.els.skip.hidden = (tour.idx >= spec.length - 1);
+  }
+  function tourGo(i) {
+    var spec = TOUR_SPEC[LOUNGE] || [];
+    if (!tour.on) return;
+    if (i >= spec.length) { tourEnd(true); return; }
+    tour.idx = i;
+    var real = tourRealIndex();
+    if (real < 0) { tourEnd(true); return; }
+    tour.idx = real;
+    tourPaint();
+    var el = tourFind(spec[tour.idx]);
+    if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e0) { try { el.scrollIntoView(); } catch (e1) {} } }
+    tourPlace();
+    setTimeout(function () { if (tour.on) tourPlace(); }, 260);
+    setTimeout(function () { if (tour.on) tourPlace(); }, 560);
+  }
+  function tourStart() {
+    if (!TOUR_SPEC[LOUNGE]) return false;
+    hideSay(); hideIdle();
+    if (isPanelOpen()) closePanel();
+    tourBuild();
+    tour.on = true; tour.idx = 0;
+    tour.els.root.classList.add('on'); tour.els.root.style.display = 'block';
+    if (tour.timer) clearInterval(tour.timer);
+    tour.timer = setInterval(function () { try { tourPlace(); } catch (e) {} }, 180);
+    tourGo(0);
+    return true;
+  }
+  function tourEnd(seen) {
+    tour.on = false;
+    if (tour.timer) { clearInterval(tour.timer); tour.timer = 0; }
+    if (tour.els) { tour.els.root.classList.remove('on'); tour.els.root.style.display = 'none'; }
+    if (seen) tourMarkDone();
+    lastAct = Date.now();
+  }
+  window.addEventListener('resize', function () { if (tour.on) tourPlace(); });
+  window.addEventListener('scroll', function () { if (tour.on) tourPlace(); }, { passive: true });
+  document.addEventListener('keydown', function (ev) { if (tour.on && (ev.key === 'Escape' || ev.key === 'Esc')) tourEnd(false); });
+
+  /* ── 15초 멈칫 → 구슬 옆 작은 1줄 도우미 말풍선 (입력창·채팅 절대 안 가림) ── */
+  var lastAct = Date.now(), idleShownAt = 0;
+  function hideIdle() { var el = document.getElementById('selIdle'); if (el) el.classList.remove('on'); }
+  try {
+    ['pointerdown', 'keydown', 'touchstart', 'scroll', 'input'].forEach(function (evn) {
+      document.addEventListener(evn, function () { lastAct = Date.now(); if (evn !== 'scroll' && evn !== 'input') hideIdle(); }, true);
+    });
+  } catch (e) {}
+  function idleEl() {
+    var el = document.getElementById('selIdle');
+    if (!el) {
+      el = document.createElement('button'); el.id = 'selIdle'; el.type = 'button';
+      document.body.appendChild(el);
+      el.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation(); hideIdle();
+        if (!tourDone() && TOUR_SPEC[LOUNGE]) tourStart(); else openPanel();
+      });
+    }
+    return el;
+  }
+  function idleTick() {
+    if (tour.on || isPanelOpen() || anyDialogOpen()) return;
+    if (LOUNGE === 'home' || LOUNGE === 'other') return;
+    var el = document.getElementById('selIdle');
+    if (el && el.classList.contains('on')) return;
+    if (Date.now() - lastAct < 15000) return;
+    if (idleShownAt && Date.now() - idleShownAt < 45000) return;
+    var e = idleEl(); e.textContent = TT().idle; e.classList.add('on'); idleShownAt = Date.now();
+  }
+  setInterval(function () { try { idleTick(); } catch (e) {} }, 1000);
+
+  function tourInit() {
+    setTimeout(function () {
+      try { idleTick(); } catch (e) {}
+      if (!TOUR_SPEC[LOUNGE]) return;
+      if (tourDone()) return;
+      if (isPanelOpen() || anyDialogOpen()) return;
+      tourStart();
+    }, 1100);
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.SELounge = {
@@ -1134,6 +1326,8 @@
     isVoice: function () { return voiceMode; },
     stopVoice: stopVoice,
     repaint: repaint,
-    mood: function (m, tip) { coachMood(m || 'guide', tip || null); }
+    mood: function (m, tip) { coachMood(m || 'guide', tip || null); },
+    tour: function () { return tourStart(); },
+    tourDone: tourDone
   };
 })();

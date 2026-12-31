@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20261231a">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20261231i"></script>
+<script src="/crystal/crystal-i18n.js?v=20261231j"></script>
 <script>
 /* PWA (2026-12-27 · 2026-12-30 v2) — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록
    버전을 붙인 서비스 워커를 등록(updateViaCache:'none')하고, 새 워커가 제어를 넘겨받으면 한 번 새로고침한다 */
@@ -1054,6 +1054,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   details.se-more .se-more-body p{ margin:0 0 6px; }
   details.se-more .se-more-body p:last-child{ margin-bottom:0; }
   details.se-more.why-more{ margin-top:8px; }
+  /* ══ 2026-12-31 · 뮤즈 4차 — 명함 편집 폼 단계화 (필수 3칸 · 더 꾸미기 접기) ══ */
+  .sec.se-req{ margin-top:12px; padding:10px 12px 12px; border:1.5px solid var(--accent); border-radius:16px; background:var(--act-bg); }
+  .sec.se-req .sec-t{ color:var(--accent); font-size:13px; letter-spacing:0; margin-bottom:2px; }
+  .se-req-hint{ margin:8px 0 0; font-size:11.5px; line-height:1.45; font-weight:650; color:var(--muted); word-break:keep-all; }
+  details.se-more.se-more-main{ margin-top:12px; border-radius:16px; }
+  details.se-more.se-more-main > summary{ min-height:46px; padding:11px 14px; font-size:13.5px; font-weight:850; }
+  details.se-more.se-more-main > .se-more-body.se-mainbody{ padding:0 10px 12px; color:inherit; font-size:inherit; }
+  details.se-more.se-more-main > .se-more-body.se-mainbody > .sec:first-child{ margin-top:8px; }
   @media (prefers-reduced-motion:reduce){ details.se-more>summary::after{ transition:none; } }
 
   /* ── 2026-12-31 · 뮤즈 P0 1차: 내 이름 입력 → 3D 명함 즉시 미리보기 · 4구슬 통일 · 한 줄 총액 ── */
@@ -1157,7 +1165,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <!-- ══ 2026-12-31 · 뮤즈 P0 2차 — 정적 HTML 핵심 안내 (검색엔진·AI 크롤러·curl도 읽음 · 15개국어) ══ -->
   <section class="statcard" id="crystalStat" aria-label="크리스탈 라운지 안내">
     <p class="stat-lead" data-i18n="statLead">💎 크리스탈 라운지 — 15개국어 3D 동영상 전자명함 + 8개 링크 허브를 만들고 꾸미는 곳</p>
-    <p class="stat-vat" data-i18n="statVat">부가세 별도 · 결제 총액: 10,000원 → 11,000원 (공급가 10,000원 + 부가세 1,000원)</p>
+    <p class="stat-vat" data-i18n="statVat">부가세 포함 · 결제 총액: 11,000원 (공급가 10,000원 + 부가세 1,000원)</p>
     <a class="stat-vip" href="/friends/" data-i18n="statVip">🎟️ 암호 친구 · 1종씩 0원 VIP 이용권 →</a>
   </section>
   <h1 class="sr-only" data-i18n="docTitle">크리스탈 완전체 · 링크허브</h1>
@@ -1272,7 +1280,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         <p data-i18n="why3dFull">외국인 고객에게도 내 명함이 그 나라 말로 바로 열리고, 폰 바탕화면에 앱처럼 쏙!</p>
       </div>
     </details>
-    <p class="why-price" data-i18n="whyPriceLink">💡 1만 원은 부가세 별도 공급가 — 공급가 10,000원 + 부가세 1,000원 = 결제 총액 11,000원</p>
+    <p class="why-price" data-i18n="whyPriceLink">💡 1만 원은 공급가 — 공급가 10,000원 + 부가세 1,000원 = 결제 총액 11,000원</p>
   </details>
 
   <!-- ══ 💛 공식 서포터즈 응원 리워드 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js · 2026-12-29 · #129869) ══ -->
@@ -1311,6 +1319,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     </div>
     <p class="sheet-sub" data-i18n="makerSub"></p>
 
+
     <!-- 실시간 미리보기 — 입력하는 대로 카드가 바로 바뀐다 (2026-12-28) -->
     <div class="lprev" id="livePrev" aria-live="polite">
       <div class="lprev-hd"><span data-i18n="livePrevLbl"></span><span class="lprev-badge" id="livePrevBadge"></span></div>
@@ -1320,7 +1329,20 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       </div>
     </div>
 
-    <div class="sec">
+    <!-- ══ 2026-12-31 · 뮤즈 4차 — 명함 편집 폼 단계화: 필수 3칸(이름 · 한 줄 소개 · 연락 수단)만 먼저 노출 ══ -->
+    <div class="sec se-req" id="makerReq">
+      <div class="sec-t"><span data-i18n="reqTitle">필수 3칸만 채우면 완성!</span></div>
+      <div class="fld"><label for="fName" data-i18n="fName"></label><input class="inp" id="fName" data-i18n-ph="fNamePh" maxlength="60" autocomplete="name"></div>
+      <div class="fld"><label for="fTag" data-i18n="fTagline"></label><input class="inp" id="fTag" data-i18n-ph="fTaglinePh" maxlength="160"></div>
+      <div class="fld"><label for="fPhone" data-i18n="fPhone"></label><input class="inp" id="fPhone" data-i18n-ph="fPhonePh" maxlength="40" inputmode="tel" autocomplete="tel"></div>
+      <p class="se-req-hint" data-i18n="reqHint">이메일·카톡·회사명·사진은 「더 꾸미기」에서 언제든 추가할 수 있어요.</p>
+    </div>
+
+    <!-- ══ 2026-12-31 · 뮤즈 4차 — 나머지 선택 항목(테마·배치·사진·영상·추가 정보·링크허브·톡·모델풀)은 「더 꾸미기 (선택)」에 접기 ══ -->
+    <details class="se-more se-more-main" id="makerMore">
+      <summary data-i18n="moreEdit">더 꾸미기 (선택)</summary>
+      <div class="se-more-body se-mainbody">
+<div class="sec">
       <div class="sec-t" data-i18n="themeAria"></div>
       <div class="fswatches" id="fThemes" role="group" aria-label="Card color">
         <button type="button" class="fsw t-light" data-th="light" aria-pressed="true"><i></i><span data-i18n="thLight"></span></button>
@@ -1331,7 +1353,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       </div>
     </div>
 
-    <div class="sec">
+<div class="sec">
       <div class="sec-t" data-i18n="fLayout"></div>
       <div class="lseg" id="fLayoutOpts" role="group" aria-label="View layout">
         <button type="button" class="lopt" data-lo="card" aria-pressed="true"><span data-i18n="layoutCard"></span></button>
@@ -1339,7 +1361,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       </div>
     </div>
 
-    <div class="sec">
+<div class="sec">
       <div class="sec-t" data-i18n="fPhoto"></div>
       <div class="photo-row">
         <div class="photo-prev" id="phPrev"><span>＋</span></div>
@@ -1353,7 +1375,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <div class="fld" hidden><input class="inp" id="fPhotoUrl" data-i18n-ph="fPhotoUrlPh" autocomplete="off" inputmode="url" tabindex="-1" aria-hidden="true" hidden></div>
     </div>
 
-    <div class="sec">
+<div class="sec">
       <div class="sec-t"><span data-i18n="fVideo"></span></div>
       <button type="button" class="vid-upload" id="fVideoUploadBtn"><span data-i18n="fVideoUpload"></span></button>
       <input type="file" id="fVideoFile" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden>
@@ -1370,21 +1392,15 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <details class="se-more"><summary data-i18n="moreSee">자세히 보기</summary><div class="se-more-body"><p class="logo3d-note" data-i18n="logo3dNote"></p></div></details>
     </div>
 
-    <div class="sec">
-      <div class="fld"><label for="fOrg" data-i18n="fOrg"></label><input class="inp" id="fOrg" data-i18n-ph="fOrgPh" maxlength="80" autocomplete="organization"></div>
-      <div class="frow">
-        <div class="fld"><label for="fName" data-i18n="fName"></label><input class="inp" id="fName" data-i18n-ph="fNamePh" maxlength="60" autocomplete="name"></div>
-        <div class="fld"><label for="fTitle" data-i18n="fTitle"></label><input class="inp" id="fTitle" data-i18n-ph="fTitlePh" maxlength="60" autocomplete="organization-title"></div>
-      </div>
-      <div class="fld"><label for="fTag" data-i18n="fTagline"></label><input class="inp" id="fTag" data-i18n-ph="fTaglinePh" maxlength="160"></div>
-      <div class="frow">
-        <div class="fld"><label for="fPhone" data-i18n="fPhone"></label><input class="inp" id="fPhone" data-i18n-ph="fPhonePh" maxlength="40" inputmode="tel" autocomplete="tel"></div>
-        <div class="fld"><label for="fEmail" data-i18n="fEmail"></label><input class="inp" id="fEmail" data-i18n-ph="fEmailPh" maxlength="120" inputmode="email" autocomplete="email"></div>
-      </div>
-      <div class="fld"><label for="fKakao" data-i18n="fKakao"></label><input class="inp" id="fKakao" data-i18n-ph="fKakaoPh" maxlength="200" autocomplete="off"></div>
-    </div>
+        <div class="sec">
+          <div class="sec-t"><span data-i18n="fExtra">추가 정보 (선택)</span></div>
+          <div class="fld"><label for="fOrg" data-i18n="fOrg"></label><input class="inp" id="fOrg" data-i18n-ph="fOrgPh" maxlength="80" autocomplete="organization"></div>
+          <div class="fld"><label for="fTitle" data-i18n="fTitle"></label><input class="inp" id="fTitle" data-i18n-ph="fTitlePh" maxlength="60" autocomplete="organization-title"></div>
+          <div class="fld"><label for="fEmail" data-i18n="fEmail"></label><input class="inp" id="fEmail" data-i18n-ph="fEmailPh" maxlength="120" inputmode="email" autocomplete="email"></div>
+          <div class="fld"><label for="fKakao" data-i18n="fKakao"></label><input class="inp" id="fKakao" data-i18n-ph="fKakaoPh" maxlength="200" autocomplete="off"></div>
+        </div>
 
-    <div class="sec">
+<div class="sec">
       <div class="sec-t"><span data-i18n="fLinks"></span><span class="cnt" id="linkCount">0/8</span></div>
       <div id="linkList" class="llist"></div>
       <div class="ladd" id="linkAddBox">
@@ -1406,7 +1422,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <div class="lchips" id="linkChips" role="group"></div>
     </div>
 
-    <!-- 💬 에볼브 톡(AI·통번역) 명함 연결 ON/OFF + 내 에볼브 톡 주소 (선택) — 2026-12-28 -->
+<!-- 💬 에볼브 톡(AI·통번역) 명함 연결 ON/OFF + 내 에볼브 톡 주소 (선택) — 2026-12-28 -->
     <div class="sec">
       <div class="sec-t"><span data-i18n="fTalk"></span></div>
       <div class="talk-bar">
@@ -1423,7 +1439,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       </div>
     </div>
 
-    <!-- 🌟 광고 모델 풀 · 수익 쉐어 (선택) — 2026-12-29 -->
+<!-- 🌟 광고 모델 풀 · 수익 쉐어 (선택) — 2026-12-29 -->
     <div class="sec">
       <div class="sec-t"><span data-i18n="fModelPool"></span></div>
       <button type="button" class="mp-portal" id="mpPortal" aria-expanded="false" aria-controls="mpGuide">
@@ -1458,6 +1474,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       </div>
       <details class="se-more"><summary data-i18n="moreSee">자세히 보기</summary><div class="se-more-body"><p class="mp-path" data-i18n="mpPath">내 명함·캐릭터에서 시작해 강마을·온꿈 스페이스 캐릭터 프로덕션을 거쳐 실제 광고 모델·수익 쉐어까지 이어집니다.</p></div></details>
     </div>
+      </div>
+    </details>
 
     <!-- 🎟️ 2026-12-31 · 뮤즈 P0 — 신청 창 안 VIP 이용권 암호명: 입력 즉시 11,000원 → 0원 -->
     <div class="pay-code mcode" id="makerCodeBox">
@@ -3080,9 +3098,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if (saving) return;
     var d = t();
     var body = collectForm();
-    if (!body.org || !body.name) {
-      setFormError(d.errRequired || '');
-      (body.org ? $('fName') : $('fOrg')).focus();
+    /* ══ 2026-12-31 · 뮤즈 4차 — 필수는 「이름」 한 칸만 (한 줄 소개·연락 수단은 권장, 나머지는 「더 꾸미기」) ══ */
+    if (!body.name) {
+      setFormError(d.reqName || d.errRequired || '');
+      $('fName').focus();
       return;
     }
     if (body.modelPool && MP_TYPES.indexOf(body.modelPoolType) < 0) {
@@ -3527,7 +3546,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var saved = '';
     try { saved = normLang(localStorage.getItem(LANG_KEY)); } catch (e) {}
     var nav = normLang((navigator.language || 'ko').split('-')[0]);
-    state.lang = urlLang || saved || nav || 'ko';
+    /* 2026-12-31 · 뮤즈 4차 — 한국 접속(서울 시간대 · 한국어 브라우저)이면 ?lang 이 없는 한 무조건 한국어 */
+    var koCtx = false;
+    try { var tz0 = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (/^Asia\/(Seoul|Pyongyang)$/i.test(tz0)) koCtx = true; } catch (e0) {}
+    try { var kl0 = [navigator.language || ''].concat(Array.prototype.slice.call(navigator.languages || [])); for (var k0 = 0; k0 < kl0.length; k0++) { if (normLang(kl0[k0]) === 'ko') koCtx = true; } } catch (e1) {}
+    state.lang = urlLang || saved || (koCtx ? 'ko' : (nav || 'ko'));
     state.theme = 'light';
     // ?layout=full 로 특정 페이지를 한 화면 모드로 바로 열 수 있다(없으면 카드의 저장값 · 기본 card)
     var urlLayout = String(params.get('layout') || '').toLowerCase();
@@ -3562,7 +3585,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231k"></script>
+<script defer src="/config/se-lounge.js?v=20261231m"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>

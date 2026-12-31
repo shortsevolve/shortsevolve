@@ -536,7 +536,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <!-- ══ 2026-12-31 · 뮤즈 P0 2차 — 첫 화면 첫 CTA는 「친구 VIP 0원 신청 (암호: 친구)」, 유료 신청은 보조(2번째) ══ -->
   <section class="vip-hero" id="logoVipHero" aria-label="친구 VIP 0원 신청">
     <a class="vip-hero-cta" id="logoVipCta" href="#formCard" data-i18n="vipHeroCta">🎁 친구 VIP 0원 신청 (암호: 친구)</a>
-    <p class="vip-hero-note" data-i18n="vipHeroNote">오늘 밤 12시까지 · 신상 3종 모두 0원 — 암호 「친구」를 넣으면 11,000원 → 0원</p>
+    <p class="vip-hero-note" data-i18n="vipHeroNote">오늘 밤 12시까지 · 신상 3종 모두 0원 — 암호 「친구」를 넣으면 0원</p>
     <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 11,000원(부가세 포함)으로 지금 신청하기 →</a>
   </section>
   <!-- ══ 2026-12-31 · 뮤즈 P0: 첫 화면 주인공은 로고 작업대(#seStudio) — 가격표는 신청서 마지막 단계로 이동 ══ -->
@@ -638,7 +638,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <b class="price-now" id="priceNow" data-i18n="priceNow">10,000원</b>
       <span class="price-vat" id="priceVat" data-i18n="priceVat">부가세 포함 결제 총액 11,000원 (공급가 10,000원 + 부가세 1,000원)</span>
       <span class="price-old" data-i18n="priceOld">정식 대행 100,000원</span>
-      <span class="price-line" data-i18n="priceLine">부가세 별도 · 무료 미리보기 후 바로 결제 · 납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능</span>
+      <span class="price-line" data-i18n="priceLine">부가세 포함 · 무료 미리보기 후 바로 결제 · 납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능</span>
     </div>
     <p class="price-swap" id="priceSwap" hidden><s id="priceWas">11,000원</s> → <b id="priceZero">0원</b> <span data-i18n="priceSwapNote">부가세 포함 · VIP 이용권 암호명 적용</span></p>
 
@@ -646,7 +646,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <button type="button" class="cta" id="submitBtn"><span id="submitTx" data-i18n="ctaSubmit">✨ 로고 신청·완성하기</span> <b aria-hidden="true">→</b></button>
     <details class="se-more">
       <summary data-i18n="moreSee">자세히 보기</summary>
-      <div class="se-more-body"><p class="note" data-i18n="formNote">신청 → ① VIP 이용권 암호명(예: 친구 / FRIEND)이 있으면 결제 없이 바로 접수 ② 일반 유료는 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 → 주문번호 확인 → 하루 20건 선착순 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</p></div>
+      <div class="se-more-body"><p class="note" data-i18n="formNote">신청 → ① 신청서의 VIP 이용권 암호명 칸에 「친구」/FRIEND를 넣으면 결제 없이 0원으로 바로 접수 ② 일반 유료는 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 → 주문번호 확인 → 하루 20건 선착순 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</p></div>
     </details>
     <p class="hint" id="privacyNote"><span data-i18n="privacyNote">신청서를 제출하시면 입력하신 정보를 로고 제작·납품 목적으로 수집·이용하는 데 동의하시는 것으로 봅니다.</span> <a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a></p>
   </section>
@@ -798,7 +798,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20261231h"></script>
+<script src="/logo/logo-i18n.js?v=20261231i"></script>
 <script>
 (function () {
   'use strict';
@@ -842,6 +842,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function detectLang() {
     try { var q = normLang(new URLSearchParams(location.search).get('lang')); if (q) return q; } catch (e) {}
     try { var s = normLang(localStorage.getItem(LANG_KEY)); if (s) return s; } catch (e) {}
+    /* 2026-12-31 · 뮤즈 4차 — 한국 접속(서울 시간대 · 한국어 브라우저)이면 ?lang 이 없는 한 무조건 한국어 */
+    try { var tz0 = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (/^Asia\/(Seoul|Pyongyang)$/i.test(tz0)) return 'ko'; } catch (e0) {}
+    try { var kl0 = [navigator.language || ''].concat(Array.prototype.slice.call(navigator.languages || [])); for (var k0 = 0; k0 < kl0.length; k0++) { if (normLang(kl0[k0]) === 'ko') return 'ko'; } } catch (e1) {}
     var list = [];
     try { if (navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages); } catch (e) {}
     try { if (navigator.language) list.push(navigator.language); } catch (e) {}
@@ -1614,8 +1617,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231k"></script>
-<script defer src="/config/se-logo-studio.js?v=20261231h"></script>
+<script defer src="/config/se-lounge.js?v=20261231m"></script>
+<script defer src="/config/se-logo-studio.js?v=20261231i"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>

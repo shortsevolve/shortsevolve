@@ -1068,6 +1068,9 @@
     try { var q = norm(new URLSearchParams(location.search).get('lang')); if (q) return q; } catch(e){}
     if (isBot()) return 'ko';
     try { var m = norm(localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || localStorage.getItem('se-seller-lang')); if (m) return m; } catch(e){}
+    /* 2026-12-31 · 뮤즈 4차 — 한국 접속(서울 시간대 · 한국어 브라우저)이면 ?lang 이 없는 한 무조건 한국어 */
+    try { var tz0 = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (/^Asia\/(Seoul|Pyongyang)$/i.test(tz0)) return 'ko'; } catch(e0){}
+    try { var kl0 = [navigator.language || ''].concat(Array.prototype.slice.call(navigator.languages || [])); for (var k0=0;k0<kl0.length;k0++){ if (norm(kl0[k0]) === 'ko') return 'ko'; } } catch(e1){}
     var list = [];
     try { if (navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages); } catch(e){}
     try { if (navigator.language) list.push(navigator.language); } catch(e){}
@@ -1382,7 +1385,7 @@
 </script>
 
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231k"></script>
+<script defer src="/config/se-lounge.js?v=20261231m"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
