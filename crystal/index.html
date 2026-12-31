@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101a">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101d"></script>
+<script src="/crystal/crystal-i18n.js?v=20270101e"></script>
 <script>
 /* PWA (2026-12-27 · 2026-12-30 v2) — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록
    버전을 붙인 서비스 워커를 등록(updateViaCache:'none')하고, 새 워커가 제어를 넘겨받으면 한 번 새로고침한다 */
@@ -1154,6 +1154,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .stat-gpay-en{display:block; margin:1px 0 0; font-size:10px; line-height:1.35; font-weight:650; color:var(--muted); letter-spacing:.01em;}
   .pay-trust{display:block; margin:7px 0 0; font-size:10.5px; line-height:1.4; font-weight:750; color:var(--muted); text-align:center; word-break:keep-all;}
   .stat-vip{align-self:flex-start; display:inline-flex; align-items:center; min-height:40px; margin-top:5px; padding:8px 14px; border-radius:999px; border:1.5px solid #6BB6E8; background:#F3F9FF; color:#0B5FA5; font-size:13px; font-weight:850; line-height:1.3; text-decoration:none; word-break:keep-all;}
+  /* ══ 2027-01-01 · 뮤즈 84%→90% 팩 — ① 상단 국내 구매 버튼(Global Pay와 같은 버튼 줄) ② 사례 상단 주간 약속 배지 ══ */
+  .stat-btns{display:flex; flex-direction:column; gap:6px; margin-top:5px;}
+  .stat-btns .stat-vip{align-self:stretch; justify-content:center; margin-top:0; text-align:center; box-sizing:border-box;}
+  .stat-krw{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 14px; border-radius:999px; border:0; background:linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%); color:var(--on-accent); font-size:13px; font-weight:850; line-height:1.3; text-align:center; text-decoration:none; word-break:keep-all; -webkit-appearance:none; appearance:none;}
+  .stat-krw:active{transform:scale(.985);}
+  .cr-weekly{display:block; margin:8px 0 0; padding:6px 8px; border-radius:11px; background:var(--chip); border:1px solid var(--line); font-size:10px; line-height:1.4; font-weight:800; color:var(--ink); text-align:center; word-break:keep-all;}
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20270101a">
 </head>
@@ -1209,7 +1215,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <section class="statcard" id="crystalStat" aria-label="크리스탈 라운지 안내">
     <p class="stat-lead" data-i18n="statLead">💎 크리스탈 라운지 — 15개국어 3D 동영상 전자명함 + 8개 링크 허브를 만들고 꾸미는 곳</p>
     <p class="stat-vat" data-i18n="statVat">부가세 포함 · 결제 총액: 11,000원 (공급가 10,000원 + 부가세 1,000원)</p>
-    <a class="stat-vip" href="https://www.paypal.com/ncp/payment/8G6RLEG6UMGJ8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay ($8 · Card/PayPal)</a>
+    <!-- ══ 2027-01-01 · 뮤즈 84%→90% (긴급 정정) — 같은 버튼 줄: 해외 Global Pay + 국내 네이버페이 11,000원 즉시 결제(실제 스마트스토어 상품 13978434789 · 가짜 PG 0 · 15개국어) ══ -->
+    <div class="stat-btns" id="crystalStatBtns">
+      <a class="stat-vip" href="https://www.paypal.com/ncp/payment/8G6RLEG6UMGJ8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay ($8 · Card/PayPal)</a>
+      <a class="stat-krw" id="crystalBuyKrw" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer" data-i18n="crystalBuyKrw">🛒 네이버페이 11,000원 즉시 결제하기 →</a>
+    </div>
     <p class="stat-gpay-en">Preview free · No auto-billing · Card · PayPal</p>
     <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
   </section>
@@ -1350,6 +1360,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <section class="cr-cases" id="crCases" aria-labelledby="crCasesT">
     <span class="cr-cases-k" data-i18n="showK">SHOWCASE · 실제 완성 사례</span>
     <h2 class="cr-cases-t" id="crCasesT" data-i18n="showTitle">✨ 실제 완성 사례 Showcase</h2>
+    <!-- ══ 2027-01-01 · 뮤즈 84%→90% — 매주 금요일 새 업종 템플릿·완성 사례 1건씩 업데이트 약속 배지 (15개국어) ══ -->
+    <p class="cr-weekly" id="crWeekly" data-i18n="weeklyBadge">📅 매주 금요일 새 업종 템플릿·완성 사례 1건씩 업데이트</p>
     <div class="cr-cases-grid">
       <article class="cr-case">
         <div class="cr-case-media"><img src="/deals/seller/media/poster_crystal_clean.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
@@ -1357,7 +1369,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
           <b class="cr-case-t" data-i18n="showC1T">💎 크리스탈 완전체 — 15개국어 3D 명함</b>
           <time class="cr-case-date" datetime="2026-12-28">📅 <span data-i18n="showDateLb">공개</span> 2026-12-28</time>
           <p class="cr-case-d" data-i18n="showC1D">이름만 넣으면 10초 만에 완성되는 움직이는 전자명함. 라이브 데모를 열어 직접 확인해 보세요.</p>
-          <a class="cr-case-btn" href="/crystal/#quickNameBox" data-i18n="showCta">나도 만들기 →</a>
+          <div class="cr-case-btns">
+            <a class="cr-case-btn" href="/crystal/#quickNameBox" data-i18n="showCta">나도 만들기 →</a>
+            <button type="button" class="cr-case-btn g" id="crCaseShare1" data-cr-share="crystal" data-i18n="showShare">📤 공유하기</button>
+          </div>
         </div>
       </article>
       <article class="cr-case">
@@ -1366,7 +1381,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
           <b class="cr-case-t" data-i18n="showC2T">🎬 전용 로고 + 5초 3D 모션 로고</b>
           <time class="cr-case-date" datetime="2026-12-28">📅 <span data-i18n="showDateLb">공개</span> 2026-12-28</time>
           <p class="cr-case-d" data-i18n="showC2D">브랜드명·업종만 적으면 전용 로고와 5초 3D 모션 로고가 완성됩니다. 실제 샘플 영상으로 바로 확인하세요.</p>
-          <a class="cr-case-btn" href="/logo/" data-i18n="showCta">나도 만들기 →</a>
+          <div class="cr-case-btns">
+            <a class="cr-case-btn" href="/logo/" data-i18n="showCta">나도 만들기 →</a>
+            <button type="button" class="cr-case-btn g" id="crCaseShare2" data-cr-share="logo" data-i18n="showShare">📤 공유하기</button>
+          </div>
         </div>
       </article>
       <!-- ══ 2027-01-01 · 오늘 실제 완성 사례 3호 — 별이 3D 신비 정장 쇼츠(실제 영상 프레임 · 가짜 후기·별점·조회수 0건) ══ -->
@@ -1378,7 +1396,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
           <p class="cr-case-d" data-i18n="showC3D">2027-01-01 오늘 완성된 쇼츠 에볼브의 3D 브랜드 모델 쇼츠 — 실제 영상 프레임입니다.</p>
           <div class="cr-case-btns">
             <a class="cr-case-btn" id="crCaseByuriCta" href="/talk/" data-i18n="showCta">나도 만들기 →</a>
-            <button type="button" class="cr-case-btn g" id="crCaseShare" data-i18n="showShare">📤 공유하기</button>
+            <button type="button" class="cr-case-btn g" id="crCaseShare" data-cr-share="byuri" data-i18n="showShare">📤 공유하기</button>
           </div>
         </div>
       </article>
@@ -3508,12 +3526,19 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       try { if (history.replaceState) history.replaceState(null, '', '#crComments'); } catch (e3) {}
       try { var inp = cw.querySelector('input[name="name"]'); if (inp) window.setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e4) {} }, 420); } catch (e5) {}
     });
-    if ($('crCaseShare')) $('crCaseShare').addEventListener('click', function () {
-      var d = t(); var txt = d.shareByuri || ''; var url = 'https://shortsevolve.com/talk/';
-      try { funnel('share_click', { product: 'byuri', source: 'crystal_showcase', lang: state.lang }); } catch (e) {}
-      if (navigator.share) { try { var pr = navigator.share({ title: 'SHORTS EVOLVE', text: txt, url: url }); if (pr && pr.catch) pr.catch(function () {}); copyText(txt + ' ' + url, d.showShareOk || d.copied || ''); return; } catch (e) {} }
-      copyText(txt + ' ' + url, d.showShareOk || d.copied || '');
-    });
+    /* ══ 2027-01-01 · 뮤즈 84%→90% — #crCases 사례 3장 전부 「공유하기」 (crystal · logo · byuri · 15개국어) ══ */
+    var crShareBtns = document.querySelectorAll('#crCases [data-cr-share]');
+    for (var csb = 0; csb < crShareBtns.length; csb++) {
+      crShareBtns[csb].addEventListener('click', function () {
+        var prod = this.getAttribute('data-cr-share') || 'crystal';
+        var d = t();
+        var txt = (prod === 'byuri' ? d.shareByuri : (prod === 'logo' ? d.shareLogo : d.shareText)) || d.shareText || '';
+        var url = prod === 'logo' ? 'https://shortsevolve.com/logo/' : (prod === 'byuri' ? 'https://shortsevolve.com/talk/' : 'https://shortsevolve.com/crystal/');
+        try { funnel('share_click', { product: prod, source: 'crystal_showcase', lang: state.lang }); } catch (e) {}
+        if (navigator.share) { try { var pr = navigator.share({ title: 'SHORTS EVOLVE', text: txt, url: url }); if (pr && pr.catch) pr.catch(function () {}); copyText(txt + ' ' + url, d.showShareOk || d.copied || ''); return; } catch (e) {} }
+        copyText(txt + ' ' + url, d.showShareOk || d.copied || '');
+      });
+    }
 
     // 만들기/수정하기 열기
     $('makerBottom').addEventListener('click', openMaker);
