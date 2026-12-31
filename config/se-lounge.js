@@ -298,7 +298,7 @@
       if (r.bottom >= vh - 4 && r.top > vh - 260) off = Math.max(off, vh - r.top + 10);
       else if (cs.position === 'fixed' && r.bottom >= vh - 4) off = Math.max(off, vh - r.top + 10);
     }
-    if (LOUNGE === 'talk' && vw <= 768) off = Math.max(off, 92);   /* 390px 모바일: 우측 하단 보내기 버튼 바로 위 */
+    if (LOUNGE === 'talk' && vw <= 768) off = Math.max(off, 116);   /* 390px 모바일: 「내 가게에 달기」 버튼 위로 10px 띄움(겹침 0) — 2026-12-31 Q 15:07 */
     return Math.round(off);
   }
   function applyBeadBottom() {

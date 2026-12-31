@@ -462,7 +462,7 @@
     <!-- ══ 2026-12-31 · 뮤즈 P0 — 첫 화면 상단 1줄 가치 제안 + 무료/유료 한 줄 ══ -->
     <div class="valbar" id="valBar">
       <p class="val-lead" data-i18n="valLead">외국 손님이 와도, 번역은 1초</p>
-      <p class="val-sub" data-i18n="valSub">에볼브 톡 1개월 무료(암호 친구) · 유료 월 10,780원(부가세 포함) · 자동 결제 없음</p>
+      <p class="val-sub" data-i18n="valSub">에볼브 톡 1개월 무료(암호 친구) · 유료 월 10,780원(부가세 포함) · <span style="white-space:nowrap">자동 결제 없음</span></p>
     </div>
     <header class="hd">
       <div class="av" id="av" aria-hidden="true">S</div>
@@ -1208,7 +1208,25 @@
     document.documentElement.dir = (UI === 'ar') ? 'rtl' : 'ltr';
     try { if (window.SESupport) SESupport.setLang(UI); } catch (e0) {}
     var nodes = document.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    for (var i = 0; i < nodes.length; i++) {
+      var i18nKey = nodes[i].getAttribute('data-i18n');
+      if (i18nKey === 'valSub') { /* 2026-12-31 · 마지막 구절(자동 결제 없음)이 줄바꿈으로 꺾이지 않게 통째로 nowrap (구분자 '·' 공백 유무 모두 대응) */
+        var rawSub = t(i18nKey);
+        var mSub = rawSub.match(/^(.*?)(\s*·\s*)([^·]+)$/);
+        nodes[i].textContent = '';
+        if (mSub) {
+          nodes[i].appendChild(document.createTextNode(mSub[1] + mSub[2]));
+          var nsp = document.createElement('span');
+          nsp.style.whiteSpace = 'nowrap';
+          nsp.textContent = mSub[3];
+          nodes[i].appendChild(nsp);
+        } else {
+          nodes[i].textContent = rawSub;
+        }
+        continue;
+      }
+      nodes[i].textContent = t(i18nKey);
+    }
     if ($('inp')) { $('inp').setAttribute('aria-label', t('ph')); $('inp').setAttribute('placeholder', (S.role === 'owner') ? ownerPlaceholder() : t('ph')); }
     if ($('sendBtn')) $('sendBtn').textContent = t('send');
     if ($('micBtn')) { $('micBtn').setAttribute('aria-label', t('mic')); $('micBtn').setAttribute('title', t('mic')); }
@@ -2066,7 +2084,7 @@
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231g"></script>
+<script defer src="/config/se-lounge.js?v=20261231h"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
