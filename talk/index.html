@@ -8,6 +8,7 @@
 <script src="/config/se-friend.js?v=20261229l"></script>
 <script src="/config/se-codeword.js?v=20261231a"></script>
 <script src="/config/se-support.js?v=20261229d"></script>
+<script src="/config/se-funnel.js?v=20261231a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -127,6 +128,8 @@
   /* ── 하이브리드 툴바: AI↔사장님 스위치 · 자동 읽기 · QR · 사장님 화면 · 언어 ── */
   .tbar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:visible}
   @media (max-width:430px){ .tbar{gap:5px;padding:6px 8px} .tbar .tbtn{font-size:11px;padding:4px 9px;min-height:30px} .tbar .mbtn{font-size:11.5px;padding:4px 10px} }
+  /* 2026-12-31 · 뮤즈 10번 — 390px에서는 1줄 유지, 그보다 좁은 폰(≤370px)에서는 어색한 2줄 줄바꿈 대신 한 줄 가로 스크롤로 깔끔하게 */
+  @media (max-width:370px){ .tbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch} .tbar .tbtn{flex:0 0 auto;font-size:10.5px;padding:4px 8px} .tbar .mbtn{flex:0 0 auto;padding:4px 9px;font-size:11px} }
   .tbar::-webkit-scrollbar{display:none}
   .tbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--ctl-bg);color:var(--brand);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap}
   .tbtn[aria-pressed="true"]{border-color:var(--me2);background:var(--lgb-sel-bg);color:var(--lgb-sel-ink);box-shadow:inset 0 0 0 1px var(--me2)}
@@ -207,6 +210,18 @@
   .send{flex:0 0 auto;height:44px;padding:0 17px;border-radius:22px;border:0;background:linear-gradient(135deg,var(--me1),var(--me2));color:var(--me-ink);font-size:14.5px;font-weight:800;cursor:pointer;white-space:nowrap}
   .send:disabled{opacity:.45;cursor:default}
 
+  /* ── 2026-12-31 · 뮤즈 10번 — 첫 화면 1초 번역 체험 예문 칩 3개 (입력창 바로 위 · 누르면 바로 전송) ── */
+  .tryrow{flex:0 0 auto;padding:7px 10px 5px;background:var(--panel);border-top:1px solid var(--line)}
+  .tryrow[hidden]{display:none}
+  .try-lead{margin:0 0 5px;text-align:center;font-size:11px;font-weight:850;line-height:1.35;color:var(--brand);letter-spacing:.01em;word-break:keep-all}
+  .try-chips{display:flex;flex-direction:column;gap:5px}
+  .trychip{display:flex;align-items:center;gap:6px;width:100%;min-height:36px;padding:6px 11px;border-radius:12px;border:1.5px solid var(--line);background:var(--ctl-bg);color:var(--ink);font-family:inherit;font-size:12px;font-weight:750;line-height:1.3;text-align:start;cursor:pointer;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+  .trychip:active{transform:scale(.985)}
+  .trychip .tflag{flex:0 0 auto;font-size:14px;line-height:1}
+  .trychip b{flex:0 0 auto;font-weight:900;color:var(--brand)}
+  .trychip .ttx{flex:1 1 auto;min-width:0}
+  @media (max-width:360px){ .trychip{font-size:11.5px;padding:5px 9px} }
+
   .errview{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 24px;text-align:center}
   .errview .ei{font-size:40px;line-height:1}
   .errview p{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink);font-weight:700}
@@ -238,10 +253,13 @@
   .payhint-cta:active{transform:scale(.97)}
   .pay-sheet{text-align:center}
   /* 주문번호 확인 완료 상태 — 요금제·결제 버튼·VIP 안내를 감춰 성공 안내만 보이게(이중 결제 혼동 방지 · 2026-12-28 실전 테스트) */
-  .pay-sheet.is-done #payTitle, .pay-sheet.is-done .paysub, .pay-sheet.is-done .payplans, .pay-sheet.is-done #payRef, .pay-sheet.is-done #payGo, .pay-sheet.is-done #payPlanNote, .pay-sheet.is-done #payVipBox, .pay-sheet.is-done #payCodeBox, .pay-sheet.is-done #payPaidDetails{display:none !important}
+  .pay-sheet.is-done #payTitle, .pay-sheet.is-done .paysub, .pay-sheet.is-done .payplans, .pay-sheet.is-done #payRef, .pay-sheet.is-done #payGo, .pay-sheet.is-done #payGlobal, .pay-sheet.is-done #payPlanNote, .pay-sheet.is-done #payVipBox, .pay-sheet.is-done #payCodeBox, .pay-sheet.is-done #payPaidDetails{display:none !important}
   .paysub{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
   .payref{margin:0 0 9px;padding:7px 9px;border-radius:11px;background:var(--bg);border:1px dashed var(--me2);color:var(--brand);font-size:11.5px;font-weight:800;line-height:1.4;word-break:break-all}
   .paygo{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:6px 10px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--me1),var(--me2));color:var(--me-ink);font-size:14px;font-weight:800;line-height:1.25;text-decoration:none;text-align:center;cursor:pointer;word-break:keep-all}
+  /* 2026-12-31 — 해외 결제(Global Pay · Card/PayPal/Apple Pay · $8/mo) 보조 버튼 */
+  .pay-global{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;padding:6px 10px;border-radius:14px;border:1.5px solid #6BB6E8;background:#F3F9FF;color:#0B5FA5;font-size:13px;font-weight:800;line-height:1.25;text-decoration:none;text-align:center;word-break:keep-all;cursor:pointer}
+  .pay-global:active{transform:scale(.98)}
   .paygo:active{transform:scale(.98)}
   .payhave{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--me2);background:var(--lgb-sel-bg);color:var(--brand);font-family:inherit;font-size:13px;font-weight:800;line-height:1.25;cursor:pointer;word-break:keep-all}
   .payhave:active{transform:scale(.98)}
@@ -532,6 +550,15 @@
       <button type="button" class="paybar-btn" id="payBarBtn" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</button>
       <button type="button" class="paybar-paid" id="payBarPaid" data-i18n="payBarPaid">유료로 시작하기 · 월 9,800원 (부가세 포함 10,780원)</button>
     </div>
+    <!-- ══ 2026-12-31 · 뮤즈 10번 — 채팅 첫 화면(입력창 위) 1초 번역 체험 예문 칩 3개 · 누르면 바로 입력·전송 ══ -->
+    <div class="tryrow" id="tryRow" hidden>
+      <p class="try-lead" data-i18n="tryLead">1초 번역 체험 — 눌러서 바로 보내 보세요</p>
+      <div class="try-chips" id="tryChips" role="group" aria-label="1초 번역 체험 예문">
+        <button type="button" class="trychip" data-try="Hi! How much is shipping to NYC?"><span class="tflag" aria-hidden="true">🇺🇸</span><b>English:</b> <span class="ttx">“Hi! How much is shipping to NYC?”</span></button>
+        <button type="button" class="trychip" data-try="東京への配送は何日かかりますか？"><span class="tflag" aria-hidden="true">🇯🇵</span><b>日本語:</b> <span class="ttx">“東京への配送は何日かかりますか？”</span></button>
+        <button type="button" class="trychip" data-try="Sản phẩm này còn hàng không ạ?"><span class="tflag" aria-hidden="true">🇻🇳</span><b>Tiếng Việt:</b> <span class="ttx">“Sản phẩm này còn hàng không ạ?”</span></button>
+      </div>
+    </div>
     <form class="ft" id="ft" autocomplete="off">
       <button type="button" class="mic" id="micBtn" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
@@ -607,6 +634,7 @@
     </div>
     <p class="payref" id="payRef" hidden></p>
     <a class="paygo" id="payGo" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo"></a>
+    <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay ($8/mo · Card/PayPal)</a>
     <p class="pp-note" id="payPlanNote" data-i18n="payPlanNote"></p>
     <p class="pp-note vat-total" data-i18n="vatTotalNote"></p>
     <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 접수 -->
@@ -743,6 +771,10 @@
 <script>
 (function () {
   'use strict';
+  /* 2026-12-31 · 뮤즈 25번 — 핵심 퍼널 GA4 계측 공용 헬퍼(config/se-funnel.js) · gtag 없으면 조용히 no-op */
+  var funnelSeen = {};
+  function funnel(step, params) { try { if (window.seFunnel) window.seFunnel(step, params || { product: 'talk' }); } catch (e) {} }
+  function funnelOnce(step, params) { if (funnelSeen[step]) return; funnelSeen[step] = 1; funnel(step, params); }
   var I18N = window.SE_LIVE_I18N || { LANGS: ['ko', 'en'], NATIVE: {}, SPEECH: {}, STR: { ko: {}, en: {} }, EXTRA: {} };
   var LANGS = I18N.LANGS, STR = I18N.STR, NATIVE = I18N.NATIVE, SPEECH = I18N.SPEECH, EXTRA = I18N.EXTRA || {};
   var API = 'https://se-chatbot-ai.shortsevolve-ai.workers.dev';
@@ -783,7 +815,7 @@
     ws: null, connected: false, retryN: 0, retryT: 0, pollT: 0, pingT: 0,
     presence: null, listening: false, rec: null, lastTypingSent: 0, typingHideT: 0,
     autoRead: false, creating: false, autoResumed: false, speakingSeq: 0,
-    fromCard: '', installEvt: null, installed: false
+    fromCard: '', installEvt: null, installed: false, sentAny: false
   };
 
   /* ── 명함 연동(?fromCard=<cardId> · ?card=<cardId>) ──
@@ -1027,6 +1059,7 @@
       .then(function (j) {
         if (!j || !j.ok || !j.token || !j.vip) return;
         try { localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: 'SEVIP-FRIEND', token: j.token, contact: '', plan: payPlan, ts: Date.now(), product: '13978442383', vip: true, friend: true })); SEFriend.markVip(j.token, 'talk'); } catch (e) {}
+        funnelOnce('vip_apply', { product: 'talk', source: 'vip_token', lang: UI });
         try { var u = new URL(location.href); u.searchParams.delete('vip'); history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || '')); } catch (e) {}
         updatePayUi();
         autoShowFriendVipDone();
@@ -1130,6 +1163,7 @@
           }
           var isVip = !!j.vip;
           try { localStorage.setItem(PAY_KEY, JSON.stringify({ orderNo: isVip ? 'SEVIP-FRIEND' : raw, token: j.token, contact: isVip ? '' : contact, plan: payPlan, ts: Date.now(), product: '13978442383', vip: isVip, friend: isVip })); if (isVip && window.SEFriend) SEFriend.markVip(j.token, 'talk'); } catch (e) {}
+          if (isVip) funnelOnce('vip_apply', { product: 'talk', lang: UI });
           if (!isVip) sendOrderToOwner(raw, contact);
           $('payErr').textContent = '';
           if ($('payPaidErr')) $('payPaidErr').textContent = '';
@@ -1312,6 +1346,7 @@
     /* 2026-12-31 · 뮤즈 P0 2차 — 정적 안내(#talkStatic)는 JS 전·크롤러용. 채팅 화면이 뜨면 설계된 상단 안내(톡 라운지 + valbar)와 중복되지 않게 접는다 */
     var ts = $('talkStatic'); if (ts) ts.hidden = (name === 'chat');
     updatePayUi();
+    if (typeof paintTryRow === 'function') paintTryRow();
   }
   function showErr(key) {
     stopPolling(); clearTimeout(S.retryT); stopPing();
@@ -1549,6 +1584,21 @@
     $('msgs').appendChild(d);
     return d;
   }
+  /* 2026-12-31 · 뮤즈 10번 — 첫 화면(입력창 위) 체험 예문 칩: 손님이 아직 아무 말도 안 보냈을 때만 보인다 */
+  function paintTryRow() {
+    var row = $('tryRow'); if (!row) return;
+    var sent = !!S.sentAny || !!(S.msgs && S.msgs.some(function (m) { return m && m.from === S.role; }));
+    row.hidden = !(S.role === 'customer' && !sent);
+  }
+  function useTryChip(btn) {
+    var text = btn ? String(btn.getAttribute('data-try') || '') : '';
+    var inp = $('inp');
+    if (!text || !inp) return;
+    inp.value = text;
+    autoGrow(); syncSend();
+    try { inp.focus(); } catch (e) {}
+    if (S.connected && S.ws && S.ws.readyState === 1) { doSend(); } else { appendSys(t('reconnecting'), true); scrollBottom(); }
+  }
   function welcomeNote() { if (S.role === 'owner') return t('ownerConnected'); return S.mode === 'ai' ? t('guestWelcomeAi') : t('connected'); }
 
   function sortMsgs() {
@@ -1588,6 +1638,7 @@
     }
     scrollBottom();
     maybeShowPayHint();
+    paintTryRow();
   }
   function updateMsg(m) { addMsg(m, null); }
 
@@ -1617,6 +1668,7 @@
     var inp = $('inp');
     var text = String(inp.value || '').replace(/\s+$/, '');
     if (!text.trim()) { try { inp.focus(); } catch (e) {} return; }
+    if (S.role === 'customer') funnelOnce('preview_start', { product: 'talk', lang: UI });
     if (!S.connected || !S.ws || S.ws.readyState !== 1) {
       appendSys(t('reconnecting'), true); scrollBottom();
       return;
@@ -1635,6 +1687,7 @@
       delete S.pending[cid]; el.className += ' failed';
     }
     if (S.role === 'customer' && S.mode === 'ai') showAiTyping();
+    S.sentAny = true; paintTryRow();
     inp.value = '';
     autoGrow();
     syncSend();
@@ -1658,6 +1711,7 @@
   }
   function afterIncoming(m) {
     if (!m) return;
+    if (S.role === 'customer' && m.from !== S.role) funnelOnce('preview_done', { product: 'talk', lang: UI });
     if (S.autoRead && m.from !== S.role && m.seq && m.seq !== S.speakingSeq) {
       S.speakingSeq = m.seq;
       var v = msgView(m);
@@ -1885,6 +1939,7 @@
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
     else fallback();
+    funnel('share_click', { product: 'talk', method: 'qr_copy', lang: UI });
   }
 
   /* ── 언어 선택 모달 ── */
@@ -1924,6 +1979,10 @@
   /* ── 이벤트 바인딩 ── */
   $('micBtn').addEventListener('click', toggleMic);
   $('ft').addEventListener('submit', function (ev) { ev.preventDefault(); doSend(); });
+  if ($('tryChips')) $('tryChips').addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.trychip') : null;
+    if (b) useTryChip(b);
+  });
   $('inp').addEventListener('input', function () {
     autoGrow(); syncSend();
     var now = Date.now();
@@ -2007,10 +2066,12 @@
     location.href = '/friends/?code=FRIEND' + l;
   }
   $('payBarBtn').addEventListener('click', goFreeTalkStart);
-  if ($('payBarPaid')) $('payBarPaid').addEventListener('click', openPay);
+  if ($('payBarPaid')) $('payBarPaid').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', lang: UI }); openPay(); });
+  if ($('payGo')) $('payGo').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', lang: UI }); });
+  if ($('payGlobal')) $('payGlobal').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', method: 'global_pay', lang: UI }); });
   $('vipBarBtn').addEventListener('click', openFriendVipDone);  /* 🎁 친구 VIP 상단 안내 바 → 완료 화면(링크 2종) 바로 */
   if ($('cmpCta')) $('cmpCta').addEventListener('click', goFreeTalkStart);
-  if ($('cmpPaid')) $('cmpPaid').addEventListener('click', openPay);
+  if ($('cmpPaid')) $('cmpPaid').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', lang: UI }); openPay(); });
   $('payHintCta').addEventListener('click', function () { $('payHint').hidden = true; payHintOpen = false; goFreeTalkStart(); });
   $('payHave').addEventListener('click', showPayOrderStep);
   $('payVipChip').addEventListener('click', function () {

@@ -7,6 +7,7 @@
 <script src="/config/se-friend.js?v=20261229l"></script>
 <script src="/config/se-codeword.js?v=20261231a"></script>
 <script src="/config/se-support.js?v=20261229d"></script>
+<script src="/config/se-funnel.js?v=20261231a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -228,6 +229,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .fld{width:100%; min-height:46px; padding:10px 13px; border-radius:14px; border:1px solid var(--input-brd); background:var(--input); color:var(--ink); font-size:15px; line-height:1.45; outline:none;}
   .fld::placeholder{color:var(--faint); opacity:.9;}
   .fld:focus{border-color:var(--brand); box-shadow:0 0 0 3px var(--hero-glow);}
+  /* ── 2026-12-31 · 뮤즈 11번 — 업종 칩 4종 (뷰티 · 카페 · 클리닉 · 쇼핑몰) ── */
+  .indchips{display:flex; flex-wrap:wrap; gap:6px; margin:7px 0 2px;}
+  .indchip{display:inline-flex; align-items:center; min-height:36px; padding:5px 13px; border-radius:999px; border:1.5px solid var(--line); background:var(--chip); color:var(--brand); font-family:inherit; font-size:12.5px; font-weight:850; line-height:1.2; cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent;}
+  .indchip[aria-pressed="true"]{border-color:var(--brand); background:var(--card2); box-shadow:inset 0 0 0 1px var(--brand);}
+  .indchip:active{transform:scale(.985);}
   textarea.fld{min-height:84px; resize:vertical;}
   .logo-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
   .pick-btn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:40px; padding:6px 13px; border-radius:12px; border:1.5px dashed var(--brand); background:var(--chip); color:var(--brand); font-size:12px; font-weight:850;}
@@ -299,6 +305,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .pay-ref{margin:-4px 0 9px; padding:7px 10px; border-radius:12px; background:var(--chip); border:1px dashed var(--brand); color:var(--brand); font-size:11px; font-weight:800; line-height:1.4; text-align:center; overflow-wrap:anywhere;}
   .pay-store{display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; padding:8px 10px; border-radius:15px; background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-size:14px; font-weight:900; line-height:1.25; text-decoration:none; text-align:center; box-shadow:0 12px 28px var(--hero-glow);}
   .pay-store:active{transform:scale(.985);}
+  /* 2026-12-31 — 해외 결제(Global Pay · Card/PayPal/Apple Pay · $8) 보조 버튼 */
+  .pay-global{display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; margin-top:8px; padding:8px 10px; border-radius:15px; border:1.5px solid #6BB6E8; background:#F3F9FF; color:#0B5FA5; font-family:inherit; font-size:13.5px; font-weight:850; line-height:1.25; text-align:center; text-decoration:none; word-break:keep-all; cursor:pointer;}
+  .pay-global:active{transform:scale(.985);}
   .pay-have{display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; margin-top:8px; padding:6px 10px; border-radius:14px; border:1.5px solid var(--brand); background:var(--chip); color:var(--brand); font-size:12.5px; font-weight:850; line-height:1.25;}
   .pay-order{margin-top:10px; padding:10px 11px; border-radius:14px; background:var(--chip); border:1px solid var(--line); text-align:start;}
   .pay-note{margin:0 0 6px; font-size:11px; color:var(--mut); line-height:1.45;}
@@ -585,6 +594,13 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
     <label class="fl" for="industry" data-i18n="labelIndustry">업종 *</label>
     <input class="fld" id="industry" name="industry" type="text" maxlength="60" placeholder="예: 병원 · 미용실 · 카페 · 쇼핑몰" data-i18n-ph="phIndustry">
+    <!-- ══ 2026-12-31 · 뮤즈 11번 — 업종 칩 4종: 누르면 업종 칸에 바로 들어간다 (15개국어) ══ -->
+    <div class="indchips" id="indChips" role="group" aria-label="업종 빠른 선택" data-i18n-aria="indAria">
+      <button type="button" class="indchip" data-ind="indBeauty" aria-pressed="false" data-i18n="indBeauty">뷰티</button>
+      <button type="button" class="indchip" data-ind="indCafe" aria-pressed="false" data-i18n="indCafe">카페</button>
+      <button type="button" class="indchip" data-ind="indClinic" aria-pressed="false" data-i18n="indClinic">클리닉</button>
+      <button type="button" class="indchip" data-ind="indShop" aria-pressed="false" data-i18n="indShop">쇼핑몰</button>
+    </div>
 
     <label class="fl" for="shopLink" data-i18n="labelShop">내 가게 · 운영 링크 (인스타·스토어·홈페이지) *</label>
     <input class="fld" id="shopLink" name="shopLink" type="text" maxlength="160" autocomplete="off" spellcheck="false" required aria-required="true" placeholder="예: instagram.com/my_shop · smartstore.naver.com/… · 내 가게 이름" data-i18n-ph="phShop">
@@ -752,6 +768,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="payterms" data-i18n="termsLine"></p>
     <p class="pay-ref" id="payRef" hidden></p>
     <a class="pay-store" id="payStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore">🛒 네이버페이 11,000원 결제하기 →</a>
+    <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/WSWNCRSCJMWG8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay ($8 · Card/PayPal)</a>
     <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 접수 -->
     <div class="pay-code" id="payCodeBox">
       <label class="pay-code-lb" for="payOrderNo" data-i18n="payCodeLabel">🎟️ VIP 이용권 암호명</label>
@@ -785,6 +802,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 <script>
 (function () {
   'use strict';
+  /* 2026-12-31 · 뮤즈 25번 — 핵심 퍼널 GA4 계측 공용 헬퍼(config/se-funnel.js) · gtag 없으면 조용히 no-op */
+  var funnelSeen = {};
+  function funnel(step, params) { try { if (window.seFunnel) window.seFunnel(step, params || { product: 'logo' }); } catch (e) {} }
+  function funnelOnce(step, params) { if (funnelSeen[step]) return; funnelSeen[step] = 1; funnel(step, params); }
   var I18N = window.SE_LOGO_I18N || { ko: {} };
   var LANGS = window.SE_LOGO_LANGS || ['ko'];
   var NATIVE = window.SE_LOGO_NATIVE || {};
@@ -1008,8 +1029,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     el.textContent = t3(k); el.className = 'ib-msg';
     setTimeout(function () { if (el.textContent === t3(k)) { el.textContent = ''; } }, 4000);
   }
-  function ibCopyL() { copyTextL(ibShareText(), function (ok) { ibMsgL(ok ? 'ibCopied' : 'errNet'); }); }
+  function ibCopyL() { copyTextL(ibShareText(), function (ok) { ibMsgL(ok ? 'ibCopied' : 'errNet'); }); funnel('share_click', { product: 'logo', method: 'copy', lang: cur }); }
   function ibShareL() {
+    funnel('share_click', { product: 'logo', method: navigator.share ? 'native' : 'copy', lang: cur });
     var url = ibShareLink();
     var tx = IB_BRAND ? t3('ibShareTxt').replace('{name}', IB_BRAND) : friendTr('relayShareTxt');
     if (navigator.share) {
@@ -1217,6 +1239,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function formCodeOk() { var v = formCodeRaw(); return !!(v && window.SEFriend && SEFriend.isFriendCode(v)); }
   function paintCodeState() {
     var ok = formCodeOk();
+    if (ok) funnelOnce('vip_apply', { product: 'logo', source: 'form_code', lang: cur });
     var tx = $('submitTx');
     if (tx) {
       var key = ok ? 'ctaZero' : 'ctaSubmit';
@@ -1519,8 +1542,36 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('logoPickBtn').addEventListener('click', function () { $('logoFile').click(); });
     $('logoFile').addEventListener('change', function (e) { if (e.target.files && e.target.files[0]) onLogoFile(e.target.files[0]); });
     $('logoDelBtn').addEventListener('click', clearLogo);
-    $('brand').addEventListener('input', function () { if ($('formErr').textContent) setFormErr(''); });
-    $('industry').addEventListener('input', function () { if ($('formErr').textContent) setFormErr(''); });
+    $('brand').addEventListener('input', function () {
+      if ($('formErr').textContent) setFormErr('');
+      if (String(this.value || '').trim()) funnelOnce('preview_start', { product: 'logo', lang: cur });
+      if (typeof window.SELogoStudio === 'object' && window.SELogoStudio.syncBrand) { try { window.SELogoStudio.syncBrand(); } catch (e) {} }
+    });
+    $('industry').addEventListener('input', function () { if ($('formErr').textContent) setFormErr(''); paintIndChips(); });
+    /* 2026-12-31 · 뮤즈 11번 — 업종 칩 4종 (뷰티 · 카페 · 클리닉 · 쇼핑몰) */
+    function paintIndChips() {
+      var box = $('indChips'); if (!box) return;
+      var v = String($('industry').value || '').trim();
+      var chips = box.querySelectorAll('.indchip');
+      for (var i = 0; i < chips.length; i++) {
+        var k = chips[i].getAttribute('data-ind');
+        var lb = t()[k] || '';
+        chips[i].setAttribute('aria-pressed', (v && lb && v === lb) ? 'true' : 'false');
+      }
+    }
+    if ($('indChips')) $('indChips').addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.indchip') : null;
+      if (!b) return;
+      var k = b.getAttribute('data-ind');
+      var lb = t()[k] || b.textContent.trim();
+      $('industry').value = lb;
+      if ($('formErr').textContent) setFormErr('');
+      paintIndChips();
+      funnel('preview_start', { product: 'logo', source: 'industry_chip', lang: cur });
+    });
+    paintIndChips();
+    if ($('payStore')) $('payStore').addEventListener('click', function () { funnel('paid_click', { product: 'logo', lang: cur }); });
+    if ($('payGlobal')) $('payGlobal').addEventListener('click', function () { funnel('paid_click', { product: 'logo', method: 'global_pay', lang: cur }); });
     if ($('shopLink')) $('shopLink').addEventListener('input', function () { if ($('formErr').textContent) setFormErr(''); });
     if ($('formCode')) $('formCode').addEventListener('input', function () { paintCodeState(); });
     if ($('formCode')) $('formCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); onCta(); } });

@@ -326,6 +326,17 @@
       else if (cs.position === 'fixed' && r.bottom >= vh - 4) off = Math.max(off, vh - r.top + 10);
     }
     if (LOUNGE === 'talk' && vw <= 768) off = Math.max(off, 116);   /* 390px 모바일: 「내 가게에 달기」 버튼 위로 10px 띄움(겹침 0) — 2026-12-31 Q 15:07 */
+    /* 2026-12-31 · 뮤즈 10번 — /talk/ 첫 화면 체험 예문 칸(.tryrow)이 보이면 그 위로 구슬을 올려 겹침 0 */
+    try {
+      var tryEl = document.querySelector('.tryrow');
+      if (tryEl) {
+        var tcs = getComputedStyle(tryEl);
+        if (tcs.display !== 'none' && tcs.visibility !== 'hidden' && tryEl.offsetHeight > 24) {
+          var tr = tryEl.getBoundingClientRect();
+          if (tr.top < vh && tr.top > vh - 420) off = Math.max(off, Math.round(vh - tr.top + 10));
+        }
+      }
+    } catch (eTry) {}
     return Math.round(off);
   }
   function applyBeadBottom() {
