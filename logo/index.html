@@ -471,6 +471,13 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .done.is-focus{animation:seDoneFocus 1.1s ease-out;}
   @keyframes seDoneFocus{0%{box-shadow:0 0 0 0 var(--hero-glow), var(--shadow); transform:scale(.985);} 45%{box-shadow:0 0 0 6px var(--hero-glow), 0 18px 42px rgba(0,0,0,.25); transform:scale(1.01);} 100%{box-shadow:var(--shadow); transform:scale(1);}}
   @media (prefers-reduced-motion:reduce){ .donut, .done.is-focus{animation:none;} }
+  /* ── 2026-12-31 · 뮤즈 P0 2차: 첫 CTA = 친구 VIP 0원 신청(암호: 친구), 유료 신청은 보조(2번째) ── */
+  .vip-hero{display:flex; flex-direction:column; gap:6px; margin:0 0 12px; padding:11px 11px 12px; border-radius:18px; border:1.5px solid var(--brand); background:var(--chip); box-shadow:var(--shadow);}
+  .vip-hero-cta{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:54px; padding:9px 12px; border-radius:15px; background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-size:15.5px; font-weight:900; letter-spacing:-.02em; text-align:center; text-decoration:none; word-break:keep-all; box-shadow:0 12px 26px var(--hero-glow);}
+  .vip-hero-cta:active{transform:scale(.985);}
+  .vip-hero-note{margin:0; text-align:center; font-size:12px; font-weight:800; line-height:1.45; color:var(--brand); word-break:keep-all;}
+  .vip-hero .hero-cta{background:var(--card); color:var(--brand); border:1.5px solid var(--brand); box-shadow:none; margin:0 auto; min-height:46px; font-size:clamp(11.5px,3.45vw,14px);}
+  .price-vat{font-size:12.5px; font-weight:850; color:var(--brand); line-height:1.4; text-align:center; word-break:keep-all;}
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231e">
 </head>
@@ -508,9 +515,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </div>
 
 <main class="wrap">
+  <!-- ══ 2026-12-31 · 뮤즈 P0 2차 — 첫 화면 첫 CTA는 「친구 VIP 0원 신청 (암호: 친구)」, 유료 신청은 보조(2번째) ══ -->
+  <section class="vip-hero" id="logoVipHero" aria-label="친구 VIP 0원 신청">
+    <a class="vip-hero-cta" id="logoVipCta" href="#formCard" data-i18n="vipHeroCta">🎁 친구 VIP 0원 신청 (암호: 친구)</a>
+    <p class="vip-hero-note" data-i18n="vipHeroNote">오늘 밤 12시까지 · 신상 3종 모두 0원 — 암호 「친구」를 넣으면 11,000원 → 0원</p>
+    <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 11,000원(부가세 포함)으로 지금 신청하기 →</a>
+  </section>
   <!-- ══ 2026-12-31 · 뮤즈 P0: 첫 화면 주인공은 로고 작업대(#seStudio) — 가격표는 신청서 마지막 단계로 이동 ══ -->
   <h1 class="sr-only" data-i18n="heroTitle">내 로고가 5초 만에 3D로 살아 움직입니다</h1>
-  <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 11,000원(부가세 포함)으로 지금 신청하기 →</a>
 
   <!-- ══ 🎁 친구 VIP 무료 신청 안내 (2026-12-28 · 2026-12-31 24:00 현지 시간까지) ══ -->
   <section class="vipcard" id="vipCard" hidden aria-labelledby="vipTitle">
@@ -599,6 +611,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <!-- ══ 가격표 — 마지막 단계(신청서)로 이동 ══ -->
     <div class="pricebox" id="priceBox">
       <b class="price-now" id="priceNow" data-i18n="priceNow">10,000원</b>
+      <span class="price-vat" id="priceVat" data-i18n="priceVat">부가세 포함 결제 총액 11,000원 (공급가 10,000원 + 부가세 1,000원)</span>
       <span class="price-old" data-i18n="priceOld">정식 대행 100,000원</span>
       <span class="price-line" data-i18n="priceLine">부가세 별도 · 무료 미리보기 후 바로 결제 · 납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능</span>
     </div>
@@ -759,7 +772,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20261231g"></script>
+<script src="/logo/logo-i18n.js?v=20261231h"></script>
 <script>
 (function () {
   'use strict';
@@ -1513,6 +1526,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('payHave').addEventListener('click', showPayOrderBox);
     $('payVipChip').addEventListener('click', function () { $('payOrderNo').value = '친구'; try { $('payOrderNo').focus(); } catch (e) {} completePayOrder('code'); });
     $('vipCta').addEventListener('click', function () { try { $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} try { $('brand').focus(); } catch (e) {} });
+    /* 🎁 2026-12-31 · 뮤즈 P0 2차 — 첫 CTA(친구 VIP 0원 신청): 신청서로 이동해 암호명 칸에 바로 입력 */
+    var lvip = $('logoVipCta'); if (lvip) lvip.addEventListener('click', function (ev) { ev.preventDefault(); try { $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} try { $('formCode').focus({ preventScroll: true }); } catch (e) {} });
     $('payOrderNo').addEventListener('input', onPayOrderInput);
     $('payOrderNo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); completePayOrder('code'); } });
     $('payCodeBtn').addEventListener('click', function () { completePayOrder('code'); });
@@ -1539,8 +1554,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231g"></script>
-<script defer src="/config/se-logo-studio.js?v=20261231g"></script>
+<script defer src="/config/se-lounge.js?v=20261231i"></script>
+<script defer src="/config/se-logo-studio.js?v=20261231h"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>

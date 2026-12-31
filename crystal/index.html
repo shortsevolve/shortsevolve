@@ -32,7 +32,7 @@
 <link rel="preload" href="/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20261231g"></script>
+<script src="/crystal/crystal-i18n.js?v=20261231h"></script>
 <script>
 /* PWA (2026-12-27 · 2026-12-30 v2) — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록
    버전을 붙인 서비스 워커를 등록(updateViaCache:'none')하고, 새 워커가 제어를 넘겨받으면 한 번 새로고침한다 */
@@ -1076,6 +1076,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .price-swap s{color:var(--muted); font-weight:700;}
   .price-swap b{font-size:19px; color:var(--accent); letter-spacing:-.02em;}
   .price-swap span{font-size:11.5px; font-weight:750; color:var(--muted);}
+  /* ── 2026-12-31 · 뮤즈 P0 2차: 정적 핵심 안내 카드 (가치 제안 · 부가세 별도/총액 · 암호 친구 VIP 이용권) ── */
+  .statcard{display:flex; flex-direction:column; gap:4px; margin:0 0 10px; padding:10px 12px; border-radius:16px; border:1px solid var(--line); background:var(--act-bg);}
+  .stat-lead{margin:0; font-size:13px; font-weight:850; line-height:1.45; color:var(--ink); word-break:keep-all;}
+  .stat-vat{margin:0; font-size:11.5px; font-weight:750; line-height:1.45; color:var(--muted); word-break:keep-all;}
+  .stat-vip{align-self:flex-start; display:inline-flex; align-items:center; margin-top:3px; padding:5px 11px; border-radius:999px; border:1px solid var(--accent); background:var(--card,#fff); color:var(--accent); font-size:12px; font-weight:850; line-height:1.3; text-decoration:none; word-break:keep-all;}
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231e">
 </head>
@@ -1123,6 +1128,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </header>
 
 <main class="wrap">
+  <!-- ══ 2026-12-31 · 뮤즈 P0 2차 — 정적 HTML 핵심 안내 (검색엔진·AI 크롤러·curl도 읽음 · 15개국어) ══ -->
+  <section class="statcard" id="crystalStat" aria-label="크리스탈 라운지 안내">
+    <p class="stat-lead" data-i18n="statLead">💎 크리스탈 라운지 — 15개국어 3D 동영상 전자명함 + 8링크 허브를 만들고 꾸미는 곳</p>
+    <p class="stat-vat" data-i18n="statVat">부가세 별도 · 결제 총액: 10,000원 → 11,000원 (공급가 10,000원 + 부가세 1,000원)</p>
+    <a class="stat-vip" href="/friends/" data-i18n="statVip">🎟️ 암호 친구 · 1종씩 0원 VIP 이용권 →</a>
+  </section>
   <h1 class="sr-only" data-i18n="docTitle">크리스탈 완전체 · 링크허브</h1>
   <div class="themebar" id="themeBar" role="group" aria-label="Card color">
     <button type="button" class="tswatch t-light" data-th="light" aria-pressed="true" aria-label="Light green"></button>
@@ -3492,7 +3503,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20261231e"></script>
-<script defer src="/config/se-lounge.js?v=20261231g"></script>
+<script defer src="/config/se-lounge.js?v=20261231i"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>

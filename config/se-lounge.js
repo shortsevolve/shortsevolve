@@ -692,6 +692,8 @@
     if (LOUNGE !== 'home') return;
     var host = document.querySelector('main.oh-main') || document.querySelector('main');
     if (!host) return;
+    /* 2026-12-31 · 뮤즈 P0 2차 — 정문(/)은 정적 HTML 배너(#homeFriendBanner · data-i18n 15개국어)를 쓴다. 중복 주입 0. */
+    if (document.getElementById('homeFriendBanner')) return;
     var a = document.getElementById('selHomeBanner');
     if (!a) {
       a = document.createElement('a'); a.id = 'selHomeBanner'; a.className = 'sel-hbanner'; a.href = '/friends/';
