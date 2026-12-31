@@ -49,7 +49,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20261231c', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20261231d', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -1033,7 +1033,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .mv-close{ position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.14); color: #fff; font-size: 19px; font-weight: 800; line-height: 1; display: grid; place-items: center; cursor: pointer; }
   .mv-close:active{ transform: scale(.94); }
 </style>
-<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231c">
+<link rel="stylesheet" href="/config/se-type-mobile.css?v=20261231d">
 </head>
 <body>
 <div class="bg" aria-hidden="true">
@@ -3375,8 +3375,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   else boot();
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20261231c"></script>
-<script defer src="/config/se-lounge.js?v=20261231c"></script>
+<script defer src="/config/se-chat.js?v=20261231d"></script>
+<script defer src="/config/se-lounge.js?v=20261231d"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20261229d"></script>
 </body>

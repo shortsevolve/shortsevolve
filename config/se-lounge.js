@@ -2,6 +2,7 @@
  *  · 여섯 라운지(+ /logo/view/) 화면 맨 위에 라운지 이름·1줄 소제목·라운지 이동 네비를 그린다 (15개국어)
  *  · 40px 별이 구슬: 모든 페이지·모든 모달 위(z-index 최상위)에서 상시 노출, 스크롤을 따라다닌다
  *  · 별이 패널 안에 「🎤 말로 묻기」(Web Speech API) · 「✍️ 글로 쓰기」(기존 입력창) 버튼 주입
+ *  · 🎤 말로 묻기 = 연속 대화 모드(2026-12-31d): continuous+interim · 무음 1.8초 자동 전송 · 별이 음성 종료 뒤 자동 재청취 · onend 150ms 자동 재시작(문장 중복 0)
  *  · 라운지 진입 첫인사(1~2줄) 말풍선 · sessionStorage(탭 닫으면 삭제)로 열림 상태·최근 대화만 이어 줌
  *  · /logo/ 실시간 컬러 스튜디오(se-logo-studio.js)와 색 명령("골드", "파란색" …) 직접 연동
  *  · 비용 0원: 외부 유료 API 없음 — 브라우저 내장 Web Speech API + DOM/CSS만 사용
@@ -14,49 +15,49 @@
   var SR_LANG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', es: 'es-ES', fr: 'fr-FR', hi: 'hi-IN', de: 'de-DE', ar: 'ar-SA', pt: 'pt-BR', it: 'it-IT', th: 'th-TH', id: 'id-ID', vi: 'vi-VN', nl: 'nl-NL' };
 
   var L = {
-    ko: { mic: '말로 묻기', type: '글로 쓰기', listening: '듣고 있어요… 말씀해 주세요', nosupport: '이 브라우저에서는 말로 묻기를 쓸 수 없어요. ✍️ 글로 쓰기로 물어봐 주세요.', denied: '마이크를 허용해 주시면 말로 물어볼 수 있어요. ✍️ 글로 쓰기로도 물어볼 수 있어요.', nospeech: '잘 안 들렸어요. 다시 말씀해 주시거나 ✍️ 글로 써 주세요.', verr: '말로 듣기가 잠시 멈췄어요. ✍️ 글로 써 주세요.', navAria: '라운지 이동', cont: '이어서', greet: '안녕하세요, 안내 맡은 별이예요! 여기는 {tag}, {name}이에요. 말로 묻거나 글로 써 주세요!', greetHome: '안녕하세요, 안내 맡은 별이예요! 궁금한 건 말로 묻거나 글로 써 주세요!', greetEtc: '안녕하세요, 안내 맡은 별이예요! 궁금한 건 말로 묻거나 글로 써 주세요!', bead: '안내원 별이에게 묻기',
+    ko: { mic: '말로 묻기', talk: '● 대화 중 · 눌러서 끄기', type: '글로 쓰기', listening: '듣고 있어요… 말씀해 주세요', nosupport: '이 브라우저에서는 말로 묻기를 쓸 수 없어요. ✍️ 글로 쓰기로 물어봐 주세요.', denied: '마이크를 허용해 주시면 말로 물어볼 수 있어요. ✍️ 글로 쓰기로도 물어볼 수 있어요.', nospeech: '잘 안 들렸어요. 다시 말씀해 주시거나 ✍️ 글로 써 주세요.', verr: '말로 듣기가 잠시 멈췄어요. ✍️ 글로 써 주세요.', navAria: '라운지 이동', cont: '이어서', greet: '안녕하세요, 안내 맡은 별이예요! 여기는 {tag}, {name}이에요. 말로 묻거나 글로 써 주세요!', greetHome: '안녕하세요, 안내 맡은 별이예요! 궁금한 건 말로 묻거나 글로 써 주세요!', greetEtc: '안녕하세요, 안내 맡은 별이예요! 궁금한 건 말로 묻거나 글로 써 주세요!', bead: '안내원 별이에게 묻기',
       ln: { crystal: ['크리스탈 라운지', '빛나는 15개국어 3D 명함을 만들고 꾸미는 곳'], talk: ['톡 라운지', '24시간 다국어 상담원을 켜 두는 곳'], logo: ['로고 라운지', '내 로고 색깔을 바꾸고 3D 모션까지 보관하는 곳'], friends: ['프렌즈 라운지', 'VIP 이용권으로 신상 3종을 먼저 경험하는 곳'], check: ['리포트 라운지', '내 브랜드·SNS를 한눈에 점검받는 곳'], deals: ['파트너 라운지', '함께 알리고 수익을 나누는 곳'], view: ['로고 라운지 보관함', '내 로고 색을 언제든 다시 바꾸고 고화질 PNG로 받는 곳'] } },
 
-    en: { mic: 'Ask by voice', type: 'Write it down', listening: 'Listening… go ahead', nosupport: 'Voice questions are not available in this browser. Please use ✍️ Write it down.', denied: 'Allow the microphone to ask by voice — or use ✍️ Write it down.', nospeech: "I didn't catch that. Please say it again or use ✍️ Write it down.", verr: 'Voice listening stopped. Please use ✍️ Write it down.', navAria: 'Go to another lounge', cont: 'Continuing', greet: "Hi, I'm Byuri, your guide! This is the {name} — {tag}. Ask by voice or write it down!", greetHome: "Hi, I'm Byuri, your guide! Ask by voice or write it down!", greetEtc: "Hi, I'm Byuri, your guide! Ask by voice or write it down!", bead: 'Ask Byuri, your guide',
+    en: { mic: 'Ask by voice', talk: '● In conversation · Tap to stop', type: 'Write it down', listening: 'Listening… go ahead', nosupport: 'Voice questions are not available in this browser. Please use ✍️ Write it down.', denied: 'Allow the microphone to ask by voice — or use ✍️ Write it down.', nospeech: "I didn't catch that. Please say it again or use ✍️ Write it down.", verr: 'Voice listening stopped. Please use ✍️ Write it down.', navAria: 'Go to another lounge', cont: 'Continuing', greet: "Hi, I'm Byuri, your guide! This is the {name} — {tag}. Ask by voice or write it down!", greetHome: "Hi, I'm Byuri, your guide! Ask by voice or write it down!", greetEtc: "Hi, I'm Byuri, your guide! Ask by voice or write it down!", bead: 'Ask Byuri, your guide',
       ln: { crystal: ['Crystal Lounge', 'Where you create and style a shining 15-language 3D digital card'], talk: ['Talk Lounge', 'Where your 24/7 multilingual assistant stays switched on'], logo: ['Logo Lounge', 'Where you recolor your logo and keep its 3D motion'], friends: ['Friends Lounge', 'Where you try all 3 new products first with a VIP pass'], check: ['Report Lounge', 'Where your brand and socials get checked at a glance'], deals: ['Partner Lounge', 'Where we spread the word and share the revenue together'], view: ['Logo Lounge Vault', 'Where you recolor your logo again anytime and download the HD PNG'] } },
 
-    ja: { mic: '声で聞く', type: '文字で書く', listening: '聞き取り中…お話しください', nosupport: 'このブラウザでは音声質問を使えません。✍️ 文字で書く から質問してください。', denied: 'マイクを許可していただくと音声で質問できます。✍️ 文字で書く でも質問できます。', nospeech: 'よく聞こえませんでした。もう一度お話しいただくか、✍️ 文字で書く から質問してください。', verr: '音声の聞き取りが止まりました。✍️ 文字で書く をご利用ください。', navAria: 'ラウンジの移動', cont: '続きから', greet: 'こんにちは、案内役のビョリです！ここは{tag}、{name}です。声でも文字でも聞いてくださいね！', greetHome: 'こんにちは、案内役のビョリです！気になることは声でも文字でも聞いてくださいね！', greetEtc: 'こんにちは、案内役のビョリです！気になることは声でも文字でも聞いてくださいね！', bead: '案内役ビョリに聞く',
+    ja: { mic: '声で聞く', talk: '● 会話中 · タップで終了', type: '文字で書く', listening: '聞き取り中…お話しください', nosupport: 'このブラウザでは音声質問を使えません。✍️ 文字で書く から質問してください。', denied: 'マイクを許可していただくと音声で質問できます。✍️ 文字で書く でも質問できます。', nospeech: 'よく聞こえませんでした。もう一度お話しいただくか、✍️ 文字で書く から質問してください。', verr: '音声の聞き取りが止まりました。✍️ 文字で書く をご利用ください。', navAria: 'ラウンジの移動', cont: '続きから', greet: 'こんにちは、案内役のビョリです！ここは{tag}、{name}です。声でも文字でも聞いてくださいね！', greetHome: 'こんにちは、案内役のビョリです！気になることは声でも文字でも聞いてくださいね！', greetEtc: 'こんにちは、案内役のビョリです！気になることは声でも文字でも聞いてくださいね！', bead: '案内役ビョリに聞く',
       ln: { crystal: ['クリスタルラウンジ', '輝く15言語の3D名刺を作って飾る場所'], talk: ['トークラウンジ', '24時間多言語スタッフを常にオンにしておく場所'], logo: ['ロゴラウンジ', 'ロゴの色を変えて3Dモーションまで保管する場所'], friends: ['フレンズラウンジ', 'VIPパスで新商品3種をいち早く試せる場所'], check: ['レポートラウンジ', '自社ブランドとSNSをひと目で点検できる場所'], deals: ['パートナーラウンジ', '一緒に広めて収益を分かち合う場所'], view: ['ロゴラウンジ保管庫', 'ロゴの色をいつでも変えて高画質PNGで受け取る場所'] } },
 
-    zh: { mic: '语音提问', type: '打字提问', listening: '正在听…请说', nosupport: '当前浏览器无法使用语音提问。请用 ✍️ 打字提问。', denied: '请允许使用麦克风即可语音提问，也可以用 ✍️ 打字提问。', nospeech: '没听清。请再说一次，或用 ✍️ 打字提问。', verr: '语音识别已停止。请用 ✍️ 打字提问。', navAria: '前往其他会客厅', cont: '接上文', greet: '你好，我是向导 Byuri！这里是{tag}的{name}。可以语音提问，也可以打字哦！', greetHome: '你好，我是向导 Byuri！有疑问可以语音提问，也可以打字哦！', greetEtc: '你好，我是向导 Byuri！有疑问可以语音提问，也可以打字哦！', bead: '向导 Byuri 提问',
+    zh: { mic: '语音提问', talk: '● 对话中 · 点按结束', type: '打字提问', listening: '正在听…请说', nosupport: '当前浏览器无法使用语音提问。请用 ✍️ 打字提问。', denied: '请允许使用麦克风即可语音提问，也可以用 ✍️ 打字提问。', nospeech: '没听清。请再说一次，或用 ✍️ 打字提问。', verr: '语音识别已停止。请用 ✍️ 打字提问。', navAria: '前往其他会客厅', cont: '接上文', greet: '你好，我是向导 Byuri！这里是{tag}的{name}。可以语音提问，也可以打字哦！', greetHome: '你好，我是向导 Byuri！有疑问可以语音提问，也可以打字哦！', greetEtc: '你好，我是向导 Byuri！有疑问可以语音提问，也可以打字哦！', bead: '向导 Byuri 提问',
       ln: { crystal: ['水晶会客厅', '制作并装扮闪耀的15种语言3D名片的地方'], talk: ['对话会客厅', '让24小时多语言客服一直在线的地方'], logo: ['标志会客厅', '更换标志颜色并保存3D动效的地方'], friends: ['好友会客厅', '用VIP通行证抢先体验3款新品的地方'], check: ['报告会客厅', '一眼体检您的品牌与社交媒体账号的地方'], deals: ['伙伴会客厅', '一起宣传、一起分收益的地方'], view: ['标志会客厅 · 保管箱', '随时更换标志颜色并领取高清PNG的地方'] } },
 
-    es: { mic: 'Preguntar hablando', type: 'Escribir', listening: 'Escuchando… adelante', nosupport: 'Este navegador no permite preguntar por voz. Usa ✍️ Escribir.', denied: 'Permite el micrófono para preguntar por voz o usa ✍️ Escribir.', nospeech: 'No te escuché bien. Repítelo o usa ✍️ Escribir.', verr: 'El reconocimiento de voz se detuvo. Usa ✍️ Escribir.', navAria: 'Ir a otra sala', cont: 'Continuando', greet: '¡Hola! Soy Byuri, tu guía. Este es la {name}: {tag}. ¡Pregunta hablando o escribiendo!', greetHome: '¡Hola! Soy Byuri, tu guía. ¡Pregunta hablando o escribiendo!', greetEtc: '¡Hola! Soy Byuri, tu guía. ¡Pregunta hablando o escribiendo!', bead: 'Preguntar a Byuri',
+    es: { mic: 'Preguntar hablando', talk: '● En conversación · Toca para parar', type: 'Escribir', listening: 'Escuchando… adelante', nosupport: 'Este navegador no permite preguntar por voz. Usa ✍️ Escribir.', denied: 'Permite el micrófono para preguntar por voz o usa ✍️ Escribir.', nospeech: 'No te escuché bien. Repítelo o usa ✍️ Escribir.', verr: 'El reconocimiento de voz se detuvo. Usa ✍️ Escribir.', navAria: 'Ir a otra sala', cont: 'Continuando', greet: '¡Hola! Soy Byuri, tu guía. Este es la {name}: {tag}. ¡Pregunta hablando o escribiendo!', greetHome: '¡Hola! Soy Byuri, tu guía. ¡Pregunta hablando o escribiendo!', greetEtc: '¡Hola! Soy Byuri, tu guía. ¡Pregunta hablando o escribiendo!', bead: 'Preguntar a Byuri',
       ln: { crystal: ['Sala Cristal', 'Donde creas y personalizas una brillante tarjeta digital 3D en 15 idiomas'], talk: ['Sala de Chat', 'Donde tu asistente multilingüe 24 h permanece encendido'], logo: ['Sala de Logos', 'Donde cambias el color de tu logo y guardas su animación 3D'], friends: ['Sala de Amigos', 'Donde pruebas primero los 3 productos nuevos con un pase VIP'], check: ['Sala de Informes', 'Donde revisas tu marca y tus redes de un vistazo'], deals: ['Sala de Socios', 'Donde difundimos juntos y compartimos los ingresos'], view: ['Baúl de la Sala de Logos', 'Donde vuelves a cambiar el color de tu logo y descargas el PNG en alta calidad'] } },
 
-    fr: { mic: 'Demander à la voix', type: 'Écrire', listening: 'J’écoute… allez-y', nosupport: 'Ce navigateur ne permet pas les questions vocales. Utilisez ✍️ Écrire.', denied: 'Autorisez le micro pour demander à la voix, ou utilisez ✍️ Écrire.', nospeech: 'Je n’ai pas bien entendu. Répétez ou utilisez ✍️ Écrire.', verr: 'La reconnaissance vocale s’est arrêtée. Utilisez ✍️ Écrire.', navAria: 'Aller à un autre salon', cont: 'Suite', greet: 'Bonjour, je suis Byuri, votre guide ! Voici le {name} — {tag}. Posez votre question à la voix ou par écrit !', greetHome: 'Bonjour, je suis Byuri, votre guide ! Posez votre question à la voix ou par écrit !', greetEtc: 'Bonjour, je suis Byuri, votre guide ! Posez votre question à la voix ou par écrit !', bead: 'Demander à Byuri',
+    fr: { mic: 'Demander à la voix', talk: '● En conversation · Touchez pour arrêter', type: 'Écrire', listening: 'J’écoute… allez-y', nosupport: 'Ce navigateur ne permet pas les questions vocales. Utilisez ✍️ Écrire.', denied: 'Autorisez le micro pour demander à la voix, ou utilisez ✍️ Écrire.', nospeech: 'Je n’ai pas bien entendu. Répétez ou utilisez ✍️ Écrire.', verr: 'La reconnaissance vocale s’est arrêtée. Utilisez ✍️ Écrire.', navAria: 'Aller à un autre salon', cont: 'Suite', greet: 'Bonjour, je suis Byuri, votre guide ! Voici le {name} — {tag}. Posez votre question à la voix ou par écrit !', greetHome: 'Bonjour, je suis Byuri, votre guide ! Posez votre question à la voix ou par écrit !', greetEtc: 'Bonjour, je suis Byuri, votre guide ! Posez votre question à la voix ou par écrit !', bead: 'Demander à Byuri',
       ln: { crystal: ['Salon Cristal', 'Là où vous créez et personnalisez une carte de visite 3D éclatante en 15 langues'], talk: ['Salon Discussion', 'Là où votre assistant multilingue 24 h/24 reste allumé'], logo: ['Salon Logo', 'Là où vous changez la couleur de votre logo et gardez son animation 3D'], friends: ['Salon Amis', 'Là où vous essayez d’abord les 3 nouveaux produits avec un pass VIP'], check: ['Salon Rapport', 'Là où votre marque et vos réseaux sociaux sont vérifiés en un coup d’œil'], deals: ['Salon Partenaires', 'Là où nous faisons connaître ensemble et partageons les revenus'], view: ['Coffre du Salon Logo', 'Là où vous changez encore la couleur de votre logo et téléchargez le PNG haute définition'] } },
 
-    hi: { mic: 'बोलकर पूछें', type: 'लिखकर पूछें', listening: 'सुन रही हूँ… बोलिए', nosupport: 'इस ब्राउज़र में आवाज़ से पूछना उपलब्ध नहीं है। ✍️ लिखकर पूछें इस्तेमाल करें।', denied: 'माइक्रोफ़ोन की अनुमति दें तो आवाज़ से पूछ सकते हैं, या ✍️ लिखकर पूछें।', nospeech: 'ठीक से सुनाई नहीं दिया। दोबारा बोलिए या ✍️ लिखकर पूछें।', verr: 'आवाज़ सुनना रुक गया। कृपया ✍️ लिखकर पूछें।', navAria: 'दूसरे लाउंज पर जाएँ', cont: 'आगे', greet: 'नमस्ते, मैं आपकी गाइड ब्युरी हूँ! यह है {name} — {tag}। बोलकर पूछें या लिखकर पूछें!', greetHome: 'नमस्ते, मैं आपकी गाइड ब्युरी हूँ! कुछ भी पूछें — बोलकर या लिखकर!', greetEtc: 'नमस्ते, मैं आपकी गाइड ब्युरी हूँ! कुछ भी पूछें — बोलकर या लिखकर!', bead: 'गाइड ब्युरी से पूछें',
+    hi: { mic: 'बोलकर पूछें', talk: '● बातचीत जारी · बंद करने के लिए दबाएँ', type: 'लिखकर पूछें', listening: 'सुन रही हूँ… बोलिए', nosupport: 'इस ब्राउज़र में आवाज़ से पूछना उपलब्ध नहीं है। ✍️ लिखकर पूछें इस्तेमाल करें।', denied: 'माइक्रोफ़ोन की अनुमति दें तो आवाज़ से पूछ सकते हैं, या ✍️ लिखकर पूछें।', nospeech: 'ठीक से सुनाई नहीं दिया। दोबारा बोलिए या ✍️ लिखकर पूछें।', verr: 'आवाज़ सुनना रुक गया। कृपया ✍️ लिखकर पूछें।', navAria: 'दूसरे लाउंज पर जाएँ', cont: 'आगे', greet: 'नमस्ते, मैं आपकी गाइड ब्युरी हूँ! यह है {name} — {tag}। बोलकर पूछें या लिखकर पूछें!', greetHome: 'नमस्ते, मैं आपकी गाइड ब्युरी हूँ! कुछ भी पूछें — बोलकर या लिखकर!', greetEtc: 'नमस्ते, मैं आपकी गाइड ब्युरी हूँ! कुछ भी पूछें — बोलकर या लिखकर!', bead: 'गाइड ब्युरी से पूछें',
       ln: { crystal: ['क्रिस्टल लाउंज', 'जहाँ आप चमकदार 15-भाषा वाला 3D डिजिटल कार्ड बनाते और सजाते हैं'], talk: ['टॉक लाउंज', 'जहाँ आपका 24 घंटे का बहुभाषी सहायक हमेशा चालू रहता है'], logo: ['लोगो लाउंज', 'जहाँ आप अपने लोगो का रंग बदलते हैं और उसकी 3D मोशन भी सहेजते हैं'], friends: ['फ्रेंड्स लाउंज', 'जहाँ आप VIP पास से तीनों नए उत्पाद पहले आज़माते हैं'], check: ['रिपोर्ट लाउंज', 'जहाँ आपके ब्रांड और सोशल मीडिया की एक नज़र में जाँच होती है'], deals: ['पार्टनर लाउंज', 'जहाँ हम साथ मिलकर प्रचार करते हैं और आय साझा करते हैं'], view: ['लोगो लाउंज तिजोरी', 'जहाँ आप लोगो का रंग कभी भी बदलकर HD PNG डाउनलोड करते हैं'] } },
 
-    de: { mic: 'Per Sprache fragen', type: 'Schreiben', listening: 'Ich höre zu… sprechen Sie', nosupport: 'Sprachfragen sind in diesem Browser nicht verfügbar. Bitte ✍️ Schreiben nutzen.', denied: 'Bitte das Mikrofon erlauben oder ✍️ Schreiben nutzen.', nospeech: 'Das war nicht klar. Bitte noch einmal sprechen oder ✍️ Schreiben nutzen.', verr: 'Die Spracherkennung wurde beendet. Bitte ✍️ Schreiben nutzen.', navAria: 'Zu einer anderen Lounge wechseln', cont: 'Weiter', greet: 'Hallo, ich bin Byuri, deine Begleitung! Hier ist {name} — {tag}. Frag per Sprache oder schreib es!', greetHome: 'Hallo, ich bin Byuri, deine Begleitung! Frag per Sprache oder schreib es!', greetEtc: 'Hallo, ich bin Byuri, deine Begleitung! Frag per Sprache oder schreib es!', bead: 'Byuri fragen',
+    de: { mic: 'Per Sprache fragen', talk: '● Im Gespräch · Zum Beenden tippen', type: 'Schreiben', listening: 'Ich höre zu… sprechen Sie', nosupport: 'Sprachfragen sind in diesem Browser nicht verfügbar. Bitte ✍️ Schreiben nutzen.', denied: 'Bitte das Mikrofon erlauben oder ✍️ Schreiben nutzen.', nospeech: 'Das war nicht klar. Bitte noch einmal sprechen oder ✍️ Schreiben nutzen.', verr: 'Die Spracherkennung wurde beendet. Bitte ✍️ Schreiben nutzen.', navAria: 'Zu einer anderen Lounge wechseln', cont: 'Weiter', greet: 'Hallo, ich bin Byuri, deine Begleitung! Hier ist {name} — {tag}. Frag per Sprache oder schreib es!', greetHome: 'Hallo, ich bin Byuri, deine Begleitung! Frag per Sprache oder schreib es!', greetEtc: 'Hallo, ich bin Byuri, deine Begleitung! Frag per Sprache oder schreib es!', bead: 'Byuri fragen',
       ln: { crystal: ['Kristall-Lounge', 'Dort erstellst und gestaltest du eine glänzende 3D-Digitalkarte in 15 Sprachen'], talk: ['Talk-Lounge', 'Wo dein mehrsprachiger Assistent rund um die Uhr eingeschaltet bleibt'], logo: ['Logo-Lounge', 'Wo du die Farbe deines Logos änderst und seine 3D-Bewegung aufbewahrst'], friends: ['Friends-Lounge', 'Wo du mit einem VIP-Pass zuerst alle 3 neuen Produkte testest'], check: ['Report-Lounge', 'Wo deine Marke und deine Kanäle auf einen Blick geprüft werden'], deals: ['Partner-Lounge', 'Wo wir gemeinsam bekannt machen und die Einnahmen teilen'], view: ['Logo-Lounge-Tresor', 'Wo du die Farbe deines Logos jederzeit änderst und das HD-PNG herunterlädst'] } },
 
-    ar: { mic: 'اسأل بالصوت', type: 'اكتب سؤالك', listening: 'أستمع… تفضّل', nosupport: 'السؤال الصوتي غير متاح في هذا المتصفح. استخدم ✍️ اكتب سؤالك.', denied: 'اسمح بالمايكروفون لتسأل بالصوت، أو استخدم ✍️ اكتب سؤالك.', nospeech: 'لم أسمع جيدًا. أعد المحاولة أو استخدم ✍️ اكتب سؤالك.', verr: 'توقف الاستماع الصوتي. يرجى استخدام ✍️ اكتب سؤالك.', navAria: 'الانتقال إلى صالة أخرى', cont: 'تكملة', greet: 'مرحبًا، أنا بيوري مرشدتك! هذه {name} — {tag}. اسأل صوتيًا أو اكتب سؤالك!', greetHome: 'مرحبًا، أنا بيوري مرشدتك! اسأل صوتيًا أو اكتب سؤالك!', greetEtc: 'مرحبًا، أنا بيوري مرشدتك! اسأل صوتيًا أو اكتب سؤالك!', bead: 'اسأل المرشدة بيوري',
+    ar: { mic: 'اسأل بالصوت', talk: '● في المحادثة · اضغط للإيقاف', type: 'اكتب سؤالك', listening: 'أستمع… تفضّل', nosupport: 'السؤال الصوتي غير متاح في هذا المتصفح. استخدم ✍️ اكتب سؤالك.', denied: 'اسمح بالمايكروفون لتسأل بالصوت، أو استخدم ✍️ اكتب سؤالك.', nospeech: 'لم أسمع جيدًا. أعد المحاولة أو استخدم ✍️ اكتب سؤالك.', verr: 'توقف الاستماع الصوتي. يرجى استخدام ✍️ اكتب سؤالك.', navAria: 'الانتقال إلى صالة أخرى', cont: 'تكملة', greet: 'مرحبًا، أنا بيوري مرشدتك! هذه {name} — {tag}. اسأل صوتيًا أو اكتب سؤالك!', greetHome: 'مرحبًا، أنا بيوري مرشدتك! اسأل صوتيًا أو اكتب سؤالك!', greetEtc: 'مرحبًا، أنا بيوري مرشدتك! اسأل صوتيًا أو اكتب سؤالك!', bead: 'اسأل المرشدة بيوري',
       ln: { crystal: ['صالة الكريستال', 'هنا تُنشئ بطاقة رقمية ثلاثية الأبعاد متلألئة بـ15 لغة وتُنسّقها'], talk: ['صالة المحادثة', 'هنا يبقى مساعدك متعدد اللغات على مدار الساعة قيد التشغيل'], logo: ['صالة الشعار', 'هنا تغيّر لون شعارك وتحفظ حركته ثلاثية الأبعاد'], friends: ['صالة الأصدقاء', 'هنا تجرّب المنتجات الثلاثة الجديدة أولًا ببطاقة VIP'], check: ['صالة التقرير', 'هنا تُفحص علامتك التجارية وحساباتك في لمحة'], deals: ['صالة الشركاء', 'هنا نُعرّف معًا ونتقاسم الأرباح'], view: ['خزانة صالة الشعار', 'هنا تغيّر لون شعارك وقتما تشاء وتحمّل PNG بجودة عالية'] } },
 
-    pt: { mic: 'Perguntar por voz', type: 'Escrever', listening: 'Ouvindo… pode falar', nosupport: 'Este navegador não permite perguntas por voz. Use ✍️ Escrever.', denied: 'Permita o microfone para perguntar por voz ou use ✍️ Escrever.', nospeech: 'Não ouvi bem. Repita ou use ✍️ Escrever.', verr: 'O reconhecimento de voz parou. Use ✍️ Escrever.', navAria: 'Ir para outra sala', cont: 'Continuando', greet: 'Olá, sou a Byuri, sua guia! Aqui é {name} — {tag}. Pergunte por voz ou por escrito!', greetHome: 'Olá, sou a Byuri, sua guia! Pergunte por voz ou por escrito!', greetEtc: 'Olá, sou a Byuri, sua guia! Pergunte por voz ou por escrito!', bead: 'Perguntar à Byuri',
+    pt: { mic: 'Perguntar por voz', talk: '● Em conversa · Toque para encerrar', type: 'Escrever', listening: 'Ouvindo… pode falar', nosupport: 'Este navegador não permite perguntas por voz. Use ✍️ Escrever.', denied: 'Permita o microfone para perguntar por voz ou use ✍️ Escrever.', nospeech: 'Não ouvi bem. Repita ou use ✍️ Escrever.', verr: 'O reconhecimento de voz parou. Use ✍️ Escrever.', navAria: 'Ir para outra sala', cont: 'Continuando', greet: 'Olá, sou a Byuri, sua guia! Aqui é {name} — {tag}. Pergunte por voz ou por escrito!', greetHome: 'Olá, sou a Byuri, sua guia! Pergunte por voz ou por escrito!', greetEtc: 'Olá, sou a Byuri, sua guia! Pergunte por voz ou por escrito!', bead: 'Perguntar à Byuri',
       ln: { crystal: ['Sala Cristal', 'Onde você cria e personaliza um cartão digital 3D brilhante em 15 idiomas'], talk: ['Sala de Conversa', 'Onde seu atendente multilíngue 24 h fica sempre ligado'], logo: ['Sala do Logo', 'Onde você troca a cor do seu logo e guarda sua animação 3D'], friends: ['Sala dos Amigos', 'Onde você experimenta primeiro os 3 produtos novos com um passe VIP'], check: ['Sala do Relatório', 'Onde sua marca e suas redes são verificadas de relance'], deals: ['Sala dos Parceiros', 'Onde divulgamos juntos e compartilhamos a receita'], view: ['Cofre da Sala do Logo', 'Onde você troca a cor do logo de novo e baixa o PNG em alta qualidade'] } },
 
-    it: { mic: 'Chiedi a voce', type: 'Scrivi', listening: 'Sto ascoltando… dimmi', nosupport: 'In questo browser le domande vocali non sono disponibili. Usa ✍️ Scrivi.', denied: 'Consenti il microfono per chiedere a voce, oppure usa ✍️ Scrivi.', nospeech: 'Non ho sentito bene. Ripeti o usa ✍️ Scrivi.', verr: 'Il riconoscimento vocale si è fermato. Usa ✍️ Scrivi.', navAria: 'Vai a un’altra lounge', cont: 'Continua', greet: 'Ciao, sono Byuri, la tua guida! Questa è la {name} — {tag}. Chiedi a voce o scrivendo!', greetHome: 'Ciao, sono Byuri, la tua guida! Chiedi a voce o scrivendo!', greetEtc: 'Ciao, sono Byuri, la tua guida! Chiedi a voce o scrivendo!', bead: 'Chiedi a Byuri',
+    it: { mic: 'Chiedi a voce', talk: '● In conversazione · Tocca per fermare', type: 'Scrivi', listening: 'Sto ascoltando… dimmi', nosupport: 'In questo browser le domande vocali non sono disponibili. Usa ✍️ Scrivi.', denied: 'Consenti il microfono per chiedere a voce, oppure usa ✍️ Scrivi.', nospeech: 'Non ho sentito bene. Ripeti o usa ✍️ Scrivi.', verr: 'Il riconoscimento vocale si è fermato. Usa ✍️ Scrivi.', navAria: 'Vai a un’altra lounge', cont: 'Continua', greet: 'Ciao, sono Byuri, la tua guida! Questa è la {name} — {tag}. Chiedi a voce o scrivendo!', greetHome: 'Ciao, sono Byuri, la tua guida! Chiedi a voce o scrivendo!', greetEtc: 'Ciao, sono Byuri, la tua guida! Chiedi a voce o scrivendo!', bead: 'Chiedi a Byuri',
       ln: { crystal: ['Lounge Cristallo', 'Dove crei e personalizzi un brillante biglietto da visita digitale 3D in 15 lingue'], talk: ['Lounge Chat', 'Dove il tuo assistente multilingue 24 ore su 24 resta acceso'], logo: ['Lounge Logo', 'Dove cambi il colore del tuo logo e conservi la sua animazione 3D'], friends: ['Lounge Amici', 'Dove provi prima i 3 nuovi prodotti con un pass VIP'], check: ['Lounge Report', 'Dove il tuo brand e i tuoi social vengono controllati a colpo d’occhio'], deals: ['Lounge Partner', 'Dove facciamo conoscere insieme e condividiamo i ricavi'], view: ['Cassaforte del Lounge Logo', 'Dove cambi di nuovo il colore del logo e scarichi il PNG ad alta qualità'] } },
 
-    th: { mic: 'ถามด้วยเสียง', type: 'พิมพ์ถาม', listening: 'กำลังฟัง… พูดได้เลย', nosupport: 'เบราว์เซอร์นี้ใช้การถามด้วยเสียงไม่ได้ กรุณาใช้ ✍️ พิมพ์ถาม', denied: 'อนุญาตไมโครโฟนเพื่อถามด้วยเสียง หรือใช้ ✍️ พิมพ์ถาม', nospeech: 'ฟังไม่ชัดค่ะ ลองพูดอีกครั้งหรือใช้ ✍️ พิมพ์ถาม', verr: 'การฟังเสียงหยุดไปแล้ว กรุณาใช้ ✍️ พิมพ์ถาม', navAria: 'ไปเลานจ์อื่น', cont: 'ต่อจากเดิม', greet: 'สวัสดี ฉันคือบยูรี ไกด์ของคุณ! นี่คือ {name} — {tag} ถามด้วยเสียงหรือพิมพ์ก็ได้!', greetHome: 'สวัสดี ฉันคือบยูรี ไกด์ของคุณ! ถามด้วยเสียงหรือพิมพ์ก็ได้!', greetEtc: 'สวัสดี ฉันคือบยูรี ไกด์ของคุณ! ถามด้วยเสียงหรือพิมพ์ก็ได้!', bead: 'ถามไกด์บยูรี',
+    th: { mic: 'ถามด้วยเสียง', talk: '● กำลังคุย · แตะเพื่อหยุด', type: 'พิมพ์ถาม', listening: 'กำลังฟัง… พูดได้เลย', nosupport: 'เบราว์เซอร์นี้ใช้การถามด้วยเสียงไม่ได้ กรุณาใช้ ✍️ พิมพ์ถาม', denied: 'อนุญาตไมโครโฟนเพื่อถามด้วยเสียง หรือใช้ ✍️ พิมพ์ถาม', nospeech: 'ฟังไม่ชัดค่ะ ลองพูดอีกครั้งหรือใช้ ✍️ พิมพ์ถาม', verr: 'การฟังเสียงหยุดไปแล้ว กรุณาใช้ ✍️ พิมพ์ถาม', navAria: 'ไปเลานจ์อื่น', cont: 'ต่อจากเดิม', greet: 'สวัสดี ฉันคือบยูรี ไกด์ของคุณ! นี่คือ {name} — {tag} ถามด้วยเสียงหรือพิมพ์ก็ได้!', greetHome: 'สวัสดี ฉันคือบยูรี ไกด์ของคุณ! ถามด้วยเสียงหรือพิมพ์ก็ได้!', greetEtc: 'สวัสดี ฉันคือบยูรี ไกด์ของคุณ! ถามด้วยเสียงหรือพิมพ์ก็ได้!', bead: 'ถามไกด์บยูรี',
       ln: { crystal: ['คริสตัลเลานจ์', 'ที่สำหรับสร้างและตกแต่งนามบัตรดิจิทัล 3D 15 ภาษาให้เปล่งประกาย'], talk: ['ทอล์กเลานจ์', 'ที่ที่ผู้ช่วยหลายภาษาของคุณเปิดตลอด 24 ชั่วโมง'], logo: ['โลโก้เลานจ์', 'ที่สำหรับเปลี่ยนสีโลโก้และเก็บเอฟเฟกต์ 3D ไว้'], friends: ['เฟรนด์สเลานจ์', 'ที่สำหรับลองสินค้าใหม่ทั้ง 3 อย่างก่อนใครด้วยบัตร VIP'], check: ['รีพอร์ตเลานจ์', 'ที่สำหรับตรวจแบรนด์และโซเชียลของคุณได้ในพริบตา'], deals: ['พาร์ตเนอร์เลานจ์', 'ที่สำหรับช่วยกันบอกต่อและแบ่งรายได้'], view: ['ตู้เก็บโลโก้เลานจ์', 'ที่สำหรับเปลี่ยนสีโลโก้อีกครั้งและดาวน์โหลด PNG คุณภาพสูง'] } },
 
-    id: { mic: 'Tanya dengan suara', type: 'Tulis saja', listening: 'Mendengarkan… silakan', nosupport: 'Browser ini tidak mendukung pertanyaan suara. Gunakan ✍️ Tulis saja.', denied: 'Izinkan mikrofon untuk bertanya dengan suara, atau gunakan ✍️ Tulis saja.', nospeech: 'Kurang terdengar. Coba ulangi atau gunakan ✍️ Tulis saja.', verr: 'Pendengaran suara berhenti. Gunakan ✍️ Tulis saja.', navAria: 'Pindah ke lounge lain', cont: 'Lanjutan', greet: 'Halo, saya Byuri, pemandu Anda! Ini {name} — {tag}. Tanya dengan suara atau tulis saja!', greetHome: 'Halo, saya Byuri, pemandu Anda! Tanya dengan suara atau tulis saja!', greetEtc: 'Halo, saya Byuri, pemandu Anda! Tanya dengan suara atau tulis saja!', bead: 'Tanya pemandu Byuri',
+    id: { mic: 'Tanya dengan suara', talk: '● Sedang mengobrol · Ketuk untuk berhenti', type: 'Tulis saja', listening: 'Mendengarkan… silakan', nosupport: 'Browser ini tidak mendukung pertanyaan suara. Gunakan ✍️ Tulis saja.', denied: 'Izinkan mikrofon untuk bertanya dengan suara, atau gunakan ✍️ Tulis saja.', nospeech: 'Kurang terdengar. Coba ulangi atau gunakan ✍️ Tulis saja.', verr: 'Pendengaran suara berhenti. Gunakan ✍️ Tulis saja.', navAria: 'Pindah ke lounge lain', cont: 'Lanjutan', greet: 'Halo, saya Byuri, pemandu Anda! Ini {name} — {tag}. Tanya dengan suara atau tulis saja!', greetHome: 'Halo, saya Byuri, pemandu Anda! Tanya dengan suara atau tulis saja!', greetEtc: 'Halo, saya Byuri, pemandu Anda! Tanya dengan suara atau tulis saja!', bead: 'Tanya pemandu Byuri',
       ln: { crystal: ['Lounge Kristal', 'Tempat membuat dan menghias kartu nama digital 3D 15 bahasa yang berkilau'], talk: ['Lounge Obrolan', 'Tempat asisten multibahasa 24 jam Anda selalu menyala'], logo: ['Lounge Logo', 'Tempat mengganti warna logo dan menyimpan animasi 3D-nya'], friends: ['Lounge Teman', 'Tempat mencoba ketiga produk baru lebih dulu dengan pas VIP'], check: ['Lounge Laporan', 'Tempat merek dan media sosial Anda diperiksa sekilas'], deals: ['Lounge Mitra', 'Tempat bersama memperkenalkan dan berbagi pendapatan'], view: ['Brankas Lounge Logo', 'Tempat mengganti warna logo lagi dan mengunduh PNG berkualitas tinggi'] } },
 
-    vi: { mic: 'Hỏi bằng giọng nói', type: 'Viết câu hỏi', listening: 'Đang nghe… mời bạn nói', nosupport: 'Trình duyệt này không hỗ trợ hỏi bằng giọng nói. Hãy dùng ✍️ Viết câu hỏi.', denied: 'Hãy cho phép micro để hỏi bằng giọng nói, hoặc dùng ✍️ Viết câu hỏi.', nospeech: 'Chưa nghe rõ. Hãy nói lại hoặc dùng ✍️ Viết câu hỏi.', verr: 'Nhận giọng nói đã dừng. Hãy dùng ✍️ Viết câu hỏi.', navAria: 'Chuyển sang phòng chờ khác', cont: 'Tiếp tục', greet: 'Xin chào, tôi là Byuri, hướng dẫn viên của bạn! Đây là {name} — {tag}. Hỏi bằng giọng nói hoặc viết ra nhé!', greetHome: 'Xin chào, tôi là Byuri, hướng dẫn viên của bạn! Hỏi bằng giọng nói hoặc viết ra nhé!', greetEtc: 'Xin chào, tôi là Byuri, hướng dẫn viên của bạn! Hỏi bằng giọng nói hoặc viết ra nhé!', bead: 'Hỏi hướng dẫn viên Byuri',
+    vi: { mic: 'Hỏi bằng giọng nói', talk: '● Đang trò chuyện · Nhấn để dừng', type: 'Viết câu hỏi', listening: 'Đang nghe… mời bạn nói', nosupport: 'Trình duyệt này không hỗ trợ hỏi bằng giọng nói. Hãy dùng ✍️ Viết câu hỏi.', denied: 'Hãy cho phép micro để hỏi bằng giọng nói, hoặc dùng ✍️ Viết câu hỏi.', nospeech: 'Chưa nghe rõ. Hãy nói lại hoặc dùng ✍️ Viết câu hỏi.', verr: 'Nhận giọng nói đã dừng. Hãy dùng ✍️ Viết câu hỏi.', navAria: 'Chuyển sang phòng chờ khác', cont: 'Tiếp tục', greet: 'Xin chào, tôi là Byuri, hướng dẫn viên của bạn! Đây là {name} — {tag}. Hỏi bằng giọng nói hoặc viết ra nhé!', greetHome: 'Xin chào, tôi là Byuri, hướng dẫn viên của bạn! Hỏi bằng giọng nói hoặc viết ra nhé!', greetEtc: 'Xin chào, tôi là Byuri, hướng dẫn viên của bạn! Hỏi bằng giọng nói hoặc viết ra nhé!', bead: 'Hỏi hướng dẫn viên Byuri',
       ln: { crystal: ['Phòng chờ Pha lê', 'Nơi bạn tạo và trang trí danh thiếp số 3D 15 ngôn ngữ lấp lánh'], talk: ['Phòng chờ Trò chuyện', 'Nơi trợ lý đa ngôn ngữ 24/7 của bạn luôn bật'], logo: ['Phòng chờ Logo', 'Nơi bạn đổi màu logo và lưu cả chuyển động 3D'], friends: ['Phòng chờ Bạn bè', 'Nơi bạn trải nghiệm trước cả 3 sản phẩm mới bằng thẻ VIP'], check: ['Phòng chờ Báo cáo', 'Nơi thương hiệu và mạng xã hội của bạn được kiểm tra trong nháy mắt'], deals: ['Phòng chờ Đối tác', 'Nơi cùng lan tỏa và chia sẻ doanh thu'], view: ['Kho Phòng chờ Logo', 'Nơi bạn đổi lại màu logo và tải PNG chất lượng cao'] } },
 
-    nl: { mic: 'Vraag met je stem', type: 'Typ het', listening: 'Ik luister… ga je gang', nosupport: 'Spraakvragen werken niet in deze browser. Gebruik ✍️ Typ het.', denied: 'Sta de microfoon toe om met je stem te vragen, of gebruik ✍️ Typ het.', nospeech: 'Dat verstond ik niet. Zeg het nog eens of gebruik ✍️ Typ het.', verr: 'Spraakherkenning is gestopt. Gebruik ✍️ Typ het.', navAria: 'Naar een andere lounge', cont: 'Verder', greet: 'Hoi, ik ben Byuri, je gids! Dit is de {name} — {tag}. Vraag het met je stem of typ het!', greetHome: 'Hoi, ik ben Byuri, je gids! Vraag het met je stem of typ het!', greetEtc: 'Hoi, ik ben Byuri, je gids! Vraag het met je stem of typ het!', bead: 'Byuri vragen',
+    nl: { mic: 'Vraag met je stem', talk: '● In gesprek · Tik om te stoppen', type: 'Typ het', listening: 'Ik luister… ga je gang', nosupport: 'Spraakvragen werken niet in deze browser. Gebruik ✍️ Typ het.', denied: 'Sta de microfoon toe om met je stem te vragen, of gebruik ✍️ Typ het.', nospeech: 'Dat verstond ik niet. Zeg het nog eens of gebruik ✍️ Typ het.', verr: 'Spraakherkenning is gestopt. Gebruik ✍️ Typ het.', navAria: 'Naar een andere lounge', cont: 'Verder', greet: 'Hoi, ik ben Byuri, je gids! Dit is de {name} — {tag}. Vraag het met je stem of typ het!', greetHome: 'Hoi, ik ben Byuri, je gids! Vraag het met je stem of typ het!', greetEtc: 'Hoi, ik ben Byuri, je gids! Vraag het met je stem of typ het!', bead: 'Byuri vragen',
       ln: { crystal: ['Kristal Lounge', 'Waar je een glanzende 3D-digitale kaart in 15 talen maakt en aankleedt'], talk: ['Talk Lounge', 'Waar je meertalige assistent 24/7 aan blijft staan'], logo: ['Logo Lounge', 'Waar je de kleur van je logo verandert en de 3D-beweging bewaart'], friends: ['Friends Lounge', 'Waar je met een VIP-pas als eerste alle 3 nieuwe producten probeert'], check: ['Rapport Lounge', 'Waar je merk en socials in één oogopslag worden doorgelicht'], deals: ['Partner Lounge', 'Waar we samen bekendheid geven en de opbrengst delen'], view: ['Kluis van de Logo Lounge', 'Waar je de kleur van je logo opnieuw kiest en de HD-PNG downloadt'] } }
   };
 
@@ -165,11 +166,14 @@
     '.sel-vbtn-mic{background:linear-gradient(135deg,rgba(15,214,180,.20),rgba(43,168,245,.20) 55%,rgba(108,99,255,.20));border-color:rgba(43,168,245,.35)}',
     '.sel-vbtn-mic[aria-pressed="true"]{background:linear-gradient(135deg,#0FD6B4,#2BA8F5 60%,#6C63FF);color:#fff;border-color:transparent;animation:selpulse 1.1s ease-in-out infinite}',
     '@keyframes selpulse{0%,100%{box-shadow:0 0 0 0 rgba(15,214,180,.45)}50%{box-shadow:0 0 0 6px rgba(15,214,180,0)}}',
+    '.sel-vbtn-mic.is-live{background:linear-gradient(135deg,#ef4444,#f97316 55%,#dc2626);color:#fff;border-color:transparent;animation:selpulseLive 1.1s ease-in-out infinite}',
+    '.sel-vbtn-mic.is-live > span{display:none}',
+    '@keyframes selpulseLive{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}50%{box-shadow:0 0 0 7px rgba(239,68,68,0)}}',
     '.sel-tip{padding:2px 12px 4px;font:600 12px/1.45 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;color:#b45309;background:transparent}',
     '.sel-tip:empty{display:none}',
     '.sel-cont{margin:0 0 8px;padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12);font:600 12px/1.45 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;opacity:.85;word-break:break-word}',
     '@media (max-width:768px){ .sel-lounge-name{font-size:18px} .sel-lounge-sub{font-size:12.5px} .sel-nav a{font-size:11.5px;padding:5px 9px} }',
-    '@media (prefers-reduced-motion:reduce){ .sel-bead,.sel-say,.sel-vbtn{transition:none} .sel-vbtn-mic[aria-pressed="true"]{animation:none} }',
+    '@media (prefers-reduced-motion:reduce){ .sel-bead,.sel-say,.sel-vbtn{transition:none} .sel-vbtn-mic[aria-pressed="true"],.sel-vbtn-mic.is-live{animation:none} }',
     /* ── 2026-12-31 긴급: 상단 4색 테마 구슬(오브) 전 페이지 40px × 40px 강제 통일 ── */
     'html[lang] body .thbtn.thbtn,html[lang] body .tswatch.tswatch,html[lang] body .se-thbar--beads .se-thbtn.se-thbtn,html[lang] body .se-thbar .se-thbtn.se-thbtn[data-se-theme-btn]{box-sizing:border-box !important;width:40px !important;height:40px !important;min-width:40px !important;min-height:40px !important;max-width:40px !important;max-height:40px !important;flex:0 0 40px !important;padding:0 !important;margin:0 !important;transform:none !important}',
     'html[lang] body .thbtn.thbtn:hover,html[lang] body .thbtn.thbtn:active,html[lang] body .tswatch.tswatch:hover,html[lang] body .tswatch.tswatch:active,html[lang] body .se-thbar--beads .se-thbtn.se-thbtn:hover,html[lang] body .se-thbar--beads .se-thbtn.se-thbtn:active{transform:none !important}',
@@ -357,64 +361,227 @@
   }
   function paintVoiceBar() {
     var d = T();
-    var m = document.getElementById('selMicBtn'), ty = document.getElementById('selTypeBtn');
-    if (m) { m.querySelector('b').textContent = d.mic; m.setAttribute('aria-label', d.mic); }
+    var ty = document.getElementById('selTypeBtn');
     if (ty) { ty.querySelector('b').textContent = d.type; ty.setAttribute('aria-label', d.type); }
+    setMicUi();
   }
   function setTip(msg) { var t = document.getElementById('selTip'); if (t) t.textContent = msg || ''; }
 
-  /* ─────────────────────────── 음성(Web Speech API) ─────────────────────────── */
-  var rec = null, listening = false;
-  function stopVoice() {
-    if (rec) { try { rec.onend = null; rec.onerror = null; rec.onresult = null; rec.stop(); } catch (e) {} rec = null; }
-    listening = false;
-    var m = document.getElementById('selMicBtn'); if (m) m.setAttribute('aria-pressed', 'false');
+  /* ─────────────────────────── 음성(Web Speech API) — 연속 대화 모드 ───────────────────────────
+   *  · 🎤 말로 묻기 클릭 → 대화 모드 ON (rec.continuous = true · rec.interimResults = true)
+   *  · 확정/임시 발화 뒤 1.8초 무음 → 지금까지 받아 적은 문장 자동 전송 (색 명령은 확정 즉시 0.1초 변환)
+   *  · 전송 뒤 0.7초(또는 별이 음성 안내 종료 직후) 다시 자동으로 듣기 시작 — 버튼을 또 누를 필요 없음
+   *  · 브라우저가 세션을 스스로 끝내면(onend) 150ms 뒤 자동 재시작 — baseText + finalText + interim 구조라 받아 적은 문장이 지워지거나 두 번 들어가지 않는다
+   *  · 권한 거부(not-allowed · service-not-allowed · audio-capture) · 버튼 재클릭 · 패널 닫기 · 직접 전송 → 즉시 완전 정지 */
+  var rec = null, listening = false, voiceMode = false;
+  var silenceTimer = null, restartTimer = null, resumeTimer = null, watchTimer = null;
+  var voiceAutoSend = false, ttsHold = false, ttsHoldSince = 0, rapidEnds = 0, lastStartAt = 0;
+  var VB = { baseText: '', finalText: '', interimText: '', lastFinal: '', lastAt: 0 };
+  var V_SILENCE = 1800, V_RESTART = 150, V_RESUME = 700, V_TTS_MAX = 25000;
+
+  function getInputEl() { return document.getElementById('sechatInput'); }
+  function partJoin(a, b) {
+    a = String(a == null ? '' : a); b = String(b == null ? '' : b);
+    if (!a) return b; if (!b) return a;
+    return (/\s$/.test(a) || /^\s/.test(b)) ? (a + b) : (a + ' ' + b);
   }
+  function voiceText() { return partJoin(partJoin(VB.baseText, VB.finalText), VB.interimText); }
+  function voicePaint() {
+    var inp = getInputEl(); if (!inp) return;
+    var v = voiceText();
+    if (inp.value !== v) inp.value = v;
+  }
+  function voiceResetText() {
+    VB.baseText = ''; VB.finalText = ''; VB.interimText = ''; VB.lastFinal = '';
+    var inp = getInputEl(); if (inp) inp.value = '';
+  }
+  function isTtsSpeaking() {
+    try { var s = window.speechSynthesis; return !!(s && (s.speaking || s.pending)); } catch (e) { return false; }
+  }
+  function clearSilence() { if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; } }
+  function clearRestart() { if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; } }
+  function clearResume() { if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; } }
+  function stopWatch() { if (watchTimer) { clearInterval(watchTimer); watchTimer = null; } }
+  function startWatch() {
+    if (watchTimer) return;
+    watchTimer = setInterval(function () {
+      if (!voiceMode) { stopWatch(); return; }
+      var sp = isTtsSpeaking();
+      if (sp) {
+        /* 별이가 말하는 동안에는 마이크를 잠시 내려 둔다(별이 목소리를 되받아 듣지 않게) */
+        if (!ttsHold) { ttsHold = true; ttsHoldSince = Date.now(); }
+        if (listening) abortRec();
+        clearRestart();
+        if (Date.now() - ttsHoldSince > V_TTS_MAX) { ttsHold = false; clearResume(); startRec(); }
+      } else if (ttsHold) {
+        ttsHold = false;
+        if (voiceMode && !listening && !restartTimer && !resumeTimer) {
+          restartTimer = setTimeout(function () { restartTimer = null; if (voiceMode) startRec(); }, 260);
+        }
+      }
+    }, 300);
+  }
+  function abortRec() {
+    var r = rec; rec = null; listening = false;
+    if (r) {
+      try { r.onstart = null; r.onend = null; r.onerror = null; r.onresult = null; } catch (e) {}
+      try { r.abort(); } catch (e) { try { r.stop(); } catch (e2) {} }
+    }
+  }
+  function setMicUi() {
+    var d = T();
+    var m = document.getElementById('selMicBtn'); if (!m) return;
+    var b = m.querySelector('b');
+    var lbl = voiceMode ? (d.talk || d.mic) : d.mic;
+    if (b && b.textContent !== lbl) b.textContent = lbl;
+    m.setAttribute('aria-label', lbl);
+    m.setAttribute('aria-pressed', voiceMode ? 'true' : 'false');
+    if (voiceMode) m.classList.add('is-live'); else m.classList.remove('is-live');
+  }
+  /* 완전 정지 — 버튼 재클릭 · 패널 닫기 · 직접 전송 · 권한 거부 */
+  function stopVoice() {
+    voiceMode = false; ttsHold = false; rapidEnds = 0;
+    clearSilence(); clearRestart(); clearResume(); stopWatch();
+    abortRec();
+    VB.baseText = ''; VB.finalText = ''; VB.interimText = ''; VB.lastFinal = '';
+    setMicUi();
+    var t = document.getElementById('selTip');
+    if (t && t.textContent === T().listening) setTip('');
+  }
+  /* 🎤 버튼 = 대화 모드 토글 */
   function startVoice() {
     var d = T();
+    if (voiceMode) { stopVoice(); return; }
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (listening) { stopVoice(); return; }
     if (!SR) { setTip(d.nosupport); focusInput(); return; }
+    voiceMode = true; ttsHold = false; rapidEnds = 0;
+    var inp = getInputEl();
+    VB.baseText = inp ? String(inp.value || '') : '';
+    VB.finalText = ''; VB.interimText = ''; VB.lastFinal = '';
+    setMicUi();
+    startWatch();
+    startRec();
+  }
+  function startRec() {
+    if (!voiceMode || listening) return;
+    var d = T();
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { stopVoice(); setTip(d.nosupport); return; }
+    if (isTtsSpeaking()) { if (!ttsHold) { ttsHold = true; ttsHoldSince = Date.now(); } return; }
+    abortRec();
+    var r;
+    try { r = new SR(); } catch (e) { stopVoice(); setTip(d.verr); return; }
+    rec = r;
+    try { r.lang = SR_LANG[curLang()] || 'ko-KR'; } catch (e) {}
+    try { r.continuous = true; } catch (e) {}
+    try { r.interimResults = true; } catch (e) {}
+    try { r.maxAlternatives = 1; } catch (e) {}
+    var seen = {}, errCount = 0;
+    r.onstart = function () {
+      if (rec !== r) return;
+      listening = true; lastStartAt = Date.now();
+      setTip(d.listening);
+      setMicUi();
+    };
+    r.onresult = function (ev) {
+      if (rec !== r || !voiceMode) return;
+      errCount = 0; rapidEnds = 0;
+      var prevInterim = VB.interimText;
+      var interim = '', gotFinal = false;
+      var results = ev.results || [];
+      var ri = ev.resultIndex || 0;
+      for (var i = ri; i < results.length; i++) {
+        var res = results[i];
+        var tr = res && res[0] && res[0].transcript != null ? String(res[0].transcript) : '';
+        if (res && res.isFinal) {
+          if (seen[i]) continue;
+          seen[i] = true;
+          var fin = tr.trim();
+          if (!fin) continue;
+          if (fin === VB.lastFinal && (Date.now() - VB.lastAt) < 1500) continue;   /* 재시작 직후 같은 문장이 다시 오면 무시 */
+          VB.lastFinal = fin; VB.lastAt = Date.now();
+          /* 로고 라운지 색 명령은 확정되는 즉시 0.1초 변환 */
+          if (runCommands(fin)) {
+            voiceResetText();
+            clearSilence();
+            return;
+          }
+          VB.finalText = partJoin(VB.finalText, fin);
+          gotFinal = true;
+        } else {
+          interim = partJoin(interim, tr);
+        }
+      }
+      VB.interimText = interim;
+      voicePaint();
+      var cur = voiceText().trim();
+      if (!cur) { clearSilence(); return; }
+      if (gotFinal || interim !== prevInterim) {
+        clearSilence();
+        silenceTimer = setTimeout(autoSendVoice, V_SILENCE);
+      }
+    };
+    r.onerror = function (ev) {
+      if (rec !== r) return;
+      var e = (ev && ev.error) || '';
+      if (e === 'not-allowed' || e === 'service-not-allowed' || e === 'audio-capture') {
+        /* 권한 거부 — 무한 재시작 금지, 즉시 완전 정지 */
+        stopVoice();
+        setTip(d.denied);
+        return;
+      }
+      if (e === 'aborted' || e === 'no-speech') return;   /* onend 가 150ms 뒤 자동 재시작 */
+      errCount++;
+      if (errCount >= 3) { stopVoice(); setTip(d.verr); }
+    };
+    r.onend = function () {
+      if (rec !== r) return;
+      rec = null; listening = false;
+      /* 임시 문장은 버리고 확정 문장만 남긴다 — 재시작해도 이미 받아 적은 문장은 그대로 */
+      if (VB.interimText) { VB.interimText = ''; voicePaint(); }
+      if (!voiceMode) { setMicUi(); return; }
+      if (Date.now() - (lastStartAt || 0) < 400) rapidEnds++; else rapidEnds = 0;
+      if (rapidEnds >= 5) { stopVoice(); setTip(d.verr); return; }
+      clearRestart();
+      restartTimer = setTimeout(function () {
+        restartTimer = null;
+        if (voiceMode) startRec();
+      }, V_RESTART);
+    };
+    try { r.start(); } catch (e) { rec = null; stopVoice(); setTip(d.verr); }
+  }
+  /* 무음 1.8초 → 자동 전송 */
+  function autoSendVoice() {
+    silenceTimer = null;
+    if (!voiceMode) return;
+    var inp = getInputEl();
+    var text = (inp ? String(inp.value || '') : voiceText()).trim();
+    if (!text) return;
+    if (runCommands(text)) { voiceResetText(); return; }
+    /* 전송 직전 버퍼를 비워 다음 말에 이전 문장이 섞이지 않게 */
+    VB.baseText = ''; VB.finalText = ''; VB.interimText = ''; VB.lastFinal = '';
+    clearRestart();
+    abortRec();
+    if (inp) inp.value = text;
+    voiceAutoSend = true;
     try {
-      rec = new SR();
-      rec.lang = SR_LANG[curLang()] || 'ko-KR';
-      rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
-      var finalText = '', interimText = '';
-      rec.onstart = function () {
-        listening = true; setTip(d.listening);
-        var m = document.getElementById('selMicBtn'); if (m) m.setAttribute('aria-pressed', 'true');
-        var inp = document.getElementById('sechatInput'); if (inp) inp.value = '';
-      };
-      rec.onresult = function (ev) {
-        interimText = '';
-        for (var i = ev.resultIndex; i < ev.results.length; i++) {
-          var r = ev.results[i];
-          if (r.isFinal) finalText += r[0].transcript; else interimText += r[0].transcript;
-        }
-        var inp = document.getElementById('sechatInput');
-        if (inp) inp.value = (finalText + interimText).trim();
-        if (finalText && !interimText) {
-          var text = finalText.trim(); finalText = '';
-          try { rec.stop(); } catch (e) {}
-          if (text) submitText(text);
-        }
-      };
-      rec.onerror = function (ev) {
-        var e = ev && ev.error;
-        if (e === 'not-allowed' || e === 'service-not-allowed' || e === 'audio-capture') setTip(d.denied);
-        else if (e === 'no-speech') setTip(d.nospeech);
-        else if (e === 'aborted') { /* 사용자가 멈춤 */ }
-        else setTip(d.verr);
-        listening = false;
-        var m = document.getElementById('selMicBtn'); if (m) m.setAttribute('aria-pressed', 'false');
-      };
-      rec.onend = function () {
-        listening = false;
-        var m = document.getElementById('selMicBtn'); if (m) m.setAttribute('aria-pressed', 'false');
-        if (document.getElementById('selTip') && document.getElementById('selTip').textContent === d.listening) setTip('');
-      };
-      rec.start();
-    } catch (e) { setTip(d.verr); listening = false; }
+      var send = document.getElementById('sechatSend');
+      if (send) send.click(); else submitText(text);
+    } catch (e) {}
+    voiceAutoSend = false;
+    if (inp) inp.value = '';
+    /* 별이 대답이 끝나면(또는 0.7초 뒤) 다시 자동으로 마이크가 열려 이어서 말할 수 있다 */
+    scheduleResume(V_RESUME);
+  }
+  function scheduleResume(ms) {
+    clearResume();
+    resumeTimer = setTimeout(function () {
+      resumeTimer = null;
+      if (!voiceMode) return;
+      if (!isPanelOpen()) { stopVoice(); return; }
+      if (isTtsSpeaking()) { if (!ttsHold) { ttsHold = true; ttsHoldSince = Date.now(); } return; }
+      startRec();
+    }, ms);
   }
 
   /* 색 명령(‘골드’, ‘파란색’ …) 처리 — 등록된 처리기가 먹으면 패널로 보내지 않는다 */
@@ -438,21 +605,27 @@
     if (send) send.click();
   }
 
-  /* 입력창 Enter / 보내기 클릭 가로채기(캡처 단계) */
+  /* 입력창 Enter / 보내기 클릭 가로채기(캡처 단계) + 직접 전송·패널 닫기 → 대화 모드 즉시 종료 */
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Enter' || ev.isComposing) return;
     var t = ev.target;
     if (t && t.id === 'sechatInput') {
       var text = String(t.value || '').trim();
-      if (text && runCommands(text)) { ev.preventDefault(); ev.stopImmediatePropagation(); var inp = t; inp.value = ''; }
+      if (text && runCommands(text)) { ev.preventDefault(); ev.stopImmediatePropagation(); t.value = ''; voiceResetText(); return; }
+      if (text && !voiceAutoSend) stopVoice();   /* 손님이 직접 전송 → 즉시 종료 */
     }
   }, true);
   document.addEventListener('click', function (ev) {
     var t = ev.target && ev.target.closest ? ev.target.closest('#sechatSend') : null;
-    if (!t) return;
-    var inp = document.getElementById('sechatInput');
-    var text = inp ? String(inp.value || '').trim() : '';
-    if (text && runCommands(text)) { ev.preventDefault(); ev.stopImmediatePropagation(); inp.value = ''; }
+    if (t) {
+      var inp = document.getElementById('sechatInput');
+      var text = inp ? String(inp.value || '').trim() : '';
+      if (text && runCommands(text)) { ev.preventDefault(); ev.stopImmediatePropagation(); inp.value = ''; voiceResetText(); return; }
+      if (text && !voiceAutoSend) stopVoice();   /* 손님이 직접 보내기 → 즉시 종료 */
+      return;
+    }
+    var c = ev.target && ev.target.closest ? ev.target.closest('#sechatPanel .sechat-close, #selBead') : null;
+    if (c && voiceMode) stopVoice();             /* 패널 X · 별이 구슬로 닫기 → 즉시 종료 */
   }, true);
 
   /* ─────────────────────────── 안내·연속성 유지 ─────────────────────────── */
@@ -517,6 +690,7 @@
     patchTalkBanner();
     polishFriends();
     if (panel() && !document.getElementById('selVoice')) { injectVoiceBar(); paintContinuity(); }
+    if (voiceMode && !isPanelOpen()) stopVoice();
     var openNow = isPanelOpen();
     var b = document.getElementById('selBead');
     if (b) b.classList.toggle('is-open', openNow);
@@ -599,6 +773,8 @@
     submit: submitText,
     onCommand: function (fn) { if (typeof fn === 'function') cmdHandlers.push(fn); },
     setTip: setTip,
+    isVoice: function () { return voiceMode; },
+    stopVoice: stopVoice,
     repaint: repaint
   };
 })();
