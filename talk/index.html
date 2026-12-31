@@ -663,7 +663,7 @@
     <p class="pay-gpay-en">Preview free · No auto-billing · Card · PayPal</p>
     <p class="pp-note" id="payPlanNote" data-i18n="payPlanNote"></p>
     <p class="pp-note vat-total" data-i18n="vatTotalNote"></p>
-    <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 접수 -->
+    <!-- 🎁 2027-01-01 — 에볼브 톡 1개월 무료 체험(암호 「친구」) · 유료 고객은 아래 「이미 결제한 주문번호」 접힘 칸 -->
     <div class="paycode" id="payCodeBox">
       <label class="paycode-lb" for="payOrderNo" data-i18n="payCodeLabel"></label>
       <input class="payinp" id="payOrderNo" name="payCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="payCodePh" data-i18n-aria="payCodeLabel">
@@ -793,7 +793,7 @@
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
 <section data-se-support="banner" data-se-source="talk" hidden></section>
 
-<script src="live-i18n.js?v=20270101b"></script>
+<script src="live-i18n.js?v=20270101c"></script>
 <script>
 (function () {
   'use strict';
@@ -1096,7 +1096,7 @@
     if (CLIENT || S.role === 'owner') return;
     if (!friendVipNow()) { openPay(); return; }
     $('payErr').textContent = '';
-    $('payDoneC').textContent = friendTr('vipDoneTalk');
+    $('payDoneC').textContent = t('vipDoneTalk') || friendTr('vipDoneTalk');
     $('payHave').hidden = true;
     var detV = $('payPaidDetails'); if (detV) detV.open = false;
     $('payStep').hidden = false;
@@ -1165,7 +1165,8 @@
       return;
     }
     var isVipCode = !!(window.SEFriend && SEFriend.isFriendCode(raw));
-    if (isVipCode && window.SEFriend && SEFriend.localEnded()) { liveOrderFail('vipEnded'); return; }
+    /* 2027-01-01 · 루나 88 P1 ③ — 에볼브 톡 1개월 무료(암호 「친구」)는 연말 행사 마감(localEnded)과 분리해 서버 /order/verify 판정만 따른다.
+       (유료 상품 /crystal/·/logo/ 의 0원 VIP 게이트는 그대로 localEnded 로 막아 둔다 — 여기 톡 무료 체험만!) */
     if (!isVipCode && !validContact(contact)) {
       liveOrderFail('payContactErr');
       try { $('payContact').focus(); } catch (e) {}
@@ -1198,7 +1199,7 @@
           var detC = $('payPaidDetails'); if (detC) detC.open = false;
           $('payForm').hidden = true;
           $('payDone').hidden = false;
-          $('payDoneC').textContent = isVip ? friendTr('vipDoneTalk') : (t('payDoneToTpl') || '').replace('{contact}', contact).replace('{plan}', payPlanLabel(payPlan));
+          $('payDoneC').textContent = isVip ? (t('vipDoneTalk') || friendTr('vipDoneTalk')) : (t('payDoneToTpl') || '').replace('{contact}', contact).replace('{plan}', payPlanLabel(payPlan));
           paySheetDone(true);
           paintMyLinks();
           updatePayUi();
@@ -2233,7 +2234,7 @@
   }, 0);
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20261231e"></script>
+<script defer src="/config/se-chat.js?v=20270101a"></script>
 <script defer src="/config/se-lounge.js?v=20270101d"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
