@@ -141,7 +141,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   /* ── 상단 헤더: 브랜드 · [📱 앱으로 깔기] · 언어 ── */
   .top{position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px calc(9px + env(safe-area-inset-top,0px)); background:var(--topbar); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line2);}
   /* 2026-12-31 · 뮤즈 P0 4차 — 헤더 바로 위(화면 맨 위 1줄) 0원 행사 배너 */
-  body > .sel-pbanner{ position:relative; z-index:31; margin:6px auto 4px; width:calc(100% - 20px); }
+  body > .sel-pbanner{ position:relative; z-index:31; margin:6px auto 4px; width:calc(100% - 20px); max-width:var(--maxw); }
   .brand{display:inline-flex; align-items:center; gap:8px; min-width:0; text-decoration:none;}
   .mk{flex:0 0 auto; display:inline-flex; width:30px; height:30px; border-radius:10px; background:linear-gradient(145deg,var(--card2),var(--card)); border:1.5px solid var(--brand); color:var(--brand); font-family:Georgia,'Times New Roman',serif; font-size:12px; font-weight:700; align-items:center; justify-content:center; letter-spacing:.01em;}
   .bn{font-size:12.5px; font-weight:850; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}

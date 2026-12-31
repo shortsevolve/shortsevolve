@@ -275,7 +275,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   /* ── 상단 고정 헤더 + 언어 선택기 ── */
   .top{ position: sticky; top: 0; z-index: 40; background: var(--hd-bg); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); border-bottom: 1px solid var(--glass-brd); }
   /* 2026-12-31 · 뮤즈 P0 4차 — 헤더 바로 위(화면 맨 위 1줄) 0원 행사 배너 */
-  body > .sel-pbanner{ position: relative; z-index: 41; margin: 6px auto 4px; width: calc(100% - 20px); }
+  body > .sel-pbanner{ position: relative; z-index: 41; margin: 6px auto 4px; width: calc(100% - 20px); max-width: var(--maxw); }
   .top-row{ max-width: var(--maxw); margin: 0 auto; height: 50px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .brand{ display: flex; align-items: center; gap: 8px; min-width: 0; text-decoration: none; }
   .brand img{ width: 30px; height: 30px; flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.18)); }
