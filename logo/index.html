@@ -535,6 +535,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .lg-cases-ask{margin:10px 0 0; padding:10px; border-radius:14px; border:1px dashed var(--line); background:var(--card2);}
   .lg-cases-ask-q{margin:0 0 8px; font-size:12.5px; line-height:1.5; font-weight:750; color:var(--ink); word-break:keep-all;}
   .lg-cases-note{margin:9px 2px 0; font-size:11px; line-height:1.45; font-weight:650; color:var(--mut); text-align:center; word-break:keep-all;}
+  /* ══ 2027-01-01 · 뮤즈 95→98% 팩 P1-3 — 「📅 매주 금요일 …」 1줄 약속 배지 + Showcase 댓글 수 상시 표시(홈·/crystal/ 과 동일) ══ */
+  .lg-weekly{display:block; margin:8px 0 0; padding:6px 8px; border-radius:11px; background:var(--chip); border:1px solid var(--line); font-size:10px; line-height:1.4; font-weight:800; color:var(--ink); text-align:center; word-break:keep-all;}
+  .lg-cases-count{margin:8px 0 0; font-size:10.5px; line-height:1.45; font-weight:750; color:var(--mut); text-align:center; word-break:keep-all;}
+  .lg-cases-count:empty{display:none;}
   #logoComments{scroll-margin-top:64px;}
   #lgCases{scroll-margin-top:64px;}
 </style>
@@ -634,6 +638,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <section class="lg-cases" id="lgCases" aria-labelledby="lgCasesT">
     <span class="lg-cases-k" data-i18n="showK">SHOWCASE · 실제 완성 사례</span>
     <h2 class="lg-cases-t" id="lgCasesT" data-i18n="showTitle">✨ 실제 완성 사례 Showcase</h2>
+    <p class="lg-weekly" id="lgWeekly" data-i18n="weeklyBadge">📅 매주 금요일 새 업종 템플릿·완성 사례 1건씩 업데이트</p>
     <div class="lg-cases-grid">
       <article class="lg-case">
         <div class="lg-case-media"><img src="/deals/seller/media/poster_motion_logo.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"></div>
@@ -664,6 +669,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <div class="lg-cases-ask">
       <p class="lg-cases-ask-q" data-i18n="showAsk">원하시는 업종을 댓글로 남겨 주시면 맞춤 미리보기 순서를 안내해 드려요.</p>
       <a class="lg-case-btn" id="lgCaseAsk" href="#logoComments" data-i18n="showAskCta">💬 댓글로 업종 남기기 →</a>
+      <p class="lg-cases-count" id="lgCaseCount" role="status" aria-live="polite" data-i18n="showCount0">아직 댓글 0개 — 첫 번째로 업종을 남겨 주세요</p>
     </div>
     <p class="lg-cases-note" data-i18n="showNote">※ 지어낸 후기·별점 없음 — 실제로 완성된 결과물과 라이브 데모만 보여 드립니다.</p>
   </section>
@@ -890,7 +896,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20270101c"></script>
+<script src="/logo/logo-i18n.js?v=20270101d"></script>
 <script>
 (function () {
   'use strict';
@@ -975,7 +981,21 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     paintVip();
     paint3L();
     paintCodeState();
+    paintLgCount();
   }
+
+  /* ══ 2027-01-01 · 뮤즈 95→98% 팩 P1-3 — Showcase 댓글 수: 기본 showCount0 상시 표시 · Worker 실수 오면 그대로 갱신(허위 숫자 0) ══ */
+  var lgCount = -1;
+  function paintLgCount() {
+    var el = $('lgCaseCount'); if (!el) return;
+    var d = t();
+    var txt = lgCount > 0 ? String(d.showCount || '{n}').replace('{n}', String(lgCount)) : (d.showCount0 || '');
+    el.textContent = txt || '아직 댓글 0개 — 첫 번째로 업종을 남겨 주세요';
+  }
+  document.addEventListener('se-comments-count', function (ev) {
+    var dt = ev && ev.detail; if (!dt || dt.page !== 'logo' || !dt.loaded || dt.failed) return;
+    lgCount = Number(dt.total) || 0; paintLgCount();
+  });
 
   /* ── 4색 원형 구슬 테마 ── */
   function applyTheme(th, save) {
@@ -1732,7 +1752,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20270101b"></script>
-<script defer src="/config/se-lounge.js?v=20270101f"></script>
+<script defer src="/config/se-lounge.js?v=20270101g"></script>
 <script defer src="/config/se-grandopen.js?v=20270101a"></script>
 <script defer src="/config/se-logo-studio.js?v=20270101a"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>

@@ -207,7 +207,7 @@
     '.sel-hbanner{display:block;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#FFF3CE,#FFE29A);color:#5B4408;font:800 13px/1.45 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;text-decoration:none;text-align:center;word-break:keep-all;box-shadow:0 6px 18px rgba(120,90,10,.16);border:1px solid rgba(190,150,40,.35)}',
     '.sel-hbanner:active{transform:scale(.99)}',
     /* ── 2026-12-31 · 뮤즈 P0 3차 — /crystal/ · /talk/ · /logo/ 첫 화면 상단 얇은 0원 행사 배너 ── */
-    '.sel-pbanner{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0 0 8px;padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,#FFF3CE,#FFE29A);color:#5B4408;font:800 12px/1.35 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;text-decoration:none;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all;box-shadow:0 4px 12px rgba(120,90,10,.16);border:1px solid rgba(190,150,40,.42)}',
+    '.sel-pbanner{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0 0 8px;padding:8px 14px;border-radius:16px;background:linear-gradient(135deg,#FFF3CE,#FFE29A);color:#5B4408;font:800 12px/1.4 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;text-decoration:none;text-align:center;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;box-shadow:0 4px 12px rgba(120,90,10,.16);border:1px solid rgba(190,150,40,.42)}',
     '.sel-pbanner:active{transform:scale(.99)}',
     'main.wrap > .sel-pbanner{margin:8px 12px 2px;width:calc(100% - 24px)}',
     '#app > .sel-pbanner{margin:6px auto 4px;width:calc(100% - 20px);flex:0 0 auto}',
