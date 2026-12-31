@@ -1172,10 +1172,11 @@
   function ensureCdCells() {
     if (cdCellsMade) return;
     var box = $('cdBox'); if (!box) return;
-    box.innerHTML = '<div class="cell"><b id="cdD">0</b><span data-i18n="cdD"></span></div>' +
-      '<div class="cell"><b id="cdH">00</b><span data-i18n="cdH"></span></div>' +
-      '<div class="cell"><b id="cdM">00</b><span data-i18n="cdM"></span></div>' +
-      '<div class="cell"><b id="cdS">00</b><span data-i18n="cdS"></span></div>';
+    /* 빈 <b>로 만들고 tick()이 바로 숫자를 채운다 — 정적 HTML/스크립트 어디에도 「00:00:00」 문자열이 남지 않게 */
+    box.innerHTML = '<div class="cell"><b id="cdD"></b><span data-i18n="cdD"></span></div>' +
+      '<div class="cell"><b id="cdH"></b><span data-i18n="cdH"></span></div>' +
+      '<div class="cell"><b id="cdM"></b><span data-i18n="cdM"></span></div>' +
+      '<div class="cell"><b id="cdS"></b><span data-i18n="cdS"></span></div>';
     var sp = box.querySelectorAll('span[data-i18n]');
     for (var i = 0; i < sp.length; i++) sp[i].textContent = tr(sp[i].getAttribute('data-i18n'));
     cdCellsMade = true;
