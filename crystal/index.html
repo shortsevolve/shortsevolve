@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101b">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101u"></script>
+<script src="/crystal/crystal-i18n.js?v=20270101v"></script>
 <script src="/crystal/crystal-wizard-i18n.js?v=20270101f"></script>
 <script>
 /* PWA — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록 버전을 붙인 서비스 워커를 등록 */
@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270101w', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270101x', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -696,6 +696,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .stat-krw{ display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:8px 14px; border-radius:999px; border:0; background:var(--r-grad); color:#fff; font-size:13px; font-weight:850; line-height:1.3; text-align:center; text-decoration:none; word-break:keep-all; box-shadow:0 10px 22px rgba(30,75,224,.26); }
   .stat-gpay-en{ display:block; margin:2px 0 0; font-size:10px; line-height:1.35; font-weight:650; color:var(--r-muted); letter-spacing:.01em; text-align:center; }
   .pay-trust{ display:block; margin:2px 0 0; font-size:10.5px; line-height:1.4; font-weight:800; color:#0B6B45; text-align:center; word-break:keep-all; }
+  .keep-note{ display:block; margin:3px 0 0; font-size:10px; line-height:1.45; font-weight:650; color:var(--r-muted); text-align:center; word-break:keep-all; }
+  #priceModal .keep-note{ text-align:start; }
 
   /* ── 왜 11,000원 크리스탈 명함인가요? (접힘 안내) ── */
   details.why{ width:100%; border-radius:20px; padding:12px 12px 10px; border:1px solid var(--r-line); background:#fff; text-align:start; box-shadow:0 6px 16px rgba(16,42,120,.05); }
@@ -1527,6 +1529,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <li data-w="l3"></li>
     </ul>
     <p class="trust"><span class="tk" aria-hidden="true">✓</span><span data-w="trust"></span></p>
+    <p class="keep-note" data-i18n="keepNote"></p>
     <p class="paylogos" aria-label="Payment methods"><span id="npLogo">네이버페이</span><span>Visa</span><span>Master</span><span>PayPal</span><span>Apple Pay</span></p>
 
     <section class="statcard" id="crystalStat" aria-label="Crystal guide">
@@ -1538,6 +1541,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       </div>
       <p class="stat-gpay-en" data-i18n="gpayAlt"></p>
       <p class="pay-trust" data-i18n="payTrust"></p>
+      <p class="keep-note" data-i18n="keepNote"></p>
     </section>
 
     <button type="button" class="rcta" data-start><span data-w="cta"></span></button>
@@ -1878,6 +1882,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <div class="paybox" id="w15Pay">
       <p class="paynote" style="margin-top:0" data-i18n="priceLinkNote"></p>
       <p class="paynote" data-w="trust"></p>
+      <p class="keep-note" data-i18n="keepNote"></p>
       <div class="paybox-row">
         <a class="sact" id="w15Single" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer"><span data-w="payKrw"></span></a>
         <a class="up-kit" id="w15Kit" href="https://smartstore.naver.com/shortsevolve/products/13988464773" target="_blank" rel="noopener noreferrer"><span data-w="upKit"></span></a>
@@ -1894,6 +1899,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <p class="paynote" style="margin-top:0" data-i18n="priceLinkNote"></p>
       <button type="button" class="rcta" id="wSaveBtn"><span data-i18n="saveBtn"></span></button>
       <p class="paynote" data-w="payNote"></p>
+      <p class="keep-note" data-i18n="keepNote"></p>
       <a class="rcta rpay-krw" id="wPayKrw" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer"><span data-w="payKrw"></span></a>
       <a class="rpay-g" id="wPayGlobal" href="https://www.paypal.com/ncp/payment/8G6RLEG6UMGJ8" target="_blank" rel="noopener"><span data-i18n="globalPay"></span></a>
       <button type="button" class="wpaid" id="wHavePaid"><span data-w="havePaid"></span></button>
@@ -2155,6 +2161,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <div class="price-row" id="priceRowLogo"><div class="price-l"><span class="price-em" aria-hidden="true">🎬</span><div><div class="price-name" data-i18n="priceP3"></div><div class="price-note" data-i18n="priceP3Note"></div></div></div><div class="price-val" data-i18n="priceP3Val"></div></div>
     </div>
     <p class="price-link" data-i18n="priceLinkNote"></p>
+    <p class="keep-note" data-i18n="keepNote"></p>
     <p class="terms-line" data-i18n="termsLine"></p>
     <p class="terms-line" data-i18n="vatTotalNote"></p>
     <button type="button" class="btn-solid info-cta" id="priceCta" data-i18n="stepsCta"></button>
