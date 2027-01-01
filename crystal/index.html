@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270101m', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270101n', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -1091,10 +1091,227 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .paybox-row .sact{ min-height:52px; font-size:13.5px; border-color:var(--sap); color:var(--sap-deep); }
   .paybox-row .up-kit{ margin-top:0; }
 
+  /* ══════════════════════════════════════════════════════════════════════
+     2027-01-01 · 💎 /crystal/ 첫 화면 — 풀스크린 엣지 투 엣지 Hero (fsView DNA)
+     · 좌·우·위·아래 흰 여백 0 — 첫 화면 전체가 한 장의 투명 크리스탈 명함
+     · 위 2/3 = 빛·로고·회사·이름·직함·한 줄 소개 / 아래 1/3 = 유리 버튼 5 + 링크 8 (4×2)
+     · 상단 바(Crystal + 구슬 + ✨한화면 + 언어)는 무대 안 반투명 유리 영역
+     ══════════════════════════════════════════════════════════════════════ */
+  main.home-rwrap{ max-width:none; margin:0; padding:0 0 calc(34px + env(safe-area-inset-bottom)); }
+  .home-rwrap .land{ max-width: var(--maxw); margin:0 auto; padding: 0 16px; }
+  .home-rwrap .hero-copy{ margin-top: 14px; }
+  .home-rwrap .land .sel-pbanner{ margin: 2px 0 0; padding: 9px 12px; border-radius: 16px; box-shadow: 0 8px 20px rgba(30,75,224,.20); }
+  .hero{ display:block; width:100%; margin:0; padding:0; gap:0; }
+  .hero .hero-stage.card-stagebg{ position:relative; display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; width:100%; max-width:none; min-height:100svh; min-height:100dvh; margin:0; padding:0; gap:0; border-radius:0; overflow:hidden; box-shadow:none; }
+  .hero .hero-stage.card-stagebg > *{ position:relative; z-index:1; }
+  .hero .hero-stage.card-stagebg > .rtop{ position:relative; top:auto; z-index:6; flex:none; }
+  .hero .hero-stage.card-stagebg > .fsx-bg{ position:absolute; z-index:0; }
+
+  /* ── 무대 안 유리 상단 바 — 테마별 글자·유리색 ── */
+  .hero-stage[data-ctheme="crystal"], .hero-stage[data-ctheme="deep"]{ --hd-ink:#F5FAFF; --hd-ink2:rgba(230,240,255,.84); --hd-bg:rgba(255,255,255,.075); --hd-brd:rgba(255,255,255,.16); --hd-chip:rgba(255,255,255,.12); --hd-chip-brd:rgba(255,255,255,.30); }
+  .hero-stage[data-ctheme="cream"]{ --hd-ink:#2B2113; --hd-ink2:rgba(90,74,46,.9); --hd-bg:rgba(255,255,255,.30); --hd-brd:rgba(255,255,255,.55); --hd-chip:rgba(255,255,255,.48); --hd-chip-brd:rgba(255,255,255,.85); }
+  .hero-stage[data-ctheme="pink"]{ --hd-ink:#3B1F2B; --hd-ink2:rgba(107,67,84,.9); --hd-bg:rgba(255,255,255,.30); --hd-brd:rgba(255,255,255,.60); --hd-chip:rgba(255,255,255,.52); --hd-chip-brd:rgba(255,255,255,.88); }
+  .hero-stage[data-ctheme="light"]{ --hd-ink:#0B2A22; --hd-ink2:rgba(51,87,76,.9); --hd-bg:rgba(255,255,255,.36); --hd-brd:rgba(255,255,255,.65); --hd-chip:rgba(255,255,255,.6); --hd-chip-brd:rgba(255,255,255,.9); }
+  .hero-stage > .rtop{ position:relative; top:auto; z-index:6; flex:none; background: var(--hd-bg, rgba(255,255,255,.08)); border-bottom:1px solid var(--hd-brd, rgba(255,255,255,.18)); color: var(--hd-ink, #F5FAFF); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); }
+  .hero-stage > .rtop .rtop-in{ max-width:none; min-height:46px; padding: calc(3px + env(safe-area-inset-top)) 10px 3px; gap:6px; }
+  .hero-stage > .rtop .rtop-home{ gap:6px; }
+  .hero-stage > .rtop .rbrand{ color: var(--hd-ink); min-height:38px; margin-inline-end: 10px; }
+  .hero-stage > .rtop .rbrand b{ color: var(--hd-ink); }
+  .hero-stage > .rtop .rbrand img{ filter: drop-shadow(0 2px 6px rgba(0,0,0,.28)); }
+  .hero-stage > .rtop .langsel-top{ background: var(--hd-chip, rgba(255,255,255,.14)); color: var(--hd-ink, #F5FAFF); border-color: var(--hd-chip-brd, rgba(255,255,255,.34)); height:36px; }
+  .hero-stage > .rtop .langsel-top option{ color:#0B1438; background:#fff; }
+  .hero-stage > .rtop .orb-btn{ flex:0 1 32px; min-width:0; height:36px; }
+  .hero-stage > .rtop .orb-btn .orb-dot{ width:20px; height:20px; }
+  .hero-stage > .rtop .rtop-in{ gap:4px; }
+  .hero-stage > .rtop .rtop-home{ gap:4px; }
+
+  /* ── ✨ 한화면 ↔ 카드 전환 알약 (홈에서만) ── */
+  .fs-pill{ display:none; flex:none; align-items:center; justify-content:center; gap:3px; height:34px; padding:0 10px; border-radius:999px; border:1.5px solid var(--hd-chip-brd, rgba(255,255,255,.4)); background: var(--hd-chip, rgba(255,255,255,.14)); color: var(--hd-ink, #F5FAFF); font-family:inherit; font-size:11.5px; font-weight:850; line-height:1; white-space:nowrap; cursor:pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.28); }
+  body:not(.mode-wiz):not(.mode-card) .fs-pill{ display:inline-flex; }
+  .fs-pill:active{ transform: scale(.96); }
+  .fs-pill[aria-pressed="true"]{ background: linear-gradient(135deg, rgba(160,240,255,.96), rgba(196,176,255,.96)); color:#04122B; border-color: rgba(255,255,255,.85); box-shadow: 0 4px 14px rgba(124,235,255,.45), inset 0 1px 0 rgba(255,255,255,.75); }
+  .fs-pill span[aria-hidden]{ font-size:11px; line-height:1; }
+
+  /* ── Hero 한화면(fsView) — 화면 끝까지 100% 밀착 ── */
+  .hero .hero-stage.is-hfs{ background:#02040F; --hero-top:46px; }
+  .hero .hero-stage.card-stagebg.is-hfs > .card-scope.fsx.hero-fs{ position:absolute; inset:0; z-index:1; }
+  .hero .card-scope.fsx.hero-fs{ flex:1 1 auto; position:relative; width:100%; max-width:none; min-height:0; margin:0; border-radius:0; border:0; box-shadow:none; background:transparent; }
+  .hero .card-scope.fsx.hero-fs .fsx-in{ flex:1 1 auto; min-height:0; justify-content:flex-start; gap:0; padding: calc(var(--hero-top, 46px) + 6px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom)); }
+  .hero .card-scope.fsx.hero-fs .fsx-bg{ border-radius:0; }
+  .hero .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-veil{ background: linear-gradient(180deg, rgba(2,4,15,.16) 0%, rgba(4,8,28,.04) 30%, rgba(5,10,34,.52) 100%); }
+  .hero .card-scope.fsx.hero-fs .fsx-bg .fsx-aur, .hero .card-scope.fsx.hero-fs .fsx-bg .fsx-stars{ display:none; }
+  .hero .card-scope.fsx.hero-fs .fsx-stars{ display:block; position:absolute; inset:0; pointer-events:none; opacity:.85;
+    background-image:
+      radial-gradient(1.1px 1.1px at 22px 34px, #FFFFFF 50%, transparent 52%),
+      radial-gradient(1px 1px at 96px 128px, #D7F3FF 50%, transparent 52%),
+      radial-gradient(1.4px 1.4px at 152px 60px, #FFFFFF 50%, transparent 52%),
+      radial-gradient(.9px .9px at 58px 186px, #C7D4FF 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 188px 214px, #FFFFFF 50%, transparent 52%);
+    background-size: 230px 230px, 170px 170px, 290px 290px, 210px 210px, 260px 260px; }
+  .hero .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-aur, .hero .card-scope.fsx.hero-fs[data-ctheme="deep"] .fsx-aur{ display:block; position:absolute; left:-30%; right:-30%; top:-16%; height:44%; pointer-events:none;
+    background: linear-gradient(100deg, transparent 6%, rgba(46,220,200,.30) 24%, rgba(86,140,255,.28) 42%, rgba(140,100,255,.26) 60%, rgba(235,110,210,.20) 78%, transparent 96%);
+    filter: blur(46px); opacity:.72; transform: rotate(-7deg); mix-blend-mode: screen; animation: auroraDrift 18s ease-in-out infinite alternate; }
+  @keyframes auroraDrift{ to{ transform: rotate(-3deg) translateY(18px) scaleX(1.05); } }
+  @media (prefers-reduced-motion: reduce){ .hero .card-scope.fsx.hero-fs .fsx-aur{ animation:none; } }
+
+  /* 테마별 풀스크린 무대 빛 (크리스탈 밤하늘 · 샴페인 골드 · 로즈 · 에메랄드) */
+  .hero .card-scope.fsx.hero-fs[data-ctheme="crystal"]{ background:
+      radial-gradient(120% 70% at 50% -18%, rgba(96,170,255,.24), transparent 58%),
+      radial-gradient(78% 52% at 92% 4%, rgba(120,96,255,.28), transparent 64%),
+      radial-gradient(70% 50% at 4% 30%, rgba(30,200,180,.20), transparent 64%),
+      radial-gradient(86% 56% at 78% 114%, rgba(190,80,205,.24), transparent 66%),
+      linear-gradient(178deg, #02040F 0%, #060B26 40%, #0A0E33 72%, #0C0C30 100%); }
+  .hero .card-scope.fsx.hero-fs[data-ctheme="deep"]{ background:
+      radial-gradient(120% 70% at 50% -18%, rgba(30,200,150,.24), transparent 58%),
+      radial-gradient(78% 52% at 92% 4%, rgba(229,199,107,.20), transparent 64%),
+      radial-gradient(70% 50% at 4% 30%, rgba(14,120,100,.32), transparent 64%),
+      linear-gradient(175deg, #021410 0%, #06382C 48%, #0A4E42 100%); }
+  .hero .card-scope.fsx.hero-fs[data-ctheme="cream"]{ background:
+      radial-gradient(120% 70% at 50% -18%, rgba(255,255,255,.55), transparent 58%),
+      radial-gradient(78% 52% at 92% 4%, rgba(240,210,130,.55), transparent 64%),
+      radial-gradient(70% 50% at 4% 30%, rgba(255,235,180,.50), transparent 64%),
+      linear-gradient(175deg, #FBF4E3 0%, #F4E2B4 52%, #E4C47C 100%); }
+  .hero .card-scope.fsx.hero-fs[data-ctheme="pink"]{ background:
+      radial-gradient(120% 70% at 50% -18%, rgba(255,255,255,.60), transparent 58%),
+      radial-gradient(78% 52% at 92% 4%, rgba(246,169,198,.55), transparent 64%),
+      radial-gradient(70% 50% at 4% 30%, rgba(233,184,240,.50), transparent 64%),
+      linear-gradient(175deg, #FDF2F6 0%, #F8D3E4 52%, #E7B9EC 100%); }
+  .hero .card-scope.fsx.hero-fs[data-ctheme="light"]{ background:
+      radial-gradient(120% 70% at 50% -18%, rgba(255,255,255,.65), transparent 58%),
+      radial-gradient(78% 52% at 92% 4%, rgba(99,221,180,.45), transparent 64%),
+      linear-gradient(175deg, #EAF8F1 0%, #D6ECF5 100%); }
+  .hero .card-scope.fsx.hero-fs[data-ctheme="cream"] .fsx-stars, .hero .card-scope.fsx.hero-fs[data-ctheme="pink"] .fsx-stars, .hero .card-scope.fsx.hero-fs[data-ctheme="light"] .fsx-stars{ display:none; }
+
+  /* ── 위계: 로고(먼저) → 회사 → 이름 → 직함 → 한 줄 소개 (이름 뒤 겹침 0) ── */
+  .hero .card-scope.fsx.hero-fs .fsx-wm{ order:-1; flex:0 0 auto; position:relative; width:66px; height:66px; min-height:0; margin: 3px auto 6px; padding:0; overflow:visible; border-radius:20px; display:grid; place-items:center; cursor:zoom-in;
+    background: linear-gradient(150deg, var(--glass), var(--glass-2)); border:1px solid var(--glass-brd);
+    box-shadow: 0 12px 28px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.82), 0 0 26px var(--glow); }
+  .hero .card-scope.fsx.hero-fs[data-ctheme="cream"] .fsx-wm, .hero .card-scope.fsx.hero-fs[data-ctheme="pink"] .fsx-wm, .hero .card-scope.fsx.hero-fs[data-ctheme="light"] .fsx-wm{ box-shadow: 0 12px 26px rgba(90,60,20,.18), inset 0 1px 0 rgba(255,255,255,.95), 0 0 22px var(--glow); }
+  .hero .card-scope.fsx.hero-fs .fsx-wm img{ width:54px; height:54px; max-width:none; max-height:none; opacity:1; filter: drop-shadow(0 4px 10px rgba(0,0,0,.28)); }
+  .hero .card-scope.fsx.hero-fs .fsx-wm::before{ content:''; position:absolute; left:50%; top:50%; width:min(96vw, 460px); aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none; z-index:-1;
+    background: radial-gradient(circle, rgba(140,235,255,.24) 0%, rgba(120,150,255,.12) 34%, transparent 66%); filter: blur(4px); animation: fsHalo 6s ease-in-out infinite alternate; }
+  .hero .card-scope.fsx.hero-fs .fsx-wm::after{ content:''; position:absolute; left:50%; top:50%; width:min(72vw, 340px); aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; z-index:-1; opacity:.5;
+    background: conic-gradient(from 0deg, transparent 0 12%, rgba(120,235,255,.38) 22%, transparent 34%, rgba(190,140,255,.32) 54%, transparent 68%, rgba(255,160,230,.26) 86%, transparent 100%);
+    -webkit-mask: radial-gradient(circle, transparent 46%, #000 50%, #000 53%, transparent 58%); mask: radial-gradient(circle, transparent 46%, #000 50%, #000 53%, transparent 58%);
+    animation: fsSwirl 18s linear infinite; }
+  @keyframes fsHalo{ from{ opacity:.72; transform:translate(-50%,-50%) scale(.96); } to{ opacity:1; transform:translate(-50%,-50%) scale(1.07); } }
+  @keyframes fsSwirl{ to{ transform:translate(-50%,-50%) rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce){ .hero .card-scope.fsx.hero-fs .fsx-wm::before, .hero .card-scope.fsx.hero-fs .fsx-wm::after{ animation:none; } }
+  .hero .card-scope.fsx.hero-fs .fsx-id{ padding: 0 6px; }
+  .hero .card-scope.fsx.hero-fs .fsx-org{ font-size:11px; letter-spacing:.18em; }
+  .hero .card-scope.fsx.hero-fs .fsx-name{ font-size:37px; margin:3px 0 1px; }
+  .hero .card-scope.fsx.hero-fs .fsx-role{ font-size:14.5px; }
+  .hero .card-scope.fsx.hero-fs .fsx-tag{ font-size:13px; margin:6px auto 0; max-width:300px; }
+
+  /* ── 아래 1/3: 얇고 투명한 크리스탈 유리 5버튼 + 4×2 링크 8개 (통일 스타일) ── */
+  .hero .card-scope.fsx.hero-fs .fsx-bottom{ margin-top:auto; gap:6px; }
+  .hero .card-scope.fsx.hero-fs .fsx-acts{ gap:5px; }
+  .hero .card-scope.fsx.hero-fs .fsx-act{ min-height:52px; padding:5px 2px 4px; gap:3px; border-radius:15px; font-size:10.5px; }
+  .hero .card-scope.fsx.hero-fs .fsx-act .fic{ width:25px; height:25px; }
+  .hero .card-scope.fsx.hero-fs .fsx-act .fic .ic{ width:14px; height:14px; }
+  .hero .card-scope.fsx.hero-fs .fsx-links{ gap:5px; }
+  .hero .card-scope.fsx.hero-fs .fsx-link{ min-height:54px; padding:5px 2px 4px; gap:3px; border-radius:15px; }
+  .hero .card-scope.fsx.hero-fs .fsx-link .fs-lic.hic{ width:25px; height:25px; border-radius:8px; }
+  .hero .card-scope.fsx.hero-fs .fsx-link .fs-lic.hic .ic{ width:14px; height:14px; }
+  .hero .card-scope.fsx.hero-fs .fsx-lt{ font-size:10.5px; letter-spacing:-.01em; text-overflow:clip; }
+
+  /* 31693 스타일 — 얇은 투명 유리 + 1px 빛 하이라이트 테두리 + 부드러운 그림자 (모든 fsx 타일 공통) */
+  .card-scope.fsx .fsx-act, .card-scope.fsx .fsx-link{ background: var(--fs-tile-bg); border:1px solid var(--fs-tile-brd);
+    -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+    box-shadow: 0 8px 20px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.06); }
+  .card-scope.fsx .fsx-act .fic{ background: rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.20); color: var(--accent); }
+  .card-scope.fsx .fsx-act[data-act="call"] .fic{ background: linear-gradient(135deg, #B4EEFF 0%, #7E9CFF 100%); border-color: rgba(255,255,255,.55); color:#06206B; }
+  .card-scope.fsx[data-ctheme="cream"] .fsx-act .fic, .card-scope.fsx[data-ctheme="pink"] .fsx-act .fic, .card-scope.fsx[data-ctheme="light"] .fsx-act .fic{ background: rgba(255,255,255,.72); border-color: rgba(255,255,255,.9); }
+  .card-scope.fsx[data-ctheme="cream"] .fsx-act[data-act="call"] .fic, .card-scope.fsx[data-ctheme="pink"] .fsx-act[data-act="call"] .fic, .card-scope.fsx[data-ctheme="light"] .fsx-act[data-act="call"] .fic{ background: linear-gradient(135deg, #3B6BFF, #8DEBFF); color:#fff; }
+  .card-scope.fsx[data-ctheme="cream"] .fsx-act, .card-scope.fsx[data-ctheme="cream"] .fsx-link, .card-scope.fsx[data-ctheme="pink"] .fsx-act, .card-scope.fsx[data-ctheme="pink"] .fsx-link, .card-scope.fsx[data-ctheme="light"] .fsx-act, .card-scope.fsx[data-ctheme="light"] .fsx-link{ box-shadow: 0 8px 18px rgba(100,70,30,.14), inset 0 1px 0 rgba(255,255,255,.85); }
+  .card-scope.fsx .fsx-lt{ text-overflow:clip; }
+
+  /* 카드 ↔ 한화면 전환(카드 모드) — 무대 안에 카드가 중앙에 예쁘게 */
+  .hero .hero-stage.card-stagebg:not(.is-hfs){ justify-content:center; gap:12px; padding:16px 12px 20px; }
+  .hero .hero-stage.card-stagebg:not(.is-hfs) .card-scope{ width:100%; max-width:400px; }
+  .hero .hero-stage.card-stagebg:not(.is-hfs) .hub-slot{ width:100%; max-width:400px; margin:0 auto; }
+  .hero .hero-stage.card-stagebg:not(.is-hfs) .hub-slot:empty{ display:none; }
+
+  /* ── 데스크톱: 중앙 폰 비율 카드(둥근 테두리) ── */
+  @media (min-width: 700px){
+    main.home-rwrap{ padding: 16px 16px 40px; }
+    .home-rwrap .land{ padding: 0 4px; }
+    .hero{ max-width: 440px; margin: 0 auto; }
+    .hero .hero-stage.card-stagebg{ min-height: min(880px, calc(100dvh - 40px)); border-radius: 34px; box-shadow: 0 26px 70px rgba(10,20,70,.35), inset 0 1px 0 rgba(255,255,255,.2); }
+    .hero .card-scope.fsx.hero-fs{ border-radius: 34px; }
+  }
+
+  /* ── 아주 짧은 화면(높이 ≤640px): 실폰 322×600 한 화면에 전부 ── */
+  @media (max-height: 640px){
+    .hero .hero-stage.is-hfs{ --hero-top:40px; }
+    .hero .card-scope.fsx.hero-fs .fsx-in{ padding-top: calc(var(--hero-top, 40px) + 3px + env(safe-area-inset-top)); padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+    .hero .card-scope.fsx.hero-fs .fsx-wm{ width:54px; height:54px; border-radius:17px; margin:0 auto 4px; }
+    .hero .card-scope.fsx.hero-fs .fsx-wm img{ width:44px; height:44px; }
+    .hero .card-scope.fsx.hero-fs .fsx-org{ font-size:10px; }
+    .hero .card-scope.fsx.hero-fs .fsx-name{ font-size:30px; margin:1px 0 0; }
+    .hero .card-scope.fsx.hero-fs .fsx-role{ font-size:12.5px; }
+    .hero .card-scope.fsx.hero-fs .fsx-tag{ font-size:11.5px; margin-top:4px; }
+    .hero .card-scope.fsx.hero-fs .fsx-bottom{ gap:5px; }
+    .hero .card-scope.fsx.hero-fs .fsx-act{ min-height:46px; }
+    .hero .card-scope.fsx.hero-fs .fsx-link{ min-height:46px; }
+    .hero .card-scope.fsx.hero-fs .fsx-lt, .hero .card-scope.fsx.hero-fs .fsx-act > span:last-child{ font-size:9.5px; }
+    .hero-stage > .rtop .rtop-in{ min-height:40px; }
+  }
+
+  /* ── 좁은 폰(≤340px): 실폰 인앱 322px에서도 Crystal·구슬·토글·언어 한 줄 ── */
+  @media (max-width: 340px){
+    .hero-stage > .rtop .rtop-in{ padding-left:8px; padding-right:8px; gap:4px; }
+    .hero-stage > .rtop .rtop-home{ gap:3px; }
+    .hero-stage > .rtop .rbrand{ gap:4px; min-height:36px; margin-inline-end:8px; }
+    .hero-stage > .rtop .rbrand img{ width:21px; height:21px; }
+    .hero-stage > .rtop .rbrand b{ font-size:12px; letter-spacing:0; }
+    .hero-stage > .rtop .orb-btn{ flex:0 1 28px; min-width:21px; height:34px; }
+    .hero-stage > .rtop .orb-btn .orb-dot{ width:18px; height:18px; }
+    .hero-stage > .rtop .langsel-top{ max-width:66px; height:34px; font-size:10.5px; padding:0 3px; }
+    .fs-pill{ height:30px; padding:0 7px; font-size:10px; gap:2px; }
+    .fs-pill span[aria-hidden]{ font-size:10px; }
+    .hero .card-scope.fsx.hero-fs .fsx-in{ padding-left:9px; padding-right:9px; }
+    .hero .card-scope.fsx.hero-fs .fsx-name{ font-size:31px; }
+    .hero .card-scope.fsx.hero-fs .fsx-lt{ font-size:9.8px; }
+    .hero .card-scope.fsx.hero-fs .fsx-act > span:last-child{ font-size:9.8px; }
+    .hero .card-scope.fsx.hero-fs .fsx-links{ gap:4px; }
+    .hero .card-scope.fsx.hero-fs .fsx-acts{ gap:4px; }
+  }
+
+  /* ══ 로고 터치 → 진짜 풀스크린(100vw × 100dvh) 확대 + 빛 방사 ══ */
+  .lfs{ position:fixed; inset:0; width:100vw; height:100dvh; z-index:9999; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); margin:0; cursor:zoom-out; text-align:center; -webkit-tap-highlight-color:transparent; }
+  .lfs[hidden]{ display:none !important; }
+  .lfs[data-ctheme="crystal"]{ color:#F5FAFF; background: radial-gradient(120% 82% at 50% 42%, #24388F 0%, #0B1650 44%, #02040F 100%); }
+  .lfs[data-ctheme="deep"]{ color:#EFFBF6; background: radial-gradient(120% 82% at 50% 42%, #0E6B52 0%, #06382C 46%, #021410 100%); }
+  .lfs[data-ctheme="cream"]{ color:#2B2113; background: radial-gradient(120% 82% at 50% 42%, #FFFDF4 0%, #F3DEA6 50%, #D9B25A 100%); }
+  .lfs[data-ctheme="pink"]{ color:#3B1F2B; background: radial-gradient(120% 82% at 50% 42%, #FFF7FB 0%, #F6BBD5 50%, #D9A6EC 100%); }
+  .lfs[data-ctheme="light"]{ color:#0B2A22; background: radial-gradient(120% 82% at 50% 42%, #F4FBF8 0%, #C6ECFF 55%, #9FD9C2 100%); }
+  .lfs-bg{ position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .lfs-burst{ position:absolute; left:50%; top:44%; width:min(160vmax, 1500px); aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; opacity:.85;
+    background: conic-gradient(from 0deg, transparent 0 5deg, rgba(125,235,255,.20) 7deg, transparent 12deg, transparent 34deg, rgba(190,140,255,.18) 37deg, transparent 44deg, transparent 66deg, rgba(255,160,230,.15) 69deg, transparent 76deg, transparent 100deg, rgba(125,235,255,.16) 103deg, transparent 110deg, transparent 140deg, rgba(160,190,255,.15) 144deg, transparent 152deg, transparent 200deg, rgba(190,140,255,.14) 204deg, transparent 212deg, transparent 250deg, rgba(125,235,255,.18) 254deg, transparent 262deg, transparent 300deg, rgba(255,170,230,.14) 304deg, transparent 312deg, transparent 360deg);
+    -webkit-mask: radial-gradient(circle, transparent 6%, #000 18%, #000 46%, transparent 72%); mask: radial-gradient(circle, transparent 6%, #000 18%, #000 46%, transparent 72%);
+    animation: lfsSpin 26s linear infinite, lfsBreathe 4.2s ease-in-out infinite alternate; }
+  .lfs-ring{ position:absolute; left:50%; top:44%; width:min(72vmin, 360px); aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%;
+    background: radial-gradient(circle, rgba(140,235,255,.34) 0%, rgba(120,150,255,.14) 42%, transparent 68%); filter: blur(2px); animation: lfsPulse 3.4s ease-in-out infinite alternate; }
+  .lfs-ring.r2{ width:min(94vmin, 520px); background: radial-gradient(circle, transparent 40%, rgba(150,210,255,.16) 52%, transparent 70%); animation-duration: 5s; }
+  @keyframes lfsSpin{ to{ transform:translate(-50%,-50%) rotate(360deg); } }
+  @keyframes lfsBreathe{ from{ opacity:.6; } to{ opacity:1; } }
+  @keyframes lfsPulse{ from{ opacity:.7; transform:translate(-50%,-50%) scale(.92); } to{ opacity:1; transform:translate(-50%,-50%) scale(1.10); } }
+  .lfs-art{ position:relative; z-index:1; width:min(86vw, 420px); aspect-ratio:1; display:grid; place-items:center; animation: lfsPop .52s cubic-bezier(.2,.86,.24,1.08) both; }
+  .lfs-art img{ width:100%; height:100%; object-fit:contain; display:block; filter: drop-shadow(0 0 38px rgba(120,220,255,.6)) drop-shadow(0 24px 50px rgba(0,0,0,.5)); }
+  .lfs-art video{ width:100%; height:100%; object-fit:cover; border-radius:26px; display:block; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .lfs-art .initials{ font-size: clamp(72px, 26vw, 140px); font-weight:900; letter-spacing:-.02em; line-height:1; }
+  .lfs[data-ctheme="cream"] .lfs-art img, .lfs[data-ctheme="pink"] .lfs-art img, .lfs[data-ctheme="light"] .lfs-art img{ filter: drop-shadow(0 16px 36px rgba(80,50,20,.28)); }
+  @keyframes lfsPop{ from{ transform: scale(.18); opacity:.2; } to{ transform: scale(1); opacity:1; } }
+  .lfs-cap{ position:relative; z-index:1; margin:0; font-size:15px; font-weight:850; letter-spacing:.01em; word-break:keep-all; }
+  .lfs-hint{ position:relative; z-index:1; margin:0; font-size:12px; font-weight:700; opacity:.78; word-break:keep-all; }
+  .lfs-close{ position:absolute; z-index:2; top: calc(12px + env(safe-area-inset-top)); right:12px; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.14); color:inherit; font-family:inherit; font-size:17px; font-weight:800; line-height:1; display:grid; place-items:center; cursor:pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .lfs-close:active{ transform: scale(.94); }
+  @media (prefers-reduced-motion: reduce){ .lfs-burst, .lfs-ring{ animation:none; } }
+
 </style>
 </head>
 <body>
-<a class="sel-pbanner" id="selPageBanner" href="#mkBar" data-go-keep="1">🎉 2027 새해 그랜드 오픈 · 미리보기 무료 · 에볼브 톡 1개월 무료(암호 「친구」) · 선착순 100명 · 1월 7일까지 →</a>
 <div class="r-bg" aria-hidden="true"></div>
 
 <header class="rtop" id="rtop">
@@ -1107,6 +1324,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         <button type="button" class="orb-btn" data-th="pink" aria-pressed="false" aria-label="로즈 쿼츠"><i class="orb-dot orb-pink" aria-hidden="true"></i></button>
         <button type="button" class="orb-btn" data-th="deep" aria-pressed="false" aria-label="에메랄드"><i class="orb-dot orb-deep" aria-hidden="true"></i></button>
       </div>
+      <button type="button" class="fs-pill" id="heroFsToggle" aria-pressed="true" aria-label="카드 / 한화면 전환"><span aria-hidden="true">✨</span><span data-i18n="fsToggle">한 화면</span></button>
       <select id="langSelTop" class="langsel-top" aria-label="언어 선택"></select>
     </div>
     <div class="rtop-wiz" id="topWiz">
@@ -1119,7 +1337,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </header>
 
 <!-- ══ 첫 화면 — 핸드폰 화면을 가득 채우는 대형 크리스탈 명함 박스(명함 + 예시 링크 허브 통합) ══ -->
-<main id="wizHome" class="rwrap">
+<main id="wizHome" class="rwrap home-rwrap">
   <section class="hero">
     <div class="hero-stage card-stagebg" id="heroStage">
       <div class="hub-slot" id="heroHub"></div>
@@ -1132,6 +1350,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <button type="button" class="rcta" data-start><span data-w="cta"></span></button>
       <span class="scroll-hint" aria-hidden="true"><span data-w="scrollHint"></span></span>
     </div>
+
+    <a class="sel-pbanner" id="selPageBanner" href="#mkBar" data-go-keep="1">🎉 2027 새해 그랜드 오픈 · 미리보기 무료 · 에볼브 톡 1개월 무료(암호 「친구」) · 선착순 100명 · 1월 7일까지 →</a>
 
     <div class="mkbar" id="mkBar">
       <span class="mkbar-price"><b data-i18n="priceP1Val">11,000원 (부가세 포함)</b><span data-i18n="mkBarVat">공급가 10,000원 + 부가세 1,000원</span></span>
@@ -1638,7 +1858,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
           <button type="button" class="flip-cta" id="flipBtn"></button>
           <p class="flip-hint" id="flipHint"></p>
         </div>
-        <div class="logo-zoom" id="logoZoom" aria-hidden="true"><div class="lz-art" id="lzArt"></div><p class="lz-cap" id="lzCap"></p></div>
       </div>
       <div class="face back" id="faceBack" aria-hidden="true">
         <i class="prism" aria-hidden="true"></i>
@@ -1661,7 +1880,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <!-- ══ 한 화면 풀스크린 화보(fsView) — 테마·사진·영상·링크 허브를 한 화면에 응축 ══ -->
 <section class="card-scope fsx" id="fsView" data-ctheme="crystal" hidden aria-label="Full-screen card">
-  <div class="fsx-bg" aria-hidden="true"><div class="fsx-media" id="fsMedia"></div><div class="fsx-veil"></div></div>
+  <div class="fsx-bg" aria-hidden="true"><i class="fsx-aur"></i><i class="fsx-stars"></i><div class="fsx-media" id="fsMedia"></div><div class="fsx-veil"></div></div>
   <button type="button" class="snd-btn fs-snd" id="fsSound" aria-pressed="false" hidden>🔇</button>
   <div class="fsx-in">
     <div class="fsx-id">
@@ -1776,6 +1995,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <p class="mv-cap" id="mvCap"></p>
 </div>
 
+<div class="lfs" id="logoFs" hidden role="dialog" aria-modal="true" aria-label="Logo">
+  <div class="lfs-bg" aria-hidden="true"><i class="lfs-burst"></i><i class="lfs-ring"></i><i class="lfs-ring r2"></i></div>
+  <button type="button" class="lfs-close" id="lfsClose" aria-label="닫기">✕</button>
+  <div class="lfs-art" id="lfsArt"></div>
+  <p class="lfs-cap" id="lfsCap"></p>
+  <p class="lfs-hint" id="lfsHint"></p>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1846,7 +2073,31 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     map: '<path d="M12 21s-6.5-5.6-6.5-10.5A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.5C18.5 15.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/>'
   };
 
-  var state = { lang: 'ko', theme: 'crystal', picked: false, logoZoom: false, mode: 'sample', view: 'home', card: null, id: '', key: '', flipped: false, layout: 'card', previewName: '' };
+  var state = { lang: 'ko', theme: 'crystal', picked: false, logoZoom: false, mode: 'sample', view: 'home', card: null, id: '', key: '', flipped: false, layout: 'card', previewName: '', heroFs: true };
+  /* 로고 풀스크린 확대 안내 1줄 (15개국어) */
+  var LFS_HINT = { ko: '화면을 누르면 돌아가요', en: 'Tap anywhere to go back', ja: '画面をタップで戻る', zh: '轻触屏幕返回', es: 'Toca para volver', fr: 'Touchez pour revenir', hi: 'वापस जाने के लिए टैप करें', de: 'Tippen zum Zurück', ar: 'انقر للعودة', pt: 'Toque para voltar', it: 'Tocca per tornare', th: 'แตะเพื่อกลับ', id: 'Ketuk untuk kembali', vi: 'Chạm để quay lại', nl: 'Tik om terug te gaan' };
+  /* 예시 명함 링크 허브 — 짧은 라벨(잘림 0 · 예시에 AI 문구 금지 · 상담·통역) */
+  var SAMPLE_LINK_LABELS = {
+    ko: { homepage: '공식 홈페이지', instagram: '인스타그램', youtube: '유튜브', chat: '상담·통역', store: '스마트스토어', x: 'X', tiktok: '틱톡', facebook: '페이스북' },
+    en: { homepage: 'Website', instagram: 'Instagram', youtube: 'YouTube', chat: 'Chat·Interp.', store: 'Smart Store', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
+    ja: { homepage: '公式サイト', instagram: 'Instagram', youtube: 'YouTube', chat: '相談·通訳', store: 'スマートストア', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
+    zh: { homepage: '官方网站', instagram: 'Instagram', youtube: 'YouTube', chat: '咨询·翻译', store: '智能商店', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
+    es: { homepage: 'Web oficial', instagram: 'Instagram', youtube: 'YouTube', chat: 'Chat·Interp.', store: 'Smart Store', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
+    fr: { homepage: 'Site officiel', instagram: 'Instagram', youtube: 'YouTube', chat: 'Chat·Interp.', store: 'Smart Store', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
+    hi: { homepage: 'वेबसाइट', instagram: 'इंस्टाग्राम', youtube: 'यूट्यूब', chat: 'चैट·अनुवाद', store: 'स्मार्ट स्टोर', x: 'X', tiktok: 'टिकटॉक', facebook: 'फेसबुक' },
+    de: { homepage: 'Website', instagram: 'Instagram', youtube: 'YouTube', chat: 'Chat·Dolm.', store: 'Smart Store', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
+    ar: { homepage: 'الموقع الرسمي', instagram: 'إنستغرام', youtube: 'يوتيوب', chat: 'دردشة·ترجمة', store: 'سمارت ستور', x: 'X', tiktok: 'تيك توك', facebook: 'فيسبوك' },
+    pt: { homepage: 'Site oficial', instagram: 'Instagram', youtube: 'YouTube', chat: 'Chat·Trad.', store: 'Smart Store', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
+    it: { homepage: 'Sito ufficiale', instagram: 'Instagram', youtube: 'YouTube', chat: 'Chat·Trad.', store: 'Smart Store', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
+    th: { homepage: 'เว็บไซต์', instagram: 'Instagram', youtube: 'YouTube', chat: 'แชต·แปล', store: 'Smart Store', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
+    id: { homepage: 'Situs resmi', instagram: 'Instagram', youtube: 'YouTube', chat: 'Chat·Terj.', store: 'Smart Store', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
+    vi: { homepage: 'Trang chủ', instagram: 'Instagram', youtube: 'YouTube', chat: 'Chat·Dịch', store: 'Smart Store', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
+    nl: { homepage: 'Website', instagram: 'Instagram', youtube: 'YouTube', chat: 'Chat·Vert.', store: 'Smart Store', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' }
+  };
+  function sampleLinkTitle(icon, d, lang) {
+    var m = SAMPLE_LINK_LABELS[lang] || SAMPLE_LINK_LABELS.ko;
+    return (m && m[icon]) || (d && (TYPE_LABEL_KEY[icon] ? d[TYPE_LABEL_KEY[icon]] : d.ltLink)) || '';
+  }
   var PRENAME = '';
   var saving = false, payPending = null, payBusy = false, toastTimer = null;
   var paySrc = 'code', payTimer = null;
@@ -2014,14 +2265,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       kakao: 'https://pf.kakao.com/_xahqxmX/chat',
       photo: '', theme: state.theme, lang: lang,
       links: [
-        { icon: 'homepage', title: d.ltHomepage, desc: d.sL1d, url: 'https://shortsevolve.com/' },
-        { icon: 'instagram', title: d.ltInstagram, desc: d.sL2d, url: 'https://www.instagram.com/shortsevolve' },
-        { icon: 'youtube', title: d.ltYoutube, desc: d.sL3d, url: 'https://www.youtube.com/@shortsevolvekr' },
-        { icon: 'chat', title: d.ltChat, desc: d.sL4d, url: 'https://shortsevolve.com/talk/?lang=ko' },
-        { icon: 'store', title: d.ltStore, desc: d.sL5d, url: 'https://smartstore.naver.com/shortsevolve' },
-        { icon: 'x', title: d.ltX, desc: d.sL6d, url: 'https://x.com/shortsevolvekr' },
-        { icon: 'tiktok', title: d.ltTiktok, desc: d.sL7d, url: 'https://www.tiktok.com/@shortsevolve' },
-        { icon: 'facebook', title: d.ltFacebook, desc: d.sL8d, url: 'https://www.facebook.com/profile.php?id=61597298396840' }
+        { icon: 'homepage', title: sampleLinkTitle('homepage', d, lang), desc: d.sL1d, url: 'https://shortsevolve.com/' },
+        { icon: 'instagram', title: sampleLinkTitle('instagram', d, lang), desc: d.sL2d, url: 'https://www.instagram.com/shortsevolve' },
+        { icon: 'youtube', title: sampleLinkTitle('youtube', d, lang), desc: d.sL3d, url: 'https://www.youtube.com/@shortsevolvekr' },
+        { icon: 'chat', title: sampleLinkTitle('chat', d, lang), desc: d.sL4d, url: 'https://shortsevolve.com/talk/?lang=ko' },
+        { icon: 'store', title: sampleLinkTitle('store', d, lang), desc: d.sL5d, url: 'https://smartstore.naver.com/shortsevolve' },
+        { icon: 'x', title: sampleLinkTitle('x', d, lang), desc: d.sL6d, url: 'https://x.com/shortsevolvekr' },
+        { icon: 'tiktok', title: sampleLinkTitle('tiktok', d, lang), desc: d.sL7d, url: 'https://www.tiktok.com/@shortsevolve' },
+        { icon: 'facebook', title: sampleLinkTitle('facebook', d, lang), desc: d.sL8d, url: 'https://www.facebook.com/profile.php?id=61597298396840' }
       ]
     };
     if (state.previewName || PRENAME) { c.name = state.previewName || PRENAME; }
@@ -2289,7 +2540,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     fitName(bn, 2);
   }
   function fitFsLabels() {
-    if (state.layout !== 'full' || $('fsView').hidden) return;
+    if ($('fsView').hidden) return;
     var els = document.querySelectorAll('#fsView .fsx-lt, #fsView .fsx-act > span:last-child');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
@@ -2311,8 +2562,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var th = THEMES.indexOf(c.theme) > -1 ? c.theme : state.theme;
     var scope = $('cardScope'); if (scope) scope.setAttribute('data-ctheme', th);
     var fsEl = $('fsView'); if (fsEl) fsEl.setAttribute('data-ctheme', th);
+    var hsEl = $('heroStage'); if (hsEl) hsEl.setAttribute('data-ctheme', th);
     var stageEl = scope && scope.parentNode;
     if (stageEl && stageEl.classList && stageEl.classList.contains('card-stagebg')) stageEl.setAttribute('data-stage', th);
+    paintHeroFsToggle();
     paintAvatar(c);
     $('cOrg').textContent = c.org || ''; $('cOrg').style.display = c.org ? '' : 'none';
     $('cName').textContent = c.name || '';
@@ -2415,7 +2668,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var tagTxt = String(c.tagline || '');
     var tagHtml = esc(tagTxt);
     var tagSep = tagTxt.lastIndexOf(' · ');
-    if (tagSep > 0) tagHtml = esc(tagTxt.slice(0, tagSep)) + '<br>' + esc(tagTxt.slice(tagSep + 3));
+    var fsHeroNow = $('fsView').classList.contains('hero-fs');
+    if (tagSep > 0 && !fsHeroNow) tagHtml = esc(tagTxt.slice(0, tagSep)) + '<br>' + esc(tagTxt.slice(tagSep + 3));
     $('fsTag').innerHTML = tagHtml; $('fsTag').style.display = tagTxt ? '' : 'none';
 
     var phone = String(c.phone || '').replace(/[^0-9+\-() ]/g, '').trim();
@@ -2442,6 +2696,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     }
     $('fsLinks').innerHTML = lh;
     $('fsLinks').style.display = links.length ? '' : 'none';
+    var wmEl = $('fsWm'); if (wmEl) wmEl.setAttribute('aria-label', d.fsZoomAria || 'Logo');
     applyFsMedia();
   }
   function applyFsMedia() {
@@ -2458,8 +2713,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
 
   /* ── 동영상 소리 토글 (backup sound 100% 복원) ── */
+  function fsIsOn() { var f = $('fsView'); return !!(f && !f.hidden); }
   function activeVideo() {
-    return state.layout === 'full' ? document.querySelector('#fsMedia video') : document.querySelector('#avatar video');
+    return fsIsOn() ? document.querySelector('#fsMedia video') : document.querySelector('#avatar video');
   }
   function startVideo(v) {
     if (!v) return;
@@ -2474,7 +2730,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   function paintSound() {
     var d = t();
-    var full = state.layout === 'full';
+    var full = fsIsOn();
     var v = activeVideo();
     var btn = full ? $('fsSound') : $('cardSound');
     var other = full ? $('cardSound') : $('fsSound');
@@ -2539,22 +2795,41 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       mountHub();
       return;
     }
-    var full = (state.layout === 'full') && (el.id !== 'heroStage');
+    var inHero = (el.id === 'heroStage');
+    var heroFsOn = inHero && (state.heroFs !== false);
+    var full = (state.layout === 'full') && !inHero;
     var slot = el.querySelector('.hub-slot');
-    var node = full ? fs : scope;
-    var other = full ? scope : fs;
+    var node = (heroFsOn || full) ? fs : scope;
+    var other = (heroFsOn || full) ? scope : fs;
     other.hidden = true;
     node.hidden = false;
     if (node.parentNode !== el) {
       if (slot && slot.parentNode === el) el.insertBefore(node, slot); else el.appendChild(node);
     }
+    fs.classList.toggle('hero-fs', heroFsOn);
     el.classList.toggle('is-fs', full);
+    el.classList.toggle('is-hfs', heroFsOn);
     mountHub();
+  }
+  function paintHeroFsToggle() {
+    var b = $('heroFsToggle'); if (!b) return;
+    var on = (state.heroFs !== false);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function mountTop() {
+    var rt = $('rtop'); if (!rt) return;
+    if (state.view === 'home') {
+      var hs = $('heroStage');
+      if (hs && rt.parentNode !== hs) hs.insertBefore(rt, hs.firstChild);
+    } else {
+      var anchor = $('wizHome');
+      if (anchor && anchor.parentNode && rt.parentNode !== document.body) document.body.insertBefore(rt, anchor);
+    }
   }
   function mountHub() {
     var hp = $('hubPanel'); if (!hp) return;
     var slot = null;
-    if (state.view === 'home') slot = $('heroHub');
+    if (state.view === 'home') slot = (state.heroFs === false) ? $('heroHub') : null;
     else if (state.view === 'wizard' && W && W.step === 15) slot = $('finalHub');
     else if (state.view === 'card') slot = $('viewHub');
     if (slot) { if (hp.parentNode !== slot) slot.appendChild(hp); hp.hidden = false; }
@@ -2782,33 +3057,47 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     sc.classList.remove('theme-hit'); void sc.offsetWidth; sc.classList.add('theme-hit');
     setTimeout(function () { sc.classList.remove('theme-hit'); }, 560);
   }
-  /* ── 가운데 로고 확대 ↔ 축소 (4686c61) ── */
+  /* ── 가운데 로고 터치 → 진짜 풀스크린(100vw × 100dvh) 확대 + 빛 방사 ── */
+  function logoZoomArt(c) {
+    var video = safeVideoUrl(c.videoUrl), photo = safeImg(c.photo);
+    if (video) return '<video src="' + esc(video) + '" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>';
+    if (photo) return '<img src="' + esc(photo) + '" alt="">';
+    return '<img src="/crystal/se-logo.svg" alt="">';
+  }
   function paintLogoZoom() {
-    var av = $('avatar'), art = $('lzArt'), cap = $('lzCap'), lz = $('logoZoom'), face = $('faceFront');
-    if (!av || !art || !lz || !face) return;
+    var ov = $('logoFs'), art = $('lfsArt'), cap = $('lfsCap'), hint = $('lfsHint');
+    if (!ov || !art) return;
     var c = viewCard();
-    lz.classList.toggle('is-photo', av.classList.contains('photo'));
-    art.innerHTML = av.innerHTML;
-    cap.textContent = [c.org, c.name].filter(Boolean).join(' · ');
-    var ar = av.getBoundingClientRect(), fr = face.getBoundingClientRect();
-    if (fr.width && fr.height) {
-      lz.style.setProperty('--zo-x', ((ar.left + ar.width / 2 - fr.left) / fr.width * 100).toFixed(2) + '%');
-      lz.style.setProperty('--zo-y', ((ar.top + ar.height / 2 - fr.top) / fr.height * 100).toFixed(2) + '%');
+    var th = THEMES.indexOf(c.theme) > -1 ? c.theme : state.theme;
+    ov.setAttribute('data-ctheme', th);
+    art.innerHTML = logoZoomArt(c);
+    art.classList.toggle('is-photo', !!safeImg(c.photo));
+    if (cap) cap.textContent = [c.org, c.name].filter(Boolean).join(' · ');
+    if (hint) hint.textContent = LFS_HINT[state.lang] || LFS_HINT.ko;
+    var anc = fsIsOn() ? $('fsWm') : $('avatar');
+    var ar = anc && anc.getBoundingClientRect ? anc.getBoundingClientRect() : null;
+    if (ar && ar.width && window.innerWidth && window.innerHeight) {
+      ov.style.setProperty('--zo-x', ((ar.left + ar.width / 2) / window.innerWidth * 100).toFixed(2) + '%');
+      ov.style.setProperty('--zo-y', ((ar.top + ar.height / 2) / window.innerHeight * 100).toFixed(2) + '%');
     }
   }
   function openLogoZoom() {
-    var sc = $('cardScope'); if (!sc || state.logoZoom || sc.hidden) return;
+    if (state.logoZoom) return;
+    var sc = $('cardScope');
+    if (!fsIsOn() && (!sc || sc.hidden)) return;
     state.logoZoom = true;
     resetTilt();
     paintLogoZoom();
-    sc.classList.add('zoomed');
-    var lz = $('logoZoom'); if (lz) lz.setAttribute('aria-hidden', 'false');
+    var ov = $('logoFs'); if (!ov) return;
+    ov.hidden = false;
+    document.body.style.overflow = 'hidden';
+    try { funnel('logo_zoom', { product: 'crystal', lang: state.lang }); } catch (e) {}
   }
   function closeLogoZoom() {
-    var sc = $('cardScope'); if (!sc || !state.logoZoom) return;
+    if (!state.logoZoom) return;
     state.logoZoom = false;
-    sc.classList.remove('zoomed');
-    var lz = $('logoZoom'); if (lz) lz.setAttribute('aria-hidden', 'true');
+    var ov = $('logoFs'); if (ov) ov.hidden = true;
+    if (!anyModalOpen() && $('mediaView').hidden) document.body.style.overflow = '';
   }
   /* ── 전체 화면 미디어 뷰어 (backup 복원) ── */
   function openMediaViewer() {
@@ -3268,6 +3557,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   function showHome() {
     state.view = 'home';
+    mountTop();
     closeLogoZoom(); state.layout = 'card'; state.flipped = false;
     $('wizHome').hidden = false; $('wiz').hidden = true; $('viewCard').hidden = true;
     document.body.classList.remove('mode-wiz');
@@ -3280,6 +3570,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   function showView() {
     state.view = 'card';
+    mountTop();
     closeLogoZoom();
     $('wizHome').hidden = true; $('wiz').hidden = true; $('viewCard').hidden = false;
     document.body.classList.remove('mode-wiz');
@@ -3300,6 +3591,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   function enterWizard() {
     state.view = 'wizard';
+    mountTop();
     closeLogoZoom();
     $('wizHome').hidden = true; $('viewCard').hidden = true; $('wiz').hidden = false;
     document.body.classList.add('mode-wiz');
@@ -3631,6 +3923,17 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       if (state.view === 'home') flashCardTheme();
       funnel('theme_pick', { product: 'crystal', theme: th, lang: state.lang });
     });
+    /* Hero ✨ 한화면 ↔ 카드 전환 (31681 ↔ 31693) */
+    if ($('heroFsToggle')) $('heroFsToggle').addEventListener('click', function () {
+      if (state.view !== 'home') return;
+      state.heroFs = !(state.heroFs !== false);
+      if (state.heroFs) state.layout = 'card';
+      closeLogoZoom();
+      placePreview(); renderCard();
+      try { window.scrollTo(0, 0); } catch (e) {}
+      funnel('layout_toggle', { product: 'crystal', layout: state.heroFs ? 'full' : 'card', lang: state.lang });
+    });
+    if ($('logoFs')) $('logoFs').addEventListener('click', function () { closeLogoZoom(); });
     var starts = qsa('[data-start]'), i;
     for (i = 0; i < starts.length; i++) starts[i].addEventListener('click', startNew);
     if ($('mkBarBtn')) $('mkBarBtn').addEventListener('click', openOwnOrNew);
@@ -3873,14 +4176,19 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('cardSound').addEventListener('click', function (e) { e.stopPropagation(); toggleSound(); });
     $('fsSound').addEventListener('click', function (e) { e.stopPropagation(); toggleSound(); });
 
-    /* 한 화면 화보 — 연락 버튼 · 가운데 로고/사진 누르면 미디어 뷰어 */
+    /* 한 화면 화보 — 연락 버튼 · 가운데 로고 누르면 진짜 풀스크린 확대(사진·영상은 미디어 뷰어) */
     $('fsView').addEventListener('click', function (e) {
       var b = e.target.closest('[data-act]');
       if (!b) {
+        if (e.target.closest('a,button')) return;
         var wmEl = $('fsWm');
-        if (wmEl && !e.target.closest('a,button')) {
+        if (wmEl) {
           var wr = wmEl.getBoundingClientRect();
-          if (wmEl.contains(e.target) || (e.clientY >= wr.top && e.clientY <= wr.bottom)) openMediaViewer();
+          var hit = wmEl.contains(e.target) || (e.clientY >= wr.top && e.clientY <= wr.bottom);
+          if (hit) {
+            if (state.logoZoom) { closeLogoZoom(); return; }
+            if (wmEl.classList.contains('mv-tap')) openMediaViewer(); else openLogoZoom();
+          }
         }
         return;
       }
@@ -3889,7 +4197,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       else if (act === 'qr') { e.preventDefault(); openQrModal(); }
       else if (act === 'kakao-id') { e.preventDefault(); copyText(b.getAttribute('data-val') || '', t().kakaoCopied || ''); }
     });
-    if ($('fsWm')) $('fsWm').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMediaViewer(); } });
+    if ($('fsWm')) $('fsWm').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); if ($('fsWm').classList.contains('mv-tap')) openMediaViewer(); else openLogoZoom(); } });
     $('mvClose').addEventListener('click', closeMediaViewer);
     $('mvStage').addEventListener('click', function (e) { var tg = e.target; if (tg === $('mvStage') || (tg && tg.tagName === 'IMG')) closeMediaViewer(); });
 
