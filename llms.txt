@@ -16,7 +16,7 @@ The frontline products since 2026-12-28 are three self-serve products, each on i
 
 | # | Product | Short URL | Price (VAT included · confirmed 2027-01-01) | What it is |
 |---|---|---|---|---|
-| ① | Crystal Complete (크리스탈 완전체) | https://shortsevolve.com/crystal/ | KRW 11,000 one-time | 15-language 3D digital business card — moving 3D video background, contact buttons (call · email · KakaoTalk), 8-link hub, QR flip, install as an app on the phone home screen, .vcf contact save. One link for life. |
+| ① | Crystal Complete (크리스탈 완전체) | https://shortsevolve.com/crystal/ | KRW 11,000 one-time | 15-language 3D digital business card — moving 3D video background, contact buttons (call · email · KakaoTalk), 8-link hub, QR flip, install as an app on the phone home screen, .vcf contact save. Downloaded card files (image · QR) are yours for life; the online card link is kept for 2 years from the saved date (or last edited date) and renewed free every 2 years at expiry. |
 | ② | Evolve Talk (에볼브 톡) | https://shortsevolve.com/talk/ | 1 month KRW 10,780 · 6 months KRW 59,400 · 1 year KRW 86,900 | 24/7 AI sales agent in 15 languages + owner live takeover (walkie-talkie style talk/listen + text, original and translation side by side) in a 1:1 translated chat. Customers write in their own language; the owner sees Korean and answers in Korean, translated automatically. |
 | ③ | Logo Studio — Custom Logo + 5-second 3D Motion Logo (전용 로고 + 5초 3D 모션 로고) | https://shortsevolve.com/logo/ | KRW 11,000 one-time | Enter a brand name and industry, upload a logo (optional) → custom logo PNG + 5-second 3D motion logo MP4, produced and delivered in order on the day of request (or in order on business days when there are many orders). Agency price KRW 100,000. |
 
@@ -64,7 +64,7 @@ A separate one-page landing door (tech-white × cobalt blue) for people whose AI
 
 - URL: https://shortsevolve.com/crystal/ (old /free/, /hub/, /card/ and /_wip_v2/crystal/ redirect here) — 15 languages (ko · en · ja · zh · es · fr · hi · de · ar RTL · pt · it · th · id · vi · nl), ?lang=
 - What it is: a 3D digital business card — moving 3D video background (or the built-in 3D crystal cube), photo/logo avatar, contact buttons (call · email · SMS · KakaoTalk), up to 8 links (link hub: Instagram · YouTube · X · TikTok · Facebook · Threads · store · homepage · blog · KakaoTalk channel · AI chat · booking · Coupang …), QR flip, install as an app on the phone home screen (PWA), .vcf contact save. Each card gets a short private URL (/crystal/?id=xxxxxxx).
-- Price: KRW 11,000 one-time, VAT included — yours for life. Free to design and preview; saving · sharing · QR · app install open after the order number is verified.
+- Price: KRW 11,000 one-time, VAT included. Downloaded card files (image · QR) are yours for life; the online card link is kept for 2 years from the saved date (or last edited date) and renewed free every 2 years at expiry (a reminder once a month starting 3 months before expiry if a contact is registered). Free to design and preview; saving · sharing · QR · app install open after the order number is verified.
 - Checkout: Naver SmartStore (product 13978434789), then enter the 16-digit order number (or a one-time SE code) in the payment modal — verified on our server (POST /order/verify), one order number = one use.
 - Terms line: VAT included · free preview, then pay · free edits within 7 days · 100% refundable.
 - Five themes: light green · deep green · cream gold · soft pink · clear crystal. One-screen "full" layout option.
