@@ -11,7 +11,7 @@
 </script>
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261229c"></script>
-<script src="/config/se-friend.js?v=20261229l"></script>
+<script src="/config/se-friend.js?v=20270101a"></script>
 <script src="/config/se-codeword.js?v=20270101a"></script>
 <script src="/config/se-support.js?v=20261229d"></script>
 <script src="/config/se-funnel.js?v=20270101a"></script>
@@ -368,7 +368,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .avatar:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
 
   .org{ font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-  .name{ font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.14; margin: 5px 0 2px; word-break: keep-all; }
+  .name{ font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.14; margin: 5px 0 2px; max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
   .role{ font-size: 14px; font-weight: 700; color: var(--accent); word-break: keep-all; }
   .tagline{ font-size: 13px; line-height: 1.5; color: var(--ink2); margin: 10px 0 0; max-width: 292px; word-break: keep-all; }
   .cdiv{ width: 46px; height: 2px; border-radius: 2px; margin: 14px 0 12px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity:.75; }
@@ -392,7 +392,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .bk-title{ font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
   .qr-tile{ background: #FFFFFF; border-radius: 20px; padding: 10px; margin: 12px 0 10px; box-shadow: 0 14px 30px rgba(0,0,0,.16), inset 0 0 0 1px rgba(0,0,0,.05); width: min(214px, 58vw); aspect-ratio: 1 / 1; display: grid; place-items: center; }
   .qr-tile svg{ width: 100%; height: 100%; display: block; }
-  .bk-name{ font-size: 15px; font-weight: 800; }
+  .bk-name{ font-size: 15px; font-weight: 800; max-width: 100%; overflow-wrap: anywhere; }
   .bk-hint{ font-size: 11.5px; color: var(--muted); margin: 5px 0 10px; max-width: 260px; word-break: keep-all; }
   /* 뒷면: 링크 복사 · 공유하기 (2열) + 되돌리기 */
   .bk-acts{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 280px; margin: 0 0 8px; }
@@ -670,19 +670,22 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   html[data-layout="full"] .lchip{ -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); }
 
   /* 풀스크린 모드에서는 일반 카드·허브·하단 CTA를 숨기고 응축 뷰만 — body를 세로 flex로 만들어 남는 높이를 전부 .fs(가운데 숨통)에 준다 */
+  html[data-layout="full"] .sel-lounge,
+  html[data-layout="full"] .statcard,
+  html[data-layout="full"] .quickname,
   html[data-layout="full"] .stage,
   html[data-layout="full"] .hub,
-  html[data-layout="full"] .cta-row{ display: none; }
+  html[data-layout="full"] .cta-row{ display: none !important; }
   html[data-layout="full"] body{ display: flex; flex-direction: column; min-height: 100dvh; }
   html[data-layout="full"] .top{ flex: none; }
   html[data-layout="full"] .wrap{ flex: 1 1 auto; width: 100%; display: flex; flex-direction: column; padding: 4px 14px calc(10px + env(safe-area-inset-bottom)); }
   html[data-layout="full"] .themebar{ flex: none; margin-bottom: 4px; }
 
   .fs{ display: none; }
-  html[data-layout="full"] .fs{ flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 0; }
+  html[data-layout="full"] .fs{ flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: calc(100dvh - 108px); }
   .fs-id{ text-align: center; padding: 6px 4px 0; }
   .fs-org{ font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--ink2); text-shadow: var(--fs-text-glow); }
-  .fs-name{ font-size: 40px; font-weight: 800; letter-spacing: -.025em; line-height: 1.08; margin: 6px 0 4px; color: var(--ink); word-break: keep-all; text-shadow: var(--fs-text-glow); }
+  .fs-name{ font-size: 40px; font-weight: 800; letter-spacing: -.025em; line-height: 1.08; margin: 6px 0 4px; color: var(--ink); max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; text-shadow: var(--fs-text-glow); }
   .fs-role{ font-size: 15.5px; font-weight: 800; color: var(--accent); letter-spacing: .01em; word-break: keep-all; text-shadow: var(--fs-text-glow); }
   /* 소개 문구 — 균형 잡힌 2줄 (2026-12-30 회장님 지시) · 글자 13.5→14.5px 가독성 UP */
   .fs-tag{ font-size: 14.5px; line-height: 1.5; color: var(--ink2); margin: 10px auto 0; max-width: 340px; word-break: keep-all; text-wrap: balance; text-shadow: var(--fs-text-glow); }
@@ -1035,8 +1038,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   html[data-theme="deep"] body .hic.hic.store, html[data-theme="crystal"] body .hic.hic.store{ --hc: #03C75A; --hb: rgba(3,199,90,.22); --hr: rgba(3,199,90,.42); }
 
   /* ③ 한화면 첫 화면 — 100dvh에서 정확히 끝맺음 (아래 단락이 치고 올라오지 않는다)
-     높이를 100dvh-91px 로 고정해, 짧은 폰(인앱 브라우저 700~760px)에서도 가운데 워터마크가 먼저 줄어들고 13개 버튼이 첫 화면 안에 다 들어온다 (2026-12-30) */
-  html[data-layout="full"] .wrap{ flex: 0 0 auto; height: calc(100dvh - 91px); min-height: calc(100dvh - 91px); max-height: calc(100dvh - 91px); padding-bottom: 12px; }
+     2027-01-01 · 루나 94 P2-1: 높이를 고정하지 않고(min-height) 흐름대로 자라게 둔다 — 첫 화면 높이는 .fs 의 min-height(100dvh-108px)가 지키고,
+     아래 쇼케이스·푸터는 .fs 뒤에 정상 흐름으로 이어져 겹침이 생기지 않는다. (고정 높이일 때는 .fs 가 0px로 붕괴해 쇼케이스 위로 넘쳤다) */
+  html[data-layout="full"] .wrap{ flex: 0 0 auto; height: auto; min-height: calc(100dvh - 46px); max-height: none; padding-bottom: 12px; }
   /* 한화면 워터마크는 .fs-wm(본문 흐름 안)으로 이동 — 글자와 절대 겹치지 않는다 (2026-12-30) */
 
   /* ④ 첫 화면 아래 단락 구분 — 가는 선 + 다이아몬드 한 점 */
@@ -2562,7 +2566,41 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     applyFsMedia();
     paintAvatar(viewCard());
     paintSound();
+    try { fitNames(); } catch (e) {}
     try { fitFsLabels(); } catch (e) {}
+  }
+  /* 긴 이름 자동 축소 (2027-01-01 · 루나 94 P2-2) — 34자 한글·40자 영문도 카드 밖으로 넘치지 않게
+     · 줄바꿈은 CSS(overflow-wrap:anywhere)가 하고, 여기서는 최대 2줄(아주 길면 3줄)에 들어오도록 글자 크기만 1px씩 줄여 꼭 맞춘다 */
+  function fitName(el, maxLines) {
+    if (!el) return;
+    el.style.fontSize = '';
+    var txt = String(el.textContent || '');
+    if (!txt) return;
+    if (!el.clientWidth) return;   /* 숨은 레이아웃(카드↔한화면)은 표시될 때 paintLayout 이 다시 맞춘다 */
+    var cs = getComputedStyle(el);
+    var base = parseFloat(cs.fontSize) || 30;
+    var lh = parseFloat(cs.lineHeight) || (base * 1.14);
+    var ratio = lh / base;
+    var min = Math.max(11, Math.floor(base * 0.42));
+    var size = base;
+    el.style.fontSize = size + 'px';
+    for (var i = 0; i < 48 && size > min; i++) {
+      var fitsW = el.scrollWidth <= el.clientWidth + 0.5;
+      var lines = Math.round(el.scrollHeight / Math.max(1, ratio * size));
+      if (fitsW && lines <= maxLines) return;
+      size -= 1;
+      el.style.fontSize = size + 'px';
+    }
+  }
+  function fitNames() {
+    var cn = $('cName'), fn = $('fsName'), bn = $('bkName');
+    var len = 0;
+    if (cn && cn.clientWidth) len = String(cn.textContent || '').length;
+    else if (fn && fn.clientWidth) len = String(fn.textContent || '').length;
+    var maxLines = len > 44 ? 3 : 2;
+    fitName(cn, maxLines);
+    fitName(fn, maxLines);
+    fitName(bn, 2);
   }
   /* 한화면 라벨 자동 맞춤 (2026-12-30) — 15개국어·360px 좁은 폰에서도 말줄임표 0건.
      버튼 안을 넘치는 라벨만 0.5px씩 줄여 꼭 맞춘다(최소 8.5px). 카드 모드에서는 건너뛴다 */
@@ -2583,7 +2621,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var fsFitTimer = null;
   window.addEventListener('resize', function () {
     clearTimeout(fsFitTimer);
-    fsFitTimer = setTimeout(function () { try { fitFsLabels(); } catch (e) {} }, 120);
+    fsFitTimer = setTimeout(function () { try { fitNames(); fitFsLabels(); } catch (e) {} }, 120);
   });
   /* 한화면 배경 미디어 — full 모드일 때만 동영상/사진/로고를 실제로 붙인다 (card 모드에선 비워 숨김 재생 0) */
   function applyFsMedia() {
@@ -3744,7 +3782,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       if (pn && !state.id) { state.previewName = pn; if ($('quickName')) $('quickName').value = pn; render(); }
     } catch (e) {}
     paintInstall();
-    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { try { fitFsLabels(); } catch (e) {} }); } catch (e) {}
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { try { fitNames(); fitFsLabels(); } catch (e) {} }); } catch (e) {}
     /* 🎁 친구 VIP 무료 프리패스 — /friends/ 서명 토큰(공용 세션 · 주소 ?vip=<서명 토큰>)만 자동 인식 */
     paintFriendVip();
     if (window.SEFriend && SEFriend.vipToken()) tryFriendVip(true);
