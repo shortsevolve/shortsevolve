@@ -1,4 +1,4 @@
-/*! se-grandopen.js — 2027 새해 그랜드 오픈 「선착순 100명」 실수 잔여 카운터 (2027-01-01 · v2)
+/*! se-grandopen.js — 2027 새해 그랜드 오픈 「선착순 100명」 실수 잔여 카운터 (2027-01-01 · v2.1: data-go-keep 즉시 표시)
  *  · Cloudflare Worker GET /stats/grand-open 의 실제 remaining 만 표시한다 — 허위 숫자 0
  *  · Worker 응답이 없거나 실패·기간 종료(ended)면 아무것도 바꾸지 않는다 (기존 문구 그대로 · 숫자 지어내기 0)
  *  · 대상: 홈 #homeFriendBanner · /friends/ .fr-h1 · 신상 3종 #selPageBanner
@@ -154,6 +154,8 @@
       }
     } catch (e) {}
     for (var i = 0; i < targets.length; i++) {
+      /* 2027-01-01 · 뮤즈 92→마감 팩 P1-1 — data-go-keep 이면 숨기지 않고 정적 문구를 진입 직후부터 그대로 보여 준다 (서버 응답 오면 카운터로 덧입힘) */
+      if (targets[i].getAttribute && targets[i].getAttribute('data-go-keep')) continue;
       try { targets[i].classList.add('se-go-wait'); } catch (e2) {}
     }
     if (waitTimer) clearTimeout(waitTimer);

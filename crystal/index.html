@@ -284,7 +284,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   html{ scroll-padding-top: 110px; }
   .top{ position: sticky; top: 0; z-index: 40; background: var(--hd-bg); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); border-bottom: 1px solid var(--glass-brd); }
   /* 2026-12-31 · 뮤즈 P0 4차 — 헤더 바로 위(화면 맨 위 1줄) 0원 행사 배너 */
-  body > .sel-pbanner{ position: relative; z-index: 41; margin: 6px auto 4px; width: calc(100% - 20px); max-width: var(--maxw); }
+  /* 2027-01-01 · 뮤즈 92→마감 팩 P1-1 — 상단 배너 알약 스타일을 정적 CSS로 선반영(se-lounge.js 주입 전 첫 페인트부터 같은 높이 = CLS 0) */
+  body > .sel-pbanner{ position: relative; z-index: 41; display: block; box-sizing: border-box; margin: 6px auto 4px; width: calc(100% - 20px); max-width: var(--maxw); padding: 8px 14px; border-radius: 16px; background: linear-gradient(135deg,#FFF3CE,#FFE29A); color: #5B4408; font: 800 12px/1.4 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; text-decoration: none; text-align: center; white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; box-shadow: 0 4px 12px rgba(120,90,10,.16); border: 1px solid rgba(190,150,40,.42); }
+  body > .sel-pbanner:active{ transform: scale(.99); }
+  html[dir="rtl"] body > .sel-pbanner{ direction: rtl; }
+  html[data-layout="full"] body > .sel-pbanner{ display: none !important; }
   .top-row{ max-width: var(--maxw); margin: 0 auto; height: 50px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .brand{ display: flex; align-items: center; gap: 8px; min-width: 0; text-decoration: none; }
   .brand img{ width: 30px; height: 30px; flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.18)); }
@@ -1129,8 +1133,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     .mkbar-price b{font-size:14px;}
     .mkbar-btn{min-height:36px; padding:0 12px; font-size:12.5px;}
   }
-  .langsel-top{display:none; flex:none; max-width:92px; height:36px; border-radius:999px; border:1px solid var(--chip-brd); background:var(--chip); color:var(--ink2); font-family:inherit; font-size:12px; font-weight:800; padding:0 8px;}
-  @media (max-width:560px){ .langs{display:none !important;} .langsel-top{display:inline-block;} }
+  /* 2027-01-01 · 뮤즈 92→마감 팩 P2 — 언어 선택 UI를 다른 4페이지와 같은 <select> 드롭다운 하나로 통일 (15개 알약 3줄 → 1줄) */
+  .langsel-top{display:inline-block; flex:none; max-width:104px; height:36px; border-radius:999px; border:1px solid var(--chip-brd); background:var(--chip); color:var(--ink2); font-family:inherit; font-size:12px; font-weight:800; padding:0 8px;}
+  .langs{display:none !important;}
+  @media (max-width:560px){ .langsel-top{max-width:92px;} }
   .why-fold{display:block;}
   .why-fold > summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px;}
   .why-fold > summary::-webkit-details-marker{display:none;}
@@ -1164,7 +1170,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </head>
 <body>
 <!-- ══ 2026-12-31 · 뮤즈 P0 4차 — 0원 배너를 화면 맨 위 1줄(헤더 바로 위)로 통일 (톡·로고와 동일) ══ -->
-<a class="sel-pbanner" id="selPageBanner" href="#quickNameBox">🎉 2027 그랜드 오픈 · 신상 3종 정식 오픈 →</a>
+<a class="sel-pbanner" id="selPageBanner" href="#quickNameBox" data-go-keep="1">🎉 2027 새해 그랜드 오픈 · 미리보기 무료 · 에볼브 톡 1개월 무료(암호 「친구」) · 선착순 100명 · 1월 7일까지 →</a>
 <div class="bg" aria-hidden="true">
   <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
   <span class="shard s1"></span><span class="shard s2"></span><span class="shard s3"></span><span class="shard s4"></span>
@@ -3751,7 +3757,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </script>
 <script defer src="/config/se-chat.js?v=20270101b"></script>
 <script defer src="/config/se-lounge.js?v=20270101h"></script>
-<script defer src="/config/se-grandopen.js?v=20270101b"></script>
+<script defer src="/config/se-grandopen.js?v=20270101c"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20270101b"></script>
 </body>

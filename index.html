@@ -482,7 +482,6 @@
           <li data-i18n="kitI3">💬 에볼브 톡 1개월 · 10,780원</li>
         </ul>
         <p class="oh-kit-buy"><a class="oh-kit-krw" id="kitBuyKrw" href="https://smartstore.naver.com/shortsevolve/products/13988464773" target="_blank" rel="noopener noreferrer"><span data-i18n="kitBuyKrw">🛒 네이버페이 22,000원 즉시 결제하기 →</span></a></p>
-        <p class="oh-kit-krxnote" data-i18n="kitKrwNote">스마트스토어에서 네이버페이·카드로 바로 결제됩니다.</p>
         <p class="oh-kit-vip"><a href="/talk/" data-i18n="kitVip">💬 에볼브 톡 1개월 무료 체험(암호 「친구」)은 계속 열려 있어요 →</a></p>
         <p class="oh-kit-vip" style="margin-top:8px;"><a class="oh-kit-gpay" href="https://www.paypal.com/ncp/payment/VP6UTV2HPWUE2" target="_blank" rel="noopener" style="background:transparent;padding:10px 12px;color:#F3DC8A;border:1px solid rgba(233,197,106,.75);"><span data-i18n="gpay16">🌐 Global Pay ($16) · 카드 · PayPal · Apple Pay</span> <i aria-hidden="true" style="font-style:normal;">↗</i></a></p>
         <p class="oh-gpay-en">Preview free · No auto-billing · Card · PayPal · Apple Pay</p>
@@ -808,6 +807,24 @@
   });
   if (document.getElementById('langSel3')) document.getElementById('langSel3').addEventListener('change', function () { window.setTimeout(paintHomeCount, 0); });
   paintHomeCount();
+
+  /* ══ 2027-01-01 · 루나 94 P2-1 — /friends/ 「💬 댓글로 업종 남기기 →」(/#ohComments) 착지: 해시로 들어오면 빈 댓글 벽(se-cmt-hide)을 열고 #ohComments로 스크롤 (댓글 0개여도 댓글 창 열림) ══ */
+  function openCommentsFromHash() {
+    if (location.hash !== '#ohComments') return;
+    var cw = document.getElementById('ohComments');
+    if (!cw) return;
+    cw.classList.remove('se-cmt-hide');
+    try { cw.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { cw.scrollIntoView(); } catch (e2) {} }
+    try { var inp = cw.querySelector('input[name="name"]'); if (inp) window.setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e4) {} }, 480); } catch (e5) {}
+  }
+  window.addEventListener('hashchange', function () { if (location.hash === '#ohComments') window.setTimeout(openCommentsFromHash, 0); });
+  /* se-comments 가 댓글을 다 불러온 뒤(댓글 0개라 다시 숨겨도) 해시가 #ohComments 면 다시 열어 준다 */
+  document.addEventListener('se-comments-count', function () { if (location.hash === '#ohComments') window.setTimeout(openCommentsFromHash, 30); });
+  if (location.hash === '#ohComments') {
+    openCommentsFromHash();
+    window.setTimeout(openCommentsFromHash, 120);
+    window.addEventListener('load', function () { window.setTimeout(openCommentsFromHash, 200); window.setTimeout(openCommentsFromHash, 900); window.setTimeout(openCommentsFromHash, 1800); });
+  }
 })();
 </script>
 </body>
