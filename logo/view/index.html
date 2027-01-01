@@ -60,7 +60,7 @@
   var sel = document.getElementById('langSel'); if (sel) { sel.value = l; sel.addEventListener('change', function(){ var u = new URL(location.href); if (this.value === 'ko') u.searchParams.delete('lang'); else u.searchParams.set('lang', this.value); location.href = u.toString(); }); }
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20270101c"></script>
+<script defer src="/config/se-chat.js?v=20270101d"></script>
 <script defer src="/config/se-lounge.js?v=20270101f"></script>
 <script defer src="/config/se-logo-studio.js?v=20270101b"></script>
 </body>

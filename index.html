@@ -396,7 +396,7 @@
       </a>
       <label class="lang notranslate" translate="no">
         <span class="sr-only" data-i18n="langAria">언어 선택</span>
-        <select id="langSel3" aria-label="언어 선택" data-i18n-aria="langAria"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="pt">Português</option><option value="it">Italiano</option><option value="th">ไทย</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="nl">Nederlands</option></select>
+        <select id="langSel3" aria-label="언어 선택" data-i18n-aria="langAria"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="pt">Português</option><option value="it">Italiano</option><option value="th">ไทย</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="nl">Nederlands</option></select>
       </label>
     </header>
 
@@ -674,7 +674,7 @@
       if (raw.charAt(0) !== '/') continue;
       var hi = raw.indexOf('#'), base = hi > -1 ? raw.slice(0, hi) : raw, hash = hi > -1 ? raw.slice(hi) : '';
       if (base === '/talk/'){ a.setAttribute('href', base + '?lang=' + lang + hash); continue; }
-      if (base === '/check/' || base === '/crystal/' || base === '/logo/') a.setAttribute('href', base + (lang === 'ko' ? '' : ('?lang=' + lang)) + hash);
+      if (base === '/check/' || base === '/crystal/' || base === '/logo/' || base === '/friends/') a.setAttribute('href', base + (lang === 'ko' ? '' : ('?lang=' + lang)) + hash);
     }
   }
 
@@ -712,6 +712,8 @@
   if (sel3) sel3.addEventListener('change', function(){ manualPick(this.value); });
 
 
+  /* 2027-01-01 · 뮤즈 94 P2 — ?lang= 로 들어오면 그 언어를 저장해 다른 페이지로 이동해도 유지 (localStorage se_lang_manual) */
+  try { var _ql = norm(new URLSearchParams(location.search).get('lang')); if (_ql) { localStorage.setItem(KEY, _ql); sessionStorage.setItem(KEY, _ql); } } catch(e0){}
   apply(detect(), false);
 })();
 </script>
@@ -751,7 +753,7 @@
   paint();
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20270101c"></script>
+<script defer src="/config/se-chat.js?v=20270101d"></script>
 <script defer src="/config/se-lounge.js?v=20270101h"></script>
 <script defer src="/config/se-grandopen.js?v=20270101b"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>

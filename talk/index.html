@@ -90,6 +90,15 @@
     --lgb-sel-bg:#FCE9EF; --lgb-sel-ink:#8A3357;
   }
   /* 2026-12-28 — 4색 테마 스위치를 /check/·크리스탈 명함과 같은 원형 구슬 4개로(글자 라벨 없음 · aria-label만) */
+  /* 2027-01-01 · 뮤즈 94 P1~P2 — /talk/ 상단 머리글: 브랜드 + 언어 선택 <select> (/, /crystal/, /logo/, /friends/ 와 동일한 콤보박스) */
+  .tophd{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 2px;background:var(--bg)}
+  .tophd-brand{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink)}
+  .tophd-mk{display:inline-flex;width:26px;height:26px;border-radius:9px;background:var(--me1);color:var(--me-ink);font-family:Georgia,'Times New Roman',serif;font-size:11px;font-weight:700;align-items:center;justify-content:center;flex:0 0 auto}
+  .tophd-bn{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--ink)}
+  #langSel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background-color:var(--panel);border-radius:999px;padding:6px 26px 6px 12px;font-family:inherit;font-size:12px;font-weight:700;color:var(--ink);max-width:132px;height:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238C968F' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:9px 6px}
+  html[dir="rtl"] #langSel{padding:6px 12px 6px 26px;background-position:left 10px center}
+  #langSel:focus{outline:none;border-color:var(--me2)}
+  #langSel option{color:#0B1210;background:#FFFFFF}
   .thbar{flex:0 0 auto;display:flex;justify-content:center;align-items:center;padding:7px 10px 5px;background:var(--bg);overflow:visible}
   /* 2026-12-31 · 뮤즈 4차 — 테마 구슬 보이는 라벨 · 접근성 라벨 */
   .thlab{flex:0 0 auto;margin-inline-end:2px;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:var(--sub,#6b5b3a);white-space:nowrap}
@@ -528,6 +537,11 @@
 <div class="app" id="app">
   <!-- ══ 2026-12-31 · 뮤즈 P0 3차 — 첫 화면 상단 얇은 1줄 0원 행사 배너 (15개국어 · config/se-lounge.js) ══ -->
   <a class="sel-pbanner" id="selPageBanner" href="#payBar">🎉 2027 그랜드 오픈 · 신상 3종 정식 오픈 →</a>
+  <!-- 2027-01-01 · 뮤즈 94 P1~P2 — 상단 머리글(브랜드 · 언어 선택 <select>) — 다른 4페이지와 동일한 콤보박스 -->
+  <div class="tophd" id="topHd">
+    <a class="tophd-brand" href="/" aria-label="SHORTS EVOLVE"><span class="tophd-mk" aria-hidden="true">SE</span><span class="tophd-bn">SHORTS EVOLVE</span></a>
+    <select id="langSel" aria-label="언어 선택" data-i18n-aria="langTitle"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="pt">Português</option><option value="it">Italiano</option><option value="th">ไทย</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="nl">Nederlands</option></select>
+  </div>
   <!-- 명함(fromCard)에서 들어온 손님에게만: 1번 크리스탈 명함으로 돌아가기 -->
   <div class="cardbar" id="cardBar" hidden>
     <a class="cardback" id="backCardBtn" href="#"><span aria-hidden="true">←</span> <span id="backCardTx"></span></a>
@@ -582,7 +596,6 @@
       <button type="button" class="tbtn" id="qrBtn">📱 QR</button>
       <button type="button" class="tbtn" id="installBtn">📱 앱으로 깔기</button>
       <button type="button" class="tbtn" id="ownerTabBtn" hidden></button>
-      <button type="button" class="tbtn" id="langBtn" hidden>🌐</button>
     </div>
     <!-- 🎁 앰배서더 추천 바 — 사장님(구독자) 화면에만. 손님 화면은 hidden + 문구 0 -->
     <div class="ambbar" id="ambBar" hidden><button type="button" class="ambbar-btn" id="ambBtn" hidden></button></div>
@@ -647,18 +660,6 @@
     <div class="mact">
       <button type="button" class="tbtn" id="qrCopy"></button>
       <button type="button" class="tbtn" id="qrClose"></button>
-    </div>
-  </div>
-</div>
-
-<!-- 언어 선택 모달 (손님: 바꾸면 새 대화) -->
-<div class="modal" id="langModal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="langTitle">
-    <h3 id="langTitle"></h3>
-    <div class="lgrid" id="langGrid" role="group"></div>
-    <div class="mact">
-      <button type="button" class="tbtn" id="newChatBtn"></button>
-      <button type="button" class="tbtn" id="langClose"></button>
     </div>
   </div>
 </div>
@@ -927,7 +928,7 @@
   var payTimer = null;
 
   var S = {
-    role: null, roomId: '', token: '', room: null, selLang: 'en', mode: 'ai', ownerUrl: '',
+    role: null, roomId: '', token: '', room: null, selLang: 'ko', mode: 'ai', ownerUrl: '',
     msgs: [], elBySeq: {}, lastSeq: 0, pending: {}, cidSeq: 0,
     ws: null, connected: false, retryN: 0, retryT: 0, pollT: 0, pingT: 0,
     presence: null, listening: false, rec: null, lastTypingSent: 0, typingHideT: 0,
@@ -1358,12 +1359,12 @@
     /* 2026-12-31 · 뮤즈 4차 — 한국 접속(서울 시간대 · 한국어 브라우저)이면 ?lang 이 없는 한 무조건 한국어 */
     try { var tz0 = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (/^Asia\/(Seoul|Pyongyang)$/i.test(tz0)) return 'ko'; } catch (e0) {}
     try { var kl0 = [navigator.language || ''].concat(Array.prototype.slice.call(navigator.languages || [])); for (var k0 = 0; k0 < kl0.length; k0++) { if (String(kl0[k0] || '').toLowerCase().split('-')[0] === 'ko') return 'ko'; } } catch (e1) {}
-    var nav = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+    var nav = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'ko'];
     for (var i = 0; i < nav.length; i++) {
       var c = String(nav[i] || '').toLowerCase().split('-')[0];
       if (LANGS.indexOf(c) > -1) return c;
     }
-    return 'en';
+    return 'ko';
   }
 
   var BRAND_STR = {
@@ -1446,8 +1447,7 @@
     if ($('qrCopy')) $('qrCopy').textContent = t('copyLink');
     if ($('qrClose')) $('qrClose').textContent = t('close');
     if ($('langTitle')) $('langTitle').textContent = t('langTitle');
-    if ($('newChatBtn')) $('newChatBtn').textContent = t('newChat');
-    if ($('langClose')) $('langClose').textContent = t('close');
+    if ($('langSel')) { if ($('langSel').value !== UI) $('langSel').value = UI; $('langSel').setAttribute('aria-label', t('langTitle')); }
     /* 👤 사장님 화면 버튼은 관리자 테스트(?demo=1/?preview=1)에서만 글자를 넣는다 — 일반 손님 DOM·화면에 문구 0 (2026-12-28) */
     if ($('ownerTabBtn')) { var canOwnerTab = !!(DEMO && S.role === 'customer' && S.ownerUrl); $('ownerTabBtn').textContent = canOwnerTab ? t('ownerTab') : ''; $('ownerTabBtn').hidden = !canOwnerTab; }
     if ($('payOrderNo')) { $('payOrderNo').setAttribute('placeholder', t('payCodePh')); $('payOrderNo').setAttribute('aria-label', t('payCodeLabel')); }
@@ -1455,7 +1455,6 @@
     if ($('payContact')) { $('payContact').setAttribute('placeholder', t('payContactPh')); $('payContact').setAttribute('aria-label', t('payContactLbl')); }
     if ($('payGo')) { $('payGo').setAttribute('href', PAY_STORE_URL); }
     paintPayPlans();
-    if ($('langBtn')) { $('langBtn').textContent = t('langBtn'); $('langBtn').setAttribute('aria-label', t('langTitle')); }
     if ($('autoReadBtn')) { $('autoReadBtn').textContent = S.autoRead ? t('autoReadOn') : t('autoReadOff'); $('autoReadBtn').setAttribute('aria-pressed', S.autoRead ? 'true' : 'false'); }
     var thBar = $('thBar');
     if (thBar) { thBar.setAttribute('aria-label', t('th.aria')); var thLabEl = document.getElementById('thLab'); if (thLabEl) thLabEl.textContent = t('th.aria'); var thSps = thBar.querySelectorAll('[data-th]'); for (var thi = 0; thi < thSps.length; thi++) { thSps[thi].textContent = t('th.' + thSps[thi].getAttribute('data-th')); thSps[thi].parentNode.setAttribute('aria-label', t('th.' + thSps[thi].getAttribute('data-th'))); thSps[thi].parentNode.setAttribute('title', t('th.' + thSps[thi].getAttribute('data-th'))); } }
@@ -1500,6 +1499,20 @@
     vi: 'Xin chào! Hãy hỏi bất cứ điều gì về sản phẩm, giá cả và lịch trình nhé.',
     nl: 'Hallo! Vraag me gerust alles over producten, prijzen en tijden.'
   };
+  /* 2027-01-01 · 뮤즈 94 P2 — 진입 즉시 첫 인사 스켈레톤(점선 말풍선)을 그리고, 서버 첫 인사가 오면 그 자리에서 통째로 교체한다 (깜빡임·빈 화면 0) */
+  var GHOST_CLASS = 'greet-skel';
+  function paintGreetGhost() {
+    var box = $('msgs');
+    if (!box || S.role === 'owner') return null;
+    var old = box.querySelector('.' + GHOST_CLASS);
+    if (old) return old;
+    var g = GREET0[UI] || GREET0.ko;
+    var ghost = { from: 'ai', source_lang: UI, original_text: g, target_lang: 'ko', translated_text: '', translated: true, ts: Date.now(), greet: true };
+    var el = buildMsgEl(ghost);
+    el.classList.add(GHOST_CLASS);
+    box.appendChild(el);
+    return el;
+  }
   function paintChatSkeleton() {
     var box = $('msgs');
     if (!box || box.children.length) return;
@@ -1507,9 +1520,7 @@
     var wnote = (S.role === 'owner') ? t('ownerConnected') : (S.mode === 'owner' ? t('connected') : t('guestWelcomeAi'));
     appendSys(wnote);
     if (S.role === 'owner') return;
-    var g = GREET0[UI] || GREET0.en;
-    var ghost = { from: 'ai', source_lang: UI, original_text: g, target_lang: 'ko', translated_text: '', translated: true, ts: Date.now(), greet: true };
-    box.appendChild(buildMsgEl(ghost));
+    paintGreetGhost();
   }
   function showErr(key) {
     stopPolling(); clearTimeout(S.retryT); stopPing();
@@ -1545,7 +1556,7 @@
     }
     syncPresOneLine();
     if ($('inp')) $('inp').setAttribute('placeholder', isOwner ? ownerPlaceholder() : t('ph'));
-    if ($('langBtn')) $('langBtn').hidden = isOwner;
+    if ($('langSel')) $('langSel').hidden = isOwner;
     if ($('ownerTabBtn')) $('ownerTabBtn').hidden = !(DEMO && S.role === 'customer' && !!S.ownerUrl);
     /* 🎁 앰배서더 추천 버튼 — 구독자(사장님) 화면에만. 손님 화면에는 글자·DOM 모두 0 (2026-12-28) */
     var ambOn = !!(isOwner && !CLIENT);
@@ -1597,7 +1608,13 @@
     $('errTx').textContent = t('starting');
     if ($('errIcon')) $('errIcon').hidden = true;
     $('retryBtn').hidden = true;
-    showView('err');
+    /* 2027-01-01 · 뮤즈 94 P2 — 방 생성 응답을 기다리지 않고 채팅 화면 + 기본 인사 스켈레톤을 즉시 보여 준다 (진입 지연 0) */
+    if (S.role !== 'owner') {
+      if (!S.role) S.role = 'customer';
+      showView('chat'); applyI18n(); updateHeader(); updateModeUi();
+    } else {
+      showView('err');
+    }
     fetch(API + '/live/room', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ lang: S.selLang, name: BRAND || '', siteId: SITE_ID, client: CLIENT || undefined, hybrid: true, preview: DEMO, ref: (window.seGetRef && window.seGetRef()) || '' })
@@ -1643,7 +1660,7 @@
       return on;
     }
     if (IS_ONKKUM) return '온꿈 스페이스 ONKKUM SPACE';
-    var l = S.room ? S.room.lang : 'en';
+    var l = S.room ? S.room.lang : (S.selLang || UI || 'ko');
     if (l === 'ko') return '쇼츠 에볼브';
     return 'Shorts Evolve';
   }
@@ -1652,7 +1669,7 @@
     $('hName').textContent = nm;
     $('av').textContent = (String(nm).trim().charAt(0) || '?').toUpperCase();
     $('hSub').textContent = t('transOn');
-    var cl = (S.room && S.room.lang) || 'en';
+    var cl = (S.room && S.room.lang) || S.selLang || UI || 'ko';
     $('hPair').textContent = cl === 'ko' ? 'KO' : (codeOf(cl) + ' ⇄ KO');
     if (IS_ONKKUM) applyOnkkumChrome();
     else if (CLIENT) document.title = nm + ' · 1:1 Chat';
@@ -1802,7 +1819,12 @@
     sortMsgs();
     var el = buildMsgEl(m);
     var ex = m.seq ? S.elBySeq[m.seq] : null;
-    if (ex && ex.parentNode) ex.parentNode.replaceChild(el, ex);
+    var ghost = box.querySelector('.' + GHOST_CLASS);
+    if (ghost && m.from !== S.role) {
+      /* 첫 상대 메시지(보통 AI 첫 인사)는 스켈레톤 말풍선 자리에서 바로 교체 — 중복·깜빡임 0 */
+      if (ghost === box.lastElementChild) box.replaceChild(el, ghost);
+      else { box.removeChild(ghost); box.appendChild(el); }
+    } else if (ex && ex.parentNode) ex.parentNode.replaceChild(el, ex);
     else box.appendChild(el);
     if (m.seq) S.elBySeq[m.seq] = el;
     if ((m.seq || 0) > S.lastSeq) S.lastSeq = m.seq;
@@ -1821,6 +1843,8 @@
       box.appendChild(el);
       if (m.seq) S.elBySeq[m.seq] = el;
     }
+    /* init 에 첫 AI 인사가 아직 없으면 기본 인사 스켈레톤을 그대로 유지 (인사가 순간 사라지던 깜빡임 0) */
+    if (!S.msgs.length) paintGreetGhost();
     scrollBottom();
     maybeShowPayHint();
     paintTryRow();
@@ -1846,8 +1870,8 @@
   function hideTyping() { $('typingBar').hidden = true; }
 
   /* ── 보내기 ── */
-  function myLang() { return S.role === 'owner' ? 'ko' : ((S.room && S.room.lang) || 'en'); }
-  function otherLang() { return S.role === 'owner' ? ((S.room && S.room.lang) || 'en') : 'ko'; }
+  function myLang() { return S.role === 'owner' ? 'ko' : ((S.room && S.room.lang) || S.selLang || UI || 'ko'); }
+  function otherLang() { return S.role === 'owner' ? ((S.room && S.room.lang) || S.selLang || UI || 'ko') : 'ko'; }
 
   function doSend() {
     var inp = $('inp');
@@ -2128,31 +2152,21 @@
     funnel('share_click', { product: 'talk', method: 'qr_copy', lang: UI });
   }
 
-  /* ── 언어 선택 모달 ── */
-  function buildLangGrid() {
-    var g = $('langGrid');
-    g.innerHTML = '';
-    for (var i = 0; i < LANGS.length; i++) {
-      (function (code) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'lgb';
-        b.setAttribute('data-lang', code);
-        b.setAttribute('aria-pressed', code === S.selLang ? 'true' : 'false');
-        b.textContent = NATIVE[code] || code;
-        b.addEventListener('click', function () { pickLang(code); });
-        g.appendChild(b);
-      })(LANGS[i]);
+  /* ── 언어 선택: 다른 4페이지와 동일한 <select> 콤보박스 (2027-01-01 · 뮤즈 94 P2) ── */
+  function buildLangSel() {
+    var sel = $('langSel');
+    if (!sel) return;
+    /* 정적 옵션이 이미 있으면 그대로 두고, 비어 있을 때만 NATIVE 로 채운다 */
+    if (!sel.options || !sel.options.length) {
+      var h = '';
+      for (var i = 0; i < LANGS.length; i++) h += '<option value="' + LANGS[i] + '">' + (NATIVE[LANGS[i]] || LANGS[i]) + '</option>';
+      sel.innerHTML = h;
     }
+    sel.value = S.selLang || 'ko';
   }
-  function syncLangGrid() {
-    var all = $('langGrid').querySelectorAll('.lgb');
-    for (var j = 0; j < all.length; j++) all[j].setAttribute('aria-pressed', all[j].getAttribute('data-lang') === S.selLang ? 'true' : 'false');
-  }
-  function openLang() { syncLangGrid(); $('langModal').hidden = false; }
-  function closeLang() { $('langModal').hidden = true; }
+  function syncLangSel() { var sel = $('langSel'); if (sel && sel.value !== S.selLang) sel.value = S.selLang; }
   function pickLang(code) {
-    closeLang();
+    if (!code || LANGS.indexOf(code) < 0) return;
     var same = (code === S.selLang && S.role === 'customer' && S.roomId);
     S.selLang = code; UI = code;
     try { localStorage.setItem('se_lang_manual', code); } catch (e) {}
@@ -2323,10 +2337,7 @@
   $('payClose').addEventListener('click', closePay);
   $('payModal').addEventListener('click', function (ev) { if (ev.target === $('payModal')) closePay(); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('payModal').hidden) closePay(); });
-  $('langBtn').addEventListener('click', openLang);
-  $('langClose').addEventListener('click', closeLang);
-  $('langModal').addEventListener('click', function (ev) { if (ev.target === $('langModal')) closeLang(); });
-  $('newChatBtn').addEventListener('click', function () { closeLang(); resetForNewChat(); applyI18n(); startChat(); });
+  if ($('langSel')) $('langSel').addEventListener('change', function () { pickLang(this.value); });
   $('retryBtn').addEventListener('click', function () {
     if (!S.roomId || !S.token) { S.creating = false; startChat(); return; }
     showView('chat'); S.retryN = 0; connect(); probeState();
@@ -2364,10 +2375,12 @@
     var wantOwner = String(params.get('role') || '').toLowerCase() === 'owner';
     UI = pickUiLang();
     S.selLang = UI;
+    /* 2027-01-01 · 뮤즈 94 P2 — ?lang= 로 들어오면 그 언어를 저장해 다른 페이지로 이동해도 유지 (localStorage se_lang_manual) */
+    try { var ql0 = String(params.get('lang') || '').toLowerCase().split('-')[0]; if (ql0 && LANGS.indexOf(ql0) > -1) localStorage.setItem('se_lang_manual', ql0); } catch (eQl) {}
     if (CLIENT) document.documentElement.setAttribute('data-client', CLIENT);
     loadAutoRead();
     initFromCard();
-    buildLangGrid();
+    buildLangSel();
     applyI18n();
     syncSend();
 
@@ -2389,7 +2402,7 @@
     if (saved) {
       S.roomId = saved.roomId; S.token = saved.token; S.role = 'customer'; S.autoResumed = true;
       S.ownerUrl = DEMO ? (saved.ownerUrl || '') : '';
-      if (saved.lang && LANGS.indexOf(saved.lang) > -1) { S.selLang = saved.lang; UI = saved.lang; }
+      if (!String(params.get('lang') || '').trim() && saved.lang && LANGS.indexOf(saved.lang) > -1) { S.selLang = saved.lang; UI = saved.lang; }
       /* 재방문도 같은 방 재사용 — 유효기간(7일)을 마지막 방문 기준으로 이어 준다(저장된 brand 는 그대로 보존) */
       try { saved.ts = Date.now(); var sv = JSON.stringify(saved); try { localStorage.setItem(SESSION_KEY, sv); } catch (e) {} try { sessionStorage.setItem(SESSION_KEY + '_tab', sv); } catch (e) {} } catch (e) {}
       applyI18n(); showView('chat'); updateHeader(); updatePresence(null); updateModeUi();
@@ -2409,7 +2422,7 @@
   }, 0);
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20270101c"></script>
+<script defer src="/config/se-chat.js?v=20270101d"></script>
 <script defer src="/config/se-lounge.js?v=20270101h"></script>
 <script defer src="/config/se-grandopen.js?v=20270101b"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>

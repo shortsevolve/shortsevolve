@@ -3383,7 +3383,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     function setLang(L) {
       if (!L || L === state.lang || LANGS.indexOf(L) < 0) return;
       state.lang = L;
-      try { localStorage.setItem(LANG_KEY, L); } catch (er) {}
+      try { localStorage.setItem(LANG_KEY, L); localStorage.setItem('se_lang_manual', L); } catch (er) {}
       render();
       syncUrl();
     }
@@ -3748,13 +3748,15 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var params = new URLSearchParams(location.search);
     var urlLang = normLang(params.get('lang'));
     var saved = '';
-    try { saved = normLang(localStorage.getItem(LANG_KEY)); } catch (e) {}
+    try { saved = normLang(localStorage.getItem('se_lang_manual') || localStorage.getItem(LANG_KEY)); } catch (e) {}
     var nav = normLang((navigator.language || 'ko').split('-')[0]);
     /* 2026-12-31 · 뮤즈 4차 — 한국 접속(서울 시간대 · 한국어 브라우저)이면 ?lang 이 없는 한 무조건 한국어 */
     var koCtx = false;
     try { var tz0 = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (/^Asia\/(Seoul|Pyongyang)$/i.test(tz0)) koCtx = true; } catch (e0) {}
     try { var kl0 = [navigator.language || ''].concat(Array.prototype.slice.call(navigator.languages || [])); for (var k0 = 0; k0 < kl0.length; k0++) { if (normLang(kl0[k0]) === 'ko') koCtx = true; } } catch (e1) {}
     state.lang = urlLang || saved || (koCtx ? 'ko' : (nav || 'ko'));
+    /* 2027-01-01 · 뮤즈 94 P2 — ?lang= 로 들어오면 그 언어를 저장해 다른 페이지로 이동해도 유지 (localStorage se_lang_manual) */
+    if (urlLang) { try { localStorage.setItem(LANG_KEY, urlLang); localStorage.setItem('se_lang_manual', urlLang); } catch (eU) {} }
     state.theme = 'light';
     // ?layout=full 로 특정 페이지를 한 화면 모드로 바로 열 수 있다(없으면 카드의 저장값 · 기본 card)
     var urlLayout = String(params.get('layout') || '').toLowerCase();
@@ -3793,7 +3795,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   else boot();
 })();
 </script>
-<script defer src="/config/se-chat.js?v=20270101c"></script>
+<script defer src="/config/se-chat.js?v=20270101d"></script>
 <script defer src="/config/se-lounge.js?v=20270101h"></script>
 <script defer src="/config/se-grandopen.js?v=20270101c"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
