@@ -328,6 +328,33 @@
     '.sel-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding:10px 1px 0}',
     '.sel-qchip{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:5px 11px;border-radius:999px;border:1px dashed var(--scr-chipb,rgba(16,120,110,.35));background:transparent;color:var(--scr-ink2,#27433F);font:600 11.5px/1.2 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;opacity:.92}',
     '.sel-qchip:active{transform:scale(.96);opacity:1}',
+    /* ── 2027-01-02 · 추천 질문 칩 자동 줄바꿈 (전 방 공통 · 322/360/390px 가로 잘림 0) ── */
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-opts--sub{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;flex-direction:row !important;flex-wrap:wrap !important;overflow-x:visible !important;overflow-y:visible !important;gap:6px !important;width:100% !important;max-width:100% !important;box-sizing:border-box !important;padding:0 !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-opts--sub>.sechat-opt{width:100% !important;max-width:100% !important;min-width:0 !important;flex:0 1 auto !important;white-space:normal !important;box-sizing:border-box !important;height:auto !important;min-height:36px !important;padding:8px 10px !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-opts--sub .sechat-opt-t{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:anywhere !important;word-break:keep-all !important;min-width:0 !important;flex:1 1 auto !important;text-align:start !important;line-height:1.3 !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-opts--sub .sechat-opt-a{flex:0 0 auto !important}',
+    /* ── 2027-01-02 · 크리스탈 방 — '상담 접수·예약·견적' 대신 '바로 내 명함 만들기' + 작은 '안 될 때만 문의 남기기' ── */
+    'html[data-sel-room="crystal"] body #sechatPanel .sechat-leadcta{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:4px !important;width:100% !important;max-width:100% !important;margin-top:2px !important;box-sizing:border-box !important}',
+    '.sel-mkgo{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;padding:12px 16px;border-radius:14px;border:0;background:linear-gradient(135deg,#38BDF8,#2563EB);color:#FFFFFF;font:900 15px/1.25 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;box-shadow:0 8px 18px rgba(37,99,235,.35);-webkit-tap-highlight-color:transparent}',
+    '.sel-mkgo:active{transform:scale(.98)}',
+    '.sel-mkgo:focus-visible{outline:2px solid #93C5FD;outline-offset:2px}',
+    '.sel-asklink{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;align-self:center;gap:4px;min-height:32px;padding:4px 10px;border-radius:999px;border:0;background:transparent;color:var(--scr-muted,#A9C2EC);font:600 11.5px/1.3 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '.sel-asklink:active{opacity:.75}',
+    'html[data-sel-room="crystal"] body #sechatPanel .sechat-acts .sel-asklink{min-height:32px;padding:6px 10px;border-radius:10px;border:1px dashed var(--scr-chipb,rgba(147,197,253,.55));text-decoration:none;font-size:11.5px;line-height:1.2}',
+    'html[data-sel-room="crystal"] body #sechatPanel #sechatLeadForm{display:none !important}',
+    /* ── 2027-01-02 · 심플 3칸 문의 폼 (이름 · 이메일 · 궁금한 점 한 줄) ── */
+    '.sel-sform{display:flex;flex-direction:column;gap:8px;width:100%;max-width:100%;padding:14px 13px 13px;border-radius:16px;border:1px solid var(--scr-chipb,rgba(147,197,253,.48));background:rgba(255,255,255,.08);box-sizing:border-box;color:var(--scr-ink,#F3F9FF);font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}',
+    '.sel-sform-h{margin:0 0 1px;font-size:14px;font-weight:900;line-height:1.3;color:#FFFFFF}',
+    '.sel-sinput{display:block;width:100%;height:42px;padding:0 12px;border-radius:11px;border:1px solid var(--scr-inpb,rgba(190,220,255,.42));background:rgba(255,255,255,.10);color:var(--scr-inp-ink,#F5FAFF);font-family:inherit;font-size:13.5px;font-weight:600;line-height:1.2;box-sizing:border-box;-webkit-appearance:none;appearance:none}',
+    '.sel-sinput::placeholder{color:var(--scr-muted,#A9C2EC);opacity:.85}',
+    '.sel-sinput:focus-visible{outline:2px solid #93C5FD;outline-offset:1px}',
+    '.sel-schk{display:flex;align-items:flex-start;gap:7px;margin:0;font-size:11.5px;line-height:1.45;font-weight:500;color:var(--scr-ink2,#C9DEFF);cursor:pointer}',
+    '.sel-schk input{flex:0 0 auto;width:16px;height:16px;margin:1px 0 0;accent-color:#60A5FA}',
+    '.sel-sferr{margin:0;font-size:11.5px;line-height:1.45;font-weight:600;color:var(--scr-danger,#FCA5A5)}',
+    '.sel-sfsub{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:10px 14px;border-radius:12px;border:0;background:linear-gradient(135deg,#38BDF8,#3B82F6);color:#FFFFFF;font-family:inherit;font-size:14px;font-weight:900;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '.sel-sfsub:active{transform:scale(.98)}',
+    '.sel-sfsub[disabled]{opacity:.7;cursor:default}',
+    '.sel-sfok{margin:0;font-size:13px;line-height:1.55;font-weight:800;color:#F3F9FF;word-break:keep-all;overflow-wrap:anywhere}',
     '.sel-steps-msg{white-space:pre-line}',
     '@keyframes selFlash{0%,100%{box-shadow:0 0 0 0 rgba(43,168,245,0)}25%,60%{box-shadow:0 0 0 4px rgba(43,168,245,.55)}}',
     '.sel-flash{animation:selFlash 1.8s ease}',
@@ -1746,6 +1773,201 @@
       showTalkSteps();
     }
   }
+  /* ══════════════════════════════════════════════════════════════════════
+     2027-01-02 · 크리스탈 방 — '상담 접수 · 예약 · 견적 받기' 폼 제거
+       · 큰 파란 버튼 → '✨ 바로 내 명함 만들기 →' (별이 창 닫고 명함 마법사 1/16)
+       · 그 아래 작은 링크 '안 될 때만 문의 남기기' → 심플 3칸 문의 폼(이름 · 이메일 · 궁금한 점 한 줄)
+       · AI 첫 인사 번역투('~랍니다') 다듬기 · 15개국어 문구 키
+     ══════════════════════════════════════════════════════════════════════ */
+  var C_CTA = {
+    ko: { mk: '✨ 바로 내 명함 만들기 →', ask: '안 될 때만 문의 남기기', form: '간단 문의', name: '이름', email: '이메일 (회신받을 곳)', q: '궁금한 내용이나 원하는 상품', consent: '개인정보 수집·이용에 동의합니다 (상담 응대 목적)', submit: '문의 남기기', sending: '보내는 중…', err: '이메일 주소와 개인정보 동의를 확인해 주세요.', ok: '접수됐어요! 담당자가 {email}로 곧 답장드려요.', fail: '전송이 안 됐어요. 잠시 뒤 다시 시도해 주세요.' },
+    en: { mk: '✨ Make my card now →', ask: 'Only if it’s not working, leave a message', form: 'Quick question', name: 'Name', email: 'Email (for our reply)', q: 'What you want to know or get', consent: 'I agree to the collection and use of my personal data (to reply to this enquiry)', submit: 'Send message', sending: 'Sending…', err: 'Please check your email address and consent.', ok: 'Received! Our team will reply to {email} shortly.', fail: 'Could not send. Please try again in a moment.' },
+    ja: { mk: '✨ すぐに自分の名刺を作る →', ask: 'うまくいかないときだけお問い合わせ', form: 'かんたんお問い合わせ', name: 'お名前', email: 'メール（ご返信先）', q: '知りたいこと・ほしい商品', consent: '個人情報の収集・利用に同意します（お問い合わせ対応のため）', submit: 'お問い合わせを送る', sending: '送信中…', err: 'メールアドレスと同意をもう一度ご確認ください。', ok: '受け付けました！担当者より {email} 宛にすぐご連絡します。', fail: '送信できませんでした。少ししてからもう一度お試しください。' },
+    zh: { mk: '✨ 立刻制作我的名片 →', ask: '只有用不了时才留言咨询', form: '简单咨询', name: '姓名', email: '邮箱（用于回复）', q: '想了解的内容或想要的商品', consent: '同意收集和使用个人信息（用于咨询回复）', submit: '提交咨询', sending: '发送中…', err: '请检查邮箱地址并勾选同意。', ok: '已收到！工作人员会尽快回复到 {email}。', fail: '发送失败，请稍后再试。' },
+    es: { mk: '✨ Crear mi tarjeta ahora →', ask: 'Solo si algo no funciona, deja un mensaje', form: 'Consulta rápida', name: 'Nombre', email: 'Correo (para responderte)', q: 'Lo que quieres saber o recibir', consent: 'Acepto la recogida y uso de mis datos personales (para responder a esta consulta)', submit: 'Enviar mensaje', sending: 'Enviando…', err: 'Revisa tu correo y marca el consentimiento.', ok: '¡Recibido! Nuestro equipo te responderá a {email} muy pronto.', fail: 'No se pudo enviar. Inténtalo de nuevo en un momento.' },
+    fr: { mk: '✨ Créer ma carte maintenant →', ask: 'Seulement en cas de souci, laissez un message', form: 'Question rapide', name: 'Nom', email: 'E-mail (pour la réponse)', q: 'Ce que vous voulez savoir ou recevoir', consent: 'J’accepte la collecte et l’utilisation de mes données (pour répondre à cette demande)', submit: 'Envoyer le message', sending: 'Envoi…', err: 'Vérifiez votre e-mail et cochez le consentement.', ok: 'Bien reçu ! Notre équipe vous répondra à {email} très vite.', fail: 'Échec de l’envoi. Réessayez dans un instant.' },
+    hi: { mk: '✨ मेरा कार्ड अभी बनाएँ →', ask: 'सिर्फ़ दिक्कत हो तभी संदेश छोड़ें', form: 'छोटी पूछताछ', name: 'नाम', email: 'ईमेल (जवाब के लिए)', q: 'जानना चाहते हैं या चाहिए वाला सामान', consent: 'मैं अपनी व्यक्तिगत जानकारी एकत्र व उपयोग करने से सहमत हूँ (जवाब देने के लिए)', submit: 'संदेश भेजें', sending: 'भेजा जा रहा है…', err: 'ईमेल और सहमति की जाँच करें।', ok: 'मिल गया! हमारी टीम जल्द ही {email} पर जवाब देगी।', fail: 'भेजा नहीं जा सका। थोड़ी देर बाद फिर कोशिश करें।' },
+    de: { mk: '✨ Meine Karte jetzt erstellen →', ask: 'Nur wenn etwas nicht klappt: Nachricht hinterlassen', form: 'Kurze Frage', name: 'Name', email: 'E-Mail (für die Antwort)', q: 'Was du wissen oder haben möchtest', consent: 'Ich stimme der Erhebung und Nutzung meiner Daten zu (zur Beantwortung)', submit: 'Nachricht senden', sending: 'Wird gesendet…', err: 'Bitte E-Mail-Adresse und Zustimmung prüfen.', ok: 'Erhalten! Unser Team antwortet dir bald unter {email}.', fail: 'Senden fehlgeschlagen. Bitte gleich noch einmal versuchen.' },
+    ar: { mk: '✨ أنشئ بطاقتي الآن →', ask: 'فقط إذا لم يعمل، اترك رسالة', form: 'سؤال سريع', name: 'الاسم', email: 'البريد الإلكتروني (للرد)', q: 'ما تريد معرفته أو الحصول عليه', consent: 'أوافق على جمع واستخدام بياناتي الشخصية (للرد على الاستفسار)', submit: 'إرسال الرسالة', sending: 'جارٍ الإرسال…', err: 'يرجى التحقق من البريد الإلكتروني والموافقة.', ok: 'تم الاستلام! سيرد عليك فريقنا قريبًا عبر {email}.', fail: 'تعذّر الإرسال. حاول مرة أخرى بعد قليل.' },
+    pt: { mk: '✨ Criar meu cartão agora →', ask: 'Só se não estiver funcionando, deixe uma mensagem', form: 'Dúvida rápida', name: 'Nome', email: 'E-mail (para resposta)', q: 'O que você quer saber ou receber', consent: 'Concordo com a coleta e o uso dos meus dados (para responder a esta consulta)', submit: 'Enviar mensagem', sending: 'Enviando…', err: 'Verifique o e-mail e marque o consentimento.', ok: 'Recebido! Nossa equipe responderá em {email} em breve.', fail: 'Não foi possível enviar. Tente novamente em instantes.' },
+    it: { mk: '✨ Crea subito il mio biglietto →', ask: 'Solo se qualcosa non funziona, lascia un messaggio', form: 'Domanda veloce', name: 'Nome', email: 'Email (per la risposta)', q: 'Cosa vuoi sapere o ricevere', consent: 'Acconsento alla raccolta e all’uso dei miei dati (per rispondere alla richiesta)', submit: 'Invia messaggio', sending: 'Invio…', err: 'Controlla l’email e spunta il consenso.', ok: 'Ricevuto! Il nostro team ti risponderà a {email} a breve.', fail: 'Invio non riuscito. Riprova tra un momento.' },
+    th: { mk: '✨ สร้างนามบัตรของฉันเลย →', ask: 'ถ้าใช้งานไม่ได้ค่อยทิ้งข้อความไว้', form: 'คำถามสั้น ๆ', name: 'ชื่อ', email: 'อีเมล (สำหรับติดต่อกลับ)', q: 'สิ่งที่อยากรู้หรืออยากได้', consent: 'ยินยอมให้เก็บและใช้ข้อมูลส่วนบุคคล (เพื่อตอบกลับ)', submit: 'ส่งข้อความ', sending: 'กำลังส่ง…', err: 'กรุณาตรวจสอบอีเมลและติ๊กยินยอม', ok: 'ได้รับแล้ว! ทีมงานจะตอบกลับทาง {email} เร็ว ๆ นี้', fail: 'ส่งไม่สำเร็จ ลองใหม่อีกครั้งอีกสักครู่' },
+    id: { mk: '✨ Buat kartu saya sekarang →', ask: 'Hanya jika tidak berjalan, tinggalkan pesan', form: 'Pertanyaan singkat', name: 'Nama', email: 'Email (untuk dibalas)', q: 'Yang ingin Anda ketahui atau inginkan', consent: 'Saya setuju pengumpulan dan penggunaan data pribadi saya (untuk membalas)', submit: 'Kirim pesan', sending: 'Mengirim…', err: 'Periksa email dan centang persetujuan.', ok: 'Diterima! Tim kami akan membalas ke {email} segera.', fail: 'Gagal mengirim. Coba lagi sebentar lagi.' },
+    vi: { mk: '✨ Tạo danh thiếp của tôi ngay →', ask: 'Chỉ khi không dùng được mới để lại lời nhắn', form: 'Hỏi nhanh', name: 'Tên', email: 'Email (để trả lời)', q: 'Điều bạn muốn biết hoặc muốn nhận', consent: 'Tôi đồng ý việc thu thập và sử dụng thông tin cá nhân (để phản hồi)', submit: 'Gửi lời nhắn', sending: 'Đang gửi…', err: 'Vui lòng kiểm tra email và tích đồng ý.', ok: 'Đã nhận! Đội ngũ sẽ phản hồi tới {email} sớm thôi.', fail: 'Không gửi được. Vui lòng thử lại sau ít phút.' },
+    nl: { mk: '✨ Maak nu mijn kaart →', ask: 'Alleen als het niet lukt, laat een berichtje achter', form: 'Korte vraag', name: 'Naam', email: 'E-mail (voor antwoord)', q: 'Wat je wilt weten of ontvangen', consent: 'Ik stem in met het verzamelen en gebruiken van mijn gegevens (om te antwoorden)', submit: 'Bericht versturen', sending: 'Versturen…', err: 'Controleer je e-mailadres en vink toestemming aan.', ok: 'Ontvangen! Ons team antwoordt je snel op {email}.', fail: 'Versturen mislukt. Probeer het zo opnieuw.' }
+  };
+  /* 2027-01-02 · 별이 AI 첫 인사 번역투 정리 (15개국어 키) — 한국어는 '좋아한답니다' 같은 번역투 문장을 짧고 살아있는 문장으로 */
+  var BYURI_GREET_CLEAN = {
+    ko: '반짝이는 15개국어 3D 명함, 제가 10초 만에 같이 도와드릴게요!',
+    en: 'Shining 15-language 3D cards — I’ll help you make yours in 10 seconds!',
+    ja: '輝く15言語の3D名刺、10秒で一緒に作りますね！',
+    zh: '闪耀的15种语言3D名片，我来10秒内帮您一起搞定！',
+    es: 'Una tarjeta 3D brillante en 15 idiomas: ¡te ayudo a crearla en 10 segundos!',
+    fr: 'Une carte 3D éclatante en 15 langues : je vous aide à la créer en 10 secondes !',
+    hi: 'चमकती 15-भाषा 3D कार्ड — 10 सेकंड में मैं आपके साथ बना दूँगी!',
+    de: 'Eine glänzende 3D-Karte in 15 Sprachen – ich helfe dir, sie in 10 Sekunden zu erstellen!',
+    ar: 'بطاقة ثلاثية الأبعاد متلألئة بـ15 لغة — أساعدك على إنشائها في 10 ثوانٍ!',
+    pt: 'Um cartão 3D brilhante em 15 idiomas — eu te ajudo a criar o seu em 10 segundos!',
+    it: 'Un biglietto 3D brillante in 15 lingue: ti aiuto a crearlo in 10 secondi!',
+    th: 'นามบัตร 3D 15 ภาษาที่เปล่งประกาย ฉันช่วยคุณสร้างใน 10 วินาที!',
+    id: 'Kartu 3D 15 bahasa yang berkilau — saya bantu buatkan dalam 10 detik!',
+    vi: 'Danh thiếp 3D 15 ngôn ngữ lấp lánh — tôi giúp bạn tạo trong 10 giây!',
+    nl: 'Een glanzende 3D-kaart in 15 talen — ik help je om hem in 10 seconden te maken!'
+  };
+  function crystalTx() { return C_CTA[curLang()] || C_CTA.ko; }
+  function crystalKoPolish(str) {
+    var s = String(str == null ? '' : str);
+    if (!/[가-힣]/.test(s)) return s;
+    if (/좋아한답니다|스카이블루/.test(s)) {
+      s = s.replace(/[^.!?\n]*(?:좋아한답니다|스카이블루)[^.!?\n]*[.!?]?/g, BYURI_GREET_CLEAN.ko);
+    }
+    return s.replace(/아니랍니다/g, '아니에요').replace(/이랍니다/g, '이에요').replace(/한답니다/g, '해요').replace(/된답니다/g, '돼요').replace(/있답니다/g, '있어요').replace(/없답니다/g, '없어요').replace(/랍니다/g, '어요');
+  }
+  /* AI 첫 인사(자기소개) 말풍선 — 번역투 정리 */
+  function crystalPolishAi() {
+    if (LOUNGE !== 'crystal') return;
+    var list = document.querySelectorAll('#sechatBody .sechat-msg.sechat-ai');
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.getAttribute('data-sel-polished') === '1') continue;
+      var raw = String(el.textContent || '');
+      var selfIntro = (/디자이너|designer|designerin|デザイナー|设计师|設計師|diseñador|diseñadora|डिज़ाइनर|डिजाइनर|مصمم|مصممة|ดีไซเนอร์|desainer|thiết kế|ontwerper/i.test(raw) && /크리스탈|Crystal|クリスタル|水晶|Cristal|Kristall|كريستال|คริสตัล|Pha lê|Kristal|क्रिस्टल/i.test(raw) && raw.length <= 320);
+      if (selfIntro || (/좋아한답니다|스카이블루|명함 아이디어/.test(raw) && raw.length <= 320)) {
+        el.setAttribute('data-sel-polished', '1');
+        el.textContent = BYURI_GREET_CLEAN[curLang()] || BYURI_GREET_CLEAN.ko;
+        continue;
+      }
+      if (!/[가-힣]/.test(raw)) continue;
+      el.setAttribute('data-sel-polished', '1');
+      try {
+        var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), n;
+        while ((n = w.nextNode())) {
+          var s0 = n.nodeValue || '';
+          if (!/[가-힣]/.test(s0)) continue;
+          var s1 = crystalKoPolish(s0);
+          if (s1 !== s0) n.nodeValue = s1;
+        }
+      } catch (e) {}
+    }
+  }
+  /* 상담 접수 · 예약 · 견적 CTA → 바로 내 명함 만들기 + 작은 '안 될 때만 문의 남기기' */
+  function crystalPatchCta() {
+    if (LOUNGE !== 'crystal') return;
+    var body = document.getElementById('sechatBody'); if (!body) return;
+    var d = crystalTx(), i, list;
+    list = body.querySelectorAll('.sechat-leadcta');
+    for (i = 0; i < list.length; i++) {
+      var blk = list[i];
+      if (blk.getAttribute('data-sel-cta') !== '1') {
+        blk.setAttribute('data-sel-cta', '1');
+        blk.innerHTML = '<button type="button" class="sel-mkgo" data-sel-mkgo="1"></button><button type="button" class="sel-asklink" data-sel-asklink="1"></button>';
+      }
+      var mk = blk.querySelector('[data-sel-mkgo]');
+      if (mk && mk.textContent !== d.mk) mk.textContent = d.mk;
+      var ask = blk.querySelector('[data-sel-asklink]');
+      if (ask && ask.textContent !== d.ask) ask.textContent = d.ask;
+    }
+    list = body.querySelectorAll('.sechat-acts [data-leadcta]');
+    for (i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (b.getAttribute('data-sel-cta') === '1') continue;
+      var a2 = document.createElement('button');
+      a2.type = 'button'; a2.className = 'sel-asklink sel-asklink-in'; a2.setAttribute('data-sel-asklink', '1'); a2.setAttribute('data-sel-cta', '1');
+      a2.textContent = d.ask;
+      if (b.parentNode) b.parentNode.replaceChild(a2, b);
+    }
+  }
+  /* 바로 내 명함 만들기 — 별이 창 닫고 크리스탈 마법사 1/16 (기존 #mkBarBtn 트리거) */
+  function crystalMakeGo() {
+    hideSay();
+    if (isPanelOpen()) closePanel();
+    setTimeout(function () { runRoomAction('crystal.a2'); }, 110);
+  }
+  function crystalPaintSimpleForm(f) {
+    if (!f) return;
+    var d = crystalTx();
+    var map = { form: d.form, consent: d.consent, submit: d.submit };
+    var list = f.querySelectorAll('[data-sf]');
+    for (var i = 0; i < list.length; i++) {
+      var k = list[i].getAttribute('data-sf'); if (map[k] && list[i].textContent !== map[k]) list[i].textContent = map[k];
+    }
+    var n = f.querySelector('#selSFName'), e2 = f.querySelector('#selSFEmail'), q = f.querySelector('#selSFQ');
+    if (n) { n.placeholder = d.name; n.setAttribute('aria-label', d.name); }
+    if (e2) { e2.placeholder = d.email; e2.setAttribute('aria-label', d.email); }
+    if (q) { q.placeholder = d.q; q.setAttribute('aria-label', d.q); }
+  }
+  /* 안 될 때만 문의 남기기 → 심플 3칸 문의 폼 (이름 · 이메일 · 궁금한 점 한 줄) */
+  function crystalSimpleFormOpen() {
+    var body = document.getElementById('sechatBody'); if (!body) return;
+    var f = document.getElementById('selSimpleForm');
+    if (!f) {
+      f = document.createElement('form');
+      f.id = 'selSimpleForm'; f.className = 'sel-sform'; f.setAttribute('novalidate', '');
+      f.innerHTML = '<div class="sel-sform-h" data-sf="form"></div>' +
+        '<input class="sel-sinput" id="selSFName" type="text" maxlength="60" autocomplete="name">' +
+        '<input class="sel-sinput" id="selSFEmail" type="email" maxlength="120" autocomplete="email" inputmode="email">' +
+        '<input class="sel-sinput" id="selSFQ" type="text" maxlength="200">' +
+        '<label class="sel-schk"><input type="checkbox" id="selSFConsent"><span data-sf="consent"></span></label>' +
+        '<p class="sel-sferr" hidden></p>' +
+        '<button class="sel-sfsub" id="selSFSubmit" type="submit" data-sf="submit"></button>';
+      f.addEventListener('submit', function (ev) { ev.preventDefault(); crystalSimpleFormSubmit(f); });
+      body.appendChild(f);
+    }
+    crystalPaintSimpleForm(f);
+    try { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { f.scrollIntoView(); } catch (e2) {} }
+    try { var n = document.getElementById('selSFName'); if (n) n.focus({ preventScroll: true }); } catch (e3) {}
+  }
+  function crystalSimpleFormSubmit(f) {
+    var d = crystalTx();
+    var nameEl = f.querySelector('#selSFName'), emailEl = f.querySelector('#selSFEmail'), qEl = f.querySelector('#selSFQ'), cEl = f.querySelector('#selSFConsent'), errEl = f.querySelector('.sel-sferr'), btn = f.querySelector('#selSFSubmit');
+    var name = String(nameEl && nameEl.value || '').trim().slice(0, 60);
+    var email = String(emailEl && emailEl.value || '').trim().slice(0, 120);
+    var q = String(qEl && qEl.value || '').trim().slice(0, 200);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !(cEl && cEl.checked)) {
+      if (errEl) { errEl.textContent = d.err; errEl.hidden = false; }
+      try { (cEl && cEl.checked ? emailEl : (email ? cEl : emailEl)).focus(); } catch (e) {}
+      return;
+    }
+    if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+    if (btn) { btn.disabled = true; btn.textContent = d.sending; }
+    var transcript = [];
+    try {
+      var msgs = document.querySelectorAll('#sechatBody .sechat-msg');
+      for (var i = Math.max(0, msgs.length - 12); i < msgs.length; i++) {
+        var m = msgs[i];
+        var tx = String(m.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 600);
+        if (tx) transcript.push({ role: m.classList.contains('me') ? 'user' : 'assistant', text: tx });
+      }
+    } catch (e) {}
+    var lang = curLang();
+    var ep = String(window.SE_AI_ENDPOINT || 'https://se-chatbot-ai.shortsevolve-ai.workers.dev/').replace(/\/+$/, '');
+    var siteId = window.SE_AI_SITE_ID || 'shortsevolve';
+    var pLead = fetch(ep + '/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ siteId: siteId, lang: lang, name: name, email: email, phone: '', topic: q, when: '', consent: true, wantCopy: false, transcript: transcript }) }).then(function (r) { return r.json().catch(function () { return null; }); }).catch(function () { return null; });
+    var trText = '';
+    for (var j = 0; j < transcript.length; j++) trText += (transcript[j].role === 'user' ? '고객: ' : 'AI: ') + transcript[j].text + '\n';
+    var mail = {
+      _subject: '간단 문의 — 크리스탈 라운지 (' + email + ')', _gotcha: '',
+      '문의 유형': '챗봇 간단 문의 — ' + (location.pathname || '/'),
+      '고객 언어': lang, '이름': name || '-', '연락처/이메일': email,
+      '원하는 품목·목적': q || '-', '핵심 문의·상담 요약': q || '-',
+      '전체 대화 전문': trText || '-', '개인정보 동의': '동의',
+      '사이트': String(location.host + (location.pathname || '/')),
+      name: name || email, email: email, message: q || '-', language: lang
+    };
+    var pMail = fetch('https://flowform.to/shortsevolve.ai@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(mail) }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: !!(r.ok && String(j && j.success) !== 'false'), data: j }; }); }).catch(function () { return { ok: false }; });
+    Promise.all([pLead, pMail]).then(function (res) {
+      var leadOk = !!(res[0] && res[0].ok);
+      var mailOk = !!(res[1] && res[1].ok);
+      var d2 = crystalTx();
+      if (leadOk || mailOk) {
+        var okTx = String(d2.ok || '').replace('{email}', esc(email));
+        f.innerHTML = '<p class="sel-sfok">✅ ' + esc(okTx) + '</p>';
+      } else {
+        if (btn) { btn.disabled = false; btn.textContent = d2.submit; }
+        if (errEl) { errEl.textContent = d2.fail; errEl.hidden = false; }
+      }
+    });
+  }
   function kakaoApply() {
     if (!IS_KAKAO) return;
     var de = document.documentElement;
@@ -1756,6 +1978,11 @@
     var inp = getInputEl();
     if (inp) { var ph = KC().ph; if (ph && inp.placeholder !== ph) inp.placeholder = ph; }
     kakaoBody();
+    if (LOUNGE === 'crystal') {
+      try { crystalPatchCta(); } catch (e) {}
+      try { crystalPolishAi(); } catch (e) {}
+      try { var sf = document.getElementById('selSimpleForm'); if (sf) crystalPaintSimpleForm(sf); } catch (e) {}
+    }
     var pn = document.getElementById('sechatPanel');
     if (pn) {
       if (isPanelOpen()) {
@@ -1798,6 +2025,14 @@
       hideSay();
       if (isPanelOpen()) closePanel();
       setTimeout(function () { runRoomAction(act); }, 90);
+    }, false);
+    /* 2027-01-02 — 크리스탈 방: 바로 내 명함 만들기 · 안 될 때만 문의 남기기 */
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('[data-sel-mkgo], [data-sel-asklink]') : null;
+      if (!t || LOUNGE !== 'crystal') return;
+      ev.preventDefault(); ev.stopPropagation();
+      if (t.hasAttribute('data-sel-mkgo')) { crystalMakeGo(); return; }
+      crystalSimpleFormOpen();
     }, false);
   }
 
