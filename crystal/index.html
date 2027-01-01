@@ -42,8 +42,8 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101b">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101t"></script>
-<script src="/crystal/crystal-wizard-i18n.js?v=20270101e"></script>
+<script src="/crystal/crystal-i18n.js?v=20270101u"></script>
+<script src="/crystal/crystal-wizard-i18n.js?v=20270101f"></script>
 <script>
 /* PWA — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록 버전을 붙인 서비스 워커를 등록 */
 window.__seInstallPrompt = null;
@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270101t', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270101u', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -666,8 +666,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   /* ── 상단 고정 바: 가격 + 내 명함 만들기/수정하기 ── */
   .mkbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; margin:0 0 2px; padding:8px 12px; border-radius:18px; border:1px solid var(--r-line); background:#fff; box-shadow:0 8px 18px rgba(16,42,120,.07); }
   .mkbar-price{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; }
-  .mkbar-price b{ font-size:15px; font-weight:900; color:var(--r-ink); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .mkbar-price span{ font-size:10.5px; line-height:1.3; font-weight:700; color:var(--r-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mkbar-price b{ font-size:15px; font-weight:900; color:var(--r-ink); letter-spacing:-.01em; white-space:normal; word-break:keep-all; }
+  .mkbar-price span{ font-size:10.5px; line-height:1.3; font-weight:700; color:var(--r-muted); white-space:normal; word-break:keep-all; }
+  /* 2027-01-01 · 좁은 실폰(322~430px): 가격 2줄은 그대로 다 보이고 버튼은 아래 전체 너비로 — 말줄임(…) 0 */
+  @media (max-width:430px){
+    .mkbar{ flex-direction:column; align-items:stretch; gap:8px; padding:10px 12px; }
+    .mkbar-price{ align-items:center; text-align:center; }
+    .mkbar-btn{ width:100%; }
+  }
   .mkbar-btn{ flex:none; min-height:42px; padding:0 14px; border:0; border-radius:999px; background:var(--r-grad); color:#fff; font-family:inherit; font-size:13.5px; font-weight:850; letter-spacing:.01em; cursor:pointer; white-space:nowrap; box-shadow:0 8px 18px rgba(30,75,224,.28); }
   .mkbar-btn:active{ transform:scale(.97); }
 
@@ -1330,7 +1336,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* ══════════════════════════════════════════════════════════════════════
      2027-01-01 · 명함 무대 상단 3단 공통 (Hero · 15/16 · ?id=) — 무대 안쪽 맨 위
-     ① 로고 + CRYSTAL CARD · ✏️ 이 명함 수정하기  ② 15개국어 가로 알약  ③ 5색 구슬 + ✨ 한 화면
+     ① 로고 + CRYSTAL CARD · ✏️ 내 명함 수정하기  ② 15개국어 가로 알약  ③ 5색 구슬 + ✨ 한 화면
      ══════════════════════════════════════════════════════════════════════ */
   .stg-top, .card-stagebg > .stg-top, .hero .hero-stage.card-stagebg > .stg-top, .finale-stage.card-stagebg > .stg-top, .view-stage.card-stagebg > .stg-top{ position:absolute; top:0; left:0; right:0; z-index:8; display:flex; flex-direction:column; gap:6px;
     padding: calc(7px + env(safe-area-inset-top)) 10px 9px; text-align:start;
@@ -1386,7 +1392,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     .card-stagebg.is-hfs{ min-height:100dvh; }
   }
 
-  /* ── 이 명함 수정하기 시트 (15/16) ── */
+  /* ── 내 명함 수정하기 시트 (15/16) ── */
   .edit-card{ text-align:start; }
   .edit-card h3{ font-size:19px; font-weight:900; margin:4px 0 4px; letter-spacing:-.02em; word-break:keep-all; }
   .edit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:10px 0 8px; }
@@ -1457,7 +1463,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <div class="stg-top" id="stageTop">
         <div class="stg-r1">
           <a class="stg-brand" id="stgBrand" href="/crystal/" aria-label="Crystal Card"><img src="/crystal/se-logo.svg" alt=""><b>CRYSTAL CARD</b></a>
-          <button type="button" class="stg-edit" id="stgEditBtn"><span aria-hidden="true">✏️</span><span class="stg-edit-lb" data-i18n="makerEdit">이 명함 수정하기</span></button>
+          <button type="button" class="stg-edit" id="stgEditBtn"><span aria-hidden="true">✏️</span><span class="stg-edit-lb" data-i18n="makerEdit">내 명함 수정하기</span></button>
         </div>
         <div class="stg-r2"><div class="langstrip" id="langStrip" role="group" aria-label="Language"></div></div>
         <div class="stg-r3">
@@ -2030,7 +2036,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <div class="hub-list" id="hubList"></div>
 </section>
 
-<!-- ══ 이 명함 수정하기 시트 — 누르면 고칠 항목의 단계로 바로 점프 ══ -->
+<!-- ══ 내 명함 수정하기 시트 — 누르면 고칠 항목의 단계로 바로 점프 ══ -->
 <div class="modal" id="editSheet">
   <div class="mcard edit-card" role="dialog" aria-modal="true" aria-labelledby="editSheetT">
     <div class="info-kicker">CRYSTAL CARD · EDIT</div>
@@ -3030,7 +3036,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var show = (state.view === 'card') ? !!state.key : true;
     b.hidden = !show;
     var lb = b.querySelector('.stg-edit-lb');
-    if (lb) lb.textContent = (state.view === 'home') ? (t().makerEdit || '이 명함 수정하기') : (t().makerEdit || '이 명함 수정하기');
+    if (lb) lb.textContent = (state.view === 'home') ? (t().makerEdit || '내 명함 수정하기') : (t().makerEdit || '내 명함 수정하기');
   }
   function mountTop() { /* 상단 3단(#stageTop)이 무대 안 헤더 — #rtop 은 마법사 전용(항상 body 최상단) */ }
   function mountHub() {
@@ -4132,9 +4138,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function openOwnOrNew() {
     var o = loadOwn();
     if (o && o.id && o.key) {
-      state.mode = 'card'; state.id = o.id; state.key = o.key; state.card = null; layoutPinned = false;
-      showView(); loadCard(o.id); syncUrl();
-    } else startNew();
+      /* 내 명함이 저장돼 있으면 ?id= 로 튕기지 않고 바로 13항목 「내 명함 수정하기」 시트 — #stgEditBtn 과 동일 */
+      openOwnEditSheet(o.id, o.key, false);
+      return;
+    }
+    startNew();
   }
   function openByEditCode(raw) {
     var s = String(raw || '').trim();
@@ -4151,7 +4159,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     return true;
   }
 
-  /* ── ✏️ 이 명함 수정하기 — Hero(내 명함·수정 코드) · 15/16(원클릭 점프 시트) · ?id=(소유자 편집) ── */
+  /* ── ✏️ 내 명함 수정하기 — Hero(내 명함·수정 코드) · 15/16(원클릭 점프 시트) · ?id=(소유자 편집) ── */
   var EDIT_ITEMS = [
     { s: 2, ic: '✏️', f: 'fName', ko: '이름', en: 'Name', ja: '名前' },
     { s: 3, ic: '🏢', f: 'fOrg', ko: '회사·가게', en: 'Company', ja: '会社・店' },
@@ -4301,7 +4309,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       try { window.scrollTo(0, 0); } catch (e) {}
       funnel('layout_toggle', { product: 'crystal', layout: (state.view === 'home' ? (state.heroFs ? 'full' : 'card') : state.layout), lang: state.lang });
     });
-    /* 상단 3단 · ✏️ 이 명함 수정하기 — Hero(내 명함/수정 코드) · 15/16(수정 시트) · ?id=(소유자 편집) */
+    /* 상단 3단 · ✏️ 내 명함 수정하기 — Hero(내 명함/수정 코드) · 15/16(수정 시트) · ?id=(소유자 편집) */
     if ($('stgEditBtn')) $('stgEditBtn').addEventListener('click', onStageEdit);
     if ($('stgBrand')) $('stgBrand').addEventListener('click', function (e) {
       if (state.view === 'wizard') { e.preventDefault(); try { window.scrollTo(0, 0); } catch (er) {} }
@@ -4498,7 +4506,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('vipCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitVipCode(); } });
     $('vipCodeBtn').addEventListener('click', submitVipCode);
     $('makerCodeCopy').addEventListener('click', function () { copyText($('makerCode').value || '', t().copied || ''); });
-    $('makerCodeEdit').addEventListener('click', function () { sfx('tap'); startEdit(); });
+    $('makerCodeEdit').addEventListener('click', function () { sfx('tap'); onStageEdit(); });
     $('wShare').addEventListener('click', shareNow);
     $('wCopy').addEventListener('click', function () { funnel('share_click', { product: 'crystal', method: 'copy_link', lang: state.lang }); copyText(W.url || publicUrl(), t().copied || ''); });
     $('wQr').addEventListener('click', openQrModal);
@@ -4513,7 +4521,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('vQr').addEventListener('click', openQrModal);
     $('vVcf').addEventListener('click', downloadVcf);
     $('vInstall').addEventListener('click', installNow);
-    $('vEdit').addEventListener('click', startEdit);
+    $('vEdit').addEventListener('click', onStageEdit);
     $('vMake').addEventListener('click', startNew);
 
     /* 카드 인터랙션 */
