@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101b">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101n"></script>
+<script src="/crystal/crystal-i18n.js?v=20270101p"></script>
 <script src="/crystal/crystal-wizard-i18n.js?v=20270101e"></script>
 <script>
 /* PWA — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록 버전을 붙인 서비스 워커를 등록 */
@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270101o', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270101q', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -1419,6 +1419,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .lfs-art{ position:relative; z-index:1; width:min(86vw, 420px); aspect-ratio:1; display:grid; place-items:center; animation: lfsPop .52s cubic-bezier(.2,.86,.24,1.08) both; }
   .lfs-art img{ width:100%; height:100%; object-fit:contain; display:block; filter: drop-shadow(0 0 38px rgba(120,220,255,.6)) drop-shadow(0 24px 50px rgba(0,0,0,.5)); }
   .lfs-art video{ width:100%; height:100%; object-fit:cover; border-radius:26px; display:block; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .lfs.is-video{ padding:0; background:#02040F; }
+  .lfs.is-video .lfs-bg{ display:none; }
+  .lfs.is-video .lfs-art{ position:absolute; inset:0; width:100vw; height:100dvh; aspect-ratio:auto; animation:none; z-index:1; }
+  .lfs.is-video .lfs-art video{ width:100%; height:100%; object-fit:cover; border-radius:0; box-shadow:none; }
+  .lfs.is-video .lfs-cap, .lfs.is-video .lfs-hint{ display:none; }
   .lfs-art .initials{ font-size: clamp(72px, 26vw, 140px); font-weight:900; letter-spacing:-.02em; line-height:1; }
   .lfs[data-ctheme="cream"] .lfs-art img, .lfs[data-ctheme="pink"] .lfs-art img, .lfs[data-ctheme="light"] .lfs-art img{ filter: drop-shadow(0 16px 36px rgba(80,50,20,.28)); }
   @keyframes lfsPop{ from{ transform: scale(.18); opacity:.2; } to{ transform: scale(1); opacity:1; } }
@@ -2036,6 +2041,19 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   </div>
 </div>
 
+<!-- ══ 수정 코드 입력 시트 — 내 명함이 없는 기기에서 Hero ✏️ 클릭 시 모달로 바로 ══ -->
+<div class="modal" id="codeSheet">
+  <div class="mcard edit-card" role="dialog" aria-modal="true" aria-labelledby="codeSheetT">
+    <div class="info-kicker">CRYSTAL CARD · EDIT CODE</div>
+    <h3 id="codeSheetT" data-w="editGuideTitle"></h3>
+    <p class="m-sub" data-w="editGuideHome"></p>
+    <input class="inp" id="codeSheetIn" type="text" maxlength="120" autocomplete="off" autocapitalize="characters" spellcheck="false" data-wph="editCodePh">
+    <p class="werr" id="codeSheetErr" role="alert"></p>
+    <button type="button" class="btn-solid" id="codeSheetBtn"><span data-w="editOpen"></span></button>
+    <button type="button" class="m-close" id="codeSheetClose" data-i18n="cancel">닫기</button>
+  </div>
+</div>
+
 <!-- ══ 주문번호 확인 모달(결제 확인 · 기존 Worker /order/verify 그대로) ══ -->
 <div class="modal" id="payModal">
   <div class="mcard pay-card" role="dialog" aria-modal="true" aria-labelledby="payTitle">
@@ -2154,6 +2172,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var PAY_STORE_URL = 'https://smartstore.naver.com/shortsevolve/products/13978434789';
   var PAY_KIT_URL = 'https://smartstore.naver.com/shortsevolve/products/13988464773';
   var CUBE_VIDEO_URL = 'https://shortsevolve.com/crystal/assets/cube-3d.mp4';
+  var HERO_VIDEO_URL = 'https://cdn.jsdelivr.net/gh/shortsevolve/se-media@main/videos/20261227100011_cbf8c3.mp4';
+  var MOTION_LOGO_URL = '/crystal/assets/se-motion-logo-5s.mp4';
   var LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi', 'nl'];
   var LANG_NAMES = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', es: 'Español', fr: 'Français', hi: 'हिन्दी', de: 'Deutsch', ar: 'العربية', pt: 'Português', it: 'Italiano', th: 'ไทย', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', nl: 'Nederlands' };
   var THEMES = ['light', 'deep', 'cream', 'pink', 'crystal'];
@@ -2240,6 +2260,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var sfxOn = false;         /* Web Audio 효과음 — 기본 조용함. 켜면 탭·완성에 부드러운 소리 */
   var audioCtx = null;
   var fsVideo = '', fsPhoto = '', fsVideoHtml = '', fsStaticHtml = '';
+  var fsSampleCard = false;
   var crCount = -1;
   var layoutPinned = false;
   var autoNextTimer = null;
@@ -2410,7 +2431,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       org: d.sOrg, name: d.sName, title: d.sTitle, tagline: d.sTagline,
       phone: '010-1234-5678', email: 'shortsevolve.ai@gmail.com',
       kakao: 'https://pf.kakao.com/_xahqxmX/chat',
-      photo: '', theme: state.theme, lang: lang,
+      photo: '', videoUrl: HERO_VIDEO_URL, theme: state.theme, lang: lang,
       links: [
         { icon: 'homepage', title: sampleLinkTitle('homepage', d, lang), desc: d.sL1d, url: 'https://shortsevolve.com/' },
         { icon: 'instagram', title: sampleLinkTitle('instagram', d, lang), desc: d.sL2d, url: 'https://www.instagram.com/shortsevolve' },
@@ -2809,6 +2830,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   /* ── 한 화면 풀스크린 화보 (backup renderFull) ── */
   function renderFull(c, d) {
     var photo = safeImg(c.photo), video = safeVideoUrl(c.videoUrl);
+    fsSampleCard = !!c.isSample;
     fsVideo = video; fsPhoto = photo;
     fsVideoHtml = video ? '<video class="fs-video" src="' + esc(video) + '" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>' : '';
     fsStaticHtml = photo ? '<img class="fs-photo" src="' + esc(photo) + '" alt="">' : '<img class="fs-logo" src="/crystal/se-logo.svg" alt="">';
@@ -2854,7 +2876,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var isVid = !!fsVideo;
     var sig = isVid ? ('video|' + fsVideo) : ('static|' + (fsPhoto ? ('p|' + fsPhoto) : 'logo'));
     var wm = $('fsWm');
-    if (wm) { var logoMode = (sig === 'static|logo'); wm.classList.toggle('mv-tap', !logoMode); }
+    if (wm) { var logoMode = (sig === 'static|logo'); wm.classList.toggle('mv-tap', !logoMode && !fsSampleCard); }
     if (el.getAttribute('data-kind') === sig) return;
     el.setAttribute('data-kind', sig);
     if (sig === 'static|logo') { el.innerHTML = ''; return; }
@@ -3244,11 +3266,16 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     setTimeout(function () { sc.classList.remove('theme-hit'); }, 560);
   }
   /* ── 가운데 로고 터치 → 진짜 풀스크린(100vw × 100dvh) 확대 + 빛 방사 ── */
+  var LOGO_FALLBACK_SVG = '<img src="/crystal/se-logo.svg" alt="">';
+  function motionLogoVideoHtml() {
+    return '<video class="lfs-motion" src="' + MOTION_LOGO_URL + '" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>';
+  }
   function logoZoomArt(c) {
-    var video = safeVideoUrl(c.videoUrl), photo = safeImg(c.photo);
-    if (video) return '<video src="' + esc(video) + '" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>';
+    /* 고객의 ?id= 명함에 자기 미디어(영상·사진)가 있으면 그것 우선 — 기본 샘플 Hero·미디어 없는 명함은 공식 5초 3D 모션 로고 */
+    var video = c.isSample ? '' : safeVideoUrl(c.videoUrl), photo = c.isSample ? '' : safeImg(c.photo);
+    if (video) return '<video src="' + esc(video) + '" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>';
     if (photo) return '<img src="' + esc(photo) + '" alt="">';
-    return '<img src="/crystal/se-logo.svg" alt="">';
+    return motionLogoVideoHtml();
   }
   function paintLogoZoom() {
     var ov = $('logoFs'), art = $('lfsArt'), cap = $('lfsCap'), hint = $('lfsHint');
@@ -3257,7 +3284,20 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var th = THEMES.indexOf(c.theme) > -1 ? c.theme : state.theme;
     ov.setAttribute('data-ctheme', th);
     art.innerHTML = logoZoomArt(c);
-    art.classList.toggle('is-photo', !!safeImg(c.photo));
+    var lfv = art.querySelector('video');
+    ov.classList.toggle('is-video', !!lfv);
+    art.classList.toggle('is-photo', !lfv && !!safeImg(c.photo));
+    if (lfv) {
+      var logoFallback = function () {
+        /* 영상을 못 찾거나 깨지면 기존 정적 SVG 로고로 폴백 */
+        try { art.innerHTML = LOGO_FALLBACK_SVG; ov.classList.remove('is-video'); art.classList.remove('is-photo'); } catch (e1) {}
+      };
+      try { lfv.muted = true; lfv.defaultMuted = true; lfv.playsInline = true; lfv.setAttribute('muted', ''); lfv.setAttribute('playsinline', ''); } catch (e0) {}
+      lfv.addEventListener('error', logoFallback);
+      if (lfv.error) logoFallback();
+      setTimeout(function () { try { if (lfv.parentNode === art && lfv.error) logoFallback(); } catch (e3) {} }, 2800);
+      try { var lp = lfv.play(); if (lp && lp.catch) lp.catch(function () {}); } catch (e2) {}
+    }
     if (cap) cap.textContent = [c.org, c.name].filter(Boolean).join(' · ');
     if (hint) hint.textContent = LFS_HINT[state.lang] || LFS_HINT.ko;
     var anc = fsIsOn() ? $('fsWm') : $('avatar');
@@ -4074,9 +4114,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   function openByEditCode(raw) {
     var s = String(raw || '').trim();
-    if (!s) return;
+    if (!s) return false;
     var m = s.match(/^([a-z0-9]{4,12})\.([A-Za-z0-9_\-]{4,})$/) || s.match(/^([a-z0-9]{4,12})[:\s]+([A-Za-z0-9_\-]{4,})$/);
-    if (!m) { toast(wz('editCodeErr')); return; }
+    if (!m) { toast(wz('editCodeErr')); return false; }
     var id = m[1].toLowerCase(), key = m[2];
     saveOwn(id, key);
     state.mode = 'card'; state.id = id; state.key = key; state.card = null; layoutPinned = false;
@@ -4084,6 +4124,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     showView();
     loadCard(id);
     syncUrl();
+    return true;
   }
 
   /* ── ✏️ 이 명함 수정하기 — Hero(내 명함·수정 코드) · 15/16(원클릭 점프 시트) · ?id=(소유자 편집) ── */
@@ -4123,19 +4164,70 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   function openEditSheet() { paintEditSheet(); var m = $('editSheet'); if (m) m.classList.add('open'); }
   function closeEditSheet() { var m = $('editSheet'); if (m) m.classList.remove('open'); }
-  function onStageEdit() {
-    if (state.view === 'wizard') { openEditSheet(); return; }
-    if (state.view === 'card') { if (state.key && state.card) startEdit(); return; }
-    /* Hero — 내 명함이 있으면 열어서 수정, 없으면 수정 코드 칸을 열어 준다 */
-    var o = loadOwn();
-    if (o && o.id && o.key) { openOwnOrNew(); return; }
-    var eg = $('editGuide');
-    if (eg) {
-      if ($('openCodeBox')) $('openCodeBox').hidden = false;
-      if ($('openCodeToggle')) $('openCodeToggle').setAttribute('aria-expanded', 'true');
-      try { eg.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { eg.scrollIntoView(); } catch (e2) {} }
-      setTimeout(function () { try { $('openCodeIn').focus(); } catch (e) {} }, 420);
+  function openCodeSheet() {
+    var m = $('codeSheet'); if (!m) return;
+    if ($('codeSheetErr')) $('codeSheetErr').textContent = '';
+    try { paintWizTexts(); } catch (e) {}
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { $('codeSheetIn').focus(); } catch (e) {} }, 120);
+  }
+  function closeCodeSheet() {
+    var m = $('codeSheet'); if (!m) return;
+    m.classList.remove('open');
+    if (!anyModalOpen() && $('mediaView').hidden) document.body.style.overflow = '';
+  }
+  function submitCodeSheet() {
+    var inp = $('codeSheetIn'); var v = inp ? inp.value : '';
+    if ($('codeSheetErr')) $('codeSheetErr').textContent = '';
+    if (openByEditCode(v)) { closeCodeSheet(); if (inp) inp.value = ''; }
+    else if ($('codeSheetErr')) $('codeSheetErr').textContent = wz('editCodeErr') || '';
+  }
+  /* 내 명함(저장된 id+key)을 ?id= 보기로 튕기지 않고 조용히 불러와 바로 수정 시트를 연다 */
+  function openOwnEditSheet(id, key, fromView) {
+    if (state.card && state.card.id === id) { openEditSheet(); return; }
+    fetch(API + '/card/' + encodeURIComponent(id) + '?key=' + encodeURIComponent(key), { cache: 'no-store' })
+      .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }, function () { return { ok: false, data: null }; }); })
+      .then(function (r) {
+        if (r.ok && r.data && r.data.ok === true && r.data.card) {
+          var c = r.data.card;
+          state.mode = 'card'; state.id = c.id || id; state.key = key; state.card = c;
+          state.theme = THEMES.indexOf(c.theme) > -1 ? c.theme : 'crystal';
+          if (!layoutPinned) state.layout = (c.layout === 'full') ? 'full' : 'card';
+          if (fromView) showView(); else { paintOrbs(); renderCard(); }
+          openEditSheet();
+        } else { toast(t().loadFail || ''); openCodeSheet(); }
+      }).catch(function () { openCodeSheet(); });
+  }
+  /* 수정 시트에서 항목을 고르면 — 15/16·?id= 보기·Hero(내 명함) 어디서든 같은 단계로 바로 들어간다 */
+  function goEditStep(n, focusId) {
+    if (!n) return;
+    if (state.view === 'wizard') { goStep(n, focusId || null); return; }
+    if (state.card) {
+      fillWFromCard(state.card);
+      state.layout = (W.layout === 'full') ? 'full' : 'card';
+      enterWizard();
+      if (focusId) setTimeout(function () { try { var el = $(focusId); if (el) el.focus(); } catch (e) {} }, 70);
+      if (n !== 1) showStep(n);
+      return;
     }
+    startNew();
+    if (n !== 1) goStep(n, focusId || null);
+  }
+  function onStageEdit() {
+    /* 15/16 · ?id= 소유자 · Hero 모두 같은 「어디를 고칠까요?」 원클릭 수정 시트로 통일 */
+    if (state.view === 'wizard') { openEditSheet(); return; }
+    if (state.view === 'card') {
+      var oo = loadOwn();
+      var id = state.id || (oo && oo.id) || '';
+      var key = state.key || (oo && oo.key) || '';
+      if (id && key) { openOwnEditSheet(id, key, true); return; }
+      openEditSheet(); return;
+    }
+    /* Hero — 내 명함이 저장돼 있으면 불러서 시트 바로 열기(?id= 이동 금지), 없으면 수정 코드 입력 시트 */
+    var o = loadOwn();
+    if (o && o.id && o.key) { openOwnEditSheet(o.id, o.key, false); return; }
+    openCodeSheet();
   }
 
   /* ── 사례·댓글 수 ── */
@@ -4169,12 +4261,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       funnel('theme_pick', { product: 'crystal', theme: th, lang: state.lang });
     });
     /* 상단 3단 · ✨ 한 화면 ↔ 카드 전환 (Hero · 15/16 · ?id= 공통) */
-    if ($('stgFsToggle')) $('stgFsToggle').addEventListener('click', function () {
+    if ($('stgFsToggle')) $('stgFsToggle').addEventListener('click', function (ev) {
+      try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
       if (state.view === 'home') {
         state.heroFs = !(state.heroFs !== false);
         if (state.heroFs) state.layout = 'card';
       } else {
         state.layout = (state.layout === 'full') ? 'card' : 'full';
+        layoutPinned = true; /* 저장된 layout(full) 우선권·비동기 loadCard 가 사용자의 선택을 덮어쓰지 않게 고정 */
         if (state.view === 'wizard') W.layout = state.layout;
         if (state.view === 'card' && state.card) state.card.layout = state.layout;
       }
@@ -4195,9 +4289,13 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       var n = parseInt(b.getAttribute('data-goto'), 10);
       var f = b.getAttribute('data-focus') || '';
       closeEditSheet();
-      if (n) { sfx('tap'); goStep(n, f || null); }
+      if (n) { sfx('tap'); goEditStep(n, f || null); }
     });
-    if ($('editRestart')) $('editRestart').addEventListener('click', function () { closeEditSheet(); sfx('tap'); showStep(1); });
+    if ($('editRestart')) $('editRestart').addEventListener('click', function () { closeEditSheet(); sfx('tap'); goEditStep(1, null); });
+    if ($('codeSheet')) $('codeSheet').addEventListener('click', function (e) { if (e.target === $('codeSheet')) closeCodeSheet(); });
+    if ($('codeSheetClose')) $('codeSheetClose').addEventListener('click', closeCodeSheet);
+    if ($('codeSheetBtn')) $('codeSheetBtn').addEventListener('click', submitCodeSheet);
+    if ($('codeSheetIn')) $('codeSheetIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitCodeSheet(); } });
     if ($('logoFs')) $('logoFs').addEventListener('click', function () { closeLogoZoom(); });
     var starts = qsa('[data-start]'), i;
     for (i = 0; i < starts.length; i++) starts[i].addEventListener('click', startNew);
@@ -4510,6 +4608,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (!$('mediaView').hidden) closeMediaViewer();
+      else if ($('codeSheet') && $('codeSheet').classList.contains('open')) closeCodeSheet();
       else if ($('editSheet') && $('editSheet').classList.contains('open')) closeEditSheet();
       else if ($('payModal').classList.contains('open')) closePaywall();
       else if ($('installModal').classList.contains('open')) closeInfo('installModal');
