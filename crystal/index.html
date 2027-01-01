@@ -23,7 +23,7 @@
 <meta property="og:description" content="이름만 넣으면 10초 만에 완성되는 3D 크리스탈 전자명함. 15개국어 자동 전환 · QR 연락처 저장 · 전화·카톡·인스타·지도까지 한 장에.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F9FF">
-<meta name="description" id="metaDesc" content="내 이름 박힌 3D 크리스탈 명함 — 이름만 넣으면 10초 만에 완성. 15개국어 자동 전환 · QR 연락처 저장 · 전화·카톡·인스타·지도 링크. 11,000원(부가세 포함) · 7일 100% 환불 · 자동결제 없음.">
+<meta name="description" id="metaDesc" content="내 이름 박힌 3D 크리스탈 명함 — 이름만 넣으면 10초 만에 완성. 15개국어 자동 전환 · QR 연락처 저장 · 전화·카톡·인스타·지도 링크. 11,000원(부가세 포함) · 7일 100% 환불 · 한 번 결제, 평생 소장.">
 <title id="pageTitle">내 이름 박힌 3D 명함 · 크리스탈 명함</title>
 
 <!-- PWA · 폰 홈 화면에 추가 친화 -->
@@ -39,11 +39,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/crystal/assets/apple-touch-icon.png">
 <link rel="preload" href="/crystal/assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var m=/[?&]lang=(hi|th|ar)(?:[&#]|$)/i.exec(location.search);if(!m)return;var u={hi:'/crystal/assets/fonts/hi-f73095.woff2',th:'/crystal/assets/fonts/th-244082.woff2',ar:'/crystal/assets/fonts/ar-ec7e2e.woff2'}[m[1].toLowerCase()];if(!u)return;var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href=u;document.head.appendChild(l);}catch(e){}})();</script>
-<link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101a">
+<link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101b">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101j"></script>
-<script src="/crystal/crystal-wizard-i18n.js?v=20270101c"></script>
+<script src="/crystal/crystal-i18n.js?v=20270101k"></script>
+<script src="/crystal/crystal-wizard-i18n.js?v=20270101d"></script>
 <script>
 /* PWA — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록 버전을 붙인 서비스 워커를 등록 */
 window.__seInstallPrompt = null;
@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270101k', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270101l', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -109,12 +109,29 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* ── 상단 바: 홈(브랜드+언어) ↔ 마법사(뒤로 + Step + 진행 막대) ── */
   .rtop{ position: sticky; top:0; z-index:40; background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border-bottom: 1px solid var(--r-line); }
-  .rtop-in{ max-width: var(--maxw); margin: 0 auto; min-height: 48px; padding: 4px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .rtop-in{ max-width: var(--maxw); margin: 0 auto; min-height: 48px; padding: 4px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .rtop-home, .rtop-wiz{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; }
-  .rbrand{ display:flex; align-items:center; gap:7px; min-width:0; min-height:44px; text-decoration:none; color: var(--r-ink); }
+  .rbrand{ display:flex; align-items:center; gap:7px; min-width:0; min-height:44px; flex:none; text-decoration:none; color: var(--r-ink); }
   .rbrand img{ width:28px; height:28px; flex:none; }
-  .rbrand b{ font-size:15px; font-weight:900; letter-spacing:.06em; white-space:nowrap; }
-  .langsel-top{ flex:none; max-width:112px; height:44px; border-radius:999px; border:1px solid var(--r-line2); background:#fff; color:var(--r-ink2); font-family:inherit; font-size:12.5px; font-weight:800; padding:0 9px; }
+  .rbrand b{ display:inline-block; font-family: var(--font); font-size:15px; font-weight:900; letter-spacing:.06em; white-space:nowrap; color: var(--r-ink); opacity:1; visibility:visible; }
+  .langsel-top{ flex:none; max-width:104px; height:44px; border-radius:999px; border:1px solid var(--r-line2); background:#fff; color:var(--r-ink2); font-family:inherit; font-size:12.5px; font-weight:800; padding:0 9px; }
+  /* ── 헤더 4색 빛 구슬 (블루·골드·로즈·에메랄드) — 누르면 Hero 명함 빛이 바로 바뀐다 ── */
+  .orb-bar{ flex:1 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; gap:0; }
+  .orb-btn{ flex:0 1 40px; min-width:26px; height:40px; margin:0; padding:0; border:0; background:transparent; display:flex; align-items:center; justify-content:center; cursor:pointer; touch-action:manipulation; border-radius:999px; }
+  .orb-btn .orb-dot{ position:relative; display:block; flex:none; width:22px; height:22px; border-radius:50%; border:1px solid rgba(255,255,255,.9);
+    box-shadow: 0 2px 5px rgba(13,24,70,.32), inset 0 1.5px 1.5px rgba(255,255,255,.88), inset 0 -2px 4px rgba(0,0,0,.26);
+    transition: transform .22s cubic-bezier(.2,.9,.3,1.3), box-shadow .22s ease; }
+  .orb-btn .orb-dot::after{ content:''; position:absolute; left:16%; top:10%; width:46%; height:33%; border-radius:50%; pointer-events:none;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.98) 0%, rgba(255,255,255,.62) 42%, rgba(255,255,255,0) 74%); transform: rotate(-20deg); }
+  .orb-btn .orb-dot.orb-crystal{ --orb-ring:#3A62F0; --orb-glow: rgba(74,112,255,.55); background: radial-gradient(circle at 34% 28%, #FFFFFF 0 8%, #A6DCFF 22%, #3A66F2 52%, #14237A 82%, #4936B8 100%); }
+  .orb-btn .orb-dot.orb-cream{ --orb-ring:#C2902C; --orb-glow: rgba(232,186,78,.6); background: radial-gradient(circle at 34% 28%, #FFFEF8 0 8%, #FFEDB8 22%, #E8C76A 52%, #A1721F 84%, #CF9B3E 100%); }
+  .orb-btn .orb-dot.orb-pink{ --orb-ring:#CF5F8B; --orb-glow: rgba(246,150,190,.6); background: radial-gradient(circle at 34% 28%, #FFF7FB 0 8%, #FFCFE2 22%, #F29CC0 52%, #B54D78 84%, #D39AEC 100%); }
+  .orb-btn .orb-dot.orb-deep{ --orb-ring:#0F9C78; --orb-glow: rgba(30,190,140,.55); background: radial-gradient(circle at 34% 28%, #F0FFF8 0 8%, #86F0C8 22%, #14B48A 52%, #073B2E 84%, #0D6B52 100%); }
+  .orb-btn:active .orb-dot{ transform: scale(.86); }
+  .orb-btn[aria-pressed="true"] .orb-dot{ transform: scale(1.1); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--orb-ring), 0 0 14px var(--orb-glow), 0 3px 6px rgba(13,24,70,.28), inset 0 1.5px 1.5px rgba(255,255,255,.88), inset 0 -2px 4px rgba(0,0,0,.24); }
+  .orb-btn:focus-visible{ outline:none; }
+  .orb-btn:focus-visible .orb-dot{ box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1F4BE0, 0 3px 6px rgba(13,24,70,.28); }
+  body.mode-card .orb-bar{ display:none; }
   .wbackbtn{ flex:none; display:inline-flex; align-items:center; gap:2px; min-height:44px; padding: 6px 12px 6px 8px; border-radius:999px; border:1.5px solid var(--r-line2); background:#fff; color:var(--r-ink); font-family:inherit; font-size:13.5px; font-weight:850; cursor:pointer; }
   .wbackbtn:active{ transform: scale(.96); }
   .wbackbtn span[aria-hidden]{ font-size:19px; line-height:1; margin-top:-2px; }
@@ -264,6 +281,31 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     background-size: 230px 230px, 170px 170px, 290px 290px, 210px 210px, 260px 260px;
   }
   .card-stagebg > *{ position:relative; z-index:1; }
+  /* 빛 테마에 따라 무대(배경)도 같은 빛으로 물든다 — 명함 유리가 그 색으로 빛나 보이게 */
+  .card-stagebg[data-stage="cream"]{
+    background:
+      radial-gradient(120% 92% at 18% 0%, #EDCB74 0%, rgba(237,203,116,0) 56%),
+      radial-gradient(92% 82% at 100% 100%, #C98A2E 0%, rgba(201,138,46,0) 62%),
+      linear-gradient(160deg,#5C3E0E 0%, #8A6318 55%, #6B4A10 100%);
+  }
+  .card-stagebg[data-stage="pink"]{
+    background:
+      radial-gradient(120% 92% at 18% 0%, #F29CC0 0%, rgba(242,156,192,0) 56%),
+      radial-gradient(92% 82% at 100% 100%, #B06AE0 0%, rgba(176,106,224,0) 62%),
+      linear-gradient(160deg,#4A1632 0%, #7E2C52 55%, #5A2A70 100%);
+  }
+  .card-stagebg[data-stage="deep"]{
+    background:
+      radial-gradient(120% 92% at 18% 0%, #14B48A 0%, rgba(20,180,138,0) 56%),
+      radial-gradient(92% 82% at 100% 100%, #0B5A6A 0%, rgba(11,90,106,0) 62%),
+      linear-gradient(160deg,#021A14 0%, #06382C 55%, #0A4E42 100%);
+  }
+  .card-stagebg[data-stage="light"]{
+    background:
+      radial-gradient(120% 92% at 18% 0%, #C6ECFF 0%, rgba(198,236,255,0) 56%),
+      radial-gradient(92% 82% at 100% 100%, #A7F0D2 0%, rgba(167,240,210,0) 62%),
+      linear-gradient(160deg,#31586B 0%, #4E7E93 55%, #3E6A80 100%);
+  }
   .mini-stage{ padding: 16px 10px 18px; }
   .finale-stage.card-stagebg, .view-stage.card-stagebg{ padding: 22px 12px 26px; }
 
@@ -330,6 +372,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     --glow: rgba(124,235,255,.42);
     --badge-bg: rgba(255,255,255,.08);
   }
+  .card-scope .face, .card-scope .avatar, .card-scope .act, .card-scope .flip-cta, .card-scope .card-tilt::before{ transition: box-shadow .35s ease, border-color .35s ease, background-color .3s ease, opacity .3s ease; }
+  .card-scope.theme-hit .face.front{ animation: themePulse .5s cubic-bezier(.2,.8,.2,1); }
+  @keyframes themePulse{ 0%{ transform: scale(.975); filter: brightness(1.18) saturate(1.12); } 100%{ transform: scale(1); filter: brightness(1) saturate(1); } }
+  @media (prefers-reduced-motion: reduce){ .card-scope.theme-hit .face.front{ animation:none; } }
   .card-scope .card-tilt{ position: relative; transform-style: preserve-3d; transition: transform .18s ease-out; touch-action: pan-y; cursor: pointer; }
   .card-scope .card-tilt.tilting{ transition: transform .05s linear; }
   .card-scope .card-tilt::before{ content:''; position:absolute; inset: 12px 10px -10px; border-radius: 36px; background: linear-gradient(135deg, var(--aur1), var(--aur2)); opacity:.38; filter: blur(28px); transform: translateZ(-30px); z-index: 0; }
@@ -396,8 +442,28 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     border-color: rgba(255,255,255,.5);
     box-shadow: 0 12px 30px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.82), 0 0 28px var(--glow);
   }
-  .card-scope .cf-in{ position: relative; z-index: 2; padding: 22px 18px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .card-scope .badge{ position:absolute; top: 14px; inset-inline-end: 14px; z-index: 4; font-size: 10px; font-weight: 800; letter-spacing: .08em; padding: 4px 9px; border-radius: 999px; background: var(--badge-bg); border: 1px solid var(--glass-brd); color: var(--muted); }
+  .card-scope .cf-in{ position: relative; z-index: 2; padding: 22px 18px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: opacity .2s ease, transform .28s ease; }
+  .card-scope .badge{ position:absolute; top: 14px; inset-inline-end: 14px; z-index: 4; font-size: 10px; font-weight: 800; letter-spacing: .08em; padding: 4px 9px; border-radius: 999px; background: var(--badge-bg); border: 1px solid var(--glass-brd); color: var(--muted); transition: opacity .2s ease; }
+  /* ── 가운데 로고 확대 ↔ 축소 — 로고를 누르면 카드 전체를 채우는 큰 3D 로고, 다시 누르면 쏙 돌아온다 ── */
+  .card-scope .avatar{ cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .card-scope .avatar:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+  .card-scope .logo-zoom{ position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:18px; border-radius:inherit; text-align:center;
+    background: linear-gradient(160deg, var(--glass) 0%, var(--glass-2) 46%, var(--glass) 100%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%); backdrop-filter: blur(12px) saturate(120%);
+    opacity:0; visibility:hidden; transform: scale(.24); transform-origin: var(--zo-x, 50%) var(--zo-y, 20%);
+    transition: transform .42s cubic-bezier(.2,.86,.24,1.08), opacity .24s ease, visibility 0s linear .42s; pointer-events:none; }
+  .card-scope.zoomed .logo-zoom{ opacity:1; visibility:visible; transform: scale(1); transition: transform .42s cubic-bezier(.2,.86,.24,1.08), opacity .2s ease, visibility 0s; pointer-events:auto; cursor: zoom-out; }
+  .card-scope .logo-zoom .lz-art{ display:grid; place-items:center; width:min(74%, 280px); aspect-ratio:1 / 1; }
+  .card-scope .logo-zoom .lz-art img{ width:100%; height:100%; object-fit:contain; display:block; filter: drop-shadow(0 18px 34px rgba(0,0,0,.32)) drop-shadow(0 0 26px var(--glow)); }
+  .card-scope[data-ctheme="crystal"] .logo-zoom .lz-art img{ filter: drop-shadow(0 0 30px rgba(120,220,255,.55)) drop-shadow(0 22px 44px rgba(0,0,0,.5)); }
+  .card-scope .logo-zoom.is-photo .lz-art img{ border-radius:22px; object-fit:cover; }
+  .card-scope .logo-zoom .lz-art .initials{ font-size: 104px; font-weight: 900; letter-spacing: -.02em; color: var(--act-ink); line-height: 1; text-shadow: 0 6px 22px rgba(0,0,0,.25); }
+  .card-scope .logo-zoom .lz-cap{ margin:0; font-size:13px; font-weight:800; letter-spacing:.02em; color: var(--ink2); word-break:keep-all; }
+  .card-scope.zoomed .cf-in{ opacity:0; transform: scale(.95); pointer-events:none; }
+  .card-scope.zoomed .badge{ opacity:0; }
+  .card-scope.zoomed .logo-zoom .lz-art{ animation: lzFloat 3.2s ease-in-out infinite; }
+  @keyframes lzFloat{ 0%,100%{ transform: translateY(0) scale(1); } 50%{ transform: translateY(-4px) scale(1.015); } }
+  @media (prefers-reduced-motion: reduce){ .card-scope.zoomed .logo-zoom .lz-art{ animation:none; } }
   .card-scope .avatar{ width: 86px; height: 86px; margin: 8px auto 12px; border-radius: 26px; display: grid; place-items: center; flex: none; position: relative; overflow: hidden;
     background: linear-gradient(150deg, rgba(255,255,255,.72), rgba(255,255,255,.16));
     border: 1px solid rgba(255,255,255,.85);
@@ -549,12 +615,24 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     .land-h{ font-size: 25px; }
     .card-scope .name{ font-size: 26px; }
     .card-scope .act{ font-size: 12.5px; }
-    .langsel-top{ max-width: 86px; font-size: 11.5px; padding: 0 6px; }
+    .langsel-top{ max-width: 82px; font-size: 11.5px; padding: 0 5px; }
     .wstepnum{ font-size: 12.5px; }
     .wbackbtn{ padding: 6px 10px 6px 6px; font-size: 12.5px; }
+    .rtop-in{ padding: 4px 10px; }
+    .rtop-home{ gap: 4px; }
+    .rbrand{ gap: 6px; }
+    .rbrand b{ font-size: 14px; letter-spacing: .02em; }
   }
   @media (max-width: 340px){
-    .rbrand b{ display:none; }
+    /* 실폰 인앱 브라우저(~322px)에서도 Crystal 글자는 절대 숨기지 않는다 — 작게 줄여서 보여 준다 */
+    .rtop-in{ padding: 4px 8px; }
+    .rtop-home{ gap: 3px; }
+    .rbrand{ gap: 5px; }
+    .rbrand img{ width: 24px; height: 24px; }
+    .rbrand b{ display: inline-block; font-size: 12.5px; letter-spacing: 0; }
+    .orb-btn{ flex: 0 1 36px; height: 36px; }
+    .orb-btn .orb-dot{ width: 20px; height: 20px; }
+    .langsel-top{ max-width: 78px; font-size: 11px; padding: 0 4px; }
     .colors{ grid-template-columns: repeat(5, minmax(0,1fr)); gap:4px; }
     .paylogos{ gap:3px; }
     .paylogos span{ padding: 3px 4px; font-size:9.5px; }
@@ -587,6 +665,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <div class="rtop-in">
     <div class="rtop-home" id="topHome">
       <a class="rbrand" href="/crystal/" aria-label="Crystal Complete"><img src="/crystal/se-logo.svg" alt=""><b>Crystal</b></a>
+      <div class="orb-bar" id="orbBar" role="group" aria-label="Crystal light color">
+        <button type="button" class="orb-btn" data-th="crystal" aria-pressed="true" aria-label="사파이어 블루"><i class="orb-dot orb-crystal" aria-hidden="true"></i></button>
+        <button type="button" class="orb-btn" data-th="cream" aria-pressed="false" aria-label="샴페인 골드"><i class="orb-dot orb-cream" aria-hidden="true"></i></button>
+        <button type="button" class="orb-btn" data-th="pink" aria-pressed="false" aria-label="로즈 쿼츠"><i class="orb-dot orb-pink" aria-hidden="true"></i></button>
+        <button type="button" class="orb-btn" data-th="deep" aria-pressed="false" aria-label="에메랄드"><i class="orb-dot orb-deep" aria-hidden="true"></i></button>
+      </div>
       <select id="langSelTop" class="langsel-top" aria-label="언어 선택"></select>
     </div>
     <div class="rtop-wiz" id="topWiz">
@@ -763,6 +847,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
           <button type="button" class="flip-cta" id="flipBtn"></button>
           <p class="flip-hint" id="flipHint"></p>
         </div>
+        <div class="logo-zoom" id="logoZoom" aria-hidden="true"><div class="lz-art" id="lzArt"></div><p class="lz-cap" id="lzCap"></p></div>
       </div>
       <div class="face back" id="faceBack" aria-hidden="true">
         <i class="prism" aria-hidden="true"></i>
@@ -866,7 +951,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     coupang: '<path d="M16.6 7.6A6.6 6.6 0 1 0 16.6 16.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
   };
 
-  var state = { lang: 'ko', theme: 'crystal', mode: 'sample', view: 'home', card: null, id: '', key: '', flipped: false, previewName: '' };
+  var state = { lang: 'ko', theme: 'crystal', picked: false, logoZoom: false, mode: 'sample', view: 'home', card: null, id: '', key: '', flipped: false, previewName: '' };
   var PRENAME = '';
   var saving = false, payPending = null, payBusy = false, toastTimer = null;
 
@@ -1226,6 +1311,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   function paintAvatar(c) {
     var av = $('avatar'); if (!av) return;
+    av.setAttribute('role', 'button');
+    av.setAttribute('tabindex', '0');
+    av.setAttribute('aria-label', t().fsZoomAria || 'Zoom logo');
     var photo = safeImg(c.photo);
     var sig = (c.logo ? 'logo' : (photo ? ('p|' + photo) : ('i|' + initials(c))));
     if (av.getAttribute('data-sig') === sig) return;
@@ -1271,6 +1359,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var c = viewCard(), d = t();
     var th = THEMES.indexOf(c.theme) > -1 ? c.theme : state.theme;
     var scope = $('cardScope'); if (scope) scope.setAttribute('data-ctheme', th);
+    var stageEl = scope && scope.parentNode;
+    if (stageEl && stageEl.classList && stageEl.classList.contains('card-stagebg')) stageEl.setAttribute('data-stage', th);
     paintAvatar(c);
     $('cOrg').textContent = c.org || ''; $('cOrg').style.display = c.org ? '' : 'none';
     $('cName').textContent = c.name || '';
@@ -1327,6 +1417,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     }
     $('hubList').innerHTML = html;
     try { fitNames(); } catch (e) {}
+    if (state.logoZoom) { try { paintLogoZoom(); } catch (e) {} }
   }
 
   /* ── 카드 무대에 끼우기 ── */
@@ -1339,6 +1430,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* ── 플립 · 기울기 ── */
   function setFlip(on) {
+    if (on) closeLogoZoom();
     state.flipped = !!on;
     $('cardFlip').classList.toggle('flipped', state.flipped);
     $('faceFront').setAttribute('aria-hidden', state.flipped ? 'true' : 'false');
@@ -1351,7 +1443,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     el.classList.remove('tilting');
   }
   function applyTilt(e) {
-    if (state.flipped) return;
+    if (state.flipped || state.logoZoom) return;
     var el = $('cardTilt');
     var r = el.getBoundingClientRect();
     if (!r.width || !r.height) return;
@@ -1547,6 +1639,52 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var cs = qsa('#colorGrid .color');
     for (var i = 0; i < cs.length; i++) cs[i].setAttribute('aria-pressed', cs[i].getAttribute('data-th') === state.theme ? 'true' : 'false');
   }
+  /* 헤더 4색 빛 구슬 — 상태 링 · 15개국어 이름 · Hero 명함 빛 펄스 */
+  function paintOrbs() {
+    var bs = qsa('#orbBar .orb-btn');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-th') === state.theme ? 'true' : 'false');
+  }
+  function paintOrbLabels() {
+    var w = wiz(), cols = (w && w.colors) || [], idx = { crystal: 0, cream: 2, pink: 3, deep: 4 };
+    var bs = qsa('#orbBar .orb-btn');
+    for (var i = 0; i < bs.length; i++) {
+      var nm = cols[idx[bs[i].getAttribute('data-th')]] || '';
+      if (nm) { bs[i].setAttribute('aria-label', nm); bs[i].setAttribute('title', nm); }
+    }
+  }
+  function flashCardTheme() {
+    var sc = $('cardScope'); if (!sc) return;
+    sc.classList.remove('theme-hit'); void sc.offsetWidth; sc.classList.add('theme-hit');
+    setTimeout(function () { sc.classList.remove('theme-hit'); }, 560);
+  }
+  /* ── 가운데 로고 확대 ↔ 축소 — 로고를 누르면 카드 전체를 채우는 큰 3D 로고, 다시 누르면 쏙 돌아온다 ── */
+  function paintLogoZoom() {
+    var av = $('avatar'), art = $('lzArt'), cap = $('lzCap'), lz = $('logoZoom'), face = $('faceFront');
+    if (!av || !art || !lz || !face) return;
+    var c = viewCard();
+    lz.classList.toggle('is-photo', av.classList.contains('photo'));
+    art.innerHTML = av.innerHTML;
+    cap.textContent = [c.org, c.name].filter(Boolean).join(' · ');
+    var ar = av.getBoundingClientRect(), fr = face.getBoundingClientRect();
+    if (fr.width && fr.height) {
+      lz.style.setProperty('--zo-x', ((ar.left + ar.width / 2 - fr.left) / fr.width * 100).toFixed(2) + '%');
+      lz.style.setProperty('--zo-y', ((ar.top + ar.height / 2 - fr.top) / fr.height * 100).toFixed(2) + '%');
+    }
+  }
+  function openLogoZoom() {
+    var sc = $('cardScope'); if (!sc || state.logoZoom) return;
+    state.logoZoom = true;
+    resetTilt();
+    paintLogoZoom();
+    sc.classList.add('zoomed');
+    var lz = $('logoZoom'); if (lz) lz.setAttribute('aria-hidden', 'false');
+  }
+  function closeLogoZoom() {
+    var sc = $('cardScope'); if (!sc || !state.logoZoom) return;
+    state.logoZoom = false;
+    sc.classList.remove('zoomed');
+    var lz = $('logoZoom'); if (lz) lz.setAttribute('aria-hidden', 'true');
+  }
   function paintToggles() {
     var bs = qsa('#contactToggles .tg');
     for (var i = 0; i < bs.length; i++) {
@@ -1644,6 +1782,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     for (i = 0; i < ls.length; i++) ls[i].setAttribute('aria-label', d.langAria || 'Language');
     if ($('langSelTop')) $('langSelTop').value = state.lang;
     if ($('langSelWiz')) $('langSelWiz').value = state.lang;
+    paintOrbLabels();
     paintWizTexts();
     paintPayRef();
     updateExitLinks();
@@ -1659,17 +1798,22 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   function showHome() {
     state.view = 'home';
+    closeLogoZoom();
     $('wizHome').hidden = false; $('wiz').hidden = true; $('viewCard').hidden = true;
     document.body.classList.remove('mode-wiz');
+    document.body.classList.remove('mode-card');
     $('wProg').hidden = true;
+    paintOrbs();
     mountCardTo($('heroStage'));
     setFlip(false); resetTilt();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
   function showView() {
     state.view = 'card';
+    closeLogoZoom();
     $('wizHome').hidden = true; $('wiz').hidden = true; $('viewCard').hidden = false;
     document.body.classList.remove('mode-wiz');
+    document.body.classList.add('mode-card');
     $('wProg').hidden = true;
     if (state.card) state.theme = THEMES.indexOf(state.card.theme) > -1 ? state.card.theme : state.theme;
     $('vEdit').hidden = !state.key;
@@ -1680,8 +1824,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   function enterWizard() {
     state.view = 'wizard';
+    closeLogoZoom();
     $('wizHome').hidden = true; $('viewCard').hidden = true; $('wiz').hidden = false;
     document.body.classList.add('mode-wiz');
+    document.body.classList.remove('mode-card');
     document.body.classList.remove('wiz-final');
     $('wProg').hidden = false;
     paintWizTexts();
@@ -1690,7 +1836,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function startNew() {
     if (state.view === 'wizard') return;
     state.mode = 'sample'; state.id = ''; state.key = ''; state.card = null;
-    state.theme = 'crystal';
+    if (!state.picked) state.theme = 'crystal';
     W = newW();
     if (PRENAME) W.name = PRENAME;
     funnelOnce('preview_start', { product: 'crystal', source: 'hero', lang: state.lang });
@@ -1698,7 +1844,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     syncUrl();
   }
   function resetToHome() {
-    state.mode = 'sample'; state.id = ''; state.key = ''; state.card = null; state.theme = 'crystal';
+    state.mode = 'sample'; state.id = ''; state.key = ''; state.card = null; state.theme = 'crystal'; state.picked = false;
     W = newW(); if (PRENAME) W.name = PRENAME;
     showHome();
     syncUrl();
@@ -1778,9 +1924,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function chooseJob(key) {
     if (!JOB_THEME[key]) return;
     W.job = key;
-    state.theme = JOB_THEME[key];
+    if (!state.picked) state.theme = JOB_THEME[key];
     paintJobPressed();
     paintSloganChips();
+    paintOrbs();
     funnelOnce('preview_start', { product: 'crystal', source: 'job_' + key, lang: state.lang });
     renderCard();
     showStep(2);
@@ -2002,8 +2149,20 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('colorGrid').addEventListener('click', function (e) {
       var b = e.target.closest('.color'); if (!b) return;
       state.theme = b.getAttribute('data-th');
+      state.picked = true;
       paintColors();
+      paintOrbs();
       renderCard();
+    });
+    if ($('orbBar')) $('orbBar').addEventListener('click', function (e) {
+      var b = e.target.closest('.orb-btn'); if (!b) return;
+      var th = b.getAttribute('data-th');
+      if (THEMES.indexOf(th) < 0) return;
+      if (state.theme === th && state.view === 'home') return;
+      state.theme = th; state.picked = true;
+      paintOrbs(); paintColors();
+      if (state.view === 'home') { renderCard(); flashCardTheme(); }
+      funnel('theme_pick', { product: 'crystal', theme: th, lang: state.lang });
     });
     $('w4Next').addEventListener('click', function () { showStep(5); });
 
@@ -2051,12 +2210,20 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('vMake').addEventListener('click', startNew);
 
     $('cardTilt').addEventListener('click', function (e) {
+      if (state.logoZoom) { e.preventDefault(); closeLogoZoom(); return; }
       if (e.target.closest('a,button,input,select,textarea,[data-act]')) return;
       setFlip(!state.flipped);
     });
+    $('avatar').addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (state.logoZoom) closeLogoZoom(); else openLogoZoom();
+    });
+    $('avatar').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (state.logoZoom) closeLogoZoom(); else openLogoZoom(); }
+    });
     $('cardFlip').addEventListener('keydown', function (e) {
       if (e.target !== $('cardFlip')) return;
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlip(!state.flipped); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (state.logoZoom) closeLogoZoom(); else setFlip(!state.flipped); }
     });
     var tiltEl = $('cardTilt');
     tiltEl.addEventListener('pointermove', function (e) { applyTilt(e); });
@@ -2086,6 +2253,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if ($('payModal').classList.contains('open')) closePaywall();
+      else if (state.logoZoom) closeLogoZoom();
     });
   }
 
@@ -2111,6 +2279,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     buildLangSelects();
     bind();
     applyStatic();
+    paintOrbs();
     var id = String(params.get('id') || '').trim().toLowerCase();
     if (/^[a-z0-9]{4,12}$/.test(id)) {
       state.view = 'card';
