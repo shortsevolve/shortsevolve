@@ -183,6 +183,8 @@
     '.sel-lounge--slim .sel-lounge-name{font-size:14.5px}',
     '.sel-lounge--slim .sel-lounge-sub{font-size:11.5px;margin:0;opacity:.78}',
     '.sel-lounge--slim .sel-lounge-kick{display:none}',
+    /* 2027-01-02 · /logo/ — 회색 「SHORTS EVOLVE · LOUNGE」 이름표 카드 제거. 라운지 이동 6개 칩(nav)만 담는 숨은 그릇(칩은 /logo/ 스크립트가 맨 아래 #loungeNavBottom 으로 옮긴다) */
+    '.sel-lounge--navonly{display:none !important}',
     /* ── 별이 패널 안 말로 묻기·글로 쓰기 ── */
     '.sel-voice{display:flex;gap:8px;padding:8px 10px 2px;background:transparent}',
     '.sel-vbtn{flex:1 1 0;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 8px;border-radius:999px;border:1px solid rgba(127,127,127,.28);background:rgba(127,127,127,.09);color:inherit;font:800 13.5px/1.2 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;letter-spacing:-.01em;transition:transform .12s ease,background .15s ease}',
@@ -626,9 +628,10 @@
       if (!inside) {
         var m = document.querySelector('main');
         if (m) {
-          /* 2026-12-31 · 뮤즈 P0 3차 — 맨 위 0원 행사 배너(#selPageBanner)가 있으면 라운지 머리글은 그 아래로 */
+          /* 2026-12-31 · 뮤즈 P0 3차 — 맨 위 0원 행사 배너(#selPageBanner)가 있으면 라운지 머리글은 그 아래로
+             2027-01-02 · /logo/ 처럼 배너가 맨 아래(푸터 위)로 옮겨진 페이지에서는 배너를 기준으로 삼지 않고 맨 위에 둔다 */
           var pbb = document.getElementById('selPageBanner');
-          if (pbb && pbb.parentNode === m) m.insertBefore(el, pbb.nextSibling);
+          if (pbb && pbb.parentNode === m && pbb === m.firstElementChild) m.insertBefore(el, pbb.nextSibling);
           else m.insertBefore(el, m.firstChild);
           inside = true;
         }
@@ -644,6 +647,14 @@
         nav += '<a href="' + NAVPATH[k] + '"' + cur + '>' + EMO[k] + ' ' + esc(nm) + '</a>';
       }
       nav += '</nav>';
+    }
+    /* 2027-01-02 · /logo/ 는 상단 바에 이미 「로고 라운지」가 있어 회색 「SHORTS EVOLVE · LOUNGE」 이름표 카드가 중복
+       → 이름표 카드(제목·부제)는 그리지 않고 라운지 이동 6개 칩(nav.sel-nav)만 담아 둔다
+       (/logo/ 스크립트가 이 nav 를 맨 아래 #loungeNavBottom 알약 바로 옮긴다 · 옮겨 간 빈 껍데기는 CSS 로 숨김) */
+    if (LOUNGE === 'logo') {
+      el.className = 'sel-lounge sel-lounge--navonly';
+      el.innerHTML = nav;
+      return;
     }
     el.innerHTML = '<p class="sel-lounge-kick">SHORTS EVOLVE · LOUNGE</p>' +
       '<p class="sel-lounge-name"><span class="em" aria-hidden="true">' + EMO[LOUNGE] + '</span>' + esc(ln[0]) + '</p>' +
