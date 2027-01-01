@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270102c', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270102d', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -4800,5 +4800,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 <script defer src="/config/se-grandopen.js?v=20270102b"></script>
 <script defer src="/config/se-comments.js?v=20270101b"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
+<!-- 2027-01-02 · 🌌 다차원 포털 교차연동 — /logo/ 에서 건너온 손님(?from=logo)에게만 포털 도착 카드 · 라운지 링크에 ?from=crystal 자동 부착 -->
+<script defer src="/config/se-portal.js?v=20270102a"></script>
 </body>
 </html>
