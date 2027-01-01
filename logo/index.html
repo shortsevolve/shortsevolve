@@ -569,12 +569,62 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .vipcard.is-ended .vip-body:empty{display:none;}
   /* ⑦ 하단 내비게이션 바에 푸터가 걸리지 않게 safe-area + 36px */
   .wrap{padding-bottom:calc(36px + env(safe-area-inset-bottom, 0px));}
+
+  /* ══════════════════════════════════════════════════════════════════════════════
+     🎨 2027-01-02 · 실폰 9장 결함 일괄 수리 + 조슈아식 구매 동선 (/logo/ 안에서만)
+     ① 맨 위 = 핵심 한 줄 + 무료 미리보기 ↓ 동선 버튼만 (11,000원 결제 버튼 3개는 맨 아래 결제 영역으로)
+     ② 신청서 한 덩어리: 브랜드명 → 업종 → 운영 링크 → 스타일/색상 확인 → 내 브랜드명 호출 미리보기
+     ③ 안심(받는 파일·진행 순서) → Showcase → 결제(11,000원 · 네이버페이 · Global Pay $8 · 신뢰 1줄 · 창업자 키트 1줄 업셀)
+     ④ Global Pay 2줄 균형 · 24K 골드 칩 1줄 · 마감 vipcard 1줄 슬림 · 라운지 6칩 하단 슬림 바
+     ══════════════════════════════════════════════════════════════════════════════ */
+  .logo-top{margin:0 0 12px; padding:2px 2px 0; text-align:center;}
+  .logo-top-line{margin:0 auto 9px; max-width:460px; font-size:clamp(13px,3.9vw,15px); font-weight:800; line-height:1.45; letter-spacing:-.01em; color:var(--ink); word-break:keep-all; text-wrap:balance;}
+  .logo-top .hero-cta{background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); border:0; box-shadow:0 12px 26px var(--hero-glow); margin:0 auto; min-height:52px; font-weight:900; font-size:clamp(13px,4vw,16px);}
+  #seStudio,#sampleCard,#vipCard,#formCard,#payHero,#lgCases{scroll-margin-top:56px;}
+  /* ① 라운지 이동 6개 칩 — 맨 아래 슬림 가로 스크롤 바 (첫 화면 밖으로 나가는 문 최소화) */
+  #loungeNavBottom{margin:16px 0 2px;}
+  #loungeNavBottom .sel-nav{display:flex; flex-wrap:nowrap; gap:6px; margin:0; overflow-x:auto; padding:2px 2px 6px; -webkit-overflow-scrolling:touch; scrollbar-width:none; justify-content:flex-start;}
+  #loungeNavBottom .sel-nav::-webkit-scrollbar{display:none;}
+  #loungeNavBottom .sel-nav a{flex:0 0 auto; font-size:11.5px; padding:6px 10px; white-space:nowrap;}
+  /* ② 신청서 안: 스타일/색상 확인 링크 + 내 브랜드명 호출 미리보기 */
+  .style-link{display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; margin:12px 0 0; padding:8px 12px; border-radius:14px; border:1.5px dashed var(--brand); background:var(--chip); color:var(--brand); font-size:12.5px; font-weight:850; line-height:1.3; text-decoration:none; text-align:center; word-break:keep-all;}
+  .style-link:active{transform:scale(.985);}
+  .style-link b{font-weight:900;}
+  .brand-call{margin:10px 0 0; padding:11px 12px; border-radius:16px; border:1.5px solid var(--brand); background:var(--card2); text-align:center; box-shadow:var(--shadow);}
+  .brand-call[hidden]{display:none;}
+  .brand-call .bc-k{display:block; font-size:10.5px; font-weight:850; letter-spacing:.08em; color:var(--brand);}
+  .brand-call .bc-t{display:block; margin:4px 0 3px; font-size:17px; font-weight:900; line-height:1.3; letter-spacing:-.02em; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;}
+  .brand-call .bc-s{display:block; font-size:11.5px; font-weight:700; line-height:1.45; color:var(--mut); word-break:keep-all;}
+  /* ③ 결제 영역 — 방금 적은 브랜드명을 부르는 제목 + 가격 + 결제 수단 + 신뢰 1줄 + 창업자 키트 1줄 업셀 */
+  .pay-hero[hidden]{display:none;}
+  .pay-hero .pay-call{margin:2px 0 4px; font-size:18px; font-weight:900; line-height:1.3; letter-spacing:-.02em; color:var(--ink); word-break:keep-all;}
+  .pay-hero .pay-call-sub{margin:0 0 2px; font-size:12px; font-weight:750; line-height:1.45; color:var(--brand); word-break:keep-all;}
+  .pay-hero .pay-call-sub[hidden], .pay-hero .pay-call [hidden]{display:none;}
+  .pay-hero .pricebox{margin:10px 0 0;}
+  .pay-hero .hero-btns{margin-top:10px;}
+  .pay-hero .pay-trust{margin-top:8px;}
+  /* Global Pay 2줄 균형 — 「Apple Pay」만 홀로 떨어지지 않게 */
+  .hero-gpay{flex-direction:column; gap:1px; line-height:1.2; padding:6px 10px;}
+  .hero-gpay span{display:block;}
+  /* ④ 24K 골드 칩 1줄 통일 — 6개 칩 모두 같은 높이 */
+  #seStudio .sest-chip{height:42px; min-height:42px; align-items:center;}
+  #seStudio .sest-chip span{white-space:nowrap;}
+  @media (max-width:340px){ #seStudio .sest-chip{height:40px; min-height:40px;} }
+  /* ④ 마감된 연말 「친구」 안내 — 빈 줄·빈 여백 0, 1줄 슬림 */
+  .vipcard.is-ended{padding:8px 12px; text-align:center;}
+  .vipcard.is-ended .vip-kick,.vipcard.is-ended .vip-body,.vipcard.is-ended .vip-how,.vipcard.is-ended .vip-cap,.vipcard.is-ended .vip-cap-live,.vipcard.is-ended .vip-cta{display:none !important;}
+  .vipcard.is-ended .vip-h{margin:0; font-size:11.5px; font-weight:750; line-height:1.5; letter-spacing:0; color:var(--mut);}
+  /* ③ 창업자 키트 1줄 업셀 */
+  .kit-upsell{margin-top:10px; padding:9px 11px; border-radius:14px; border:1px dashed var(--line); background:var(--chip); text-align:center;}
+  .kit-upsell .kit-line{display:block; font-size:11.5px; font-weight:800; line-height:1.45; color:var(--ink); text-decoration:none; word-break:keep-all;}
+  .kit-upsell .kit-links{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:6px;}
+  .kit-upsell .kit-links a{font-size:11px; font-weight:800; line-height:1.3; color:var(--brand); text-decoration:underline; text-underline-offset:2px;}
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20270101a">
 </head>
 <body>
 
-<a class="sel-pbanner" id="selPageBanner" href="#formCard">🎉 2027 그랜드 오픈 · 신상 3종 정식 오픈 →</a>
+<a class="sel-pbanner" id="selPageBanner" href="#seStudio">🎉 2027 그랜드 오픈 · 신상 3종 정식 오픈 →</a>
 <header class="top" id="top">
   <a class="brand" href="/logo/" aria-label="Logo Studio">
     <img class="mk-img" src="/crystal/se-logo.svg" alt="" width="30" height="30" decoding="async">
@@ -607,31 +657,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </div>
 
 <main class="wrap">
-  <!-- ══ 2026-12-31 · 뮤즈 P0 4차 — 0원 배너는 body 최상단(헤더 바로 위)으로 이동, 여기서 중복 제거 ══ -->
-  <!-- ══ 2026-12-31 · 뮤즈 P0 2차 — 첫 화면 첫 CTA는 「친구 VIP 0원 신청 (암호: 친구)」, 유료 신청은 보조(2번째) ══ -->
-  <section class="vip-hero" id="logoVipHero" aria-label="로고 신청">
-    <a class="hero-cta" id="heroCta" href="#formCard" data-i18n="heroCta">✨ 11,000원(부가세 포함)으로 지금 신청하기 →</a>
-    <div class="hero-btns" id="heroBtns">
-      <a class="hero-gpay" id="heroGpay" href="https://www.paypal.com/ncp/payment/WSWNCRSCJMWG8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay $8 · 카드 · PayPal · Apple Pay</a>
-      <a class="hero-store" id="heroStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="heroStore">🛒 네이버페이 11,000원 즉시 결제하기 →</a>
-    </div>
-    <!-- ══ 2027-01-01 · 실폰 결함 수리 ② — 「자동결제 없음」 2줄 중복 제거 · 「한 번 결제, 평생 소장」 1줄 통합 (15개국어 payTrust) ══ -->
-    <p class="pay-trust" data-i18n="payTrust">한 번 결제, 평생 소장 · 미리보기 무료 · 7일 100% 환불</p>
-  </section>
-  <!-- ══ 2026-12-31 · 뮤즈 P0: 첫 화면 주인공은 로고 작업대(#seStudio) — 가격표는 신청서 마지막 단계로 이동 ══ -->
-  <h1 class="sr-only" data-i18n="heroTitle">내 로고가 5초 만에 3D로 살아 움직입니다</h1>
-
-  <!-- ══ 🎁 친구 VIP 무료 신청 안내 (2026-12-28 · 2026-12-31 24:00 현지 시간까지) ══ -->
-  <section class="vipcard" id="vipCard" hidden aria-labelledby="vipTitle">
-    <span class="vip-kick" id="vipKick"></span>
-    <h2 class="vip-h" id="vipTitle"></h2>
-    <p class="vip-body" id="vipBody"></p>
-    <p class="vip-how" id="vipHow"></p>
-    <p class="vip-cap" id="vipCapNote" hidden></p>
-    <p class="vip-cap-live" id="vipCapLive" hidden></p>
-    <button type="button" class="vip-cta" id="vipCta"></button>
-    <!-- 💛 공식 서포터즈 응원 리워드 — 친구 VIP 신청 흐름 안 (config/se-support.js · 2026-12-29 · #129869) -->
-    <div data-se-support="inline" data-se-source="logo" data-se-mode="event" hidden></div>
+  <!-- ══ 2027-01-02 · 조슈아식 구매 동선 ① 「주인공 먼저 · 가격 나중」 — 첫 화면 주인공은 실시간 컬러·메탈 스튜디오(#seStudio · se-logo-studio.js 가 이 블록 바로 뒤에 그린다) + 5초 3D 모션 로고 영상. 맨 위엔 핵심 한 줄과 무료 미리보기 ↓ 동선 버튼만 두고, 11,000원 결제 버튼 3개는 맨 아래 결제 영역(#payHero)으로 내린다 ══ -->
+  <section class="logo-top" id="logoVipHero" aria-label="로고 신청">
+    <h1 class="sr-only" data-i18n="heroTitle">내 로고가 5초 만에 3D로 살아 움직입니다</h1>
+    <p class="logo-top-line" data-i18n="topLine">브랜드명 하나면, 내 로고 색이 0.1초에 바뀌고 5초 만에 3D로 살아납니다</p>
+    <a class="hero-cta" id="heroCta" href="#seStudio" data-i18n="heroCta">✨ 내 브랜드 로고 무료 미리보기 ↓</a>
   </section>
 
   <!-- ══ 5초 3D 모션 로고 샘플 미리보기 ══ -->
@@ -662,56 +692,17 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     </details>
   </section>
 
-  <!-- ══ 2027-01-01 · 뮤즈 P1-3 — 실제 완성 사례 2장(가짜 후기·별점 0건 · 공개일 그대로) + 나도 만들기 · 공유하기 · 댓글 유도 ══ -->
-  <section class="lg-cases" id="lgCases" aria-labelledby="lgCasesT">
-    <span class="lg-cases-k" data-i18n="showK">SHOWCASE · 실제 완성 사례</span>
-    <h2 class="lg-cases-t" id="lgCasesT" data-i18n="showTitle">✨ 실제 완성 사례 Showcase</h2>
-    <p class="lg-weekly" id="lgWeekly" data-i18n="weeklyBadge">📅 매주 금요일 새 업종 템플릿·완성 사례 1건씩 업데이트</p>
-    <div class="lg-cases-grid">
-      <!-- ══ 2027-01-01 · 뮤즈 99% 팩 P1-3 — 5페이지 쇼케이스 3카드 완전 통일 (① 크리스탈 ② 로고 ③ 별이 · 홈·크리스탈과 동일 순서 · 가짜 후기·별점 0건) ══ -->
-      <article class="lg-case" id="lgCaseCrystal">
-        <div class="lg-case-media"><img src="/deals/seller/media/poster_crystal_clean.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
-        <div class="lg-case-tx">
-          <b class="lg-case-t" data-i18n="showC1T">💎 크리스탈 완전체 — 15개국어 3D 명함</b>
-          <time class="lg-case-date" datetime="2026-12-28">📅 <span data-i18n="showDateLb">공개</span> 2026-12-28</time>
-          <p class="lg-case-d" data-i18n="showC1D">이름만 넣으면 10초 만에 완성되는 움직이는 전자명함. 라이브 데모를 열어 직접 확인해 보세요.</p>
-          <div class="lg-case-btns">
-            <a class="lg-case-btn" href="/crystal/" data-i18n="showCta">나도 만들기 →</a>
-            <button type="button" class="lg-case-btn g" id="lgCaseShare0" data-lg-share="crystal" data-i18n="showShare">📤 공유하기</button>
-          </div>
-        </div>
-      </article>
-      <article class="lg-case">
-        <div class="lg-case-media"><img src="/deals/seller/media/poster_motion_logo.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"></div>
-        <div class="lg-case-tx">
-          <b class="lg-case-t" data-i18n="showC2T">🎬 전용 로고 + 5초 3D 모션 로고</b>
-          <time class="lg-case-date" datetime="2026-12-28">📅 <span data-i18n="showDateLb">공개</span> 2026-12-28</time>
-          <p class="lg-case-d" data-i18n="showC2D">브랜드명·업종을 적어 신청하면 전용 로고와 5초 3D 모션 로고를 맞춤 제작합니다. 미리보기는 공통 샘플 영상으로 먼저 확인하세요.</p>
-          <div class="lg-case-btns">
-            <a class="lg-case-btn" href="#formCard" data-i18n="showCta">나도 만들기 →</a>
-            <button type="button" class="lg-case-btn g" id="lgCaseShare1" data-lg-share="logo" data-i18n="showShare">📤 공유하기</button>
-          </div>
-        </div>
-      </article>
-      <article class="lg-case" id="lgCaseTalk">
-        <div class="lg-case-media"><img src="/deals/seller/media/poster_evolve_talk_card.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
-        <div class="lg-case-tx">
-          <b class="lg-case-t" data-i18n="showC3T">💬 에볼브 톡 — 15개국어 자동 상담</b>
-          <span class="lg-case-date" data-i18n="showC3P">월 9,800원 (부가세 별도) · 암호 「친구」 1/7까지 1개월 무료</span>
-          <p class="lg-case-d" data-i18n="showC3D">24시간 15개국어 AI 상담원이 손님 문의에 바로 답하고, 사장님이 직접 답할 땐 한국어를 실시간으로 통번역해 드립니다.</p>
-          <div class="lg-case-btns">
-            <a class="lg-case-btn" href="/talk/" data-i18n="showCta">나도 만들기 →</a>
-            <button type="button" class="lg-case-btn g" id="lgCaseShare2" data-lg-share="talk" data-i18n="showShare">📤 공유하기</button>
-          </div>
-        </div>
-      </article>
-    </div>
-    <div class="lg-cases-ask">
-      <p class="lg-cases-ask-q" data-i18n="showAsk">원하시는 업종을 댓글로 남겨 주시면 맞춤 미리보기 순서를 안내해 드려요.</p>
-      <a class="lg-case-btn" id="lgCaseAsk" href="#logoComments" data-i18n="showAskCta">💬 댓글로 업종 남기기 →</a>
-      <p class="lg-cases-count" id="lgCaseCount" role="status" aria-live="polite" data-i18n="showCount0">아직 댓글 0개 — 첫 번째로 업종을 남겨 주세요</p>
-    </div>
-    <p class="lg-cases-note" data-i18n="showNote">※ 지어낸 후기·별점 없음 — 실제로 완성된 결과물과 라이브 데모만 보여 드립니다.</p>
+  <!-- ══ 🎁 친구 VIP 무료 신청 안내 (2026-12-28 · 2026-12-31 24:00 현지 시간까지) ══ -->
+  <section class="vipcard" id="vipCard" hidden aria-labelledby="vipTitle">
+    <span class="vip-kick" id="vipKick"></span>
+    <h2 class="vip-h" id="vipTitle"></h2>
+    <p class="vip-body" id="vipBody"></p>
+    <p class="vip-how" id="vipHow"></p>
+    <p class="vip-cap" id="vipCapNote" hidden></p>
+    <p class="vip-cap-live" id="vipCapLive" hidden></p>
+    <button type="button" class="vip-cta" id="vipCta"></button>
+    <!-- 💛 공식 서포터즈 응원 리워드 — 친구 VIP 신청 흐름 안 (config/se-support.js · 2026-12-29 · #129869) -->
+    <div data-se-support="inline" data-se-source="logo" data-se-mode="event" hidden></div>
   </section>
 
   <!-- ══ 신청서 ══ -->
@@ -769,7 +760,100 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="hint" id="formCodeHint" data-i18n="formCodeHint" hidden>「친구」 또는 FRIEND를 입력하면 결제 없이 0원으로 신청돼요. (선택)</p>
       </div>
     </details>
+    <!-- ══ 2027-01-02 · 조슈아식 단계형 신청 — 스타일/색상 확인(위 스튜디오로 한 탭) → 내 브랜드명 호출 미리보기 ══ -->
+    <a class="style-link" id="styleLink" href="#seStudio"><span aria-hidden="true">🎨</span> <span data-i18n="styleLink">스타일·색상 확인 — 위 스튜디오에서 0.1초에 바꿔 보세요</span> <b aria-hidden="true">↑</b></a>
+    <div class="brand-call" id="brandCall" hidden>
+      <span class="bc-k" data-i18n="brandCallKick">✦ 내 브랜드명 호출 미리보기</span>
+      <b class="bc-t" id="brandCallName">○○ 전용 로고 · 5초 3D 모션</b>
+      <span class="bc-s" data-i18n="brandCallSub">이 이름으로 만들게요 — 결제 전에 위 스튜디오에서 색을 바꿔 보세요.</span>
+    </div>
+  </section>
 
+  <!-- ══ 받는 파일 · 진행 순서 ══ -->
+  <section class="card info" aria-labelledby="incTitle">
+    <h2 id="incTitle" data-i18n="incTitle">받는 파일</h2>
+    <ul class="inc-list">
+      <li><i aria-hidden="true">✓</i><span data-i18n="inc1">전용 로고 이미지 PNG</span></li>
+      <li><i aria-hidden="true">✓</i><span data-i18n="inc2">5초 3D 모션 로고 영상 MP4</span></li>
+      <li><i aria-hidden="true">✓</i><span data-i18n="inc3">납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능</span></li>
+    </ul>
+    <details class="se-more">
+      <summary data-i18n="moreSee">자세히 보기</summary>
+      <div class="se-more-body"><p class="hint" id="revNote" data-i18n="revNote">수정 기준: 납품 후 7일 이내 오탈자·링크 오류·약정 내용과의 불일치는 무상 수정 · 환불 기준: 결제 후 7일 이내 100% 환불 가능 — 납품이 결제 다음 날이어도 수정 기한은 납품일부터, 환불 기한은 결제일부터 각각 셉니다 (이용약관 제7·8조)</p></div>
+    </details>
+    <hr>
+    <h2 id="stepsTitle" data-i18n="stepsTitle">진행 순서</h2>
+    <ol class="step-list">
+      <li><b aria-hidden="true">1</b><span data-i18n="step1">브랜드명·업종 입력 · 로고 이미지 올리기(선택)</span></li>
+      <li><b aria-hidden="true">2</b><span data-i18n="step2">네이버페이 11,000원 결제 → 주문번호 확인</span></li>
+      <li><b aria-hidden="true">3</b><span id="step3Tx" data-i18n="step3">일일 제작 한도 20건 · 신청 당일 순차 제작·전달</span></li>
+    </ol>
+    <details class="se-more">
+      <summary data-i18n="moreSee">자세히 보기</summary>
+      <div class="se-more-body">
+        <p class="hint" data-i18n="step2Full">일반 유료는 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 · 주문번호 확인</p>
+        <p class="hint" data-i18n="step3Full">일일 제작 한도 20건 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══ 2027-01-01 · 뮤즈 P1-3 — 실제 완성 사례 2장(가짜 후기·별점 0건 · 공개일 그대로) + 나도 만들기 · 공유하기 · 댓글 유도 ══ -->
+  <section class="lg-cases" id="lgCases" aria-labelledby="lgCasesT">
+    <span class="lg-cases-k" data-i18n="showK">SHOWCASE · 실제 완성 사례</span>
+    <h2 class="lg-cases-t" id="lgCasesT" data-i18n="showTitle">✨ 실제 완성 사례 Showcase</h2>
+    <p class="lg-weekly" id="lgWeekly" data-i18n="weeklyBadge">📅 매주 금요일 새 업종 템플릿·완성 사례 1건씩 업데이트</p>
+    <div class="lg-cases-grid">
+      <!-- ══ 2027-01-01 · 뮤즈 99% 팩 P1-3 — 5페이지 쇼케이스 3카드 완전 통일 (① 크리스탈 ② 로고 ③ 별이 · 홈·크리스탈과 동일 순서 · 가짜 후기·별점 0건) ══ -->
+      <article class="lg-case" id="lgCaseCrystal">
+        <div class="lg-case-media"><img src="/deals/seller/media/poster_crystal_clean.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
+        <div class="lg-case-tx">
+          <b class="lg-case-t" data-i18n="showC1T">💎 크리스탈 완전체 — 15개국어 3D 명함</b>
+          <time class="lg-case-date" datetime="2026-12-28">📅 <span data-i18n="showDateLb">공개</span> 2026-12-28</time>
+          <p class="lg-case-d" data-i18n="showC1D">이름만 넣으면 10초 만에 완성되는 움직이는 전자명함. 라이브 데모를 열어 직접 확인해 보세요.</p>
+          <div class="lg-case-btns">
+            <a class="lg-case-btn" href="/crystal/" data-i18n="showCta">나도 만들기 →</a>
+            <button type="button" class="lg-case-btn g" id="lgCaseShare0" data-lg-share="crystal" data-i18n="showShare">📤 공유하기</button>
+          </div>
+        </div>
+      </article>
+      <article class="lg-case">
+        <div class="lg-case-media"><img src="/deals/seller/media/poster_motion_logo.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"></div>
+        <div class="lg-case-tx">
+          <b class="lg-case-t" data-i18n="showC2T">🎬 전용 로고 + 5초 3D 모션 로고</b>
+          <time class="lg-case-date" datetime="2026-12-28">📅 <span data-i18n="showDateLb">공개</span> 2026-12-28</time>
+          <p class="lg-case-d" data-i18n="showC2D">브랜드명·업종을 적어 신청하면 전용 로고와 5초 3D 모션 로고를 맞춤 제작합니다. 미리보기는 공통 샘플 영상으로 먼저 확인하세요.</p>
+          <div class="lg-case-btns">
+            <a class="lg-case-btn" href="#formCard" data-i18n="showCta">나도 만들기 →</a>
+            <button type="button" class="lg-case-btn g" id="lgCaseShare1" data-lg-share="logo" data-i18n="showShare">📤 공유하기</button>
+          </div>
+        </div>
+      </article>
+      <article class="lg-case" id="lgCaseTalk">
+        <div class="lg-case-media"><img src="/deals/seller/media/poster_evolve_talk_card.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
+        <div class="lg-case-tx">
+          <b class="lg-case-t" data-i18n="showC3T">💬 에볼브 톡 — 15개국어 자동 상담</b>
+          <span class="lg-case-date" data-i18n="showC3P">월 9,800원 (부가세 별도) · 암호 「친구」 1/7까지 1개월 무료</span>
+          <p class="lg-case-d" data-i18n="showC3D">24시간 15개국어 AI 상담원이 손님 문의에 바로 답하고, 사장님이 직접 답할 땐 한국어를 실시간으로 통번역해 드립니다.</p>
+          <div class="lg-case-btns">
+            <a class="lg-case-btn" href="/talk/" data-i18n="showCta">나도 만들기 →</a>
+            <button type="button" class="lg-case-btn g" id="lgCaseShare2" data-lg-share="talk" data-i18n="showShare">📤 공유하기</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="lg-cases-ask">
+      <p class="lg-cases-ask-q" data-i18n="showAsk">원하시는 업종을 댓글로 남겨 주시면 맞춤 미리보기 순서를 안내해 드려요.</p>
+      <a class="lg-case-btn" id="lgCaseAsk" href="#logoComments" data-i18n="showAskCta">💬 댓글로 업종 남기기 →</a>
+      <p class="lg-cases-count" id="lgCaseCount" role="status" aria-live="polite" data-i18n="showCount0">아직 댓글 0개 — 첫 번째로 업종을 남겨 주세요</p>
+    </div>
+    <p class="lg-cases-note" data-i18n="showNote">※ 지어낸 후기·별점 없음 — 실제로 완성된 결과물과 라이브 데모만 보여 드립니다.</p>
+  </section>
+
+  <!-- ══ 2027-01-02 · 조슈아식 구매 동선 ③ — 안심 영역(받는 파일·진행 순서·Showcase) 직후 결제. 제목이 방금 적은 브랜드명을 부르고, 11,000원(부가세 포함) · 네이버페이 · Global Pay $8 · 신뢰 1줄 · 창업자 키트 1줄 업셀 ══ -->
+  <section class="card pay-hero" id="payHero" aria-labelledby="payCallTitle">
+    <p class="kicker-sm" data-i18n="payKicker">결제</p>
+    <h2 class="pay-call" id="payCallTitle"><span id="payCallName" hidden></span><span id="payCallDefault" data-i18n="payCallDefault">내 전용 로고 · 5초 3D 모션 완성하기</span></h2>
+    <p class="pay-call-sub" id="payCallSub" data-i18n="brandCallSub" hidden></p>
     <!-- ══ 가격표 — 마지막 단계(신청서)로 이동 ══ -->
     <div class="pricebox" id="priceBox">
       <b class="price-now" id="priceNow" data-i18n="priceNow">11,000원 (부가세 포함)</b>
@@ -786,6 +870,21 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <div class="se-more-body"><p class="note" data-i18n="formNote">신청 → 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 → 주문번호 확인 → 일일 제작 한도 20건 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</p></div>
     </details>
     <p class="hint" id="privacyNote"><span data-i18n="privacyNote">신청서를 제출하시면 입력하신 정보를 로고 제작·납품 목적으로 수집·이용하는 데 동의하시는 것으로 봅니다.</span> <a href="/privacy/" data-i18n="footPrivacy">개인정보처리방침</a></p>
+  
+    <div class="hero-btns" id="heroBtns">
+      <a class="hero-store" id="heroStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="heroStore">🛒 네이버페이 11,000원 즉시 결제하기 →</a>
+      <a class="hero-gpay" id="heroGpay" href="https://www.paypal.com/ncp/payment/WSWNCRSCJMWG8" target="_blank" rel="noopener"><span class="gp1" data-i18n="globalPay1">🌐 Global Pay $8</span><span class="gp2" data-i18n="globalPay2">카드 · PayPal · Apple Pay</span></a>
+    </div>
+    <!-- ══ 2027-01-01 · 실폰 결함 수리 ② — 「자동결제 없음」 2줄 중복 제거 · 「한 번 결제, 평생 소장」 1줄 통합 (15개국어 payTrust) ══ -->
+    <p class="pay-trust" data-i18n="payTrust">한 번 결제, 평생 소장 · 미리보기 무료 · 7일 100% 환불</p>
+    <!-- ══ 2027-01-02 · 조슈아식 타이밍 — 결제 직후 1줄 업셀: 이미 살아 있는 글로벌 창업자 키트 정식 링크(22,000원 / $16) ══ -->
+    <div class="kit-upsell" id="kitUpsell">
+      <a class="kit-line" href="/#ohKit" data-i18n="kitUpsellLine">🎁 글로벌 창업자 키트 — 명함+로고+톡 1개월 3종 묶음 22,000원(부가세 포함) · 자세히 보기 →</a>
+      <span class="kit-links">
+        <a href="https://smartstore.naver.com/shortsevolve/products/13988464773" target="_blank" rel="noopener noreferrer" data-i18n="kitUpsellKrw">🛒 네이버페이 22,000원</a>
+        <a href="https://www.paypal.com/ncp/payment/VP6UTV2HPWUE2" target="_blank" rel="noopener" data-i18n="kitUpsellGpay">🌐 Global Pay $16</a>
+      </span>
+    </div>
   </section>
 
   <!-- ══ 접수 완료 ══ -->
@@ -831,34 +930,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <button type="button" class="ghost" id="doneEditBtn" data-i18n="doneEdit">내용 수정하기</button>
   </section>
 
-  <!-- ══ 받는 파일 · 진행 순서 ══ -->
-  <section class="card info" aria-labelledby="incTitle">
-    <h2 id="incTitle" data-i18n="incTitle">받는 파일</h2>
-    <ul class="inc-list">
-      <li><i aria-hidden="true">✓</i><span data-i18n="inc1">전용 로고 이미지 PNG</span></li>
-      <li><i aria-hidden="true">✓</i><span data-i18n="inc2">5초 3D 모션 로고 영상 MP4</span></li>
-      <li><i aria-hidden="true">✓</i><span data-i18n="inc3">납품 후 7일 이내 무료 수정 · 결제 후 7일 이내 100% 환불 가능</span></li>
-    </ul>
-    <details class="se-more">
-      <summary data-i18n="moreSee">자세히 보기</summary>
-      <div class="se-more-body"><p class="hint" id="revNote" data-i18n="revNote">수정 기준: 납품 후 7일 이내 오탈자·링크 오류·약정 내용과의 불일치는 무상 수정 · 환불 기준: 결제 후 7일 이내 100% 환불 가능 — 납품이 결제 다음 날이어도 수정 기한은 납품일부터, 환불 기한은 결제일부터 각각 셉니다 (이용약관 제7·8조)</p></div>
-    </details>
-    <hr>
-    <h2 id="stepsTitle" data-i18n="stepsTitle">진행 순서</h2>
-    <ol class="step-list">
-      <li><b aria-hidden="true">1</b><span data-i18n="step1">브랜드명·업종 입력 · 로고 이미지 올리기(선택)</span></li>
-      <li><b aria-hidden="true">2</b><span data-i18n="step2">네이버페이 11,000원 결제 → 주문번호 확인</span></li>
-      <li><b aria-hidden="true">3</b><span id="step3Tx" data-i18n="step3">일일 제작 한도 20건 · 신청 당일 순차 제작·전달</span></li>
-    </ol>
-    <details class="se-more">
-      <summary data-i18n="moreSee">자세히 보기</summary>
-      <div class="se-more-body">
-        <p class="hint" data-i18n="step2Full">일반 유료는 네이버페이 11,000원(공급가 10,000원 + 부가세 1,000원) 결제 · 주문번호 확인</p>
-        <p class="hint" data-i18n="step3Full">일일 제작 한도 20건 · 신청 당일 순차 제작·전달 (접수량이 많으면 영업일 기준 순차 안내)</p>
-      </div>
-    </details>
-  </section>
-
   <!-- ══ 2026-12-30 · 떠 있는 별이 배너 대신 본문 흐름 속 「별이에게 묻기」 ══ -->
     <!-- ══ 2027-01-01 · 실폰 결함 수리 ⑥ + 회장님 확정 문구 — 별이 호출 배너: 공식 문구는 config/se-lounge.js BYURI_CTA(15개국어)가 그린다( logo-i18n byuriT·byuriS 도 같은 값으로 정합) · 공식 별이 캐릭터 34×34 ══ -->
     <button type="button" class="se-byuri" id="byuriBtn" data-se-byuri aria-label="별이와 함께 로고 만들기" data-i18n-aria="byuriT">
@@ -869,6 +940,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   <!-- ══ 💬 이 페이지의 자발적 사용 소감 · 응원 댓글 벽 (config/se-comments.js · 2026-12-29 · #131060) ══ -->
   <section data-se-comments="logo" id="logoComments" aria-label="사용 소감"></section>
+
+  <!-- ══ 2027-01-02 · 첫 화면 밖으로 나가는 문 최소화 — 라운지 이동 6개 칩은 맨 아래 슬림 바 (seLoungeHead 안의 nav 를 여기로 옮긴다 · 언어 변경 때도 반복) ══ -->
+  <div class="lounge-nav-bottom" id="loungeNavBottom"></div>
 
   <footer class="foot">
     <p><span class="notranslate" translate="no">© 2027 SHORTS EVOLVE</span> · <span class="notranslate" translate="no">shortsevolve.ai@gmail.com</span></p>
@@ -937,7 +1011,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20270101i"></script>
+<script src="/logo/logo-i18n.js?v=20270102a"></script>
 <script>
 (function () {
   'use strict';
@@ -1609,6 +1683,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       $('doneFail').hidden = true;
       paintMail();
       $('formCard').hidden = true;
+      if ($('payHero')) $('payHero').hidden = true;
       $('donePanel').hidden = false;
       $('donePanel').classList.remove('is-focus'); void $('donePanel').offsetWidth; $('donePanel').classList.add('is-focus');
       paintInstant(payload.brand, vipDone);
@@ -1656,6 +1731,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function onDoneEdit() {
     $('donePanel').hidden = true;
     $('formCard').hidden = false;
+    if ($('payHero')) $('payHero').hidden = false;
     try { $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
   }
 
@@ -1817,6 +1893,101 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     else tryVipToken(String(new URLSearchParams(location.search).get('vip') || ''));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<script>
+/* ══ 2027-01-02 · /logo/ 조슈아식 구매 동선 + 실폰 9장 결함 수리 (logo/ 안에서만 · config 무수정)
+     ① #seBrandFld(se-logo-studio.js 가 스튜디오 아래로 끌어올린 브랜드명 칸) → 신청서(#formCard) 안 업종 바로 위로 복귀 = 신청서 한 덩어리
+     ② #seLoungeHead 안 라운지 이동 6개 칩(nav.sel-nav) → 맨 아래 슬림 가로 바(#loungeNavBottom)로 이동 (언어 변경 재렌더 때도 반복)
+     ③ 브랜드명 입력 즉시 「○○ 전용 로고 · 5초 3D 모션」 호출 미리보기 (#brandCall · #payCallName)
+     ④ 컬러 스튜디오 24K 골드 칩 라벨 1줄 통일 (15개국어)
+   ※ 스튜디오·영상·업로드·보관함·결제 링크·별이·댓글·결제 모달 로직은 건드리지 않는다 */
+(function () {
+  'use strict';
+  var SHORT_GOLD = { ko: '24K 골드', en: '24K Gold', ja: '24K ゴールド', zh: '24K 金', es: 'Oro 24K', fr: 'Or 24K', hi: '24K गोल्ड', de: '24K-Gold', ar: 'ذهب 24K', pt: 'Ouro 24K', it: 'Oro 24K', th: 'ทอง 24K', id: 'Emas 24K', vi: 'Vàng 24K', nl: 'Goud 24K' };
+  function lang() { var s = document.getElementById('langSel'); return (s && s.value) || 'ko'; }
+  function i18n(k) { try { var d = window.SE_LOGO_I18N && window.SE_LOGO_I18N[lang()]; return (d && d[k]) || ''; } catch (e) { return ''; } }
+
+  /* ① 신청서 한 덩어리 — 브랜드명 → 업종 → 운영 링크 */
+  function unifyBrandField() {
+    var form = document.getElementById('formCard');
+    if (!form) return;
+    var bi = document.getElementById('brand');
+    var bl = form.querySelector('label[for="brand"]') || document.querySelector('label[for="brand"]');
+    var ind = form.querySelector('label[for="industry"]');
+    if (!bi || !bl || !ind) return;
+    if (!(bl.parentNode === form && bi.parentNode === form && bl.nextElementSibling === bi && bi.nextElementSibling === ind)) {
+      ind.parentNode.insertBefore(bl, ind);
+      ind.parentNode.insertBefore(bi, ind);
+    }
+    var wrap = document.getElementById('seBrandFld');
+    if (wrap && !wrap.querySelector('#brand') && wrap.parentNode) wrap.parentNode.removeChild(wrap);
+  }
+
+  /* ② 라운지 6개 칩 → 맨 아래 슬림 바 */
+  function moveLoungeNav() {
+    var head = document.getElementById('seLoungeHead'), dst = document.getElementById('loungeNavBottom');
+    if (!head || !dst) return;
+    var nav = head.querySelector('nav.sel-nav');
+    if (nav) { dst.innerHTML = ''; dst.appendChild(nav); }
+  }
+
+  /* ③ 내 브랜드명 호출 미리보기 */
+  function paintBrandCall() {
+    var b = document.getElementById('brand');
+    var v = b ? String(b.value || '').replace(/\s+/g, ' ').trim().slice(0, 60) : '';
+    var tpl = i18n('brandCallTitle') || '{name} 전용 로고 · 5초 3D 모션';
+    var sub = i18n('brandCallSub') || '';
+    var box = document.getElementById('brandCall'), nm = document.getElementById('brandCallName');
+    var pn = document.getElementById('payCallName'), pd = document.getElementById('payCallDefault'), ps = document.getElementById('payCallSub');
+    if (v) {
+      var call = tpl.replace('{name}', v);
+      if (box) box.hidden = false;
+      if (nm) nm.textContent = call;
+      if (pn) { pn.textContent = call; pn.hidden = false; }
+      if (pd) pd.hidden = true;
+      if (ps) { ps.textContent = sub; ps.hidden = !sub; }
+    } else {
+      if (box) box.hidden = true;
+      if (pn) pn.hidden = true;
+      if (pd) pd.hidden = false;
+      if (ps) ps.hidden = true;
+    }
+  }
+
+  /* ④ 24K 골드 칩 1줄 통일 */
+  function shortenGoldChip() {
+    var chips = document.querySelectorAll('#seStudio .sest-chip');
+    for (var i = 0; i < chips.length; i++) {
+      var th = chips[i].getAttribute('data-theme');
+      var sp = chips[i].querySelector('span');
+      if (!sp) continue;
+      if (th === 'gold' || /24\s*[kK]/.test(sp.textContent || '')) {
+        var s = SHORT_GOLD[lang()] || SHORT_GOLD.ko;
+        if (sp.textContent !== s) sp.textContent = s;
+      }
+    }
+  }
+
+  function runAll() { moveLoungeNav(); unifyBrandField(); paintBrandCall(); shortenGoldChip(); }
+
+  function boot() {
+    runAll();
+    /* 스튜디오·라운지가 다시 그려져도 유지 (언어 변경 등) */
+    try {
+      var head = document.getElementById('seLoungeHead');
+      if (head && window.MutationObserver) new MutationObserver(function () { if (head.querySelector('nav.sel-nav')) moveLoungeNav(); }).observe(head, { childList: true, subtree: true });
+      var st = document.getElementById('seStudio');
+      if (st && window.MutationObserver) new MutationObserver(function () { shortenGoldChip(); }).observe(st, { childList: true, subtree: true, characterData: true });
+    } catch (e) {}
+    document.addEventListener('input', function (e) { if (e.target && e.target.id === 'brand') paintBrandCall(); }, true);
+    var sel = document.getElementById('langSel');
+    if (sel) sel.addEventListener('change', function () { setTimeout(runAll, 0); setTimeout(runAll, 120); });
+    try { new MutationObserver(function () { paintBrandCall(); shortenGoldChip(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] }); } catch (e2) {}
+    /* 늦게 초기화되는 경우까지 한 번 더 */
+    setTimeout(runAll, 250); setTimeout(runAll, 900);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20270101d"></script>
