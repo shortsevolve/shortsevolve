@@ -123,7 +123,8 @@
     .lfoot{margin:0 auto;padding:0 14px;max-width:600px;width:100%}
   }
 
-  .chat{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+  /* 2027-01-01 · 뮤즈 P1-3 — 채팅 미리보기 말풍선 잘림 수리: 채팅 화면(#chatView)을 세로 스크롤 통으로 쓰고, 메시지(.msgs)는 내용 높이만큼 그대로 펼쳐 첫 줄부터 끝까지 잘리지 않게 한다 */
+  .chat{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin}
   .hd{flex:0 0 auto;display:flex;align-items:center;gap:11px;padding:12px 14px;background:linear-gradient(135deg,var(--hd1),var(--hd2) 55%,var(--hd3));color:var(--hd-ink)}
   .hd .av{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-weight:900;font-size:17px}
   .hd .hdin{min-width:0;flex:1 1 auto}
@@ -180,7 +181,7 @@
   .tstatic-free{align-self:center; display:inline-flex; align-items:center; justify-content:center; min-height:40px; margin-top:3px; padding:6px 16px; border-radius:999px; border:0; background:var(--brand); color:#fff; font-size:12.5px; font-weight:850; line-height:1.3; text-decoration:none; word-break:keep-all;}
   .val-lead{margin:0;font-size:14px;font-weight:900;letter-spacing:-.01em;line-height:1.35;color:var(--ink);word-break:keep-all;}
   .val-sub{margin:2px 0 0;font-size:11px;font-weight:750;line-height:1.45;color:var(--muted,#5B7269);word-break:keep-all;letter-spacing:-.02em;}
-  .msgs{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 12px 14px;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+  .msgs{flex:0 0 auto;min-height:0;overflow:visible;padding:16px 12px 14px;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;flex-direction:column;gap:10px}
   .sys{align-self:center;max-width:92%;text-align:center;font-size:12px;line-height:1.5;color:var(--sys-ink);background:var(--sys-bg);padding:7px 13px;border-radius:999px}
   .sys.warn{background:#FFF4DE;color:#8A5A00;border:1px solid #F2D9A4}
 
@@ -213,7 +214,7 @@
   .typingbar{flex:0 0 auto;padding:0 16px 6px;font-size:12px;color:var(--tr-ink);background:var(--bg)}
   .typingbar:not([hidden]){padding-top:2px}
 
-  .ft{flex:0 0 auto;display:flex;align-items:flex-end;gap:8px;padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line)}
+  .ft{flex:0 0 auto;margin-top:auto;display:flex;align-items:flex-end;gap:8px;padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line)}
   .mic{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--mic-bg);color:var(--brand);display:grid;place-items:center;cursor:pointer}
   .mic svg{width:20px;height:20px}
   .mic.on{background:#FBEAEA;border-color:#E8A3A3;color:#B42318;animation:pulse 1.1s ease-in-out infinite}
@@ -1563,7 +1564,7 @@
       S.role = 'customer'; S.roomId = d.roomId; S.token = d.token; S.room = d.room;
       S.mode = d.mode || (d.room && d.room.mode) || 'ai';
       S.ownerUrl = DEMO ? (d.ownerUrl || '') : '';
-      S.msgs = []; S.elBySeq = {}; S.pending = {}; S.lastSeq = 0; S.retryN = 0; S._wasDown = false;
+      S.msgs = []; S.elBySeq = {}; S.pending = {}; S.lastSeq = 0; S.retryN = 0; S._wasDown = false; S.sentAny = false;
       try { history.replaceState(null, '', PAGE + liveQuery({ room: d.roomId, token: d.token, lang: S.selLang })); } catch (e) {}
       saveSession();
       $('retryBtn').hidden = false;
@@ -1582,7 +1583,7 @@
     stopPolling(); clearTimeout(S.retryT); stopPing();
     if (S.ws) { try { S.ws.onclose = null; S.ws.close(); } catch (e) {} }
     S.ws = null; S.connected = false; S.roomId = ''; S.token = ''; S.room = null; S.ownerUrl = '';
-    S.msgs = []; S.elBySeq = {}; S.pending = {}; S.lastSeq = 0; S.creating = false; S.retryN = 0;
+    S.msgs = []; S.elBySeq = {}; S.pending = {}; S.lastSeq = 0; S.creating = false; S.retryN = 0; S.sentAny = false;
     $('msgs').innerHTML = '';
     clearSession();
     try { history.replaceState(null, '', PAGE + liveQuery({ lang: S.selLang })); } catch (e) {}
@@ -1702,7 +1703,14 @@
   }
 
   function scrollBottom() {
-    var b = $('msgs');
+    /* 2027-01-01 · 뮤즈 P1-3 — 스크롤 통이 #msgs → #chatView 로 바뀜. 아직 내가 보낸 말이 없으면(첫 AI 인사만 있는 미리보기) 맨 위 그대로 둬서 인사 말풍선이 첫 줄부터 보이게 한다 */
+    var b = $('chatView');
+    if (!b) return;
+    var own = !!S.sentAny;
+    if (!own && S.msgs && S.msgs.length) {
+      for (var i = 0; i < S.msgs.length; i++) { if (S.msgs[i] && S.msgs[i].from === S.role) { own = true; break; } }
+    }
+    if (!own) return;
     try { b.scrollTop = b.scrollHeight; } catch (e) {}
   }
   function appendSys(text, warn) {
@@ -1810,12 +1818,13 @@
     var box = $('msgs');
     var el = buildMsgEl(m, cid);
     box.appendChild(el);
+    S.sentAny = true;
     scrollBottom();
     try { S.ws.send(JSON.stringify({ type: 'send', text: text, clientMsgId: cid })); } catch (e) {
       delete S.pending[cid]; el.className += ' failed';
     }
     if (S.role === 'customer' && S.mode === 'ai') showAiTyping();
-    S.sentAny = true; paintTryRow();
+    paintTryRow();
     inp.value = '';
     autoGrow();
     syncSend();
