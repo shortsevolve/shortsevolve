@@ -269,27 +269,27 @@
     for (var k = 0; k < KEYS.length; k++) o[KEYS[k]] = arr[k] != null ? arr[k] : T.en[k];
     STR[l] = o;
   }
-  /* 4색 테마 스위치 라벨 (#118575 · #118588): 연한 그린 · 딥 그린 · 크림 골드 · 연한 핑크 */
+  /* 5색 테마 스위치 라벨 (2027-01-02 통일): 투명 크리스탈 · 에메랄드 · 골드 · 로즈 핑크 · 사파이어 블루 */
   var TH = {
-    ko: ['연한 그린', '딥 그린', '크림 골드', '연한 핑크', '채팅창 색 테마'],
-    en: ['Light green', 'Deep green', 'Cream gold', 'Soft pink', 'Chat color theme'],
-    ja: ['ライトグリーン', 'ディープグリーン', 'クリームゴールド', 'ソフトピンク', 'チャットの配色テーマ'],
-    zh: ['浅绿色', '深绿色', '奶油金色', '柔和粉色', '聊天配色主题'],
-    es: ['Verde claro', 'Verde profundo', 'Crema dorado', 'Rosa suave', 'Tema de color del chat'],
-    fr: ['Vert clair', 'Vert profond', 'Crème doré', 'Rose poudré', 'Thème de couleur du chat'],
-    hi: ['हल्का हरा', 'गहरा हरा', 'क्रीम गोल्ड', 'सॉफ्ट पिंक', 'चैट रंग थीम'],
-    de: ['Hellgrün', 'Dunkelgrün', 'Cremegold', 'Zartrosa', 'Chat-Farbthema'],
-    ar: ['أخضر فاتح', 'أخضر داكن', 'كريمي ذهبي', 'وردي ناعم', 'سمة ألوان الدردشة'],
-    pt: ['Verde claro', 'Verde escuro', 'Creme dourado', 'Rosa suave', 'Tema de cor do chat'],
-    it: ['Verde chiaro', 'Verde scuro', 'Crema oro', 'Rosa pastello', 'Tema colori della chat'],
-    th: ['เขียวอ่อน', 'เขียวเข้ม', 'ครีมโกลด์', 'ชมพูอ่อน', 'ธีมสีแชท'],
-    id: ['Hijau muda', 'Hijau tua', 'Krem emas', 'Merah muda lembut', 'Tema warna chat'],
-    vi: ['Xanh nhạt', 'Xanh đậm', 'Kem vàng', 'Hồng nhạt', 'Chủ đề màu trò chuyện'],
-    nl: ['Lichtgroen', 'Diepgroen', 'Crèmegoud', 'Zachtroze', 'Chat-kleurenthema']
+    ko: ['투명 크리스탈', '에메랄드', '골드', '로즈 핑크', '사파이어 블루', '채팅창 색 테마'],
+    en: ['Crystal Clear', 'Emerald', 'Gold', 'Rose Pink', 'Sapphire Blue', 'Chat color theme'],
+    ja: ['透明クリスタル', 'エメラルド', 'ゴールド', 'ローズピンク', 'サファイアブルー', 'チャットの配色テーマ'],
+    zh: ['透明水晶', '翡翠绿', '金色', '玫瑰粉', '宝石蓝', '聊天配色主题'],
+    es: ['Cristal transparente', 'Esmeralda', 'Oro', 'Rosa', 'Azul zafiro', 'Tema de color del chat'],
+    fr: ['Cristal transparent', 'Émeraude', 'Or', 'Rose poudré', 'Bleu saphir', 'Thème de couleur du chat'],
+    hi: ['पारदर्शी क्रिस्टल', 'पन्ना', 'सुनहरा', 'गुलाबी', 'नीलम नीला', 'चैट रंग थीम'],
+    de: ['Klarkristall', 'Smaragd', 'Gold', 'Rosarot', 'Saphirblau', 'Chat-Farbthema'],
+    ar: ['كريستال شفاف', 'زمردي', 'ذهبي', 'وردي', 'أزرق ياقوتي', 'سمة ألوان الدردشة'],
+    pt: ['Cristal transparente', 'Esmeralda', 'Ouro', 'Rosa', 'Azul safira', 'Tema de cor do chat'],
+    it: ['Cristallo trasparente', 'Smeraldo', 'Oro', 'Rosa', 'Blu zaffiro', 'Tema colori della chat'],
+    th: ['คริสตัลใส', 'มรกต', 'ทอง', 'ชมพูกุหลาบ', 'แซฟไฟร์บลู', 'ธีมสีแชท'],
+    id: ['Kristal Bening', 'Zamrud', 'Emas', 'Merah Muda', 'Biru Safir', 'Tema warna chat'],
+    vi: ['Pha lê trong', 'Ngọc lục bảo', 'Vàng', 'Hồng phấn', 'Xanh sapphire', 'Chủ đề màu trò chuyện'],
+    nl: ['Helder kristal', 'Smaragd', 'Goud', 'Rozeroze', 'Saffierblauw', 'Chat-kleurenthema']
   };
   for (var ti = 0; ti < LANGS.length; ti++) {
     var tl = LANGS[ti], tv = TH[tl] || TH.en;
-    STR[tl]['th.light'] = tv[0]; STR[tl]['th.deep'] = tv[1]; STR[tl]['th.cream'] = tv[2]; STR[tl]['th.pink'] = tv[3]; STR[tl]['th.aria'] = tv[4];
+    STR[tl]['th.light'] = tv[0]; STR[tl]['th.deep'] = tv[1]; STR[tl]['th.cream'] = tv[2]; STR[tl]['th.pink'] = tv[3]; STR[tl]['th.sapphire'] = tv[4]; STR[tl]['th.aria'] = tv[5];
   }
   window.SE_LIVE_I18N = { LANGS: LANGS, NATIVE: NATIVE, SPEECH: SPEECH, KEYS: KEYS, STR: STR };
 })();

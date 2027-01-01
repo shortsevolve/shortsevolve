@@ -30,8 +30,29 @@
     vi: ['Xanh nhạt', 'Xanh đậm', 'Kem vàng', 'Hồng nhạt', 'Chủ đề màu trang', 'Chủ đề'],
     nl: ['Lichtgroen', 'Diepgroen', 'Crèmegoud', 'Zachtroze', 'Paginakleurenthema', 'Thema']
   };
+  /* 2027-01-02 — 5색 구슬 표준(투명 크리스탈 · 에메랄드 · 골드 · 로즈 핑크 · 사파이어 블루) — /crystal/·별이 창(se-lounge.js) 5색과 같은 이름·색.
+     html[data-se-theme5="1"] 인 페이지(대문)에서만 5번째 sapphire 구슬을 더한다. 나머지 페이지는 기존 4색 그대로. */
+  var LABELS5 = {
+    ko: ['투명 크리스탈', '에메랄드', '골드', '로즈 핑크', '사파이어 블루', '페이지 색상 테마', '테마'],
+    en: ['Crystal Clear', 'Emerald', 'Gold', 'Rose Pink', 'Sapphire Blue', 'Page color theme', 'Theme'],
+    ja: ['透明クリスタル', 'エメラルド', 'ゴールド', 'ローズピンク', 'サファイアブルー', 'ページの配色テーマ', 'テーマ'],
+    zh: ['透明水晶', '翡翠绿', '金色', '玫瑰粉', '宝石蓝', '页面配色主题', '主题'],
+    es: ['Cristal transparente', 'Esmeralda', 'Oro', 'Rosa', 'Azul zafiro', 'Tema de color de la página', 'Tema'],
+    fr: ['Cristal transparent', 'Émeraude', 'Or', 'Rose poudré', 'Bleu saphir', 'Thème de couleur de la page', 'Thème'],
+    hi: ['पारदर्शी क्रिस्टल', 'पन्ना', 'सुनहरा', 'गुलाबी', 'नीलम नीला', 'पृष्ठ रंग थीम', 'थीम'],
+    de: ['Klarkristall', 'Smaragd', 'Gold', 'Rosarot', 'Saphirblau', 'Seiten-Farbthema', 'Thema'],
+    ar: ['كريستال شفاف', 'زمردي', 'ذهبي', 'وردي', 'أزرق ياقوتي', 'سمة ألوان الصفحة', 'السمة'],
+    pt: ['Cristal transparente', 'Esmeralda', 'Ouro', 'Rosa', 'Azul safira', 'Tema de cor da página', 'Tema'],
+    it: ['Cristallo trasparente', 'Smeraldo', 'Oro', 'Rosa', 'Blu zaffiro', 'Tema colori della pagina', 'Tema'],
+    th: ['คริสตัลใส', 'มรกต', 'ทอง', 'ชมพูกุหลาบ', 'แซฟไฟร์บลู', 'ธีมสีหน้าเว็บ', 'ธีม'],
+    id: ['Kristal Bening', 'Zamrud', 'Emas', 'Merah Muda', 'Biru Safir', 'Tema warna halaman', 'Tema'],
+    vi: ['Pha lê trong', 'Ngọc lục bảo', 'Vàng', 'Hồng phấn', 'Xanh sapphire', 'Chủ đề màu trang', 'Chủ đề'],
+    nl: ['Helder kristal', 'Smaragd', 'Goud', 'Rozeroze', 'Saffierblauw', 'Paginakleurenthema', 'Thema']
+  };
   var root = document.documentElement;
   var page = root.getAttribute('data-se-page') || '';
+  var FIVE = root.getAttribute('data-se-theme5') === '1';
+  if (FIVE) THEMES.push('sapphire');
   /* 2026-12-28 — /check/ · /deals/seller/ 상단 테마 바는 크리스탈 명함 스타일 4색 원형 구슬(라벨 없음·항상 펼침·⚙ 테마 버튼 없음). 다른 페이지는 기존 알약 칩 그대로. */
   var isBeads = page === 'check' || page === 'seller' || page === 'home' || page === 'friends';
   var dflt = root.getAttribute('data-se-default') || 'cream';
@@ -52,13 +73,13 @@
     l = String(l).slice(0, 2);
     return LABELS[l] ? l : 'en';
   }
-  function labels() { return LABELS[langKey()] || LABELS.en; }
+  function labels() { return FIVE ? (LABELS5[langKey()] || LABELS5.en) : (LABELS[langKey()] || LABELS.en); }
 
   function apply(th, save) {
     if (THEMES.indexOf(th) < 0) th = dflt;
     current = th;
     root.setAttribute('data-se-theme', th);
-    try { root.style.colorScheme = th === 'deep' ? 'dark' : 'light'; } catch (e) {}
+    try { root.style.colorScheme = (th === 'deep' || th === 'sapphire') ? 'dark' : 'light'; } catch (e) {}
     if (save) { try { localStorage.setItem(STORE, th); } catch (e) {} }
     paint();
     try { document.dispatchEvent(new CustomEvent('se-theme-change', { detail: { page: page, theme: th } })); } catch (e) {}
@@ -68,12 +89,15 @@
   function paint() {
     if (!bar) return;
     var L = labels();
-    bar.setAttribute('aria-label', L[4]);
+    var NAMES = FIVE ? L.slice(0, 5) : L.slice(0, 4);
+    var L_ARIA = FIVE ? L[5] : L[4];
+    var L_SHORT = FIVE ? L[6] : L[5];
+    bar.setAttribute('aria-label', L_ARIA);
     if (tg) {
-      tg.setAttribute('aria-label', L[4]);
-      tg.setAttribute('title', L[4]);
+      tg.setAttribute('aria-label', L_ARIA);
+      tg.setAttribute('title', L_ARIA);
       var lab = tg.querySelector('.se-ths');
-      if (lab) lab.textContent = L[5] || '테마';
+      if (lab) lab.textContent = L_SHORT || '테마';
     }
     if (!box) return;
     while (box.firstChild) box.removeChild(box.firstChild);
@@ -87,7 +111,7 @@
       b.setAttribute('translate', 'no');
       b.setAttribute('data-se-theme-btn', th);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      var nm = L[i] || th;
+      var nm = NAMES[i] || th;
       b.setAttribute('aria-label', nm);
       b.setAttribute('title', nm);
       var dot = document.createElement('i');

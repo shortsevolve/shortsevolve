@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" dir="ltr" data-se-page="home" data-se-default="light" data-se-beads-after="#ohHd">
+<html lang="ko" dir="ltr" data-se-page="home" data-se-default="light" data-se-beads-after="#ohHd" data-se-theme5="1">
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
 <script>
@@ -27,7 +27,7 @@
 <meta name="saaskr-verification" content="saaskr-verify-c9f3dff1d050abf23d5a5818">
 <link rel="preload" href="/check/assets/pretendard-check.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/config/se-theme.css?v=20261231e">
-<script src="/config/se-theme.js?v=20261228c"></script>
+<script src="/config/se-theme.js?v=20270102a"></script>
 <title id="pageTitle">쇼츠 에볼브 — 15개국어 전자명함 · 5초 3D 모션 로고 · 에볼브 톡 | 2027 새해 그랜드 오픈</title>
 <meta name="description" id="metaDesc" content="2027 새해 그랜드 오픈 — 크리스탈 완전체 11,000원(15개국어 3D 동영상 전자명함 + 8링크허브 + 폰 앱 설치) · 전용 로고 + 5초 3D 모션 로고 11,000원 · 에볼브 톡 월 10,780원(24시간 15개국어 AI 영업 상담원). AI 추천 적합도 정밀 분석 리포트 무료 확인. 부가세 포함 결제 총액 기준입니다.">
 <link rel="canonical" href="https://shortsevolve.com/">
@@ -92,42 +92,73 @@
   .oh-hd .lang select:focus{outline:none; border-color:var(--se-accent,#0C7E5B);}
   .oh-hd .lang select option{color:#0B1210; background:#FFFFFF;}
 
-  /* 4색 원형 구슬 테마 바 (se-theme.js — /check/ 와 같은 모양 · 글자 라벨 없음) */
+  /* 5색 원형 유리 구슬 테마 바 (se-theme.js — /crystal/·별이 창(se-lounge.js) 5색 표준: 투명 크리스탈·에메랄드·골드·로즈 핑크·사파이어 블루)
+     2027-01-02 — 지름 24px 입체 유리 구슬 · gap 10px · 터치 영역 ::before 34px · 322/360/390px 1줄 슬림 */
   html[data-se-page="home"] .se-thbar.se-thbar--beads{
     justify-content:center; align-items:center; gap:0;
-    padding:10px 12px 2px; min-height:0;
+    padding:6px 10px 2px; min-height:0;
     background:transparent; border-bottom:0; overflow:visible; z-index:80;
   }
   html[data-se-page="home"] .se-thbar--beads .se-thbtns{
-    flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:11px; flex-wrap:nowrap;
-    padding:5px 14px; border-radius:999px;
+    flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:nowrap;
+    padding:5px 12px; border-radius:999px;
     background:var(--se-panel,#FFFFFF);
     border:1px solid var(--se-line,rgba(13,33,27,.12));
-    box-shadow:0 6px 18px rgba(11,59,46,.08), inset 0 1px 0 rgba(255,255,255,.55);
+    box-shadow:0 6px 16px rgba(11,30,24,.07), inset 0 1px 0 rgba(255,255,255,.30);
   }
   html[data-se-page="home"] .se-thbar--beads .se-thbtn{
     position:relative; display:inline-block; flex:0 0 auto;
-    width:40px; height:40px; min-height:40px; margin:0; padding:0;
-    border-radius:50%; border:2px solid rgba(255,255,255,.9);
+    margin:0; padding:0; border:0; border-radius:50%;
     background:var(--bead-bg,none);
-    box-shadow:0 3px 8px rgba(0,0,0,.16), inset 0 2px 3px rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.12);
     cursor:pointer; -webkit-appearance:none; appearance:none; overflow:visible;
-    transition:transform .16s ease, box-shadow .16s ease;
+    transition:transform .16s ease;
   }
+  html[data-se-page="home"] .se-thbar--beads .se-thbtn::before{content:""; position:absolute; inset:-5px; border-radius:50%;}
   html[data-se-page="home"] .se-thbar--beads .se-thbtn i{display:none;}
-  html[data-se-page="home"] .se-thbar--beads .se-thbtn[data-se-theme-btn="light"]{--bead-bg:linear-gradient(140deg,#EAF8F1,#8FE0BE 55%,#9FD4FF);}
-  html[data-se-page="home"] .se-thbar--beads .se-thbtn[data-se-theme-btn="deep"]{--bead-bg:linear-gradient(140deg,#0E6B52,#052019 55%,#0B4E5A);}
-  html[data-se-page="home"] .se-thbar--beads .se-thbtn[data-se-theme-btn="cream"]{--bead-bg:linear-gradient(140deg,#FBF4E3,#F3DC8A 55%,#C8963E);}
-  html[data-se-page="home"] .se-thbar--beads .se-thbtn[data-se-theme-btn="pink"]{--bead-bg:linear-gradient(140deg,#FDF2F6,#F6A9C6 55%,#D9A6F0);}
+  html[data-se-page="home"] .se-thbar--beads .se-thbtn[data-se-theme-btn="light"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#FFFFFF 0%,#EAF6FF 24%,#BFE3FF 50%,#E3D6FF 74%,#9FC4E8 100%);}
+  html[data-se-page="home"] .se-thbar--beads .se-thbtn[data-se-theme-btn="deep"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#D1FAE5 0%,#34D399 24%,#059669 54%,#065F46 80%,#022C22 100%);}
+  html[data-se-page="home"] .se-thbar--beads .se-thbtn[data-se-theme-btn="cream"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.90) 0%,rgba(255,255,255,.40) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#FFFBE6 0%,#FFE89A 24%,#E3B84A 52%,#A6791F 80%,#5C4109 100%);}
+  html[data-se-page="home"] .se-thbar--beads .se-thbtn[data-se-theme-btn="pink"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.90) 0%,rgba(255,255,255,.40) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#FFF1F6 0%,#FFC2DA 24%,#F472B6 54%,#BE185D 82%,#7A0E3A 100%);}
+  html[data-se-page="home"] .se-thbar--beads .se-thbtn[data-se-theme-btn="sapphire"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.88) 0%,rgba(255,255,255,.36) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#E0F2FE 0%,#60A5FA 24%,#2563EB 52%,#1E3A8A 80%,#0B1E4D 100%);}
   html[data-se-page="home"] .se-thbar--beads .se-thbtn:hover{transform:scale(1.08);}
-  html[data-se-page="home"] .se-thbar--beads .se-thbtn:active{transform:scale(.96);}
+  html[data-se-page="home"] .se-thbar--beads .se-thbtn:active{transform:scale(.92);}
   html[data-se-page="home"] .se-thbar--beads .se-thbtn.active,
   html[data-se-page="home"] .se-thbar--beads .se-thbtn[aria-pressed="true"]{
-    border-color:#fff; background:var(--bead-bg,none); font-weight:inherit; color:inherit;
-    box-shadow:0 0 0 2px var(--se-panel,#FFFFFF), 0 0 0 3.5px var(--se-accent,#0C7E5B), 0 4px 12px rgba(0,0,0,.16);
+    box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px rgba(8,24,44,.34), 0 2px 7px rgba(0,0,0,.30), inset 0 0 0 1px rgba(255,255,255,.55), inset 0 -5px 7px rgba(0,0,0,.20);
   }
-  html[data-se-page="home"] .se-thbar--beads .se-thbtn:focus-visible{outline:2px solid var(--se-accent,#0C7E5B); outline-offset:3px;}
+  html[data-se-page="home"] .se-thbar--beads .se-thbtn:focus-visible{outline:2px solid var(--se-accent,#0C7E5B); outline-offset:4px;}
+  /* 2027-01-02 — se-theme.css 의 전 페이지 40px !important 규칙을 대문 구슬에만 지름 24px 표준으로 덮는다 */
+  html[data-se-page="home"][lang] body .se-thbar.se-thbar--beads .se-thbtn.se-thbtn[data-se-theme-btn]{
+    box-sizing:border-box !important; width:24px !important; height:24px !important; min-width:24px !important; min-height:24px !important; max-width:24px !important; max-height:24px !important; flex:0 0 24px !important;
+    margin:0 !important; padding:0 !important; border:0 !important; border-radius:50% !important;
+    background:var(--bead-bg,none) !important; transform:none !important;
+    box-shadow:0 1px 3px rgba(0,0,0,.30), inset 0 0 0 1px rgba(255,255,255,.5), inset 0 -5px 7px rgba(0,0,0,.24), inset 0 2px 4px rgba(255,255,255,.45) !important;
+  }
+  html[data-se-page="home"][lang] body .se-thbar.se-thbar--beads .se-thbtn.se-thbtn[data-se-theme-btn]:hover{transform:scale(1.08) !important;}
+  html[data-se-page="home"][lang] body .se-thbar.se-thbar--beads .se-thbtn.se-thbtn[data-se-theme-btn]:active{transform:scale(.92) !important;}
+  html[data-se-page="home"][lang] body .se-thbar.se-thbar--beads .se-thbtn.se-thbtn[data-se-theme-btn][aria-pressed="true"],
+  html[data-se-page="home"][lang] body .se-thbar.se-thbar--beads .se-thbtn.se-thbtn[data-se-theme-btn].active{
+    box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px rgba(8,24,44,.34), 0 2px 7px rgba(0,0,0,.30), inset 0 0 0 1px rgba(255,255,255,.55), inset 0 -5px 7px rgba(0,0,0,.20) !important;
+  }
 
+
+  /* ══ 2027-01-02 · 사파이어 블루 테마 (5번째) — 딥 네이비 · 사파이어 블루 프리미엄 (se-lounge 사파이어와 통일 · 본문/헤더/버튼 대비 확보) ══ */
+  html[data-se-page="home"][data-se-theme="sapphire"]{
+    --se-bg:#06173F; --se-bg2:#041233; --se-glow:#0F2E70; --se-panel:#0A2256; --se-panel2:#0E2C6B;
+    --se-ink:#F3F9FF; --se-ink2:#D6E6FF; --se-muted:#B6CDF2; --se-faint:#9DB6E6;
+    --se-line:rgba(147,197,253,.26); --se-line2:rgba(147,197,253,.44);
+    --se-brand:#93C5FD; --se-brand2:#60A5FA; --se-accent:#93C5FD; --se-accent2:#60A5FA;
+    --se-on-accent:#04122B; --se-gold:#BFDBFE; --se-gold-hi:#DBEAFE; --se-gold-soft:rgba(147,197,253,.16);
+    --se-cta1:#1D4ED8; --se-cta2:#2563EB; --se-cta-ink:#FFFFFF; --se-soft:rgba(59,130,246,.18);
+    --se-danger:#FCA5A5; --se-warn:#FDE68A;
+  }
+  /* 사파이어: cta1 을 글자색으로 쓰는 곳은 밝은 하늘색으로 (어두운 남색 패널 위 대비 확보) */
+  html[data-se-page="home"][data-se-theme="sapphire"] .oh-quick span,
+  html[data-se-page="home"][data-se-theme="sapphire"] .oh-bound-k,
+  html[data-se-page="home"][data-se-theme="sapphire"] .oh-faq-i summary::after,
+  html[data-se-page="home"][data-se-theme="sapphire"] .oh-trust a,
+  html[data-se-page="home"][data-se-theme="sapphire"] .oh-case-msg{color:#93C5FD;}
+  html[data-se-page="home"][data-se-theme="sapphire"] .oh-collab-badge{color:#04122B;}
   .oh-main{padding:6px 0 0;}
   .oh-hero{text-align:center; padding:12px 0 14px;}
   .oh-eyebrow{margin:0 0 10px; font-size:10px; font-weight:800; letter-spacing:.3em; color:var(--se-gold,#836420);}
@@ -219,8 +250,7 @@
   .oh-ft a{text-decoration:underline; text-underline-offset:2px;}
 
   @media (max-width:380px){
-    html[data-se-page="home"] .se-thbar--beads .se-thbtns{gap:9px; padding:5px 12px;}
-    html[data-se-page="home"] .se-thbar--beads .se-thbtn{width:40px; height:40px; min-height:40px;}
+    html[data-se-page="home"] .se-thbar--beads .se-thbtns{gap:10px; padding:5px 10px;}
   }
   @media (max-width:359px){
     .oh-wrap{padding-left:16px; padding-right:16px;}

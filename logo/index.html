@@ -50,7 +50,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 (function () {
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', function () {
-    try { navigator.serviceWorker.register('/logo/sw.js?v=20270102c', { scope: '/logo/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
+    try { navigator.serviceWorker.register('/logo/sw.js?v=20270102d', { scope: '/logo/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
   });
 })();
 </script>
@@ -129,6 +129,22 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     --cta1:#A8456A; --cta2:#8E3A5F; --cta-ink:#FFF7FA;
     --hero-glow:rgba(246,169,198,.30);
   }
+  /* 2027-01-02 — 5번째 사파이어 블루 테마(딥 네이비 · 사파이어 블루 프리미엄) — /crystal/·별이 창(se-lounge.js) 사파이어 색감과 통일 · 본문/헤더/버튼 대비 확보 */
+  html[data-theme="sapphire"]{
+    color-scheme: dark;
+    --bg:#06173F; --bg2:#041233; --glow:rgba(59,130,246,.22);
+    --card:#0A2256; --card2:#0E2C6B;
+    --ink:#F3F9FF; --ink2:#D6E6FF; --mut:#B6CDF2; --faint:#93AEE0;
+    --line:rgba(147,197,253,.30); --line2:rgba(147,197,253,.16);
+    --brand:#93C5FD; --brand2:#60A5FA; --on-brand:#04122B;
+    --accent:#38BDF8; --accent2:#93C5FD;
+    --input:#081A47; --input-brd:rgba(147,197,253,.45);
+    --shadow:0 16px 40px rgba(0,0,0,.42); --topbar:rgba(6,23,63,.90);
+    --chip:rgba(255,255,255,.06); --mask:rgba(2,10,30,.74);
+    --ok:#7DD3FC; --err:#FF9B8A;
+    --cta1:#2563EB; --cta2:#1D4ED8; --cta-ink:#FFFFFF;
+    --hero-glow:rgba(59,130,246,.30);
+  }
   *{box-sizing:border-box;}
   html,body{margin:0; padding:0; max-width:100%; overflow-x:clip;}
   html{scroll-behavior:smooth;}
@@ -158,19 +174,35 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .lang select option{color:#0B1210; background:#FFFFFF;}
   .lang select:focus{outline:none; border-color:var(--brand);}
 
-  /* ── 4색 원형 구슬 테마 스위치 ── */
-  .thbar{display:flex; justify-content:center; align-items:center; padding:10px 10px 2px;}
-  .thpill{display:inline-flex; align-items:center; justify-content:center; gap:11px; flex-wrap:nowrap; padding:5px 14px; border-radius:999px; background:var(--card); border:1px solid var(--line); box-shadow:0 6px 18px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.25);}
-  .thbtn{position:relative; display:inline-block; flex:0 0 auto; width:40px; height:40px; min-height:40px; margin:0; padding:0; border-radius:50%; border:2px solid rgba(255,255,255,.9); background:var(--bead-bg,none); box-shadow:0 3px 8px rgba(0,0,0,.16), inset 0 2px 3px rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.12); font-size:0; line-height:0; color:transparent; cursor:pointer; -webkit-appearance:none; appearance:none; overflow:visible; transition:transform .16s ease, box-shadow .16s ease;}
-  .thbtn[data-theme-btn="light"]{--bead-bg:linear-gradient(140deg,#EAF8F1,#8FE0BE 55%,#9FD4FF);}
-  .thbtn[data-theme-btn="deep"]{--bead-bg:linear-gradient(140deg,#0E6B52,#052019 55%,#0B4E5A);}
-  .thbtn[data-theme-btn="cream"]{--bead-bg:linear-gradient(140deg,#FBF4E3,#E5C76B 55%,#C8963E);}
-  .thbtn[data-theme-btn="pink"]{--bead-bg:linear-gradient(140deg,#FDF2F6,#F6A9C6 55%,#D9A6F0);}
+  /* ── 5색 유리 구슬 테마 스위치(2027-01-02 통일) — 투명 크리스탈 · 에메랄드 · 골드 · 로즈 핑크 · 사파이어 블루 · /crystal/·별이 창(se-lounge.js)과 같은 지름 24px 입체 유리 구슬 · gap 10px · 터치 영역 ::before 34px ── */
+  .thbar{display:flex; justify-content:center; align-items:center; padding:6px 10px 2px;}
+  .thpill{display:inline-flex; align-items:center; justify-content:center; gap:10px; flex-wrap:nowrap; flex:0 0 auto; padding:5px 12px; border-radius:999px; background:var(--card); border:1px solid var(--line); box-shadow:0 6px 18px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.25);}
+  .thbtn{position:relative; display:inline-block; flex:0 0 auto; width:24px; height:24px; min-width:24px; min-height:24px; max-width:24px; max-height:24px; margin:0; padding:0; border:0; border-radius:50%; background:var(--bead-bg,none); box-shadow:0 1px 3px rgba(0,0,0,.30), inset 0 0 0 1px rgba(255,255,255,.5), inset 0 -5px 7px rgba(0,0,0,.24), inset 0 2px 4px rgba(255,255,255,.45); font-size:0; line-height:0; color:transparent; cursor:pointer; -webkit-appearance:none; appearance:none; overflow:visible; transition:transform .16s ease, box-shadow .16s ease;}
+  .thbtn::before{content:""; position:absolute; inset:-5px; border-radius:50%;}
+  .thbtn[data-theme-btn="light"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#FFFFFF 0%,#EAF6FF 24%,#BFE3FF 50%,#E3D6FF 74%,#9FC4E8 100%);}
+  .thbtn[data-theme-btn="deep"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#D1FAE5 0%,#34D399 24%,#059669 54%,#065F46 80%,#022C22 100%);}
+  .thbtn[data-theme-btn="cream"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.90) 0%,rgba(255,255,255,.40) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#FFFBE6 0%,#FFE89A 24%,#E3B84A 52%,#A6791F 80%,#5C4109 100%);}
+  .thbtn[data-theme-btn="pink"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.90) 0%,rgba(255,255,255,.40) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#FFF1F6 0%,#FFC2DA 24%,#F472B6 54%,#BE185D 82%,#7A0E3A 100%);}
+  .thbtn[data-theme-btn="sapphire"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.88) 0%,rgba(255,255,255,.36) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#E0F2FE 0%,#60A5FA 24%,#2563EB 52%,#1E3A8A 80%,#0B1E4D 100%);}
   .thbtn:hover{transform:scale(1.08);}
-  .thbtn:active{transform:scale(.96);}
-  .thbtn[aria-pressed="true"]{border-color:#fff; box-shadow:0 0 0 2px var(--card), 0 0 0 3.5px var(--brand), 0 4px 12px rgba(0,0,0,.16);}
-  .thbtn:focus-visible{outline:2px solid var(--brand); outline-offset:3px;}
+  .thbtn:active{transform:scale(.92);}
+  .thbtn[aria-pressed="true"]{box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px rgba(8,24,44,.34), 0 2px 7px rgba(0,0,0,.30), inset 0 0 0 1px rgba(255,255,255,.55), inset 0 -5px 7px rgba(0,0,0,.20);}
+  .thbtn:focus-visible{outline:2px solid var(--brand); outline-offset:4px;}
   @media(prefers-reduced-motion:reduce){.thbtn{transition:none;}}
+  /* 2027-01-02 — se-lounge.js 가 넣는 전 페이지 40px !important 규칙을 이 페이지 테마 구슬에만 24px 표준으로 덮는다 */
+  html[lang] body #thBar .thpill.thpill{gap:10px !important; padding:5px 12px !important;}
+  html[lang] body #thBar .thbtn.thbtn{
+    box-sizing:border-box !important; width:24px !important; height:24px !important; min-width:24px !important; min-height:24px !important; max-width:24px !important; max-height:24px !important; flex:0 0 24px !important;
+    margin:0 !important; padding:0 !important; border:0 !important; border-radius:50% !important;
+    background:var(--bead-bg,none) !important; transform:none !important;
+    box-shadow:0 1px 3px rgba(0,0,0,.30), inset 0 0 0 1px rgba(255,255,255,.5), inset 0 -5px 7px rgba(0,0,0,.24), inset 0 2px 4px rgba(255,255,255,.45) !important;
+  }
+  html[lang] body #thBar .thbtn.thbtn:hover{transform:scale(1.08) !important;}
+  html[lang] body #thBar .thbtn.thbtn:active{transform:scale(.92) !important;}
+  html[lang] body #thBar .thbtn.thbtn[aria-pressed="true"]{
+    box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px rgba(8,24,44,.34), 0 2px 7px rgba(0,0,0,.30), inset 0 0 0 1px rgba(255,255,255,.55), inset 0 -5px 7px rgba(0,0,0,.20) !important;
+  }
+  html[lang] body #thBar .thbtn.thbtn:focus-visible{outline-offset:4px !important;}
 
   /* ── 명함(fromCard)에서 들어온 손님에게만: 크리스탈 명함으로 돌아가기 바 ── */
   .cardbar{max-width:var(--maxw); margin:0 auto; padding:8px 14px 0;}
@@ -342,8 +374,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     .bn{font-size:11.5px;}
     .inst-btn{font-size:10px; padding:4px 8px;}
     .lang select{max-width:76px; padding:6px 19px 6px 8px; font-size:10px;}
-    .thpill{gap:9px; padding:5px 12px;}
-    .thbtn{width:40px; height:40px; min-height:40px;}
+    .thpill{gap:10px; padding:5px 10px;}
     .card{padding:14px 12px;}
   }
   /* ── ⚡ 지금 바로 내 이름으로 — 즉시 체험 · 1초 공유 (2026-12-29 · #133085) ── */
@@ -640,13 +671,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   </div>
 </header>
 
-<!-- 4색 원형 구슬 테마 스위치: 연한 그린 · 딥 그린(기본) · 크림 골드 · 연한 핑크 -->
+<!-- 5색 원형 구슬 테마 스위치: 투명 크리스탈 · 에메랄드(기본) · 골드 · 로즈 핑크 · 사파이어 블루 -->
 <div class="thbar" id="thBar" role="group" aria-label="화면 색 테마" data-i18n-aria="themeAria">
   <span class="thpill">
-    <button type="button" class="thbtn" data-theme-btn="light" aria-pressed="false" aria-label="연한 그린" data-i18n-aria="thLight"></button>
-    <button type="button" class="thbtn" data-theme-btn="deep" aria-pressed="true" aria-label="딥 그린" data-i18n-aria="thDeep"></button>
-    <button type="button" class="thbtn" data-theme-btn="cream" aria-pressed="false" aria-label="크림 골드" data-i18n-aria="thCream"></button>
-    <button type="button" class="thbtn" data-theme-btn="pink" aria-pressed="false" aria-label="연한 핑크" data-i18n-aria="thPink"></button>
+    <button type="button" class="thbtn" data-theme-btn="light" aria-pressed="false" aria-label="투명 크리스탈" data-i18n-aria="thLight"></button>
+    <button type="button" class="thbtn" data-theme-btn="deep" aria-pressed="true" aria-label="에메랄드" data-i18n-aria="thDeep"></button>
+    <button type="button" class="thbtn" data-theme-btn="cream" aria-pressed="false" aria-label="골드" data-i18n-aria="thCream"></button>
+    <button type="button" class="thbtn" data-theme-btn="pink" aria-pressed="false" aria-label="로즈 핑크" data-i18n-aria="thPink"></button>
+    <button type="button" class="thbtn" data-theme-btn="sapphire" aria-pressed="false" aria-label="사파이어 블루" data-i18n-aria="thSapphire"></button>
   </span>
 </div>
 
@@ -1014,7 +1046,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20270102c"></script>
+<script src="/logo/logo-i18n.js?v=20270102d"></script>
 <script>
 (function () {
   'use strict';
@@ -1026,8 +1058,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var LANGS = window.SE_LOGO_LANGS || ['ko'];
   var NATIVE = window.SE_LOGO_NATIVE || {};
   var HTML_LANG = { zh: 'zh-CN', pt: 'pt-BR' };
-  var THEMES = ['light', 'deep', 'cream', 'pink'];
-  var THEME_META = { light: '#F1F8F5', deep: '#04180f', cream: '#FBF5E8', pink: '#FDF3F5' };
+  var THEMES = ['light', 'deep', 'cream', 'pink', 'sapphire'];
+  var THEME_META = { light: '#F1F8F5', deep: '#04180f', cream: '#FBF5E8', pink: '#FDF3F5', sapphire: '#06173F' };
   var LANG_KEY = 'se_logo_lang';
   var THEME_KEY = 'se_logo_theme';
   var PAID_KEY = 'se_logo_paid_v1';

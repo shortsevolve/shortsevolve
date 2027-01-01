@@ -89,6 +89,20 @@
     --ctl-bg:#FFFDFD; --mic-bg:#FBEDF1; --inp-ink:#3B1F2B; --ph:#A98B96; --focus:rgba(210,106,142,.22);
     --lgb-sel-bg:#FCE9EF; --lgb-sel-ink:#8A3357;
   }
+  /* 2027-01-02 — 5번째 사파이어 블루 테마(딥 네이비 · 사파이어 블루 프리미엄) — /crystal/·별이 창(se-lounge.js) 사파이어 색감과 통일 · 본문/헤더/버튼 대비 확보 */
+  html[data-theme="sapphire"]{
+    color-scheme:dark;
+    --bg:#06173F; --bg2:#041233; --glow:#0F2E70; --panel:#06173D; --ink:#F3F9FF; --muted:#A9C2EC; --faint:#8FB0E0;
+    --line:rgba(190,220,255,.32); --brand:#93C5FD; --brand2:#60A5FA; --mint:#38BDF8; --gold:#93C5FD;
+    --me1:#2563EB; --me2:#1D4ED8; --me-ink:#FFFFFF; --me-tr:rgba(243,249,255,.88); --other:#0B2250;
+    --hd1:#1D4ED8; --hd2:#2563EB; --hd3:#2183DC; --hd-ink:#FFFFFF; --hd-sub:#DBEAFE; --hd-st:#CFE0FF; --pair-ink:#EAF3FF;
+    --dot:#7FA6DE; --dot-on:#7DD3FC;
+    --sys-ink:#C9DEFF; --sys-bg:rgba(147,197,253,.12);
+    --tr-ink:#A9C2EC; --tr-line:rgba(190,220,255,.22);
+    --lg-bg:rgba(147,197,253,.16); --lg-ink:#DBEAFE;
+    --ctl-bg:#0A2256; --mic-bg:#0A2256; --inp-ink:#F3F9FF; --ph:#8FB0E0; --focus:rgba(147,197,253,.30);
+    --lgb-sel-bg:#1D4ED8; --lgb-sel-ink:#FFFFFF;
+  }
   /* 2026-12-28 — 4색 테마 스위치를 /check/·크리스탈 명함과 같은 원형 구슬 4개로(글자 라벨 없음 · aria-label만) */
   /* 2027-01-01 · 뮤즈 94 P1~P2 — /talk/ 상단 머리글: 브랜드 + 언어 선택 <select> (/, /crystal/, /logo/, /friends/ 와 동일한 콤보박스) */
   .tophd{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 2px;background:var(--bg)}
@@ -99,23 +113,39 @@
   html[dir="rtl"] #langSel{padding:6px 12px 6px 26px;background-position:left 10px center}
   #langSel:focus{outline:none;border-color:var(--me2)}
   #langSel option{color:#0B1210;background:#FFFFFF}
-  .thbar{flex:0 0 auto;display:flex;justify-content:center;align-items:center;padding:7px 10px 5px;background:var(--bg);overflow:visible}
-  /* 2026-12-31 · 뮤즈 4차 — 테마 구슬 보이는 라벨 · 접근성 라벨 */
-  .thlab{flex:0 0 auto;margin-inline-end:2px;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:var(--sub,#6b5b3a);white-space:nowrap}
-  .thbtn[aria-label]:not([aria-label=""])::after{content:none}
-  .thpill{display:inline-flex;align-items:center;justify-content:center;gap:11px;flex-wrap:nowrap;padding:5px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px rgba(11,59,46,.08),inset 0 1px 0 rgba(255,255,255,.55)}
-  .thbtn{position:relative;display:inline-block;flex:0 0 auto;width:40px;height:40px;min-height:40px;margin:0;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:var(--bead-bg,none);box-shadow:0 3px 8px rgba(0,0,0,.16),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.12);font-size:0;line-height:0;color:transparent;cursor:pointer;-webkit-appearance:none;appearance:none;overflow:visible;transition:transform .16s ease,box-shadow .16s ease}
+  /* 2027-01-02 — 5색 유리 구슬 테마 스위치(투명 크리스탈·에메랄드·골드·로즈 핑크·사파이어 블루) — /crystal/·별이 창(se-lounge.js)과 같은 지름 24px 입체 유리 구슬 · gap 10px · 터치 영역은 ::before 로 34px 확보 */
+  .thbar{flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:6px;padding:5px 10px 4px;background:var(--bg);overflow:visible}
+  .thlab{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;margin-inline-end:2px;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:var(--muted,#6b5b3a);white-space:nowrap}
+  .thbtn[aria-label]:not([aria-label=""]):after{content:none}
+  .thpill{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;flex:0 0 auto;padding:5px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px rgba(11,59,46,.08),inset 0 1px 0 rgba(255,255,255,.55)}
+  .thbtn{position:relative;display:inline-block;flex:0 0 auto;width:24px;height:24px;min-width:24px;min-height:24px;max-width:24px;max-height:24px;margin:0;padding:0;border:0;border-radius:50%;background:var(--bead-bg,none);box-shadow:0 1px 3px rgba(0,0,0,.30),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -5px 7px rgba(0,0,0,.24),inset 0 2px 4px rgba(255,255,255,.45);font-size:0;line-height:0;color:transparent;cursor:pointer;-webkit-appearance:none;appearance:none;overflow:visible;transition:transform .16s ease,box-shadow .16s ease}
+  .thbtn::before{content:"";position:absolute;inset:-5px;border-radius:50%}
   .thbtn i,.thbtn span{display:none}
-  .thbtn[data-theme-btn="light"]{--bead-bg:linear-gradient(140deg,#EAF8F1,#8FE0BE 55%,#9FD4FF)}
-  .thbtn[data-theme-btn="deep"]{--bead-bg:linear-gradient(140deg,#0E6B52,#052019 55%,#0B4E5A)}
-  .thbtn[data-theme-btn="cream"]{--bead-bg:linear-gradient(140deg,#FBF4E3,#E5C76B 55%,#C8963E)}
-  .thbtn[data-theme-btn="pink"]{--bead-bg:linear-gradient(140deg,#FDF2F6,#F6A9C6 55%,#D9A6F0)}
+  .thbtn[data-theme-btn="light"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#FFFFFF 0%,#EAF6FF 24%,#BFE3FF 50%,#E3D6FF 74%,#9FC4E8 100%)}
+  .thbtn[data-theme-btn="deep"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#D1FAE5 0%,#34D399 24%,#059669 54%,#065F46 80%,#022C22 100%)}
+  .thbtn[data-theme-btn="cream"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.90) 0%,rgba(255,255,255,.40) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#FFFBE6 0%,#FFE89A 24%,#E3B84A 52%,#A6791F 80%,#5C4109 100%)}
+  .thbtn[data-theme-btn="pink"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.90) 0%,rgba(255,255,255,.40) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#FFF1F6 0%,#FFC2DA 24%,#F472B6 54%,#BE185D 82%,#7A0E3A 100%)}
+  .thbtn[data-theme-btn="sapphire"]{--bead-bg:radial-gradient(ellipse 30% 24% at 38% 26%,rgba(255,255,255,.88) 0%,rgba(255,255,255,.36) 55%,rgba(255,255,255,0) 100%),radial-gradient(circle at 32% 28%,#E0F2FE 0%,#60A5FA 24%,#2563EB 52%,#1E3A8A 80%,#0B1E4D 100%)}
   .thbtn:hover{transform:scale(1.08)}
-  .thbtn:active{transform:scale(.96)}
-  .thbtn[aria-pressed="true"]{border-color:#fff;background:var(--bead-bg,none);box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--me2),0 4px 12px rgba(0,0,0,.16)}
-  .thbtn:focus-visible{outline:2px solid var(--me2);outline-offset:3px}
-  @media(max-width:380px){.thpill{gap:9px;padding:5px 12px}.thbtn{width:40px;height:40px;min-height:40px}}
+  .thbtn:active{transform:scale(.92)}
+  .thbtn[aria-pressed="true"]{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px rgba(8,24,44,.34),0 2px 7px rgba(0,0,0,.30),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -5px 7px rgba(0,0,0,.20)}
+  .thbtn:focus-visible{outline:2px solid var(--me2);outline-offset:4px}
+  @media(max-width:380px){.thpill{gap:10px;padding:5px 10px}}
   @media(prefers-reduced-motion:reduce){.thbtn{transition:none}}
+  /* 2027-01-02 — se-lounge.js 가 넣는 전 페이지 40px !important 규칙을 이 페이지 테마 구슬에만 24px 표준으로 덮는다 */
+  html[lang] body #thBar .thpill.thpill{gap:10px !important; padding:5px 12px !important;}
+  html[lang] body #thBar .thbtn.thbtn{
+    box-sizing:border-box !important; width:24px !important; height:24px !important; min-width:24px !important; min-height:24px !important; max-width:24px !important; max-height:24px !important; flex:0 0 24px !important;
+    margin:0 !important; padding:0 !important; border:0 !important; border-radius:50% !important;
+    background:var(--bead-bg,none) !important; transform:none !important;
+    box-shadow:0 1px 3px rgba(0,0,0,.30), inset 0 0 0 1px rgba(255,255,255,.5), inset 0 -5px 7px rgba(0,0,0,.24), inset 0 2px 4px rgba(255,255,255,.45) !important;
+  }
+  html[lang] body #thBar .thbtn.thbtn:hover{transform:scale(1.08) !important;}
+  html[lang] body #thBar .thbtn.thbtn:active{transform:scale(.92) !important;}
+  html[lang] body #thBar .thbtn.thbtn[aria-pressed="true"]{
+    box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px rgba(8,24,44,.34), 0 2px 7px rgba(0,0,0,.30), inset 0 0 0 1px rgba(255,255,255,.55), inset 0 -5px 7px rgba(0,0,0,.20) !important;
+  }
+  html[lang] body #thBar .thbtn.thbtn:focus-visible{outline-offset:4px !important;}
   *{box-sizing:border-box}
   html,body{height:100%}
   body{margin:0;font-family:var(--font);color:var(--ink);background:radial-gradient(1200px 700px at 15% -10%,var(--glow) 0%,var(--bg) 55%,var(--bg2) 100%);-webkit-text-size-adjust:100%}
@@ -597,15 +627,16 @@
     <a class="cardback" id="backCardBtn" href="#"><span aria-hidden="true">←</span> <span id="backCardTx"></span></a>
   </div>
 
-  <!-- 4색 테마 스위치: 연한 그린 · 딥 그린 · 크림 골드(기본) · 연한 핑크 -->
+  <!-- 5색 테마 스위치: 투명 크리스탈 · 에메랄드 · 골드(기본) · 로즈 핑크 · 사파이어 블루 -->
   <div class="thbar" id="thBar" role="group" aria-label="채팅창 색 테마">
-    <!-- 2026-12-31 · 뮤즈 4차 — 4색 테마 구슬의 보이는 라벨 + 각 구슬 aria-label/툴팁 -->
+    <!-- 2026-12-31 · 뮤즈 4차 — 테마 구슬의 보이는 라벨 + 각 구슬 aria-label/툴팁 · 2027-01-02 5색 통일 -->
     <span class="thlab" id="thLab" aria-hidden="true">화면 색 테마</span>
     <span class="thpill">
       <button type="button" class="thbtn" data-theme-btn="light" aria-pressed="false"><i aria-hidden="true"></i><span data-th="light"></span></button>
       <button type="button" class="thbtn" data-theme-btn="deep" aria-pressed="false"><i aria-hidden="true"></i><span data-th="deep"></span></button>
       <button type="button" class="thbtn" data-theme-btn="cream" aria-pressed="true"><i aria-hidden="true"></i><span data-th="cream"></span></button>
       <button type="button" class="thbtn" data-theme-btn="pink" aria-pressed="false"><i aria-hidden="true"></i><span data-th="pink"></span></button>
+      <button type="button" class="thbtn" data-theme-btn="sapphire" aria-pressed="false"><i aria-hidden="true"></i><span data-th="sapphire"></span></button>
     </span>
   </div>
 
@@ -952,7 +983,7 @@
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
 <section data-se-support="banner" data-se-source="talk" hidden></section>
 
-<script src="live-i18n.js?v=20270102c"></script>
+<script src="live-i18n.js?v=20270102d"></script>
 <script>
 (function () {
   'use strict';
@@ -2441,7 +2472,7 @@
   window.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); S.installEvt = ev; });
   window.addEventListener('appinstalled', function () { S.installEvt = null; S.installed = true; syncInstallUi(); });
   if ('serviceWorker' in navigator) {
-    try { navigator.serviceWorker.register('/talk/sw.js?v=20270102c', { scope: '/talk/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
+    try { navigator.serviceWorker.register('/talk/sw.js?v=20270102d', { scope: '/talk/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
   }
   $('ownerTabBtn').addEventListener('click', function () { if (S.ownerUrl) window.open(S.ownerUrl, '_blank'); });
   $('pdCustCopy').addEventListener('click', function () { copyField('pdCustUrl', this); });
@@ -2541,8 +2572,8 @@
     if (document.visibilityState === 'visible' && S.roomId && !S.connected) pollOnce();
   });
 
-  /* ── 4색 테마 ── */
-  var THEMES = ['light', 'deep', 'cream', 'pink'];
+  /* ── 5색 테마(투명 크리스탈·에메랄드·골드·로즈 핑크·사파이어 블루) ── */
+  var THEMES = ['light', 'deep', 'cream', 'pink', 'sapphire'];
   function setLiveTheme(th) {
     if (THEMES.indexOf(th) < 0) th = 'cream';
     document.documentElement.setAttribute('data-theme', th);
