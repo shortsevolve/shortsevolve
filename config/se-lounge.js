@@ -1,4 +1,4 @@
-/*! se-lounge.js — 2026-12-31e 「○○ 라운지」 공식 명칭 + 40px 별이 상시 구슬(공식 5각 크리스탈 별 요정) · 채팅 아바타(말로 묻기 · 글로 쓰기)
+/*! se-lounge.js — 2027-01-01j 카톡형 대화창(짧은 인사+칩 2개·FAQ 벽 제거·모바일 100dvh 풀시트·방 색감 통일·별이 아이콘) · 2026-12-31e 「○○ 라운지」 공식 명칭 + 40px 별이 상시 구슬(공식 5각 크리스탈 별 요정) · 채팅 아바타(말로 묻기 · 글로 쓰기)
  *  · 여섯 라운지(+ /logo/view/) 화면 맨 위에 라운지 이름·1줄 소제목·라운지 이동 네비를 그린다 (15개국어)
  *  · 40px 별이 구슬: 모든 페이지·모든 모달 위(z-index 최상위)에서 상시 노출, 스크롤을 따라다닌다
  *  · 별이 패널 안에 「🎤 말로 묻기」(Web Speech API) · 「✍️ 글로 쓰기」(기존 입력창) 버튼 주입
@@ -259,8 +259,52 @@
     /* 패널 안 「투어 보기」 링크 */
     '.sel-tourlink{align-self:center;margin:5px 0 0;padding:4px 10px;border-radius:999px;border:1px solid rgba(127,127,127,.28);background:rgba(127,127,127,.08);color:inherit;font:700 11.5px/1.2 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;cursor:pointer}',
     /* ── 2026-12-31 · 뮤즈 4차 — 모바일 대화창 컴팩트 높이(46vh) + 내부 스크롤 · 빠른 질문 가로 스크롤(무잘림) ── */
-    '@media (max-width:768px){ html body #sechatPanel.sechat-panel{max-height:46vh !important;} #sechatPanel .sechat-body{min-height:0 !important;overflow-y:auto !important;} }',
+    '@media (max-width:768px){ html:not([data-sel-kakao="1"]) body #sechatPanel.sechat-panel{max-height:46vh !important;} #sechatPanel .sechat-body{min-height:0 !important;overflow-y:auto !important;} }',
     '@media (max-width:768px){ #sechatPanel .sechat-opts--sub{display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch;gap:6px !important;padding-bottom:4px;} #sechatPanel .sechat-opts--sub>.sechat-opt{flex:0 0 auto !important;width:auto !important;max-width:none !important;white-space:nowrap;padding:8px 10px !important;min-height:36px;} #sechatPanel .sechat-opts--sub .sechat-roomfaq-t{white-space:nowrap;} }',
+    /* ══════════════════════════════════════════════════════════════════════
+       2027-01-01 · 별이 카톡형 대화창 개편 (crystal · logo · talk 전용 · html[data-sel-kakao="1"])
+       ① 큰 FAQ 박스 벽 제거 → 짧은 인사 말풍선 + 1클릭 시작 칩 2개
+       ② 모바일(<=768px) 별이 창 = 카톡식 전체 화면 시트(100dvh) · × 닫기 44px
+       ③ 방 색감 통일 — 크리스탈(사파이어 블루·화이트 유리) · 로고(딥 블랙·골드) · 톡(에메랄드 그린)
+       ══════════════════════════════════════════════════════════════════════ */
+    'html[data-sel-kakao="1"] body #sechatPanel #sechatRoomFaq{display:none !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel #sechatPlusBtn,html[data-sel-kakao="1"] body #sechatPanel #sechatPlusMenu{display:none !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-msg--hello{display:flex !important;align-items:flex-start !important;gap:9px !important;width:auto !important;max-width:96% !important;padding:11px 13px !important;border-radius:18px 18px 18px 6px !important;font-size:13.5px !important;line-height:1.55 !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-msg--hello img.sel-hello-av{flex:0 0 28px !important;width:28px !important;height:28px !important;min-width:28px !important;max-width:28px !important;min-height:28px !important;max-height:28px !important;border-radius:50% !important;object-fit:cover !important;display:block !important;pointer-events:none}',
+    '.sel-hello-tx{flex:1 1 auto;min-width:0;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}',
+    '.sel-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0 1px}',
+    '.sel-chip{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--scr-chipb,rgba(127,127,127,.3));background:var(--scr-chip,rgba(127,127,127,.1));color:inherit;font:800 13px/1.2 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;transition:transform .12s ease,filter .15s ease}',
+    '.sel-chip:active{transform:scale(.96)}',
+    '.sel-chip-go{background:var(--sel-go-bg,var(--scr-acc)) !important;color:var(--sel-go-ink,var(--scr-acc-ink)) !important;border-color:transparent !important;font-weight:900}',
+    /* 안내 카드 아이콘 — 파란 다이아 대신 공식 별이 캐릭터 34×34px */
+    '.se-byuri-ic.sel-ic-has,.byuri-cta .bc-ic.sel-ic-has{background:transparent !important;box-shadow:none !important}',
+    '.se-byuri-ic img.sel-ic-img,.byuri-cta .bc-ic img.sel-ic-img{width:34px !important;height:34px !important;min-width:34px !important;min-height:34px !important;max-width:34px !important;max-height:34px !important;border-radius:50% !important;object-fit:cover !important;display:block !important;pointer-events:none}',
+    /* ── 방 색감 ① 크리스탈 라운지 — 사파이어 블루 · 화이트 · 투명 유리 ── */
+    'html[data-sel-room="crystal"] body #sechatRoot.sechat-root{--scr-panel:#06173D;--scr-body:#061538;--scr-head1:#1D4ED8;--scr-head2:#38BDF8;--scr-ink:#F3F9FF;--scr-ink2:#C9DEFF;--scr-muted:#A9C2EC;--scr-line:rgba(190,220,255,.32);--scr-bot:rgba(255,255,255,.09);--scr-botb:rgba(190,220,255,.30);--scr-me1:#60A5FA;--scr-me2:#2563EB;--scr-me-ink:#FFFFFF;--scr-acc:#93C5FD;--scr-acc-ink:#04122B;--scr-chip:rgba(255,255,255,.10);--scr-chipb:rgba(147,197,253,.55);--scr-foot:#041233;--scr-inp:rgba(255,255,255,.12);--scr-inpb:rgba(190,220,255,.42);--scr-inp-ink:#F5FAFF;--scr-fab1:#1D4ED8;--scr-fab2:#38BDF8;--scr-fab-ink:#FFFFFF;--scr-fabb:rgba(147,197,253,.65);--scr-fic1:#93C5FD;--scr-fic2:#3B82F6;--scr-fic-ink:#04122B;--scr-headink:#FFFFFF;--scr-headsub:#DBEAFE;--scr-ok:#7DD3FC;--scr-danger:#FCA5A5;--scr-shadow:0 24px 60px rgba(2,12,40,.55)}',
+    'html[data-sel-room="crystal"] body #sechatPanel.sechat-panel{background:linear-gradient(180deg,rgba(15,46,112,.97) 0%,rgba(6,23,63,.985) 100%) !important;border:1px solid rgba(147,197,253,.42) !important;box-shadow:0 24px 60px rgba(2,12,40,.55),inset 0 1px 0 rgba(255,255,255,.18) !important}',
+    'html[data-sel-room="crystal"] body #sechatPanel .sechat-head{background:linear-gradient(135deg,#1D4ED8 0%,#2563EB 45%,#38BDF8 100%) !important;border-bottom-color:rgba(255,255,255,.22) !important}',
+    'html[data-sel-room="crystal"] body #sechatPanel .sechat-sendbtn{background:linear-gradient(135deg,#38BDF8,#2563EB) !important;border-color:transparent !important;color:#FFFFFF !important;box-shadow:0 6px 16px rgba(37,99,235,.45) !important}',
+    'html[data-sel-room="crystal"] body #sechatPanel .sel-vbtn-mic:not([aria-pressed="true"]){background:linear-gradient(135deg,rgba(56,189,248,.26),rgba(37,99,235,.30)) !important;border-color:rgba(125,211,252,.55) !important}',
+    'html[data-sel-room="crystal"] body #sechatPanel .sel-chip-go{--sel-go-bg:linear-gradient(135deg,#38BDF8,#3B82F6);--sel-go-ink:#FFFFFF}',
+    /* ── 방 색감 ② 로고 라운지 — 딥 블랙 · 골드 ── */
+    'html[data-sel-room="logo"] body #sechatRoot.sechat-root{--scr-panel:#0A0A0C;--scr-body:#0B0B0E;--scr-head1:#1B1811;--scr-head2:#0B0A08;--scr-ink:#F7F2E4;--scr-ink2:#D9CDB0;--scr-muted:#B3A47C;--scr-line:rgba(229,199,107,.38);--scr-bot:rgba(229,199,107,.08);--scr-botb:rgba(229,199,107,.32);--scr-me1:#E5C76B;--scr-me2:#C9A24D;--scr-me-ink:#1B1407;--scr-acc:#E5C76B;--scr-acc-ink:#1B1407;--scr-chip:rgba(229,199,107,.10);--scr-chipb:rgba(229,199,107,.50);--scr-foot:#070708;--scr-inp:rgba(255,255,255,.07);--scr-inpb:rgba(229,199,107,.42);--scr-inp-ink:#F7F2E4;--scr-fic1:#E5C76B;--scr-fic2:#C9A24D;--scr-fic-ink:#1B1407;--scr-headink:#F3D98C;--scr-headsub:#C9B37A;--scr-ok:#E5C76B;--scr-danger:#FCA5A5;--scr-shadow:0 24px 60px rgba(0,0,0,.6)}',
+    'html[data-sel-room="logo"] body #sechatPanel.sechat-panel{background:#0A0A0C !important;border:1px solid rgba(229,199,107,.42) !important;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(229,199,107,.20) !important}',
+    'html[data-sel-room="logo"] body #sechatPanel .sechat-head{background:linear-gradient(135deg,#1D1910 0%,#0B0A08 100%) !important;border-bottom-color:rgba(229,199,107,.55) !important}',
+    'html[data-sel-room="logo"] body #sechatPanel .sechat-sendbtn{background:linear-gradient(135deg,#F2D98A,#C9A24D) !important;border-color:transparent !important;color:#1B1407 !important;box-shadow:0 6px 16px rgba(201,162,77,.35) !important}',
+    'html[data-sel-room="logo"] body #sechatPanel .sel-vbtn-mic:not([aria-pressed="true"]){background:linear-gradient(135deg,rgba(229,199,107,.22),rgba(201,162,77,.26)) !important;border-color:rgba(229,199,107,.55) !important}',
+    'html[data-sel-room="logo"] body #sechatPanel .sel-chip-go{--sel-go-bg:linear-gradient(135deg,#F2D98A,#C9A24D);--sel-go-ink:#1B1407}',
+    /* ── 방 색감 ③ 톡 라운지 — 에메랄드 그린 ── */
+    'html[data-sel-room="talk"] body #sechatRoot.sechat-root{--scr-panel:#042A1F;--scr-body:#04261C;--scr-head1:#059669;--scr-head2:#0B7A5B;--scr-ink:#EAFBF3;--scr-ink2:#B5DCCE;--scr-muted:#8FC7B0;--scr-line:rgba(52,211,153,.32);--scr-bot:rgba(16,185,129,.12);--scr-botb:rgba(52,211,153,.34);--scr-me1:#10B981;--scr-me2:#059669;--scr-me-ink:#FFFFFF;--scr-acc:#34D399;--scr-acc-ink:#03211A;--scr-chip:rgba(16,185,129,.12);--scr-chipb:rgba(52,211,153,.46);--scr-foot:#032018;--scr-inp:rgba(255,255,255,.08);--scr-inpb:rgba(52,211,153,.38);--scr-inp-ink:#F2FBF7;--scr-fic1:#34D399;--scr-fic2:#059669;--scr-fic-ink:#03211A;--scr-headink:#FFFFFF;--scr-headsub:#A7F3D0;--scr-ok:#34D399;--scr-danger:#FCA5A5;--scr-shadow:0 24px 60px rgba(1,20,14,.55)}',
+    'html[data-sel-room="talk"] body #sechatPanel.sechat-panel{background:linear-gradient(180deg,#053126 0%,#042218 100%) !important;border:1px solid rgba(52,211,153,.36) !important;box-shadow:0 24px 60px rgba(1,20,14,.55),inset 0 1px 0 rgba(255,255,255,.12) !important}',
+    'html[data-sel-room="talk"] body #sechatPanel .sechat-head{background:linear-gradient(135deg,#059669 0%,#10B981 60%,#34D399 100%) !important;border-bottom-color:rgba(255,255,255,.2) !important}',
+    'html[data-sel-room="talk"] body #sechatPanel .sechat-sendbtn{background:linear-gradient(135deg,#34D399,#059669) !important;border-color:transparent !important;color:#04211A !important;box-shadow:0 6px 16px rgba(5,150,105,.42) !important}',
+    'html[data-sel-room="talk"] body #sechatPanel .sel-vbtn-mic:not([aria-pressed="true"]){background:linear-gradient(135deg,rgba(52,211,153,.24),rgba(5,150,105,.26)) !important;border-color:rgba(52,211,153,.55) !important}',
+    'html[data-sel-room="talk"] body #sechatPanel .sel-chip-go{--sel-go-bg:linear-gradient(135deg,#34D399,#10B981);--sel-go-ink:#04211A}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sel-vbtn-type,html[data-sel-kakao="1"] body #sechatPanel .sel-tourlink{border-color:var(--scr-line) !important;background:var(--scr-chip) !important;color:var(--scr-ink) !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sel-tip{color:#FCD34D}',
+    /* ── 모바일(<=768px) · 카톡식 전체 화면 시트 — 반만 찌그러짐 0 · × 닫기 44px ── */
+    '@media (max-width:768px){ html[data-sel-kakao="1"] body #sechatRoot.sechat-root #sechatPanel.sechat-panel, html[data-sel-kakao="1"] body #sechatRoot:has(#sechatFab[aria-expanded="true"]) #sechatPanel.sechat-panel{ position:fixed !important; top:env(safe-area-inset-top,0px) !important; left:0 !important; right:0 !important; bottom:0 !important; width:100vw !important; max-width:100vw !important; height:100dvh !important; max-height:100dvh !important; min-height:0 !important; border-radius:0 !important; border:0 !important; } }',
+    '@media (max-width:768px){ html[data-sel-kakao="1"] body #sechatPanel .sechat-head{ padding:12px 14px !important; min-height:60px !important; } html[data-sel-kakao="1"] body #sechatPanel .sechat-close{ width:44px !important; height:44px !important; min-width:44px !important; min-height:44px !important; font-size:22px !important; line-height:1 !important; } html[data-sel-kakao="1"] body #sechatPanel .sechat-foot{ padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)) !important; } html[data-sel-kakao="1"] body #sechatPanel .sechat-body{ padding:14px 12px !important; gap:10px !important; } }',
   ].join('\n');
 
   function injectCss() {
@@ -442,6 +486,7 @@
   function paintLoungeHead() {
     paintHomeBanner();
     paintPageBanner();
+    if (LOUNGE === 'crystal') return;   /* 2027-01-01 — /crystal/ 은 자체 풀스크린 Hero 상단 바를 쓴다 (라운지 머리글 주입 0) */
     if (LOUNGE === 'home' || LOUNGE === 'other') return;
     var d = T(); var ln = d.ln[LOUNGE]; if (!ln) return;
     var el = document.getElementById('seLoungeHead');
@@ -796,6 +841,7 @@
 
   /* 문서 제목에 「○○ 라운지 — 」 를 앞에 붙인다 (페이지가 제목을 바꿔도 유지) */
   function applyTitlePrefix() {
+    if (LOUNGE === 'crystal') return;   /* 2027-01-01 — /crystal/ 문서 제목(크리스탈 완전체 · 링크허브) 유지 */
     if (LOUNGE === 'home' || LOUNGE === 'other') return;
     var ln = T().ln[LOUNGE]; if (!ln) return;
     var pre = ln[0] + ' — ';
@@ -850,6 +896,7 @@
   }
 
   function onMeshTick() {
+    if (IS_KAKAO) { try { kakaoApply(); } catch (e) {} }
     hideSayIfModal();
     paintChatAvatar();
     applyBeadBottom();
@@ -868,9 +915,14 @@
       var mob = (window.innerWidth || 390) <= 768;
       if (openNow) {
         try {
-          pn.style.setProperty('bottom', mob ? '10px' : 'calc(var(--sel-bead-b,16px) + 46px)', 'important');
-          pn.style.setProperty('max-height', mob ? '46vh' : 'calc(100dvh - var(--sel-bead-b,16px) - 64px)', 'important');
-          if (mob) pn.style.setProperty('min-height', '0', 'important');
+          if (mob && IS_KAKAO) {
+            /* 2027-01-01 — 모바일 카톡형 전체 화면 시트: 인라인 높이·bottom 을 지워 CSS(100dvh 풀시트)가 그대로 적용되게 */
+            pn.style.removeProperty('bottom'); pn.style.removeProperty('max-height'); pn.style.removeProperty('min-height');
+          } else {
+            pn.style.setProperty('bottom', mob ? '10px' : 'calc(var(--sel-bead-b,16px) + 46px)', 'important');
+            pn.style.setProperty('max-height', mob ? '46vh' : 'calc(100dvh - var(--sel-bead-b,16px) - 64px)', 'important');
+            if (mob) pn.style.setProperty('min-height', '0', 'important');
+          }
         } catch (e) {}
       } else {
         try { pn.style.removeProperty('bottom'); pn.style.removeProperty('max-height'); pn.style.removeProperty('min-height'); } catch (e) {}
@@ -894,6 +946,7 @@
   function paintBead() { var b = document.getElementById('selBead'); if (b) b.setAttribute('aria-label', T().bead + ' · ' + greetingText()); }
 
   function repaint() {
+    if (IS_KAKAO) { try { kakaoApply(); } catch (e) {} }
     paintLoungeHead(); paintVoiceBar(); paintBead(); applyTitlePrefix(); patchTalkBanner();
     if (document.getElementById('selSay') && document.getElementById('selSay').classList.contains('on')) {
       document.getElementById('selSay').textContent = greetingText();
@@ -902,6 +955,7 @@
 
   function init() {
     injectCss();
+    try { kakaoApply(); } catch (e) {}
     makeBead();
     try {
       var mo = new MutationObserver(function () { hideSayIfModal(); });
@@ -1160,10 +1214,11 @@
      · 반짝이는 테두리 하이라이트 링 + 자동 스크롤 + 1줄 말풍선 + [다음] / [건너뛰기]
      · 입력·클릭 없이 15초 멈칫하면 구슬 옆에 작은 1줄 도우미 말풍선 (입력창·채팅 절대 안 가림)
      · 외부 라이브러리 0 · 순수 CSS 키프레임 + 바닐라 JS */
-  var TOUR_TXT = {"ko":{"next":"다음","skip":"건너뛰기","done":"완료","tour":"🧭 투어 보기","idle":"막히셨나요? 별이에게 물어보세요 👋","crystal":["① 이름을 넣어 보세요 — 넣는 순간 내 명함이 반짝!","② 색 구슬을 누르면 명함 색이 0.1초 만에 바뀌어요","③ 완성된 3D 명함이에요 — 눌러서 QR로 뒤집어 보세요","④ [보내기]로 공유하거나 [＋ 내 명함 만들기]로 저장해요"],"logo":["① 브랜드명을 넣어 보세요 — 미리보기에 바로 합성돼요","② 색 칩을 누르면 로고가 0.1초 만에 바뀌어요","③ 완성된 로고 미리보기 — PNG로 바로 받아요","④ [로고 신청·완성하기]를 누르면 끝! (Global Pay $8 · 카드 · PayPal · Apple Pay)"],"talk":["① 예문 칩을 눌러 1초 번역을 체험해 보세요","② 여기에 메시지를 쓰면 자동으로 번역돼요","③ 🌐 언어 버튼으로 15개국어를 바꿔요","④ [1개월 무료로 시작하기]로 내 가게에 달아요"]},"en":{"next":"Next","skip":"Skip","done":"Done","tour":"🧭 Tour","idle":"Stuck? Ask Byuri 👋","crystal":["① Type your name — your card sparkles right away!","② Tap a color bead to recolor your card in 0.1s","③ Your finished 3D card — tap to flip to the QR","④ Share with [Share] or save with [＋ Create my card]"],"logo":["① Type your brand name — it blends into the preview instantly","② Tap a color chip to recolor your logo in 0.1s","③ Your finished logo — download the PNG right away","④ Tap [Apply & finish] — done! (Global Pay $8 · Card · PayPal · Apple Pay)"],"talk":["① Tap a sample chip to try 1-second translation","② Type your message here — it translates automatically","③ Tap 🌐 to switch between 15 languages","④ Tap [Start 1 month free] to put it in your shop"]},"ja":{"next":"次へ","skip":"スキップ","done":"完了","tour":"🧭 ツアー","idle":"お困りですか？ビョリに聞いてみましょう 👋","crystal":["① 名前を入れてみましょう — 入れた瞬間に名刺がきらめく！","② 色の玉を押すと名刺の色が0.1秒で変わる","③ 完成した3D名刺 — 押すとQRに裏返る","④ [送る]で共有、[＋ 名刺を作る]で保存"],"logo":["① ブランド名を入れてみましょう — プレビューにすぐ合成","② 色チップを押すとロゴが0.1秒で変わる","③ 完成したロゴのプレビュー — PNGですぐ受け取れる","④ [ロゴ申込・完成]を押せば完了！（Global Pay $8 · カード · PayPal · Apple Pay）"],"talk":["① 例文チップを押して1秒翻訳を体験","② ここにメッセージを書くと自動で翻訳","③ 🌐 言語ボタンで15言語を切り替え","④ [1か月無料で始める]でお店に設置"]},"zh":{"next":"下一步","skip":"跳过","done":"完成","tour":"🧭 导览","idle":"遇到问题了吗？问问 Byuri 👋","crystal":["① 输入名字试试 — 立刻闪亮生成您的名片！","② 点一下色球，名片颜色0.1秒就变","③ 完成的3D名片 — 点一下翻到二维码","④ 用[发送]分享，或用[＋ 制作我的名片]保存"],"logo":["① 输入品牌名试试 — 立刻合成到预览","② 点颜色芯片，标志0.1秒就变","③ 完成的标志预览 — 直接下载PNG","④ 点[申请·完成标志]就完成！（Global Pay $8 · 银行卡 · PayPal · Apple Pay）"],"talk":["① 点示例芯片，体验1秒翻译","② 在这里输入消息，会自动翻译","③ 点🌐切换15种语言","④ 点[免费开始1个月]挂到您的店铺"]},"es":{"next":"Siguiente","skip":"Saltar","done":"Listo","tour":"🧭 Tour","idle":"¿Atascado? Pregúntale a Byuri 👋","crystal":["① Escribe tu nombre — ¡tu tarjeta brilla al instante!","② Toca una bolita de color y tu tarjeta cambia en 0,1 s","③ Tu tarjeta 3D terminada — tócala para ver el QR","④ Comparte con [Compartir] o guarda con [＋ Crear mi tarjeta]"],"logo":["① Escribe tu marca — se integra al instante en la vista previa","② Toca un chip de color y tu logo cambia en 0,1 s","③ Vista previa del logo terminado — descarga el PNG al momento","④ ¡Pulsa [Solicitar · finalizar logo] y listo! (Global Pay $8 · Tarjeta · PayPal · Apple Pay)"],"talk":["① Toca un chip de ejemplo y prueba la traducción en 1 s","② Escribe aquí tu mensaje y se traduce solo","③ Pulsa 🌐 para cambiar entre 15 idiomas","④ Pulsa [Empezar 1 mes gratis] para añadirlo a tu tienda"]},"fr":{"next":"Suivant","skip":"Passer","done":"Terminé","tour":"🧭 Visite","idle":"Bloqué ? Demandez à Byuri 👋","crystal":["① Saisissez votre nom — votre carte scintille aussitôt !","② Touchez une pastille de couleur : la carte change en 0,1 s","③ Votre carte 3D terminée — touchez-la pour voir le QR","④ Partagez avec [Envoyer] ou enregistrez avec [＋ Créer ma carte]"],"logo":["① Saisissez votre marque — elle s’intègre aussitôt à l’aperçu","② Touchez un chip de couleur : le logo change en 0,1 s","③ Aperçu du logo terminé — téléchargez le PNG tout de suite","④ Touchez [Demander · finaliser le logo] et c'est fini ! (Global Pay $8 · Carte · PayPal · Apple Pay)"],"talk":["① Touchez un exemple pour essayer la traduction en 1 s","② Écrivez ici : la traduction est automatique","③ Touchez 🌐 pour passer entre 15 langues","④ Touchez [Commencer 1 mois gratuit] pour l’ajouter à votre boutique"]},"hi":{"next":"आगे","skip":"छोड़ें","done":"हो गया","tour":"🧭 टूर","idle":"अटक गए? ब्युरी से पूछें 👋","crystal":["① अपना नाम भरें — भरते ही कार्ड चमक उठता है!","② रंग बॉल दबाएँ, कार्ड का रंग 0.1 सेकंड में बदलता है","③ तैयार 3D कार्ड — दबाकर QR देखें","④ [भेजें] से शेयर करें या [＋ मेरा कार्ड बनाएँ] से सेव करें"],"logo":["① ब्रांड नाम भरें — तुरंत प्रीव्यू में जुड़ जाता है","② रंग चिप दबाएँ, लोगो 0.1 सेकंड में बदलता है","③ तैयार लोगो प्रीव्यू — PNG तुरंत डाउनलोड करें","④ [लोगो अप्लाई · पूरा करें] दबाएँ — समाप्त! (Global Pay $8 · कार्ड · PayPal · Apple Pay)"],"talk":["① उदाहरण चिप दबाकर 1 सेकंड का अनुवाद आज़माएँ","② यहाँ संदेश लिखें — अपने आप अनुवाद होता है","③ 🌐 दबाकर 15 भाषाएँ बदलें","④ [1 महीना मुफ़्त शुरू करें] दबाकर अपनी दुकान पर लगाएँ"]},"de":{"next":"Weiter","skip":"Überspringen","done":"Fertig","tour":"🧭 Tour","idle":"Hängst du fest? Frag Byuri 👋","crystal":["① Namen eingeben — deine Karte funkelt sofort!","② Tippe auf eine Farbkugel: Karte wechselt in 0,1 s","③ Deine fertige 3D-Karte — tippe für den QR-Code","④ Teilen mit [Senden] oder speichern mit [＋ Karte erstellen]"],"logo":["① Markennamen eingeben — sofort in der Vorschau","② Tippe auf einen Farbchip: Logo wechselt in 0,1 s","③ Fertige Logo-Vorschau — PNG sofort herunterladen","④ Tippe auf [Logo beantragen · fertigstellen] — fertig! (Global Pay $8 · Karte · PayPal · Apple Pay)"],"talk":["① Tippe auf ein Beispiel für 1-Sekunden-Übersetzung","② Nachricht hier schreiben — wird automatisch übersetzt","③ Tippe auf 🌐 für 15 Sprachen","④ Tippe auf [1 Monat gratis starten], um es in deinen Shop zu legen"]},"ar":{"next":"التالي","skip":"تخطي","done":"تم","tour":"🧭 جولة","idle":"هل تحتاج مساعدة؟ اسأل بيوري 👋","crystal":["① اكتب اسمك — تلمع بطاقتك فورًا!","② اضغط كرة لون فتتغير بطاقتك في 0.1 ثانية","③ بطاقتك ثلاثية الأبعاد جاهزة — اضغط لقلب رمز QR","④ شارك عبر [إرسال] أو احفظ عبر [＋ أنشئ بطاقتي]"],"logo":["① اكتب اسم علامتك — يُدمج فورًا في المعاينة","② اضغط شريحة لون فيتغير شعارك في 0.1 ثانية","③ معاينة الشعار الجاهز — نزّل PNG فورًا","④ اضغط [طلب الشعار · إنهاء] وانتهى! (Global Pay $8 · بطاقة · PayPal · Apple Pay)"],"talk":["① اضغط مثالًا لتجربة الترجمة في ثانية","② اكتب رسالتك هنا — تُترجم تلقائيًا","③ اضغط 🌐 للتبديل بين 15 لغة","④ اضغط [ابدأ شهرًا مجانًا] لإضافته إلى متجرك"]},"pt":{"next":"Próximo","skip":"Pular","done":"Concluído","tour":"🧭 Tour","idle":"Travou? Pergunte à Byuri 👋","crystal":["① Digite seu nome — seu cartão brilha na hora!","② Toque numa bolinha de cor e o cartão muda em 0,1 s","③ Seu cartão 3D pronto — toque para ver o QR","④ Compartilhe com [Enviar] ou salve com [＋ Criar meu cartão]"],"logo":["① Digite o nome da marca — entra na prévia na hora","② Toque num chip de cor e o logo muda em 0,1 s","③ Prévia do logo pronto — baixe o PNG na hora","④ Toque em [Solicitar · finalizar logo] e pronto! (Global Pay $8 · Cartão · PayPal · Apple Pay)"],"talk":["① Toque num exemplo e experimente a tradução em 1 s","② Escreva aqui — a tradução é automática","③ Toque em 🌐 para trocar entre 15 idiomas","④ Toque em [Começar 1 mês grátis] para colocar na sua loja"]},"it":{"next":"Avanti","skip":"Salta","done":"Fatto","tour":"🧭 Tour","idle":"Bloccato? Chiedi a Byuri 👋","crystal":["① Scrivi il tuo nome — il biglietto brilla all’istante!","② Tocca una pallina di colore: il biglietto cambia in 0,1 s","③ Il biglietto 3D finito — tocca per girare al QR","④ Condividi con [Invia] o salva con [＋ Crea il mio biglietto]"],"logo":["① Scrivi il nome del brand — si fonde subito nell’anteprima","② Tocca un chip di colore: il logo cambia in 0,1 s","③ Anteprima del logo finito — scarica il PNG subito","④ Tocca [Richiedi · completa il logo] — fatto! (Global Pay $8 · Carta · PayPal · Apple Pay)"],"talk":["① Tocca un esempio e prova la traduzione in 1 s","② Scrivi qui il messaggio: si traduce da solo","③ Tocca 🌐 per cambiare tra 15 lingue","④ Tocca [Inizia 1 mese gratis] per metterlo nel tuo negozio"]},"th":{"next":"ถัดไป","skip":"ข้าม","done":"เสร็จ","tour":"🧭 ทัวร์","idle":"ติดตรงไหน? ถามบยูรีได้เลย 👋","crystal":["① ใส่ชื่อของคุณ — นามบัตรเปล่งประกายทันที!","② แตะลูกสี เปลี่ยนสีนามบัตรใน 0.1 วินาที","③ นามบัตร 3D ที่เสร็จแล้ว — แตะเพื่อพลิกดู QR","④ แชร์ด้วย [ส่ง] หรือบันทึกด้วย [＋ สร้างนามบัตรของฉัน]"],"logo":["① ใส่ชื่อแบรนด์ — ผสานลงในตัวอย่างทันที","② แตะชิปสี โลโก้เปลี่ยนใน 0.1 วินาที","③ ตัวอย่างโลโก้ที่เสร็จแล้ว — ดาวน์โหลด PNG ได้ทันที","④ แตะ [สมัคร · ทำโลโก้ให้เสร็จ] เป็นอันเสร็จ! (Global Pay $8 · บัตร · PayPal · Apple Pay)"],"talk":["① แตะชิปตัวอย่างเพื่อลองแปลใน 1 วินาที","② พิมพ์ข้อความที่นี่ — แปลอัตโนมัติ","③ แตะ 🌐 เพื่อสลับ 15 ภาษา","④ แตะ [เริ่มใช้ฟรี 1 เดือน] เพื่อติดตั้งในร้าน"]},"id":{"next":"Lanjut","skip":"Lewati","done":"Selesai","tour":"🧭 Tur","idle":"Bingung? Tanya Byuri 👋","crystal":["① Ketik nama Anda — kartu langsung berkilau!","② Ketuk bola warna, warna kartu berubah dalam 0,1 dtk","③ Kartu 3D siap — ketuk untuk membalik ke QR","④ Bagikan dengan [Kirim] atau simpan dengan [＋ Buat kartu saya]"],"logo":["① Ketik nama merek — langsung menyatu di pratinjau","② Ketuk chip warna, logo berubah dalam 0,1 dtk","③ Pratinjau logo siap — unduh PNG langsung","④ Ketuk [Ajukan · selesaikan logo] — selesai! (Global Pay $8 · Kartu · PayPal · Apple Pay)"],"talk":["① Ketuk chip contoh untuk mencoba terjemahan 1 detik","② Tulis pesan di sini — diterjemahkan otomatis","③ Ketuk 🌐 untuk berganti 15 bahasa","④ Ketuk [Mulai 1 bulan gratis] untuk memasang di toko"]},"vi":{"next":"Tiếp","skip":"Bỏ qua","done":"Xong","tour":"🧭 Tham quan","idle":"Vướng mắc? Hỏi Byuri nhé 👋","crystal":["① Nhập tên của bạn — danh thiếp lấp lánh ngay!","② Chạm viên màu để đổi màu danh thiếp trong 0,1 giây","③ Danh thiếp 3D hoàn tất — chạm để lật xem QR","④ Chia sẻ bằng [Gửi] hoặc lưu bằng [＋ Tạo danh thiếp]"],"logo":["① Nhập tên thương hiệu — hòa ngay vào bản xem trước","② Chạm chip màu, logo đổi trong 0,1 giây","③ Xem trước logo hoàn tất — tải PNG ngay","④ Chạm [Đăng ký · hoàn tất logo] — hoàn tất! (Global Pay $8 · Thẻ · PayPal · Apple Pay)"],"talk":["① Chạm chip ví dụ để thử dịch trong 1 giây","② Nhập tin nhắn ở đây — tự động dịch","③ Chạm 🌐 để đổi 15 ngôn ngữ","④ Chạm [Bắt đầu 1 tháng miễn phí] để gắn vào cửa hàng"]},"nl":{"next":"Volgende","skip":"Overslaan","done":"Klaar","tour":"🧭 Rondleiding","idle":"Vastgelopen? Vraag het Byuri 👋","crystal":["① Typ je naam — je kaartje fonkelt meteen!","② Tik op een kleurbol: de kaart verandert in 0,1 s","③ Je 3D-kaartje klaar — tik om naar de QR te flippen","④ Deel met [Verzenden] of bewaar met [＋ Mijn kaart maken]"],"logo":["① Typ je merknaam — meteen in de preview verwerkt","② Tik op een kleurchip: je logo verandert in 0,1 s","③ Je logo klaar — download direct de PNG","④ Tik op [Aanvragen · logo afronden] — klaar! (Global Pay $8 · Kaart · PayPal · Apple Pay)"],"talk":["① Tik op een voorbeeldchip voor 1-seconde vertaling","② Typ hier je bericht — het vertaalt automatisch","③ Tik op 🌐 om tussen 15 talen te wisselen","④ Tik op [1 maand gratis starten] om het in je winkel te zetten"]}};
+  var TOUR_TXT = {"ko": {"next": "다음", "skip": "건너뛰기", "done": "완료", "tour": "🧭 투어 보기", "idle": "막히셨나요? 별이에게 물어보세요 👋", "crystal": ["① 색 구슬을 누르면 명함 색이 0.1초 만에 바뀌어요", "② [✨ 한 화면] ↔ [💎 명함 보기]로 보는 방식을 바꿔요", "③ [메일]·[카톡]·[저장]·[QR] 버튼으로 손님에게 바로 보내요", "④ [＋ 내 명함 만들기]로 내 이름·연락처를 넣고 저장해요"], "logo": ["① 브랜드명을 넣어 보세요 — 미리보기에 바로 합성돼요", "② 색 칩을 누르면 로고가 0.1초 만에 바뀌어요", "③ 완성된 로고 미리보기 — PNG로 바로 받아요", "④ [로고 신청·완성하기]를 누르면 끝! (Global Pay $8 · 카드 · PayPal · Apple Pay)"], "talk": ["① 예문 칩을 눌러 1초 번역을 체험해 보세요", "② 여기에 메시지를 쓰면 자동으로 번역돼요", "③ 🌐 언어 버튼으로 15개국어를 바꿔요", "④ [1개월 무료로 시작하기]로 내 가게에 달아요"]}, "en": {"next": "Next", "skip": "Skip", "done": "Done", "tour": "🧭 Tour", "idle": "Stuck? Ask Byuri 👋", "crystal": ["① Tap a color bead and your card recolors in 0.1s", "② Switch [✨ Full view] ↔ [💎 Card view] anytime", "③ Send it right away with [Mail], [Kakao], [Save] or [QR]", "④ Tap [＋ Create my card] to add your name and save it"], "logo": ["① Type your brand name — it blends into the preview instantly", "② Tap a color chip to recolor your logo in 0.1s", "③ Your finished logo — download the PNG right away", "④ Tap [Apply & finish] — done! (Global Pay $8 · Card · PayPal · Apple Pay)"], "talk": ["① Tap a sample chip to try 1-second translation", "② Type your message here — it translates automatically", "③ Tap 🌐 to switch between 15 languages", "④ Tap [Start 1 month free] to put it in your shop"]}, "ja": {"next": "次へ", "skip": "スキップ", "done": "完了", "tour": "🧭 ツアー", "idle": "お困りですか？ビョリに聞いてみましょう 👋", "crystal": ["① 色の玉を押すと名刺の色が0.1秒で変わる", "② [✨ 全画面] ↔ [💎 名刺表示]で見せ方を切り替え", "③ [メール]・[カカオ]・[保存]・[QR]でお客様にすぐ送れる", "④ [＋ 名刺を作る]で名前・連絡先を入れて保存"], "logo": ["① ブランド名を入れてみましょう — プレビューにすぐ合成", "② 色チップを押すとロゴが0.1秒で変わる", "③ 完成したロゴのプレビュー — PNGですぐ受け取れる", "④ [ロゴ申込・完成]を押せば完了！（Global Pay $8 · カード · PayPal · Apple Pay）"], "talk": ["① 例文チップを押して1秒翻訳を体験", "② ここにメッセージを書くと自動で翻訳", "③ 🌐 言語ボタンで15言語を切り替え", "④ [1か月無料で始める]でお店に設置"]}, "zh": {"next": "下一步", "skip": "跳过", "done": "完成", "tour": "🧭 导览", "idle": "遇到问题了吗？问问 Byuri 👋", "crystal": ["① 点一下色球，名片颜色0.1秒就变", "② 用[✨ 全屏] ↔ [💎 名片视图]切换查看方式", "③ 用[邮件]·[Kakao]·[保存]·[QR]立刻发给客人", "④ 点[＋ 制作我的名片]，填入名字和联系方式并保存"], "logo": ["① 输入品牌名试试 — 立刻合成到预览", "② 点颜色芯片，标志0.1秒就变", "③ 完成的标志预览 — 直接下载PNG", "④ 点[申请·完成标志]就完成！（Global Pay $8 · 银行卡 · PayPal · Apple Pay）"], "talk": ["① 点示例芯片，体验1秒翻译", "② 在这里输入消息，会自动翻译", "③ 点🌐切换15种语言", "④ 点[免费开始1个月]挂到您的店铺"]}, "es": {"next": "Siguiente", "skip": "Saltar", "done": "Listo", "tour": "🧭 Tour", "idle": "¿Atascado? Pregúntale a Byuri 👋", "crystal": ["① Toca una bolita de color y tu tarjeta cambia en 0,1 s", "② Cambia entre [✨ Vista completa] ↔ [💎 Vista tarjeta]", "③ Envíala al instante con [Correo], [Kakao], [Guardar] o [QR]", "④ Toca [＋ Crear mi tarjeta] para poner tu nombre y guardar"], "logo": ["① Escribe tu marca — se integra al instante en la vista previa", "② Toca un chip de color y tu logo cambia en 0,1 s", "③ Vista previa del logo terminado — descarga el PNG al momento", "④ ¡Pulsa [Solicitar · finalizar logo] y listo! (Global Pay $8 · Tarjeta · PayPal · Apple Pay)"], "talk": ["① Toca un chip de ejemplo y prueba la traducción en 1 s", "② Escribe aquí tu mensaje y se traduce solo", "③ Pulsa 🌐 para cambiar entre 15 idiomas", "④ Pulsa [Empezar 1 mes gratis] para añadirlo a tu tienda"]}, "fr": {"next": "Suivant", "skip": "Passer", "done": "Terminé", "tour": "🧭 Visite", "idle": "Bloqué ? Demandez à Byuri 👋", "crystal": ["① Touchez une pastille de couleur : la carte change en 0,1 s", "② Passez de [✨ Plein écran] ↔ [💎 Vue carte]", "③ Envoyez-la aussitôt avec [Mail], [Kakao], [Enregistrer] ou [QR]", "④ Touchez [＋ Créer ma carte] pour saisir nom et contacts, puis enregistrez"], "logo": ["① Saisissez votre marque — elle s’intègre aussitôt à l’aperçu", "② Touchez un chip de couleur : le logo change en 0,1 s", "③ Aperçu du logo terminé — téléchargez le PNG tout de suite", "④ Touchez [Demander · finaliser le logo] et c'est fini ! (Global Pay $8 · Carte · PayPal · Apple Pay)"], "talk": ["① Touchez un exemple pour essayer la traduction en 1 s", "② Écrivez ici : la traduction est automatique", "③ Touchez 🌐 pour passer entre 15 langues", "④ Touchez [Commencer 1 mois gratuit] pour l’ajouter à votre boutique"]}, "hi": {"next": "आगे", "skip": "छोड़ें", "done": "हो गया", "tour": "🧭 टूर", "idle": "अटक गए? ब्युरी से पूछें 👋", "crystal": ["① रंग बॉल दबाएँ, कार्ड का रंग 0.1 सेकंड में बदलता है", "② [✨ फुल व्यू] ↔ [💎 कार्ड व्यू] से देखने का तरीका बदलें", "③ [मेल]·[Kakao]·[सेव]·[QR] से ग्राहक को तुरंत भेजें", "④ [＋ मेरा कार्ड बनाएँ] से नाम-संपर्क भरकर सेव करें"], "logo": ["① ब्रांड नाम भरें — तुरंत प्रीव्यू में जुड़ जाता है", "② रंग चिप दबाएँ, लोगो 0.1 सेकंड में बदलता है", "③ तैयार लोगो प्रीव्यू — PNG तुरंत डाउनलोड करें", "④ [लोगो अप्लाई · पूरा करें] दबाएँ — समाप्त! (Global Pay $8 · कार्ड · PayPal · Apple Pay)"], "talk": ["① उदाहरण चिप दबाकर 1 सेकंड का अनुवाद आज़माएँ", "② यहाँ संदेश लिखें — अपने आप अनुवाद होता है", "③ 🌐 दबाकर 15 भाषाएँ बदलें", "④ [1 महीना मुफ़्त शुरू करें] दबाकर अपनी दुकान पर लगाएँ"]}, "de": {"next": "Weiter", "skip": "Überspringen", "done": "Fertig", "tour": "🧭 Tour", "idle": "Hängst du fest? Frag Byuri 👋", "crystal": ["① Tippe auf eine Farbkugel: deine Karte wechselt in 0,1 s", "② Wechsle [✨ Vollbild] ↔ [💎 Kartenansicht]", "③ Mit [Mail], [Kakao], [Speichern] oder [QR] sofort senden", "④ Tippe auf [＋ Karte erstellen], Name und Kontakt eintragen, speichern"], "logo": ["① Markennamen eingeben — sofort in der Vorschau", "② Tippe auf einen Farbchip: Logo wechselt in 0,1 s", "③ Fertige Logo-Vorschau — PNG sofort herunterladen", "④ Tippe auf [Logo beantragen · fertigstellen] — fertig! (Global Pay $8 · Karte · PayPal · Apple Pay)"], "talk": ["① Tippe auf ein Beispiel für 1-Sekunden-Übersetzung", "② Nachricht hier schreiben — wird automatisch übersetzt", "③ Tippe auf 🌐 für 15 Sprachen", "④ Tippe auf [1 Monat gratis starten], um es in deinen Shop zu legen"]}, "ar": {"next": "التالي", "skip": "تخطي", "done": "تم", "tour": "🧭 جولة", "idle": "هل تحتاج مساعدة؟ اسأل بيوري 👋", "crystal": ["① اضغط كرة لون فتتغير بطاقتك في 0.1 ثانية", "② بدّل بين [✨ ملء الشاشة] ↔ [💎 عرض البطاقة]", "③ أرسلها فورًا عبر [البريد]·[Kakao]·[حفظ]·[QR]", "④ اضغط [＋ أنشئ بطاقتي] لإدخال اسمك وبياناتك ثم الحفظ"], "logo": ["① اكتب اسم علامتك — يُدمج فورًا في المعاينة", "② اضغط شريحة لون فيتغير شعارك في 0.1 ثانية", "③ معاينة الشعار الجاهز — نزّل PNG فورًا", "④ اضغط [طلب الشعار · إنهاء] وانتهى! (Global Pay $8 · بطاقة · PayPal · Apple Pay)"], "talk": ["① اضغط مثالًا لتجربة الترجمة في ثانية", "② اكتب رسالتك هنا — تُترجم تلقائيًا", "③ اضغط 🌐 للتبديل بين 15 لغة", "④ اضغط [ابدأ شهرًا مجانًا] لإضافته إلى متجرك"]}, "pt": {"next": "Próximo", "skip": "Pular", "done": "Concluído", "tour": "🧭 Tour", "idle": "Travou? Pergunte à Byuri 👋", "crystal": ["① Toque numa bolinha de cor e o cartão muda em 0,1 s", "② Alterne [✨ Tela cheia] ↔ [💎 Ver cartão]", "③ Envie na hora com [E-mail], [Kakao], [Salvar] ou [QR]", "④ Toque em [＋ Criar meu cartão] para pôr nome e contato e salvar"], "logo": ["① Digite o nome da marca — entra na prévia na hora", "② Toque num chip de cor e o logo muda em 0,1 s", "③ Prévia do logo pronto — baixe o PNG na hora", "④ Toque em [Solicitar · finalizar logo] e pronto! (Global Pay $8 · Cartão · PayPal · Apple Pay)"], "talk": ["① Toque num exemplo e experimente a tradução em 1 s", "② Escreva aqui — a tradução é automática", "③ Toque em 🌐 para trocar entre 15 idiomas", "④ Toque em [Começar 1 mês grátis] para colocar na sua loja"]}, "it": {"next": "Avanti", "skip": "Salta", "done": "Fatto", "tour": "🧭 Tour", "idle": "Bloccato? Chiedi a Byuri 👋", "crystal": ["① Tocca una pallina di colore: il biglietto cambia in 0,1 s", "② Passa da [✨ Schermo intero] ↔ [💎 Vista biglietto]", "③ Invia subito con [Email], [Kakao], [Salva] o [QR]", "④ Tocca [＋ Crea il mio biglietto], inserisci nome e contatti e salva"], "logo": ["① Scrivi il nome del brand — si fonde subito nell’anteprima", "② Tocca un chip di colore: il logo cambia in 0,1 s", "③ Anteprima del logo finito — scarica il PNG subito", "④ Tocca [Richiedi · completa il logo] — fatto! (Global Pay $8 · Carta · PayPal · Apple Pay)"], "talk": ["① Tocca un esempio e prova la traduzione in 1 s", "② Scrivi qui il messaggio: si traduce da solo", "③ Tocca 🌐 per cambiare tra 15 lingue", "④ Tocca [Inizia 1 mese gratis] per metterlo nel tuo negozio"]}, "th": {"next": "ถัดไป", "skip": "ข้าม", "done": "เสร็จ", "tour": "🧭 ทัวร์", "idle": "ติดตรงไหน? ถามบยูรีได้เลย 👋", "crystal": ["① แตะลูกสี เปลี่ยนสีนามบัตรใน 0.1 วินาที", "② สลับ [✨ เต็มจอ] ↔ [💎 ดูนามบัตร] ได้ทุกเมื่อ", "③ ส่งให้ลูกค้าทันทีด้วย [อีเมล]·[Kakao]·[บันทึก]·[QR]", "④ แตะ [＋ สร้างนามบัตรของฉัน] ใส่ชื่อ·ติดต่อ แล้วบันทึก"], "logo": ["① ใส่ชื่อแบรนด์ — ผสานลงในตัวอย่างทันที", "② แตะชิปสี โลโก้เปลี่ยนใน 0.1 วินาที", "③ ตัวอย่างโลโก้ที่เสร็จแล้ว — ดาวน์โหลด PNG ได้ทันที", "④ แตะ [สมัคร · ทำโลโก้ให้เสร็จ] เป็นอันเสร็จ! (Global Pay $8 · บัตร · PayPal · Apple Pay)"], "talk": ["① แตะชิปตัวอย่างเพื่อลองแปลใน 1 วินาที", "② พิมพ์ข้อความที่นี่ — แปลอัตโนมัติ", "③ แตะ 🌐 เพื่อสลับ 15 ภาษา", "④ แตะ [เริ่มใช้ฟรี 1 เดือน] เพื่อติดตั้งในร้าน"]}, "id": {"next": "Lanjut", "skip": "Lewati", "done": "Selesai", "tour": "🧭 Tur", "idle": "Bingung? Tanya Byuri 👋", "crystal": ["① Ketuk bola warna, warna kartu berubah dalam 0,1 dtk", "② Ganti [✨ Layar penuh] ↔ [💎 Lihat kartu]", "③ Kirim langsung dengan [Email], [Kakao], [Simpan], atau [QR]", "④ Ketuk [＋ Buat kartu saya] untuk isi nama·kontak lalu simpan"], "logo": ["① Ketik nama merek — langsung menyatu di pratinjau", "② Ketuk chip warna, logo berubah dalam 0,1 dtk", "③ Pratinjau logo siap — unduh PNG langsung", "④ Ketuk [Ajukan · selesaikan logo] — selesai! (Global Pay $8 · Kartu · PayPal · Apple Pay)"], "talk": ["① Ketuk chip contoh untuk mencoba terjemahan 1 detik", "② Tulis pesan di sini — diterjemahkan otomatis", "③ Ketuk 🌐 untuk berganti 15 bahasa", "④ Ketuk [Mulai 1 bulan gratis] untuk memasang di toko"]}, "vi": {"next": "Tiếp", "skip": "Bỏ qua", "done": "Xong", "tour": "🧭 Tham quan", "idle": "Vướng mắc? Hỏi Byuri nhé 👋", "crystal": ["① Chạm viên màu để đổi màu danh thiếp trong 0,1 giây", "② Đổi [✨ Toàn màn hình] ↔ [💎 Xem danh thiếp]", "③ Gửi ngay cho khách bằng [Email], [Kakao], [Lưu] hoặc [QR]", "④ Chạm [＋ Tạo danh thiếp] để điền tên·liên hệ rồi lưu"], "logo": ["① Nhập tên thương hiệu — hòa ngay vào bản xem trước", "② Chạm chip màu, logo đổi trong 0,1 giây", "③ Xem trước logo hoàn tất — tải PNG ngay", "④ Chạm [Đăng ký · hoàn tất logo] — hoàn tất! (Global Pay $8 · Thẻ · PayPal · Apple Pay)"], "talk": ["① Chạm chip ví dụ để thử dịch trong 1 giây", "② Nhập tin nhắn ở đây — tự động dịch", "③ Chạm 🌐 để đổi 15 ngôn ngữ", "④ Chạm [Bắt đầu 1 tháng miễn phí] để gắn vào cửa hàng"]}, "nl": {"next": "Volgende", "skip": "Overslaan", "done": "Klaar", "tour": "🧭 Rondleiding", "idle": "Vastgelopen? Vraag het Byuri 👋", "crystal": ["① Tik op een kleurbol: je kaart verandert in 0,1 s", "② Wissel [✨ Volledig scherm] ↔ [💎 Kaartweergave]", "③ Stuur meteen met [Mail], [Kakao], [Opslaan] of [QR]", "④ Tik op [＋ Mijn kaart maken], vul naam en contact in en bewaar"], "logo": ["① Typ je merknaam — meteen in de preview verwerkt", "② Tik op een kleurchip: je logo verandert in 0,1 s", "③ Je logo klaar — download direct de PNG", "④ Tik op [Aanvragen · logo afronden] — klaar! (Global Pay $8 · Kaart · PayPal · Apple Pay)"], "talk": ["① Tik op een voorbeeldchip voor 1-seconde vertaling", "② Typ hier je bericht — het vertaalt automatisch", "③ Tik op 🌐 om tussen 15 talen te wisselen", "④ Tik op [1 maand gratis starten] om het in je winkel te zetten"]}};
 
   var TOUR_SPEC = {
-    crystal: ['#quickName', '#themeBar', '#cardFlip', '#topShare'],
+    /* 2027-01-01 — 풀스크린 Hero 개편 반영: 현재 /crystal/ 화면에 실제로 보이는 4곳 (색 구슬 → 한화면 토글 → 보내기/저장 → 내 명함 만들기) */
+    crystal: ['#orbBar', '#stgFsToggle', '#fsActs', '#mkBarBtn'],
     logo: ['#brand', '#seStudio .sest-chips', '#seStudioCanvas', '#submitBtn'],
     talk: ['#tryChips', '#inp', '#langBtn', '#payBarBtn']
   };
@@ -1387,6 +1442,205 @@
   function tourInit() { /* 자동 팝업 금지 — 수동 경로만 유지 */ }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+
+  /* ══════════════════════════════════════════════════════════════════════
+     2027-01-01 · 별이 카톡형 대화창 (crystal · logo · talk)
+     · 열자마자: 짧은 인사 말풍선 1~2줄 + 1클릭 시작 칩 2개 (FAQ 큰 박스 벽 0)
+     · 「✨ 같이 만들기 시작」· 채팅 「만들기 도와줘」 → 기존 단계별 스포트라이트 투어 연결 (자동 팝업 0)
+     · 「궁금한 거 물어보기」 → 입력창 포커스 · placeholder 짧게(15개국어)
+     · 안내 카드 아이콘(💎) → 공식 별이 캐릭터 34×34px
+     ══════════════════════════════════════════════════════════════════════ */
+  var KAKAO_ROOMS = { crystal: 1, logo: 1, talk: 1 };
+  var IS_KAKAO = !!KAKAO_ROOMS[LOUNGE];
+  /* 2027-01-01 · 💬 톡 라운지 첫 인사 — 24시간 15개국어 상담실 3단계 스토리 (따뜻한 카톡 말풍선 · 15개국어) */
+  var TALK_HELLO = {
+    ko: '반가워요! 여긴 15개국어로 24시간 일하는 상담실이에요 😊\n① 처음엔 저랑 편하게 사용법 익히시고,\n② 직접 답하고 싶을 땐 ‘사장님 직접 응답 중’ 켜서 한국어로 톡!\n③ 바쁘거나 주무실 땐 ‘AI 영업 상담 중’에 맡겨 두시면 돼요.\n궁금한 거 말로 하시거나 글로 편하게 물어보세요!',
+    en: 'Hi! This is a support desk that works 24/7 in 15 languages 😊\n① First, learn the ropes with me at your own pace.\n② Want to reply yourself? Turn on ‘Owner replying directly’ and chat in your language!\n③ Busy or asleep? Leave it to ‘AI sales chat active’.\nAsk me anything — by voice or by text!',
+    ja: 'こんにちは！ここは15言語で24時間働く相談室です 😊\n① まずは私と使い方を気軽に覚えましょう。\n② ご自身で返事をしたいときは「オーナーが直接応答中」をオンにして日本語でチャット！\n③ 忙しいときや寝ている間は「AI営業相談中」におまかせください。\n気になることは声でも文字でも気軽に聞いてくださいね！',
+    zh: '你好！这里是 15 种语言、24 小时在线的咨询室 😊\n① 先和我一起轻松学会用法，\n② 想亲自回复时，打开「老板直接回复中」用中文聊！\n③ 忙碌或睡觉时，交给「AI 销售咨询中」就好。\n有疑问可以语音或打字，随时问我！',
+    es: '¡Hola! Aquí es una sala de atención que trabaja 24 h en 15 idiomas 😊\n① Primero aprende a usarla conmigo, sin prisa.\n② ¿Quieres responder tú? Activa «El dueño responde directamente» y chatea en español.\n③ ¿Ocupado o durmiendo? Deja que «Asesoría de ventas con IA activa» se encargue.\n¡Pregúntame por voz o por escrito!',
+    fr: 'Bonjour ! Ici, c’est un service d’assistance ouvert 24 h/24 en 15 langues 😊\n① D’abord, apprenez le fonctionnement avec moi, tranquillement.\n② Envie de répondre vous-même ? Activez « Le propriétaire répond directement » et discutez en français !\n③ Occupé ou endormi ? Laissez « Conseil commercial IA en cours » s’en charger.\nPosez votre question à la voix ou par écrit !',
+    hi: 'नमस्ते! यह 15 भाषाओं में 24 घंटे काम करने वाला सहायता कक्ष है 😊\n① पहले मेरे साथ आराम से इस्तेमाल सीखें,\n② खुद जवाब देना हो तो ‘मालिक सीधे जवाब दे रहे हैं’ चालू करके अपनी भाषा में बात करें!\n③ व्यस्त हों या सो रहे हों तो ‘AI सेल्स सलाह जारी’ पर छोड़ दें।\nकुछ भी पूछें — बोलकर या लिखकर!',
+    de: 'Hallo! Hier ist eine Beratung, die rund um die Uhr in 15 Sprachen arbeitet 😊\n① Lernen Sie die Bedienung zuerst ganz entspannt mit mir.\n② Selbst antworten? Schalten Sie „Inhaber antwortet direkt“ ein und chatten Sie auf Deutsch!\n③ Beschäftigt oder am Schlafen? Überlassen Sie es „KI-Verkaufsberatung aktiv“.\nFragen Sie einfach per Sprache oder Schrift!',
+    ar: 'مرحبًا! هذه غرفة دعم تعمل على مدار الساعة بـ15 لغة 😊\n① أولًا تعلّم الاستخدام معي بهدوء،\n② إن أردت الرد بنفسك فشغّل «صاحب المتجر يرد مباشرة» ودردش بلغتك!\n③ إن كنت مشغولًا أو نائمًا فاترك الأمر لـ«استشارة المبيعات بالذكاء الاصطناعي جارية».\nاسألني بالصوت أو بالكتابة!',
+    pt: 'Olá! Aqui é uma central de atendimento que funciona 24 h em 15 idiomas 😊\n① Primeiro, aprenda a usar comigo com calma.\n② Quer responder você mesmo? Ative «O dono está respondendo diretamente» e converse em português!\n③ Ocupado ou dormindo? Deixe com «Consultoria de vendas com IA ativa».\nPergunte por voz ou por escrito!',
+    it: 'Ciao! Qui è un centro assistenza attivo 24 ore su 24 in 15 lingue 😊\n① Prima impari l’uso con me, con calma.\n② Vuoi rispondere tu? Attiva «Il titolare risponde direttamente» e chatta in italiano!\n③ Impegnato o a dormire? Lascia fare a «Consulenza vendite IA attiva».\nChiedi a voce o scrivendo!',
+    th: 'สวัสดี! ที่นี่คือห้องให้คำปรึกษาที่ทำงาน 24 ชั่วโมงใน 15 ภาษา 😊\n① เริ่มจากเรียนรู้วิธีใช้กับฉันแบบสบาย ๆ ก่อน\n② อยากตอบเอง เปิด «เจ้าของร้านตอบกลับเอง» แล้วคุยเป็นภาษาไทยได้เลย!\n③ ยุ่งหรือกำลังหลับ ปล่อยให้ «กำลังให้คำปรึกษาการขายโดย AI» ดูแลแทน\nถามได้ทั้งเสียงหรือพิมพ์เลย!',
+    id: 'Halo! Ini ruang konsultasi yang bekerja 24 jam dalam 15 bahasa 😊\n① Pertama, pelajari cara pakainya bersamaku dengan santai.\n② Mau balas sendiri? Nyalakan «Pemilik membalas langsung» lalu ngobrol dalam bahasa Indonesia!\n③ Sibuk atau tidur? Serahkan ke «Konsultasi penjualan AI aktif».\nTanya apa saja — dengan suara atau tulis!',
+    vi: 'Xin chào! Đây là phòng tư vấn hoạt động 24/7 bằng 15 ngôn ngữ 😊\n① Trước tiên, cùng tôi làm quen cách dùng thật nhẹ nhàng.\n② Muốn tự trả lời? Bật «Chủ cửa hàng đang trả lời trực tiếp» và nhắn tiếng Việt nhé!\n③ Bận hay đang ngủ? Cứ để «Đang tư vấn bán hàng bằng AI» lo.\nHỏi tôi bằng giọng nói hoặc viết đều được!',
+    nl: 'Hoi! Dit is een supportbalie die 24/7 in 15 talen werkt 😊\n① Leer eerst rustig met mij hoe het werkt.\n② Zelf antwoorden? Zet ‘Eigenaar antwoordt direct’ aan en chat in het Nederlands!\n③ Druk of aan het slapen? Laat het over aan ‘AI-verkoopadvies actief’.\nVraag maar iets — met je stem of getypt!'
+  };
+  var K_CHAT = {
+    ko: { greet: '반가워요, 별이예요! ✨ {task}, 제가 한 단계씩 같이 해 드릴까요? 말로 하셔도 되고 글로 쓰셔도 돼요!', task: { crystal: '명함 만들기', logo: '로고 만들기', talk: '에볼브 톡 시작하기' }, go: '✨ 같이 만들기 시작', ask: '궁금한 거 물어보기', ph: '별이에게 편하게 물어보세요',
+      cmd: ['같이\\s?만들', '함께\\s?만들', '만들.{0,5}도와', '만들.{0,5}같이', '만들.{0,5}시작', '만드는\\s?방법', '만드는\\s?법', '어떻게\\s?만들', '만들.{0,4}어떻게', '단계별', '순서\\s?알려', '투어', '안내해\\s?줘', '가이드\\s?해', '시작할래', '같이\\s?해\\s?줘', '같이\\s?해\\s?주세요', '도와\\s?줘', '도와\\s?주세요'] },
+    en: { greet: "Hi, I'm Byuri! ✨ Shall we {task} together, one step at a time? You can ask by voice or type it.", task: { crystal: 'make your card', logo: 'make your logo', talk: 'start with Evolve Talk' }, go: '✨ Let’s make it together', ask: 'Ask me anything', ph: 'Ask Byuri anything',
+      cmd: ['make.{0,14}(together|with me|for me)', 'help me (make|create|start)', 'how (do i|to|can i) (make|create|start)', 'step by step', 'guide me', 'walk me through', 'start (making|creating)', 'let.?s (make|go|start)', 'show me how', 'make it'] },
+    ja: { greet: 'こんにちは、ビョリです！✨ {task}を一歩ずつ一緒にやりましょうか？声でも文字でも大丈夫ですよ！', task: { crystal: '名刺づくり', logo: 'ロゴづくり', talk: 'エボルブ トークの体験' }, go: '✨ 一緒に作ってみる', ask: '聞きたいことを聞く', ph: 'ビョリに気軽に聞いてください',
+      cmd: ['一緒に作', '一緒にや', '作り方', 'どうやって作', '作りましょう', '作りたい', '始め方', 'ステップ', '案内して', 'ツアー', '手伝って', '教えて'] },
+    zh: { greet: '你好，我是Byuri！✨ {task}，要不要我一步步陪您完成？语音或打字都可以哦！', task: { crystal: '制作名片', logo: '制作标志', talk: '体验 Evolve Talk' }, go: '✨ 一起开始制作', ask: '随便问问', ph: '有疑问随时问 Byuri',
+      cmd: ['一起做', '一起制作', '怎么做', '怎么制作', '如何制作', '制作方法', '步骤', '带我', '教我', '开始制作', '导览', '帮我'] },
+    es: { greet: '¡Hola, soy Byuri! ✨ ¿{task} juntos, paso a paso? Puedes preguntar por voz o escribir.', task: { crystal: 'Creamos tu tarjeta', logo: 'Creamos tu logo', talk: 'Probamos Evolve Talk' }, go: '✨ Empezar juntos', ask: 'Preguntar lo que quieras', ph: 'Pregunta a Byuri sin problema',
+      cmd: ['cómo (hacer|crear)', 'como (hacer|crear)', 'juntos', 'paso a paso', 'guíame', 'ayúdame a', 'empezar a (hacer|crear)', 'tour', 'hagámoslo', 'hacerlo'] },
+    fr: { greet: 'Bonjour, je suis Byuri ! ✨ On fait {task} ensemble, étape par étape ? À la voix ou par écrit, comme vous voulez.', task: { crystal: 'votre carte', logo: 'votre logo', talk: 'le tour d’Evolve Talk' }, go: '✨ Commencer ensemble', ask: 'Poser une question', ph: 'Demandez à Byuri librement',
+      cmd: ['comment (faire|créer)', 'ensemble', 'étape par étape', 'guide.?moi', 'aide.?moi à', 'commencer', 'faisons', 'visite', 'montre.?moi'] },
+    hi: { greet: 'नमस्ते, मैं ब्युरी हूँ! ✨ चलिए {task} एक-एक कदम साथ करते हैं! बोलकर पूछें या लिखें।', task: { crystal: 'अपना कार्ड बनाना', logo: 'अपना लोगो बनाना', talk: 'Evolve Talk आज़माना' }, go: '✨ साथ में शुरू करें', ask: 'कुछ भी पूछें', ph: 'ब्युरी से खुलकर पूछें',
+      cmd: ['कैसे बन', 'कैसे कर', 'साथ (मिलकर|में)', 'एक.?एक कदम', 'कदम', 'मदद कर', 'गाइड', 'टूर', 'शुरू कर', 'सिखाओ', 'बताओ'] },
+    de: { greet: 'Hallo, ich bin Byuri! ✨ Sollen wir zusammen {task} – Schritt für Schritt? Per Sprache oder Schrift.', task: { crystal: 'deine Karte machen', logo: 'dein Logo machen', talk: 'Evolve Talk ausprobieren' }, go: '✨ Gemeinsam starten', ask: 'Einfach fragen', ph: 'Frag Byuri einfach drauflos',
+      cmd: ['wie (mache|erstelle) ich', 'wie man', 'zusammen (machen|erstellen)', 'schritt für schritt', 'hilf mir', 'führe mich', 'loslegen', 'tour', 'zeig mir', 'wie geht'] },
+    ar: { greet: 'مرحبًا، أنا بيوري! ✨ هل نقوم بـ{task} معًا خطوة بخطوة؟ اسأل بالصوت أو اكتب.', task: { crystal: 'إنشاء بطاقتك', logo: 'إنشاء شعارك', talk: 'تجربة Evolve Talk' }, go: '✨ لنبدأ معًا', ask: 'اسأل ما تشاء', ph: 'اسأل بيوري براحتك',
+      cmd: ['كيف (أصنع|أنشئ|أبدأ)', 'معًا', 'خطوة بخطوة', 'ساعدني', 'أرشدني', 'جولة', 'لنبدأ', 'علّمني'] },
+    pt: { greet: 'Olá, sou a Byuri! ✨ Vamos {task} juntos, passo a passo? Pergunte por voz ou escreva.', task: { crystal: 'fazer seu cartão', logo: 'fazer seu logo', talk: 'testar o Evolve Talk' }, go: '✨ Começar juntos', ask: 'Perguntar qualquer coisa', ph: 'Pergunte à Byuri à vontade',
+      cmd: ['como (fazer|criar)', 'como (faço|crio)', 'juntos', 'passo a passo', 'me ajude', 'guie.?me', 'começar', 'tour', 'mostre.?me', 'vamos'] },
+    it: { greet: 'Ciao, sono Byuri! ✨ Facciamo {task} insieme, un passo alla volta? A voce o scrivendo.', task: { crystal: 'il tuo biglietto', logo: 'il tuo logo', talk: 'un giro su Evolve Talk' }, go: '✨ Iniziamo insieme', ask: 'Chiedi quello che vuoi', ph: 'Chiedi a Byuri liberamente',
+      cmd: ['come (fare|creare)', 'come (faccio|creo)', 'insieme', 'passo (per passo|dopo passo)', 'aiutami', 'guidami', 'iniziamo', 'tour', 'mostrami'] },
+    th: { greet: 'สวัสดี ฉันคือบยูรี! ✨ มา{task}ด้วยกันทีละขั้นไหม? ถามด้วยเสียงหรือพิมพ์ก็ได้', task: { crystal: 'สร้างนามบัตร', logo: 'สร้างโลโก้', talk: 'ลองใช้ Evolve Talk' }, go: '✨ เริ่มทำด้วยกัน', ask: 'ถามอะไรก็ได้', ph: 'ถามบยูรีได้ตามสบาย',
+      cmd: ['ทำอย่างไร', 'วิธีทำ', 'ทำยังไง', 'ด้วยกัน', 'ทีละขั้น', 'ช่วย', 'แนะนำ', 'ทัวร์', 'เริ่มทำ', 'สอน'] },
+    id: { greet: 'Halo, saya Byuri! ✨ Ayo {task} bersama, satu langkah demi satu! Bisa dengan suara atau tulis.', task: { crystal: 'membuat kartu', logo: 'membuat logo', talk: 'mencoba Evolve Talk' }, go: '✨ Mulai bersama', ask: 'Tanya apa saja', ph: 'Tanya Byuri dengan santai',
+      cmd: ['cara (membuat|bikin)', 'bagaimana (membuat|mulai)', 'bersama', 'langkah demi langkah', 'bantu saya', 'pandu', 'tur', 'mulai', 'ajari', 'tunjukkan'] },
+    vi: { greet: 'Xin chào, tôi là Byuri! ✨ Cùng {task} từng bước một nhé? Hỏi bằng giọng nói hoặc viết đều được.', task: { crystal: 'làm danh thiếp', logo: 'làm logo', talk: 'thử Evolve Talk' }, go: '✨ Cùng bắt đầu', ask: 'Hỏi bất cứ điều gì', ph: 'Cứ hỏi Byuri thoải mái nhé',
+      cmd: ['cách (làm|tạo)', 'làm (thế nào|sao)', 'cùng nhau', 'từng bước', 'giúp (tôi|mình)', 'hướng dẫn', 'bắt đầu', 'tham quan', 'chỉ (tôi|mình)'] },
+    nl: { greet: 'Hoi, ik ben Byuri! ✨ Zullen we samen {task} – stap voor stap? Met je stem of getypt.', task: { crystal: 'je kaart maken', logo: 'je logo maken', talk: 'Evolve Talk proberen' }, go: '✨ Samen beginnen', ask: 'Vraag maar iets', ph: 'Vraag Byuri gerust iets',
+      cmd: ['hoe (maak|maak ik|begin)', 'samen', 'stap voor stap', 'help me', 'begeleid', 'starten', 'rondleiding', 'laat me zien', 'wijs me'] }
+  };
+
+  /* 2027-01-01 · 별이 호출 카드 3개 방 공식 문구 (15개국어 · 최종 확정)
+     💎 /crystal/ 별이와 함께 명함 만들기 · ✨ /logo/ 별이와 함께 로고 만들기 · 💬 /talk/ 별이와 함께 톡 사용법
+     부제 3개 방 공통 — 말로 · 글로 하나씩 같이 해요 */
+  var BYURI_CTA = {
+    ko: { t: { crystal: '별이와 함께 명함 만들기', logo: '별이와 함께 로고 만들기', talk: '별이와 함께 톡 사용법' }, s: '말로 · 글로 하나씩 같이 해요' },
+    en: { t: { crystal: 'Make a card with Byuri', logo: 'Make a logo with Byuri', talk: 'How to use Evolve Talk with Byuri' }, s: 'One step at a time — by voice or by text' },
+    ja: { t: { crystal: 'ビョリと一緒に名刺づくり', logo: 'ビョリと一緒にロゴづくり', talk: 'ビョリと一緒にトークの使い方' }, s: '声でも文字でも、ひとつずつ一緒に' },
+    zh: { t: { crystal: '和 Byuri 一起制作名片', logo: '和 Byuri 一起制作标志', talk: '和 Byuri 一起学 Evolve Talk 用法' }, s: '语音 · 打字，一个个一起完成' },
+    es: { t: { crystal: 'Crea tu tarjeta con Byuri', logo: 'Crea tu logo con Byuri', talk: 'Cómo usar Evolve Talk con Byuri' }, s: 'Uno a uno, por voz o por escrito' },
+    fr: { t: { crystal: 'Créons votre carte avec Byuri', logo: 'Créons votre logo avec Byuri', talk: 'Mode d’emploi d’Evolve Talk avec Byuri' }, s: 'Un pas à la fois, à la voix ou par écrit' },
+    hi: { t: { crystal: 'ब्युरी के साथ कार्ड बनाएँ', logo: 'ब्युरी के साथ लोगो बनाएँ', talk: 'ब्युरी के साथ Evolve Talk का उपयोग' }, s: 'बोलकर या लिखकर, एक-एक करके साथ' },
+    de: { t: { crystal: 'Karte mit Byuri gestalten', logo: 'Logo mit Byuri gestalten', talk: 'Evolve Talk nutzen mit Byuri' }, s: 'Eins nach dem anderen – per Sprache oder Schrift' },
+    ar: { t: { crystal: 'أنشئ بطاقتك مع بيوري', logo: 'أنشئ شعارك مع بيوري', talk: 'طريقة استخدام Evolve Talk مع بيوري' }, s: 'خطوة تلو الأخرى، بالصوت أو بالكتابة' },
+    pt: { t: { crystal: 'Crie seu cartão com a Byuri', logo: 'Crie seu logo com a Byuri', talk: 'Como usar o Evolve Talk com a Byuri' }, s: 'Um de cada vez, por voz ou por escrito' },
+    it: { t: { crystal: 'Crea il tuo biglietto con Byuri', logo: 'Crea il tuo logo con Byuri', talk: 'Come usare Evolve Talk con Byuri' }, s: 'Uno alla volta, a voce o scrivendo' },
+    th: { t: { crystal: 'สร้างนามบัตรกับบยูรี', logo: 'สร้างโลโก้กับบยูรี', talk: 'วิธีใช้ Evolve Talk กับบยูรี' }, s: 'ทีละอย่าง ด้วยเสียงหรือการพิมพ์' },
+    id: { t: { crystal: 'Buat kartu bersama Byuri', logo: 'Buat logo bersama Byuri', talk: 'Cara pakai Evolve Talk bersama Byuri' }, s: 'Satu per satu, dengan suara atau tulisan' },
+    vi: { t: { crystal: 'Cùng Byuri làm danh thiếp', logo: 'Cùng Byuri làm logo', talk: 'Cùng Byuri cách dùng Evolve Talk' }, s: 'Từng bước một, bằng giọng nói hoặc chữ viết' },
+    nl: { t: { crystal: 'Kaart maken met Byuri', logo: 'Logo maken met Byuri', talk: 'Evolve Talk gebruiken met Byuri' }, s: 'Stap voor stap, met je stem of getypt' }
+  };
+  function paintByuriCardText() {
+    if (!IS_KAKAO) return;
+    var d = BYURI_CTA[curLang()] || BYURI_CTA.ko;
+    var title = (d.t && (d.t[LOUNGE] || d.t.crystal)) || '';
+    if (!title) return;
+    var i, list;
+    list = document.querySelectorAll('.se-byuri-t');
+    for (i = 0; i < list.length; i++) { if (list[i].textContent !== title) list[i].textContent = title; }
+    list = document.querySelectorAll('.se-byuri-s');
+    for (i = 0; i < list.length; i++) { if (list[i].textContent !== d.s) list[i].textContent = d.s; }
+    list = document.querySelectorAll('.byuri-cta b, #byuriOpen .bc-tx b');
+    for (i = 0; i < list.length; i++) { if (list[i].textContent !== title) list[i].textContent = title; }
+    list = document.querySelectorAll('.byuri-cta .bc-sub, #byuriOpen .bc-sub');
+    for (i = 0; i < list.length; i++) { if (list[i].textContent !== d.s) list[i].textContent = d.s; }
+    list = document.querySelectorAll('[data-se-byuri], #byuriOpen, #byuriBtn');
+    for (i = 0; i < list.length; i++) { if (list[i].getAttribute('aria-label') !== title) list[i].setAttribute('aria-label', title); }
+  }
+  function KC() { return K_CHAT[curLang()] || K_CHAT.ko; }
+  function kakaoGreet() {
+    if (LOUNGE === 'talk') { var th = TALK_HELLO[curLang()] || TALK_HELLO.ko; if (th) return th; }
+    var k = KC();
+    var t = (k.task && (k.task[LOUNGE] || k.task.crystal)) || '';
+    return String(k.greet || '').replace('{task}', t);
+  }
+  /* 안내 카드 아이콘(💎) → 공식 별이 캐릭터 34×34px (se-byuri-ic · crystal .bc-ic) */
+  function paintByuriIcons() {
+    var list = document.querySelectorAll('.se-byuri-ic, .byuri-cta .bc-ic');
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.querySelector('img.sel-ic-img')) continue;
+      el.textContent = '';
+      var im = document.createElement('img');
+      im.className = 'sel-ic-img'; im.src = MASCOT_SRC; im.alt = ''; im.setAttribute('aria-hidden', 'true');
+      im.width = 34; im.height = 34; im.draggable = false;
+      el.appendChild(im); el.classList.add('sel-ic-has');
+    }
+  }
+  function kScrollBodyTop() { var b = document.getElementById('sechatBody'); if (b) { try { b.scrollTop = 0; } catch (e) {} } }
+  /* 카톡식 본문 — 짧은 인사 말풍선(별이 얼굴 28px) + 1클릭 칩 2개 · FAQ 박스 벽은 CSS로 숨김 */
+  function kakaoBody() {
+    var body = document.getElementById('sechatBody'); if (!body) return;
+    var k = KC();
+    var hello = body.querySelector('.sechat-msg--hello');
+    if (hello) {
+      var want = kakaoGreet();
+      var tx = hello.querySelector('.sel-hello-tx');
+      var av = hello.querySelector('img.sel-hello-av');
+      if (!tx || !av) {
+        hello.textContent = '';
+        av = document.createElement('img');
+        av.className = 'sel-hello-av'; av.src = MASCOT_SRC; av.alt = ''; av.setAttribute('aria-hidden', 'true');
+        av.width = 28; av.height = 28; av.draggable = false;
+        tx = document.createElement('span'); tx.className = 'sel-hello-tx';
+        hello.appendChild(av); hello.appendChild(tx);
+      }
+      if (tx.textContent !== want) tx.textContent = want;
+    }
+    var chips = document.getElementById('selChips');
+    if (!chips) {
+      chips = document.createElement('div'); chips.id = 'selChips'; chips.className = 'sel-chips'; chips.setAttribute('role', 'group');
+      chips.innerHTML = '<button type="button" class="sel-chip sel-chip-go" id="selChipGo">' + esc(k.go) + '</button>' +
+                        '<button type="button" class="sel-chip sel-chip-ask" id="selChipAsk">' + esc(k.ask) + '</button>';
+      if (hello && hello.parentNode === body) body.insertBefore(chips, hello.nextSibling);
+      else body.insertBefore(chips, body.firstChild);
+    } else {
+      var gb = document.getElementById('selChipGo'), ab = document.getElementById('selChipAsk');
+      if (gb && gb.textContent !== k.go) gb.textContent = k.go;
+      if (ab && ab.textContent !== k.ask) ab.textContent = k.ask;
+    }
+  }
+  function kakaoApply() {
+    if (!IS_KAKAO) return;
+    var de = document.documentElement;
+    if (de.getAttribute('data-sel-kakao') !== '1') de.setAttribute('data-sel-kakao', '1');
+    if (de.getAttribute('data-sel-room') !== LOUNGE) de.setAttribute('data-sel-room', LOUNGE);
+    paintByuriIcons();
+    paintByuriCardText();
+    var inp = getInputEl();
+    if (inp) { var ph = KC().ph; if (ph && inp.placeholder !== ph) inp.placeholder = ph; }
+    kakaoBody();
+    var pn = document.getElementById('sechatPanel');
+    if (pn) {
+      if (isPanelOpen()) {
+        if (!pn.__selTop) { pn.__selTop = 1; kScrollBodyTop(); setTimeout(kScrollBodyTop, 120); setTimeout(kScrollBodyTop, 380); }
+      } else if (pn.__selTop) { pn.__selTop = 0; }
+    }
+  }
+  /* 채팅으로 「만들기 도와줘」 등을 보내면 — 메시지를 AI로 보내지 않고 기존 단계별 투어를 바로 시작 */
+  var kReCache = null, kReLang = '';
+  function kakaoCmdRe() {
+    var l = curLang(); if (kReCache && kReLang === l) return kReCache;
+    var list = KC().cmd || []; kReLang = l; kReCache = null;
+    try { kReCache = new RegExp(list.join('|'), 'i'); } catch (e) { kReCache = null; }
+    return kReCache;
+  }
+  function kakaoCommand(text) {
+    if (!IS_KAKAO) return false;
+    var s = String(text == null ? '' : text).trim();
+    if (!s || s.length > 90) return false;
+    var re = kakaoCmdRe(); if (!re || !re.test(s)) return false;
+    setTimeout(function () {
+      hideSay();
+      if (isPanelOpen()) closePanel();
+      setTimeout(function () { tourStart(); }, 90);
+    }, 30);
+    return true;
+  }
+  if (IS_KAKAO) {
+    cmdHandlers.push(kakaoCommand);
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('#selChipGo, #selChipAsk') : null;
+      if (!t) return;
+      ev.preventDefault(); ev.stopPropagation();
+      if (t.id === 'selChipGo') { hideSay(); if (isPanelOpen()) closePanel(); setTimeout(function () { tourStart(); }, 60); }
+      else { setTip(''); focusInput(); }
+    }, false);
+  }
 
   window.SELounge = {
     lounge: LOUNGE,
