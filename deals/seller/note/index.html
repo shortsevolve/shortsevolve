@@ -375,7 +375,7 @@
       <button type="button" class="linkbtn" id="resetBtn">다른 셀러로 다시 설정</button>
     </form>
 
-    <p class="lockfoot">🔒 비밀번호는 이 폰에서만 확인됩니다(PBKDF2 해시 · 서버 전송 없음). <b>고객 메모</b>는 비밀번호로 암호화(AES-GCM)해 이 브라우저에만 저장되고 서버로 전송되지 않습니다(분실 시 복구 불가). <b>일일 영업 일지</b>는 [📤 오늘 일지 저장·보고] 버튼을 누를 때만 본사 서버로 전달됩니다.<br>비밀번호를 잊으면 되찾을 수 없으니 꼭 기억해 주세요.</p>
+    <p class="lockfoot">🔒 비밀번호는 이 폰에서만 확인됩니다(PBKDF2 해시 · 서버 전송 없음).<br>📒 <b>고객 메모</b>(이름·연락처·메모) — PIN으로 암호화(AES-GCM)해 <b>이 폰에만</b> 저장 · <b>서버 전송 0</b> (분실 시 복구 불가).<br>📝 <b>일일 영업 일지</b> — <b>[📤 오늘 일지 저장·보고] 버튼을 누를 때만</b> 본사 서버로 전송 · Cloudflare KV(해외 서버) 보관 · <b>180일 후 자동 삭제</b> · 삭제 요청 shortsevolve.ai@gmail.com<br>비밀번호를 잊으면 되찾을 수 없으니 꼭 기억해 주세요.</p>
     <button type="button" class="instbtn" data-install>📱 앱으로 깔기</button>
   </div>
 </div>
@@ -440,6 +440,10 @@
     <button type="button" class="tab" role="tab" data-pane="t2">📒 내 고객 메모장</button>
     <button type="button" class="tab" role="tab" data-pane="t3">📝 오늘 영업 일지</button>
   </nav>
+  <div class="card" id="dataWhere" role="note" aria-label="내 정보 저장 위치" style="padding:14px 15px; margin-top:12px">
+    <p class="lead" style="font-size:14.5px"><b>📒 고객 메모장</b> = 이 폰에만 (PIN 암호화 · <b>서버 전송 0</b>)</p>
+    <p class="lead" style="font-size:14.5px; margin-top:6px"><b>📝 오늘 영업 일지</b> = <b>[📤 오늘 일지 저장·보고]를 누를 때만</b> 본사 서버로 전송 (Cloudflare KV · 해외 서버 · 180일 후 자동 삭제)</p>
+  </div>
 
   <main id="panes">
     <!-- 1. 📤 상품 발사대 -->
@@ -505,7 +509,7 @@
         </form>
         <div class="chips" id="mChips" role="group" aria-label="상태별 보기"></div>
         <div class="mlist" id="memoList"></div>
-        <p class="warn">🔒 고객 메모(이름·연락처·메모)는 <b>이 폰(브라우저) 로컬에만</b> 저장되고, 입력한 PIN 비밀번호에서 파생한 키로 <b>AES-GCM 암호화</b>되어 본사로 전송되지 않습니다. <b>주민등록번호·계좌번호·여권번호 등 고객 식별정보는 저장하지 마세요.</b> 삭제 방법: 메모의 [🗑 삭제]로 한 건씩 삭제하거나, 화면 위 [🔒 잠그기] → [다른 셀러로 다시 설정]으로 이 폰의 수첩 데이터(프로필·메모·일지) 전체를 즉시 삭제합니다. (폰을 같이 쓰면 [🔒 잠그기]를 눌러 주세요.)</p>
+        <p class="warn">🔒 고객 메모(이름·연락처·메모)는 <b>이 폰(브라우저) 로컬에만</b> 저장되고, 입력한 PIN 비밀번호에서 파생한 키로 <b>AES-GCM 암호화</b>되어 <b>본사로 전송되지 않습니다(서버 전송 0)</b>. <b>주민등록번호·계좌번호·여권번호 등 고객 식별정보는 저장하지 마세요.</b> 삭제 방법: 메모의 [🗑 삭제]로 한 건씩 삭제하거나, 화면 위 [🔒 잠그기] → [다른 셀러로 다시 설정]으로 이 폰의 수첩 데이터(프로필·메모·일지) 전체를 즉시 삭제합니다. (폰을 같이 쓰면 [🔒 잠그기]를 눌러 주세요.)</p>
       </div>
     </section>
 
@@ -514,7 +518,7 @@
       <div class="card">
         <p class="kick">TODAY'S LOG · 본사 보고 · 건의</p>
         <h2>📝 오늘 영업 일지 · 건의하기</h2>
-        <p class="lead" id="diaryDateLine">오늘 <b id="diaryDate"></b> · 오늘 몇 곳을 만났고 반응이 어땠는지 적어 <b>[📤 오늘 일지 저장·보고]</b>를 누르면 본사로 전달됩니다.</p>
+        <p class="lead" id="diaryDateLine">오늘 <b id="diaryDate"></b> · 오늘 몇 곳을 만났고 반응이 어땠는지 적어 <b>[📤 오늘 일지 저장·보고]</b>를 누를 때만 본사로 전달됩니다. 누르기 전에는 전송되지 않습니다.</p>
         <label class="fl" for="dCount">오늘 접촉 건수 (곳)</label>
         <input class="fld" id="dCount" type="number" inputmode="numeric" min="0" max="99999" step="1" value="0" style="text-align:center;font-size:22px;font-weight:800;">
         <label class="fl" for="dReact">고객 반응 · 질문</label>
@@ -523,7 +527,7 @@
         <textarea class="ta" id="dSug" maxlength="500" rows="2" placeholder="예: A-2 모션 로고 예시 영상이 더 있었으면 좋겠어요."></textarea>
         <button type="button" class="go" id="dSendBtn" style="margin-top:12px">📤 오늘 일지 저장·보고</button>
         <p class="msg" id="dMsg" role="alert" aria-live="polite"></p>
-        <p class="warn">⚠️ 고객 이름·전화번호·이메일·계좌·주민번호 등 개인정보는 <b>절대 적지 마세요.</b> 이 일지(접촉 건수 · 고객 반응 · 건의사항)는 셀러 활동 확인용으로만 본사에 저장되며 <b>180일 후 자동 삭제</b>됩니다. 전화번호·이메일·주민번호 형식이 들어오면 서버에서 자동으로 가려(마스킹) 저장합니다.</p>
+        <p class="warn">⚠️ 고객 이름·전화번호·이메일·계좌·주민번호 등 개인정보는 <b>절대 적지 마세요.</b><br>📤 <b>[오늘 일지 저장·보고] 버튼을 누를 때만</b> 본사 서버로 전송됩니다 — <b>내 셀러 이름·추천코드, 날짜, 오늘 접촉 건수, 고객 반응·질문(최대 700자), 건의사항(최대 500자), 보낸 시각</b>.<br>🗄️ 보관: Cloudflare Workers·KV(해외 서버) · 셀러 활동 확인용으로만 사용 · <b>180일 후 자동 삭제</b>. 전화번호·이메일·주민번호·계좌번호 형식이 들어오면 서버에서 자동으로 가려(마스킹) 저장합니다.<br>🗑️ 삭제 요청: shortsevolve.ai@gmail.com · 이 폰의 [내가 보낸 일지] 사본은 [🔒 잠그기] → [다른 셀러로 다시 설정]으로 지워집니다. · <a href="/privacy/" style="color:inherit; text-decoration:underline; font-weight:800">개인정보처리방침</a></p>
       </div>
       <div class="card">
         <p class="kick">MY LOGS · 이 폰에 남는 기록</p>
