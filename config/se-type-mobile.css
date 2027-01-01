@@ -1,6 +1,6 @@
 /* ══ 쇼츠 에볼브 · 모바일 가독성 타이포그래피 (2026-12-29 · #133265/#133272/#133285) ══
    안내원 별이 챗봇(se-chat.js) · 공식 서포터즈(se-support.js) 공통 위젯은 스크립트가 런타임에
-   <style>을 주입하므로, 핵심 8개 방(/, /friends/, /crystal/, /talk/, /logo/, /check/, /deals/seller/, /deals/seller/note/)에서만
+   <style>을 주입하므로, 핵심 8개 방(/, /friends/, /crystal/, /talk/, /logo/, /check/, /deals/seller/ 등)에서만
    이 파일을 불러 폰 화면 기준 크기로 올린다. 제목·본문·보조설명·버튼의 위계 비율을 유지한 스케일. */
 
 /* ── 🎁 안내원 별이 챗봇 ── */

@@ -5,7 +5,7 @@
  *   확인된 경우에만 note/index.html 부트스트랩이 불러온다. 일반 셀러에게는 이 UI(버튼·문구)가 전혀 나타나지 않는다.
  * · 보내기: POST {API}/vault/notes  헤더 x-se-vault-token  { title, content, source:'/deals/seller/note/' }
  * · 조회(개수 확인): GET {API}/vault/notes  ·  직접 입장(#se-admin): POST {API}/vault/auth { pin }
- * · 비밀 노트 쪽(/_se_admin_vault_4f9a2c/ → 💡 확장 금고)에서 GET /vault/notes 로 실시간 열람·삭제한다.
+ * · 비밀 노트 앱(💡 확장 금고)에서 GET /vault/notes 로 실시간 열람·삭제한다.
  */
 (function () {
   'use strict';

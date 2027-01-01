@@ -7,7 +7,7 @@
        leave          이탈 — pagehide / beforeunload 에 navigator.sendBeacon
    · 유입 경로: ?utm_source= · ?ref=(파트너) · document.referrer 자동 분류 → 서버에서 다시 검증
    · 봇(User-Agent bot·crawl·spider·slurp·headless·lighthouse·pingdom)은 서버가 집계 제외
-   · 회장님 비밀 노트(사령관실) 「📊 유입·이탈」 탭에서 GET /admin/traffic 으로 확인 */
+   · 관리자 콘솔 「📊 유입·이탈」 탭에서 GET /admin/traffic 으로 확인 */
 (function () {
   'use strict';
   if (window.__SE_TRAFFIC_INIT__) return;
