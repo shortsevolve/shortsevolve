@@ -640,6 +640,19 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <h2 class="lg-cases-t" id="lgCasesT" data-i18n="showTitle">✨ 실제 완성 사례 Showcase</h2>
     <p class="lg-weekly" id="lgWeekly" data-i18n="weeklyBadge">📅 매주 금요일 새 업종 템플릿·완성 사례 1건씩 업데이트</p>
     <div class="lg-cases-grid">
+      <!-- ══ 2027-01-01 · 뮤즈 99% 팩 P1-3 — 5페이지 쇼케이스 3카드 완전 통일 (① 크리스탈 ② 로고 ③ 별이 · 홈·크리스탈과 동일 순서 · 가짜 후기·별점 0건) ══ -->
+      <article class="lg-case" id="lgCaseCrystal">
+        <div class="lg-case-media"><img src="/deals/seller/media/poster_crystal_clean.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
+        <div class="lg-case-tx">
+          <b class="lg-case-t" data-i18n="showC1T">💎 크리스탈 완전체 — 15개국어 3D 명함</b>
+          <time class="lg-case-date" datetime="2026-12-28">📅 <span data-i18n="showDateLb">공개</span> 2026-12-28</time>
+          <p class="lg-case-d" data-i18n="showC1D">이름만 넣으면 10초 만에 완성되는 움직이는 전자명함. 라이브 데모를 열어 직접 확인해 보세요.</p>
+          <div class="lg-case-btns">
+            <a class="lg-case-btn" href="/crystal/" data-i18n="showCta">나도 만들기 →</a>
+            <button type="button" class="lg-case-btn g" id="lgCaseShare0" data-lg-share="crystal" data-i18n="showShare">📤 공유하기</button>
+          </div>
+        </div>
+      </article>
       <article class="lg-case">
         <div class="lg-case-media"><img src="/deals/seller/media/poster_motion_logo.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"></div>
         <div class="lg-case-tx">
@@ -652,7 +665,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
           </div>
         </div>
       </article>
-      <!-- ══ 2027-01-01 · 오늘 실제 완성 사례 3호 — 별이 3D 신비 정장 쇼츠(실제 영상 프레임 · 가짜 후기·별점·조회수 0건) ══ -->
       <article class="lg-case" id="lgCaseByuri">
         <div class="lg-case-media"><img src="/deals/seller/media/poster_byuri_3d.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
         <div class="lg-case-tx">
@@ -896,7 +908,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20270101f"></script>
+<script src="/logo/logo-i18n.js?v=20270101g"></script>
 <script>
 (function () {
   'use strict';
@@ -1702,8 +1714,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       lgShares[ls].addEventListener('click', function () {
         var prod = this.getAttribute('data-lg-share') || 'logo';
         var d = t();
-        var txt = (prod === 'byuri' ? d.shareByuri : d.shareLogo) || d.shareLogo || '';
-        var url = prod === 'byuri' ? 'https://shortsevolve.com/talk/' : 'https://shortsevolve.com/logo/';
+        var txt = (prod === 'byuri' ? d.shareByuri : (prod === 'crystal' ? d.shareText : d.shareLogo)) || d.shareLogo || '';
+        var url = prod === 'byuri' ? 'https://shortsevolve.com/talk/' : (prod === 'crystal' ? 'https://shortsevolve.com/crystal/' : 'https://shortsevolve.com/logo/');
         funnel('share_click', { product: prod, source: 'logo_showcase', lang: cur });
         if (navigator.share) { try { navigator.share({ title: 'SHORTS EVOLVE', text: txt, url: url }).then(function () { toast(d.showShareOk || ''); }, function () {}); return; } catch (e) {} }
         copyTextL(txt + ' ' + url, function (ok) { if (ok) toast(d.showShareOk || ''); });
@@ -1753,7 +1765,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 </script>
 <script defer src="/config/se-chat.js?v=20270101b"></script>
 <script defer src="/config/se-lounge.js?v=20270101h"></script>
-<script defer src="/config/se-grandopen.js?v=20270101a"></script>
+<script defer src="/config/se-grandopen.js?v=20270101b"></script>
 <script defer src="/config/se-logo-studio.js?v=20270101b"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-comments.js?v=20270101b"></script>

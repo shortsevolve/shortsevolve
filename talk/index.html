@@ -261,8 +261,9 @@
   .paybar-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:5px 16px;border-radius:999px;border:1.5px solid #D9A520;background:linear-gradient(135deg,#FFE9A6,#FFC94D);color:#5B4408;font-family:inherit;font-size:12.5px;font-weight:850;line-height:1.2;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(180,130,20,.22)}
   .paybar-btn:active{transform:scale(.97)}
   /* 2026-12-31 · 뮤즈 P0 3차 — 유료(월 9,800원 → 부가세 포함 10,780원)는 메인 CTA 아래 깔끔한 보조 표기 */
-  .paybar-paid{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:0;background:none;padding:0 8px;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.35;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
-  .paybar-paid:active{opacity:.7}
+  /* 2027-01-01 · 뮤즈 99% 팩 P2 — 유료 시작을 밑줄 텍스트에서 또렷한 보조 아웃라인 버튼으로 승격 (min-height 42px · 둥근 테두리 · 배경 틴트 · 가로 넘침 0) */
+  .paybar-paid{display:inline-flex;align-items:center;justify-content:center;min-height:42px;max-width:100%;margin:6px 0 0;padding:6px 14px;border-radius:999px;border:1.5px solid var(--me2);background:var(--lgb-sel-bg);color:var(--brand);font-family:inherit;font-size:12px;font-weight:800;line-height:1.3;text-decoration:none;cursor:pointer;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:center;box-sizing:border-box}
+  .paybar-paid:active{transform:scale(.98)}
   .paybar-gpay{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:2px;padding:4px 12px;border-radius:999px;border:1.5px solid #6BB6E8;background:#F3F9FF;color:#0B5FA5;font-family:inherit;font-size:12px;font-weight:850;line-height:1.25;text-decoration:none;text-align:center;word-break:keep-all;}
   .paybar-gpay:active{transform:scale(.98)}
   .payhint{flex:0 0 auto;margin:6px 10px 0;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:stretch;gap:6px}
@@ -390,8 +391,8 @@
   .cmp-note{margin:9px 0 0;font-size:10px;line-height:1.55;color:var(--faint);word-break:keep-all;overflow-wrap:anywhere}
   .cmp-cta{display:block;width:100%;min-height:44px;margin-top:10px;padding:8px 12px;border:1.5px solid #D9A520;border-radius:13px;background:linear-gradient(135deg,#FFE9A6,#FFC94D);color:#5B4408;font-family:inherit;font-size:13px;font-weight:850;line-height:1.25;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
   .cmp-cta:active{transform:scale(.98)}
-  .cmp-paid{display:flex;align-items:center;justify-content:center;min-height:40px;width:100%;margin:4px 0 0;padding:4px 8px;border:0;background:none;font-family:inherit;font-size:11px;font-weight:700;line-height:1.4;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:center;word-break:keep-all}
-  .cmp-paid:active{opacity:.7}
+  .cmp-paid{display:flex;align-items:center;justify-content:center;min-height:42px;width:100%;margin:8px 0 0;padding:6px 12px;border-radius:13px;border:1.5px solid var(--me2);background:var(--lgb-sel-bg);color:var(--brand);font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.3;text-decoration:none;cursor:pointer;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;box-sizing:border-box}
+  .cmp-paid:active{transform:scale(.98)}
   html[data-client] .cmpsec{display:none !important}
   @media(max-width:560px){
     .cmp-row{display:block;padding:9px 9px 7px}
@@ -824,15 +825,16 @@
     <h2 class="tk-t" id="tkCasesT" data-i18n="showTitle">✨ 실제 완성 사례 Showcase</h2>
     <p class="tk-weekly" id="tkWeekly" data-i18n="weeklyBadge">📅 매주 금요일 새 업종 템플릿·완성 사례 1건씩 업데이트</p>
     <div class="tk-grid">
-      <article class="tk-case" id="tkCaseByuri">
-        <div class="tk-media"><img src="/deals/seller/media/poster_byuri_3d.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
+      <!-- ══ 2027-01-01 · 뮤즈 99% 팩 P1-3 — 5페이지 쇼케이스 3카드 완전 통일 (① 크리스탈 ② 로고 ③ 별이 · 홈·크리스탈과 동일 순서 · 가짜 후기·별점 0건) ══ -->
+      <article class="tk-case" id="tkCaseCrystal">
+        <div class="tk-media"><img src="/deals/seller/media/poster_crystal_clean.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
         <div class="tk-tx">
-          <b class="tk-ct" data-i18n="showC3T">✨ 별이 3D 쇼츠 · 에볼브 브랜드 모델</b>
-          <time class="tk-date" datetime="2027-01-01">📅 <span data-i18n="showDateLb">공개</span> 2027-01-01</time>
-          <p class="tk-d" data-i18n="showC3D">2027-01-01 오늘 완성된 쇼츠 에볼브의 3D 브랜드 모델 쇼츠 — 실제 영상 프레임입니다.</p>
+          <b class="tk-ct" data-i18n="showC1T">💎 크리스탈 완전체 — 15개국어 3D 명함</b>
+          <time class="tk-date" datetime="2026-12-28">📅 <span data-i18n="showDateLb">공개</span> 2026-12-28</time>
+          <p class="tk-d" data-i18n="showC1D">이름만 넣으면 10초 만에 완성되는 움직이는 전자명함. 라이브 데모를 열어 직접 확인해 보세요.</p>
           <div class="tk-btns">
-            <button type="button" class="tk-btn" id="tkCaseCta1" data-tk-cta="1" data-i18n="showCta">나도 만들기 →</button>
-            <button type="button" class="tk-btn g" id="tkCaseShare1" data-tk-share="byuri" data-i18n="showShare">📤 공유하기</button>
+            <a class="tk-btn" id="tkCaseCta0" href="/crystal/" data-i18n="showCta">나도 만들기 →</a>
+            <button type="button" class="tk-btn g" id="tkCaseShare0" data-tk-share="crystal" data-i18n="showShare">📤 공유하기</button>
           </div>
         </div>
       </article>
@@ -845,6 +847,18 @@
           <div class="tk-btns">
             <button type="button" class="tk-btn" id="tkCaseCta2" data-tk-cta="1" data-i18n="showCta">나도 만들기 →</button>
             <button type="button" class="tk-btn g" id="tkCaseShare2" data-tk-share="logo" data-i18n="showShare">📤 공유하기</button>
+          </div>
+        </div>
+      </article>
+      <article class="tk-case" id="tkCaseByuri">
+        <div class="tk-media"><img src="/deals/seller/media/poster_byuri_3d.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
+        <div class="tk-tx">
+          <b class="tk-ct" data-i18n="showC3T">✨ 별이 3D 쇼츠 · 에볼브 브랜드 모델</b>
+          <time class="tk-date" datetime="2027-01-01">📅 <span data-i18n="showDateLb">공개</span> 2027-01-01</time>
+          <p class="tk-d" data-i18n="showC3D">2027-01-01 오늘 완성된 쇼츠 에볼브의 3D 브랜드 모델 쇼츠 — 실제 영상 프레임입니다.</p>
+          <div class="tk-btns">
+            <button type="button" class="tk-btn" id="tkCaseCta1" data-tk-cta="1" data-i18n="showCta">나도 만들기 →</button>
+            <button type="button" class="tk-btn g" id="tkCaseShare1" data-tk-share="byuri" data-i18n="showShare">📤 공유하기</button>
           </div>
         </div>
       </article>
@@ -870,7 +884,7 @@
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
 <section data-se-support="banner" data-se-source="talk" hidden></section>
 
-<script src="live-i18n.js?v=20270101f"></script>
+<script src="live-i18n.js?v=20270101g"></script>
 <script>
 (function () {
   'use strict';
@@ -2248,8 +2262,8 @@
       sbs[si].addEventListener('click', function () {
         var btn = this;
         var prod = btn.getAttribute('data-tk-share') || 'byuri';
-        var txt = (prod === 'logo' ? t('shareLogo') : t('shareByuri')) || '';
-        var url = prod === 'logo' ? 'https://shortsevolve.com/logo/' : 'https://shortsevolve.com/talk/';
+        var txt = (prod === 'logo' ? t('shareLogo') : (prod === 'crystal' ? t('shareText') : t('shareByuri'))) || '';
+        var url = prod === 'logo' ? 'https://shortsevolve.com/logo/' : (prod === 'crystal' ? 'https://shortsevolve.com/crystal/' : 'https://shortsevolve.com/talk/');
         function ok() { btn.textContent = t('showShareOk') || '✓'; window.setTimeout(function () { btn.textContent = t('showShare'); }, 1800); }
         funnel('share_click', { product: prod, source: 'talk_showcase', lang: UI });
         if (navigator.share) { try { navigator.share({ title: 'SHORTS EVOLVE', text: txt, url: url }).then(ok, function () {}); return; } catch (e) {} }
@@ -2397,7 +2411,7 @@
 </script>
 <script defer src="/config/se-chat.js?v=20270101b"></script>
 <script defer src="/config/se-lounge.js?v=20270101h"></script>
-<script defer src="/config/se-grandopen.js?v=20270101a"></script>
+<script defer src="/config/se-grandopen.js?v=20270101b"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20270101b"></script>
