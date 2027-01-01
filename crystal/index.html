@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270101v', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270101w', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -1400,8 +1400,20 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .edit-jump:active{ transform:scale(.97); }
   .edit-jump[aria-pressed="true"]{ border-color:var(--sap); background:var(--sap-soft); color:var(--sap-deep); }
   .edit-jump .ej-ic{ flex:none; font-size:15px; line-height:1; }
-  .edit-jump .ej-tx{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .edit-jump .ej-tx{ min-width:0; white-space:normal; overflow-wrap:break-word; line-height:1.18; }
   .edit-restart{ width:100%; min-height:46px; font-size:13px; }
+  /* ── 수정 안내 시트(첫 손님) — 친근한 안내 1줄 + 큰 만들기 버튼 + 접힌 「다른 폰 명함 불러오기」 ── */
+  #codeSheet .code-main{ display:block; width:100%; min-height:54px; margin-top:4px; border-radius:15px; font-size:16px; font-weight:900; }
+  .code-acc{ margin-top:12px; border-top:1px solid var(--r-line); padding-top:4px; }
+  .code-acc summary{ list-style:none; cursor:pointer; padding:9px 4px; font-size:12.5px; font-weight:800; color:var(--r-muted); text-align:center; line-height:1.35; word-break:keep-all; }
+  .code-acc summary::-webkit-details-marker{ display:none; }
+  .code-acc summary::after{ content:'▾'; display:inline-block; margin-inline-start:4px; transition:transform .15s; }
+  .code-acc[open] summary{ color:var(--sap-deep); }
+  .code-acc[open] summary::after{ transform:rotate(180deg); }
+  .code-acc .m-sub{ margin:8px 0 8px; }
+  .code-acc .inp{ margin-bottom:8px; }
+  .code-acc .btn-soft{ width:100%; }
+  .code-acc .werr{ margin:0 0 8px; }
 
   /* ══ 로고 터치 → 진짜 풀스크린(100vw × 100dvh) 확대 + 빛 방사 ══ */
   .lfs{ position:fixed; inset:0; width:100vw; height:100dvh; z-index:9999; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); margin:0; cursor:zoom-out; text-align:center; -webkit-tap-highlight-color:transparent; }
@@ -2048,15 +2060,19 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   </div>
 </div>
 
-<!-- ══ 수정 코드 입력 시트 — 내 명함이 없는 기기에서 Hero ✏️ 클릭 시 모달로 바로 ══ -->
+<!-- ══ 첫 손님 안내 시트 — 내 명함이 없는 기기에서 Hero ✏️ 클릭: 친근한 안내 + ✨ 내 명함 만들기 + 접힌 「다른 폰 명함 불러오기」 ══ -->
 <div class="modal" id="codeSheet">
   <div class="mcard edit-card" role="dialog" aria-modal="true" aria-labelledby="codeSheetT">
-    <div class="info-kicker">CRYSTAL CARD · EDIT CODE</div>
-    <h3 id="codeSheetT" data-w="editGuideTitle"></h3>
-    <p class="m-sub" data-w="editGuideHome"></p>
-    <input class="inp" id="codeSheetIn" type="text" maxlength="120" autocomplete="off" autocapitalize="characters" spellcheck="false" data-wph="editCodePh">
-    <p class="werr" id="codeSheetErr" role="alert"></p>
-    <button type="button" class="btn-solid" id="codeSheetBtn"><span data-w="editOpen"></span></button>
+    <div class="info-kicker">CRYSTAL CARD · EDIT</div>
+    <h3 id="codeSheetT">아직 만드신 명함이 없어요! 먼저 내 명함을 만들어 볼까요?</h3>
+    <button type="button" class="btn-solid code-main" id="codeSheetNew"><span id="codeSheetNewLb">✨ 내 명함 만들기</span></button>
+    <details class="code-acc" id="codeAcc">
+      <summary id="codeAccSm">다른 폰에서 만든 명함 불러오기</summary>
+      <p class="m-sub" data-w="editGuideHome"></p>
+      <input class="inp" id="codeSheetIn" type="text" maxlength="120" autocomplete="off" autocapitalize="characters" spellcheck="false" data-wph="editCodePh">
+      <p class="werr" id="codeSheetErr" role="alert"></p>
+      <button type="button" class="btn-soft" id="codeSheetBtn"><span data-w="editOpen"></span></button>
+    </details>
     <button type="button" class="m-close" id="codeSheetClose" data-i18n="cancel">닫기</button>
   </div>
 </div>
@@ -4161,48 +4177,83 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* ── ✏️ 내 명함 수정하기 — Hero(내 명함·수정 코드) · 15/16(원클릭 점프 시트) · ?id=(소유자 편집) ── */
   var EDIT_ITEMS = [
-    { s: 2, ic: '✏️', f: 'fName', ko: '이름', en: 'Name', ja: '名前' },
-    { s: 3, ic: '🏢', f: 'fOrg', ko: '회사·가게', en: 'Company', ja: '会社・店' },
-    { s: 4, ic: '🏷️', f: 'fTitle', ko: '직함', en: 'Title', ja: '肩書' },
-    { s: 5, ic: '💬', f: 'fTag', ko: '한 줄 소개', en: 'Tagline', ja: 'ひとこと紹介' },
-    { s: 6, ic: '🎨', ko: '빛·색', en: 'Color', ja: '色・光' },
-    { s: 7, ic: '📱', ko: '화면 스타일', en: 'Layout', ja: '画面スタイル' },
-    { s: 8, ic: '🖼️', ko: '로고·사진', en: 'Logo·photo', ja: 'ロゴ・写真' },
-    { s: 9, ic: '🎬', ko: '영상·유튜브', en: 'Video', ja: '動画・YouTube' },
-    { s: 10, ic: '📞', f: 'fPhone', ko: '전화', en: 'Phone', ja: '電話' },
-    { s: 11, ic: '✉️', f: 'fEmail', ko: '이메일', en: 'Email', ja: 'メール' },
-    { s: 12, ic: '💬', f: 'fKakao', ko: '카카오톡', en: 'KakaoTalk', ja: 'カカオトーク' },
-    { s: 13, ic: '🔗', f: 'lInUrl', ko: '링크 허브', en: 'Links', ja: 'リンクハブ' },
-    { s: 14, ic: '⚙️', ko: '에볼브 톡·옵션', en: 'Options', ja: 'オプション' }
+    { s: 2, ic: '✏️', f: 'fName' },
+    { s: 3, ic: '🏢', f: 'fOrg' },
+    { s: 4, ic: '🏷️', f: 'fTitle' },
+    { s: 5, ic: '💬', f: 'fTag' },
+    { s: 6, ic: '🎨' },
+    { s: 7, ic: '📱' },
+    { s: 8, ic: '🖼️' },
+    { s: 9, ic: '🎬' },
+    { s: 10, ic: '📞', f: 'fPhone' },
+    { s: 11, ic: '✉️', f: 'fEmail' },
+    { s: 12, ic: '💬', f: 'fKakao' },
+    { s: 13, ic: '🔗', f: 'lInUrl' },
+    { s: 14, ic: '⚙️' }
   ];
+  /* 15개국어 — 수정 시트(제목·부제·1단계부터·항목 13개) + 첫 손님 안내 시트(hello 안내·make 큰 버튼·more 접힘 링크) */
   var EDIT_SHEET_TX = {
-    ko: { t: '어디를 고칠까요?', sub: '누르면 그 단계로 바로 갑니다.', all: '1단계부터 처음부터 수정' },
-    en: { t: 'What would you like to change?', sub: 'Tap an item to jump straight to that step.', all: 'Start over from step 1' },
-    ja: { t: 'どこを直しますか？', sub: '押すとそのステップにすぐ移動します。', all: 'ステップ1からやり直す' }
+    ko: { t: '어디를 고칠까요?', sub: '누르면 그 단계로 바로 갑니다.', all: '1단계부터 처음부터 수정', hello: '아직 만드신 명함이 없어요! 먼저 내 명함을 만들어 볼까요?', make: '✨ 내 명함 만들기', more: '다른 폰에서 만든 명함 불러오기',
+      items: ['이름', '회사·가게', '직함', '한 줄 소개', '빛·색', '화면 스타일', '로고·사진', '영상·유튜브', '전화', '이메일', '카카오톡', '링크 허브', '에볼브 톡·옵션'] },
+    en: { t: 'What would you like to change?', sub: 'Tap an item to jump straight to that step.', all: 'Start over from step 1', hello: 'You don’t have a card yet! Shall we make your card first?', make: '✨ Make my card', more: 'Load a card made on another device',
+      items: ['Name', 'Company', 'Title', 'Tagline', 'Color', 'Layout', 'Logo·photo', 'Video', 'Phone', 'Email', 'KakaoTalk', 'Links', 'Options'] },
+    ja: { t: 'どこを直しますか？', sub: '押すとそのステップにすぐ移動します。', all: 'ステップ1からやり直す', hello: 'まだ名刺がありません！まずは名刺を作ってみましょうか？', make: '✨ 名刺を作る', more: '別の端末で作った名刺を読み込む',
+      items: ['名前', '会社・店', '肩書', 'ひとこと紹介', '色・光', '画面スタイル', 'ロゴ・写真', '動画・YouTube', '電話', 'メール', 'カカオトーク', 'リンクハブ', 'オプション'] },
+    zh: { t: '想修改哪里？', sub: '点一下，直接跳到那一步。', all: '从第1步重新修改', hello: '您还没有名片！先来制作一张吧？', make: '✨ 制作我的名片', more: '载入在其他设备制作的名片',
+      items: ['姓名', '公司·店铺', '头衔', '一句话介绍', '光·颜色', '画面样式', '标志·照片', '视频·YouTube', '电话', '邮箱', 'KakaoTalk', '链接中心', 'Evolve Talk·选项'] },
+    es: { t: '¿Qué quieres cambiar?', sub: 'Toca un elemento y vas directo a ese paso.', all: 'Empezar de nuevo desde el paso 1', hello: '¡Aún no tienes tarjeta! ¿Creamos tu tarjeta primero?', make: '✨ Crear mi tarjeta', more: 'Cargar una tarjeta creada en otro dispositivo',
+      items: ['Nombre', 'Empresa·tienda', 'Cargo', 'Presentación breve', 'Luz·color', 'Estilo de pantalla', 'Logo·foto', 'Vídeo·YouTube', 'Teléfono', 'Correo', 'KakaoTalk', 'Hub de enlaces', 'Evolve Talk·opciones'] },
+    fr: { t: 'Que voulez-vous modifier ?', sub: 'Touchez un élément pour aller directement à cette étape.', all: 'Reprendre depuis l’étape 1', hello: 'Vous n’avez pas encore de carte ! Créons d’abord la vôtre ?', make: '✨ Créer ma carte', more: 'Charger une carte créée sur un autre appareil',
+      items: ['Nom', 'Entreprise·boutique', 'Fonction', 'Présentation en une ligne', 'Lumière·couleur', 'Style d’écran', 'Logo·photo', 'Vidéo·YouTube', 'Téléphone', 'E-mail', 'KakaoTalk', 'Hub de liens', 'Evolve Talk·options'] },
+    hi: { t: 'क्या बदलना है?', sub: 'टैप करते ही सीधे उस चरण पर पहुँचें।', all: 'चरण 1 से फिर से बदलें', hello: 'अभी आपका कोई कार्ड नहीं है! पहले अपना कार्ड बनाएँ?', make: '✨ मेरा कार्ड बनाएँ', more: 'दूसरे डिवाइस पर बनाया कार्ड लोड करें',
+      items: ['नाम', 'कंपनी·दुकान', 'पद', 'एक पंक्ति परिचय', 'रोशनी·रंग', 'स्क्रीन स्टाइल', 'लोगो·फ़ोटो', 'वीडियो·YouTube', 'फ़ोन', 'ईमेल', 'KakaoTalk', 'लिंक हब', 'Evolve Talk·विकल्प'] },
+    de: { t: 'Was möchten Sie ändern?', sub: 'Tippen Sie auf einen Punkt und springen Sie direkt zu diesem Schritt.', all: 'Ab Schritt 1 neu bearbeiten', hello: 'Sie haben noch keine Karte! Sollen wir zuerst Ihre Karte erstellen?', make: '✨ Meine Karte erstellen', more: 'Auf einem anderen Gerät erstellte Karte laden',
+      items: ['Name', 'Firma·Shop', 'Position', 'Einzeilige Vorstellung', 'Licht·Farbe', 'Bildschirmstil', 'Logo·Foto', 'Video·YouTube', 'Telefon', 'E-Mail', 'KakaoTalk', 'Link-Hub', 'Evolve Talk·Optionen'] },
+    ar: { t: 'ما الذي تريد تغييره؟', sub: 'انقر على عنصر للانتقال مباشرة إلى خطوته.', all: 'ابدأ من جديد من الخطوة 1', hello: 'ليس لديك بطاقة بعد! هل ننشئ بطاقتك أولاً؟', make: '✨ أنشئ بطاقتي', more: 'تحميل بطاقة تم إنشاؤها على جهاز آخر',
+      items: ['الاسم', 'الشركة·المتجر', 'المسمى الوظيفي', 'تعريف بجملة', 'الضوء·اللون', 'نمط الشاشة', 'الشعار·الصورة', 'الفيديو·يوتيوب', 'الهاتف', 'البريد', 'KakaoTalk', 'مركز الروابط', 'إيفولف توك·خيارات'] },
+    pt: { t: 'O que você quer mudar?', sub: 'Toque em um item para ir direto a essa etapa.', all: 'Começar de novo da etapa 1', hello: 'Você ainda não tem um cartão! Vamos criar o seu primeiro?', make: '✨ Criar meu cartão', more: 'Carregar um cartão criado em outro dispositivo',
+      items: ['Nome', 'Empresa·loja', 'Cargo', 'Apresentação curta', 'Luz·cor', 'Estilo de tela', 'Logo·foto', 'Vídeo·YouTube', 'Telefone', 'E-mail', 'KakaoTalk', 'Hub de links', 'Evolve Talk·opções'] },
+    it: { t: 'Cosa vuoi modificare?', sub: 'Tocca una voce per saltare subito a quel passaggio.', all: 'Ricomincia dal passaggio 1', hello: 'Non hai ancora un biglietto! Creiamo prima il tuo?', make: '✨ Crea il mio biglietto', more: 'Carica un biglietto creato su un altro dispositivo',
+      items: ['Nome', 'Azienda·negozio', 'Ruolo', 'Presentazione in una riga', 'Luce·colore', 'Stile schermo', 'Logo·foto', 'Video·YouTube', 'Telefono', 'Email', 'KakaoTalk', 'Hub link', 'Evolve Talk·opzioni'] },
+    th: { t: 'อยากแก้ไขส่วนไหน?', sub: 'แตะรายการเพื่อไปยังขั้นตอนนั้นทันที', all: 'เริ่มแก้ใหม่ตั้งแต่ขั้นตอนที่ 1', hello: 'ยังไม่มีนามบัตรของคุณเลย! มาสร้างนามบัตรของคุณก่อนไหม?', make: '✨ สร้างนามบัตรของฉัน', more: 'โหลดนามบัตรที่สร้างไว้บนอุปกรณ์อื่น',
+      items: ['ชื่อ', 'บริษัท·ร้าน', 'ตำแหน่ง', 'แนะนำสั้น ๆ', 'แสง·สี', 'สไตล์หน้าจอ', 'โลโก้·รูปภาพ', 'วิดีโอ·YouTube', 'โทรศัพท์', 'อีเมล', 'KakaoTalk', 'ลิงก์ฮับ', 'Evolve Talk·ตัวเลือก'] },
+    id: { t: 'Mau ubah bagian apa?', sub: 'Ketuk item untuk langsung ke langkah tersebut.', all: 'Ulangi dari langkah 1', hello: 'Anda belum punya kartu! Mau buat kartu Anda dulu?', make: '✨ Buat kartu saya', more: 'Muat kartu yang dibuat di perangkat lain',
+      items: ['Nama', 'Perusahaan·toko', 'Jabatan', 'Perkenalan satu baris', 'Cahaya·warna', 'Gaya layar', 'Logo·foto', 'Video·YouTube', 'Telepon', 'Email', 'KakaoTalk', 'Hub tautan', 'Evolve Talk·opsi'] },
+    vi: { t: 'Bạn muốn sửa phần nào?', sub: 'Chạm một mục để đến thẳng bước đó.', all: 'Làm lại từ bước 1', hello: 'Bạn chưa có danh thiếp! Cùng tạo danh thiếp của bạn trước nhé?', make: '✨ Tạo danh thiếp của tôi', more: 'Tải danh thiếp đã tạo trên thiết bị khác',
+      items: ['Họ tên', 'Công ty·cửa hàng', 'Chức danh', 'Giới thiệu một dòng', 'Ánh sáng·màu', 'Kiểu màn hình', 'Logo·ảnh', 'Video·YouTube', 'Điện thoại', 'Email', 'KakaoTalk', 'Hub liên kết', 'Evolve Talk·tùy chọn'] },
+    nl: { t: 'Wat wil je wijzigen?', sub: 'Tik op een onderdeel om direct naar die stap te gaan.', all: 'Opnieuw vanaf stap 1', hello: 'Je hebt nog geen kaart! Zullen we eerst je kaart maken?', make: '✨ Mijn kaart maken', more: 'Een op een ander apparaat gemaakte kaart laden',
+      items: ['Naam', 'Bedrijf·winkel', 'Titel', 'Introductie in één regel', 'Licht·kleur', 'Schermstijl', 'Logo·foto', 'Video·YouTube', 'Telefoon', 'E-mail', 'KakaoTalk', 'Linkhub', 'Evolve Talk·opties'] }
   };
   function paintEditSheet() {
     var box = $('editGrid'); if (!box) return;
     var tx = EDIT_SHEET_TX[state.lang] || EDIT_SHEET_TX.en;
+    var items = tx.items || EDIT_SHEET_TX.ko.items;
     if ($('editSheetT')) $('editSheetT').textContent = tx.t;
     if ($('editSheetSub')) $('editSheetSub').textContent = tx.sub;
     if ($('editRestartLb')) $('editRestartLb').textContent = tx.all;
+    if ($('codeSheetT')) $('codeSheetT').textContent = tx.hello;
+    if ($('codeSheetNewLb')) $('codeSheetNewLb').textContent = tx.make;
+    if ($('codeAccSm')) $('codeAccSm').textContent = tx.more;
     var h = '';
     for (var i = 0; i < EDIT_ITEMS.length; i++) {
       var it = EDIT_ITEMS[i];
       h += '<button type="button" class="edit-jump" data-goto="' + it.s + '"' + (it.f ? ' data-focus="' + it.f + '"' : '') + '>' +
-        '<span class="ej-ic" aria-hidden="true">' + it.ic + '</span><span class="ej-tx">' + esc(it[state.lang] || it.en) + '</span></button>';
+        '<span class="ej-ic" aria-hidden="true">' + it.ic + '</span><span class="ej-tx">' + esc(items[i] || '') + '</span></button>';
     }
     box.innerHTML = h;
   }
   function openEditSheet() { paintEditSheet(); var m = $('editSheet'); if (m) m.classList.add('open'); }
   function closeEditSheet() { var m = $('editSheet'); if (m) m.classList.remove('open'); }
-  function openCodeSheet() {
+  /* expand=true — 저장된 내 명함을 불러오지 못한 경우(단골)에는 기존 수정 코드 입력칸을 펼쳐 연다 */
+  function openCodeSheet(expand) {
     var m = $('codeSheet'); if (!m) return;
     if ($('codeSheetErr')) $('codeSheetErr').textContent = '';
-    try { paintWizTexts(); } catch (e) {}
+    try { paintEditSheet(); paintWizTexts(); } catch (e) {}
+    var acc = $('codeAcc'); if (acc) acc.open = !!expand;
+    if (expand && $('codeSheetT')) $('codeSheetT').textContent = wz('editGuideTitle') || (EDIT_SHEET_TX[state.lang] || EDIT_SHEET_TX.en).hello;
     m.classList.add('open');
     document.body.style.overflow = 'hidden';
-    setTimeout(function () { try { $('codeSheetIn').focus(); } catch (e) {} }, 120);
+    if (expand) setTimeout(function () { try { $('codeSheetIn').focus(); } catch (e) {} }, 120);
   }
   function closeCodeSheet() {
     var m = $('codeSheet'); if (!m) return;
@@ -4228,8 +4279,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
           if (!layoutPinned) state.layout = (c.layout === 'full') ? 'full' : 'card';
           if (fromView) showView(); else { paintOrbs(); renderCard(); }
           openEditSheet();
-        } else { toast(t().loadFail || ''); openCodeSheet(); }
-      }).catch(function () { openCodeSheet(); });
+        } else { toast(t().loadFail || ''); openCodeSheet(true); }
+      }).catch(function () { openCodeSheet(true); });
   }
   /* 수정 시트에서 항목을 고르면 — 15/16·?id= 보기·Hero(내 명함) 어디서든 같은 단계로 바로 들어간다 */
   function goEditStep(n, focusId) {
@@ -4326,6 +4377,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if ($('editRestart')) $('editRestart').addEventListener('click', function () { closeEditSheet(); sfx('tap'); goEditStep(1, null); });
     if ($('codeSheet')) $('codeSheet').addEventListener('click', function (e) { if (e.target === $('codeSheet')) closeCodeSheet(); });
     if ($('codeSheetClose')) $('codeSheetClose').addEventListener('click', closeCodeSheet);
+    if ($('codeSheetNew')) $('codeSheetNew').addEventListener('click', function () {
+      closeCodeSheet();
+      sfx('tap');
+      if (state.view === 'wizard') return;
+      startNew();
+    });
     if ($('codeSheetBtn')) $('codeSheetBtn').addEventListener('click', submitCodeSheet);
     if ($('codeSheetIn')) $('codeSheetIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitCodeSheet(); } });
     if ($('logoFs')) $('logoFs').addEventListener('click', function () { closeLogoZoom(); });
