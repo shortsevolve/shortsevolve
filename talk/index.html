@@ -551,10 +551,10 @@
     <a class="tstatic-free" href="#" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</a>
     <p class="tstatic-vat" data-i18n="statVat">부가세 포함 · 결제 총액: 월 10,780원 · 6개월 59,400원 · 1년 86,900원</p>
     <div class="tstatic-gpays">
-      <a class="tstatic-vip" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay ($8/월 · Card/PayPal)</a>
+      <a class="tstatic-vip" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay $8/월 · 카드 · PayPal · Apple Pay</a>
       <a class="tstatic-store" id="tstaticStore" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo">🛒 스마트스토어 월 10,780원 결제하기 (부가세 포함) →</a>
     </div>
-    <p class="tstatic-gpay-en">Preview free · No auto-billing · Card · PayPal</p>
+    <p class="tstatic-gpay-en">Preview free · No auto-billing · Card · PayPal · Apple Pay</p>
     <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
   </section>
 
@@ -604,10 +604,10 @@
       <button type="button" class="paybar-btn" id="payBarBtn" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</button>
       <button type="button" class="paybar-paid" id="payBarPaid" data-i18n="payBarPaid">유료로 시작하기 · 월 10,780원 (부가세 포함)</button>
       <div class="paybar-gpays" id="payBarGpays">
-        <a class="paybar-gpay" id="payBarGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay ($8/월 · Card/PayPal)</a>
+        <a class="paybar-gpay" id="payBarGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay $8/월 · 카드 · PayPal · Apple Pay</a>
         <a class="paybar-store" id="payBarStore" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo">🛒 스마트스토어 월 10,780원 결제하기 (부가세 포함) →</a>
       </div>
-      <p class="paybar-gpay-en">Preview free · No auto-billing · Card · PayPal</p>
+      <p class="paybar-gpay-en">Preview free · No auto-billing · Card · PayPal · Apple Pay</p>
       <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
     </div>
     <!-- ══ 2026-12-31 · 뮤즈 10번 — 채팅 첫 화면(입력창 위) 1초 번역 체험 예문 칩 3개 · 누르면 바로 입력·전송 ══ -->
@@ -694,8 +694,8 @@
     </div>
     <p class="payref" id="payRef" hidden></p>
     <a class="paygo" id="payGo" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo"></a>
-    <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay ($8/mo · Card/PayPal)</a>
-    <p class="pay-gpay-en">Preview free · No auto-billing · Card · PayPal</p>
+    <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay $8/월 · 카드 · PayPal · Apple Pay</a>
+    <p class="pay-gpay-en">Preview free · No auto-billing · Card · PayPal · Apple Pay</p>
     <p class="pp-note" id="payPlanNote" data-i18n="payPlanNote"></p>
     <p class="pp-note vat-total" data-i18n="vatTotalNote"></p>
     <!-- 🎁 2027-01-01 — 에볼브 톡 1개월 무료 체험(암호 「친구」) · 유료 고객은 아래 「이미 결제한 주문번호」 접힘 칸 -->
@@ -870,7 +870,7 @@
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
 <section data-se-support="banner" data-se-source="talk" hidden></section>
 
-<script src="live-i18n.js?v=20270101d"></script>
+<script src="live-i18n.js?v=20270101e"></script>
 <script>
 (function () {
   'use strict';
@@ -1464,8 +1464,38 @@
     $('errView').hidden = name !== 'err';
     /* 2026-12-31 · 뮤즈 P0 2차 — 정적 안내(#talkStatic)는 JS 전·크롤러용. 채팅 화면이 뜨면 설계된 상단 안내(톡 라운지 + valbar)와 중복되지 않게 접는다 */
     var ts = $('talkStatic'); if (ts) ts.hidden = (name === 'chat');
+    if (name === 'chat') paintChatSkeleton();
     updatePayUi();
     if (typeof paintTryRow === 'function') paintTryRow();
+  }
+  /* 2027-01-01 · 뮤즈 50팩 #6 — 진입 직후 빈 말풍선·빈 화면 방지: 서버 첫 인사가 오기 전까지 같은 모양의 기본 인사 스켈레톤을 즉시 그린다(renderAll 이 들어오면 통째로 교체) */
+  var GREET0 = {
+    ko: '안녕하세요! 궁금하신 점을 편하게 물어보세요. 상품·가격·일정 안내를 도와드릴게요.',
+    en: 'Hello! Feel free to ask me anything — I can help with products, prices and schedules.',
+    ja: 'こんにちは！商品・価格・日程など、何でもお気軽にご質問ください。',
+    zh: '您好！商品、价格、日程等，有任何问题都可以随时问我。',
+    es: '¡Hola! Pregúnteme lo que quiera: le ayudo con productos, precios y horarios.',
+    fr: 'Bonjour ! Posez-moi toutes vos questions : produits, prix et disponibilités.',
+    hi: 'नमस्ते! उत्पाद, कीमत और समय-सारिणी — कुछ भी पूछिए, मैं मदद करूँगा।',
+    de: 'Hallo! Fragen Sie mich gern alles zu Produkten, Preisen und Terminen.',
+    ar: 'مرحباً! اسألني عن أي شيء — المنتجات والأسعار والمواعيد.',
+    pt: 'Olá! Pode perguntar o que quiser sobre produtos, preços e horários.',
+    it: 'Ciao! Chiedimi pure qualsiasi cosa su prodotti, prezzi o orari.',
+    th: 'สวัสดีค่ะ! สอบถามเรื่องสินค้า ราคา และกำหนดการได้เลยค่ะ',
+    id: 'Halo! Silakan tanya apa saja tentang produk, harga, dan jadwal.',
+    vi: 'Xin chào! Hãy hỏi bất cứ điều gì về sản phẩm, giá cả và lịch trình nhé.',
+    nl: 'Hallo! Vraag me gerust alles over producten, prijzen en tijden.'
+  };
+  function paintChatSkeleton() {
+    var box = $('msgs');
+    if (!box || box.children.length) return;
+    if (S.msgs && S.msgs.length) return;
+    var wnote = (S.role === 'owner') ? t('ownerConnected') : (S.mode === 'owner' ? t('connected') : t('guestWelcomeAi'));
+    appendSys(wnote);
+    if (S.role === 'owner') return;
+    var g = GREET0[UI] || GREET0.en;
+    var ghost = { from: 'ai', source_lang: UI, original_text: g, target_lang: 'ko', translated_text: '', translated: true, ts: Date.now(), greet: true };
+    box.appendChild(buildMsgEl(ghost));
   }
   function showErr(key) {
     stopPolling(); clearTimeout(S.retryT); stopPing();
@@ -1592,7 +1622,12 @@
   /* ── 헤더 ── */
   function otherName() {
     if (S.role === 'owner') return (S.room && S.room.name) || t('guest');
-    if (S.room && S.room.ownerName) return S.room.ownerName;
+    if (S.room && S.room.ownerName) {
+      var on = String(S.room.ownerName);
+      if (on === '쇼츠 에볼브' && UI !== 'ko') return 'Shorts Evolve';
+      if (on === 'Shorts Evolve' && UI === 'ko') return '쇼츠 에볼브';
+      return on;
+    }
     if (IS_ONKKUM) return '온꿈 스페이스 ONKKUM SPACE';
     var l = S.room ? S.room.lang : 'en';
     if (l === 'ko') return '쇼츠 에볼브';
@@ -1640,7 +1675,7 @@
       mainText = m.original_text || m.translated_text || '';
       mainLang = m.source_lang || (S.room && S.room.lang) || 'en';
       var aiSame = sameLangCode(m.source_lang || mainLang, 'ko') || sameText(m.translated_text, m.original_text);
-      if (m.translated !== false && m.translated_text && !aiSame) {
+      if (S.role === 'owner' && m.translated !== false && m.translated_text && !aiSame) {
         subHtml = '<span class="lg">KO</span>' + esc(m.translated_text);
       }
     } else if (mine) {
@@ -1687,7 +1722,7 @@
     var head = v.isAi ? '<div class="aibadge">🤖 ' + esc(t('aiBadge')) + '</div>' : '';
     var html = '<div class="bub">' + head + '<div class="main" dir="auto">' + esc(v.mainText) + '</div>'
       + (v.subHtml ? '<div class="tr" dir="auto">' + v.subHtml + '</div>' : '') + '</div>'
-      + '<div class="meta">' + (v.isAi ? '<span class="who">🤖 ' + esc(t('aiBadge')) + '</span>' : '') + '<span>' + esc(fmtTime(m.ts)) + '</span>';
+      + '<div class="meta">' + (v.isAi ? '<span class="who">🤖 ' + esc(t('aiBadge')) + '</span>' : '') + '<span>' + esc(fmtTime(m.greet ? Date.now() : m.ts)) + '</span>';
     if (m.seq) html += '<button type="button" class="listen" data-listen="' + esc(m.seq) + '" aria-label="' + esc(t('listen')) + '">' + esc(t('listen')) + '</button>';
     html += '</div>';
     return html;
@@ -2361,7 +2396,7 @@
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20270101b"></script>
-<script defer src="/config/se-lounge.js?v=20270101g"></script>
+<script defer src="/config/se-lounge.js?v=20270101h"></script>
 <script defer src="/config/se-grandopen.js?v=20270101a"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>

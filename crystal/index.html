@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101a">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101e"></script>
+<script src="/crystal/crystal-i18n.js?v=20270101f"></script>
 <script>
 /* PWA (2026-12-27 · 2026-12-30 v2) — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록
    버전을 붙인 서비스 워커를 등록(updateViaCache:'none')하고, 새 워커가 제어를 넘겨받으면 한 번 새로고침한다 */
@@ -548,6 +548,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .m-ico .ic{ width: 28px; height: 28px; }
   .mcard h3{ font-size: 18px; font-weight: 800; margin: 4px 0 6px; letter-spacing: -.01em; }
   .m-sub{ font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 0 0 12px; word-break: keep-all; }
+  .m-keep{ font-size: 12.5px; font-weight: 800; color: var(--ink); background: rgba(16,120,70,.10); border: 1px solid rgba(16,120,70,.22); border-radius: 12px; padding: 8px 10px; line-height: 1.45; margin: -4px 0 12px; word-break: keep-all; }
   .linkbox{ background: var(--code-bg); border-radius: 14px; padding: 10px 12px; text-align: start; margin-bottom: 10px; }
   .lb-lbl{ display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; }
   .linkbox code, .qr-url{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--ink); word-break: break-all; display: block; }
@@ -1215,10 +1216,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="stat-vat" data-i18n="statVat">부가세 포함 · 결제 총액: 11,000원 (공급가 10,000원 + 부가세 1,000원)</p>
     <!-- ══ 2027-01-01 · 뮤즈 84%→90% (긴급 정정) — 같은 버튼 줄: 해외 Global Pay + 국내 네이버페이 11,000원 즉시 결제(실제 스마트스토어 상품 13978434789 · 가짜 PG 0 · 15개국어) ══ -->
     <div class="stat-btns" id="crystalStatBtns">
-      <a class="stat-vip" href="https://www.paypal.com/ncp/payment/8G6RLEG6UMGJ8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay ($8 · Card/PayPal)</a>
+      <a class="stat-vip" href="https://www.paypal.com/ncp/payment/8G6RLEG6UMGJ8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay $8 · 카드 · PayPal · Apple Pay</a>
       <a class="stat-krw" id="crystalBuyKrw" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer" data-i18n="crystalBuyKrw">🛒 네이버페이 11,000원 즉시 결제하기 →</a>
     </div>
-    <p class="stat-gpay-en">Preview free · No auto-billing · Card · PayPal</p>
+    <p class="stat-gpay-en">Preview free · No auto-billing · Card · PayPal · Apple Pay</p>
     <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
   </section>
   <h1 class="sr-only" data-i18n="docTitle">크리스탈 완전체 · 링크허브</h1>
@@ -1320,11 +1321,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   <!-- ══ ✨ 왜 1만 원 크리스탈 명함인가요? — 핵심 장점 안내서 (2026-12-28 · 15개국어) ══ -->
   <details class="why why-fold" id="whyCard">
-    <summary class="why-hd"><span class="why-dot" aria-hidden="true"></span><span class="why-k" id="whyTitle" data-i18n="whyTitle">✨ 왜 1만 원 크리스탈 명함인가요?</span><span class="why-chev" aria-hidden="true">▾</span></summary>
+    <summary class="why-hd"><span class="why-dot" aria-hidden="true"></span><span class="why-k" id="whyTitle" data-i18n="whyTitle">✨ 왜 11,000원 크리스탈 명함인가요?</span><span class="why-chev" aria-hidden="true">▾</span></summary>
     <ul class="why-list">
       <li class="why-it">
         <b class="why-t" data-i18n="why1t">🌐 도메인·서버 유지비 평생 0원</b>
-        <p class="why-d" data-i18n="why1d">1만 원 한 번으로 평생 — 도메인·호스팅비 0원</p>
+        <p class="why-d" data-i18n="why1d">11,000원 한 번으로 평생 — 도메인·호스팅비 0원</p>
       </li>
       <li class="why-it">
         <b class="why-t" data-i18n="why2t">🚀 카톡·문자 전송 영업의 강력한 무기</b>
@@ -1338,7 +1339,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <details class="se-more why-more">
       <summary data-i18n="moreSee">자세히 보기</summary>
       <div class="se-more-body">
-        <p data-i18n="why1dFull">매년 나가는 도메인비·호스팅비 없이 1만 원 한 번으로 평생 쓰는 나만의 15개국어 3D 미니 홈페이지!</p>
+        <p data-i18n="why1dFull">매년 나가는 도메인비·호스팅비 없이 11,000원 한 번으로 평생 쓰는 나만의 15개국어 3D 미니 홈페이지!</p>
         <p data-i18n="why2dFull">링크 하나만 보내면 고객이 3D 화면·내 연락처·8개 링크·동영상까지 1초 만에 확인하고 저장!</p>
         <p data-i18n="why3dFull">외국인 고객에게도 내 명함이 그 나라 말로 바로 열리고, 폰 바탕화면에 앱처럼 쏙!</p>
       </div>
@@ -1615,6 +1616,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     </div>
     <h3 id="resTitle" data-i18n="resTitle"></h3>
     <p class="m-sub" data-i18n="resSub"></p>
+    <p class="m-keep" data-i18n="linkKeep">제작 완료된 명함 링크는 계속 유지됩니다</p>
     <div class="linkbox"><span class="lb-lbl" data-i18n="linkboxLbl"></span><code id="resUrl" class="notranslate" translate="no"></code></div>
     <div class="m-btns">
       <button type="button" class="btn-solid" id="resCopy" data-i18n="copyLink"></button>
@@ -1715,8 +1717,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="pay-ref" id="payRef" hidden></p>
     <p class="pay-link" data-i18n="priceLinkNote">총 11,000원(부가세 포함) · 공급가 10,000원 + 부가세 1,000원</p>
     <a class="pay-store-btn" id="payStoreBtn" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore"></a>
-    <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/8G6RLEG6UMGJ8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay ($8 · Card/PayPal)</a>
-    <p class="pay-gpay-en">Preview free · No auto-billing · Card · PayPal</p>
+    <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/8G6RLEG6UMGJ8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay $8 · 카드 · PayPal · Apple Pay</a>
+    <p class="pay-gpay-en">Preview free · No auto-billing · Card · PayPal · Apple Pay</p>
     <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 열림 -->
     <div class="pay-code" id="payCodeBox" hidden>
       <label class="pay-code-lb" for="payOrderNo" data-i18n="payCodeLabel"></label>
@@ -3748,7 +3750,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20270101b"></script>
-<script defer src="/config/se-lounge.js?v=20270101g"></script>
+<script defer src="/config/se-lounge.js?v=20270101h"></script>
 <script defer src="/config/se-grandopen.js?v=20270101a"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <script defer src="/config/se-comments.js?v=20270101b"></script>
