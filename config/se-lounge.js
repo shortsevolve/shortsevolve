@@ -82,40 +82,40 @@
 
   /* 정문(/) 상단 연말 행사 1줄 배너 — /friends/ 연결 (15개국어) */
   var HOME_BANNER = {
-    ko: '🎉 2027 새해 그랜드 오픈 · 미리보기 무료 · 에볼브 톡 1개월 무료(암호 「친구」) · 선착순 100명 · 1월 7일까지 →',
-    en: '🎉 2027 New Year Grand Opening · Free preview · Evolve Talk 1 month free (codeword 「친구」) · First 100 · until Jan 7 →',
-    ja: '🎉 2027 新年グランドオープン · プレビュー無料 · エボルブ トーク1か月無料（合言葉「친구」）· 先着100名 · 1月7日まで →',
-    zh: '🎉 2027 新年盛大开业 · 免费预览 · Evolve Talk 免费1个月（暗号「친구」）· 前100名 · 截至1月7日 →',
-    es: '🎉 Gran apertura de Año Nuevo 2027 · Vista previa gratis · Evolve Talk 1 mes gratis (clave 「친구」) · Primeros 100 · hasta el 7 de enero →',
-    fr: '🎉 Grande ouverture du Nouvel An 2027 · Aperçu gratuit · Evolve Talk 1 mois offert (code 「친구」) · 100 premiers · jusqu’au 7 janvier →',
-    hi: '🎉 2027 नववर्ष ग्रैंड ओपनिंग · मुफ़्त प्रीव्यू · इवॉल्व टॉक 1 महीना मुफ़्त (कोडवर्ड 「친구」) · पहले 100 · 7 जनवरी तक →',
-    de: '🎉 Grand Opening zum neuen Jahr 2027 · Kostenlose Vorschau · Evolve Talk 1 Monat gratis (Kennwort 「친구」) · Erste 100 · bis 7. Januar →',
-    ar: '🎉 الافتتاح الكبير للعام الجديد 2027 · معاينة مجانية · إيفولف توك شهر مجانًا (الرمز 「친구」) · أول 100 · حتى 7 يناير →',
-    pt: '🎉 Grande abertura de Ano Novo 2027 · Prévia grátis · Evolve Talk 1 mês grátis (senha 「친구」) · Primeiros 100 · até 7 de janeiro →',
-    it: '🎉 Grande apertura di Capodanno 2027 · Anteprima gratuita · Evolve Talk 1 mese gratis (codice 「친구」) · Primi 100 · fino al 7 gennaio →',
-    th: '🎉 เปิดตัวใหญ่ปีใหม่ 2027 · ดูตัวอย่างฟรี · Evolve Talk ฟรี 1 เดือน (รหัส 「친구」) · 100 คนแรก · ถึง 7 ม.ค. →',
-    id: '🎉 Grand Opening Tahun Baru 2027 · Pratinjau gratis · Evolve Talk gratis 1 bulan (kode 「친구」) · 100 pertama · hingga 7 Jan →',
-    vi: '🎉 Khai trương lớn đầu năm 2027 · Xem trước miễn phí · Evolve Talk miễn phí 1 tháng (mật danh 「친구」) · 100 người đầu · đến 7/1 →',
-    nl: '🎉 Nieuwjaars Grand Opening 2027 · Gratis voorbeeld · Evolve Talk 1 maand gratis (wachtwoord 「친구」) · Eerste 100 · tot 7 januari →'
+    ko: '🎉 2027 새해 그랜드 오픈 · 미리보기 무료\n선착순 100명 · 1월 7일까지 →',
+    en: '🎉 2027 Grand Opening · Free preview\nFirst 100 · until Jan 7 →',
+    ja: '🎉 2027 新年グランドオープン · プレビュー無料\n先着100名 · 1月7日まで →',
+    zh: '🎉 2027 新年盛大开业 · 免费预览\n前100名 · 截至1月7日 →',
+    es: '🎉 Gran apertura 2027 · Vista previa gratis\nPrimeros 100 · hasta 7 ene →',
+    fr: '🎉 Grande ouverture 2027 · Aperçu gratuit\n100 premiers · jusqu’au 7 janv. →',
+    hi: '🎉 2027 नववर्ष ग्रैंड ओपनिंग · मुफ़्त प्रीव्यू\nपहले 100 · 7 जनवरी तक →',
+    de: '🎉 Grand Opening 2027 · Kostenlose Vorschau\nErste 100 · bis 7. Januar →',
+    ar: '🎉 الافتتاح الكبير 2027 · معاينة مجانية\nأول 100 · حتى 7 يناير →',
+    pt: '🎉 Grande abertura 2027 · Prévia grátis\nPrimeiros 100 · até 7 de jan. →',
+    it: '🎉 Grande apertura 2027 · Anteprima gratis\nPrimi 100 · fino al 7 gennaio →',
+    th: '🎉 เปิดตัวใหญ่ปีใหม่ 2027 · ดูตัวอย่างฟรี\n100 คนแรก · ถึง 7 ม.ค. →',
+    id: '🎉 Grand Opening 2027 · Pratinjau gratis\n100 pertama · hingga 7 Jan →',
+    vi: '🎉 Khai trương 2027 · Xem trước miễn phí\n100 suất đầu · đến 7/1 →',
+    nl: '🎉 Grand Opening 2027 · Gratis voorbeeld\nEerste 100 · tot 7 jan. →'
   };
 
   /* 2026-12-31 · 뮤즈 P0 3차 — /crystal/ · /talk/ · /logo/ 첫 화면 상단 얇은 0원 행사 배너 (15개국어) */
   var PAGE_BANNER = {
-    ko: '🎉 2027 새해 그랜드 오픈 · 미리보기 무료 · 에볼브 톡 1개월 무료(암호 「친구」) · 선착순 100명 · 1월 7일까지 →',
-    en: '🎉 2027 New Year Grand Opening · Free preview · Evolve Talk 1 month free (codeword 「친구」) · First 100 · until Jan 7 →',
-    ja: '🎉 2027 新年グランドオープン · プレビュー無料 · エボルブ トーク1か月無料（合言葉「친구」）· 先着100名 · 1月7日まで →',
-    zh: '🎉 2027 新年盛大开业 · 免费预览 · Evolve Talk 免费1个月（暗号「친구」）· 前100名 · 截至1月7日 →',
-    es: '🎉 Gran apertura de Año Nuevo 2027 · Vista previa gratis · Evolve Talk 1 mes gratis (clave 「친구」) · Primeros 100 · hasta el 7 de enero →',
-    fr: '🎉 Grande ouverture du Nouvel An 2027 · Aperçu gratuit · Evolve Talk 1 mois offert (code 「친구」) · 100 premiers · jusqu’au 7 janvier →',
-    hi: '🎉 2027 नववर्ष ग्रैंड ओपनिंग · मुफ़्त प्रीव्यू · इवॉल्व टॉक 1 महीना मुफ़्त (कोडवर्ड 「친구」) · पहले 100 · 7 जनवरी तक →',
-    de: '🎉 Grand Opening zum neuen Jahr 2027 · Kostenlose Vorschau · Evolve Talk 1 Monat gratis (Kennwort 「친구」) · Erste 100 · bis 7. Januar →',
-    ar: '🎉 الافتتاح الكبير للعام الجديد 2027 · معاينة مجانية · إيفولف توك شهر مجانًا (الرمز 「친구」) · أول 100 · حتى 7 يناير →',
-    pt: '🎉 Grande abertura de Ano Novo 2027 · Prévia grátis · Evolve Talk 1 mês grátis (senha 「친구」) · Primeiros 100 · até 7 de janeiro →',
-    it: '🎉 Grande apertura di Capodanno 2027 · Anteprima gratuita · Evolve Talk 1 mese gratis (codice 「친구」) · Primi 100 · fino al 7 gennaio →',
-    th: '🎉 เปิดตัวใหญ่ปีใหม่ 2027 · ดูตัวอย่างฟรี · Evolve Talk ฟรี 1 เดือน (รหัส 「친구」) · 100 คนแรก · ถึง 7 ม.ค. →',
-    id: '🎉 Grand Opening Tahun Baru 2027 · Pratinjau gratis · Evolve Talk gratis 1 bulan (kode 「친구」) · 100 pertama · hingga 7 Jan →',
-    vi: '🎉 Khai trương lớn đầu năm 2027 · Xem trước miễn phí · Evolve Talk miễn phí 1 tháng (mật danh 「친구」) · 100 người đầu · đến 7/1 →',
-    nl: '🎉 Nieuwjaars Grand Opening 2027 · Gratis voorbeeld · Evolve Talk 1 maand gratis (wachtwoord 「친구」) · Eerste 100 · tot 7 januari →'
+    ko: '🎉 2027 새해 그랜드 오픈 · 미리보기 무료\n선착순 100명 · 1월 7일까지 →',
+    en: '🎉 2027 Grand Opening · Free preview\nFirst 100 · until Jan 7 →',
+    ja: '🎉 2027 新年グランドオープン · プレビュー無料\n先着100名 · 1月7日まで →',
+    zh: '🎉 2027 新年盛大开业 · 免费预览\n前100名 · 截至1月7日 →',
+    es: '🎉 Gran apertura 2027 · Vista previa gratis\nPrimeros 100 · hasta 7 ene →',
+    fr: '🎉 Grande ouverture 2027 · Aperçu gratuit\n100 premiers · jusqu’au 7 janv. →',
+    hi: '🎉 2027 नववर्ष ग्रैंड ओपनिंग · मुफ़्त प्रीव्यू\nपहले 100 · 7 जनवरी तक →',
+    de: '🎉 Grand Opening 2027 · Kostenlose Vorschau\nErste 100 · bis 7. Januar →',
+    ar: '🎉 الافتتاح الكبير 2027 · معاينة مجانية\nأول 100 · حتى 7 يناير →',
+    pt: '🎉 Grande abertura 2027 · Prévia grátis\nPrimeiros 100 · até 7 de jan. →',
+    it: '🎉 Grande apertura 2027 · Anteprima gratis\nPrimi 100 · fino al 7 gennaio →',
+    th: '🎉 เปิดตัวใหญ่ปีใหม่ 2027 · ดูตัวอย่างฟรี\n100 คนแรก · ถึง 7 ม.ค. →',
+    id: '🎉 Grand Opening 2027 · Pratinjau gratis\n100 pertama · hingga 7 Jan →',
+    vi: '🎉 Khai trương 2027 · Xem trước miễn phí\n100 suất đầu · đến 7/1 →',
+    nl: '🎉 Grand Opening 2027 · Gratis voorbeeld\nEerste 100 · tot 7 jan. →'
   };
 
   var EMO = { crystal: '💎', talk: '💬', logo: '✨', friends: '🎁', check: '🔎', deals: '🤝', view: '🗂️' };
@@ -207,14 +207,15 @@
     'html[lang] body .thpill{padding:4px 9px !important;gap:8px !important}',
     'html[lang] body .thpill .thbtn.thbtn:focus-visible,html[lang] body .tswatch.tswatch:focus-visible{outline-offset:1px !important}',
     /* ── 정문(/) 연말 행사 1줄 배너 ── */
-    '.sel-hbanner{display:block;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#FFF3CE,#FFE29A);color:#5B4408;font:800 13px/1.45 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;text-decoration:none;text-align:center;word-break:keep-all;box-shadow:0 6px 18px rgba(120,90,10,.16);border:1px solid rgba(190,150,40,.35)}',
+    '.sel-hbanner{display:block;margin:0 0 12px;padding:8px 14px;border-radius:16px;background:linear-gradient(135deg,#FFF3CE,#FFE29A);color:#5B4408;font:800 12.5px/1.45 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;text-align:center;white-space:pre-line;word-break:keep-all;box-shadow:0 4px 12px rgba(120,90,10,.14);border:1px solid rgba(190,150,40,.35)}',
     '.sel-hbanner:active{transform:scale(.99)}',
     /* ── 2026-12-31 · 뮤즈 P0 3차 — /crystal/ · /talk/ · /logo/ 첫 화면 상단 얇은 0원 행사 배너 ── */
-    '.sel-pbanner{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0 0 8px;padding:8px 14px;border-radius:16px;background:linear-gradient(135deg,#FFF3CE,#FFE29A);color:#5B4408;font:800 12px/1.4 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;text-decoration:none;text-align:center;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;box-shadow:0 4px 12px rgba(120,90,10,.16);border:1px solid rgba(190,150,40,.42)}',
+    '.sel-pbanner{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0 0 8px;padding:8px 14px;border-radius:16px;background:linear-gradient(135deg,#FFF3CE,#FFE29A);color:#5B4408;font:800 12px/1.45 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;text-align:center;white-space:pre-line;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:break-word;box-shadow:0 4px 12px rgba(120,90,10,.14);border:1px solid rgba(190,150,40,.42)}',
     '.sel-pbanner:active{transform:scale(.99)}',
     'main.wrap > .sel-pbanner{margin:8px 12px 2px;width:calc(100% - 24px)}',
     '#app > .sel-pbanner{margin:6px auto 4px;width:calc(100% - 20px);flex:0 0 auto}',
     'html[dir="rtl"] .sel-pbanner{direction:rtl}',
+    '@media (max-width:374px){ .sel-pbanner{font-size:11px;padding:7px 12px} .sel-hbanner{font-size:11.5px;padding:7px 12px} }',
     /* 한 화면(풀스크린) 명함 모드에서는 100dvh 정렬을 지키기 위해 배너를 접는다 */
     'html[data-layout="full"] .sel-pbanner{display:none !important}',
     /* 별이 패널을 열면 40px 구슬 위로 패널을 올린다 — 구슬이 보내기 버튼을 가리지 않게 */

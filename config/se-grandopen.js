@@ -12,21 +12,21 @@
   var API = 'https://se-chatbot-ai.shortsevolve-ai.workers.dev/stats/grand-open';
   var LANGS = ['ko','en','ja','zh','es','fr','hi','de','ar','pt','it','th','id','vi','nl'];
   var BANNER = {
-  "ko": "🎉 2027 새해 그랜드 오픈 · 미리보기 무료 · 에볼브 톡 1개월 무료(지인 초대 암호 보유 시) · 선착순 100명 중 {n}명 남음 · 1월 7일까지 →",
-  "en": "🎉 2027 New Year Grand Opening · Free preview · Evolve Talk 1 month free (with a friend's invite code) · First 100 — {n} spots left · until Jan 7 →",
-  "ja": "🎉 2027 新年グランドオープン · プレビュー無料 · エボルブ トーク1か月無料（友人からの招待コードをお持ちの場合）· 先着100名 残り{n}名 · 1月7日まで →",
-  "zh": "🎉 2027 新年盛大开业 · 免费预览 · Evolve Talk 免费1个月（持好友邀请码）· 前100名 剩余{n}名 · 截至1月7日 →",
-  "es": "🎉 Gran apertura de Año Nuevo 2027 · Vista previa gratis · Evolve Talk 1 mes gratis (con código de invitación de un amigo) · Primeros 100 — quedan {n} lugares · hasta el 7 de enero →",
-  "fr": "🎉 Grande ouverture du Nouvel An 2027 · Aperçu gratuit · Evolve Talk 1 mois offert (avec un code d’invitation d’un ami) · 100 premiers — {n} places restantes · jusqu’au 7 janvier →",
-  "hi": "🎉 2027 नववर्ष ग्रैंड ओपनिंग · मुफ़्त प्रीव्यू · इवॉल्व टॉक 1 महीना मुफ़्त (मित्र के आमंत्रण कोड के साथ) · पहले 100 में {n} स्थान शेष · 7 जनवरी तक →",
-  "de": "🎉 Grand Opening zum neuen Jahr 2027 · Kostenlose Vorschau · Evolve Talk 1 Monat gratis (mit Einladungscode von einem Freund) · Erste 100 — noch {n} Plätze · bis 7. Januar →",
-  "ar": "🎉 الافتتاح الكبير للعام الجديد 2027 · معاينة مجانية · إيفولف توك شهر مجانًا (برمز دعوة من صديق) · أول 100 — بقيت {n} أماكن · حتى 7 يناير →",
-  "pt": "🎉 Grande abertura de Ano Novo 2027 · Prévia grátis · Evolve Talk 1 mês grátis (com código de convite de um amigo) · Primeiros 100 — restam {n} vagas · até 7 de janeiro →",
-  "it": "🎉 Grande apertura di Capodanno 2027 · Anteprima gratuita · Evolve Talk 1 mese gratis (con codice invito di un amico) · Primi 100 — restano {n} posti · fino al 7 gennaio →",
-  "th": "🎉 เปิดตัวใหญ่ปีใหม่ 2027 · ดูตัวอย่างฟรี · Evolve Talk ฟรี 1 เดือน (เมื่อมีรหัสเชิญจากเพื่อน) · 100 คนแรก เหลือ {n} ที่ · ถึง 7 ม.ค. →",
-  "id": "🎉 Grand Opening Tahun Baru 2027 · Pratinjau gratis · Evolve Talk gratis 1 bulan (dengan kode undangan teman) · 100 pertama — sisa {n} tempat · hingga 7 Jan →",
-  "vi": "🎉 Khai trương lớn đầu năm 2027 · Xem trước miễn phí · Evolve Talk miễn phí 1 tháng (với mã mời của bạn bè) · 100 suất đầu — còn {n} suất · đến 7/1 →",
-  "nl": "🎉 Nieuwjaars Grand Opening 2027 · Gratis voorbeeld · Evolve Talk 1 maand gratis (met uitnodigingscode van een vriend) · Eerste 100 — nog {n} plekken · tot 7 januari →"
+  "ko": "🎉 2027 새해 그랜드 오픈 · 미리보기 무료\n선착순 100명 중 {n}명 남음 · 1월 7일까지 →",
+  "en": "🎉 2027 Grand Opening · Free preview\nFirst 100 — {n} spots left · until Jan 7 →",
+  "ja": "🎉 2027 新年グランドオープン · プレビュー無料\n先着100名 残り{n}名 · 1月7日まで →",
+  "zh": "🎉 2027 新年盛大开业 · 免费预览\n前100名 剩余{n}名 · 截至1月7日 →",
+  "es": "🎉 Gran apertura 2027 · Vista previa gratis\nPrimeros 100 — quedan {n} · hasta 7 ene →",
+  "fr": "🎉 Grande ouverture 2027 · Aperçu gratuit\n100 premiers — {n} places · jusqu’au 7 janv. →",
+  "hi": "🎉 2027 नववर्ष ग्रैंड ओपनिंग · मुफ़्त प्रीव्यू\nपहले 100 में {n} स्थान शेष · 7 जनवरी तक →",
+  "de": "🎉 Grand Opening 2027 · Kostenlose Vorschau\nErste 100 — noch {n} Plätze · bis 7. Januar →",
+  "ar": "🎉 الافتتاح الكبير 2027 · معاينة مجانية\nأول 100 — بقيت {n} أماكن · حتى 7 يناير →",
+  "pt": "🎉 Grande abertura 2027 · Prévia grátis\nPrimeiros 100 — restam {n} · até 7 de jan. →",
+  "it": "🎉 Grande apertura 2027 · Anteprima gratis\nPrimi 100 — restano {n} · fino al 7 gennaio →",
+  "th": "🎉 เปิดตัวใหญ่ปีใหม่ 2027 · ดูตัวอย่างฟรี\n100 คนแรก เหลือ {n} ที่ · ถึง 7 ม.ค. →",
+  "id": "🎉 Grand Opening 2027 · Pratinjau gratis\n100 pertama — sisa {n} · hingga 7 Jan →",
+  "vi": "🎉 Khai trương 2027 · Xem trước miễn phí\n100 suất đầu — còn {n} · đến 7/1 →",
+  "nl": "🎉 Grand Opening 2027 · Gratis voorbeeld\nEerste 100 — nog {n} plekken · tot 7 jan. →"
 };
   var H1 = {
   "ko": "2027 새해 그랜드 오픈 — 미리보기 무료 · 선착순 100명 중 {n}명 남음 · 1월 7일까지",

@@ -492,8 +492,9 @@
   .fr-show-note{margin:9px 2px 0; font-size:10.5px; line-height:1.45; font-weight:650; color:var(--se-faint,#5D6D67); text-align:center; word-break:keep-all;}
   .fr-show-msg{margin:6px 0 0; text-align:center;}
   /* ══ 2027-01-01 · 뮤즈 94 P1 — /friends/ 최상단 🎉 그랜드 오픈 배너 (/, /crystal/, /talk/, /logo/ 와 동일 · 정적 CSS 선반영으로 CLS 0 · 줄바꿈 허용 · 말줄임 0) ══ */
-  body > .sel-pbanner{ position: relative; z-index: 41; display: block; box-sizing: border-box; margin: 6px auto 4px; width: calc(100% - 20px); max-width: 560px; padding: 8px 14px; border-radius: 16px; background: linear-gradient(135deg,#FFF3CE,#FFE29A); color: #5B4408; font: 800 12px/1.4 'Pretendard Gate','Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif; text-decoration: none; text-align: center; white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; box-shadow: 0 4px 12px rgba(120,90,10,.16); border: 1px solid rgba(190,150,40,.42); }
+  body > .sel-pbanner{ position: relative; z-index: 41; display: block; box-sizing: border-box; margin: 6px auto 4px; width: calc(100% - 20px); max-width: 560px; padding: 8px 14px; border-radius: 16px; background: linear-gradient(135deg,#FFF3CE,#FFE29A); color: #5B4408; font: 800 12px/1.45 'Pretendard Gate','Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif; letter-spacing: -.01em; text-decoration: none; text-align: center; white-space: pre-line; overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: break-word; box-shadow: 0 4px 12px rgba(120,90,10,.14); border: 1px solid rgba(190,150,40,.42); }
   body > .sel-pbanner:active{ transform: scale(.99); }
+  @media (max-width:374px){ body > .sel-pbanner{ font-size: 11px; padding: 7px 12px; } }
   html[dir="rtl"] body > .sel-pbanner{ direction: rtl; }
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20270101a">
@@ -501,7 +502,8 @@
 </head>
 <body>
 <!-- ══ 2027-01-01 · 뮤즈 94 P1 — 상단 🎉 그랜드 오픈 배너 복원 (다른 4페이지와 동일 · 실수 카운터 se-grandopen 이 덧입힘 · data-go-keep 로 진입 직후 즉시 표시) ══ -->
-<a class="sel-pbanner" id="selPageBanner" href="#goPaid" data-go-keep="1">🎉 2027 새해 그랜드 오픈 · 미리보기 무료 · 에볼브 톡 1개월 무료(암호 「친구」) · 선착순 100명 · 1월 7일까지 →</a>
+<a class="sel-pbanner" id="selPageBanner" href="#goPaid" data-go-keep="1">🎉 2027 새해 그랜드 오픈 · 미리보기 무료
+선착순 100명 · 1월 7일까지 →</a>
 
 <header class="fr-head" id="frHead">
   <a class="fr-brand" href="/"><span class="fr-mk">SE</span><span class="fr-bn"><span class="notranslate" translate="no">SHORTS EVOLVE</span></span></a>
@@ -1697,8 +1699,8 @@
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20270101d"></script>
-<script defer src="/config/se-lounge.js?v=20270101h"></script>
-<script defer src="/config/se-grandopen.js?v=20270101b"></script>
+<script defer src="/config/se-lounge.js?v=20270102c"></script>
+<script defer src="/config/se-grandopen.js?v=20270102b"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 </body>
 </html>
