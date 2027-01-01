@@ -498,6 +498,13 @@
     .lgb{font-size:13.5px;}
   }
   /* ══ 2027-01-01 · 뮤즈 P1-3 — 상단 Global Pay 옆 네이버페이(스마트스토어) 즉시 결제 + 완성 사례(실제 사진 · 가짜 후기·별점 0건) ══ */
+  /* ══ 2027-01-01 · 뮤즈 14:13 — 첫 화면(스크롤 전 · 390×844) 최상단 직접 결제 2버튼: 네이버페이 월 10,780원 즉시 결제 · Global Pay $8/월 ══ */
+  .paytop{flex:0 0 auto;display:flex;flex-direction:column;gap:3px;padding:4px 12px 5px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .paytop a{display:flex;align-items:center;justify-content:center;min-height:36px;padding:3px 12px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:850;line-height:1.25;text-decoration:none;text-align:center;word-break:keep-all;box-sizing:border-box}
+  .paytop .paytop-store{border:1.5px solid #03C75A;background:#E9FBF1;color:#06703A}
+  .paytop .paytop-gpay{border:1.5px solid #6BB6E8;background:#F3F9FF;color:#0B5FA5}
+  .paytop a:active{transform:scale(.98)}
+  html[data-client] .paytop{display:none !important}
   .paybar-gpays{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:6px;width:100%;max-width:420px;margin-top:2px}
   .paybar-gpays .paybar-gpay{margin-top:0;flex:1 1 auto;min-width:0}
   .paybar-store{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:4px 12px;border-radius:999px;border:1.5px solid #03C75A;background:#E9FBF1;color:#06703A;font-family:inherit;font-size:12px;font-weight:850;line-height:1.25;text-decoration:none;text-align:center;word-break:keep-all;flex:1 1 auto;min-width:0}
@@ -573,6 +580,12 @@
     <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
   </section>
 
+  <!-- ══ 2027-01-01 · 뮤즈 14:13 — 첫 화면(스크롤 전 390×844) 바로 보이는 직접 결제 2버튼: 네이버페이 월 10,780원 즉시 결제(13978442383) · Global Pay $8/월 ══ -->
+  <div class="paytop" id="payTop">
+    <a class="paytop-store" id="payTopStore" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo">🛒 네이버페이 월 10,780원 즉시 결제하기 →</a>
+    <a class="paytop-gpay" id="payTopGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay $8/월 · 카드 · PayPal · Apple Pay</a>
+  </div>
+
   <!-- 채팅 화면 (손님·사장님 공용) -->
   <section class="chat" id="chatView" hidden>
     <!-- ══ 2026-12-31 · 뮤즈 P0 — 첫 화면 상단 1줄 가치 제안 + 무료/유료 한 줄 ══ -->
@@ -617,10 +630,6 @@
     <div class="paybar" id="payBar" hidden>
       <button type="button" class="paybar-btn" id="payBarBtn" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</button>
       <button type="button" class="paybar-paid" id="payBarPaid" data-i18n="payBarPaid">유료로 시작하기 · 월 10,780원 (부가세 포함)</button>
-      <div class="paybar-gpays" id="payBarGpays">
-        <a class="paybar-gpay" id="payBarGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay $8/월 · 카드 · PayPal · Apple Pay</a>
-        <a class="paybar-store" id="payBarStore" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo">🛒 네이버페이 월 10,780원 즉시 결제하기 →</a>
-      </div>
       <p class="paybar-gpay-en" data-i18n="gpayAlt">미리보기 무료 · 자동결제 없음 · 카드 · PayPal · Apple Pay</p>
       <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
     </div>
@@ -1060,7 +1069,8 @@
   function updatePayUi() {
     var bar = $('payBar'), hint = $('payHint'), vbar = $('vipBar');
     if (!bar) return;
-    if (CLIENT) { bar.hidden = true; if (hint) hint.hidden = true; if (vbar) vbar.hidden = true; return; }  /* 고객사 모드: 쇼츠 에볼브 결제 배너 0 */
+    var ptop = $('payTop');
+    if (CLIENT) { bar.hidden = true; if (hint) hint.hidden = true; if (vbar) vbar.hidden = true; if (ptop) ptop.hidden = true; return; }  /* 고객사 모드: 쇼츠 에볼브 결제 배너 0 */
     var vipMode = (S.role !== 'owner') && friendVipNow();
     if (vbar) {
       vbar.hidden = !vipMode;
@@ -1069,6 +1079,7 @@
     }
     var trial = (S.role !== 'owner') && !$('chatView').hidden && !livePaid() && !vipMode;
     bar.hidden = !trial;
+    if (ptop) ptop.hidden = !trial;
     if (!trial && hint) hint.hidden = true;
     else if (trial) maybeShowPayHint();
     paintFriendVipCta();
@@ -1506,7 +1517,7 @@
     if (!box || S.role === 'owner') return null;
     var old = box.querySelector('.' + GHOST_CLASS);
     if (old) return old;
-    var g = GREET0[UI] || GREET0.ko;
+    var g = GREET0[UI] || (UI === 'ko' ? GREET0.ko : GREET0.en);
     var ghost = { from: 'ai', source_lang: UI, original_text: g, target_lang: 'ko', translated_text: '', translated: true, ts: Date.now(), greet: true };
     var el = buildMsgEl(ghost);
     el.classList.add(GHOST_CLASS);
@@ -2306,7 +2317,8 @@
   if ($('payBarPaid')) $('payBarPaid').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', lang: UI }); openPay(); });
   if ($('payGo')) $('payGo').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', lang: UI }); });
   if ($('payGlobal')) $('payGlobal').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', method: 'global_pay', lang: UI }); });
-  if ($('payBarGlobal')) $('payBarGlobal').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', method: 'global_pay', lang: UI }); });
+  if ($('payTopGlobal')) $('payTopGlobal').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', method: 'global_pay', lang: UI }); });
+  if ($('payTopStore')) $('payTopStore').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', method: 'naver_store', lang: UI }); });
   $('vipBarBtn').addEventListener('click', openFriendVipDone);  /* 🎁 친구 VIP 상단 안내 바 → 완료 화면(링크 2종) 바로 */
   if ($('cmpCta')) $('cmpCta').addEventListener('click', goFreeTalkStart);
   if ($('cmpPaid')) $('cmpPaid').addEventListener('click', function () { funnelOnce('paid_click', { product: 'talk', lang: UI }); openPay(); });
@@ -2399,6 +2411,12 @@
     var saved = readSession();
     /* 🏪 ?brand= 로 들어왔는데 저장 세션이 다른 이름(또는 이름 없음)이면 — 새 이름으로 새 방을 시작한다 (2026-12-29 · #133085) */
     if (saved && BRAND && (saved.brand || '') !== BRAND) { clearSession(); saved = null; }
+    /* ══ 2027-01-01 · 뮤즈 14:13 — ?lang=en 등 다른 언어로 다시 들어오면 옛 언어 방(한국어 인사말)을 재사용하지 않고, 그 언어로 새 방을 연다(한글 누출 0) ══ */
+    if (saved) {
+      var qLangNow = String(params.get('lang') || '').toLowerCase().split('-')[0];
+      var wantLang = (LANGS.indexOf(qLangNow) > -1) ? qLangNow : UI;
+      if ((saved.lang || 'ko') !== wantLang) { clearSession(); saved = null; }
+    }
     if (saved) {
       S.roomId = saved.roomId; S.token = saved.token; S.role = 'customer'; S.autoResumed = true;
       S.ownerUrl = DEMO ? (saved.ownerUrl || '') : '';
