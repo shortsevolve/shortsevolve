@@ -24,7 +24,7 @@
 <link rel="canonical" href="https://shortsevolve.com/talk/">
 <meta property="og:url" content="https://shortsevolve.com/talk/">
 <meta property="og:type" content="website">
-<meta name="description" content="에볼브 톡 — 사장님은 편히 주무셔도 됩니다. 24시간 밤새 일하는 자동 안내원이 15개국어로 다 응대하고, 필요하실 때만 버튼 하나로 한국어로 끼어드실 수 있습니다. 말하기·듣기·QR · 월 10,780원(부가세 포함) · 납품 후 7일 이내 무료 수정 · 100% 환불 가능.">
+<meta name="description" content="에볼브 톡 — 사장님은 편히 주무셔도 됩니다. 24시간 밤새 일하는 자동 안내원이 15개국어로 다 응대하고, 필요하실 때만 버튼 하나로 한국어로 끼어드실 수 있습니다. 말하기·듣기·QR · 월 9,800원(부가세 별도) · 결제 시 부가세 포함 10,780원 · 원할 때 한 달씩 연장 · 납품 후 7일 이내 무료 수정 · 100% 환불 가능.">
 <title>에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅</title>
 
 <!-- PWA · 폰 홈 화면에 앱처럼 깔기 (Evolve Talk) -->
@@ -534,6 +534,18 @@
   .tk-ask-count{margin:8px 0 0;font-size:10.5px;line-height:1.45;font-weight:750;color:var(--muted);text-align:center;word-break:keep-all}
   .tk-ask-count:empty{display:none}
   #talkComments{scroll-margin-top:14px}
+  /* ══ 2027-01-01 · 실폰 7대 결함 수리(#3 별이 겹침 · #5 상단 고정 다이어트) ══ */
+  /* #5 — 맨 위 노란 배너 · 머리글 · 4색 테마 구슬 · 결제 2버튼을 채팅 스크롤 통(#chatView) 안으로 옮겨
+     스크롤하면 위로 자연스럽게 사라진다(고정 3층 → 대화가 폰 화면 대부분을 쓴다) */
+  #chatView > .sel-pbanner{margin:6px auto 4px;width:calc(100% - 20px);flex:0 0 auto}
+  #chatView > .tophd,#chatView > .thbar,#chatView > .paytop{flex:0 0 auto}
+  /* 채팅 헤더는 스크롤 통 위에 붙어(스티키) — 대화를 가리지 않고 상대·모드·별이 배지를 계속 보여 준다 */
+  #chatView > .hd{position:sticky;top:0;z-index:8}
+  /* #3 — 별이 구슬(40px)을 화면에 떠 있는 fixed 자리에서 채팅 헤더 우측 배지로 도킹:
+     말풍선 · 🔊 듣기 · 시간(13:55)을 절대 가리지 않는다 */
+  html body .hd #selBead.sel-bead{position:relative !important;right:auto !important;bottom:auto !important;left:auto !important;flex:0 0 auto;margin:0 !important;z-index:6 !important;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 2px 8px rgba(0,0,0,.22) !important}
+  html[dir="rtl"] body .hd #selBead.sel-bead{right:auto !important;left:auto !important}
+  .hd #selBead.sel-bead.sel-guide::before{inset:-3px}
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20270101a">
 <!-- 2026-12-31 · 뮤즈 P0 4차 — 힌디어·아랍어·태국어 웹폰트(시스템 폰트 없어도 선명 렌더링) -->
@@ -569,12 +581,12 @@
   <!-- ══ 2026-12-31 · 뮤즈 P0 2차 — 정적 HTML 핵심 안내 (검색엔진·AI 크롤러·curl도 읽음 · 15개국어) ══ -->
   <section class="tstatic" id="talkStatic" aria-label="톡 라운지 안내">
     <p class="tstatic-lead" data-i18n="statLead">💬 톡 라운지 — 외국 손님이 와도 번역은 1초, 24시간 15개국어 AI 영업 상담원</p>
-    <p class="tstatic-zero" data-i18n="statZero">🎉 2027 그랜드 오픈 · 정식 유료 월 10,780원 (부가세 포함)</p>
+    <p class="tstatic-zero" data-i18n="statZero">🎉 2027 그랜드 오픈 · 정식 유료 월 9,800원 (부가세 별도)</p>
     <a class="tstatic-free" href="#" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</a>
     <p class="tstatic-vat" data-i18n="statVat">부가세 포함 · 결제 총액: 월 10,780원 · 6개월 59,400원 · 1년 86,900원</p>
     <div class="tstatic-gpays">
-      <a class="tstatic-vip" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay $8/월 · 카드 · PayPal · Apple Pay</a>
-      <a class="tstatic-store" id="tstaticStore" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo">🛒 네이버페이 월 10,780원 즉시 결제하기 →</a>
+      <a class="tstatic-vip" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk" title="Global Pay 결제액 월 $8">🌐 Global Pay $8/월 · 카드 · PayPal · Apple Pay</a>
+      <a class="tstatic-store" id="tstaticStore" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo" title="결제 시 부가세 포함 총액 월 10,780원">🛒 네이버페이 월 10,780원 즉시 결제하기 →</a>
     </div>
     <p class="tstatic-gpay-en" data-i18n="gpayAlt">미리보기 무료 · 자동결제 없음 · 카드 · PayPal · Apple Pay</p>
     <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
@@ -582,8 +594,8 @@
 
   <!-- ══ 2027-01-01 · 뮤즈 14:13 — 첫 화면(스크롤 전 390×844) 바로 보이는 직접 결제 2버튼: 네이버페이 월 10,780원 즉시 결제(13978442383) · Global Pay $8/월 ══ -->
   <div class="paytop" id="payTop">
-    <a class="paytop-store" id="payTopStore" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo">🛒 네이버페이 월 10,780원 즉시 결제하기 →</a>
-    <a class="paytop-gpay" id="payTopGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk">🌐 Global Pay $8/월 · 카드 · PayPal · Apple Pay</a>
+    <a class="paytop-store" id="payTopStore" href="https://smartstore.naver.com/shortsevolve/products/13978442383" target="_blank" rel="noopener noreferrer" data-i18n="payGo" title="결제 시 부가세 포함 총액 월 10,780원">🛒 네이버페이 월 10,780원 즉시 결제하기 →</a>
+    <a class="paytop-gpay" id="payTopGlobal" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk" title="Global Pay 결제액 월 $8">🌐 Global Pay $8/월 · 카드 · PayPal · Apple Pay</a>
   </div>
 
   <!-- 채팅 화면 (손님·사장님 공용) -->
@@ -591,7 +603,7 @@
     <!-- ══ 2026-12-31 · 뮤즈 P0 — 첫 화면 상단 1줄 가치 제안 + 무료/유료 한 줄 ══ -->
     <div class="valbar" id="valBar">
       <p class="val-lead" data-i18n="valLead">외국 손님이 와도, 번역은 1초</p>
-      <p class="val-sub" data-i18n="valSub">에볼브 톡 1개월 무료(암호 친구) · 유료 월 10,780원(부가세 포함) · <span style="white-space:nowrap">자동 결제 없음</span></p>
+      <p class="val-sub" data-i18n="valSub">에볼브 톡 1개월 무료(암호 친구) · 유료 월 9,800원 (부가세 별도) · <span style="white-space:nowrap">원할 때 한 달씩 연장</span></p>
     </div>
     <header class="hd">
       <div class="av" id="av" aria-hidden="true">S</div>
@@ -629,7 +641,7 @@
     </div>
     <div class="paybar" id="payBar" hidden>
       <button type="button" class="paybar-btn" id="payBarBtn" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (암호: 친구)</button>
-      <button type="button" class="paybar-paid" id="payBarPaid" data-i18n="payBarPaid">유료로 시작하기 · 월 10,780원 (부가세 포함)</button>
+      <button type="button" class="paybar-paid" id="payBarPaid" data-i18n="payBarPaid">유료로 시작하기 · 월 9,800원 (부가세 별도)</button>
       <p class="paybar-gpay-en" data-i18n="gpayAlt">미리보기 무료 · 자동결제 없음 · 카드 · PayPal · Apple Pay</p>
       <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
     </div>
@@ -790,7 +802,7 @@
         <div class="cmp-m" role="rowheader" data-i18n="cmpM1">월 비용</div>
         <div class="cmp-c" role="cell"><i class="cmp-l" data-i18n="cmpV1">일반 AI 챗봇 A사</i><span data-i18n="cmpA1">월 수만~십수만 원대 · 구축·유지 별도</span></div>
         <div class="cmp-c" role="cell"><i class="cmp-l" data-i18n="cmpV2">외국어 응대 대행 B사</i><span data-i18n="cmpB1">월 수십만 원대 · 인건비·대행료</span></div>
-        <div class="cmp-c is-our" role="cell"><i class="cmp-l" data-i18n="cmpV3">에볼브 톡</i><span data-i18n="cmpC1">월 10,780원 (부가세 포함)</span></div>
+        <div class="cmp-c is-our" role="cell"><i class="cmp-l" data-i18n="cmpV3">에볼브 톡</i><span data-i18n="cmpC1">월 9,800원 (부가세 별도)</span></div>
       </div>
       <div class="cmp-row" role="row">
         <div class="cmp-m" role="rowheader" data-i18n="cmpM2">지원 언어</div>
@@ -813,9 +825,9 @@
     </div>
     <p class="cmp-note" data-i18n="cmpNote">※ A사·B사는 특정 업체를 지목하지 않은 익명의 시장 유형 비교이며, 실제 비용·조건은 각 업체와 계약에 따라 다를 수 있습니다. (2026년 12월 기준)</p>
     <p class="cmp-note cmp-est" data-i18n="cmpEstNote">※ 타사 참고 수치는 자체 조사·참고 추정치(2026.12)입니다.</p>
-    <p class="cmp-note cmp-price" data-i18n="cmpPriceNote">※ 요금 안내 — 결제 총액(부가세 포함)은 1개월 10,780원 · 6개월 59,400원 · 1년 86,900원입니다. (공급가 기준 1개월 9,800원 · 6개월 54,000원 · 1년 79,000원에 부가세 10%를 더한 금액) 1개월 요금 기준으로 6개월은 5,280원(약 8%), 1년은 42,460원(약 33%) 절약입니다.</p>
+    <p class="cmp-note cmp-price" data-i18n="cmpPriceNote">※ 요금 안내 — 표시 요금은 부가세 별도(공급가)입니다. 결제 시 부가세 10%를 더한 총액 1개월 10,780원 · 6개월 59,400원 · 1년 86,900원으로 결제되며, 자동 결제는 없고 원할 때 한 달씩 연장합니다. 1개월 요금 기준으로 6개월은 5,280원(약 8%), 1년은 42,460원(약 33%) 절약입니다.</p>
     <button type="button" class="cmp-cta" id="cmpCta" data-i18n="cmpCta">🎁 1개월 무료로 시작하기 (암호: 친구)</button>
-    <button type="button" class="cmp-paid" id="cmpPaid" data-i18n="cmpPaid">유료로 시작하기 · 월 10,780원 (부가세 포함)</button>
+    <button type="button" class="cmp-paid" id="cmpPaid" data-i18n="cmpPaid">유료로 시작하기 · 월 9,800원 (부가세 별도)</button>
   </div>
 </section>
 
@@ -864,7 +876,7 @@
         <div class="tk-media"><img src="/deals/seller/media/poster_evolve_talk_card.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
         <div class="tk-tx">
           <b class="tk-ct" data-i18n="showC3T">💬 에볼브 톡 — 15개국어 자동 상담</b>
-          <span class="tk-date" data-i18n="showC3P">월 10,780원 (부가세 포함) · 암호 「친구」 1/7까지 1개월 무료</span>
+          <span class="tk-date" data-i18n="showC3P">월 9,800원 (부가세 별도) · 암호 「친구」 1/7까지 1개월 무료</span>
           <p class="tk-d" data-i18n="showC3D">24시간 15개국어 AI 상담원이 손님 문의에 바로 답하고, 사장님이 직접 답할 땐 한국어를 실시간으로 통번역해 드립니다.</p>
           <div class="tk-btns">
             <button type="button" class="tk-btn" id="tkCaseCta1" data-tk-cta="1" data-i18n="showCta">나도 만들기 →</button>
@@ -894,7 +906,7 @@
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
 <section data-se-support="banner" data-se-source="talk" hidden></section>
 
-<script src="live-i18n.js?v=20270101h"></script>
+<script src="live-i18n.js?v=20270101i"></script>
 <script>
 (function () {
   'use strict';
@@ -1440,6 +1452,13 @@
     if ($('sendBtn')) $('sendBtn').textContent = t('send');
     if ($('micBtn')) { $('micBtn').setAttribute('aria-label', t('mic')); $('micBtn').setAttribute('title', t('mic')); }
     if ($('retryBtn')) $('retryBtn').textContent = t('tryAgain');
+    /* 2027-01-01 #1 — 결제 버튼 툴팁: 실제 결제액은 부가세 포함 총액(월 10,780원)임을 분명히 */
+    if ($('payTopStore')) $('payTopStore').setAttribute('title', t('payVatTip'));
+    if ($('tstaticStore')) $('tstaticStore').setAttribute('title', t('payVatTip'));
+    if ($('payGo')) $('payGo').setAttribute('title', t('payVatTip'));
+    if ($('payTopGlobal')) $('payTopGlobal').setAttribute('title', t('payGpayTip'));
+    if ($('tstaticVip')) $('tstaticVip').setAttribute('title', t('payGpayTip'));
+    if ($('payGlobal')) $('payGlobal').setAttribute('title', t('payGpayTip'));
     if ($('qrBtn')) { $('qrBtn').textContent = t('qrBtn'); $('qrBtn').setAttribute('aria-label', t('qrTitle')); }
     if ($('installBtn')) { $('installBtn').textContent = t('installBtn'); $('installBtn').setAttribute('aria-label', t('installTitle')); }
     if ($('instTitle')) $('instTitle').textContent = t('installTitle');
@@ -1482,10 +1501,39 @@
     paintTkCount();
   }
 
+  /* ── 2027-01-01 #5 — 상단 고정 3층(배너 · 머리글 · 4색 테마 구슬 · 결제 2버튼)을 채팅 스크롤 통 안으로 ──
+     채팅 화면일 때 #chatView 맨 위로 옮겨 스크롤하면 자연스럽게 위로 사라지게 한다(고정 해제).
+     오류 화면 등 채팅이 아닐 때는 원래 자리(#app 맨 위)로 되돌린다. */
+  function dockTopArea(on) {
+    var app = $('app'), chat = $('chatView'); if (!app || !chat) return;
+    var pb = $('selPageBanner'), th = $('topHd'), tb = $('thBar'), pt = $('payTop');
+    if (on) {
+      if (pt) chat.insertBefore(pt, chat.firstChild);
+      if (tb) chat.insertBefore(tb, chat.firstChild);
+      if (th) chat.insertBefore(th, chat.firstChild);
+      if (pb) chat.insertBefore(pb, chat.firstChild);
+    } else {
+      if (pb) app.insertBefore(pb, app.firstChild);
+      if (th) app.insertBefore(th, pb ? pb.nextSibling : app.firstChild);
+      if (tb) app.insertBefore(tb, th ? th.nextSibling : app.firstChild);
+      if (pt) app.insertBefore(pt, tb ? tb.nextSibling : app.firstChild);
+    }
+  }
+  /* ── 2027-01-01 #3 — 40px 별이 구슬(#selBead)을 채팅 헤더(.hd) 우측 배지로 도킹 ──
+     화면에 떠서 말풍선 · 🔊 듣기 · 시간(13:55)을 가리던 fixed 자리를 없앤다. 오류 화면에서는 body 로 되돌린다. */
+  function dockBead(on) {
+    var bead = document.getElementById('selBead'); if (!bead) return false;
+    var hd = document.querySelector('#chatView .hd');
+    if (on) { if (hd) { if (bead.parentNode !== hd) hd.appendChild(bead); return true; } return false; }
+    if (bead.parentNode !== document.body) document.body.appendChild(bead);
+    return true;
+  }
   /* ── 화면 전환 ── */
   function showView(name) {
     $('chatView').hidden = name !== 'chat';
     $('errView').hidden = name !== 'err';
+    dockTopArea(name === 'chat');
+    dockBead(name === 'chat');
     /* 2026-12-31 · 뮤즈 P0 2차 — 정적 안내(#talkStatic)는 JS 전·크롤러용. 채팅 화면이 뜨면 설계된 상단 안내(톡 라운지 + valbar)와 중복되지 않게 접는다 */
     var ts = $('talkStatic'); if (ts) ts.hidden = (name === 'chat');
     if (name === 'chat') paintChatSkeleton();
@@ -1764,7 +1812,9 @@
     var head = v.isAi ? '<div class="aibadge">🤖 ' + esc(t('aiBadge')) + '</div>' : '';
     var html = '<div class="bub">' + head + '<div class="main" dir="auto">' + esc(v.mainText) + '</div>'
       + (v.subHtml ? '<div class="tr" dir="auto">' + v.subHtml + '</div>' : '') + '</div>'
-      + '<div class="meta">' + (v.isAi ? '<span class="who">🤖 ' + esc(t('aiBadge')) + '</span>' : '') + '<span>' + esc(fmtTime(m.greet ? Date.now() : m.ts)) + '</span>';
+      /* 2027-01-01 #4·#6 — 말풍선 안 🤖 AI 배지 1개만(아래 meta 중복 배지 제거) · 시각은 언제나 실제 메시지 시각(m.ts)
+         인사말(greet)도 방이 만들어진 실제 시각을 그대로 보여 줘 「새 인사말 18:36 이 옛 대화 13:55 위에」처럼 보이지 않는다 */
+      + '<div class="meta">' + '<span>' + esc(fmtTime(m.ts)) + '</span>';
     if (m.seq) html += '<button type="button" class="listen" data-listen="' + esc(m.seq) + '" aria-label="' + esc(t('listen')) + '">' + esc(t('listen')) + '</button>';
     html += '</div>';
     return html;
@@ -1831,12 +1881,26 @@
     var el = buildMsgEl(m);
     var ex = m.seq ? S.elBySeq[m.seq] : null;
     var ghost = box.querySelector('.' + GHOST_CLASS);
+    var placed = false;
     if (ghost && m.from !== S.role) {
       /* 첫 상대 메시지(보통 AI 첫 인사)는 스켈레톤 말풍선 자리에서 바로 교체 — 중복·깜빡임 0 */
-      if (ghost === box.lastElementChild) box.replaceChild(el, ghost);
-      else { box.removeChild(ghost); box.appendChild(el); }
-    } else if (ex && ex.parentNode) ex.parentNode.replaceChild(el, ex);
-    else box.appendChild(el);
+      if (ghost === box.lastElementChild) { box.replaceChild(el, ghost); placed = true; }
+      else box.removeChild(ghost);
+    }
+    if (!placed && ex && ex.parentNode) { ex.parentNode.replaceChild(el, ex); placed = true; }
+    if (!placed) {
+      /* 2027-01-01 #6 — 항상 시간(seq) 오름차순 자리(옛것 → 최신)에 끼운다.
+         늦게 도착한 옛 메시지·인사말이 맨 아래에 붙어 순서가 뒤집히던 문제 차단 */
+      var nextEl = null;
+      if (m.seq) {
+        for (var j = 0; j < S.msgs.length; j++) {
+          var mm = S.msgs[j];
+          if (!mm || mm === m || mm.seq === m.seq) continue;
+          if ((mm.seq || 0) > m.seq) { if (S.elBySeq[mm.seq] && S.elBySeq[mm.seq].parentNode === box) { nextEl = S.elBySeq[mm.seq]; break; } }
+        }
+      }
+      if (nextEl) box.insertBefore(el, nextEl); else box.appendChild(el);
+    }
     if (m.seq) S.elBySeq[m.seq] = el;
     if ((m.seq || 0) > S.lastSeq) S.lastSeq = m.seq;
     scrollBottom();
@@ -2430,6 +2494,19 @@
     startChat();
   }
   boot();
+  /* 2027-01-01 #3·#5 — defer 스크립트(se-lounge.js)가 별이 구슬·라운지 머리글을 붙인 뒤에도
+     별이 구슬은 헤더 배지 자리, 상단 3층은 채팅 스크롤 맨 위 자리를 지킨다 */
+  (function settleTalkUi() {
+    var n = 0;
+    function settle() {
+      if (!$('chatView') || $('chatView').hidden) return;
+      dockTopArea(true);
+      if (dockBead(true) || ++n > 40) clearInterval(t);
+    }
+    var t = setInterval(settle, 100);
+    document.addEventListener('DOMContentLoaded', settle);
+    window.addEventListener('load', function () { settle(); setTimeout(settle, 300); setTimeout(settle, 1200); });
+  })();
   /* 🎁 친구 VIP 무료 프리패스 — /friends/ 서명 토큰(공용 세션 · 주소 ?vip=<서명 토큰>)만 자동 인식 */
   setTimeout(function () {
     try {
