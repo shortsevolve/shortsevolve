@@ -50,7 +50,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 (function () {
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', function () {
-    try { navigator.serviceWorker.register('/logo/sw.js?v=20261231g', { scope: '/logo/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
+    try { navigator.serviceWorker.register('/logo/sw.js?v=20270101a', { scope: '/logo/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
   });
 })();
 </script>
@@ -282,7 +282,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   /* ── 푸터 ── */
   .foot{margin:18px auto 0; padding:0 6px; text-align:center; font-size:11px; color:var(--faint); line-height:1.7;}
   /* 모바일 최하단 별이(채팅) FAB ↔ 푸터 겹침 0 — /friends/ 와 동일하게 110px + safe-area 확보 (2026-12-29 주치의 24차) */
-  @media(max-width:768px){ .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom, 0px));} }
+  @media(max-width:768px){ .wrap{padding-bottom:calc(36px + env(safe-area-inset-bottom, 0px));} }
   .foot a{color:var(--mut); text-decoration:underline; text-underline-offset:3px;}
   .foot .sep{opacity:.45; margin:0 4px;}
 
@@ -541,6 +541,34 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .lg-cases-count:empty{display:none;}
   #logoComments{scroll-margin-top:64px;}
   #lgCases{scroll-margin-top:64px;}
+
+  /* ══════════════════════════════════════════════════════════════════════════════
+     🎨 2027-01-01 · 실폰 결함 수리 팩 (실폰 캡처 32110 ~ 32128) — /logo/ 안에서만
+     ① 연말 「친구」 마감 박스 → 1줄 작은 공지  ② 「자동결제 없음」 중복 제거 · 「한 번 결제, 평생 소장」 1줄
+     ④ 신청서 가격 1줄 고정 · 긴 placeholder 정리 · 별이 구슬 여백  ⑤ 색 칩 2열 그리드
+     ⑥ 별이 호출 배너 34×34 공식 캐릭터  ⑦ 푸터 safe-area 여백
+     ══════════════════════════════════════════════════════════════════════════════ */
+  /* ② 결제 신뢰 1줄 — 우측 하단 별이 구슬(40px · right 12px)과 겹침 0 : 글줄 폭을 구슬 왼쪽에서 멈춘다 */
+  .pay-trust{max-width:min(300px, calc(100vw - 108px)); margin-inline:auto; padding-inline:2px; font-size:clamp(9.6px, 2.85vw, 10.5px); line-height:1.45;}
+  /* ④ 신청서 가격 — 좁은 폰(322px)에서도 「11,000원 (부가세 포함)」이 두 줄로 꺾이지 않게 1줄 고정 + 글자 맞춤 */
+  .price-now{white-space:nowrap;}
+  @media (max-width:430px){ .price-now{font-size:clamp(18px, 7.3vw, 27px); letter-spacing:-.02em;} }
+  /* ④ 별이 구슬이 가격 박스 「100% 환불」 글자를 가리지 않도록 양쪽 안전 여백 */
+  .price-line{padding-inline:18px;}
+  /* ⑤ 실시간 컬러·메탈 스튜디오 색 칩 6종 — 2열 균형 그리드 (se-logo-studio.js 주입 칩에 덧씌움) */
+  #seStudio .sest-chips{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); grid-auto-rows:1fr; gap:8px; justify-content:stretch; align-items:stretch;}
+  #seStudio .sest-chip{width:100%; min-width:0; justify-content:flex-start; text-align:start; padding:7px 10px 7px 7px;}
+  #seStudio .sest-chip span{min-width:0; line-height:1.25; word-break:keep-all; overflow-wrap:anywhere;}
+  @media (max-width:340px){ #seStudio .sest-chip{font-size:11.5px; gap:6px; padding:6px 8px 6px 6px;} }
+  /* ⑥ 별이 호출 배너 — 공식 별이 캐릭터 34×34px 고정 · 원형 */
+  html body button.se-byuri .se-byuri-ic{width:34px; height:34px; min-width:34px; max-width:34px; flex:0 0 34px; padding:0; overflow:hidden; border-radius:50%; background:transparent; box-shadow:0 4px 10px rgba(0,0,0,.16);}
+  html body button.se-byuri .se-byuri-ic img{display:block; width:34px; height:34px; min-width:34px; max-width:34px; border-radius:50%; object-fit:cover;}
+  /* ① 연말 「친구」 선물이 끝난 뒤 — 큰 마감 박스 대신 1줄 작은 공지(새해 그랜드 오픈과 정합) */
+  .vipcard.is-ended{padding:10px 12px; border-width:1px; border-radius:14px; background:var(--chip); box-shadow:none; text-align:center;}
+  .vipcard.is-ended .vip-h{font-size:11.5px; font-weight:750; line-height:1.5; letter-spacing:0; color:var(--mut); margin:0;}
+  .vipcard.is-ended .vip-body:empty{display:none;}
+  /* ⑦ 하단 내비게이션 바에 푸터가 걸리지 않게 safe-area + 36px */
+  .wrap{padding-bottom:calc(36px + env(safe-area-inset-bottom, 0px));}
 </style>
 <link rel="stylesheet" href="/config/se-type-mobile.css?v=20270101a">
 </head>
@@ -587,8 +615,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <a class="hero-gpay" id="heroGpay" href="https://www.paypal.com/ncp/payment/WSWNCRSCJMWG8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay $8 · 카드 · PayPal · Apple Pay</a>
       <a class="hero-store" id="heroStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="heroStore">🛒 네이버페이 11,000원 즉시 결제하기 →</a>
     </div>
-    <p class="hero-gpay-en" data-i18n="gpayAlt">미리보기 무료 · 자동결제 없음 · 카드 · PayPal · Apple Pay</p>
-    <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
+    <!-- ══ 2027-01-01 · 실폰 결함 수리 ② — 「자동결제 없음」 2줄 중복 제거 · 「한 번 결제, 평생 소장」 1줄 통합 (15개국어 payTrust) ══ -->
+    <p class="pay-trust" data-i18n="payTrust">한 번 결제, 평생 소장 · 미리보기 무료 · 7일 100% 환불</p>
   </section>
   <!-- ══ 2026-12-31 · 뮤즈 P0: 첫 화면 주인공은 로고 작업대(#seStudio) — 가격표는 신청서 마지막 단계로 이동 ══ -->
   <h1 class="sr-only" data-i18n="heroTitle">내 로고가 5초 만에 3D로 살아 움직입니다</h1>
@@ -669,7 +697,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         <div class="lg-case-media"><img src="/deals/seller/media/poster_evolve_talk_card.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
         <div class="lg-case-tx">
           <b class="lg-case-t" data-i18n="showC3T">💬 에볼브 톡 — 15개국어 자동 상담</b>
-          <span class="lg-case-date" data-i18n="showC3P">월 10,780원 (부가세 포함) · 암호 「친구」 1/7까지 1개월 무료</span>
+          <span class="lg-case-date" data-i18n="showC3P">월 9,800원 (부가세 별도) · 암호 「친구」 1/7까지 1개월 무료</span>
           <p class="lg-case-d" data-i18n="showC3D">24시간 15개국어 AI 상담원이 손님 문의에 바로 답하고, 사장님이 직접 답할 땐 한국어를 실시간으로 통번역해 드립니다.</p>
           <div class="lg-case-btns">
             <a class="lg-case-btn" href="/talk/" data-i18n="showCta">나도 만들기 →</a>
@@ -706,7 +734,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     </div>
 
     <label class="fl" for="shopLink" data-i18n="labelShop">내 가게 · 운영 링크 (인스타·스토어·홈페이지) *</label>
-    <input class="fld" id="shopLink" name="shopLink" type="text" maxlength="160" autocomplete="off" spellcheck="false" required aria-required="true" placeholder="예: instagram.com/my_shop · smartstore.naver.com/… · 내 가게 이름" data-i18n-ph="phShop">
+    <input class="fld" id="shopLink" name="shopLink" type="text" maxlength="160" autocomplete="off" spellcheck="false" required aria-required="true" placeholder="예: 인스타·스토어·홈페이지 주소" data-i18n-ph="phShop">
 
     <!-- ══ 2027-01-01 · 트랙1 — 선택 칸(로고 이미지·연락처·메모·VIP 암호명)은 「더 꾸미기 · 상세 요청 (선택)」 접기 (저장·결제 검증 로직 무변경) ══ -->
     <details class="se-more se-more-main" id="formMore">
@@ -832,9 +860,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   </section>
 
   <!-- ══ 2026-12-30 · 떠 있는 별이 배너 대신 본문 흐름 속 「별이에게 묻기」 ══ -->
-    <button type="button" class="se-byuri" data-se-byuri>
-    <span class="se-byuri-ic" aria-hidden="true">💎</span>
-    <span class="se-byuri-tx"><b class="se-byuri-t"></b><span class="se-byuri-s"></span></span>
+    <!-- ══ 2027-01-01 · 실폰 결함 수리 ⑥ + 회장님 확정 문구 — 별이 호출 배너: 공식 문구는 config/se-lounge.js BYURI_CTA(15개국어)가 그린다( logo-i18n byuriT·byuriS 도 같은 값으로 정합) · 공식 별이 캐릭터 34×34 ══ -->
+    <button type="button" class="se-byuri" id="byuriBtn" data-se-byuri aria-label="별이와 함께 로고 만들기" data-i18n-aria="byuriT">
+    <span class="se-byuri-ic" aria-hidden="true"><img src="/assets/byuri-mascot-128.webp" alt="" width="34" height="34" decoding="async"></span>
+    <span class="se-byuri-tx"><b class="se-byuri-t" data-i18n="byuriT">별이와 함께 로고 만들기</b><span class="se-byuri-s" data-i18n="byuriS">말로 · 글로 하나씩 같이 해요</span></span>
     <span class="se-byuri-ar" aria-hidden="true">→</span>
   </button>
 
@@ -878,7 +907,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="pay-ref" id="payRef" hidden></p>
     <a class="pay-store" id="payStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore">🛒 네이버페이 11,000원 즉시 결제하기 →</a>
     <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/WSWNCRSCJMWG8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay $8 · 카드 · PayPal · Apple Pay</a>
-    <p class="pay-gpay-en" data-i18n="gpayAlt">미리보기 무료 · 자동결제 없음 · 카드 · PayPal · Apple Pay</p>
+    <p class="pay-gpay-en" data-i18n="gpayAlt">미리보기 무료 · 카드 · PayPal · Apple Pay</p>
     <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 접수 -->
     <div class="pay-code" id="payCodeBox" hidden>
       <label class="pay-code-lb" for="payOrderNo" data-i18n="payCodeLabel">🎟️ VIP 이용권 암호명</label>
@@ -908,7 +937,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/logo/logo-i18n.js?v=20270101h"></script>
+<script src="/logo/logo-i18n.js?v=20270101i"></script>
 <script>
 (function () {
   'use strict';
@@ -981,6 +1010,20 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var sel = $('langSel'); if (sel && sel.value !== cur) sel.value = cur;
     if (save) { try { localStorage.setItem(LANG_KEY, cur); localStorage.setItem('se_lang_manual', cur); } catch (e) {} }
     paintDynamic();
+    fitPriceNow();
+  }
+  /* 2027-01-01 · 실폰 수리 ④ — 신청서 가격 「11,000원 (부가세 포함)」을 좁은 폰(322px)에서도 1줄로
+     · nowrap + 폭에 맞게 글자 크기만 줄인다(줄바꿈 0 · 글자 잘림 0) · 15개국어 중 가장 긴 언어도 들어오게 */
+  function fitPriceNow() {
+    var el = $('priceNow'); if (!el) return;
+    el.style.fontSize = '';
+    try {
+      var box = el.parentNode, cs = getComputedStyle(box);
+      var avail = box.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+      var fs = parseFloat(getComputedStyle(el).fontSize) || 27, guard = 0;
+      var w = function () { return Math.max(el.clientWidth, el.scrollWidth); };
+      while (avail > 40 && w() > avail + 0.5 && fs > 12 && guard < 80) { fs -= 0.3; el.style.fontSize = fs.toFixed(1) + 'px'; guard++; }
+    } catch (e) {}
   }
   function paintDynamic() {
     var d = t();
@@ -1079,14 +1122,18 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       card.hidden = !vipNow;
       if (!card.hidden) {
         if (ended) {
+          /* 2027-01-01 · 실폰 수리 ① — 연말 「친구」 마감을 큰 박스로 띄우면 상단 「2027 새해 그랜드 오픈 · 1월 7일까지」와 정면 충돌
+             → 큰 제목·본문 대신 1줄 작은 정합 공지(endNote 15개국어)만 남긴다 */
+          card.classList.add('is-ended');
           $('vipKick').textContent = '';
-          $('vipTitle').textContent = friendTr('evClosed');
-          $('vipBody').textContent = friendTr('closedSub');
+          $('vipTitle').textContent = (t().endNote || friendTr('evClosed') || '');
+          $('vipBody').textContent = '';
           $('vipHow').hidden = true;
           $('vipCta').hidden = true;
           if ($('vipCapNote')) $('vipCapNote').hidden = true;
           if ($('vipCapLive')) $('vipCapLive').hidden = true;
         } else {
+          card.classList.remove('is-ended');
           $('vipKick').textContent = friendTr('vipLogoKick');
           $('vipTitle').textContent = friendTr('vipLogoTitle');
           $('vipBody').textContent = (t().step3 || friendTr('logoLead'));
@@ -1636,6 +1683,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       applyLang(l, true);
       try { var u = new URL(location.href); if (l === 'ko') u.searchParams.delete('lang'); else u.searchParams.set('lang', l); history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || '')); } catch (e) {}
     });
+    /* 2027-01-01 · 실폰 수리 ④ — 가격 1줄 맞춤: 창 크기·폰트 로딩이 끝날 때 다시 맞춘다 */
+    window.addEventListener('resize', function () { fitPriceNow(); });
+    window.addEventListener('load', function () { fitPriceNow(); });
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitPriceNow(); }); } catch (eF) {}
+    /* ※ 별이 호출 버튼(#byuriBtn)의 문구·누르면 챗봇 열기는 기존 구조 그대로:
+         config/se-lounge.js BYURI_CTA(15개국어) + config/se-byuri.js(data-se-byuri) 가 담당한다 (수정 없음) */
     // 테마
     try { var sv = localStorage.getItem(THEME_KEY); if (sv && THEMES.indexOf(sv) > -1) theme = sv; } catch (e) {}
     applyTheme(theme, false);

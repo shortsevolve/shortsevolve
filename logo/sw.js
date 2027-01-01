@@ -2,7 +2,7 @@
    · 설치 가능 조건(매니페스트 + 서비스 워커 + fetch 핸들러)을 채운다
    · 같은 출처의 /logo/ 안만 다룬다 — API(POST·외부 FlowForm)·동영상·폰트·다른 페이지는 손대지 않고 그대로 통과
    · 네트워크 우선: 항상 최신을 받고, 성공한 응답만 캐시에 덮어쓴다(오프라인일 때만 캐시 사용) → 캐시 꼬임 없음 */
-var CACHE = 'se-logo-shell-v6';
+var CACHE = 'se-logo-shell-v7';
 var SCOPE = '/logo/';
 var SHELL = [SCOPE, SCOPE + 'manifest.json', SCOPE + 'assets/icon-192.png'];
 
