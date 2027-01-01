@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101a">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101g"></script>
+<script src="/crystal/crystal-i18n.js?v=20270101h"></script>
 <script>
 /* PWA (2026-12-27 · 2026-12-30 v2) — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록
    버전을 붙인 서비스 워커를 등록(updateViaCache:'none')하고, 새 워커가 제어를 넘겨받으면 한 번 새로고침한다 */
@@ -1004,15 +1004,13 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
      ══════════════════════════════════════════════════════════════ */
   html{ -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
-  /* ① 헤더 워드마크 — 모바일은 간결 타이틀(CRYSTAL), 넓은 화면은 Crystal Complete */
+  /* ① 헤더 워드마크 — 상단 바(최대 440px)에선 'Crystal' 한 줄로 항상 여유 있게 (전 폭 잘림 0 · 2027-01-01)
+     'Crystal Complete'는 상단 바 폭(440px)에서 언어 선택·보내기·메뉴와 함께 한 줄에 들어가지 않아 잘렸다(CRYSTAL COMP…).
+     → 간결 타이틀(Crystal)을 모든 폭의 기본으로 두고, 좁은 폰에선 자간·간격을 더 조여 360px에서도 1줄로 유지한다. */
   .brand{ min-width:0; overflow:hidden; }
   .brand b{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
-  .brand .bt-s{ display:none; }
-  @media (max-width: 430px){
-    .brand .bt-l{ display:none; }
-    .brand .bt-s{ display:inline; }
-    .brand b{ letter-spacing:.18em; }
-  }
+  .brand .bt-l{ display:none; }
+  .brand .bt-s{ display:inline; }
 
   /* ② 링크허브 아이콘 — 고급 유리 칩 프레임은 그대로, 아이콘만 브랜드 고유 컬러로 세련되게 (2026-12-30 회장님 지시) */
   html body .hic.hic{ --hc: var(--accent); --hb: color-mix(in srgb, var(--accent) 18%, transparent); --hr: color-mix(in srgb, var(--accent) 34%, transparent);
@@ -1141,6 +1139,25 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .langsel-top{display:inline-block; flex:none; max-width:104px; height:36px; border-radius:999px; border:1px solid var(--chip-brd); background:var(--chip); color:var(--ink2); font-family:inherit; font-size:12px; font-weight:800; padding:0 8px;}
   .langs{display:none !important;}
   @media (max-width:560px){ .langsel-top{max-width:92px;} }
+  /* ① 좁은 폰 헤더 — 브랜드명·언어 선택·보내기·메뉴가 한 줄에 겹침 0 · 잘림 0 (2027-01-01)
+     긴 언어명(Compartilhar·Verzenden 등)에서도 보내기 버튼이 브랜드를 밀어내지 않게 간격을 조인다. */
+  @media (max-width: 430px){
+    .top-row{ padding:0 10px; gap:6px; }
+    .brand{ gap:6px; }
+    .brand img{ width:26px; height:26px; }
+    .brand b{ letter-spacing:.06em; }
+    .top-acts{ gap:4px; }
+    .btn-share{ padding:6px 8px 6px 7px; font-size:12px; gap:3px; }
+  }
+  @media (max-width: 430px){ .langsel-top{ max-width:84px; padding:0 6px; } }
+  @media (max-width: 374px){
+    .brand b{ font-size:12px; letter-spacing:.02em; }
+    .btn-share{ padding:6px 7px 6px 6px; }
+  }
+  @media (max-width: 340px){
+    .brand img{ display:none; }
+    .brand b{ font-size:11px; letter-spacing:0; }
+  }
   .why-fold{display:block;}
   .why-fold > summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px;}
   .why-fold > summary::-webkit-details-marker{display:none;}
@@ -1195,19 +1212,19 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <div class="top-acts">
       <select id="langSelTop" class="langsel-top" aria-label="언어 선택"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="pt">Português</option><option value="it">Italiano</option><option value="th">ไทย</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="nl">Nederlands</option></select>
       <button type="button" class="btn-edit" id="topEdit" hidden data-i18n-aria="makerEdit"><span class="be-ic" aria-hidden="true">✎</span><span data-i18n="editBtn">수정하기</span></button>
-      <button type="button" class="btn-share" id="topShare"><span class="bs-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5"/><path d="M7.2 8.2 12 3.4l4.8 4.8"/><path d="M5 13.5v5.1A1.4 1.4 0 0 0 6.4 20h11.2a1.4 1.4 0 0 0 1.4-1.4v-5.1"/></svg></span><span data-i18n="topShare"></span></button>
+      <button type="button" class="btn-share" id="topShare"><span class="bs-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5"/><path d="M7.2 8.2 12 3.4l4.8 4.8"/><path d="M5 13.5v5.1A1.4 1.4 0 0 0 6.4 20h11.2a1.4 1.4 0 0 0 1.4-1.4v-5.1"/></svg></span><span data-i18n="topShare">보내기</span></button>
       <button type="button" class="ham-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="hmMenu" aria-label="메뉴" data-i18n-aria="menuAria"><i></i><i></i><i></i></button>
     </div>
   </div>
   <!-- ≡ 햄버거 메뉴 — 둥글고 깨끗한 화이트 카드 -->
   <nav class="hm-menu" id="hmMenu" aria-labelledby="menuBtn" hidden>
-    <button type="button" class="hm-item" id="menuEdit" hidden><span class="hm-ic" aria-hidden="true">✏️</span><span class="hm-tx" data-i18n="makerEdit"></span></button>
-    <button type="button" class="hm-item" id="menuMake"><span class="hm-ic" aria-hidden="true">✨</span><span class="hm-tx" data-i18n="makerOpen"></span></button>
+    <button type="button" class="hm-item" id="menuEdit" hidden><span class="hm-ic" aria-hidden="true">✏️</span><span class="hm-tx" data-i18n="makerEdit">이 명함 수정하기</span></button>
+    <button type="button" class="hm-item" id="menuMake"><span class="hm-ic" aria-hidden="true">✨</span><span class="hm-tx" data-i18n="makerOpen">내 명함 만들기</span></button>
     <div class="hm-sep" aria-hidden="true"></div>
-    <button type="button" class="hm-item" id="menuSteps"><span class="hm-ic" aria-hidden="true">🎬</span><span class="hm-tx" data-i18n="menuSteps"></span></button>
-    <button type="button" class="hm-item" id="menuInstall"><span class="hm-ic" aria-hidden="true">📱</span><span class="hm-tx" data-i18n="menuInstall"></span></button>
-    <button type="button" class="hm-item" id="menuPrice"><span class="hm-ic" aria-hidden="true">💰</span><span class="hm-tx" data-i18n="menuPrice"></span></button>
-    <button type="button" class="hm-item" id="menuByuri"><span class="hm-ic" aria-hidden="true">💬</span><span class="hm-tx" data-i18n="byuriAsk"></span></button>
+    <button type="button" class="hm-item" id="menuSteps"><span class="hm-ic" aria-hidden="true">🎬</span><span class="hm-tx" data-i18n="menuSteps">만드는 과정 (3단계)</span></button>
+    <button type="button" class="hm-item" id="menuInstall"><span class="hm-ic" aria-hidden="true">📱</span><span class="hm-tx" data-i18n="menuInstall">내 폰에 앱으로 깔기</span></button>
+    <button type="button" class="hm-item" id="menuPrice"><span class="hm-ic" aria-hidden="true">💰</span><span class="hm-tx" data-i18n="menuPrice">가격 안내</span></button>
+    <button type="button" class="hm-item" id="menuByuri"><span class="hm-ic" aria-hidden="true">💬</span><span class="hm-tx" data-i18n="byuriAsk">별이에게 묻기</span></button>
   </nav>
   <nav class="langs" id="langBar" aria-label="Select language"></nav>
   <!-- ══ 상단 고정 바 — ＋ 내 명함 만들기 + 11,000원(부가세 포함) 상시 노출 (루나 37차 P0-5) ══ -->
@@ -1229,7 +1246,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <a class="stat-vip" href="https://www.paypal.com/ncp/payment/8G6RLEG6UMGJ8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay $8 · 카드 · PayPal · Apple Pay</a>
       <a class="stat-krw" id="crystalBuyKrw" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer" data-i18n="crystalBuyKrw">🛒 네이버페이 11,000원 즉시 결제하기 →</a>
     </div>
-    <p class="stat-gpay-en">Preview free · No auto-billing · Card · PayPal · Apple Pay</p>
+    <p class="stat-gpay-en" data-i18n="gpayAlt">미리보기 무료 · 자동결제 없음 · 카드 · PayPal · Apple Pay</p>
     <p class="pay-trust" data-i18n="payTrust">자동결제 없음 · 7일 100% 환불 · 안전한 결제</p>
   </section>
   <h1 class="sr-only" data-i18n="docTitle">크리스탈 완전체 · 링크허브</h1>
@@ -1238,7 +1255,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <button type="button" class="tswatch t-deep" data-th="deep" aria-pressed="false" aria-label="Deep green"></button>
     <button type="button" class="tswatch t-cream" data-th="cream" aria-pressed="false" aria-label="Cream gold"></button>
     <button type="button" class="tswatch t-pink" data-th="pink" aria-pressed="false" aria-label="Soft pink"></button>
-    <button type="button" class="fsbtn" id="fsToggle" aria-pressed="false" data-i18n-aria="fsToggleAria"><span class="fs-spark" aria-hidden="true">✨</span><span data-i18n="fsToggle"></span></button>
+    <button type="button" class="fsbtn" id="fsToggle" aria-pressed="false" data-i18n-aria="fsToggleAria"><span class="fs-spark" aria-hidden="true">✨</span><span data-i18n="fsToggle">한 화면</span></button>
     <span class="tname" id="themeName"></span>
   </div>
 
@@ -1282,32 +1299,32 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         <div class="face front" id="faceFront">
           <i class="glare" aria-hidden="true"></i>
           <i class="prism" aria-hidden="true"></i>
-          <span class="badge" id="cardBadge"></span>
+          <span class="badge" id="cardBadge">예시 명함</span>
           <button type="button" class="snd-btn" id="cardSound" aria-pressed="false" hidden>🔇</button>
           <div class="cf-in">
-            <div class="avatar" id="avatar" role="button" tabindex="0" data-i18n-aria="fsToggleAria"></div>
+            <div class="avatar" id="avatar" role="button" tabindex="0" data-i18n-aria="fsToggleAria" aria-label="한 화면 풀스크린 화보로 보기"></div>
             <div class="org" id="cOrg"></div>
             <div class="name" id="cName"></div>
             <div class="role" id="cTitle"></div>
             <p class="tagline" id="cTag"></p>
             <div class="cdiv" aria-hidden="true"></div>
             <div class="acts" id="cActs"></div>
-            <button type="button" class="flip-cta" id="flipBtn"></button>
-            <p class="flip-hint" id="flipHint"></p>
+            <button type="button" class="flip-cta" id="flipBtn"><span>QR로 뒤집기</span></button>
+            <p class="flip-hint" id="flipHint">카드를 누르면 QR로 뒤집혀요</p>
           </div>
         </div>
         <div class="face back" id="faceBack" aria-hidden="true">
           <i class="prism" aria-hidden="true"></i>
           <div class="bk-in">
-            <div class="bk-title" id="bkTitle"></div>
+            <div class="bk-title" id="bkTitle">연락처 QR</div>
             <div class="qr-tile" id="qrTile"></div>
             <div class="bk-name" id="bkName"></div>
-            <div class="bk-hint" id="bkHint"></div>
+            <div class="bk-hint" id="bkHint">휴대폰 카메라로 찍으면 이 명함이 열립니다</div>
             <div class="bk-acts" id="bkActs">
-              <button type="button" class="bk-act primary" id="backCopy"></button>
-              <button type="button" class="bk-act" id="backShare"></button>
+              <button type="button" class="bk-act primary" id="backCopy"><span>링크 복사</span></button>
+              <button type="button" class="bk-act" id="backShare"><span>공유하기</span></button>
             </div>
-            <button type="button" class="flip-cta" id="backBtn"></button>
+            <button type="button" class="flip-cta" id="backBtn"><span>되돌리기</span></button>
           </div>
         </div>
       </div>
@@ -1320,12 +1337,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   </div>
 
   <section class="hub" id="hubPanel" aria-label="Link hub">
-    <div class="hub-hd"><span class="hub-dot" aria-hidden="true"></span><span class="hub-k" id="hubTitle"></span></div>
+    <div class="hub-hd"><span class="hub-dot" aria-hidden="true"></span><span class="hub-k" id="hubTitle">링크허브</span></div>
     <div class="hub-list" id="hubList"></div>
   </section>
 
   <div class="cta-row">
-    <button type="button" class="cta-main" id="makerBottom"></button>
+    <button type="button" class="cta-main" id="makerBottom">＋ 내 명함 만들기</button>
     <a class="cta-mine" id="openMineLink" href="#" hidden></a>
   </div>
 
@@ -1423,7 +1440,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 <div class="below-fold-break" aria-hidden="true"><i></i></div>
 <button type="button" class="byuri-cta" id="byuriOpen">
   <span class="bc-ic" aria-hidden="true">💎</span>
-  <span class="bc-tx"><b data-i18n="byuriTitle"></b><span class="bc-sub" data-i18n="byuriSub"></span></span>
+  <span class="bc-tx"><b data-i18n="byuriTitle">명함 디자이너 별이에게 물어보기</b><span class="bc-sub" data-i18n="byuriSub">15개국어로 명함·로고·요금, 무엇이든 바로 답해 드려요</span></span>
   <span class="bc-ar" aria-hidden="true">→</span>
 </button>
 
@@ -1728,7 +1745,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <p class="pay-link" data-i18n="priceLinkNote">총 11,000원(부가세 포함) · 공급가 10,000원 + 부가세 1,000원</p>
     <a class="pay-store-btn" id="payStoreBtn" href="https://smartstore.naver.com/shortsevolve/products/13978434789" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore"></a>
     <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/8G6RLEG6UMGJ8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay $8 · 카드 · PayPal · Apple Pay</a>
-    <p class="pay-gpay-en">Preview free · No auto-billing · Card · PayPal · Apple Pay</p>
+    <p class="pay-gpay-en" data-i18n="gpayAlt">미리보기 무료 · 자동결제 없음 · 카드 · PayPal · Apple Pay</p>
     <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 열림 -->
     <div class="pay-code" id="payCodeBox" hidden>
       <label class="pay-code-lb" for="payOrderNo" data-i18n="payCodeLabel"></label>
