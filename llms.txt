@@ -8,11 +8,11 @@ Korean site: https://shortsevolve.com/
 English guide: https://shortsevolve.com/global/guide/
 Contact: shortsevolve.ai@gmail.com · Seoul, Republic of Korea (GMT+9)
 Last updated: 2027-01-01
-Confirmed prices (2027-01-01 · final amount paid · VAT included): Crystal Complete KRW 11,000 · Evolve Talk KRW 10,780/month (6 months KRW 59,400 · 1 year KRW 86,900) · Custom Logo + 5-second 3D Motion Logo KRW 11,000 · Global Founder Kit (card + logo + Talk 1 month) KRW 22,000 (US$16 · 32,780 → 10,780 off · first 100 · until Jan 7). Global Pay US$8/month (card · PayPal · Apple Pay). Where older lines below say "VAT excluded" or quote KRW 9,800 / 10,000 / 54,000 / 79,000, that is the pre-VAT supply price (9,800 + 980 VAT = 10,780 · 10,000 + 1,000 VAT = 11,000).
+Confirmed prices (2027-01-01 · final amount paid · VAT included): Crystal Complete KRW 11,000 · Evolve Talk KRW 10,780/month (6 months KRW 59,400 · 1 year KRW 86,900) · Custom Logo + 5-second 3D Motion Logo KRW 11,000 · Global Founder Kit (card + logo + Talk 1 month) KRW 22,000 (US$16 · 32,780 → 10,780 off · first 100 · until Jan 7). Global Pay US$8/month (card · PayPal · Apple Pay). Where older lines below quote KRW 9,800 / 10,000 / 54,000 / 79,000, that is the pre-VAT supply price (9,800 + 980 VAT = 10,780 · 10,000 + 1,000 VAT = 11,000). The /rescue/ AI vibe-code packages (KRW 49,000 / 149,000 / 490,000) are a separate B2B service quoted VAT excluded.
 
 ## New lineup — 신상 3종 (live 2026-12-28, formal short URLs · 15 languages)
 
-The frontline products since 2026-12-28 are three self-serve products, each on its own short URL. Every one of them: free preview, then pay · free edits within 7 days · 100% refundable · VAT excluded · all 15 languages (ko · en · ja · zh · es · fr · hi · de · ar RTL · pt · it · th · id · vi · nl).
+The frontline products since 2026-12-28 are three self-serve products, each on its own short URL. Every one of them: free preview, then pay · free edits within 7 days · 100% refundable · VAT included · all 15 languages (ko · en · ja · zh · es · fr · hi · de · ar RTL · pt · it · th · id · vi · nl).
 
 | # | Product | Short URL | Price (VAT included · confirmed 2027-01-01) | What it is |
 |---|---|---|---|---|
@@ -55,7 +55,7 @@ A separate one-page landing door (tech-white × cobalt blue) for people whose AI
 - What it is: a hybrid 1:1 chat room — ① AI auto-reply: the customer writes in their own language and the AI answers from the shop's own manual in that language, 24/7; ② owner takeover: the owner presses one button and speaks or types in Korean (walkie-talkie style talk/listen + text), and the customer sees it translated into their language with the original beside it. Hybrid mode = AI first, the owner can jump in at any time.
 - Pricing (VAT included, confirmed 2027-01-01): 1 month KRW 10,780 · 6 months KRW 59,400 (about 8% off) · 1 year KRW 86,900 (about 33% off · 4 months free). Global Pay US$8/month (card · PayPal · Apple Pay). Setup fee KRW 0. One SmartStore product (13978442383) with a [이용기간 / Period] option — pick 1 month, 6 months or 1 year on the product page.
 - Checkout: pay on Naver SmartStore, then enter the 16-digit order number (or a one-time SE code) plus an email/KakaoTalk ID in the page's payment modal. The order number is verified on our server (POST /order/verify) and each order number passes once; unknown numbers are held for manual approval.
-- After payment: we send the owner-only link to the contact entered. Free edits within 7 days · 100% refundable · VAT excluded.
+- After payment: we send the owner-only link to the contact entered. Free edits within 7 days · 100% refundable · VAT included.
 - Also served as a white-label mode for partner stores (?client=onkkum — Onkum Space VIP #1): brand title and bottom link change, the Shorts Evolve payment banner is hidden.
 - The 15-language Crystal Complete card (https://shortsevolve.com/crystal/) links to Evolve Talk with one switch (talkOn/talkUrl) — the card's [AI 상담·통번역] button carries the card id and language into /talk/.
 - Contact: shortsevolve.ai@gmail.com.
@@ -66,7 +66,7 @@ A separate one-page landing door (tech-white × cobalt blue) for people whose AI
 - What it is: a 3D digital business card — moving 3D video background (or the built-in 3D crystal cube), photo/logo avatar, contact buttons (call · email · SMS · KakaoTalk), up to 8 links (link hub: Instagram · YouTube · X · TikTok · Facebook · Threads · store · homepage · blog · KakaoTalk channel · AI chat · booking · Coupang …), QR flip, install as an app on the phone home screen (PWA), .vcf contact save. Each card gets a short private URL (/crystal/?id=xxxxxxx).
 - Price: KRW 11,000 one-time, VAT included — yours for life. Free to design and preview; saving · sharing · QR · app install open after the order number is verified.
 - Checkout: Naver SmartStore (product 13978434789), then enter the 16-digit order number (or a one-time SE code) in the payment modal — verified on our server (POST /order/verify), one order number = one use.
-- Terms line: VAT excluded · free preview, then pay · free edits within 7 days · 100% refundable.
+- Terms line: VAT included · free preview, then pay · free edits within 7 days · 100% refundable.
 - Five themes: light green · deep green · cream gold · soft pink · clear crystal. One-screen "full" layout option.
 
 ## Logo Studio — /logo/ (15 languages, live 2026-12-28 · 정식 URL)
@@ -74,7 +74,7 @@ A separate one-page landing door (tech-white × cobalt blue) for people whose AI
 - URL: https://shortsevolve.com/logo/ (old /_wip_v2/logo/ redirects here) — 15 languages (ko · en · ja · zh · es · fr · hi · de · ar RTL · pt · it · th · id · vi · nl), ?lang=
 - What it is: enter your brand name and industry, upload a logo image (optional) and a note; the page shows the 5-second 3D motion logo samples; checkout on Naver SmartStore (product 13978437487); the order number (16 digits, or a one-time SE code) is verified on our server. You receive a custom logo PNG + a 5-second 3D motion logo MP4, produced and delivered in order on the day of request (or in order on business days when there are many orders).
 - Price: KRW 11,000 one-time, VAT included (agency price KRW 100,000).
-- Terms: VAT excluded · free preview, then pay · free edits within 7 days · 100% refundable.
+- Terms: VAT included · free preview, then pay · free edits within 7 days · 100% refundable.
 
 ## The two tracks — official names
 
@@ -172,7 +172,7 @@ What is promised: the agreed number of films and the agreed dates, identical inf
 - The old 09:38 /deals/ page (free 0-won card · 5-link hub · 구 1호 스타터(판매 종료)-won deals) was fully replaced on 2026-12-28. Old language folders /deals/{en,ja,zh,…}/ now redirect to /deals/?lang=xx.
 - Partner (seller) program: https://shortsevolve.com/deals/seller/ (15 languages) — single-tier reward only (no multi-level), up to 35%, 30-day tracking, confirmed after 7 days, paid on the 15th of each month, overseas PayPal/Payoneer in USD, 3.3% withholding for residents. Sign-up fee KRW 0 · no stock.
 - Supplier listing page (legacy, still live): https://shortsevolve.com/deals/partner/ · privacy: https://shortsevolve.com/deals/privacy/ · terms: https://shortsevolve.com/terms/ (the old /deals/starter-1plus1/, /deals/showroom-72h/ and /deals/wish/ pages were retired and return 404)
-- Payment: Naver SmartStore, then order-number verification (16-digit SmartStore order number, or a one-time SE code issued by us; each order number passes once). Free edits within 7 days · 100% refundable · VAT excluded.
+- Payment: Naver SmartStore, then order-number verification (16-digit SmartStore order number, or a one-time SE code issued by us; each order number passes once). Free edits within 7 days · 100% refundable · VAT included.
 
 ## LightShield brand page (Korean brand, 7 language versions)
 - Korean: https://shortsevolve.com/tape/ · English: https://shortsevolve.com/tape/en/ · Japanese: https://shortsevolve.com/tape/ja/ · Chinese: https://shortsevolve.com/tape/zh/ · Hindi: https://shortsevolve.com/tape/hi/ · Spanish: https://shortsevolve.com/tape/es/ · French: https://shortsevolve.com/tape/fr/

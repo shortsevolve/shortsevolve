@@ -350,7 +350,7 @@
   <div class="lockbox">
     <div class="emblem" aria-hidden="true">SE</div>
     <h1>📒 모바일 영업 수첩</h1>
-    <p class="sub">쇼츠 에볼브 셀러 전용 · 이 폰에만 저장되는 비밀 수첩</p>
+    <p class="sub">쇼츠 에볼브 셀러 전용 · 고객 메모는 이 폰에만 · 일일 영업 일지는 보낼 때만 본사로</p>
 
     <!-- 처음 한 번: 셀러 이름·추천코드 + 내 비밀번호(PIN) 설정 -->
     <form class="pinwrap" id="setupForm" autocomplete="off" hidden>
@@ -375,7 +375,7 @@
       <button type="button" class="linkbtn" id="resetBtn">다른 셀러로 다시 설정</button>
     </form>
 
-    <p class="lockfoot">🔒 비밀번호는 이 폰에서만 확인됩니다(PBKDF2 해시 · 서버 전송 없음). 고객 메모·일지 기록은 비밀번호로 암호화(AES-GCM)해 이 브라우저에만 저장됩니다.<br>비밀번호를 잊으면 되찾을 수 없으니 꼭 기억해 주세요.</p>
+    <p class="lockfoot">🔒 비밀번호는 이 폰에서만 확인됩니다(PBKDF2 해시 · 서버 전송 없음). <b>고객 메모</b>는 비밀번호로 암호화(AES-GCM)해 이 브라우저에만 저장되고 서버로 전송되지 않습니다(분실 시 복구 불가). <b>일일 영업 일지</b>는 [📤 오늘 일지 저장·보고] 버튼을 누를 때만 본사 서버로 전달됩니다.<br>비밀번호를 잊으면 되찾을 수 없으니 꼭 기억해 주세요.</p>
     <button type="button" class="instbtn" data-install>📱 앱으로 깔기</button>
   </div>
 </div>
