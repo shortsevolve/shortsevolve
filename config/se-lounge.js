@@ -1,4 +1,4 @@
-/*! se-lounge.js — 2027-01-02a 투어 링 실폰 정합(보이는 영역 기준·매 프레임 추적·#langSel·결제 버튼 문구) · 카톡형 대화창(짧은 인사+칩 2개·FAQ 벽 제거·모바일 100dvh 풀시트·방 색감 통일·별이 아이콘) · 2026-12-31e 「○○ 라운지」 공식 명칭 + 40px 별이 상시 구슬(공식 5각 크리스탈 별 요정) · 채팅 아바타(말로 묻기 · 글로 쓰기)
+/*! se-lounge.js — 2027-01-02b 방별 밝은 유리 색감(로고 밝은 민트·화이트·블루 / 톡 에메랄드·화이트 / 크리스탈 딥블루) · 전 방 첫 인사 통일(반가워요, 별이예요! ✨ [방별 활동], 제가 한 단계씩 같이 도와드릴게요!) · 카톡형 하단 1줄 [🎤][입력칸][보내기] · 🧭 투어 보기 헤더 × 옆으로 상향 · 방별 실행 버튼 2개 + 추천 질문 칩 3개(15개국어) · 투어 링 실폰 정합(보이는 영역 기준·매 프레임 추적·#langSel·결제 버튼 문구) · 카톡형 대화창(짧은 인사+칩 2개·FAQ 벽 제거·모바일 100dvh 풀시트·방 색감 통일·별이 아이콘) · 2026-12-31e 「○○ 라운지」 공식 명칭 + 40px 별이 상시 구슬(공식 5각 크리스탈 별 요정) · 채팅 아바타(말로 묻기 · 글로 쓰기)
  *  · 여섯 라운지(+ /logo/view/) 화면 맨 위에 라운지 이름·1줄 소제목·라운지 이동 네비를 그린다 (15개국어)
  *  · 40px 별이 구슬: 모든 페이지·모든 모달 위(z-index 최상위)에서 상시 노출, 스크롤을 따라다닌다
  *  · 별이 패널 안에 「🎤 말로 묻기」(Web Speech API) · 「✍️ 글로 쓰기」(기존 입력창) 버튼 주입
@@ -286,22 +286,52 @@
     'html[data-sel-room="crystal"] body #sechatPanel .sechat-sendbtn{background:linear-gradient(135deg,#38BDF8,#2563EB) !important;border-color:transparent !important;color:#FFFFFF !important;box-shadow:0 6px 16px rgba(37,99,235,.45) !important}',
     'html[data-sel-room="crystal"] body #sechatPanel .sel-vbtn-mic:not([aria-pressed="true"]){background:linear-gradient(135deg,rgba(56,189,248,.26),rgba(37,99,235,.30)) !important;border-color:rgba(125,211,252,.55) !important}',
     'html[data-sel-room="crystal"] body #sechatPanel .sel-chip-go{--sel-go-bg:linear-gradient(135deg,#38BDF8,#3B82F6);--sel-go-ink:#FFFFFF}',
-    /* ── 방 색감 ② 로고 라운지 — 딥 블랙 · 골드 ── */
-    'html[data-sel-room="logo"] body #sechatRoot.sechat-root{--scr-panel:#0A0A0C;--scr-body:#0B0B0E;--scr-head1:#1B1811;--scr-head2:#0B0A08;--scr-ink:#F7F2E4;--scr-ink2:#D9CDB0;--scr-muted:#B3A47C;--scr-line:rgba(229,199,107,.38);--scr-bot:rgba(229,199,107,.08);--scr-botb:rgba(229,199,107,.32);--scr-me1:#E5C76B;--scr-me2:#C9A24D;--scr-me-ink:#1B1407;--scr-acc:#E5C76B;--scr-acc-ink:#1B1407;--scr-chip:rgba(229,199,107,.10);--scr-chipb:rgba(229,199,107,.50);--scr-foot:#070708;--scr-inp:rgba(255,255,255,.07);--scr-inpb:rgba(229,199,107,.42);--scr-inp-ink:#F7F2E4;--scr-fic1:#E5C76B;--scr-fic2:#C9A24D;--scr-fic-ink:#1B1407;--scr-headink:#F3D98C;--scr-headsub:#C9B37A;--scr-ok:#E5C76B;--scr-danger:#FCA5A5;--scr-shadow:0 24px 60px rgba(0,0,0,.6)}',
-    'html[data-sel-room="logo"] body #sechatPanel.sechat-panel{background:#0A0A0C !important;border:1px solid rgba(229,199,107,.42) !important;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(229,199,107,.20) !important}',
-    'html[data-sel-room="logo"] body #sechatPanel .sechat-head{background:linear-gradient(135deg,#1D1910 0%,#0B0A08 100%) !important;border-bottom-color:rgba(229,199,107,.55) !important}',
-    'html[data-sel-room="logo"] body #sechatPanel .sechat-sendbtn{background:linear-gradient(135deg,#F2D98A,#C9A24D) !important;border-color:transparent !important;color:#1B1407 !important;box-shadow:0 6px 16px rgba(201,162,77,.35) !important}',
-    'html[data-sel-room="logo"] body #sechatPanel .sel-vbtn-mic:not([aria-pressed="true"]){background:linear-gradient(135deg,rgba(229,199,107,.22),rgba(201,162,77,.26)) !important;border-color:rgba(229,199,107,.55) !important}',
-    'html[data-sel-room="logo"] body #sechatPanel .sel-chip-go{--sel-go-bg:linear-gradient(135deg,#F2D98A,#C9A24D);--sel-go-ink:#1B1407}',
-    /* ── 방 색감 ③ 톡 라운지 — 에메랄드 그린 ── */
-    'html[data-sel-room="talk"] body #sechatRoot.sechat-root{--scr-panel:#042A1F;--scr-body:#04261C;--scr-head1:#059669;--scr-head2:#0B7A5B;--scr-ink:#EAFBF3;--scr-ink2:#B5DCCE;--scr-muted:#8FC7B0;--scr-line:rgba(52,211,153,.32);--scr-bot:rgba(16,185,129,.12);--scr-botb:rgba(52,211,153,.34);--scr-me1:#10B981;--scr-me2:#059669;--scr-me-ink:#FFFFFF;--scr-acc:#34D399;--scr-acc-ink:#03211A;--scr-chip:rgba(16,185,129,.12);--scr-chipb:rgba(52,211,153,.46);--scr-foot:#032018;--scr-inp:rgba(255,255,255,.08);--scr-inpb:rgba(52,211,153,.38);--scr-inp-ink:#F2FBF7;--scr-fic1:#34D399;--scr-fic2:#059669;--scr-fic-ink:#03211A;--scr-headink:#FFFFFF;--scr-headsub:#A7F3D0;--scr-ok:#34D399;--scr-danger:#FCA5A5;--scr-shadow:0 24px 60px rgba(1,20,14,.55)}',
-    'html[data-sel-room="talk"] body #sechatPanel.sechat-panel{background:linear-gradient(180deg,#053126 0%,#042218 100%) !important;border:1px solid rgba(52,211,153,.36) !important;box-shadow:0 24px 60px rgba(1,20,14,.55),inset 0 1px 0 rgba(255,255,255,.12) !important}',
-    'html[data-sel-room="talk"] body #sechatPanel .sechat-head{background:linear-gradient(135deg,#059669 0%,#10B981 60%,#34D399 100%) !important;border-bottom-color:rgba(255,255,255,.2) !important}',
-    'html[data-sel-room="talk"] body #sechatPanel .sechat-sendbtn{background:linear-gradient(135deg,#34D399,#059669) !important;border-color:transparent !important;color:#04211A !important;box-shadow:0 6px 16px rgba(5,150,105,.42) !important}',
-    'html[data-sel-room="talk"] body #sechatPanel .sel-vbtn-mic:not([aria-pressed="true"]){background:linear-gradient(135deg,rgba(52,211,153,.24),rgba(5,150,105,.26)) !important;border-color:rgba(52,211,153,.55) !important}',
-    'html[data-sel-room="talk"] body #sechatPanel .sel-chip-go{--sel-go-bg:linear-gradient(135deg,#34D399,#10B981);--sel-go-ink:#04211A}',
-    'html[data-sel-kakao="1"] body #sechatPanel .sel-vbtn-type,html[data-sel-kakao="1"] body #sechatPanel .sel-tourlink{border-color:var(--scr-line) !important;background:var(--scr-chip) !important;color:var(--scr-ink) !important}',
-    'html[data-sel-kakao="1"] body #sechatPanel .sel-tip{color:#FCD34D}',
+    /* ── 방 색감 ② 로고 라운지 — 밝은 민트 · 화이트 · 블루 (2027-01-02 검정·골드 고정 해제) ── */
+    'html[data-sel-room="logo"] body #sechatRoot.sechat-root{--scr-panel:#FFFFFF;--scr-body:#F4FBF9;--scr-head1:#087A66;--scr-head2:#1B63C4;--scr-ink:#0C2A26;--scr-ink2:#27433F;--scr-muted:#5F7C77;--scr-line:rgba(16,120,110,.16);--scr-bot:#FFFFFF;--scr-botb:rgba(16,120,110,.16);--scr-me1:#1F7FE0;--scr-me2:#1259B8;--scr-me-ink:#FFFFFF;--scr-acc:#0B7A66;--scr-acc-ink:#FFFFFF;--scr-chip:#FFFFFF;--scr-chipb:rgba(16,120,110,.24);--scr-foot:#E8F6F4;--scr-inp:#FFFFFF;--scr-inpb:rgba(16,120,110,.24);--scr-inp-ink:#0C2A26;--scr-fic1:#0FD6B4;--scr-fic2:#2BA8F5;--scr-fic-ink:#FFFFFF;--scr-headink:#FFFFFF;--scr-headsub:#E6FBF6;--scr-ok:#0B7A66;--scr-danger:#B42318;--scr-shadow:0 24px 60px rgba(12,74,84,.22)}',
+    'html[data-sel-room="logo"] body #sechatPanel.sechat-panel{background:linear-gradient(180deg,#FFFFFF 0%,#F0FAF7 100%) !important;border:1px solid rgba(16,150,130,.28) !important;box-shadow:0 24px 60px rgba(12,74,84,.22),inset 0 1px 0 rgba(255,255,255,.9) !important}',
+    'html[data-sel-room="logo"] body #sechatPanel .sechat-head{background:linear-gradient(135deg,#087A66 0%,#1B63C4 100%) !important;border-bottom-color:rgba(255,255,255,.28) !important}',
+    'html[data-sel-room="logo"] body #sechatPanel .sechat-body{background:radial-gradient(circle at 50% 38%, rgba(15,214,180,.10), rgba(15,214,180,0) 58%),linear-gradient(180deg,#F7FDFB 0%,#EFF9F6 100%) !important}',
+    'html[data-sel-room="logo"] body #sechatPanel .sechat-foot{background:#E8F6F4 !important;border-top-color:rgba(16,120,110,.16) !important}',
+    'html[data-sel-room="logo"] body #sechatPanel .sechat-sendbtn{background:linear-gradient(135deg,#0FA98E,#1F7FE0) !important;border-color:transparent !important;color:#FFFFFF !important;box-shadow:0 6px 16px rgba(31,127,224,.35) !important}',
+    'html[data-sel-room="logo"] body #sechatPanel .sel-chip-go{--sel-go-bg:linear-gradient(135deg,#0FA98E,#1F7FE0);--sel-go-ink:#FFFFFF}',
+    'html[data-sel-room="logo"] body #sechatPanel .sel-tip{color:#0B5E52 !important}',
+    'html[data-sel-room="logo"] body #sechatPanel .sechat-inp:focus-visible{outline-color:#0FA98E !important}',
+    /* ── 방 색감 ③ 톡 라운지 — 에메랄드 · 화이트 (2027-01-02 딥그린 고정 해제) ── */
+    'html[data-sel-room="talk"] body #sechatRoot.sechat-root{--scr-panel:#FFFFFF;--scr-body:#F2FBF7;--scr-head1:#056B4F;--scr-head2:#0A7F5C;--scr-ink:#0B2A20;--scr-ink2:#1D3F34;--scr-muted:#567A6D;--scr-line:rgba(6,120,87,.16);--scr-bot:#FFFFFF;--scr-botb:rgba(6,120,87,.16);--scr-me1:#06795A;--scr-me2:#056B4F;--scr-me-ink:#FFFFFF;--scr-acc:#047857;--scr-acc-ink:#FFFFFF;--scr-chip:#FFFFFF;--scr-chipb:rgba(6,120,87,.24);--scr-foot:#E7F6EF;--scr-inp:#FFFFFF;--scr-inpb:rgba(6,120,87,.24);--scr-inp-ink:#0B2A20;--scr-fic1:#0A9E70;--scr-fic2:#047857;--scr-fic-ink:#FFFFFF;--scr-headink:#FFFFFF;--scr-headsub:#D1FAE5;--scr-ok:#047857;--scr-danger:#B42318;--scr-shadow:0 24px 60px rgba(3,54,38,.24)}',
+    'html[data-sel-room="talk"] body #sechatPanel.sechat-panel{background:linear-gradient(180deg,#FFFFFF 0%,#F0FAF5 100%) !important;border:1px solid rgba(6,140,100,.26) !important;box-shadow:0 24px 60px rgba(3,54,38,.24),inset 0 1px 0 rgba(255,255,255,.9) !important}',
+    'html[data-sel-room="talk"] body #sechatPanel .sechat-head{background:linear-gradient(135deg,#056B4F 0%,#0A7F5C 100%) !important;border-bottom-color:rgba(255,255,255,.26) !important}',
+    'html[data-sel-room="talk"] body #sechatPanel .sechat-body{background:radial-gradient(circle at 50% 38%, rgba(16,185,129,.10), rgba(16,185,129,0) 58%),linear-gradient(180deg,#F7FDFA 0%,#EEF9F3 100%) !important}',
+    'html[data-sel-room="talk"] body #sechatPanel .sechat-foot{background:#E7F6EF !important;border-top-color:rgba(6,120,87,.16) !important}',
+    'html[data-sel-room="talk"] body #sechatPanel .sechat-sendbtn{background:linear-gradient(135deg,#0B9A6E,#047857) !important;border-color:transparent !important;color:#FFFFFF !important;box-shadow:0 6px 16px rgba(4,120,87,.32) !important}',
+    'html[data-sel-room="talk"] body #sechatPanel .sel-chip-go{--sel-go-bg:linear-gradient(135deg,#0B9A6E,#047857);--sel-go-ink:#FFFFFF}',
+    'html[data-sel-room="talk"] body #sechatPanel .sel-tip{color:#065F46 !important}',
+    'html[data-sel-room="talk"] body #sechatPanel .sechat-inp:focus-visible{outline-color:#0B9A6E !important}',
+    /* ── 2027-01-02 · 카톡형 하단 1줄 — [🎤] [입력칸] [보내기] · 말로 묻기/글로 쓰기 2단 알약 제거 ── */
+    'html[data-sel-kakao="1"] body #sechatPanel #selVoice{display:none !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sel-vbtn-type{display:none !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-compose{align-items:center !important;margin:0 !important;gap:6px !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-compose #selMicBtn{flex:0 0 40px !important;width:40px !important;min-width:40px !important;height:40px !important;min-height:40px !important;padding:0 !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;border:1px solid var(--scr-inpb,rgba(16,120,110,.24)) !important;background:var(--scr-chip,#FFFFFF) !important;color:var(--scr-ink,#0C2A26) !important;box-shadow:0 2px 8px rgba(12,60,60,.10) !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-compose #selMicBtn b{display:none !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-compose #selMicBtn > span{font-size:18px !important;line-height:1 !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-compose #selMicBtn.is-live,html[data-sel-kakao="1"] body #sechatPanel .sechat-compose #selMicBtn[aria-pressed="true"]{background:linear-gradient(135deg,#ef4444,#f97316 55%,#dc2626) !important;border-color:transparent !important;box-shadow:0 0 0 4px rgba(239,68,68,.18) !important;animation:selpulseLive 1.4s infinite !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-compose .sechat-inp{height:40px !important;border-radius:20px !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-compose .sechat-sendbtn{width:40px !important;height:40px !important;min-height:40px !important;padding:0 !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-foot{padding-top:6px !important}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sel-tip{padding:0 4px 4px !important}',
+    /* ── 2027-01-02 · 🧭 투어 보기 — 헤더 오른쪽 × 옆 슬림 알약으로 상향 ── */
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-head .sel-tourlink{flex:0 0 auto;margin:0 0 0 auto;padding:5px 9px;min-height:30px;border-radius:999px;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.16);color:var(--scr-headink,#FFFFFF);font:800 11px/1.15 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:3px;align-self:center;margin-top:0}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-head .sel-tourlink:active{transform:scale(.96)}',
+    'html[data-sel-kakao="1"] body #sechatPanel .sechat-head .sechat-brand{flex:1 1 auto;min-width:0}',
+    '@media (max-width:360px){ html[data-sel-kakao="1"] body #sechatPanel .sechat-head .sel-tourlink{font-size:10px !important;padding:4px 7px !important;min-height:28px !important} html[data-sel-kakao="1"] body #sechatPanel .sechat-head .sechat-brand strong{font-size:12.5px !important} }',
+    /* ── 2027-01-02 · 방별 실행 버튼 2개 + 하단 추천 질문 칩 (첫 화면 휑함 해소) ── */
+    '.sel-chip-act{background:var(--scr-chip,#FFFFFF) !important;border-color:var(--scr-chipb,rgba(16,120,110,.24)) !important;color:var(--scr-ink,#0C2A26) !important;font-weight:800}',
+    '.sel-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding:10px 1px 0}',
+    '.sel-qchip{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:5px 11px;border-radius:999px;border:1px dashed var(--scr-chipb,rgba(16,120,110,.35));background:transparent;color:var(--scr-ink2,#27433F);font:600 11.5px/1.2 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;opacity:.92}',
+    '.sel-qchip:active{transform:scale(.96);opacity:1}',
+    '.sel-steps-msg{white-space:pre-line}',
+    '@keyframes selFlash{0%,100%{box-shadow:0 0 0 0 rgba(43,168,245,0)}25%,60%{box-shadow:0 0 0 4px rgba(43,168,245,.55)}}',
+    '.sel-flash{animation:selFlash 1.8s ease}',
+    '@media (prefers-reduced-motion:reduce){ .sel-flash{animation:none} }',
     /* ── 모바일(<=768px) · 카톡식 전체 화면 시트 — 반만 찌그러짐 0 · × 닫기 44px ── */
     '@media (max-width:768px){ html[data-sel-kakao="1"] body #sechatRoot.sechat-root #sechatPanel.sechat-panel, html[data-sel-kakao="1"] body #sechatRoot:has(#sechatFab[aria-expanded="true"]) #sechatPanel.sechat-panel{ position:fixed !important; top:env(safe-area-inset-top,0px) !important; left:0 !important; right:0 !important; bottom:0 !important; width:100vw !important; max-width:100vw !important; height:100dvh !important; max-height:100dvh !important; min-height:0 !important; border-radius:0 !important; border:0 !important; } }',
     '@media (max-width:768px){ html[data-sel-kakao="1"] body #sechatPanel .sechat-head{ padding:12px 14px !important; min-height:60px !important; } html[data-sel-kakao="1"] body #sechatPanel .sechat-close{ width:44px !important; height:44px !important; min-width:44px !important; min-height:44px !important; font-size:22px !important; line-height:1 !important; } html[data-sel-kakao="1"] body #sechatPanel .sechat-foot{ padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)) !important; } html[data-sel-kakao="1"] body #sechatPanel .sechat-body{ padding:14px 12px !important; gap:10px !important; } }',
@@ -531,32 +561,51 @@
   function injectVoiceBar() {
     var foot = document.querySelector('#sechatPanel .sechat-foot');
     if (!foot) return;
-    if (document.getElementById('selVoice')) { paintVoiceBar(); return; }
+    if (document.getElementById('selVoice') && document.getElementById('selMicBtn')) { paintVoiceBar(); ensureTourBtn(); return; }
+    var oldv = document.getElementById('selVoice'); if (oldv && oldv.parentNode) oldv.parentNode.removeChild(oldv);
     var bar = document.createElement('div'); bar.className = 'sel-voice'; bar.id = 'selVoice'; bar.setAttribute('role', 'group');
     bar.innerHTML = '<button type="button" class="sel-vbtn sel-vbtn-mic" id="selMicBtn" aria-pressed="false"><span aria-hidden="true">🎤</span> <b></b></button>' +
                     '<button type="button" class="sel-vbtn sel-vbtn-type" id="selTypeBtn"><span aria-hidden="true">✍️</span> <b></b></button>';
     var tip = document.createElement('div'); tip.className = 'sel-tip'; tip.id = 'selTip'; tip.setAttribute('role', 'status'); tip.setAttribute('aria-live', 'polite');
     foot.insertBefore(tip, foot.firstChild);
     foot.insertBefore(bar, foot.firstChild);
-    /* 2026-12-31 · 뮤즈 4차 — 패널 안 「🧭 투어 보기」 링크 (다시 보고 싶을 때) */
-    if (!document.getElementById('selTourBtn')) {
-      var tkb = document.createElement('button'); tkb.type = 'button'; tkb.id = 'selTourBtn'; tkb.className = 'sel-tourlink';
+    /* 2027-01-02 · 카톡형 1줄 — 🎤 마이크 버튼을 입력칸 왼쪽으로 옮긴다 (글로 쓰기 알약 제거: 입력칸이 곧 글로 쓰기) */
+    var mic = document.getElementById('selMicBtn'), ty = document.getElementById('selTypeBtn');
+    if (mic) mic.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); startVoice(); });
+    if (ty) ty.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); stopVoice(); setTip(''); focusInput(); });
+    try { kakaoLayoutFooter(); } catch (e) {}
+    ensureTourBtn();
+    paintVoiceBar();
+  }
+  /* 2027-01-02 · 카톡방 = [🎤][입력칸][보내기] 1줄 슬림 · 다른 방은 기존 2버튼 유지 */
+  function kakaoLayoutFooter() {
+    if (!IS_KAKAO) return;
+    var mic = document.getElementById('selMicBtn');
+    var compose = document.querySelector('#sechatPanel .sechat-compose');
+    if (mic && compose && mic.parentNode !== compose) compose.insertBefore(mic, compose.firstChild);
+  }
+  /* 2027-01-02 · 🧭 투어 보기 — 하단 밑바닥 → 헤더 오른쪽 × 닫기 옆 슬림 알약으로 상향 */
+  function ensureTourBtn() {
+    var head = document.querySelector('#sechatPanel .sechat-head');
+    if (!head) return;
+    if (!TOUR_SPEC[LOUNGE]) { var old = document.getElementById('selTourBtn'); if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+    var tkb = document.getElementById('selTourBtn');
+    if (!tkb) {
+      tkb = document.createElement('button'); tkb.type = 'button'; tkb.id = 'selTourBtn'; tkb.className = 'sel-tourlink';
       tkb.innerHTML = '<span id="selTourBtnTx"></span>';
       tkb.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); setTimeout(function () { tourStart(); }, 60); });
-      foot.appendChild(tkb);
     }
-    paintVoiceBar();
-    bar.addEventListener('click', function (ev) {
-      var t = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (!t) return;
-      if (t.id === 'selMicBtn') startVoice(); else { stopVoice(); setTip(''); focusInput(); }
-    });
+    if (tkb.parentNode !== head) {
+      var close = head.querySelector('.sechat-close');
+      head.insertBefore(tkb, close || null);
+    }
   }
   function paintVoiceBar() {
     var d = T();
     var tbtx = document.getElementById('selTourBtnTx');
     if (tbtx) tbtx.textContent = TT().tour;
     var ty = document.getElementById('selTypeBtn');
-    if (ty) { ty.querySelector('b').textContent = d.type; ty.setAttribute('aria-label', d.type); }
+    if (ty) { var tb = ty.querySelector('b'); if (tb) tb.textContent = d.type; ty.setAttribute('aria-label', d.type); }
     setMicUi();
   }
   function setTip(msg) { var t = document.getElementById('selTip'); if (t) t.textContent = msg || ''; }
@@ -903,7 +952,8 @@
     applyTitlePrefix();
     patchTalkBanner();
     polishFriends();
-    if (panel() && !document.getElementById('selVoice')) { injectVoiceBar(); paintContinuity(); }
+    if (panel() && (!document.getElementById('selVoice') || !document.getElementById('selMicBtn'))) { injectVoiceBar(); paintContinuity(); }
+    if (panel()) ensureTourBtn();
     if (voiceMode && !isPanelOpen()) stopVoice();
     var openNow = isPanelOpen();
     var b = document.getElementById('selBead');
@@ -1510,37 +1560,41 @@
     nl: 'Hoi! Dit is een supportbalie die 24/7 in 15 talen werkt 😊\n① Leer eerst rustig met mij hoe het werkt.\n② Zelf antwoorden? Zet ‘Eigenaar antwoordt direct’ aan en chat in het Nederlands!\n③ Druk of aan het slapen? Laat het over aan ‘AI-verkoopadvies actief’.\nVraag maar iets — met je stem of getypt!'
   };
   var K_CHAT = {
-    ko: { greet: '반가워요, 별이예요! ✨ {task}, 제가 한 단계씩 같이 해 드릴까요? 말로 하셔도 되고 글로 쓰셔도 돼요!', task: { crystal: '명함 만들기', logo: '로고 만들기', talk: '에볼브 톡 시작하기' }, go: '✨ 같이 만들기 시작', ask: '궁금한 거 물어보기', ph: '별이에게 편하게 물어보세요',
+    ko: { greet: "반가워요, 별이예요! ✨ {task}, 제가 한 단계씩 같이 도와드릴게요!", task: {"crystal": "명함 만들기", "logo": "로고 만들기", "talk": "톡 사용법"}, go: '✨ 같이 만들기 시작', ask: '궁금한 거 물어보기', ph: '별이에게 편하게 물어보세요',
       cmd: ['같이\\s?만들', '함께\\s?만들', '만들.{0,5}도와', '만들.{0,5}같이', '만들.{0,5}시작', '만드는\\s?방법', '만드는\\s?법', '어떻게\\s?만들', '만들.{0,4}어떻게', '단계별', '순서\\s?알려', '투어', '안내해\\s?줘', '가이드\\s?해', '시작할래', '같이\\s?해\\s?줘', '같이\\s?해\\s?주세요', '도와\\s?줘', '도와\\s?주세요'] },
-    en: { greet: "Hi, I'm Byuri! ✨ Shall we {task} together, one step at a time? You can ask by voice or type it.", task: { crystal: 'make your card', logo: 'make your logo', talk: 'start with Evolve Talk' }, go: '✨ Let’s make it together', ask: 'Ask me anything', ph: 'Ask Byuri anything',
+    en: { greet: "Hi, I'm Byuri! ✨ {task} — I'll help you step by step!", task: {"crystal": "Let’s make your card", "logo": "Let’s make your logo", "talk": "Let’s learn how to use Talk"}, go: '✨ Let’s make it together', ask: 'Ask me anything', ph: 'Ask Byuri anything',
       cmd: ['make.{0,14}(together|with me|for me)', 'help me (make|create|start)', 'how (do i|to|can i) (make|create|start)', 'step by step', 'guide me', 'walk me through', 'start (making|creating)', 'let.?s (make|go|start)', 'show me how', 'make it'] },
-    ja: { greet: 'こんにちは、ビョリです！✨ {task}を一歩ずつ一緒にやりましょうか？声でも文字でも大丈夫ですよ！', task: { crystal: '名刺づくり', logo: 'ロゴづくり', talk: 'エボルブ トークの体験' }, go: '✨ 一緒に作ってみる', ask: '聞きたいことを聞く', ph: 'ビョリに気軽に聞いてください',
+    ja: { greet: "こんにちは、ビョリです！✨ {task}、一歩ずつ一緒にお手伝いしますね！", task: {"crystal": "名刺づくり", "logo": "ロゴづくり", "talk": "トークの使い方"}, go: '✨ 一緒に作ってみる', ask: '聞きたいことを聞く', ph: 'ビョリに気軽に聞いてください',
       cmd: ['一緒に作', '一緒にや', '作り方', 'どうやって作', '作りましょう', '作りたい', '始め方', 'ステップ', '案内して', 'ツアー', '手伝って', '教えて'] },
-    zh: { greet: '你好，我是Byuri！✨ {task}，要不要我一步步陪您完成？语音或打字都可以哦！', task: { crystal: '制作名片', logo: '制作标志', talk: '体验 Evolve Talk' }, go: '✨ 一起开始制作', ask: '随便问问', ph: '有疑问随时问 Byuri',
+    zh: { greet: "你好，我是Byuri！✨ {task}，我会一步一步帮您完成！", task: {"crystal": "制作名片", "logo": "制作标志", "talk": "Evolve Talk 用法"}, go: '✨ 一起开始制作', ask: '随便问问', ph: '有疑问随时问 Byuri',
       cmd: ['一起做', '一起制作', '怎么做', '怎么制作', '如何制作', '制作方法', '步骤', '带我', '教我', '开始制作', '导览', '帮我'] },
-    es: { greet: '¡Hola, soy Byuri! ✨ ¿{task} juntos, paso a paso? Puedes preguntar por voz o escribir.', task: { crystal: 'Creamos tu tarjeta', logo: 'Creamos tu logo', talk: 'Probamos Evolve Talk' }, go: '✨ Empezar juntos', ask: 'Preguntar lo que quieras', ph: 'Pregunta a Byuri sin problema',
+    es: { greet: "¡Hola, soy Byuri! ✨ {task}: ¡te ayudo paso a paso!", task: {"crystal": "Hacemos tu tarjeta", "logo": "Hacemos tu logo", "talk": "Aprende a usar Evolve Talk"}, go: '✨ Empezar juntos', ask: 'Preguntar lo que quieras', ph: 'Pregunta a Byuri sin problema',
       cmd: ['cómo (hacer|crear)', 'como (hacer|crear)', 'juntos', 'paso a paso', 'guíame', 'ayúdame a', 'empezar a (hacer|crear)', 'tour', 'hagámoslo', 'hacerlo'] },
-    fr: { greet: 'Bonjour, je suis Byuri ! ✨ On fait {task} ensemble, étape par étape ? À la voix ou par écrit, comme vous voulez.', task: { crystal: 'votre carte', logo: 'votre logo', talk: 'le tour d’Evolve Talk' }, go: '✨ Commencer ensemble', ask: 'Poser une question', ph: 'Demandez à Byuri librement',
+    fr: { greet: "Bonjour, je suis Byuri ! ✨ {task}, je vous accompagne pas à pas !", task: {"crystal": "Création de votre carte", "logo": "Création de votre logo", "talk": "Utiliser Evolve Talk"}, go: '✨ Commencer ensemble', ask: 'Poser une question', ph: 'Demandez à Byuri librement',
       cmd: ['comment (faire|créer)', 'ensemble', 'étape par étape', 'guide.?moi', 'aide.?moi à', 'commencer', 'faisons', 'visite', 'montre.?moi'] },
-    hi: { greet: 'नमस्ते, मैं ब्युरी हूँ! ✨ चलिए {task} एक-एक कदम साथ करते हैं! बोलकर पूछें या लिखें।', task: { crystal: 'अपना कार्ड बनाना', logo: 'अपना लोगो बनाना', talk: 'Evolve Talk आज़माना' }, go: '✨ साथ में शुरू करें', ask: 'कुछ भी पूछें', ph: 'ब्युरी से खुलकर पूछें',
+    hi: { greet: "नमस्ते, मैं ब्युरी हूँ! ✨ {task} — मैं आपकी एक-एक कदम मदद करूँगी!", task: {"crystal": "अपना कार्ड बनाना", "logo": "अपना लोगो बनाना", "talk": "टॉक का इस्तेमाल"}, go: '✨ साथ में शुरू करें', ask: 'कुछ भी पूछें', ph: 'ब्युरी से खुलकर पूछें',
       cmd: ['कैसे बन', 'कैसे कर', 'साथ (मिलकर|में)', 'एक.?एक कदम', 'कदम', 'मदद कर', 'गाइड', 'टूर', 'शुरू कर', 'सिखाओ', 'बताओ'] },
-    de: { greet: 'Hallo, ich bin Byuri! ✨ Sollen wir zusammen {task} – Schritt für Schritt? Per Sprache oder Schrift.', task: { crystal: 'deine Karte machen', logo: 'dein Logo machen', talk: 'Evolve Talk ausprobieren' }, go: '✨ Gemeinsam starten', ask: 'Einfach fragen', ph: 'Frag Byuri einfach drauflos',
+    de: { greet: "Hallo, ich bin Byuri! ✨ {task} – ich helfe dir Schritt für Schritt!", task: {"crystal": "Deine Karte gestalten", "logo": "Dein Logo gestalten", "talk": "Evolve Talk nutzen"}, go: '✨ Gemeinsam starten', ask: 'Einfach fragen', ph: 'Frag Byuri einfach drauflos',
       cmd: ['wie (mache|erstelle) ich', 'wie man', 'zusammen (machen|erstellen)', 'schritt für schritt', 'hilf mir', 'führe mich', 'loslegen', 'tour', 'zeig mir', 'wie geht'] },
-    ar: { greet: 'مرحبًا، أنا بيوري! ✨ هل نقوم بـ{task} معًا خطوة بخطوة؟ اسأل بالصوت أو اكتب.', task: { crystal: 'إنشاء بطاقتك', logo: 'إنشاء شعارك', talk: 'تجربة Evolve Talk' }, go: '✨ لنبدأ معًا', ask: 'اسأل ما تشاء', ph: 'اسأل بيوري براحتك',
+    ar: { greet: "مرحبًا، أنا بيوري! ✨ {task}، سأساعدك خطوة بخطوة!", task: {"crystal": "إنشاء بطاقتك", "logo": "إنشاء شعارك", "talk": "استخدام Evolve Talk"}, go: '✨ لنبدأ معًا', ask: 'اسأل ما تشاء', ph: 'اسأل بيوري براحتك',
       cmd: ['كيف (أصنع|أنشئ|أبدأ)', 'معًا', 'خطوة بخطوة', 'ساعدني', 'أرشدني', 'جولة', 'لنبدأ', 'علّمني'] },
-    pt: { greet: 'Olá, sou a Byuri! ✨ Vamos {task} juntos, passo a passo? Pergunte por voz ou escreva.', task: { crystal: 'fazer seu cartão', logo: 'fazer seu logo', talk: 'testar o Evolve Talk' }, go: '✨ Começar juntos', ask: 'Perguntar qualquer coisa', ph: 'Pergunte à Byuri à vontade',
+    pt: { greet: "Olá, sou a Byuri! ✨ {task}, eu te ajudo passo a passo!", task: {"crystal": "Fazer seu cartão", "logo": "Fazer seu logo", "talk": "Usar o Evolve Talk"}, go: '✨ Começar juntos', ask: 'Perguntar qualquer coisa', ph: 'Pergunte à Byuri à vontade',
       cmd: ['como (fazer|criar)', 'como (faço|crio)', 'juntos', 'passo a passo', 'me ajude', 'guie.?me', 'começar', 'tour', 'mostre.?me', 'vamos'] },
-    it: { greet: 'Ciao, sono Byuri! ✨ Facciamo {task} insieme, un passo alla volta? A voce o scrivendo.', task: { crystal: 'il tuo biglietto', logo: 'il tuo logo', talk: 'un giro su Evolve Talk' }, go: '✨ Iniziamo insieme', ask: 'Chiedi quello che vuoi', ph: 'Chiedi a Byuri liberamente',
+    it: { greet: "Ciao, sono Byuri! ✨ {task}: ti aiuto passo passo!", task: {"crystal": "Creiamo il tuo biglietto", "logo": "Creiamo il tuo logo", "talk": "Usare Evolve Talk"}, go: '✨ Iniziamo insieme', ask: 'Chiedi quello che vuoi', ph: 'Chiedi a Byuri liberamente',
       cmd: ['come (fare|creare)', 'come (faccio|creo)', 'insieme', 'passo (per passo|dopo passo)', 'aiutami', 'guidami', 'iniziamo', 'tour', 'mostrami'] },
-    th: { greet: 'สวัสดี ฉันคือบยูรี! ✨ มา{task}ด้วยกันทีละขั้นไหม? ถามด้วยเสียงหรือพิมพ์ก็ได้', task: { crystal: 'สร้างนามบัตร', logo: 'สร้างโลโก้', talk: 'ลองใช้ Evolve Talk' }, go: '✨ เริ่มทำด้วยกัน', ask: 'ถามอะไรก็ได้', ph: 'ถามบยูรีได้ตามสบาย',
+    th: { greet: "สวัสดี ฉันคือบยูรี! ✨ {task} — ฉันจะช่วยคุณทีละขั้นตอนนะ!", task: {"crystal": "สร้างนามบัตร", "logo": "สร้างโลโก้", "talk": "วิธีใช้ทอล์ก"}, go: '✨ เริ่มทำด้วยกัน', ask: 'ถามอะไรก็ได้', ph: 'ถามบยูรีได้ตามสบาย',
       cmd: ['ทำอย่างไร', 'วิธีทำ', 'ทำยังไง', 'ด้วยกัน', 'ทีละขั้น', 'ช่วย', 'แนะนำ', 'ทัวร์', 'เริ่มทำ', 'สอน'] },
-    id: { greet: 'Halo, saya Byuri! ✨ Ayo {task} bersama, satu langkah demi satu! Bisa dengan suara atau tulis.', task: { crystal: 'membuat kartu', logo: 'membuat logo', talk: 'mencoba Evolve Talk' }, go: '✨ Mulai bersama', ask: 'Tanya apa saja', ph: 'Tanya Byuri dengan santai',
+    id: { greet: "Halo, saya Byuri! ✨ {task} — saya bantu satu langkah demi satu!", task: {"crystal": "Membuat kartu", "logo": "Membuat logo", "talk": "Cara pakai Talk"}, go: '✨ Mulai bersama', ask: 'Tanya apa saja', ph: 'Tanya Byuri dengan santai',
       cmd: ['cara (membuat|bikin)', 'bagaimana (membuat|mulai)', 'bersama', 'langkah demi langkah', 'bantu saya', 'pandu', 'tur', 'mulai', 'ajari', 'tunjukkan'] },
-    vi: { greet: 'Xin chào, tôi là Byuri! ✨ Cùng {task} từng bước một nhé? Hỏi bằng giọng nói hoặc viết đều được.', task: { crystal: 'làm danh thiếp', logo: 'làm logo', talk: 'thử Evolve Talk' }, go: '✨ Cùng bắt đầu', ask: 'Hỏi bất cứ điều gì', ph: 'Cứ hỏi Byuri thoải mái nhé',
+    vi: { greet: "Xin chào, tôi là Byuri! ✨ {task} — tôi sẽ giúp bạn từng bước một!", task: {"crystal": "Làm danh thiếp", "logo": "Làm logo", "talk": "Cách dùng Talk"}, go: '✨ Cùng bắt đầu', ask: 'Hỏi bất cứ điều gì', ph: 'Cứ hỏi Byuri thoải mái nhé',
       cmd: ['cách (làm|tạo)', 'làm (thế nào|sao)', 'cùng nhau', 'từng bước', 'giúp (tôi|mình)', 'hướng dẫn', 'bắt đầu', 'tham quan', 'chỉ (tôi|mình)'] },
-    nl: { greet: 'Hoi, ik ben Byuri! ✨ Zullen we samen {task} – stap voor stap? Met je stem of getypt.', task: { crystal: 'je kaart maken', logo: 'je logo maken', talk: 'Evolve Talk proberen' }, go: '✨ Samen beginnen', ask: 'Vraag maar iets', ph: 'Vraag Byuri gerust iets',
+    nl: { greet: "Hoi, ik ben Byuri! ✨ {task} – ik help je stap voor stap!", task: {"crystal": "Je kaart maken", "logo": "Je logo maken", "talk": "Evolve Talk gebruiken"}, go: '✨ Samen beginnen', ask: 'Vraag maar iets', ph: 'Vraag Byuri gerust iets',
       cmd: ['hoe (maak|maak ik|begin)', 'samen', 'stap voor stap', 'help me', 'begeleid', 'starten', 'rondleiding', 'laat me zien', 'wijs me'] }
   };
+
+  /* 2027-01-02 · 방별 실행 버튼 2개 + 추천 질문 칩 3개 (15개국어 · 첫 화면 휑함 해소)
+     · a = [실행 버튼 1(주 버튼), 실행 버튼 2] · q = 추천 질문 칩 3개(누르면 그대로 별이에게 전송) */
+  var K_ACT = {"ko": {"a": {"logo": ["🎨 색깔 바꿔 보기", "✨ 5초 영상 보기"], "crystal": ["💎 명함 예시 보기", "✨ 내 명함 만들기"], "talk": ["💬 3단계 사용법", "🌐 15개국어 보기"]}, "q": {"logo": ["가격이 얼마예요?", "환불 되나요?", "5초 영상은 뭐예요?"], "crystal": ["가격이 얼마예요?", "환불 되나요?", "어떻게 만들어요?"], "talk": ["가격이 얼마예요?", "환불 되나요?", "무료로 쓸 수 있어요?"]}}, "en": {"a": {"logo": ["🎨 Try changing colors", "✨ Watch the 5-second video"], "crystal": ["💎 See example cards", "✨ Make my card"], "talk": ["💬 How to use in 3 steps", "🌐 See the 15 languages"]}, "q": {"logo": ["How much does it cost?", "Can I get a refund?", "What is the 5-second video?"], "crystal": ["How much does it cost?", "Can I get a refund?", "How do I make my card?"], "talk": ["How much does it cost?", "Can I get a refund?", "Can I try it free?"]}}, "ja": {"a": {"logo": ["🎨 色を変えてみる", "✨ 5秒の動画を見る"], "crystal": ["💎 名刺の例を見る", "✨ 自分の名刺を作る"], "talk": ["💬 3ステップの使い方", "🌐 15言語を見る"]}, "q": {"logo": ["料金はいくらですか？", "返金できますか？", "5秒の動画って何ですか？"], "crystal": ["料金はいくらですか？", "返金できますか？", "どうやって作りますか？"], "talk": ["料金はいくらですか？", "返金できますか？", "無料で使えますか？"]}}, "zh": {"a": {"logo": ["🎨 换个颜色试试", "✨ 看5秒视频"], "crystal": ["💎 查看名片示例", "✨ 制作我的名片"], "talk": ["💬 3步使用法", "🌐 查看15种语言"]}, "q": {"logo": ["价格是多少？", "可以退款吗？", "5秒视频是什么？"], "crystal": ["价格是多少？", "可以退款吗？", "怎么制作？"], "talk": ["价格是多少？", "可以退款吗？", "可以免费用吗？"]}}, "es": {"a": {"logo": ["🎨 Cambiar colores", "✨ Ver el video de 5 s"], "crystal": ["💎 Ver ejemplos de tarjetas", "✨ Crear mi tarjeta"], "talk": ["💬 Cómo usarlo en 3 pasos", "🌐 Ver los 15 idiomas"]}, "q": {"logo": ["¿Cuánto cuesta?", "¿Hay reembolso?", "¿Qué es el video de 5 segundos?"], "crystal": ["¿Cuánto cuesta?", "¿Hay reembolso?", "¿Cómo se hace?"], "talk": ["¿Cuánto cuesta?", "¿Hay reembolso?", "¿Se puede usar gratis?"]}}, "fr": {"a": {"logo": ["🎨 Changer les couleurs", "✨ Voir la vidéo de 5 s"], "crystal": ["💎 Voir des exemples de cartes", "✨ Créer ma carte"], "talk": ["💬 Mode d’emploi en 3 étapes", "🌐 Voir les 15 langues"]}, "q": {"logo": ["Combien ça coûte ?", "Remboursement possible ?", "C’est quoi la vidéo de 5 secondes ?"], "crystal": ["Combien ça coûte ?", "Remboursement possible ?", "Comment on fait ?"], "talk": ["Combien ça coûte ?", "Remboursement possible ?", "Peut-on l’essayer gratuitement ?"]}}, "hi": {"a": {"logo": ["🎨 रंग बदलकर देखें", "✨ 5 सेकंड का वीडियो देखें"], "crystal": ["💎 कार्ड के उदाहरण देखें", "✨ मेरा कार्ड बनाएँ"], "talk": ["💬 3 कदमों में उपयोग", "🌐 15 भाषाएँ देखें"]}, "q": {"logo": ["कीमत कितनी है?", "क्या रिफ़ंड मिलता है?", "5 सेकंड का वीडियो क्या है?"], "crystal": ["कीमत कितनी है?", "क्या रिफ़ंड मिलता है?", "कैसे बनाएँ?"], "talk": ["कीमत कितनी है?", "क्या रिफ़ंड मिलता है?", "क्या मुफ़्त में इस्तेमाल कर सकते हैं?"]}}, "de": {"a": {"logo": ["🎨 Farben ausprobieren", "✨ Das 5-Sekunden-Video ansehen"], "crystal": ["💎 Beispielkarten ansehen", "✨ Meine Karte erstellen"], "talk": ["💬 So nutzt du es in 3 Schritten", "🌐 Die 15 Sprachen ansehen"]}, "q": {"logo": ["Was kostet das?", "Gibt es eine Erstattung?", "Was ist das 5-Sekunden-Video?"], "crystal": ["Was kostet das?", "Gibt es eine Erstattung?", "Wie erstelle ich sie?"], "talk": ["Was kostet das?", "Gibt es eine Erstattung?", "Kann ich es kostenlos testen?"]}}, "ar": {"a": {"logo": ["🎨 جرّب تغيير الألوان", "✨ شاهد فيديو 5 ثوانٍ"], "crystal": ["💎 شاهد أمثلة البطاقات", "✨ أنشئ بطاقتي"], "talk": ["💬 طريقة الاستخدام في 3 خطوات", "🌐 شاهد اللغات الـ15"]}, "q": {"logo": ["كم السعر؟", "هل يوجد استرداد؟", "ما هو فيديو 5 ثوانٍ؟"], "crystal": ["كم السعر؟", "هل يوجد استرداد؟", "كيف أنشئها؟"], "talk": ["كم السعر؟", "هل يوجد استرداد؟", "هل يمكن تجربته مجانًا؟"]}}, "pt": {"a": {"logo": ["🎨 Mudar as cores", "✨ Ver o vídeo de 5 s"], "crystal": ["💎 Ver exemplos de cartões", "✨ Criar meu cartão"], "talk": ["💬 Como usar em 3 passos", "🌐 Ver os 15 idiomas"]}, "q": {"logo": ["Quanto custa?", "Tem reembolso?", "O que é o vídeo de 5 segundos?"], "crystal": ["Quanto custa?", "Tem reembolso?", "Como faço?"], "talk": ["Quanto custa?", "Tem reembolso?", "Dá para usar de graça?"]}}, "it": {"a": {"logo": ["🎨 Cambia i colori", "✨ Guarda il video di 5 secondi"], "crystal": ["💎 Vedi esempi di biglietti", "✨ Crea il mio biglietto"], "talk": ["💬 Come si usa in 3 passi", "🌐 Vedi le 15 lingue"]}, "q": {"logo": ["Quanto costa?", "Si può avere un rimborso?", "Cos’è il video di 5 secondi?"], "crystal": ["Quanto costa?", "Si può avere un rimborso?", "Come si fa?"], "talk": ["Quanto costa?", "Si può avere un rimborso?", "Si può usare gratis?"]}}, "th": {"a": {"logo": ["🎨 ลองเปลี่ยนสี", "✨ ดูวิดีโอ 5 วินาที"], "crystal": ["💎 ดูตัวอย่างนามบัตร", "✨ สร้างนามบัตรของฉัน"], "talk": ["💬 วิธีใช้ 3 ขั้นตอน", "🌐 ดู 15 ภาษา"]}, "q": {"logo": ["ราคาเท่าไหร่?", "ขอคืนเงินได้ไหม?", "วิดีโอ 5 วินาทีคืออะไร?"], "crystal": ["ราคาเท่าไหร่?", "ขอคืนเงินได้ไหม?", "ทำอย่างไร?"], "talk": ["ราคาเท่าไหร่?", "ขอคืนเงินได้ไหม?", "ใช้ฟรีได้ไหม?"]}}, "id": {"a": {"logo": ["🎨 Coba ganti warna", "✨ Lihat video 5 detik"], "crystal": ["💎 Lihat contoh kartu", "✨ Buat kartu saya"], "talk": ["💬 Cara pakai 3 langkah", "🌐 Lihat 15 bahasa"]}, "q": {"logo": ["Berapa harganya?", "Bisa refund?", "Apa itu video 5 detik?"], "crystal": ["Berapa harganya?", "Bisa refund?", "Bagaimana membuatnya?"], "talk": ["Berapa harganya?", "Bisa refund?", "Bisa dipakai gratis?"]}}, "vi": {"a": {"logo": ["🎨 Thử đổi màu", "✨ Xem video 5 giây"], "crystal": ["💎 Xem mẫu danh thiếp", "✨ Tạo danh thiếp của tôi"], "talk": ["💬 Cách dùng trong 3 bước", "🌐 Xem 15 ngôn ngữ"]}, "q": {"logo": ["Giá bao nhiêu?", "Có được hoàn tiền không?", "Video 5 giây là gì?"], "crystal": ["Giá bao nhiêu?", "Có được hoàn tiền không?", "Làm thế nào?"], "talk": ["Giá bao nhiêu?", "Có được hoàn tiền không?", "Có dùng miễn phí không?"]}}, "nl": {"a": {"logo": ["🎨 Kleuren proberen", "✨ De video van 5 seconden bekijken"], "crystal": ["💎 Voorbeeldkaarten bekijken", "✨ Mijn kaart maken"], "talk": ["💬 Zo gebruik je het in 3 stappen", "🌐 Bekijk de 15 talen"]}, "q": {"logo": ["Hoeveel kost het?", "Kan ik geld terugkrijgen?", "Wat is de video van 5 seconden?"], "crystal": ["Hoeveel kost het?", "Kan ik geld terugkrijgen?", "Hoe maak ik het?"], "talk": ["Hoeveel kost het?", "Kan ik geld terugkrijgen?", "Kan ik het gratis proberen?"]}}};
 
   /* 2027-01-01 · 별이 호출 카드 3개 방 공식 문구 (15개국어 · 최종 확정)
      💎 /crystal/ 별이와 함께 명함 만들기 · ✨ /logo/ 별이와 함께 로고 만들기 · 💬 /talk/ 별이와 함께 톡 사용법
@@ -1581,7 +1635,7 @@
   }
   function KC() { return K_CHAT[curLang()] || K_CHAT.ko; }
   function kakaoGreet() {
-    if (LOUNGE === 'talk') { var th = TALK_HELLO[curLang()] || TALK_HELLO.ko; if (th) return th; }
+    /* 2027-01-02 — 전 방(크리스탈 · 로고 · 톡) 첫 인사 통일: "반가워요, 별이예요! ✨ [방별 활동], 제가 한 단계씩 같이 도와드릴게요!" */
     var k = KC();
     var t = (k.task && (k.task[LOUNGE] || k.task.crystal)) || '';
     return String(k.greet || '').replace('{task}', t);
@@ -1600,10 +1654,13 @@
     }
   }
   function kScrollBodyTop() { var b = document.getElementById('sechatBody'); if (b) { try { b.scrollTop = 0; } catch (e) {} } }
-  /* 카톡식 본문 — 짧은 인사 말풍선(별이 얼굴 28px) + 1클릭 칩 2개 · FAQ 박스 벽은 CSS로 숨김 */
+  /* 카톡식 본문 — 짧은 인사 말풍선(별이 얼굴 28px) + 방별 실행 버튼 2개 + 하단 추천 질문 칩 · FAQ 박스 벽은 CSS로 숨김 */
   function kakaoBody() {
     var body = document.getElementById('sechatBody'); if (!body) return;
     var k = KC();
+    var ka = K_ACT[curLang()] || K_ACT.ko;
+    var acts = (ka.a && (ka.a[LOUNGE] || ka.a.logo)) || ['', ''];
+    var qs = (ka.q && (ka.q[LOUNGE] || ka.q.logo)) || [];
     var hello = body.querySelector('.sechat-msg--hello');
     if (hello) {
       var want = kakaoGreet();
@@ -1619,17 +1676,74 @@
       }
       if (tx.textContent !== want) tx.textContent = want;
     }
+    /* 언어를 바꿔도 톡 3단계 안내 말풍선 문구도 맞춰 준다 */
+    var stmsg = document.getElementById('selStepsMsg');
+    if (stmsg) { var stx = TALK_HELLO[curLang()] || TALK_HELLO.ko; if (stmsg.textContent !== stx) stmsg.textContent = stx; }
+    /* 대화가 시작되면(손님이 한 번이라도 물으면) 첫 화면용 버튼·추천 질문은 접어 대화 공간을 시원하게 */
+    var busy = !!body.querySelector('.sechat-msg.me, .sechat-msg.bot:not(.sechat-msg--hello):not(.sel-steps-msg)');
     var chips = document.getElementById('selChips');
     if (!chips) {
       chips = document.createElement('div'); chips.id = 'selChips'; chips.className = 'sel-chips'; chips.setAttribute('role', 'group');
-      chips.innerHTML = '<button type="button" class="sel-chip sel-chip-go" id="selChipGo">' + esc(k.go) + '</button>' +
-                        '<button type="button" class="sel-chip sel-chip-ask" id="selChipAsk">' + esc(k.ask) + '</button>';
       if (hello && hello.parentNode === body) body.insertBefore(chips, hello.nextSibling);
       else body.insertBefore(chips, body.firstChild);
-    } else {
-      var gb = document.getElementById('selChipGo'), ab = document.getElementById('selChipAsk');
-      if (gb && gb.textContent !== k.go) gb.textContent = k.go;
-      if (ab && ab.textContent !== k.ask) ab.textContent = k.ask;
+    }
+    var wantChips = '<button type="button" class="sel-chip sel-chip-go" id="selChipGo" data-act="' + LOUNGE + '.a1">' + esc(acts[0] || '') + '</button>' +
+                    '<button type="button" class="sel-chip sel-chip-act" id="selChipAct2" data-act="' + LOUNGE + '.a2">' + esc(acts[1] || '') + '</button>';
+    if (chips.__want !== wantChips) { chips.innerHTML = wantChips; chips.__want = wantChips; }
+    chips.hidden = busy; chips.style.display = busy ? 'none' : '';
+    /* 하단 추천 질문 칩 2~3개 — 누르면 그대로 별이에게 전송 */
+    var quick = document.getElementById('selQuick');
+    if (!quick) {
+      quick = document.createElement('div'); quick.id = 'selQuick'; quick.className = 'sel-quick'; quick.setAttribute('role', 'group');
+      body.appendChild(quick);
+    }
+    var wantQ = '';
+    for (var qi = 0; qi < qs.length; qi++) wantQ += '<button type="button" class="sel-qchip" data-q="' + esc(qs[qi]) + '">' + esc(qs[qi]) + '</button>';
+    if (quick.__want !== wantQ) { quick.innerHTML = wantQ; quick.__want = wantQ; }
+    quick.hidden = busy; quick.style.display = busy ? 'none' : '';
+  }
+  /* 2027-01-02 · 방별 실행 버튼 — 실제 페이지의 스튜디오·영상·예시·만들기·사용법으로 연결 */
+  function selFlash(el) {
+    if (!el) return;
+    try { el.classList.remove('sel-flash'); void el.offsetWidth; el.classList.add('sel-flash'); setTimeout(function () { try { el.classList.remove('sel-flash'); } catch (e) {} }, 1900); } catch (e) {}
+  }
+  function selScroll(el, block) {
+    if (!el) return false;
+    try { el.scrollIntoView({ behavior: 'smooth', block: block || 'center' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+    selFlash(el);
+    return true;
+  }
+  function showTalkSteps() {
+    var body = document.getElementById('sechatBody'); if (!body) return;
+    var old = document.getElementById('selStepsMsg');
+    var txt = TALK_HELLO[curLang()] || TALK_HELLO.ko;
+    if (!old) {
+      old = document.createElement('div'); old.id = 'selStepsMsg';
+      old.className = 'sechat-msg bot sel-steps-msg';
+      old.textContent = txt;
+      var q = document.getElementById('selQuick');
+      if (q && q.parentNode === body) body.insertBefore(old, q); else body.appendChild(old);
+    } else if (old.textContent !== txt) { old.textContent = txt; }
+    try { old.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  }
+  function runRoomAction(act) {
+    if (act === 'logo.a1') {
+      selScroll(document.getElementById('seStudio') || document.getElementById('seStudioCanvas'), 'center');
+    } else if (act === 'logo.a2') {
+      selScroll(document.getElementById('sampleCard') || document.getElementById('sampleVideo'), 'center');
+      var v = document.getElementById('sampleVideo');
+      if (v) { try { v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+    } else if (act === 'crystal.a1') {
+      selScroll(document.getElementById('galSec') || document.getElementById('galList'), 'start');
+    } else if (act === 'crystal.a2') {
+      var mb = document.getElementById('mkBarBtn'), mb2 = document.getElementById('mkBarBtnB');
+      var pick = (mb && mb.getClientRects().length) ? mb : mb2;
+      if (pick) { try { pick.click(); return; } catch (e) {} }
+      selScroll(document.getElementById('heroStage'), 'center');
+    } else if (act === 'talk.a2') {
+      selScroll(document.getElementById('tryRow') || document.getElementById('tryChips'), 'center');
+    } else if (act === 'talk.a1') {
+      showTalkSteps();
     }
   }
   function kakaoApply() {
@@ -1671,12 +1785,19 @@
   }
   if (IS_KAKAO) {
     cmdHandlers.push(kakaoCommand);
+    /* 2027-01-02 — 방별 실행 버튼 2개 + 추천 질문 칩 */
     document.addEventListener('click', function (ev) {
-      var t = ev.target && ev.target.closest ? ev.target.closest('#selChipGo, #selChipAsk') : null;
+      var t = ev.target && ev.target.closest ? ev.target.closest('#selChips .sel-chip, #selQuick .sel-qchip') : null;
       if (!t) return;
       ev.preventDefault(); ev.stopPropagation();
-      if (t.id === 'selChipGo') { hideSay(); if (isPanelOpen()) closePanel(); setTimeout(function () { tourStart(); }, 60); }
-      else { setTip(''); focusInput(); }
+      var q = t.getAttribute('data-q');
+      if (q) { setTip(''); stopVoice(); submitText(q); return; }
+      var act = t.getAttribute('data-act') || '';
+      if (!act) return;
+      if (act === 'talk.a1') { showTalkSteps(); return; }
+      hideSay();
+      if (isPanelOpen()) closePanel();
+      setTimeout(function () { runRoomAction(act); }, 90);
     }, false);
   }
 
