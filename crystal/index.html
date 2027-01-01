@@ -20,10 +20,10 @@
 <meta property="og:url" content="https://shortsevolve.com/crystal/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="내 이름 박힌 3D 명함 · 크리스탈 명함">
-<meta property="og:description" content="이름만 넣으면 10초 만에 완성되는 3D 크리스탈 전자명함. 15개국어 자동 번역 · QR 연락처 저장 · 전화·카톡·인스타·지도까지 한 장에.">
+<meta property="og:description" content="이름만 넣으면 10초 만에 완성되는 3D 크리스탈 전자명함. 15개국어 자동 전환 · QR 연락처 저장 · 전화·카톡·인스타·지도까지 한 장에.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F9FF">
-<meta name="description" id="metaDesc" content="내 이름 박힌 3D 크리스탈 명함 — 이름만 넣으면 10초 만에 완성. 15개국어 자동 번역 · QR 연락처 저장 · 전화·카톡·인스타·지도 링크. 11,000원(부가세 포함) · 7일 100% 환불 · 자동결제 없음.">
+<meta name="description" id="metaDesc" content="내 이름 박힌 3D 크리스탈 명함 — 이름만 넣으면 10초 만에 완성. 15개국어 자동 전환 · QR 연락처 저장 · 전화·카톡·인스타·지도 링크. 11,000원(부가세 포함) · 7일 100% 환불 · 자동결제 없음.">
 <title id="pageTitle">내 이름 박힌 3D 명함 · 크리스탈 명함</title>
 
 <!-- PWA · 폰 홈 화면에 추가 친화 -->
@@ -42,8 +42,8 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101a">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101i"></script>
-<script src="/crystal/crystal-wizard-i18n.js?v=20270101b"></script>
+<script src="/crystal/crystal-i18n.js?v=20270101j"></script>
+<script src="/crystal/crystal-wizard-i18n.js?v=20270101c"></script>
 <script>
 /* PWA — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록 버전을 붙인 서비스 워커를 등록 */
 window.__seInstallPrompt = null;
@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270101j', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270101k', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -832,7 +832,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var TALK_BASE = 'https://shortsevolve.com/talk/';
   var JOB_THEME = { cafe: 'cream', beauty: 'pink', clinic: 'light', shop: 'crystal', office: 'deep', other: 'crystal' };
   var JOB_CHIPS = { cafe: [0, 1, 4], beauty: [0, 1, 4], clinic: [0, 4, 3], shop: [1, 2, 3], office: [3, 0, 2], other: [0, 1, 2, 3, 4] };
-  /* 첫 화면 아래 「다른 빛 · 다른 업종」 미니 갤러리 — 업종/빛/직함/문구는 기존 15개국어 번역을 그대로 쓰고 이름만 언어별로 */
+  /* 첫 화면 아래 「다른 빛 · 다른 업종」 미니 갤러리 — 업종/빛/직함/문구는 기존 15개국어 자동 전환 문구를 그대로 쓰고 이름만 언어별로 */
   var GAL_NAMES = {
     ko: ['김하늘', '이서아', '정성민'], en: ['Haneul Kim', 'Seo-a Lee', 'Sungmin Jung'], ja: ['キム・ハヌル', 'イ・ソア', 'チョン・ソンミン'],
     zh: ['金荷娜', '李瑞雅', '郑成民'], es: ['Luna Kim', 'Sofía Lee', 'Daniel Jung'], fr: ['Camille Kim', 'Léa Lee', 'Hugo Jung'],
