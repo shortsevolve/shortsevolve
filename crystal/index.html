@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101b">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101m"></script>
+<script src="/crystal/crystal-i18n.js?v=20270101n"></script>
 <script src="/crystal/crystal-wizard-i18n.js?v=20270101e"></script>
 <script>
 /* PWA — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록 버전을 붙인 서비스 워커를 등록 */
@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270101n', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270101o', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -131,7 +131,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .orb-btn[aria-pressed="true"] .orb-dot{ transform: scale(1.1); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--orb-ring), 0 0 14px var(--orb-glow), 0 3px 6px rgba(13,24,70,.28), inset 0 1.5px 1.5px rgba(255,255,255,.88), inset 0 -2px 4px rgba(0,0,0,.24); }
   .orb-btn:focus-visible{ outline:none; }
   .orb-btn:focus-visible .orb-dot{ box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1F4BE0, 0 3px 6px rgba(13,24,70,.28); }
-  body.mode-card .orb-bar{ display:none; }
+  body.mode-card .stg-top .orb-bar{ display:flex; }
   .wbackbtn{ flex:none; display:inline-flex; align-items:center; gap:2px; min-height:44px; padding: 6px 12px 6px 8px; border-radius:999px; border:1.5px solid var(--r-line2); background:#fff; color:var(--r-ink); font-family:inherit; font-size:13.5px; font-weight:850; cursor:pointer; }
   .wbackbtn:active{ transform: scale(.96); }
   .wbackbtn span[aria-hidden]{ font-size:19px; line-height:1; margin-top:-2px; }
@@ -1108,10 +1108,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .hero .hero-stage.card-stagebg > .fsx-bg{ position:absolute; z-index:0; }
 
   /* ── 무대 안 유리 상단 바 — 테마별 글자·유리색 ── */
-  .hero-stage[data-ctheme="crystal"], .hero-stage[data-ctheme="deep"]{ --hd-ink:#F5FAFF; --hd-ink2:rgba(230,240,255,.84); --hd-bg:rgba(255,255,255,.075); --hd-brd:rgba(255,255,255,.16); --hd-chip:rgba(255,255,255,.12); --hd-chip-brd:rgba(255,255,255,.30); }
-  .hero-stage[data-ctheme="cream"]{ --hd-ink:#2B2113; --hd-ink2:rgba(90,74,46,.9); --hd-bg:rgba(255,255,255,.30); --hd-brd:rgba(255,255,255,.55); --hd-chip:rgba(255,255,255,.48); --hd-chip-brd:rgba(255,255,255,.85); }
-  .hero-stage[data-ctheme="pink"]{ --hd-ink:#3B1F2B; --hd-ink2:rgba(107,67,84,.9); --hd-bg:rgba(255,255,255,.30); --hd-brd:rgba(255,255,255,.60); --hd-chip:rgba(255,255,255,.52); --hd-chip-brd:rgba(255,255,255,.88); }
-  .hero-stage[data-ctheme="light"]{ --hd-ink:#0B2A22; --hd-ink2:rgba(51,87,76,.9); --hd-bg:rgba(255,255,255,.36); --hd-brd:rgba(255,255,255,.65); --hd-chip:rgba(255,255,255,.6); --hd-chip-brd:rgba(255,255,255,.9); }
+  .card-stagebg[data-ctheme="crystal"], .card-stagebg[data-ctheme="deep"]{ --hd-ink:#F5FAFF; --hd-ink2:rgba(230,240,255,.84); --hd-bg:rgba(6,10,34,.52); --hd-brd:rgba(255,255,255,.16); --hd-chip:rgba(255,255,255,.12); --hd-chip-brd:rgba(255,255,255,.30); --hd-sel-bg:linear-gradient(135deg, rgba(160,240,255,.96), rgba(196,176,255,.96)); --hd-sel-ink:#04122B; }
+  .card-stagebg[data-ctheme="cream"]{ --hd-ink:#2B2113; --hd-ink2:rgba(90,74,46,.9); --hd-bg:rgba(251,240,214,.62); --hd-brd:rgba(255,255,255,.55); --hd-chip:rgba(255,255,255,.58); --hd-chip-brd:rgba(255,255,255,.9); --hd-sel-bg:linear-gradient(135deg,#B4842A,#E0B24A); --hd-sel-ink:#FFFFFF; }
+  .card-stagebg[data-ctheme="pink"]{ --hd-ink:#3B1F2B; --hd-ink2:rgba(107,67,84,.9); --hd-bg:rgba(252,232,241,.62); --hd-brd:rgba(255,255,255,.60); --hd-chip:rgba(255,255,255,.62); --hd-chip-brd:rgba(255,255,255,.92); --hd-sel-bg:linear-gradient(135deg,#C76188,#E08FC0); --hd-sel-ink:#FFFFFF; }
+  .card-stagebg[data-ctheme="light"]{ --hd-ink:#0B2A22; --hd-ink2:rgba(51,87,76,.9); --hd-bg:rgba(228,246,240,.66); --hd-brd:rgba(255,255,255,.65); --hd-chip:rgba(255,255,255,.68); --hd-chip-brd:rgba(255,255,255,.95); --hd-sel-bg:linear-gradient(135deg,#0E8F6C,#2AA9D8); --hd-sel-ink:#FFFFFF; }
   .hero-stage > .rtop{ position:relative; top:auto; z-index:6; flex:none; background: var(--hd-bg, rgba(255,255,255,.08)); border-bottom:1px solid var(--hd-brd, rgba(255,255,255,.18)); color: var(--hd-ink, #F5FAFF); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); }
   .hero-stage > .rtop .rtop-in{ max-width:none; min-height:46px; padding: calc(3px + env(safe-area-inset-top)) 10px 3px; gap:6px; }
   .hero-stage > .rtop .rtop-home{ gap:6px; }
@@ -1133,14 +1133,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .fs-pill span[aria-hidden]{ font-size:11px; line-height:1; }
 
   /* ── Hero 한화면(fsView) — 화면 끝까지 100% 밀착 ── */
-  .hero .hero-stage.is-hfs{ background:#02040F; --hero-top:46px; }
-  .hero .hero-stage.card-stagebg.is-hfs > .card-scope.fsx.hero-fs{ position:absolute; inset:0; z-index:1; }
-  .hero .card-scope.fsx.hero-fs{ flex:1 1 auto; position:relative; width:100%; max-width:none; min-height:0; margin:0; border-radius:0; border:0; box-shadow:none; background:transparent; }
-  .hero .card-scope.fsx.hero-fs .fsx-in{ flex:1 1 auto; min-height:0; justify-content:flex-start; gap:0; padding: calc(var(--hero-top, 46px) + 6px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom)); }
-  .hero .card-scope.fsx.hero-fs .fsx-bg{ border-radius:0; }
-  .hero .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-veil{ background: linear-gradient(180deg, rgba(2,4,15,.16) 0%, rgba(4,8,28,.04) 30%, rgba(5,10,34,.52) 100%); }
-  .hero .card-scope.fsx.hero-fs .fsx-bg .fsx-aur, .hero .card-scope.fsx.hero-fs .fsx-bg .fsx-stars{ display:none; }
-  .hero .card-scope.fsx.hero-fs .fsx-stars{ display:block; position:absolute; inset:0; pointer-events:none; opacity:.85;
+  .hero .hero-stage.is-hfs, .card-stagebg.is-hfs{ background:#02040F; }
+  .card-stagebg.is-hfs > .card-scope.fsx.hero-fs{ position:absolute; inset:0; z-index:1; }
+  .card-scope.fsx.hero-fs{ flex:1 1 auto; position:relative; width:100%; max-width:none; min-height:0; margin:0; border-radius:0; border:0; box-shadow:none; background:transparent; }
+  .card-scope.fsx.hero-fs .fsx-in{ flex:1 1 auto; min-height:0; justify-content:flex-start; gap:0; padding: calc(var(--stg-h, 118px) + 6px) 12px calc(10px + env(safe-area-inset-bottom)); }
+  .card-scope.fsx.hero-fs .fsx-bg{ border-radius:0; }
+  .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-veil{ background: linear-gradient(180deg, rgba(2,5,20,.34) 0%, rgba(3,8,30,.06) 26%, rgba(4,9,32,.10) 58%, rgba(5,10,34,.58) 100%); }
+  .card-scope.fsx.hero-fs .fsx-bg .fsx-aur, .card-scope.fsx.hero-fs .fsx-bg .fsx-stars{ display:none; }
+  .card-scope.fsx.hero-fs .fsx-stars{ display:block; position:absolute; inset:0; pointer-events:none; opacity:.85;
     background-image:
       radial-gradient(1.1px 1.1px at 22px 34px, #FFFFFF 50%, transparent 52%),
       radial-gradient(1px 1px at 96px 128px, #D7F3FF 50%, transparent 52%),
@@ -1148,72 +1148,123 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       radial-gradient(.9px .9px at 58px 186px, #C7D4FF 50%, transparent 52%),
       radial-gradient(1.2px 1.2px at 188px 214px, #FFFFFF 50%, transparent 52%);
     background-size: 230px 230px, 170px 170px, 290px 290px, 210px 210px, 260px 260px; }
-  .hero .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-aur, .hero .card-scope.fsx.hero-fs[data-ctheme="deep"] .fsx-aur{ display:block; position:absolute; left:-30%; right:-30%; top:-16%; height:44%; pointer-events:none;
+  .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-aur, .card-scope.fsx.hero-fs[data-ctheme="deep"] .fsx-aur{ display:block; position:absolute; left:-30%; right:-30%; top:-16%; height:44%; pointer-events:none;
     background: linear-gradient(100deg, transparent 6%, rgba(46,220,200,.30) 24%, rgba(86,140,255,.28) 42%, rgba(140,100,255,.26) 60%, rgba(235,110,210,.20) 78%, transparent 96%);
     filter: blur(46px); opacity:.72; transform: rotate(-7deg); mix-blend-mode: screen; animation: auroraDrift 18s ease-in-out infinite alternate; }
   @keyframes auroraDrift{ to{ transform: rotate(-3deg) translateY(18px) scaleX(1.05); } }
-  @media (prefers-reduced-motion: reduce){ .hero .card-scope.fsx.hero-fs .fsx-aur{ animation:none; } }
+  @media (prefers-reduced-motion: reduce){ .card-scope.fsx.hero-fs .fsx-aur{ animation:none; } }
 
   /* 테마별 풀스크린 무대 빛 (크리스탈 밤하늘 · 샴페인 골드 · 로즈 · 에메랄드) */
-  .hero .card-scope.fsx.hero-fs[data-ctheme="crystal"]{ background:
-      radial-gradient(120% 70% at 50% -18%, rgba(96,170,255,.24), transparent 58%),
-      radial-gradient(78% 52% at 92% 4%, rgba(120,96,255,.28), transparent 64%),
-      radial-gradient(70% 50% at 4% 30%, rgba(30,200,180,.20), transparent 64%),
-      radial-gradient(86% 56% at 78% 114%, rgba(190,80,205,.24), transparent 66%),
-      linear-gradient(178deg, #02040F 0%, #060B26 40%, #0A0E33 72%, #0C0C30 100%); }
-  .hero .card-scope.fsx.hero-fs[data-ctheme="deep"]{ background:
+  /* ── 투명 크리스탈(기본) 풀스크린 — 31693 레퍼런스: 깊은 밤하늘 + 오로라 빛줄기 + 별빛 + 유리 광택 (순수 CSS) ── */
+  .card-scope.fsx.hero-fs[data-ctheme="crystal"]{ background:
+      radial-gradient(92% 54% at 50% -14%, rgba(78,150,255,.36) 0%, rgba(78,150,255,0) 62%),
+      radial-gradient(64% 44% at 98% 2%, rgba(132,100,255,.40) 0%, rgba(132,100,255,0) 66%),
+      radial-gradient(60% 44% at 0% 24%, rgba(34,220,190,.30) 0%, rgba(34,220,190,0) 66%),
+      radial-gradient(72% 48% at 90% 104%, rgba(200,86,216,.32) 0%, rgba(200,86,216,0) 68%),
+      radial-gradient(86% 52% at 16% 110%, rgba(244,206,128,.26) 0%, rgba(244,206,128,0) 64%),
+      linear-gradient(178deg, #01030D 0%, #040A26 30%, #081140 58%, #0B1140 78%, #0A0A2C 100%); }
+  /* 오로라 빛줄기 — 민트·에메랄드·사파이어·샴페인 골드 (31693 레퍼런스) */
+  .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-aur{ left:-34%; right:-34%; top:-14%; height:50%;
+    background: linear-gradient(100deg, transparent 4%, rgba(46,220,200,.36) 20%, rgba(86,150,255,.34) 40%, rgba(140,104,255,.30) 58%, rgba(240,120,214,.24) 76%, transparent 96%);
+    filter: blur(38px) saturate(150%); opacity:.86; }
+  .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-aur::before{
+    content:''; position:absolute; inset:-8% -4%; pointer-events:none;
+    background: repeating-linear-gradient(96deg, rgba(120,240,220,0) 0 22px, rgba(130,246,222,.16) 30px, rgba(150,190,255,.13) 38px, rgba(120,240,220,0) 50px, rgba(255,236,180,0) 62px);
+    filter: blur(5px); opacity:.75; }
+  .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-bg::before{
+    content:''; position:absolute; left:-42%; right:-42%; top:27%; height:27%; pointer-events:none; z-index:1;
+    background: linear-gradient(112deg, transparent 8%, rgba(80,245,210,0) 14%, rgba(86,246,212,.58) 26%, rgba(96,196,255,.44) 40%, rgba(156,134,255,.34) 54%, rgba(255,228,152,.54) 72%, rgba(255,186,126,.32) 83%, transparent 94%);
+    filter: blur(15px) saturate(155%); opacity:.9; transform: rotate(-14deg) skewY(-3deg); mix-blend-mode: screen;
+    animation: aurB 17s ease-in-out infinite alternate; }
+  .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-bg::after{
+    content:''; position:absolute; left:-32%; right:-32%; top:52%; height:17%; pointer-events:none; z-index:1;
+    background: linear-gradient(84deg, transparent 10%, rgba(255,228,152,.46) 30%, rgba(255,176,214,.36) 52%, rgba(150,196,255,.28) 72%, transparent 92%);
+    filter: blur(13px) saturate(150%); opacity:.8; transform: rotate(9deg); mix-blend-mode: screen;
+    animation: aurC 23s ease-in-out infinite alternate; }
+  @keyframes aurB{ from{ transform: rotate(-11deg) skewX(-7deg) translate3d(-2%,-2%,0) scale(1.02); } to{ transform: rotate(-5deg) skewX(-3deg) translate3d(2%,3%,0) scale(1.08); } }
+  @keyframes aurC{ from{ transform: rotate(9deg) translate3d(2%,2%,0) scale(1); } to{ transform: rotate(4deg) translate3d(-2%,-2%,0) scale(1.06); } }
+  /* 지평선 여울 — 아래쪽 샴페인·바다빛 안개 */
+  .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-horizon{
+    display:block; position:absolute; left:-14%; right:-14%; bottom:7%; height:40%; pointer-events:none; z-index:1;
+    background:
+      radial-gradient(46% 94% at 28% 100%, rgba(255,226,162,.52) 0%, rgba(255,206,132,.22) 34%, transparent 68%),
+      radial-gradient(52% 92% at 84% 100%, rgba(70,224,212,.30) 0%, transparent 70%),
+      radial-gradient(96% 62% at 50% 100%, rgba(70,124,226,.26) 0%, transparent 72%);
+    filter: blur(18px); opacity:.9; mix-blend-mode: screen; }
+  /* 별밤 — 촘촘한 별 + 반짝임 */
+  .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-stars{
+    display:block; position:absolute; inset:0; pointer-events:none; z-index:1; opacity:.95;
+    background-image:
+      radial-gradient(1.3px 1.3px at 26px 30px, #FFFFFF 50%, transparent 52%),
+      radial-gradient(1px 1px at 96px 128px, #D7F3FF 50%, transparent 52%),
+      radial-gradient(1.7px 1.7px at 152px 58px, #FFFFFF 50%, transparent 52%),
+      radial-gradient(.9px .9px at 58px 186px, #C7D4FF 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 188px 214px, #FFFFFF 50%, transparent 52%),
+      radial-gradient(1px 1px at 40px 120px, #FFF6DC 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 130px 220px, #FFFFFF 50%, transparent 52%),
+      radial-gradient(.8px .8px at 210px 90px, #CFE8FF 50%, transparent 52%);
+    background-size: 230px 230px, 170px 170px, 290px 290px, 210px 210px, 260px 260px, 190px 190px, 310px 310px, 250px 250px;
+    animation: starTwinkle 5.5s ease-in-out infinite alternate; }
+  @keyframes starTwinkle{ from{ opacity:.66; } to{ opacity:1; } }
+  .card-scope.fsx.hero-fs .fsx-media{ z-index:2; }
+  .card-scope.fsx.hero-fs .fs-snd{ top: calc(var(--stg-h, 118px) + 6px); inset-inline-end: 10px; }
+  .card-scope.fsx.hero-fs .fsx-wm.mv-tap{ width:44px; height:44px; margin:2px auto 4px; background:transparent; border-color:transparent; box-shadow:none; }
+  .card-scope.fsx.hero-fs .fsx-wm.mv-tap::before, .card-scope.fsx.hero-fs .fsx-wm.mv-tap::after{ opacity:.4; }
+  .card-scope.fsx.hero-fs .fsx-veil{ z-index:3; }
+  @media (prefers-reduced-motion: reduce){ .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-bg::before, .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-bg::after, .card-scope.fsx.hero-fs[data-ctheme="crystal"] .fsx-stars{ animation:none; } }
+  .card-scope.fsx.hero-fs[data-ctheme="deep"]{ background:
       radial-gradient(120% 70% at 50% -18%, rgba(30,200,150,.24), transparent 58%),
       radial-gradient(78% 52% at 92% 4%, rgba(229,199,107,.20), transparent 64%),
       radial-gradient(70% 50% at 4% 30%, rgba(14,120,100,.32), transparent 64%),
       linear-gradient(175deg, #021410 0%, #06382C 48%, #0A4E42 100%); }
-  .hero .card-scope.fsx.hero-fs[data-ctheme="cream"]{ background:
+  .card-scope.fsx.hero-fs[data-ctheme="cream"]{ background:
       radial-gradient(120% 70% at 50% -18%, rgba(255,255,255,.55), transparent 58%),
       radial-gradient(78% 52% at 92% 4%, rgba(240,210,130,.55), transparent 64%),
       radial-gradient(70% 50% at 4% 30%, rgba(255,235,180,.50), transparent 64%),
       linear-gradient(175deg, #FBF4E3 0%, #F4E2B4 52%, #E4C47C 100%); }
-  .hero .card-scope.fsx.hero-fs[data-ctheme="pink"]{ background:
+  .card-scope.fsx.hero-fs[data-ctheme="pink"]{ background:
       radial-gradient(120% 70% at 50% -18%, rgba(255,255,255,.60), transparent 58%),
       radial-gradient(78% 52% at 92% 4%, rgba(246,169,198,.55), transparent 64%),
       radial-gradient(70% 50% at 4% 30%, rgba(233,184,240,.50), transparent 64%),
       linear-gradient(175deg, #FDF2F6 0%, #F8D3E4 52%, #E7B9EC 100%); }
-  .hero .card-scope.fsx.hero-fs[data-ctheme="light"]{ background:
+  .card-scope.fsx.hero-fs[data-ctheme="light"]{ background:
       radial-gradient(120% 70% at 50% -18%, rgba(255,255,255,.65), transparent 58%),
       radial-gradient(78% 52% at 92% 4%, rgba(99,221,180,.45), transparent 64%),
       linear-gradient(175deg, #EAF8F1 0%, #D6ECF5 100%); }
-  .hero .card-scope.fsx.hero-fs[data-ctheme="cream"] .fsx-stars, .hero .card-scope.fsx.hero-fs[data-ctheme="pink"] .fsx-stars, .hero .card-scope.fsx.hero-fs[data-ctheme="light"] .fsx-stars{ display:none; }
+  .card-scope.fsx.hero-fs[data-ctheme="cream"] .fsx-stars, .card-scope.fsx.hero-fs[data-ctheme="pink"] .fsx-stars, .card-scope.fsx.hero-fs[data-ctheme="light"] .fsx-stars{ display:none; }
 
   /* ── 위계: 로고(먼저) → 회사 → 이름 → 직함 → 한 줄 소개 (이름 뒤 겹침 0) ── */
-  .hero .card-scope.fsx.hero-fs .fsx-wm{ order:-1; flex:0 0 auto; position:relative; width:66px; height:66px; min-height:0; margin: 3px auto 6px; padding:0; overflow:visible; border-radius:20px; display:grid; place-items:center; cursor:zoom-in;
+  .card-scope.fsx.hero-fs .fsx-wm{ order:-1; flex:0 0 auto; position:relative; width:66px; height:66px; min-height:0; margin: 3px auto 6px; padding:0; overflow:visible; border-radius:20px; display:grid; place-items:center; cursor:zoom-in;
     background: linear-gradient(150deg, var(--glass), var(--glass-2)); border:1px solid var(--glass-brd);
     box-shadow: 0 12px 28px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.82), 0 0 26px var(--glow); }
-  .hero .card-scope.fsx.hero-fs[data-ctheme="cream"] .fsx-wm, .hero .card-scope.fsx.hero-fs[data-ctheme="pink"] .fsx-wm, .hero .card-scope.fsx.hero-fs[data-ctheme="light"] .fsx-wm{ box-shadow: 0 12px 26px rgba(90,60,20,.18), inset 0 1px 0 rgba(255,255,255,.95), 0 0 22px var(--glow); }
-  .hero .card-scope.fsx.hero-fs .fsx-wm img{ width:54px; height:54px; max-width:none; max-height:none; opacity:1; filter: drop-shadow(0 4px 10px rgba(0,0,0,.28)); }
-  .hero .card-scope.fsx.hero-fs .fsx-wm::before{ content:''; position:absolute; left:50%; top:50%; width:min(96vw, 460px); aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none; z-index:-1;
+  .card-scope.fsx.hero-fs[data-ctheme="cream"] .fsx-wm, .card-scope.fsx.hero-fs[data-ctheme="pink"] .fsx-wm, .card-scope.fsx.hero-fs[data-ctheme="light"] .fsx-wm{ box-shadow: 0 12px 26px rgba(90,60,20,.18), inset 0 1px 0 rgba(255,255,255,.95), 0 0 22px var(--glow); }
+  .card-scope.fsx.hero-fs .fsx-wm img{ width:54px; height:54px; max-width:none; max-height:none; opacity:1; filter: drop-shadow(0 4px 10px rgba(0,0,0,.28)); }
+  .card-scope.fsx.hero-fs .fsx-wm::before{ content:''; position:absolute; left:50%; top:50%; width:min(96vw, 460px); aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none; z-index:-1;
     background: radial-gradient(circle, rgba(140,235,255,.24) 0%, rgba(120,150,255,.12) 34%, transparent 66%); filter: blur(4px); animation: fsHalo 6s ease-in-out infinite alternate; }
-  .hero .card-scope.fsx.hero-fs .fsx-wm::after{ content:''; position:absolute; left:50%; top:50%; width:min(72vw, 340px); aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; z-index:-1; opacity:.5;
+  .card-scope.fsx.hero-fs .fsx-wm::after{ content:''; position:absolute; left:50%; top:50%; width:min(72vw, 340px); aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; z-index:-1; opacity:.5;
     background: conic-gradient(from 0deg, transparent 0 12%, rgba(120,235,255,.38) 22%, transparent 34%, rgba(190,140,255,.32) 54%, transparent 68%, rgba(255,160,230,.26) 86%, transparent 100%);
     -webkit-mask: radial-gradient(circle, transparent 46%, #000 50%, #000 53%, transparent 58%); mask: radial-gradient(circle, transparent 46%, #000 50%, #000 53%, transparent 58%);
     animation: fsSwirl 18s linear infinite; }
   @keyframes fsHalo{ from{ opacity:.72; transform:translate(-50%,-50%) scale(.96); } to{ opacity:1; transform:translate(-50%,-50%) scale(1.07); } }
   @keyframes fsSwirl{ to{ transform:translate(-50%,-50%) rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce){ .hero .card-scope.fsx.hero-fs .fsx-wm::before, .hero .card-scope.fsx.hero-fs .fsx-wm::after{ animation:none; } }
-  .hero .card-scope.fsx.hero-fs .fsx-id{ padding: 0 6px; }
-  .hero .card-scope.fsx.hero-fs .fsx-org{ font-size:11px; letter-spacing:.18em; }
-  .hero .card-scope.fsx.hero-fs .fsx-name{ font-size:37px; margin:3px 0 1px; }
-  .hero .card-scope.fsx.hero-fs .fsx-role{ font-size:14.5px; }
-  .hero .card-scope.fsx.hero-fs .fsx-tag{ font-size:13px; margin:6px auto 0; max-width:300px; }
+  @media (prefers-reduced-motion: reduce){ .card-scope.fsx.hero-fs .fsx-wm::before, .card-scope.fsx.hero-fs .fsx-wm::after{ animation:none; } }
+  .card-scope.fsx.hero-fs .fsx-id{ padding: 0 6px; }
+  .card-scope.fsx.hero-fs .fsx-org{ font-size:11px; letter-spacing:.18em; }
+  .card-scope.fsx.hero-fs .fsx-name{ font-size:37px; margin:3px 0 1px; }
+  .card-scope.fsx.hero-fs .fsx-role{ font-size:14.5px; }
+  .card-scope.fsx.hero-fs .fsx-tag{ font-size:13px; margin:6px auto 0; max-width:300px; }
 
   /* ── 아래 1/3: 얇고 투명한 크리스탈 유리 5버튼 + 4×2 링크 8개 (통일 스타일) ── */
-  .hero .card-scope.fsx.hero-fs .fsx-bottom{ margin-top:auto; gap:6px; }
-  .hero .card-scope.fsx.hero-fs .fsx-acts{ gap:5px; }
-  .hero .card-scope.fsx.hero-fs .fsx-act{ min-height:52px; padding:5px 2px 4px; gap:3px; border-radius:15px; font-size:10.5px; }
-  .hero .card-scope.fsx.hero-fs .fsx-act .fic{ width:25px; height:25px; }
-  .hero .card-scope.fsx.hero-fs .fsx-act .fic .ic{ width:14px; height:14px; }
-  .hero .card-scope.fsx.hero-fs .fsx-links{ gap:5px; }
-  .hero .card-scope.fsx.hero-fs .fsx-link{ min-height:54px; padding:5px 2px 4px; gap:3px; border-radius:15px; }
-  .hero .card-scope.fsx.hero-fs .fsx-link .fs-lic.hic{ width:25px; height:25px; border-radius:8px; }
-  .hero .card-scope.fsx.hero-fs .fsx-link .fs-lic.hic .ic{ width:14px; height:14px; }
-  .hero .card-scope.fsx.hero-fs .fsx-lt{ font-size:10.5px; letter-spacing:-.01em; text-overflow:clip; }
+  .card-scope.fsx.hero-fs .fsx-bottom{ margin-top:auto; gap:6px; }
+  .card-scope.fsx.hero-fs .fsx-acts{ gap:5px; }
+  .card-scope.fsx.hero-fs .fsx-act{ min-height:52px; padding:5px 2px 4px; gap:3px; border-radius:15px; font-size:10.5px; }
+  .card-scope.fsx.hero-fs .fsx-act .fic{ width:25px; height:25px; }
+  .card-scope.fsx.hero-fs .fsx-act .fic .ic{ width:14px; height:14px; }
+  .card-scope.fsx.hero-fs .fsx-links{ gap:5px; }
+  .card-scope.fsx.hero-fs .fsx-link{ min-height:54px; padding:5px 2px 4px; gap:3px; border-radius:15px; }
+  .card-scope.fsx.hero-fs .fsx-link .fs-lic.hic{ width:25px; height:25px; border-radius:8px; }
+  .card-scope.fsx.hero-fs .fsx-link .fs-lic.hic .ic{ width:14px; height:14px; }
+  .card-scope.fsx.hero-fs .fsx-lt{ font-size:10.5px; letter-spacing:-.01em; text-overflow:clip; }
 
   /* 31693 스타일 — 얇은 투명 유리 + 1px 빛 하이라이트 테두리 + 부드러운 그림자 (모든 fsx 타일 공통) */
   .card-scope.fsx .fsx-act, .card-scope.fsx .fsx-link{ background: var(--fs-tile-bg); border:1px solid var(--fs-tile-brd);
@@ -1227,7 +1278,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .card-scope.fsx .fsx-lt{ text-overflow:clip; }
 
   /* 카드 ↔ 한화면 전환(카드 모드) — 무대 안에 카드가 중앙에 예쁘게 */
-  .hero .hero-stage.card-stagebg:not(.is-hfs){ justify-content:center; gap:12px; padding:16px 12px 20px; }
+  .hero .hero-stage.card-stagebg:not(.is-hfs){ justify-content:center; gap:12px; padding: calc(var(--stg-h, 122px) + 8px) 12px 20px; }
   .hero .hero-stage.card-stagebg:not(.is-hfs) .card-scope{ width:100%; max-width:400px; }
   .hero .hero-stage.card-stagebg:not(.is-hfs) .hub-slot{ width:100%; max-width:400px; margin:0 auto; }
   .hero .hero-stage.card-stagebg:not(.is-hfs) .hub-slot:empty{ display:none; }
@@ -1238,23 +1289,22 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     .home-rwrap .land{ padding: 0 4px; }
     .hero{ max-width: 440px; margin: 0 auto; }
     .hero .hero-stage.card-stagebg{ min-height: min(880px, calc(100dvh - 40px)); border-radius: 34px; box-shadow: 0 26px 70px rgba(10,20,70,.35), inset 0 1px 0 rgba(255,255,255,.2); }
-    .hero .card-scope.fsx.hero-fs{ border-radius: 34px; }
+    .card-scope.fsx.hero-fs{ border-radius: 34px; }
   }
 
   /* ── 아주 짧은 화면(높이 ≤640px): 실폰 322×600 한 화면에 전부 ── */
   @media (max-height: 640px){
-    .hero .hero-stage.is-hfs{ --hero-top:40px; }
-    .hero .card-scope.fsx.hero-fs .fsx-in{ padding-top: calc(var(--hero-top, 40px) + 3px + env(safe-area-inset-top)); padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
-    .hero .card-scope.fsx.hero-fs .fsx-wm{ width:54px; height:54px; border-radius:17px; margin:0 auto 4px; }
-    .hero .card-scope.fsx.hero-fs .fsx-wm img{ width:44px; height:44px; }
-    .hero .card-scope.fsx.hero-fs .fsx-org{ font-size:10px; }
-    .hero .card-scope.fsx.hero-fs .fsx-name{ font-size:30px; margin:1px 0 0; }
-    .hero .card-scope.fsx.hero-fs .fsx-role{ font-size:12.5px; }
-    .hero .card-scope.fsx.hero-fs .fsx-tag{ font-size:11.5px; margin-top:4px; }
-    .hero .card-scope.fsx.hero-fs .fsx-bottom{ gap:5px; }
-    .hero .card-scope.fsx.hero-fs .fsx-act{ min-height:46px; }
-    .hero .card-scope.fsx.hero-fs .fsx-link{ min-height:46px; }
-    .hero .card-scope.fsx.hero-fs .fsx-lt, .hero .card-scope.fsx.hero-fs .fsx-act > span:last-child{ font-size:9.5px; }
+    .card-scope.fsx.hero-fs .fsx-in{ padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+    .card-scope.fsx.hero-fs .fsx-wm{ width:54px; height:54px; border-radius:17px; margin:0 auto 4px; }
+    .card-scope.fsx.hero-fs .fsx-wm img{ width:44px; height:44px; }
+    .card-scope.fsx.hero-fs .fsx-org{ font-size:10px; }
+    .card-scope.fsx.hero-fs .fsx-name{ font-size:30px; margin:1px 0 0; }
+    .card-scope.fsx.hero-fs .fsx-role{ font-size:12.5px; }
+    .card-scope.fsx.hero-fs .fsx-tag{ font-size:11.5px; margin-top:4px; }
+    .card-scope.fsx.hero-fs .fsx-bottom{ gap:5px; }
+    .card-scope.fsx.hero-fs .fsx-act{ min-height:46px; }
+    .card-scope.fsx.hero-fs .fsx-link{ min-height:46px; }
+    .card-scope.fsx.hero-fs .fsx-lt, .card-scope.fsx.hero-fs .fsx-act > span:last-child{ font-size:9.5px; }
     .hero-stage > .rtop .rtop-in{ min-height:40px; }
   }
 
@@ -1270,13 +1320,82 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     .hero-stage > .rtop .langsel-top{ max-width:66px; height:34px; font-size:10.5px; padding:0 3px; }
     .fs-pill{ height:30px; padding:0 7px; font-size:10px; gap:2px; }
     .fs-pill span[aria-hidden]{ font-size:10px; }
-    .hero .card-scope.fsx.hero-fs .fsx-in{ padding-left:9px; padding-right:9px; }
-    .hero .card-scope.fsx.hero-fs .fsx-name{ font-size:31px; }
-    .hero .card-scope.fsx.hero-fs .fsx-lt{ font-size:9.8px; }
-    .hero .card-scope.fsx.hero-fs .fsx-act > span:last-child{ font-size:9.8px; }
-    .hero .card-scope.fsx.hero-fs .fsx-links{ gap:4px; }
-    .hero .card-scope.fsx.hero-fs .fsx-acts{ gap:4px; }
+    .card-scope.fsx.hero-fs .fsx-in{ padding-left:9px; padding-right:9px; }
+    .card-scope.fsx.hero-fs .fsx-name{ font-size:31px; }
+    .card-scope.fsx.hero-fs .fsx-lt{ font-size:9.8px; }
+    .card-scope.fsx.hero-fs .fsx-act > span:last-child{ font-size:9.8px; }
+    .card-scope.fsx.hero-fs .fsx-links{ gap:4px; }
+    .card-scope.fsx.hero-fs .fsx-acts{ gap:4px; }
   }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     2027-01-01 · 명함 무대 상단 3단 공통 (Hero · 15/16 · ?id=) — 무대 안쪽 맨 위
+     ① 로고 + CRYSTAL CARD · ✏️ 이 명함 수정하기  ② 15개국어 가로 알약  ③ 5색 구슬 + ✨ 한 화면
+     ══════════════════════════════════════════════════════════════════════ */
+  .stg-top, .card-stagebg > .stg-top, .hero .hero-stage.card-stagebg > .stg-top, .finale-stage.card-stagebg > .stg-top, .view-stage.card-stagebg > .stg-top{ position:absolute; top:0; left:0; right:0; z-index:8; display:flex; flex-direction:column; gap:6px;
+    padding: calc(7px + env(safe-area-inset-top)) 10px 9px; text-align:start;
+    background: linear-gradient(180deg, rgba(2,5,18,.34) 0%, rgba(2,5,18,0) 100%);
+    color: var(--hd-ink, #F5FAFF); }
+  .stg-top[hidden]{ display:none !important; }
+  .stg-r1{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
+  .stg-brand{ display:inline-flex; align-items:center; gap:6px; min-width:0; flex:0 1 auto; text-decoration:none; color:var(--hd-ink,#F5FAFF); }
+  .stg-brand img{ width:22px; height:22px; flex:none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.28)); }
+  .stg-brand b{ display:inline-block; font-family:var(--font); font-size:12px; font-weight:900; letter-spacing:.07em; white-space:nowrap; color:var(--hd-ink,#F5FAFF); }
+  .stg-edit{ flex:0 1 auto; min-width:0; display:inline-flex; align-items:center; gap:4px; min-height:38px; padding:0 12px; border-radius:999px;
+    border:1.5px solid var(--hd-chip-brd, rgba(255,255,255,.4)); background: var(--hd-chip, rgba(255,255,255,.14)); color:var(--hd-ink,#F5FAFF);
+    font-family:inherit; font-size:12px; font-weight:850; line-height:1; white-space:nowrap; cursor:pointer;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.28); }
+  .stg-edit:active{ transform:scale(.96); }
+  .stg-edit[hidden]{ display:none !important; }
+  .stg-edit-lb{ display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .stg-r2{ min-width:0; }
+  .langstrip{ display:flex; align-items:center; gap:6px; max-width:100%; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding: 0 1px 1px; }
+  .langstrip::-webkit-scrollbar{ display:none; }
+  .lpill{ flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding: 0 12px; border-radius:999px;
+    border:1.5px solid var(--hd-chip-brd, rgba(255,255,255,.3)); background: var(--hd-chip, rgba(255,255,255,.10)); color: var(--hd-ink, #F5FAFF);
+    font-family:inherit; font-size:12px; font-weight:800; line-height:1; white-space:nowrap; cursor:pointer;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .lpill:active{ transform:scale(.96); }
+  .lpill.on{ background: var(--hd-sel-bg, linear-gradient(135deg, rgba(160,240,255,.96), rgba(196,176,255,.96))); color: var(--hd-sel-ink, #04122B); border-color: rgba(255,255,255,.85); box-shadow: 0 4px 14px rgba(124,235,255,.36), inset 0 1px 0 rgba(255,255,255,.7); }
+  .stg-r3{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
+  .stg-r3 .orb-bar{ flex:1 1 auto; min-width:0; justify-content:flex-start; gap:0; }
+  .stg-r3 .orb-btn{ flex:0 0 34px; min-width:0; height:38px; }
+  .stg-r3 .orb-btn .orb-dot{ width:24px; height:24px; }
+  .orb-btn .orb-dot.orb-light{ --orb-ring:#3E9E86; --orb-glow: rgba(120,225,190,.6); background: radial-gradient(circle at 34% 28%, #FFFFFF 0 8%, #E6FFF5 22%, #A6ECD2 50%, #4E9E8C 82%, #C8DCFA 100%); }
+  .stg-top .fs-pill{ display:inline-flex; height:36px; padding:0 12px; font-size:12px; gap:4px; }
+  .stg-top .fs-pill span[aria-hidden]{ font-size:12px; }
+
+  /* ── 15/16 · ?id= 한 화면: 진짜 100vw × 100dvh 풀블리드 (여백 0 · 모서리 0) ── */
+  .card-stagebg.is-hfs, .finale-stage.card-stagebg.is-hfs, .view-stage.card-stagebg.is-hfs{ padding:0; min-height:100dvh; border-radius:0; overflow:hidden; background:#02040F; box-shadow:none; }
+  .card-stagebg.is-hfs::before{ display:none; }
+  @media (max-width: 699px){
+    .card-stagebg.is-hfs{ position:relative; left:50%; transform:translateX(-50%); width:100vw; max-width:none; margin-left:0; margin-right:0; }
+  }
+  @media (min-width: 700px){
+    .finale-stage.card-stagebg.is-hfs, .view-stage.card-stagebg.is-hfs{ max-width:440px; margin:16px auto 0; border-radius:34px; min-height:min(880px, calc(100dvh - 40px)); }
+  }
+  /* 카드 모드: 무대 안쪽 위 3단 아래로 카드가 내려앉는다 */
+  .finale-stage.card-stagebg, .view-stage.card-stagebg{ padding-top: calc(var(--stg-h, 122px) + 8px); }
+  body.stg-bleed .rtop{ display:none !important; }
+  body.stg-bleed #wiz, body.stg-bleed #viewCard{ padding-top:0; }
+  body.stg-bleed #wiz > .wq-row, body.stg-bleed #wiz > .wguide{ display:none; }
+  body:not(.mode-wiz) .rtop{ display:none; }
+  body.wiz-final .rtop-wiz .langsel-top{ display:none; }
+  .stage-tools.single .sact{ flex:0 1 auto; }
+  @media (max-height: 640px){
+    .card-stagebg.is-hfs{ min-height:100dvh; }
+  }
+
+  /* ── 이 명함 수정하기 시트 (15/16) ── */
+  .edit-card{ text-align:start; }
+  .edit-card h3{ font-size:19px; font-weight:900; margin:4px 0 4px; letter-spacing:-.02em; word-break:keep-all; }
+  .edit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:10px 0 8px; }
+  .edit-jump{ display:flex; align-items:center; gap:6px; min-width:0; min-height:46px; padding:7px 9px; border-radius:14px; border:1.5px solid var(--r-line2); background:#fff; color:var(--r-ink); font-family:inherit; font-size:12.5px; font-weight:850; line-height:1.2; text-align:start; cursor:pointer; word-break:keep-all; }
+  .edit-jump:active{ transform:scale(.97); }
+  .edit-jump[aria-pressed="true"]{ border-color:var(--sap); background:var(--sap-soft); color:var(--sap-deep); }
+  .edit-jump .ej-ic{ flex:none; font-size:15px; line-height:1; }
+  .edit-jump .ej-tx{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .edit-restart{ width:100%; min-height:46px; font-size:13px; }
 
   /* ══ 로고 터치 → 진짜 풀스크린(100vw × 100dvh) 확대 + 빛 방사 ══ */
   .lfs{ position:fixed; inset:0; width:100vw; height:100dvh; z-index:9999; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); margin:0; cursor:zoom-out; text-align:center; -webkit-tap-highlight-color:transparent; }
@@ -1316,17 +1435,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <header class="rtop" id="rtop">
   <div class="rtop-in">
-    <div class="rtop-home" id="topHome">
-      <a class="rbrand" href="/crystal/" aria-label="Crystal Complete"><img src="/crystal/se-logo.svg" alt=""><b>Crystal</b></a>
-      <div class="orb-bar" id="orbBar" role="group" aria-label="Crystal light color">
-        <button type="button" class="orb-btn" data-th="crystal" aria-pressed="true" aria-label="사파이어 블루"><i class="orb-dot orb-crystal" aria-hidden="true"></i></button>
-        <button type="button" class="orb-btn" data-th="cream" aria-pressed="false" aria-label="샴페인 골드"><i class="orb-dot orb-cream" aria-hidden="true"></i></button>
-        <button type="button" class="orb-btn" data-th="pink" aria-pressed="false" aria-label="로즈 쿼츠"><i class="orb-dot orb-pink" aria-hidden="true"></i></button>
-        <button type="button" class="orb-btn" data-th="deep" aria-pressed="false" aria-label="에메랄드"><i class="orb-dot orb-deep" aria-hidden="true"></i></button>
-      </div>
-      <button type="button" class="fs-pill" id="heroFsToggle" aria-pressed="true" aria-label="카드 / 한화면 전환"><span aria-hidden="true">✨</span><span data-i18n="fsToggle">한 화면</span></button>
-      <select id="langSelTop" class="langsel-top" aria-label="언어 선택"></select>
-    </div>
     <div class="rtop-wiz" id="topWiz">
       <button type="button" class="wbackbtn" id="wBack"><span aria-hidden="true">‹</span><span data-w="back"></span></button>
       <span class="wstepnum" id="wStepLabel">1 / 16</span>
@@ -1340,6 +1448,23 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 <main id="wizHome" class="rwrap home-rwrap">
   <section class="hero">
     <div class="hero-stage card-stagebg" id="heroStage">
+      <div class="stg-top" id="stageTop">
+        <div class="stg-r1">
+          <a class="stg-brand" id="stgBrand" href="/crystal/" aria-label="Crystal Card"><img src="/crystal/se-logo.svg" alt=""><b>CRYSTAL CARD</b></a>
+          <button type="button" class="stg-edit" id="stgEditBtn"><span aria-hidden="true">✏️</span><span class="stg-edit-lb" data-i18n="makerEdit">이 명함 수정하기</span></button>
+        </div>
+        <div class="stg-r2"><div class="langstrip" id="langStrip" role="group" aria-label="Language"></div></div>
+        <div class="stg-r3">
+          <div class="orb-bar" id="orbBar" role="group" aria-label="Crystal light color">
+            <button type="button" class="orb-btn" data-th="light" aria-pressed="false" aria-label="민트 라이트"><i class="orb-dot orb-light" aria-hidden="true"></i></button>
+            <button type="button" class="orb-btn" data-th="deep" aria-pressed="false" aria-label="에메랄드"><i class="orb-dot orb-deep" aria-hidden="true"></i></button>
+            <button type="button" class="orb-btn" data-th="cream" aria-pressed="false" aria-label="샴페인 골드"><i class="orb-dot orb-cream" aria-hidden="true"></i></button>
+            <button type="button" class="orb-btn" data-th="pink" aria-pressed="false" aria-label="로즈 핑크"><i class="orb-dot orb-pink" aria-hidden="true"></i></button>
+            <button type="button" class="orb-btn" data-th="crystal" aria-pressed="true" aria-label="투명 크리스탈"><i class="orb-dot orb-crystal" aria-hidden="true"></i></button>
+          </div>
+          <button type="button" class="fs-pill" id="stgFsToggle" aria-pressed="true" aria-label="카드 / 한 화면 전환"><span aria-hidden="true">✨</span><span data-i18n="fsToggle">한 화면</span></button>
+        </div>
+      </div>
       <div class="hub-slot" id="heroHub"></div>
     </div>
   </section>
@@ -1713,8 +1838,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <div class="finale-stage card-stagebg" id="finaleStage">
       <div class="hub-slot" id="finalHub"></div>
     </div>
-    <div class="stage-tools">
-      <button type="button" class="sact" id="wLayoutToggle" aria-pressed="false"><span aria-hidden="true">✨</span> <span data-i18n="fsToggle"></span></button>
+    <div class="stage-tools single">
       <button type="button" class="sact" id="wFlipBtn"><span aria-hidden="true">▣</span> <span data-i18n="actQr"></span></button>
     </div>
     <div class="miss-row" id="missRow"></div>
@@ -1807,9 +1931,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <div class="view-stage card-stagebg" id="viewStage">
     <div class="hub-slot" id="viewHub"></div>
   </div>
-  <div class="view-tools">
-    <button type="button" class="sact" id="fsToggle" aria-pressed="false"><span aria-hidden="true">✨</span> <span data-i18n="fsToggle"></span></button>
-  </div>
   <div class="view-acts">
     <button type="button" class="rcta" id="vEdit" hidden><span aria-hidden="true">✎</span><span data-i18n="makerEdit"></span></button>
     <p class="editHow" id="vEditHow" hidden data-w="editHow"></p>
@@ -1880,7 +2001,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
 <!-- ══ 한 화면 풀스크린 화보(fsView) — 테마·사진·영상·링크 허브를 한 화면에 응축 ══ -->
 <section class="card-scope fsx" id="fsView" data-ctheme="crystal" hidden aria-label="Full-screen card">
-  <div class="fsx-bg" aria-hidden="true"><i class="fsx-aur"></i><i class="fsx-stars"></i><div class="fsx-media" id="fsMedia"></div><div class="fsx-veil"></div></div>
+  <div class="fsx-bg" aria-hidden="true"><i class="fsx-aur"></i><i class="fsx-stars"></i><i class="fsx-horizon"></i><div class="fsx-media" id="fsMedia"></div><div class="fsx-veil"></div></div>
   <button type="button" class="snd-btn fs-snd" id="fsSound" aria-pressed="false" hidden>🔇</button>
   <div class="fsx-in">
     <div class="fsx-id">
@@ -1902,6 +2023,18 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   <div class="hub-hd"><span class="hub-dot" aria-hidden="true"></span><span class="hub-k" id="hubTitle"></span></div>
   <div class="hub-list" id="hubList"></div>
 </section>
+
+<!-- ══ 이 명함 수정하기 시트 — 누르면 고칠 항목의 단계로 바로 점프 ══ -->
+<div class="modal" id="editSheet">
+  <div class="mcard edit-card" role="dialog" aria-modal="true" aria-labelledby="editSheetT">
+    <div class="info-kicker">CRYSTAL CARD · EDIT</div>
+    <h3 id="editSheetT">어디를 고칠까요?</h3>
+    <p class="m-sub" id="editSheetSub">누르면 그 단계로 바로 갑니다.</p>
+    <div class="edit-grid" id="editGrid"></div>
+    <button type="button" class="btn-soft edit-restart" id="editRestart"><span id="editRestartLb">1단계부터 처음부터 수정</span></button>
+    <button type="button" class="m-close" id="editSheetClose" data-i18n="cancel">닫기</button>
+  </div>
+</div>
 
 <!-- ══ 주문번호 확인 모달(결제 확인 · 기존 Worker /order/verify 그대로) ══ -->
 <div class="modal" id="payModal">
@@ -2024,7 +2157,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi', 'nl'];
   var LANG_NAMES = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', es: 'Español', fr: 'Français', hi: 'हिन्दी', de: 'Deutsch', ar: 'العربية', pt: 'Português', it: 'Italiano', th: 'ไทย', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', nl: 'Nederlands' };
   var THEMES = ['light', 'deep', 'cream', 'pink', 'crystal'];
-  var COLOR_UI = ['crystal', 'cream', 'pink', 'deep'];
+  var COLOR_UI = ['crystal', 'light', 'cream', 'pink', 'deep'];
   var COLOR_IDX = { crystal: 0, light: 1, cream: 2, pink: 3, deep: 4 };
   var I18N = window.CRYSTAL_I18N || {};
   var WIZI = window.CRYSTAL_WIZ_I18N || {};
@@ -2237,6 +2370,20 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     }
     return false;
   }
+  /* 저장된 옛 기본 문구('AI 상담' · '15개국어 AI 상담 · 실시간…')는 표시만 '상담·통역'으로 정리 — 저장 데이터·링크 주소는 그대로 */
+  function hasAiWord(v) { return /(?:^|[^A-Za-z])(?:AI|IA|KI)(?![A-Za-z])/i.test(String(v || '')); }
+  function talkDispTitle(title, d) {
+    var v = String(title || '').trim();
+    if (!v) return d.ltChat || '';
+    if (hasAiWord(v)) return sampleLinkTitle('chat', d, state.lang) || d.ltChat || v;
+    return v;
+  }
+  function talkDispDesc(desc, d) {
+    var v = String(desc || '').trim();
+    if (!v) return '';
+    if (hasAiWord(v)) return d.talkDesc || v;
+    return v;
+  }
   function hubLinks(c, d) {
     var src = (c && c.links) ? c.links : [];
     var on = talkOnOf(c);
@@ -2246,7 +2393,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       if (!l || !l.title || !safeUrl(l.url)) continue;
       if (isTalkLink(l, c)) {
         found = true;
-        if (on) out.push({ icon: 'chat', title: l.title || d.ltChat || '', desc: l.desc || '', url: talkHref(c) });
+        if (on) out.push({ icon: 'chat', title: talkDispTitle(l.title, d), desc: talkDispDesc(l.desc, d), url: talkHref(c) });
       } else {
         out.push(l);
       }
@@ -2554,7 +2701,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var fsFitTimer = null;
   window.addEventListener('resize', function () {
     clearTimeout(fsFitTimer);
-    fsFitTimer = setTimeout(function () { try { fitNames(); fitFsLabels(); } catch (e) {} }, 120);
+    fsFitTimer = setTimeout(function () { try { fitNames(); fitFsLabels(); paintStageTop(stageOf()); } catch (e) {} }, 120);
   });
 
   function renderCard() {
@@ -2563,9 +2710,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var scope = $('cardScope'); if (scope) scope.setAttribute('data-ctheme', th);
     var fsEl = $('fsView'); if (fsEl) fsEl.setAttribute('data-ctheme', th);
     var hsEl = $('heroStage'); if (hsEl) hsEl.setAttribute('data-ctheme', th);
+    var fnEl = $('finaleStage'); if (fnEl) fnEl.setAttribute('data-ctheme', th);
+    var vwEl = $('viewStage'); if (vwEl) vwEl.setAttribute('data-ctheme', th);
     var stageEl = scope && scope.parentNode;
     if (stageEl && stageEl.classList && stageEl.classList.contains('card-stagebg')) stageEl.setAttribute('data-stage', th);
-    paintHeroFsToggle();
+    paintFsToggle();
+    paintStageEdit();
     paintAvatar(c);
     $('cOrg').textContent = c.org || ''; $('cOrg').style.display = c.org ? '' : 'none';
     $('cName').textContent = c.name || '';
@@ -2778,60 +2928,81 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
 
   /* ── 화면에 끼우기: 카드 · 한화면 · 링크허브 ── */
+  function stageOf() {
+    if (state.view === 'home') return $('heroStage');
+    if (state.view === 'card') return $('viewStage');
+    if (state.view === 'wizard' && W && W.step === 15) return $('finaleStage');
+    return null;
+  }
   function placePreview() {
-    var el = null;
-    if (state.view === 'home') el = $('heroStage');
-    else if (state.view === 'card') el = $('viewStage');
+    var el = null, kind = '';
+    if (state.view === 'home') { el = $('heroStage'); kind = 'hero'; }
+    else if (state.view === 'card') { el = $('viewStage'); kind = 'view'; }
     else if (state.view === 'wizard') {
-      if (W.step === 6) el = $('miniStage');
-      else if (W.step === 7) el = $('styleStage');
-      else if (W.step === 15) el = $('finaleStage');
+      if (W.step === 6) { el = $('miniStage'); kind = 'mini'; }
+      else if (W.step === 7) { el = $('styleStage'); kind = 'style'; }
+      else if (W.step === 15) { el = $('finaleStage'); kind = 'finale'; }
     }
     var scope = $('cardScope'), fs = $('fsView'), hold = $('cardHold');
     if (!el) {
       scope.hidden = true; fs.hidden = true;
       if (scope.parentNode !== hold) hold.appendChild(scope);
       if (fs.parentNode !== hold) hold.appendChild(fs);
-      mountHub();
+      mountHub(); paintStageTop(null);
+      document.body.classList.remove('stg-bleed');
       return;
     }
-    var inHero = (el.id === 'heroStage');
+    var inHero = (kind === 'hero');
     var heroFsOn = inHero && (state.heroFs !== false);
-    var full = (state.layout === 'full') && !inHero;
+    var bigStage = (kind === 'finale' || kind === 'view');
+    var bleed = bigStage && (state.layout === 'full');
+    var full = (state.layout === 'full') && !inHero;   /* 6·7 미니 무대 포함 — 기존 동작 유지 */
+    var showFs = heroFsOn || bleed || (full && !bigStage);
     var slot = el.querySelector('.hub-slot');
-    var node = (heroFsOn || full) ? fs : scope;
-    var other = (heroFsOn || full) ? scope : fs;
+    var node = showFs ? fs : scope;
+    var other = showFs ? scope : fs;
     other.hidden = true;
     node.hidden = false;
     if (node.parentNode !== el) {
       if (slot && slot.parentNode === el) el.insertBefore(node, slot); else el.appendChild(node);
     }
-    fs.classList.toggle('hero-fs', heroFsOn);
-    el.classList.toggle('is-fs', full);
-    el.classList.toggle('is-hfs', heroFsOn);
+    fs.classList.toggle('hero-fs', heroFsOn || bleed);
+    el.classList.toggle('is-fs', bleed);
+    el.classList.toggle('is-hfs', heroFsOn || bleed);
+    document.body.classList.toggle('stg-bleed', bleed);
     mountHub();
+    paintStageTop(el);
+    paintFsToggle();
   }
-  function paintHeroFsToggle() {
-    var b = $('heroFsToggle'); if (!b) return;
-    var on = (state.heroFs !== false);
+  /* ── 무대 안쪽 맨 위 상단 3단(#stageTop)을 지금 무대에 끼우고 높이를 --stg-h 로 알린다 ── */
+  function paintStageTop(stage) {
+    var top = $('stageTop'); if (!top) return;
+    if (!stage) { top.hidden = true; return; }
+    if (top.parentNode !== stage) stage.insertBefore(top, stage.firstChild);
+    top.hidden = false;
+    var h = top.offsetHeight || 0;
+    stage.style.setProperty('--stg-h', h + 'px');
+    scrollLangStrip();
+  }
+  function paintFsToggle() {
+    var b = $('stgFsToggle'); if (!b) return;
+    var on = (state.view === 'home') ? (state.heroFs !== false) : (state.layout === 'full');
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
-  function mountTop() {
-    var rt = $('rtop'); if (!rt) return;
-    if (state.view === 'home') {
-      var hs = $('heroStage');
-      if (hs && rt.parentNode !== hs) hs.insertBefore(rt, hs.firstChild);
-    } else {
-      var anchor = $('wizHome');
-      if (anchor && anchor.parentNode && rt.parentNode !== document.body) document.body.insertBefore(rt, anchor);
-    }
+  function paintStageEdit() {
+    var b = $('stgEditBtn'); if (!b) return;
+    var show = (state.view === 'card') ? !!state.key : true;
+    b.hidden = !show;
+    var lb = b.querySelector('.stg-edit-lb');
+    if (lb) lb.textContent = (state.view === 'home') ? (t().makerEdit || '이 명함 수정하기') : (t().makerEdit || '이 명함 수정하기');
   }
+  function mountTop() { /* 상단 3단(#stageTop)이 무대 안 헤더 — #rtop 은 마법사 전용(항상 body 최상단) */ }
   function mountHub() {
     var hp = $('hubPanel'); if (!hp) return;
     var slot = null;
     if (state.view === 'home') slot = (state.heroFs === false) ? $('heroHub') : null;
-    else if (state.view === 'wizard' && W && W.step === 15) slot = $('finalHub');
-    else if (state.view === 'card') slot = $('viewHub');
+    else if (state.view === 'wizard' && W && W.step === 15) slot = (state.layout === 'full') ? null : $('finalHub');
+    else if (state.view === 'card') slot = (state.layout === 'full') ? null : $('viewHub');
     if (slot) { if (hp.parentNode !== slot) slot.appendChild(hp); hp.hidden = false; }
     else { hp.hidden = true; }
   }
@@ -3018,10 +3189,25 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function buildLangSelects() {
     var opts = '', i;
     for (i = 0; i < LANGS.length; i++) opts += '<option value="' + LANGS[i] + '">' + esc(LANG_NAMES[LANGS[i]]) + '</option>';
-    $('langSelTop').innerHTML = opts;
-    $('langSelWiz').innerHTML = opts;
-    $('langSelTop').value = state.lang;
-    $('langSelWiz').value = state.lang;
+    if ($('langSelTop')) { $('langSelTop').innerHTML = opts; $('langSelTop').value = state.lang; }
+    if ($('langSelWiz')) { $('langSelWiz').innerHTML = opts; $('langSelWiz').value = state.lang; }
+    paintLangStrip();
+  }
+  function paintLangStrip() {
+    var box = $('langStrip'); if (!box) return;
+    var h = '';
+    for (var i = 0; i < LANGS.length; i++) {
+      var L = LANGS[i];
+      h += '<button type="button" class="lpill' + (L === state.lang ? ' on' : '') + '" data-lang="' + L + '" aria-pressed="' + (L === state.lang ? 'true' : 'false') + '">' + esc(LANG_NAMES[L]) + '</button>';
+    }
+    box.innerHTML = h;
+    scrollLangStrip();
+  }
+  function scrollLangStrip() {
+    var box = $('langStrip'); if (!box) return;
+    var on = box.querySelector('.lpill.on'); if (!on) return;
+    var target = on.offsetLeft - Math.max(0, (box.clientWidth - on.offsetWidth) / 2);
+    try { box.scrollLeft = Math.max(0, target); } catch (e) {}
   }
   function setLang(L) {
     if (!L || L === state.lang || LANGS.indexOf(L) < 0) return;
@@ -3045,7 +3231,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-th') === state.theme ? 'true' : 'false');
   }
   function paintOrbLabels() {
-    var w = wiz(), cols = (w && w.colors) || [], idx = { crystal: 0, cream: 2, pink: 3, deep: 4 };
+    var w = wiz(), cols = (w && w.colors) || [], idx = { crystal: 0, light: 1, cream: 2, pink: 3, deep: 4 };
     var bs = qsa('#orbBar .orb-btn');
     for (var i = 0; i < bs.length; i++) {
       var nm = cols[idx[bs[i].getAttribute('data-th')]] || '';
@@ -3449,9 +3635,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     for (var i = 0; i < opts.length; i++) opts[i].setAttribute('aria-pressed', opts[i].getAttribute('data-lo') === W.layout ? 'true' : 'false');
   }
   function paintLayoutToggle() {
-    var a = state.layout === 'full';
-    if ($('wLayoutToggle')) $('wLayoutToggle').setAttribute('aria-pressed', a ? 'true' : 'false');
-    if ($('fsToggle')) $('fsToggle').setAttribute('aria-pressed', a ? 'true' : 'false');
+    paintFsToggle();
   }
   function paintGallery() {
     var box = $('galList'); if (!box) return;
@@ -3541,7 +3725,10 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     for (i = 0; i < ls.length; i++) ls[i].setAttribute('aria-label', d.langAria || 'Language');
     if ($('langSelTop')) $('langSelTop').value = state.lang;
     if ($('langSelWiz')) $('langSelWiz').value = state.lang;
+    if ($('stgBrand')) $('stgBrand').setAttribute('href', '/crystal/' + (state.lang !== 'ko' ? '?lang=' + encodeURIComponent(state.lang) : ''));
+    paintLangStrip();
     paintOrbLabels();
+    paintEditSheet();
     paintWizTexts();
     paintPayRef();
     updateExitLinks();
@@ -3899,6 +4086,58 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     syncUrl();
   }
 
+  /* ── ✏️ 이 명함 수정하기 — Hero(내 명함·수정 코드) · 15/16(원클릭 점프 시트) · ?id=(소유자 편집) ── */
+  var EDIT_ITEMS = [
+    { s: 2, ic: '✏️', f: 'fName', ko: '이름', en: 'Name', ja: '名前' },
+    { s: 3, ic: '🏢', f: 'fOrg', ko: '회사·가게', en: 'Company', ja: '会社・店' },
+    { s: 4, ic: '🏷️', f: 'fTitle', ko: '직함', en: 'Title', ja: '肩書' },
+    { s: 5, ic: '💬', f: 'fTag', ko: '한 줄 소개', en: 'Tagline', ja: 'ひとこと紹介' },
+    { s: 6, ic: '🎨', ko: '빛·색', en: 'Color', ja: '色・光' },
+    { s: 7, ic: '📱', ko: '화면 스타일', en: 'Layout', ja: '画面スタイル' },
+    { s: 8, ic: '🖼️', ko: '로고·사진', en: 'Logo·photo', ja: 'ロゴ・写真' },
+    { s: 9, ic: '🎬', ko: '영상·유튜브', en: 'Video', ja: '動画・YouTube' },
+    { s: 10, ic: '📞', f: 'fPhone', ko: '전화', en: 'Phone', ja: '電話' },
+    { s: 11, ic: '✉️', f: 'fEmail', ko: '이메일', en: 'Email', ja: 'メール' },
+    { s: 12, ic: '💬', f: 'fKakao', ko: '카카오톡', en: 'KakaoTalk', ja: 'カカオトーク' },
+    { s: 13, ic: '🔗', f: 'lInUrl', ko: '링크 허브', en: 'Links', ja: 'リンクハブ' },
+    { s: 14, ic: '⚙️', ko: '에볼브 톡·옵션', en: 'Options', ja: 'オプション' }
+  ];
+  var EDIT_SHEET_TX = {
+    ko: { t: '어디를 고칠까요?', sub: '누르면 그 단계로 바로 갑니다.', all: '1단계부터 처음부터 수정' },
+    en: { t: 'What would you like to change?', sub: 'Tap an item to jump straight to that step.', all: 'Start over from step 1' },
+    ja: { t: 'どこを直しますか？', sub: '押すとそのステップにすぐ移動します。', all: 'ステップ1からやり直す' }
+  };
+  function paintEditSheet() {
+    var box = $('editGrid'); if (!box) return;
+    var tx = EDIT_SHEET_TX[state.lang] || EDIT_SHEET_TX.en;
+    if ($('editSheetT')) $('editSheetT').textContent = tx.t;
+    if ($('editSheetSub')) $('editSheetSub').textContent = tx.sub;
+    if ($('editRestartLb')) $('editRestartLb').textContent = tx.all;
+    var h = '';
+    for (var i = 0; i < EDIT_ITEMS.length; i++) {
+      var it = EDIT_ITEMS[i];
+      h += '<button type="button" class="edit-jump" data-goto="' + it.s + '"' + (it.f ? ' data-focus="' + it.f + '"' : '') + '>' +
+        '<span class="ej-ic" aria-hidden="true">' + it.ic + '</span><span class="ej-tx">' + esc(it[state.lang] || it.en) + '</span></button>';
+    }
+    box.innerHTML = h;
+  }
+  function openEditSheet() { paintEditSheet(); var m = $('editSheet'); if (m) m.classList.add('open'); }
+  function closeEditSheet() { var m = $('editSheet'); if (m) m.classList.remove('open'); }
+  function onStageEdit() {
+    if (state.view === 'wizard') { openEditSheet(); return; }
+    if (state.view === 'card') { if (state.key && state.card) startEdit(); return; }
+    /* Hero — 내 명함이 있으면 열어서 수정, 없으면 수정 코드 칸을 열어 준다 */
+    var o = loadOwn();
+    if (o && o.id && o.key) { openOwnOrNew(); return; }
+    var eg = $('editGuide');
+    if (eg) {
+      if ($('openCodeBox')) $('openCodeBox').hidden = false;
+      if ($('openCodeToggle')) $('openCodeToggle').setAttribute('aria-expanded', 'true');
+      try { eg.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { eg.scrollIntoView(); } catch (e2) {} }
+      setTimeout(function () { try { $('openCodeIn').focus(); } catch (e) {} }, 420);
+    }
+  }
+
   /* ── 사례·댓글 수 ── */
   function paintCrCount() {
     var el = $('crCaseCount'); if (!el) return;
@@ -3909,30 +4148,56 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* ── 이벤트 ── */
   function bind() {
-    $('langSelTop').addEventListener('change', function () { setLang(this.value); });
+    if ($('langSelTop')) $('langSelTop').addEventListener('change', function () { setLang(this.value); });
     $('langSelWiz').addEventListener('change', function () { setLang(this.value); });
-    /* 헤더 4색 빛 구슬 (4686c61) — 누르면 Hero 명함 빛이 즉시 바뀐다 */
+    /* 상단 3단 · 15개국어 가로 알약 — 누르면 그 언어로 즉시 전환 */
+    if ($('langStrip')) $('langStrip').addEventListener('click', function (e) {
+      var b = e.target.closest('.lpill'); if (!b) return;
+      setLang(b.getAttribute('data-lang'));
+    });
+    /* 상단 3단 · 5색 구슬 (라이트·딥·골드·핑크·투명 크리스탈) — Hero·15/16·?id= 어디서든 즉시 변신 */
     if ($('orbBar')) $('orbBar').addEventListener('click', function (e) {
       var b = e.target.closest('.orb-btn'); if (!b) return;
       var th = b.getAttribute('data-th');
       if (THEMES.indexOf(th) < 0) return;
       if (state.theme === th && state.view === 'home') return;
       state.theme = th; state.picked = true;
+      if (state.view === 'card' && state.card) state.card.theme = th;   /* ?id= 무대에서도 구슬 즉시 변신 */
       paintOrbs(); paintColors();
       renderCard();
-      if (state.view === 'home') flashCardTheme();
+      flashCardTheme();
       funnel('theme_pick', { product: 'crystal', theme: th, lang: state.lang });
     });
-    /* Hero ✨ 한화면 ↔ 카드 전환 (31681 ↔ 31693) */
-    if ($('heroFsToggle')) $('heroFsToggle').addEventListener('click', function () {
-      if (state.view !== 'home') return;
-      state.heroFs = !(state.heroFs !== false);
-      if (state.heroFs) state.layout = 'card';
+    /* 상단 3단 · ✨ 한 화면 ↔ 카드 전환 (Hero · 15/16 · ?id= 공통) */
+    if ($('stgFsToggle')) $('stgFsToggle').addEventListener('click', function () {
+      if (state.view === 'home') {
+        state.heroFs = !(state.heroFs !== false);
+        if (state.heroFs) state.layout = 'card';
+      } else {
+        state.layout = (state.layout === 'full') ? 'card' : 'full';
+        if (state.view === 'wizard') W.layout = state.layout;
+        if (state.view === 'card' && state.card) state.card.layout = state.layout;
+      }
       closeLogoZoom();
-      placePreview(); renderCard();
+      paintLayoutToggle(); placePreview(); renderCard();
       try { window.scrollTo(0, 0); } catch (e) {}
-      funnel('layout_toggle', { product: 'crystal', layout: state.heroFs ? 'full' : 'card', lang: state.lang });
+      funnel('layout_toggle', { product: 'crystal', layout: (state.view === 'home' ? (state.heroFs ? 'full' : 'card') : state.layout), lang: state.lang });
     });
+    /* 상단 3단 · ✏️ 이 명함 수정하기 — Hero(내 명함/수정 코드) · 15/16(수정 시트) · ?id=(소유자 편집) */
+    if ($('stgEditBtn')) $('stgEditBtn').addEventListener('click', onStageEdit);
+    if ($('stgBrand')) $('stgBrand').addEventListener('click', function (e) {
+      if (state.view === 'wizard') { e.preventDefault(); try { window.scrollTo(0, 0); } catch (er) {} }
+    });
+    if ($('editSheet')) $('editSheet').addEventListener('click', function (e) { if (e.target === $('editSheet')) closeEditSheet(); });
+    if ($('editSheetClose')) $('editSheetClose').addEventListener('click', closeEditSheet);
+    if ($('editGrid')) $('editGrid').addEventListener('click', function (e) {
+      var b = e.target.closest('.edit-jump'); if (!b) return;
+      var n = parseInt(b.getAttribute('data-goto'), 10);
+      var f = b.getAttribute('data-focus') || '';
+      closeEditSheet();
+      if (n) { sfx('tap'); goStep(n, f || null); }
+    });
+    if ($('editRestart')) $('editRestart').addEventListener('click', function () { closeEditSheet(); sfx('tap'); showStep(1); });
     if ($('logoFs')) $('logoFs').addEventListener('click', function () { closeLogoZoom(); });
     var starts = qsa('[data-start]'), i;
     for (i = 0; i < starts.length; i++) starts[i].addEventListener('click', startNew);
@@ -4081,11 +4346,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if ($('w14Skip')) $('w14Skip').addEventListener('click', function () { sfx('tap'); showStep(15); });
 
     /* 15 · 최종 미리보기 */
-    $('wLayoutToggle').addEventListener('click', function () {
-      W.layout = (W.layout === 'full') ? 'card' : 'full';
-      state.layout = W.layout;
-      paintLayoutToggle(); placePreview(); renderCard();
-    });
     $('wFlipBtn').addEventListener('click', function () { setFlip(true); });
     $('missRow').addEventListener('click', function (e) {
       var b = e.target.closest('.missbtn'); if (!b) return;
@@ -4126,12 +4386,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('wRedo').addEventListener('click', function () { showStep(1); });
 
     /* 보기(?id=) 화면 */
-    $('fsToggle').addEventListener('click', function () {
-      state.layout = (state.layout === 'full') ? 'card' : 'full';
-      if (state.card) state.card.layout = state.layout;
-      W && (W.layout = state.layout);
-      paintLayoutToggle(); placePreview(); renderCard();
-    });
     $('vShare').addEventListener('click', shareNow);
     $('vCopy').addEventListener('click', function () { funnel('share_click', { product: 'crystal', method: 'copy_link', lang: state.lang }); copyText(publicUrl(), t().copied || ''); });
     $('vQr').addEventListener('click', openQrModal);
@@ -4256,6 +4510,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (!$('mediaView').hidden) closeMediaViewer();
+      else if ($('editSheet') && $('editSheet').classList.contains('open')) closeEditSheet();
       else if ($('payModal').classList.contains('open')) closePaywall();
       else if ($('installModal').classList.contains('open')) closeInfo('installModal');
       else if ($('priceModal').classList.contains('open')) closeInfo('priceModal');
@@ -4306,7 +4561,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if (window.SEFriend && SEFriend.vipToken()) tryFriendVip(true);
     else tryVipToken(String(params.get('vip') || ''));
     paintInstall();
-    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { try { fitNames(); fitFsLabels(); } catch (e) {} }); } catch (e) {}
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { try { fitNames(); fitFsLabels(); paintStageTop(stageOf()); } catch (e) {} }); } catch (e) {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
