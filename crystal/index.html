@@ -42,8 +42,8 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101a">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101h"></script>
-<script src="/crystal/crystal-wizard-i18n.js?v=20270101a"></script>
+<script src="/crystal/crystal-i18n.js?v=20270101i"></script>
+<script src="/crystal/crystal-wizard-i18n.js?v=20270101b"></script>
 <script>
 /* PWA — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록 버전을 붙인 서비스 워커를 등록 */
 window.__seInstallPrompt = null;
@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270101i', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270101j', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -109,7 +109,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* ── 상단 바: 홈(브랜드+언어) ↔ 마법사(뒤로 + Step + 진행 막대) ── */
   .rtop{ position: sticky; top:0; z-index:40; background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border-bottom: 1px solid var(--r-line); }
-  .rtop-in{ max-width: var(--maxw); margin: 0 auto; min-height: 52px; padding: 6px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .rtop-in{ max-width: var(--maxw); margin: 0 auto; min-height: 48px; padding: 4px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .rtop-home, .rtop-wiz{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .rbrand{ display:flex; align-items:center; gap:7px; min-width:0; min-height:44px; text-decoration:none; color: var(--r-ink); }
   .rbrand img{ width:28px; height:28px; flex:none; }
@@ -126,12 +126,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   body.mode-wiz .cfoot{ display:none; }
   body.mode-wiz.wiz-final .cfoot{ display:block; }
 
-  .rwrap{ max-width: var(--maxw); margin: 0 auto; padding: 14px 16px calc(34px + env(safe-area-inset-bottom)); }
+  .rwrap{ max-width: var(--maxw); margin: 0 auto; padding: 10px 16px calc(34px + env(safe-area-inset-bottom)); }
 
   /* ── 첫 화면 Hero: 라이브 3D 명함 크게 + 한 줄 제목 + 버튼 1개 ── */
-  .hero{ display:flex; flex-direction:column; align-items:center; gap:14px; padding-top:2px; }
+  .hero{ display:flex; flex-direction:column; align-items:center; gap:10px; padding-top:0; }
   .hero-stage{ width:100%; }
-  .hero-h1{ margin: 4px 0 0; font-size: 34px; line-height:1.14; font-weight:900; letter-spacing:-.035em; text-align:center; color: var(--r-ink); word-break:keep-all; }
+  .hero-h1{ margin: 0; font-size: 30px; line-height:1.14; font-weight:900; letter-spacing:-.035em; text-align:center; color: var(--r-ink); word-break:keep-all; text-wrap: balance; }
   .hero-h1 .h1a{ display:block; }
   .hero-h1 em{ display:block; font-style:normal; color: var(--sap); }
 
@@ -142,18 +142,31 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .rcta-ghost{ background:#fff; color: var(--sap-deep); border:1.5px solid var(--r-line2); box-shadow: 0 8px 18px rgba(16,42,120,.08); }
   label.rcta{ margin:0; }
 
-  /* ── 첫 화면 아래 스크롤: 큰 결과물 그림 + 굵은 핵심 3줄 + 버튼 반복 + 환불 배지 + 결제 로고 ── */
-  .land{ margin-top: 34px; display:flex; flex-direction:column; align-items:center; gap:14px; }
-  .land-art{ margin:0; width:100%; border-radius:28px; overflow:hidden; box-shadow: var(--r-shadow); background:#071238; }
-  .land-art img{ display:block; width:100%; height:auto; }
+  /* ── 첫 화면 아래 스크롤: 다른 빛·다른 업종 미니 갤러리 + 굵은 핵심 3줄 + 환불 배지 + 결제 로고 + 버튼 1개 ── */
+  .land{ margin-top: 28px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .gal{ width:100%; display:flex; flex-direction:column; gap:10px; }
+  .gal-h{ margin:0; text-align:center; font-size:13.5px; font-weight:900; letter-spacing:.01em; color: var(--r-ink2); word-break:keep-all; }
+  .gal-list{ list-style:none; margin:0; padding:0; width:100%; display:flex; flex-direction:column; gap:10px; }
+  .gal-card{ position:relative; display:flex; align-items:center; gap:12px; width:100%; padding: 12px 14px; border-radius:22px; overflow:hidden; text-align:start; border:1px solid rgba(255,255,255,.6); box-shadow: 0 12px 26px rgba(16,42,120,.14), inset 0 1px 0 rgba(255,255,255,.55); }
+  .gal-card::after{ content:''; position:absolute; inset:0; pointer-events:none; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.22) 48%, transparent 58%); }
+  .gal-card[data-th="cream"]{ background: linear-gradient(135deg,#FBF4E3 0%, #F3DEA6 48%, #DFB24F 100%); color:#2B2113; }
+  .gal-card[data-th="pink"]{ background: linear-gradient(135deg,#FDF2F6 0%, #F8BCD4 48%, #DCA6EE 100%); color:#3B1F2B; }
+  .gal-card[data-th="deep"]{ background: linear-gradient(135deg,#12795D 0%, #0A4437 55%, #0C525F 100%); color:#EFFBF6; }
+  .gal-av{ flex:none; width:42px; height:42px; border-radius:14px; display:grid; place-items:center; font-size:17px; font-weight:900; background: rgba(255,255,255,.42); border:1px solid rgba(255,255,255,.7); box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 4px 10px rgba(0,0,0,.12); }
+  .gal-card[data-th="deep"] .gal-av{ background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.32); color:#E5C76B; }
+  .gal-tx{ position:relative; z-index:1; flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .gal-light{ font-size:10.5px; font-weight:900; letter-spacing:.08em; opacity:.78; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gal-name{ font-size:17px; font-weight:900; letter-spacing:-.02em; line-height:1.25; word-break:keep-all; }
+  .gal-name em{ font-style:normal; font-size:12.5px; font-weight:800; opacity:.82; margin-inline-start:4px; }
+  .gal-tag{ font-size:12px; font-weight:700; opacity:.86; line-height:1.35; word-break:keep-all; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .land-h{ margin: 10px 0 0; font-size: 28px; line-height:1.2; font-weight:900; letter-spacing:-.025em; text-align:center; color: var(--r-ink); word-break:keep-all; }
   .land-l{ list-style:none; margin:0; padding:0; width:100%; display:flex; flex-direction:column; gap:10px; }
   .land-l li{ position:relative; padding: 15px 16px 15px 48px; border-radius:20px; background:#fff; border:1px solid var(--r-line); font-size:16.5px; font-weight:850; line-height:1.42; color: var(--r-ink); word-break:keep-all; box-shadow: 0 6px 16px rgba(16,42,120,.06); }
   .land-l li::before{ content:'✦'; position:absolute; left:17px; top:14px; color: var(--sap); font-size:19px; line-height:1; }
   .trust{ display:inline-flex; align-items:center; justify-content:center; gap:8px; margin: 4px 0 0; padding: 11px 18px; border-radius:999px; background:#EAF7F0; border:1px solid #B9E3CE; color:#0B6B45; font-size:14.5px; font-weight:900; line-height:1.3; text-align:center; word-break:keep-all; }
   .trust .tk{ display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:#0E9F6E; color:#fff; font-size:12px; flex:none; }
-  .paylogos{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin: 2px 0 0; }
-  .paylogos span{ display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding: 4px 10px; border-radius:9px; background:#fff; border:1px solid var(--r-line2); font-size:11.5px; font-weight:900; color:#26345E; letter-spacing:.01em; white-space:nowrap; }
+  .paylogos{ display:flex; flex-wrap:nowrap; justify-content:center; align-items:center; gap:5px; width:100%; margin: 2px 0 0; }
+  .paylogos span{ display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; min-height:30px; padding: 3px 8px; border-radius:9px; background:#fff; border:1px solid var(--r-line2); font-size:10.5px; font-weight:900; color:#26345E; letter-spacing:0; white-space:nowrap; }
 
   /* ── 공통 푸터 ── */
   .cfoot{ max-width: var(--maxw); margin: 24px auto 0; padding: 16px 16px calc(26px + env(safe-area-inset-bottom)); border-top:1px solid var(--r-line); text-align:center; font-size:11.5px; line-height:1.7; color:var(--r-muted); }
@@ -436,6 +449,21 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .mini-stage .card-scope .cdiv{ margin: 10px 0 8px; }
   .mini-stage .card-scope .flip-hint{ display:none; }
 
+  /* ══ 첫 화면 Hero 전용 컴팩트 명함 — 주소창 포함 실폰 한 화면에 제목·버튼까지 쏙 ══ */
+  .hero .card-stagebg{ padding: 12px 12px; }
+  .hero .card-scope .face.front{ min-height: 0; }
+  .hero .card-scope .cf-in{ padding: 14px 16px 10px; }
+  .hero .card-scope .avatar{ width: 64px; height: 64px; border-radius: 20px; margin: 0 auto 6px; }
+  .hero .card-scope .avatar:not(.photo) img{ width: 46px; height: 46px; }
+  .hero .card-scope .avatar .initials{ font-size: 26px; }
+  .hero .card-scope .name{ font-size: 28px; margin: 4px 0 2px; }
+  .hero .card-scope .tagline{ margin-top: 6px; }
+  .hero .card-scope .cdiv{ margin: 8px 0 8px; }
+  .hero .card-scope .act{ min-height: 44px; }
+  .hero .card-scope .flip-cta{ min-height: 44px; margin-top: 6px; }
+  .hero .card-scope .flip-hint{ display: none; }
+  .hero .rcta{ min-height: 58px; padding: 12px 18px; font-size: 18.5px; }
+
   /* ══ 공유 명함 보기(?id=) ══ */
   .view-acts{ margin-top: 14px; display:flex; flex-direction:column; gap:9px; }
   .vrow{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px; }
@@ -505,27 +533,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   #toast.show{ opacity: 1; transform: translate(-50%, 0); }
 
 
-  /* ── 짧은 화면(높이 ≤800px) — 첫 화면에 명함·제목·버튼이 스크롤 없이 다 들어오게 ── */
-  @media (max-height: 800px){
-    .hero{ gap: 10px; }
-    .hero .card-stagebg{ padding: 14px 12px 16px; }
-    .hero .card-scope .cf-in{ padding: 14px 14px 10px; }
-    .hero .card-scope .avatar{ width: 70px; height: 70px; border-radius: 22px; margin: 2px auto 6px; }
-    .hero .card-scope .avatar .initials{ font-size: 27px; }
-    .hero .card-scope .face.front{ min-height: 0; }
-    .hero .card-scope .cdiv{ margin: 8px 0 8px; }
-    .hero .card-scope .act{ min-height: 44px; }
-    .hero .card-scope .flip-cta{ min-height: 44px; margin-top: 6px; }
-    .hero .card-scope .flip-hint{ display: none; }
-    .hero .card-scope .tagline{ margin-top: 6px; }
-    .hero-h1{ font-size: 30px; margin-top: 0; }
-    .hero .rcta{ min-height: 56px; font-size: 18px; }
-  }
-
   /* ── 좁은 폰(≤374px) ── */
   @media (max-width: 374px){
-    .hero-h1{ font-size: 30px; }
+    .hero-h1{ font-size: 28px; }
     .rcta{ font-size: 17.5px; min-height: 58px; }
+    .paylogos{ gap:4px; }
+    .paylogos span{ padding: 3px 5px; font-size:10px; }
     .wq{ font-size: 22px; }
     .job{ min-height: 96px; font-size: 13.5px; }
     .job-ic{ font-size: 26px; }
@@ -543,6 +556,23 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   @media (max-width: 340px){
     .rbrand b{ display:none; }
     .colors{ grid-template-columns: repeat(5, minmax(0,1fr)); gap:4px; }
+    .paylogos{ gap:3px; }
+    .paylogos span{ padding: 3px 4px; font-size:9.5px; }
+  }
+
+  /* ── 아주 짧은 화면(높이 ≤640px · 주소창 포함 실폰) — 한 화면에 다 들어오게 한 번 더 조임 ── */
+  @media (max-height: 640px){
+    .rwrap{ padding-top: 8px; }
+    .hero{ gap: 8px; }
+    .hero .card-stagebg{ padding: 10px 12px; }
+    .hero .card-scope .cf-in{ padding: 12px 14px 8px; }
+    .hero .card-scope .avatar{ width: 56px; height: 56px; border-radius: 18px; margin: 0 auto 4px; }
+    .hero .card-scope .avatar:not(.photo) img{ width: 40px; height: 40px; }
+    .hero .card-scope .avatar .initials{ font-size: 23px; }
+    .hero .card-scope .name{ font-size: 26px; }
+    .hero .card-scope .cdiv{ margin: 6px 0 6px; }
+    .hero-h1{ font-size: 27px; }
+    .hero .rcta{ min-height: 54px; font-size: 17.5px; }
   }
   html[dir="rtl"] .hero-h1, html[dir="rtl"] .wq, html[dir="rtl"] .wguide, html[dir="rtl"] .land-h, html[dir="rtl"] .land-l li, html[dir="rtl"] .trust, html[dir="rtl"] .paynote, html[dir="rtl"] .job, html[dir="rtl"] .tg, html[dir="rtl"] .color{ word-break: normal; }
   html[dir="rtl"] .land-l li{ padding: 15px 48px 15px 16px; }
@@ -577,14 +607,16 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   </section>
 
   <section class="land">
-    <figure class="land-art"><img id="landArtImg" src="/crystal/assets/crystal-card-preview-ko.jpg" alt="" width="716" height="1060" loading="lazy" decoding="async"></figure>
+    <section class="gal" id="galSec">
+      <p class="gal-h" data-w="galH"></p>
+      <ul class="gal-list" id="galList"></ul>
+    </section>
     <h2 class="land-h" data-w="landH"></h2>
     <ul class="land-l">
       <li data-w="l1"></li>
       <li data-w="l2"></li>
       <li data-w="l3"></li>
     </ul>
-    <button type="button" class="rcta" data-start><span data-w="cta"></span></button>
     <p class="trust"><span class="tk" aria-hidden="true">✓</span><span data-w="trust"></span></p>
     <p class="paylogos" aria-label="Payment methods"><span id="npLogo">네이버페이</span><span>Visa</span><span>Master</span><span>PayPal</span><span>Apple Pay</span></p>
     <button type="button" class="rcta" data-start><span data-w="cta"></span></button>
@@ -633,7 +665,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   <!-- 5/8 · 한 줄로 소개하면? -->
   <section class="wstep" data-step="5" id="ws5" hidden>
-    <input class="winp" id="wTag" type="text" maxlength="160" placeholder="예: AI 쇼츠 제작 · 글로벌 영업">
+    <input class="winp" id="wTag" type="text" maxlength="160" placeholder="예: 쇼츠 제작 · 5대 채널 동시 배포">
     <div class="chips" id="tagChips"></div>
     <button type="button" class="rcta" id="w5Next"><span data-w="next"></span></button>
   </section>
@@ -800,6 +832,14 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var TALK_BASE = 'https://shortsevolve.com/talk/';
   var JOB_THEME = { cafe: 'cream', beauty: 'pink', clinic: 'light', shop: 'crystal', office: 'deep', other: 'crystal' };
   var JOB_CHIPS = { cafe: [0, 1, 4], beauty: [0, 1, 4], clinic: [0, 4, 3], shop: [1, 2, 3], office: [3, 0, 2], other: [0, 1, 2, 3, 4] };
+  /* 첫 화면 아래 「다른 빛 · 다른 업종」 미니 갤러리 — 업종/빛/직함/문구는 기존 15개국어 번역을 그대로 쓰고 이름만 언어별로 */
+  var GAL_NAMES = {
+    ko: ['김하늘', '이서아', '정성민'], en: ['Haneul Kim', 'Seo-a Lee', 'Sungmin Jung'], ja: ['キム・ハヌル', 'イ・ソア', 'チョン・ソンミン'],
+    zh: ['金荷娜', '李瑞雅', '郑成民'], es: ['Luna Kim', 'Sofía Lee', 'Daniel Jung'], fr: ['Camille Kim', 'Léa Lee', 'Hugo Jung'],
+    hi: ['नेहा किम', 'सोफिया ली', 'आरव जंग'], de: ['Lena Kim', 'Mia Lee', 'Jonas Jung'], ar: ['نورة كيم', 'لينا لي', 'عمر جونغ'],
+    pt: ['Luna Kim', 'Sofia Lee', 'Daniel Jung'], it: ['Luna Kim', 'Sofia Lee', 'Daniele Jung'], th: ['ฮานึล คิม', 'ซออา อี', 'ซองมิน จอง'],
+    id: ['Haneul Kim', 'Seoa Lee', 'Sungmin Jung'], vi: ['Haneul Kim', 'Seoa Lee', 'Sungmin Jung'], nl: ['Haneul Kim', 'Seoa Lee', 'Sungmin Jung']
+  };
 
   var ICONS = {
     phone: '<path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z" fill="currentColor"/>',
@@ -1532,6 +1572,33 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     box.innerHTML = h;
     paintSloganPressed();
   }
+  function paintGallery() {
+    var box = $('galList'); if (!box) return;
+    var w = wiz() || {};
+    var jobs = w.jobs || [], colors = w.colors || [], titles = w.titles || [], sl = w.slogans || [];
+    var names = GAL_NAMES[state.lang] || GAL_NAMES.en;
+    var defs = [
+      { th: 'cream', ci: 2, ji: 0, ti: 0, s: [0, 4] },
+      { th: 'pink', ci: 3, ji: 1, ti: 1, s: [4, 1] },
+      { th: 'deep', ci: 4, ji: 2, ti: 1, s: [3, 0] }
+    ];
+    var h = '';
+    for (var i = 0; i < defs.length; i++) {
+      var f = defs[i];
+      var nm = String(names[i] || '').trim();
+      var light = [colors[f.ci], jobs[f.ji]].filter(Boolean).join(' · ');
+      var tag = [sl[f.s[0]], sl[f.s[1]]].filter(Boolean).join(' · ');
+      var tt = titles[f.ti] || '';
+      h += '<li class="gal-card" data-th="' + f.th + '">' +
+        '<span class="gal-av" aria-hidden="true">' + esc(nm.charAt(0)) + '</span>' +
+        '<span class="gal-tx">' +
+          '<span class="gal-light">' + esc(light) + '</span>' +
+          '<span class="gal-name">' + esc(nm) + (tt ? ' <em>' + esc(tt) + '</em>' : '') + '</span>' +
+          '<span class="gal-tag">' + esc(tag) + '</span>' +
+        '</span></li>';
+    }
+    box.innerHTML = h;
+  }
   function paintWizTexts() {
     var w = wiz(), d = t(), i;
     var els = qsa('[data-w]');
@@ -1560,7 +1627,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if ($('w-map')) $('w-map').placeholder = w.phMap || '';
     paintPhotoPrev();
     if ($('npLogo')) $('npLogo').textContent = (state.lang === 'ko') ? '네이버페이' : 'Naver Pay';
-    if ($('landArtImg')) $('landArtImg').setAttribute('src', '/crystal/assets/crystal-card-preview-' + (state.lang === 'ko' ? 'ko' : 'en') + '.jpg');
+    paintGallery();
   }
   function applyStatic() {
     var d = t(), i;
