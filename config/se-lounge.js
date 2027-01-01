@@ -362,6 +362,73 @@
     /* ── 모바일(<=768px) · 카톡식 전체 화면 시트 — 반만 찌그러짐 0 · × 닫기 44px ── */
     '@media (max-width:768px){ html[data-sel-kakao="1"] body #sechatRoot.sechat-root #sechatPanel.sechat-panel, html[data-sel-kakao="1"] body #sechatRoot:has(#sechatFab[aria-expanded="true"]) #sechatPanel.sechat-panel{ position:fixed !important; top:env(safe-area-inset-top,0px) !important; left:0 !important; right:0 !important; bottom:0 !important; width:100vw !important; max-width:100vw !important; height:100dvh !important; max-height:100dvh !important; min-height:0 !important; border-radius:0 !important; border:0 !important; } }',
     '@media (max-width:768px){ html[data-sel-kakao="1"] body #sechatPanel .sechat-head{ padding:12px 14px !important; min-height:60px !important; } html[data-sel-kakao="1"] body #sechatPanel .sechat-close{ width:44px !important; height:44px !important; min-width:44px !important; min-height:44px !important; font-size:22px !important; line-height:1 !important; } html[data-sel-kakao="1"] body #sechatPanel .sechat-foot{ padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)) !important; } html[data-sel-kakao="1"] body #sechatPanel .sechat-body{ padding:14px 12px !important; gap:10px !important; } }',
+    /* ══════════════════════════════════════════════════════════════════════
+       2027-01-02 · ✨ 별이 창 5색 빛 구슬 테마 선택기 (crystal · logo · talk 공용)
+       · 헤더 바로 아래 얇은 1줄 바 · 24px 입체 유리 구슬 5개 · 선택된 구슬에 밝은 흰 링
+       · 누르면 별이 창 전체(헤더·배경·버튼·포커스) 색감이 0.35초 부드럽게 전환
+       · html[data-sel-bead="aurora|emerald|gold|rose|sapphire"] · 저장값 없으면 각 방 기본 색감 그대로
+       ══════════════════════════════════════════════════════════════════════ */
+    '@property --sel-p1{syntax:"<color>";inherits:true;initial-value:#0F2E70}',
+    '@property --sel-p2{syntax:"<color>";inherits:true;initial-value:#06173F}',
+    '@property --sel-h1{syntax:"<color>";inherits:true;initial-value:#1D4ED8}',
+    '@property --sel-h2{syntax:"<color>";inherits:true;initial-value:#2563EB}',
+    '@property --sel-h3{syntax:"<color>";inherits:true;initial-value:#2183DC}',
+    '@property --sel-bg{syntax:"<color>";inherits:true;initial-value:rgba(56,189,248,.10)}',
+    '@property --sel-b1{syntax:"<color>";inherits:true;initial-value:#061538}',
+    '@property --sel-b2{syntax:"<color>";inherits:true;initial-value:#041233}',
+    '@property --sel-s1{syntax:"<color>";inherits:true;initial-value:#1E74D0}',
+    '@property --sel-s2{syntax:"<color>";inherits:true;initial-value:#2563EB}',
+    '@property --sel-m1{syntax:"<color>";inherits:true;initial-value:#2563EB}',
+    '@property --sel-m2{syntax:"<color>";inherits:true;initial-value:#1D4ED8}',
+    /* ── 빛 구슬 바 — 헤더 바로 아래 · 가로 넘침 0 ── */
+    '.sel-gembar{display:flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;width:100%;max-width:100%;height:36px;min-height:36px;max-height:36px;padding:0 10px;margin:0;box-sizing:border-box;overflow:hidden;background:var(--scr-foot,#041233);border-bottom:1px solid var(--scr-line,rgba(147,197,253,.32));box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:background-color .35s ease,border-color .25s ease}',
+    '.sel-gem{appearance:none;-webkit-appearance:none;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-width:34px;min-height:34px;max-width:34px;max-height:34px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;transition:transform .16s ease}',
+    '.sel-gem-s{position:relative;display:block;width:24px;height:24px;min-width:24px;min-height:24px;border-radius:50%;box-sizing:border-box;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -6px 8px rgba(0,0,0,.28),inset 0 2px 4px rgba(255,255,255,.45);transition:box-shadow .25s ease,transform .2s ease}',
+    '.sel-gem-s::after{content:"";position:absolute;left:13%;top:8%;width:46%;height:36%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.98) 0%,rgba(255,255,255,.55) 38%,rgba(255,255,255,0) 72%);transform:rotate(-20deg);pointer-events:none}',
+    '.sel-gem[data-gem="aurora"] .sel-gem-s{background:radial-gradient(circle at 32% 28%,#FFFFFF 0%,#EAF6FF 24%,#BFE3FF 50%,#E3D6FF 74%,#9FC4E8 100%)}',
+    '.sel-gem[data-gem="emerald"] .sel-gem-s{background:radial-gradient(circle at 32% 28%,#D1FAE5 0%,#34D399 24%,#059669 54%,#065F46 80%,#022C22 100%)}',
+    '.sel-gem[data-gem="gold"] .sel-gem-s{background:radial-gradient(circle at 32% 28%,#FFFBE6 0%,#FFE89A 24%,#E3B84A 52%,#A6791F 80%,#5C4109 100%)}',
+    '.sel-gem[data-gem="rose"] .sel-gem-s{background:radial-gradient(circle at 32% 28%,#FFF1F6 0%,#FFC2DA 24%,#F472B6 54%,#BE185D 82%,#7A0E3A 100%)}',
+    '.sel-gem[data-gem="sapphire"] .sel-gem-s{background:radial-gradient(circle at 32% 28%,#E0F2FE 0%,#60A5FA 24%,#2563EB 52%,#1E3A8A 80%,#0B1E4D 100%)}',
+    '.sel-gem[aria-pressed="true"] .sel-gem-s{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px rgba(8,24,44,.32),0 2px 7px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -6px 8px rgba(0,0,0,.22)}',
+    '.sel-gem:hover .sel-gem-s{transform:scale(1.08)}',
+    '.sel-gem:active .sel-gem-s{transform:scale(.9)}',
+    '.sel-gem:focus-visible{outline:2px solid var(--scr-acc,#93C5FD);outline-offset:1px}',
+    '@media (prefers-reduced-motion:reduce){ .sel-gem,.sel-gem-s{transition:none} }',
+    /* ── 5색 팔레트 — ① 투명 크리스탈(오팔·오로라) · 밝은 화이트/실버/시안 유리 + 어두운 글씨 ── */
+    'html[data-sel-bead="aurora"] body #sechatRoot.sechat-root{--sel-p1:#FFFFFF;--sel-p2:#EEF5FF;--sel-h1:#D9E9FF;--sel-h2:#EAF4FF;--sel-h3:#F0E9FF;--sel-bg:rgba(125,190,255,.22);--sel-b1:#FBFDFF;--sel-b2:#EDF5FF;--sel-s1:#2563EB;--sel-s2:#4F46E5;--sel-m1:#2563EB;--sel-m2:#1E40AF;--sel-sink:#FFFFFF;--sel-hink:#0F2740;--sel-hlb:rgba(15,39,64,.12);--sel-hbtn:rgba(15,39,64,.07);--sel-hbd:rgba(15,39,64,.18);--sel-tip:#1D4ED8;--sel-focus:#2563EB;--sel-pbd:rgba(120,170,220,.45);--sel-shd:rgba(40,70,110,.22);--sel-shd2:rgba(37,99,235,.30);--scr-panel:#FFFFFF;--scr-body:#F4F9FF;--scr-head1:#D9E9FF;--scr-head2:#E3D6FF;--scr-ink:#12273A;--scr-ink2:#2C4A63;--scr-muted:#5B738A;--scr-line:rgba(90,130,180,.24);--scr-bot:#FFFFFF;--scr-botb:rgba(110,150,200,.32);--scr-me1:#2563EB;--scr-me2:#1E40AF;--scr-me-ink:#FFFFFF;--scr-acc:#1D4ED8;--scr-acc-ink:#FFFFFF;--scr-chip:#FFFFFF;--scr-chipb:rgba(100,150,205,.45);--scr-foot:#EAF3FF;--scr-inp:#FFFFFF;--scr-inpb:rgba(100,150,205,.5);--scr-inp-ink:#12273A;--scr-headink:#0F2740;--scr-headsub:#2C5573;--scr-ok:#0369A1;--scr-danger:#B42318;--scr-fic1:#60A5FA;--scr-fic2:#4F6EF7;--scr-fic-ink:#FFFFFF}',
+    /* ── ② 에메랄드 — 딥그린·에메랄드 유리 + 민트 포인트 ── */
+    'html[data-sel-bead="emerald"] body #sechatRoot.sechat-root{--sel-p1:#073B2D;--sel-p2:#031E17;--sel-h1:#064E3B;--sel-h2:#065F46;--sel-h3:#047857;--sel-bg:rgba(16,185,129,.16);--sel-b1:#06382B;--sel-b2:#04231B;--sel-s1:#047857;--sel-s2:#065F46;--sel-m1:#047857;--sel-m2:#065F46;--sel-sink:#FFFFFF;--sel-hink:#FFFFFF;--sel-hlb:rgba(255,255,255,.18);--sel-hbtn:rgba(255,255,255,.12);--sel-hbd:rgba(255,255,255,.40);--sel-tip:#6EE7B7;--sel-focus:#34D399;--sel-pbd:rgba(110,231,183,.32);--sel-shd:rgba(2,20,14,.55);--sel-shd2:rgba(4,120,87,.36);--scr-panel:#04261E;--scr-body:#06382B;--scr-head1:#064E3B;--scr-head2:#047857;--scr-ink:#ECFDF5;--scr-ink2:#C3F0DD;--scr-muted:#8CCBB4;--scr-line:rgba(110,231,183,.26);--scr-bot:rgba(255,255,255,.08);--scr-botb:rgba(110,231,183,.30);--scr-me1:#047857;--scr-me2:#065F46;--scr-me-ink:#FFFFFF;--scr-acc:#6EE7B7;--scr-acc-ink:#04231B;--scr-chip:rgba(255,255,255,.10);--scr-chipb:rgba(110,231,183,.48);--scr-foot:#03201A;--scr-inp:rgba(255,255,255,.10);--scr-inpb:rgba(110,231,183,.42);--scr-inp-ink:#F0FDF4;--scr-headink:#FFFFFF;--scr-headsub:#D1FAE5;--scr-ok:#6EE7B7;--scr-danger:#FCA5A5;--scr-fic1:#34D399;--scr-fic2:#059669;--scr-fic-ink:#04231B}',
+    /* ── ③ 골드 — 샴페인·브러시드 골드 유리 + 딥 브라운 ── */
+    'html[data-sel-bead="gold"] body #sechatRoot.sechat-root{--sel-p1:#2E2409;--sel-p2:#1A1406;--sel-h1:#F1D98A;--sel-h2:#E8C766;--sel-h3:#FBF0BF;--sel-bg:rgba(246,226,122,.12);--sel-b1:#2A2008;--sel-b2:#191305;--sel-s1:#F3D45C;--sel-s2:#C9A227;--sel-m1:#D4AF37;--sel-m2:#A97E1B;--sel-sink:#241A05;--sel-hink:#2A1D04;--sel-hlb:rgba(42,29,4,.18);--sel-hbtn:rgba(42,29,4,.10);--sel-hbd:rgba(42,29,4,.30);--sel-tip:#F6E27A;--sel-focus:#F6E27A;--sel-pbd:rgba(246,226,122,.36);--sel-shd:rgba(12,8,0,.55);--sel-shd2:rgba(201,162,39,.32);--scr-panel:#241B07;--scr-body:#2A2008;--scr-head1:#F1D98A;--scr-head2:#FBF0BF;--scr-ink:#FFF8E1;--scr-ink2:#F0DFA8;--scr-muted:#C2A970;--scr-line:rgba(246,226,122,.26);--scr-bot:rgba(255,255,255,.07);--scr-botb:rgba(246,226,122,.30);--scr-me1:#D4AF37;--scr-me2:#A97E1B;--scr-me-ink:#1E1503;--scr-acc:#F6E27A;--scr-acc-ink:#241A05;--scr-chip:rgba(255,255,255,.09);--scr-chipb:rgba(246,226,122,.50);--scr-foot:#171004;--scr-inp:rgba(255,255,255,.10);--scr-inpb:rgba(246,226,122,.42);--scr-inp-ink:#FFF8E1;--scr-headink:#2A1D04;--scr-headsub:#4A3506;--scr-ok:#F6E27A;--scr-danger:#FCA5A5;--scr-fic1:#E8C766;--scr-fic2:#B8891F;--scr-fic-ink:#241A05}',
+    /* ── ④ 로즈 핑크 — 파스텔·소프트 로즈 핑크 유리 ── */
+    'html[data-sel-bead="rose"] body #sechatRoot.sechat-root{--sel-p1:#FFFFFF;--sel-p2:#FFF0F5;--sel-h1:#9D174D;--sel-h2:#B3175A;--sel-h3:#BE185D;--sel-bg:rgba(244,114,182,.16);--sel-b1:#FFF8FB;--sel-b2:#FFEFF5;--sel-s1:#DB2777;--sel-s2:#BE185D;--sel-m1:#C2185B;--sel-m2:#9D174D;--sel-sink:#FFFFFF;--sel-hink:#FFFFFF;--sel-hlb:rgba(255,255,255,.20);--sel-hbtn:rgba(255,255,255,.15);--sel-hbd:rgba(255,255,255,.44);--sel-tip:#9D174D;--sel-focus:#DB2777;--sel-pbd:rgba(219,39,119,.28);--sel-shd:rgba(110,20,55,.26);--sel-shd2:rgba(190,24,93,.34);--scr-panel:#FFFFFF;--scr-body:#FFF4F8;--scr-head1:#9D174D;--scr-head2:#BE185D;--scr-ink:#3B0A1E;--scr-ink2:#5E2138;--scr-muted:#8B5B6D;--scr-line:rgba(219,39,119,.22);--scr-bot:#FFFFFF;--scr-botb:rgba(219,39,119,.24);--scr-me1:#C2185B;--scr-me2:#9D174D;--scr-me-ink:#FFFFFF;--scr-acc:#BE185D;--scr-acc-ink:#FFFFFF;--scr-chip:#FFFFFF;--scr-chipb:rgba(219,39,119,.32);--scr-foot:#FFE8F0;--scr-inp:#FFFFFF;--scr-inpb:rgba(219,39,119,.32);--scr-inp-ink:#3B0A1E;--scr-headink:#FFFFFF;--scr-headsub:#FFE0EE;--scr-ok:#9D174D;--scr-danger:#B42318;--scr-fic1:#F472B6;--scr-fic2:#BE185D;--scr-fic-ink:#FFFFFF}',
+    /* ── ⑤ 사파이어 블루 — 지금 32205 의 딥 네이비·사파이어 블루 유리 ── */
+    'html[data-sel-bead="sapphire"] body #sechatRoot.sechat-root{--sel-p1:#0F2E70;--sel-p2:#06173F;--sel-h1:#1D4ED8;--sel-h2:#2563EB;--sel-h3:#2183DC;--sel-bg:rgba(56,189,248,.10);--sel-b1:#061538;--sel-b2:#041233;--sel-s1:#1E74D0;--sel-s2:#2563EB;--sel-m1:#2563EB;--sel-m2:#1D4ED8;--sel-sink:#FFFFFF;--sel-hink:#FFFFFF;--sel-hlb:rgba(255,255,255,.22);--sel-hbtn:rgba(6,18,56,.30);--sel-hbd:rgba(255,255,255,.50);--sel-tip:#93C5FD;--sel-focus:#93C5FD;--sel-pbd:rgba(147,197,253,.42);--sel-shd:rgba(2,12,40,.55);--sel-shd2:rgba(37,99,235,.45);--scr-panel:#06173D;--scr-body:#061538;--scr-head1:#1D4ED8;--scr-head2:#2563EB;--scr-ink:#F3F9FF;--scr-ink2:#C9DEFF;--scr-muted:#A9C2EC;--scr-line:rgba(190,220,255,.32);--scr-bot:rgba(255,255,255,.09);--scr-botb:rgba(190,220,255,.30);--scr-me1:#2563EB;--scr-me2:#1D4ED8;--scr-me-ink:#FFFFFF;--scr-acc:#93C5FD;--scr-acc-ink:#04122B;--scr-chip:rgba(255,255,255,.10);--scr-chipb:rgba(147,197,253,.55);--scr-foot:#041233;--scr-inp:rgba(255,255,255,.12);--scr-inpb:rgba(190,220,255,.42);--scr-inp-ink:#F5FAFF;--scr-headink:#FFFFFF;--scr-headsub:#DBEAFE;--scr-ok:#7DD3FC;--scr-danger:#FCA5A5;--scr-fic1:#93C5FD;--scr-fic2:#3B82F6;--scr-fic-ink:#04122B}',
+    /* ── 테마 적용 — 구슬을 누른 창 전체에 색감을 입힌다 (부드러운 전환) ── */
+    'html[data-sel-bead] body #sechatRoot.sechat-root{transition:--sel-p1 .35s ease,--sel-p2 .35s ease,--sel-h1 .35s ease,--sel-h2 .35s ease,--sel-h3 .35s ease,--sel-bg .35s ease,--sel-b1 .35s ease,--sel-b2 .35s ease,--sel-s1 .35s ease,--sel-s2 .35s ease,--sel-m1 .35s ease,--sel-m2 .35s ease}',
+    'html[data-sel-bead] body #sechatPanel.sechat-panel{background:linear-gradient(180deg,var(--sel-p1) 0%,var(--sel-p2) 100%) !important;border:1px solid var(--sel-pbd) !important;box-shadow:0 24px 60px var(--sel-shd),inset 0 1px 0 rgba(255,255,255,.16) !important;transition:background-color .35s ease,color .25s ease,border-color .25s ease,box-shadow .35s ease}',
+    'html[data-sel-bead] body #sechatPanel .sechat-head{background:linear-gradient(135deg,var(--sel-h1) 0%,var(--sel-h2) 48%,var(--sel-h3) 100%) !important;border-bottom-color:var(--sel-hlb) !important;transition:background-color .35s ease,color .25s ease,border-color .25s ease}',
+    'html[data-sel-bead] body #sechatPanel .sechat-head .sechat-close{background:var(--sel-hbtn) !important;border-color:var(--sel-hbd) !important;color:var(--sel-hink) !important;transition:background-color .35s ease,color .25s ease,border-color .25s ease}',
+    'html[data-sel-bead] body #sechatPanel .sechat-head .sel-tourlink{background:var(--sel-hbtn) !important;border-color:var(--sel-hbd) !important;color:var(--sel-hink) !important;transition:background-color .35s ease,color .25s ease,border-color .25s ease}',
+    'html[data-sel-bead] body #sechatPanel .sechat-body{background:radial-gradient(circle at 50% 30%,var(--sel-bg) 0%,rgba(255,255,255,0) 60%),linear-gradient(180deg,var(--sel-b1) 0%,var(--sel-b2) 100%) !important}',
+    'html[data-sel-bead] body #sechatPanel .sechat-foot{background:var(--scr-foot) !important;border-top-color:var(--scr-line) !important}',
+    'html[data-sel-bead] body #sechatPanel .sechat-sendbtn{background:linear-gradient(135deg,var(--sel-s1),var(--sel-s2)) !important;border-color:transparent !important;color:var(--sel-sink) !important;box-shadow:0 6px 16px var(--sel-shd2) !important}',
+    'html[data-sel-bead] body #sechatPanel .sel-chip-go{--sel-go-bg:linear-gradient(135deg,var(--sel-s1),var(--sel-s2));--sel-go-ink:var(--sel-sink)}',
+    'html[data-sel-bead] body #sechatRoot.sechat-root .sechat-msg.me{background:linear-gradient(135deg,var(--sel-m1),var(--sel-m2)) !important}',
+    'html[data-sel-bead] body #sechatPanel .sel-tip{color:var(--sel-tip) !important}',
+    'html[data-sel-bead] body #sechatPanel .sechat-inp:focus-visible{outline-color:var(--sel-focus) !important}',
+    'html[data-sel-bead] body #sechatPanel .sechat-body,html[data-sel-bead] body #sechatPanel .sechat-foot,html[data-sel-bead] body #sechatPanel .sechat-msg,html[data-sel-bead] body #sechatPanel .sechat-inp,html[data-sel-bead] body #sechatPanel #selMicBtn,html[data-sel-bead] body #sechatPanel .sel-qchip,html[data-sel-bead] body #sechatPanel .sel-chip-act,html[data-sel-bead] body #sechatPanel .sel-tip,html[data-sel-bead] body #sechatPanel .sechat-plus-b,html[data-sel-bead] body #sechatPanel .sechat-brand-sub,html[data-sel-bead] body #sechatPanel .sechat-brand strong,html[data-sel-bead] body #sechatPanel .sel-gembar{transition:background-color .35s ease,color .25s ease,border-color .25s ease,box-shadow .35s ease}',
+    'html[data-sel-bead] body #sechatPanel .sel-chip{transition:transform .12s ease,filter .15s ease,background-color .35s ease,color .25s ease,border-color .25s ease}',
+    /* 창 안의 주요 버튼·문의 폼도 테마 색을 따라간다 (명함 만들기 CTA · 문의 폼 제출 · 폼 글씨) */
+    'html[data-sel-bead] body #sechatPanel .sel-mkgo{background:linear-gradient(135deg,var(--sel-s1),var(--sel-s2)) !important;color:var(--sel-sink) !important;box-shadow:0 8px 18px var(--sel-shd2) !important;transition:background-color .35s ease,color .25s ease,box-shadow .35s ease}',
+    'html[data-sel-bead] body #sechatPanel .sel-mkgo:focus-visible{outline-color:var(--sel-focus) !important}',
+    'html[data-sel-bead] body #sechatPanel .sel-asklink{color:var(--scr-muted) !important;transition:color .25s ease}',
+    'html[data-sel-bead] body #sechatPanel .sel-sform{background:var(--scr-chip) !important;border-color:var(--scr-chipb) !important;color:var(--scr-ink) !important;transition:background-color .35s ease,border-color .25s ease,color .25s ease}',
+    'html[data-sel-bead] body #sechatPanel .sel-sform-h,html[data-sel-bead] body #sechatPanel .sel-sfok{color:var(--scr-ink) !important}',
+    'html[data-sel-bead] body #sechatPanel .sel-sinput{background:var(--scr-inp) !important;border-color:var(--scr-inpb) !important;color:var(--scr-inp-ink) !important}',
+    'html[data-sel-bead] body #sechatPanel .sel-sinput:focus-visible{outline-color:var(--sel-focus) !important}',
+    'html[data-sel-bead] body #sechatPanel .sel-sfsub{background:linear-gradient(135deg,var(--sel-s1),var(--sel-s2)) !important;color:var(--sel-sink) !important}',
   ].join('\n');
 
   function injectCss() {
@@ -1973,6 +2040,7 @@
     var de = document.documentElement;
     if (de.getAttribute('data-sel-kakao') !== '1') de.setAttribute('data-sel-kakao', '1');
     if (de.getAttribute('data-sel-room') !== LOUNGE) de.setAttribute('data-sel-room', LOUNGE);
+    try { ensureGemBar(); } catch (e) {}
     paintByuriIcons();
     paintByuriCardText();
     var inp = getInputEl();
@@ -1990,6 +2058,81 @@
       } else if (pn.__selTop) { pn.__selTop = 0; }
     }
   }
+  /* ══════════════════════════════════════════════════════════════════════
+     2027-01-02 · ✨ 별이 창 5색 빛 구슬 테마 선택기 (crystal · logo · talk 공용)
+       · 헤더 바로 아래 얇은 1줄 바 · 24px 입체 유리 구슬 5개 (선택된 구슬에 밝은 흰 링)
+       · 구슬을 누르면 별이 창 전체(헤더 · 배경 · 버튼 · 포커스) 색감이 0.35초 부드럽게 전환
+       · localStorage 'se_byuri_bead' 에 기억 — 다음에 열어도 유지 · 저장값이 없으면 각 방 기본 색감
+         (크리스탈 → 사파이어 블루 · 톡 → 에메랄드 · 로고 → 에메랄드)
+     ══════════════════════════════════════════════════════════════════════ */
+  var GEM_IDS = ['aurora', 'emerald', 'gold', 'rose', 'sapphire'];
+  var GEM_DEFAULT = { crystal: 'sapphire', talk: 'emerald', logo: 'emerald' };
+  var GEM_KEY = 'se_byuri_bead';
+  var GEM_T = {
+    ko: { bar: '별이 창 빛 구슬 테마', aurora: '투명 크리스탈', emerald: '에메랄드', gold: '골드', rose: '로즈 핑크', sapphire: '사파이어 블루' },
+    en: { bar: 'Byuri window light-bead theme', aurora: 'Crystal Clear', emerald: 'Emerald', gold: 'Gold', rose: 'Rose Pink', sapphire: 'Sapphire Blue' },
+    ja: { bar: 'ビョリ窓の光の玉テーマ', aurora: '透明クリスタル', emerald: 'エメラルド', gold: 'ゴールド', rose: 'ローズピンク', sapphire: 'サファイアブルー' },
+    zh: { bar: 'Byuri 窗口光珠主题', aurora: '透明水晶', emerald: '翡翠绿', gold: '金色', rose: '玫瑰粉', sapphire: '宝石蓝' },
+    es: { bar: 'Tema de cuentas de luz de Byuri', aurora: 'Cristal transparente', emerald: 'Esmeralda', gold: 'Oro', rose: 'Rosa', sapphire: 'Azul zafiro' },
+    fr: { bar: 'Thème perles de lumière de Byuri', aurora: 'Cristal transparent', emerald: 'Émeraude', gold: 'Or', rose: 'Rose poudré', sapphire: 'Bleu saphir' },
+    hi: { bar: 'ब्युरी विंडो लाइट बीड थीम', aurora: 'पारदर्शी क्रिस्टल', emerald: 'पन्ना', gold: 'सुनहरा', rose: 'गुलाबी', sapphire: 'नीलम नीला' },
+    de: { bar: 'Byuri-Fenster Lichtperlen-Design', aurora: 'Klarkristall', emerald: 'Smaragd', gold: 'Gold', rose: 'Rosarot', sapphire: 'Saphirblau' },
+    ar: { bar: 'سمة خرزات الضوء لنافذة بيوري', aurora: 'كريستال شفاف', emerald: 'زمردي', gold: 'ذهبي', rose: 'وردي', sapphire: 'أزرق ياقوتي' },
+    pt: { bar: 'Tema de contas de luz da Byuri', aurora: 'Cristal transparente', emerald: 'Esmeralda', gold: 'Ouro', rose: 'Rosa', sapphire: 'Azul safira' },
+    it: { bar: 'Tema perle di luce di Byuri', aurora: 'Cristallo trasparente', emerald: 'Smeraldo', gold: 'Oro', rose: 'Rosa', sapphire: 'Blu zaffiro' },
+    th: { bar: 'ธีมลูกแก้วแสงหน้าต่างบยูรี', aurora: 'คริสตัลใส', emerald: 'มรกต', gold: 'ทอง', rose: 'ชมพูกุหลาบ', sapphire: 'แซฟไฟร์บลู' },
+    id: { bar: 'Tema manik cahaya jendela Byuri', aurora: 'Kristal Bening', emerald: 'Zamrud', gold: 'Emas', rose: 'Merah Muda', sapphire: 'Biru Safir' },
+    vi: { bar: 'Chủ đề viên sáng cửa sổ Byuri', aurora: 'Pha lê trong', emerald: 'Ngọc lục bảo', gold: 'Vàng', rose: 'Hồng phấn', sapphire: 'Xanh sapphire' },
+    nl: { bar: 'Byuri-venster lichtparel-thema', aurora: 'Helder kristal', emerald: 'Smaragd', gold: 'Goud', rose: 'Rozeroze', sapphire: 'Saffierblauw' }
+  };
+  function gemTx() { return GEM_T[curLang()] || GEM_T.en; }
+  function gemGet() { try { var v = localStorage.getItem(GEM_KEY); return GEM_IDS.indexOf(v) >= 0 ? v : ''; } catch (e) { return ''; } }
+  function gemSet(v) { try { if (v && GEM_IDS.indexOf(v) >= 0) localStorage.setItem(GEM_KEY, v); else localStorage.removeItem(GEM_KEY); } catch (e) {} }
+  function gemActive() { return gemGet() || GEM_DEFAULT[LOUNGE] || 'sapphire'; }
+  function gemApply(v) {
+    var de = document.documentElement;
+    if (v && GEM_IDS.indexOf(v) >= 0) { if (de.getAttribute('data-sel-bead') !== v) de.setAttribute('data-sel-bead', v); }
+    else if (de.hasAttribute('data-sel-bead')) de.removeAttribute('data-sel-bead');
+    paintGemBar();
+  }
+  function ensureGemBar() {
+    if (!IS_KAKAO) return;
+    var pn = document.getElementById('sechatPanel'); if (!pn) return;
+    var head = pn.querySelector('.sechat-head'); if (!head) return;
+    var bar = document.getElementById('selGemBar');
+    if (!bar) {
+      bar = document.createElement('div'); bar.id = 'selGemBar'; bar.className = 'sel-gembar'; bar.setAttribute('role', 'group');
+      var html = '';
+      for (var i = 0; i < GEM_IDS.length; i++) html += '<button type="button" class="sel-gem" data-gem="' + GEM_IDS[i] + '"><span class="sel-gem-s" aria-hidden="true"></span></button>';
+      bar.innerHTML = html;
+    }
+    if (bar.parentNode !== pn || bar.previousElementSibling !== head) head.insertAdjacentElement('afterend', bar);
+    paintGemBar();
+  }
+  function paintGemBar() {
+    var bar = document.getElementById('selGemBar'); if (!bar) return;
+    var d = gemTx(), cur = gemActive();
+    if (bar.getAttribute('aria-label') !== d.bar) bar.setAttribute('aria-label', d.bar);
+    var bs = bar.querySelectorAll('.sel-gem');
+    for (var i = 0; i < bs.length; i++) {
+      var id = bs[i].getAttribute('data-gem'), nm = d[id] || id;
+      if (bs[i].getAttribute('aria-label') !== nm) { bs[i].setAttribute('aria-label', nm); bs[i].setAttribute('title', nm); }
+      var on = (id === cur) ? 'true' : 'false';
+      if (bs[i].getAttribute('aria-pressed') !== on) bs[i].setAttribute('aria-pressed', on);
+    }
+  }
+  if (IS_KAKAO) {
+    try { var gem0 = gemGet(); if (gem0) document.documentElement.setAttribute('data-sel-bead', gem0); } catch (e) {}
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('#selGemBar .sel-gem') : null;
+      if (!t) return;
+      ev.preventDefault(); ev.stopPropagation();
+      var id = t.getAttribute('data-gem'); if (!id) return;
+      gemSet(id); gemApply(id);
+      try { coachMood('happy', null); } catch (e) {}
+    }, false);
+  }
+
   /* 채팅으로 「만들기 도와줘」 등을 보내면 — 메시지를 AI로 보내지 않고 기존 단계별 투어를 바로 시작 */
   var kReCache = null, kReLang = '';
   function kakaoCmdRe() {
@@ -2053,6 +2196,8 @@
     repaint: repaint,
     mood: function (m, tip) { coachMood(m || 'guide', tip || null); },
     tour: function () { return tourStart(); },
-    tourDone: tourDone
+    tourDone: tourDone,
+    bead: gemActive,
+    setBead: function (v) { if (v && GEM_IDS.indexOf(v) >= 0) { gemSet(v); gemApply(v); } else { gemSet(''); gemApply(''); } }
   };
 })();
