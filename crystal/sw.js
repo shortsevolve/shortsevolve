@@ -4,7 +4,7 @@
    · 네트워크 우선 + 페이지·스크립트·CSS 는 HTTP 캐시까지 무시(no-store) → 항상 최신을 받는다
    · 성공한 응답만 캐시에 덮어쓴다(오프라인일 때만 캐시 사용)
    · CACHE 이름을 올리면(v3) activate 에서 옛 캐시를 즉시 삭제하고 새 워커가 바로 제어를 넘겨받는다(skipWaiting + clients.claim) */
-var CACHE = 'crystal-card-shell-v8';
+var CACHE = 'crystal-card-shell-v9';
 var SCOPE = '/crystal/';
 var SHELL = [SCOPE, SCOPE + 'manifest.webmanifest', SCOPE + 'assets/se-icon-192.png'];
 
