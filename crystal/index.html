@@ -19,12 +19,12 @@
 <link rel="canonical" href="https://shortsevolve.com/crystal/">
 <meta property="og:url" content="https://shortsevolve.com/crystal/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="내 이름 박힌 3D 명함 · 크리스탈 명함">
+<meta property="og:title" content="내 이름으로 빛나는 3D 명함 · 크리스탈 명함">
 <meta property="og:description" content="이름만 넣으면 10초 만에 완성되는 3D 크리스탈 전자명함. 15개국어 자동 전환 · QR 연락처 저장 · 전화·카톡·인스타·지도까지 한 장에.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F9FF">
-<meta name="description" id="metaDesc" content="내 이름 박힌 3D 크리스탈 명함 — 이름만 넣으면 10초 만에 완성. 15개국어 자동 전환 · QR 연락처 저장 · 전화·카톡·인스타·지도 링크. 11,000원(부가세 포함) · 7일 100% 환불 · 한 번 결제, 평생 소장.">
-<title id="pageTitle">내 이름 박힌 3D 명함 · 크리스탈 명함</title>
+<meta name="description" id="metaDesc" content="내 이름으로 빛나는 3D 크리스탈 명함 — 이름만 넣으면 10초 만에 완성. 15개국어 자동 전환 · QR 연락처 저장 · 전화·카톡·인스타·지도 링크. 11,000원(부가세 포함) · 7일 100% 환불 · 한 번 결제, 평생 소장.">
+<title id="pageTitle">내 이름으로 빛나는 3D 명함 · 크리스탈 명함</title>
 
 <!-- PWA · 폰 홈 화면에 추가 친화 -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -42,8 +42,8 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101b">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270101v"></script>
-<script src="/crystal/crystal-wizard-i18n.js?v=20270101f"></script>
+<script src="/crystal/crystal-i18n.js?v=20270102a"></script>
+<script src="/crystal/crystal-wizard-i18n.js?v=20270102a"></script>
 <script>
 /* PWA — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록 버전을 붙인 서비스 워커를 등록 */
 window.__seInstallPrompt = null;
@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270101x', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270102a', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -359,7 +359,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     --glow: rgba(246,169,198,.6);
     --badge-bg: rgba(255,255,255,.5);
   }
-  /* 사파이어 블루 (기본) — 별이 박힌 밤하늘 유리 */
+  /* 사파이어 블루 (기본) — 별이 빛나는 밤하늘 유리 */
   .card-scope[data-ctheme="crystal"]{
     --aur1:#18B8A4; --aur2:#3F55E0; --aur3:#B446BE;
     --ink:#F5FAFF; --ink2:#D6E4FB; --muted:#B4C6E8; --faint:#8EA4D0;
@@ -443,7 +443,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     box-shadow: 0 12px 30px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.82), 0 0 28px var(--glow);
   }
   .card-scope .cf-in{ position: relative; z-index: 2; padding: 22px 18px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: opacity .2s ease, transform .28s ease; }
-  .card-scope .badge{ position:absolute; top: 14px; inset-inline-end: 14px; z-index: 4; font-size: 10px; font-weight: 800; letter-spacing: .08em; padding: 4px 9px; border-radius: 999px; background: var(--badge-bg); border: 1px solid var(--glass-brd); color: var(--muted); transition: opacity .2s ease; }
+  .card-scope .badge{ position:absolute; top: 2px; inset-inline-end: 20px; z-index: 4; font-size: 10px; font-weight: 800; letter-spacing: .06em; line-height: 1.1; padding: 2px 8px; border-radius: 999px; background: var(--badge-bg); border: 1px solid var(--glass-brd); color: var(--muted); transition: opacity .2s ease; }
   /* ── 가운데 로고 확대 ↔ 축소 — 로고를 누르면 카드 전체를 채우는 큰 3D 로고, 다시 누르면 쏙 돌아온다 ── */
   .card-scope .avatar{ cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .card-scope .avatar:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -686,6 +686,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .eg-box{ margin-top:8px; display:flex; gap:7px; align-items:stretch; }
   .eg-box .inp{ flex:1 1 auto; min-width:0; min-height:44px; font-size:13.5px; }
   .eg-box .btn-solid{ flex:none; padding:0 13px; min-height:44px; white-space:nowrap; }
+  /* 2027-01-02 · 맨 아래 보조 링크 — 다른 기기에서 불러오기 (작은 글씨 텍스트 링크) */
+  .eg-foot{ width:100%; margin-top:10px; text-align:center; }
+  .eg-link{ display:inline-flex; align-items:center; gap:4px; min-height:36px; padding:6px 8px; border:0; background:none; font-family:inherit; font-size:11.5px; font-weight:750; color:var(--r-muted); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  .eg-foot .eg-box{ margin-top:6px; }
+  .eg-foot .eg-box[hidden]{ display:none !important; }
 
   /* ── 핵심 안내 카드 (정적 · 검색엔진에도 그대로) ── */
   .statcard{ display:flex; flex-direction:column; gap:4px; width:100%; margin-top:4px; padding:11px 12px; border-radius:18px; border:1px solid var(--r-line); background:#fff; box-shadow:0 8px 18px rgba(16,42,120,.06); text-align:start; }
@@ -1109,6 +1114,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .home-rwrap .land{ max-width: var(--maxw); margin:0 auto; padding: 0 16px; }
   .home-rwrap .hero-copy{ margin-top: 14px; }
   .home-rwrap .land .sel-pbanner{ margin: 2px 0 0; padding: 9px 12px; border-radius: 16px; box-shadow: 0 8px 20px rgba(30,75,224,.20); }
+  .home-rwrap .land #selPageBanner{ margin: 22px 0 0; }
   .hero{ display:block; width:100%; margin:0; padding:0; gap:0; }
   .hero .hero-stage.card-stagebg{ position:relative; display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; width:100%; max-width:none; min-height:100svh; min-height:100dvh; margin:0; padding:0; gap:0; border-radius:0; overflow:hidden; box-shadow:none; }
   .hero .hero-stage.card-stagebg > *{ position:relative; z-index:1; }
@@ -1261,6 +1267,15 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .card-scope.fsx.hero-fs .fsx-name{ font-size:37px; margin:3px 0 1px; }
   .card-scope.fsx.hero-fs .fsx-role{ font-size:14.5px; }
   .card-scope.fsx.hero-fs .fsx-tag{ font-size:13px; margin:6px auto 0; max-width:300px; }
+  /* 2027-01-02 · 한 화면 모드 — 배경 영상 자막과 정면 충돌 방지: 이름·직함·한 줄 소개 뒤 부드러운 스크림 + 글자 그림자 */
+  .card-scope.fsx.hero-fs .fsx-id{ position:relative; }
+  .card-scope.fsx.hero-fs .fsx-id::before{ content:''; position:absolute; z-index:-1; left:-12px; right:-12px; top:-14px; bottom:-16px; pointer-events:none; border-radius:26px;
+    background: radial-gradient(64% 96% at 50% 48%, var(--fs-id-scrim, rgba(2,5,20,.70)) 0%, var(--fs-id-scrim2, rgba(2,5,20,.42)) 56%, rgba(2,5,20,0) 100%); }
+  .card-scope.fsx.hero-fs .fsx-name{ text-shadow: 0 2px 18px var(--fs-tx-sh, rgba(0,0,0,.6)), 0 1px 3px var(--fs-tx-sh2, rgba(0,0,0,.5)); }
+  .card-scope.fsx.hero-fs .fsx-role{ text-shadow: 0 1px 12px var(--fs-tx-sh, rgba(0,0,0,.6)), 0 1px 2px var(--fs-tx-sh2, rgba(0,0,0,.5)); }
+  .card-scope.fsx.hero-fs .fsx-tag{ text-shadow: 0 1px 12px var(--fs-tx-sh, rgba(0,0,0,.6)), 0 1px 2px var(--fs-tx-sh2, rgba(0,0,0,.5)); }
+  .card-scope.fsx.hero-fs .fsx-org{ text-shadow: 0 1px 10px var(--fs-tx-sh, rgba(0,0,0,.55)); }
+  .card-scope.fsx.hero-fs[data-ctheme="cream"], .card-scope.fsx.hero-fs[data-ctheme="pink"], .card-scope.fsx.hero-fs[data-ctheme="light"]{ --fs-id-scrim: rgba(255,252,244,.82); --fs-id-scrim2: rgba(255,252,244,.5); --fs-tx-sh: rgba(255,255,255,.55); --fs-tx-sh2: rgba(255,255,255,.65); }
 
   /* ── 아래 1/3: 얇고 투명한 크리스탈 유리 5버튼 + 4×2 링크 8개 (통일 스타일) ── */
   .card-scope.fsx.hero-fs .fsx-bottom{ margin-top:auto; gap:6px; }
@@ -1452,6 +1467,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .lfs-cap{ position:relative; z-index:1; margin:0; font-size:15px; font-weight:850; letter-spacing:.01em; word-break:keep-all; }
   .lfs-hint{ position:relative; z-index:1; margin:0; font-size:12px; font-weight:700; opacity:.78; word-break:keep-all; }
   .lfs-close{ display:none !important; }
+  /* 2027-01-02 · 순수 영상 전체 화면(#logoFs.is-video) 위에 별이 구슬·채팅이 겹치지 않게 — 화면에 영상만 */
+  body.lfs-video #selBead, body.lfs-video .sel-say, body.lfs-video #sechatRoot{ display:none !important; }
   @media (prefers-reduced-motion: reduce){ .lfs-burst, .lfs-ring{ animation:none; } }
 
 </style>
@@ -1502,20 +1519,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <span class="scroll-hint" aria-hidden="true"><span data-w="scrollHint"></span></span>
     </div>
 
-    <a class="sel-pbanner" id="selPageBanner" href="#mkBar" data-go-keep="1">🎉 2027 새해 그랜드 오픈 · 미리보기 무료 · 에볼브 톡 1개월 무료(암호 「친구」) · 선착순 100명 · 1월 7일까지 →</a>
-
     <div class="mkbar" id="mkBar">
       <span class="mkbar-price"><b data-i18n="priceP1Val">11,000원 (부가세 포함)</b><span data-i18n="mkBarVat">공급가 10,000원 + 부가세 1,000원</span></span>
       <button type="button" class="mkbar-btn" id="mkBarBtn"><span aria-hidden="true">＋</span> <span data-i18n="makerOpen">내 명함 만들기</span></button>
-    </div>
-
-    <div class="editguide" id="editGuide">
-      <div class="eg-hd"><b data-w="editGuideTitle"></b><span data-w="editGuideHome"></span></div>
-      <button type="button" class="linkbtn eg-open" id="openCodeToggle" aria-expanded="false" aria-controls="openCodeBox"><span data-w="editOpen"></span> ▾</button>
-      <div class="eg-box" id="openCodeBox" hidden>
-        <input class="inp" id="openCodeIn" type="text" maxlength="120" autocomplete="off" autocapitalize="characters" spellcheck="false" data-wph="editCodePh">
-        <button type="button" class="btn-solid" id="openCodeBtn"><span data-w="editOpen"></span></button>
-      </div>
     </div>
 
     <section class="gal" id="galSec">
@@ -1529,7 +1535,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <li data-w="l3"></li>
     </ul>
     <p class="trust"><span class="tk" aria-hidden="true">✓</span><span data-w="trust"></span></p>
-    <p class="keep-note" data-i18n="keepNote"></p>
     <p class="paylogos" aria-label="Payment methods"><span id="npLogo">네이버페이</span><span>Visa</span><span>Master</span><span>PayPal</span><span>Apple Pay</span></p>
 
     <section class="statcard" id="crystalStat" aria-label="Crystal guide">
@@ -1640,6 +1645,18 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <span class="mkbar-price"><b data-i18n="priceP1Val"></b><span data-i18n="mkBarVat"></span></span>
       <button type="button" class="mkbar-btn" id="mkBarBtnB"><span aria-hidden="true">＋</span> <span data-i18n="makerOpen"></span></button>
     </div>
+
+    <!-- 2027-01-02 · 맨 아래 보조 링크 — 다른 기기에서 불러오기 (작은 글씨 · 누르면 기존 입력칸이 열린다) -->
+    <div class="eg-foot" id="editGuideFoot">
+      <button type="button" class="eg-link" id="egOpenBtn" aria-expanded="false" aria-controls="openCodeBox"><span id="egOpenLb"></span> ▾</button>
+      <div class="eg-box" id="openCodeBox" hidden>
+        <input class="inp" id="openCodeIn" type="text" maxlength="120" autocomplete="off" autocapitalize="characters" spellcheck="false" data-wph="editCodePh">
+        <button type="button" class="btn-solid" id="openCodeBtn"><span data-w="editOpen"></span></button>
+      </div>
+    </div>
+
+    <!-- 2027-01-02 · 맨 아래(Showcase·결제 흐름 끝 → 푸터 바로 위) — 다음 세계(에볼브 톡)로 넘어가는 다리 배너 · 누르면 /talk/ -->
+    <a class="sel-pbanner" id="selPageBanner" href="/talk/" data-go-keep="1">🎉 2027 새해 그랜드 오픈 · 미리보기 무료 · 에볼브 톡 1개월 무료(암호 「친구」) · 선착순 100명 · 1월 7일까지 →</a>
   </section>
 </main>
 
@@ -3314,8 +3331,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     return '<video class="lfs-motion" src="' + MOTION_LOGO_URL + '" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>';
   }
   function logoZoomArt(c) {
-    /* 고객의 ?id= 명함에 자기 미디어(영상·사진)가 있으면 그것 우선 — 기본 샘플 Hero·미디어 없는 명함은 공식 5초 3D 모션 로고 */
-    var video = c.isSample ? '' : safeVideoUrl(c.videoUrl), photo = c.isSample ? '' : safeImg(c.photo);
+    /* 2027-01-02 · 작은 네모 영상 박스에서 돌아가는 그 영상 그대로 풀스크린 — 샘플 Hero(우정 영상)·고객 카드 자기 videoUrl 모두
+       영상이 없는 사진·SVG 로고 카드만 사진 / 공식 5초 3D 모션 로고 폴백 유지 */
+    var video = safeVideoUrl(c.videoUrl), photo = c.isSample ? '' : safeImg(c.photo);
     if (video) return '<video src="' + esc(video) + '" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>';
     if (photo) return '<img src="' + esc(photo) + '" alt="">';
     return motionLogoVideoHtml();
@@ -3329,6 +3347,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     art.innerHTML = logoZoomArt(c);
     var lfv = art.querySelector('video');
     ov.classList.toggle('is-video', !!lfv);
+    document.body.classList.toggle('lfs-video', !!lfv);
     art.classList.toggle('is-photo', !lfv && !!safeImg(c.photo));
     if (lfv) {
       var logoFallback = function () {
@@ -3376,6 +3395,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       var lv = ov.querySelector('video'); if (lv) { try { lv.pause(); } catch (e6) {} }
       ov.hidden = true;
     }
+    document.body.classList.remove('lfs-video');
     if (!anyModalOpen() && $('mediaView').hidden) document.body.style.overflow = '';
   }
   /* ── 전체 화면 미디어 뷰어 (backup 복원) ── */
@@ -4176,6 +4196,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     saveOwn(id, key);
     state.mode = 'card'; state.id = id; state.key = key; state.card = null; layoutPinned = false;
     if ($('openCodeBox')) $('openCodeBox').hidden = true;
+    if ($('egOpenBtn')) $('egOpenBtn').setAttribute('aria-expanded', 'false');
     showView();
     loadCard(id);
     syncUrl();
@@ -4231,6 +4252,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     nl: { t: 'Wat wil je wijzigen?', sub: 'Tik op een onderdeel om direct naar die stap te gaan.', all: 'Opnieuw vanaf stap 1', hello: 'Je hebt nog geen kaart! Zullen we eerst je kaart maken?', make: '✨ Mijn kaart maken', more: 'Een op een ander apparaat gemaakte kaart laden',
       items: ['Naam', 'Bedrijf·winkel', 'Titel', 'Introductie in één regel', 'Licht·kleur', 'Schermstijl', 'Logo·foto', 'Video·YouTube', 'Telefoon', 'E-mail', 'KakaoTalk', 'Linkhub', 'Evolve Talk·opties'] }
   };
+  var EDIT_MORE_LINK = { ko: '다른 기기에서 불러오기', en: 'Load from another device', ja: '別の端末から読み込む', zh: '从其他设备载入', es: 'Cargar desde otro dispositivo', fr: 'Charger depuis un autre appareil', hi: 'दूसरे डिवाइस से लोड करें', de: 'Von einem anderen Gerät laden', ar: 'التحميل من جهاز آخر', pt: 'Carregar de outro dispositivo', it: 'Carica da un altro dispositivo', th: 'โหลดจากอุปกรณ์อื่น', id: 'Muat dari perangkat lain', vi: 'Tải từ thiết bị khác', nl: 'Laden van een ander apparaat' };
   function paintEditSheet() {
     var box = $('editGrid'); if (!box) return;
     var tx = EDIT_SHEET_TX[state.lang] || EDIT_SHEET_TX.en;
@@ -4241,6 +4263,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if ($('codeSheetT')) $('codeSheetT').textContent = tx.hello;
     if ($('codeSheetNewLb')) $('codeSheetNewLb').textContent = tx.make;
     if ($('codeAccSm')) $('codeAccSm').textContent = tx.more;
+    if ($('egOpenLb')) $('egOpenLb').textContent = EDIT_MORE_LINK[state.lang] || EDIT_MORE_LINK.ko;
     var h = '';
     for (var i = 0; i < EDIT_ITEMS.length; i++) {
       var it = EDIT_ITEMS[i];
@@ -4399,7 +4422,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if ($('mkBarBtnB')) $('mkBarBtnB').addEventListener('click', openOwnOrNew);
 
     /* 수정 코드로 열기 (랜딩) */
-    if ($('openCodeToggle')) $('openCodeToggle').addEventListener('click', function () {
+    if ($('egOpenBtn')) $('egOpenBtn').addEventListener('click', function () {
       var b = $('openCodeBox'); var open = b.hidden; b.hidden = !open; this.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) setTimeout(function () { try { $('openCodeIn').focus(); } catch (e) {} }, 30);
     });
