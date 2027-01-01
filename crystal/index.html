@@ -42,8 +42,8 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101b">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270102a"></script>
-<script src="/crystal/crystal-wizard-i18n.js?v=20270102a"></script>
+<script src="/crystal/crystal-i18n.js?v=20270102b"></script>
+<script src="/crystal/crystal-wizard-i18n.js?v=20270102b"></script>
 <script>
 /* PWA — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록 버전을 붙인 서비스 워커를 등록 */
 window.__seInstallPrompt = null;
@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270102a', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270102c', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -666,6 +666,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   /* ── 상단 고정 바: 가격 + 내 명함 만들기/수정하기 ── */
   .mkbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; margin:0 0 2px; padding:8px 12px; border-radius:18px; border:1px solid var(--r-line); background:#fff; box-shadow:0 8px 18px rgba(16,42,120,.07); }
   .mkbar-price{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; }
+  /* 2027-01-02 · 한 화면(풀스크린 fs-on) — 별이 플로팅 구슬이 하단 링크 타일(페이스북 등)을 가리지 않게 숨김. 일반 카드 화면에선 그대로 보인다 */
+  body.fs-on #selBead{ display:none !important; }
+  /* 2027-01-02 · 마법사 8·9단계 타 상품 업셀 링크(5초 3D 모션 로고 · 총 11,000원) 숨김 */
+  .wlink[hidden]{ display:none !important; }
+  /* 2027-01-02 · Hero #mkBar 조기 가격 제거 — 버튼만 남은 바는 전체 폭 버튼으로 (카드 화면 문구·동작 그대로) */
+  #mkBar > .mkbar-btn{ flex:1 1 auto; width:100%; }
   .mkbar-price b{ font-size:15px; font-weight:900; color:var(--r-ink); letter-spacing:-.01em; white-space:normal; word-break:keep-all; }
   .mkbar-price span{ font-size:10.5px; line-height:1.3; font-weight:700; color:var(--r-muted); white-space:normal; word-break:keep-all; }
   /* 2027-01-01 · 좁은 실폰(322~430px): 가격 2줄은 그대로 다 보이고 버튼은 아래 전체 너비로 — 말줄임(…) 0 */
@@ -1520,7 +1526,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     </div>
 
     <div class="mkbar" id="mkBar">
-      <span class="mkbar-price"><b data-i18n="priceP1Val">11,000원 (부가세 포함)</b><span data-i18n="mkBarVat">공급가 10,000원 + 부가세 1,000원</span></span>
+      <!-- 2027-01-02 · 조기 가격 노출 제거(가격은 15/16 결제 순간과 하단 결제 카드 #mkBarB 에만) — 내 명함 만들기 / ✎ 내 명함 수정하기 버튼만 -->
       <button type="button" class="mkbar-btn" id="mkBarBtn"><span aria-hidden="true">＋</span> <span data-i18n="makerOpen">내 명함 만들기</span></button>
     </div>
 
@@ -1656,7 +1662,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     </div>
 
     <!-- 2027-01-02 · 맨 아래(Showcase·결제 흐름 끝 → 푸터 바로 위) — 다음 세계(에볼브 톡)로 넘어가는 다리 배너 · 누르면 /talk/ -->
-    <a class="sel-pbanner" id="selPageBanner" href="/talk/" data-go-keep="1">🎉 2027 새해 그랜드 오픈 · 미리보기 무료 · 에볼브 톡 1개월 무료(암호 「친구」) · 선착순 100명 · 1월 7일까지 →</a>
+    <a class="sel-pbanner" id="selPageBanner" href="/talk/" data-go-keep="1">🎉 2027 새해 그랜드 오픈 · 미리보기 무료 · 에볼브 톡 1개월 무료(지인 초대 암호) · 선착순 100명 · 1월 7일까지 →</a>
   </section>
 </main>
 
@@ -1738,7 +1744,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <input class="inp" id="fPhotoUrl" type="text" inputmode="url" autocomplete="off" spellcheck="false" data-i18n-ph="fPhotoUrlPh">
     </details>
     <p class="wsub" style="margin-top:10px" data-w="logoHelp"></p>
-    <a class="wlink js-logo-studio" id="openLogoStudio" href="/logo/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✨</span><span data-i18n="logo3dBtn"></span></a>
+    <a class="wlink js-logo-studio is-off" id="openLogoStudio" href="/logo/" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true" tabindex="-1"><span aria-hidden="true">✨</span><span data-i18n="logo3dBtn"></span></a>
     <button type="button" class="rcta" id="w8Next"><span id="w8NextTx" data-w="defaultGo"></span></button>
   </section>
 
@@ -1756,9 +1762,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       </div>
       <details class="se-more">
         <summary data-i18n="moreSee"></summary>
-        <div class="se-more-body"><p data-i18n="fVideoHint"></p><p data-i18n="logo3dNote"></p></div>
+        <div class="se-more-body"><p data-i18n="fVideoHint"></p></div>
       </details>
-      <a class="wlink js-logo-studio" id="openLogoStudio2" href="/logo/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✨</span><span data-i18n="logo3dBtn"></span></a>
+      <a class="wlink js-logo-studio is-off" id="openLogoStudio2" href="/logo/" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true" tabindex="-1"><span aria-hidden="true">✨</span><span data-i18n="logo3dBtn"></span></a>
       <p class="wsub" data-w="logoHelp"></p>
     </div>
     <p class="werr" id="w9Err" role="alert"></p>
@@ -3041,6 +3047,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     mountHub();
     paintStageTop(el);
     paintFsToggle();
+    /* 2027-01-02 · 한 화면(풀스크린) 활성 시 body.fs-on — 별이 플로팅 구슬이 맨 아래 링크 타일(페이스북 등)을 가리지 않게 숨김 */
+    try { document.body.classList.toggle('fs-on', !!($('fsView') && !$('fsView').hidden)); } catch (eFs) {}
   }
   /* ── 무대 안쪽 맨 위 상단 3단(#stageTop)을 지금 무대에 끼우고 높이를 --stg-h 로 알린다 ── */
   function paintStageTop(stage) {
