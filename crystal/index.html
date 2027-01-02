@@ -1283,15 +1283,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .card-scope.fsx.hero-fs .fsx-tag{ text-shadow: 0 1px 12px var(--fs-tx-sh, rgba(0,0,0,.6)), 0 1px 2px var(--fs-tx-sh2, rgba(0,0,0,.5)); }
   .card-scope.fsx.hero-fs .fsx-org{ text-shadow: 0 1px 10px var(--fs-tx-sh, rgba(0,0,0,.55)); }
   .card-scope.fsx.hero-fs[data-ctheme="cream"], .card-scope.fsx.hero-fs[data-ctheme="pink"], .card-scope.fsx.hero-fs[data-ctheme="light"]{ --fs-id-scrim: rgba(255,252,244,.82); --fs-id-scrim2: rgba(255,252,244,.5); --fs-tx-sh: rgba(255,255,255,.55); --fs-tx-sh2: rgba(255,255,255,.65); }
-  /* ══ 2027-01-03 · #160627·#160636 — Hero 「비닐 막」 제거: 이름 뒤 어두운 스크림 박스·화면 덮는 베일·유리 박스·blur 칩을 모두 걷어 배경 영상이 맑고 선명하게. 가독성은 얇은 text-shadow만 최소한으로 ══ */
-  .card-scope.fsx.hero-fs .fsx-id::before{ display:none; }
-  .card-scope.fsx.hero-fs .fsx-veil{ display:none !important; }
-  .card-scope.fsx.hero-fs .fsx-wm{ background:none !important; border:0 !important; box-shadow:none !important; }
-  .card-scope.fsx.hero-fs .fsx-wm::before, .card-scope.fsx.hero-fs .fsx-wm::after{ display:none !important; }
-  #heroStage .stg-top{ background:none !important; }
-  #heroStage .stg-edit, #heroStage .fs-pill, #heroStage .lpill, #heroStage .fs-snd{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
-  .card-scope.fsx.hero-fs .fsx-act, .card-scope.fsx.hero-fs .fsx-link{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
-  #heroStage .stg-brand b, #heroStage .lpill, #heroStage .fs-pill, #heroStage .stg-edit, .card-scope.fsx.hero-fs .fsx-act, .card-scope.fsx.hero-fs .fsx-link{ text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  /* 2027-01-03 · #160764 — 회장님 확정: 「한유진 뒤 은은한 1겹 띠」와 Hero 유리 디자인은 32267 그대로 유지(벗기지 않음). 맨 아래 #heroBar 띠만 삭제 */
   /* 2027-01-03 · #160687 — Hero 링크허브도 같은 크리스탈 투명 유리 톤(흰 백색 상자 0) · 채널 아이콘 색은 그대로 */
   .hero .card-stagebg .hub{ background: linear-gradient(150deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 46%, rgba(255,255,255,.10) 100%); border:1px solid rgba(255,255,255,.24); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
   .hero .card-stagebg .hub .hrow{ background: rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); color:#F5FAFF; }
