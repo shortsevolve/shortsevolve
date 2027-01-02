@@ -346,7 +346,8 @@ html[data-theme="light"] .talk-bn{box-shadow:0 10px 22px rgba(11,59,46,.10)}
 .chan:hover{border-color:rgba(var(--accent-rgb),.55); color:var(--ink)}
 
 /* ---------- 울타리 밴드(공용) — 딥다크에 맞춘 색 토큰만 덮어쓴다 ---------- */
-.sf-band{
+/* se-fence.css 가 뒤에 로드되므로 특이도를 올려(html body …) 딥다크 토큰이 이기게 한다 */
+html body .sf-band{
   --sf-panel:rgba(255,255,255,.05); --sf-panel2:rgba(255,255,255,.02);
   --sf-ink:var(--ink); --sf-ink2:var(--ink2); --sf-muted:var(--muted);
   --sf-line:var(--line); --sf-line2:var(--line2);
@@ -355,10 +356,12 @@ html[data-theme="light"] .talk-bn{box-shadow:0 10px 22px rgba(11,59,46,.10)}
   --sf-gold:var(--gold); --sf-gold-hi:var(--accent2); --sf-gold-soft:rgba(var(--accent-rgb),.12); --sf-soft:rgba(var(--accent-rgb),.10);
   padding:22px 2px 4px!important; font-family:inherit!important;
 }
-html[data-theme="light"] .sf-band{--sf-panel:#fff; --sf-panel2:#F7FBF9}
-.sf-band .sf-plan .sf-d[style]{color:var(--gold)!important}
-.sf-band .sf-plan{box-shadow:none}
-.sf-band .sf-plan.pop{box-shadow:0 14px 30px rgba(0,0,0,.30)}
+html[data-theme="light"] body .sf-band{--sf-panel:#fff; --sf-panel2:#F7FBF9}
+html body .sf-band .sf-plan .sf-d[style]{color:var(--gold)!important}
+html body .sf-band .sf-plan{box-shadow:none}
+html body .sf-band .sf-plan.pop{box-shadow:0 14px 30px rgba(0,0,0,.30)}
+html body .sf-band .sf-btn.pri{box-shadow:0 10px 22px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.30)}
+html body .sf-band .sf-btn{background:var(--chip)}
 
 /* ---------- FOOTER ---------- */
 .card-foot{margin:16px 0 0; border-top:1px solid var(--line); padding-top:12px; color:var(--muted); font-size:10.5px; line-height:1.7; letter-spacing:.01em; text-align:center}
