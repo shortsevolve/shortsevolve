@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="crystal" dir="ltr">
+<html lang="ko" data-theme="cream" dir="ltr">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFYTT2GVT5"></script>
@@ -58,7 +58,7 @@
   try{t=localStorage.getItem('se-card-theme')||'';}catch(e){}
   if(t==='dark')t='cream';
   if(T.indexOf(t)<0)t='';
-  t=q||t||'crystal';
+  t=q||t||'cream';
   document.documentElement.setAttribute('data-theme',t);
 }catch(e){}})();</script>
 <script>(function(){try{
@@ -468,9 +468,9 @@ html[dir="rtl"] .talk-go, html[dir="rtl"] .talk-cta{letter-spacing:0}
     <div class="orb-bar" role="group" aria-label="명함 빛 색 선택" data-i18n-aria="ui.themeGroupAria">
       <button type="button" class="orb-btn" data-set-theme="light" aria-pressed="false" aria-label="민트 라이트" data-i18n-aria="ui.thLight"><i class="orb-dot orb-light" aria-hidden="true"></i></button>
       <button type="button" class="orb-btn" data-set-theme="deep" aria-pressed="false" aria-label="에메랄드" data-i18n-aria="ui.thDeep"><i class="orb-dot orb-deep" aria-hidden="true"></i></button>
-      <button type="button" class="orb-btn" data-set-theme="cream" aria-pressed="false" aria-label="샴페인 골드" data-i18n-aria="ui.thCream"><i class="orb-dot orb-cream" aria-hidden="true"></i></button>
+      <button type="button" class="orb-btn" data-set-theme="cream" aria-pressed="true" aria-label="샴페인 골드" data-i18n-aria="ui.thCream"><i class="orb-dot orb-cream" aria-hidden="true"></i></button>
       <button type="button" class="orb-btn" data-set-theme="pink" aria-pressed="false" aria-label="로즈 핑크" data-i18n-aria="ui.thPink"><i class="orb-dot orb-pink" aria-hidden="true"></i></button>
-      <button type="button" class="orb-btn" data-set-theme="crystal" aria-pressed="true" aria-label="사파이어 크리스탈" data-i18n-aria="ui.thCrystal"><i class="orb-dot orb-crystal" aria-hidden="true"></i></button>
+      <button type="button" class="orb-btn" data-set-theme="crystal" aria-pressed="false" aria-label="사파이어 크리스탈" data-i18n-aria="ui.thCrystal"><i class="orb-dot orb-crystal" aria-hidden="true"></i></button>
     </div>
   </header>
 
@@ -620,7 +620,7 @@ html[dir="rtl"] .talk-go, html[dir="rtl"] .talk-cta{letter-spacing:0}
     });
   }
   var cur = root.getAttribute('data-theme');
-  apply(cur === 'light' || cur === 'deep' || cur === 'cream' || cur === 'pink' || cur === 'crystal' ? cur : 'crystal', false);
+  apply(cur === 'light' || cur === 'deep' || cur === 'cream' || cur === 'pink' || cur === 'crystal' ? cur : 'cream', false);
 })();
 </script>
 
