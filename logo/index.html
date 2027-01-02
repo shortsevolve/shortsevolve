@@ -223,7 +223,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .hero-cta:active{transform:scale(.985);}
   #formCard{scroll-margin-top:56px;}
 
-  /* 🎁 2026 연말 지인 초대 암호 VIP 무료 신청 안내 (2026-12-28) — 납기 문구는 회장님 정정 원문 */
+  /* 🎁 2026 연말 초대 안내 VIP 무료 신청 안내 (2026-12-28) — 납기 문구는 회장님 정정 원문 */
   .vipcard{margin-top:12px; padding:15px 15px 14px; border-radius:20px; border:1.5px solid var(--brand); background:linear-gradient(180deg, var(--card2) 0%, var(--card) 100%); box-shadow:var(--shadow);}
   .vipcard[hidden]{display:none}
   .vip-kick{display:inline-block; margin:0 0 5px; font-size:10px; font-weight:850; letter-spacing:.14em; text-transform:uppercase; color:var(--brand);}
@@ -351,7 +351,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .pay-msg{margin:6px 0 0; min-height:1.1em; font-size:11.5px; font-weight:800; color:var(--ok); line-height:1.4;}
   .pay-msg.err{color:var(--err);}
   .pay-ok{display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; margin-top:6px; border:0; border-radius:12px; background:linear-gradient(135deg,var(--cta1),var(--cta2)); color:var(--cta-ink); font-size:13px; font-weight:900;}
-  /* 🎟️ 2026-12-31 — VIP 이용권 암호명(결제 없이 바로 접수) + 유료 주문번호 접힘 분리 */
+  /* 🎟️ 2026-12-31 — 이용 코드(결제 없이 바로 접수) + 유료 주문번호 접힘 분리 */
   .pay-code{margin-top:10px; padding:11px 12px 12px; border-radius:15px; text-align:start; border:1.5px solid var(--brand); background:var(--chip);}
   .pay-code-lb{display:block; margin:0 0 6px; font-size:12.5px; font-weight:900; color:var(--brand); line-height:1.3; word-break:keep-all;}
   .pay-code-hint{margin:6px 0 0; font-size:11px; font-weight:800; line-height:1.45; color:var(--brand); word-break:keep-all;}
@@ -528,7 +528,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .done.is-focus{animation:seDoneFocus 1.1s ease-out;}
   @keyframes seDoneFocus{0%{box-shadow:0 0 0 0 var(--hero-glow), var(--shadow); transform:scale(.985);} 45%{box-shadow:0 0 0 6px var(--hero-glow), 0 18px 42px rgba(0,0,0,.25); transform:scale(1.01);} 100%{box-shadow:var(--shadow); transform:scale(1);}}
   @media (prefers-reduced-motion:reduce){ .donut, .done.is-focus{animation:none;} }
-  /* ── 2026-12-31 · 뮤즈 P0 2차: 첫 CTA = 친구 VIP 0원 신청(지인 초대 암호), 유료 신청은 보조(2번째) ── */
+  /* ── 2026-12-31 · 뮤즈 P0 2차: 첫 CTA = 친구 VIP 0원 신청(초대 안내), 유료 신청은 보조(2번째) ── */
 
   /* ══ 2027-01-01 · 뮤즈 74%→90% 팩 — Global Pay 영문 1줄 · 결제 신뢰 1줄 ══ */
   .hero-gpay-en{margin:0; text-align:center; font-size:10px; line-height:1.35; font-weight:650; color:var(--mut); letter-spacing:.01em;}
@@ -575,7 +575,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
   /* ══════════════════════════════════════════════════════════════════════════════
      🎨 2027-01-01 · 실폰 결함 수리 팩 (실폰 캡처 32110 ~ 32128) — /logo/ 안에서만
-     ① 연말 지인 초대 암호 마감 박스 → 1줄 작은 공지  ② 「자동결제 없음」 중복 제거 · 「한 번 결제, 평생 소장」 1줄
+     ① 연말 초대 안내 마감 박스 → 1줄 작은 공지  ② 「자동결제 없음」 중복 제거 · 「한 번 결제, 평생 소장」 1줄
      ④ 신청서 가격 1줄 고정 · 긴 placeholder 정리 · 별이 구슬 여백  ⑤ 색 칩 2열 그리드
      ⑥ 별이 호출 배너 34×34 공식 캐릭터  ⑦ 푸터 safe-area 여백
      ══════════════════════════════════════════════════════════════════════════════ */
@@ -594,7 +594,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   /* ⑥ 별이 호출 배너 — 공식 별이 캐릭터 34×34px 고정 · 원형 */
   html body button.se-byuri .se-byuri-ic{width:34px; height:34px; min-width:34px; max-width:34px; flex:0 0 34px; padding:0; overflow:hidden; border-radius:50%; background:transparent; box-shadow:0 4px 10px rgba(0,0,0,.16);}
   html body button.se-byuri .se-byuri-ic img{display:block; width:34px; height:34px; min-width:34px; max-width:34px; border-radius:50%; object-fit:cover;}
-  /* ① 연말 지인 초대 암호 선물이 끝난 뒤 — 큰 마감 박스 대신 1줄 작은 공지(새해 그랜드 오픈과 정합) */
+  /* ① 연말 초대 안내 선물이 끝난 뒤 — 큰 마감 박스 대신 1줄 작은 공지(새해 그랜드 오픈과 정합) */
   .vipcard.is-ended{padding:10px 12px; border-width:1px; border-radius:14px; background:var(--chip); box-shadow:none; text-align:center;}
   .vipcard.is-ended .vip-h{font-size:11.5px; font-weight:750; line-height:1.5; letter-spacing:0; color:var(--mut); margin:0;}
   .vipcard.is-ended .vip-body:empty{display:none;}
@@ -641,7 +641,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   #seStudio .sest-chip{height:42px; min-height:42px; align-items:center;}
   #seStudio .sest-chip span{white-space:nowrap;}
   @media (max-width:340px){ #seStudio .sest-chip{height:40px; min-height:40px;} }
-  /* ④ 마감된 연말 지인 초대 암호 안내 — 빈 줄·빈 여백 0, 1줄 슬림 */
+  /* ④ 마감된 연말 초대 안내 안내 — 빈 줄·빈 여백 0, 1줄 슬림 */
   .vipcard.is-ended{padding:8px 12px; text-align:center;}
   .vipcard.is-ended .vip-kick,.vipcard.is-ended .vip-body,.vipcard.is-ended .vip-how,.vipcard.is-ended .vip-cap,.vipcard.is-ended .vip-cap-live,.vipcard.is-ended .vip-cta{display:none !important;}
   .vipcard.is-ended .vip-h{margin:0; font-size:11.5px; font-weight:750; line-height:1.5; letter-spacing:0; color:var(--mut);}
@@ -758,7 +758,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <label class="fl" for="shopLink" data-i18n="labelShop">내 가게 · 운영 링크 (인스타·스토어·홈페이지) *</label>
     <input class="fld" id="shopLink" name="shopLink" type="text" maxlength="160" autocomplete="off" spellcheck="false" required aria-required="true" placeholder="예: 인스타·스토어·홈페이지 주소" data-i18n-ph="phShop">
 
-    <!-- ══ 2027-01-01 · 트랙1 — 선택 칸(로고 이미지·연락처·메모·VIP 암호명)은 「더 꾸미기 · 상세 요청 (선택)」 접기 (저장·결제 검증 로직 무변경) ══ -->
+    <!-- ══ 2027-01-01 · 트랙1 — 선택 칸(로고 이미지·연락처·메모·이용 코드)은 「더 꾸미기 · 상세 요청 (선택)」 접기 (저장·결제 검증 로직 무변경) ══ -->
     <details class="se-more se-more-main" id="formMore">
       <summary data-i18n="moreForm">더 꾸미기 / 상세 요청 (선택)</summary>
       <div class="se-more-body se-mainbody">
@@ -785,7 +785,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <label class="fl" for="memo" data-i18n="labelMemo">제작 요청 메모 (선택)</label>
     <textarea class="fld" id="memo" name="memo" maxlength="600" rows="3" placeholder="원하는 느낌·색·참고 자료를 자유롭게 적어 주세요." data-i18n-ph="phMemo"></textarea>
 
-    <!-- 🎟️ 2026-12-31 · VIP 이용권 암호명 칸 — 지인 초대 암호/FRIEND 입력 즉시 0원으로 실시간 변경 -->
+    <!-- 🎟️ 2026-12-31 · 이용 코드 칸 — 초대 안내/FRIEND 입력 즉시 0원으로 실시간 변경 -->
     <label class="fl" for="formCode" data-i18n="payCodeLabel" hidden>🎟️ 이용 코드</label>
     <input class="fld" id="formCode" name="formCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="코드를 입력해 주세요" data-i18n-ph="payCodePh" hidden>
     <p class="hint" id="formCodeHint" data-i18n="formCodeHint" hidden>이용 코드가 있으면 입력해 주세요 — 결제 없이 0원으로 신청돼요. (선택)</p>
@@ -1018,7 +1018,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     <a class="pay-store" id="payStore" href="https://smartstore.naver.com/shortsevolve/products/13978437487" target="_blank" rel="noopener noreferrer" data-i18n="payBtnStore">🛒 네이버페이 11,000원 즉시 결제하기 →</a>
     <a class="pay-global" id="payGlobal" href="https://www.paypal.com/ncp/payment/WSWNCRSCJMWG8" target="_blank" rel="noopener" data-i18n="globalPay">🌐 Global Pay $8 · 카드 · PayPal · Apple Pay</a>
     <p class="pay-gpay-en" data-i18n="gpayAlt">미리보기 무료 · 카드 · PayPal · Apple Pay</p>
-    <!-- 🎟️ 2026-12-31 — 행사 손님용: VIP 이용권 암호명만 넣으면 결제 없이 바로 접수 -->
+    <!-- 🎟️ 2026-12-31 — 행사 손님용: 이용 코드만 넣으면 결제 없이 바로 접수 -->
     <div class="pay-code" id="payCodeBox" hidden>
       <label class="pay-code-lb" for="payOrderNo" data-i18n="payCodeLabel">🎟️ 이용 코드</label>
       <input class="fld" id="payOrderNo" name="payCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="코드를 입력해 주세요" data-i18n-ph="payCodePh">
@@ -1219,7 +1219,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   function loadPaid() { try { var o = JSON.parse(localStorage.getItem(PAID_KEY) || 'null'); if (o && o.orderNo && o.token) return o; } catch (e) {} try { var ft = window.SEFriend && SEFriend.vipToken(); if (ft) return { orderNo: 'SEVIP-FRIEND', token: ft, vip: true, friend: true }; } catch (e2) {} return null; }
   function isPaid() { return !!loadPaid(); }
   function markPaid(orderNo, token, vip) { try { localStorage.setItem(PAID_KEY, JSON.stringify({ orderNo: String(orderNo || ''), token: String(token || ''), ts: Date.now(), product: '13978437487', verified: true, vip: !!vip, friend: !!vip })); } catch (e) {} }
-  /* ── 🎁 2026 연말 지인 초대 암호 VIP 무료 신청 (2026-12-28) ── */
+  /* ── 🎁 2026 연말 초대 안내 VIP 무료 신청 (2026-12-28) ── */
   function friendTr(k) { return (window.SEFriend && SEFriend.t(cur, k)) || ''; }
   function isFriendOrderNo(v) { return !!(window.SEFriend && SEFriend.isFriendCode(normOrderNo(v))); }
   function paintVip() {
@@ -1232,7 +1232,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       card.hidden = !vipNow;
       if (!card.hidden) {
         if (ended) {
-          /* 2027-01-01 · 실폰 수리 ① — 연말 지인 초대 암호 마감을 큰 박스로 띄우면 상단 「2027 새해 그랜드 오픈 · 1월 7일까지」와 정면 충돌
+          /* 2027-01-01 · 실폰 수리 ① — 연말 초대 안내 마감을 큰 박스로 띄우면 상단 「2027 새해 그랜드 오픈 · 1월 7일까지」와 정면 충돌
              → 큰 제목·본문 대신 1줄 작은 정합 공지(endNote 15개국어)만 남긴다 */
           card.classList.add('is-ended');
           $('vipKick').textContent = '';
@@ -1518,7 +1518,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     if (!shop) { setFormErr('errShop'); try { $('shopLink').focus(); } catch (e) {} return false; }
     return true;
   }
-  /* ── 🎟️ 2026-12-31 · 폼 안 VIP 이용권 암호명: 입력 즉시 0원으로 실시간 변경 ── */
+  /* ── 🎟️ 2026-12-31 · 폼 안 이용 코드: 입력 즉시 0원으로 실시간 변경 ── */
   function formCodeRaw() { return normOrderNo($('formCode') ? $('formCode').value : ''); }
   function formCodeOk() { var v = formCodeRaw(); return !!(v && window.SEFriend && SEFriend.isFriendCode(v)); }
   function paintCodeState() {
@@ -1904,7 +1904,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     $('payHave').addEventListener('click', showPayOrderBox);
     $('payVipChip').addEventListener('click', function () { $('payOrderNo').value = '친구'; try { $('payOrderNo').focus(); } catch (e) {} completePayOrder('code'); });
     $('vipCta').addEventListener('click', function () { try { $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} try { $('brand').focus(); } catch (e) {} });
-    /* 🎁 2026-12-31 · 뮤즈 P0 2차 — 첫 CTA(친구 VIP 0원 신청): 신청서로 이동해 암호명 칸에 바로 입력 */
+    /* 🎁 2026-12-31 · 뮤즈 P0 2차 — 첫 CTA(친구 VIP 0원 신청): 신청서로 이동해 이용 코드 칸에 바로 입력 */
     var lvip = $('logoVipCta'); if (lvip) lvip.addEventListener('click', function (ev) { ev.preventDefault(); try { $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} try { $('formCode').focus({ preventScroll: true }); } catch (e) {} });
     $('payOrderNo').addEventListener('input', onPayOrderInput);
     $('payOrderNo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); completePayOrder('code'); } });
