@@ -45,6 +45,42 @@
   "vi": "Khai trương lớn đầu năm 2027 — xem trước miễn phí · 100 suất đầu — còn {n} suất · đến 7/1",
   "nl": "Nieuwjaars Grand Opening 2027 — gratis voorbeeld · eerste 100 — nog {n} plekken · tot 7 januari"
 };
+  /* 2027-01-03 · 잔여 100(아직 아무도 신청하지 않은 시작 상태)일 땐 「100명 중 100명 남음」처럼 어색한 숫자를 빼고 깔끔한 문구만 (15개국어)
+     · 실제 카운터가 100 미만일 때만 숫자를 보여 준다 */
+  var CLEAN = {
+  "ko": "🎉 2027 새해 그랜드 오픈 · 미리보기 무료 · 1월 7일까지 →",
+  "en": "🎉 2027 Grand Opening · Free preview · until Jan 7 →",
+  "ja": "🎉 2027 新年グランドオープン · プレビュー無料 · 1月7日まで →",
+  "zh": "🎉 2027 新年盛大开业 · 免费预览 · 截至1月7日 →",
+  "es": "🎉 Gran apertura 2027 · Vista previa gratis · hasta el 7 de enero →",
+  "fr": "🎉 Grande ouverture 2027 · Aperçu gratuit · jusqu’au 7 janvier →",
+  "hi": "🎉 2027 नववर्ष ग्रैंड ओपनिंग · मुफ़्त प्रीव्यू · 7 जनवरी तक →",
+  "de": "🎉 Grand Opening 2027 · Kostenlose Vorschau · bis 7. Januar →",
+  "ar": "🎉 الافتتاح الكبير 2027 · معاينة مجانية · حتى 7 يناير →",
+  "pt": "🎉 Grande abertura 2027 · Prévia grátis · até 7 de janeiro →",
+  "it": "🎉 Grande apertura 2027 · Anteprima gratis · fino al 7 gennaio →",
+  "th": "🎉 เปิดตัวใหญ่ปีใหม่ 2027 · ดูตัวอย่างฟรี · ถึง 7 ม.ค. →",
+  "id": "🎉 Grand Opening 2027 · Pratinjau gratis · hingga 7 Jan →",
+  "vi": "🎉 Khai trương 2027 · Xem trước miễn phí · đến 7/1 →",
+  "nl": "🎉 Grand Opening 2027 · Gratis voorbeeld · tot 7 jan. →"
+};
+  var CLEAN_H1 = {
+  "ko": "2027 새해 그랜드 오픈 — 미리보기 무료 · 1월 7일까지",
+  "en": "2027 New Year Grand Opening — free preview · until Jan 7",
+  "ja": "2027 新年グランドオープン — プレビュー無料 · 1月7日まで",
+  "zh": "2027 新年盛大开业 — 免费预览 · 截至1月7日",
+  "es": "Gran apertura de Año Nuevo 2027 — vista previa gratis · hasta el 7 de enero",
+  "fr": "Grande ouverture du Nouvel An 2027 — aperçu gratuit · jusqu’au 7 janvier",
+  "hi": "2027 नववर्ष ग्रैंड ओपनिंग — मुफ़्त प्रीव्यू · 7 जनवरी तक",
+  "de": "Grand Opening zum neuen Jahr 2027 — kostenlose Vorschau · bis 7. Januar",
+  "ar": "الافتتاح الكبير للعام الجديد 2027 — معاينة مجانية · حتى 7 يناير",
+  "pt": "Grande abertura de Ano Novo 2027 — prévia grátis · até 7 de janeiro",
+  "it": "Grande apertura di Capodanno 2027 — anteprima gratuita · fino al 7 gennaio",
+  "th": "เปิดตัวใหญ่ปีใหม่ 2027 — ดูตัวอย่างฟรี · ถึง 7 ม.ค.",
+  "id": "Grand Opening Tahun Baru 2027 — pratinjau gratis · hingga 7 Jan",
+  "vi": "Khai trương lớn đầu năm 2027 — xem trước miễn phí · đến 7/1",
+  "nl": "Nieuwjaars Grand Opening 2027 — gratis voorbeeld · tot 7 januari"
+};
   /* data-go-counter="text" 대상: 현재 표시 중인 i18n 문구의 「선착순 100명」 자리를 실수 카운터 문구로 바꾼다 (15개국어) */
   var CNT = {
     ko: { done: /선착순 100명 중 \d+명 남음/, make: function (t, n) { return t.replace(/선착순 100명/g, '선착순 100명 중 ' + n + '명 남음'); } },
@@ -91,11 +127,18 @@
     var type = typeOf(el);
     if (type === 'banner' || type === 'h1') {
       var dict = (type === 'h1' ? H1 : BANNER);
+      if (remain >= 100) {
+        var cd = (type === 'h1' ? CLEAN_H1 : CLEAN);
+        var clean = cd[curLang()] || cd.ko;
+        if (el.textContent !== clean) el.textContent = clean;
+        return;
+      }
       var t = dict[curLang()] || dict.ko;
       var want = t.replace('{n}', String(remain));
       if (el.textContent !== want) el.textContent = want;
       return;
     }
+    if (remain >= 100) return;   /* 시작 상태(잔여 100) — 숫자 없이 원래 문구 그대로 */
     var c = CNT[curLang()] || CNT.ko;
     var cur = el.textContent || '';
     if (c.done.test(cur)) return;

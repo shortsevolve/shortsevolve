@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101b">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270102d"></script>
+<script src="/crystal/crystal-i18n.js?v=20270103a"></script>
 <script src="/crystal/crystal-wizard-i18n.js?v=20270102b"></script>
 <script>
 /* PWA — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록 버전을 붙인 서비스 워커를 등록 */
@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270102h', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270103a', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -1283,6 +1283,31 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .card-scope.fsx.hero-fs .fsx-tag{ text-shadow: 0 1px 12px var(--fs-tx-sh, rgba(0,0,0,.6)), 0 1px 2px var(--fs-tx-sh2, rgba(0,0,0,.5)); }
   .card-scope.fsx.hero-fs .fsx-org{ text-shadow: 0 1px 10px var(--fs-tx-sh, rgba(0,0,0,.55)); }
   .card-scope.fsx.hero-fs[data-ctheme="cream"], .card-scope.fsx.hero-fs[data-ctheme="pink"], .card-scope.fsx.hero-fs[data-ctheme="light"]{ --fs-id-scrim: rgba(255,252,244,.82); --fs-id-scrim2: rgba(255,252,244,.5); --fs-tx-sh: rgba(255,255,255,.55); --fs-tx-sh2: rgba(255,255,255,.65); }
+  /* ══ 2027-01-03 · #160627·#160636 — Hero 「비닐 막」 제거: 이름 뒤 어두운 스크림 박스·화면 덮는 베일·유리 박스·blur 칩을 모두 걷어 배경 영상이 맑고 선명하게. 가독성은 얇은 text-shadow만 최소한으로 ══ */
+  .card-scope.fsx.hero-fs .fsx-id::before{ display:none; }
+  .card-scope.fsx.hero-fs .fsx-veil{ display:none !important; }
+  .card-scope.fsx.hero-fs .fsx-wm{ background:none !important; border:0 !important; box-shadow:none !important; }
+  .card-scope.fsx.hero-fs .fsx-wm::before, .card-scope.fsx.hero-fs .fsx-wm::after{ display:none !important; }
+  #heroStage .stg-top{ background:none !important; }
+  #heroStage .stg-edit, #heroStage .fs-pill, #heroStage .lpill, #heroStage .fs-snd{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  .card-scope.fsx.hero-fs .fsx-act, .card-scope.fsx.hero-fs .fsx-link{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  #heroStage .stg-brand b, #heroStage .lpill, #heroStage .fs-pill, #heroStage .stg-edit, .card-scope.fsx.hero-fs .fsx-act, .card-scope.fsx.hero-fs .fsx-link{ text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  /* 2027-01-03 · #160687 — Hero 링크허브도 같은 크리스탈 투명 유리 톤(흰 백색 상자 0) · 채널 아이콘 색은 그대로 */
+  .hero .card-stagebg .hub{ background: linear-gradient(150deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 46%, rgba(255,255,255,.10) 100%); border:1px solid rgba(255,255,255,.24); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .hero .card-stagebg .hub .hrow{ background: rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); color:#F5FAFF; }
+  .hero .card-stagebg .hub .h-title{ color:#F5FAFF; }
+  .hero .card-stagebg .hub .hub-k{ color: rgba(226,238,255,.86); }
+  .hero .card-stagebg .hub .hgo{ color:#E6F0FF; opacity:.8; }
+  .hero .card-stagebg .hub .hub-dot{ background:#8FD8FF; box-shadow:0 0 10px rgba(143,216,255,.7); }
+  /* 15개국어 링크 이름이 잘리지 않게 — 말줄임(…) 대신 두 줄까지 자동 줄바꿈 */
+  .hero .hub .h-title{ white-space:normal; overflow:visible; text-overflow:clip; word-break:keep-all; overflow-wrap:anywhere; line-height:1.18; }
+  .hero .hub .htx{ justify-content:center; }
+  /* 밝은 테마(크림·핑크·라이트)에서는 어두운 글자로 */
+  .card-stagebg[data-ctheme="cream"] .hub, .card-stagebg[data-ctheme="pink"] .hub, .card-stagebg[data-ctheme="light"] .hub{ background: rgba(255,255,255,.34); border-color: rgba(255,255,255,.6); }
+  .card-stagebg[data-ctheme="cream"] .hub .hrow, .card-stagebg[data-ctheme="pink"] .hub .hrow, .card-stagebg[data-ctheme="light"] .hub .hrow{ background: rgba(255,255,255,.42); border-color: rgba(255,255,255,.7); color:#2B2113; }
+  .card-stagebg[data-ctheme="cream"] .hub .h-title, .card-stagebg[data-ctheme="pink"] .hub .h-title, .card-stagebg[data-ctheme="light"] .hub .h-title{ color:#2B2113; }
+  .card-stagebg[data-ctheme="cream"] .hub .hub-k, .card-stagebg[data-ctheme="pink"] .hub .hub-k, .card-stagebg[data-ctheme="light"] .hub .hub-k{ color: rgba(60,48,30,.85); }
+  .card-stagebg[data-ctheme="cream"] .hub .hgo, .card-stagebg[data-ctheme="pink"] .hub .hgo, .card-stagebg[data-ctheme="light"] .hub .hgo{ color:#3A2E1C; }
 
   /* ── 아래 1/3: 얇고 투명한 크리스탈 유리 5버튼 + 4×2 링크 8개 (통일 스타일) ── */
   .card-scope.fsx.hero-fs .fsx-bottom{ margin-top:auto; gap:6px; }
@@ -1486,25 +1511,9 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
      ══════════════════════════════════════════════════════════════════════ */
   .stg-top .stg-r2{ margin-top: var(--badge-clear-r2, 0px); }
   .stg-top .stg-r3{ margin-top: var(--badge-clear-r3, 0px); }
-  .hero .hero-stage.card-stagebg > .hero-bar{ position:absolute; left:0; right:0; bottom:0; z-index:7; display:flex; flex-direction:column; gap:5px;
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); text-align:start;
-    background: linear-gradient(180deg, rgba(2,5,18,.06) 0%, var(--hd-bg, rgba(6,10,34,.62)) 38%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
-    border-top: 1px solid var(--hd-brd, rgba(255,255,255,.16)); color: var(--hd-ink, #F5FAFF); }
-  .hero-bar .hero-h1{ margin:0; font-size:13px; line-height:1.28; font-weight:900; letter-spacing:-.02em; text-align:start; color:var(--hd-ink, #F5FAFF); word-break:keep-all; }
-  .hero-bar .hero-h1 .h1a, .hero-bar .hero-h1 em{ display:inline; font-style:normal; color:inherit; }
-  .hb-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
-  .hb-price{ flex:1 1 auto; min-width:0; font-size:12.5px; font-weight:900; line-height:1.25; color:var(--hd-ink, #F5FAFF); letter-spacing:-.01em; }
-  .hero-bar .hb-cta{ flex:0 0 auto; width:auto; min-height:46px; padding:0 16px; font-size:14.5px; border-radius:16px; }
-  .hero .hero-stage.card-stagebg:not(.is-hfs){ padding-bottom: calc(var(--hbar-h, 0px) + 20px); }
+  /* 2027-01-03 · #160587·#160598·#160627·#160636 — 첫 화면 하단 띠(#heroBar) 완전 제거: 띠·가격·버튼 없이 Hero 카드만 깨끗하게 */
   .home-rwrap .land > #mkBar{ margin-top: 14px; }
-  .card-scope.fsx.hero-fs .fsx-in{ padding-bottom: calc(var(--hbar-h, 0px) + 10px + env(safe-area-inset-bottom)); }
-  @media (max-width:340px){
-    .hero-bar{ padding-left:9px; padding-right:9px; gap:4px; }
-    .hero-bar .hero-h1{ font-size:12px; }
-    .hb-price{ font-size:11px; }
-    .hero-bar .hb-cta{ min-height:42px; padding:0 12px; font-size:13px; }
-  }
+  .card-scope.fsx.hero-fs .fsx-in{ padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
 
 </style>
 </head>
@@ -1544,14 +1553,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         </div>
       </div>
       <div class="hub-slot" id="heroHub"></div>
-      <!-- 2027-01-02 · [루나 106] P1-1a — 첫 화면 아래 유리 1줄 바: h1 · 11,000원(부가세 포함) · 내 명함 만들기(첫 화면 좌표 안에 셋 다 노출 · h1 은 문서에 1개) -->
-      <div class="hero-bar" id="heroBar">
-        <h1 class="hero-h1 hb-h1"><span class="h1a" data-w="heroA"></span> <em data-w="heroB"></em></h1>
-        <div class="hb-row">
-          <span class="hb-price" data-i18n="priceP1Val">11,000원 (부가세 포함)</span>
-          <button type="button" class="rcta hb-cta" data-start><span data-w="cta"></span></button>
-        </div>
-      </div>
+      <!-- 2027-01-03 · #160587 — 첫 화면 하단 띠(#heroBar) 삭제. 문서 h1 은 화면에 보이지 않는 sr-only 로만 유지(SEO·접근성) -->
+      <h1 class="sr-only"><span class="h1a" data-w="heroA"></span> <em data-w="heroB"></em></h1>
     </div>
   </section>
 
@@ -1667,7 +1670,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
     <div class="circ-wrap" id="circBadge" hidden>
       <a class="circ-badge" id="circBadgeLink" href="/crystal/"><span data-i18n="badgeCta"></span></a>
-      <span class="circ-tip" data-i18n="badgeTip"></span>
     </div>
 
     <button type="button" class="byuri-cta" id="byuriOpen">
@@ -1678,10 +1680,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 
     <section data-se-comments="crystal" id="crComments" aria-label="소감"></section>
 
-    <div class="mkbar" id="mkBarB">
-      <span class="mkbar-price"><b data-i18n="priceP1Val"></b><span data-i18n="mkBarVat"></span></span>
-      <button type="button" class="mkbar-btn" id="mkBarBtnB"><span aria-hidden="true">＋</span> <span data-i18n="makerOpen"></span></button>
-    </div>
+    <!-- 2027-01-03 · #160576·#160598 — 가격이 「내 명함 수정하기」 버튼 옆에 붙어 있던 #mkBarB 중복 블록 완전 삭제(가격은 결제 직전 단계에서만 · 수정하기는 #mkBar 한 곳만) -->
 
     <!-- 2027-01-02 · 맨 아래 보조 링크 — 다른 기기에서 불러오기 (작은 글씨 · 누르면 기존 입력칸이 열린다) -->
     <div class="eg-foot" id="editGuideFoot">
@@ -2033,7 +2032,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   </div>
   <div class="circ-wrap" id="circBadgeV" hidden>
     <a class="circ-badge" id="circBadgeVLink" href="/crystal/"><span data-i18n="badgeCta"></span></a>
-    <span class="circ-tip" data-i18n="badgeTip"></span>
   </div>
 </main>
 
@@ -2315,7 +2313,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   var LFS_HINT = { ko: '화면을 누르면 돌아가요', en: 'Tap anywhere to go back', ja: '画面をタップで戻る', zh: '轻触屏幕返回', es: 'Toca para volver', fr: 'Touchez pour revenir', hi: 'वापस जाने के लिए टैप करें', de: 'Tippen zum Zurück', ar: 'انقر للعودة', pt: 'Toque para voltar', it: 'Tocca per tornare', th: 'แตะเพื่อกลับ', id: 'Ketuk untuk kembali', vi: 'Chạm để quay lại', nl: 'Tik om terug te gaan' };
   /* 예시 명함 링크 허브 — 짧은 라벨(잘림 0 · 예시에 AI 문구 금지 · 상담·통역) */
   var SAMPLE_LINK_LABELS = {
-    ko: { homepage: '공식 홈페이지', instagram: '인스타그램', youtube: '유튜브', chat: '상담·통역', store: '스마트스토어', x: 'X', tiktok: '틱톡', facebook: '페이스북' },
+    ko: { homepage: '홈페이지', instagram: '인스타그램', youtube: '유튜브', chat: '상담·통역', store: '스마트스토어', x: 'X', tiktok: '틱톡', facebook: '페이스북' },
     en: { homepage: 'Website', instagram: 'Instagram', youtube: 'YouTube', chat: 'Chat·Interp.', store: 'Smart Store', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
     ja: { homepage: '公式サイト', instagram: 'Instagram', youtube: 'YouTube', chat: '相談·通訳', store: 'スマートストア', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
     zh: { homepage: '官方网站', instagram: 'Instagram', youtube: 'YouTube', chat: '咨询·翻译', store: '智能商店', x: 'X', tiktok: 'TikTok', facebook: 'Facebook' },
@@ -2875,7 +2873,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var own = loadOwn();
     var hasOwn = !!(own && own.id && own.key);
     var mbLbl = hasOwn ? d.makerEdit : d.makerOpen;
-    ['mkBarBtn', 'mkBarBtnB'].forEach(function (bid) {
+    ['mkBarBtn'].forEach(function (bid) {
       var b = $(bid); if (!b) return;
       var tx = b.querySelector('span[data-i18n]'); if (tx) tx.textContent = mbLbl;
       var ic = b.querySelector('span[aria-hidden]'); if (ic) ic.textContent = hasOwn ? '✎' : '＋';
@@ -3092,7 +3090,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     paintBadgeClear(stage, top);
     var h = top.offsetHeight || 0;
     stage.style.setProperty('--stg-h', h + 'px');
-    paintHeroBarH(stage);
     scrollLangStrip();
   }
   /* 2027-01-02 · [루나 106] P1-1b — Hero 샘플 영상(720×1280)에 박힌 「DIRECTOR'S CUT · 2026」 배지(영상 y 143~190)를
@@ -3126,12 +3123,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     top.style.setProperty('--badge-clear-r2', Math.round(c2) + 'px');
     top.style.setProperty('--badge-clear-r3', Math.round(c3) + 'px');
   }
-  /* 2027-01-02 · [루나 106] P1-1a — 첫 화면 아래 1줄 바(#heroBar) 높이를 --hbar-h 로 알려 한 화면 링크 타일이 바 위에서 끝나게 */
-  function paintHeroBarH(stage) {
-    var hb = $('heroBar');
-    var hh = (hb && stage && stage.id === 'heroStage' && hb.offsetHeight) ? hb.offsetHeight : 0;
-    if (stage) stage.style.setProperty('--hbar-h', hh + 'px');
-  }
   function fsToggleOn() {
     return (state.view === 'home') ? (state.heroFs !== false) : (state.layout === 'full');
   }
@@ -3153,10 +3144,11 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   }
   function paintStageEdit() {
     var b = $('stgEditBtn'); if (!b) return;
-    var show = (state.view === 'card') ? !!state.key : true;
+    /* 2027-01-03 · #160598 — 첫 화면(home)에서는 「내 명함 수정하기」를 #mkBar 한 곳에만 — Hero 안 수정 칩은 숨김(명함 보기에서만 표시) */
+    var show = (state.view === 'card') ? !!state.key : (state.view !== 'home');
     b.hidden = !show;
     var lb = b.querySelector('.stg-edit-lb');
-    if (lb) lb.textContent = (state.view === 'home') ? (t().makerEdit || '내 명함 수정하기') : (t().makerEdit || '내 명함 수정하기');
+    if (lb) lb.textContent = t().makerEdit || '내 명함 수정하기';
   }
   function mountTop() { /* 상단 3단(#stageTop)이 무대 안 헤더 — #rtop 은 마법사 전용(항상 body 최상단) */ }
   function mountHub() {
@@ -4501,7 +4493,6 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     var starts = qsa('[data-start]'), i;
     for (i = 0; i < starts.length; i++) starts[i].addEventListener('click', startNew);
     if ($('mkBarBtn')) $('mkBarBtn').addEventListener('click', openOwnOrNew);
-    if ($('mkBarBtnB')) $('mkBarBtnB').addEventListener('click', openOwnOrNew);
 
     /* 수정 코드로 열기 (랜딩) */
     if ($('egOpenBtn')) $('egOpenBtn').addEventListener('click', function () {
@@ -4869,8 +4860,8 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20270101d"></script>
-<script defer src="/config/se-lounge.js?v=20270102d"></script>
-<script defer src="/config/se-grandopen.js?v=20270102b"></script>
+<script defer src="/config/se-lounge.js?v=20270103a"></script>
+<script defer src="/config/se-grandopen.js?v=20270103a"></script>
 <script defer src="/config/se-comments.js?v=20270101b"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
 <!-- 2027-01-02 · 🌌 다차원 포털 교차연동 — /logo/ 에서 건너온 손님(?from=logo)에게만 포털 도착 카드 · 라운지 링크에 ?from=crystal 자동 부착 -->

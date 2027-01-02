@@ -88,7 +88,7 @@
 
   /* ── 마스터 SVG 원문 (crystal/se-logo.svg 와 같은 내용 — 실시간 재채색용) ── */
   var MASTER_SVG = null;
-  var MASTER_URL = '/crystal/se-logo.svg';
+  var MASTER_URL = '/crystal/se-logo.svg?v=20270103a';
 
   function fetchMaster(cb) {
     if (MASTER_SVG) { cb(MASTER_SVG); return; }

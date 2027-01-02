@@ -512,7 +512,7 @@
     var vh = window.innerHeight || document.documentElement.clientHeight || 800;
     var vw = window.innerWidth || 390;
     var off = 16;
-    var sel = '.ft,[class*="paybar"],[class*="payhint"],[class*="vipbar"],[class*="brandbar"],[class*="ambbar"],[class*="composer"],[class*="bottom-bar"],[class*="bottombar"]';
+    var sel = '.ft,[class*="paybar"],[class*="payhint"],[class*="vipbar"],[class*="brandbar"],[class*="ambbar"],[class*="composer"],[class*="bottom-bar"],[class*="bottombar"],[class*="mkbar"]';
     var list = document.querySelectorAll(sel);
     for (var i = 0; i < list.length; i++) {
       var el = list[i], cs;
@@ -537,6 +537,26 @@
         }
       }
     } catch (eTry) {}
+    /* 2027-01-03 — /logo/ 샘플 탭(.stab)·하단 버튼(.mkbar)·링크허브 타일(.hrow)을 구슬이 1px도 가리지 않게 그 위로 올림 (겹치지 않을 때까지 반복) */
+    try {
+      var lowBtns = document.querySelectorAll('.stab, .sample-tabs, .mkbar, .hrow');
+      for (var it = 0; it < 6; it++) {
+        var moved = false;
+        var bt = vh - off - 40, bb = vh - off;
+        for (var k = 0; k < lowBtns.length; k++) {
+          var lb = lowBtns[k], lcs;
+          try { lcs = getComputedStyle(lb); } catch (eL) { continue; }
+          if (lcs.display === 'none' || lcs.visibility === 'hidden' || lcs.opacity === '0') continue;
+          var lr = lb.getBoundingClientRect();
+          if (lr.height < 24 || lr.width < 24) continue;
+          if (lr.left < vw - 12 && lr.right > vw - 52 && lr.top < bb && lr.bottom > bt) {
+            var nOff = Math.round(vh - lr.top + 10);
+            if (nOff > off) { off = nOff; moved = true; }
+          }
+        }
+        if (!moved) break;
+      }
+    } catch (eLb) {}
     return Math.round(off);
   }
   function applyBeadBottom() {
