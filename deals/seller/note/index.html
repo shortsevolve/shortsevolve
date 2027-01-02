@@ -206,7 +206,6 @@
   .pbtn:active{transform:translateY(1px);}
   .pbtn:disabled{opacity:.55;}
   .pnote{margin:0; font-size:13.5px; color:var(--mut); line-height:1.6; word-break:break-all;}
-  #friendTicket{border-color:var(--gold-line); box-shadow:0 10px 26px rgba(194,154,59,.16);}
 
   /* ⚠️ 스팸 차단 안전 가이드 · 오늘 발송 카운터 · 안전 한도에 닿았을 때만 버튼 잠금 (2026-12-28) */
   .sgbox{margin-top:14px; padding:16px 15px; border-radius:18px; background:linear-gradient(135deg, var(--gold-soft), transparent 70%), var(--card); border:1px solid var(--gold-line); box-shadow:var(--shadow-card);}
@@ -459,7 +458,7 @@
   </div>
 
   <main id="panes">
-    <!-- 1. 📤 상품 발사대 — 2027-01-01 개편: 상품 4종(복사 버튼) 최상단 → 쓰는 법 → 내 수수료 → 거절 대응 5문 5답 → 초대 티켓 → 스팸 가이드 → 상담 테이블 -->
+    <!-- 1. 📤 상품 발사대 — 2027-01-01 개편: 상품 4종(복사 버튼) 최상단 → 쓰는 법 → 내 수수료 → 거절 대응 5문 5답 → 스팸 가이드 → 상담 테이블 -->
     <section class="pane is-on" id="t1" role="tabpanel">
       <div id="prodList"></div>
 
@@ -493,20 +492,6 @@
         <div class="faqlist" id="faqList"></div>
       </details>
 
-      <!-- 🎉 2027 새해 그랜드 오픈 — 지인 초대 암호 에볼브 톡 1개월 무료 + 신상 3종 정식 유료 (2027-01-01 정비 · 영업 수첩 전용 / 공개 홈페이지 비노출) -->
-      <div class="card friendticket" id="friendTicket">
-        <p class="kick">🎉 2027 새해 그랜드 오픈 · 에볼브 톡 1개월 무료 체험(지인 초대 암호)</p>
-        <h2>🎉 신상 3종 정식 유료 + 에볼브 톡 1개월 무료 — 지인 초대 암호 한 마디면 끝</h2>
-        <p class="lead">지인에게 <b>지인 초대 암호</b>만 전하면 <b>에볼브 톡 1개월 무료 체험</b>이 열립니다(자동 결제 없음 · 카드 등록 없음). 크리스탈 완전체 11,000원 · 전용 로고 + 5초 모션 로고 11,000원 · 에볼브 톡 월 10,780원(모두 부가세 포함 결제 총액) — 미리보기 무료, 선착순 100명 · 1월 7일까지.</p>
-        <div class="pcard" style="border-color:var(--gold-line);">
-          <div class="pbtns">
-            <button type="button" class="pbtn primary" data-act="frcopy" id="frCopyBtn">📋 초대 문구 + 링크 + 암호 한 번에 복사</button>
-            <button type="button" class="pbtn" data-act="frshare" id="frShareBtn">💬 카톡·문자·이메일로 바로 보내기</button>
-            <a class="pbtn" data-act="fremail" id="frMailBtn" href="mailto:?subject=2027%20%EC%83%88%ED%95%B4%20%EA%B7%B8%EB%9E%9C%EB%93%9C%20%EC%98%A4%ED%94%88%20%EC%B4%88%EB%8C%80">📧 이메일로 보내기</a>
-          </div>
-          <p class="pnote">👉 https://shortsevolve.com/friends/ · 지인 초대 암호 · 🎁 에볼브 톡 1개월 무료 체험은 기간 없이 계속 · 메일 앱이 안 열리면 [📋 한 번에 복사]로 붙여넣으세요.</p>
-        </div>
-      </div>
 
       <!-- ⚠️ 스팸 안전 가이드 · 오늘 발송 카운터 (2026-12-28) -->
       <div class="sgbox" id="spamGuard" role="note" aria-label="스팸 차단 안전 수량 안내">
@@ -765,35 +750,6 @@
     var h = url.indexOf('#'), base = h > -1 ? url.slice(0, h) : url, frag = h > -1 ? url.slice(h) : '';
     return base + (base.indexOf('?') > -1 ? '&' : '?') + 'ref=' + encodeURIComponent(code) + frag;
   }
-  /* ── 🎉 2027 새해 그랜드 오픈 — 지인 초대 암호 에볼브 톡 1개월 무료 + 신상 3종 정식 유료 (영업 수첩 전용) ── */
-  var FRIEND_TICKET_URL = 'https://shortsevolve.com/friends/';
-  var FRIEND_TICKET_SUBJECT = '🎉 2027 새해 그랜드 오픈 — 쇼츠 에볼브 신상 3종 정식 유료 · 에볼브 톡 1개월 무료(지인 초대 암호)';
-  var FRIEND_TICKET_TEXT = '🎉 2027 새해 그랜드 오픈! 쇼츠 에볼브 신상 3종이 정식 유료로 열렸어요 — 크리스탈 완전체 11,000원 · 전용 로고+5초 모션 로고 11,000원 · 에볼브 톡 월 10,780원(모두 부가세 포함 결제 총액), 미리보기는 무료입니다. 에볼브 톡 1개월 무료 체험은 아래 링크에서 지인 초대 암호만 입력하면 기간 없이 시작됩니다 😊 \n👉 ' + FRIEND_TICKET_URL;
-  function friendTicketAct(act, elx, ev){
-    if (act === 'frcopy') { copyText(FRIEND_TICKET_TEXT); toast('🎁 초대 문구·링크·암호를 복사했습니다 ✓'); return; }
-    if (act === 'frshare') {
-      if (smsLocked()) { toast(SPAM_LOCK_MSG); return; }
-      bumpSend('sms');
-      if (navigator.share) {
-        navigator.share({ title: FRIEND_TICKET_SUBJECT, text: FRIEND_TICKET_TEXT }).then(function(){ toast('공유 창으로 보냈습니다 ✓'); }).catch(function(err){
-          if (err && err.name === 'AbortError') return;
-          copyText(FRIEND_TICKET_TEXT); toast('카톡·문자에 붙여넣을 문구를 복사했습니다 ✓');
-        });
-      } else {
-        copyText(FRIEND_TICKET_TEXT); toast('카톡·문자에 붙여넣을 문구를 복사했습니다 ✓');
-      }
-      return;
-    }
-    if (act === 'fremail') {
-      if (emailLocked()) { ev.preventDefault(); toast(SPAM_LOCK_MSG); return; }
-      var se = bumpSend('email');
-      toast('📧 메일 앱을 엽니다 ✓ 이메일 ' + se.email + '/' + SEND_LIMIT.email + '건');
-    }
-  }
-  (function initFriendTicketMail(){
-    var a = $('frMailBtn'); if (!a) return;
-    a.setAttribute('href', 'mailto:?subject=' + encodeURIComponent(FRIEND_TICKET_SUBJECT) + '&body=' + encodeURIComponent(FRIEND_TICKET_TEXT.replace(/\n/g, '\r\n')));
-  })();
   function shareText(p, code){
     return p.text + '\n👉 상품 보기: ' + withRef(p.view, code) + '\n🛒 바로 구매(스마트스토어): ' + p.buy + '\n🌐 해외 결제(' + p.gpayName + '): ' + p.gpay + '\n(결제 시 추천인 칸에 "' + code + '" 적어 주세요!)';
   }
@@ -849,9 +805,9 @@
       which.hidden = !parts.length;
       which.textContent = parts.length ? parts.join(' · ') + ' — 해당 버튼은 내일 자정에 다시 열립니다.' : '';
     }
-    var smsBtns = document.querySelectorAll('#prodList [data-act="share"], #friendTicket [data-act="frshare"]');
+    var smsBtns = document.querySelectorAll('#prodList [data-act="share"]');
     for (var i = 0; i < smsBtns.length; i++) setLockedStatus(smsBtns[i], smsL);
-    var mailBtns = document.querySelectorAll('#prodList [data-act="email"], #prodList [data-act="emailcopy"], #friendTicket [data-act="fremail"]');
+    var mailBtns = document.querySelectorAll('#prodList [data-act="email"], #prodList [data-act="emailcopy"]');
     for (var j = 0; j < mailBtns.length; j++) setLockedStatus(mailBtns[j], mailL);
   }
   function bumpSend(kind){
@@ -915,7 +871,7 @@
   var instClose = $('instClose'); if (instClose) instClose.addEventListener('click', closeInstGuide);
   var instGuide = $('instGuide'); if (instGuide) instGuide.addEventListener('click', function(ev){ if (ev.target === instGuide) closeInstGuide(); });
   document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' || ev.key === 'Esc') closeInstGuide(); });
-  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('/deals/seller/note/sw.js', { scope: '/deals/seller/note/' }).catch(function(){}); } catch(e){} }
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('/deals/seller/note/sw.js?v=20270102a', { scope: '/deals/seller/note/' }).catch(function(){}); } catch(e){} }
 
   /* ── PIN 해시 (PBKDF2-SHA256 · 이 폰에서만) ── */
   function b64FromBytes(u8){ var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
@@ -1291,7 +1247,6 @@
     var act = t.getAttribute('data-act'); var pid = t.getAttribute('data-pid');
     if (!profile) return;
     if (act === 'faqcopy') { var fq = findFaq(t.getAttribute('data-faq')); if (fq) { copyText(fq.copy); toast('📋 고객 답장 문구를 복사했습니다 ✓'); } return; }
-    if (act === 'frcopy' || act === 'frshare' || act === 'fremail') { friendTicketAct(act, t, ev); return; }
     var p = findProduct(pid); if (!p) return;
     if (act === 'share') {
       if (smsLocked()) { toast(SPAM_LOCK_MSG); return; }

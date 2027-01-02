@@ -11,7 +11,7 @@
 </script>
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-friend.js?v=20270101a"></script>
-<script src="/config/se-codeword.js?v=20270102a"></script>
+<script src="/config/se-codeword.js?v=20270102b"></script>
 <script src="/config/se-funnel.js?v=20270101a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101b">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270102c"></script>
+<script src="/crystal/crystal-i18n.js?v=20270102d"></script>
 <script src="/crystal/crystal-wizard-i18n.js?v=20270102b"></script>
 <script>
 /* PWA — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록 버전을 붙인 서비스 워커를 등록 */
@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270102g', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270102h', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -752,6 +752,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .cr-cases-ask{ margin:10px 0 0; padding:10px; border-radius:14px; border:1px dashed var(--r-line2); background:var(--r-bg); }
   .cr-cases-ask-q{ margin:0 0 8px; font-size:12px; line-height:1.5; font-weight:750; color:var(--r-ink); word-break:keep-all; }
   .cr-cases-count{ margin:8px 0 0; font-size:11px; line-height:1.45; font-weight:750; color:var(--r-muted); text-align:center; word-break:keep-all; }
+  .cr-cases-count:empty{ display:none; }
   .cr-cases-note{ margin:9px 2px 0; font-size:10px; line-height:1.45; font-weight:650; color:var(--r-muted); text-align:center; word-break:keep-all; }
   .circ-wrap{ display:flex; flex-direction:column; align-items:center; gap:4px; width:100%; margin:4px 0 0; padding:0 4px; }
   .circ-badge{ display:inline-flex; align-items:center; justify-content:center; max-width:100%; min-height:40px; padding:8px 16px; border-radius:999px; border:1.5px dashed var(--sap); background:var(--r-tint); color:var(--sap-deep); font-size:12.5px; font-weight:850; line-height:1.25; text-decoration:none; text-align:center; word-break:keep-all; }
@@ -1659,7 +1660,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
       <div class="cr-cases-ask">
         <p class="cr-cases-ask-q" data-i18n="showAsk"></p>
         <a class="cr-case-btn" id="crCaseAsk" href="#crComments" data-i18n="showAskCta"></a>
-        <p class="cr-cases-count" id="crCaseCount" role="status" aria-live="polite" data-i18n="showCount0"></p>
+        <p class="cr-cases-count" id="crCaseCount" role="status" aria-live="polite" hidden></p>
       </div>
       <p class="cr-cases-note" data-i18n="showNote"></p>
     </section>
@@ -4423,12 +4424,13 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
     openCodeSheet();
   }
 
-  /* ── 사례·댓글 수 ── */
+  /* ── 사례·댓글 수 — 첫 댓글(1건 이상)일 때만 노출, 0건이면 숨김 (#160306) ── */
   function paintCrCount() {
     var el = $('crCaseCount'); if (!el) return;
+    if (!(crCount > 0)) { el.hidden = true; el.textContent = ''; return; }
     var d = t();
-    var txt = crCount > 0 ? String(d.showCount || '{n}').replace('{n}', String(crCount)) : (d.showCount0 || '');
-    el.textContent = txt || '아직 댓글 0개 — 첫 번째로 업종을 남겨 주세요';
+    el.textContent = String(d.showCount || '{n}').replace('{n}', String(crCount));
+    el.hidden = false;
   }
 
   /* ── 이벤트 ── */

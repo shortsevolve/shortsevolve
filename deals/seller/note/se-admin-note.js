@@ -362,7 +362,7 @@
   var CTL_BASE = 'https://shortsevolve.com';
   var CTL_GROUPS = [
     { id: 'seller', label: '📤 셀러', name: '셀러', links: [['📒 내 영업 수첩', '/deals/seller/note/'], ['📤 파트너 프로그램', '/deals/seller/']] },
-    { id: 'ambassador', label: '🎟️ 앰배서더', name: '앰배서더', links: [['🎁 「친구」 릴레이', '/friends/'], ['📤 파트너 프로그램', '/deals/seller/']] },
+    { id: 'ambassador', label: '🎟️ 앰배서더', name: '앰배서더', links: [['🎁 프렌즈 라운지', '/friends/'], ['📤 파트너 프로그램', '/deals/seller/']] },
     { id: 'creator', label: '🎬 크리에이터', name: '크리에이터', links: [['📤 파트너 신청', '/deals/seller/'], ['💎 크리스탈 완전체', '/crystal/'], ['💬 에볼브 톡', '/talk/']] }
   ];
   function ctlGroupDef(id) { for (var i = 0; i < CTL_GROUPS.length; i++) if (CTL_GROUPS[i].id === id) return CTL_GROUPS[i]; return CTL_GROUPS[0]; }
