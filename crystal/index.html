@@ -1285,14 +1285,12 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
   .card-scope.fsx.hero-fs[data-ctheme="cream"], .card-scope.fsx.hero-fs[data-ctheme="pink"], .card-scope.fsx.hero-fs[data-ctheme="light"]{ --fs-id-scrim: rgba(255,252,244,.82); --fs-id-scrim2: rgba(255,252,244,.5); --fs-tx-sh: rgba(255,255,255,.55); --fs-tx-sh2: rgba(255,255,255,.65); }
   /* 2027-01-03 · #160764 — 회장님 확정: 「한유진 뒤 은은한 1겹 띠」와 Hero 유리 디자인은 32267 그대로 유지(벗기지 않음). 맨 아래 #heroBar 띠만 삭제 */
   /* 2027-01-03 · #160687 — Hero 링크허브도 같은 크리스탈 투명 유리 톤(흰 백색 상자 0) · 채널 아이콘 색은 그대로 */
-  .hero .card-stagebg .hub{ background: linear-gradient(150deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 46%, rgba(255,255,255,.10) 100%); border:1px solid rgba(255,255,255,.24); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
-  .hero .card-stagebg .hub .hrow{ background: rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); color:#F5FAFF; }
-  .hero .card-stagebg .hub .h-title{ color:#F5FAFF; }
-  .hero .card-stagebg .hub .hub-k{ color: rgba(226,238,255,.86); }
-  .hero .card-stagebg .hub .hgo{ color:#E6F0FF; opacity:.8; }
-  .hero .card-stagebg .hub .hub-dot{ background:#8FD8FF; box-shadow:0 0 10px rgba(143,216,255,.7); }
-  /* 15개국어 링크 이름이 잘리지 않게 — 말줄임(…) 대신 두 줄까지 자동 줄바꿈 */
-  .hero .hub .h-title{ white-space:normal; overflow:visible; text-overflow:clip; word-break:keep-all; overflow-wrap:anywhere; line-height:1.18; }
+  .card-stagebg .hub{ background: linear-gradient(150deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 46%, rgba(255,255,255,.10) 100%); border:1px solid rgba(255,255,255,.24); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .card-stagebg .hub .hrow{ background: rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); color:#F5FAFF; }
+  .card-stagebg .hub .h-title{ color:#F5FAFF; white-space:normal; overflow:visible; text-overflow:clip; word-break:keep-all; overflow-wrap:anywhere; line-height:1.18; }
+  .card-stagebg .hub .hub-k{ color: rgba(226,238,255,.86); }
+  .card-stagebg .hub .hgo{ color:#E6F0FF; opacity:.8; }
+  .card-stagebg .hub .hub-dot{ background:#8FD8FF; box-shadow:0 0 10px rgba(143,216,255,.7); }
   .hero .hub .htx{ justify-content:center; }
   /* 밝은 테마(크림·핑크·라이트)에서는 어두운 글자로 */
   .card-stagebg[data-ctheme="cream"] .hub, .card-stagebg[data-ctheme="pink"] .hub, .card-stagebg[data-ctheme="light"] .hub{ background: rgba(255,255,255,.34); border-color: rgba(255,255,255,.6); }
