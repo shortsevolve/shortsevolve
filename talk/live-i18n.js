@@ -302,7 +302,7 @@
     ko: {
       pageTitle: "에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅", h1: "에볼브 톡 — 15개국어 실시간 AI 통번역 1:1 채팅", payOverseas: "🌍 해외 고객 · PayPal(USD) 결제 문의: shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI 응답 중', ownerMode: '👤 사장님 응답 중', ownerWait: '⏳ 사장님 연결 요청 중',
-      guestWelcomeAi: '🤖 AI 상담원이 답하고 있어요. 15개국어로 편하게 물어보세요.',
+      guestWelcomeAi: '15개국어로 편하게 물어보세요. 24시간 실시간 상담 중입니다.',
       guestHandoff: '⏳ 사장님께 연결을 요청했어요. 잠시만 기다려 주세요.',
       aiTyping: 'AI가 답하는 중…', aiFail: 'AI 응대를 불러오지 못했어요. 직접 답장해 주세요.',
       aiLimit: '이번 달 AI 응대 한도를 다 썼어요. 직접 답장해 주세요.',
@@ -330,7 +330,7 @@
     en: {
       pageTitle: "Evolve Talk — 15-Language Real-Time AI Translation 1:1 Chat", h1: "Evolve Talk — 15-Language Real-Time AI Translation 1:1 Chat", payOverseas: "🌍 Overseas customers · PayPal (USD) payment inquiries: shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI is replying', ownerMode: '👤 Owner is replying', ownerWait: '⏳ Requesting the owner…',
-      guestWelcomeAi: '🤖 The AI assistant is answering. Ask in any of 15 languages.',
+      guestWelcomeAi: 'Ask in any of 15 languages — 24/7 live sales chat is ready.',
       guestHandoff: '⏳ We’ve asked the owner to join. Please wait a moment.',
       aiTyping: 'AI is typing…', aiFail: 'The AI reply failed. Please reply directly.',
       aiLimit: 'Monthly AI replies are used up. Please reply directly.',
@@ -355,7 +355,7 @@
     ja: {
       pageTitle: "エボルブ・トーク — 15言語リアルタイムAI通訳 1:1チャット", h1: "エボルブ・トーク — 15言語リアルタイムAI通訳 1:1チャット", payOverseas: "🌍 海外のお客様 · PayPal（USD）決済のお問い合わせ: shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI 応答中', ownerMode: '👤 オーナー応答中', ownerWait: '⏳ オーナーに接続を依頼中',
-      guestWelcomeAi: '🤖 AIスタッフが応答中です。15言語でお気軽にどうぞ。',
+      guestWelcomeAi: '15言語でお気軽にどうぞ。24時間リアルタイムで対応中です。',
       guestHandoff: '⏳ オーナーに接続を依頼しました。少しお待ちください。',
       aiTyping: 'AIが入力中…', modeToOwner: '👤 オーナーが直接返信を始めました。', modeToAi: '🤖 AIの自動応答が再開しました。',
       listen: '🔊 聞く', autoReadOn: '🔊 自動読み上げ ON', autoReadOff: '🔇 自動読み上げ OFF',
@@ -376,7 +376,7 @@
     zh: {
       pageTitle: "Evolve Talk — 15种语言实时AI翻译 1:1 聊天", h1: "Evolve Talk — 15种语言实时AI翻译 1:1 聊天", payOverseas: "🌍 海外客户 · PayPal(USD) 支付咨询: shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI 客服回复中', ownerMode: '👤 老板回复中', ownerWait: '⏳ 正在请求老板接入',
-      guestWelcomeAi: '🤖 AI 客服正在回复。请用 15 种语言随时提问。',
+      guestWelcomeAi: '请用 15 种语言随时提问。24 小时实时在线回复。',
       guestHandoff: '⏳ 已请求老板接入，请稍等片刻。',
       aiTyping: 'AI 正在输入…', modeToOwner: '👤 老板已开始直接回复。', modeToAi: '🤖 AI 自动回复已恢复。',
       listen: '🔊 收听', autoReadOn: '🔊 自动朗读 ON', autoReadOff: '🔇 自动朗读 OFF',
@@ -397,7 +397,7 @@
     es: {
       pageTitle: "Evolve Talk — Chat 1:1 con traducción en tiempo real por IA en 15 idiomas", h1: "Evolve Talk — Chat 1:1 con traducción en tiempo real por IA en 15 idiomas", payOverseas: "🌍 Clientes internacionales · Consultas de pago con PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 La IA está respondiendo', ownerMode: '👤 El dueño está respondiendo', ownerWait: '⏳ Solicitando conexión con el dueño…',
-      guestWelcomeAi: '🤖 El asistente de IA está respondiendo. Pregunta en cualquiera de los 15 idiomas.',
+      guestWelcomeAi: 'Pregunta en cualquiera de los 15 idiomas. Atención en tiempo real 24 horas al día.',
       guestHandoff: '⏳ Hemos pedido al dueño que se una. Espera un momento.',
       aiTyping: 'La IA está escribiendo…', modeToOwner: '👤 El propietario ha tomado el chat.', modeToAi: '🤖 El asistente de IA ha retomado la conversación.',
       listen: '🔊 Escuchar', autoReadOn: '🔊 Lectura automática ON', autoReadOff: '🔇 Lectura automática OFF',
@@ -418,7 +418,7 @@
     fr: {
       pageTitle: "Evolve Talk — Chat 1:1 avec traduction IA en temps réel en 15 langues", h1: "Evolve Talk — Chat 1:1 avec traduction IA en temps réel en 15 langues", payOverseas: "🌍 Clients à l'étranger · Demandes de paiement PayPal (USD) : shortsevolve.ai@gmail.com",
       aiMode: '🤖 IA en train de répondre', ownerMode: '👤 Le propriétaire répond', ownerWait: '⏳ Demande de connexion au propriétaire…',
-      guestWelcomeAi: '🤖 L’assistant IA répond. Posez votre question dans l’une des 15 langues.',
+      guestWelcomeAi: 'Posez votre question dans l’une des 15 langues. Réponse en direct 24h/24.',
       guestHandoff: '⏳ Nous avons demandé au propriétaire de rejoindre. Merci de patienter un instant.',
       aiTyping: 'L\'IA écrit…', modeToOwner: '👤 Le responsable a pris le relais.', modeToAi: '🤖 L\'assistant IA a repris la conversation.',
       listen: '🔊 Écouter', autoReadOn: '🔊 Lecture auto ON', autoReadOff: '🔇 Lecture auto OFF',
@@ -439,7 +439,7 @@
     hi: {
       pageTitle: "Evolve Talk — 15 भाषाओं में रीयल-टाइम AI अनुवाद 1:1 चैट", h1: "Evolve Talk — 15 भाषाओं में रीयल-टाइम AI अनुवाद 1:1 चैट", payOverseas: "🌍 विदेशी ग्राहक · PayPal (USD) भुगतान पूछताछ: shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI उत्तर दे रहा है', ownerMode: '👤 मालिक उत्तर दे रहे हैं', ownerWait: '⏳ मालिक से जुड़ने का अनुरोध…',
-      guestWelcomeAi: '🤖 AI सहायक उत्तर दे रहा है। 15 भाषाओं में बेझिझक पूछें।',
+      guestWelcomeAi: '15 भाषाओं में बेझिझक पूछें। 24 घंटे रीयल-टाइम में जवाब मिल रहा है।',
       guestHandoff: '⏳ हमने मालिक से जुड़ने का अनुरोध किया है। कृपया थोड़ा इंतज़ार करें।',
       aiTyping: 'AI लिख रहा है…', modeToOwner: '👤 मालिक ने सीधे जवाब देना शुरू किया।', modeToAi: '🤖 AI सहायक ने फिर से जवाब देना शुरू किया।',
       listen: '🔊 सुनें', autoReadOn: '🔊 ऑटो-रीड ON', autoReadOff: '🔇 ऑटो-रीड OFF',
@@ -460,7 +460,7 @@
     de: {
       pageTitle: "Evolve Talk — 15-Sprachen-Echtzeit-KI-Übersetzung im 1:1-Chat", h1: "Evolve Talk — 15-Sprachen-Echtzeit-KI-Übersetzung im 1:1-Chat", payOverseas: "🌍 Internationale Kunden · PayPal(USD)-Zahlungsanfragen: shortsevolve.ai@gmail.com",
       aiMode: '🤖 KI antwortet', ownerMode: '👤 Inhaber antwortet', ownerWait: '⏳ Verbindung zum Inhaber wird angefragt…',
-      guestWelcomeAi: '🤖 Der KI-Assistent antwortet. Frag gern in einer der 15 Sprachen.',
+      guestWelcomeAi: 'Frag gern in einer der 15 Sprachen. Rund um die Uhr live für dich da.',
       guestHandoff: '⏳ Wir haben den Inhaber gebeten beizutreten. Bitte einen Moment Geduld.',
       aiTyping: 'KI schreibt…', modeToOwner: '👤 Der Inhaber hat den Chat übernommen.', modeToAi: '🤖 Der KI-Assistent antwortet wieder.',
       listen: '🔊 Anhören', autoReadOn: '🔊 Vorlesen AN', autoReadOff: '🔇 Vorlesen AUS',
@@ -481,7 +481,7 @@
     ar: {
       pageTitle: "Evolve Talk — دردشة 1:1 بترجمة فورية بالذكاء الاصطناعي بـ15 لغة", h1: "Evolve Talk — دردشة 1:1 بترجمة فورية بالذكاء الاصطناعي بـ15 لغة", payOverseas: "🌍 العملاء الدوليون · استفسارات الدفع عبر PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 الذكاء الاصطناعي يرد', ownerMode: '👤 صاحب المتجر يرد', ownerWait: '⏳ طلب الاتصال بصاحب المتجر…',
-      guestWelcomeAi: '🤖 مساعد الذكاء الاصطناعي يرد. اسأل بأي من اللغات الـ15.',
+      guestWelcomeAi: 'اسأل بأي من اللغات الـ15. نجيبك على مدار الساعة فورًا.',
       guestHandoff: '⏳ طلبنا من صاحب المتجر الانضمام. يرجى الانتظار قليلًا.',
       aiTyping: 'الذكاء الاصطناعي يكتب…', modeToOwner: '👤 بدأ صاحب المتجر بالرد مباشرة.', modeToAi: '🤖 استأنف مساعد الذكاء الاصطناعي الرد.',
       listen: '🔊 استمع', autoReadOn: '🔊 قراءة تلقائية ON', autoReadOff: '🔇 قراءة تلقائية OFF',
@@ -502,7 +502,7 @@
     pt: {
       pageTitle: "Evolve Talk — Chat 1:1 com tradução por IA em tempo real em 15 idiomas", h1: "Evolve Talk — Chat 1:1 com tradução por IA em tempo real em 15 idiomas", payOverseas: "🌍 Clientes internacionais · Dúvidas de pagamento via PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 A IA está respondendo', ownerMode: '👤 O dono está respondendo', ownerWait: '⏳ Solicitando conexão com o dono…',
-      guestWelcomeAi: '🤖 O assistente de IA está respondendo. Pergunte em qualquer um dos 15 idiomas.',
+      guestWelcomeAi: 'Pergunte em qualquer um dos 15 idiomas. Atendimento ao vivo 24 horas por dia.',
       guestHandoff: '⏳ Pedimos ao dono que entre. Aguarde um instante.',
       aiTyping: 'A IA está digitando…', modeToOwner: '👤 O proprietário assumiu a conversa.', modeToAi: '🤖 O assistente de IA voltou a responder.',
       listen: '🔊 Ouvir', autoReadOn: '🔊 Leitura automática ON', autoReadOff: '🔇 Leitura automática OFF',
@@ -523,7 +523,7 @@
     it: {
       pageTitle: "Evolve Talk — Chat 1:1 con traduzione IA in tempo reale in 15 lingue", h1: "Evolve Talk — Chat 1:1 con traduzione IA in tempo reale in 15 lingue", payOverseas: "🌍 Clienti internazionali · Richieste di pagamento PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 L’IA sta rispondendo', ownerMode: '👤 Il titolare sta rispondendo', ownerWait: '⏳ Richiesta di connessione al titolare…',
-      guestWelcomeAi: '🤖 L’assistente IA sta rispondendo. Chiedi in una delle 15 lingue.',
+      guestWelcomeAi: 'Chiedi in una delle 15 lingue. Risposta in diretta 24 ore su 24.',
       guestHandoff: '⏳ Abbiamo chiesto al titolare di unirsi. Attendi un momento.',
       aiTyping: 'L\'IA sta scrivendo…', modeToOwner: '👤 Il titolare ha preso in mano la chat.', modeToAi: '🤖 L\'assistente IA ha ripreso a rispondere.',
       listen: '🔊 Ascolta', autoReadOn: '🔊 Lettura automatica ON', autoReadOff: '🔇 Lettura automatica OFF',
@@ -544,7 +544,7 @@
     th: {
       pageTitle: "Evolve Talk — แชทแปลภาษา AI แบบเรียลไทม์ 1:1 ใน 15 ภาษา", h1: "Evolve Talk — แชทแปลภาษา AI แบบเรียลไทม์ 1:1 ใน 15 ภาษา", payOverseas: "🌍 ลูกค้าต่างประเทศ · สอบถามการชำระเงินผ่าน PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI กำลังตอบ', ownerMode: '👤 เจ้าของร้านกำลังตอบ', ownerWait: '⏳ กำลังขอเชื่อมต่อเจ้าของร้าน…',
-      guestWelcomeAi: '🤖 ผู้ช่วย AI กำลังตอบ ถามได้ใน 15 ภาษา',
+      guestWelcomeAi: 'ถามได้ใน 15 ภาษา ตอบแบบเรียลไทม์ตลอด 24 ชั่วโมง',
       guestHandoff: '⏳ เราได้ขอให้เจ้าของร้านเข้าร่วมแล้ว โปรดรอสักครู่',
       aiTyping: 'AI กำลังพิมพ์…', modeToOwner: '👤 เจ้าของร้านเริ่มตอบเองแล้ว', modeToAi: '🤖 ผู้ช่วย AI กลับมาตอบแล้ว',
       listen: '🔊 ฟัง', autoReadOn: '🔊 อ่านอัตโนมัติ ON', autoReadOff: '🔇 อ่านอัตโนมัติ OFF',
@@ -565,7 +565,7 @@
     id: {
       pageTitle: "Evolve Talk — Chat 1:1 terjemahan AI langsung dalam 15 bahasa", h1: "Evolve Talk — Chat 1:1 terjemahan AI langsung dalam 15 bahasa", payOverseas: "🌍 Pelanggan internasional · Pertanyaan pembayaran PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI sedang menjawab', ownerMode: '👤 Pemilik sedang menjawab', ownerWait: '⏳ Meminta pemilik bergabung…',
-      guestWelcomeAi: '🤖 Asisten AI sedang menjawab. Tanya dalam 15 bahasa.',
+      guestWelcomeAi: 'Tanya dalam 15 bahasa. Balasan langsung 24 jam setiap hari.',
       guestHandoff: '⏳ Kami sudah meminta pemilik bergabung. Mohon tunggu sebentar.',
       aiTyping: 'AI sedang mengetik…', modeToOwner: '👤 Pemilik mulai membalas langsung.', modeToAi: '🤖 Asisten AI kembali menjawab.',
       listen: '🔊 Dengarkan', autoReadOn: '🔊 Baca otomatis ON', autoReadOff: '🔇 Baca otomatis OFF',
@@ -586,7 +586,7 @@
     vi: {
       pageTitle: "Evolve Talk — Chat 1:1 dịch AI thời gian thực bằng 15 ngôn ngữ", h1: "Evolve Talk — Chat 1:1 dịch AI thời gian thực bằng 15 ngôn ngữ", payOverseas: "🌍 Khách hàng quốc tế · Hỏi về thanh toán PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI đang trả lời', ownerMode: '👤 Chủ cửa hàng đang trả lời', ownerWait: '⏳ Đang yêu cầu chủ cửa hàng kết nối…',
-      guestWelcomeAi: '🤖 Trợ lý AI đang trả lời. Hỏi bằng bất kỳ ngôn ngữ nào trong 15 ngôn ngữ.',
+      guestWelcomeAi: 'Hỏi bằng bất kỳ ngôn ngữ nào trong 15 ngôn ngữ. Trò chuyện trực tiếp 24/7.',
       guestHandoff: '⏳ Chúng tôi đã mời chủ cửa hàng tham gia. Vui lòng chờ một chút.',
       aiTyping: 'AI đang nhập…', modeToOwner: '👤 Chủ cửa hàng đã bắt đầu trả lời trực tiếp.', modeToAi: '🤖 Trợ lý AI đã tiếp tục trả lời.',
       listen: '🔊 Nghe', autoReadOn: '🔊 Tự động đọc ON', autoReadOff: '🔇 Tự động đọc OFF',
@@ -607,7 +607,7 @@
     nl: {
       pageTitle: "Evolve Talk — 1:1-chat met realtime AI-vertaling in 15 talen", h1: "Evolve Talk — 1:1-chat met realtime AI-vertaling in 15 talen", payOverseas: "🌍 Internationale klanten · Vragen over betaling via PayPal (USD): shortsevolve.ai@gmail.com",
       aiMode: '🤖 AI antwoordt', ownerMode: '👤 Eigenaar antwoordt', ownerWait: '⏳ Verbinding met eigenaar gevraagd…',
-      guestWelcomeAi: '🤖 De AI-assistent antwoordt. Vraag gerust in een van de 15 talen.',
+      guestWelcomeAi: 'Vraag gerust in een van de 15 talen. 24/7 live te woord gestaan.',
       guestHandoff: '⏳ We hebben de eigenaar gevraagd aan te sluiten. Even geduld.',
       aiTyping: 'AI typt…', modeToOwner: '👤 De eigenaar neemt het gesprek over.', modeToAi: '🤖 De AI-assistent is weer actief.',
       listen: '🔊 Luisteren', autoReadOn: '🔊 Automatisch voorlezen AAN', autoReadOff: '🔇 Automatisch voorlezen UIT',
@@ -1070,7 +1070,7 @@
   for (var pnk in PRICENOTE) { if (!Object.prototype.hasOwnProperty.call(PRICENOTE, pnk)) continue; E[pnk] = E[pnk] || {}; E[pnk].cmpPriceNote = PRICENOTE[pnk]; }
   var LFB = {"ko":"쇼츠 에볼브 · 대표 장시헌 · 사업자등록번호 601-03-37655 · 주소 서울특별시 송파구 중대로 80, 2층 (문정동, 롯데마트 송파점) · 연락처 010-3358-0158 (+82-10-3358-0158) · shortsevolve.ai@gmail.com · 문의 응답 보통 24시간 이내","en":"SHORTS EVOLVE · Representative Siheon Jang · Business Registration No. 601-03-37655 · Address 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · Tel +82-10-3358-0158 · shortsevolve.ai@gmail.com · We usually reply within 24 hours","ja":"SHORTS EVOLVE · 代表 チャン・シホン（Siheon Jang） · 事業者登録番号 601-03-37655 · 住所 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · 連絡先 +82-10-3358-0158 · shortsevolve.ai@gmail.com · お問い合わせの返信は通常24時間以内","zh":"SHORTS EVOLVE · 法定代表人 张时宪（Siheon Jang） · 营业执照号 601-03-37655 · 地址 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · 联系电话 +82-10-3358-0158 · shortsevolve.ai@gmail.com · 咨询通常24小时内回复","es":"SHORTS EVOLVE · Representante Siheon Jang · N.º de registro comercial 601-03-37655 · Dirección 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · Teléfono +82-10-3358-0158 · shortsevolve.ai@gmail.com · Respondemos normalmente en menos de 24 horas","fr":"SHORTS EVOLVE · Représentant Siheon Jang · N° d'enregistrement 601-03-37655 · Adresse 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · Tél. +82-10-3358-0158 · shortsevolve.ai@gmail.com · Réponse généralement sous 24 heures","hi":"SHORTS EVOLVE · प्रतिनिधि Siheon Jang · व्यापार पंजीकरण सं. 601-03-37655 · पता 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · फ़ोन +82-10-3358-0158 · shortsevolve.ai@gmail.com · आमतौर पर 24 घंटे के भीतर जवाब","de":"SHORTS EVOLVE · Vertreter Siheon Jang · Handelsregister-Nr. 601-03-37655 · Adresse 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · Telefon +82-10-3358-0158 · shortsevolve.ai@gmail.com · Antwort in der Regel innerhalb von 24 Stunden","ar":"SHORTS EVOLVE · الممثل Siheon Jang · رقم السجل التجاري 601-03-37655 · العنوان 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · الهاتف +82-10-3358-0158 · shortsevolve.ai@gmail.com · الرد عادة خلال 24 ساعة","pt":"SHORTS EVOLVE · Representante Siheon Jang · Nº de registro comercial 601-03-37655 · Endereço 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · Telefone +82-10-3358-0158 · shortsevolve.ai@gmail.com · Respondemos normalmente em até 24 horas","it":"SHORTS EVOLVE · Rappresentante Siheon Jang · N. registrazione commerciale 601-03-37655 · Indirizzo 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · Telefono +82-10-3358-0158 · shortsevolve.ai@gmail.com · Risposta di solito entro 24 ore","th":"SHORTS EVOLVE · ผู้แทน Siheon Jang · เลขทะเบียนพาณิชย์ 601-03-37655 · ที่อยู่ 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · โทร +82-10-3358-0158 · shortsevolve.ai@gmail.com · ตอบกลับปกติภายใน 24 ชั่วโมง","id":"SHORTS EVOLVE · Perwakilan Siheon Jang · No. Registrasi Usaha 601-03-37655 · Alamat 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · Telepon +82-10-3358-0158 · shortsevolve.ai@gmail.com · Biasanya dibalas dalam 24 jam","vi":"SHORTS EVOLVE · Người đại diện Siheon Jang · Mã số đăng ký kinh doanh 601-03-37655 · Địa chỉ 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · Điện thoại +82-10-3358-0158 · shortsevolve.ai@gmail.com · Thường phản hồi trong vòng 24 giờ","nl":"SHORTS EVOLVE · Vertegenwoordiger Siheon Jang · Bedrijfsregistratienr. 601-03-37655 · Adres 2F, 80 Jungdae-ro, Songpa-gu, Seoul 05833, South Korea · Telefoon +82-10-3358-0158 · shortsevolve.ai@gmail.com · Meestal antwoord binnen 24 uur"};
   for (var lfk in LFB) { if (!Object.prototype.hasOwnProperty.call(LFB, lfk)) continue; E[lfk] = E[lfk] || {}; E[lfk].lfBiz = LFB[lfk]; }
-  var TONE_OVR = {"ko":{"aiMode":"🤖 자동 안내원 응답 중","ownerMode":"👤 사장님 직접 응답 중","guestWelcomeAi":"🤖 자동 안내원이 답하고 있어요. 15개국어로 편하게 물어보세요. 사장님은 편히 주무셔도 됩니다.","tag":"24시간 자동 안내원 · 15개국어 실시간 통번역"},"en":{"aiMode":"🤖 Automated guide replying","ownerMode":"👤 Owner replying","guestWelcomeAi":"🤖 An automated guide is answering. Ask in any of 15 languages — and the owner can rest easy.","tag":"24/7 automated guide · live translation in 15 languages"}};
+  var TONE_OVR = {"ko":{"aiMode":"AI 영업 상담 중","ownerMode":"👤 사장님 직접 응답 중","guestWelcomeAi":"15개국어로 편하게 물어보세요. 24시간 실시간 상담 중입니다.","tag":"24시간 15개국어 실시간 통번역 상담"},"en":{"aiMode":"AI Sales Chat","ownerMode":"👤 Owner replying","guestWelcomeAi":"Ask in any of 15 languages — 24/7 live sales chat is ready.","tag":"24/7 live translation in 15 languages"}};
   if (window.SE_LIVE_I18N && window.SE_LIVE_I18N.STR) { for (var tlk in TONE_OVR) { if (!Object.prototype.hasOwnProperty.call(TONE_OVR, tlk)) continue; var ts = window.SE_LIVE_I18N.STR[tlk]; if (!ts) continue; for (var tkk in TONE_OVR[tlk]) { if (Object.prototype.hasOwnProperty.call(TONE_OVR[tlk], tkk)) ts[tkk] = TONE_OVR[tlk][tkk]; } } }
 })();
 

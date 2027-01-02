@@ -1,8 +1,8 @@
-/* Evolve Talk PWA — 최소 안전 서비스 워커 (2026-12-27 · 2027-01-02 v10 포털 교차연동)
+/* Evolve Talk PWA — 최소 안전 서비스 워커 (2026-12-27 · 2027-01-02 v11 옛 자동 안내원 문구 정리)
    · 설치 가능 조건(매니페스트 + 서비스 워커 + fetch 핸들러)을 채운다
    · 같은 출처의 /talk/ 안만 다룬다 — API 호출(Worker · WebSocket · 폴링 · 음성 호출)·다른 페이지는 손대지 않고 그대로 통과
    · 네트워크 우선: 항상 최신을 받고, 성공한 응답만 캐시에 덮어쓴다(오프라인일 때만 캐시 사용) → 캐시 꼬임 없음 */
-var CACHE = 'evolve-talk-shell-v10';
+var CACHE = 'evolve-talk-shell-v11';
 var SCOPE = '/talk/';
 var SHELL = [SCOPE, SCOPE + 'manifest.webmanifest', SCOPE + 'live-i18n.js', SCOPE + 'assets/se-talk-icon-192.png'];
 
