@@ -11,7 +11,7 @@
 </script>
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-friend.js?v=20270101a"></script>
-<script src="/config/se-codeword.js?v=20270101a"></script>
+<script src="/config/se-codeword.js?v=20270102a"></script>
 <script src="/config/se-funnel.js?v=20270101a"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="/crystal/assets/fonts/fonts.css?v=20270101b">
 
 <script src="/config/qrcode-gen.js"></script>
-<script src="/crystal/crystal-i18n.js?v=20270102b"></script>
+<script src="/crystal/crystal-i18n.js?v=20270102c"></script>
 <script src="/crystal/crystal-wizard-i18n.js?v=20270102b"></script>
 <script>
 /* PWA — 설치 앱(PWA)에서도 새 버전이 자동 반영되도록 버전을 붙인 서비스 워커를 등록 */
@@ -59,7 +59,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
         try { if (sessionStorage.getItem('swReloaded') === '1') return; sessionStorage.setItem('swReloaded', '1'); } catch (e) {}
         window.location.reload();
       });
-      navigator.serviceWorker.register('/crystal/sw.js?v=20270102d', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/crystal/sw.js?v=20270102f', { scope: '/crystal/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     } catch (e) {}
@@ -4796,7 +4796,7 @@ window.addEventListener('appinstalled', function () { window.__seInstallPrompt =
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20270101d"></script>
-<script defer src="/config/se-lounge.js?v=20270102c"></script>
+<script defer src="/config/se-lounge.js?v=20270102d"></script>
 <script defer src="/config/se-grandopen.js?v=20270102b"></script>
 <script defer src="/config/se-comments.js?v=20270101b"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>

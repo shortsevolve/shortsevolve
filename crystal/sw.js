@@ -1,10 +1,10 @@
-/* Crystal Card PWA — 최소 안전 서비스 워커 (2026-12-27 · 2026-12-30 v3 · 2027-01-01 v22 · 2027-01-02 v25 포털 교차연동)
+/* Crystal Card PWA — 최소 안전 서비스 워커 (2026-12-27 · 2026-12-30 v3 · 2027-01-01 v22 · 2027-01-02 v26 초대 암호 문구 정리)
    · 설치 가능 조건(매니페스트 + 서비스 워커 + fetch 핸들러)을 채운다
    · 같은 출처의 /crystal/ 안만 다룬다 — API(POST·외부 Worker)·동영상·폰트·다른 페이지는 손대지 않고 그대로 통과
    · 네트워크 우선 + 페이지·스크립트·CSS 는 HTTP 캐시까지 무시(no-store) → 항상 최신을 받는다
    · 성공한 응답만 캐시에 덮어쓴다(오프라인일 때만 캐시 사용)
    · CACHE 이름을 올리면(v23) activate 에서 옛 캐시를 즉시 삭제하고 새 워커가 바로 제어를 넘겨받는다(skipWaiting + clients.claim) */
-var CACHE = 'crystal-card-shell-v25';
+var CACHE = 'crystal-card-shell-v26';
 var SCOPE = '/crystal/';
 var SHELL = [SCOPE, SCOPE + 'manifest.webmanifest', SCOPE + 'assets/se-icon-192.png'];
 

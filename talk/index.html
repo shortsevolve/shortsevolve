@@ -13,7 +13,7 @@
 <script src="/config/se-ref.js?v=20261228a"></script>
 <script src="/config/se-ambassador.js?v=20261229c"></script>
 <script src="/config/se-friend.js?v=20270101a"></script>
-<script src="/config/se-codeword.js?v=20270101a"></script>
+<script src="/config/se-codeword.js?v=20270102a"></script>
 <script src="/config/se-support.js?v=20261229d"></script>
 <script src="/config/se-funnel.js?v=20270101a"></script>
 <meta name="google" content="notranslate">
@@ -337,7 +337,7 @@
   .payhave{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--me2);background:var(--lgb-sel-bg);color:var(--brand);font-family:inherit;font-size:13px;font-weight:800;line-height:1.25;cursor:pointer;word-break:keep-all}
   .payhave:active{transform:scale(.98)}
   .pay-overseas{margin:9px 0 0; padding:8px 10px; border-radius:11px; border:1px solid var(--line); background:var(--bg); font-size:11px; font-weight:750; line-height:1.5; color:var(--muted); text-align:center; word-break:break-word; overflow-wrap:anywhere}
-  /* 🎁 2026 연말 지인 초대 암호 VIP 무료 프리패스 (2026-12-28) */
+  /* 🎁 2026 연말 VIP 프리패스 (2026-12-28) */
   .payvip{margin-top:10px;padding:10px 11px;border-radius:14px;text-align:start;border:1.5px dashed #C9A24A;background:rgba(233,197,106,.12)}
   .payvip[hidden]{display:none}
   .payvip-tx{margin:0;font-size:11.5px;line-height:1.5;font-weight:750;color:var(--muted);word-break:keep-all}
@@ -349,7 +349,7 @@
   .payinp:focus{border-color:var(--me2);box-shadow:0 0 0 3px var(--focus)}
   .payerr{margin:6px 0 0;font-size:11.5px;font-weight:800;line-height:1.4;color:#B42318;word-break:keep-all}
   .payok{width:100%;min-height:44px;margin-top:8px;border-radius:12px;border:0;background:linear-gradient(135deg,var(--me1),var(--me2));color:var(--me-ink);font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
-  /* 🎟️ 2026-12-31 — VIP 이용권 암호명(결제 없이 바로 접수) + 유료 주문번호 접힘 분리 */
+  /* 🎟️ 2026-12-31 — 이용 코드(결제 없이 바로 접수) + 유료 주문번호 접힘 분리 */
   .paycode{margin-top:10px;padding:10px 11px 11px;border-radius:14px;text-align:start;border:1.5px solid var(--me2);background:var(--lgb-sel-bg)}
   .paycode-lb{display:block;margin:0 0 6px;font-size:12.5px;font-weight:850;color:var(--brand);line-height:1.3;word-break:keep-all}
   .paycode-hint{margin:6px 0 0;font-size:11.5px;font-weight:800;line-height:1.45;color:var(--brand);word-break:keep-all}
@@ -644,7 +644,7 @@
   <section class="tstatic" id="talkStatic" aria-label="톡 라운지 안내">
     <p class="tstatic-lead" data-i18n="statLead">💬 톡 라운지 — 외국 손님이 와도 번역은 1초, 24시간 15개국어 AI 영업 상담원</p>
     <p class="tstatic-zero" data-i18n="statZero">🎉 2027 그랜드 오픈 · 정식 유료 월 9,800원 (부가세 별도)</p>
-    <a class="tstatic-free" href="#" data-i18n="payBarBtn">🎁 1개월 무료로 시작하기 (지인 초대 암호)</a>
+    <a class="tstatic-free" href="#" data-i18n="payBarBtn">💬 24시간 15개국어 상담 시작하기</a>
     <p class="tstatic-vat" data-i18n="statVat">부가세 포함 · 결제 총액: 월 10,780원 · 6개월 59,400원 · 1년 86,900원</p>
     <div class="tstatic-gpays">
       <a class="tstatic-vip" href="https://www.paypal.com/ncp/payment/FDBBTG2LK6PNL" target="_blank" rel="noopener" data-i18n="globalPayTalk" title="Global Pay 결제액 월 $8">🌐 Global Pay $8/월 · 카드 · PayPal · Apple Pay</a>
@@ -697,7 +697,7 @@
         <p class="payhint-tx" id="payHintTx" data-i18n="payHintTx"></p>
         <p class="payhint-terms" data-i18n="termsLine"></p>
       </div>
-      <button type="button" class="payhint-cta" id="payHintCta" data-i18n="payHintCta">🎁 1개월 무료로 시작하기 (지인 초대 암호)</button>
+      <button type="button" class="payhint-cta" id="payHintCta" data-i18n="payHintCta">💬 24시간 15개국어 상담 시작하기</button>
     </div>
     <!-- ══ 2026-12-31 · 뮤즈 10번 — 채팅 첫 화면(입력창 위) 1초 번역 체험 예문 칩 3개 · 누르면 바로 입력·전송 ══ -->
     <div class="tryrow" id="tryRow" hidden>
@@ -712,7 +712,7 @@
     <div class="chatpay" id="payBar" hidden>
       <button type="button" class="chatpay-btn" id="payBarBtn" aria-haspopup="dialog">
         <span class="chatpay-cta" data-i18n="chatPayBtn">💼 내 톡 바로 시작하기</span>
-        <span class="chatpay-price" id="chatPayPrice" data-i18n="chatPayPrice">1개월 무료 체험 · 원할 때 한 달씩 연장</span>
+        <span class="chatpay-price" id="chatPayPrice" data-i18n="chatPayPrice">미리보기 무료 · 원할 때 한 달씩 연장</span>
       </button>
       <button type="button" class="paybar-paid" id="payBarPaid" data-i18n="payBarPaid" hidden>유료로 시작하기 · 월 9,800원 (부가세 별도)</button>
     </div>
@@ -785,7 +785,7 @@
     <p class="pay-gpay-en" data-i18n="gpayAlt">미리보기 무료 · 자동결제 없음 · 카드 · PayPal · Apple Pay</p>
     <p class="pp-note" id="payPlanNote" data-i18n="payPlanNote"></p>
     <!-- 2027-01-02 · 부가세 합계 안내는 맨 아래 termsLine 1줄로 통합(중복 2회 → 1회) -->
-    <!-- 🎙️ 2027-01-02 · 지인 체험 암호 — 정답 힌트 노출 0: 접힌 아코디언 안에만 입력칸 (암호 아는 지인만 입력 · 서버 검증 암호 동일) -->
+    <!-- 🎙️ 2027-01-02 · 이용 코드 — 접힌 아코디언 안에만 입력칸 (서버 검증 동일) -->
     <details class="pay-codeacc" id="payCodeDetails">
       <summary class="payhave" id="payCodeSummary" data-i18n="payCodeSummary"></summary>
       <div class="paystep" id="payCodeStep">
@@ -895,7 +895,7 @@
     <p class="cmp-note" data-i18n="cmpNote">※ A사·B사는 특정 업체를 지목하지 않은 익명의 시장 유형 비교이며, 실제 비용·조건은 각 업체와 계약에 따라 다를 수 있습니다. (2026년 12월 기준)</p>
     <p class="cmp-note cmp-est" data-i18n="cmpEstNote">※ 타사 참고 수치는 자체 조사·참고 추정치(2026.12)입니다.</p>
     <p class="cmp-note cmp-price" data-i18n="cmpPriceNote">※ 요금 안내 — 표시 요금은 부가세 별도(공급가)입니다. 결제 시 부가세 10%를 더한 총액 1개월 10,780원 · 6개월 59,400원 · 1년 86,900원으로 결제되며, 자동 결제는 없고 원할 때 한 달씩 연장합니다. 1개월 요금 기준으로 6개월은 5,280원(약 8%), 1년은 42,460원(약 33%) 절약입니다.</p>
-    <button type="button" class="cmp-cta" id="cmpCta" data-i18n="cmpCta">🎁 1개월 무료로 시작하기 (지인 초대 암호)</button>
+    <button type="button" class="cmp-cta" id="cmpCta" data-i18n="cmpCta">💬 24시간 15개국어 상담 시작하기</button>
     <button type="button" class="cmp-paid" id="cmpPaid" data-i18n="cmpPaid">유료로 시작하기 · 월 9,800원 (부가세 별도)</button>
     <!-- 2027-01-02 · 하단 결제 카드 — 직접 결제 2버튼(네이버페이 월 10,780원 즉시 결제 · Global Pay $8/월). 첫 화면 위(#payTop)에서 이리로 이동 -->
     <div class="paytop" id="payTop">
@@ -950,7 +950,7 @@
         <div class="tk-media"><img src="/deals/seller/media/poster_evolve_talk_card.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
         <div class="tk-tx">
           <b class="tk-ct" data-i18n="showC3T">💬 에볼브 톡 — 15개국어 자동 상담</b>
-          <span class="tk-date" data-i18n="showC3P">월 9,800원 (부가세 별도 · 결제 10,780원) · 지인 초대 암호 보유 시 1/7까지 1개월 무료</span>
+          <span class="tk-date" data-i18n="showC3P">월 9,800원 (부가세 별도 · 결제 10,780원) · 24시간 15개국어 상담</span>
           <p class="tk-d" data-i18n="showC3D">24시간 15개국어 자동 상담이 손님 문의에 바로 답하고, 사장님이 직접 답할 땐 한국어를 실시간으로 통번역해 드립니다.</p>
           <div class="tk-btns">
             <button type="button" class="tk-btn" id="tkCaseCta1" data-tk-cta="1" data-i18n="showCta">나도 만들기 →</button>
@@ -984,7 +984,7 @@
 <!-- 💛 공식 서포터즈 응원 리워드 배너 — 친구 VIP(0원 선물) 상태에서만 노출 (config/se-support.js) -->
 <section data-se-support="banner" data-se-source="talk" hidden></section>
 
-<script src="live-i18n.js?v=20270102d"></script>
+<script src="live-i18n.js?v=20270102e"></script>
 <script>
 (function () {
   'use strict';
@@ -1129,7 +1129,7 @@
   /* ── 결제 타이밍(2026-12-28) — 체험 화면 슬림 배너 · 2회 AI 응대 후 소프트 안내 카드(1회) · 주문번호 확인 모달 ──
      · 사장님 화면(?role=owner)에는 표시하지 않고, 주문번호를 확인한 손님에게는 배너를 감춘다 */
   function livePaid() { try { var o = JSON.parse(localStorage.getItem(PAY_KEY) || 'null'); if (o && o.orderNo && o.token) return true; } catch (e) {} try { if (window.SEFriend && SEFriend.vipToken()) return true; } catch (e2) {} return false; }
-  /* 2027-01-01 정리 — 연말 0원 선물 행사 종료(그랜드 오픈 전환). localEnded() 이후에는 항상 false(그랜드 오픈 무료 체험은 지인 초대 암호로 /order/verify 판정) */
+  /* 2027-01-01 정리 — 연말 0원 선물 행사 종료(그랜드 오픈 전환). localEnded() 이후에는 항상 false */
   function friendVipNow() {
     try { if (window.SEFriend && SEFriend.localEnded && SEFriend.localEnded()) return false; } catch (e) {}
     try { if (Date.now() > new Date(2026, 11, 31, 23, 59, 59, 999).getTime()) return false; } catch (e) {}
@@ -1141,7 +1141,7 @@
   function paintFriendVipCta() {
     var cta = $('cmpCta');
     if (!cta || CLIENT) return;
-    if (friendVipNow()) cta.textContent = friendTr('vipLinkCta') || '🎁 1개월 무료로 시작하기 (지인 초대 암호)';
+    if (friendVipNow()) cta.textContent = friendTr('vipLinkCta') || '💬 24시간 15개국어 상담 시작하기';
     else cta.textContent = t('cmpCta');
   }
   function payHintSeen() { try { return localStorage.getItem(PAYHINT_KEY) === '1'; } catch (e) { return true; } }
@@ -1165,7 +1165,7 @@
     if (vbar) {
       vbar.hidden = !vipMode;
       var vb = $('vipBarBtn');
-      if (vb) { vb.hidden = !vipMode; if (vipMode) vb.textContent = friendTr('vipLinkCta') || '🎁 1개월 무료로 시작하기 (지인 초대 암호)'; }
+      if (vb) { vb.hidden = !vipMode; if (vipMode) vb.textContent = friendTr('vipLinkCta') || '💬 24시간 15개국어 상담 시작하기'; }
     }
     /* 2027-01-01 · 채팅 화면 안에서는 과금 여부와 상관없이 얇은 「내 톡 만들기 · 결제」 바를 항상 보여 준다(누르면 기존 신청·결제 모달) */
     var showBar = (S.role !== 'owner') && !$('chatView').hidden;
@@ -1251,7 +1251,7 @@
   function normOrderNo(v) { return String(v == null ? '' : v).replace(/[\s\-]/g, '').toUpperCase(); }
   /* 2026-12-28 · 루나 37차 P0-1 — 16자리 스마트스토어 주문번호 또는 1회용 SE 코드만 형식 통과. 최종 판정은 서버 /order/verify */
   function validOrderNo(v) { return /^\d{16}$/.test(v) || /^SE[2-9A-HJ-NP-Z]{8}$/.test(v) || !!(window.SEFriend && SEFriend.isFriendCode(v)); }
-  /* ── 🎁 2026 연말 지인 초대 암호 VIP 무료 프리패스 (2026-12-28) ── */
+  /* ── 🎁 2026 연말 VIP 프리패스 (2026-12-28) ── */
   function friendTr(k) { return (window.SEFriend && SEFriend.t(UI, k)) || ''; }
   function paintPayVip() {
     var box = $('payVipBox'); if (!box) return;
@@ -1363,7 +1363,7 @@
       return;
     }
     var isVipCode = !!(window.SEFriend && SEFriend.isFriendCode(raw));
-    /* 2027-01-01 · 루나 88 P1 ③ — 에볼브 톡 1개월 무료(지인 초대 암호)는 연말 행사 마감(localEnded)과 분리해 서버 /order/verify 판정만 따른다.
+    /* 2027-01-01 · 루나 88 P1 ③ — 코드 확인은 연말 행사 마감(localEnded)과 분리해 서버 /order/verify 판정만 따른다.
        (유료 상품 /crystal/·/logo/ 의 0원 VIP 게이트는 그대로 localEnded 로 막아 둔다 — 여기 톡 무료 체험만!) */
     if (!isVipCode && !validContact(contact)) {
       liveOrderFail('payContactErr');
@@ -2473,7 +2473,7 @@
   window.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); S.installEvt = ev; });
   window.addEventListener('appinstalled', function () { S.installEvt = null; S.installed = true; syncInstallUi(); });
   if ('serviceWorker' in navigator) {
-    try { navigator.serviceWorker.register('/talk/sw.js?v=20270102e', { scope: '/talk/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
+    try { navigator.serviceWorker.register('/talk/sw.js?v=20270102f', { scope: '/talk/', updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
   }
   $('ownerTabBtn').addEventListener('click', function () { if (S.ownerUrl) window.open(S.ownerUrl, '_blank'); });
   $('pdCustCopy').addEventListener('click', function () { copyField('pdCustUrl', this); });
@@ -2481,14 +2481,14 @@
   $('ambBtn').addEventListener('click', function () { if (window.SEAmbassador) window.SEAmbassador.open({ page: 'talk', lang: 'ko' }); });
 
   /* 💼 내 가게에 달기 결제 타이밍 — 배너 · 안내 카드 · 결제 모달 · 주문번호 확인 */
-  /* 2026-12-31 · 뮤즈 P0 3차 — /talk/ 메인 CTA 1순위는 「🎁 1개월 무료로 시작하기 (지인 초대 암호)」 → /friends/ 무료 적용 흐름(암호 자동 확인)
+  /* 2026-12-31 · 뮤즈 P0 3차 — /talk/ 메인 CTA 는 「💬 24시간 15개국어 상담 시작하기」 → 결제 모달
      · 유료(월 9,800원 → 부가세 포함 10,780원)는 보조 링크로 결제 모달을 연다 */
   function goFreeTalkStart() {
     if (CLIENT) return;
     if (friendVipNow()) { openFriendVipDone(); return; }
-    /* 2027-01-01 그랜드 오픈 — /friends/ 선물 마감 뒤: 톡 결제창에서 지인 초대 암호로 1개월 무료 시작 */
+    /* 2027-01-01 그랜드 오픈 — 톡 결제창 열기 */
     openPay();
-    /* 2027-01-02 · 정답 암호 노출 0 — 무료 시작 CTA 는 결제창만 연다(암호를 아는 지인만 접힌 「지인 체험 암호」 칸에 입력) */
+    /* 2027-01-02 · CTA 는 결제창만 연다 */
   }
   $('payBarBtn').addEventListener('click', goFreeTalkStart);
   /* ══ 2027-01-01 · 뮤즈 P1-3 — 완성 사례 「나도 만들기」·「📤 공유하기」 + 댓글 유도 (15개국어 · 가짜 수치 0건) ══ */
@@ -2520,7 +2520,7 @@
       try { var inp = cw.querySelector('input[name="name"]'); if (inp) window.setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e4) {} }, 420); } catch (e5) {}
     });
   })();
-  /* 2027-01-01 — 첫 화면 「1개월 무료로 시작하기」 알약 + 최상단 그랜드 오픈 배너 */
+  /* 2027-01-01 — 첫 화면 「24시간 15개국어 상담 시작하기」 알약 + 최상단 그랜드 오픈 배너 */
   (function () {
     var tf = document.querySelector('.tstatic-free');
     if (tf) tf.addEventListener('click', function (ev) { ev.preventDefault(); goFreeTalkStart(); });
@@ -2667,7 +2667,7 @@
 })();
 </script>
 <script defer src="/config/se-chat.js?v=20270101d"></script>
-<script defer src="/config/se-lounge.js?v=20270102c"></script>
+<script defer src="/config/se-lounge.js?v=20270102d"></script>
 <script defer src="/config/se-grandopen.js?v=20270102b"></script>
 <script defer src="/config/se-byuri.js?v=20261231e"></script>
 <script defer src="/config/se-traffic.js?v=20261229a"></script>
